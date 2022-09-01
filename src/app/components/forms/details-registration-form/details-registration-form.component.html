@@ -26,9 +26,9 @@
                 label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
-                (drop)="changeNetto($event.target.value, i)"
-                (paste)="changeNetto($event.target.value, i)"
-                (input)="changeNetto($event.target.value, i)"
+                (drop)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
+                (paste)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
+                (input)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
@@ -44,7 +44,7 @@
                   [taxGroupType]="isApplicableForReverseCharge ?
                     i > 0 ? taxGroupType : taxAccountGroupType.ALL
                     : taxAccountGroupType.STANDARD"
-                  (taxAccountChange)="changeTaxRate($event, i)"
+                  (taxAccountChange)="calculateTaxQuota(getQuotePercent(i), i);changeTaxRate($event, i)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
               </div>
@@ -125,7 +125,7 @@
         <div class="row">
           <div class="col-sm-6">
             <do-month-select
-              (dateChange)="handleVatReturnDateChange($event, i)"
+              (dateChange)="handleVatReturnDateChange($event, i, true);"
               [formGroup]="position.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
@@ -191,15 +191,19 @@
             </div>
           </div>
         </div>
-        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && taxQuotaApplicabilityArray[i]" class="quota-line">
-          <mat-checkbox
-            color="primary"
-            (change)="changeTaxQuota($event.checked, i)"
-            formControlName="shouldApplyTaxQuota">
-            <span translate>journalEntry.applyTaxQuota</span> ({{taxQuotaPercentageArray[i]}}%)
-          </mat-checkbox>
-          <ng-container *ngIf="position.controls.id.value && position.controls.taxDeductionQuota.value !== null">
-            {{position.controls.taxDeductionQuota.value * 100}}% tax quota was applied
+        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson" class="quota-line">
+          <mat-form-field floatLabel="never" appearance="outline">
+            <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
+            <mat-select
+              formControlName="taxDeductionQuotaOption"
+              (selectionChange)="onChangeQuoteAmount($event.value, i)">
+              <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
+                {{quota.name}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <ng-container *ngIf="selectedQuoteOption[i] === 'custom' && taxQuotaPercentageArray[i]">
+            <span class="quote-amount-info">  {{taxQuotaPercentageArray[i]}}% tax quota was applied </span>
           </ng-container>
         </div>
       </ng-container>

@@ -1,5 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
@@ -9,7 +9,7 @@ describe('UpsertCostCenterComponent', () => {
   const createComponent = createComponentFactory({
     component: UpsertCostCenterComponent,
     declarations: [UpsertCostCenterComponent],
-    imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot(), TealUIModule],
+    imports: [NoopAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot(), TealUIModule],
   });
 
   let spectator: Spectator<UpsertCostCenterComponent>;

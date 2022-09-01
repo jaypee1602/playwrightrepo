@@ -3,14 +3,14 @@
 exports[`FileUploadContainer should match snapshot without params 1`] = `
 <do-file-upload-container
   SUPPORTED_TYPES={[Function Array]}
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
   isButtonIcon="false"
   isButtonView="false"
 >
   <button
-    class="mat-focus-indicator upload-button mat-icon-button mat-button-base"
+    class="mat-focus-indicator upload-button mat-icon-button mat-button-base _mat-animation-noopable"
     disableripple=""
     mat-icon-button=""
   >

@@ -53,6 +53,8 @@ export class MonthSelectComponent {
 
   @Input() isEmptyValue: boolean;
 
+  @Input() disabled: boolean;
+
   @Output() dateChange = new EventEmitter<{ year: string; month: string }>();
 
   constructor(private translateService: TranslateService) {}

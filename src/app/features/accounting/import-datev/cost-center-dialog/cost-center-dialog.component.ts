@@ -5,6 +5,7 @@ import { getCostCenterNameExists } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { first } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -29,7 +30,7 @@ export class CostCenterDialogComponent {
   checkIfNameExistOnTyping(): void {
     this.store
       .select(getCostCenterNameExists, { name: this.costCenterName, id: null })
-      .pipe(untilDestroyed(this))
+      .pipe(first(), untilDestroyed(this))
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;
       });

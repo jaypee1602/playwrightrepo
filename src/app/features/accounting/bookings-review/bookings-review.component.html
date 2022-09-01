@@ -17,35 +17,32 @@
       <div class="filter-select-holder">
       <do-date-types
         [selectedDate]="paramDate"
-        (filterChange)="onFilter($event)"
+        (filterChange)="selectDateRange($event, refObject?.selectedId)"
         (dateTypeChange)="selectDateType($event, refObject?.selectedId)">
       </do-date-types>
       </div>
     </div>
 
-    <!-- <div class="journals-group">
-      <div *ngFor="let group of groupedJournalEntries">
-        <do-booking-review-grid
-          [infoUnits]="infoUnits"
-          [groupData]="group"
-          [filter]="filterValues"
-          (selectForPreview)="onSelectForPreview($event)"
-          (selectForUpdate)="onSelectForUpdate($event)"
-          (review)="onReview($event)"
-          (editJournalEntry)="editJournalEntry($event)"
-          (deleteJournalEntry)="deleteJournalEntry($event)">
-        </do-booking-review-grid>
-      </div>
-    </div> -->
-    <div class="journals-group" *ngIf="(filteredJournalEntries$ | async)?.length">
-      <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async">
-        <do-booking-review-grid-test
-          [bookingReviewTableData]="bookingReviewTableData">
-        </do-booking-review-grid-test>
-      </div>
-    </div>
+    <mat-spinner *ngIf="(isLoadingInfoUnits$ | async)
+      || (isLoadingJournalEntries$ | async)
+      || (isLoadingPaymentInstances$ | async) else bookingReview"
+      [diameter]="40" class="centered-spinner">
+    </mat-spinner>
 
+      <div class="journals-group"
+        *ngIf="(filteredJournalEntries$ | async)?.length">
+        <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async">
+          <do-booking-review-grid
+            [bookingReviewTableData]="bookingReviewTableData"
+            [informationUnits]="infoUnits$ | async"
+            [paymentInstances]="paymentInstances$ | async"
+            (review)="onReview($event)"
+            (selectForPreview)="onSelectForPreview($event)"
+            (editBooking)="onEditBooking($event, refObject?.selectedId)"
+            (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
+          </do-booking-review-grid>
+        </div>
+      </div>
   </div>
-  <mat-spinner *ngIf="(isLoadingInfoUnits$ | async) && (isLoadingJournalEntries$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
 </div>
 

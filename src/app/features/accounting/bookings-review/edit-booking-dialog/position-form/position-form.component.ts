@@ -1,0 +1,183 @@
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+} from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { CURRENCY_LIST } from '@app/constants';
+
+import {
+  Account,
+  CostCenter,
+  InformationUnit,
+  JournalEntry,
+  JournalEntrySourceType,
+  Partner,
+  PaymentInstance,
+  TaxAccountGroupType,
+} from '@app/core/models';
+
+import { FormService, NotificationService, RefObjectService } from '@app/core/services';
+import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
+// eslint-disable-next-line import/no-cycle
+import { EditBookingDialogData } from '../edit-booking-dialog.component';
+import { PositionService } from '../position.service';
+
+@Component({
+  selector: 'do-position-form',
+  templateUrl: './position-form.component.html',
+  styleUrls: ['./position-form.component.scss'],
+})
+export class PositionFormComponent extends ReactiveFormComponent implements OnInit, AfterViewInit, OnChanges {
+  @Input() public partner: Partner;
+
+  @Input() public accounts: Account[];
+
+  @Input() public selectedRefObjectId: number;
+
+  @Input() public informationUnit: InformationUnit;
+
+  @Input() public costCenters1: CostCenter[] = [];
+
+  @Input() public costCenters2: CostCenter[] = [];
+
+  @Input() public sourceType: JournalEntrySourceType;
+
+  @Input() public editBookingDialogData: EditBookingDialogData;
+
+  @Output() public deleteJournalEntries = new EventEmitter<JournalEntry>();
+
+  @Output() public createEditJournalEntries = new EventEmitter<JournalEntry[]>();
+
+  public positions: any[];
+
+  public refObjectType: string;
+
+  public currencyList = CURRENCY_LIST;
+
+  public isRefObjectTypePerson: boolean;
+
+  public prevTaxGroupType: TaxAccountGroupType;
+
+  public taxAccountGroupType = TaxAccountGroupType;
+
+  public sourceTypes: typeof JournalEntrySourceType;
+
+  constructor(
+    formBuilder: FormBuilder,
+    private formService: FormService,
+    private positionService: PositionService,
+    private refObjectService: RefObjectService,
+    private notificationService: NotificationService,
+  ) {
+    super(formBuilder);
+  }
+
+  public ngOnInit(): void {
+    const { paymentInstances, journalEntry } = this.editBookingDialogData;
+    const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    this.sourceTypes = JournalEntrySourceType;
+    this.positions = this.getPositions(journalEntries);
+    this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
+  }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    if (changes?.editBookingDialogData?.previousValue) {
+      const { paymentInstances, journalEntry } = changes.editBookingDialogData.currentValue;
+      const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+      this.positions = this.getPositions(journalEntries);
+      this.updatePositons(this.positions);
+    }
+  }
+
+  public ngAfterViewInit(): void {
+    this.setPositons(this.positions);
+    this.setFormPostionForServie(this.form);
+  }
+
+  public onFormSubmit(): void {
+    const { positions } = this.form.value;
+    if (this.form.valid) {
+      const formValue = positions.map((position) =>
+        this.formService.createJornalEntryFromPosition(
+          position,
+          this.partner,
+          this.selectedRefObjectId,
+          this.sourceType,
+        ),
+      );
+      this.createEditJournalEntries.emit(formValue);
+    } else {
+      this.notificationService.open('fill required fields *', 'Fail', 'snackbar-fail');
+    }
+  }
+
+  public onAddPosition(): void {
+    this.positions = [...this.positions, null];
+  }
+
+  public onRemovePosition(position): void {
+    if (position?.id) {
+      const curentJournalEntries = this.formService.createJornalEntryFromPosition(
+        position,
+        this.partner,
+        this.selectedRefObjectId,
+        this.sourceType,
+      );
+      this.deleteJournalEntries.emit(curentJournalEntries);
+    } else {
+      this.positions = this.positions.filter((val) => val);
+    }
+  }
+
+  public changeNetto(netto: number, index: number): void {
+    this.positionService.changeNetto(netto, index);
+  }
+
+  public changeUst(value: number, index: number): void {
+    this.positionService.changeUst(value, index);
+  }
+
+  public changeBetrag(betrag: number, index: number): void {
+    this.positionService.changeBetrag(betrag, index);
+  }
+
+  public changeTaxRate(id: number, index: number): void {
+    this.positionService.changeTaxRate(id, index);
+  }
+
+  private setPositons(positions): void {
+    this.form?.controls?.positions?.setValue(positions);
+  }
+
+  private updatePositons(positions): void {
+    this.form?.controls?.positions?.patchValue(positions);
+  }
+
+  private getPositions(journalEntries: JournalEntry[]): any[] {
+    return journalEntries?.length
+      ? journalEntries.map((journalEntry) =>
+          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit),
+        )
+      : [];
+  }
+
+  private setFormPostionForServie(formGroup: FormGroup): void {
+    this.positionService.setformPositions(formGroup);
+  }
+
+  private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {
+    // eslint-disable-next-line no-nested-ternary
+    return paymentInstances.length
+      ? paymentInstances.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
+      : journalEntry
+      ? [journalEntry]
+      : [];
+  }
+}

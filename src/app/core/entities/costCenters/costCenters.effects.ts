@@ -24,7 +24,13 @@ export class CostCentersEffects {
       ofType(actions.UpsertCostCenter),
       switchMap(({ refObjectId, costCenter }) =>
         this.apiService.upsertCostCenter(refObjectId, costCenter).pipe(
-          map((data) => actions.UpsertCostCenterSuccess({ costCenter: data })),
+          map((data) => {
+            this.apiService.closeCostCenterPopUp.next(true);
+            return actions.UpsertCostCenterSuccess({
+              costCenter: data,
+              successMessage: 'Cost center added successfully',
+            });
+          }),
           catchError((error) => of(actions.UpsertCostCenterFail({ error }))),
         ),
       ),

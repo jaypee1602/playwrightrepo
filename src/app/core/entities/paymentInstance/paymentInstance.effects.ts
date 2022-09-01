@@ -6,6 +6,7 @@ import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
 import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { HttpErrorResponse } from '@angular/common/http';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 
@@ -81,12 +82,16 @@ export class PaymentInstanceEffects {
   updatePaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdatePaymentInstance),
-      switchMap(({ paymentInstanceId, journalEntries }) =>
+      switchMap(({ paymentInstanceId, journalEntries, isbookingsReview }) =>
         of({ paymentInstanceId, journalEntries }).pipe(
           withLatestFrom(this.paymentInstanceFacadeService.getPaymentInstanceById(paymentInstanceId)),
           switchMap(([, data]) => {
-            if (data?.approvedDate) {
-              return EMPTY;
+            if (data?.approvedDate && !isbookingsReview) {
+              return of(
+                paymentInstanceAction.UpdatePaymentInstanceFail(
+                  new HttpErrorResponse({ error: 'payment instance was approved' }),
+                ),
+              );
             }
             return this.paymentInstanceService.updatePaymentInstance(paymentInstanceId, journalEntries).pipe(
               map((paymentInstance: PaymentInstance) =>

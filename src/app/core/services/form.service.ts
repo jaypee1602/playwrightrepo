@@ -12,6 +12,7 @@ import {
   Partner,
   Month,
   TaxAccountType,
+  InformationUnit,
 } from '@app/core/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
@@ -65,6 +66,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
+      taxDeductionQuotaOption: [100],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -73,6 +75,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
+      internalTaxId: ['I_0'],
     };
   }
 
@@ -300,12 +303,14 @@ export class FormService {
     partner = null,
     isReversed = false,
     category?: string,
+    workflow = false,
   ): JournalEntry[] {
     const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting || { documentDate: null, currency: null };
     const journalEntries: JournalEntry[] = [];
 
     positions.forEach((item) => {
+      let internalTaxId = 'I_0';
       const {
         id,
         netto,
@@ -327,6 +332,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
+        taxDeductionQuotaOption,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -337,7 +343,10 @@ export class FormService {
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
-      const currentTaxQuota = this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate);
+      const currentTaxQuota =
+        taxDeductionQuotaOption === 'custom' || !workflow
+          ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
+          : taxDeductionQuotaOption;
       const taxQuotaIsExist = currentTaxQuota !== null && shouldApplyTaxQuota;
       const ustNumber = ust ? +ust.toFixed(2) : null;
       const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : ustNumber;
@@ -387,6 +396,9 @@ export class FormService {
             } as Position);
           }
         }
+
+        const account = this.accountService.getTaxAccountGroupById(item.taxBookingAccountId);
+        internalTaxId = account.internalId;
       }
 
       if (ustDiff && taxQuotaIsExist && isReverseChargeBooking) {
@@ -420,6 +432,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
+        internalTaxId,
       } as JournalEntry);
     });
 
@@ -693,5 +706,93 @@ export class FormService {
       const newPreliminaryVatReturnDate = this.setPreliminaryVatReturnDate(serviceDateStart);
       preliminaryVatReturnDateFormCotrol.patchValue(newPreliminaryVatReturnDate);
     }
+  }
+
+  public getPositionFromJournalEntry(entry: JournalEntry, informationUnit: InformationUnit): unknown {
+    const sourceTypes = JournalEntrySourceType;
+    const {
+      preliminaryVatReturnDate,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      creditPositions,
+      debitPositions,
+      bookingNote1,
+      bookingNote2,
+      documentDate,
+      currency,
+      id,
+    } = entry;
+
+    let target = null;
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
+    }
+
+    let position = {
+      id,
+      currency,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      bookingNote1,
+      bookingNote2,
+      ust: target?.amount ?? null,
+      isRecurring: false,
+      netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
+      konto: debitPositions[0].bookingAccountId,
+      taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
+      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      documentDate: informationUnit?.accounting?.documentDate || documentDate,
+      betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+        .reduce((acc, val) => acc + val.amount, 0)
+        .toFixed(2),
+    } as any;
+    if (entry.sourceType === sourceTypes.MANUAL_BOOKING) {
+      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+    }
+    return position;
+  }
+
+  public createJornalEntryFromPosition(
+    position,
+    partner: Partner,
+    refObjectId: number,
+    sourceType: JournalEntrySourceType,
+  ): JournalEntry {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { konto, gegenKonto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
+    return {
+      ...newPostion,
+      sourceType,
+      refObjectId,
+      creditPositions: [
+        {
+          amount: position.netto ? +position.netto.toFixed(2) : null,
+          bookingAccountId: konto,
+        },
+      ],
+      debitPositions: [
+        {
+          amount: position.netto ? +position.netto.toFixed(2) : null,
+          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
+        },
+      ],
+      documentDate: this.utils.dateToStringOfYearAndMonthAndDay(position.documentDate),
+      serviceDateEnd: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateEnd),
+      serviceDateStart: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateStart),
+      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(position?.preliminaryVatReturnDate),
+    };
   }
 }

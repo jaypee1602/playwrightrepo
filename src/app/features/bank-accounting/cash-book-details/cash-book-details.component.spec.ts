@@ -5,7 +5,7 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { RouterModule } from '@angular/router';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
@@ -17,7 +17,7 @@ describe('CashBookDetailsComponent', () => {
   const createComponent = createComponentFactory({
     component: CashBookDetailsComponent,
     imports: [
-      BrowserAnimationsModule,
+      NoopAnimationsModule,
       RouterModule.forRoot([]),
       SharedTestModule.forRoot(),
       MatDatepickerModule,

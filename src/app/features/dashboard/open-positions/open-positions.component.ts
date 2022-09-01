@@ -19,7 +19,7 @@ export class OpenPositionsComponent {
 
   constructor(private store: Store<State>) {
     store
-      .select(getCreditorsTotalAmount)
+      .select(getCreditorsTotalAmount(false))
       .pipe(untilDestroyed(this))
       .subscribe(
         (
@@ -40,7 +40,7 @@ export class OpenPositionsComponent {
         },
       );
     store
-      .select(getDebtorsTotalAmount)
+      .select(getDebtorsTotalAmount(false))
       .pipe(untilDestroyed(this))
       .subscribe(
         (

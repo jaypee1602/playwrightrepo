@@ -3,7 +3,7 @@
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
   UPV_SOURCE_TYPE={[Function String]}
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function LContext]}
   accountFormName={[Function String]}
   changeRef={[Function ViewRef$1]}
   confirmDialogService={[Function ConfirmDialogService]}

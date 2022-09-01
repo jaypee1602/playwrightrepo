@@ -30,8 +30,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   maxDate: Date;
 
-  isDetailsVisible = false;
-
   taxQuotaApplicable = false;
 
   taxQuotaPercentage: number = null;
@@ -58,8 +56,6 @@ export class ManualBookingFormComponent implements OnInit {
   initJournalEntry: JournalEntry;
 
   accounts: Account[] = [];
-
-  allAccounts: Account[] = [];
 
   @Input() isRefObjectTypePerson: boolean;
 
@@ -144,8 +140,6 @@ export class ManualBookingFormComponent implements OnInit {
       )
       .subscribe(async (accounts) => {
         this.accounts = [...accounts];
-        const taxAccounts = await this.accountService.getTaxAccounts();
-        this.allAccounts = [...this.accounts, ...taxAccounts];
       });
   }
 
@@ -174,7 +168,6 @@ export class ManualBookingFormComponent implements OnInit {
     this.clearDates();
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
-    this.isDetailsVisible = false;
     this.accounts = [...this.accounts];
   }
 
@@ -204,11 +197,6 @@ export class ManualBookingFormComponent implements OnInit {
       this.bookingFormGroup,
       this.taxQuotaPercentage,
     );
-  }
-
-  handleJournalEntryChange(journalEntry: JournalEntry): void {
-    this.currentJournalEntry = journalEntry;
-    this.useStoredJournalEntry = true;
   }
 
   @Debounce(5)

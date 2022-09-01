@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
-import { combineLatest, Observable, zip } from 'rxjs';
+import { combineLatest, Observable, Subject, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import {
@@ -46,6 +46,8 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class ApiService {
+  closeCostCenterPopUp: Subject<boolean> = new Subject();
+
   constructor(private http: HttpClient, private storeService: StoreService) {}
 
   getCategories(): Observable<Category[]> {

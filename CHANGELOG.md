@@ -14,12 +14,83 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.4.5] - 2022-08-09
+
+### Added
+- close popup after files upload [DWA-309]
+- cost center notification on success [DWA-323]
+- close pop up after create [DWA-323]
+- apply a tax quota to a journal entry [DWA-284]
+- internalTaxID for UST [DWA-329]
+- booking review reverse charge taxation [DWA-161]
+- finis important documents on workflow page [DWA-16]
+
+### Removed
+- manual booking journal entries multiple positions [DWA-302]
+
+### Changed
+- redesign of the booking review page [DWA-276]
+- dashboard widget only shows unpaid amounts [DWA-38]
+
+### Fixed 
+- save button close Create new Cashbook pop up [DWA-324]
+- drag'n'drop upload on Workflow page [DWA-336]
+
+### Dependency updates
+- added `d3-scale` v `4.0.2`
+- upgraded `@angular/language-service` to `14.2.0`
+- upgraded `@ngrx` to `14.0.2`
+- upgraded `@ngrx/schematics"` to `14.3.0`
+- upgraded `@angular/cli` to `14.2.1`
+- upgraded `@types/node` to `18.7.14`
+- upgraded `@swimlane/ngx-graph` to `8.0.1`
+- upgraded `luxon` to `3.0.1`
+- upgraded `@types/luxon` to `3.0.1`
+- upgraded `rxjs` to `7.5.6`
+- upgraded `@storybook` to `6.5.9`
+- upgraded `uuid` to `3.4`
+- upgraded `zone.js` to `0.11.8`
+- upgraded `@angular-eslint` to `14.0.2`
+- upgraded `@angular/cdk, @angular/material, @angular/material-moment-adapter` to `14.2.0"`
+- upgraded `@ngneat/until-destroy` to `9.2.1`
+- upgraded `@angular/animations, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/platform-browser-dynamic, @angular/router` to `14.2.0`
+- upgraded `jest` to `28.1.6`
+- upgraded `jest-environment-jsdom` to `29.0.1`
+- upgraded `jest-marbles` to `3.0.3`
+- upgraded `jest-preset-angular` to `12.2.0`
+- upgraded `lint-staged` to `13.0.3`
+- upgraded `ng-packagr` to `14.0.3`
+- upgraded `ts-node` to `10.9.1`
+- upgraded `typescript` to `4.7.4`
+- upgraded `@typescript-eslint/eslint-plugin` to `5.35.1`
+- upgraded `@jufab/opentelemetry-angular-interceptor` to `1.1.0-2`
+- upgraded `@storybook/manager-webpack5` to `6.5.10`
+- upgraded `rrule ` to `2.7.1`
+- upgraded `ngx-image-compress` to `13.1.13`
+- upgraded `@swimlane/ngx-graph` to `8.0.2`
+- upgraded `tslib` to `2.4.0`
+- upgraded `@ngrx/effects, @ngrx/entity, @ngrx/store, store-devtools` to `14.3.0`
+- upgraded `@opentelemetry/instrumentation-fetch, @opentelemetry/exporter-trace-otlp-http, @opentelemetry/instrumentation, @opentelemetry/instrumentation-xml-http-request` to `0.32.0`
+- upgraded `@opentelemetry/sdk-trace-base` to `1.6.0`
+- upgraded `@opentelemetry/api` to `1.1.0`
+- upgraded `@opentelemetry/context-zone-peer-dep, core, exporter-zipkin, propagator-b3, propagator-jaeger,sdk-trace-web, semantic-conventions, resources` to `1.6.0`
+- upgraded `@opentelemetry/exporter-trace-otlp-http` to `1.1.0`
+- upgraded `@typescript-eslint/eslint-plugin` to `5.36.0`
+- upgraded `ngx-drag-drop` to `14.0.0`
+- upgraded `angular-resizable-element` to `6.0.0`
+- upgraded `mobile-drag-drop` to `3.0.0-beta.0`
+- upgraded `@storybook/addon-links` to `^6.5.10`
+- upgraded `@babel/core` to `^7.18.13`
+- upgraded `@ngneat/spectator` to `^11.1.3`
+- upgraded `webpack-bundle-analyzer` to `^4.6.1`
+
 ## [3.4.4] - 2022-07-15
 
 ### Fixed
 - updating a bank connection [DWA-288]
 - ongoing bank import notification [DWA-287]
 - payment process [DWA-294]
+
 
 ## [3.4.3] - 2022-07-9
 ### Fixed

@@ -2,7 +2,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { CommonModule } from '@angular/common';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateMockTransactions, Transaction } from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
@@ -15,7 +15,7 @@ describe('TransactionsListComponent', () => {
   const createComponent = createComponentFactory({
     component: TransactionsListComponent,
     imports: [
-      BrowserAnimationsModule,
+      NoopAnimationsModule,
       CommonModule,
       MatCardModule,
       MatTableModule,

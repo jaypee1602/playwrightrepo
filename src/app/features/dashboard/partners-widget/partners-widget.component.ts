@@ -23,14 +23,14 @@ export class PartnersWidgetComponent {
   @Input() set partnerType(type: PartnerType) {
     if (type === PartnerType.creditor) {
       this.store
-        .select(getCreditorsTotalAmount)
+        .select(getCreditorsTotalAmount(true))
         .pipe(untilDestroyed(this))
         .subscribe((creditorAccounts) => {
           this.totalAmountAccounts = creditorAccounts.filter((item) => item.amountCalculations?.length);
         });
     } else {
       this.store
-        .select(getDebtorsTotalAmount)
+        .select(getDebtorsTotalAmount(true))
         .pipe(untilDestroyed(this))
         .subscribe((debtorAccounts) => {
           this.totalAmountAccounts = debtorAccounts.filter((item) => item.amountCalculations?.length);

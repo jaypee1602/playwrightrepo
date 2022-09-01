@@ -7,7 +7,7 @@ import * as fromStore from '@app/core/store';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { PaymentsModule } from '@app/features/settings/payments/payments.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
@@ -27,7 +27,7 @@ describe('PayInfoUnitComponent', () => {
         declarations: [PayInfoUnitComponent],
         imports: [
           HttpClientModule,
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           RouterModule.forRoot([]),
           SharedTestModule.forRoot(),
           MatDialogModule,

@@ -1,0 +1,98 @@
+<div class="table-container" role="table" aria-label="payment instances"
+  *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ? editBookingDialogData?.paymentInstances : [0]">
+  <div class="flex-table header" role="rowgroup">
+    <div class="flex-row first" role="columnheader"></div>
+    <div class="flex-row" role="columnheader">Soll</div>
+    <div class="flex-row" role="columnheader">BU (UST%)</div>
+    <div class="flex-row" role="columnheader">Konto</div>
+    <div class="flex-row" role="columnheader"></div>
+    <div class="flex-row" role="columnheader">Haben</div>
+    <div class="flex-row" role="columnheader">Gegenkonto</div>
+    <div class="flex-row" role="columnheader"></div>
+    <div class="flex-row" role="columnheader"></div>
+  </div>
+  <mat-accordion
+    class="styled-accordion"
+    *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]">
+    <mat-expansion-panel hideToggle #accordion>
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <div class="flex-table" role="rowgroup">
+            <div class="flex-row full" role="cell">
+              <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
+            </div>
+            <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
+            <div class="flex-row full" role="cell">9 (19%)</div>
+            <div class="flex-row full" role="cell">
+              {{ journalEntry?.debitPositions[0]?.bookingAccountId }}
+            </div>
+            <div class="flex-row" role="cell">
+              {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async }}
+            </div>
+            <div class="flex-row full" role="cell">{{ journalEntry?.creditPositions[0]?.amount }}</div>
+            <div class="flex-row full" role="cell">
+              {{ journalEntry?.creditPositions[0]?.bookingAccountId }}
+            </div>
+            <div class="flex-row" role="cell">
+              {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
+            </div>
+            <div class="flex-row tag"
+            [ngClass]="journalEntry?.status | lowercase"
+            role="cell">{{journalEntry?.status | lowercase}}</div>
+            <div class="flex-row full" role="cell"><i class="mi-document-check"></i></div>
+          </div>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="info_content">
+        <div class="info_content-left">
+          <div class="info_content-category">
+            <i class="mi-calendar"></i>
+            <p>UStVA:</p>
+            <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
+          </div>
+          <div class="info_content-category">
+            <i class="mi-percentage"></i>
+            <p>Vorsteuerquote<span>:</span></p>
+            <p>-</p>
+          </div>
+          <div class="info_content-category">
+            <i class="mi-archive"></i>
+            <p>Kost 1<span>:</span></p>
+            <p>{{ (journalEntry?.costCenter1Id | costCenterName) || '-' }}</p>
+          </div>
+          <div class="info_content-category">
+            <i class="mi-tag"></i>
+            <p>Buchungstext 1<span>:</span></p>
+            <p>{{ journalEntry?.belegfeld1 || '-' }}</p>
+          </div>
+        </div>
+        <div class="info_content-right">
+          <div class="info_content-category">
+            <i class="mi-calendar"></i>
+            <p>Leistungsdatum<span>:</span></p>
+            <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
+          </div>
+          <div class="info_content-category" *ngIf="paymentInstance">
+            <i class="mi-flag"></i>
+            <p>Buchungstyp<span>:</span></p>
+            <p>{{ paymentInstance?.type | lowercase }}</p>
+          </div>
+          <div class="info_content-category">
+            <i class="mi-archive"></i>
+            <p>Kost2<span>:</span></p>
+            <p>{{ (journalEntry?.costCenter2Id | costCenterName) || '-' }}</p>
+          </div>
+          <div class="info_content-category">
+            <i class="mi-tag"></i>
+            <p>Buchungstext 2<span>:</span></p>
+            <p>{{ journalEntry?.belegfeld2 || '-' }}</p>
+          </div>
+        </div>
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <mat-panel-description *ngIf="paymentInstance">
+    <p>Bezahlt am {{ paymentInstance?.approvedDate | localizedDate }}</p>
+  </mat-panel-description>
+</div>
+

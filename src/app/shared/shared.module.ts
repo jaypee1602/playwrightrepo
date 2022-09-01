@@ -54,7 +54,7 @@ import { MatIconModule } from '@angular/material/icon';
 // deps for tests
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { provideMockStore } from '@ngrx/store/testing';
 import { ConfirmDialogService } from './services/confirm-dialog/confirm-dialog.service';
@@ -123,9 +123,9 @@ export class SharedModule {
     StoreModule.forRoot(fromStore.reducers, {
       metaReducers: fromStore.metaReducers,
     }),
-    BrowserAnimationsModule,
+    NoopAnimationsModule,
   ],
-  exports: [...MODULES_TO_EXPORT, StoreModule, BrowserAnimationsModule, TranslateModule, RouterModule],
+  exports: [...MODULES_TO_EXPORT, StoreModule, NoopAnimationsModule, TranslateModule, RouterModule],
 })
 export class SharedTestModule {
   static forRoot(): ModuleWithProviders<SharedTestModule> {

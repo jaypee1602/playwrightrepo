@@ -5,6 +5,7 @@ import {
   JournalEntryStatus,
   PartnerType,
   PaymentInstance,
+  PaymentInstanceTypes,
   RefObject,
 } from '@app/core/models';
 import {
@@ -384,13 +385,13 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
   createSelector(
     getPaymentInstanceAll,
     (paymentInstances) => {
-      if (type === 'SCHEDULED') {
+      if (type === PaymentInstanceTypes.SCHEDULED) {
         return paymentInstances.filter(
           (paymentInstance: PaymentInstance) =>
             paymentInstance.informationUnitId === id && paymentInstance.type === type,
         );
       }
-      if (type === 'REGULAR') {
+      if (type === PaymentInstanceTypes.REGULAR) {
         return paymentInstances?.find(
           (paymentInstance: PaymentInstance) =>
             paymentInstance.informationUnitId === id && paymentInstance.type === type,
@@ -403,16 +404,18 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
 
 export const getRegularJournalEntriesByInfoUnitId = (id: number) =>
   createSelector(
-    getpaymentInstanceByInfoUnitId(id, 'REGULAR'),
+    getpaymentInstanceByInfoUnitId(id, PaymentInstanceTypes.REGULAR),
     (paymentInstace: any) => paymentInstace?.journalEntries,
   );
 
 export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
-  createSelector(getpaymentInstanceByInfoUnitId(id, 'SCHEDULED'), (paymentInstaces: PaymentInstance[]) =>
-    paymentInstaces.map((paymentInstace) => ({
-      journalEntries: paymentInstace.journalEntries,
-      executionDateTime: paymentInstace?.executionDate,
-    })),
+  createSelector(
+    getpaymentInstanceByInfoUnitId(id, PaymentInstanceTypes.SCHEDULED),
+    (paymentInstaces: PaymentInstance[]) =>
+      paymentInstaces.map((paymentInstace) => ({
+        journalEntries: paymentInstace.journalEntries,
+        executionDateTime: paymentInstace?.executionDate,
+      })),
   );
 
 export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
@@ -467,42 +470,54 @@ export const getIsLoadingAssignedJournalEntry = createSelector(
 );
 export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 
-export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses }) =>
+export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
   createSelector(
     getJournalEntriesAll,
     paymentInstanceState,
     (journalEntries: JournalEntry[], { entities }) => {
-      return journalEntries
-        .filter((journalEntrie) => refObjectId ?? journalEntrie.refObjectId === refObjectId)
-        .filter((journalEntrie) => journalEntrie[dateType])
-        .map((journalEntrie) => ({
-          ...journalEntrie,
-          paymentInstance: entities[journalEntrie.paymentInstanceId],
-        }))
-        .filter((journalEntrie) =>
-          journalEntrie?.paymentInstance
-            ? InfoUnitStatusNumber[journalEntrie?.paymentInstance?.status] >=
-              InfoUnitStatusNumber.PAYMENT_APPROVED
-            : journalEntrie,
-        )
-        .filter((journalEntrie) =>
-          statuses.review || statuses.exported || statuses.reviewed
-            ? (journalEntrie.status === JournalEntryStatus.CREATED && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.APPROVED && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.PAID && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.EXPORTED && statuses.exported) ||
-              (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
-            : journalEntrie,
-        )
-        .reduce((groups, journalEntrie) => {
-          const date = (journalEntrie[dateType] as string).slice(0, 7);
-          if (!groups[date]) {
-            // eslint-disable-next-line no-param-reassign
-            groups[date] = [];
-          }
-          groups[date].push(journalEntrie);
-          return groups;
-        }, {});
+      const isJournalEntries = journalEntries.some(
+        (journalEntrie) => journalEntrie?.refObjectId === refObjectId,
+      );
+      if (isJournalEntries) {
+        return journalEntries
+          .filter((journalEntrie) => journalEntrie?.refObjectId === refObjectId)
+          .filter((journalEntrie) => journalEntrie[dateType])
+          .map((journalEntrie) => ({
+            ...journalEntrie,
+            paymentInstance: entities[journalEntrie.paymentInstanceId],
+          }))
+          .filter((journalEntrie) =>
+            journalEntrie?.paymentInstance
+              ? InfoUnitStatusNumber[journalEntrie?.paymentInstance?.status] >=
+                InfoUnitStatusNumber.PAYMENT_APPROVED
+              : journalEntrie,
+          )
+          .filter((journalEntrie) =>
+            statuses.review || statuses.exported || statuses.reviewed
+              ? (journalEntrie.status === JournalEntryStatus.CREATED && statuses.review) ||
+                (journalEntrie.status === JournalEntryStatus.APPROVED && statuses.review) ||
+                (journalEntrie.status === JournalEntryStatus.PAID && statuses.review) ||
+                (journalEntrie.status === JournalEntryStatus.EXPORTED && statuses.exported) ||
+                (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
+              : journalEntrie,
+          )
+          .filter((journalEntrie) => {
+            const date = new Date(journalEntrie[dateType]);
+            return dateRange?.fromDate
+              ? date >= dateRange?.fromDate && date <= dateRange?.toDate
+              : journalEntrie;
+          })
+          .reduce((groups, journalEntrie) => {
+            const date = (journalEntrie[dateType] as string).slice(0, 7);
+            if (!groups[date]) {
+              // eslint-disable-next-line no-param-reassign
+              groups[date] = [];
+            }
+            groups[date].push(journalEntrie);
+            return groups;
+          }, {});
+      }
+      return [];
     },
   );
 

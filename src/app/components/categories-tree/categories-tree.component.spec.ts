@@ -1,6 +1,5 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TreeModule } from 'o-ngx-tree';
 import { CategoriesTreeComponent } from './categories-tree.component';
 
 describe('CategoriesTreeComponent', () => {
@@ -11,7 +10,7 @@ describe('CategoriesTreeComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [CategoriesTreeComponent],
-        imports: [TreeModule],
+        imports: [],
       }).compileComponents();
     }),
   );
