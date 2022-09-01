@@ -68,7 +68,7 @@
     "@ngrx/store-devtools": "^14.3.0",
     "@ngx-translate/core": "^14.0.0",
     "@swimlane/ngx-graph": "^8.0.2",
-    "@types/luxon": "^2.4.0",
+    "@types/luxon": "^3.0.1",
     "angular-oauth2-oidc": "^13.0.1",
     "angular-resizable-element": "^6.0.0",
     "canvas-confetti": "^1.4.0",
