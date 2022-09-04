@@ -152,7 +152,7 @@
     "jest-marbles": "^3.0.3",
     "jest-preset-angular": "^12.2.0",
     "lint-staged": "^13.0.3",
-    "ng-packagr": "^14.0.3",
+    "ng-packagr": "^14.2.0",
     "npm-force-resolutions": "0.0.10",
     "prettier": "2.5.1",
     "ts-node": "^10.9.1",
