@@ -3,7 +3,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { UsersEffects } from '@app/core/entities/users/users.effects';
-import { ApiService } from '@app/core/services';
+import { UsersApiService } from '@app/core/services';
 import { User, generateMockUsers, generateMockUser } from '@app/core/models';
 import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -21,7 +21,7 @@ import {
 } from './users.actions';
 
 describe('UsersEffects', () => {
-  let apiService: ApiService;
+  let usersApiService: UsersApiService;
   let effects: UsersEffects;
   let actions$: Observable<Action>;
 
@@ -32,7 +32,7 @@ describe('UsersEffects', () => {
       providers: [
         UsersEffects,
         {
-          provide: ApiService,
+          provide: UsersApiService,
           useValue: {
             getAllUsers: jest.fn(),
             upsertUser: jest.fn(),
@@ -48,7 +48,7 @@ describe('UsersEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    usersApiService = TestBed.inject(UsersApiService);
     effects = TestBed.inject(UsersEffects);
   });
 
@@ -61,7 +61,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: users });
       const expected = cold('--b', { b: outcome });
-      apiService.getAllUsers = jest.fn(() => response);
+      usersApiService.getAllUsers = jest.fn(() => response);
 
       expect(effects.loadUsers$).toBeObservable(expected);
     });
@@ -73,7 +73,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getAllUsers = jest.fn(() => response);
+      usersApiService.getAllUsers = jest.fn(() => response);
 
       expect(effects.loadUsers$).toBeObservable(expected);
     });
@@ -88,7 +88,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: user });
       const expected = cold('--b', { b: outcome });
-      apiService.upsertUser = jest.fn(() => response);
+      usersApiService.upsertUser = jest.fn(() => response);
 
       expect(effects.upsertUser$).toBeObservable(expected);
     });
@@ -101,7 +101,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.upsertUser = jest.fn(() => response);
+      usersApiService.upsertUser = jest.fn(() => response);
 
       expect(effects.upsertUser$).toBeObservable(expected);
     });
@@ -119,7 +119,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: true });
       const expected = cold('--b', { b: outcome });
-      apiService.deleteUser = jest.fn(() => response);
+      usersApiService.deleteUser = jest.fn(() => response);
 
       expect(effects.deleteUser$).toBeObservable(expected);
     });
@@ -132,7 +132,7 @@ describe('UsersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.deleteUser = jest.fn(() => response);
+      usersApiService.deleteUser = jest.fn(() => response);
 
       expect(effects.deleteUser$).toBeObservable(expected);
     });

@@ -18,6 +18,7 @@ import {
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
 import { JournalEntryService } from './journal-entry.service';
 import { UtilsService } from './utils.service';
 
@@ -28,6 +29,7 @@ export class InfoUnitService {
   constructor(
     private store: Store<State>,
     private apiService: ApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -37,7 +39,7 @@ export class InfoUnitService {
   }
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
-    const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
+    const api$ = this.informationUnitsApiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(
       (response) =>
         this.store.dispatch(
@@ -141,7 +143,7 @@ export class InfoUnitService {
   }
 
   deleteInfoUnit(id: number): Observable<InformationUnit> {
-    const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
+    const api$ = this.informationUnitsApiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }

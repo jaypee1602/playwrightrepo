@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
 import { select, Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getMyUser, MyUserRightsLoadSuccess } from '@app/core/store/my-user';
 import { User, UserRights } from '@app/core/models';
+import { UsersApiService } from '@app/core/services';
 import { UsersActions } from './users.actions';
 
 @Injectable()
@@ -14,7 +14,7 @@ export class UsersEffects {
   loadUsers$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.UsersLoad),
-      switchMap(() => this.apiService.getAllUsers()),
+      switchMap(() => this.usersApiService.getAllUsers()),
       map((users) => UsersActions.UsersLoadSuccess({ users })),
       catchError((error) => of(UsersActions.UsersLoadFail({ error }))),
     ),
@@ -23,7 +23,7 @@ export class UsersEffects {
   loadUsersRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsLoad),
-      switchMap((payload) => this.apiService.getBatchUsersRights(payload.users)),
+      switchMap((payload) => this.usersApiService.getBatchUsersRights(payload.users)),
       map((rightsForUsers) => UsersActions.BatchUsersRightsLoadSuccess({ rightsForUsers })),
       catchError((error) => of(UsersActions.BatchUsersRightsLoadFail({ error }))),
     ),
@@ -33,7 +33,7 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsUpdate),
       switchMap((payload) =>
-        this.apiService.updateBatchUsersRights(payload.rightsForUsers).pipe(
+        this.usersApiService.updateBatchUsersRights(payload.rightsForUsers).pipe(
           map((rightsForUsers) => UsersActions.BatchUsersRightsUpdateSuccess({ rightsForUsers })),
           catchError((error) => of(UsersActions.BatchUsersRightsUpdateFail({ error }))),
         ),
@@ -45,7 +45,7 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.UpdateUserRights),
       switchMap(({ userRights }) =>
-        this.apiService.updateUserRights(userRights).pipe(
+        this.usersApiService.updateUserRights(userRights).pipe(
           map((rightsForUser: UserRights) => UsersActions.UpdateUserRightsSuccess({ rightsForUser })),
           catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
         ),
@@ -75,7 +75,7 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.UpsertUser),
       switchMap(({ user }) =>
-        this.apiService.upsertUser(user).pipe(
+        this.usersApiService.upsertUser(user).pipe(
           map((newUser) => UsersActions.UpsertUserSuccess({ user: newUser })),
           catchError((error) => of(UsersActions.UpsertUserFail({ error }))),
         ),
@@ -87,7 +87,7 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.DeleteUser),
       switchMap(({ id }) =>
-        this.apiService.deleteUser(id).pipe(
+        this.usersApiService.deleteUser(id).pipe(
           map(() =>
             UsersActions.DeleteUserSuccess({
               id,
@@ -104,9 +104,9 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.CreateUserWithRightsCloning),
       switchMap(({ user, cloneRightsFromUserId }) =>
-        this.apiService.getUserRights(cloneRightsFromUserId).pipe(
+        this.usersApiService.getUserRights(cloneRightsFromUserId).pipe(
           concatMap((userRightsForClone) =>
-            this.apiService.upsertUser({ userRightsDTO: userRightsForClone, ...user }).pipe(
+            this.usersApiService.upsertUser({ userRightsDTO: userRightsForClone, ...user }).pipe(
               map((newUser) => UsersActions.CreateUserWithRightsCloningSuccess({ user: newUser })),
               catchError((error) => of(UsersActions.CreateUserWithRightsCloningFail({ error }))),
             ),
@@ -116,5 +116,9 @@ export class UsersEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private store: Store<State>, private apiService: ApiService) {}
+  constructor(
+    private actions$: Actions,
+    private store: Store<State>,
+    private usersApiService: UsersApiService,
+  ) {}
 }

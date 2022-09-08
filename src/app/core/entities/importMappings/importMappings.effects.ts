@@ -5,6 +5,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
+import { RefObjectsApiService } from '@app/core/services';
 import * as actions from './importMappings.actions';
 import { ImportContainersActions } from '../importContainers';
 
@@ -14,7 +15,7 @@ export class ImportMappingsEffects {
     this.actions$.pipe(
       ofType(actions.ImportMappingsLoad),
       switchMap(({ refObjectId }) =>
-        this.apiService.getImportMappingsByRefObjectId(refObjectId).pipe(
+        this.refObjectsApiService.getImportMappingsByRefObjectId(refObjectId).pipe(
           map((importMappings) => actions.ImportMappingsLoadSuccess({ importMappings })),
           catchError((error) => of(actions.ImportMappingsLoadFail({ error }))),
         ),
@@ -26,7 +27,7 @@ export class ImportMappingsEffects {
     this.actions$.pipe(
       ofType(actions.CreateImportMapping),
       switchMap(({ importMapping }) =>
-        this.apiService.createImportMapping(importMapping).pipe(
+        this.refObjectsApiService.createImportMapping(importMapping).pipe(
           map((newImportMapping) => actions.CreateImportMappingSuccess({ importMapping: newImportMapping })),
           catchError((error) => of(actions.CreateImportMappingFail({ error }))),
         ),
@@ -38,7 +39,7 @@ export class ImportMappingsEffects {
     this.actions$.pipe(
       ofType(actions.DeleteImportMapping),
       mergeMap(({ id, refObjectId }) =>
-        this.apiService.deleteImportMapping(id, refObjectId).pipe(
+        this.refObjectsApiService.deleteImportMapping(id, refObjectId).pipe(
           map(() => actions.DeleteImportMappingSuccess({ id })),
           catchError((error) => of(actions.DeleteImportMappingFail({ error }))),
         ),
@@ -50,7 +51,7 @@ export class ImportMappingsEffects {
     this.actions$.pipe(
       ofType(actions.CreateImportMappingAndContainer),
       switchMap(({ refObjectId, importMapping, s3FileId }) =>
-        this.apiService.createImportMapping(importMapping).pipe(
+        this.refObjectsApiService.createImportMapping(importMapping).pipe(
           map((newImportMapping) => {
             this.store.dispatch(actions.CreateImportMappingSuccess({ importMapping: newImportMapping }));
             return ImportContainersActions.CreateImportContainer({
@@ -65,5 +66,10 @@ export class ImportMappingsEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private refObjectsApiService: RefObjectsApiService,
+    private store: Store<State>,
+  ) {}
 }

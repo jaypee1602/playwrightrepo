@@ -3,15 +3,15 @@ import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
-import { ApiService } from '@app/core/services';
 import { CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail } from '@app/core/entities/categories';
 import { Category, generateMockCategories } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
 import { CategoriesEffects } from './categories.effects';
 
 describe('CategoriesEffects', () => {
-  let apiService: ApiService;
+  let informationUnitsApiService: InformationUnitsApiService;
   let actions$: Observable<Action>;
   let effects: CategoriesEffects;
 
@@ -22,7 +22,7 @@ describe('CategoriesEffects', () => {
       providers: [
         CategoriesEffects,
         {
-          provide: ApiService,
+          provide: InformationUnitsApiService,
           useValue: {
             getCategories: jest.fn(),
           },
@@ -32,7 +32,7 @@ describe('CategoriesEffects', () => {
       imports: [TranslateModule.forRoot()],
     });
 
-    apiService = TestBed.inject(ApiService);
+    informationUnitsApiService = TestBed.inject(InformationUnitsApiService);
     effects = TestBed.inject(CategoriesEffects);
   });
 
@@ -45,7 +45,7 @@ describe('CategoriesEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: categories });
       const expected = cold('--b', { b: outcome });
-      apiService.getCategories = jest.fn(() => response);
+      informationUnitsApiService.getCategories = jest.fn(() => response);
 
       expect(effects.loadCategories$).toBeObservable(expected);
     });
@@ -57,7 +57,7 @@ describe('CategoriesEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getCategories = jest.fn(() => response);
+      informationUnitsApiService.getCategories = jest.fn(() => response);
 
       expect(effects.loadCategories$).toBeObservable(expected);
     });

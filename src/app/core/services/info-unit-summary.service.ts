@@ -7,7 +7,7 @@ import {
 } from '@app/core/entities';
 import { SummaryDialogComponent } from '@app/shared/components/summary-dialog/summary-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { PartnerService, RefObjectService, ApiService } from '@app/core/services';
+import { PartnerService, RefObjectService, InformationUnitsApiService } from '@app/core/services';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
@@ -21,7 +21,7 @@ export class InfoUnitSummaryService {
     private dialog: MatDialog,
     private refObjectService: RefObjectService,
     private partnerService: PartnerService,
-    private apiService: ApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
@@ -30,7 +30,7 @@ export class InfoUnitSummaryService {
   }
 
   async openSummaryDialogById(id: number): Promise<void> {
-    const infoUnit = await this.apiService.getInformationUnitById(id).toPromise();
+    const infoUnit = await this.informationUnitsApiService.getInformationUnitById(id).toPromise();
 
     this.getDataAndShowDialog(infoUnit);
   }

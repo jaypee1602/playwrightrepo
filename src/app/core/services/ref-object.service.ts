@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { UtilsService, ApiService, StoreService } from '@app/core/services';
+import { UtilsService, ApiService, StoreService, RefObjectsApiService } from '@app/core/services';
 import { getRefObjectsAll, getRefObjectsLoading, getRefObjectsAccountsLoading } from '@app/core/entities';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
@@ -25,6 +25,7 @@ export class RefObjectService {
     private utilsService: UtilsService,
     private store: Store<State>,
     private apiService: ApiService,
+    private refObjectsApiService: RefObjectsApiService,
     private storeService: StoreService,
   ) {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
@@ -83,7 +84,7 @@ export class RefObjectService {
   saveBatchRefObjects(
     refObjects: RefObject[],
   ): Observable<[RefObject, RefObject[]] | RefObject[] | RefObject> {
-    return this.apiService.saveBatchRefObjects(refObjects);
+    return this.refObjectsApiService.saveBatchRefObjects(refObjects);
   }
 
   getLastStoredRefObjectId(): number {

@@ -3,7 +3,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PartnersEffects } from '@app/core/entities/partners/partners.effects';
-import { ApiService } from '@app/core/services';
+import { PartnersApiService } from '@app/core/services';
 import { generateMockPartner, generateMockPartners } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -20,7 +20,7 @@ import {
 } from './partners.actions';
 
 describe('PartnersEffects', () => {
-  let apiService: ApiService;
+  let partnersApiService: PartnersApiService;
   let effects: PartnersEffects;
   let actions$: Observable<Action>;
 
@@ -31,7 +31,7 @@ describe('PartnersEffects', () => {
       providers: [
         PartnersEffects,
         {
-          provide: ApiService,
+          provide: PartnersApiService,
           useValue: {
             getPartners: jest.fn(),
             upsertPartner: jest.fn(),
@@ -42,7 +42,7 @@ describe('PartnersEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    partnersApiService = TestBed.inject(PartnersApiService);
     effects = TestBed.inject(PartnersEffects);
   });
 
@@ -55,7 +55,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: partners });
       const expected = cold('--b', { b: outcome });
-      apiService.getPartners = jest.fn(() => response);
+      partnersApiService.getPartners = jest.fn(() => response);
 
       expect(effects.loadPartners$).toBeObservable(expected);
     });
@@ -67,7 +67,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getPartners = jest.fn(() => response);
+      partnersApiService.getPartners = jest.fn(() => response);
 
       expect(effects.loadPartners$).toBeObservable(expected);
     });
@@ -82,7 +82,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: partner });
       const expected = cold('--b', { b: outcome });
-      apiService.upsertPartner = jest.fn(() => response);
+      partnersApiService.upsertPartner = jest.fn(() => response);
 
       expect(effects.upsertPartner$).toBeObservable(expected);
     });
@@ -95,7 +95,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.upsertPartner = jest.fn(() => response);
+      partnersApiService.upsertPartner = jest.fn(() => response);
 
       expect(effects.upsertPartner$).toBeObservable(expected);
     });
@@ -113,7 +113,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: true });
       const expected = cold('--b', { b: outcome });
-      apiService.deletePartner = jest.fn(() => response);
+      partnersApiService.deletePartner = jest.fn(() => response);
 
       expect(effects.deletePartner$).toBeObservable(expected);
     });
@@ -126,7 +126,7 @@ describe('PartnersEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.deletePartner = jest.fn(() => response);
+      partnersApiService.deletePartner = jest.fn(() => response);
 
       expect(effects.deletePartner$).toBeObservable(expected);
     });

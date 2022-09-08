@@ -2,7 +2,7 @@ import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
-import { ApiService } from '@app/core/services';
+import { ApiService, InformationUnitsApiService } from '@app/core/services';
 import { getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
@@ -44,7 +44,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentsLoad),
       switchMap((payload) =>
-        this.apiService.getInfoUnitComments(payload.infoUnitId).pipe(
+        this.informationUnitsApiService.getInfoUnitComments(payload.infoUnitId).pipe(
           map((comments) => actions.infoUnitCommentsLoadSuccess({ comments })),
           catchError((error) =>
             of(
@@ -62,7 +62,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentAdd),
       switchMap((payload) =>
-        this.apiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
+        this.informationUnitsApiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
           map((comment) => actions.infoUnitCommentAddSuccess({ comment })),
           catchError((error) =>
             of(
@@ -80,7 +80,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentDelete),
       switchMap((payload) =>
-        this.apiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
+        this.informationUnitsApiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
           map(() =>
             actions.infoUnitCommentDeleteSuccess({
               commentId: payload.commentId,
@@ -98,5 +98,10 @@ export class UnifiedProcessViewEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
+    private store: Store<State>,
+  ) {}
 }

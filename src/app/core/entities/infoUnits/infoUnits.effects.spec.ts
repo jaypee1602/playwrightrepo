@@ -1,4 +1,4 @@
-import { ApiService, NotificationService } from '@app/core/services';
+import { ApiService, InformationUnitsApiService, NotificationService } from '@app/core/services';
 import { Observable, of } from 'rxjs';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
@@ -25,6 +25,13 @@ describe('InfoUnitsEffects', () => {
         },
         {
           provide: ApiService,
+          useValue: {
+            getInformationUnitsForStatusRange: jest.fn(),
+          },
+        },
+
+        {
+          provide: InformationUnitsApiService,
           useValue: {
             getInformationUnitsForStatusRange: jest.fn(),
           },

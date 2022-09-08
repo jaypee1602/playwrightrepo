@@ -3,14 +3,14 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { TransactionsEffects } from '@app/core/entities/transactions/transactions.effects';
-import { ApiService } from '@app/core/services';
 import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import { TransactionsLoad, TransactionsLoadSuccess, TransactionsLoadFail } from './transactions.actions';
 
 describe('TransactionsEffects', () => {
-  let apiService: ApiService;
+  let bankAccountsApiService: BankAccountsApiService;
   let effects: TransactionsEffects;
   let actions$: Observable<Action>;
 
@@ -21,7 +21,7 @@ describe('TransactionsEffects', () => {
       providers: [
         TransactionsEffects,
         {
-          provide: ApiService,
+          provide: BankAccountsApiService,
           useValue: {
             getTransactions: jest.fn(),
           },
@@ -30,7 +30,7 @@ describe('TransactionsEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    bankAccountsApiService = TestBed.inject(BankAccountsApiService);
     effects = TestBed.inject(TransactionsEffects);
   });
 
@@ -58,7 +58,7 @@ describe('TransactionsEffects', () => {
           type: outcome.type,
         },
       });
-      apiService.getTransactions = jest.fn(() => response);
+      bankAccountsApiService.getTransactions = jest.fn(() => response);
 
       expect(effects.loadTransactions$).toBeObservable(expected);
     });
@@ -73,7 +73,7 @@ describe('TransactionsEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.getTransactions = jest.fn(() => response);
+      bankAccountsApiService.getTransactions = jest.fn(() => response);
 
       expect(effects.loadTransactions$).toBeObservable(expected);
     });

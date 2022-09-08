@@ -1,0 +1,21 @@
+import { TestBed } from '@angular/core/testing';
+
+import { HttpClientModule } from '@angular/common/http';
+import { StoreService } from '@app/core/services';
+import { MatchingApiService } from './matching.api.service';
+
+describe('MatchingApiService', () => {
+  let service: MatchingApiService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [HttpClientModule],
+      providers: [StoreService],
+    });
+    service = TestBed.inject(MatchingApiService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});

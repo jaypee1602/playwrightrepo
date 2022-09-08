@@ -3,7 +3,6 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { CashBooksEffects } from '@app/core/entities/cashBooks/cashBooks.effects';
-import { ApiService } from '@app/core/services';
 import {
   CashBooksLoad,
   CashBooksLoadSuccess,
@@ -15,9 +14,10 @@ import {
 import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
 
 describe('CashBooksEffects', () => {
-  let apiService: ApiService;
+  let cashBookApiService: CashBookApiService;
   let effects: CashBooksEffects;
   let actions$: Observable<Action>;
 
@@ -28,7 +28,7 @@ describe('CashBooksEffects', () => {
       providers: [
         CashBooksEffects,
         {
-          provide: ApiService,
+          provide: CashBookApiService,
           useValue: {
             getCashBooks: jest.fn(),
             upsertCashBook: jest.fn(),
@@ -38,7 +38,7 @@ describe('CashBooksEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    cashBookApiService = TestBed.inject(CashBookApiService);
     effects = TestBed.inject(CashBooksEffects);
   });
 
@@ -51,7 +51,7 @@ describe('CashBooksEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: cashBooks });
       const expected = cold('--b', { b: outcome });
-      apiService.getCashBooks = jest.fn(() => response);
+      cashBookApiService.getCashBooks = jest.fn(() => response);
 
       expect(effects.loadCashBooks$).toBeObservable(expected);
     });
@@ -63,7 +63,7 @@ describe('CashBooksEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getCashBooks = jest.fn(() => response);
+      cashBookApiService.getCashBooks = jest.fn(() => response);
 
       expect(effects.loadCashBooks$).toBeObservable(expected);
     });
@@ -78,7 +78,7 @@ describe('CashBooksEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: cashBook });
       const expected = cold('--b', { b: outcome });
-      apiService.upsertCashBook = jest.fn(() => response);
+      cashBookApiService.upsertCashBook = jest.fn(() => response);
 
       expect(effects.upsertCashBook$).toBeObservable(expected);
     });
@@ -91,7 +91,7 @@ describe('CashBooksEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.upsertCashBook = jest.fn(() => response);
+      cashBookApiService.upsertCashBook = jest.fn(() => response);
 
       expect(effects.upsertCashBook$).toBeObservable(expected);
     });
