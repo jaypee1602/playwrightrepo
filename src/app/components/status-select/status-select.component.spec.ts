@@ -1,7 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatSelectModule } from '@angular/material/select';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StatusSelectComponent } from './status-select.component';
 
 describe('StatusSelectComponent', () => {
@@ -12,7 +12,7 @@ describe('StatusSelectComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [StatusSelectComponent],
-        imports: [NoopAnimationsModule, MatSelectModule],
+        imports: [BrowserAnimationsModule, MatSelectModule],
       }).compileComponents();
     }),
   );

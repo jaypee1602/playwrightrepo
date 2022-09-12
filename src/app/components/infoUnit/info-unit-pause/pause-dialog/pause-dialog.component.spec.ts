@@ -1,6 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { UserService } from '@app/core/services';
@@ -11,7 +11,7 @@ describe('PauseDialogComponent', () => {
     component: PauseDialogComponent,
     declarations: [PauseDialogComponent],
     imports: [
-      NoopAnimationsModule,
+      BrowserAnimationsModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       TextareaFieldModule,

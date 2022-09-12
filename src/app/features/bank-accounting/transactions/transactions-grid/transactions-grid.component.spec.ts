@@ -1,7 +1,7 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TransactionsGridComponent } from './transactions-grid.component';
 
@@ -13,7 +13,7 @@ describe('TransactionsGridComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [TransactionsGridComponent],
-        imports: [NoopAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
       }).compileComponents();
     }),
   );

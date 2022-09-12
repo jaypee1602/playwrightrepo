@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SharedTestModule } from '@app/shared/shared.module';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { TranslateModule } from '@ngx-translate/core';
@@ -18,7 +18,7 @@ describe('UsersRolesComponent', () => {
       declarations: [UsersRolesComponent],
       imports: [
         SharedTestModule.forRoot(),
-        NoopAnimationsModule,
+        BrowserAnimationsModule,
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,
         }),

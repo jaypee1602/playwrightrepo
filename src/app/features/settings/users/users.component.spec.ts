@@ -5,7 +5,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
@@ -24,7 +24,7 @@ describe('UsersComponent', () => {
       TestBed.configureTestingModule({
         declarations: [UsersComponent, UsersGridComponent, UpsertUserComponent],
         imports: [
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           MatDialogModule,
           RouterModule.forRoot([]),
           StoreModule.forRoot(fromStore.reducers, {

@@ -4,7 +4,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
 import { UpsertPartnerComponent } from '@app/features/settings/partners/upsert-partner/upsert-partner.component';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { PartnersGridComponent } from './partners-grid/partners-grid.component';
@@ -19,7 +19,7 @@ describe('PartnersComponent', () => {
       TestBed.configureTestingModule({
         declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
         imports: [
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
           PartnerFieldsModule,

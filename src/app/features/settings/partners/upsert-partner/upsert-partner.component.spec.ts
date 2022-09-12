@@ -2,7 +2,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
@@ -14,7 +14,7 @@ describe('UpsertPartnerComponent', () => {
     component: UpsertPartnerComponent,
     declarations: [UpsertPartnerComponent],
     imports: [
-      NoopAnimationsModule,
+      BrowserAnimationsModule,
       ReactiveFormsModule,
       FormsModule,
       MatRadioModule,
