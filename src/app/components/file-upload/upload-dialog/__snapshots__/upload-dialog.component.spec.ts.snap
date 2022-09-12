@@ -10,7 +10,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
   isButtonView="false"
 >
   <button
-    class="mat-focus-indicator upload-button mat-icon-button mat-button-base _mat-animation-noopable"
+    class="mat-focus-indicator upload-button mat-icon-button mat-button-base"
     disableripple=""
     mat-icon-button=""
   >
@@ -19,7 +19,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
     >
       <mat-icon
         aria-hidden="true"
-        class="mat-icon notranslate material-icons mat-icon-no-color"
+        class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color"
         data-mat-icon-type="font"
         role="img"
       >

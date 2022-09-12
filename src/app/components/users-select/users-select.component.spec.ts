@@ -1,4 +1,4 @@
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
@@ -9,7 +9,7 @@ import { UsersSelectComponent } from './users-select.component';
 describe('UsersSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: UsersSelectComponent,
-    imports: [NoopAnimationsModule, MatSelectModule, MatProgressSpinnerModule],
+    imports: [BrowserAnimationsModule, MatSelectModule, MatProgressSpinnerModule],
   });
 
   let spectator: Spectator<UsersSelectComponent>;

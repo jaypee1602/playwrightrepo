@@ -5,6 +5,7 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { JournalEntriesGridComponent } from './journalEntries-grid.component';
 
 describe('JournalEntriesGridComponent', () => {
@@ -18,6 +19,7 @@ describe('JournalEntriesGridComponent', () => {
       }),
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
+      NoopAnimationsModule,
     ],
   });
 

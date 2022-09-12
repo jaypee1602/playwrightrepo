@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ImportMappingsGridComponent } from './import-mappings-grid.component';
 
 describe('ImportMappingsGridComponent', () => {
@@ -11,7 +12,7 @@ describe('ImportMappingsGridComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ImportMappingsGridComponent],
-      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), NoopAnimationsModule],
     }).compileComponents();
   });
 

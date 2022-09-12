@@ -1,7 +1,7 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormBuilder } from '@angular/forms';
 import { getPaymentsAll } from '@app/core/entities';
 import { SharedTestModule } from '@app/shared/shared.module';
@@ -17,7 +17,7 @@ describe('PaymentMethodSelectContainer', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [PaymentMethodSelectContainer, PaymentMethodSelectComponent],
-        imports: [NoopAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
         providers: [
           provideMockStore({
             selectors: [{ selector: getPaymentsAll, value: [] }],
