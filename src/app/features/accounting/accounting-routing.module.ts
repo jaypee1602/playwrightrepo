@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/constants';
 import { ImportDatevComponent } from '@app/features/accounting/import-datev/import-datev.component';
+import { InformationUnitResolver } from '@app/shared/resolvers/informationUnit.resolver';
 import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
@@ -26,6 +27,7 @@ const routes: Routes = [
         component: BookingsReviewComponent,
         resolve: {
           bookings: BookingsReviewResolver,
+          informationUnit: InformationUnitResolver,
         },
       },
       {

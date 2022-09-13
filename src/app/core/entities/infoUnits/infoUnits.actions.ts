@@ -2,7 +2,10 @@ import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InformationUnit } from '@app/core/models';
 
-export const loadInfoUnits = createAction('[InformationUnits API] Load InfoUnits');
+export const loadInfoUnits = createAction(
+  '[InformationUnits API] Load InfoUnits',
+  props<{ min?: string; max?: string }>(),
+);
 
 export const loadInfoUnitsSuccess = createAction(
   '[InformationUnits API] Load InfoUnits Success',

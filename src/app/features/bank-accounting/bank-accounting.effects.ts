@@ -21,7 +21,7 @@ export class BankAccountingEffects {
         EntityActions.MatchingsActions.CreateMatchingSuccess,
         EntityActions.MatchingsActions.DeleteMatchingSuccess,
       ),
-      map(() => EntityActions.InfoUnitsActions.loadInfoUnits()),
+      map(() => EntityActions.InfoUnitsActions.loadInfoUnits({})),
     ),
   );
 

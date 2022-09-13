@@ -7,6 +7,8 @@ import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifi
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
+import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
+import { InfoUnitStatusString } from './core/models';
 
 const routes: Routes = [
   {
@@ -26,6 +28,7 @@ const routes: Routes = [
       {
         path: routesList.documents,
         component: DocumentsComponent,
+        resolve: { data: InformationUnitResolver },
       },
       {
         path: `${routesList.documents}/:category`,
@@ -35,6 +38,10 @@ const routes: Routes = [
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
         canDeactivate: ['canDeactivateUPV'],
+        resolve: { data: InformationUnitResolver },
+        data: {
+          infoUnitStatus: { min: InfoUnitStatusString.UPLOADED, max: InfoUnitStatusString.SERVICE_VALIDATED },
+        },
       },
       {
         path: routesList.settings,

@@ -16,7 +16,6 @@ import {
   Partner,
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
-import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
 import { JournalEntryService } from './journal-entry.service';
@@ -34,9 +33,7 @@ export class InfoUnitService {
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
-  ) {
-    this.loadInfoUnits();
-  }
+  ) {}
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
     const api$ = this.informationUnitsApiService.updateInfoUnit(infoUnit).pipe(share());
@@ -184,13 +181,5 @@ export class InfoUnitService {
 
   getFileDataStreamUrl(id: number): string {
     return this.apiService.getFileDataStreamUrl(id);
-  }
-
-  loadInfoUnits(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-  }
-
-  getInfoInitById(infoUnitId: number): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
   }
 }

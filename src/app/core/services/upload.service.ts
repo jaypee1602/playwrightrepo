@@ -7,8 +7,8 @@ import { catchError, shareReplay, tap } from 'rxjs/operators';
 
 import { NgxImageCompressService } from 'ngx-image-compress';
 
-import { InfoUnitCreate, UploadFileData } from '../models';
-import { InfoUnitService } from './info-unit.service';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -19,7 +19,7 @@ export class UploadService {
   constructor(
     private http: HttpClient,
     private imageCompress: NgxImageCompressService,
-    private infoUnitService: InfoUnitService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   private uploadFile(data: UploadFileData): Observable<UploadFileData> {
@@ -56,7 +56,10 @@ export class UploadService {
         tap(() => {
           countRequests += 1;
           if (countRequests === filesLength) {
-            this.infoUnitService.loadInfoUnits();
+            this.infoUnitFacadeService.loadInfoUnits(
+              InfoUnitStatusString.UPLOADED,
+              InfoUnitStatusString.SERVICE_VALIDATED,
+            );
             if (!uploadFailed) {
               this.closeUpload.next(true);
             }
