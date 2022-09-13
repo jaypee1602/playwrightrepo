@@ -7,7 +7,5 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
   styleUrls: ['./booking-information.component.scss'],
 })
 export class BookingInformationComponent {
-  constructor() {}
-
   @Input() public editBookingDialogData: EditBookingDialogData;
 }
