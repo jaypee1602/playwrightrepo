@@ -3,14 +3,14 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
-import { ApiService } from '@app/core/services';
 import { generateMockPaymentAccounts, BankAccount } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
 
 describe('PaymentsEffects', () => {
-  let apiService: ApiService;
+  let bankAccountsApiService: BankAccountsApiService;
   let effects: PaymentsEffects;
   let actions$: Observable<Action>;
 
@@ -21,7 +21,7 @@ describe('PaymentsEffects', () => {
       providers: [
         PaymentsEffects,
         {
-          provide: ApiService,
+          provide: BankAccountsApiService,
           useValue: {
             getPaymentAccounts: jest.fn(),
           },
@@ -30,7 +30,7 @@ describe('PaymentsEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    bankAccountsApiService = TestBed.inject(BankAccountsApiService);
     effects = TestBed.inject(PaymentsEffects);
   });
 
@@ -43,7 +43,7 @@ describe('PaymentsEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: payments });
       const expected = cold('--b', { b: outcome });
-      apiService.getPaymentAccounts = jest.fn(() => response);
+      bankAccountsApiService.getPaymentAccounts = jest.fn(() => response);
 
       expect(effects.loadPayments$).toBeObservable(expected);
     });
@@ -55,7 +55,7 @@ describe('PaymentsEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getPaymentAccounts = jest.fn(() => response);
+      bankAccountsApiService.getPaymentAccounts = jest.fn(() => response);
 
       expect(effects.loadPayments$).toBeObservable(expected);
     });

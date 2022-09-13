@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
+import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import { TransactionsActions } from './transactions.actions';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class TransactionsEffects {
     this.actions$.pipe(
       ofType(TransactionsActions.TransactionsLoad),
       switchMap(({ bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate }) =>
-        this.apiService
+        this.bankAccountsApiService
           .getTransactions(bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate)
           .pipe(
             map(({ transactions, pageable }) =>
@@ -26,5 +26,5 @@ export class TransactionsEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(private actions$: Actions, private bankAccountsApiService: BankAccountsApiService) {}
 }

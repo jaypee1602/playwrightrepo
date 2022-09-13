@@ -9,6 +9,7 @@ import { catchError, map } from 'rxjs/operators';
 import { ApiService } from '@app/core/services/api.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TypedAction } from '@ngrx/store/src/models';
+import { PartnersApiService } from '@app/core/services/api/partners.api.service';
 import { Partner, PartnerType } from '../models';
 
 @Injectable({
@@ -31,6 +32,7 @@ export class PartnerService {
     private utilsService: UtilsService,
     private store: Store<State>,
     private apiService: ApiService,
+    private partnersApiService: PartnersApiService,
   ) {
     this.isLoading$ = this.store.select(getPartnersIsLoading);
     this.store.select(getPartnersIsLoading).subscribe((isLoading) => {
@@ -82,7 +84,7 @@ export class PartnerService {
   ): Promise<
     Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
   > {
-    return this.apiService
+    return this.partnersApiService
       .createPartner({ ...partner, type })
       .pipe(
         map((createdPartner) => {
@@ -99,7 +101,7 @@ export class PartnerService {
   ): Promise<
     Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
   > {
-    return this.apiService
+    return this.partnersApiService
       .updatePartner(partner)
       .pipe(
         map((updatedPartner) => {

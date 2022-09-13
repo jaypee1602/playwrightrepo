@@ -4,6 +4,7 @@ import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { UtilsService } from '@app/core/services/utils.service';
+import { RefObjectsApiService } from '@app/core/services';
 import * as actions from './importContainers.actions';
 
 @Injectable()
@@ -12,7 +13,7 @@ export class ImportContainersEffects {
     this.actions$.pipe(
       ofType(actions.ImportDataLoad),
       switchMap(({ refObjectId, file }) =>
-        this.apiService.prepareImportContainers(refObjectId, file).pipe(
+        this.refObjectsApiService.prepareImportContainers(refObjectId, file).pipe(
           map((importData) => actions.ImportDataLoadSuccess({ importData })),
           catchError((error) => of(actions.ImportDataLoadFail({ error }))),
         ),
@@ -24,7 +25,7 @@ export class ImportContainersEffects {
     this.actions$.pipe(
       ofType(actions.ImportContainersLoad),
       switchMap(({ refObjectId }) =>
-        this.apiService.getImportContainers(refObjectId).pipe(
+        this.refObjectsApiService.getImportContainers(refObjectId).pipe(
           map((importContainers) => actions.ImportContainersLoadSuccess({ importContainers })),
           catchError((error) => of(actions.ImportContainersLoadFail({ error }))),
         ),
@@ -36,7 +37,7 @@ export class ImportContainersEffects {
     this.actions$.pipe(
       ofType(actions.CreateImportContainer),
       switchMap(({ refObjectId, importMappingId, s3FileId }) =>
-        this.apiService.createImportContainer(refObjectId, importMappingId, s3FileId).pipe(
+        this.refObjectsApiService.createImportContainer(refObjectId, importMappingId, s3FileId).pipe(
           map((importContainer) => actions.CreateImportContainerSuccess({ importContainer })),
           catchError((error) => of(actions.CreateImportContainerFail({ error }))),
         ),
@@ -48,7 +49,7 @@ export class ImportContainersEffects {
     this.actions$.pipe(
       ofType(actions.DeleteImportContainer),
       mergeMap(({ id, refObjectId }) =>
-        this.apiService.deleteImportContainer(id, refObjectId).pipe(
+        this.refObjectsApiService.deleteImportContainer(id, refObjectId).pipe(
           map(() => actions.DeleteImportContainerSuccess({ id })),
           catchError((error) => of(actions.DeleteImportContainerFail({ error }))),
         ),
@@ -60,7 +61,7 @@ export class ImportContainersEffects {
     this.actions$.pipe(
       ofType(actions.GetImportContainerCsv),
       mergeMap(({ refObjectId, id }) =>
-        this.apiService.getJournalEntryImportCsvString(refObjectId, id).pipe(
+        this.refObjectsApiService.getJournalEntryImportCsvString(refObjectId, id).pipe(
           map(({ body: csv, filename }) => actions.GetImportContainerCsvSuccess({ csv, filename })),
           catchError((error) => of(actions.GetImportContainerCsvFail({ error }))),
         ),
@@ -83,6 +84,7 @@ export class ImportContainersEffects {
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
+    private refObjectsApiService: RefObjectsApiService,
     private utilsService: UtilsService,
   ) {}
 }

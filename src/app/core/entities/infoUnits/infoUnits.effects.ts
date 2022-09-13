@@ -5,6 +5,7 @@ import { map, switchMap, mergeMap, catchError } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { InformationUnit, InfoUnitStatusString } from '@app/core/models';
+import { InformationUnitsApiService } from '@app/core/services';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 @Injectable()
@@ -13,13 +14,14 @@ export class InfoUnitsEffects {
     private notificationService: NotificationService,
     private actions$: Actions,
     private apiService: ApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
   ) {}
 
   loadInformationUnits$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnits),
       mergeMap(() =>
-        this.apiService.getInformationUnitsForStatusRange().pipe(
+        this.informationUnitsApiService.getInformationUnitsForStatusRange().pipe(
           map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
           catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
         ),
@@ -31,7 +33,7 @@ export class InfoUnitsEffects {
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnitById),
       switchMap(({ infoUnitId }) =>
-        this.apiService.getInformationUnitById(infoUnitId).pipe(
+        this.informationUnitsApiService.getInformationUnitById(infoUnitId).pipe(
           map((infoUnit) => InfoUnitsActions.loadInfoUnitByIdSuccess({ infoUnit })),
           catchError((error) => of(InfoUnitsActions.loadInfoUnitByIdFail({ error }))),
         ),

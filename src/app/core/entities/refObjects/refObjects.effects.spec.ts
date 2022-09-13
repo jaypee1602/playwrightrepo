@@ -5,7 +5,7 @@ import { cold, hot } from 'jest-marbles';
 import { Observable, of } from 'rxjs';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { ApiService } from '@app/core/services';
+import { ApiService, RefObjectsApiService } from '@app/core/services';
 import {
   RefObject,
   generateMockRefObjects,
@@ -35,7 +35,7 @@ import {
 import { RefObjEffects } from './refObjects.effects';
 
 describe('RefObjEffects', () => {
-  let apiService: ApiService;
+  let refObjectsApiService: RefObjectsApiService;
   let confirmDialogService: ConfirmDialogService;
   let actions$: Observable<Action>;
   let effects: RefObjEffects;
@@ -58,6 +58,16 @@ describe('RefObjEffects', () => {
           },
         },
         {
+          provide: RefObjectsApiService,
+          useValue: {
+            getAllRefObjects: jest.fn(),
+            createRefObject: jest.fn(),
+            deleteRefObject: jest.fn(),
+            updateRefObject: jest.fn(),
+            getAccountsByRefObjectId: jest.fn(),
+          },
+        },
+        {
           provide: ConfirmDialogService,
           useValue: {
             afterConfirm: jest.fn(() => of(true)),
@@ -68,7 +78,7 @@ describe('RefObjEffects', () => {
       imports: [MatDialogModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     });
 
-    apiService = TestBed.inject(ApiService);
+    refObjectsApiService = TestBed.inject(RefObjectsApiService);
     confirmDialogService = TestBed.inject(ConfirmDialogService);
     effects = TestBed.inject(RefObjEffects);
   });
@@ -86,7 +96,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: refObjects });
       const expected = cold('--b', { b: outcome });
-      apiService.getAllRefObjects = jest.fn(() => response);
+      refObjectsApiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjects$).toBeObservable(expected);
     });
@@ -98,7 +108,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getAllRefObjects = jest.fn(() => response);
+      refObjectsApiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjects$).toBeObservable(expected);
     });
@@ -113,7 +123,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: refObject });
       const expected = cold('--b', { b: outcome });
-      apiService.createRefObject = jest.fn(() => response);
+      refObjectsApiService.createRefObject = jest.fn(() => response);
 
       expect(effects.createRefObject$).toBeObservable(expected);
     });
@@ -126,7 +136,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.createRefObject = jest.fn(() => response);
+      refObjectsApiService.createRefObject = jest.fn(() => response);
 
       expect(effects.createRefObject$).toBeObservable(expected);
     });
@@ -146,7 +156,7 @@ describe('RefObjEffects', () => {
       const expected = cold('--b', { b: outcome });
 
       confirmDialogService.afterConfirm('Wollen Sie das Bezugsobjekte wirklich löschen?', jest.fn());
-      apiService.deleteRefObject = jest.fn(() => response);
+      refObjectsApiService.deleteRefObject = jest.fn(() => response);
 
       expect(effects.deleteRefObject$).toBeObservable(expected);
     });
@@ -159,7 +169,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.deleteRefObject = jest.fn(() => response);
+      refObjectsApiService.deleteRefObject = jest.fn(() => response);
 
       expect(effects.deleteRefObject$).toBeObservable(expected);
     });
@@ -174,7 +184,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: refObject });
       const expected = cold('--b', { b: outcome });
-      apiService.updateRefObject = jest.fn(() => response);
+      refObjectsApiService.updateRefObject = jest.fn(() => response);
 
       expect(effects.updateRefObject$).toBeObservable(expected);
     });
@@ -187,7 +197,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.updateRefObject = jest.fn(() => response);
+      refObjectsApiService.updateRefObject = jest.fn(() => response);
 
       expect(effects.updateRefObject$).toBeObservable(expected);
     });
@@ -202,7 +212,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--(b|)', { b: outcome });
-      apiService.getAllRefObjects = jest.fn(() => response);
+      refObjectsApiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjectAfterAction$).toBeObservable(expected);
     });
@@ -216,7 +226,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a---', { a: action });
       const response = cold('-a|', { a: { accounts } });
       const expected = cold('--b', { b: outcome });
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
+      refObjectsApiService.getAccountsByRefObjectId = jest.fn(() => response);
 
       expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);
     });
@@ -228,7 +238,7 @@ describe('RefObjEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
+      refObjectsApiService.getAccountsByRefObjectId = jest.fn(() => response);
 
       expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);
     });

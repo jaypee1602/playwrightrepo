@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
-import { ApiService } from '@app/core/services';
+import { InformationUnitsApiService } from '@app/core/services';
 import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
 import { provideMockStore } from '@ngrx/store/testing';
 import { Action } from '@ngrx/store';
@@ -22,7 +22,7 @@ import {
 import { UnifiedProcessViewEffects } from './unifiedProcessView.effects';
 
 describe('UnifiedProcessViewEffects', () => {
-  let apiService: ApiService;
+  let informationUnitsApiService: InformationUnitsApiService;
   let actions$: Observable<Action>;
   let effects: UnifiedProcessViewEffects;
 
@@ -39,7 +39,7 @@ describe('UnifiedProcessViewEffects', () => {
       providers: [
         UnifiedProcessViewEffects,
         {
-          provide: ApiService,
+          provide: InformationUnitsApiService,
           useValue: {
             getInformationUnitsForStatusRange: jest.fn(),
             getAllJournalEntriesByInfoUnitId: jest.fn(),
@@ -51,7 +51,7 @@ describe('UnifiedProcessViewEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
+    informationUnitsApiService = TestBed.inject(InformationUnitsApiService);
     effects = TestBed.inject(UnifiedProcessViewEffects);
   });
 
@@ -67,7 +67,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: comments });
       const expected = cold('--b', { b: outcome });
-      apiService.getInfoUnitComments = jest.fn(() => response);
+      informationUnitsApiService.getInfoUnitComments = jest.fn(() => response);
 
       expect(effects.getInfoUnitComments$).toBeObservable(expected);
     });
@@ -81,7 +81,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
-      apiService.getInfoUnitComments = jest.fn(() => response);
+      informationUnitsApiService.getInfoUnitComments = jest.fn(() => response);
 
       expect(effects.getInfoUnitComments$).toBeObservable(expected);
     });
@@ -95,7 +95,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: comment });
       const expected = cold('--b', { b: outcome });
-      apiService.commentInfoUnit = jest.fn(() => response);
+      informationUnitsApiService.commentInfoUnit = jest.fn(() => response);
 
       expect(effects.addInfoUnitComment$).toBeObservable(expected);
     });
@@ -107,7 +107,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
-      apiService.commentInfoUnit = jest.fn(() => response);
+      informationUnitsApiService.commentInfoUnit = jest.fn(() => response);
 
       expect(effects.addInfoUnitComment$).toBeObservable(expected);
     });
@@ -121,7 +121,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: true });
       const expected = cold('--b', { b: outcome });
-      apiService.deleteInfoUnitComment = jest.fn(() => response);
+      informationUnitsApiService.deleteInfoUnitComment = jest.fn(() => response);
 
       expect(effects.deleteInfoUnitComment$).toBeObservable(expected);
     });
@@ -135,7 +135,7 @@ describe('UnifiedProcessViewEffects', () => {
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
-      apiService.deleteInfoUnitComment = jest.fn(() => response);
+      informationUnitsApiService.deleteInfoUnitComment = jest.fn(() => response);
 
       expect(effects.deleteInfoUnitComment$).toBeObservable(expected);
     });
