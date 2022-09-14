@@ -20,43 +20,43 @@ import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/f
 export class InfoUnitFacadeService {
   constructor(private store: Store<State>) {}
 
-  loadInfoUnits(min?: string, max?: string): void {
+  public loadInfoUnits(min?: string, max?: string): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max }));
   }
 
-  loadInfoUnitById(infoUnitId: number): void {
+  public loadInfoUnitById(infoUnitId: number): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
   }
 
-  getInfoUnitIsUpdating(): Observable<boolean> {
+  public getInfoUnitIsUpdating(): Observable<boolean> {
     return this.store.select(getInfoUnitIsUpdating);
   }
 
-  getInfoUnitsIsLoading(): Observable<boolean> {
+  public getInfoUnitsIsLoading(): Observable<boolean> {
     return this.store.select(getInfoUnitsIsLoading);
   }
 
-  getInfoUnitIsBumped(): Observable<boolean> {
+  public getInfoUnitIsBumped(): Observable<boolean> {
     return this.store.select(getInfoUnitIsBumped);
   }
 
-  getInfoUnitsByStatusRange(min?: number | string, max?: number | string) {
+  public getInfoUnitsByStatusRange(min?: string, max?: string) {
     return this.store.select(getInfoUnitsByStatusRange, { min, max });
   }
 
-  getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
+  public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
     return this.store.select(getInfoUnitById, infoUnitId);
   }
 
-  getInfoUnits(): Observable<InformationUnit[]> {
+  public getInfoUnits(): Observable<InformationUnit[]> {
     return this.store.select(getInfoUnitsAll);
   }
 
-  getSelectedInformationUnitId(): Observable<number> {
+  public getSelectedInformationUnitId(): Observable<number> {
     return this.store.select(getSelectedInformationUnitId);
   }
 
-  getSelectedInformationUnit(): Observable<InformationUnit> {
+  public getSelectedInformationUnit(): Observable<InformationUnit> {
     return this.store.select(getSelectedInformationUnit);
   }
 }

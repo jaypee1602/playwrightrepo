@@ -48,7 +48,6 @@ describe('UnifiedProcessViewComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(UnifiedProcessViewComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

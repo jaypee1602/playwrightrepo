@@ -1,10 +1,9 @@
-import { Component, OnDestroy, ViewChild, HostListener, OnInit } from '@angular/core';
+import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InfoUnitFormComponent } from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   AccountService,
@@ -94,9 +93,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.select(getCostCentersIsLoading),
     this.store.select(getIsLoadingComments),
   ];
-
-  @ViewChild(InfoUnitFormComponent)
-  private infoUnitForm: InfoUnitFormComponent;
 
   constructor(
     private store: Store<State>,

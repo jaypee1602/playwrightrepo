@@ -33,6 +33,7 @@ const routes: Routes = [
       {
         path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
+        resolve: { data: InformationUnitResolver },
       },
       {
         path: routesList.unifiedProcessView,
