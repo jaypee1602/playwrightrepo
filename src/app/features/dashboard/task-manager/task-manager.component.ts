@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange } from '@app/core/entities';
 import { InformationUnit, InfoUnitStatusNumber, InfoUnitStatusString } from '@app/core/models';
 import { routesList, TaskStatus } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -28,15 +26,11 @@ export class TaskManagerComponent {
     toBeMatched: 0,
   };
 
-  constructor(private store: Store<State>) {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
-
-    this.store
-      .select(getInfoUnitsByStatusRange, {
-        min: InfoUnitStatusString.CREATED,
-        max: InfoUnitStatusString.MATCHED,
-      })
+  constructor(private infoUnitFacadeService: InfoUnitFacadeService) {
+    this.infoUnitFacadeService.loadInfoUnits();
+    this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+    this.infoUnitFacadeService
+      .getInfoUnitsByStatusRange(InfoUnitStatusString.CREATED, InfoUnitStatusString.MATCHED)
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         if (infoUnits && infoUnits.length) {

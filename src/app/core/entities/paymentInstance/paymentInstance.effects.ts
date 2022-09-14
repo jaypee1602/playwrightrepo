@@ -258,6 +258,18 @@ export class PaymentInstanceEffects {
     ),
   );
 
+  loadInfoUnitsAfterApprovePaymentInstanceSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
+      map(() =>
+        EntityActions.InfoUnitsActions.loadInfoUnits({
+          min: InfoUnitStatusString.UPLOADED,
+          max: InfoUnitStatusString.SERVICE_VALIDATED,
+        }),
+      ),
+    ),
+  );
+
   loadInfoPaymentInstanceAfterMatchingActions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(

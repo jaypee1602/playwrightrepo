@@ -2,9 +2,9 @@
 
 exports[`TextareaFieldComponent should match snapshot without params 1`] = `
 <do-textarea-field
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   commentChange={[Function EventEmitter_]}
-  note={[Function FormControl2]}
+  note={[Function FormControl]}
 >
   <mat-form-field
     appearance="outline"

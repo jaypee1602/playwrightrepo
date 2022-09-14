@@ -2,16 +2,11 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { InformationUnit, Transaction } from '@app/core/models';
-import {
-  EntityActions,
-  getInfoUnitsAll,
-  getInfoUnitsIsLoading,
-  getIsLoadingMatchingTransactions,
-  getMatchingTransactions,
-} from '@app/core/entities';
+import { EntityActions, getIsLoadingMatchingTransactions, getMatchingTransactions } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -29,13 +24,18 @@ export class ViewMatchingDialogComponent implements OnInit {
 
   matchingTransactions$: Observable<Transaction[]>;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public transaction: Transaction, private store: Store<State>) {
+  constructor(
+    @Inject(MAT_DIALOG_DATA)
+    public transaction: Transaction,
+    private store: Store<State>,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {
     this.isLoadingMatchingTransactions = store.select(getIsLoadingMatchingTransactions);
     this.matchingTransactions$ = store.select(getMatchingTransactions);
 
-    this.isInfoUnitsLoading$ = store.select(getInfoUnitsIsLoading);
-    store
-      .select(getInfoUnitsAll)
+    this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+    this.infoUnitFacadeService
+      .getInfoUnits()
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         this.infoUnits = [...infoUnits];

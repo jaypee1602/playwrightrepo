@@ -23,6 +23,7 @@ import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { UtilsService } from '@app/core/services';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
@@ -85,6 +86,7 @@ export class TransactionsComponent implements OnInit {
     private route: ActivatedRoute,
     private dialogService: MatDialog,
     private utilsService: UtilsService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     this.store
       .select(getPaymentsAll)
@@ -118,7 +120,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    this.infoUnitFacadeService.loadInfoUnits();
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {

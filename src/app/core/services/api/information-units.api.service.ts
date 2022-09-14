@@ -18,7 +18,7 @@ export class InformationUnitsApiService {
       .pipe(map((data: { categories: Category[] }) => data.categories));
   }
 
-  getInformationUnitsForStatusRange(min?: number, max?: number): Observable<InformationUnit[]> {
+  getInformationUnitsForStatusRange(min?: string, max?: string): Observable<InformationUnit[]> {
     let params = new HttpParams();
     if (min && min.toString()) {
       params = params.set('minStatus', min.toString());
