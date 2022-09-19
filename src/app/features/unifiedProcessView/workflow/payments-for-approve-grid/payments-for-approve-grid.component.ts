@@ -44,6 +44,7 @@ export class PaymentsForApproveGridComponent {
     ];
     this.initTable(this._payments);
     this.selection?.clear();
+    this.masterToggle();
   }
 
   get payments() {

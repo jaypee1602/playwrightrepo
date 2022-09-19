@@ -1146,6 +1146,7 @@ button.button-ml {
 
 .summary-block {
   display: inline-flex;
+  white-space: nowrap;
 
   &.full-width {
     width: max-content;

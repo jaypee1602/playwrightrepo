@@ -125,7 +125,7 @@ export const de = {
     day: 'Day',
     summary: 'Zusammenfassung',
     Paid: 'Bezahlt',
-    paid: 'Bezahlt/ Bankeinzug',
+    paid: 'Bezahlt/Bankeinzug',
     notPaid: 'Nicht Bezahlt/ Kein Bankeinzug',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',

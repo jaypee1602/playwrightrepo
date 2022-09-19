@@ -379,9 +379,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.detailsRegistrationDates?.resetChangeDetection();
   }
 
-  setPartner(partner: number): void {
+  setPartner(partner: number | Partner): void {
     if (partner) {
-      this.selectedPartner = { ...this.partnerService.getPartnerByID(partner) };
+      this.selectedPartner = { ...this.partnerService.getPartnerByID(typeof partner === 'object' ? partner.id : partner) };
     } else {
       this.selectedPartner = null;
       this.selectedPartnerId = null;

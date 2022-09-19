@@ -69,6 +69,8 @@
       color: white;
       border-color: #18ed77;
       background-color: #18ed77;
+    }
+    &.completed:not(.selected):before {
       font-family: icons;
     }
 
