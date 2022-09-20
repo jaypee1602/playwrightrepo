@@ -79,15 +79,15 @@ export class DetailsRegistrationFormComponent {
   quotaPerYearList = [
     {
       name: '0%',
-      value: 0,
+      value: 'VAT_0',
     },
     {
       name: '100%',
-      value: 100,
+      value: 'VAT_100',
     },
     {
       name: this.translateService.instant('labels.custom'),
-      value: 'custom',
+      value: 'QUOTA',
     },
   ];
 
@@ -300,7 +300,7 @@ export class DetailsRegistrationFormComponent {
     this.taxQuotaApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
     this.taxQuotaPercentageArray[i] = patchObj.taxQuotaPercentage;
     if (manual) {
-      this.calculateTaxQuota(this.getQuotePercent(i), i);
+      // this.calculateTaxQuota(this.getQuotePercent(i), i);
     }
   }
 
@@ -344,7 +344,7 @@ export class DetailsRegistrationFormComponent {
 
   public changeTaxRate(id: string | number, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(index, id);
-    const netto = +this.nettAmountTyped[index];
+    const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
       const ust = this.bookingCalculationService.calculateUst(netto, value);
       this.setValue('ust', ust, index);
@@ -394,22 +394,18 @@ export class DetailsRegistrationFormComponent {
   }
 
   public getQuotePercent(i: number) {
-    if (this.selectedQuoteOption[i] === 'custom') {
+    if (this.formPositions.at(i).get('vatType').value === 'QUOTA') {
       return this.taxQuotaPercentageArray[i];
     }
-    return this.selectedQuoteOption[i];
+    return this.formPositions.at(i).get('vatType').value;
   }
 
   public onChangeQuoteAmount(optionTaxQuote: number | string, index: number) {
     this.selectedQuoteOption[index] = optionTaxQuote;
     this.formPositions.at(index).get('shouldApplyTaxQuota').setValue(true);
     switch (optionTaxQuote) {
-      case 'custom': {
+      case 'QUOTA': {
         this.calculateTaxQuota(this.taxQuotaPercentageArray[index], index);
-        break;
-      }
-      case null: {
-        this.resetQuoteForm(index);
         break;
       }
       default: {

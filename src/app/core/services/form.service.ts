@@ -66,7 +66,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      taxDeductionQuotaOption: [100],
+      vatType: ['VAT_100'],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -332,7 +332,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
-        taxDeductionQuotaOption,
+        vatType,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -343,13 +343,13 @@ export class FormService {
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
-      const currentTaxQuota =
-        taxDeductionQuotaOption === 'custom' || !workflow
+      const currentVat =
+        vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
-          : taxDeductionQuotaOption;
-      const taxQuotaIsExist = currentTaxQuota !== null && shouldApplyTaxQuota;
+          : vatType;
+      const taxQuotaIsExist = currentVat !== null && shouldApplyTaxQuota;
       const ustNumber = ust ? +ust.toFixed(2) : null;
-      const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : ustNumber;
+      const ustFinal = taxQuotaIsExist ? +((currentVat / 100) * ust).toFixed(2) : ustNumber;
       const ustDiff = taxQuotaIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
@@ -378,7 +378,7 @@ export class FormService {
       if (taxBookingAccountId) {
         const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
           taxBookingAccountId,
-          !!currentTaxQuota,
+          !!currentVat,
           category,
           this.refObjectService.getRefObjectType(refObjectId),
         );
@@ -425,7 +425,8 @@ export class FormService {
         refObjectId,
         bookingNote1,
         bookingNote2,
-        taxDeductionQuota: taxQuotaIsExist ? currentTaxQuota / 100 : null,
+        taxDeductionQuota: taxQuotaIsExist ? currentVat / 100 : null,
+        vatType,
         isRecurring,
         recurrences,
         period,

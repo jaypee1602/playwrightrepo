@@ -44,7 +44,7 @@
                   [taxGroupType]="isApplicableForReverseCharge ?
                     i > 0 ? taxGroupType : taxAccountGroupType.ALL
                     : taxAccountGroupType.STANDARD"
-                  (taxAccountChange)="calculateTaxQuota(getQuotePercent(i), i);changeTaxRate($event, i)"
+                  (taxAccountChange)="changeTaxRate($event, i)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
               </div>
@@ -195,14 +195,13 @@
           <mat-form-field floatLabel="never" appearance="outline">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
-              formControlName="taxDeductionQuotaOption"
-              (selectionChange)="onChangeQuoteAmount($event.value, i)">
+              formControlName="vatType">
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                 {{quota.name}}
               </mat-option>
             </mat-select>
           </mat-form-field>
-          <ng-container *ngIf="selectedQuoteOption[i] === 'custom' && taxQuotaPercentageArray[i]">
+          <ng-container *ngIf="formPositions.at(i).controls.vatType.value === 'QUOTA' && taxQuotaPercentageArray[i]">
             <span class="quote-amount-info">  {{taxQuotaPercentageArray[i]}}% tax quota was applied </span>
           </ng-container>
         </div>
