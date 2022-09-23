@@ -28,7 +28,7 @@ import {
   RefObject,
   WorkflowStep,
 } from '@app/core/models';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import {UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
   FormService,
   InfoUnitPermissionsService,
@@ -49,6 +49,8 @@ import { PartnersSelectContainer } from '@app/components/partners-select/partner
 import { DetailsRegistrationDatesComponent } from '@app/components/forms/details-registration-dates/details-registration-dates.component';
 import { FormArray, FormGroup } from '@angular/forms';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { StepperComponent } from "@app/components/stepper/stepper.component";
+import { ConfirmDialogService } from "@app/shared/services/confirm-dialog/confirm-dialog.service";
 
 @UntilDestroy()
 @Component({
@@ -153,7 +155,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   @Output() selectRefObject = new EventEmitter<number>();
 
-  @ViewChild('stepper') stepper: MatStepper;
+  @ViewChild('stepper') stepper: StepperComponent;
 
   @ViewChild('preAscertainedForm') preAscertainedForm: PreAscertainedFormComponent;
 
@@ -175,6 +177,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private infoUnitPermissionsService: InfoUnitPermissionsService,
     private refObjectService: RefObjectService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private confirmDialogService: ConfirmDialogService,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
   }
@@ -247,6 +250,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public proceedPreAscertainedStep(stepStatus?: InfoUnitStatusString): void {
+    this.stepper.canChangeStep = true;
+    this.preAscertainedForm.formGroup.markAsPristine();
     const preAscertainedFormData = { ...this.preAscertainedForm.value, id: this.infoUnit.id };
     const dataIfImportantDocumentCategory = this.getDataIfImportantDocumentCategory();
     const status =
@@ -269,10 +274,13 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
         this.changeRef.detectChanges();
         this.stepper.selected.completed = true;
         this.stepper.next();
+        this.stepper.canChangeStep = true;
       });
   }
 
   public onSavePaymentInstances(stepStatus?: InfoUnitStatusString) {
+    this.stepper.canChangeStep = true;
+    this.formGroup200.markAsPristine()
     const accountingData = this.getAccountingData();
     const journalEntries = this.getJournalEntries();
     const partner = this.selectedPartner;
@@ -289,6 +297,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public async proceedPartnerStep(stepStatus?: InfoUnitStatusString): Promise<void> {
+    this.stepper.canChangeStep = true;
+    this.partnerFieldsContainer.formGroup.markAsPristine();
     const { partner, isFormChanged } = this.getPartnerData();
     let newPartner;
     if (partner?.company && !partner?.id) {
@@ -315,6 +325,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public proceedAscertainedStep(): void {
+    this.formGroup200.markAsPristine();
+    this.detailsRegistrationDates.formGroup.markAsPristine()
     if (this.isInfoUnitValidated) {
       const accountingData = this.getAccountingData();
       const status = this.InfoUnitStatusString.ASCERTAINMENT_VALIDATED;
@@ -331,6 +343,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public upadateInfoUnit(stepStatus: InfoUnitStatusString): void {
+    this.stepper.canChangeStep = true;
+    this.detailsRegistrationDates.formGroup.markAsPristine()
     const status =
       InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
         ? this.infoUnit.status
@@ -465,6 +479,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   private createForm200() {
     this.formGroup200 = this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
+    this.formGroup200.valueChanges.pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.changeForm(this.formGroup200.dirty, 'workflow');
+      });
   }
 
   getJournalEntries(): { value: JournalEntry[]; isFormChanged: boolean } {
@@ -594,5 +612,32 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   private updateDetailsRegistrationForm(journalEntries): void {
     this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
+  }
+
+  public changeForm(dirty: boolean, form: string) {
+    if(dirty) {
+      console.warn('changeForm ' + form);
+      this.stepper.canChangeStep = false;
+    }
+  }
+
+  public onBackButton() {
+    if(!this.stepper.canChangeStep) {
+      this.confirmDialogService
+        .open('views.dialogues.confirmUnsavedInfoUnitChange')
+        .pipe(untilDestroyed(this))
+        .subscribe((result) => {
+          if (result) {
+            this.stepBack();
+          }
+        });
+    } else {
+      this.stepBack();
+    }
+  }
+
+  private stepBack() {
+    this.stepper.canChangeStep = true;
+    this.stepper.previous()
   }
 }
