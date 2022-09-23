@@ -20,11 +20,13 @@ export class InfoUnitsEffects {
   loadInformationUnits$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnits),
-      mergeMap(() =>
-        this.informationUnitsApiService.getInformationUnitsForStatusRange().pipe(
-          map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
-          catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
-        ),
+      mergeMap((infoUnitStatus) =>
+        this.informationUnitsApiService
+          .getInformationUnitsForStatusRange(infoUnitStatus?.min, infoUnitStatus?.max)
+          .pipe(
+            map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
+            catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
+          ),
       ),
     ),
   );

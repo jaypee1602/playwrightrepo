@@ -3,12 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  EntityActions,
-  getInfoUnitsIsLoading,
-  getMatchingsAll,
-  getTransactionAssignsAll,
-} from '@app/core/entities';
+import { EntityActions, getMatchingsAll, getTransactionAssignsAll } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
@@ -24,6 +19,7 @@ import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confir
 import { FilterNames, MatchingDifferenceAction } from '@app/constants';
 import { map } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -70,10 +66,11 @@ export class MatchingComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private changeRef: ChangeDetectorRef,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   public ngOnInit(): void {
-    this.isInfoUnitsLoading$ = this.store.select(getInfoUnitsIsLoading);
+    this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.paymentInstances$ = this.paymentInstanceFacadeService
       .getAllPaymentInstances()
       .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));

@@ -267,7 +267,6 @@ export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUn
 );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
-export const getInfoUnitsIds = createSelector(getInfoUnitsState, (state) => state.ids);
 export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =>
   infoUnits.find((infoUnit) => infoUnit.id === id),
 );

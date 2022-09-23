@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { getInfoUnitsAll, getInfoUnitsIsLoading } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
@@ -20,6 +19,7 @@ import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { map } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -88,13 +88,14 @@ export class BookingsReviewComponent implements OnInit {
     private infoUnitService: InfoUnitService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   public ngOnInit(): void {
-    this.isLoadingInfoUnits$ = this.store.select(getInfoUnitsIsLoading); // move to InfoUnit facade serivce
+    this.isLoadingInfoUnits$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
-    this.infoUnits$ = this.store.select(getInfoUnitsAll); // move to InfoUnit facade serivce
+    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
     this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
