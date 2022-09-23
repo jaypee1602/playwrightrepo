@@ -49,7 +49,7 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Output() selectPartner = new EventEmitter<Partner>();
 
-  @Output() change = new EventEmitter<Boolean>();
+  @Output() changePartnerContainer = new EventEmitter<boolean>();
 
   validate(): void {
     if (this.requiresValidation) {

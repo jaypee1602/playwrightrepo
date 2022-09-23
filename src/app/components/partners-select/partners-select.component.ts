@@ -80,7 +80,7 @@ export class PartnersSelectComponent {
 
   @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
-  @Output() change = new EventEmitter<Boolean>();
+  @Output() partnerChange = new EventEmitter<boolean>();
 
   @ViewChild('select') select: MatSelect;
 
@@ -108,6 +108,6 @@ export class PartnersSelectComponent {
   }
 
   onChange() {
-    this.change.emit(true);
+    this.partnerChange.emit(true);
   }
 }

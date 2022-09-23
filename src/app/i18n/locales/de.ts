@@ -97,7 +97,8 @@ export const de = {
     registrationChecked: 'Erfassung geprüft',
     registrationCheckedBy: 'Erfassung geprüft von',
     ascertainmentValidated: 'Erfassung geprüft',
-    ascertainmentToolTip: 'Nach dem "Vier-Augen-Prinzip" wird die korrekte Erfassung der Informationen geprüft und bestätigt.',
+    ascertainmentToolTip:
+      'Nach dem "Vier-Augen-Prinzip" wird die korrekte Erfassung der Informationen geprüft und bestätigt.',
     serviceValidated: 'Leistung geprüft',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
