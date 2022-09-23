@@ -3,7 +3,7 @@
     <mat-label>{{title ? title : ('views.partner.selectExistingPartner' | translate)}}</mat-label>
     <mat-select
       #select
-      (selectionChange)="selectPartner.emit($event.value)"
+      (selectionChange)="selectPartner.emit($event.value);onChange()"
       [(value)]="_selectedId"
       [multiple]="multiple"
       [disabled]="disabled"

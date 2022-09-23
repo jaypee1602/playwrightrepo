@@ -5,6 +5,7 @@
   [isEmptyValue]="isEmptyValue"
   [multiple]="multiple"
   (selectPartner)="selectPartner.emit($event)"
+  (partnerChange)="changePartnerContainer.emit()"
   [openChanges]="openChanges"
   [disabled]="disabled"
   [initialized]="initialized"

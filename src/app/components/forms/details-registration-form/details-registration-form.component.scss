@@ -5,11 +5,12 @@
 }
 
 .remove-btn_container {
-  display: flex;
-  align-items: center;
+  display: block;
+  margin-top: 15px;
 
   .remove-btn {
     color: #065955;
+    float: right;
 
     tr & {
       right: 15px !important;
