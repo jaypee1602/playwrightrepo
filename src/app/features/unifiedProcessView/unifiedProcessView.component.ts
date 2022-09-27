@@ -1,10 +1,9 @@
-import { Component, OnDestroy, ViewChild, HostListener, OnInit } from '@angular/core';
+import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InfoUnitFormComponent } from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   AccountService,
@@ -14,13 +13,9 @@ import {
   JournalEntryService,
 } from '@app/core/services';
 import {
-  getInfoUnitIsBumped,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   EntityActions,
-  getInfoUnitsIsLoading,
-  getInfoUnitsByStatusRange,
-  getInfoUnitIsUpdating,
   getCostCentersIsLoading,
 } from '@app/core/entities';
 import { canUpload } from '@app/core/store/my-user';
@@ -36,7 +31,8 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { getIsLoadingComments, getSelectedInformationUnit } from './unifiedProcessView.selectors';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { getIsLoadingComments } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
 interface CustomEvent {
@@ -92,14 +88,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private subscribedRefObjectId: number = null;
 
   infoUnitRequestsLoadings$ = [
-    this.store.select(getInfoUnitIsUpdating),
+    this.infoUnitFacadeService.getInfoUnitIsUpdating(),
     this.journalEntryService.isLoadingJournalEntries$,
     this.store.select(getCostCentersIsLoading),
     this.store.select(getIsLoadingComments),
   ];
-
-  @ViewChild(InfoUnitFormComponent)
-  private infoUnitForm: InfoUnitFormComponent;
 
   constructor(
     private store: Store<State>,
@@ -112,6 +105,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -128,11 +122,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public ngOnInit(): void {
-    this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
-    this.isInfoUnitUpdating$ = this.store.select(getInfoUnitIsUpdating);
+    this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+    this.isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
     this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
     this.canUpload$ = this.store.select(canUpload);
-    this.isBumped$ = this.store.select(getInfoUnitIsBumped);
+    this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
     this.selectInformationUnits();
@@ -344,8 +338,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private getSelectedInformationUnit(): void {
-    this.store
-      .select(getSelectedInformationUnit)
+    this.infoUnitFacadeService
+      .getSelectedInformationUnit()
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
@@ -354,10 +348,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private getInformationUnits$(): Observable<InformationUnit[]> {
-    return this.store
-      .select(getInfoUnitsByStatusRange, {
-        min: InfoUnitStatusString.CREATED,
-      })
+    return this.infoUnitFacadeService
+      .getInfoUnitsByStatusRange(InfoUnitStatusString.CREATED)
       .pipe(
         map((infoUnits: InformationUnit[]) =>
           infoUnits

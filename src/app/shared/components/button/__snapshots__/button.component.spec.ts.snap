@@ -2,7 +2,7 @@
 
 exports[`ButtonComponent should match snapshot color param passed 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   color={[Function String]}
   tooltips={[Function Object]}
 >
@@ -30,7 +30,7 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
 
 exports[`ButtonComponent should match snapshot when disabled 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   color={[Function String]}
   disabled={[Function Boolean]}
   tooltips={[Function Object]}
@@ -60,7 +60,7 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
 
 exports[`ButtonComponent should match snapshot with known type 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   color={[Function String]}
   tooltips={[Function Object]}
   type={[Function String]}
