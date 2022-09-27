@@ -80,6 +80,8 @@ export class PartnersSelectComponent {
 
   @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
+  @Output() partnerChange = new EventEmitter<boolean>();
+
   @ViewChild('select') select: MatSelect;
 
   protected getErrorMatcher(): { isErrorState: () => boolean } {
@@ -103,5 +105,9 @@ export class PartnersSelectComponent {
       return this._partners.filter((item) => partnerId.includes(item.id));
     }
     return this._partners.find((partner) => partner.id === partnerId);
+  }
+
+  onChange() {
+    this.partnerChange.emit(true);
   }
 }
