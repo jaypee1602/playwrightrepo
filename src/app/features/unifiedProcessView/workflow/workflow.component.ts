@@ -481,7 +481,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   private createForm200() {
     this.formGroup200 = this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.changeForm(this.formGroup200.dirty, 'workflow');
+      this.changeForm(this.formGroup200.dirty);
     });
   }
 
@@ -614,7 +614,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
   }
 
-  public changeForm(dirty: boolean, form: string) {
+  public changeForm(dirty: boolean) {
     if (dirty) {
       this.stepper.canChangeStep = false;
     }
