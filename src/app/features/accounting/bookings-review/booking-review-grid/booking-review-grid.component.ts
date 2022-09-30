@@ -24,6 +24,12 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
 
   @Input() public informationUnits: InformationUnit[];
 
+  @Input() public isFirstRun: boolean;
+
+  @Input() public isManulaBooking: boolean;
+
+  @Input() public filteredJournalEntries: JournalEntry[];
+
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
   @Output() public selectForPreview = new EventEmitter<InformationUnit>();
@@ -44,7 +50,10 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
 
   public isReviewed: boolean;
 
+  public JSON;
+
   public ngOnInit(): void {
+    this.JSON = JSON;
     this.journalEntryStatus = JournalEntryStatus;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
@@ -53,16 +62,15 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const { bookingReviewTableData, informationUnits, paymentInstances } = changes;
-    if (
-      bookingReviewTableData?.currentValue &&
-      informationUnits?.currentValue &&
-      paymentInstances?.currentValue
-    ) {
+    const { informationUnits, paymentInstances, filteredJournalEntries } = changes;
+    if (filteredJournalEntries?.currentValue) {
       this.onUpdateEditBookingDialog(
-        bookingReviewTableData?.currentValue.journalEntries,
-        informationUnits?.currentValue,
-        paymentInstances?.currentValue,
+        filteredJournalEntries?.currentValue?.reduce(
+          (acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries],
+          [],
+        ),
+        informationUnits?.currentValue || this.informationUnits,
+        paymentInstances?.currentValue || this.paymentInstances,
       );
     }
   }
@@ -92,7 +100,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
     informationUnits: InformationUnit[],
     allPaymentInstances: PaymentInstance[],
   ): void {
-    if (journalEntries && informationUnits && allPaymentInstances) {
+    if (journalEntries || informationUnits || allPaymentInstances) {
       this.updateEditBookingDialog.emit({
         journalEntries,
         informationUnits,

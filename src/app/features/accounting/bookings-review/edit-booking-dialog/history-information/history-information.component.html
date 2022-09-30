@@ -1,8 +1,8 @@
-<h5 class="history-info_title">Historie</h5>
+<p class="history-info_title">Historie</p>
 <div
   class="history-info"
   *ngFor="let status of editBookingDialogData?.informationUnit?.statusChanges; let i = index">
-  <p> {{i === 0 ? 'Erstellt von: ' : 'Erneuert: '}}
+  <p> {{i === 0 ? 'Erstellt von: ' : 'Geändert von: '}}
     <span>{{ [status?.executingUserId] | usersNames }}, am
     {{( status?.updated || status?.created) | date: 'dd.mm.yyy'}}</span></p>
 </div>

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -51,6 +51,8 @@ export class BookingsReviewComponent implements OnInit {
 
   public paymentInstances$: Observable<PaymentInstance[]>;
 
+  public selectedJournalEntry: JournalEntry;
+
   public groupedJournalEntries: {
     date: string;
     journalEntries: JournalEntry[];
@@ -64,6 +66,8 @@ export class BookingsReviewComponent implements OnInit {
   public isLoadingPaymentInstances$: Observable<boolean>;
 
   public selectedJournalEntryId: number;
+
+  public isManulaBooking: boolean;
 
   private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
 
@@ -149,10 +153,13 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public onEditBooking({ informationUnit, paymentInstances, journalEntry, date }, refObjectId: number): void {
+    this.isManulaBooking = !paymentInstances?.length;
     this.selectedJournalEntryId = journalEntry?.id;
     this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
-      width: '95%',
-      height: '90vh',
+      width: '95vw',
+      maxWidth: '95vw',
+      height: '95vh',
+      maxHeight: '95vh',
       panelClass: [''],
       data: {
         informationUnit,
@@ -160,6 +167,11 @@ export class BookingsReviewComponent implements OnInit {
         journalEntry,
         refObjectId,
         date,
+        disableNextNavigation: false,
+        disablePrevNavigation: false,
+        review: (value: JournalEntry[]) => this.onReview(value),
+        next: (id: number) => this.navigateJournalEntry(id, true),
+        prev: (id: number) => this.navigateJournalEntry(id, false),
       },
     });
   }
@@ -167,9 +179,13 @@ export class BookingsReviewComponent implements OnInit {
   public onUpdateEditBookingDialog(
     { journalEntries, informationUnits, allPaymentInstances },
     refObjectId,
+    disableNextNavigation?,
+    disablePrevNavigation?,
   ): void {
-    const journalEntry = journalEntries.find((value) => value?.id === this.selectedJournalEntryId);
-    const informationUnit = informationUnits.find((value) => value?.id === journalEntry?.informationUnitId);
+    const journalEntry = Array.isArray(journalEntries)
+      ? journalEntries?.find((value) => value?.id === this.selectedJournalEntryId)
+      : journalEntries;
+    const informationUnit = informationUnits?.find((value) => value?.id === journalEntry?.informationUnitId);
     const paymentInstances = allPaymentInstances?.filter(
       (val) => val?.informationUnitId === informationUnit?.id,
     );
@@ -179,8 +195,42 @@ export class BookingsReviewComponent implements OnInit {
         paymentInstances: paymentInstances || [],
         journalEntry,
         refObjectId,
+        disableNextNavigation,
+        disablePrevNavigation,
+        review: (value: JournalEntry[]) => this.onReview(value),
+        next: (id: number) => this.navigateJournalEntry(id, true),
+        prev: (id: number) => this.navigateJournalEntry(id, false),
       };
     }
+  }
+
+  public navigateJournalEntry(id: number, isNext: boolean): void {
+    combineLatest([this.filteredJournalEntries$, this.paymentInstances$, this.infoUnits$]).subscribe(
+      (data) => {
+        const journalEntries = data[0]?.reduce((a, b) => [...a, ...b.journalEntries], []);
+        const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
+        const nextJournalEntryIndex = currentJournalEntryIndex + 1;
+        const prevJournalEntryIndex = currentJournalEntryIndex - 1;
+        const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
+        const isFirsJournalEntry = prevJournalEntryIndex === 0;
+        const journalEntry = isNext
+          ? journalEntries[nextJournalEntryIndex]
+          : journalEntries[prevJournalEntryIndex];
+        if (journalEntry) {
+          this.selectedJournalEntryId = journalEntry?.id;
+          this.onUpdateEditBookingDialog(
+            {
+              journalEntries: journalEntry,
+              informationUnits: data[2],
+              allPaymentInstances: data[1],
+            },
+            journalEntry?.refObjectId,
+            isLastJournalEntry,
+            isFirsJournalEntry,
+          );
+        }
+      },
+    );
   }
 
   private groupJournalEntries(filters: {

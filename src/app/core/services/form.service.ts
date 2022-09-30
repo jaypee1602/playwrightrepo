@@ -780,13 +780,13 @@ export class FormService {
       creditPositions: [
         {
           amount: position.netto ? +position.netto.toFixed(2) : null,
-          bookingAccountId: konto,
+          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
         },
       ],
       debitPositions: [
         {
           amount: position.netto ? +position.netto.toFixed(2) : null,
-          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
+          bookingAccountId: konto,
         },
       ],
       documentDate: this.utils.dateToStringOfYearAndMonthAndDay(position.documentDate),

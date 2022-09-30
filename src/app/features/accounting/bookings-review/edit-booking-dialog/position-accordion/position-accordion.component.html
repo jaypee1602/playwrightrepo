@@ -13,7 +13,7 @@
   </div>
   <mat-accordion
     class="styled-accordion"
-    *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]">
+    *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];  let i = index">
     <mat-expansion-panel hideToggle #accordion>
       <mat-expansion-panel-header>
         <mat-panel-title>
@@ -22,14 +22,21 @@
               <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
             </div>
             <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
-            <div class="flex-row full" role="cell">9 (19%)</div>
+            <div class="flex-row full" role="cell">-</div>
             <div class="flex-row full" role="cell">
               {{ journalEntry?.debitPositions[0]?.bookingAccountId }}
             </div>
             <div class="flex-row" role="cell">
               {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async }}
             </div>
-            <div class="flex-row full" role="cell">{{ journalEntry?.creditPositions[0]?.amount }}</div>
+            <div class="flex-row full" role="cell">
+              <ng-container *ngIf="journalEntry?.sourceType === 'MANUAL'">
+                {{ journalEntry?.creditPositions[0]?.amount }}
+              </ng-container>
+              <ng-container *ngIf="journalEntry?.sourceType === 'UPV'">
+                {{ paymentInstance?.totalAmount }}
+              </ng-container>
+            </div>
             <div class="flex-row full" role="cell">
               {{ journalEntry?.creditPositions[0]?.bookingAccountId }}
             </div>
@@ -37,9 +44,21 @@
               {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
             </div>
             <div class="flex-row tag"
-            [ngClass]="journalEntry?.status | lowercase"
-            role="cell">{{journalEntry?.status | lowercase}}</div>
-            <div class="flex-row full" role="cell"><i class="mi-document-check"></i></div>
+              [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
+              [reviewTag]="journalEntry?.status"
+              isFullSize="true"
+              role="cell">
+            </div>
+            <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
+              class="flex-row full"
+              role="cell">
+              <button
+                class="review-btn"
+                (click)="review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]); $event.stopPropagation()"
+                [disabled]="journalEntry?.status === 'EXPORTED'">
+              <i [class]="journalEntry?.status === 'CREATED' ? 'mi-document-check': 'mi-document-empty'"></i>
+              </button>
+            </div>
           </div>
         </mat-panel-title>
       </mat-expansion-panel-header>
@@ -72,7 +91,8 @@
             <p>Leistungsdatum<span>:</span></p>
             <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
           </div>
-          <div class="info_content-category" *ngIf="paymentInstance">
+          <div class="info_content-category"
+            *ngIf="paymentInstance">
             <i class="mi-flag"></i>
             <p>Buchungstyp<span>:</span></p>
             <p>{{ paymentInstance?.type | lowercase }}</p>

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
 import {
@@ -11,18 +11,28 @@ import {
   PaymentInstance,
 } from '@app/core/models';
 
-import { AccountService, InfoUnitService, PartnerService } from '@app/core/services';
+import { AccountService, InfoUnitService, PartnerService, UtilsService } from '@app/core/services';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 // eslint-disable-next-line import/no-cycle
 import { PositionFormComponent } from './position-form/position-form.component';
+// eslint-disable-next-line import/no-cycle
+import { BookingInformationComponent } from './booking-information/booking-information.component';
 
+interface EditBookingInformationUnit extends InformationUnit {
+  journalEntries?: JournalEntry[];
+}
 export interface EditBookingDialogData {
-  informationUnit: InformationUnit;
+  informationUnit: EditBookingInformationUnit;
   paymentInstances: PaymentInstance[];
   journalEntry: JournalEntry;
   refObjectId: number;
+  disableNextNavigation?: boolean;
+  disablePrevNavigation?: boolean;
   date?: string;
+  review?: any;
+  prev?: any;
+  next?: any;
 }
 
 @Component({
@@ -45,14 +55,18 @@ export class EditBookingDialogComponent implements OnInit {
 
   @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
 
+  @ViewChild(BookingInformationComponent) public bookingInformationComponent: BookingInformationComponent;
+
   constructor(
     @Inject(MAT_DIALOG_DATA)
     public editBookingDialogData: EditBookingDialogData,
+    private utilsService: UtilsService,
     private accountService: AccountService,
     private partnerService: PartnerService,
     private infoUnitService: InfoUnitService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private matDialog: MatDialog,
   ) {}
 
   public ngOnInit(): void {
@@ -62,6 +76,7 @@ export class EditBookingDialogComponent implements OnInit {
     this.partner = this.getPartner(informationUnit?.partnerId);
     this.filePreviewUrl = this.getFilePreviewUrl(informationUnit);
     this.sourceTypes = JournalEntrySourceType;
+    this.isEditJornalEntries = false;
   }
 
   public editJornalEntries(): void {
@@ -69,7 +84,18 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onSave(): void {
-    this.positionFormComponent.onFormSubmit();
+    const { informationUnit, journalEntry, paymentInstances } = this.editBookingDialogData;
+    if (this.isEditJornalEntries) {
+      this.handlePositions();
+    } else {
+      this.updateInformationUnit(informationUnit);
+      this.updateJournalEntriesCurrency(journalEntry, informationUnit, paymentInstances);
+    }
+  }
+
+  public dismissChanges(): void {
+    this.isEditJornalEntries = false;
+    this.bookingInformationComponent.isEditBookingInformation = false;
   }
 
   public createEditJournalEntries(formValue: JournalEntry[]): void {
@@ -88,6 +114,7 @@ export class EditBookingDialogComponent implements OnInit {
     } else {
       this.deleteJournalEntry(journalEntry.id);
     }
+    this.matDialog.closeAll();
   }
 
   public deletePymentInstanceJournalEntry(entryId: number): void {
@@ -103,6 +130,18 @@ export class EditBookingDialogComponent implements OnInit {
     this.journalEntryFacadeService.deleteJournalEntries([entryId], true);
   }
 
+  public onReview(journalEntries: JournalEntry[]) {
+    this.editBookingDialogData.review(journalEntries);
+  }
+
+  public onNext(id: number): void {
+    this.editBookingDialogData.next(id);
+  }
+
+  public onPrev(id: number): void {
+    this.editBookingDialogData.prev(id);
+  }
+
   private getBookingAccounts(refObjectId: number): Observable<Account[]> {
     return this.accountService.getBookingAccounts(refObjectId);
   }
@@ -113,6 +152,12 @@ export class EditBookingDialogComponent implements OnInit {
 
   private getFilePreviewUrl(informationUnit: InformationUnit): string {
     return this.infoUnitService.getFileDataStreamUrl(informationUnit?.fileData?.id);
+  }
+
+  private handlePositions(): void {
+    if (this.positionFormComponent?.form) {
+      this.positionFormComponent.onFormSubmit();
+    }
   }
 
   private handlePaymentInstances(journalEntries: JournalEntry[]): void {
@@ -138,6 +183,37 @@ export class EditBookingDialogComponent implements OnInit {
         journalEntriesToCreate,
         informationUnit.id,
       );
+    }
+  }
+
+  private updateInformationUnit(informationUnit: InformationUnit): void {
+    if (informationUnit && this.bookingInformationComponent?.form?.valid) {
+      const { documentDate, invoiceNumber } = this.bookingInformationComponent.form.value;
+      const updatedinformationUnit = {
+        ...informationUnit,
+        invoiceNumber,
+        accounting: {
+          ...informationUnit.accounting,
+          documentDate: this.utilsService.ensureDateIsInString(documentDate),
+        },
+      };
+      this.infoUnitService.save(updatedinformationUnit, true);
+    }
+  }
+
+  private updateJournalEntriesCurrency(
+    journalEntry: JournalEntry,
+    informationUnit: InformationUnit,
+    paymentInstances: PaymentInstance[],
+  ): void {
+    const { currency } = this.bookingInformationComponent.form.value;
+    const updatedJournalEntry = { ...journalEntry, currency };
+    if (informationUnit) {
+      const journalEntries = paymentInstances.reduce((acc, val) => [...acc, ...val.journalEntries], []);
+      const updatedJournalEntries = journalEntries.map((val) => ({ ...val, currency }));
+      this.handlePaymentInstances(updatedJournalEntries);
+    } else {
+      this.journalEntryFacadeService.updateJournalEntries([updatedJournalEntry]);
     }
   }
 }

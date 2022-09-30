@@ -404,6 +404,12 @@
   border: 1px solid #022624 !important;
 }
 
+.mat-stroked-button.mat-button-base.mat-button-disabled.mat-button-disabled {
+  background: #F0F2F2 !important;
+  color: #96A6A6;
+  border: none !important;
+}
+
 // End mat-button
 
 //mat-snack-bar

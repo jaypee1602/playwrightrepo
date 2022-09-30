@@ -82,10 +82,10 @@ export class InfoUnitService {
         .map((item) => {
           const { refObjectId, category } = infoUnit;
           const newItem = { ...item, refObjectId };
-          const target = this.isCategoryDirectionReversed(category)
-            ? newItem.debitPositions[0]
-            : newItem.creditPositions[0];
-          target.bookingAccountId = partner?.bookingAccountId ?? null;
+          // const target = this.isCategoryDirectionReversed(category)
+          //   ? newItem.debitPositions[0]
+          //   : newItem.creditPositions[0];
+          // target.bookingAccountId = partner?.bookingAccountId ?? null;
           return newItem;
         });
 
