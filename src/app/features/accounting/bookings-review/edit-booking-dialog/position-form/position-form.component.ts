@@ -149,7 +149,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public onAddPosition(): void {
     this.positions = [...this.positions, null];
-    this.form.markAsDirty();
   }
 
   public onRemovePosition(position, formIndex): void {
