@@ -6,7 +6,6 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
 @Component({
   selector: 'do-booking-file-preview',
   templateUrl: './booking-file-preview.component.html',
-  styleUrls: ['./booking-file-preview.component.scss'],
 })
 export class BookingFilePreviewComponent {
   public filePreviewUrl: string;
