@@ -17,6 +17,7 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstan
 // eslint-disable-next-line import/no-cycle
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy } from '@ngneat/until-destroy';
+// eslint-disable-next-line import/no-cycle
 import { PositionFormComponent } from './position-form/position-form.component';
 // eslint-disable-next-line import/no-cycle
 import { BookingInformationComponent } from './booking-information/booking-information.component';
