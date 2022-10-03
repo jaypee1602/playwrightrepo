@@ -89,6 +89,7 @@ export class EditBookingDialogComponent implements OnInit {
     } else {
       this.updateInformationUnit(informationUnit);
       this.updateJournalEntriesCurrency(journalEntry, informationUnit, paymentInstances);
+      this.bookingInformationComponent?.form?.markAsPristine();
     }
   }
 

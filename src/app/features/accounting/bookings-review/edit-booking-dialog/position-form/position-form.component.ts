@@ -145,6 +145,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     } else {
       this.notificationService.open('fill required fields *', 'Fail', 'snackbar-fail');
     }
+    this.form.markAsPristine();
   }
 
   public onAddPosition(): void {
