@@ -5,6 +5,7 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { BookingFilePreviewComponent } from './booking-file-preview /booking-file-preview .component';
 
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { BookingStatusHeaderComponent } from './booking-status-header/booking-status-header.component';
@@ -18,6 +19,7 @@ import { PositionFormComponent } from './position-form/position-form.component';
     PositionFormComponent,
     EditBookingDialogComponent,
     PositionAccordionComponent,
+    BookingFilePreviewComponent,
     BookingInformationComponent,
     HistoryInformationComponent,
     BookingStatusHeaderComponent,
@@ -34,6 +36,7 @@ import { PositionFormComponent } from './position-form/position-form.component';
     PositionFormComponent,
     EditBookingDialogComponent,
     PositionAccordionComponent,
+    BookingFilePreviewComponent,
     BookingInformationComponent,
     HistoryInformationComponent,
     BookingStatusHeaderComponent,

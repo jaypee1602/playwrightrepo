@@ -6,7 +6,7 @@
   (previousJournalEntry)="onPrev($event)">
 </do-booking-status-header>
 <mat-dialog-content>
-    <do-file-preview [url]="filePreviewUrl"></do-file-preview>
+    <do-booking-file-preview [editBookingDialogData]="editBookingDialogData"></do-booking-file-preview>
     <div class="dialog-content">
 
       <do-booking-information
@@ -18,7 +18,7 @@
       <div class="edit-jornal_entries_btn">
         <p class="table-heading">
           <span translate>journalEntry.preliminaryVatReturnDate </span>
-          {{preliminaryVatReturnDate | localizedDate: 'MMMM yyyy'}}
+          {{editBookingDialogData?.date | localizedDate: 'MMMM yyyy'}}
         </p>
         <button
           mat-raised-button
@@ -76,24 +76,12 @@
     </button>
     <button
       mat-stroked-button
-      mat-dialog-close
+      mat-close-dialog
       color="primary"
       [disabled]="isEditJornalEntries || bookingInformationComponent?.isEditBookingInformation">
       {{'actions.close' | translate }}
     </button>
   </mat-dialog-actions>
-
-  <p>
-    sidesDifference:  {{!(!!positionFormComponent?.sidesDifference)}}
-  </p>
-  <p>
-    isEditBookingInformation: {{!bookingInformationComponent?.isEditBookingInformation}}
-  </p>
-  <p>
-    isEditJornalEntries:  {{!isEditJornalEntries}}
-  </p>
-
-
 
 
 

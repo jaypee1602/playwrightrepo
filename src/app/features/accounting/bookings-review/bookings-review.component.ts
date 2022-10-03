@@ -1,6 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable, combineLatest } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -20,9 +18,11 @@ import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/jo
 import { map } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
+@UntilDestroy()
 @Component({
   selector: 'do-bookings-review',
   templateUrl: './bookings-review.component.html',
@@ -87,12 +87,11 @@ export class BookingsReviewComponent implements OnInit {
   public dateRange;
 
   constructor(
-    private store: Store<State>,
     private dialog: MatDialog,
     private infoUnitService: InfoUnitService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   public ngOnInit(): void {
@@ -179,6 +178,7 @@ export class BookingsReviewComponent implements OnInit {
   public onUpdateEditBookingDialog(
     { journalEntries, informationUnits, allPaymentInstances },
     refObjectId,
+    date?,
     disableNextNavigation?,
     disablePrevNavigation?,
   ): void {
@@ -195,6 +195,7 @@ export class BookingsReviewComponent implements OnInit {
         paymentInstances: paymentInstances || [],
         journalEntry,
         refObjectId,
+        date: date || journalEntry?.preliminaryVatReturnDate,
         disableNextNavigation,
         disablePrevNavigation,
         review: (value: JournalEntry[]) => this.onReview(value),
@@ -205,14 +206,18 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public navigateJournalEntry(id: number, isNext: boolean): void {
-    combineLatest([this.filteredJournalEntries$, this.paymentInstances$, this.infoUnits$]).subscribe(
-      (data) => {
-        const journalEntries = data[0]?.reduce((a, b) => [...a, ...b.journalEntries], []);
+    combineLatest([this.filteredJournalEntries$, this.paymentInstances$, this.infoUnits$])
+      .pipe(untilDestroyed(this))
+      .subscribe((data) => {
+        const journalEntries = data[0]?.reduce((acc, val) => [...acc, ...val.journalEntries], []);
         const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
         const nextJournalEntryIndex = currentJournalEntryIndex + 1;
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
         const isFirsJournalEntry = prevJournalEntryIndex === 0;
+        const filteredJournalEntriesData = data[0]?.find((val) =>
+          val.journalEntries.find((journalEntry) => journalEntry?.id === id),
+        );
         const journalEntry = isNext
           ? journalEntries[nextJournalEntryIndex]
           : journalEntries[prevJournalEntryIndex];
@@ -225,12 +230,12 @@ export class BookingsReviewComponent implements OnInit {
               allPaymentInstances: data[1],
             },
             journalEntry?.refObjectId,
+            filteredJournalEntriesData?.date,
             isLastJournalEntry,
             isFirsJournalEntry,
           );
         }
-      },
-    );
+      });
   }
 
   private groupJournalEntries(filters: {

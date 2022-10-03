@@ -130,25 +130,26 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public onFormSubmit(): void {
     const { positions } = this.form.value;
-    // if (this.form.valid) {
-    const formValue = positions
-      .filter((position: any) => position?.documentDate)
-      .map((position) =>
-        this.formService.createJornalEntryFromPosition(
-          position,
-          this.partner,
-          this.selectedRefObjectId,
-          this.sourceType,
-        ),
-      );
-    this.createEditJournalEntries.emit(formValue);
-    // } else {
-    //   this.notificationService.open('fill required fields *', 'Fail', 'snackbar-fail');
-    // }
+    if (this.form.valid) {
+      const formValue = positions
+        .filter((position: any) => position?.documentDate)
+        .map((position) =>
+          this.formService.createJornalEntryFromPosition(
+            position,
+            this.partner,
+            this.selectedRefObjectId,
+            this.sourceType,
+          ),
+        );
+      this.createEditJournalEntries.emit(formValue);
+    } else {
+      this.notificationService.open('fill required fields *', 'Fail', 'snackbar-fail');
+    }
   }
 
   public onAddPosition(): void {
     this.positions = [...this.positions, null];
+    this.form.markAsDirty();
   }
 
   public onRemovePosition(position, formIndex): void {
@@ -159,7 +160,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         this.selectedRefObjectId,
         this.sourceType,
       );
-      // this.deleteJournalEntries.emit(curentJournalEntries);
+      this.deleteJournalEntries.emit(curentJournalEntries);
     } else {
       this.positions = this.positions.filter((val) => val);
       const formArray = <FormArray>this.form.controls.positions;

@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
-import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
 import {
@@ -15,6 +15,8 @@ import { AccountService, InfoUnitService, PartnerService, UtilsService } from '@
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 // eslint-disable-next-line import/no-cycle
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { PositionFormComponent } from './position-form/position-form.component';
 // eslint-disable-next-line import/no-cycle
 import { BookingInformationComponent } from './booking-information/booking-information.component';
@@ -35,14 +37,13 @@ export interface EditBookingDialogData {
   next?: any;
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-edit-booking-dialog',
   templateUrl: './edit-booking-dialog.component.html',
   styleUrls: ['./edit-booking-dialog.component.scss'],
 })
 export class EditBookingDialogComponent implements OnInit {
-  public filePreviewUrl: string;
-
   public accounts$: Observable<Account[]>;
 
   public partner: Partner;
@@ -50,8 +51,6 @@ export class EditBookingDialogComponent implements OnInit {
   public sourceTypes: typeof JournalEntrySourceType;
 
   public isEditJornalEntries: boolean;
-
-  public preliminaryVatReturnDate: string;
 
   @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
 
@@ -64,17 +63,16 @@ export class EditBookingDialogComponent implements OnInit {
     private accountService: AccountService,
     private partnerService: PartnerService,
     private infoUnitService: InfoUnitService,
+    private confirmDialogService: ConfirmDialogService,
+    private dialogRef: MatDialogRef<EditBookingDialogComponent>,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private matDialog: MatDialog,
   ) {}
 
   public ngOnInit(): void {
-    const { refObjectId, informationUnit, date } = this.editBookingDialogData;
-    this.preliminaryVatReturnDate = date;
+    const { refObjectId, informationUnit } = this.editBookingDialogData;
     this.accounts$ = this.getBookingAccounts(refObjectId);
     this.partner = this.getPartner(informationUnit?.partnerId);
-    this.filePreviewUrl = this.getFilePreviewUrl(informationUnit);
     this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
   }
@@ -94,8 +92,19 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public dismissChanges(): void {
-    this.isEditJornalEntries = false;
-    this.bookingInformationComponent.isEditBookingInformation = false;
+    if (this.positionFormComponent?.form?.dirty || this.bookingInformationComponent.form?.dirty) {
+      this.confirmDialogService
+        .open('views.dialogues.confirmUnsavedPaymentAccountsChange')
+        .subscribe((confirm) => {
+          if (confirm) {
+            this.isEditJornalEntries = false;
+            this.bookingInformationComponent.isEditBookingInformation = false;
+          }
+        });
+    } else {
+      this.isEditJornalEntries = false;
+      this.bookingInformationComponent.isEditBookingInformation = false;
+    }
   }
 
   public createEditJournalEntries(formValue: JournalEntry[]): void {
@@ -114,7 +123,7 @@ export class EditBookingDialogComponent implements OnInit {
     } else {
       this.deleteJournalEntry(journalEntry.id);
     }
-    this.matDialog.closeAll();
+    this.dialogRef.close();
   }
 
   public deletePymentInstanceJournalEntry(entryId: number): void {
@@ -148,10 +157,6 @@ export class EditBookingDialogComponent implements OnInit {
 
   private getPartner(partnerId: number): Partner {
     return this.partnerService.getPartnerByID(partnerId);
-  }
-
-  private getFilePreviewUrl(informationUnit: InformationUnit): string {
-    return this.infoUnitService.getFileDataStreamUrl(informationUnit?.fileData?.id);
   }
 
   private handlePositions(): void {

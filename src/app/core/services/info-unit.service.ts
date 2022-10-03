@@ -120,7 +120,7 @@ export class InfoUnitService {
 
           if (regularPaymentInstanceId || scheduledJournalEntriesId) {
             this.paymentInstanceFacadeService.updatePymentInstance(
-              regularPaymentInstanceId,
+              regularPaymentInstanceId || scheduledJournalEntriesId,
               {
                 journalEntriesToCreate,
                 journalEntriesToUpdate,
