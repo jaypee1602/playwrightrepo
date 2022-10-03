@@ -97,6 +97,8 @@ export const de = {
     registrationChecked: 'Erfassung geprüft',
     registrationCheckedBy: 'Erfassung geprüft von',
     ascertainmentValidated: 'Erfassung geprüft',
+    ascertainmentToolTip:
+      'Nach dem "Vier-Augen-Prinzip" wird die korrekte Erfassung der Informationen geprüft und bestätigt.',
     serviceValidated: 'Leistung geprüft',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
@@ -125,7 +127,7 @@ export const de = {
     day: 'Day',
     summary: 'Zusammenfassung',
     Paid: 'Bezahlt',
-    paid: 'Bezahlt/ Bankeinzug',
+    paid: 'Bezahlt/Bankeinzug',
     notPaid: 'Nicht Bezahlt/ Kein Bankeinzug',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',

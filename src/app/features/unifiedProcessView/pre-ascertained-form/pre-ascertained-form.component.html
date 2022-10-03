@@ -1,5 +1,14 @@
 <div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
   <div class="row">
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        appearance="outline"
+        title="{{'views.refObject.select' | translate}} *"
+        (selectRefObject)="onSelectRefObject($event)"
+        [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
+        [formGroup]="formGroup">
+      </do-ref-object-select-container>
+    </div>
     <div [ngClass]="{'col-sm-8': !isImportantDocument, 'col-sm-4': isImportantDocument}">
       <do-categories-select-container
         title="{{'views.categorySelect.categoryLabel' | translate}} *"
@@ -11,15 +20,6 @@
         [onlyCategory]="isImportantDocument"
         [formGroup]="formGroup">
       </do-categories-select-container>
-    </div>
-    <div class="col-sm-4">
-      <do-ref-object-select-container
-        appearance="outline"
-        title="{{'views.refObject.select' | translate}} *"
-        (selectRefObject)="onSelectRefObject($event)"
-        [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
-        [formGroup]="formGroup">
-      </do-ref-object-select-container>
     </div>
   </div>
 
@@ -48,6 +48,7 @@
       <mat-form-field appearance="outline" class="full-width-field">
         <mat-label translate>labels.description</mat-label>
         <textarea matInput
+                  class="textarea-height"
                   cdkTextareaAutosize
                   #autosize="cdkTextareaAutosize"
                   cdkAutosizeMinRows="1"

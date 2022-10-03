@@ -1,4 +1,5 @@
 <do-stepper #stepper>
+
   <cdk-step [label]="'infoUnit.preRegistration' | translate">
     <div class="scrollable-area">
       <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
@@ -7,6 +8,7 @@
         <div class="step-body">
           <do-pre-ascertained-form
             #preAscertainedForm
+            (changes)="changeForm(preAscertainedForm.formGroup.dirty)"
             [infoUnit]="infoUnit"
             [isImportantDocument]="isImportantDocument"
             [isRefObjectTypePerson]="isRefObjectTypePerson"
@@ -61,6 +63,7 @@
               [isEmptyValue]="true"
               [partnerType]="isDebtor ? partnerType.debtor : partnerType.creditor"
               [selectedId]="selectedPartnerId"
+              (changePartnerContainer)="changeForm(true)"
               (selectPartner)="setPartner($event)">
             </do-partners-select-container>
 
@@ -72,6 +75,7 @@
             <do-partner-fields-container
               #partnerFieldsContainer
               [partner]="selectedPartner"
+              (changes)="changeForm(partnerFieldsContainer.formGroup.dirty)"
               (isNameExistChange)="isPartnerNameExistChange($event)">
             </do-partner-fields-container>
           </div>
@@ -83,7 +87,7 @@
           size="medium"
           buttonClass="secondary"
           [text]="'actions.back' | translate"
-          (buttonClickHandler)="stepper.previous()">
+          (buttonClickHandler)="onBackButton();">
         </teal-button>
         <teal-button
           *ngIf="isImportantDocument"
@@ -127,7 +131,7 @@
                 class="grid-sm"
                 [isContract]="isContract"
                 [infoUnit]="infoUnit"
-                (changes)="onChangeAccountingDate($event)">
+                (changes)="onChangeAccountingDate($event);changeForm(detailsRegistrationDates.formGroup.dirty)">
               </do-details-registration-dates>
               <teal-button
                 class="save-info-unit-btn"
@@ -194,7 +198,9 @@
                   [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
                   !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED">
                   <span translate>infoUnit.ascertainmentValidated</span>
-                  <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+                  <mat-icon fontSet="far" fontIcon="fa-question-circle"
+                            class="tooltip-icon"
+                            matTooltip="{{'infoUnit.ascertainmentToolTip' | translate}}"></mat-icon>
                 </mat-checkbox>
               </div>
             </ng-container>
@@ -207,7 +213,7 @@
           size="medium"
           buttonClass="secondary"
           [text]="'actions.back' | translate"
-          (buttonClickHandler)="stepper.previous()">
+          (buttonClickHandler)="onBackButton();detailsRegistrationDates.formGroup.markAsPristine()">
         </teal-button>
         <teal-button
           *ngIf="isImportantDocument"
@@ -224,7 +230,8 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-          || !formGroup200.valid || (isUpdating$ | async) || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
+          || !formGroup200.valid || formGroup200.dirty || (isUpdating$ | async)
+           || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedAscertainedStep()">
         </teal-button>

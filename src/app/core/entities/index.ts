@@ -424,6 +424,7 @@ export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
       executionDateTime: paymentInstace?.executionDate,
       approvedDate: paymentInstace?.approvedDate,
       validatedDate: paymentInstace?.validatedDate,
+      dueDate: paymentInstace?.dueDate,
       id: paymentInstace?.id,
     })),
   );
