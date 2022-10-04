@@ -80,12 +80,8 @@ export class InfoUnitService {
         .filter((item) => item.debitPositions[0].amount)
         .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
         .map((item) => {
-          const { refObjectId, category } = infoUnit;
+          const { refObjectId } = infoUnit;
           const newItem = { ...item, refObjectId };
-          // const target = this.isCategoryDirectionReversed(category)
-          //   ? newItem.debitPositions[0]
-          //   : newItem.creditPositions[0];
-          // target.bookingAccountId = partner?.bookingAccountId ?? null;
           return newItem;
         });
 
