@@ -2,7 +2,7 @@
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=false 1`] = `
 <do-categories-select
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
@@ -128,7 +128,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=true 1`] = `
 <do-categories-select
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}

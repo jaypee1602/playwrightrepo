@@ -2,7 +2,7 @@
 
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   commentText=""
   myUser$={[Function BehaviorSubject]}
   processingUserIds={[Function Array]}
