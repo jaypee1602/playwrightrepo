@@ -4,5 +4,5 @@
   *ngFor="let status of editBookingDialogData?.informationUnit?.statusChanges; let i = index">
   <p> {{i === 0 ? 'Erstellt von: ' : 'Geändert von: '}}
     <span>{{ [status?.executingUserId] | usersNames }}, am
-    {{( status?.updated || status?.created) | date: 'dd.mm.yyy'}}</span></p>
+    {{( status?.updated || status?.created) | localizedDate }}</span></p>
 </div>
