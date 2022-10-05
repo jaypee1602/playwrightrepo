@@ -106,7 +106,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
     this.totalAmount = this.utilsService.toMoneyPrecision(
-      this.editBookingDialogData?.paymentInstances[0]?.totalAmount || 0,
+      this.calculatePaymentInstancesTotalSum(this.editBookingDialogData?.paymentInstances),
     );
   }
 
@@ -123,9 +123,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.setPositons(this.positions);
     this.setFormPostionForServie(this.form);
     this.onPositionsChanges(this.form);
-    this.totalAmount = this.utilsService.toMoneyPrecision(
-      this.editBookingDialogData?.paymentInstances[0]?.totalAmount,
-    );
   }
 
   public onFormSubmit(): void {
@@ -219,7 +216,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.paymentInstancesSum = this.calculatePaymentInstancesSum(positions);
       this.sidesDifference = this.calculateSidesDifference(
         this.paymentInstancesSum,
-        paymentInstances[0]?.totalAmount,
+        this.calculatePaymentInstancesTotalSum(paymentInstances),
       );
     });
   }
@@ -234,6 +231,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   private calculatePaymentInstancesSum(positions): number {
     return positions
       ?.map((value) => (value?.netto ? this.utilsService.toMoneyPrecision(value?.netto) : 0))
+      ?.reduce((prev, next) => prev + next);
+  }
+
+  private calculatePaymentInstancesTotalSum(paymentInstances): number {
+    return paymentInstances
+      ?.map((value) => (value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalAmount) : 0))
       ?.reduce((prev, next) => prev + next);
   }
 }
