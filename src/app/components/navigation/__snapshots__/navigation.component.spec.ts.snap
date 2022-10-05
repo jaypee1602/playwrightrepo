@@ -2,7 +2,7 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  __ngContext__={[Function LContext]}
+  __ngContext__={[Function Number]}
   breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
   confirmDialogService={[Function ConfirmDialogService]}
