@@ -1,7 +1,7 @@
 <ng-container>
   <h5 class="table-heading">
     <span translate>journalEntry.preliminaryVatReturnDate </span>
-    {{bookingReviewTableData?.date | date: 'MMMM yyyy'}}
+    {{bookingReviewTableData?.date | localizedDate: 'MMMM yyyy'}}
   </h5>
   <table mat-table
     [dataSource]="dataSource"
@@ -150,7 +150,7 @@
     <tr mat-row
       *matRowDef="let row; columns: displayedColumns"
       [attr.infoUnit]="JSON.stringify(row?.informationUnitId | infoUnit | async)"
-      (click)="onEditBooking(JSON.parse($event?.path[1]?.attributes[4]?.nodeValue), row, bookingReviewTableData?.date)">
+      (click)="onEditBooking(JSON.parse($event?.path[1]?.attributes[4]?.nodeValue), row)">
     </tr>
   </table>
 

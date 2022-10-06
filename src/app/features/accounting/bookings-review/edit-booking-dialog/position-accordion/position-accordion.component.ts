@@ -10,5 +10,9 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
 export class PositionAccordionComponent {
   @Input() public editBookingDialogData: EditBookingDialogData;
 
+  @Input() public selectedScheduledDateTab: number;
+
+  @Input() public showAllPosition: boolean;
+
   @Output() public review = new EventEmitter<JournalEntry>();
 }

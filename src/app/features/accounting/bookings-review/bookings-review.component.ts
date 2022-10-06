@@ -151,7 +151,7 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onEditBooking({ informationUnit, paymentInstances, journalEntry, date }, refObjectId: number): void {
+  public onEditBooking({ informationUnit, paymentInstances, journalEntry }, refObjectId: number): void {
     this.isManulaBooking = !paymentInstances?.length;
     this.selectedJournalEntryId = journalEntry?.id;
     this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
@@ -165,7 +165,7 @@ export class BookingsReviewComponent implements OnInit {
         paymentInstances,
         journalEntry,
         refObjectId,
-        date,
+        dateType: this.dateType,
         disableNextNavigation: false,
         disablePrevNavigation: false,
         review: (value: JournalEntry[]) => this.onReview(value),
@@ -178,7 +178,6 @@ export class BookingsReviewComponent implements OnInit {
   public onUpdateEditBookingDialog(
     { journalEntries, informationUnits, allPaymentInstances },
     refObjectId,
-    date?,
     disableNextNavigation?,
     disablePrevNavigation?,
   ): void {
@@ -195,7 +194,7 @@ export class BookingsReviewComponent implements OnInit {
         paymentInstances: paymentInstances || [],
         journalEntry,
         refObjectId,
-        date: date || journalEntry?.preliminaryVatReturnDate,
+        dateType: this.dateType,
         disableNextNavigation,
         disablePrevNavigation,
         review: (value: JournalEntry[]) => this.onReview(value),
@@ -215,9 +214,6 @@ export class BookingsReviewComponent implements OnInit {
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
         const isFirsJournalEntry = prevJournalEntryIndex === 0;
-        const filteredJournalEntriesData = data[0]?.find((val) =>
-          val.journalEntries.find((journalEntry) => journalEntry?.id === id),
-        );
         const journalEntry = isNext
           ? journalEntries[nextJournalEntryIndex]
           : journalEntries[prevJournalEntryIndex];
@@ -230,7 +226,6 @@ export class BookingsReviewComponent implements OnInit {
               allPaymentInstances: data[1],
             },
             journalEntry?.refObjectId,
-            filteredJournalEntriesData?.date,
             isLastJournalEntry,
             isFirsJournalEntry,
           );

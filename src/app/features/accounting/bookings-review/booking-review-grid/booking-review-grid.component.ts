@@ -88,11 +88,11 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
     this.selectForPreview.emit(informationUnit);
   }
 
-  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry, date: string): void {
+  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry): void {
     const paymentInstances = this.paymentInstances.filter(
       ({ informationUnitId }) => informationUnitId === informationUnit?.id,
     );
-    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry, date });
+    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry });
   }
 
   public onUpdateEditBookingDialog(

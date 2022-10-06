@@ -21,6 +21,8 @@ import { UntilDestroy } from '@ngneat/until-destroy';
 import { PositionFormComponent } from './position-form/position-form.component';
 // eslint-disable-next-line import/no-cycle
 import { BookingInformationComponent } from './booking-information/booking-information.component';
+// eslint-disable-next-line import/no-cycle
+import { MonthTabsComponent } from './month-tabs/month-tabs.component';
 
 interface EditBookingInformationUnit extends InformationUnit {
   journalEntries?: JournalEntry[];
@@ -30,12 +32,12 @@ export interface EditBookingDialogData {
   paymentInstances: PaymentInstance[];
   journalEntry: JournalEntry;
   refObjectId: number;
+  dateType: string;
   disableNextNavigation?: boolean;
   disablePrevNavigation?: boolean;
-  date?: string;
-  review?: any;
-  prev?: any;
-  next?: any;
+  review?: (journalEntries: JournalEntry[]) => void;
+  prev?: (id: number) => void;
+  next?: (id: number) => void;
 }
 
 @UntilDestroy()
@@ -45,13 +47,17 @@ export interface EditBookingDialogData {
   styleUrls: ['./edit-booking-dialog.component.scss'],
 })
 export class EditBookingDialogComponent implements OnInit {
+  public partner: Partner;
+
+  public isEditJornalEntries: boolean;
+
   public accounts$: Observable<Account[]>;
 
-  public partner: Partner;
+  public selectedScheduledDateTab: number;
 
   public sourceTypes: typeof JournalEntrySourceType;
 
-  public isEditJornalEntries: boolean;
+  @ViewChild(MonthTabsComponent) public monthTabsComponent: MonthTabsComponent;
 
   @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
 
@@ -151,6 +157,10 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onPrev(id: number): void {
     this.editBookingDialogData.prev(id);
+  }
+
+  public selectScheduledDateTab(tabIndex: number): void {
+    this.selectedScheduledDateTab = tabIndex;
   }
 
   private getBookingAccounts(refObjectId: number): Observable<Account[]> {

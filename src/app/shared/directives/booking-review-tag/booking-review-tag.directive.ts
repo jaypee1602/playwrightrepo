@@ -19,9 +19,9 @@ export class BookingReviewTagDirective implements OnChanges {
     },
   };
 
-  @Input() reviewTag: string;
+  @Input() public reviewTag: string;
 
-  @Input() isFullSize: boolean;
+  @Input() public isFullSize: boolean;
 
   @HostBinding('style.background') background;
 

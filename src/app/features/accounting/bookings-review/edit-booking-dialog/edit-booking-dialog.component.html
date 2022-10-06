@@ -6,7 +6,10 @@
   (previousJournalEntry)="onPrev($event)">
 </do-booking-status-header>
 <mat-dialog-content>
-    <do-booking-file-preview [editBookingDialogData]="editBookingDialogData"></do-booking-file-preview>
+
+    <do-booking-file-preview [editBookingDialogData]="editBookingDialogData">
+    </do-booking-file-preview>
+
     <div class="dialog-content">
 
       <do-booking-information
@@ -16,10 +19,8 @@
       </do-booking-information>
 
       <div class="edit-jornal_entries_btn">
-        <p class="table-heading">
-          <span translate>journalEntry.preliminaryVatReturnDate </span>
-          {{editBookingDialogData?.date | localizedDate: 'MMMM yyyy'}}
-        </p>
+        <do-booking-date-header [editBookingDialogData]="editBookingDialogData">
+        </do-booking-date-header>
         <button
           mat-raised-button
           (click)="editJornalEntries()"
@@ -35,8 +36,16 @@
         hinzugefügt werden, wenn der Gesamtbetrag des Dokuments gleich bleibt.
       </p>
 
-      <do-position-accordion *ngIf="!isEditJornalEntries"
+      <do-month-tabs
+        *ngIf="!isEditJornalEntries"
         [editBookingDialogData]="editBookingDialogData"
+        (selectDateTab)="selectScheduledDateTab($event)">
+      </do-month-tabs>
+
+      <do-position-accordion *ngIf="!isEditJornalEntries"
+        [selectedScheduledDateTab]="selectedScheduledDateTab || 0"
+        [editBookingDialogData]="editBookingDialogData"
+        [showAllPosition]="monthTabsComponent?.dates?.length <= 1"
         (review)="onReview($event)">
       </do-position-accordion>
 
