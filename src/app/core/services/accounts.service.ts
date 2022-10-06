@@ -21,17 +21,20 @@ import {
   TaxAccountConditionKey,
   NodeTypeIds,
   TaxAccountType,
+  TaxTypes,
 } from '@app/core/models';
 import {
   REF_OBJ_TO_ACCOUNT_GROUP_MAP,
   REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
   STANDARD_TAX_ACCOUNT_NUMBERS,
   REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP,
-  STANDARD_TAX_ACCOUNT_GROUPS,
+  INCOMING_TAX_ACCOUNT_GROUPS,
   REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
   REVERSE_CHARGE_TAX_ACCOUNT_TYPES,
   STANDARD_TAX_ACCOUNT_GROUPS_NUMBERS_MAP,
   IG_TAX_ACCOUNT_TYPES,
+  OUTGOING_TAX_ACCOUNT_GROUPS,
+  TAX_TYPES,
 } from '@app/constants';
 
 @Injectable({
@@ -103,16 +106,23 @@ export class AccountService {
   }
 
   getTaxAccountGroupsByType(groupType: string): TaxAccountGroup[] {
+    if (groupType === TaxAccountGroupType.INCOMING) {
+      return [...INCOMING_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];
+    }
+    if (groupType === TaxAccountGroupType.OUTGOING) {
+      return OUTGOING_TAX_ACCOUNT_GROUPS;
+    }
+
     if (groupType === TaxAccountGroupType.STANDARD) {
-      return STANDARD_TAX_ACCOUNT_GROUPS;
+      return INCOMING_TAX_ACCOUNT_GROUPS;
     }
     if (groupType === TaxAccountGroupType.REVERSE_CHARGE) {
       return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS;
     }
     if (groupType === TaxAccountGroupType.ALL) {
-      return [...STANDARD_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];
+      return [...INCOMING_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];
     }
-    return STANDARD_TAX_ACCOUNT_GROUPS;
+    return INCOMING_TAX_ACCOUNT_GROUPS;
   }
 
   getTaxAccountPositionsByGroupId(
@@ -146,10 +156,21 @@ export class AccountService {
     return { debitAccountNumber: this.getTaxAccountIdByNumber(standardTaxAccountNumber) };
   }
 
+  getTaxTypeById(taxId: string | number): TaxTypes {
+    if (!taxId) return null;
+
+    const tax = TAX_TYPES.find((item) => item.id === taxId);
+    return tax || null;
+  }
+
   getTaxAccountGroupById(groupId: string | number): TaxAccountGroup {
     if (!groupId) return null;
 
-    const groups = [...STANDARD_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];
+    const groups = [
+      ...INCOMING_TAX_ACCOUNT_GROUPS,
+      ...OUTGOING_TAX_ACCOUNT_GROUPS,
+      ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
+    ];
     const group = groups.find((item) => item.id === groupId);
     return group || null;
   }

@@ -22,7 +22,7 @@ import {
   TaxAccountGroupType,
 } from '@app/core/models';
 
-import { FormService, NotificationService, RefObjectService } from '@app/core/services';
+import { AccountService, FormService, NotificationService, RefObjectService } from '@app/core/services';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
@@ -68,18 +68,24 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public sourceTypes: typeof JournalEntrySourceType;
 
+  public isIncomingInvoice: boolean;
+
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
     private positionService: PositionService,
     private refObjectService: RefObjectService,
     private notificationService: NotificationService,
+    private accountService: AccountService,
   ) {
     super(formBuilder);
   }
 
   public ngOnInit(): void {
-    const { paymentInstances, journalEntry } = this.editBookingDialogData;
+    const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
+    if (informationUnit.category) {
+      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+    }
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);

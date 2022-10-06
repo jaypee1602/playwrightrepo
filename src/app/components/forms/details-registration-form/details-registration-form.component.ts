@@ -54,10 +54,6 @@ export class DetailsRegistrationFormComponent {
 
   taxQuotaPercentageArray: number[] = [];
 
-  nettAmountTyped: number[] = [];
-
-  selectedQuoteOption: number | string[] = [];
-
   isReverseChargeValuesArray: boolean[] = [];
 
   refObjectType: string;
@@ -112,7 +108,6 @@ export class DetailsRegistrationFormComponent {
       });
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
-        this.nettAmountTyped[i] = item.netto;
         this.addPositionValidationHandlers(this.formPositions.at(i));
         this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
       });
@@ -299,17 +294,6 @@ export class DetailsRegistrationFormComponent {
     const patchObj = this.checkTaxQuotaApplicabilityForPosition(value);
     this.taxQuotaApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
     this.taxQuotaPercentageArray[i] = patchObj.taxQuotaPercentage;
-    if (manual) {
-      // this.calculateTaxQuota(this.getQuotePercent(i), i);
-    }
-  }
-
-  private resetQuoteForm(index: number) {
-    this.formPositions
-      .at(index)
-      .get('netto')
-      .setValue(+this.nettAmountTyped[index]);
-    this.changeTaxRate(this.formPositions.at(index).get('taxBookingAccountId').value, index);
   }
 
   public handleTaxChange(value: string | number, i: number): void {
@@ -391,62 +375,6 @@ export class DetailsRegistrationFormComponent {
         positionItem.patchValue(value);
       }
     });
-  }
-
-  public getQuotePercent(i: number) {
-    if (this.formPositions.at(i).get('vatType').value === 'QUOTA') {
-      return this.taxQuotaPercentageArray[i];
-    }
-    return this.formPositions.at(i).get('vatType').value;
-  }
-
-  public onChangeQuoteAmount(optionTaxQuote: number | string, index: number) {
-    this.selectedQuoteOption[index] = optionTaxQuote;
-    this.formPositions.at(index).get('shouldApplyTaxQuota').setValue(true);
-    switch (optionTaxQuote) {
-      case 'QUOTA': {
-        this.calculateTaxQuota(this.taxQuotaPercentageArray[index], index);
-        break;
-      }
-      default: {
-        this.calculateTaxQuota(Number(optionTaxQuote), index);
-        break;
-      }
-    }
-  }
-
-  public calculateTaxQuota(taxQuotaPercentage: number, index: number): void {
-    this.resetQuoteForm(index);
-    this.formPositions.at(index).get('taxBookingAccountId').enable();
-    if (taxQuotaPercentage === null || taxQuotaPercentage === undefined) {
-      return;
-    }
-    const taxDeductionQuota = taxQuotaPercentage / 100;
-    if (taxDeductionQuota === 0) {
-      this.clearTaxWhenQuotaIsZero(index);
-    }
-    this.handleFieldsWhenQuotaIsChecked(taxDeductionQuota, index);
-  }
-
-  public clearTaxWhenQuotaIsZero(index: number): void {
-    this.setValue('taxBookingAccountId', 0, index);
-    this.changeTaxRate(0, index);
-    this.formPositions.at(index).get('taxBookingAccountId').disable();
-  }
-
-  public handleFieldsWhenQuotaIsChecked(taxDeductionQuota: number, index: number): void {
-    const taxRate = this.getTaxRate(index)?.value;
-    if (taxRate && !this.isReverseChargeValuesArray[index]) {
-      const netto = +this.nettAmountTyped[index];
-      if (netto) {
-        const ust = this.bookingCalculationService.calculateUst(netto, taxRate);
-        const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
-        const ustDiff = +(ust - ustWithQuota).toFixed(2);
-
-        this.setValue('ust', ustWithQuota, index);
-        this.setValue('netto', +(netto + ustDiff).toFixed(2), index);
-      }
-    }
   }
 
   public onSavePaymentInstances(): void {

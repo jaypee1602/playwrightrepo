@@ -53,7 +53,9 @@
                 <do-tax-accounts-select
                   libReactiveInput
                   formControlName="taxBookingAccountId"
-                  [taxGroupType]="taxAccountGroupType.ALL"
+                  [taxGroupType]="isIncomingInvoice?
+                    taxAccountGroupType.INCOMING
+                    : taxAccountGroupType.OUTGOING"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
                   (taxAccountChange)="changeTaxRate($event, i)">

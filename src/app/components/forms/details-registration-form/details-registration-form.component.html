@@ -26,9 +26,9 @@
                 label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
-                (drop)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
-                (paste)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
-                (input)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
+                (drop)="changeNetto($event.target.value, i);"
+                (paste)="changeNetto($event.target.value, i);"
+                (input)="changeNetto($event.target.value, i);"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
@@ -41,9 +41,9 @@
                   formControlName="taxBookingAccountId"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
-                  [taxGroupType]="isApplicableForReverseCharge ?
-                    i > 0 ? taxGroupType : taxAccountGroupType.ALL
-                    : taxAccountGroupType.STANDARD"
+                  [taxGroupType]="isApplicableForReverseCharge && isIncomingInvoice?
+                    i > 0 ? taxGroupType : taxAccountGroupType.INCOMING
+                    : taxAccountGroupType.OUTGOING"
                   (taxAccountChange)="changeTaxRate($event, i)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>

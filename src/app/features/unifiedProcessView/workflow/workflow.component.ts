@@ -283,6 +283,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     const accountingData = this.getAccountingData();
     const journalEntries = this.getJournalEntries();
     const partner = this.selectedPartner;
+    // console.warn('journalEntries', journalEntries.value[0]);
+    console.warn('creditPositions', journalEntries.value[0].creditPositions);
+    console.warn('debitPositions', journalEntries.value[0].debitPositions);
     const status = this.getStatusFromCheckboxes(stepStatus);
     this.infoUnitService.handleJournalEntries(
       {
