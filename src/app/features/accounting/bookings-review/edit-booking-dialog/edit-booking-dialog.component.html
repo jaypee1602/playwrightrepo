@@ -41,9 +41,8 @@
         [editBookingDialogData]="editBookingDialogData"
         (selectDateTab)="selectScheduledDateTab($event)">
       </do-month-tabs>
-
       <do-position-accordion *ngIf="!isEditJornalEntries"
-        [selectedScheduledDateTab]="selectedScheduledDateTab || 0"
+        [selectedScheduledDateTab]="selectedScheduledDateTab || monthTabsComponent?.selectedIndex"
         [editBookingDialogData]="editBookingDialogData"
         [showAllPosition]="monthTabsComponent?.dates?.length <= 1"
         (review)="onReview($event)">
