@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PaymentInstance } from '@app/core/models';
+import { JournalEntry, PaymentInstance } from '@app/core/models';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
@@ -17,18 +17,37 @@ export class MonthTabsComponent {
 
   public showAllPositions: boolean;
 
+  public paymentInstances: PaymentInstance[];
+
+  public onTabNavigate: (id: number) => void;
+
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
-    const { paymentInstances, dateType, journalEntry } = data;
+    const { paymentInstances, dateType, journalEntry, tabNavigate } = data;
+    this.onTabNavigate = tabNavigate;
+    this.paymentInstances = paymentInstances;
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
     this.selectedJournalEntry = journalEntry;
     this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
   }
 
-  @Output() public selectDateTab = new EventEmitter<number[]>();
+  @Output() public selectDateTab = new EventEmitter<number>();
+
+  public onTabChange(index: number, paymentInstances: PaymentInstance[]): void {
+    this.selectDateTab.emit(index);
+    const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[index]?.id;
+    this.onTabNavigate(selectedJournalEntryId);
+  }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
-    return paymentInstances
-      ?.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
-      .map((journalEntriy) => journalEntriy[dateType]);
+    return this.getPaymentInstancesjournalEntries(paymentInstances)?.map(
+      (journalEntriy) => journalEntriy[dateType],
+    );
+  }
+
+  private getPaymentInstancesjournalEntries(paymentInstances: PaymentInstance[]): JournalEntry[] {
+    return paymentInstances?.reduce(
+      (acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries],
+      [],
+    );
   }
 }

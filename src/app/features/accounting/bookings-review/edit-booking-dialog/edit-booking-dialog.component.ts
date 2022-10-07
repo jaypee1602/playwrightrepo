@@ -38,6 +38,7 @@ export interface EditBookingDialogData {
   review?: (journalEntries: JournalEntry[]) => void;
   prev?: (id: number) => void;
   next?: (id: number) => void;
+  tabNavigate?: (id: number) => void;
 }
 
 @UntilDestroy()

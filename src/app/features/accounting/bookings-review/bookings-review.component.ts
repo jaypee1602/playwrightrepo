@@ -169,8 +169,9 @@ export class BookingsReviewComponent implements OnInit {
         disableNextNavigation: false,
         disablePrevNavigation: false,
         review: (value: JournalEntry[]) => this.onReview(value),
-        next: (id: number) => this.navigateJournalEntry(id, true),
-        prev: (id: number) => this.navigateJournalEntry(id, false),
+        next: (id: number) => this.navigateJournalEntry(id, true, false),
+        prev: (id: number) => this.navigateJournalEntry(id, false, false),
+        tabNavigate: (id: number) => this.navigateJournalEntry(id, false, true),
       },
     });
   }
@@ -198,13 +199,14 @@ export class BookingsReviewComponent implements OnInit {
         disableNextNavigation,
         disablePrevNavigation,
         review: (value: JournalEntry[]) => this.onReview(value),
-        next: (id: number) => this.navigateJournalEntry(id, true),
-        prev: (id: number) => this.navigateJournalEntry(id, false),
+        next: (id: number) => this.navigateJournalEntry(id, true, false),
+        prev: (id: number) => this.navigateJournalEntry(id, false, false),
+        tabNavigate: (id: number) => this.navigateJournalEntry(id, false, true),
       };
     }
   }
 
-  public navigateJournalEntry(id: number, isNext: boolean): void {
+  public navigateJournalEntry(id: number, isNext: boolean, tabSelect: boolean): void {
     combineLatest([this.filteredJournalEntries$, this.paymentInstances$, this.infoUnits$])
       .pipe(untilDestroyed(this))
       .subscribe((data) => {
@@ -214,9 +216,14 @@ export class BookingsReviewComponent implements OnInit {
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
         const isFirsJournalEntry = prevJournalEntryIndex === 0;
-        const journalEntry = isNext
-          ? journalEntries[nextJournalEntryIndex]
-          : journalEntries[prevJournalEntryIndex];
+        let journalEntry;
+        if (tabSelect) {
+          journalEntry = journalEntries[currentJournalEntryIndex];
+        } else {
+          journalEntry = isNext
+            ? journalEntries[nextJournalEntryIndex]
+            : journalEntries[prevJournalEntryIndex];
+        }
         if (journalEntry) {
           this.selectedJournalEntryId = journalEntry?.id;
           this.onUpdateEditBookingDialog(
