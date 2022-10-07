@@ -19,6 +19,8 @@ export class MonthTabsComponent {
 
   public paymentInstances: PaymentInstance[];
 
+  public isPaymentInstancesScheduled: boolean;
+
   public onTabNavigate: (id: number) => void;
 
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
@@ -26,6 +28,9 @@ export class MonthTabsComponent {
     this.onTabNavigate = tabNavigate;
     this.paymentInstances = paymentInstances;
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
+    this.isPaymentInstancesScheduled =
+      journalEntry?.sourceType === 'UPV' &&
+      this.paymentInstances?.every((position) => position?.type === 'SCHEDULED');
     this.selectedJournalEntry = journalEntry;
     this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
   }

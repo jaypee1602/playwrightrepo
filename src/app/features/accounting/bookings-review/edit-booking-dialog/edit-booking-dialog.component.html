@@ -44,7 +44,7 @@
       <do-position-accordion *ngIf="!isEditJornalEntries"
         [selectedScheduledDateTab]="selectedScheduledDateTab || monthTabsComponent?.selectedIndex"
         [editBookingDialogData]="editBookingDialogData"
-        [showAllPosition]="monthTabsComponent?.dates?.length <= 1"
+        [showAllPosition]="monthTabsComponent?.dates?.length <= 1 || !monthTabsComponent?.isPaymentInstancesScheduled"
         (review)="onReview($event)">
       </do-position-accordion>
 

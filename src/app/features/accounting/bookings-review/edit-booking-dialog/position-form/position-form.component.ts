@@ -136,6 +136,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
             this.partner,
             this.selectedRefObjectId,
             this.sourceType,
+            this.informationUnit,
           ),
         );
       this.createEditJournalEntries.emit(formValue);
@@ -156,6 +157,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         this.partner,
         this.selectedRefObjectId,
         this.sourceType,
+        this.informationUnit,
       );
       this.deleteJournalEntries.emit(curentJournalEntries);
     } else {
@@ -232,8 +234,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   private calculatePaymentInstancesSum(positions): number {
     return positions
-      ?.map((value) => (value?.netto ? this.utilsService.toMoneyPrecision(value?.netto) : 0))
-      ?.reduce((prev, next) => prev + next);
+      ?.map((value) =>
+        value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
+      )
+      .reduce((prev, next) => prev + next);
   }
 
   private calculatePaymentInstancesTotalSum(paymentInstances: PaymentInstance[]): number {

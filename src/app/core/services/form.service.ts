@@ -13,6 +13,7 @@ import {
   Month,
   TaxAccountType,
   InformationUnit,
+  Categories,
 } from '@app/core/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
@@ -772,25 +773,86 @@ export class FormService {
     partner: Partner,
     refObjectId: number,
     sourceType: JournalEntrySourceType,
+    infonUnit: InformationUnit,
   ): JournalEntry {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { konto, gegenKonto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
+    const isReversed =
+      infonUnit?.category === Categories.DEBIT_CONTRACT ||
+      infonUnit?.category === Categories.OUTGOING_INVOICE;
+    const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
+    const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
+
+    const currentTaxQuota = this.getCurrentTaxQuota(
+      refObjectId,
+      this.getPreliminaryVatReturnDate(position?.preliminaryVatReturnDate),
+    );
+    const taxQuotaIsExist = currentTaxQuota !== null && false;
+    const ustNumber = ust ? +ust.toFixed(2) : null;
+    const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : ustNumber;
+    const ustDiff = taxQuotaIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
+    const isReverseChargeBooking =
+      this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
+
+    const creditPositions = [
+      {
+        amount: position.netto ? +position.netto.toFixed(2) : null,
+        bookingAccountId: creditBookingAccountId,
+      },
+    ] as Position[];
+
+    const debitPositions = [
+      {
+        amount: position.netto ? +position.netto.toFixed(2) : null,
+        bookingAccountId: debitBookingAccountId,
+      },
+    ] as Position[];
+
+    if (!isReverseChargeBooking && ust) {
+      const target = isReversed ? debitPositions : creditPositions;
+      target[0] = {
+        ...target[0],
+        amount: +(target[0].amount + ust).toFixed(2),
+      };
+    }
+
+    if (taxBookingAccountId) {
+      const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
+        taxBookingAccountId,
+        !!currentTaxQuota,
+        infonUnit?.category,
+        this.refObjectService.getRefObjectType(refObjectId),
+      );
+      if (positionsDescriptor) {
+        if (positionsDescriptor.creditAccountNumber) {
+          (isReversed ? debitPositions : creditPositions).push({
+            bookingAccountId: positionsDescriptor.creditAccountNumber,
+            amount: isReverseChargeBooking ? ustNumber : ustFinal,
+          } as Position);
+        }
+        if (positionsDescriptor.debitAccountNumber) {
+          (isReversed ? creditPositions : debitPositions).push({
+            bookingAccountId: positionsDescriptor.debitAccountNumber,
+            amount: isReverseChargeBooking ? ustFinal : ustNumber,
+          } as Position);
+        }
+      }
+    }
+
+    if (ustDiff && taxQuotaIsExist && isReverseChargeBooking) {
+      const target = isReversed ? creditPositions : debitPositions;
+      target[0] = {
+        ...target[0],
+        amount: +(target[0].amount + ustDiff).toFixed(2),
+      };
+    }
+
     return {
       ...newPostion,
       sourceType,
       refObjectId,
-      creditPositions: [
-        {
-          amount: position.netto ? +position.netto.toFixed(2) : null,
-          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
-        },
-      ],
-      debitPositions: [
-        {
-          amount: position.netto ? +position.netto.toFixed(2) : null,
-          bookingAccountId: konto,
-        },
-      ],
+      creditPositions: [...creditPositions],
+      debitPositions: [...debitPositions],
       documentDate: this.utils.dateToStringOfYearAndMonthAndDay(position.documentDate),
       serviceDateEnd: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateEnd),
       serviceDateStart: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateStart),
