@@ -156,7 +156,7 @@ export class UtilsService {
   dateToStringOfYearAndMonthAndDay(date: string | Date): string {
     return typeof date === 'string'
       ? DateTime.fromISO(date).toFormat('yyyy-MM-dd')
-      : DateTime.fromJSDate(date).toFormat('yyyy-MM-dd');
+      : DateTime.fromJSDate(new Date(date)).toFormat('yyyy-MM-dd');
   }
 
   /**

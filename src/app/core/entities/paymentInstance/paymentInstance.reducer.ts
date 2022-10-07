@@ -24,6 +24,7 @@ const reducer = createReducer(
     PaymentInstanceActions.RevokeValidatePaymentInstance,
     PaymentInstanceActions.RevokeApprovalPaymentInstance,
     PaymentInstanceActions.CreateScheduledPaymentInstance,
+    PaymentInstanceActions.UpdateScheduledPaymentInstance,
     PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId,
     PaymentInstanceActions.PaymentInstancesLoadByRefObjectId,
     (state) => ({
@@ -85,6 +86,7 @@ const reducer = createReducer(
     PaymentInstanceActions.ValidatePaymentInstanceSuccess,
     PaymentInstanceActions.RevokeValidatePaymentInstanceSuccess,
     PaymentInstanceActions.RevokeApprovalPaymentInstanceSuccess,
+    PaymentInstanceActions.UpdateScheduledPaymentInstanceSuccess,
     (state, { paymentInstances: paymentInstance }) =>
       adapter.upsertMany(paymentInstance, { ...state, isLoading: false }),
   ),

@@ -1,0 +1,27 @@
+<div mat-dialog-title class="title-wrapper">
+  <button mat-icon-button aria-label="previous"
+    (click)="previousJournalEntry.emit(editBookingDialogData?.journalEntry?.id)"
+    [disabled]="editBookingDialogData?.disablePrevNavigation
+    || (isEditJornalEntries || isEditBookingInformation)">
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+  <h2 class="title">
+    <span class="title-text" *ngIf="editBookingDialogData?.informationUnit else noInformationUnit">
+      {{editBookingDialogData?.informationUnit?.fileData?.fileName}}
+      {{editBookingDialogData?.informationUnit?.fileData?.contentType}}
+    </span>
+    <ng-template #noInformationUnit>
+      <span class="title-text"> Manual booking</span>
+    </ng-template>
+    <span [reviewTag]="editBookingDialogData?.journalEntry?.status"
+      isFullSize="true"
+      class="tag">
+    </span>
+  </h2>
+  <button mat-icon-button aria-label="next"
+    [disabled]="editBookingDialogData?.disableNextNavigation ||
+    (isEditJornalEntries || isEditBookingInformation)"
+    (click)="nextJournalEntry.emit(editBookingDialogData?.journalEntry?.id)">
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>

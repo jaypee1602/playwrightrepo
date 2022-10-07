@@ -4,10 +4,10 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
 import { RefObjectsApiService } from '@app/core/services';
 import { JournalEntriesApiService } from '@app/core/services/api/journal-entries.api.service';
 import { JournalEntriesActions } from './journalEntries.actions';
+import * as paymentInstanceAction from '../paymentInstance/paymentInstance.actions';
 
 @Injectable()
 export class JournalEntriesEffects {
@@ -186,6 +186,17 @@ export class JournalEntriesEffects {
     ),
   );
 
+  onUpdateJournalEntriesSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
+      map(({ journalEntries }) =>
+        paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
+          refObjectId: journalEntries[0]?.refObjectId,
+        }),
+      ),
+    ),
+  );
+
   deleteJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.DeleteJournalEntries),
@@ -230,7 +241,6 @@ export class JournalEntriesEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService,
     private journalEntriesApiService: JournalEntriesApiService,
     private refObjectsApiService: RefObjectsApiService,
     private utilsService: UtilsService,

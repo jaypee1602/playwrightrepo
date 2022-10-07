@@ -107,6 +107,27 @@ export class PaymentInstanceEffects {
     ),
   );
 
+  updateScheduledPaymentInstance = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.UpdateScheduledPaymentInstance),
+      switchMap(({ journalEntries }) => {
+        return forkJoin(
+          ...journalEntries.map((entry) =>
+            this.paymentInstanceService.updatePaymentInstance(entry?.paymentInstanceId, {
+              journalEntriesToCreate: [],
+              journalEntriesToUpdate: [entry],
+            }),
+          ),
+        ).pipe(
+          map((paymentInstances: PaymentInstance[]) =>
+            paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({ paymentInstances }),
+          ),
+          catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
+        );
+      }),
+    ),
+  );
+
   deletePaymentInstanceJournalEntry$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstanceJournalEntry),

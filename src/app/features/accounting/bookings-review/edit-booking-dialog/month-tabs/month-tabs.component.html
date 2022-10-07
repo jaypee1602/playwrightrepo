@@ -1,0 +1,8 @@
+<mat-tab-group
+  *ngIf="dates && selectedJournalEntry?.paymentInstance?.type === 'SCHEDULED' && dates?.length > 1"
+  (selectedTabChange)="onTabChange($event?.index, paymentInstances)"
+  [selectedIndex]="selectedIndex"
+  animationDuration="0ms">
+  <mat-tab *ngFor="let date of dates"
+  [label]="date | localizedDate: 'MMMM yyyy'"></mat-tab>
+</mat-tab-group>

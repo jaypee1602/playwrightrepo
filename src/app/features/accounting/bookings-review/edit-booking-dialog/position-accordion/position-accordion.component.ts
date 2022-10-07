@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { JournalEntry } from '@app/core/models';
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({
@@ -8,4 +9,10 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
 })
 export class PositionAccordionComponent {
   @Input() public editBookingDialogData: EditBookingDialogData;
+
+  @Input() public selectedScheduledDateTab: number;
+
+  @Input() public showAllPosition: boolean;
+
+  @Output() public review = new EventEmitter<JournalEntry>();
 }

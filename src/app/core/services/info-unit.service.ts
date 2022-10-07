@@ -80,12 +80,8 @@ export class InfoUnitService {
         .filter((item) => item.debitPositions[0].amount)
         .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
         .map((item) => {
-          const { refObjectId, category } = infoUnit;
+          const { refObjectId } = infoUnit;
           const newItem = { ...item, refObjectId };
-          const target = this.isCategoryDirectionReversed(category)
-            ? newItem.debitPositions[0]
-            : newItem.creditPositions[0];
-          target.bookingAccountId = partner?.bookingAccountId ?? null;
           return newItem;
         });
 
@@ -115,10 +111,15 @@ export class InfoUnitService {
           const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
           const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
-          const scheduledJournalEntriesId = infoUnit.accounting.scheduledPaymentInstanceIds?.length;
+          const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-          if (regularPaymentInstanceId || scheduledJournalEntriesId) {
+          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
+            scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
+          );
+          if (scheduledJournalEntriesToUpdate?.length) {
+            this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);
+          }
+          if (regularPaymentInstanceId) {
             this.paymentInstanceFacadeService.updatePymentInstance(
               regularPaymentInstanceId,
               {
@@ -127,7 +128,7 @@ export class InfoUnitService {
               },
               isbookingsReview,
             );
-          } else {
+          } else if (!scheduledJournalEntriesToUpdate?.length) {
             this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
           }
         }
