@@ -23,6 +23,10 @@
             type="number"
             libReactiveInput
             formControlName="id">
+          <input type="text"
+            [hidden]="true"
+            libReactiveInput
+            formControlName="paymentInstanceId">
           <do-accounts-select
             libReactiveInput
             [formGroup]="form?.controls?.positions?.controls[i]"
@@ -332,6 +336,6 @@
       count_positive: paymentInstancesSum === totalAmount,
       count_negative: sidesDifference < 0,
       count_diff: sidesDifference > 0
-    }">Differnez:
+    }">Differenz:
     {{ sidesDifference | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
 </div>

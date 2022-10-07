@@ -712,6 +712,7 @@ export class FormService {
     const sourceTypes = JournalEntrySourceType;
     const {
       preliminaryVatReturnDate,
+      paymentInstanceId,
       serviceDateStart,
       serviceDateEnd,
       costCenter1Id,
@@ -748,6 +749,7 @@ export class FormService {
       costCenter2Id,
       bookingNote1,
       bookingNote2,
+      paymentInstanceId,
       ust: target?.amount ?? null,
       isRecurring: false,
       netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),

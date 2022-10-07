@@ -111,19 +111,24 @@ export class InfoUnitService {
           const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
           const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
-          const scheduledJournalEntriesId = infoUnit.accounting.scheduledPaymentInstanceIds?.length;
+          const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-          if (regularPaymentInstanceId || scheduledJournalEntriesId) {
+          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
+            scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
+          );
+          if (scheduledJournalEntriesToUpdate?.length) {
+            this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);
+          }
+          if (regularPaymentInstanceId) {
             this.paymentInstanceFacadeService.updatePymentInstance(
-              regularPaymentInstanceId || scheduledJournalEntriesId,
+              regularPaymentInstanceId,
               {
                 journalEntriesToCreate,
                 journalEntriesToUpdate,
               },
               isbookingsReview,
             );
-          } else {
+          } else if (!scheduledJournalEntriesToUpdate?.length) {
             this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
           }
         }
