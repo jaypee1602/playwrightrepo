@@ -21,7 +21,7 @@ export class MonthTabsComponent {
 
   public isPaymentInstancesScheduled: boolean;
 
-  public onTabNavigate: (id: number) => void;
+  public onTabNavigate: (id: number, tabNavigate: boolean) => void;
 
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
     const { paymentInstances, dateType, journalEntry, tabNavigate } = data;
@@ -40,7 +40,7 @@ export class MonthTabsComponent {
   public onTabChange(index: number, paymentInstances: PaymentInstance[]): void {
     this.selectDateTab.emit(index);
     const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[index]?.id;
-    this.onTabNavigate(selectedJournalEntryId);
+    this.onTabNavigate(selectedJournalEntryId, true);
   }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {

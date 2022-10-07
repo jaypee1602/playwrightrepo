@@ -168,10 +168,26 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         disableNextNavigation: false,
         disablePrevNavigation: false,
-        review: (value: JournalEntry[]) => this.onReview(value),
-        next: (id: number) => this.navigateJournalEntry(id, true, false),
-        prev: (id: number) => this.navigateJournalEntry(id, false, false),
-        tabNavigate: (id: number) => this.navigateJournalEntry(id, false, true),
+        review: (value: JournalEntry[]) => {
+          if (value) {
+            this.onReview(value);
+          }
+        },
+        next: (id: number, isNext: boolean, navigate: boolean) => {
+          if (navigate) {
+            this.navigateJournalEntry(id, isNext, false);
+          }
+        },
+        prev: (id: number, isNext: boolean, navigate: boolean) => {
+          if (navigate) {
+            this.navigateJournalEntry(id, isNext, false);
+          }
+        },
+        tabNavigate: (id: number, tabSelect: boolean) => {
+          if (tabSelect) {
+            this.navigateJournalEntry(id, false, tabSelect);
+          }
+        },
       },
     });
   }
@@ -198,10 +214,26 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         disableNextNavigation,
         disablePrevNavigation,
-        review: (value: JournalEntry[]) => this.onReview(value),
-        next: (id: number) => this.navigateJournalEntry(id, true, false),
-        prev: (id: number) => this.navigateJournalEntry(id, false, false),
-        tabNavigate: (id: number) => this.navigateJournalEntry(id, false, true),
+        review: (value: JournalEntry[]) => {
+          if (value) {
+            this.onReview(value);
+          }
+        },
+        next: (id: number, isNext: boolean, navigate: boolean) => {
+          if (navigate) {
+            this.navigateJournalEntry(id, isNext, false);
+          }
+        },
+        prev: (id: number, isNext: boolean, navigate: boolean) => {
+          if (navigate) {
+            this.navigateJournalEntry(id, isNext, false);
+          }
+        },
+        tabNavigate: (id: number, tabSelect: boolean) => {
+          if (tabSelect) {
+            this.navigateJournalEntry(id, false, tabSelect);
+          }
+        },
       };
     }
   }
@@ -216,7 +248,7 @@ export class BookingsReviewComponent implements OnInit {
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
         const isFirsJournalEntry = prevJournalEntryIndex === 0;
-        let journalEntry;
+        let journalEntry = journalEntries[currentJournalEntryIndex];
         if (tabSelect) {
           journalEntry = journalEntries[currentJournalEntryIndex];
         } else {

@@ -36,9 +36,9 @@ export interface EditBookingDialogData {
   disableNextNavigation?: boolean;
   disablePrevNavigation?: boolean;
   review?: (journalEntries: JournalEntry[]) => void;
-  prev?: (id: number) => void;
-  next?: (id: number) => void;
-  tabNavigate?: (id: number) => void;
+  prev?: (id: number, isNext: boolean, navigate: boolean) => void;
+  next?: (id: number, isNext: boolean, navigate: boolean) => void;
+  tabNavigate?: (id: number, tabSelect: boolean) => void;
 }
 
 @UntilDestroy()
@@ -153,11 +153,11 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onNext(id: number): void {
-    this.editBookingDialogData.next(id);
+    this.editBookingDialogData.next(id, true, true);
   }
 
   public onPrev(id: number): void {
-    this.editBookingDialogData.prev(id);
+    this.editBookingDialogData.prev(id, false, true);
   }
 
   public selectScheduledDateTab(tabIndex: number): void {
