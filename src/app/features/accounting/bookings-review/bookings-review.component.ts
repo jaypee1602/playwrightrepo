@@ -15,7 +15,7 @@ import {
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
-import { map } from 'rxjs/operators';
+import { map, take } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -39,6 +39,24 @@ import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-d
 export class BookingsReviewComponent implements OnInit {
   @ViewChild(BookingsReviewFilterComponent) bookingsReviewFilter: BookingsReviewFilterComponent;
 
+  public dateRange;
+
+  public isManulaBooking: boolean;
+
+  public selectedJournalEntryId: number;
+
+  public dateType = DateTypes.serviceDateEnd;
+
+  public isLoadingInfoUnits$: Observable<boolean>;
+
+  public infoUnits$: Observable<InformationUnit[]>;
+
+  public isLoadingJournalEntries$: Observable<boolean>;
+
+  public isLoadingPaymentInstances$: Observable<boolean>;
+
+  public paymentInstances$: Observable<PaymentInstance[]>;
+
   public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
 
   public filterStatus = {
@@ -47,44 +65,18 @@ export class BookingsReviewComponent implements OnInit {
     exported: false,
   };
 
-  public infoUnits$: Observable<InformationUnit[]>;
-
-  public paymentInstances$: Observable<PaymentInstance[]>;
-
-  public selectedJournalEntry: JournalEntry;
-
   public groupedJournalEntries: {
     date: string;
     journalEntries: JournalEntry[];
     type: DateTypes;
   }[] = [];
 
-  public isLoadingInfoUnits$: Observable<boolean>;
-
-  public isLoadingJournalEntries$: Observable<boolean>;
-
-  public isLoadingPaymentInstances$: Observable<boolean>;
-
-  public selectedJournalEntryId: number;
-
-  public isManulaBooking: boolean;
+  public paramDate = {
+    [FilterNames.fromDate]: null,
+    [FilterNames.toDate]: null,
+  };
 
   private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
-
-  filterValues = {
-    [FilterNames.refObjectId]: '',
-    [FilterNames.fromDate]: null,
-    [FilterNames.toDate]: null,
-  };
-
-  paramDate = {
-    [FilterNames.fromDate]: null,
-    [FilterNames.toDate]: null,
-  };
-
-  public dateType = DateTypes.serviceDateEnd;
-
-  public dateRange;
 
   constructor(
     private dialog: MatDialog,
@@ -95,11 +87,11 @@ export class BookingsReviewComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
+    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
     this.isLoadingInfoUnits$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
-    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
   public onSelectRefObject(refObjectId: number): void {
@@ -151,9 +143,10 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onEditBooking({ informationUnit, paymentInstances, journalEntry }, refObjectId: number): void {
+  public onEditBooking({ informationUnits, paymentInstances, journalEntry }, refObjectId: number): void {
     this.isManulaBooking = !paymentInstances?.length;
     this.selectedJournalEntryId = journalEntry?.id;
+    const informationUnit = informationUnits?.find((value) => value?.id === journalEntry?.informationUnitId);
     this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
       width: '95vw',
       maxWidth: '95vw',
@@ -168,28 +161,9 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         disableNextNavigation: false,
         disablePrevNavigation: false,
-        review: (value: JournalEntry[]) => {
-          if (value) {
-            this.onReview(value);
-          }
-        },
-        next: (id: number, isNext: boolean, navigate: boolean) => {
-          if (navigate) {
-            this.navigateJournalEntry(id, isNext, false);
-          }
-        },
-        prev: (id: number, isNext: boolean, navigate: boolean) => {
-          if (navigate) {
-            this.navigateJournalEntry(id, isNext, false);
-          }
-        },
-        tabNavigate: (id: number, tabSelect: boolean) => {
-          if (tabSelect) {
-            this.navigateJournalEntry(id, false, tabSelect);
-          }
-        },
       },
     });
+    this.editBookingDialogRefCallbacks();
   }
 
   public onUpdateEditBookingDialog(
@@ -214,33 +188,13 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         disableNextNavigation,
         disablePrevNavigation,
-        review: (value: JournalEntry[]) => {
-          if (value) {
-            this.onReview(value);
-          }
-        },
-        next: (id: number, isNext: boolean, navigate: boolean) => {
-          if (navigate) {
-            this.navigateJournalEntry(id, isNext, false);
-          }
-        },
-        prev: (id: number, isNext: boolean, navigate: boolean) => {
-          if (navigate) {
-            this.navigateJournalEntry(id, isNext, false);
-          }
-        },
-        tabNavigate: (id: number, tabSelect: boolean) => {
-          if (tabSelect) {
-            this.navigateJournalEntry(id, false, tabSelect);
-          }
-        },
       };
     }
   }
 
   public navigateJournalEntry(id: number, isNext: boolean, tabSelect: boolean): void {
     combineLatest([this.filteredJournalEntries$, this.paymentInstances$, this.infoUnits$])
-      .pipe(untilDestroyed(this))
+      .pipe(untilDestroyed(this), take(1))
       .subscribe((data) => {
         const journalEntries = data[0]?.reduce((acc, val) => [...acc, ...val.journalEntries], []);
         const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
@@ -248,7 +202,8 @@ export class BookingsReviewComponent implements OnInit {
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
         const isFirsJournalEntry = prevJournalEntryIndex === 0;
-        let journalEntry = journalEntries[currentJournalEntryIndex];
+
+        let journalEntry;
         if (tabSelect) {
           journalEntry = journalEntries[currentJournalEntryIndex];
         } else {
@@ -256,18 +211,19 @@ export class BookingsReviewComponent implements OnInit {
             ? journalEntries[nextJournalEntryIndex]
             : journalEntries[prevJournalEntryIndex];
         }
+        const informationUnit = data[2]?.find((value) => value?.id === journalEntry?.informationUnitId);
+        const paymentInstances = data[1]?.filter((val) => val?.informationUnitId === informationUnit?.id);
         if (journalEntry) {
           this.selectedJournalEntryId = journalEntry?.id;
-          this.onUpdateEditBookingDialog(
-            {
-              journalEntries: journalEntry,
-              informationUnits: data[2],
-              allPaymentInstances: data[1],
-            },
-            journalEntry?.refObjectId,
-            isLastJournalEntry,
-            isFirsJournalEntry,
-          );
+          this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+            informationUnit,
+            paymentInstances: paymentInstances || [],
+            journalEntry,
+            refObjectId: journalEntry?.refObjectId,
+            dateType: this.dateType,
+            disableNextNavigation: isLastJournalEntry,
+            disablePrevNavigation: isFirsJournalEntry,
+          };
         }
       });
   }
@@ -301,5 +257,23 @@ export class BookingsReviewComponent implements OnInit {
           status,
         };
       });
+  }
+
+  private editBookingDialogRefCallbacks(): void {
+    this.editBookingDialogRef.componentInstance.review
+      .pipe(untilDestroyed(this))
+      .subscribe((journalEntries: JournalEntry[]) => this.onReview(journalEntries));
+
+    this.editBookingDialogRef.componentInstance.next
+      .pipe(untilDestroyed(this))
+      .subscribe(({ id, isNext }) => this.navigateJournalEntry(id, isNext, false));
+
+    this.editBookingDialogRef.componentInstance.prev
+      .pipe(untilDestroyed(this))
+      .subscribe(({ id, isNext }) => this.navigateJournalEntry(id, isNext, false));
+
+    this.editBookingDialogRef.componentInstance.tabNavigate
+      .pipe(untilDestroyed(this))
+      .subscribe(({ id, tabSelect }) => this.navigateJournalEntry(id, false, tabSelect));
   }
 }

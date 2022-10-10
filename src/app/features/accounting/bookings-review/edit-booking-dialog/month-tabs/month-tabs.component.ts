@@ -1,5 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { JournalEntry, PaymentInstance } from '@app/core/models';
+import {
+  JournalEntry,
+  JournalEntrySourceType,
+  PaymentInstance,
+  PaymentInstanceTypes,
+} from '@app/core/models';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
@@ -21,26 +26,24 @@ export class MonthTabsComponent {
 
   public isPaymentInstancesScheduled: boolean;
 
-  public onTabNavigate: (id: number, tabNavigate: boolean) => void;
+  public paymentInstanceTypes = PaymentInstanceTypes;
 
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
-    const { paymentInstances, dateType, journalEntry, tabNavigate } = data;
-    this.onTabNavigate = tabNavigate;
+    const { paymentInstances, dateType, journalEntry } = data;
     this.paymentInstances = paymentInstances;
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
     this.isPaymentInstancesScheduled =
-      journalEntry?.sourceType === 'UPV' &&
-      this.paymentInstances?.every((position) => position?.type === 'SCHEDULED');
+      journalEntry?.sourceType === JournalEntrySourceType.UPV &&
+      this.paymentInstances?.every((position) => position?.type === this.paymentInstanceTypes.SCHEDULED);
     this.selectedJournalEntry = journalEntry;
     this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
   }
 
-  @Output() public selectDateTab = new EventEmitter<number>();
+  @Output() public selectDateTab = new EventEmitter<{ index: number; id: number }>();
 
   public onTabChange(index: number, paymentInstances: PaymentInstance[]): void {
-    this.selectDateTab.emit(index);
     const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[index]?.id;
-    this.onTabNavigate(selectedJournalEntryId, true);
+    this.selectDateTab.emit({ index, id: selectedJournalEntryId });
   }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {

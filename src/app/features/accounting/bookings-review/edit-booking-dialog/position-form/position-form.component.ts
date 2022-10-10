@@ -90,10 +90,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
+    private utilsService: UtilsService,
     private positionService: PositionService,
     private refObjectService: RefObjectService,
     private notificationService: NotificationService,
-    private utilsService: UtilsService,
   ) {
     super(formBuilder);
   }
