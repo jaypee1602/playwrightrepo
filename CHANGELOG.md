@@ -15,7 +15,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
- $version-RC
  ## [3.5.5] - 2022-10-10
 
 ### Changed
