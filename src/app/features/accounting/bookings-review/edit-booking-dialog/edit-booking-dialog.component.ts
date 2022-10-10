@@ -132,7 +132,10 @@ export class EditBookingDialogComponent implements OnInit {
 
   public deletePymentInstanceOrJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry.sourceType === this.sourceTypes.UPV) {
-      this.deletePymentInstanceJournalEntry(journalEntry.id);
+      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+      journalEntry?.isRecurring
+        ? this.deletePymentInstance(journalEntry?.paymentInstanceId)
+        : this.deletePymentInstanceJournalEntry(journalEntry?.id);
     } else {
       this.deleteJournalEntry(journalEntry.id);
     }
@@ -146,6 +149,10 @@ export class EditBookingDialogComponent implements OnInit {
       entryId,
       informationUnit.id,
     );
+  }
+
+  public deletePymentInstance(paymentInstanceId: number): void {
+    this.paymentInstanceFacadeService.deletePaymentInstanceById([paymentInstanceId]);
   }
 
   public deleteJournalEntry(entryId): void {

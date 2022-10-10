@@ -192,9 +192,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getPositions(journalEntries: JournalEntry[]): any[] {
+    const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries.map((journalEntry) =>
-          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit),
+          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit, paymentInstances),
         )
       : [];
   }

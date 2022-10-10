@@ -14,6 +14,8 @@ import {
   TaxAccountType,
   InformationUnit,
   Categories,
+  PaymentInstance,
+  PaymentInstanceTypes,
 } from '@app/core/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
@@ -709,7 +711,11 @@ export class FormService {
     }
   }
 
-  public getPositionFromJournalEntry(entry: JournalEntry, informationUnit: InformationUnit): unknown {
+  public getPositionFromJournalEntry(
+    entry: JournalEntry,
+    informationUnit: InformationUnit,
+    paymentInstances: PaymentInstance[],
+  ): unknown {
     const sourceTypes = JournalEntrySourceType;
     const {
       preliminaryVatReturnDate,
@@ -741,6 +747,9 @@ export class FormService {
       target = creditPositions[creditTaxAccountIndex];
     }
 
+    const paymentInstance = paymentInstances?.find((val) => val.id === paymentInstanceId);
+    const isRecurring = paymentInstance?.type === PaymentInstanceTypes.SCHEDULED;
+
     let position = {
       id,
       currency,
@@ -752,7 +761,7 @@ export class FormService {
       bookingNote2,
       paymentInstanceId,
       ust: target?.amount ?? null,
-      isRecurring: false,
+      isRecurring,
       netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
       konto: debitPositions[0].bookingAccountId,
       taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
