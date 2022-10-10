@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -35,10 +35,6 @@ export interface EditBookingDialogData {
   dateType: string;
   disableNextNavigation?: boolean;
   disablePrevNavigation?: boolean;
-  review?: (journalEntries: JournalEntry[]) => void;
-  prev?: (id: number, isNext: boolean, navigate: boolean) => void;
-  next?: (id: number, isNext: boolean, navigate: boolean) => void;
-  tabNavigate?: (id: number, tabSelect: boolean) => void;
 }
 
 @UntilDestroy()
@@ -63,6 +59,14 @@ export class EditBookingDialogComponent implements OnInit {
   @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
 
   @ViewChild(BookingInformationComponent) public bookingInformationComponent: BookingInformationComponent;
+
+  @Output() public review = new EventEmitter<JournalEntry[]>();
+
+  @Output() public next = new EventEmitter<{ id: number; isNext: boolean }>();
+
+  @Output() public prev = new EventEmitter<{ id: number; isNext: boolean }>();
+
+  @Output() public tabNavigate = new EventEmitter<{ id: number; tabSelect: boolean }>();
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -128,7 +132,10 @@ export class EditBookingDialogComponent implements OnInit {
 
   public deletePymentInstanceOrJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry.sourceType === this.sourceTypes.UPV) {
-      this.deletePymentInstanceJournalEntry(journalEntry.id);
+      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+      journalEntry?.isRecurring
+        ? this.deletePymentInstance(journalEntry?.paymentInstanceId)
+        : this.deletePymentInstanceJournalEntry(journalEntry?.id);
     } else {
       this.deleteJournalEntry(journalEntry.id);
     }
@@ -144,24 +151,29 @@ export class EditBookingDialogComponent implements OnInit {
     );
   }
 
+  public deletePymentInstance(paymentInstanceId: number): void {
+    this.paymentInstanceFacadeService.deletePaymentInstanceById([paymentInstanceId]);
+  }
+
   public deleteJournalEntry(entryId): void {
     this.journalEntryFacadeService.deleteJournalEntries([entryId], true);
   }
 
   public onReview(journalEntries: JournalEntry[]) {
-    this.editBookingDialogData.review(journalEntries);
+    this.review.emit(journalEntries);
   }
 
   public onNext(id: number): void {
-    this.editBookingDialogData.next(id, true, true);
+    this.next.emit({ id, isNext: true });
   }
 
   public onPrev(id: number): void {
-    this.editBookingDialogData.prev(id, false, true);
+    this.prev.emit({ id, isNext: false });
   }
 
-  public selectScheduledDateTab(tabIndex: number): void {
+  public selectScheduledDateTab({ tabIndex, id }): void {
     this.selectedScheduledDateTab = tabIndex;
+    this.tabNavigate.emit({ id, tabSelect: true });
   }
 
   private getBookingAccounts(refObjectId: number): Observable<Account[]> {

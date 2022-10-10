@@ -90,10 +90,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
+    private utilsService: UtilsService,
     private positionService: PositionService,
     private refObjectService: RefObjectService,
     private notificationService: NotificationService,
-    private utilsService: UtilsService,
   ) {
     super(formBuilder);
   }
@@ -192,9 +192,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getPositions(journalEntries: JournalEntry[]): any[] {
+    const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries.map((journalEntry) =>
-          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit),
+          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit, paymentInstances),
         )
       : [];
   }

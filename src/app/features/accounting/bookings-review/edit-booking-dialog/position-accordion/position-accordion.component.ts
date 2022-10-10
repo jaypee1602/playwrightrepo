@@ -8,11 +8,11 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
   styleUrls: ['./position-accordion.component.scss'],
 })
 export class PositionAccordionComponent {
-  @Input() public editBookingDialogData: EditBookingDialogData;
+  @Input() public showAllPosition: boolean;
 
   @Input() public selectedScheduledDateTab: number;
 
-  @Input() public showAllPosition: boolean;
+  @Input() public editBookingDialogData: EditBookingDialogData;
 
   @Output() public review = new EventEmitter<JournalEntry>();
 }

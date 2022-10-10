@@ -149,8 +149,7 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row
       *matRowDef="let row; columns: displayedColumns"
-      [attr.infoUnit]="JSON.stringify(row?.informationUnitId | infoUnit | async)"
-      (click)="onEditBooking(JSON.parse($event?.path[1]?.attributes[4]?.nodeValue), row)">
+      (click)="onEditBooking(row)">
     </tr>
   </table>
 
