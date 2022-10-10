@@ -14,6 +14,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+ $version-RC
+ ## [3.5.5] - 2022-10-10
+
+### Changed
+- workflow UI improvements [DWA-367]
+- booking review UI improvements [DWA-276]
+- hide approved documents on UPV [DWA-355]
+
+## Internal
+- split up API service [DWA-351]
+
 ## [3.4.5] - 2022-08-09
 
 ### Added
