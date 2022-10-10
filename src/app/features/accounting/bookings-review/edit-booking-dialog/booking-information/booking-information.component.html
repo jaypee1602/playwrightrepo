@@ -1,14 +1,6 @@
 <div class="general-info">
   <div class="general-info_title">
     <h5>Allgemeine Informationen</h5>
-    <div class="general-info_title-badge">
-      Das Ändern der Informationen hat starke Konsequenzen.
-    </div>
-    <button *ngIf="editBookingDialogData?.informationUnit"
-      mat-raised-button
-      (click)="editInformationUnit()">
-      <i class="mi-edit"></i>
-    </button>
   </div>
   <div class="info_content">
     <div class="info_content-left">
@@ -40,12 +32,19 @@
 </div>
 <div class="booking-info">
   <div class="booking-info_title">
-    <h5>Buchungsinformationen</h5>
-    <div class="booking-info_title-badge">
-      Informationen sind leicht änderbar.
-    </div>
+    <div class="booking-info_title-label">
+      <h5>Buchungsinformationen</h5>
+        <div class="booking-info_title-badge">
+          Informationen sind leicht änderbar.
+        </div>
+      </div>
+      <button mat-raised-button
+        (click)="isEditBookingInformation = !isEditBookingInformation"
+        [disabled]="isEditJornalEntries">
+        <i class="mi-edit"></i>
+      </button>
   </div>
-  <div class="info_content">
+  <div class="info_content" *ngIf="!isEditBookingInformation">
     <div class="info_content-left">
       <div class="info_content-category">
         <i class="mi-document"></i>
@@ -55,8 +54,8 @@
       <div class="info_content-category">
         <i class="mi-database"></i>
         <p translate>journalEntry.currency<span>:</span> </p>
-        <p>{{(editBookingDialogData?.informationUnit?.journalEntries &&
-          editBookingDialogData?.informationUnit?.journalEntries[0]?.currency) || editBookingDialogData?.journalEntry?.currency}}</p>
+        <p>{{(editBookingDialogData?.informationUnit &&
+          editBookingDialogData?.paymentInstances[0]?.journalEntries[0]?.currency) || editBookingDialogData?.journalEntry?.currency || '-'}}</p>
       </div>
     </div>
     <div class="info_content-right">
@@ -67,5 +66,55 @@
       </div>
     </div>
   </div>
+  <form
+    libReactiveFormGroup
+    [formGroup]="form"
+    (ngSubmit)="onFormSubmit()"
+    [hidden]="!isEditBookingInformation">
+    <div class="row no-gutters">
+      <div class="col-sm-4">
+        <mat-form-field appearance="outline">
+          <mat-label>Rechnungsnummer</mat-label>
+          <input libReactiveInput
+            matInput
+            formControlName="invoiceNumber"
+            [disableControl]="!editBookingDialogData?.informationUnit">
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field
+          appearance="outline"
+          class="full-width-field"
+          hideRequiredMarker>
+          <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
+          <input
+            matInput
+            doMaskDate
+            placeholder="tt.mm.yyyy"
+            libReactiveInput
+            formControlName="documentDate"
+            [matDatepicker]="documentDatePicker"
+            [disableControl]="!editBookingDialogData?.informationUnit"
+            required>
+          <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #documentDatePicker></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field class="full-width-field" appearance="outline">
+          <mat-label translate>journalEntry.currency</mat-label>
+          <mat-select
+            libReactiveInput
+            formControlName="currency"
+            required>
+            <mat-option *ngFor="let currency of currencyList"
+              [value]="currency.value">
+              {{currency.name}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
 </div>
 

@@ -4,7 +4,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
@@ -22,7 +22,7 @@ describe('BankAccountPaymentsComponent', () => {
           SharedTestModule.forRoot(),
           MatDialogModule,
           RefObjectSelectModule,
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,
           }),

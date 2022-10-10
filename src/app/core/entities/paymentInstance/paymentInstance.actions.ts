@@ -59,6 +59,16 @@ export const UpdatePaymentInstance = createAction(
   props<{ paymentInstanceId: number; journalEntries: any; isbookingsReview?: boolean }>(),
 );
 
+export const UpdateScheduledPaymentInstance = createAction(
+  '[PaymentInstance API] Update Scheduled PaymentInstance',
+  props<{ journalEntries: any }>(),
+);
+
+export const UpdateScheduledPaymentInstanceSuccess = createAction(
+  '[PaymentInstance API] Update Scheduled PaymentInstance Success',
+  props<{ paymentInstances: PaymentInstance[] }>(),
+);
+
 export const UpdatePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Update PaymentInstance Success',
   props<{ paymentInstance: PaymentInstance }>(),
@@ -206,7 +216,9 @@ export const PaymentInstanceActions = {
   CreateRegularPaymentInstanceSuccess,
   CreateRegularPaymentInstanceFail,
   UpdatePaymentInstance,
+  UpdateScheduledPaymentInstance,
   UpdatePaymentInstanceSuccess,
+  UpdateScheduledPaymentInstanceSuccess,
   UpdatePaymentInstanceFail,
   DeletePaymentInstanceJournalEntry,
   DeletePaymentInstanceJournalEntrySuccess,

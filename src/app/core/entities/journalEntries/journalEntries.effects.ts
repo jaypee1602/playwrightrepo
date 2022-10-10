@@ -4,8 +4,10 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
+import { RefObjectsApiService } from '@app/core/services';
+import { JournalEntriesApiService } from '@app/core/services/api/journal-entries.api.service';
 import { JournalEntriesActions } from './journalEntries.actions';
+import * as paymentInstanceAction from '../paymentInstance/paymentInstance.actions';
 
 @Injectable()
 export class JournalEntriesEffects {
@@ -13,7 +15,7 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.CreateNewExportContainer),
       mergeMap(({ refObjectId, yearMonth }) =>
-        this.apiService.createJournalEntryExportContainer(refObjectId, yearMonth).pipe(
+        this.refObjectsApiService.createJournalEntryExportContainer(refObjectId, yearMonth).pipe(
           mergeMap((journalEntryContainer) => [
             JournalEntriesActions.CreateNewExportContainerSuccess({
               journalEntryContainer,
@@ -33,7 +35,7 @@ export class JournalEntriesEffects {
         JournalEntriesActions.SaveExportContainerCsv,
       ),
       mergeMap(({ journalEntryContainer }) =>
-        this.apiService
+        this.refObjectsApiService
           .getJournalEntryExportCsvString(journalEntryContainer.refObjectId, journalEntryContainer.id)
           .pipe(
             map(({ body: csv, filename }) =>
@@ -71,7 +73,7 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.LoadExportContainers),
       mergeMap(({ refObjectId }) =>
-        this.apiService.getJournalEntryExportContainers(refObjectId).pipe(
+        this.refObjectsApiService.getJournalEntryExportContainers(refObjectId).pipe(
           map((journalEntryContainers) =>
             JournalEntriesActions.LoadExportContainersSuccess({
               journalEntryContainers,
@@ -89,12 +91,12 @@ export class JournalEntriesEffects {
       mergeMap(({ infoUnitId, refObjectId, page, size }) => {
         const getHandler = () => {
           if (infoUnitId) {
-            return this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
+            return this.journalEntriesApiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
           }
           if (refObjectId) {
-            return this.apiService.getJournalEntriesByRefObjectId(refObjectId, page, size);
+            return this.journalEntriesApiService.getJournalEntriesByRefObjectId(refObjectId, page, size);
           }
-          return this.apiService.getAllJournalEntries();
+          return this.journalEntriesApiService.getAllJournalEntries();
         };
         return getHandler().pipe(
           map(({ journalEntries, pageable }) =>
@@ -120,8 +122,8 @@ export class JournalEntriesEffects {
         }
         return (
           infoUnitId > -1
-            ? this.apiService.createJournalEntries(infoUnitId, journalEntries)
-            : this.apiService.createJournalEntriesByRefObjectId(refObjectId, journalEntries)
+            ? this.journalEntriesApiService.createJournalEntries(infoUnitId, journalEntries)
+            : this.journalEntriesApiService.createJournalEntriesByRefObjectId(refObjectId, journalEntries)
         ).pipe(
           map((result) => {
             if (resolve) {
@@ -148,7 +150,7 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntry),
       switchMap(({ journalEntry, resolve }) =>
-        this.apiService.updateJournalEntry(journalEntry).pipe(
+        this.journalEntriesApiService.updateJournalEntry(journalEntry).pipe(
           map((updatedJournalEntry) => {
             if (resolve) {
               resolve(true);
@@ -172,7 +174,7 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntries),
       switchMap(({ journalEntries }) =>
-        this.apiService.updateJournalEntries(journalEntries).pipe(
+        this.journalEntriesApiService.updateJournalEntries(journalEntries).pipe(
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
@@ -184,11 +186,22 @@ export class JournalEntriesEffects {
     ),
   );
 
+  onUpdateJournalEntriesSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
+      map(({ journalEntries }) =>
+        paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
+          refObjectId: journalEntries[0]?.refObjectId,
+        }),
+      ),
+    ),
+  );
+
   deleteJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.DeleteJournalEntries),
       switchMap(({ entryIds, resolve, notify }) =>
-        this.apiService.deleteJournalEntries(entryIds).pipe(
+        this.journalEntriesApiService.deleteJournalEntries(entryIds).pipe(
           map(() => {
             if (resolve) {
               resolve(true);
@@ -218,7 +231,7 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.GetJournalEntryById),
       mergeMap(({ id }) =>
-        this.apiService.getJournalEntryById(id).pipe(
+        this.journalEntriesApiService.getJournalEntryById(id).pipe(
           map((journalEntry) => JournalEntriesActions.GetJournalEntryByIdSuccess({ journalEntry })),
           catchError((error) => of(JournalEntriesActions.GetJournalEntryByIdFail({ error }))),
         ),
@@ -228,7 +241,8 @@ export class JournalEntriesEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService,
+    private journalEntriesApiService: JournalEntriesApiService,
+    private refObjectsApiService: RefObjectsApiService,
     private utilsService: UtilsService,
     private languageService: LanguageService,
   ) {}

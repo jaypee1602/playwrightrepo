@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, catchError, concatMap, switchMap } from 'rxjs/operators';
-import { ApiService } from '@app/core/services/api.service';
 import { of } from 'rxjs';
 import { UserRights, UserSettings } from '@app/core/models';
+import { UsersApiService } from '@app/core/services';
 import * as MyUserActions from './my-user.actions';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class MyUserEffects {
   loadMyUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MyUserActions.MyUserLoad),
-      concatMap(() => this.apiService.getMyUser()),
+      concatMap(() => this.usersApiService.getMyUser()),
       map((user) => MyUserActions.MyUserLoadSuccess({ user })),
       catchError((error) => of(MyUserActions.MyUserLoadFail({ error }))),
     ),
@@ -20,7 +20,7 @@ export class MyUserEffects {
   getUserRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MyUserActions.MyUserRightsLoad),
-      switchMap(({ user }) => this.apiService.getUserRights(user.id)),
+      switchMap(({ user }) => this.usersApiService.getUserRights(user.id)),
       map((userRights: UserRights) => MyUserActions.MyUserRightsLoadSuccess({ userRights })),
       catchError((error) => of(MyUserActions.MyUserRightsLoadFail({ error }))),
     ),
@@ -29,7 +29,7 @@ export class MyUserEffects {
   getUserSettings$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MyUserActions.MyUserSettingsLoad),
-      switchMap(() => this.apiService.getAllUserSettings()),
+      switchMap(() => this.usersApiService.getAllUserSettings()),
       map((userSettings: UserSettings) => MyUserActions.MyUserSettingsLoadSuccess({ userSettings })),
       catchError((error) => of(MyUserActions.MyUserSettingsLoadFail({ error }))),
     ),
@@ -39,7 +39,7 @@ export class MyUserEffects {
     this.actions$.pipe(
       ofType(MyUserActions.MyUserSettingsUpdate),
       switchMap(({ userSettings }) =>
-        this.apiService.setAllUserSettings(userSettings).pipe(
+        this.usersApiService.setAllUserSettings(userSettings).pipe(
           map((newUserSettings: UserSettings) =>
             MyUserActions.MyUserSettingsUpdateSuccess({ userSettings: newUserSettings }),
           ),
@@ -49,5 +49,5 @@ export class MyUserEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(private actions$: Actions, private usersApiService: UsersApiService) {}
 }

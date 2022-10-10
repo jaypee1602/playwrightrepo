@@ -1,0 +1,62 @@
+import { Injectable } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import {
+  EntityActions,
+  getInfoUnitById,
+  getInfoUnitIsBumped,
+  getInfoUnitIsUpdating,
+  getInfoUnitsAll,
+  getInfoUnitsByStatusRange,
+  getInfoUnitsIsLoading,
+} from '@app/core/entities';
+import { Observable } from 'rxjs';
+import { InformationUnit } from '@app/core/models';
+import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class InfoUnitFacadeService {
+  constructor(private store: Store<State>) {}
+
+  public loadInfoUnits(min?: string, max?: string): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max }));
+  }
+
+  public loadInfoUnitById(infoUnitId: number): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
+  }
+
+  public getInfoUnitIsUpdating(): Observable<boolean> {
+    return this.store.select(getInfoUnitIsUpdating);
+  }
+
+  public getInfoUnitsIsLoading(): Observable<boolean> {
+    return this.store.select(getInfoUnitsIsLoading);
+  }
+
+  public getInfoUnitIsBumped(): Observable<boolean> {
+    return this.store.select(getInfoUnitIsBumped);
+  }
+
+  public getInfoUnitsByStatusRange(min?: string, max?: string) {
+    return this.store.select(getInfoUnitsByStatusRange, { min, max });
+  }
+
+  public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
+    return this.store.select(getInfoUnitById, infoUnitId);
+  }
+
+  public getInfoUnits(): Observable<InformationUnit[]> {
+    return this.store.select(getInfoUnitsAll);
+  }
+
+  public getSelectedInformationUnitId(): Observable<number> {
+    return this.store.select(getSelectedInformationUnitId);
+  }
+
+  public getSelectedInformationUnit(): Observable<InformationUnit> {
+    return this.store.select(getSelectedInformationUnit);
+  }
+}

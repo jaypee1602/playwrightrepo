@@ -8,6 +8,8 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
+import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
+import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import * as actions from './bank-accounting.actions';
 import { BankService } from '../settings/payments/services/bank/bank.service';
 
@@ -19,7 +21,7 @@ export class BankAccountingEffects {
         EntityActions.MatchingsActions.CreateMatchingSuccess,
         EntityActions.MatchingsActions.DeleteMatchingSuccess,
       ),
-      map(() => EntityActions.InfoUnitsActions.loadInfoUnits()),
+      map(() => EntityActions.InfoUnitsActions.loadInfoUnits({})),
     ),
   );
 
@@ -45,7 +47,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.createTransaction),
       switchMap(({ cashBookTransaction, cashBookId }) =>
-        this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId).pipe(
+        this.cashBookApiService.createCashBookTransaction(cashBookTransaction, cashBookId).pipe(
           map((createdCashBookTransaction) =>
             actions.createTransactionSuccess({ cashBookTransaction: createdCashBookTransaction }),
           ),
@@ -59,7 +61,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.loadCashBookTransactions),
       switchMap(({ cashBookId }) =>
-        this.apiService.getCashBookTransactions(cashBookId).pipe(
+        this.cashBookApiService.getCashBookTransactions(cashBookId).pipe(
           map((cashBookTransactions) => actions.loadCashBookTransactionsSuccess({ cashBookTransactions })),
           catchError((error) => of(actions.loadCashBookTransactionsFail({ error }))),
         ),
@@ -71,7 +73,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.createPayment),
       switchMap(({ callbackUrlBasePath, finApiBankAccountId, positions }) =>
-        this.apiService.createPayment(callbackUrlBasePath, finApiBankAccountId, positions).pipe(
+        this.bankAccountsApiService.createPayment(callbackUrlBasePath, finApiBankAccountId, positions).pipe(
           map(({ url }) => actions.createPaymentSuccess({ webFormUri: url })),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
@@ -124,7 +126,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.getPayments),
       switchMap(() =>
-        this.apiService.getPayments().pipe(
+        this.bankAccountsApiService.getPayments().pipe(
           map((payments) => actions.getPaymentsSuccess({ payments })),
           catchError((error) => of(actions.getPaymentsFail({ error }))),
         ),
@@ -136,7 +138,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.loadAssignedTransaction),
       switchMap(({ id }) =>
-        this.apiService.getTransactionById(id).pipe(
+        this.bankAccountsApiService.getTransactionById(id).pipe(
           map((transaction) => actions.loadAssignedTransactionSuccess({ assignedTransaction: transaction })),
           catchError((error) => of(actions.loadAssignedTransactionFail({ error }))),
         ),
@@ -148,6 +150,8 @@ export class BankAccountingEffects {
     private store: Store<State>,
     private actions$: Actions,
     private apiService: ApiService,
+    private bankAccountsApiService: BankAccountsApiService,
+    private cashBookApiService: CashBookApiService,
     private utilsService: UtilsService,
     private storeService: StoreService,
     private bankService: BankService,

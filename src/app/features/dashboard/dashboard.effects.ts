@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { switchMap, map, catchError } from 'rxjs/operators';
-import { ApiService } from '@app/core/services';
+import { RefObjectsApiService } from '@app/core/services';
 import { of } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -13,7 +13,7 @@ export class DashboardEffects {
     this.actions$.pipe(
       ofType(actions.BatchTotalAmountAccounts),
       switchMap(({ refObjectIds, startDate, endDate, provideMonthAmounts }) =>
-        this.apiService
+        this.refObjectsApiService
           .getBatchTotalAmountAccounts(refObjectIds, startDate, endDate, provideMonthAmounts)
           .pipe(
             map((totalAmountAccounts) => actions.BatchTotalAmountAccountsSuccess({ totalAmountAccounts })),
@@ -23,5 +23,9 @@ export class DashboardEffects {
     ),
   );
 
-  constructor(private store: Store<State>, private actions$: Actions, private apiService: ApiService) {}
+  constructor(
+    private store: Store<State>,
+    private actions$: Actions,
+    private refObjectsApiService: RefObjectsApiService,
+  ) {}
 }

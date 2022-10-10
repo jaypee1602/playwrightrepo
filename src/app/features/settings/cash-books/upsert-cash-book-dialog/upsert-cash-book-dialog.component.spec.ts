@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
@@ -16,7 +16,7 @@ describe('CreateCashBookDialogComponent', () => {
       TestBed.configureTestingModule({
         declarations: [UpsertCashBookDialogComponent, CashBookFieldsComponent],
         imports: [
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
           RefObjectSelectModule,

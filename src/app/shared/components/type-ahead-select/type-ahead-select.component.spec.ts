@@ -1,4 +1,4 @@
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -12,7 +12,7 @@ describe('GenericTypeAheadSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: GenericTypeAheadSelectComponent,
     imports: [
-      NoopAnimationsModule,
+      BrowserAnimationsModule,
       ReactiveFormsModule,
       MatSelectModule,
       MatProgressSpinnerModule,

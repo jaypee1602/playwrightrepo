@@ -2,13 +2,12 @@ import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
-import { ApiService } from '@app/core/services';
-import { getInfoUnitsByStatusRange } from '@app/core/entities';
+import { InformationUnitsApiService } from '@app/core/services';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
 import { InfoUnitStatusString } from '@app/core/models';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import * as actions from './unifiedProcessView.actions';
-import { getSelectedInformationUnitId } from './unifiedProcessView.selectors';
 
 @Injectable()
 export class UnifiedProcessViewEffects {
@@ -17,12 +16,12 @@ export class UnifiedProcessViewEffects {
       ofType(actions.selectNextInformationUnit),
       map(({ order }) => order),
       withLatestFrom(
-        this.store.select(getSelectedInformationUnitId),
+        this.infoUnitFacadeService.getSelectedInformationUnitId(),
         // making sure that we only navigating between the infoUnit's that visible at UPV
-        this.store.select(getInfoUnitsByStatusRange, {
-          min: InfoUnitStatusString.UPLOADED,
-          max: InfoUnitStatusString.SERVICE_VALIDATED,
-        }),
+        this.infoUnitFacadeService.getInfoUnitsByStatusRange(
+          InfoUnitStatusString.UPLOADED,
+          InfoUnitStatusString.SERVICE_VALIDATED,
+        ),
       ),
       // leaving only infoUnits ids
       map(([order, selectedInfoUnitId, infoUnits]) => [
@@ -44,7 +43,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentsLoad),
       switchMap((payload) =>
-        this.apiService.getInfoUnitComments(payload.infoUnitId).pipe(
+        this.informationUnitsApiService.getInfoUnitComments(payload.infoUnitId).pipe(
           map((comments) => actions.infoUnitCommentsLoadSuccess({ comments })),
           catchError((error) =>
             of(
@@ -62,7 +61,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentAdd),
       switchMap((payload) =>
-        this.apiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
+        this.informationUnitsApiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
           map((comment) => actions.infoUnitCommentAddSuccess({ comment })),
           catchError((error) =>
             of(
@@ -80,7 +79,7 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentDelete),
       switchMap((payload) =>
-        this.apiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
+        this.informationUnitsApiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
           map(() =>
             actions.infoUnitCommentDeleteSuccess({
               commentId: payload.commentId,
@@ -98,5 +97,10 @@ export class UnifiedProcessViewEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
+  constructor(
+    private actions$: Actions,
+    private informationUnitsApiService: InformationUnitsApiService,
+    private store: Store<State>,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {}
 }

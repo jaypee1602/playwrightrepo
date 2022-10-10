@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
+import { RefObjectsApiService } from '@app/core/services';
 import * as actions from './costCenters.actions';
 
 @Injectable()
@@ -11,7 +12,7 @@ export class CostCentersEffects {
     this.actions$.pipe(
       ofType(actions.CostCentersLoad),
       switchMap(({ refObjectId }) =>
-        this.apiService.getAllCostCenters(refObjectId).pipe(
+        this.refObjectsApiService.getAllCostCenters(refObjectId).pipe(
           map((costCentersData) => actions.CostCentersLoadSuccess({ refObjectId, costCentersData })),
           catchError((error) => of(actions.CostCentersLoadFail({ error }))),
         ),
@@ -23,7 +24,7 @@ export class CostCentersEffects {
     this.actions$.pipe(
       ofType(actions.UpsertCostCenter),
       switchMap(({ refObjectId, costCenter }) =>
-        this.apiService.upsertCostCenter(refObjectId, costCenter).pipe(
+        this.refObjectsApiService.upsertCostCenter(refObjectId, costCenter).pipe(
           map((data) => {
             this.apiService.closeCostCenterPopUp.next(true);
             return actions.UpsertCostCenterSuccess({
@@ -41,7 +42,7 @@ export class CostCentersEffects {
     this.actions$.pipe(
       ofType(actions.DeleteCostCenter),
       mergeMap(({ refObjectId, costCenterId }) =>
-        this.apiService.deleteCostCenter(refObjectId, costCenterId).pipe(
+        this.refObjectsApiService.deleteCostCenter(refObjectId, costCenterId).pipe(
           map(() =>
             actions.DeleteCostCenterSuccess({
               costCenterId,
@@ -54,5 +55,9 @@ export class CostCentersEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private refObjectsApiService: RefObjectsApiService,
+  ) {}
 }

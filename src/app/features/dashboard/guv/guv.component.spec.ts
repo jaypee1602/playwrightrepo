@@ -1,4 +1,4 @@
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardViewModule } from '@app/components/card-view/card-view.module';
@@ -18,7 +18,7 @@ describe('GuvComponent', () => {
         imports: [
           CardViewModule,
           RefObjectSelectModule,
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
         ],

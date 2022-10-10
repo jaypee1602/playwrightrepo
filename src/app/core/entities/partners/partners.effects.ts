@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
 import { RefObjActions } from '@app/core/entities/refObjects';
+import { PartnersApiService } from '@app/core/services';
 import { PartnersActions } from './partners.actions';
 
 @Injectable()
@@ -11,7 +11,7 @@ export class PartnersEffects {
   loadPartners$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PartnersActions.PartnersLoad),
-      mergeMap(() => this.apiService.getPartners()),
+      mergeMap(() => this.partnersApiService.getPartners()),
       map((partners) => PartnersActions.PartnersLoadSuccess({ partners })),
       catchError((error) => of(PartnersActions.PartnersLoadFail({ error }))),
     ),
@@ -21,7 +21,7 @@ export class PartnersEffects {
     this.actions$.pipe(
       ofType(PartnersActions.UpsertPartner),
       switchMap(({ partner }) =>
-        this.apiService.upsertPartner(partner).pipe(
+        this.partnersApiService.upsertPartner(partner).pipe(
           map((updatedPartner) => PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner })),
           catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
         ),
@@ -33,7 +33,7 @@ export class PartnersEffects {
     this.actions$.pipe(
       ofType(PartnersActions.DeletePartner),
       mergeMap(({ id }) =>
-        this.apiService.deletePartner(id).pipe(
+        this.partnersApiService.deletePartner(id).pipe(
           map(() =>
             PartnersActions.DeletePartnerSuccess({
               id,
@@ -53,5 +53,5 @@ export class PartnersEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(private actions$: Actions, private partnersApiService: PartnersApiService) {}
 }

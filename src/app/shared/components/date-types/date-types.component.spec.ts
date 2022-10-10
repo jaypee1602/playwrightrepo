@@ -2,7 +2,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatNativeDateModule } from '@angular/material/core';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { DateTypesComponent } from './date-types.component';
 
@@ -15,7 +15,7 @@ describe('DateTypesComponent', () => {
       TestBed.configureTestingModule({
         declarations: [DateTypesComponent],
         imports: [
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
           MatNativeDateModule,

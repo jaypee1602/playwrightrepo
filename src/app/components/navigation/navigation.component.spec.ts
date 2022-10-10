@@ -1,7 +1,7 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { LayoutModule } from '@angular/cdk/layout';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FileUploadModule } from '@app/components/file-upload/file-upload.module';
 import { RouterTestingModule } from '@angular/router/testing';
 import { StoreModule } from '@ngrx/store';
@@ -18,7 +18,7 @@ describe('NavigationComponent', () => {
     component: NavigationComponent,
     declarations: [ProfileComponent, TasksNotificationsComponent],
     imports: [
-      NoopAnimationsModule,
+      BrowserAnimationsModule,
       SharedTestModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {
         metaReducers: fromStore.metaReducers,

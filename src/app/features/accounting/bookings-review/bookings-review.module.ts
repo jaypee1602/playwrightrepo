@@ -10,16 +10,8 @@ import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings
 import { EditBookingDialogModule } from './edit-booking-dialog/edit-booking-dialog.module';
 import { BookingReviewGridComponent } from './booking-review-grid/booking-review-grid.component';
 
-// eslint-disable-next-line max-len
-import { InformationUnitEditDialogComponent } from './edit-booking-dialog/information-unit-edit-dialog/information-unit-edit-dialog.component';
-
 @NgModule({
-  declarations: [
-    BookingsReviewComponent,
-    BookingsReviewFilterComponent,
-    BookingReviewGridComponent,
-    InformationUnitEditDialogComponent,
-  ],
+  declarations: [BookingsReviewComponent, BookingsReviewFilterComponent, BookingReviewGridComponent],
   imports: [
     SharedModule,
     RefObjectSelectModule,
@@ -29,11 +21,6 @@ import { InformationUnitEditDialogComponent } from './edit-booking-dialog/inform
     TealUIModule,
     EditBookingDialogModule,
   ],
-  exports: [
-    BookingsReviewComponent,
-    BookingsReviewFilterComponent,
-    BookingReviewGridComponent,
-    InformationUnitEditDialogComponent,
-  ],
+  exports: [BookingsReviewComponent, BookingsReviewFilterComponent, BookingReviewGridComponent],
 })
 export class BookingsReviewModule {}

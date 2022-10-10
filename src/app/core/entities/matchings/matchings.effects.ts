@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
 import { Matching } from '@app/core/models';
+import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { MatchingApiService } from '@app/core/services';
 import * as actions from './matchings.actions';
 
 @Injectable()
@@ -12,7 +13,7 @@ export class MatchingsEffects {
     this.actions$.pipe(
       ofType(actions.LoadMatchings),
       switchMap(() =>
-        this.apiService.getMatching().pipe(
+        this.matchingApiService.getMatching().pipe(
           map((matchings: Matching[]) => actions.LoadMatchingsSuccess({ matchings })),
           catchError((error) => of(actions.LoadMatchingsFail({ error }))),
         ),
@@ -24,7 +25,7 @@ export class MatchingsEffects {
     this.actions$.pipe(
       ofType(actions.CreateMatching),
       mergeMap(({ paymentInstanceIds, transactionIds, differenceAction, refObjectId }) =>
-        this.apiService.createMatching({ paymentInstanceIds, transactionIds, differenceAction }).pipe(
+        this.matchingApiService.createMatching({ paymentInstanceIds, transactionIds, differenceAction }).pipe(
           map((matching) => actions.CreateMatchingSuccess({ matching, refObjectId })),
           catchError((error) => of(actions.CreateMatchingFail({ error }))),
         ),
@@ -50,7 +51,7 @@ export class MatchingsEffects {
     this.actions$.pipe(
       ofType(actions.DeleteMatching),
       mergeMap(({ id, refObjectId }) =>
-        this.apiService.deleteMatching(id).pipe(
+        this.matchingApiService.deleteMatching(id).pipe(
           map(() => actions.DeleteMatchingSuccess({ id, refObjectId })),
           catchError((error) => of(actions.DeleteMatchingFail({ error }))),
         ),
@@ -62,7 +63,7 @@ export class MatchingsEffects {
     this.actions$.pipe(
       ofType(actions.loadMatchingTransactions),
       switchMap(({ transactionIds }) =>
-        this.apiService.getBatchTransactions(transactionIds).pipe(
+        this.bankAccountsApiService.getBatchTransactions(transactionIds).pipe(
           map((transactions) => actions.loadMatchingTransactionsSuccess({ transactions })),
           catchError((error) => of(actions.loadMatchingTransactionsFail({ error }))),
         ),
@@ -70,5 +71,9 @@ export class MatchingsEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(
+    private actions$: Actions,
+    private bankAccountsApiService: BankAccountsApiService,
+    private matchingApiService: MatchingApiService,
+  ) {}
 }

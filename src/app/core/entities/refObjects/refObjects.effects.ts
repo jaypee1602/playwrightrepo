@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
+import { RefObjectsApiService } from '@app/core/services';
 import { RefObjActions } from './refObjects.actions';
 
 @Injectable()
@@ -10,7 +11,7 @@ export class RefObjEffects {
   loadRefObjects$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.RefObjLoad),
-      concatMap(() => this.apiService.getAllRefObjects()),
+      concatMap(() => this.refObjectsApiService.getAllRefObjects()),
       map((refObjects) => RefObjActions.RefObjLoadSuccess({ refObjects })),
       catchError((error) => of(RefObjActions.RefObjLoadFail({ error }))),
     ),
@@ -19,7 +20,7 @@ export class RefObjEffects {
   createRefObject$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.CreateRefObject),
-      mergeMap(({ refObject }) => this.apiService.createRefObject(refObject)),
+      mergeMap(({ refObject }) => this.refObjectsApiService.createRefObject(refObject)),
       map((refObject) => RefObjActions.CreateRefObjectSuccess({ refObject })),
       catchError((error) => of(RefObjActions.CreateRefObjectFail({ error }))),
     ),
@@ -29,7 +30,7 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.DeleteRefObject),
       switchMap(({ id }) =>
-        this.apiService.deleteRefObject(id).pipe(
+        this.refObjectsApiService.deleteRefObject(id).pipe(
           map(() =>
             RefObjActions.DeleteRefObjectSuccess({
               id,
@@ -45,7 +46,7 @@ export class RefObjEffects {
   updateRefObject$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.UpdateRefObject),
-      mergeMap(({ refObject }) => this.apiService.updateRefObject(refObject)),
+      mergeMap(({ refObject }) => this.refObjectsApiService.updateRefObject(refObject)),
       map((refObject) => RefObjActions.UpdateRefObjectSuccess({ refObject })),
       catchError((error) => of(RefObjActions.UpdateRefObjectFail({ error }))),
     ),
@@ -59,7 +60,7 @@ export class RefObjEffects {
         RefObjActions.DeleteRefObjectSuccess,
         RefObjActions.UpdateRefObjectSuccess,
       ),
-      switchMap(() => this.apiService.getAllRefObjects()),
+      switchMap(() => this.refObjectsApiService.getAllRefObjects()),
       map((refObjects) => RefObjActions.RefObjLoadSuccess({ refObjects })),
       catchError((error) => of(RefObjActions.RefObjLoadFail({ error }))),
     ),
@@ -93,7 +94,7 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.loadBookingAccounts),
       mergeMap(({ refObjectId }) =>
-        this.apiService.getAccountsByRefObjectId(refObjectId).pipe(
+        this.refObjectsApiService.getAccountsByRefObjectId(refObjectId).pipe(
           map(({ accounts }) => RefObjActions.loadBookingAccountsSuccess({ refObjectId, accounts })),
           catchError((error) => of(RefObjActions.loadBookingAccountsFail({ error }))),
         ),
@@ -105,7 +106,7 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.loadBookingAccountsTotals),
       mergeMap(({ refObjectId, startDate, endDate }) =>
-        this.apiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
+        this.refObjectsApiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
           map((totals) =>
             RefObjActions.loadBookingAccountsTotalsSuccess({
               refObjectId,
@@ -124,7 +125,7 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.loadAccountCategories),
       mergeMap(({ refObjectId, startDate, endDate }) =>
-        this.apiService.getAccountCategoriesAmounts(refObjectId, startDate, endDate).pipe(
+        this.refObjectsApiService.getAccountCategoriesAmounts(refObjectId, startDate, endDate).pipe(
           map((totals) =>
             RefObjActions.loadAccountCategoriesSuccess({
               refObjectId,
@@ -143,7 +144,7 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.loadGuvAccounts),
       mergeMap(({ refObjectId, startDate, endDate }) =>
-        this.apiService.getGuvAmounts(refObjectId, startDate, endDate).pipe(
+        this.refObjectsApiService.getGuvAmounts(refObjectId, startDate, endDate).pipe(
           map((totals) =>
             RefObjActions.loadGuvAccountsSuccess({
               refObjectId,
@@ -158,5 +159,9 @@ export class RefObjEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private refObjectsApiService: RefObjectsApiService,
+  ) {}
 }

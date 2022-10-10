@@ -1,7 +1,7 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { of } from 'rxjs';
 
@@ -32,7 +32,7 @@ describe('CommentDialogComponent', () => {
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,
           }),
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
         ],

@@ -15,3 +15,8 @@ export * from './ref-object.service';
 export * from './accounts.service';
 export * from './journal-entry.service';
 export * from './info-unit-summary.service';
+export * from './api/information-units.api.service';
+export * from './api/users.api.service';
+export * from './api/partners.api.service';
+export * from './api/ref-objects.api.service';
+export * from './api/matching.api.service';

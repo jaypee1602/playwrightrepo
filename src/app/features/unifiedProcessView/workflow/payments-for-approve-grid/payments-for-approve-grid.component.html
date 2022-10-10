@@ -27,7 +27,7 @@
       <mat-label translate>journalEntry.dueDate</mat-label>
     </th>
     <td mat-cell *matCellDef="let element">{{
-      element?.executionDateTime ? element?.executionDateTime : element?.journalEntries[0]?.serviceDateEnd | localizedDate}} </td>
+      element?.executionDateTime ? element?.executionDateTime : element?.dueDate | localizedDate}} </td>
   </ng-container>
 
   <!-- Account Column -->

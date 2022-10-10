@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { NavigationModule } from '@app/components/navigation/navigation.module';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthGuard, InitGuard, TenantGuard, AdminGuard } from '@app/core/guards';
 import { ErrorsInterceptor } from '@app/core/interceptors/errors.interceptor';
@@ -30,7 +30,7 @@ import { WINDOW_PROVIDERS } from './core/services/window.service';
   declarations: [AppComponent],
   imports: [
     BrowserModule,
-    NoopAnimationsModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
     CoreModule,
     NavigationModule,

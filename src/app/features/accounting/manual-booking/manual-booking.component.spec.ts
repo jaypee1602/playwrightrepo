@@ -1,7 +1,7 @@
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -23,7 +23,7 @@ describe('ManualBookingComponent', () => {
         declarations: [ManualBookingComponent, JournalEntriesGridComponent, PositionsGridComponent],
         imports: [
           SharedTestModule.forRoot(),
-          NoopAnimationsModule,
+          BrowserAnimationsModule,
           MatDialogModule,
           TranslateModule.forRoot(),
           MatSnackBarModule,

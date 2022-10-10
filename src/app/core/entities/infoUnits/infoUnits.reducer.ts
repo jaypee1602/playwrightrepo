@@ -22,7 +22,7 @@ const reducer = createReducer(
     isLoading: true,
   })),
   on(InfoUnitsActions.loadInfoUnitsSuccess, (state, { infoUnits }) =>
-    adapter.upsertMany(infoUnits, { ...state, isLoading: false }),
+    adapter.setAll(infoUnits, { ...state, isLoading: false }),
   ),
   on(InfoUnitsActions.loadInfoUnitsFail, (state) => ({
     ...state,

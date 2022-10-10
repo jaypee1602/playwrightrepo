@@ -2,7 +2,7 @@
 
 exports[`NotificationComponent should match snapshot with action name 1`] = `
 <do-notification
-  __ngContext__={[Function LContext]}
+  __ngContext__={[Function Number]}
   action={[Function String]}
   data={[Function Object]}
   duration="NaN"
@@ -113,7 +113,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
 
 exports[`NotificationComponent should match snapshot without params 1`] = `
 <do-notification
-  __ngContext__={[Function LContext]}
+  __ngContext__="0"
   action="undefined"
   data={[Function Object]}
   duration="NaN"

@@ -6,10 +6,11 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { getCategoriesAll, getInfoUnitsAll, getInfoUnitsIsLoading } from '@app/core/entities';
-import { InfoUnitService, InfoUnitSummaryService } from '@app/core/services';
+import { getCategoriesAll } from '@app/core/entities';
+import { InfoUnitSummaryService } from '@app/core/services';
 import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -37,11 +38,11 @@ export class DocumentsComponent {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private infoUnitService: InfoUnitService,
     private translateService: TranslateService,
     private route: ActivatedRoute,
     private router: Router,
     private infoUnitSummaryService: InfoUnitSummaryService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     store
       .select(getCategoriesAll)
@@ -57,10 +58,9 @@ export class DocumentsComponent {
         }
       });
 
-    this.isLoading$ = store.select(getInfoUnitsIsLoading);
-
-    this.store
-      .select(getInfoUnitsAll)
+    this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+    this.infoUnitFacadeService
+      .getInfoUnits()
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         this.informationUnits = infoUnits;

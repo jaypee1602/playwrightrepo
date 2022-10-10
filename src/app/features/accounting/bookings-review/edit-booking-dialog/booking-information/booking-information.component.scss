@@ -1,5 +1,4 @@
 .general-info {
-  width: 100%;
   margin-bottom: 60px;
 
   &_title {
@@ -33,10 +32,17 @@
     gap: 8px;
     align-items: baseline;
     margin-bottom: 24px;
+    justify-content: space-between;
 
     h5 {
       font-size: 16px;
       color: #022624;
+    }
+
+    &-label {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
     }
 
     &-badge {
@@ -49,9 +55,9 @@
 }
 
 .info_content {
-  display: flex;
-  justify-content: space-between;
-  width: 95%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
 
   &-category {
     display: flex;
@@ -71,3 +77,16 @@
     }
   }
 }
+
+.no-gutters {
+  margin-right: 0;
+  margin-left: 0;
+
+  > .col,
+  > [class*="col-"] {
+    padding-right: 8px;
+    padding-left: 0px;
+  }
+}
+
+

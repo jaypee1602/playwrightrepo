@@ -16,8 +16,8 @@ import {
   Partner,
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
-import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
 import { JournalEntryService } from './journal-entry.service';
 import { UtilsService } from './utils.service';
 
@@ -28,16 +28,15 @@ export class InfoUnitService {
   constructor(
     private store: Store<State>,
     private apiService: ApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
-  ) {
-    this.loadInfoUnits();
-  }
+  ) {}
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
-    const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
+    const api$ = this.informationUnitsApiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(
       (response) =>
         this.store.dispatch(
@@ -81,12 +80,8 @@ export class InfoUnitService {
         .filter((item) => item.debitPositions[0].amount)
         .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
         .map((item) => {
-          const { refObjectId, category } = infoUnit;
+          const { refObjectId } = infoUnit;
           const newItem = { ...item, refObjectId };
-          const target = this.isCategoryDirectionReversed(category)
-            ? newItem.debitPositions[0]
-            : newItem.creditPositions[0];
-          target.bookingAccountId = partner?.bookingAccountId ?? null;
           return newItem;
         });
 
@@ -116,10 +111,15 @@ export class InfoUnitService {
           const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
           const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
-          const scheduledJournalEntriesId = infoUnit.accounting.scheduledPaymentInstanceIds?.length;
+          const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-          if (regularPaymentInstanceId || scheduledJournalEntriesId) {
+          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
+            scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
+          );
+          if (scheduledJournalEntriesToUpdate?.length) {
+            this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);
+          }
+          if (regularPaymentInstanceId) {
             this.paymentInstanceFacadeService.updatePymentInstance(
               regularPaymentInstanceId,
               {
@@ -128,7 +128,7 @@ export class InfoUnitService {
               },
               isbookingsReview,
             );
-          } else {
+          } else if (!scheduledJournalEntriesToUpdate?.length) {
             this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
           }
         }
@@ -141,7 +141,7 @@ export class InfoUnitService {
   }
 
   deleteInfoUnit(id: number): Observable<InformationUnit> {
-    const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
+    const api$ = this.informationUnitsApiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }
@@ -182,13 +182,5 @@ export class InfoUnitService {
 
   getFileDataStreamUrl(id: number): string {
     return this.apiService.getFileDataStreamUrl(id);
-  }
-
-  loadInfoUnits(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-  }
-
-  getInfoInitById(infoUnitId: number): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
   }
 }

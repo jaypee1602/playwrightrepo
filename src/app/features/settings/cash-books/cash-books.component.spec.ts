@@ -4,7 +4,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
@@ -25,7 +25,7 @@ describe('CashBooksComponent', () => {
       imports: [
         SharedTestModule.forRoot(),
         RouterModule.forRoot([]),
-        NoopAnimationsModule,
+        BrowserAnimationsModule,
         RefObjectSelectModule,
         CardViewModule,
         MatDialogModule,
