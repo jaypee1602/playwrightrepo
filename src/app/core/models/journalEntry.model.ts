@@ -12,6 +12,7 @@ export interface JournalEntry extends JournalEntryDTO {
   informationUnitId?: number;
   lineItemValues: JournalEntryLineItems;
   taxType?: string;
+  vatType?: string;
 }
 
 export interface JournalEntryLineItems {

@@ -522,6 +522,7 @@ export class FormService {
       betrag: entry.lineItemValues.gross,
       status,
       taxDeductionQuota,
+      vatType: entry.vatType,
     };
   }
 
