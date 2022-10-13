@@ -432,9 +432,9 @@ export class FormService {
         isRecurring,
         recurrences,
         period,
-        executionDate,
-        scheduledServiceDateStart,
-        scheduledServiceDateEnd,
+        executionDate: this.formatDate(executionDate),
+        scheduledServiceDateStart: this.formatDate(scheduledServiceDateStart),
+        scheduledServiceDateEnd: this.formatDate(scheduledServiceDateEnd),
         internalTaxId,
       } as JournalEntry);
     });
