@@ -1,5 +1,5 @@
 import { distinctUntilChanged } from 'rxjs/operators';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormArray, FormGroup, AbstractControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
@@ -32,7 +32,7 @@ import { TranslateService } from '@ngx-translate/core';
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class DetailsRegistrationFormComponent {
+export class DetailsRegistrationFormComponent implements OnChanges {
   isDisabled = false;
 
   summ = {
@@ -43,10 +43,6 @@ export class DetailsRegistrationFormComponent {
   _defaultCost1Id: number;
 
   _defaultCost2Id: number;
-
-  _formGroup: FormGroup;
-
-  _accountingData: JournalEntryAccounting = null;
 
   private _selectedRefObjectId: number = null;
 
@@ -91,33 +87,7 @@ export class DetailsRegistrationFormComponent {
     },
   ];
 
-  @Input() set formGroup(formGroup: FormGroup) {
-    if (formGroup) {
-      this._formGroup = formGroup;
-      this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-        this.summ = this.formPositions.getRawValue().reduce(
-          (initSum, { netto, ust }) => {
-            const sum = {
-              netto: initSum.netto + netto,
-              ust: initSum.ust + ust,
-            };
-            this.totalAmountChange.emit(sum.netto + sum.ust);
-            return sum;
-          },
-          { netto: 0, ust: 0 },
-        );
-        this.formPositions.getRawValue().forEach(({ taxBookingAccountId }, i) => {
-          this.handleTaxChange(taxBookingAccountId, i);
-        });
-      });
-      const positionsArray = this.formPositions.getRawValue();
-      positionsArray.forEach((item, i) => {
-        this.nettAmountTyped[i] = item.netto;
-        this.addPositionValidationHandlers(this.formPositions.at(i));
-        this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
-      });
-    }
-  }
+  @Input() public formGroup: FormGroup;
 
   @Input() public costCenters1: CostCenter[] = [];
 
@@ -151,30 +121,7 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  @Input() set accountingData(accounting: JournalEntryAccounting) {
-    if (!accounting) {
-      return;
-    }
-
-    this._accountingData = { ...accounting };
-
-    const { serviceDateStart, serviceDateEnd } = accounting;
-    const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
-    if (year) {
-      this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
-      this.updateVatReturnDateForAllPositions();
-    }
-    if (month) {
-      this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
-      this.updateVatReturnDateForAllPositions();
-    }
-    if (serviceDateStart) {
-      this.prefillValue('serviceDateStart', serviceDateStart, '', true);
-    }
-    if (serviceDateEnd) {
-      this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
-    }
-  }
+  @Input() public accountingData: JournalEntryAccounting;
 
   @Input() public isLoading: boolean;
 
@@ -184,11 +131,11 @@ export class DetailsRegistrationFormComponent {
 
   @Input() set disabled(disabled: boolean) {
     this.isDisabled = disabled;
-    if (this._formGroup) {
+    if (this.formGroup) {
       if (disabled) {
-        this._formGroup.disable();
+        this.formGroup.disable();
       } else {
-        this._formGroup.enable();
+        this.formGroup.enable();
       }
     }
   }
@@ -215,8 +162,64 @@ export class DetailsRegistrationFormComponent {
     private translateService: TranslateService,
   ) {}
 
+  public ngOnChanges(changes: SimpleChanges): void {
+    const { formGroup } = changes;
+    if (formGroup?.currentValue) {
+      this.setFormGroupValidation();
+      this.onChangePositions();
+      this.prefillAccountingData(this.accountingData);
+    }
+  }
+
+  private setFormGroupValidation(): void {
+    const positionsArray = this.formPositions.getRawValue();
+    positionsArray.forEach((item, i) => {
+      this.nettAmountTyped[i] = item.netto;
+      this.addPositionValidationHandlers(this.formPositions.at(i));
+      this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
+    });
+  }
+
+  private onChangePositions(): void {
+    this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.summ = this.formPositions.getRawValue().reduce(
+        (initSum, { netto, ust }) => {
+          const sum = {
+            netto: initSum.netto + netto,
+            ust: initSum.ust + ust,
+          };
+          this.totalAmountChange.emit(sum.netto + sum.ust);
+          return sum;
+        },
+        { netto: 0, ust: 0 },
+      );
+      this.formPositions.getRawValue().forEach(({ taxBookingAccountId }, i) => {
+        this.handleTaxChange(taxBookingAccountId, i);
+      });
+    });
+  }
+
+  private prefillAccountingData(accounting: JournalEntryAccounting): void {
+    const { serviceDateStart, serviceDateEnd } = accounting;
+    const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
+    if (year) {
+      this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+      this.updateVatReturnDateForAllPositions();
+    }
+    if (month) {
+      this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+      this.updateVatReturnDateForAllPositions();
+    }
+    if (serviceDateStart) {
+      this.prefillValue('serviceDateStart', serviceDateStart, '', true);
+    }
+    if (serviceDateEnd) {
+      this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
+    }
+  }
+
   get formPositions(): FormArray {
-    return this._formGroup.get('positions') as FormArray;
+    return this.formGroup.get('positions') as FormArray;
   }
 
   public setValue(key: string, value: unknown, index: number): void {
@@ -247,7 +250,7 @@ export class DetailsRegistrationFormComponent {
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
     this.addPositionRecurringHandlers(this.formPositions.at(index));
-    this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
+    this.formPositions.at(index).patchValue({ ...this.accountingData, costCenter1Id, costCenter2Id });
     this.createOnlyScheduledPaymentInstancesIfRegularApproved(index);
   }
 
@@ -383,10 +386,9 @@ export class DetailsRegistrationFormComponent {
   }
 
   public prefillValue(name: string, value: string | number, subName?: string, force = false): void {
-    this.formPositions.controls.forEach((item, index) => {
-      const positionItem = subName
-        ? this.formPositions.at(index).get([name]).get([subName])
-        : this.formPositions.at(index).get([name]);
+    this.formPositions.controls.forEach((item) => {
+      const formGroup = item as FormArray;
+      const positionItem = subName ? formGroup?.controls[name]?.controls[subName] : formGroup?.controls[name];
       if (!positionItem.value || force) {
         positionItem.patchValue(value);
       }
@@ -455,7 +457,7 @@ export class DetailsRegistrationFormComponent {
 
   public onSavePaymentInstances(): void {
     this.savePaymentInstances.emit();
-    this._formGroup.markAsUntouched();
+    this.formGroup.markAsUntouched();
   }
 
   private createOnlyScheduledPaymentInstancesIfRegularApproved(index: number): void {
