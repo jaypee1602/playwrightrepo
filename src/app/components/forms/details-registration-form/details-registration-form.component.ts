@@ -200,7 +200,6 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   private prefillAccountingData(accounting: JournalEntryAccounting): void {
-    const { serviceDateStart, serviceDateEnd } = accounting;
     const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
     if (year) {
       this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
@@ -210,11 +209,11 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
       this.updateVatReturnDateForAllPositions();
     }
-    if (serviceDateStart) {
-      this.prefillValue('serviceDateStart', serviceDateStart, '', true);
+    if (accounting?.serviceDateStart) {
+      this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
     }
-    if (serviceDateEnd) {
-      this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
+    if (accounting?.serviceDateStart) {
+      this.prefillValue('serviceDateEnd', accounting?.serviceDateEnd, '', true);
     }
   }
 
