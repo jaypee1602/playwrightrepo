@@ -405,9 +405,9 @@ export class FormService {
 
       if (sourceType === JournalEntrySourceType.UPV) {
         lineItems = {
-          net: netto,
-          taxAmount: ust,
-          gross: netto + ust,
+          net: netto.toFixed(2),
+          taxAmount: ust.toFixed(2),
+          gross: (netto + ust).toFixed(2),
         };
       }
 
@@ -432,9 +432,9 @@ export class FormService {
         isRecurring,
         recurrences,
         period,
-        executionDate,
-        scheduledServiceDateStart,
-        scheduledServiceDateEnd,
+        executionDate: this.formatDate(executionDate),
+        scheduledServiceDateStart: this.formatDate(scheduledServiceDateStart),
+        scheduledServiceDateEnd: this.formatDate(scheduledServiceDateEnd),
         lineItemValues: lineItems,
         taxType,
       } as JournalEntry);
@@ -614,7 +614,6 @@ export class FormService {
       if (taxDeductionQuota === 0) {
         this.clearBookingTaxWhenQuotaIsZero(bookingFormGroup);
       }
-      // this.handleBookingFieldsWhenQuotaIsChecked(taxDeductionQuota, bookingFormGroup);
     } else {
       bookingFormGroup.get('taxBookingAccountId').enable();
     }
@@ -821,8 +820,8 @@ export class FormService {
       taxType,
       lineItemValues: {
         net: position.netto,
-        taxAmount: position.ust,
-        gross: position.betrag,
+        taxAmount: position.ust.toFixed(2),
+        gross: position.betrag.toFixed(2),
       },
       taxDeductionQuota: taxQuotaIsExist ? +currentVat / 100 : null,
       creditPositions: [...creditPositions],

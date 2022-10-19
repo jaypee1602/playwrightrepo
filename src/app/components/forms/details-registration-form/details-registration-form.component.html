@@ -1,4 +1,4 @@
-<div *ngIf="_formGroup" [formGroup]="_formGroup">
+<div [formGroup]="formGroup">
   <div formArrayName="positions" *ngFor="let position of formPositions.controls; let i = index;"
        class="position-row">
     <div [formGroupName]="i">
@@ -280,7 +280,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [disabled]="!_formGroup.touched || !_formGroup.valid"
+    [disabled]="!formGroup.touched || !formGroup.valid"
     [text]="'actions.save' | translate"
     (buttonClickHandler)="onSavePaymentInstances()">
   </teal-button>
@@ -311,7 +311,7 @@
             journalEntry.Net
           </div>
           <div class="col-sm-6 text-right">
-            <span class="summary-value">{{summ.netto | localizedCurrency: _accountingData?.currency}}</span>
+            <span class="summary-value">{{summ.netto | localizedCurrency: accountingData?.currency}}</span>
           </div>
         </div>
         <div class="row booking-summary-row" [ngClass]="{'rc-summary-row': isReverseChargeTaxGroupType}">
@@ -319,7 +319,7 @@
             journalEntry.vat2
           </div>
           <div class="col-sm-6 text-right">
-            <span class="summary-value">{{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}</span>
+            <span class="summary-value">{{summ.ust || 0 | localizedCurrency: accountingData?.currency}}</span>
           </div>
           <div
             class="tax-tooltip-wrapper"
@@ -344,7 +344,7 @@
           'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
         </div>
         <div class="col-sm-6 text-right">
-          <span class="summary-value">{{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}</span>
+          <span class="summary-value">{{(summ.netto + summ.ust || 0) | localizedCurrency: accountingData?.currency}}</span>
         </div>
       </div>
     </div>
