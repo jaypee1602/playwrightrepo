@@ -88,6 +88,14 @@ table {
       max-width: 45px;
     }
   }
+
+  .mat-row:nth-child(even){
+    background-color: #F7F9F9;
+  }
+
+  .mat-row:nth-child(odd){
+
+  }
 }
 
 .status-colum {

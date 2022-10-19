@@ -33,8 +33,13 @@
       <th mat-header-cell *matHeaderCellDef>
         <span translate>labels.status</span>
       </th>
-      <td mat-cell *matCellDef="let element" class="status-colum">
-        <div class="reviw-tag" [reviewTag]="element?.status"></div>
+      <td mat-cell *matCellDef="let element" class="status-colum"
+        >
+        <div class="reviw-tag"
+          #tag="reviewTag"
+          matTooltip="Buchungsstatus: '{{tag.generateReviewTag(element?.status)?.label}} '"
+          [reviewTag]="element?.status">
+        </div>
       </td>
     </ng-container>
 
@@ -43,10 +48,23 @@
         <span translate>views.bookingReview.type</span>
       </th>
       <td mat-cell *matCellDef="let element" class="types-icons">
-        <mat-icon *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
-        <div class="regular-type" *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.REGULAR"><span>•</span></div>
+        <mat-icon
+          matTooltip="Buchungstyp: Wiederkehrende Buchung."
+          matTooltipPosition="below"
+          matTooltipClass="below"
+          *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+        <div
+          class="regular-type"
+          matTooltip="Buchungstyp: Einmalige Buchung."
+          matTooltipPosition="below"
+          matTooltipClass="below"
+          *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.REGULAR"><span>•</span>
+        </div>
         <i *ngIf="element?.paymentInstance?.type !== 'REGULAR' && element?.paymentInstance?.type !== paymentInstanceTypes.SCHEDULED"
-          class="mi-edit-alt">
+          class="mi-edit-alt"
+           matTooltip="Buchungstyp: Manuelle Buchung."
+           matTooltipPosition="below"
+           matTooltipClass="below">
         </i>
       </td>
     </ng-container>
@@ -73,7 +91,10 @@
       <th mat-header-cell *matHeaderCellDef>
         <span translate>views.bookingReview.accountName</span>
       </th>
-      <td mat-cell *matCellDef="let element">
+      <td mat-cell *matCellDef="let element"
+          [matTooltip]="(element?.debitPositions[0]?.bookingAccountId | accountName | async)"
+          matTooltipPosition="above"
+          matTooltipClass="above">
         {{(element?.debitPositions[0]?.bookingAccountId | accountName | async) || '-'}}
       </td>
     </ng-container>

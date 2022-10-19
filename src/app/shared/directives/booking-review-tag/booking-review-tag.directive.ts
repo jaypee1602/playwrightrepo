@@ -2,6 +2,7 @@ import { Directive, ElementRef, HostBinding, Input, OnChanges, SimpleChanges } f
 
 @Directive({
   selector: '[reviewTag]',
+  exportAs: 'reviewTag',
 })
 export class BookingReviewTagDirective implements OnChanges {
   statuses = {
