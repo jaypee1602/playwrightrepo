@@ -3,7 +3,6 @@ import { Observable, combineLatest } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { InfoUnitService } from '@app/core/services';
 import {
   JournalEntry,
@@ -131,16 +130,6 @@ export class BookingsReviewComponent implements OnInit {
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
     this.bookingsReviewFilter.setActiveFilter('review');
     this.bookingsReviewFilter.setActiveFilter('reviewed');
-  }
-
-  public onSelectForPreview(informationUnit: InformationUnit): void {
-    const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(informationUnit?.fileData.id);
-    this.dialog.open(DocumentDialogComponent, {
-      width: '900px',
-      height: '90vh',
-      panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
-      data: previewFileUrl,
-    });
   }
 
   public onEditBooking({ informationUnits, paymentInstances, journalEntry }, refObjectId: number): void {
