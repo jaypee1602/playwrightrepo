@@ -22,6 +22,8 @@
       justify-content: center;
       gap: 8px;
       border: 1px solid #D8E5E5;
+
+
     }
 
     input {
@@ -30,10 +32,12 @@
       cursor: pointer;
 
       &:checked ~ .filter-conatiner {
+        background-color: #D8E5E5;
         border: 1px solid #04403D;
       }
 
       &:hover ~ .filter-conatiner {
+        background-color: #BFD9D8;
         border: 1px solid #04403D;
       }
     }

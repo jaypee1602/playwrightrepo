@@ -45,7 +45,7 @@ export class BookingsReviewComponent implements OnInit {
 
   public selectedJournalEntryId: number;
 
-  public dateType = DateTypes.serviceDateEnd;
+  public dateType = DateTypes.preliminaryVatReturnDate;
 
   public isLoadingInfoUnits$: Observable<boolean>;
 
