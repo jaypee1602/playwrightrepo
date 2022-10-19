@@ -2,7 +2,7 @@
 
 exports[`NumberInputComponent should match snapshot with inputs 1`] = `
 <do-number-input
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _elementRef={[Function ElementRef]}
   _focusMonitor={[Function FocusMonitor]}
   _placeholder={[Function String]}

@@ -31,7 +31,7 @@
               formControlName="taxType"
               [label]="('journalEntry.vat' | translate) + '%'"
               [refObjectType]="refObjectType"
-              [taxGroupType]="taxAccountGroupType.ALL"
+              [taxGroupType]="setTaxGroup(transaction)"
               (taxAccountChange)="changeTaxRate($event)">
             </do-tax-accounts-select>
           </div>

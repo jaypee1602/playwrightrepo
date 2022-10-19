@@ -15,6 +15,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+ ## [3.5.6] - 2022-10-10
+
+### Added
+- journalExport [tax_vat_scenarios]
+- add QUOTA on booking review [tax_vat_scenarios]
+
+### Changed
+- refactor business logic functions for JE [tax_vat_scenarios]
+
  ## [3.5.5] - 2022-10-10
 
 ### Changed
