@@ -190,7 +190,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    this.stepper.canChangeStep = true;
+    if (this.stepper) {
+      this.stepper.canChangeStep = true;
+    }
     const { scheduledJournalEntries, journalEntries } = changes;
     if (
       (scheduledJournalEntries?.currentValue?.length ||
@@ -284,9 +286,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     const accountingData = this.getAccountingData();
     const journalEntries = this.getJournalEntries();
     const partner = this.selectedPartner;
-    // console.warn('journalEntries', journalEntries.value[0]);
-    console.warn('creditPositions', journalEntries.value[0].creditPositions);
-    console.warn('debitPositions', journalEntries.value[0].debitPositions);
     const status = this.getStatusFromCheckboxes(stepStatus);
     this.infoUnitService.handleJournalEntries(
       {
@@ -485,7 +484,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   private createForm200() {
     this.formGroup200 = this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.changeForm(this.formGroup200.dirty, 'workflow');
+      this.changeForm(this.formGroup200.dirty);
     });
   }
 
@@ -618,7 +617,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
   }
 
-  public changeForm(dirty: boolean, form: string) {
+  public changeForm(dirty: boolean) {
     if (dirty) {
       this.stepper.canChangeStep = false;
     }

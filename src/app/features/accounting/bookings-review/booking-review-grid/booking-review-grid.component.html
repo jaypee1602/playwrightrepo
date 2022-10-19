@@ -1,7 +1,7 @@
 <ng-container>
   <h5 class="table-heading">
     <span translate>journalEntry.preliminaryVatReturnDate </span>
-    {{bookingReviewTableData?.date | date: 'MMMM yyyy'}}
+    {{bookingReviewTableData?.date | localizedDate: 'MMMM yyyy'}}
   </h5>
   <table mat-table
     [dataSource]="dataSource"
@@ -12,6 +12,7 @@
       <th mat-header-cell *matHeaderCellDef></th>
       <td mat-cell *matCellDef="let row">
         <mat-checkbox
+          (click)="$event.stopPropagation()"
           (change)="$event ? toggle(row) : null"
           [checked]="selection.isSelected(row)"
           [disabled]="row?.status === journalEntryStatus.EXPORTED"
@@ -27,12 +28,10 @@
         <span translate>labels.status</span>
       </th>
       <td mat-cell *matCellDef="let element" class="status-colum">
-        <div class="reviewed-status" *ngIf="element?.status === journalEntryStatus.REVIEWED"></div>
-        <div class="created-status" *ngIf="element?.status === journalEntryStatus.CREATED"></div>
-        <div class="exported-status" *ngIf="element?.status === journalEntryStatus.EXPORTED"></div>
+        <div class="reviw-tag" [reviewTag]="element?.status"></div>
         <i class="mi-attachment"
          *ngIf="(element?.informationUnitId | infoUnit | async) as informationUnit"
-          (click)="onSelectForPreview(informationUnit)"></i>
+          (click)="onSelectForPreview(informationUnit); $event.stopPropagation()"></i>
         <i class="mi-remove" *ngIf="!element?.informationUnitId"></i>
       </td>
     </ng-container>
@@ -139,17 +138,18 @@
         <span translate>actions.action</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <i *ngIf="(element?.informationUnitId | infoUnit | async) as informationUnit else noInformationUnit"
-        (click)="onEditBooking(informationUnit, element, bookingReviewTableData?.date)" class="mi-document-check"></i>
-        <ng-template #noInformationUnit>
-          <i class="mi-document-check" (click)="onEditBooking(informationUnit ,element, bookingReviewTableData?.date)"></i>
-        </ng-template>
+        <button
+          mat-raised-button
+          (click)="onReview([element]); $event.stopPropagation()"
+          [disabled]="element.status === 'EXPORTED'">
+          <i  [class]="element.status === 'CREATED' ? 'mi-document-check': 'mi-document-empty'"></i>
+        </button>
       </td>
     </ng-container>
-
-
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+    <tr mat-row
+      *matRowDef="let row; columns: displayedColumns"
+      (click)="onEditBooking(row)">
     </tr>
   </table>
 

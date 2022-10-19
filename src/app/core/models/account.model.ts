@@ -23,7 +23,6 @@ export interface Account {
 }
 
 export enum TaxAccountType {
-  custom = 'custom',
   '0%' = 'Keine',
   '19%' = '19%',
   '7%' = '7%',
@@ -39,9 +38,6 @@ export enum TaxAccountType {
 }
 
 export enum TaxAccountGroupType {
-  STANDARD = 'STANDARD',
-  REVERSE_CHARGE = 'REVERSE_CHARGE',
-  ALL = 'ALL',
   INCOMING = 'INCOMING',
   OUTGOING = 'OUTGOING',
 }

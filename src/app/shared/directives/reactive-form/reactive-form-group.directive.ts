@@ -15,6 +15,7 @@ const reactiveFormGroupDirectiveProvider: any = {
 @Directive({
   selector: '[libReactiveFormGroup]',
   providers: [reactiveFormGroupDirectiveProvider],
+  exportAs: 'libReactiveFormGroup',
 })
 export class ReactiveFormGroupDirective extends ReactiveControlContainer implements OnInit {
   private type;

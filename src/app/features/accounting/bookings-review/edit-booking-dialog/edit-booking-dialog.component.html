@@ -1,75 +1,96 @@
-<h1 mat-dialog-title class="title">
-  <span  class="title-text" *ngIf="editBookingDialogData?.informationUnit else noInformationUnit">
-    {{editBookingDialogData?.informationUnit.fileData?.fileName}}
-    {{editBookingDialogData?.informationUnit.fileData?.contentType}}
-  </span>
-  <ng-template #noInformationUnit>
-    <span class="title-text"> Manual booking</span>
-  </ng-template>
-  <span [ngClass]="editBookingDialogData?.journalEntry?.status | lowercase" class="tag">
-    {{editBookingDialogData?.journalEntry?.status | uppercase}}
-  </span>
-</h1>
-<div class="dialog">
-  <do-file-preview [url]="filePreviewUrl"></do-file-preview>
-  <div class="dialog-content">
+<do-booking-status-header
+  [editBookingDialogData]="editBookingDialogData"
+  [isEditJornalEntries]="isEditJornalEntries"
+  [isEditBookingInformation]="bookingInformationComponent?.isEditBookingInformation"
+  (nextJournalEntry)="onNext($event)"
+  (previousJournalEntry)="onPrev($event)">
+</do-booking-status-header>
+<mat-dialog-content>
 
-    <do-booking-information
-      [editBookingDialogData]="editBookingDialogData">
-    </do-booking-information>
+    <do-booking-file-preview [editBookingDialogData]="editBookingDialogData">
+    </do-booking-file-preview>
 
-    <div class="edit-jornal_entries_btn">
-      <h5 class="table-heading">
-        <span translate>journalEntry.preliminaryVatReturnDate </span>
-        {{preliminaryVatReturnDate | date: 'MMMM yyyy'}}
-      </h5>
-      <button mat-raised-button (click)="editJornalEntries()">
-        <i class="mi-edit"></i>
-      </button>
+    <div class="dialog-content">
+
+      <do-booking-information
+        [editBookingDialogData]="editBookingDialogData"
+        [isEditJornalEntries]="isEditJornalEntries ||
+        editBookingDialogData?.journalEntry?.status === 'EXPORTED'">
+      </do-booking-information>
+
+      <div class="edit-jornal_entries_btn">
+        <do-booking-date-header [editBookingDialogData]="editBookingDialogData">
+        </do-booking-date-header>
+        <button
+          mat-raised-button
+          (click)="editJornalEntries()"
+          [disabled]="bookingInformationComponent?.isEditBookingInformation ||
+          editBookingDialogData?.journalEntry?.status === 'EXPORTED'">
+          <i class="mi-edit"></i>
+        </button>
+      </div>
+
+      <p class="edit-info" *ngIf="isEditJornalEntries">
+        Dieses Dokument wurde bereits gezahlt und gematched.
+        Positionen können nur gelöscht, geändert oder
+        hinzugefügt werden, wenn der Gesamtbetrag des Dokuments gleich bleibt.
+      </p>
+
+      <do-month-tabs
+        *ngIf="!isEditJornalEntries"
+        [editBookingDialogData]="editBookingDialogData"
+        (selectDateTab)="selectScheduledDateTab($event)"
+        (tabNavigate)="onTabNavigate($event)">
+      </do-month-tabs>
+      <do-position-accordion *ngIf="!isEditJornalEntries"
+        [selectedScheduledDateTab]="selectedScheduledDateTab || monthTabsComponent?.selectedIndex"
+        [editBookingDialogData]="editBookingDialogData"
+        [showAllPosition]="monthTabsComponent?.dates?.length <= 1 || !monthTabsComponent?.isPaymentInstancesScheduled"
+        (review)="onReview($event);">
+      </do-position-accordion>
+
+      <do-position-form *ngIf="isEditJornalEntries"
+        [partner]="partner"
+        [accounts]="accounts$ | async"
+        [editBookingDialogData]="editBookingDialogData"
+        [selectedRefObjectId]="editBookingDialogData.refObjectId"
+        [informationUnit]="editBookingDialogData?.informationUnit"
+        [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING"
+        (createEditJournalEntries)="createEditJournalEntries($event)"
+        (deleteJournalEntries)="deletePymentInstanceOrJournalEntry($event)">
+      </do-position-form>
+
+      <do-history-information
+        *ngIf="editBookingDialogData?.informationUnit?.statusChanges?.length"
+        [editBookingDialogData]="editBookingDialogData">
+      </do-history-information>
     </div>
+  </mat-dialog-content>
 
-    <p class="edit-info" *ngIf="isEditJornalEntries">
-      Dieses Dokument wurde bereits gezahlt und gematched.
-      Positionen können nur gelöscht, geändert oder
-      hinzugefügt werden, wenn der Gesamtbetrag des Dokuments gleich bleibt.
-    </p>
+  <mat-dialog-actions align="end">
 
-    <do-position-accordion *ngIf="!isEditJornalEntries"
-      [editBookingDialogData]="editBookingDialogData">
-    </do-position-accordion>
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="dismissChanges()"
+      [disabled]="!isEditJornalEntries && !bookingInformationComponent?.isEditBookingInformation">
+      {{'views.dialogues.cancelButtonLabel' | translate }}
+    </button>
 
-    <do-position-form *ngIf="isEditJornalEntries"
-      [partner]="partner"
-      [accounts]="accounts$ | async"
-      [editBookingDialogData]="editBookingDialogData"
-      [selectedRefObjectId]="editBookingDialogData.refObjectId"
-      [informationUnit]="editBookingDialogData?.informationUnit"
-      [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING"
-      (createEditJournalEntries)="createEditJournalEntries($event)"
-      (deleteJournalEntries)="deletePymentInstanceOrJournalEntry($event)">
-    </do-position-form>
-
-    <do-history-information
-      *ngIf="editBookingDialogData?.informationUnit?.statusChanges?.length"
-      [editBookingDialogData]="editBookingDialogData">
-    </do-history-information>
-  </div>
-</div>
-<div mat-dialog-actions>
-  <button
-    mat-stroked-button
-    mat-dialog-close
-    color="primary">
-    {{'actions.back' | translate }}
-  </button>
-  <button mat-raised-button
-    color="primary"
-    (click)="onSave()"
-    [disabled]="!isEditJornalEntries">
-    {{'actions.continue' | translate }}
-  </button>
-</div>
-
+    <button mat-raised-button
+      color="primary"
+      (click)="onSave()"
+      [disabled]="(!bookingInformationComponent?.isEditBookingInformation && !isEditJornalEntries) || (!!positionFormComponent?.sidesDifference)">
+      {{'actions.saveChanges' | translate }}
+    </button>
+    <button
+      mat-stroked-button
+      mat-dialog-close
+      color="primary"
+      [disabled]="isEditJornalEntries || bookingInformationComponent?.isEditBookingInformation">
+      {{'actions.close' | translate }}
+    </button>
+  </mat-dialog-actions>
 
 
 

@@ -10,7 +10,6 @@ import {
   JournalEntrySourceType,
   TaxAccountGroup,
   TaxAccountGroupType,
-  TaxAccountType,
 } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
@@ -300,22 +299,15 @@ export class DetailsRegistrationFormComponent {
     this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
     if (i === 0 && value) {
       this.taxGroupType = this.isReverseChargeValuesArray[i]
-        ? TaxAccountGroupType.REVERSE_CHARGE
-        : TaxAccountGroupType.STANDARD;
-      this.isReverseChargeTaxGroupType = this.taxGroupType === TaxAccountGroupType.REVERSE_CHARGE;
+        ? TaxAccountGroupType.INCOMING
+        : TaxAccountGroupType.OUTGOING;
+      this.isReverseChargeTaxGroupType = this.isReverseChargeValuesArray[i];
       this.isReverseChargeTaxGroupTypeSelected.emit(this.isReverseChargeTaxGroupType);
     }
   }
 
   public changeNetto(netto: number, index: number): void {
-    const { value, account } = this.getTaxRate(index);
-    let ust;
-    if (account && account.id !== TaxAccountType.custom) {
-      ust = this.bookingCalculationService.calculateUst(netto, value);
-      this.setValue('ust', ust, index);
-    } else {
-      ust = this.formPositions.at(index).get('ust').value;
-    }
+    const ust = this.formPositions.at(index).get('ust').value;
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
   }
@@ -341,8 +333,8 @@ export class DetailsRegistrationFormComponent {
   public handleTaxGroupType(value: string | number, i: number): void {
     if (i === 0 && value) {
       const currTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(value)
-        ? TaxAccountGroupType.REVERSE_CHARGE
-        : TaxAccountGroupType.STANDARD;
+        ? TaxAccountGroupType.INCOMING
+        : TaxAccountGroupType.OUTGOING;
       if (currTaxGroupType !== this.prevTaxGroupType) {
         this.formPositions.controls.forEach((item, index) => {
           this.setFieldsAfterTaxTypeChange(index);

@@ -112,17 +112,7 @@ export class AccountService {
     if (groupType === TaxAccountGroupType.OUTGOING) {
       return OUTGOING_TAX_ACCOUNT_GROUPS;
     }
-
-    if (groupType === TaxAccountGroupType.STANDARD) {
-      return INCOMING_TAX_ACCOUNT_GROUPS;
-    }
-    if (groupType === TaxAccountGroupType.REVERSE_CHARGE) {
-      return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS;
-    }
-    if (groupType === TaxAccountGroupType.ALL) {
-      return [...INCOMING_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];
-    }
-    return INCOMING_TAX_ACCOUNT_GROUPS;
+    return OUTGOING_TAX_ACCOUNT_GROUPS;
   }
 
   getTaxAccountPositionsByGroupId(
