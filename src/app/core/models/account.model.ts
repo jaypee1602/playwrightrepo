@@ -23,23 +23,18 @@ export interface Account {
 }
 
 export enum TaxAccountType {
-  '0%' = 'Keine',
+  custom = 'custom',
   '19%' = '19%',
   '7%' = '7%',
-  O0 = 'O_0',
-  O7 = 'O_7',
-  O19 = 'O_19',
-  IO = 'I_0',
-  I7 = 'I_7',
-  I19 = 'I_19',
-  RC19 = 'I_RC_19',
-  IG19 = 'I_RC_ICA_19',
-  IG7 = 'I_RC_ICA_7',
+  RC19 = 'RC19',
+  IG19 = 'IG19',
+  IG7 = 'IG7',
 }
 
 export enum TaxAccountGroupType {
-  INCOMING = 'INCOMING',
-  OUTGOING = 'OUTGOING',
+  STANDARD = 'STANDARD',
+  REVERSE_CHARGE = 'REVERSE_CHARGE',
+  ALL = 'ALL',
 }
 
 export interface TaxAccountConditionKey {
@@ -53,12 +48,7 @@ export interface TaxAccountGroup {
   id: TaxAccountType;
   value: number;
   label: string;
-}
-
-export interface TaxTypes {
-  id: string;
-  value: number | string;
-  label: string;
+  internalId: string;
 }
 
 export interface TaxAccountPositionsDescriptor {

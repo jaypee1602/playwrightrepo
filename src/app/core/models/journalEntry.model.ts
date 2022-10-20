@@ -10,15 +10,6 @@ export interface JournalEntry extends JournalEntryDTO {
   sourceType: JournalEntrySourceType;
   isRecurring?: boolean;
   informationUnitId?: number;
-  lineItemValues: JournalEntryLineItems;
-  taxType?: string;
-  vatType?: string;
-}
-
-export interface JournalEntryLineItems {
-  gross?: number;
-  net?: number;
-  taxAmount?: number;
 }
 
 export enum JournalEntrySourceType {
@@ -70,55 +61,9 @@ export type Month =
   | 'NOVEMBER'
   | 'DECEMBER';
 
-export function generateMockJournalEntry(sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV): {
-  documentDate: null;
-  preliminaryVatReturnDate: null;
-  debitPositions: (
-    | {
-        amount: number;
-        created: string;
-        id: number;
-        credit: boolean;
-        uuid: string;
-        updated: null;
-        bookingAccountId: number;
-        value: number;
-      }
-    | {
-        amount: number;
-        created: string;
-        id: number;
-        credit: boolean;
-        uuid: string;
-        updated: null;
-        bookingAccountId: number;
-        value: number;
-      }
-  )[];
-  informationUnitId: number;
-  serviceDateStart: string;
-  created: string;
-  creditPositions: {
-    amount: number;
-    created: string;
-    id: number;
-    credit: boolean;
-    uuid: string;
-    updated: null;
-    bookingAccountId: number;
-    value: number;
-  }[];
-  uuid: string;
-  costCenter1Id: null;
-  costCenter2Id: null;
-  lineItemValues: { gross: number; net: number; taxAmount: number };
-  sourceType: JournalEntrySourceType;
-  refObjectId: number;
-  currency: string;
-  id: number;
-  updated: null;
-  serviceDateEnd: null;
-} {
+export function generateMockJournalEntry(
+  sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
+): JournalEntry {
   return {
     id: 275,
     uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
@@ -168,114 +113,12 @@ export function generateMockJournalEntry(sourceType: JournalEntrySourceType = Jo
     currency: 'EUR',
     refObjectId: 269,
     informationUnitId: 270,
-    lineItemValues: {
-      gross: 100,
-      net: 100,
-      taxAmount: 10,
-    },
   };
 }
 
-export function generateMockJournalEntries(sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV): (
-  | {
-      documentDate: null;
-      preliminaryVatReturnDate: null;
-      debitPositions: (
-        | {
-            amount: number;
-            created: string;
-            id: number;
-            credit: boolean;
-            uuid: string;
-            updated: null;
-            bookingAccountId: number;
-            value: number;
-          }
-        | {
-            amount: number;
-            created: string;
-            id: number;
-            credit: boolean;
-            uuid: string;
-            updated: null;
-            bookingAccountId: number;
-            value: number;
-          }
-      )[];
-      informationUnitId: number;
-      serviceDateStart: string;
-      created: string;
-      creditPositions: {
-        amount: number;
-        created: string;
-        id: number;
-        credit: boolean;
-        uuid: string;
-        updated: null;
-        bookingAccountId: number;
-        value: number;
-      }[];
-      uuid: string;
-      costCenter1Id: null;
-      costCenter2Id: null;
-      lineItemValues: { gross: number; net: number; taxAmount: number };
-      sourceType: JournalEntrySourceType;
-      refObjectId: number;
-      currency: string;
-      id: number;
-      updated: null;
-      serviceDateEnd: null;
-    }
-  | {
-      documentDate: null;
-      preliminaryVatReturnDate: null;
-      debitPositions: (
-        | {
-            amount: number;
-            created: string;
-            id: number;
-            credit: boolean;
-            uuid: string;
-            updated: null;
-            bookingAccountId: number;
-            value: number;
-          }
-        | {
-            amount: number;
-            created: string;
-            id: number;
-            credit: boolean;
-            uuid: string;
-            updated: null;
-            bookingAccountId: number;
-            value: number;
-          }
-      )[];
-      informationUnitId: number;
-      serviceDateStart: string;
-      created: string;
-      creditPositions: {
-        amount: number;
-        created: string;
-        id: number;
-        credit: boolean;
-        uuid: string;
-        updated: null;
-        bookingAccountId: number;
-        value: number;
-      }[];
-      uuid: string;
-      costCenter1Id: null;
-      costCenter2Id: null;
-      lineItemValues: { gross: number; net: number; taxAmount: number };
-      sourceType: JournalEntrySourceType;
-      refObjectId: number;
-      currency: string;
-      id: number;
-      updated: null;
-      serviceDateEnd: null;
-    }
-)[] {
+export function generateMockJournalEntries(
+  sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
+): JournalEntry[] {
   return [
     {
       id: 275,
@@ -326,11 +169,6 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
       currency: 'EUR',
       refObjectId: 269,
       informationUnitId: 270,
-      lineItemValues: {
-        gross: 100,
-        net: 100,
-        taxAmount: 10,
-      },
     },
     {
       id: 276,
@@ -381,11 +219,6 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
       currency: 'EUR',
       refObjectId: 269,
       informationUnitId: 270,
-      lineItemValues: {
-        gross: 100,
-        net: 100,
-        taxAmount: 10,
-      },
     },
   ];
 }
