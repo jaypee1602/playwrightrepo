@@ -2,7 +2,7 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -15,7 +15,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -115,7 +115,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}

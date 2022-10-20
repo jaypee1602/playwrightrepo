@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { EditJournalEntryDialogModule } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.module';
 import { TealUIModule } from '@teal-ui';
 import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
@@ -16,6 +17,7 @@ import { BookingReviewGridComponent } from './booking-review-grid/booking-review
     RefObjectSelectModule,
     PositionsGridModule,
     DateTypesModule,
+    EditJournalEntryDialogModule,
     TealUIModule,
     EditBookingDialogModule,
   ],

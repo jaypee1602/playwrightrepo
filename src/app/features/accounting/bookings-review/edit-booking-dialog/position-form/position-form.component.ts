@@ -26,16 +26,8 @@ import {
   TaxAccountGroupType,
 } from '@app/core/models';
 
-import {
-  AccountService,
-  FormService,
-  NotificationService,
-  RefObjectService,
-  UtilsService,
-} from '@app/core/services';
+import { FormService, NotificationService, RefObjectService, UtilsService } from '@app/core/services';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
-// eslint-disable-next-line import/no-cycle
-import { TranslateService } from '@ngx-translate/core';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
@@ -95,25 +87,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public sourceTypes: typeof JournalEntrySourceType;
 
-  public isIncomingInvoice: boolean;
-
-  public taxQuotaPercentageArray: number[] = [];
-
-  public quotaPerYearList = [
-    {
-      name: '0%',
-      value: 'VAT_0',
-    },
-    {
-      name: '100%',
-      value: 'VAT_100',
-    },
-    {
-      name: this.translateService.instant('labels.custom'),
-      value: 'QUOTA',
-    },
-  ];
-
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
@@ -121,17 +94,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     private positionService: PositionService,
     private refObjectService: RefObjectService,
     private notificationService: NotificationService,
-    private accountService: AccountService,
-    private translateService: TranslateService,
   ) {
     super(formBuilder);
   }
 
   public ngOnInit(): void {
-    const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
-    if (informationUnit.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
-    }
+    const { paymentInstances, journalEntry } = this.editBookingDialogData;
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);
@@ -197,7 +165,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       const formArray = <FormArray>this.form.controls.positions;
       formArray.removeAt(formIndex);
     }
-    this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== formIndex);
   }
 
   public changeNetto(netto: number, index: number): void {
@@ -280,12 +247,5 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
           ?.map((value) => (value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalAmount) : 0))
           ?.reduce((prev, next) => prev + next)
       : 0;
-  }
-
-  public handleVatReturnDateChange(value, i: number, manual = false) {
-    this.taxQuotaPercentageArray[i] = this.formService.getCurrentTaxQuotaByPreliminaryObject(
-      this.selectedRefObjectId,
-      value,
-    );
   }
 }

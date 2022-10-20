@@ -108,18 +108,14 @@ export class InfoUnitService {
         }
 
         if (regularJournalEntries.length) {
-          let scheduledJournalEntriesToUpdate;
           const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
           const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
           const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-          if (scheduledJournalEntriesIds) {
-            scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
-              scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
-            );
-          }
+          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
+            scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
+          );
           if (scheduledJournalEntriesToUpdate?.length) {
             this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);
           }

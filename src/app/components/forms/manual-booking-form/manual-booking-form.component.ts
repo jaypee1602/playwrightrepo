@@ -30,9 +30,18 @@ export class ManualBookingFormComponent implements OnInit {
 
   maxDate: Date;
 
+  taxQuotaApplicable = false;
+
+  taxQuotaPercentage: number = null;
+
   useStoredJournalEntry = false;
 
   ignoreJournalEntryOnce = false;
+
+  summ = {
+    netto: 0,
+    ust: 0,
+  };
 
   currencyList = CURRENCY_LIST;
 
@@ -93,8 +102,21 @@ export class ManualBookingFormComponent implements OnInit {
   ngOnInit(): void {
     this.createInitialForm();
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
+      const { netto, taxBookingAccountId, ust } = value;
+      const taxAccountGroup = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
+      if (netto) {
+        this.summ = {
+          netto,
+          ust: ust || netto * (taxAccountGroup ? taxAccountGroup.value : 0),
+        };
+      }
       this.makeCurrentJournalEntry();
     });
+
+    this.bookingFormGroup
+      .get('taxBookingAccountId')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe(() => this.makeCurrentJournalEntry());
   }
 
   private createInitialForm() {
@@ -103,6 +125,10 @@ export class ManualBookingFormComponent implements OnInit {
     this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
     this.preliminaryVatReturnDateFormGroup = this.bookingFormGroup.controls
       .preliminaryVatReturnDate as FormGroup;
+    this.preliminaryVatReturnDateFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.checkTaxQuotaApplicability();
+    });
+    this.checkTaxQuotaApplicability();
   }
 
   private getBookingAccounts(id) {
@@ -117,11 +143,26 @@ export class ManualBookingFormComponent implements OnInit {
       });
   }
 
+  private checkTaxQuotaApplicability() {
+    if (this.isRefObjectTypePerson) {
+      this.taxQuotaApplicable = false;
+      return;
+    }
+    const preliminaryVatReturnDate = this.preliminaryVatReturnDateFormGroup.getRawValue();
+    this.taxQuotaPercentage = this.formService.getCurrentTaxQuotaByPreliminaryObject(
+      this.refObjectId,
+      preliminaryVatReturnDate,
+    );
+    this.taxQuotaApplicable = this.taxQuotaPercentage !== null;
+  }
+
   onResetForm(): void {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
       this.setDefaultValues();
+      this.summ = { netto: 0, ust: 0 };
+      this.checkTaxBookingAccountIdState();
     }
     this.resetForm.emit();
     this.clearDates();
@@ -140,6 +181,22 @@ export class ManualBookingFormComponent implements OnInit {
       this.minDate = value;
       this.bookingFormGroup.controls.serviceDateStart.patchValue(value);
     }
+  }
+
+  changeTaxRate(taxBookingAccountId: string | number): void {
+    this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
+  }
+
+  changeNetto(netto: number): void {
+    this.formService.changeBookingNetto(netto, this.bookingFormGroup);
+  }
+
+  changeTaxQuota(shouldApplyTaxQuota: boolean): void {
+    this.formService.changeBookingTaxQuota(
+      shouldApplyTaxQuota,
+      this.bookingFormGroup,
+      this.taxQuotaPercentage,
+    );
   }
 
   @Debounce(5)
@@ -177,6 +234,13 @@ export class ManualBookingFormComponent implements OnInit {
   clearDates(): void {
     this.minDate = null;
     this.maxDate = null;
+  }
+
+  checkTaxBookingAccountIdState(): void {
+    const isTaxBookingAccountIdDisabled = this.bookingFormGroup.get('taxBookingAccountId').disabled;
+    if (isTaxBookingAccountIdDisabled) {
+      this.bookingFormGroup.get('taxBookingAccountId').enable();
+    }
   }
 
   onServiceDateStartChange(date: Date): void {

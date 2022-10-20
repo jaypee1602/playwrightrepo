@@ -1,0 +1,224 @@
+<h1 mat-dialog-title>
+  <span translate>actions.update</span>
+</h1>
+<div mat-dialog-content>
+  <div [formGroup]="bookingFormGroup" class="grid-sm">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="row">
+          <div class="col-sm-6">
+            <div formGroupName="accounting" class="row">
+              <div class="col-sm-5">
+                <mat-form-field class="full-width-field" appearance="outline">
+                  <mat-label translate>journalEntry.currencyShort</mat-label>
+                  <mat-select formControlName="currency">
+                    <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+                      {{currency.name}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-7">
+                <mat-form-field class="full-width-field" hideRequiredMarker appearance="outline">
+                  <mat-label><span translate>journalEntry.documentDate</span>*</mat-label>
+                  <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
+                         (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
+                  <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #documentDatePicker></mat-datepicker>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <do-month-select
+              (dateChange)="checkTaxQuotaApplicability()"
+              [formGroup]="bookingFormGroup?.controls.preliminaryVatReturnDate">
+            </do-month-select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12">
+        <div class="row centered-row">
+          <div class="col-sm-4 text-right">
+            <span class="fake-label"><span translate>journalEntry.serviceDates</span></span>
+          </div>
+          <div class="col-sm-4">
+            <mat-form-field  appearance="outline" class="full-width-field" hideRequiredMarker>
+              <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
+              <input
+                matInput
+                doMaskDate
+                [matDatepicker]="serviceDateStartPicker"
+                (dateChange)="onServiceDateStartChange($event.value)"
+                [max]="bookingFormGroup.controls.serviceDateEnd.value"
+                placeholder="tt.mm.yyyy"
+                formControlName="serviceDateStart">
+              <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
+              <mat-datepicker #serviceDateStartPicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="col-sm-4">
+            <mat-form-field  appearance="outline" class="full-width-field">
+              <mat-label><span translate>journalEntry.serviceDateEnd</span></mat-label>
+              <input
+                doMaskDate
+                matInput
+                [matDatepicker]="serviceDateEndPicker"
+                (dateChange)="maxDate = $event.value"
+                [min]="bookingFormGroup.controls.serviceDateStart.value"
+                placeholder="tt.mm.yyyy"
+                formControlName="serviceDateEnd">
+              <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
+              <mat-datepicker #serviceDateEndPicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12">
+        <div class="row">
+          <div class="col-sm-6">
+            <do-accounts-select
+              formControlName="konto"
+              [formGroup]="bookingFormGroup"
+              [isLoading]="accountService.isLoadingBookingAccounts$ | async"
+              [accounts]="bookingAccounts$ | async"
+              [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
+              label="{{'journalEntry.account' | translate}}*">
+            </do-accounts-select>
+          </div>
+          <div class="col-sm-6">
+            <do-accounts-select
+              formControlName="gegenKonto"
+              [formGroup]="bookingFormGroup"
+              [isLoading]="accountService.isLoadingBookingAccounts$ | async"
+              [accounts]="bookingAccounts$ | async"
+              [filterAccountId]="bookingFormGroup.controls.konto.value"
+              label="{{'journalEntry.outgoingAccount' | translate}}*">
+            </do-accounts-select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12">
+        <div class="row">
+          <div class="col-sm-4">
+            <do-number-input
+              class="full-width-field"
+              label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
+              [decimal]="true"
+              formControlName="netto"
+              (drop)="changeNetto($event.target.value)"
+              (paste)="changeNetto($event.target.value)"
+              (input)="changeNetto($event.target.value)">
+            </do-number-input>
+          </div>
+          <ng-container *ngIf="!isRefObjectTypePerson">
+            <div class="col-sm-4">
+              <do-tax-accounts-select
+                formControlName="taxBookingAccountId"
+                [label]="('journalEntry.vat' | translate) + '%'"
+                [refObjectType]="refObjectType"
+                (taxAccountChange)="changeTaxRate($event)">
+              </do-tax-accounts-select>
+            </div>
+            <div class="col-sm-4">
+              <do-number-input
+                *ngIf="bookingFormGroup.get('taxBookingAccountId').value"
+                class="full-width-field no-wrap"
+                label="{{'journalEntry.ust' | translate}}"
+                [decimal]="true"
+                formControlName="ust">
+              </do-number-input>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="col-sm-12 text-left" *ngIf="!isRefObjectTypePerson && taxQuotaApplicable">
+        <mat-checkbox
+          id="applyTaxQuotaCheckbox"
+          color="primary"
+          (change)="changeTaxQuota($event.checked)"
+          formControlName="shouldApplyTaxQuota">
+          <span translate>journalEntry.applyTaxQuota</span> ({{taxQuotaPercentage}}%)
+        </mat-checkbox>
+      </div>
+
+      <div class="col-sm-12">
+        <do-cost-centers-select
+          [formGroup]="bookingFormGroup"
+          [costCenters1]="dialogData?.costCenters1$ | async"
+          [costCenters2]="dialogData?.costCenters2$ | async"
+          [selectedCost1Id]="bookingFormGroup.controls.costCenter1Id.value"
+          [selectedCost2Id]="bookingFormGroup.controls.costCenter2Id.value">
+        </do-cost-centers-select>
+      </div>
+
+      <div class="col-sm-12">
+        <div class="row">
+          <div class="col-sm-6">
+            <mat-form-field appearance="outline" class="full-width-field">
+              <mat-label translate>journalEntry.bookingNote1</mat-label>
+              <input matInput formControlName="bookingNote1">
+            </mat-form-field>
+          </div>
+          <div class="col-sm-6">
+            <mat-form-field appearance="outline" class="full-width-field">
+              <mat-label translate>journalEntry.bookingNote2</mat-label>
+              <input matInput formControlName="bookingNote2">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 offset-6 totals">
+        <div *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="row">
+          <div class="col-sm-6">
+            <span translate>journalEntry.netAmount</span>
+          </div>
+          <div class="col-sm-6">
+            {{summ.netto | localizedCurrency: accountingFormGroup?.controls.currency.value}}
+          </div>
+          <div class="col-sm-6">
+            <span translate>journalEntry.vatAmount</span>
+          </div>
+          <div class="col-sm-6">
+            {{summ.ust | localizedCurrency: accountingFormGroup?.controls.currency.value}}
+          </div>
+        </div>
+        <div *ngIf="bookingFormGroup.controls.taxDeductionQuota.value !== null">
+          {{bookingFormGroup.controls.taxDeductionQuota.value * 100}}% tax quota was applied
+        </div>
+        <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
+        <div class="row">
+          <div class="col-sm-6">
+            <span translate>journalEntry.total</span>
+          </div>
+          <div class="col-sm-6">
+            {{(summ.netto + summ.ust) | localizedCurrency: accountingFormGroup?.controls.currency.value}}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid"
+      (buttonClickHandler)="onUpdateJournalEntry()">
+  </teal-button>
+</div>
