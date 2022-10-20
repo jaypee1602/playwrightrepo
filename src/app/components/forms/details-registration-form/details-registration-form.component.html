@@ -26,9 +26,9 @@
                 label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
-                (drop)="changeNetto($event.target.value, i);"
-                (paste)="changeNetto($event.target.value, i);"
-                (input)="changeNetto($event.target.value, i);"
+                (drop)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
+                (paste)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
+                (input)="changeNetto($event.target.value, i);nettAmountTyped[i] = $event.target.value;"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
@@ -41,10 +41,10 @@
                   formControlName="taxBookingAccountId"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
-                  [taxGroupType]="isApplicableForReverseCharge && isIncomingInvoice?
-                    i > 0 ? taxGroupType : taxAccountGroupType.INCOMING
-                    : taxAccountGroupType.OUTGOING"
-                  (taxAccountChange)="changeTaxRate($event, i)"
+                  [taxGroupType]="isApplicableForReverseCharge ?
+                    i > 0 ? taxGroupType : taxAccountGroupType.ALL
+                    : taxAccountGroupType.STANDARD"
+                  (taxAccountChange)="calculateTaxQuota(getQuotePercent(i), i);changeTaxRate($event, i)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
               </div>
@@ -196,13 +196,14 @@
           <mat-form-field floatLabel="never" appearance="outline">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
-              formControlName="vatType">
+              formControlName="taxDeductionQuotaOption"
+              (selectionChange)="onChangeQuoteAmount($event.value, i)">
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                 {{quota.name}}
               </mat-option>
             </mat-select>
           </mat-form-field>
-          <ng-container *ngIf="formPositions.at(i).controls.vatType.value === 'QUOTA' && taxQuotaPercentageArray[i]">
+          <ng-container *ngIf="selectedQuoteOption[i] === 'custom' && taxQuotaPercentageArray[i]">
             <span class="quote-amount-info">  {{taxQuotaPercentageArray[i]}}% tax quota was applied </span>
           </ng-container>
         </div>

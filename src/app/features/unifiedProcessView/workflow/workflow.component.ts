@@ -190,9 +190,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (this.stepper) {
-      this.stepper.canChangeStep = true;
-    }
     const { scheduledJournalEntries, journalEntries } = changes;
     if (
       (scheduledJournalEntries?.currentValue?.length ||
