@@ -42,7 +42,7 @@
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
                   [taxGroupType]="isApplicableForReverseCharge && isIncomingInvoice?
-                    i > 0 ? taxGroupType : taxAccountGroupType.INCOMING
+                    i > 0 ? taxAccountGroupType.INCOMING : taxAccountGroupType.ALL
                     : taxAccountGroupType.OUTGOING"
                   (taxAccountChange)="changeTaxRate($event, i)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">

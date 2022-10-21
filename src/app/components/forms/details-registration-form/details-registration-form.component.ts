@@ -243,8 +243,14 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
     this.addPositionRecurringHandlers(this.formPositions.at(index));
+    this.setDefaultTaxValue(index);
     this.formPositions.at(index).patchValue({ ...this.accountingData, costCenter1Id, costCenter2Id });
     this.createOnlyScheduledPaymentInstancesIfRegularApproved(index);
+  }
+
+  public setDefaultTaxValue(i: number) {
+    const value = this.isRefObjectTypePerson ? null : this.isIncomingInvoice ? 'I_0' : 'O_0';
+    this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
   }
 
   public changeUst(value: number, index: number): void {
@@ -298,6 +304,9 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   public handleTaxChange(value: string | number, i: number): void {
+    if (!value) {
+      this.setDefaultTaxValue(i);
+    }
     this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
     if (i === 0 && value) {
       this.taxGroupType = this.isReverseChargeValuesArray[i]

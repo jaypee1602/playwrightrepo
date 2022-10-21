@@ -40,6 +40,7 @@ export enum TaxAccountType {
 export enum TaxAccountGroupType {
   INCOMING = 'INCOMING',
   OUTGOING = 'OUTGOING',
+  ALL = 'ALL',
 }
 
 export interface TaxAccountConditionKey {
