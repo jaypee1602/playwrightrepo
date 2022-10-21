@@ -57,7 +57,9 @@
                 <do-tax-accounts-select
                   libReactiveInput
                   formControlName="taxBookingAccountId"
-                  [taxGroupType]="taxAccountGroupType.ALL"
+                  [taxGroupType]="isIncomingInvoice?
+                    taxAccountGroupType.INCOMING
+                    : taxAccountGroupType.OUTGOING"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
                   (taxAccountChange)="changeTaxRate($event, i)">
@@ -111,6 +113,7 @@
             <do-month-select
               libReactiveFormGroup
               formGroupName="preliminaryVatReturnDate"
+              (dateChange)="handleVatReturnDateChange($event, i, true);"
               [formGroup]="form?.controls?.positions?.controls[i].controls?.preliminaryVatReturnDate">
             </do-month-select>
           </div>
@@ -176,6 +179,22 @@
                     formControlName="bookingNote2">
                 </mat-form-field>
               </div>
+            </div>
+          </div>
+          <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
+            <div class="row no-gutters">
+                <mat-form-field floatLabel="never" appearance="outline">
+                  <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
+                  <mat-select libReactiveInput
+                    formControlName="vatType">
+                    <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
+                      {{quota.name}}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <ng-container *ngIf="form.value?.positions[i].vatType === 'QUOTA' && taxQuotaPercentageArray[i]">
+                  <span class="quote-amount-info">  {{taxQuotaPercentageArray[i]}}% tax quota was applied </span>
+                </ng-container>
             </div>
           </div>
         </div>
