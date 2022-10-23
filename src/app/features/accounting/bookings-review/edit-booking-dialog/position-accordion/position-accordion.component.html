@@ -139,7 +139,7 @@
         <div class="flex-table header"role="rowgroup" *ngIf="i === 0">
           <div class="flex-row first" role="columnheader"></div>
           <div class="flex-row" role="columnheader">Soll</div>
-          <div class="flex-row" role="columnheader">BU (UST%)</div>
+          <div class="flex-row" role="columnheader">UST%</div>
           <div class="flex-row" role="columnheader">Konto</div>
           <div class="flex-row" role="columnheader"></div>
           <div class="flex-row" role="columnheader">Haben</div>
@@ -158,7 +158,7 @@
                     <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
                   </div>
                   <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
-                  <div class="flex-row full" role="cell">-</div>
+                  <div class="flex-row full" role="cell">{{journalEntry | journalEntryTaxAccount}}</div>
                   <div class="flex-row full" role="cell">
                     {{ journalEntry?.debitPositions[0]?.bookingAccountId }}
                   </div>

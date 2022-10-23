@@ -344,6 +344,7 @@ export class FormService {
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
       const isReverseChargeBooking =
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
+      console.log(isReverseChargeBooking, 'isReverseChargeBooking');
 
       // depending on tax quotas ust could be deduced for particular period of time
       const currentTaxQuota =
@@ -448,7 +449,7 @@ export class FormService {
     );
   }
 
-  private getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
+  public getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
     const { creditPositions, debitPositions } = entry;
 
     const debitIndex = this.getTaxBookingAccountIndex(debitPositions);

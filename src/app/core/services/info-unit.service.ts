@@ -80,9 +80,23 @@ export class InfoUnitService {
         .filter((item) => item.debitPositions[0].amount)
         .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
         .map((item) => {
-          const { refObjectId } = infoUnit;
-          const newItem = { ...item, refObjectId };
-          return newItem;
+          const { refObjectId, category } = infoUnit;
+          // const newItem = { ...item, refObjectId };
+          // const target = this.isCategoryDirectionReversed(category)
+          //   ? newItem.debitPositions[0]
+          //   : newItem.creditPositions[0];
+          // target.bookingAccountId = partner?.bookingAccountId ?? null;
+
+          return {
+            ...item,
+            refObjectId,
+            category: {
+              ...(this.isCategoryDirectionReversed(category)
+                ? item.debitPositions[0]
+                : item.creditPositions[0]),
+              bookingAccountId: partner?.bookingAccountId ?? null,
+            },
+          };
         });
 
       if (filteredJournalEntries.length) {
@@ -113,8 +127,8 @@ export class InfoUnitService {
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
           const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate.filter((entry) =>
-            scheduledJournalEntriesIds.includes(entry?.paymentInstanceId),
+          const scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
+            scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
           );
           if (scheduledJournalEntriesToUpdate?.length) {
             this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);

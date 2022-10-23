@@ -97,6 +97,7 @@ export class PaymentInstanceEffects {
               map((paymentInstance: PaymentInstance) =>
                 paymentInstanceAction.UpdatePaymentInstanceSuccess({
                   paymentInstance,
+                  successMessage: 'Payment Instances Updated Successfully',
                 }),
               ),
               catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),

@@ -415,16 +415,17 @@
 //mat-snack-bar
 
 .mat-snack-bar-container.snackbar-fail {
-  background-color: #ECFDFC;
-  border-radius: 50px;
-  color: #04403D;
+  background-color: #04403D;
+  border-radius: 8px;
+  color: #FFFFFF;
 }
 
 .mat-snack-bar-container.snackbar-success {
-  background-color: #ECFDFC;
-  border-radius: 50px;
-  color: #04403D;
+  background-color: #04403D;
+  border-radius: 8px;
+  color: #FFFFFF;
 }
+
 
 // End mat-snack-bar
 
