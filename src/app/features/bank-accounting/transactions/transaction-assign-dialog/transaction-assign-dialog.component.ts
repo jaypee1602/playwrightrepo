@@ -76,7 +76,7 @@ export class TransactionAssignDialogComponent {
 
   setTaxGroup(transaction: TransactionAugmented) {
     if (transaction.amount > 0) {
-      return this.taxAccountGroupType.INCOMING;
+      return this.taxAccountGroupType.ALL;
     }
     return this.taxAccountGroupType.OUTGOING;
   }
