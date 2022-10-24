@@ -1,4 +1,10 @@
-import { NodeTypeIds, TaxAccountType, TaxAccountGroup, TaxAccountConditionKey } from '@app/core/models';
+import {
+  NodeTypeIds,
+  TaxAccountType,
+  TaxAccountGroup,
+  TaxAccountConditionKey,
+  TaxTypes,
+} from '@app/core/models';
 
 export enum StandardTaxAccountNumbersForOCR {
   custom = 1400,
@@ -31,39 +37,74 @@ export const TAX_ACCOUNT_NUMBERS = [
   3802,
 ];
 
-export const STANDARD_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
+export const TAX_TYPES: TaxTypes[] = [
   {
-    id: TaxAccountType['19%'],
-    value: 0.19,
-    label: '19%',
-    internalId: 'I_19',
+    id: 'VAT_0',
+    value: 0,
+    label: '0%',
   },
   {
-    id: TaxAccountType['7%'],
+    id: 'VAT_100',
+    value: 100,
+    label: '100%',
+  },
+  {
+    id: 'QUOTA',
+    value: 'QUOTA',
+    label: 'eigene',
+  },
+];
+
+export const INCOMING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
+  {
+    id: TaxAccountType.IO,
+    value: 0,
+    label: 'Keine',
+  },
+  {
+    id: TaxAccountType.I19,
+    value: 0.19,
+    label: '19%',
+  },
+  {
+    id: TaxAccountType.I7,
     value: 0.07,
     label: '7%',
-    internalId: 'I_7',
+  },
+];
+export const OUTGOING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
+  {
+    id: TaxAccountType.O0,
+    value: 0,
+    label: 'Keine',
+  },
+  {
+    id: TaxAccountType.O7,
+    value: 0.07,
+    label: '7%',
+  },
+  {
+    id: TaxAccountType.O19,
+    value: 0.19,
+    label: '19%',
   },
 ];
 
 export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
+    id: TaxAccountType.RC19,
     value: 0.19,
     label: 'RC 19%',
-    id: TaxAccountType.RC19,
-    internalId: 'I_RC_19',
   },
   {
+    id: TaxAccountType.IG19,
     value: 0.19,
     label: 'IG Erw 19%',
-    id: TaxAccountType.IG19,
-    internalId: 'I_RC_ICA_19',
   },
   {
+    id: TaxAccountType.IG7,
     value: 0.07,
     label: 'IG Erw 7%',
-    id: TaxAccountType.IG7,
-    internalId: 'I_RC_ICA_7',
   },
 ];
 
@@ -82,26 +123,19 @@ const getConditionKey = (
 };
 
 export const STANDARD_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
-  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 1400],
-  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.custom), 1403],
-  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 1410],
-  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.custom), 1410],
-  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 3800],
-  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.custom), 3803],
+  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.I19), 1406],
+  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.I19), 1406],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I19), 1416],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I19), 1416],
+  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.O19), 3806],
+  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.O19), 3806],
 
-  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 1406],
-  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType['19%']), 1406],
-  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 1416],
-  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType['19%']), 1416],
-  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 3806],
-  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType['19%']), 3806],
-
-  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 1401],
-  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType['7%']), 1401],
-  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 1411],
-  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType['7%']), 1411],
-  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 3801],
-  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType['7%']), 3801],
+  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.I7), 1401],
+  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.I7), 1401],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I7), 1411],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I7), 1411],
+  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.O7), 3801],
+  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.O7), 3801],
 ]);
 
 export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
@@ -155,19 +189,13 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
   ],
 ]);
 
-export const TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID = {
-  [TaxAccountType.custom]: 'CUSTOM',
-  [TaxAccountType['19%']]: 'STANDARD_19',
-  [TaxAccountType['7%']]: 'STANDARD_7',
-  [TaxAccountType.RC19]: 'RC_19',
-  [TaxAccountType.IG19]: 'IG_ERW_19',
-  [TaxAccountType.IG7]: 'IG_ERW_7',
-};
-
 export const TAX_ACCOUNT_GROUP_ID_TO_LABEL = {
-  [TaxAccountType.custom]: 'eigene',
-  [TaxAccountType['19%']]: '19%',
-  [TaxAccountType['7%']]: '7%',
+  [TaxAccountType.IO]: 'keine',
+  [TaxAccountType.I7]: '7%',
+  [TaxAccountType.I19]: '19%',
+  [TaxAccountType.O0]: 'keine',
+  [TaxAccountType.O7]: '7%',
+  [TaxAccountType.O19]: '19%',
   [TaxAccountType.RC19]: 'RC 19%',
   [TaxAccountType.IG19]: 'IG Erw 19%',
   [TaxAccountType.IG7]: 'IG Erw 7%',
