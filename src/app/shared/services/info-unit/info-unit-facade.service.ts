@@ -28,6 +28,10 @@ export class InfoUnitFacadeService {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
   }
 
+  public infoUnitClearState(): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitsClearState());
+  }
+
   public getInfoUnitIsUpdating(): Observable<boolean> {
     return this.store.select(getInfoUnitIsUpdating);
   }

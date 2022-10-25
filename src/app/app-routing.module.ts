@@ -9,6 +9,7 @@ import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
 import { InfoUnitStatusString } from './core/models';
+import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
 
 const routes: Routes = [
   {
@@ -28,17 +29,19 @@ const routes: Routes = [
       {
         path: routesList.documents,
         component: DocumentsComponent,
+        canDeactivate: [InfoUnitDeactivateGuard],
         resolve: { data: InformationUnitResolver },
       },
       {
         path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
+        canDeactivate: [InfoUnitDeactivateGuard],
         resolve: { data: InformationUnitResolver },
       },
       {
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
-        canDeactivate: ['canDeactivateUPV'],
+        canDeactivate: ['canDeactivateUPV', InfoUnitDeactivateGuard],
         resolve: { data: InformationUnitResolver },
         data: {
           infoUnitStatus: { min: InfoUnitStatusString.UPLOADED, max: InfoUnitStatusString.SERVICE_VALIDATED },

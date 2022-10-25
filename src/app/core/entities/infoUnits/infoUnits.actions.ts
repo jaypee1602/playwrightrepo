@@ -2,6 +2,8 @@ import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { InformationUnit } from '@app/core/models';
 
+export const InfoUnitsClearState = createAction('[InformationUnits API] Clear InfoUnits State');
+
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
   props<{ min?: string; max?: string }>(),
@@ -63,4 +65,5 @@ export const InfoUnitsActions = {
   loadInfoUnitById,
   loadInfoUnitByIdSuccess,
   loadInfoUnitByIdFail,
+  InfoUnitsClearState,
 };
