@@ -401,6 +401,10 @@ export const es = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDate: 'Service date',
+      preliminaryVatReturnDate: 'Preliminary vat return date',
+      bookingDate: 'Booking date',
+      documentDate: 'Document date',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Remove scheduled payments',

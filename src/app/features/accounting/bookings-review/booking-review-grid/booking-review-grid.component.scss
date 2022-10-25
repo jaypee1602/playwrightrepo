@@ -1,4 +1,9 @@
 
+.booking-review-grid_wrap {
+  display: flex;
+  flex-direction: column;
+}
+
 .types-icons {
   .mat-icon {
     background-color: #C5E8E7;
@@ -44,10 +49,53 @@
 }
 
 .table-heading {
-  margin-top: 20px;
   color: #022624;
   font-weight: 500;
   font-size: 18px;
+}
+
+table {
+  margin-top: 4px;
+
+  th {
+
+    &:nth-child(1) {
+      width: 45px;
+    }
+
+    &:nth-child(2) {
+      width: 45px;
+    }
+
+    &:nth-child(3) {
+      width: 45px;
+    }
+
+  }
+
+
+  td {
+    white-space: pre;
+    word-wrap: break-word;
+    max-width: 70px;
+    overflow: hidden;
+
+    &:nth-child(1) {
+      max-width: 45px;
+    }
+
+    &:nth-child(3) {
+      max-width: 45px;
+    }
+  }
+
+  .mat-row:nth-child(even){
+    background-color: #F7F9F9;
+  }
+
+  .mat-row:nth-child(odd){
+
+  }
 }
 
 .status-colum {
@@ -60,6 +108,8 @@
 
 .review-btn {
   font-size: 14px;
+  margin: 16px 0;
+  align-self: end;
 
   mat-icon {
     font-size: 16px;

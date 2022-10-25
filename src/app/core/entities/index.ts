@@ -486,6 +486,11 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
             ...journalEntrie,
             paymentInstance: entities[journalEntrie.paymentInstanceId],
           }))
+          .sort((a, b) => {
+            const obj1 = new Date(b[dateType]).setHours(0, 0, 0, 0);
+            const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
+            return obj1 - obj2;
+          })
           .filter((journalEntrie) =>
             journalEntrie?.paymentInstance
               ? InfoUnitStatusNumber[journalEntrie?.paymentInstance?.status] >=

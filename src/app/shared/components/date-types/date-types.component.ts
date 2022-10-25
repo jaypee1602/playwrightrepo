@@ -17,7 +17,7 @@ interface FilterValue {
 })
 export class DateTypesComponent {
   public dateForm = new FormGroup({
-    dateType: new FormControl(DateTypes.serviceDateEnd),
+    dateType: new FormControl(DateTypes.preliminaryVatReturnDate),
     fromDate: new FormControl(),
     toDate: new FormControl(),
   });

@@ -13,10 +13,12 @@
     <ng-container>
       <div class="flex-table header"role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
+        <!-- BETRAG -->
         <div class="flex-row" role="columnheader">Soll</div>
-        <div class="flex-row" role="columnheader">BU (UST%)</div>
+        <div class="flex-row" role="columnheader">BU (USt%)</div>
         <div class="flex-row" role="columnheader">Konto</div>
         <div class="flex-row" role="columnheader"></div>
+        <!-- REMOVE Haben -->
         <div class="flex-row" role="columnheader">Haben</div>
         <div class="flex-row" role="columnheader">Gegenkonto</div>
         <div class="flex-row" role="columnheader"></div>
@@ -139,7 +141,7 @@
         <div class="flex-table header"role="rowgroup" *ngIf="i === 0">
           <div class="flex-row first" role="columnheader"></div>
           <div class="flex-row" role="columnheader">Soll</div>
-          <div class="flex-row" role="columnheader">BU (UST%)</div>
+          <div class="flex-row" role="columnheader">UST%</div>
           <div class="flex-row" role="columnheader">Konto</div>
           <div class="flex-row" role="columnheader"></div>
           <div class="flex-row" role="columnheader">Haben</div>
@@ -157,12 +159,15 @@
                   <div class="flex-row full" role="cell">
                     <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
                   </div>
+                  <!-- BETRAG -->
                   <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
-                  <div class="flex-row full" role="cell">-</div>
+                  <div class="flex-row full" role="cell">{{journalEntry | journalEntryTaxAccount}}</div>
                   <div class="flex-row full" role="cell">
-                    {{ journalEntry?.debitPositions[0]?.bookingAccountId }}
+                    <!-- filter by no tax Postion -->
+                    {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountNumber | async }}
                   </div>
                   <div class="flex-row" role="cell">
+                       <!-- filter by no tax Postion -->
                     {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async }}
                   </div>
                   <div class="flex-row full" role="cell">
@@ -174,9 +179,11 @@
                     </ng-container>
                   </div>
                   <div class="flex-row full" role="cell">
-                    {{ journalEntry?.creditPositions[0]?.bookingAccountId }}
+                      <!-- filter by no tax Postion -->
+                    {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountNumber | async  }}
                   </div>
                   <div class="flex-row" role="cell">
+                       <!-- filter by no tax Postion -->
                     {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
                   </div>
                   <div class="flex-row tag"
