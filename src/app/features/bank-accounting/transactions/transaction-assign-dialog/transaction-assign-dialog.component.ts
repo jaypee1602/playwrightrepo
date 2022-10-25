@@ -10,7 +10,6 @@ import {
 } from '@app/core/models';
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID } from '@app/constants';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 
 @Component({
@@ -53,9 +52,6 @@ export class TransactionAssignDialogComponent {
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
     this.setUstAmount(tax);
-    const account = this.accountService.getTaxAccountGroupById(tax);
-    const internalId = account ? account.internalId : 'I_0';
-    this.formGroup.controls?.internalTaxId.patchValue(internalId);
     if (this.isIdOfReverseChargeTaxAccountGroup) {
       this.formGroup.controls?.taxValue.patchValue(null);
     }
@@ -78,9 +74,16 @@ export class TransactionAssignDialogComponent {
     }
   }
 
+  setTaxGroup(transaction: TransactionAugmented) {
+    if (transaction.amount > 0) {
+      return this.taxAccountGroupType.ALL;
+    }
+    return this.taxAccountGroupType.OUTGOING;
+  }
+
   onSave(): void {
     const { value } = this.formGroup;
-    const taxType = TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID[value.taxType];
+    const taxType = this.formGroup.get('taxType').value;
     this.createAssigning.emit({
       ...value,
       transactionId: this.transaction?.id,
@@ -92,9 +95,8 @@ export class TransactionAssignDialogComponent {
   private createTransactionAssignDialogForm(formBuilder: FormBuilder): FormGroup {
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
-      taxType: [null],
+      taxType: [this.transaction.amount > 0 ? 'I_0' : 'O_0'],
       taxValue: [null],
-      internalTaxId: ['I_0'],
     });
   }
 }

@@ -21,7 +21,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   _refObjectType: NodeTypeIds;
 
-  _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.STANDARD;
+  _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.INCOMING;
 
   @Input() label = '';
 

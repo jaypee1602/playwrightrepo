@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
-import { TaxAccountGroup, TaxAccountGroupType, TaxAccountType } from '@app/core/models';
+import { TaxAccountGroup, TaxAccountGroupType } from '@app/core/models';
 import { AccountService } from '@app/core/services';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 
@@ -26,15 +26,7 @@ export class PositionService {
   }
 
   public changeNetto(netto: number, index: number): void {
-    const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
-    const { value, account } = this.getTaxRate(taxBookingAccountId);
-    let ust;
-    if (account && account.id !== TaxAccountType.custom) {
-      ust = this.bookingCalculationService.calculateUst(netto, value);
-      this.setValue('ust', ust, index);
-    } else {
-      ust = this.formPositionsArray.at(index).get('ust').value;
-    }
+    const ust = this.formPositionsArray.at(index).get('ust').value;
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
   }
@@ -77,8 +69,8 @@ export class PositionService {
   private handleTaxGroupType(value: string | number, i: number): void {
     if (i === 0 && value) {
       const currTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(value)
-        ? TaxAccountGroupType.REVERSE_CHARGE
-        : TaxAccountGroupType.STANDARD;
+        ? TaxAccountGroupType.INCOMING
+        : TaxAccountGroupType.OUTGOING;
       if (currTaxGroupType !== this.prevTaxGroupType) {
         this.formPositionsArray.controls.forEach((item, index) => {
           this.setFieldsAfterTaxTypeChange(index);

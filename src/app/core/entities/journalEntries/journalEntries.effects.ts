@@ -178,6 +178,7 @@ export class JournalEntriesEffects {
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
+              successMessage: 'Journal Entries updated Successfully',
             }),
           ),
           catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),

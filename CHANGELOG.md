@@ -15,6 +15,32 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+ ## [3.5.6] - 2022-10-25
+
+### Added
+- journalExport [tax_vat_scenarios]
+- add QUOTA on booking review [tax_vat_scenarios]
+- add alternating table design: alternating coloring of rows booking review table [DWA-276]
+- add checkbox in table header to enable checking all checkboxes at once booking review table [DWA-276]
+- add table pagination booking review table  [DWA-276]
+- tooltips for booking table items  [DWA-276]
+- display the percentage(s) of the “USt%” booking review modal [DWA-276]
+
+### Changed
+- refactor business logic functions for JE [tax_vat_scenarios]
+- update filter choice chips with hover state booking review [DWA-276]
+- set filter to preliminary VAT return date by default booking review page [DWA-276]
+- translate dropdown menu into german booking review page [DWA-276]
+- properly ordered JE by the date booking review table [DWA-276]
+
+### Removed
+- delete the attatchement as category/column booking review table []
+- delete “action” as category/column []
+
+### Fixed 
+-  pre filling fields on workflow page [DWA-432]
+-  scheduled payment instances dates [DWA-383]
+
  ## [3.5.5] - 2022-10-10
 
 ### Changed

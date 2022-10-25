@@ -51,6 +51,9 @@ const reducer = createReducer(
     ...state,
     isInfoUnitUpdating: false,
   })),
+  on(InfoUnitsActions.InfoUnitsClearState, () => ({
+    ...initialState,
+  })),
 );
 
 export function InfoUnitsReducer(state: InfoUnitsState, action: Action): InfoUnitsState {

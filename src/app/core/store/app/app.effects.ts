@@ -69,13 +69,15 @@ export class AppEffects {
     () =>
       this.actions$.pipe(
         ofType(
+          InfoUnitsActions.InfoUnitUpdateSuccess,
+          EntityActions.UsersActions.DeleteUserSuccess,
           EntityActions.PartnersActions.DeletePartnerSuccess,
           EntityActions.RefObjActions.DeleteRefObjectSuccess,
-          EntityActions.UsersActions.DeleteUserSuccess,
-          EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
-          EntityActions.PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
           EntityActions.CostCentersActions.UpsertCostCenterSuccess,
-          InfoUnitsActions.InfoUnitUpdateSuccess,
+          EntityActions.JournalEntriesActions.UpdateJournalEntriesSuccess,
+          EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
+          EntityActions.PaymentInstanceActions.UpdatePaymentInstanceSuccess,
+          EntityActions.PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
         ),
         map(({ successMessage }) => successMessage),
         filter((message) => !!message),
