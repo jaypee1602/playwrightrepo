@@ -9,7 +9,7 @@ export class GrossPipe implements PipeTransform {
     if (!journalEntry) {
       return null;
     }
-    const postions = journalEntry?.creditPositions || journalEntry?.debitPositions;
-    return postions?.reduce((acc, postion) => postion.amount + acc, 0);
+    const positions = journalEntry?.creditPositions || journalEntry?.debitPositions;
+    return positions?.reduce((acc, postion) => postion.amount + acc, 0);
   }
 }
