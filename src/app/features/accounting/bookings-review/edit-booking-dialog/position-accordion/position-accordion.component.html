@@ -14,12 +14,10 @@
       <div class="flex-table header"role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
         <!-- BETRAG -->
-        <div class="flex-row" role="columnheader">Soll</div>
+        <div class="flex-row" role="columnheader">Betrag</div>
         <div class="flex-row" role="columnheader">BU (USt%)</div>
         <div class="flex-row" role="columnheader">Konto</div>
         <div class="flex-row" role="columnheader"></div>
-        <!-- REMOVE Haben -->
-        <div class="flex-row" role="columnheader">Haben</div>
         <div class="flex-row" role="columnheader">Gegenkonto</div>
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader"></div>
@@ -34,27 +32,20 @@
                 <div class="flex-row full" role="cell">
                   <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
                 </div>
-                <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
+                <div class="flex-row full" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
                 <div class="flex-row full" role="cell">-</div>
                 <div class="flex-row full" role="cell">
-                  {{ journalEntry?.debitPositions[0]?.bookingAccountId }}
+                  {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
                 <div class="flex-row" role="cell">
-                  {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async }}
+                  {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
+
                 <div class="flex-row full" role="cell">
-                  <ng-container *ngIf="journalEntry?.sourceType === 'MANUAL'">
-                    {{ journalEntry?.creditPositions[0]?.amount }}
-                  </ng-container>
-                  <ng-container *ngIf="journalEntry?.sourceType === 'UPV'">
-                    {{ paymentInstance?.totalAmount }}
-                  </ng-container>
-                </div>
-                <div class="flex-row full" role="cell">
-                  {{ journalEntry?.creditPositions[0]?.bookingAccountId }}
+                  {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
                 <div class="flex-row" role="cell">
-                  {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
+                  {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
                 <div class="flex-row tag"
                   [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
@@ -63,7 +54,7 @@
                   role="cell">
                 </div>
                 <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
-                  class="flex-row full"
+                  class="flex-row full review-btn_wrapper"
                   role="cell">
                   <button
                     class="review-btn"
@@ -140,11 +131,10 @@
       <ng-container>
         <div class="flex-table header"role="rowgroup" *ngIf="i === 0">
           <div class="flex-row first" role="columnheader"></div>
-          <div class="flex-row" role="columnheader">Soll</div>
+          <div class="flex-row" role="columnheader">Betrag</div>
           <div class="flex-row" role="columnheader">UST%</div>
           <div class="flex-row" role="columnheader">Konto</div>
           <div class="flex-row" role="columnheader"></div>
-          <div class="flex-row" role="columnheader">Haben</div>
           <div class="flex-row" role="columnheader">Gegenkonto</div>
           <div class="flex-row" role="columnheader"></div>
           <div class="flex-row" role="columnheader"></div>
@@ -159,32 +149,20 @@
                   <div class="flex-row full" role="cell">
                     <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
                   </div>
-                  <!-- BETRAG -->
-                  <div class="flex-row full" role="cell">{{ journalEntry?.debitPositions[0]?.amount }}</div>
-                  <div class="flex-row full" role="cell">{{journalEntry | journalEntryTaxAccount}}</div>
+                  <div class="flex-row full" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
+                  <div class="flex-row full" role="cell">{{ journalEntry | journalEntryTaxAccount}}</div>
                   <div class="flex-row full" role="cell">
-                    <!-- filter by no tax Postion -->
-                    {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountNumber | async }}
+                    {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
                   </div>
                   <div class="flex-row" role="cell">
-                       <!-- filter by no tax Postion -->
-                    {{ journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async }}
+                    {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
                   </div>
+
                   <div class="flex-row full" role="cell">
-                    <ng-container *ngIf="journalEntry?.sourceType === 'MANUAL'">
-                      {{ journalEntry?.creditPositions[0]?.amount }}
-                    </ng-container>
-                    <ng-container *ngIf="journalEntry?.sourceType === 'UPV'">
-                      {{ paymentInstance?.totalAmount }}
-                    </ng-container>
-                  </div>
-                  <div class="flex-row full" role="cell">
-                      <!-- filter by no tax Postion -->
-                    {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountNumber | async  }}
+                    {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async  }}
                   </div>
                   <div class="flex-row" role="cell">
-                       <!-- filter by no tax Postion -->
-                    {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
+                    {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async }}
                   </div>
                   <div class="flex-row tag"
                     [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
@@ -193,7 +171,7 @@
                     role="cell">
                   </div>
                   <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
-                    class="flex-row full"
+                    class="flex-row full review-btn_wrapper"
                     role="cell">
                     <button
                       class="review-btn"
