@@ -8,9 +8,7 @@ import { AccountService } from '@app/core/services';
 export class AccountNumberPipe implements PipeTransform {
   constructor(private accountService: AccountService) {}
 
-  transform(id: number, tax?: { includeTax: boolean }): Observable<number> {
-    // console.log();
-    this.accountService.getAccountNumberById(id).subscribe((val) => console.log(val));
+  transform(id: number): Observable<number> {
     return id ? this.accountService.getAccountNumberById(id) : null;
   }
 }
