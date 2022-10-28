@@ -121,6 +121,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
       'status',
       'type',
       'totalAmount',
+      'ust',
       'konto',
       'konto_name',
       'gegenKonto',
@@ -128,8 +129,16 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
       'invoiceNumber',
       'created',
       'serviceDateStart',
+      'preliminaryVatReturnDate',
       'costCenter',
       'action',
     ];
+  }
+
+  public isSameInstance(journalEntry: JournalEntry, i: number) {
+    return (
+      this.dataSource?.filteredData[i - 1]?.paymentInstanceId === journalEntry?.paymentInstanceId ||
+      this.dataSource?.filteredData[i + 1]?.paymentInstanceId === journalEntry?.paymentInstanceId
+    );
   }
 }

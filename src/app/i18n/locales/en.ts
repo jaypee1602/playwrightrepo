@@ -365,6 +365,8 @@ export const en = {
       unsetReviewLabel: 'Save as unreviewed',
       type: 'Typ',
       totalAmount: 'Amount',
+      ust: 'USt%',
+      preliminaryVatReturnDate: 'UStVA-Datum',
       account: 'Account',
       accountName: 'Account Name',
       contraAccount: 'Contra Account',
