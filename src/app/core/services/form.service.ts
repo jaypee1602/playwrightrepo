@@ -452,7 +452,7 @@ export class FormService {
     );
   }
 
-  private getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
+  public getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
     const { creditPositions, debitPositions } = entry;
 
     const debitIndex = this.getTaxBookingAccountIndex(debitPositions);

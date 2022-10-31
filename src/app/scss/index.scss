@@ -237,7 +237,7 @@ button:focus {
 
 .filter {
   min-height: 66px;
-  margin-bottom: 10px;
+  margin-bottom: 29px;
   position: relative;
   &.has-btn {
     padding-bottom: 22px;
@@ -974,9 +974,22 @@ button.button-ml {
 .styled-paginator {
   border-radius: 0 0 9px 9px;
   box-shadow: 0 1px 2px #aeb9d5;
+  position: relative;
+  top: -4px;
+
+  .mat-paginator-container {
+    padding: 0 20px;
+
+    .mat-paginator-page-size {
+      display: flex;
+      align-items: baseline;
+      margin-right: 8px;
+      flex: 1;
+    }
+  }
 
    &.mat-paginator-sticky:before {
-    background-color: #B2BFBF;;
+    background-color: #B2BFBF;
   }
 }
 

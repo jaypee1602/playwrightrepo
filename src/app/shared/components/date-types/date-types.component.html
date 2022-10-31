@@ -3,7 +3,7 @@
     <mat-form-field class="date-field styled-field" appearance="outline">
       <mat-select (selectionChange)="selectDateType($event.value)" formControlName="dateType">
         <mat-option *ngFor="let date of dateTypes" [value]="date.id">
-          {{date.name}}
+           <span translate>{{date.name}}</span>
         </mat-option>
       </mat-select>
     </mat-form-field>

@@ -2,6 +2,8 @@
   display: flex;
   gap: 8px;
   margin-left: 8px;
+  align-items: center;
+  justify-content: center;
 
   .filter {
     display: block;
@@ -30,10 +32,12 @@
       cursor: pointer;
 
       &:checked ~ .filter-conatiner {
+        background-color: #D8E5E5;
         border: 1px solid #04403D;
       }
 
       &:hover ~ .filter-conatiner {
+        background-color: #BFD9D8;
         border: 1px solid #04403D;
       }
     }

@@ -40,7 +40,6 @@
             [informationUnits]="infoUnits$ | async"
             [paymentInstances]="paymentInstances$ | async"
             (review)="onReview($event)"
-            (selectForPreview)="onSelectForPreview($event)"
             (editBooking)="onEditBooking($event, refObject?.selectedId)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
           </do-booking-review-grid>

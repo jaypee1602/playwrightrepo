@@ -403,6 +403,10 @@ export const de = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDate: 'Leistungsdatum',
+      preliminaryVatReturnDate: 'UStVA Datum',
+      bookingDate: 'Buchungsdatum',
+      documentDate: 'Dokumentdatum',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Remove scheduled payments',
