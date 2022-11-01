@@ -371,11 +371,14 @@ export class FormService {
       // we patching amount if there is some ust
       const target = isReversed ? debitPositions : creditPositions;
       const oppositeTarget = !isReversed ? debitPositions : creditPositions;
-      if (!isReverseChargeBooking) {
-        target[0].amount += ustNumber;
-        oppositeTarget[0].amount += ustDiff;
-      } else {
-        oppositeTarget[0].amount = target[0].amount + ustDiff;
+
+      if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
+        if (!isReverseChargeBooking) {
+          target[0].amount += ustNumber;
+          oppositeTarget[0].amount += ustDiff;
+        } else {
+          oppositeTarget[0].amount = target[0].amount + ustDiff;
+        }
       }
 
       if (taxBookingAccountId) {
