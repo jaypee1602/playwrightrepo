@@ -61,6 +61,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public JSON;
 
+  private tableGroupedIndexes = {};
+
   @ViewChild(MatPaginator) public paginator: MatPaginator;
 
   public ngOnInit(): void {
@@ -145,6 +147,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
       'status',
       'type',
       'totalAmount',
+      'ust',
       'konto',
       'konto_name',
       'gegenKonto',
@@ -152,7 +155,29 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
       'invoiceNumber',
       'created',
       'serviceDateStart',
+      'preliminaryVatReturnDate',
       'costCenter',
     ];
+  }
+
+  public detectColor(journalEntry: JournalEntry, i: number) {
+    return this.tableGroupedIndexes[journalEntry.id] % 2 === 0 ? 'white' : '#F7F9F9';
+  }
+
+  onChangeDataSource() {
+    this.tableGroupedIndexes = {};
+    this.dataSource.filteredData.forEach((item, index) => {
+      const hasSamePaymentInstanceId =
+        this.dataSource.filteredData.filter((x) => x.paymentInstanceId === item.paymentInstanceId).length > 1;
+      if (hasSamePaymentInstanceId) {
+        const journalEntryIndex = this.dataSource.filteredData.findIndex(
+          (x) => x.paymentInstanceId === item.paymentInstanceId,
+        );
+        this.tableGroupedIndexes[item.id] = journalEntryIndex;
+      } else {
+        this.tableGroupedIndexes[item.id] =
+          this.tableGroupedIndexes[this.dataSource?.filteredData[index - 1]?.id] + 1 || 0;
+      }
+    });
   }
 }
