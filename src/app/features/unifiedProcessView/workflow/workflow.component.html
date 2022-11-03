@@ -230,7 +230,7 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-          || !formGroup200.valid || formGroup200.dirty || (isUpdating$ | async)
+          || formGroup200.dirty || (isUpdating$ | async)
            || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedAscertainedStep()">
