@@ -24,6 +24,7 @@ import {
   Partner,
   PaymentInstance,
   TaxAccountGroupType,
+  TaxAccountType,
 } from '@app/core/models';
 
 import {
@@ -85,6 +86,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public paymentInstancesSum: number;
 
+  public taxAccountsType: typeof TaxAccountType;
+
   public currencyList = CURRENCY_LIST;
 
   public isRefObjectTypePerson: boolean;
@@ -128,6 +131,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
+    this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     if (informationUnit.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);

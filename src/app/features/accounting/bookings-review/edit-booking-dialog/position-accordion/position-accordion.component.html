@@ -13,7 +13,6 @@
     <ng-container>
       <div class="flex-table header"role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
-        <!-- BETRAG -->
         <div class="flex-row" role="columnheader">Betrag</div>
         <div class="flex-row" role="columnheader">BU (USt%)</div>
         <div class="flex-row" role="columnheader">Konto</div>
@@ -30,9 +29,9 @@
             <mat-panel-title>
               <div class="flex-table" role="rowgroup">
                 <div class="flex-row full" role="cell">
-                  <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
+                  <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                 </div>
-                <div class="flex-row full" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
+                <div class="flex-row full strong" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
                 <div class="flex-row full" role="cell">-</div>
                 <div class="flex-row full" role="cell">
                   {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
@@ -41,17 +40,19 @@
                   {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
 
-                <div class="flex-row full" role="cell">
+                <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
                   {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
-                <div class="flex-row" role="cell">
+                <div class="flex-row" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
                   {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
-                <div class="flex-row tag"
+                <div class="flex-row"
                   [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
-                  [reviewTag]="journalEntry?.status"
-                  isFullSize="true"
                   role="cell">
+                  <div class="tag"
+                    [reviewTag]="journalEntry?.status"
+                    isFullSize="true">
+                  </div>
                 </div>
                 <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
                   class="flex-row full review-btn_wrapper"
@@ -75,7 +76,7 @@
               </div>
               <div class="info_content-category">
                 <i class="mi-percentage"></i>
-                <p>Vorsteuerquote<span>:</span></p>
+                <p>Vorsteuer<span>:</span></p>
                 <p>-</p>
               </div>
               <div class="info_content-category">
@@ -115,8 +116,11 @@
           </div>
         </mat-expansion-panel>
       </mat-accordion>
-      <mat-panel-description *ngIf="paymentInstance">
+      <mat-panel-description *ngIf="paymentInstance && paymentInstance?.paid">
         <p>Bezahlt am {{ paymentInstance?.approvedDate | localizedDate }}</p>
+      </mat-panel-description>
+      <mat-panel-description *ngIf="paymentInstance && !paymentInstance?.paid">
+        <p>Nicht bezahlt.</p>
       </mat-panel-description>
     </ng-container>
   </div>
@@ -147,9 +151,9 @@
               <mat-panel-title>
                 <div class="flex-table" role="rowgroup">
                   <div class="flex-row full" role="cell">
-                    <i [class]="accordion._expanded ? 'mi-chevron-down' : 'mi-chevron-right'"></i>
+                    <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                   </div>
-                  <div class="flex-row full" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
+                  <div class="flex-row full strong" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
                   <div class="flex-row full" role="cell">{{ journalEntry | journalEntryTaxAccount}}</div>
                   <div class="flex-row full" role="cell">
                     {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
@@ -158,17 +162,19 @@
                     {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
                   </div>
 
-                  <div class="flex-row full" role="cell">
+                  <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
                     {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async  }}
                   </div>
-                  <div class="flex-row" role="cell">
+                  <div class="flex-row" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
                     {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async }}
                   </div>
-                  <div class="flex-row tag"
+                  <div class="flex-row"
                     [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
-                    [reviewTag]="journalEntry?.status"
-                    isFullSize="true"
                     role="cell">
+                    <div class="tag"
+                      [reviewTag]="journalEntry?.status"
+                      isFullSize="true">
+                    </div>
                   </div>
                   <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
                     class="flex-row full review-btn_wrapper"
@@ -192,7 +198,7 @@
                 </div>
                 <div class="info_content-category">
                   <i class="mi-percentage"></i>
-                  <p>Vorsteuerquote<span>:</span></p>
+                  <p>Vorsteuer<span>:</span></p>
                   <p>-</p>
                 </div>
                 <div class="info_content-category">
@@ -232,8 +238,11 @@
             </div>
           </mat-expansion-panel>
         </mat-accordion>
-        <mat-panel-description *ngIf="paymentInstance">
+        <mat-panel-description *ngIf="paymentInstance && paymentInstance?.paid">
           <p>Bezahlt am {{ paymentInstance?.approvedDate | localizedDate }}</p>
+        </mat-panel-description>
+        <mat-panel-description *ngIf="paymentInstance && !paymentInstance?.paid">
+          <p>Nicht bezahlt.</p>
         </mat-panel-description>
       </ng-container>
     </div>

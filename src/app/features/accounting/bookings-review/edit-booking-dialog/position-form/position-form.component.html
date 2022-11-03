@@ -60,7 +60,7 @@
                   [taxGroupType]="isIncomingInvoice?
                     taxAccountGroupType.INCOMING
                     : taxAccountGroupType.OUTGOING"
-                  [label]="('journalEntry.vat' | translate) + '%'"
+                  [label]="('journalEntry.vat' | translate) + '%' + '*'"
                   [refObjectType]="refObjectType"
                   (taxAccountChange)="changeTaxRate($event, i)">
                 </do-tax-accounts-select>
@@ -73,10 +73,12 @@
                   label="{{'journalEntry.ust2' | translate}}*"
                   class="full-width-field no-wrap"
                   formControlName="ust"
+                  [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO"
                   (drop)="changeUst($event.target.value, i)"
                   (paste)="changeUst($event.target.value, i)"
                   (input)="changeUst($event.target.value, i)">
                 </do-number-input>
+
               </div>
               <div class="col-sm-3"
                 [hidden]="isRefObjectTypePerson">
@@ -144,7 +146,7 @@
                     placeholder="tt.mm.yyyy"
                     formControlName="serviceDateEnd"
                     libReactiveInput
-                    required>
+                    >
                   <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
                 </mat-form-field>
@@ -164,7 +166,7 @@
             <div class="row no-gutters">
               <div class="col-sm-6">
                 <mat-form-field appearance="outline" class="full-width-field">
-                  <mat-label translate>journalEntry.bookingNote2</mat-label>
+                  <mat-label translate>journalEntry.bookingNote1</mat-label>
                   <input
                     libReactiveInput
                     matInput
@@ -173,7 +175,7 @@
               </div>
               <div class="col-sm-6">
                 <mat-form-field appearance="outline" class="full-width-field">
-                  <mat-label translate>journalEntry.bookingNote1</mat-label>
+                  <mat-label translate>journalEntry.bookingNote2</mat-label>
                   <input libReactiveInput
                     matInput
                     formControlName="bookingNote2">
