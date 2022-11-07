@@ -1,7 +1,7 @@
 <div class="row" *ngIf="formGroup" libReactiveFormGroup [formGroup]="formGroup">
   <div class="col-sm-6">
     <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
-      <mat-label>{{label || ('journalEntry.vatYear' | translate) + ' *' }}</mat-label>
+      <mat-label>{{label || ('journalEntry.vatsYear' | translate) + ' *' }}</mat-label>
       <mat-select
         (selectionChange)="emitChanges()"
         libReactiveInput
@@ -18,13 +18,14 @@
   </div>
   <div class="col-sm-6">
     <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
-      <mat-label>{{monthLabel || 'journalEntry.vatMonth' | translate}}</mat-label>
+      <mat-label>{{monthLabel || ('journalEntry.vatsMonth' | translate) + ' *'}}</mat-label>
       <mat-select
         libReactiveInput
         formControlName="month"
         (selectionChange)="emitChanges()"
         placeholder="{{'journalEntry.month' | translate}}"
-        [disableControl]="disabled">
+        [disableControl]="disabled"
+        required>
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
         <mat-option *ngFor="let month of monthsList" [value]="month.value">
           {{month.name}}

@@ -371,11 +371,13 @@ export class FormService {
       // we patching amount if there is some ust
       const target = isReversed ? debitPositions : creditPositions;
       const oppositeTarget = !isReversed ? debitPositions : creditPositions;
-      if (!isReverseChargeBooking) {
-        target[0].amount += ustNumber;
-        oppositeTarget[0].amount += ustDiff;
-      } else {
-        oppositeTarget[0].amount = target[0].amount + ustDiff;
+      if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
+        if (!isReverseChargeBooking) {
+          target[0].amount += ustNumber;
+          oppositeTarget[0].amount += ustDiff;
+        } else {
+          oppositeTarget[0].amount = target[0].amount + ustDiff;
+        }
       }
 
       if (taxBookingAccountId) {
@@ -694,6 +696,9 @@ export class FormService {
     paymentInstances: PaymentInstance[],
   ): unknown {
     const sourceTypes = JournalEntrySourceType;
+    const isReversed =
+      informationUnit?.category === Categories.DEBIT_CONTRACT ||
+      informationUnit?.category === Categories.OUTGOING_INVOICE;
     const {
       preliminaryVatReturnDate,
       paymentInstanceId,
@@ -709,9 +714,20 @@ export class FormService {
       currency,
       id,
     } = entry;
-
+    let target = null;
     const paymentInstance = paymentInstances?.find((val) => val.id === paymentInstanceId);
     const isRecurring = paymentInstance?.type === PaymentInstanceTypes.SCHEDULED;
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
+    }
     let position = {
       id,
       currency,
@@ -723,17 +739,23 @@ export class FormService {
       bookingNote2,
       paymentInstanceId,
       vatType: entry.vatType,
-      ust: entry.lineItemValues.taxAmount ?? null,
+      ust: (entry?.lineItemValues?.taxAmount || target?.amount) ?? null,
       isRecurring,
-      netto: entry.lineItemValues.net,
-      konto: debitPositions[0].bookingAccountId,
-      taxBookingAccountId: entry.taxType,
+      netto: entry?.lineItemValues?.net || Math.min(debitPositions[0].amount, creditPositions[0].amount),
+      taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag: entry.lineItemValues.gross,
+      betrag:
+        entry?.lineItemValues?.gross ||
+        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+          .reduce((acc, val) => acc + val.amount, 0)
+          .toFixed(2),
     } as any;
-    if (entry.sourceType === sourceTypes.MANUAL_BOOKING) {
+    if (entry.sourceType === sourceTypes.MANUAL_BOOKING || isReversed) {
       position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+    }
+    if (!isReversed) {
+      position = { ...position, konto: debitPositions[0].bookingAccountId };
     }
     return position;
   }
@@ -760,7 +782,7 @@ export class FormService {
         ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
-    const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
+    const ustNumber = ust ? +ust.toFixed(2) : +betrag - netto;
     const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
     const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
     const isReverseChargeBooking =
