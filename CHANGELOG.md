@@ -14,6 +14,30 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.5.7] - 2022-10-25
+
+### Changed
+- make improvements to “USt%”, “UStVA Monat” fields [DWA-458]
+- paddings and styling improvements in the modal [DWA-459]
+- editing booking information improvements [DWA-464]
+- change order of fields: “Buchungstext 1” comes before “Buchungstext 2” booking review [DWA-457]
+- width of table with journal entry information (grey container) is not responsive [DWA-460]
+- tabs booking review element is to big/not responsive in its width [DWA-461]
+- the status tag in header improvements booking review [DWA-462]
+- editing booking information improvements [DWA-467]
+- addings and styling improvements in the modal booking review [DWA-469]
+- wrong data information in the table modal booking review [DWA-474]
+- booking review table, outgoing invoice or contract (outgoing) a payment instance (regular or scheduled) can have only one booking account number [DWA-475]
+- booking review table, checkbox clickable area increase [DWA-464]
+- booking review table, alternate coloring design [DWA-464]
+- booking review table, JE with same payment instance have the same style [DWA-464]
+- booking review table, new columns "“USt%” && “UStVA-Datum” [DWA-464]
+- booking review table, fix KONTO && GEGEKONTO values [DWA-464]
+
+### Fixed 
+- no ability to create manual booking entity [DWA-479]
+- weiter button disabled logic fix [DWA-476]
+
 
  ## [3.5.6] - 2022-10-25
 

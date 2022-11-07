@@ -19,9 +19,13 @@ import { EditBookingDialogComponent } from './edit-booking-dialog.component';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { PositionAccordionComponent } from './position-accordion/position-accordion.component';
 import { HistoryInformationComponent } from './history-information/history-information.component';
+import { GrossPipe } from './pipes/gross.pipe';
+import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
 
 @NgModule({
   declarations: [
+    GrossPipe,
+    NoTaxAccountPipe,
     MonthTabsComponent,
     PositionFormComponent,
     BookingDateHeaderComponent,
@@ -41,6 +45,8 @@ import { HistoryInformationComponent } from './history-information/history-infor
     TaxAccountsSelectModule,
   ],
   exports: [
+    GrossPipe,
+    NoTaxAccountPipe,
     MonthTabsComponent,
     PositionFormComponent,
     BookingDateHeaderComponent,

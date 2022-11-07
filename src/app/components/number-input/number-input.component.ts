@@ -37,6 +37,8 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() appearance: MatFormFieldAppearance = 'outline';
 
+  @Input() readonly: boolean;
+
   constructor(
     protected _focusMonitor: FocusMonitor,
     protected _elementRef: ElementRef<HTMLElement>,

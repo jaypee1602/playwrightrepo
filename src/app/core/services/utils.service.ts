@@ -154,6 +154,9 @@ export class UtilsService {
    * @param date - Date object
    */
   dateToStringOfYearAndMonthAndDay(date: string | Date): string {
+    if (!date) {
+      return null;
+    }
     return typeof date === 'string'
       ? DateTime.fromISO(date).toFormat('yyyy-MM-dd')
       : DateTime.fromJSDate(new Date(date)).toFormat('yyyy-MM-dd');
@@ -418,6 +421,9 @@ export class UtilsService {
   }
 
   dateToISOString(date: Date, isFullDate?: boolean): string {
+    if (!date) {
+      return null;
+    }
     const isoString = new Date(date)?.toISOString();
     return isFullDate ? isoString.substring(0, 10) : isoString.substring(0, 7);
   }

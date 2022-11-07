@@ -97,9 +97,11 @@ export class EditBookingDialogComponent implements OnInit {
     const { informationUnit, journalEntry, paymentInstances } = this.editBookingDialogData;
     if (this.isEditJornalEntries) {
       this.handlePositions();
+      this.isEditJornalEntries = false;
     } else {
       this.updateInformationUnit(informationUnit);
       this.updateJournalEntriesCurrency(journalEntry, informationUnit, paymentInstances);
+      this.bookingInformationComponent.isEditBookingInformation = false;
       this.bookingInformationComponent?.form?.markAsPristine();
     }
   }
