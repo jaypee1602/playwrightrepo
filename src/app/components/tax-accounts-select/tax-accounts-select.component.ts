@@ -43,13 +43,8 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   // abstract getter from CustomFormControlBaseClass
   get empty(): boolean {
-    console.log(this._value, 'empty');
     return (
-      this._value === 0
-      // this._value === null ||
-      // this._value === 0 ||
-      // this._value === '' ||
-      // (typeof this._value !== 'string' && isNaN(this._value))
+      this._value === null || this._value === '' || (typeof this._value !== 'string' && isNaN(this._value))
     );
   }
 
