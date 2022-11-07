@@ -18,10 +18,16 @@ export class NoTaxAccountPipe implements PipeTransform {
       (postion) => !TAX_ACCOUNT_NUMBERS?.includes(postion?.bookingAccountId),
     );
     if (config?.showName) {
-      return of(this.accountService.getAccountNameString(postionsWithoutTax[0]?.bookingAccountId));
+      return of(
+        this.accountService.getAccountNameString(
+          postionsWithoutTax[0]?.bookingAccountId || positions[0]?.bookingAccountId,
+        ),
+      );
     }
     if (config?.showNumber) {
-      return this.accountService.getAccountNumberById(postionsWithoutTax[0]?.bookingAccountId);
+      return this.accountService.getAccountNumberById(
+        postionsWithoutTax[0]?.bookingAccountId || positions[0]?.bookingAccountId,
+      );
     }
     return of('');
   }

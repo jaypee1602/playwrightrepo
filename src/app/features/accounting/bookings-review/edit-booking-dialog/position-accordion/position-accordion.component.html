@@ -14,7 +14,7 @@
       <div class="flex-table header"role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
         <div class="flex-row" role="columnheader">Betrag</div>
-        <div class="flex-row" role="columnheader">BU (USt%)</div>
+        <div class="flex-row" role="columnheader">UST%</div>
         <div class="flex-row" role="columnheader">Konto</div>
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader">Gegenkonto</div>
@@ -32,7 +32,7 @@
                   <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                 </div>
                 <div class="flex-row full strong" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
-                <div class="flex-row full" role="cell">-</div>
+                <div class="flex-row full" role="cell">{{(journalEntry | journalEntryTaxAccount) || '-'}}</div>
                 <div class="flex-row full" role="cell">
                   {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
@@ -154,7 +154,7 @@
                     <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                   </div>
                   <div class="flex-row full strong" role="cell">{{ journalEntry | gross | localizedCurrency: journalEntry?.currency }}</div>
-                  <div class="flex-row full" role="cell">{{ journalEntry | journalEntryTaxAccount}}</div>
+                  <div class="flex-row full" role="cell">{{ (journalEntry | journalEntryTaxAccount) || '-'}}</div>
                   <div class="flex-row full" role="cell">
                     {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
                   </div>

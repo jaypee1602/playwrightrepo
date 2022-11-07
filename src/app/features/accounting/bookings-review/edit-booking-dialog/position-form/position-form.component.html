@@ -28,6 +28,17 @@
             libReactiveInput
             formControlName="paymentInstanceId">
           <do-accounts-select
+            *ngIf="isReversed"
+            libReactiveInput
+            [formGroup]="form?.controls?.positions?.controls[i]"
+            formControlName="gegenKonto"
+            [accounts]="accounts"
+            [groupAccountsByRefObjectType]="refObjectType"
+            label="{{'journalEntry.account' | translate}}*"
+            required>
+          </do-accounts-select>
+          <do-accounts-select
+            *ngIf="!isReversed"
             libReactiveInput
             [formGroup]="form?.controls?.positions?.controls[i]"
             formControlName="konto"
@@ -236,7 +247,8 @@
               </mat-select>
             </mat-form-field>
           </div>
-          <div class="col-sm-12" *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
+          <div class="col-sm-12"
+            *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
             <do-accounts-select
               libReactiveInput
               [formGroup]="form?.controls?.positions?.controls[i]"
