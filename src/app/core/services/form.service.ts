@@ -782,7 +782,7 @@ export class FormService {
         ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
-    const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
+    const ustNumber = ust ? +ust.toFixed(2) : +betrag - netto;
     const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
     const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
     const isReverseChargeBooking =
