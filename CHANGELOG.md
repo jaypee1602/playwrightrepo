@@ -14,7 +14,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.5.7] - 2022-10-25
+## [3.5.9] - 2022-11-09
+
+### Fixed
+- no ability to create manual booking entity [DO24-246]
+
+
+## [3.5.8] - 2022-11-08
+
+### Internal
+- fix entrypoint [DEVOPS-41]
+
+## [3.5.7] - 2022-11-08
 
 ### Changed
 - make improvements to “USt%”, “UStVA Monat” fields [DWA-458]
