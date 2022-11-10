@@ -13,10 +13,10 @@
     <ng-template #noInformationUnit>
       <span class="title-text"> Manual booking</span>
     </ng-template>
-    <span [reviewTag]="editBookingDialogData?.journalEntry?.status"
+    <p [reviewTag]="editBookingDialogData?.journalEntry?.status"
       isFullSize="true"
       class="tag">
-    </span>
+  </p>
   </h2>
   <button mat-icon-button aria-label="next"
     [disabled]="editBookingDialogData?.disableNextNavigation ||
