@@ -121,7 +121,10 @@ export class PaymentInstanceEffects {
           ),
         ).pipe(
           map((paymentInstances: PaymentInstance[]) =>
-            paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({ paymentInstances }),
+            paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({
+              paymentInstances,
+              successMessage: 'Scheduled Payment Instances Updated Successfully',
+            }),
           ),
           catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
         );

@@ -1,8 +1,9 @@
-import { ChangeDetectorRef, Component, ElementRef } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, Input } from '@angular/core';
 import { CdkStepper } from '@angular/cdk/stepper';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { Directionality } from '@angular/cdk/bidi';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @UntilDestroy()
 @Component({
@@ -14,16 +15,20 @@ import { Directionality } from '@angular/cdk/bidi';
 export class StepperComponent extends CdkStepper {
   public canChangeStep = true;
 
+  @Input() currentRouterList: string[];
+
   constructor(
     private dir: Directionality,
     private changeDetectorRef: ChangeDetectorRef,
     private confirmDialogService: ConfirmDialogService,
+    private route: ActivatedRoute,
+    private router: Router,
     _elementRef: ElementRef<HTMLElement>,
   ) {
     super(dir, changeDetectorRef, _elementRef);
   }
 
-  selectStep(stepIndex: number): void {
+  public selectStep(stepIndex: number): void {
     if (!this.canChangeStep) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedInfoUnitChange')
@@ -38,12 +43,26 @@ export class StepperComponent extends CdkStepper {
     }
   }
 
-  movieNextStep(stepIndex: number) {
+  public movieNextStep(stepIndex: number) {
     this.canChangeStep = true;
     const steps = [...this.steps];
     const step = steps[stepIndex];
     if (step?.completed) {
+      this.changeUrl(stepIndex + 1);
       this.selectedIndex = stepIndex;
     }
+  }
+
+  private changeUrl(step) {
+    let qParams;
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      qParams = { ...params };
+      qParams.step = step;
+    });
+
+    this.router.navigate(this.currentRouterList, {
+      queryParams: qParams,
+      queryParamsHandling: 'merge',
+    });
   }
 }

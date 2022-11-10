@@ -17,6 +17,7 @@ import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 
 import {
   Account,
+  Categories,
   CostCenter,
   InformationUnit,
   JournalEntry,
@@ -24,6 +25,7 @@ import {
   Partner,
   PaymentInstance,
   TaxAccountGroupType,
+  TaxAccountType,
 } from '@app/core/models';
 
 import {
@@ -77,27 +79,31 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public positions: any[];
 
-  public refObjectType: string;
+  public isReversed: boolean;
 
   public totalAmount: number;
 
+  public refObjectType: string;
+
   public sidesDifference: number;
+
+  public isIncomingInvoice: boolean;
 
   public paymentInstancesSum: number;
 
-  public currencyList = CURRENCY_LIST;
-
   public isRefObjectTypePerson: boolean;
 
+  public currencyList = CURRENCY_LIST;
+
   public prevTaxGroupType: TaxAccountGroupType;
+
+  public taxAccountsType: typeof TaxAccountType;
+
+  public taxQuotaPercentageArray: number[] = [];
 
   public taxAccountGroupType = TaxAccountGroupType;
 
   public sourceTypes: typeof JournalEntrySourceType;
-
-  public isIncomingInvoice: boolean;
-
-  public taxQuotaPercentageArray: number[] = [];
 
   public quotaPerYearList = [
     {
@@ -128,9 +134,13 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
+    this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
-    if (informationUnit.category) {
+    if (informationUnit?.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+      this.isReversed =
+        informationUnit.category === Categories.DEBIT_CONTRACT ||
+        informationUnit.category === Categories.OUTGOING_INVOICE;
     }
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;

@@ -371,7 +371,6 @@ export class FormService {
       // we patching amount if there is some ust
       const target = isReversed ? debitPositions : creditPositions;
       const oppositeTarget = !isReversed ? debitPositions : creditPositions;
-
       if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
         if (!isReverseChargeBooking) {
           target[0].amount += ustNumber;
@@ -485,6 +484,20 @@ export class FormService {
       taxDeductionQuota,
     } = entry;
 
+    let target = null;
+    // allowing tax position to be at any place inside the debitPositions array
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
+    }
+
     return {
       id,
       currency,
@@ -496,12 +509,16 @@ export class FormService {
       costCenter2Id,
       bookingNote1,
       bookingNote2,
-      netto: entry.lineItemValues.net,
+      netto: entry?.lineItemValues?.net || Math.min(debitPositions[0].amount, creditPositions[0].amount),
       konto: debitPositions[0].bookingAccountId,
       gegenKonto: creditPositions[0].bookingAccountId,
-      taxBookingAccountId: entry.taxType,
-      ust: entry.lineItemValues.taxAmount ?? null,
-      betrag: entry.lineItemValues.gross,
+      taxBookingAccountId: entry?.taxType,
+      ust: (entry?.lineItemValues?.taxAmount || target?.amount) ?? null,
+      betrag:
+        entry?.lineItemValues?.gross ||
+        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+          .reduce((acc, position) => acc + position.amount, 0)
+          .toFixed(2),
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
@@ -697,6 +714,9 @@ export class FormService {
     paymentInstances: PaymentInstance[],
   ): unknown {
     const sourceTypes = JournalEntrySourceType;
+    const isReversed =
+      informationUnit?.category === Categories.DEBIT_CONTRACT ||
+      informationUnit?.category === Categories.OUTGOING_INVOICE;
     const {
       preliminaryVatReturnDate,
       paymentInstanceId,
@@ -712,9 +732,20 @@ export class FormService {
       currency,
       id,
     } = entry;
-
+    let target = null;
     const paymentInstance = paymentInstances?.find((val) => val.id === paymentInstanceId);
     const isRecurring = paymentInstance?.type === PaymentInstanceTypes.SCHEDULED;
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
+    }
     let position = {
       id,
       currency,
@@ -726,17 +757,24 @@ export class FormService {
       bookingNote2,
       paymentInstanceId,
       vatType: entry.vatType,
-      ust: entry.lineItemValues.taxAmount ?? null,
+      ust: (entry?.lineItemValues?.taxAmount || target?.amount) ?? null,
       isRecurring,
-      netto: entry.lineItemValues.net,
-      konto: debitPositions[0].bookingAccountId,
-      taxBookingAccountId: entry.taxType,
+      netto: entry?.lineItemValues?.net || Math.min(debitPositions[0].amount, creditPositions[0].amount),
+      taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag: entry.lineItemValues.gross,
+      betrag:
+        entry?.lineItemValues?.gross ||
+        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+          .reduce((acc, val) => acc + val.amount, 0)
+          .toFixed(2),
     } as any;
-    if (entry.sourceType === sourceTypes.MANUAL_BOOKING) {
+
+    if (entry.sourceType === sourceTypes.MANUAL_BOOKING || isReversed) {
       position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+    }
+    if (!isReversed) {
+      position = { ...position, konto: debitPositions[0].bookingAccountId };
     }
     return position;
   }
@@ -763,7 +801,7 @@ export class FormService {
         ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
-    const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
+    const ustNumber = ust ? +ust.toFixed(2) : +betrag - netto;
     const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
     const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
     const isReverseChargeBooking =
@@ -816,16 +854,11 @@ export class FormService {
       }
       taxType = taxBookingAccountId;
     }
-    return {
+    let journalEntry = {
       ...newPostion,
       sourceType,
       refObjectId,
       taxType,
-      lineItemValues: {
-        net: position?.netto?.toFixed(2),
-        taxAmount: position?.ust?.toFixed(2),
-        gross: position?.betrag?.toFixed(2),
-      },
       taxDeductionQuota: taxQuotaIsExist ? +currentVat / 100 : null,
       creditPositions: [...creditPositions],
       debitPositions: [...debitPositions],
@@ -834,5 +867,16 @@ export class FormService {
       serviceDateStart: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateStart),
       preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(position?.preliminaryVatReturnDate),
     };
+    if (sourceType === JournalEntrySourceType.UPV) {
+      journalEntry = {
+        ...journalEntry,
+        lineItemValues: {
+          net: position?.netto?.toFixed(2),
+          taxAmount: position?.ust?.toFixed(2),
+          gross: position?.betrag?.toFixed(2),
+        },
+      };
+    }
+    return journalEntry;
   }
 }

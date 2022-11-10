@@ -5,6 +5,7 @@
   </h5>
   <table mat-table
     [dataSource]="dataSource"
+         (contentChanged)="onChangeDataSource()"
     class="styled-table table-row-pointer"
     aria-label="Booking Review List">
 
@@ -16,7 +17,7 @@
         color="primary">
         </mat-checkbox>
       </th>
-      <td mat-cell *matCellDef="let row">
+      <td mat-cell *matCellDef="let row" (click)="$event.stopPropagation();toggle(row)">
         <mat-checkbox
           (click)="$event.stopPropagation()"
           (change)="$event ? toggle(row) : null"
@@ -40,6 +41,15 @@
           matTooltip="Buchungsstatus: '{{tag.generateReviewTag(element?.status)?.label}} '"
           [reviewTag]="element?.status">
         </div>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="preliminaryVatReturnDate">
+      <th mat-header-cell *matHeaderCellDef>
+        <span translate>views.bookingReview.preliminaryVatReturnDate</span>
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{element?.preliminaryVatReturnDate | date: 'MMMM y'}}
       </td>
     </ng-container>
 
@@ -74,7 +84,16 @@
         <span translate>views.bookingReview.totalAmount</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        {{(element?.debitPositions[0]?.amount | localizedCurrency: element?.currency)}}
+        {{(element | gross | localizedCurrency: element?.currency)}}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="ust">
+      <th mat-header-cell *matHeaderCellDef>
+        <span translate>views.bookingReview.ust</span>
+      </th>
+      <td mat-cell *matCellDef="let element">
+       {{(element?.taxType | taxAccountLabel) || '-'}}
       </td>
     </ng-container>
 
@@ -83,7 +102,7 @@
         <span translate>views.bookingReview.account</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        {{element?.debitPositions[0]?.bookingAccountId}}
+        {{ element?.debitPositions | noTaxAccount: {showNumber: true} | async }}
       </td>
     </ng-container>
 
@@ -105,7 +124,7 @@
         <span translate>views.bookingReview.contraAccount</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        {{element?.creditPositions[0]?.bookingAccountId}}
+        {{ element?.creditPositions | noTaxAccount: {showNumber: true} | async }}
       </td>
     </ng-container>
 
@@ -156,7 +175,8 @@
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row
-      *matRowDef="let row; columns: displayedColumns"
+      *matRowDef="let row; columns: displayedColumns; let i = index;"
+        [style.background-color]="detectColor(row, i)"
       (click)="onEditBooking(row)">
     </tr>
   </table>
