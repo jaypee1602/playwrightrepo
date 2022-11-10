@@ -19,6 +19,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - no ability to create manual booking entity [DO24-246]
 
+### Changed
+- refactoring stepper component [DWA-356-357-stepper-component]
+
 
 ## [3.5.8] - 2022-11-08
 
