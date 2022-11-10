@@ -14,7 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.5.9] - 2022-11-09
+## [3.5.10] - 2022-11-10
+
+### Changed
+- refactoring stepper component [DWA-356-357-stepper-component]
+
+
+- ## [3.5.9] - 2022-11-09
 
 ### Fixed
 - no ability to create manual booking entity [DO24-246]
