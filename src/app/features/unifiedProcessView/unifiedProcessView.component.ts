@@ -27,6 +27,7 @@ import {
   Account,
   InfoUnitStatusString,
   PaymentInstance,
+  InfoUnitStatusNumber,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
@@ -225,7 +226,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
-      this.addRouteParamsToUrl(informationUnit.id);
+      this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
   }
 
@@ -322,11 +323,36 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
   }
 
-  private addRouteParamsToUrl(infoUnitId) {
+  private addRouteParamsToUrl(infoUnitId, infoUnitStatus) {
     this.router.navigate([routesList.unifiedProcessView], {
-      queryParams: { infoUnitId },
+      queryParams: { infoUnitId, step: this.detectStepFromStatus(infoUnitStatus) },
       queryParamsHandling: 'merge',
     });
+  }
+
+  private detectStepFromStatus(status: InfoUnitStatusString) {
+    let stepForUrl;
+    if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
+    ) {
+      stepForUrl = 1;
+    } else if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED
+    ) {
+      stepForUrl = 2;
+    } else if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES
+    ) {
+      stepForUrl = 2;
+    } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES) {
+      stepForUrl = 3;
+    } else {
+      stepForUrl = 0;
+    }
+    return stepForUrl + 1;
   }
 
   private selectInformationUnits(): void {
@@ -375,9 +401,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         }
         if (infoUnits?.length && !infoUnitId) {
           const defaultInfoUnitId = infoUnits[0]?.id;
+          const defaultInfoUnitStatus = infoUnits[0]?.status;
           this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);
-          this.addRouteParamsToUrl(defaultInfoUnitId);
+          this.addRouteParamsToUrl(defaultInfoUnitId, defaultInfoUnitStatus);
         }
       });
   }
