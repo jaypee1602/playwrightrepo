@@ -288,7 +288,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       .subscribe(() => {
         this.changeRef.detectChanges();
         this.stepper.selected.completed = true;
-        this.stepper.selectStep(this.urlStep);
+        this.stepper.changeUrl(this.urlStep + 1);
         this.stepper.canChangeStep = true;
       });
   }
@@ -335,7 +335,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.infoUnitService.save({ ...this.infoUnit, partnerId, status }, true).subscribe(() => {
       this.changeRef.detectChanges();
       this.stepper.selected.completed = true;
-      this.stepper.selectStep(this.urlStep);
+      this.stepper.changeUrl(this.urlStep + 1);
     });
   }
 
@@ -354,7 +354,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
         true,
       );
     }
-    this.stepper.selectStep(this.urlStep);
+    this.stepper.changeUrl(this.urlStep + 1);
   }
 
   public upadateInfoUnit(stepStatus: InfoUnitStatusString): void {
