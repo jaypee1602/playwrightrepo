@@ -9,6 +9,7 @@ import {
   AfterViewChecked,
   OnChanges,
   SimpleChanges,
+  OnInit,
 } from '@angular/core';
 import {
   Account,
@@ -50,6 +51,8 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { StepperComponent } from '@app/components/stepper/stepper.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ActivatedRoute } from '@angular/router';
+import { routesList } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -57,7 +60,7 @@ import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confir
   templateUrl: './workflow.component.html',
   styleUrls: ['./workflow.component.scss'],
 })
-export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnChanges {
+export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnChanges, OnInit {
   private _infoUnit: InformationUnit;
 
   scheduledPaymentsForUpdate: PaymentInstance[] = null;
@@ -124,10 +127,14 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   paymentInstanceForValidateIds: number[];
 
+  currentRouter: string[];
+
+  private urlStep: number;
+
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     [this._infoUnit] = infoUnits;
     this.manageFields(this._infoUnit);
-    this.setStepAccordingStatus(this._infoUnit?.status);
+    this.setCompletedStepAccordingStatus(this._infoUnit?.status);
     this.setStatusCheckboxes(this._infoUnit?.status);
     this.storeLastFormData();
   }
@@ -177,12 +184,18 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private refObjectService: RefObjectService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private confirmDialogService: ConfirmDialogService,
+    private route: ActivatedRoute,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
+    this.currentRouter = [routesList.unifiedProcessView];
+  }
+
+  public ngOnInit() {
+    this.setStepFromRoute();
   }
 
   public ngAfterViewInit(): void {
-    this.setStepAccordingStatus(this._infoUnit?.status);
+    this.setCompletedStepAccordingStatus(this._infoUnit?.status);
   }
 
   public ngAfterViewChecked(): void {
@@ -275,7 +288,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       .subscribe(() => {
         this.changeRef.detectChanges();
         this.stepper.selected.completed = true;
-        this.stepper.next();
+        this.stepper.changeUrl(this.urlStep + 1);
         this.stepper.canChangeStep = true;
       });
   }
@@ -322,7 +335,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.infoUnitService.save({ ...this.infoUnit, partnerId, status }, true).subscribe(() => {
       this.changeRef.detectChanges();
       this.stepper.selected.completed = true;
-      this.stepper.next();
+      this.stepper.changeUrl(this.urlStep + 1);
     });
   }
 
@@ -341,7 +354,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
         true,
       );
     }
-    this.stepper.next();
+    this.stepper.changeUrl(this.urlStep + 1);
   }
 
   public upadateInfoUnit(stepStatus: InfoUnitStatusString): void {
@@ -559,24 +572,29 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     return stepStatus;
   }
 
-  async setStepAccordingStatus(status: InfoUnitStatusString) {
+  public setStepFromRoute() {
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      this.urlStep = +params.step;
+    });
+  }
+
+  async setCompletedStepAccordingStatus(status: InfoUnitStatusString) {
     if (!this.stepper) {
       return;
     }
     await Promise.resolve().then(() => this.stepper.reset());
     const steps = [...this.stepper.steps];
+    this.stepper.selectedIndex = this.urlStep - 1;
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
     ) {
-      this.stepper.selectedIndex = 1;
       steps[0].completed = true;
       steps[1].completed = true;
     } else if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED
     ) {
-      this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
@@ -584,18 +602,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES
     ) {
-      this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
     } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES) {
-      this.stepper.selectedIndex = 3;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
       steps[3].completed = true;
     } else {
-      this.stepper.selectedIndex = 0;
       steps[0].completed = true;
     }
   }
