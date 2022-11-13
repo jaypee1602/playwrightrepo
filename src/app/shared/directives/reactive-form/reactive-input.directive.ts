@@ -1,11 +1,12 @@
-import { Directive, ElementRef, Host, Input, OnDestroy } from '@angular/core';
+import { Directive, ElementRef, Host, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ReactiveFormGroupDirective } from './reactive-form-group.directive';
 
 @Directive({
   selector: '[libReactiveInput]',
+  exportAs: 'libReactiveInput',
 })
-export class ReactiveInputDirective implements OnDestroy {
+export class ReactiveInputDirective implements OnDestroy, OnInit {
   private controlName;
 
   private formGroup: FormGroup;
@@ -27,8 +28,22 @@ export class ReactiveInputDirective implements OnDestroy {
     this.formGroup = value;
   }
 
+  @Input() public prefillValue?: { formGroup: FormGroup; value: any };
+
+  public ngOnInit(): void {
+    if (this.prefillValue?.formGroup) {
+      this.prefillConrolValue(this.prefillValue);
+    }
+  }
+
   public ngOnDestroy(): void {
     this.removeFormControl();
+  }
+
+  public prefillConrolValue({ formGroup, value }): void {
+    if (formGroup && value && !formGroup.get(this.controlName)?.value) {
+      formGroup.get(this.controlName).setValue(value);
+    }
   }
 
   private removeFormControl(): void {

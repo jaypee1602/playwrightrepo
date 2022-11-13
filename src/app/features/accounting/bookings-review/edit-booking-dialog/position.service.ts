@@ -27,7 +27,11 @@ export class PositionService {
 
   public changeNetto(netto: number, index: number): void {
     const ust = this.formPositionsArray.at(index).get('ust').value;
+    const taxBookingAccountId = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
+    const { value } = this.getTaxRate(taxBookingAccountId);
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
+    const ustValue = this.bookingCalculationService.calculateUst(netto, value);
+    this.setValue('ust', ustValue, index);
     this.setValue('betrag', betrag, index);
   }
 

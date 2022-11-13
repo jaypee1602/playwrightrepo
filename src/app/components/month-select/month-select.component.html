@@ -8,7 +8,11 @@
         formControlName="year"
         placeholder="{{'journalEntry.year' | translate}}"
         required
-        [disableControl]="disabled">
+        [disableControl]="disabled"
+        [prefillValue]="{
+          formGroup: formGroup,
+          value: yearPrefillValue
+        }">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
         <mat-option *ngFor="let year of yearsList" [value]="year.value">
           {{year.value}}
@@ -25,7 +29,11 @@
         (selectionChange)="emitChanges()"
         placeholder="{{'journalEntry.month' | translate}}"
         [disableControl]="disabled"
-        required>
+        required
+        [prefillValue]="{
+          formGroup: formGroup,
+          value: monthPrefillValue
+        }">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
         <mat-option *ngFor="let month of monthsList" [value]="month.value">
           {{month.name}}

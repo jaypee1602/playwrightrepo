@@ -319,7 +319,11 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public changeNetto(netto: number, index: number): void {
     const ust = this.formPositions.at(index).get('ust').value;
+    const taxBookingAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
+    const { value } = this.getTaxRate(index, taxBookingAccountId);
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
+    const ustValue = this.bookingCalculationService.calculateUst(netto, value);
+    this.setValue('ust', ustValue, index);
     this.setValue('betrag', betrag, index);
   }
 
