@@ -14,7 +14,44 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.5.7] - 2022-10-25
+## [3.5.10] - 2022-11-10
+
+### Changed
+- refactoring stepper component [DWA-356-357-stepper-component]
+
+### Dependency updates 
+
+- upgraded `@storybook/builder-webpack5` to `6.5.13`
+- upgraded `@angular/animations` to `14.2.10`
+- upgraded `@angular/cdk` to `14.2.7`
+- upgraded `@angular/common` to `14.2.10`
+- upgraded `@angular/compiler` to `14.2.10`
+- upgraded `@angular/core` to `14.2.10`
+- upgraded `@angular/forms` to `14.2.10`
+- upgraded `@angular/material` to `14.2.7`
+- upgraded `@angular/material-moment-adapter` to `14.2.7`
+- upgraded `@angular/platform-browser` to `14.2.10`
+- upgraded `@angular/platform-browser-dynamic` to `14.2.10`
+- upgraded `@angular/router` to `14.2.10`
+- upgraded `@angular-devkit/build-angular` to `14.2.9`
+- upgraded `@angular/cli` to `14.2.9`
+- upgraded `@angular/compiler-cli` to `14.2.10`
+- upgraded `@angular/elements` to `14.2.10`
+- upgraded `@angular/language-service` to `14.2.10`
+- upgraded `@opentelemetry/instrumentation-fetch` to `0.34.0`
+
+- ## [3.5.9] - 2022-11-09
+
+### Fixed
+- no ability to create manual booking entity [DO24-246]
+
+
+## [3.5.8] - 2022-11-08
+
+### Internal
+- fix entrypoint [DEVOPS-41]
+
+## [3.5.7] - 2022-11-08
 
 ### Changed
 - make improvements to “USt%”, “UStVA Monat” fields [DWA-458]

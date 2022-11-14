@@ -55,6 +55,10 @@ export class MonthSelectComponent {
 
   @Input() disabled: boolean;
 
+  @Input() public monthPrefillValue?: string;
+
+  @Input() public yearPrefillValue?: string;
+
   @Output() dateChange = new EventEmitter<{ year: string; month: string }>();
 
   constructor(private translateService: TranslateService) {}
