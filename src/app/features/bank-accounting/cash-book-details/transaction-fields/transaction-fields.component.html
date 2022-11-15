@@ -34,7 +34,7 @@
         <mat-label translate>
           labels.date
         </mat-label>
-        <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="tt.mm.yyyy" formControlName="valueDate">
+        <input matInput [matDatepicker]="datePicker" placeholder="tt.mm.yyyy" formControlName="valueDate">
         <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
       </mat-form-field>

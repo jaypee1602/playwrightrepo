@@ -17,6 +17,7 @@ import {
   PaymentInstanceTypes,
 } from '@app/core/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
+import { YEARS_LIST } from '@app/components/month-select/month-select.component';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
 import { BookingCalculationService } from './booking-calculation.service';
@@ -539,7 +540,10 @@ export class FormService {
   } {
     if (typeof date === 'string') {
       const [year, month] = date.split('-');
-      return { year, month };
+      if (YEARS_LIST.some((list) => list.value === year.toString())) {
+        return { year, month };
+      }
+      return { year: null, month };
     }
     return { year: null, month: null };
   }
