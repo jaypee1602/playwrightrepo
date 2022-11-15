@@ -1,0 +1,26 @@
+{{- if .Values.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  labels:
+    {{- include "frontend.labels" . | nindent 4 }}
+    {{- if .Values.serviceMonitor.additionalLabels }}
+    {{- toYaml .Values.serviceMonitor.additionalLabels | nindent 4 }}
+    {{- else }}
+    release: prom
+    {{- end }}
+  name: {{ include "frontend.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  jobLabel: {{ include "frontend.fullname" . }}
+  endpoints:
+  - bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+    interval: {{ .Values.serviceMonitor.interval }}
+    port: {{ .Values.serviceMonitor.port }}
+  namespaceSelector:
+    matchNames:
+    - {{ .Release.Namespace }}
+  selector:
+    matchLabels:
+    {{- include "frontend.labels" . | nindent 6 }}
+{{- end }}

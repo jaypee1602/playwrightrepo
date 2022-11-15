@@ -1,0 +1,125 @@
+name: Publish and Deploy Snapshot
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: 'Build and Publish'
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js 16
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16.10.0
+      - name: Install Dependencies
+        run: npm install
+      - name: Build
+        run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+      - name: Login to ECR
+        id: ecr
+        uses: jwalton/gh-ecr-login@v2
+        with:
+          access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          region: eu-central-1
+      - name: Build and Push Docker
+        id: docker_build
+        uses: docker/build-push-action@v3
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: '318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:snapshot-${{ github.sha }}'
+  notify-publish:
+    runs-on: ubuntu-latest
+    name: 'Notify Slack about Publish'
+    needs:
+      - build
+    steps:
+      - name: Slack Notification
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_USERNAME: Github Webhook
+          SLACK_CHANNEL: 'releases'
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_ICON: https://app.do24.eu/favicon-96.png
+          SLACK_TITLE: 'Snapshot: new frontend is available'
+          SLACK_MESSAGE: |
+            New frontend available:
+              - Tag: snapshot-${{ github.sha }}
+              - Image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:snapshot-${{ github.sha }}
+            A deployment to Development Environment has been triggered.
+          SLACK_FOOTER: ''
+  deploy-dev:
+    runs-on: ubuntu-latest
+    name: 'Deploy to Dev environment'
+    needs:
+      - build
+    environment: development
+    steps:
+      - name: Checkout Frontend Repo
+        uses: actions/checkout@v3
+        with:
+          path: web-frontend
+      - name: Checkout Infra Repo
+        uses: actions/checkout@v3
+        with:
+          repository: 'Digital-Office-24/k8s-deployment'
+          path: 'k8s-deployment'
+          submodules: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - name: 'Prepare kubectl & helm'
+        env:
+          HELM_PACKAGE: helm-v3.10.1-linux-amd64.tar.gz
+          HELM_PACKAGE_SHA256SUM: 'c12d2cd638f2d066fec123d0bd7f010f32c643afdf288d39a4610b1f9cb32af3'
+        run: |
+          mkdir -pv "${HOME}/.kube/" "${HOME}/.local/bin/"
+          install -m 0600 "k8s-deployment/infrastructure/dev/kubeconfig_dev" "${HOME}/.kube/config"
+          install -m 0755 "k8s-deployment/infrastructure/rke-auth-helper" "${HOME}/.local/bin/rke-auth-helper"
+          curl -s -L -o "${HOME}/.local/bin/kubectl" \
+            "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod -v u+x "${HOME}/.local/bin/kubectl"
+          curl -s -L -O "https://get.helm.sh/${HELM_PACKAGE}" &&
+          echo "${HELM_PACKAGE_SHA256SUM}  ${HELM_PACKAGE}" |sha256sum -c &&
+          gzip -cd "${HELM_PACKAGE}" |tar -xvf- linux-amd64/helm &&
+          mv -vi linux-amd64/helm "${HOME}/.local/bin/"
+      - name: 'Dump tooling versions'
+        run: |
+          kubectl version --client=true --output yaml &&
+          helm version --short
+      - name: 'Deploy'
+        env:
+          NAMESPACE: do24-core
+          RELEASE: f
+          VALUES_SUFFIX: dev
+          DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
+        run: |
+          helm upgrade --install --namespace "${NAMESPACE}" \
+            --atomic --debug --timeout 5m0s --dry-run \
+            --values "web-frontend/deployment/helm/values-${VALUES_SUFFIX}.yaml" \
+            --set image.version="snapshot-${{ github.sha }}" \
+            "${RELEASE}" web-frontend/deployment/helm/
+  notify-deploy:
+    runs-on: ubuntu-latest
+    name: 'Notify Slack about Deployment'
+    needs:
+      - deploy-dev
+    steps:
+      - name: Slack Notification
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_USERNAME: Github Webhook
+          SLACK_CHANNEL: 'deployment-activity'
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_ICON: https://app.do24.eu/favicon-96.png
+          SLACK_TITLE: 'Snapshot: new frontend has been deployed'
+          SLACK_MESSAGE: A new Frontend is availalbe at https://dev.do24.eu/.
+          SLACK_FOOTER: ''
