@@ -16,6 +16,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.5.10] - 2022-11-10
 
+### fixed
+- fixed calculation netto amount calculator [DWA-423-neto-calculator]
+
 ### Changed
 - refactoring stepper component [DWA-356-357-stepper-component]
 
