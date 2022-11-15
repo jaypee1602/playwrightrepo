@@ -31,7 +31,6 @@
         </mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="documentDatePicker"
           placeholder="tt.mm.yyyy"
           (dateChange)="changeDocumentDate($event.value)"
@@ -52,7 +51,6 @@
           <span translate>journalEntry.dueDate</span>*</mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="dueDatePicker"
           placeholder="tt.mm.yyyy"
           formControlName="dueDate"
@@ -75,7 +73,6 @@
         <mat-label translate>infoUnit.latestTerminationDate</mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="latestTerminationDatePicker"
           placeholder="tt.mm.yyyy"
           (dateChange)="changeTerminationDate()"
@@ -91,7 +88,6 @@
         <mat-label translate>infoUnit.resubmissionDate</mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="resubmissionDatePicker"
           placeholder="tt.mm.yyyy"
           [max]="setMaxResubmissionDate(formContract.controls.latestTerminationDate.value)"
@@ -122,7 +118,6 @@
         </mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="serviceDateStartPicker"
           (dateChange)="onServiceDateStartChange($event.value)"
           [min]="yearRange?.min"
@@ -138,7 +133,6 @@
         <mat-label translate>journalEntry.serviceDateEnd</mat-label>
         <input
           matInput
-          doMaskDate
           [matDatepicker]="serviceDateEndPicker"
           (dateChange)="maxDate = $event.value"
           [min]="formAccounting.controls.serviceDateStart.value"

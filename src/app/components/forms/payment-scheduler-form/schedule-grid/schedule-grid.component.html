@@ -89,7 +89,6 @@
                 <mat-label translate>journalEntry.executionDate</mat-label>
                 <input
                   matInput
-                  doMaskDate
                   [matDatepicker]="endDatePicker"
                   [ngModel]="entry.executionDateTime"
                   (dateChange)="handleEntryDateChange(entry, $event)"
