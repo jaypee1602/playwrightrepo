@@ -151,7 +151,7 @@
                   <input
                     matInput
                     [matDatepicker]="serviceDateStartPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateStart"
                     libReactiveInput
                     required
@@ -167,7 +167,7 @@
                   <input
                     matInput
                     [matDatepicker]="serviceDateEndPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateEnd"
                     libReactiveInput
                     >
@@ -237,7 +237,7 @@
               <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
               <input
                 matInput
-                placeholder="tt.mm.yyyy"
+                placeholder="tt.mm.jjjj"
                 libReactiveInput
                 formControlName="documentDate"
                 [matDatepicker]="documentDatePicker"
@@ -304,7 +304,7 @@
               libReactiveInput
               matInput
               [matDatepicker]="executionDate"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="executionDate"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
             <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
@@ -317,7 +317,7 @@
             <input
               matInput
               [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               libReactiveInput
               formControlName="scheduledServiceDateStart"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
@@ -331,7 +331,7 @@
             <input
               matInput
               [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateEnd"
               libReactiveInput
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
