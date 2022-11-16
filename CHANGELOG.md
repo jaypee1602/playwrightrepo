@@ -28,6 +28,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Removed
 - remove USD currency from manual / booking review [DWA-473]
 
+### Internal 
+- add resource limits [DEVOPS-20]
+
 
 ### Dependency updates 
 
