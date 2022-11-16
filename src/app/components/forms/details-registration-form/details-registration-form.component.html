@@ -139,7 +139,7 @@
                     matInput
                     [matDatepicker]="serviceDateStartPickerJE"
                     [max]="position.controls.serviceDateEnd.value"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateStart">
                   <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
@@ -152,7 +152,7 @@
                     matInput
                     [matDatepicker]="serviceDateEndPickerJE"
                     [min]="position.controls.serviceDateStart.value"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateEnd">
                   <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
@@ -233,7 +233,7 @@
             <input
               matInput
               [matDatepicker]="executionDate"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="executionDate">
             <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
             <mat-datepicker #executionDate></mat-datepicker>
@@ -245,7 +245,7 @@
             <input
               matInput
               [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateStart">
             <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
             <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
@@ -257,7 +257,7 @@
             <input
               matInput
               [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateEnd">
             <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
             <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
