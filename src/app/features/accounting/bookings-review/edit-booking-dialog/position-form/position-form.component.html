@@ -138,7 +138,9 @@
               libReactiveFormGroup
               formGroupName="preliminaryVatReturnDate"
               (dateChange)="handleVatReturnDateChange($event, i, true);"
-              [formGroup]="form?.controls?.positions?.controls[i].controls?.preliminaryVatReturnDate">
+              [formGroup]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate"
+              [monthPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
+              [yearPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
             </do-month-select>
           </div>
           <div class="col-sm-6">
@@ -148,12 +150,13 @@
                   <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateStartPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateStart"
                     libReactiveInput
-                    required>
+                    required
+                    [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                      value: form?.controls?.positions?.controls[0]?.controls?.serviceDateStart?.value }">
                   <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
                 </mat-form-field>
@@ -163,9 +166,8 @@
                   <mat-label translate>journalEntry.serviceDateEnd</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateEndPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateEnd"
                     libReactiveInput
                     >
@@ -209,8 +211,11 @@
             <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline">
                   <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
-                  <mat-select libReactiveInput
-                    formControlName="vatType">
+                  <mat-select
+                    libReactiveInput
+                    formControlName="vatType"
+                    [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                    value: form?.controls?.positions?.controls[0]?.controls?.vatType?.value }">
                     <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                       {{quota.name}}
                     </mat-option>
@@ -228,28 +233,32 @@
               appearance="outline"
               class="full-width-field"
               hideRequiredMarker
-              [hidden]="position?.id">
+              [hidden]="true">
               <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
               <input
                 matInput
-                doMaskDate
-                placeholder="tt.mm.yyyy"
+                placeholder="tt.mm.jjjj"
                 libReactiveInput
                 formControlName="documentDate"
                 [matDatepicker]="documentDatePicker"
+                [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                  value: form?.controls?.positions?.controls[0]?.controls?.documentDate?.value }"
                 required>
               <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
               <mat-datepicker #documentDatePicker></mat-datepicker>
             </mat-form-field>
           </div>
           <div
-            [hidden]="position?.id"
+            [hidden]="true"
             [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
             <mat-form-field class="full-width-field" appearance="outline" >
               <mat-label translate>journalEntry.currency</mat-label>
               <mat-select
+                #lb="libReactiveInput"
                 libReactiveInput
                 formControlName="currency"
+                [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                value: form?.controls?.positions?.controls[0]?.controls?.currency?.value }"
                 required>
                 <mat-option *ngFor="let currency of currencyList"
                   [value]="currency.value">
@@ -294,9 +303,8 @@
             <input
               libReactiveInput
               matInput
-              doMaskDate
               [matDatepicker]="executionDate"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="executionDate"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
             <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
@@ -308,9 +316,8 @@
             <mat-label translate>journalEntry.serviceDateStart</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               libReactiveInput
               formControlName="scheduledServiceDateStart"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
@@ -323,9 +330,8 @@
             <mat-label translate>journalEntry.serviceDateEnd</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateEnd"
               libReactiveInput
               [removedFormGroup]="form?.controls?.positions?.controls[i]">

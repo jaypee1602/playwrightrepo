@@ -25,6 +25,7 @@ const routes: Routes = [
       {
         path: routesList.dashboard,
         component: DashboardComponent,
+        canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
         path: routesList.documents,
