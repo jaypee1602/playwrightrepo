@@ -8,8 +8,8 @@ image:
 
 imagePullSecrets:
   - name: ecr
-nameOverride: ""
-fullnameOverride: ""
+nameOverride: ''
+fullnameOverride: ''
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -54,10 +54,9 @@ ingress:
     - host: dev.do24.eu
       paths: [/]
   tls:
-    - secretName: ""
+    - secretName: ''
       hosts:
         - dev.do24.eu
-
 
 livenessProbe:
   initialDelaySeconds: 30
@@ -72,13 +71,13 @@ readinessProbe:
   failureThreshold: 6
   successThreshold: 1
 
-resources: {}
-#  limits:
-#    cpu: 100m
-#    memory: 128Mi
-#  requests:
-#    cpu: 100m
-#    memory: 128Mi
+resources:
+  limits:
+    cpu: 10m
+    memory: 10Mi
+  requests:
+    cpu: 10m
+    memory: 10Mi
 
 nodeSelector: {}
 
