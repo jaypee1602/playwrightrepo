@@ -32,7 +32,7 @@
         <input
           matInput
           [matDatepicker]="documentDatePicker"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           (dateChange)="changeDocumentDate($event.value)"
           formControlName="documentDate">
         <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
@@ -52,7 +52,7 @@
         <input
           matInput
           [matDatepicker]="dueDatePicker"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           formControlName="dueDate"
           (dateChange)="changeDueDate($event.value)">
         <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
@@ -74,7 +74,7 @@
         <input
           matInput
           [matDatepicker]="latestTerminationDatePicker"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           (dateChange)="changeTerminationDate()"
           formControlName="latestTerminationDate">
         <mat-datepicker-toggle matSuffix [for]="latestTerminationDatePicker"></mat-datepicker-toggle>
@@ -89,7 +89,7 @@
         <input
           matInput
           [matDatepicker]="resubmissionDatePicker"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           [max]="setMaxResubmissionDate(formContract.controls.latestTerminationDate.value)"
           (dateChange)="resubmissionDate = $event.value"
           formControlName="resubmissionDate">
@@ -122,7 +122,7 @@
           (dateChange)="onServiceDateStartChange($event.value)"
           [min]="yearRange?.min"
           [max]="formAccounting.controls.serviceDateEnd.value || yearRange?.max"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           formControlName="serviceDateStart">
         <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateStartPicker></mat-datepicker>
@@ -136,7 +136,7 @@
           [matDatepicker]="serviceDateEndPicker"
           (dateChange)="maxDate = $event.value"
           [min]="formAccounting.controls.serviceDateStart.value"
-          placeholder="tt.mm.yyyy"
+          placeholder="tt.mm.jjjj"
           formControlName="serviceDateEnd">
         <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateEndPicker></mat-datepicker>

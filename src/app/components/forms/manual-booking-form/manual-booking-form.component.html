@@ -18,7 +18,7 @@
               <div formGroupName="accounting" class="stretch-right-15">
                 <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
                   <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
-                  <input matInput [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
+                  <input matInput [matDatepicker]="documentDatePicker" placeholder="tt.mm.jjjj"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
                   <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
                   <mat-datepicker #documentDatePicker></mat-datepicker>
@@ -45,7 +45,7 @@
                       [matDatepicker]="serviceDateStartPicker"
                       (dateChange)="onServiceDateStartChange($event.value);"
                       [max]="bookingFormGroup.controls.serviceDateEnd.value"
-                      placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.jjjj"
                       formControlName="serviceDateStart">
                     <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
                     <mat-datepicker #serviceDateStartPicker></mat-datepicker>
@@ -59,7 +59,7 @@
                       [matDatepicker]="serviceDateEndPicker"
                       (dateChange)="maxDate = $event.value"
                       [min]="bookingFormGroup.controls.serviceDateStart.value"
-                      placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.jjjj"
                       formControlName="serviceDateEnd">
                     <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
                     <mat-datepicker #serviceDateEndPicker></mat-datepicker>
