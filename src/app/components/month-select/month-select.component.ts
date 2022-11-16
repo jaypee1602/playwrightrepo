@@ -3,18 +3,20 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
+export const YEARS_LIST = [
+  { value: `${new Date().getFullYear()}` },
+  { value: `${new Date().getFullYear() - 1}` },
+  { value: `${new Date().getFullYear() - 2}` },
+  { value: `${new Date().getFullYear() - 3}` },
+];
+
 @UntilDestroy()
 @Component({
   selector: 'do-month-select',
   templateUrl: './month-select.component.html',
 })
 export class MonthSelectComponent {
-  yearsList = [
-    { value: `${new Date().getFullYear()}` },
-    { value: `${new Date().getFullYear() - 1}` },
-    { value: `${new Date().getFullYear() - 2}` },
-    { value: `${new Date().getFullYear() - 3}` },
-  ];
+  yearsList = YEARS_LIST;
 
   monthsList = [
     { name: this.translateService.instant('months.1'), value: '01' },
@@ -54,6 +56,10 @@ export class MonthSelectComponent {
   @Input() isEmptyValue: boolean;
 
   @Input() disabled: boolean;
+
+  @Input() public monthPrefillValue?: string;
+
+  @Input() public yearPrefillValue?: string;
 
   @Output() dateChange = new EventEmitter<{ year: string; month: string }>();
 

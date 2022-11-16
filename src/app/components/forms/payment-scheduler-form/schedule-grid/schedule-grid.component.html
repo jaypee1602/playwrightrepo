@@ -89,13 +89,12 @@
                 <mat-label translate>journalEntry.executionDate</mat-label>
                 <input
                   matInput
-                  doMaskDate
                   [matDatepicker]="endDatePicker"
                   [ngModel]="entry.executionDateTime"
                   (dateChange)="handleEntryDateChange(entry, $event)"
                   [min]="today"
                   [disableControl]="disabled"
-                  placeholder="tt.mm.yyyy">
+                  placeholder="tt.mm.jjjj">
                 <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
                 <mat-datepicker #endDatePicker></mat-datepicker>
               </mat-form-field>

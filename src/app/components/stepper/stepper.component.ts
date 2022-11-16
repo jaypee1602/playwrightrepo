@@ -49,11 +49,11 @@ export class StepperComponent extends CdkStepper {
     const step = steps[stepIndex];
     if (step?.completed) {
       this.changeUrl(stepIndex + 1);
-      this.selectedIndex = stepIndex;
     }
   }
 
-  private changeUrl(step) {
+  public changeUrl(step) {
+    this.selectedIndex = step - 1;
     let qParams;
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       qParams = { ...params };

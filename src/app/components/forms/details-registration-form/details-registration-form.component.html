@@ -137,10 +137,9 @@
                   <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateStartPickerJE"
                     [max]="position.controls.serviceDateEnd.value"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateStart">
                   <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
@@ -151,10 +150,9 @@
                   <mat-label translate>journalEntry.serviceDateEnd</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateEndPickerJE"
                     [min]="position.controls.serviceDateStart.value"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateEnd">
                   <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
@@ -234,9 +232,8 @@
             <mat-label translate>journalEntry.dueDate</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="executionDate"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="executionDate">
             <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
             <mat-datepicker #executionDate></mat-datepicker>
@@ -247,9 +244,8 @@
             <mat-label translate>journalEntry.serviceDateStart</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateStart">
             <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
             <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
@@ -260,9 +256,8 @@
             <mat-label translate>journalEntry.serviceDateEnd</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateEnd">
             <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
             <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
