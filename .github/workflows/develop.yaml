@@ -102,7 +102,7 @@ jobs:
           DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
         run: |
           helm upgrade --install --namespace "${NAMESPACE}" \
-            --atomic --debug --timeout 5m0s --dry-run \
+            --atomic --debug --timeout 5m0s \
             --values "web-frontend/deployment/helm/values-${VALUES_SUFFIX}.yaml" \
             --set image.version="snapshot-${{ github.sha }}" \
             "${RELEASE}" web-frontend/deployment/helm/
