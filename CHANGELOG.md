@@ -14,7 +14,46 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.5.9] - 2022-11-09
+## [3.5.10] - 2022-11-10
+
+### fixed
+- fixed calculation netto amount calculator [DWA-423-neto-calculator]
+- workflow: approved documents are listed when loading the page, then disappear after a second [DWA-488]
+- UStVA field apparently not enforced to be mandatory [DWA-358]
+- workflow/booking review: when "USt%" is selected, the amount of "USt-Bet" does not change [DWA-422]
+- fixed date components [DWA-497-datefield-ui]
+### Changed
+- refactoring stepper component [DWA-356-357-stepper-component]
+
+### Removed
+- remove USD currency from manual / booking review [DWA-473]
+
+### Internal 
+- add resource limits [DEVOPS-20]
+
+
+### Dependency updates 
+
+- upgraded `@storybook/builder-webpack5` to `6.5.13`
+- upgraded `@angular/animations` to `14.2.10`
+- upgraded `@angular/cdk` to `14.2.7`
+- upgraded `@angular/common` to `14.2.10`
+- upgraded `@angular/compiler` to `14.2.10`
+- upgraded `@angular/core` to `14.2.10`
+- upgraded `@angular/forms` to `14.2.10`
+- upgraded `@angular/material` to `14.2.7`
+- upgraded `@angular/material-moment-adapter` to `14.2.7`
+- upgraded `@angular/platform-browser` to `14.2.10`
+- upgraded `@angular/platform-browser-dynamic` to `14.2.10`
+- upgraded `@angular/router` to `14.2.10`
+- upgraded `@angular-devkit/build-angular` to `14.2.9`
+- upgraded `@angular/cli` to `14.2.9`
+- upgraded `@angular/compiler-cli` to `14.2.10`
+- upgraded `@angular/elements` to `14.2.10`
+- upgraded `@angular/language-service` to `14.2.10`
+- upgraded `@opentelemetry/instrumentation-fetch` to `0.34.0`
+
+- ## [3.5.9] - 2022-11-09
 
 ### Fixed
 - no ability to create manual booking entity [DO24-246]

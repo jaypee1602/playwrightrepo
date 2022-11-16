@@ -61,9 +61,8 @@
                     <mat-label translate>views.refObject.accountingBeginsAtDate</mat-label>
                     <input
                       matInput
-                      doMaskDate
                       [matDatepicker]="accountingBeginsAtDate"
-                      placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.jjjj"
                       formControlName="accountingBeginsAtDate">
                     <mat-datepicker-toggle matSuffix [for]="accountingBeginsAtDate"></mat-datepicker-toggle>
                     <mat-datepicker #accountingBeginsAtDate></mat-datepicker>

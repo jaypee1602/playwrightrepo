@@ -27,7 +27,9 @@
       <th mat-header-cell id="dueDate" *matHeaderCellDef mat-sort-header>
         <span translate>journalEntry.dueDate</span>
       </th>
-      <td mat-cell *matCellDef="let paymentInstance">{{paymentInstance?.dueDate | localizedDate}}</td>
+      <td mat-cell *matCellDef="let paymentInstance">
+        {{paymentInstance?.type === paymentInstanceTypes.SCHEDULED ? paymentInstance?.executionDate : paymentInstance?.dueDate | localizedDate}}
+      </td>
     </ng-container>
 
     <!-- Partner Name Column -->
