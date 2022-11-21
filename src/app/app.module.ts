@@ -25,6 +25,7 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
 import { WINDOW_PROVIDERS } from './core/services/window.service';
+import { ManageHttpInterceptor } from './core/interceptors/manage-http.interceptor';
 
 @NgModule({
   declarations: [AppComponent],
@@ -63,6 +64,7 @@ import { WINDOW_PROVIDERS } from './core/services/window.service';
       useClass: TokenInterceptor,
       multi: true,
     },
+    { provide: HTTP_INTERCEPTORS, useClass: ManageHttpInterceptor, multi: true },
   ],
   bootstrap: [AppComponent],
 })

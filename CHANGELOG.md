@@ -16,8 +16,21 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.5.10] - 2022-11-10
 
+### fixed
+- fixed calculation netto amount calculator [DWA-423-neto-calculator]
+- workflow: approved documents are listed when loading the page, then disappear after a second [DWA-488]
+- UStVA field apparently not enforced to be mandatory [DWA-358]
+- workflow/booking review: when "USt%" is selected, the amount of "USt-Bet" does not change [DWA-422]
+- fixed date components [DWA-497-datefield-ui]
 ### Changed
 - refactoring stepper component [DWA-356-357-stepper-component]
+
+### Removed
+- remove USD currency from manual / booking review [DWA-473]
+
+### Internal 
+- add resource limits [DEVOPS-20]
+
 
 ### Dependency updates 
 

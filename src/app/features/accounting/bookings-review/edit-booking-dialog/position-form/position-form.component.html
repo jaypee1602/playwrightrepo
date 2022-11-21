@@ -150,9 +150,8 @@
                   <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateStartPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateStart"
                     libReactiveInput
                     required
@@ -167,9 +166,8 @@
                   <mat-label translate>journalEntry.serviceDateEnd</mat-label>
                   <input
                     matInput
-                    doMaskDate
                     [matDatepicker]="serviceDateEndPickerJE"
-                    placeholder="tt.mm.yyyy"
+                    placeholder="tt.mm.jjjj"
                     formControlName="serviceDateEnd"
                     libReactiveInput
                     >
@@ -239,8 +237,7 @@
               <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
               <input
                 matInput
-                doMaskDate
-                placeholder="tt.mm.yyyy"
+                placeholder="tt.mm.jjjj"
                 libReactiveInput
                 formControlName="documentDate"
                 [matDatepicker]="documentDatePicker"
@@ -306,9 +303,8 @@
             <input
               libReactiveInput
               matInput
-              doMaskDate
               [matDatepicker]="executionDate"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="executionDate"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
             <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
@@ -320,9 +316,8 @@
             <mat-label translate>journalEntry.serviceDateStart</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               libReactiveInput
               formControlName="scheduledServiceDateStart"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
@@ -335,9 +330,8 @@
             <mat-label translate>journalEntry.serviceDateEnd</mat-label>
             <input
               matInput
-              doMaskDate
               [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.yyyy"
+              placeholder="tt.mm.jjjj"
               formControlName="scheduledServiceDateEnd"
               libReactiveInput
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
