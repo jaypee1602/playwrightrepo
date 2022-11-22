@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.5.11] - 2022-11-22
+
+### fixed
+- Merge button disable logic [DWA-417-matching-page-fix]
+
 ## [3.5.10] - 2022-11-10
 
 ### fixed
