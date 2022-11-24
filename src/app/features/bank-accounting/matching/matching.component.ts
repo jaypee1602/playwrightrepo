@@ -44,7 +44,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   transactionsAmount: number;
 
-  infoUnitsAmount: number;
+  paymentInstancesAmount: number;
 
   clearSelection: Subject<void> = new Subject();
 
@@ -84,52 +84,30 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
-  onMatching(): void {
+  public onMatching(): void {
     const matchingObj = {
       paymentInstanceIds: this.paymentInstancesId,
       transactionIds: this.transactionIds,
     };
-    const dialogRef = this.dialogService.open(MatchingDialogComponent, {
-      width: '450px',
-      panelClass: 'dialog-centered',
-    });
-    dialogRef.componentInstance.saveDifferenceAction
-      .pipe(untilDestroyed(this))
-      .subscribe((differenceAction) => {
-        this.createMatching({ ...matchingObj, differenceAction });
-        dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
-        return dialogRef.close();
+
+    if (this.paymentInstancesAmount !== this.transactionsAmount) {
+      const dialogRef = this.dialogService.open(MatchingDialogComponent, {
+        width: '450px',
+        panelClass: 'dialog-centered',
       });
-
-    // repeat partial matching should be refactored
-
-    // const matchedInfoUnits = this.infoUnits?.filter((infoUnit) =>
-    //   infoUnit?.matching?.informationUnitIds?.some(
-    //     (id) =>
-    //       this.paymentInstancesId.includes(id) &&
-    //       infoUnit?.matching.differenceAction === MatchingDifferenceAction.PARTIAL_PAYMENT,
-    //   ),
-    // );
-    // if (matchedInfoUnits?.length) {
-    //   this.updateMatching(matchingObj, matchedInfoUnits);
-    // } else if (this.infoUnitsAmount !== this.transactionsAmount) {
-    //   const dialogRef = this.dialogService.open(MatchingDialogComponent, {
-    //     width: '450px',
-    //     panelClass: 'dialog-centered',
-    //   });
-    //   dialogRef.componentInstance.saveDifferenceAction
-    //     .pipe(untilDestroyed(this))
-    //     .subscribe((differenceAction) => {
-    //       this.createMatching({ ...matchingObj, differenceAction });
-    //       dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
-    //       return dialogRef.close();
-    //     });
-    // } else {
-    //   this.createMatching(matchingObj);
-    // }
+      dialogRef.componentInstance.saveDifferenceAction
+        .pipe(untilDestroyed(this))
+        .subscribe((differenceAction) => {
+          this.createMatching({ ...matchingObj, differenceAction });
+          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
+          return dialogRef.close();
+        });
+    } else {
+      this.createMatching(matchingObj);
+    }
   }
 
-  createMatching(matchingObj: {
+  public createMatching(matchingObj: {
     paymentInstanceIds: number[];
     transactionIds: number[];
     differenceAction?;
@@ -174,11 +152,12 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
-    this.paymentInstancesId = paymentInstances.map((item) => item.id);
-    // this.infoUnitsAmount = infoUnits.reduce(
-    //   (prev, next) => prev + next.accounting.currentlyUnmatchedAmount,
-    //   0,
-    // );
+    const selectedPaymentInstances = paymentInstances.filter((item) => item.id);
+    this.paymentInstancesId = selectedPaymentInstances.map((item) => item.id);
+    this.paymentInstancesAmount = selectedPaymentInstances.reduce(
+      (prev, next) => prev + next.currentlyUnmatchedAmount,
+      0,
+    );
   }
 
   onDeleteMatching(id: number): void {
