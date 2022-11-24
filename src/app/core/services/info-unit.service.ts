@@ -118,7 +118,10 @@ export class InfoUnitService {
             };
           });
           const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
-          this.paymentInstanceFacadeService.createScheduledPaymentInstance(createScheduledJournalEntries);
+          this.paymentInstanceFacadeService.createScheduledPaymentInstance(
+            infoUnit.id,
+            createScheduledJournalEntries,
+          );
         }
 
         if (regularJournalEntries.length) {
