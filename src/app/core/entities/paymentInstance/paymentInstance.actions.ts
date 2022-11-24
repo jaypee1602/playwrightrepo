@@ -26,12 +26,12 @@ export const PaymentInstancesLoadFail = createAction(
 
 export const CreateScheduledPaymentInstance = createAction(
   '[PaymentInstance API] Create Scheduled PaymentInstance',
-  props<{ paymentInstance: PaymentInstance }>(),
+  props<{ informationUnitId: number; paymentInstance: PaymentInstance }>(),
 );
 
 export const CreateScheduledPaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Create Scheduled PaymentInstance Success',
-  props<{ paymentInstances: PaymentInstance[] }>(),
+  props<{ paymentInstances: PaymentInstance[]; infoUnitId: number }>(),
 );
 
 export const CreateScheduledPaymentInstanceFail = createAction(
@@ -81,12 +81,12 @@ export const UpdatePaymentInstanceFail = createAction(
 
 export const DeletePaymentInstance = createAction(
   '[PaymentInstance API] Delete PaymentInstance',
-  props<{ paymentInstanceId: number[] }>(),
+  props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
 );
 
 export const DeletePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Delete PaymentInstance Success',
-  props<{ paymentInstanceId: number[] }>(),
+  props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
 );
 
 export const DeletePaymentInstanceFail = createAction(
