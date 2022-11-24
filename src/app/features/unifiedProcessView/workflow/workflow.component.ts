@@ -514,7 +514,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
     if (!this.formGroup200.invalid) {
       return this.getJournalEntriesFormData({
-        ...this.formGroup200.value,
+        ...this.formGroup200.getRawValue(),
         ...accountingData,
       });
     }

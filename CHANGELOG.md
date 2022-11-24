@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### fixed
 - Merge button disable logic [DWA-417-matching-page-fix]
 - change infoUnit status on delete/create scheduled payments [DWA-347-status-ondelete]
+- fix: workflow: brutto calculated wrong with RC, IG Erw [DWA-514-workflow-brutto-issue]
 
 ## [3.5.10] - 2022-11-10
 
