@@ -122,7 +122,7 @@
     "@opentelemetry/propagator-b3": "^1.7.0",
     "@opentelemetry/propagator-jaeger": "^1.7.0",
     "@opentelemetry/resources": "^1.7.0",
-    "@opentelemetry/sdk-trace-base": "^1.7.0",
+    "@opentelemetry/sdk-trace-base": "^1.8.0",
     "@opentelemetry/sdk-trace-web": "^1.7.0",
     "@opentelemetry/semantic-conventions": "^1.7.0",
     "@storybook/addon-actions": "^6.5.13",
