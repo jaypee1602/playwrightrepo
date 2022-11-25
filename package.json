@@ -135,7 +135,7 @@
     "@types/jest": "^29.2.0",
     "@types/node": "^18.11.9",
     "@typescript-eslint/eslint-plugin": "^5.36.0",
-    "@typescript-eslint/parser": "^5.36.1",
+    "@typescript-eslint/parser": "^5.44.0",
     "@webcomponents/custom-elements": "^1.5.1",
     "babel-loader": "^8.2.3",
     "codelyzer": "^6.0.2",
