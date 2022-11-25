@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Merge button disable logic [DWA-417-matching-page-fix]
 - change infoUnit status on delete/create scheduled payments [DWA-347-status-ondelete]
 - fix: workflow: brutto calculated wrong with RC, IG Erw [DWA-514-workflow-brutto-issue]
+- netAmount for Booking review Model Journal Entry [DWA_466_netto_for_JE_modal)]
 
 ## [3.5.10] - 2022-11-10
 
