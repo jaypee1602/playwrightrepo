@@ -514,7 +514,7 @@ export class FormService {
       konto: debitPositions[0].bookingAccountId,
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: entry?.taxType,
-      ust: (entry?.lineItemValues?.taxAmount || target?.amount) ?? null,
+      ust: (entry?.lineItemValues?.taxAmount ?? target?.amount) ?? null,
       betrag:
         entry?.lineItemValues?.gross ||
         (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
@@ -761,7 +761,7 @@ export class FormService {
       bookingNote2,
       paymentInstanceId,
       vatType: entry.vatType,
-      ust: (entry?.lineItemValues?.taxAmount || target?.amount) ?? null,
+      ust: (entry?.lineItemValues?.taxAmount ?? target?.amount) ?? null,
       isRecurring,
       netto: entry?.lineItemValues?.net || Math.min(debitPositions[0].amount, creditPositions[0].amount),
       taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
