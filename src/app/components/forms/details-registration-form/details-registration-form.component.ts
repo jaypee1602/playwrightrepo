@@ -212,7 +212,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   private isReversedChargeTaxAmount(id: string) {
-    return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some(item => item.id === id);;
+    return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
   }
 
   get formPositions(): FormArray {
