@@ -167,6 +167,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   clearSelections(): void {
     this.clearSelection.next();
     this.totalAmount = null;
+    this.selectedPaymentInstances = [];
     this.selectedBankAccount = null;
   }
 

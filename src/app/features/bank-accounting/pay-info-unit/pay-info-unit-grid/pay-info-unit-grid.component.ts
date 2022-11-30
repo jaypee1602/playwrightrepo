@@ -58,7 +58,10 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
-    this.selection = new SelectionModel(true, []);
+    this.selection = new SelectionModel(
+      true,
+      this.dataSource?.data.filter((x) => this.selectedPayments.some((t) => t.id === x.id)),
+    );
     this.onPaymentInstancesChange();
   }
 
