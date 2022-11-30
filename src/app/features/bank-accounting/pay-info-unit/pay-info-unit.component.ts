@@ -98,8 +98,18 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
             date,
             paymentInstances: paymentInstances[date],
           }));
+          this.refreshSelectedPayments();
         }
       });
+  }
+
+  public refreshSelectedPayments() {
+    let allPaymentInstancesArr = [];
+    this.paymentInstancesArr.forEach((x) => (allPaymentInstancesArr = [...x.paymentInstances]));
+    this.selectedPaymentInstances = this.selectedPaymentInstances.filter((selectedPayment) =>
+      allPaymentInstancesArr.some((payment) => payment.id === selectedPayment.id),
+    );
+    this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
   }
 
   onSelectPaymentInstances(paymentInstances: any[], tableIndex: number): void {

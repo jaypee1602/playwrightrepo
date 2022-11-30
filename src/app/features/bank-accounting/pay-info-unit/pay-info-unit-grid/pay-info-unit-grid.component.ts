@@ -40,6 +40,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     }
   }
 
+  @Input() selectedPayments: any[] = [];
+
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() public revokePaymentInstanceApproval = new EventEmitter<number>();
