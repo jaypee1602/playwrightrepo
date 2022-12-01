@@ -8,8 +8,8 @@ image:
 
 imagePullSecrets:
   - name: ecr
-nameOverride: ""
-fullnameOverride: ""
+nameOverride: ''
+fullnameOverride: ''
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -54,7 +54,7 @@ ingress:
     - host: dev.do24.eu
       paths: [/]
   tls:
-    - secretName: ""
+    - secretName: ''
       hosts:
         - dev.do24.eu
 

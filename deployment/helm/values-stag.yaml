@@ -8,8 +8,8 @@ image:
 
 imagePullSecrets:
   - name: ecr
-nameOverride: ""
-fullnameOverride: ""
+nameOverride: ''
+fullnameOverride: ''
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -54,10 +54,9 @@ ingress:
     - host: stag.do24.eu
       paths: [/]
   tls:
-    - secretName: ""
+    - secretName: ''
       hosts:
         - stag.do24.eu
-
 
 livenessProbe:
   initialDelaySeconds: 30
