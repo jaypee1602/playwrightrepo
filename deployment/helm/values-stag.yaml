@@ -4,7 +4,7 @@ replicaCount: 1
 image:
   repository: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend
   pullPolicy: Always
-  version: v3.5.5-RC
+  version: v3.5.10-RC
 
 imagePullSecrets:
   - name: ecr
