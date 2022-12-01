@@ -20,6 +20,7 @@
         *ngFor="let group of paymentInstancesArr; let i = index"
         class="instances-item"
         [groupData]="group"
+        [selectedPayments]="selectedPaymentInstances"
         (displaySummary)="onDisplaySummary($event)"
         (selectPaymentInstances)="onSelectPaymentInstances($event, i)"
         (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event)"

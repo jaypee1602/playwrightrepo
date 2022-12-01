@@ -40,6 +40,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     }
   }
 
+  @Input() selectedPayments: any[] = [];
+
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() public revokePaymentInstanceApproval = new EventEmitter<number>();
@@ -56,7 +58,10 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
-    this.selection = new SelectionModel(true, []);
+    this.selection = new SelectionModel(
+      true,
+      this.dataSource?.data.filter((x) => this.selectedPayments.some((t) => t.id === x.id)),
+    );
     this.onPaymentInstancesChange();
   }
 

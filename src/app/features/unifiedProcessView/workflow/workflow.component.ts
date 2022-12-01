@@ -487,7 +487,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   onDeleteScheduledPaymentInstance(pymentInstanceId: number[]) {
-    this.paymentInstanceFacadeService.deletePaymentInstanceById(pymentInstanceId);
+    const deleteAll = this.scheduledJournalEntries.length === pymentInstanceId.length;
+    this.paymentInstanceFacadeService.deletePaymentInstanceById(
+      pymentInstanceId,
+      this.infoUnit.id,
+      deleteAll,
+    );
   }
 
   get formPositions(): FormArray {
