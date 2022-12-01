@@ -16,7 +16,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.5.11] - 2022-11-22
 
-### fixed
+### Fixed
 - Merge button disable logic [DWA-417-matching-page-fix]
 - change infoUnit status on delete/create scheduled payments [DWA-347-status-ondelete]
 - fix: workflow: brutto calculated wrong with RC, IG Erw [DWA-514-workflow-brutto-issue]
@@ -24,6 +24,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: brutto calculated wrong with RC, IG Erw reopened [DWA-514-workflow-brutto-issue]
 - fix: calculation of brutto are incorrect when editing info unit [DWA-514-workflow-brutto-issue]
 - fix Zahlen page, sidebar, checkboxes, onPay click [DWA-494-zahlen-page-2]
+
+### Added
+- payment status labels on Zahlen page [DWA-527-zahlen-status-label]
 
 ## [3.5.10] - 2022-11-10
 

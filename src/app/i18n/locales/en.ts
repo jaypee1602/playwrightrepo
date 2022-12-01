@@ -155,6 +155,9 @@ export const en = {
     matched: 'Matched',
     slogan: 'Together, anytime, anywhere.',
     bookingAccount: 'Booking account',
+    paymentTo: 'OFFEN',
+    paymentFailed: 'GESCHEITERT',
+    paymentIn: 'IN BEARBEITUNG',
   },
   views: {
     permissions: {
