@@ -28,6 +28,7 @@
     background-color: #C5E8E7;
     border-radius: 20px;
     font-size: 19px;
+    width: 17px;
     max-width: 17px;
     height: 17px;
     display: flex;
@@ -90,7 +91,7 @@ table {
   }
 
   .mat-row:nth-child(odd){
-
+    background-color: #F7F9F9;
   }
 }
 
@@ -111,4 +112,32 @@ table {
     font-size: 16px;
     line-height: 20px;
   }
+}
+
+.booking-review_inner-table {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    tr {
+      height: 10px;
+    }
+
+    td {
+      width: 100%;
+      max-width: 100%;
+
+      &:nth-child(1) {
+        max-width: 100%;
+      }
+    }
+}
+
+.status-table {
+  display: flex;
+  top: 5px;
+  position: relative;
+  align-items: center;
 }
