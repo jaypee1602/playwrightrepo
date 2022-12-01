@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChange
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { Subject } from 'rxjs';
+import { untilDestroyed } from '@ngneat/until-destroy';
 
 @Component({
   selector: 'do-payment-instances-grid',
@@ -14,6 +16,14 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
 
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
+
+  @Input() set clearSelection(clearSelection: Subject<void>) {
+    if (clearSelection) {
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => {
+        this.selection.clear();
+      });
+    }
+  }
 
   public displayedColumns: string[];
 

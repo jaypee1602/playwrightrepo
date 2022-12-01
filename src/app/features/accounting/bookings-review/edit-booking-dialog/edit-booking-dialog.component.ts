@@ -154,7 +154,12 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public deletePymentInstance(paymentInstanceId: number): void {
-    this.paymentInstanceFacadeService.deletePaymentInstanceById([paymentInstanceId]);
+    const { informationUnit } = this.editBookingDialogData;
+    this.paymentInstanceFacadeService.deletePaymentInstanceById(
+      [paymentInstanceId],
+      informationUnit.id,
+      this.editBookingDialogData?.paymentInstances?.length === 1,
+    );
   }
 
   public deleteJournalEntry(entryId): void {
