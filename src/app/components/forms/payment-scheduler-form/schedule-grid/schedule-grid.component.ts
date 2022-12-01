@@ -13,6 +13,9 @@ import {
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
 import { SelectionModel } from '@angular/cdk/collections';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from "@angular/material/core";
+import {MomentDateAdapter} from "@angular/material-moment-adapter";
+import {DATE_FORMATS} from "@app/constants";
 
 // interface ScheduledPaymentAugmented extends {
 //   $isChanged?: boolean;
@@ -26,6 +29,9 @@ import { SelectionModel } from '@angular/cdk/collections';
   selector: 'do-schedule-grid',
   templateUrl: './schedule-grid.component.html',
   styleUrls: ['./schedule-grid.component.scss'],
+  providers: [
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
