@@ -29,9 +29,6 @@ import {DATE_FORMATS} from "@app/constants";
   selector: 'do-schedule-grid',
   templateUrl: './schedule-grid.component.html',
   styleUrls: ['./schedule-grid.component.scss'],
-  providers: [
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-  ],
   animations: [
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
