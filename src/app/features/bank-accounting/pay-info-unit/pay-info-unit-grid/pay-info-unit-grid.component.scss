@@ -1,3 +1,22 @@
 .table-heading {
   margin-bottom: 8px;
 }
+
+.status-label {
+  padding:  2px 8px;
+  border-radius: 16px;
+  color: #04403D;
+  font-size: 10px;
+}
+
+.status-label.payment-to {
+  background: #FFCDB3;
+}
+
+.status-label.payment-failed {
+  background: #FFAC80;
+}
+
+.status-label.payment-in {
+  background: #B3CBFF;
+}
