@@ -31,7 +31,7 @@
                 <div class="flex-row full" role="cell">
                   <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                 </div>
-                <div class="flex-row full strong" role="cell">{{(journalEntry | gross | localizedCurrency: element?.currency)}}</div>
+                <div class="flex-row full strong" role="cell">{{(journalEntry?.netAmount | localizedCurrency: element?.currency)}}</div>
                 <div class="flex-row full" role="cell">{{(journalEntry | journalEntryTaxAccount) || '-'}}</div>
                 <div class="flex-row full" role="cell">
                   {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
@@ -153,7 +153,7 @@
                   <div class="flex-row full" role="cell">
                     <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                   </div>
-                  <div class="flex-row full strong" role="cell">{{(journalEntry | gross | localizedCurrency: element?.currency)}}</div>
+                  <div class="flex-row full strong" role="cell">{{(journalEntry?.netAmount | localizedCurrency: element?.currency)}}</div>
                   <div class="flex-row full" role="cell">{{ (journalEntry | journalEntryTaxAccount) || '-'}}</div>
                   <div class="flex-row full" role="cell">
                     {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
