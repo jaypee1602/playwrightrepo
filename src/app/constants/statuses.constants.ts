@@ -27,6 +27,12 @@ export enum JournalEntryTag {
   exported = 'exported',
 }
 
+export enum PaymentStatus {
+  paymentTo = 'PAYMENT_APPROVED',
+  paymentIn = 'IN_PAYMENT',
+  paymentFailed = 'PAYMENT_FAILED',
+}
+
 export const JOURNAL_ENTRY_I18N_TAG = {
   [JournalEntryTag.notApproved]: 'journalEntry.status.notApproved',
   [JournalEntryTag.approved]: 'journalEntry.status.approved',
