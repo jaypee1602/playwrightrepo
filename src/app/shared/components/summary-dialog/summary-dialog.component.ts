@@ -7,6 +7,7 @@ import {
   JournalEntry,
   Account,
   PaymentAccountType,
+  PaymentInstance,
 } from '@app/core/models';
 import { Observable } from 'rxjs';
 import { AccountService, FormService, InfoUnitService } from '@app/core/services';
@@ -52,7 +53,7 @@ export class SummaryDialogComponent implements AfterViewInit {
   // attribute is set to false.
   disableAnimation = true;
 
-  mappedScheduledPayments: unknown = [];
+  mappedScheduledPayments: PaymentInstance[] = [];
 
   paymentAccountType = PaymentAccountType;
 

@@ -11,6 +11,7 @@ import { InfoUnitSummaryService } from '@app/core/services';
 import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -36,13 +37,14 @@ export class DocumentsComponent {
   allCatName = ALL_CATEGORIES_NAME;
 
   constructor(
-    private store: Store<State>,
-    private dialog: MatDialog,
-    private translateService: TranslateService,
-    private route: ActivatedRoute,
     private router: Router,
-    private infoUnitSummaryService: InfoUnitSummaryService,
+    private dialog: MatDialog,
+    private store: Store<State>,
+    private route: ActivatedRoute,
+    private translateService: TranslateService,
     private infoUnitFacadeService: InfoUnitFacadeService,
+    private infoUnitSummaryService: InfoUnitSummaryService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {
     store
       .select(getCategoriesAll)
@@ -116,6 +118,9 @@ export class DocumentsComponent {
   }
 
   onDisplaySummary(infoUnit: InformationUnit): void {
+    if (infoUnit?.id) {
+      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnit.id);
+    }
     this.infoUnitSummaryService.openSummaryDialog(infoUnit);
   }
 }
