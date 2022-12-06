@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.6.11] - 2022-11-22
+
+### Fixed
+- fix: recurring info unit can't be created if From To dates aren't set [DWA-521-add-validation-of-info-unit]
+
 ## [3.5.11] - 2022-11-22
 
 ### Fixed

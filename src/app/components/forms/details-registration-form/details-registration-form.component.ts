@@ -163,6 +163,9 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setFormGroupValidation();
       this.onChangePositions();
       this.prefillAccountingData(this.accountingData);
+      if (this.formPositions.at(0)) {
+        this.addPositionRecurringHandlers(this.formPositions.at(0));
+      }
     }
   }
 
