@@ -68,10 +68,13 @@ export class PaymentInstanceEffects {
   createSheduledPaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.CreateScheduledPaymentInstance),
-      switchMap(({ paymentInstance }) =>
+      switchMap(({ informationUnitId, paymentInstance }) =>
         this.paymentInstanceService.createScheduledPaymentInstance(paymentInstance).pipe(
           map((paymentInstances: PaymentInstance[]) => {
-            return paymentInstanceAction.CreateScheduledPaymentInstanceSuccess({ paymentInstances });
+            return paymentInstanceAction.CreateScheduledPaymentInstanceSuccess({
+              paymentInstances,
+              infoUnitId: informationUnitId,
+            });
           }),
           catchError((error) => of(paymentInstanceAction.CreateScheduledPaymentInstanceFail({ error }))),
         ),
@@ -154,14 +157,29 @@ export class PaymentInstanceEffects {
   deletePaymentInstanceById$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstance),
-      switchMap(({ paymentInstanceId }) => {
+      switchMap(({ paymentInstanceId, infoUnitId, deleteAll }) => {
         return forkJoin(
           ...paymentInstanceId.map((id) => this.paymentInstanceService.deletePaymentInstancesById(id)),
         ).pipe(
-          map(() => paymentInstanceAction.DeletePaymentInstanceSuccess({ paymentInstanceId })),
+          map(() =>
+            paymentInstanceAction.DeletePaymentInstanceSuccess({
+              deleteAll,
+              infoUnitId,
+              paymentInstanceId,
+            }),
+          ),
           catchError((error) => of(paymentInstanceAction.DeletePaymentInstanceFail({ error }))),
         );
       }),
+    ),
+  );
+
+  DeletePaymentInstanceSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.DeletePaymentInstanceSuccess),
+      switchMap(({ deleteAll, infoUnitId }) =>
+        !deleteAll ? EMPTY : of(InfoUnitsActions.loadInfoUnitById({ infoUnitId })),
+      ),
     ),
   );
 
@@ -177,6 +195,13 @@ export class PaymentInstanceEffects {
   createRegularPaymentInstanceSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.CreateRegularPaymentInstanceSuccess),
+      switchMap(({ infoUnitId }) => of(InfoUnitsActions.loadInfoUnitById({ infoUnitId }))),
+    ),
+  );
+
+  CreateScheduledPaymentInstanceSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.CreateScheduledPaymentInstanceSuccess),
       switchMap(({ infoUnitId }) => of(InfoUnitsActions.loadInfoUnitById({ infoUnitId }))),
     ),
   );

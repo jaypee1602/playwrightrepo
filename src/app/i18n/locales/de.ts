@@ -156,6 +156,9 @@ export const de = {
     matched: 'Matched',
     slogan: 'Zusammen, zu jeder Zeit, egal wo.',
     bookingAccount: 'Buchhaltungskonto',
+    paymentTo: 'OFFEN',
+    paymentFailed: 'GESCHEITERT',
+    paymentIn: 'IN BEARBEITUNG',
   },
   views: {
     permissions: {

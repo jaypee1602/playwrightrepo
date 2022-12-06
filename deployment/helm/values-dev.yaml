@@ -4,12 +4,12 @@ replicaCount: 1
 image:
   repository: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend
   pullPolicy: Always
-  version: v3.5.8-RC
+  version: v3.5.10-RC
 
 imagePullSecrets:
   - name: ecr
-nameOverride: ""
-fullnameOverride: ""
+nameOverride: ''
+fullnameOverride: ''
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -36,7 +36,7 @@ securityContext: {}
 envVars:
   KEYCLOAK_BASE_URL: https://auth.dev.do24.eu/auth
   KEYCLOAK_CLIENT_ID: backend
-  KEYCLOAK_CLIENT_SECRET: 9c54c593-ad91-43a6-b601-cd193879643b
+  KEYCLOAK_CLIENT_SECRET: 3af9b543-f0c8-483b-a5ea-88ad24de3db7
   BACKEND_BASE_NAME: https://b
   BACKEND_BASE_TLD: dev.do24.eu
   BACKEND_BASE_URL: FAKE_NOT_IN_USE
@@ -54,7 +54,7 @@ ingress:
     - host: dev.do24.eu
       paths: [/]
   tls:
-    - secretName: ""
+    - secretName: ''
       hosts:
         - dev.do24.eu
 
