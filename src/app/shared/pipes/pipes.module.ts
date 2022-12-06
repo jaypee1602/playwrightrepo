@@ -23,7 +23,6 @@ import { UserRightsPipe } from './user-rights.pipe';
 import { PartnerIbanPipe } from './partner-iban.pipe';
 import { CategoryPipe } from './category.pipe';
 import { InfoUnitPipe } from './info-unit.pipe';
-import { JournalEntryTaxAccountPipe } from './journal-entry-tax-account.pipe';
 
 @NgModule({
   declarations: [
@@ -51,7 +50,6 @@ import { JournalEntryTaxAccountPipe } from './journal-entry-tax-account.pipe';
     PartnerIbanPipe,
     CategoryPipe,
     InfoUnitPipe,
-    JournalEntryTaxAccountPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -78,7 +76,6 @@ import { JournalEntryTaxAccountPipe } from './journal-entry-tax-account.pipe';
     PartnerIbanPipe,
     CategoryPipe,
     InfoUnitPipe,
-    JournalEntryTaxAccountPipe,
   ],
 })
 export class PipesModule {}
