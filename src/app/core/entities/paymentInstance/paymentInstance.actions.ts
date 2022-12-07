@@ -94,6 +94,20 @@ export const DeletePaymentInstanceFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const DeleteScheduledPaymentInstances = createAction(
+  '[PaymentInstance API] Delete PaymentInstance',
+  props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
+);
+export const DeleteScheduledPaymentInstancesSuccess = createAction(
+  '[PaymentInstance API] Delete PaymentInstance Success',
+  props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
+);
+
+export const DeleteScheduledPaymentInstancesFail = createAction(
+  '[PaymentInstance API] Delete PaymentInstance Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const DeletePaymentInstanceJournalEntry = createAction(
   '[PaymentInstance API] Delete PaymentInstance JournalEntry',
   props<{ paymentInstanceId: number; JournalEntryId: number; infoUnitId: number }>(),
@@ -225,6 +239,9 @@ export const PaymentInstanceActions = {
   DeletePaymentInstanceJournalEntryFail,
   DeletePaymentInstance,
   DeletePaymentInstanceSuccess,
+  DeleteScheduledPaymentInstancesFail,
+  DeleteScheduledPaymentInstances,
+  DeleteScheduledPaymentInstancesSuccess,
   DeletePaymentInstanceFail,
   ValidatePaymentInstance,
   ValidatePaymentInstanceSuccess,
