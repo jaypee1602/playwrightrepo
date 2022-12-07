@@ -15,7 +15,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
-## [3.6.11] - 2022-11-22
+## [3.6.1] - 2022-11-22
+
+## Added
+- new delete api for scheduled payments [DWA-523-2-delete-all-scheduled]
 
 ### Fixed
 - fix: recurring info unit can't be created if From To dates aren't set [DWA-521-add-validation-of-info-unit]
