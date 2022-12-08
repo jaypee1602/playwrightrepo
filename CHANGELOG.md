@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: recurring info unit can't be created if From To dates aren't set [DWA-521-add-validation-of-info-unit]
 - fix: displayed status not reflecting document status[DWA-522-stepper-component-issue]
+- matching page info unit amount > transactionAmount [DWA-416-reduce-dropdown]
 
 ## [3.5.11] - 2022-11-22
 
