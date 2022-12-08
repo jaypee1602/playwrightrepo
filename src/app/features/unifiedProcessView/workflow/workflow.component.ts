@@ -618,8 +618,11 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       steps[0].completed = true;
     }
 
-    const lastCompletedStep = steps.slice().reverse().find(item => item.completed);
-    const indexOfLastCompletedStep = steps.indexOf(lastCompletedStep)
+    const lastCompletedStep = steps
+      .slice()
+      .reverse()
+      .find((item) => item.completed);
+    const indexOfLastCompletedStep = steps.indexOf(lastCompletedStep);
     if (this.urlStep - 1 > indexOfLastCompletedStep) {
       this.stepper.selectedIndex = indexOfLastCompletedStep;
       this.stepper.changeUrl(indexOfLastCompletedStep + 1);
