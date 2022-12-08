@@ -589,7 +589,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     }
     await Promise.resolve().then(() => this.stepper.reset());
     const steps = [...this.stepper.steps];
-    this.stepper.selectedIndex = this.urlStep - 1;
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
@@ -617,6 +616,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       steps[3].completed = true;
     } else {
       steps[0].completed = true;
+    }
+
+    const lastCompletedStep = steps.slice().reverse().find(item => item.completed);
+    const indexOfLastCompletedStep = steps.indexOf(lastCompletedStep)
+    if (this.urlStep - 1 > indexOfLastCompletedStep) {
+      this.stepper.selectedIndex = indexOfLastCompletedStep;
+      this.stepper.changeUrl(indexOfLastCompletedStep + 1);
+    } else {
+      this.stepper.selectedIndex = this.urlStep - 1;
     }
   }
 
