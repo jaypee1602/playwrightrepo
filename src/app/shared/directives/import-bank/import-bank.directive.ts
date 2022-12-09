@@ -37,6 +37,9 @@ export class ImportBankDirective implements OnInit {
     if (isBankImported === 'fail') {
       this.notificationService.open('Something is wrong, bank is not imported', 'Fail', 'snackbar-fail');
       this.clearRouteParams();
+    } else if (isBankImported === 'success') {
+      this.notificationService.open('Bank Imported successfully', 'Success', 'snackbar-success');
+      this.clearRouteParams();
     }
   }
 
