@@ -378,6 +378,8 @@ export const de = {
       reviewed: 'Reviewed',
       notReviewed: 'Zu reviewen',
       serviceDate: 'Leistungsdatum',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
