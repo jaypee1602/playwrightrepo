@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - matching page info unit amount > transactionAmount [DWA-416-reduce-dropdown]
 - date format, workflow scheduled payment [DWA-520-date-format)]
 - fix: show bank import notification [DWA-363-bank-import-success-message]
+- fix: displayed status not reflecting document status[DWA-522-button-disabled-status-update]
 
 ## [3.5.11] - 2022-11-22
 
