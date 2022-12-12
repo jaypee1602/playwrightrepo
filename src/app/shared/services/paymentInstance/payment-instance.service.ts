@@ -51,8 +51,10 @@ export class PaymentInstanceService {
   public deleteScheduledPaymentInstances(
     paymentInstanceId: number[],
   ): Observable<{ paymentInstance?: PaymentInstance }> {
-    return this.http.post(`${environment.api().bulkDeleteAPI}/paymentInstances`, {
-      paymentInstanceIds: paymentInstanceId,
+    return this.http.delete(`${environment.api().paymentInstanceAPI}`, {
+      params: {
+        paymentInstanceIds: paymentInstanceId,
+      },
     });
   }
 

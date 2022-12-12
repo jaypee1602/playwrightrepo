@@ -45,12 +45,15 @@
   </div>
 </div>
 <div class="bottom-button text-right">
+  test:
+  {{this.paymentInstancesAmount}}<br>
+  {{this.transactionsAmount}}
   <teal-button
     type="button"
     size="medium"
     buttonClass="primary"
     [text]="'views.matching.createMatching' | translate "
-    [disabled]="!(paymentInstancesId.length && transactionIds.length)"
+    [disabled]="!(paymentInstancesId.length && transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount"
     (buttonClickHandler)="onMatching()">
   </teal-button>
 </div>

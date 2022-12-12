@@ -45,7 +45,6 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
-      bulkDeleteAPI: `${getApiUrl()}/bulkDelete`,
     };
   },
   keycloak: {
