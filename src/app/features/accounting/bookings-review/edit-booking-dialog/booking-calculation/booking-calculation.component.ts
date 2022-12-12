@@ -1,0 +1,68 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { JournalEntrySourceType, PaymentInstance } from '@app/core/models';
+import { UtilsService } from '@app/core/services';
+// eslint-disable-next-line import/no-cycle
+import { EditBookingDialogData } from '../edit-booking-dialog.component';
+
+@Component({
+  selector: 'do-calculation-component',
+  templateUrl: './booking-calculation.component.html',
+  styleUrls: ['./booking-calculation.component.scss'],
+})
+export class BookingCalculationComponent implements OnInit {
+  public totalAmount: number;
+
+  public sidesDifference: number;
+
+  public paymentInstancesSum: number;
+
+  public sourceTypes: typeof JournalEntrySourceType;
+
+  @Input() public sourceType: JournalEntrySourceType;
+
+  @Input() public editBookingDialogData: EditBookingDialogData;
+
+  constructor(private utilsService: UtilsService) {}
+
+  public ngOnInit(): void {
+    this.sourceTypes = JournalEntrySourceType;
+    const { paymentInstances } = this.editBookingDialogData;
+    this.totalAmount = this.utilsService.toMoneyPrecision(
+      this.calculatePaymentInstancesTotalSum(paymentInstances),
+    );
+  }
+
+  public calculatePositionsSum(positions): void {
+    const { paymentInstances } = this.editBookingDialogData;
+    this.paymentInstancesSum = this.calculatePaymentInstancesSum(positions);
+    this.sidesDifference = paymentInstances.length
+      ? this.calculateSidesDifference(
+          this.paymentInstancesSum,
+          this.calculatePaymentInstancesTotalSum(paymentInstances),
+        )
+      : 0;
+  }
+
+  private calculateSidesDifference(paymentInstancesSum: number, totalAmount: number): number {
+    return (
+      this.utilsService.toMoneyPrecision(paymentInstancesSum) -
+      this.utilsService.toMoneyPrecision(totalAmount)
+    );
+  }
+
+  private calculatePaymentInstancesSum(positions): number {
+    return positions
+      ?.map((value) =>
+        value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
+      )
+      .reduce((prev, next) => prev + next);
+  }
+
+  private calculatePaymentInstancesTotalSum(paymentInstances: PaymentInstance[]): number {
+    return paymentInstances?.length
+      ? paymentInstances
+          ?.map((value) => (value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalAmount) : 0))
+          ?.reduce((prev, next) => prev + next)
+      : 0;
+  }
+}

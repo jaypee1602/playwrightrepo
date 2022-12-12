@@ -28,13 +28,13 @@ interface EditBookingInformationUnit extends InformationUnit {
   journalEntries?: JournalEntry[];
 }
 export interface EditBookingDialogData {
-  informationUnit: EditBookingInformationUnit;
-  paymentInstances: PaymentInstance[];
-  journalEntry: JournalEntry;
-  refObjectId: number;
   dateType: string;
+  refObjectId: number;
+  journalEntry: JournalEntry;
   disableNextNavigation?: boolean;
   disablePrevNavigation?: boolean;
+  paymentInstances: PaymentInstance[];
+  informationUnit: EditBookingInformationUnit;
 }
 
 @UntilDestroy()
@@ -45,6 +45,8 @@ export interface EditBookingDialogData {
 })
 export class EditBookingDialogComponent implements OnInit {
   public partner: Partner;
+
+  public isSidesDifference: boolean;
 
   public isEditJornalEntries: boolean;
 
