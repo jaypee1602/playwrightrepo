@@ -59,54 +59,6 @@ do-cost-centers-select {
   }
 }
 
-.total_amount {
-  font-size: 12px;
-
-  // .positive {
-  //   background-color: #A0E5CF;
-  // }
-
-  // .negative {
-  //   background-color: #FFB2B2;
-  // }
-
-  // .diff {
-  //   background-color: #FFB2B2;
-  // }
-
-
-
-  &-info {
-    gap: 8px;
-
-    hr {
-      width: 100%;
-    }
-
-    p {
-      margin-bottom: 0;
-    }
-
-    &_soll, &_haben, &_count {
-      display: flex;
-      gap: 16px;
-      justify-content: end;
-    }
-  }
-
-  .count_positive {
-    color: #1A7157;
-  }
-
-  .count_negative {
-    color: #B20000;
-  }
-
-  .count_diff {
-    color: #B20000;
-  }
-}
-
 .quote-amount-info {
   margin-left: 20px;
 }
