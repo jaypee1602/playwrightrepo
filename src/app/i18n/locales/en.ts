@@ -379,6 +379,8 @@ export const en = {
       reviewed: 'Reviewed',
       notReviewed: 'Not reviewed',
       serviceDate: 'Service Date',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
