@@ -3,11 +3,11 @@
   *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
   <hr>
 
-  <p class="total_amount-edit-info_sucess" *ngIf="paymentInstancesSum === totalAmount">
+  <p class="total_amount-edit-info_sucess" *ngIf="!sidesDifference">
     Die Buchungsinformationen können beliebig geändert werden, solange der Gesamtbetrag der Buchung gleich bleibt.
   </p>
 
-  <p class="total_amount-edit-info_warning" *ngIf="paymentInstancesSum !== totalAmount">
+  <p class="total_amount-edit-info_warning" *ngIf="sidesDifference">
     Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein.
     Änderungen können nur gespeichert werden, solange der Gesamtbetrag gleich bleibt
   </p>
@@ -18,18 +18,18 @@
       <p>{{totalAmount | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
     </div>
     <div class="col-sm-12 total_amount-info_soll" [ngClass]="{
-      count_positive: paymentInstancesSum === totalAmount,
-      count_negative: sidesDifference < 0,
-      count_diff: sidesDifference > 0
+      count_positive: !sidesDifference,
+      count_negative: sidesDifference,
+      count_diff: sidesDifference
     }">
       <p translate>views.bookingReview.newAmount<span>:</span></p>
       <p>{{paymentInstancesSum | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
     </div>
     <hr/>
     <div class="col-sm-12 total_amount-info_count" [ngClass]="{
-      count_positive: paymentInstancesSum === totalAmount,
-      count_negative: sidesDifference < 0,
-      count_diff: sidesDifference > 0
+      count_positive: !sidesDifference,
+      count_negative: sidesDifference,
+      count_diff: sidesDifference
     }">
       <p>Differenz<span>:</span></p>
       <p>{{ sidesDifference | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
