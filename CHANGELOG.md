@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - date format, workflow scheduled payment [DWA-520-date-format)]
 - fix: show bank import notification [DWA-363-bank-import-success-message]
 - fix: displayed status not reflecting document status[DWA-522-button-disabled-status-update]
+- fix: file name and format are broken on Booking page modal pop up [DWA-495-booking-page-modal-filename]
 
 ## [3.5.11] - 2022-11-22
 
