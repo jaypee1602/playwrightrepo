@@ -28,6 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: show bank import notification [DWA-363-bank-import-success-message]
 - fix: displayed status not reflecting document status[DWA-522-button-disabled-status-update]
 - fix: file name and format are broken on Booking page modal pop up [DWA-495-booking-page-modal-filename]
+- fix: workflow: changing the data in the "Ust-Bet*" field should be possible for every selection except for 0% [DWA-483-update-ust-bet-logic]
 
 ## [3.5.11] - 2022-11-22
 
