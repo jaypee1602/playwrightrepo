@@ -408,6 +408,7 @@ export const es = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDateEnd: 'Service date',
       serviceDate: 'Service date',
       preliminaryVatReturnDate: 'Preliminary vat return date',
       bookingDate: 'Booking date',

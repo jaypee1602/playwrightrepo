@@ -143,13 +143,13 @@ export class BookingsReviewComponent implements OnInit {
       maxHeight: '95vh',
       panelClass: [''],
       data: {
-        informationUnit,
-        paymentInstances,
-        journalEntry,
         refObjectId,
+        journalEntry,
+        informationUnit,
         dateType: this.dateType,
         disableNextNavigation: false,
         disablePrevNavigation: false,
+        paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances),
       },
     });
     this.editBookingDialogRefCallbacks();
@@ -170,13 +170,13 @@ export class BookingsReviewComponent implements OnInit {
     );
     if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
       this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-        informationUnit,
-        paymentInstances: paymentInstances || [],
-        journalEntry,
         refObjectId,
-        dateType: this.dateType,
+        journalEntry,
+        informationUnit,
         disableNextNavigation,
         disablePrevNavigation,
+        dateType: this.dateType,
+        paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
     }
   }
@@ -205,13 +205,13 @@ export class BookingsReviewComponent implements OnInit {
         if (journalEntry) {
           this.selectedJournalEntryId = journalEntry?.id;
           this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-            informationUnit,
-            paymentInstances: paymentInstances || [],
             journalEntry,
-            refObjectId: journalEntry?.refObjectId,
+            informationUnit,
             dateType: this.dateType,
+            refObjectId: journalEntry?.refObjectId,
             disableNextNavigation: isLastJournalEntry,
             disablePrevNavigation: isFirsJournalEntry,
+            paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
           };
         }
       });
@@ -264,5 +264,16 @@ export class BookingsReviewComponent implements OnInit {
     this.editBookingDialogRef.componentInstance.tabNavigate
       .pipe(untilDestroyed(this))
       .subscribe(({ id, tabSelect }) => this.navigateJournalEntry(id, false, tabSelect));
+  }
+
+  private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
+    return paymentInstances
+      ?.map((paymentInstance) => ({
+        ...paymentInstance,
+        journalEntries: paymentInstance.journalEntries?.filter(
+          (journalEntry) => journalEntry?.[this.dateType],
+        ),
+      }))
+      ?.filter((paymentInstance) => paymentInstance?.journalEntries?.length);
   }
 }

@@ -39,17 +39,17 @@ export class MonthTabsComponent {
     this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
   }
 
-  @Output() public selectDateTab = new EventEmitter<{ index: number; id: number }>();
+  @Output() public selectDateTab = new EventEmitter<{ tabIndex: number; id: number }>();
 
-  public onTabChange(index: number, paymentInstances: PaymentInstance[]): void {
-    const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[index]?.id;
-    this.selectDateTab.emit({ index, id: selectedJournalEntryId });
+  public onTabChange(tabIndex: number, paymentInstances: PaymentInstance[]): void {
+    const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[tabIndex]?.id;
+    this.selectDateTab.emit({ tabIndex, id: selectedJournalEntryId });
   }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
-    return this.getPaymentInstancesjournalEntries(paymentInstances)?.map(
-      (journalEntriy) => journalEntriy[dateType],
-    );
+    return this.getPaymentInstancesjournalEntries(paymentInstances)
+      ?.map((journalEntry: JournalEntry) => journalEntry[dateType])
+      .filter((date: string) => date);
   }
 
   private getPaymentInstancesjournalEntries(paymentInstances: PaymentInstance[]): JournalEntry[] {
