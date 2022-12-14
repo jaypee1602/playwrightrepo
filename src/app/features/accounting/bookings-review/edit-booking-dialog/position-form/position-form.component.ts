@@ -7,6 +7,7 @@ import {
   OnInit,
   Output,
   SimpleChanges,
+  ViewChild,
 } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -28,19 +29,15 @@ import {
   TaxAccountType,
 } from '@app/core/models';
 
-import {
-  AccountService,
-  FormService,
-  NotificationService,
-  RefObjectService,
-  UtilsService,
-} from '@app/core/services';
+import { AccountService, FormService, NotificationService, RefObjectService } from '@app/core/services';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
+// eslint-disable-next-line import/no-cycle
+import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()
 @Component({
@@ -73,23 +70,21 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   @Input() public editBookingDialogData: EditBookingDialogData;
 
+  @Output() public sidesDifferenceChange = new EventEmitter<number>();
+
   @Output() public deleteJournalEntries = new EventEmitter<JournalEntry>();
 
   @Output() public createEditJournalEntries = new EventEmitter<JournalEntry[]>();
+
+  @ViewChild(BookingCalculationComponent) public bookingCalculationComponent: BookingCalculationComponent;
 
   public positions: any[];
 
   public isReversed: boolean;
 
-  public totalAmount: number;
-
   public refObjectType: string;
 
-  public sidesDifference: number;
-
   public isIncomingInvoice: boolean;
-
-  public paymentInstancesSum: number;
 
   public isRefObjectTypePerson: boolean;
 
@@ -123,7 +118,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
-    private utilsService: UtilsService,
     private positionService: PositionService,
     private refObjectService: RefObjectService,
     private notificationService: NotificationService,
@@ -147,9 +141,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.positions = this.getPositions(journalEntries);
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
-    this.totalAmount = this.utilsService.toMoneyPrecision(
-      this.calculatePaymentInstancesTotalSum(paymentInstances),
-    );
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -226,6 +217,13 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.positionService.changeTaxRate(id, index);
   }
 
+  public handleVatReturnDateChange(value: string, index: number): void {
+    this.taxQuotaPercentageArray[index] = this.formService.getCurrentTaxQuotaByPreliminaryObject(
+      this.selectedRefObjectId,
+      value,
+    );
+  }
+
   private setPositons(positions): void {
     this.form?.controls?.positions?.patchValue(positions);
   }
@@ -256,46 +254,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       : [];
   }
 
-  private onPositionsChanges(form): void {
-    const { paymentInstances } = this.editBookingDialogData;
+  private onPositionsChanges(form: FormGroup): void {
     form.controls.positions.valueChanges.pipe(untilDestroyed(this)).subscribe((positions) => {
-      this.paymentInstancesSum = this.calculatePaymentInstancesSum(positions);
-      this.sidesDifference = paymentInstances.length
-        ? this.calculateSidesDifference(
-            this.paymentInstancesSum,
-            this.calculatePaymentInstancesTotalSum(paymentInstances),
-          )
-        : 0;
+      this.bookingCalculationComponent.calculatePositionsSum(positions);
+      this.sidesDifferenceChange.emit(this.bookingCalculationComponent.sidesDifference);
     });
-  }
-
-  private calculateSidesDifference(paymentInstancesSum: number, totalAmount: number): number {
-    return (
-      this.utilsService.toMoneyPrecision(paymentInstancesSum) -
-      this.utilsService.toMoneyPrecision(totalAmount)
-    );
-  }
-
-  private calculatePaymentInstancesSum(positions): number {
-    return positions
-      ?.map((value) =>
-        value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
-      )
-      .reduce((prev, next) => prev + next);
-  }
-
-  private calculatePaymentInstancesTotalSum(paymentInstances: PaymentInstance[]): number {
-    return paymentInstances?.length
-      ? paymentInstances
-          ?.map((value) => (value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalAmount) : 0))
-          ?.reduce((prev, next) => prev + next)
-      : 0;
-  }
-
-  public handleVatReturnDateChange(value, i: number, manual = false) {
-    this.taxQuotaPercentageArray[i] = this.formService.getCurrentTaxQuotaByPreliminaryObject(
-      this.selectedRefObjectId,
-      value,
-    );
   }
 }

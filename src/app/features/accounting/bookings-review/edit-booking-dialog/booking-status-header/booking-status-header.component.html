@@ -7,8 +7,7 @@
   </button>
   <h2 class="title">
     <span class="title-text" *ngIf="editBookingDialogData?.informationUnit else noInformationUnit">
-      {{editBookingDialogData?.informationUnit?.fileData?.fileName}}
-      {{editBookingDialogData?.informationUnit?.fileData?.contentType}}
+      {{editBookingDialogData?.informationUnit?.fileData?.originalFileName}}
     </span>
     <ng-template #noInformationUnit>
       <span class="title-text"> Manual booking</span>

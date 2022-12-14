@@ -378,6 +378,8 @@ export const de = {
       reviewed: 'Reviewed',
       notReviewed: 'Zu reviewen',
       serviceDate: 'Leistungsdatum',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
@@ -408,6 +410,7 @@ export const de = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDateEnd: 'Leistungsdatum',
       serviceDate: 'Leistungsdatum',
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
