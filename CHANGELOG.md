@@ -36,6 +36,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix change table content instead of journal entries we display payment instances [DWA-502-journal-entries-instead-of-payment-instances]
 - fix: info unit has 12 scheduled payment instances but in the modal there are only shown 2 of them [DWA-507-scheduled-payment-instances-modal]
 - fix: journal entries aren't displayed in Dokumente page [DWA-436-journal-entries-display]
+- fix: scheduled payment instance with preliminary VAT return date november 2022 is displayed in the month tab of december 2022 [DWA-506-sort-by-date-types]
 
 ### Changed
 - replace the calculation component for editing payment instances in the booking review [DWA-472-calculation-component]
