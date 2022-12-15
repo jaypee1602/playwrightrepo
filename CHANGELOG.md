@@ -15,9 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
-## [3.6.1] - 2022-11-22
+## [3.6.1] - 2022-12-15
 
-## Added
+### Added
 - new delete api for scheduled payments [DWA-523-2-delete-all-scheduled]
 
 ### Fixed
@@ -30,6 +30,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: file name and format are broken on Booking page modal pop up [DWA-495-booking-page-modal-filename]
 - fix: workflow: changing the data in the "Ust-Bet*" field should be possible for every selection except for 0% [DWA-483-update-ust-bet-logic]
 - fix: transaction table header [DWA-312-transaction-table-header)]
+- fix booking review: UST% value displays broken on modal pop up [DWA-529-ust-value-displays-broken]
+- fix: click on filter option on Booking Review page is not visibl[DWA-442-filter-option-on-booking-review]
+- fix: booking review incorrect Leistungsdatum date format [DWA-481-incorrect-leistungsdatum-date-format]
+- fix change table content instead of journal entries we display payment instances [DWA-502-journal-entries-instead-of-payment-instances]
+- fix: info unit has 12 scheduled payment instances but in the modal there are only shown 2 of them [DWA-507-scheduled-payment-instances-modal]
+- fix: journal entries aren't displayed in Dokumente page [DWA-436-journal-entries-display]
+- fix: scheduled payment instance with preliminary VAT return date november 2022 is displayed in the month tab of december 2022 [DWA-506-sort-by-date-types]
+
+### Changed
+- replace the calculation component for editing payment instances in the booking review [DWA-472-calculation-component]
 
 ## [3.5.11] - 2022-11-22
 
