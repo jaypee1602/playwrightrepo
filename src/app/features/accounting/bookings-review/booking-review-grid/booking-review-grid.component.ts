@@ -12,6 +12,7 @@ import {
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import {
+  DateTypes,
   InformationUnit,
   JournalEntry,
   JournalEntryStatus,
@@ -31,6 +32,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     journalEntries: JournalEntry[];
   };
 
+  @Input() public dateType: DateTypes;
+
   @Input() public paymentInstances: PaymentInstance[];
 
   @Input() public informationUnits: InformationUnit[];
@@ -47,31 +50,28 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   @Output() public updateEditBookingDialog = new EventEmitter<any>();
 
+  public isReviewed: boolean;
+
   public displayedColumns: string[];
 
-  public dataSource: MatTableDataSource<JournalEntry>;
-
   public selection: SelectionModel<JournalEntry>;
+
+  public dataSource: MatTableDataSource<JournalEntry>;
 
   public journalEntryStatus: typeof JournalEntryStatus;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
-  public isReviewed: boolean;
-
-  public JSON;
-
-  private tableGroupedIndexes = {};
-
   @ViewChild(MatPaginator) public paginator: MatPaginator;
 
   public ngOnInit(): void {
-    this.JSON = JSON;
     this.journalEntryStatus = JournalEntryStatus;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
     this.selection = new SelectionModel<JournalEntry>(true, []);
-    this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData?.journalEntries);
+    this.dataSource = new MatTableDataSource<JournalEntry>(
+      this.groupJournalEntries(this.bookingReviewTableData.journalEntries),
+    );
   }
 
   public ngAfterViewInit(): void {
@@ -111,10 +111,16 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
-    this.review.emit(journalEntries);
+    const reviewJournalEntries = journalEntries.reduce(
+      (acc, journalEntry) =>
+        Array.isArray(journalEntry) ? [...acc, ...journalEntry] : [...acc, journalEntry],
+      [],
+    );
+    this.review.emit(reviewJournalEntries);
   }
 
-  public onEditBooking(journalEntry: JournalEntry): void {
+  public onEditBooking(row: JournalEntry | JournalEntry[]): void {
+    const journalEntry = Array.isArray(row) ? row[0] : row;
     const paymentInstances = this.paymentInstances.filter(
       ({ informationUnitId }) => informationUnitId === journalEntry?.informationUnitId,
     );
@@ -160,24 +166,17 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     ];
   }
 
-  public detectColor(journalEntry: JournalEntry, i: number) {
-    return this.tableGroupedIndexes[journalEntry.id] % 2 === 0 ? 'white' : '#F7F9F9';
-  }
-
-  onChangeDataSource() {
-    this.tableGroupedIndexes = {};
-    this.dataSource.filteredData.forEach((item, index) => {
-      const hasSamePaymentInstanceId =
-        this.dataSource.filteredData.filter((x) => x.paymentInstanceId === item.paymentInstanceId).length > 1;
-      if (hasSamePaymentInstanceId) {
-        const journalEntryIndex = this.dataSource.filteredData.findIndex(
-          (x) => x.paymentInstanceId === item.paymentInstanceId,
-        );
-        this.tableGroupedIndexes[item.id] = journalEntryIndex;
-      } else {
-        this.tableGroupedIndexes[item.id] =
-          this.tableGroupedIndexes[this.dataSource?.filteredData[index - 1]?.id] + 1 || 0;
-      }
-    });
+  private groupJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
+    return journalEntries
+      .reduce((acc, journalEntry) => {
+        if (journalEntry.paymentInstanceId) {
+          (acc[journalEntry?.paymentInstanceId] = acc[journalEntry?.paymentInstanceId] || []).push(
+            journalEntry,
+          );
+          return [...acc];
+        }
+        return [journalEntry];
+      }, [])
+      .filter((paymentInstances) => paymentInstances);
   }
 }

@@ -155,6 +155,9 @@ export const en = {
     matched: 'Matched',
     slogan: 'Together, anytime, anywhere.',
     bookingAccount: 'Booking account',
+    paymentTo: 'OFFEN',
+    paymentFailed: 'GESCHEITERT',
+    paymentIn: 'IN BEARBEITUNG',
   },
   views: {
     permissions: {
@@ -376,6 +379,8 @@ export const en = {
       reviewed: 'Reviewed',
       notReviewed: 'Not reviewed',
       serviceDate: 'Service Date',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
@@ -406,6 +411,7 @@ export const en = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDateEnd: 'Service date',
       serviceDate: 'Service date',
       preliminaryVatReturnDate: 'Preliminary vat return date',
       bookingDate: 'Booking date',

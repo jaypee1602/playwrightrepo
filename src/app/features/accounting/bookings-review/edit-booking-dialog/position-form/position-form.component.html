@@ -1,3 +1,4 @@
+<div>
 <form
   libReactiveFormGroup
   [formGroup]="form"
@@ -353,29 +354,8 @@
   <i class="mi-add"></i> Position hinzufügen
 </button>
 
-<div class="total_amount"
-  *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
-  <hr>
-  <div class="row no-gutters total_amount-info"
-  [ngClass]="{
-    positive: paymentInstancesSum === totalAmount,
-    negative: sidesDifference < 0,
-    diff: sidesDifference > 0
-  }">
-    <div class="col-sm-6 total_amount-info_soll">
-      <p translate>views.bookingReview.debt</p>
-      <p>{{paymentInstancesSum | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
-    </div>
-    <div class="col-sm-6 total_amount-info_haben">
-      <p translate>views.bookingReview.credit</p>
-      <p>{{totalAmount | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
-    </div>
-  </div>
-  <p class="total_amount-count"
-    [ngClass]="{
-      count_positive: paymentInstancesSum === totalAmount,
-      count_negative: sidesDifference < 0,
-      count_diff: sidesDifference > 0
-    }">Differenz:
-    {{ sidesDifference | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
+<do-calculation-component
+  [sourceType]="sourceType"
+  [editBookingDialogData]="editBookingDialogData">
+</do-calculation-component>
 </div>

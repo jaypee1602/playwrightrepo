@@ -74,8 +74,10 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public createScheduledPaymentInstance(paymentInstance): void {
-    this.store.dispatch(PaymentInstanceActions.CreateScheduledPaymentInstance({ paymentInstance }));
+  public createScheduledPaymentInstance(informationUnitId, paymentInstance): void {
+    this.store.dispatch(
+      PaymentInstanceActions.CreateScheduledPaymentInstance({ informationUnitId, paymentInstance }),
+    );
   }
 
   public updatePymentInstance(paymentInstanceId: number, journalEntries, isbookingsReview?: boolean): void {
@@ -102,8 +104,14 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public deletePaymentInstanceById(paymentInstanceId: number[]): void {
-    this.store.dispatch(PaymentInstanceActions.DeletePaymentInstance({ paymentInstanceId }));
+  public deletePaymentInstanceById(
+    paymentInstanceId: number[],
+    infoUnitId: number,
+    deleteAll: boolean,
+  ): void {
+    this.store.dispatch(
+      PaymentInstanceActions.DeletePaymentInstance({ paymentInstanceId, infoUnitId, deleteAll }),
+    );
   }
 
   public validatePaymentInstance(paymentInstanceId: number[]): void {

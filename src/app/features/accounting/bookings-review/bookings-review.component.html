@@ -33,6 +33,7 @@
         *ngIf="(filteredJournalEntries$ | async)?.length">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
           <do-booking-review-grid
+            [dateType]="dateType"
             [isFirstRun]="i === 0 ? true: false"
             [filteredJournalEntries]="filteredJournalEntries$ | async"
             [isManulaBooking]="isManulaBooking"

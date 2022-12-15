@@ -3,6 +3,7 @@ td.mat-footer-cell,
 th.mat-header-cell {
   padding-left: 20px;
   padding-right: 20px;
+  top: -3px !important;
 }
 
 td.mat-column-name,
@@ -14,4 +15,8 @@ td.mat-column-bankName,
 td.mat-column-date,
 td.mat-column-amount {
   width: 12.5%;
+}
+
+tr.mat-header-row {
+  background-color: #fafafa;
 }

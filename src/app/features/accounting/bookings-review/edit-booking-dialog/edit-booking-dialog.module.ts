@@ -14,11 +14,13 @@ import { BookingDateHeaderComponent } from './booking-date-header/booking-date-h
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { BookingFilePreviewComponent } from './booking-file-preview /booking-file-preview .component';
 import { BookingStatusHeaderComponent } from './booking-status-header/booking-status-header.component';
+import { BookingCalculationComponent } from './booking-calculation/booking-calculation.component';
 
 import { EditBookingDialogComponent } from './edit-booking-dialog.component';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { PositionAccordionComponent } from './position-accordion/position-accordion.component';
 import { HistoryInformationComponent } from './history-information/history-information.component';
+
 import { GrossPipe } from './pipes/gross.pipe';
 import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
 
@@ -31,6 +33,7 @@ import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
     BookingDateHeaderComponent,
     EditBookingDialogComponent,
     PositionAccordionComponent,
+    BookingCalculationComponent,
     BookingFilePreviewComponent,
     BookingInformationComponent,
     HistoryInformationComponent,
@@ -52,6 +55,7 @@ import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
     BookingDateHeaderComponent,
     EditBookingDialogComponent,
     PositionAccordionComponent,
+    BookingCalculationComponent,
     BookingFilePreviewComponent,
     BookingInformationComponent,
     HistoryInformationComponent,

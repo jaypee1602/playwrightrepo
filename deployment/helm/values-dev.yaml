@@ -36,7 +36,7 @@ securityContext: {}
 envVars:
   KEYCLOAK_BASE_URL: https://auth.dev.do24.eu/auth
   KEYCLOAK_CLIENT_ID: backend
-  KEYCLOAK_CLIENT_SECRET: 9c54c593-ad91-43a6-b601-cd193879643b
+  KEYCLOAK_CLIENT_SECRET: 3af9b543-f0c8-483b-a5ea-88ad24de3db7
   BACKEND_BASE_NAME: https://b
   BACKEND_BASE_TLD: dev.do24.eu
   BACKEND_BASE_URL: FAKE_NOT_IN_USE

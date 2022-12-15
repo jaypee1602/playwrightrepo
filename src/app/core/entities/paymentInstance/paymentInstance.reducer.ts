@@ -38,6 +38,7 @@ const reducer = createReducer(
     PaymentInstanceActions.NotPayPaymentInstanceFail,
     PaymentInstanceActions.UpdatePaymentInstanceFail,
     PaymentInstanceActions.DeletePaymentInstanceFail,
+    PaymentInstanceActions.DeleteScheduledPaymentInstancesFail,
     PaymentInstanceActions.ApprovePaymentInstanceFail,
     PaymentInstanceActions.ValidatePaymentInstanceFail,
     PaymentInstanceActions.CreateRegularPaymentInstanceFail,

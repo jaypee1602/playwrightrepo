@@ -5,6 +5,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { PaymentStatus } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -22,6 +23,7 @@ export class PayInfoUnitGridComponent implements OnInit {
   public displayedColumns = [
     'select',
     'dueDate',
+    'status',
     'partnerCompany',
     'purpose',
     'isScheduled',
@@ -33,12 +35,16 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
+  public paymentStatusTypes: typeof PaymentStatus;
+
   @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[] }) {
     if (group?.paymentInstances && group?.paymentInstances.length) {
       this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
     }
   }
+
+  @Input() selectedPayments: any[] = [];
 
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
@@ -56,7 +62,11 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
-    this.selection = new SelectionModel(true, []);
+    this.paymentStatusTypes = PaymentStatus;
+    this.selection = new SelectionModel(
+      true,
+      this.dataSource?.data.filter((x) => this.selectedPayments.some((t) => t.id === x.id)),
+    );
     this.onPaymentInstancesChange();
   }
 
