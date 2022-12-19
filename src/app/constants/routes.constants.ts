@@ -18,7 +18,6 @@ export const routesList = {
   payInfoUnit: 'pay-info-unit',
   susa: 'susa',
   costCenters: 'cost-centers',
-  bankAccountPayments: 'bank-account-payments',
   bookingsReview: 'bookings-review',
   journalEntriesExport: 'journal-entries-export',
   tenants: 'tenants',
