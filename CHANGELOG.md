@@ -19,6 +19,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Removed
 - Zahlugen page deleted
 
+### Fixed
+- fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
 
 ## [3.6.1] - 2022-12-15
 
