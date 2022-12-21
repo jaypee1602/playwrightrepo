@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - workflow: credit debit sum up [DWA-532-cred-deb-sum]
 - fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
+- fix: document upload button [DWA-418-upload-button-styles]
 
 ## [3.6.1] - 2022-12-15
 
