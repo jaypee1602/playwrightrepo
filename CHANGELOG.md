@@ -17,9 +17,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.6.2] - 2022-12-15
 ### Removed
-- Zahlugen page deleted
+- Zahlugen page deleted [DWA-365-zahlungen-page]
 
 ### Fixed
+- workflow: credit debit sum up [DWA-532-cred-deb-sum]
 - fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
 - fix: document upload button [DWA-418-upload-button-styles]
 
