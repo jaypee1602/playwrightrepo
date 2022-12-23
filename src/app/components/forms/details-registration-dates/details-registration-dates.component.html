@@ -134,7 +134,7 @@
         <input
           matInput
           [matDatepicker]="serviceDateEndPicker"
-          (dateChange)="maxDate = $event.value"
+          (dateChange)="onServiceDateEndChange($event.value)"
           [min]="formAccounting.controls.serviceDateStart.value"
           placeholder="tt.mm.jjjj"
           formControlName="serviceDateEnd">

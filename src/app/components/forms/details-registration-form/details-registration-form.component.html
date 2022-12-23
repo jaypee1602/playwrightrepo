@@ -58,7 +58,7 @@
                   (input)="changeUst($event.target.value, i)"
                   formControlName="ust"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled
-                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.IO 
+                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.IO
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O0
                   || !formPositions.at(i).get('taxBookingAccountId').value">
                 </do-number-input>
