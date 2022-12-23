@@ -1,0 +1,76 @@
+.session_wrapper {
+  position: relative;
+  height: 100vh;
+  background: #022624;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  &-do24-logo {
+    color: white;
+    align-self: baseline;
+
+    margin-top: 50px;
+    margin-left: 60px;
+    z-index: 1;
+    img {
+      width: 250px;
+    }
+  }
+
+  &-background {
+    background: #1B3332;
+    width: 150vh;
+    height: 150vh;
+    position: absolute;
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    text-align: center;
+    border-radius: 100%;
+    z-index: 0;
+    top: -25%;
+
+  }
+
+  &-circle_text {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+    background-color: #3E5454;
+    width: 90vh;
+    height: 90vh;
+    border-radius: 100%;
+    padding: 80px;
+    border: 60px solid #293D3C;
+    text-align: center;
+    gap: 16px;
+    position: relative;
+    top: -75px;
+
+    h3 {
+      font-weight: 100;
+      font-size: 24px;
+
+      p {
+        font-size: 16px;
+      }
+    }
+
+  }
+
+}
+
+::ng-deep {
+  .session-modal {
+    .mat-dialog-container {
+      padding: 0;
+    }
+  }
+}

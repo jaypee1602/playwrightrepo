@@ -3,7 +3,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
 import { provideMockStore } from '@ngrx/store/testing';
 import { HttpClientModule } from '@angular/common/http';
-import { AuthService } from '@app/core/services/auth.service';
+import { AuthService } from '@app/auth/services/auth.service';
 import { Action } from '@ngrx/store';
 import { AuthEffects } from './auth.effects';
 
