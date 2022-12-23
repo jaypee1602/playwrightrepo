@@ -181,6 +181,17 @@ export class ManualBookingFormComponent implements OnInit {
 
   onServiceDateStartChange(date: Date): void {
     this.minDate = date;
+    if (!this.bookingFormGroup.get('serviceDateEnd').value) {
+      this.onChangeUstVaDates(date);
+    }
+  }
+
+  onServiceDateEndChange(date: Date): void {
+    this.maxDate = date;
+    this.onChangeUstVaDates(date);
+  }
+
+  public onChangeUstVaDates(date: Date) {
     this.formService.prefillPreliminaryVatReturnDateByServiceDate(
       this.utilsService.dateToISOString(date),
       this.initJournalEntry?.preliminaryVatReturnDate,
