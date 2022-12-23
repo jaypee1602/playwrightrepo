@@ -350,7 +350,7 @@ export class FormService {
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
           : this.accountService.getTaxTypeById(vatType).value;
-      const taxQuotaIsExist = currentVat !== 0;
+      const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
       const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ustNumber).toFixed(2) : ustNumber;
       const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
