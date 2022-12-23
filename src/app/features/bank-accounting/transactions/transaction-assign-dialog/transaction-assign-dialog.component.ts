@@ -88,8 +88,7 @@ export class TransactionAssignDialogComponent {
       ...value,
       transactionId: this.transaction?.id,
       refObjectId: this.transaction?.refObjectId$,
-      taxType: 'I_0',
-      vatType: 'VAT_0',
+      taxType,
     });
   }
 

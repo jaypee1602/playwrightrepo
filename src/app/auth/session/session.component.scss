@@ -32,7 +32,7 @@
     text-align: center;
     border-radius: 100%;
     z-index: 0;
-    top: -15%;
+    top: -25%;
 
   }
 
@@ -51,6 +51,8 @@
     border: 60px solid #293D3C;
     text-align: center;
     gap: 16px;
+    position: relative;
+    top: -75px;
 
     h3 {
       font-weight: 100;
