@@ -10,10 +10,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { filter, map, withLatestFrom } from 'rxjs/operators';
 import { User } from '@app/core/models';
-import { logout } from '@app/core/store/auth/auth.actions';
 import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -47,6 +47,7 @@ export class NavigationComponent implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private readonly breakpointObserver: BreakpointObserver,
     private router: Router,
+    private authFacadeService: AuthFacadeService,
   ) {
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
@@ -88,7 +89,7 @@ export class NavigationComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((confirm) => {
         if (confirm) {
-          this.store.dispatch(logout());
+          this.authFacadeService.logoutUser();
         }
       });
   }

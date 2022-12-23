@@ -13,7 +13,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { Router } from '@angular/router';
 import { StoreService } from '@app/core/services';
-import { AuthService } from '@app/core/services/auth.service';
+import { AuthService } from '@app/auth/services/auth.service';
 import { environment } from '../../../environments/environment';
 import * as fromAuth from '../store/auth';
 
@@ -68,12 +68,6 @@ export class TokenInterceptor implements HttpInterceptor {
         (err) => {
           if (err instanceof HttpErrorResponse) {
             console.error(err);
-
-            if (err.status === 401) {
-              if (!this.authService.getRefreshToken()) {
-                return this.authService.logout();
-              }
-            }
             return next.handle(request);
           }
         },

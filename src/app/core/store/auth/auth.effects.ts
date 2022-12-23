@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap } from 'rxjs/operators';
-import { AuthService } from '@app/core/services/auth.service';
+import { AuthService } from '@app/auth/services/auth.service';
 import * as AuthActions from './auth.actions';
 
 @Injectable()
