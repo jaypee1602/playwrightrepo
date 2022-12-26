@@ -221,10 +221,9 @@ export const es = {
       pageInnerTitle: 'Bitte importiere hier deine Bankkonten für deine Einheiten.',
       notification: {
         title: 'Bankimport läuft... ',
-        description: 
-        `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
+        description: `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
         abgeschlossen und deine Bankverbindung erfolgreich importiert ist, kann es einen Moment dauern.`,
-      }
+      },
     },
     user: {
       user: 'Nutzer',

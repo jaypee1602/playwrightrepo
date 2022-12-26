@@ -18,6 +18,7 @@ import { StoreService } from './store.service';
 })
 export class NotificationService {
   widgetSnackBarRef: MatSnackBarRef<WidgetNotificationComponent>;
+
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
   constructor(
@@ -60,7 +61,7 @@ export class NotificationService {
     return this.snackBar.openFromComponent(RequestNotificationComponent, option);
   }
 
-  closeBankRequestNotification(removeFromLocalStorage: boolean = false): void {
+  closeBankRequestNotification(removeFromLocalStorage = false): void {
     if (removeFromLocalStorage) {
       this.storeService.removePersisted('banksImporting');
     }

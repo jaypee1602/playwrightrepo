@@ -11,7 +11,7 @@ import { take } from 'rxjs/operators';
   exportAs: 'importBank',
 })
 export class ImportBankDirective implements OnInit, OnDestroy {
-  @Input() importedBanksAmount: number = 0;
+  @Input() importedBanksAmount = 0;
 
   public isBankImporting: boolean;
 
