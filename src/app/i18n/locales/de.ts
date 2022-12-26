@@ -217,7 +217,14 @@ export const de = {
       alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
-      importBank: 'Bankverbindung importieren',
+      importBank: 'Bank importieren',
+      pageTitle: 'Bankverbindungen',
+      pageInnerTitle: 'Bitte importiere hier deine Bankkonten für deine Einheiten.',
+      notification: {
+        title: 'Bankimport läuft... ',
+        description: `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
+        abgeschlossen und deine Bankverbindung erfolgreich importiert ist, kann es einen Moment dauern.`,
+      },
     },
     user: {
       user: 'Nutzer',
