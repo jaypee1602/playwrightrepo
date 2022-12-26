@@ -83,6 +83,7 @@ export class PaymentsComponent {
       .pipe(untilDestroyed(this))
       .subscribe((payments) => {
         this.payments = [...payments];
+        this.setBankImportNotificationState();
         this.groupBookingAccounts(this.payments);
         this.paymentsForSave = [];
       });
@@ -133,6 +134,17 @@ export class PaymentsComponent {
       bankConnectionId,
       payments: groups[bankConnectionId],
     }));
+  }
+
+  private setBankImportNotificationState(): void {
+    const banksCurrentAmount = this.storeService.getPersisted('banksImporting');
+    if (banksCurrentAmount) {
+      if (+banksCurrentAmount === this.payments.length) {
+        this.notificationService.openRequestNotification();
+      } else {
+        this.notificationService.closeBankRequestNotification(true);
+      }
+    }
   }
 
   getBankData(id: string | number): void {

@@ -427,6 +427,25 @@
   color: #FFFFFF;
 }
 
+.bank-import-notification.mat-snack-bar-container {
+  background-color: #022624;
+  color: #FFFFFF;
+  max-width: 300px;
+  min-width: 300px;
+  padding: 20px 24px;
+  border-radius: 8px;
+  position: relative;
+  animation: notificatoin-popup 2s 1;
+}
+
+@keyframes notificatoin-popup {
+  from {
+    top: 500px;
+  }
+  to {
+    top: 0;
+  }
+}
 
 // End mat-snack-bar
 
