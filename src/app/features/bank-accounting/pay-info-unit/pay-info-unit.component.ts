@@ -5,7 +5,7 @@ import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService, InfoUnitSummaryService, StoreService } from '@app/core/services';
 import { getPaymentsAll } from '@app/core/entities';
-import { RefObject, BankAccount, InfoUnitStatusString, PaymentInstance } from '@app/core/models';
+import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
@@ -13,6 +13,7 @@ import { RequestNotificationComponent } from '@app/shared/components/notificatio
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { environment } from 'src/environments/environment';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { PaymentStatus } from '@app/constants';
 import * as actions from '../bank-accounting.actions';
 import { getIsLoadingPaymentProcess } from '../bank-accounting.selectors';
 
@@ -147,10 +148,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
-      this.selectedRefObject?.id,
-      InfoUnitStatusString.PAYMENT_APPROVED,
-    );
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(this.selectedRefObject?.id, [
+      PaymentStatus.paymentTo,
+      PaymentStatus.paymentIn,
+      PaymentStatus.paymentFailed,
+    ]);
     this.clearSelections();
     this.bankAccountsByRefObject = this.getBankAccountsByRefObject(this.selectedRefObject);
   }

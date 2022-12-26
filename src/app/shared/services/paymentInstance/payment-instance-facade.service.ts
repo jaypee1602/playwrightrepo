@@ -64,7 +64,7 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId({ informationUnitId }));
   }
 
-  public loadPaymentInstancesByRefObjectId(refObjectId: number, status?: string): void {
+  public loadPaymentInstancesByRefObjectId(refObjectId: number, status?: string | string[]): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByRefObjectId({ refObjectId, status }));
   }
 
