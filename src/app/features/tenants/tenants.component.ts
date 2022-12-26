@@ -1,10 +1,8 @@
 import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { logout } from '@app/core/store/auth/auth.actions';
 import { TenantsService } from '@app/core/services';
 import { routesList } from '@app/constants';
+import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -13,13 +11,13 @@ import { routesList } from '@app/constants';
   styleUrls: ['./tenants.component.scss'],
 })
 export class TenantsComponent {
-  tenantList: string[] = [];
+  public tenantList: string[] = [];
 
-  selectedTenant: string;
+  public selectedTenant: string;
 
-  routesList = routesList;
+  public routesList = routesList;
 
-  constructor(private tenantsService: TenantsService, private readonly store: Store<State>) {
+  constructor(private tenantsService: TenantsService, private authFacadeService: AuthFacadeService) {
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
     });
@@ -28,15 +26,15 @@ export class TenantsComponent {
     });
   }
 
-  onSelectTenant(tenant: string): void {
+  public logout(): void {
+    this.authFacadeService.logoutUser();
+  }
+
+  public onSelectTenant(tenant: string): void {
     this.selectedTenant = tenant;
   }
 
-  save(): void {
+  public save(): void {
     this.tenantsService.setTenantAndNavigate(this.selectedTenant);
-  }
-
-  logout(): void {
-    this.store.dispatch(logout());
   }
 }
