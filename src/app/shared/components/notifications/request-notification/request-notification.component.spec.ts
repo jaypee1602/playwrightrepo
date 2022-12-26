@@ -13,12 +13,14 @@ describe('RequestNotificationComponent', () => {
       TestBed.configureTestingModule({
         declarations: [RequestNotificationComponent],
         imports: [MatProgressSpinnerModule],
-        providers: [{
-          provide: NotificationService,
-          useValue: {
-            celebrate: jest.fn(),
+        providers: [
+          {
+            provide: NotificationService,
+            useValue: {
+              celebrate: jest.fn(),
+            },
           },
-        }]
+        ],
       }).compileComponents();
     }),
   );
