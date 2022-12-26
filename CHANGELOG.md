@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
 - fix: document upload button [DWA-418-upload-button-styles]
 - fix: old "edit" icon design [DWA-419-edit-button]
+- fix: show bank import notification [DWA-363-bank-import-notification]
 
 ## [3.6.1] - 2022-12-15
 
