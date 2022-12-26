@@ -25,6 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: document upload button [DWA-418-upload-button-styles]
 - fix: old "edit" icon design [DWA-419-edit-button]
 - UStVA Monat should be equal to Bis [DWA-501-bis-field]
+- zahlen page get payments with statuses [DWA-333-get-all-status]
 
 ## [3.6.1] - 2022-12-15
 
