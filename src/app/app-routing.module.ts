@@ -11,6 +11,7 @@ import { InformationUnitResolver } from './shared/resolvers/informationUnit.reso
 import { InfoUnitStatusString } from './core/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
 import { DashboardComponent } from './features/dashboard-new/dashboard.component';
+import { OldDashboardComponent } from './features/dashboard/dashboard.component';
 
 const routes: Routes = [
   {
@@ -24,11 +25,11 @@ const routes: Routes = [
         pathMatch: 'full',
       },
       // NOTE, THIS IS TEMPORARY, FOR REDESIGN
-      // {
-      //   path: routesList.dashboard,
-      //   component: DashboardComponent,
-      //   canDeactivate: [InfoUnitDeactivateGuard],
-      // },
+      {
+        path: routesList.oldDashboard,
+        component: OldDashboardComponent,
+        canDeactivate: [InfoUnitDeactivateGuard],
+      },
       {
         path: routesList.dashboard,
         component: DashboardComponent,

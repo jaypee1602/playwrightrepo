@@ -26,6 +26,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
 import { WINDOW_PROVIDERS } from './core/services/window.service';
 import { ManageHttpInterceptor } from './core/interceptors/manage-http.interceptor';
+import { OldDashboardModule } from './features/dashboard/dashboard.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -36,6 +37,7 @@ import { ManageHttpInterceptor } from './core/interceptors/manage-http.intercept
     CoreModule,
     NavigationModule,
     DashboardModule,
+    OldDashboardModule,
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,

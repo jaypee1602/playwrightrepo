@@ -25,7 +25,7 @@ import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dial
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
 })
-export class DashboardComponent {
+export class OldDashboardComponent {
   userSettingsIsLoading$: Observable<boolean>;
 
   refObjects: RefObject[];
