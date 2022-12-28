@@ -1,0 +1,26 @@
+:host {
+    height: 100%;
+    width: 100%;
+}
+
+.dashboard {
+    padding: 18px 0;
+    height: calc(100% - 48px);
+}
+
+.dashboard-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.dashboard-content {
+    margin-right: 16px;
+    width: 100%;
+    background: yellow;
+}

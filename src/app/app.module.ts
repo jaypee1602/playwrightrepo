@@ -17,7 +17,7 @@ import {
   OtelColExporterModule,
 } from '@jufab/opentelemetry-angular-interceptor';
 import { environment } from 'src/environments/environment';
-import { DashboardModule } from './features/dashboard/dashboard.module';
+import { DashboardModule } from './features/dashboard-new/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { CoreModule } from './core/core.module';

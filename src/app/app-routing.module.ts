@@ -4,12 +4,13 @@ import { NavigationComponent } from '@app/components/navigation/navigation.compo
 import { routesList } from './constants';
 import { AuthGuard, InitGuard, TenantGuard } from './core/guards';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
+// import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
 import { InfoUnitStatusString } from './core/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
+import { DashboardComponent } from './features/dashboard-new/dashboard.component';
 
 const routes: Routes = [
   {
@@ -22,6 +23,12 @@ const routes: Routes = [
         redirectTo: routesList.dashboard,
         pathMatch: 'full',
       },
+      // NOTE, THIS IS TEMPORARY, FOR REDESIGN
+      // {
+      //   path: routesList.dashboard,
+      //   component: DashboardComponent,
+      //   canDeactivate: [InfoUnitDeactivateGuard],
+      // },
       {
         path: routesList.dashboard,
         component: DashboardComponent,
