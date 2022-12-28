@@ -16,6 +16,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 
 ## [3.6.2] - 2022-12-15
+### Added
+- feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
 
