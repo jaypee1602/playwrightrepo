@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.6.2] - 2022-12-15
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+- feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
