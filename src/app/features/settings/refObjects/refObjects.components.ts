@@ -183,8 +183,14 @@ export class RefObjectsComponent implements OnInit {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
-      consultantNumber: [null],
-      clientNumber: [null],
+      consultantNumber: [
+        null,
+        [Validators.min(1), Validators.max(147483647), Validators.pattern('^(0|[1-9][0-9]*)$')],
+      ],
+      clientNumber: [
+        null,
+        [Validators.min(1), Validators.max(147483647), Validators.pattern('^(0|[1-9][0-9]*)$')],
+      ],
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
