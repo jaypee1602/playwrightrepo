@@ -12,7 +12,7 @@ import { AddWidgetsDialogComponent } from '@app/features/dashboard/add-widgets-d
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { DashboardComponent } from './dashboard.component';
+import { OldDashboardComponent } from './dashboard.component';
 import { OrganigramComponent } from './organigram/organigram.component';
 import { OpenPositionsComponent } from './open-positions/open-positions.component';
 import { GuvComponent } from './guv/guv.component';
@@ -26,7 +26,7 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
 
 @NgModule({
   declarations: [
-    DashboardComponent,
+    OldDashboardComponent,
     OrganigramComponent,
     OpenPositionsComponent,
     GuvComponent,
@@ -54,4 +54,4 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     TealUIModule,
   ],
 })
-export class DashboardModule {}
+export class OldDashboardModule {}

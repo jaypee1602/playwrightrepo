@@ -1,5 +1,6 @@
 export const routesList = {
   dashboard: 'dashboard',
+  oldDashboard: 'old-dashboard',
   documents: 'documents',
   unifiedProcessView: 'upv',
   settings: 'settings',
