@@ -30,6 +30,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: show bank import notification [DWA-363-bank-import-notification]
 - UStVA Monat should be equal to Bis [DWA-501-bis-field]
 - zahlen page get payments with statuses [DWA-333-get-all-status]
+- refObject ClientNumber validation [DWA-361-validation-input-numbers]
 
 ## [3.6.1] - 2022-12-15
 
