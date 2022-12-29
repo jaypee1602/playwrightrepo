@@ -128,7 +128,7 @@
     aria-label="payment instances"
     *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ? editBookingDialogData?.paymentInstances : [0];  let i = index">
       <ng-container>
-        <div class="flex-table header"role="rowgroup" *ngIf="i === 0">
+        <div class="flex-table header"role="rowgroup" >
           <div class="flex-row first" role="columnheader"></div>
           <div class="flex-row" role="columnheader">Betrag</div>
           <div class="flex-row" role="columnheader">UST%</div>

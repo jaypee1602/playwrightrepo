@@ -486,6 +486,19 @@
   margin-right: 0;
 }
 
+.mat-accordion.styled-accordion mat-expansion-panel-header:hover {
+  background-color: #F0F2F2;
+}
+
+.mat-accordion.styled-accordion .mat-expansion-panel {
+  border-top-right-radius: 0px !important;
+  border-top-left-radius: 0px !important;
+
+  &:hover {
+     background-color: #F0F2F2;
+  }
+}
+
 // End mat-accordion
 
 

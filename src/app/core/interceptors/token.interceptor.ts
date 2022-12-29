@@ -11,7 +11,6 @@ import {
 import { tap, map, switchMap, filter, first } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { Router } from '@angular/router';
 import { StoreService } from '@app/core/services';
 import { AuthService } from '@app/auth/services/auth.service';
 import { environment } from '../../../environments/environment';
@@ -25,10 +24,9 @@ import * as fromAuth from '../store/auth';
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
   constructor(
-    public store: Store<fromAuth.AuthState>,
-    private router: Router,
     private storeService: StoreService,
     private authService: AuthService,
+    public store: Store<fromAuth.AuthState>,
   ) {}
 
   intercept<T>(request: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
@@ -67,6 +65,9 @@ export class TokenInterceptor implements HttpInterceptor {
         // eslint-disable-next-line consistent-return
         (err) => {
           if (err instanceof HttpErrorResponse) {
+            if (err?.status === 401) {
+              this.authService.openSessionExpiredDialog();
+            }
             console.error(err);
             return next.handle(request);
           }
