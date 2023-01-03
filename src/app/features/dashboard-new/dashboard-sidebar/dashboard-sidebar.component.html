@@ -1,0 +1,77 @@
+<div class="dashboard-sidebar">
+    <h3 class="sidebar-title">
+        Meine Aufgaben
+    </h3>
+
+    <div class="tasks">
+        <div class="tasks-item">
+            <div class="task-item-number">
+                <span>{{ count.preAscertainment }}</span>
+            </div>
+            <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.preAscertainment}"
+                class="task-item-text" [ngClass]="{'disabled': count.preAscertainment === 0}">
+                {{ 'views.dashBoard.preRegistration' | translate }}
+            </a>
+        </div>
+        <div class="tasks-item">
+            <div class="task-item-number">
+                <span>{{ count.ascertainment }}</span>
+            </div>
+            <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.ascertainment}"
+                class="task-item-text" [ngClass]="{'disabled': count.ascertainment === 0}">
+                {{ 'views.dashBoard.detailsRecording' | translate }}
+            </a>
+        </div>
+        <div class="tasks-item">
+            <div class="task-item-number">
+                <span>{{ count.toBeApproved }}</span>
+            </div>
+            <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.toBeApproved}"
+                class="task-item-text" [ngClass]="{'disabled': count.toBeApproved === 0}">
+                {{ 'basicEntities.release' | translate }}
+
+            </a>
+        </div>
+        <div class="tasks-item">
+            <div class="task-item-number">
+                <span>{{ count.approved }}</span>
+
+            </div>
+            <a routerLink="/bank-accounting/{{routesList.payInfoUnit}}" class="task-item-text"
+                [ngClass]="{'disabled': count.approved === 0}">
+                {{ 'navigation.payInfoUnit' | translate }}
+            </a>
+        </div>
+        <div class="tasks-item">
+            <div class="task-item-number">
+                <span>{{ count.toBeMatched }}</span>
+            </div>
+            <a routerLink="/bank-accounting/{{routesList.matching}}" class="task-item-text"
+                [ngClass]="{'disabled': count.toBeMatched === 0}">
+                {{ 'navigation.matching' | translate }}
+            </a>
+        </div>
+    </div>
+    <hr>
+    <div class="open-invoices">
+        <h3 class="sidebar-title">Offene Rechnungen</h3>
+        <div class="invoice-item">
+            <h4 class="invoice-item-title">Fälligkeiten</h4>
+            <p class="invoice-item-price">9232,45€</p>
+            <p class="invoice-item-info">Überfällig: 2323,45€</p>
+        </div>
+        <div class="invoice-item">
+            <h4 class="invoice-item-title">Verbindlichkeiten</h4>
+            <p class="invoice-item-price">9232,45€</p>
+            <p class="invoice-item-info">Überfällig: 2323,45€</p>
+        </div>
+    </div>
+    <hr>
+    <div class="banks-overview">
+        <h3 class="sidebar-title">Bankkontenübersicht</h3>
+        <div class="overview-item">
+            <h4 class="overview-item-title">Saldo gesamt</h4>
+            <p class="overview-item-amount">800.127,30€</p>
+        </div>
+    </div>
+</div>
