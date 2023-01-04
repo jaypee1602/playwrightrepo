@@ -20,16 +20,24 @@
 }
 
 .tasks-item {
+    cursor: pointer;
     padding: 8px;
     margin-bottom: 8px;
     display: flex;
     align-items: center;
+    text-decoration: none;
+
+    &.disabled {
+        pointer-events: none;
+        cursor: default;
+    }
 }
 
 .task-item-number {
     width: 40px;
     height: 40px;
     background-color: #F0F2F2;
+    color: #022624;
     border-radius: 8px;
     font-size: 20px;
     font-weight: 500;
@@ -46,12 +54,6 @@
     letter-spacing: 0.2px;
     margin-bottom: 0;
     color: #001412;
-    text-decoration: none;
-
-    &.disabled {
-        pointer-events: none;
-        cursor: default;
-    }
 }
 
 .invoice-item {
