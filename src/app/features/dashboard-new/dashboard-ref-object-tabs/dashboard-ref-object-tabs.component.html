@@ -1,6 +1,7 @@
 <mat-tab-group
   animationDuration="0ms"
-  (selectedTabChange)="onRefObjectChange($event)">
+  (selectedTabChange)="onRefObjectChange($event)"
+  [selectedIndex]="selectedTabIndex$ | async">
   <mat-tab label="General"></mat-tab>
   <mat-tab
     *ngFor="let refObject of refObjects"
