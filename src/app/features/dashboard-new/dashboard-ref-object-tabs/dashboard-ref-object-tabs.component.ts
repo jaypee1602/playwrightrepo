@@ -1,19 +1,29 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/constants';
 import { RefObject } from '@app/core/models';
+import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'do-dashboard-ref-object-tabs',
   templateUrl: './dashboard-ref-object-tabs.component.html',
   styleUrls: ['./dashboard-ref-object-tabs.component.scss'],
 })
-export class DashboardRefObjectTabsComponent {
-  @Input() public refObjects: RefObject[];
-
+export class DashboardRefObjectTabsComponent implements OnInit {
   public routesList = routesList;
 
+  public selectedTabIndex$: Observable<number>;
+
+  @Input() public refObjects: RefObject[];
+
   constructor(private router: Router, private route: ActivatedRoute) {}
+
+  public ngOnInit(): void {
+    this.selectedTabIndex$ = this.route?.firstChild?.params?.pipe(
+      map((params) => this.refObjects.findIndex((refObject) => refObject.id === +params.id)),
+      map((index) => index + 1),
+    );
+  }
 
   public onRefObjectChange(event): void {
     // eslint-disable-next-line no-plusplus, no-param-reassign
