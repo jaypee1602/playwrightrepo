@@ -1,11 +1,12 @@
 <div class="dashboard">
     <h1 class="dashboard-title">Dashboard</h1>
 
-
+    <do-dashboard-ref-object-tabs
+      [refObjects]="refObjects$ | async">
+    </do-dashboard-ref-object-tabs>
     <div class="dashboard-wrapper">
-
         <div class="dashboard-content">
-      
+          <router-outlet></router-outlet>
         </div>
         <do-dashboard-sidebar></do-dashboard-sidebar>
     </div>
