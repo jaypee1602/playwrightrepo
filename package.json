@@ -71,6 +71,7 @@
     "@types/luxon": "^3.1.0",
     "angular-oauth2-oidc": "^13.0.1",
     "angular-resizable-element": "^6.0.0",
+    "angular13-organization-chart": "^2.0.0",
     "canvas-confetti": "^1.6.0",
     "chart.js": "^2.9.3",
     "d3-scale": "^4.0.2",
