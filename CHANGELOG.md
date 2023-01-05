@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.6.2] - 2022-12-15
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+- feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
@@ -31,6 +32,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - UStVA Monat should be equal to Bis [DWA-501-bis-field]
 - zahlen page get payments with statuses [DWA-333-get-all-status]
 - refObject ClientNumber validation [DWA-361-validation-input-numbers]
+- feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
 
 ## [3.6.1] - 2022-12-15
 
