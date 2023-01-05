@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
 - feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
+- organization chart [DWA-563-organization-chart]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
