@@ -1,13 +1,19 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-ref-object.component';
+
 import { DashboardComponent } from './dashboard.component';
+import { DashboardGeneralComponent } from './dashboard-general/dashboard-general.component';
+import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-ref-object.component';
 
 const routes: Routes = [
   {
     path: '',
     component: DashboardComponent,
     children: [
+      {
+        path: '',
+        component: DashboardGeneralComponent,
+      },
       {
         path: ':id',
         component: DashboardRefObjectComponent,
