@@ -32,7 +32,6 @@ const routes: Routes = [
       {
         path: routesList.dashboard,
         loadChildren: async () => (await import('./features/dashboard-new/dashboard.module')).DashboardModule,
-        // component: DashboardComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
