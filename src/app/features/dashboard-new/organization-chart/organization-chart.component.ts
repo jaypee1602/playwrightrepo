@@ -49,7 +49,7 @@ export class OrganizationChartComponent implements OnInit {
         .map((child) => ({ ...child, children: arrayToTree(arr, child.id) }));
     this.tree.children = arrayToTree(refObjArr);
     // eslint-disable-next-line no-param-reassign
-    this.tree.children.map((item) => (item.cssClass = 'remove-stroke node-block'));
+    this.tree.children.forEach((item) => (item.cssClass = 'remove-stroke node-block'));
   }
 
   public getIconName(refObj: RefObject) {

@@ -1,9 +1,6 @@
 <div class="chart-container">
   <h1 translate>views.dashBoard.organigramChartHeader</h1>
   <!-- OPTIONAL: zoom button with an ugly png -->
-<!--  <button zoom-button class="zoom-button" (click)="exampleChart.toggleZoom()">-->
-<!--    <img src="assets/zoom-in-out.png" width="100%" alt="ZoomInOut">-->
-<!--  </button>-->
   <angular-org-chart [nodeTemplate]="nodeTemplate" [data]="tree" #exampleChart="orgChart" class="parent-chart">
   </angular-org-chart>
 
