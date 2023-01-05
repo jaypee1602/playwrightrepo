@@ -208,6 +208,7 @@ export const en = {
       preRegistration: 'Pre-recording',
       detailsRecording: 'Detailed entry',
       transactions: 'Bank transactions',
+      organigrammChartHeader: 'Organigramm der Einheinten',
     },
     costCenter: {
       costCenter: 'Cost centre',

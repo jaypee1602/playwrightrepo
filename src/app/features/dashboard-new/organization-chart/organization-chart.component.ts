@@ -67,7 +67,6 @@ export class OrganizationChartComponent implements OnInit {
         return false;
       }
     }
-    return 1;
   }
 
   public getNodeName(refObj: RefObject) {

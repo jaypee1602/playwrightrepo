@@ -10,7 +10,6 @@ import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
 import { InfoUnitStatusString } from './core/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
-import { DashboardComponent } from './features/dashboard-new/dashboard.component';
 import { OldDashboardComponent } from './features/dashboard/dashboard.component';
 
 const routes: Routes = [
@@ -32,7 +31,8 @@ const routes: Routes = [
       },
       {
         path: routesList.dashboard,
-        component: DashboardComponent,
+        loadChildren: async () => (await import('./features/dashboard-new/dashboard.module')).DashboardModule,
+        // component: DashboardComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
