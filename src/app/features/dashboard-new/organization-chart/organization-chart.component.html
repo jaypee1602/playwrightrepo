@@ -1,0 +1,24 @@
+<div class="chart-container">
+  <!-- OPTIONAL: zoom button with an ugly png -->
+<!--  <button zoom-button class="zoom-button" (click)="exampleChart.toggleZoom()">-->
+<!--    <img src="assets/zoom-in-out.png" width="100%" alt="ZoomInOut">-->
+<!--  </button>-->
+  <angular-org-chart [nodeTemplate]="nodeTemplate" [data]="tree" #exampleChart="orgChart" class="parent-chart">
+  </angular-org-chart>
+
+  <!-- Node Template -->
+  <ng-template #nodeTemplate let-node>
+    <div class="chart-node">
+      <div class="ref-icon">
+<!--        <img [src]="node?.image">-->
+<!--        <div class="icon-container">-->
+          <i class="{{node?.icon}}"></i>
+<!--        </div>-->
+      </div>
+      <div class="ref-object-info">
+        <div class="do-chart-name">{{node?.name}}</div>
+        <div class="do-chart-description">{{node?.description}} </div>
+      </div>
+    </div>
+  </ng-template>
+</div>
