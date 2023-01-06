@@ -107,7 +107,7 @@ export class DashboardSidebarComponent implements OnInit {
     this.paymentAccountsSumArray = [];
     refList.forEach((refObject) => {
       const refObjName =
-        refObject.name || `${refObject.firstName}` + (refObject.lastName || '');
+        refObject.name || `${refObject.firstName}` + (refObject.lastName ? ` ${refObject.lastName}` : '');
       const accounts = payments.filter((paymentAccount) => paymentAccount.refObjectId === refObject.id);
       if (accounts?.length) {
         this.paymentAccountsSumArray.push({
