@@ -1,6 +1,6 @@
 <div class="dashboard-sidebar">
     <h3 class="sidebar-title">
-        Meine Aufgaben
+        {{ 'views.dashBoard.myTasks' | translate }}
     </h3>
 
     <div class="tasks">
@@ -52,24 +52,26 @@
     </div>
     <hr>
     <div class="open-invoices">
-        <h3 class="sidebar-title">Offene Rechnungen</h3>
+        <h3 class="sidebar-title">{{ 'views.dashBoard.openPositions' | translate }}</h3>
         <div class="invoice-item">
-            <h4 class="invoice-item-title">Fälligkeiten</h4>
-            <p class="invoice-item-price">9232,45€</p>
-            <p class="invoice-item-info">Überfällig: 2323,45€</p>
+            <h4 class="invoice-item-title">{{ 'views.dashBoard.demands' | translate }}</h4>
+            <p class="invoice-item-price">{{ debtorsTotalAmountAccounts | localizedCurrency }}</p>
+            <!-- waiting for backend implementation -->
+            <!-- <p class="invoice-item-info">Überfällig: 2323,45€</p> -->
         </div>
         <div class="invoice-item">
-            <h4 class="invoice-item-title">Verbindlichkeiten</h4>
-            <p class="invoice-item-price">9232,45€</p>
-            <p class="invoice-item-info">Überfällig: 2323,45€</p>
+            <h4 class="invoice-item-title">{{ 'views.dashBoard.liabilities' | translate }}</h4>
+            <p class="invoice-item-price">{{ creditorsTotalAmountAccounts | localizedCurrency }}</p>
+            <!-- waiting for backend implementation -->
+            <!-- <p class="invoice-item-info">Überfällig: 2323,45€</p> -->
         </div>
     </div>
     <hr>
     <div class="banks-overview">
-        <h3 class="sidebar-title">Bankkontenübersicht</h3>
+        <h3 class="sidebar-title">{{ 'views.dashBoard.bankAccountSummary' | translate }}</h3>
         <div class="overview-item">
-            <h4 class="overview-item-title">Saldo gesamt</h4>
-            <p class="overview-item-amount">800.127,30€</p>
+            <h4 class="overview-item-title">{{ 'views.dashBoard.totalBalance' | translate }}</h4>
+            <p class="overview-item-amount">{{ totalBalance | localizedCurrency }}</p>
         </div>
     </div>
 </div>
