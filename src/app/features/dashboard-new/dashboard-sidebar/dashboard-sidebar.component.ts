@@ -6,6 +6,7 @@ import {
   InformationUnit,
   InfoUnitStatusNumber,
   InfoUnitStatusString,
+  RefObject,
 } from '@app/core/models';
 import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '@app/features/dashboard/dashboard.selectors';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
@@ -98,27 +99,31 @@ export class DashboardSidebarComponent implements OnInit {
     combineLatest([this.refObjectService.refObjects$, this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([refList, payments]) => {
-        this.paymentAccountsSumArray = [];
-        refList.forEach((refObject) => {
-          const refObjName =
-            refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
-          const accounts = payments.filter((paymentAccount) => paymentAccount.refObjectId === refObject.id);
-          if (accounts?.length) {
-            this.paymentAccountsSumArray.push({
-              refObjectName: refObjName,
-              paymentAccounts: accounts,
-            });
-          }
-        });
-        this.totalBalance = this.paymentAccountsSumArray.reduce((acc: number, curr) => {
-          const count = curr.paymentAccounts.reduce((iAcc: number, iCurr) => {
-            const sum = iAcc + (iCurr.balance || 0);
-            return sum;
-          }, 0);
-          const sum = acc + count;
-          return sum;
-        }, 0);
+        this.calculatePaymentAccounts(refList, payments);
       });
+  }
+
+  private calculatePaymentAccounts(refList: RefObject[], payments: BankAccount[]): void {
+    this.paymentAccountsSumArray = [];
+    refList.forEach((refObject) => {
+      const refObjName =
+        refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+      const accounts = payments.filter((paymentAccount) => paymentAccount.refObjectId === refObject.id);
+      if (accounts?.length) {
+        this.paymentAccountsSumArray.push({
+          refObjectName: refObjName,
+          paymentAccounts: accounts,
+        });
+      }
+    });
+    this.totalBalance = this.paymentAccountsSumArray.reduce((acc: number, curr) => {
+      const count = curr.paymentAccounts.reduce((iAcc: number, iCurr) => {
+        const sum = iAcc + (iCurr.balance || 0);
+        return sum;
+      }, 0);
+      const sum = acc + count;
+      return sum;
+    }, 0);
   }
 
   private loadOpenPositions(): void {
