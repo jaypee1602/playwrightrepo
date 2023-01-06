@@ -1,6 +1,4 @@
 import { Component, ViewChild } from '@angular/core';
-import { ChartDataSets, ChartOptions } from 'chart.js';
-import { BaseChartDirective, Label } from 'ng2-charts';
 
 @Component({
   selector: 'do-bank-balance',
