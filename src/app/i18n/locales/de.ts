@@ -210,6 +210,9 @@ export const de = {
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
       organigramChartHeader: 'Organigramm der Einheinten',
+      myTasks: 'Meine Aufgaben',
+      totalBalance: 'Saldo gesamt',
+      bankAccountSummary: 'Bankkontenübersicht',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
