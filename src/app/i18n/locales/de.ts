@@ -213,6 +213,7 @@ export const de = {
       myTasks: 'Meine Aufgaben',
       totalBalance: 'Saldo gesamt',
       bankAccountSummary: 'Bankkontenübersicht',
+      inTotal: 'Gesamt',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
