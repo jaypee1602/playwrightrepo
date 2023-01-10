@@ -21,6 +21,8 @@ import { WidgetsSelectorComponent } from './widgets-selector/widgets-selector.co
 import { TaskManagerComponent } from './task-manager/task-manager.component';
 import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-accounts-sum.component';
 import { PartnersWidgetComponent } from './partners-widget/partners-widget.component';
+import { OpenPositionsComponent } from './open-positions/open-positions.component';
+import { BankBalanceComponent } from './bank-balance/bank-balance.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +36,8 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     PaymentAccountsSumComponent,
     PartnersWidgetComponent,
     AddWidgetsDialogComponent,
+    OpenPositionsComponent,
+    BankBalanceComponent,
   ],
   imports: [
     SharedModule,

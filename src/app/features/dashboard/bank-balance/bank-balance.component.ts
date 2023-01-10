@@ -1,11 +1,13 @@
 import { Component, ViewChild } from '@angular/core';
+import { ChartOptions } from 'chart.js';
+import { BaseChartDirective } from 'ng2-charts';
 
 @Component({
   selector: 'do-bank-balance',
   templateUrl: './bank-balance.component.html',
 })
 export class BankBalanceComponent {
-  lineChartData: ChartDataSets[] = [
+  lineChartData: any[] = [
     { data: [17, 23, 15, 14, 18, 19, 11], label: 'Goldman Sachs', fill: false },
     {
       data: [3, 1, 4.5, 12, 7, 6, 11, 9],
@@ -15,7 +17,7 @@ export class BankBalanceComponent {
     { data: [65, 59, 80, 81, 56, 55, 40], label: 'Deutsche Bank', fill: false },
   ];
 
-  lineChartLabels: Label[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+  lineChartLabels: string[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
 
   lineChartLegend = true;
 
@@ -23,16 +25,6 @@ export class BankBalanceComponent {
 
   lineChartOptions: ChartOptions & { annotation } = {
     responsive: true,
-    scales: {
-      // We use this empty structure as a placeholder for dynamic theming.
-      xAxes: [{}],
-      yAxes: [
-        {
-          id: 'y-axis-0',
-          position: 'left',
-        },
-      ],
-    },
     annotation: {
       annotations: [
         {
