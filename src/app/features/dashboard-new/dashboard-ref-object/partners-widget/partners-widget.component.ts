@@ -5,7 +5,7 @@ import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '../dashboard-state/dashboard.selectors';
+import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '../../dashboard-state/dashboard.selectors';
 
 interface TotalAmountAccounts {
   refObjectId: number;
