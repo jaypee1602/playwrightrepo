@@ -1,0 +1,30 @@
+<do-card-view title="{{('views.dashBoard.bankAccountSummary' | translate)}}">
+  <ng-container *ngIf="!(isLoading$ | async)">
+   <div>
+     <span class="title-balance">Saldo</span>
+     <span class="balance-amount">300.127,00€</span>
+   </div>
+    <div class="update-date">
+      <span>Aktualisiert: 08.08.20, 18:34</span>
+    </div>
+    <ul class="bank-account-widget">
+      <ng-container *ngFor="let bank of banks" >
+      <li *ngIf="bank.display" [ngClass]="bankAmountClass(banks?.length)">
+        <div class="bank-info">
+          <span class="bank-acc-name">{{bank.name}}</span>
+          <span class="bank-acc-amount">{{bank.amount}}</span>
+        </div>
+      </li>
+      </ng-container>
+    </ul>
+    <div class="nav-controls" >
+      <button mat-icon-button color="primary" [disabled]="this.banks[0].display" (click)="previousPage()">
+        <i class="mi-chevron-left"></i>
+      </button>
+      <button mat-icon-button color="primary" [disabled]="this.banks[this.banks.length - 1].display"  (click)="nextPage()">
+        <i class="mi-chevron-right"></i>
+      </button>
+    </div>
+  </ng-container>
+  <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+</do-card-view>
