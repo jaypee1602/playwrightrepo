@@ -1,4 +1,4 @@
-<do-card-view title="{{('views.dashBoard.bankAccountSummary' | translate)}}">
+<do-card-view title="{{('views.dashBoard.bankAccountSummary' | translate)}}"  [newWidget]="true">
   <ng-container *ngIf="!(isLoading$ | async)">
    <div>
      <span class="title-balance">Saldo</span>

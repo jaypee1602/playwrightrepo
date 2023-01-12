@@ -1,3 +1,11 @@
+:host ::ng-deep .mat-card-content {
+  max-height: 330px;
+  height: 330px;
+  max-width: 380px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
 :host {
   .title-balance {
     font-size: 14px;
@@ -7,6 +15,7 @@
     font-size: 18px;
     color: #022624;
     float: right;
+    font-weight: 500;
   }
   .update-date {
     font-size: 12px;
