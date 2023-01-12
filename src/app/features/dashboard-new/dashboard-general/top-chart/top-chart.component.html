@@ -1,0 +1,28 @@
+<div class="top-chart">
+  <h3 class="top-chart_title">Alexander Krieger</h3>
+  <h4 class="top-chart_amount">78.000,00€</h4>
+  <div class="top-chart_difference">
+    <div class="top-chart_difference_number">
+      <i class="mi-arrow-up"></i>
+      <!-- <i class="arrow-down"></i> -->
+      <p>1,5%</p>
+    </div>
+    <div class="top-chart_difference_title">
+      <p>Im Vergleich zum Vormonat</p>
+    </div>
+  </div>
+  <div class="top-chart_graphics">
+    <div class="top-chart_graphics_chart">
+      <canvas baseChart
+        [type]="'line'"
+        [data]="lineChartData"
+        [options]="lineChartOptions">
+      </canvas>
+      <div class="chart-line"></div>
+    </div>
+    <div class="top-chart_graphics_labels">
+      <p>Januar 2022</p>
+      <p>August 2022</p>
+    </div>
+  </div>
+</div>

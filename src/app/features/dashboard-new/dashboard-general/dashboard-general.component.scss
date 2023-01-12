@@ -1,0 +1,11 @@
+.general {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &_top-charts {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(181.67px, 1fr));
+  }
+}

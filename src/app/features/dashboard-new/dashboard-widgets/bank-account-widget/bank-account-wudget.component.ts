@@ -67,9 +67,8 @@ export class BankAccountWidgetComponent {
     for (let i = 1; i <= 3; i += 1) {
       const nextIndex = firstDisplayedIndex - i;
       if (this.banks[nextIndex]) {
-        this.banks[nextIndex].display = true
+        this.banks[nextIndex].display = true;
       }
-      console.warn(firstDisplayedIndex);
     }
   }
 }

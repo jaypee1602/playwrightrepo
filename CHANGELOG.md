@@ -21,6 +21,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
 - organization chart [DWA-563-organization-chart]
 - feat: sidebar: block 2: Offene Rechungen & Bankkontenübersicht [DWA-565-dashboard-sidebar-block-2]
+- feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: bank widget markup pagination [DWA-541-bank-widget)]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]

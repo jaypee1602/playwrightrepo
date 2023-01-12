@@ -52,9 +52,9 @@ export const environment = {
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: 'http://localhost:28080/auth',
-    keycloakClientId: 'do24test',
-    keycloakClientSecret: 'a37ee1ac-c4a5-4383-a3c9-3af91eb742fe',
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 
