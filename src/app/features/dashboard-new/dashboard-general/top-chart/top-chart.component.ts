@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { ChartConfiguration } from 'chart.js';
-import { LINE_CHART_OPTION } from './chart-constants';
+import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
 
 @Component({
   selector: 'do-top-chart',
@@ -8,19 +7,33 @@ import { LINE_CHART_OPTION } from './chart-constants';
   styleUrls: ['./top-chart.component.scss'],
 })
 export class TopChartComponent {
-  public lineChartOptions = LINE_CHART_OPTION;
-
-  public lineChartData: ChartConfiguration<'line'>['data'] = {
-    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-
-    datasets: [
-      {
-        data: [65, 59, 80, 81, 56, 55, 40],
-        fill: true,
-        borderColor: '#6C9190',
-        backgroundColor: 'rgba(6, 89, 85, 0.25)',
-        // borderWidth: 1.5,
+  public mockTopChartData: AmountChartData[] = [
+    {
+      id: 2,
+      amount: 7800000,
+      growthRate: 1.5,
+      yearRatePeriod: {
+        months: [1, 2, 3, 4, 5],
+        amounts: [10, 30, 30, 40, 50],
       },
-    ],
-  };
+    },
+    {
+      id: 3,
+      amount: 7400000,
+      growthRate: 1.5,
+      yearRatePeriod: {
+        months: [1, 2, 3, 4, 5],
+        amounts: [10, 20, 10, 30, 50],
+      },
+    },
+    {
+      id: 4,
+      amount: 7200000,
+      growthRate: 1.5,
+      yearRatePeriod: {
+        months: [1, 2, 3, 4, 5],
+        amounts: [10, 30, 20, 60, 50],
+      },
+    },
+  ];
 }

@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { NgChartsModule } from 'ng2-charts';
 import { SharedModule } from '@app/shared/shared.module';
 import { OrgChartModule } from 'angular13-organization-chart';
 
@@ -10,6 +9,6 @@ import { OrganizationChartComponent } from './organization-chart/organization-ch
 @NgModule({
   declarations: [OrganizationChartComponent, DashboardGeneralComponent, TopChartComponent],
   exports: [OrganizationChartComponent, DashboardGeneralComponent, TopChartComponent],
-  imports: [SharedModule, OrgChartModule, NgChartsModule],
+  imports: [SharedModule, OrgChartModule],
 })
 export class DashboardGeneralModule {}
