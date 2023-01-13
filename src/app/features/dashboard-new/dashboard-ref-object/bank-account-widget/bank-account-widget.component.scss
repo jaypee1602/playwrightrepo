@@ -1,0 +1,121 @@
+:host ::ng-deep .mat-card-content {
+  max-height: 330px;
+  height: 330px;
+  max-width: 380px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+:host {
+  .title-balance {
+    font-size: 14px;
+    color: #5c7372;
+  }
+  .balance-amount {
+    font-size: 18px;
+    color: #022624;
+    float: right;
+    font-weight: 500;
+  }
+  .update-date {
+    font-size: 12px;
+    color: #5c7372;
+    text-align: right;
+    height: 23px;
+    span {
+      width: 100%;
+      float: right;
+      line-height: 18px;
+      margin-top: 4px;
+    }
+  }
+
+  .bank-account-widget {
+    width: 100%;
+    padding-left: 0;
+    margin-top: 16px;
+    li {
+      list-style: none;
+      background: #f7f9f9;
+      padding: 16px;
+      height: 198px;
+      border-radius: 8px;
+      .bank-info {
+        .bank-acc-name {
+          font-size: 14px;
+          color: #022624;
+        }
+        .bank-acc-amount {
+          font-size: 14px;
+          color: #022624;
+          font-weight: 500;
+          position: absolute;
+          bottom: 29px;
+          right: 32px;
+        }
+      }
+    }
+  }
+
+  .two-bank {
+    height: 95px !important;
+    .bank-acc-amount {
+      position: relative !important;
+      top: 46px;
+      right: 1px !important;
+      float: right;
+    }
+  }
+
+  .three-bank {
+    height: 60px !important;
+    .bank-acc-amount {
+      position: relative !important;
+      top: 4px;
+      right: 1px !important;
+      float: right;
+    }
+  }
+
+  .four-bank {
+    height: 43.5px !important;
+    .bank-acc-name {
+      top: -2.75px;
+      position: relative;
+    }
+    .bank-acc-amount {
+      position: relative !important;
+      top: -1.75px;
+      right: 1px !important;
+      float: right;
+    }
+  }
+
+  .more-bank {
+    height: 51.33px !important;
+    .bank-acc-name {
+      top: -2.75px;
+      position: relative;
+    }
+    .bank-acc-amount {
+      position: relative !important;
+      top: -1.75px;
+      right: 1px !important;
+      float: right;
+    }
+  }
+
+  ul .two-bank:not(:last-child),
+  ul .three-bank:not(:last-child),
+  ul .four-bank:not(:last-child),
+  ul .more-bank:not(:last-child) {
+    margin-bottom: 8px;
+  }
+
+  .nav-controls {
+    text-align: center;
+    i {
+      font-size: 25px;
+    }
+  }
+}
