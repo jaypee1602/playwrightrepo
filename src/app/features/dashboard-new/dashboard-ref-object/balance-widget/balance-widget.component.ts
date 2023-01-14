@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
 
 @Component({
