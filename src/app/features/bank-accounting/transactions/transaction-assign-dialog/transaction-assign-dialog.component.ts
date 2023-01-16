@@ -1,6 +1,6 @@
 import { Component, Output, EventEmitter, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AccountService, RefObjectService } from '@app/core/services';
+import { AccountService, FormService, RefObjectService } from '@app/core/services';
 import {
   Account,
   PaymentAccountType,
@@ -11,6 +11,7 @@ import {
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'do-transaction-assign-dialog',
@@ -34,9 +35,28 @@ export class TransactionAssignDialogComponent {
 
   bankAccountType = PaymentAccountType.BANK_ACCOUNT;
 
+  public quotaPerYearList = [
+    {
+      name: '0%',
+      value: 'VAT_0',
+    },
+    {
+      name: '100%',
+      value: 'VAT_100',
+    },
+    {
+      name: this.translateService.instant('labels.custom'),
+      value: 'QUOTA',
+    },
+  ];
+
+  public taxPercentageAmount?: number = null;
+
   @Output() createAssigning = new EventEmitter<TransactionAssignCreate>();
 
   constructor(
+    private formService: FormService,
+    private translateService: TranslateService,
     private fb: FormBuilder,
     private accountService: AccountService,
     private refObjectService: RefObjectService,
@@ -46,24 +66,12 @@ export class TransactionAssignDialogComponent {
     this.formGroup = this.createTransactionAssignDialogForm(this.fb);
     this.isLoading$ = accountService.isLoadingBookingAccounts$;
     this.setRefObject(transaction);
+    this.setTaxPercentageAmount();
   }
 
   changeTaxRate(tax: number | string): void {
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
-    this.setUstAmount(tax);
-    if (this.isIdOfReverseChargeTaxAccountGroup) {
-      this.formGroup.controls?.taxValue.patchValue(null);
-    }
-  }
-
-  setUstAmount(tax: number | string): void {
-    const netto = this.transaction?.amount;
-    const account = this.accountService.getTaxAccountGroupById(tax);
-    if (netto) {
-      const ust = this.bookingCalculationService.calculateUst(netto, account?.value);
-      this.formGroup.controls?.taxValue.patchValue(ust);
-    }
   }
 
   setRefObject(transaction: TransactionAugmented): void {
@@ -96,7 +104,18 @@ export class TransactionAssignDialogComponent {
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
       taxType: [this.transaction.amount > 0 ? 'I_0' : 'O_0'],
-      taxValue: [null],
+      vatType: ['VAT_100'],
     });
+  }
+
+  private setTaxPercentageAmount(): void {
+    const preliminaryVatReturnDate = {
+      year: new Date(this.transaction?.valueDate).getFullYear().toString(),
+      month: (new Date(this.transaction?.valueDate).getMonth() + 1).toString().padStart(2, '0'),
+    };
+    this.taxPercentageAmount = this.formService.getCurrentTaxQuotaByPreliminaryObject(
+      this.transaction?.refObjectId$,
+      preliminaryVatReturnDate,
+    );
   }
 }
