@@ -40,6 +40,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - refObject ClientNumber validation [DWA-361-validation-input-numbers]
 - feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
 - fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
+- fix: matching does not work [DWA-569-matching-doesnt-work]
 
 ## [3.6.1] - 2022-12-15
 
