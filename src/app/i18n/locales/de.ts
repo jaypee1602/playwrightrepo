@@ -214,6 +214,8 @@ export const de = {
       totalBalance: 'Saldo gesamt',
       bankAccountSummary: 'Bankkontenübersicht',
       inTotal: 'Gesamt',
+      updated: 'Aktualisiert',
+      balance: 'saldo',
     },
     costCenter: {
       costCenter: 'Kostenstellen',

@@ -1,29 +1,28 @@
 <do-card-view title="{{('views.dashBoard.bankAccountSummary' | translate)}}"  [newWidget]="true">
   <ng-container *ngIf="!(isLoading$ | async)">
    <div>
-     <span class="title-balance">Saldo</span>
-     <span class="balance-amount">300.127,00€</span>
+     <span class="title-balance">{{('views.dashBoard.balance' | translate)}}</span>
+     <span class="balance-amount">{{totalBalance}}€</span>
    </div>
-<!--    <div class="update-date">-->
-<!--      <span>Aktualisiert: 08.08.20, 18:34</span>-->
-<!--    </div>-->
     <ul class="bank-account-widget">
-      <ng-container *ngFor="let bank of banks" >
+      <ng-container *ngFor="let bank of bankData" >
       <li *ngIf="bank.display"
-          [class.two-bank] = "banks?.length > 1">
+          [class.two-bank] = "bankData?.length > 1">
         <div class="bank-info">
           <span class="bank-acc-name">{{bank.name}}</span>
-          <span class="bank-acc-amount">{{bank.amount}}</span>
-          <span class="bank-acc-date">Aktualisiert: 08.08.20, 18:34</span>
+          <span class="bank-acc-amount">
+            {{(bank.balance ? bank.balance : 0) | localizedCurrency: bank.currency}}
+          </span>
+          <span class="bank-acc-date">{{('views.dashBoard.updated' | translate)}}: {{bank?.updated  | dateTime}}</span>
         </div>
       </li>
       </ng-container>
     </ul>
-    <div class="nav-controls" *ngIf="this.banks.length > 2">
-      <button mat-icon-button color="primary" [disabled]="this.banks[0].display" (click)="previousPage()">
+    <div class="nav-controls" *ngIf="bankData?.length > 2">
+      <button mat-icon-button color="primary" [disabled]="bankData[0]?.display" (click)="previousPage()">
         <i class="mi-chevron-left"></i>
       </button>
-      <button mat-icon-button color="primary" [disabled]="this.banks[this.banks.length - 1].display"  (click)="nextPage()">
+      <button mat-icon-button color="primary" [disabled]="bankData[bankData?.length - 1].display"  (click)="nextPage()">
         <i class="mi-chevron-right"></i>
       </button>
     </div>
