@@ -654,6 +654,7 @@ export const es = {
     rcTooltipText:
       'Das RC-Verfahren ist eine Sonderregelung bei der Umsatzsteuer. Nach diesem Spezialfall muss' +
       ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer die Umsatzsteuer entrichten.',
+    taxAmounPercentage: 'Vorsteuerquote werden angewedent',
   },
   tasksNotifications: {
     assignRefObject: {
