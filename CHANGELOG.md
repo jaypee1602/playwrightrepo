@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
 - feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
 - feat: bank widget markup pagination [DWA-541-bank-widget)]
+- feat: user can select vat applicability on transaction assign [DWA-530-vat-dropdown-on-transaction-assign]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
