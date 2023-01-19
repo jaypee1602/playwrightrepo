@@ -23,7 +23,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: sidebar: block 2: Offene Rechungen & Bankkontenübersicht [DWA-565-dashboard-sidebar-block-2]
 - feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
 - feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
-- feat: bank widget markup pagination [DWA-541-bank-widget)]
+- feat: bank widget  [DWA-541-bank-widget)]
+- feat: user can select vat applicability on transaction assign [DWA-530-vat-dropdown-on-transaction-assign]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
@@ -38,6 +39,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - zahlen page get payments with statuses [DWA-333-get-all-status]
 - refObject ClientNumber validation [DWA-361-validation-input-numbers]
 - feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
+- fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
+- fix: matching does not work [DWA-569-matching-doesnt-work]
+- Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
 
 ## [3.6.1] - 2022-12-15
 

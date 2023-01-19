@@ -3,8 +3,9 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 import { Subject } from 'rxjs';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-payment-instances-grid',
   templateUrl: './payment-instances-grid.component.html',

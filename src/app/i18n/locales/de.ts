@@ -214,6 +214,8 @@ export const de = {
       totalBalance: 'Saldo gesamt',
       bankAccountSummary: 'Bankkontenübersicht',
       inTotal: 'Gesamt',
+      updated: 'Aktualisiert',
+      balance: 'saldo',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
@@ -655,6 +657,7 @@ export const de = {
     rcTooltipText:
       'Das RC-Verfahren ist eine Sonderregelung bei der Umsatzsteuer. Nach diesem Spezialfall muss' +
       ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer die Umsatzsteuer entrichten.',
+    taxAmounPercentage: 'Vorsteuerquote werden angewedent',
   },
   tasksNotifications: {
     assignRefObject: {
