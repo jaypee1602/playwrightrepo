@@ -5,9 +5,9 @@
 import { DiagLogLevel } from '@opentelemetry/api';
 
 // Don't push changes to this variables
-const baseUrl = 'http://localhost:2368';
+const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const traceUrl = 'http://localhost:4318/v1/traces';
-const apiVersion = 'api/v1';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
@@ -17,10 +17,10 @@ export const environment = {
   production: false,
   openTelemetryConfig: {
     commonConfig: {
-      console: false,
+      console: true,
       production: false,
       serviceName: 'web-frontend',
-      logBody: false,
+      logBody: true,
       probabilitySampler: '1',
       logLevel: DiagLogLevel.ALL
     },
@@ -47,14 +47,14 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
-      bulkDeleteAPI: `${getApiUrl()}/bulkDelete`,
+      callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
     };
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: 'http://localhost:28080/auth',
-    keycloakClientId: 'do24test',
-    keycloakClientSecret: '076b2d14-7530-4825-b530-5d7412984814',
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 
