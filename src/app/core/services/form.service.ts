@@ -286,7 +286,7 @@ export class FormService {
 
   getCurrentTaxQuotaByPreliminaryObject(
     refObjectId: number,
-    preliminaryVatReturnDate: string,
+    preliminaryVatReturnDate: string | { year: string; month: string },
   ): number | null {
     return this.getCurrentTaxQuota(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
