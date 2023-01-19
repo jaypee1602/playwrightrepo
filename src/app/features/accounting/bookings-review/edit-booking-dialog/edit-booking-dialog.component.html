@@ -30,12 +30,6 @@
         </button>
       </div>
 
-      <p class="edit-info" *ngIf="isEditJornalEntries">
-        Dieses Dokument wurde bereits gezahlt und gematched.
-        Positionen können nur gelöscht, geändert oder
-        hinzugefügt werden, wenn der Gesamtbetrag des Dokuments gleich bleibt.
-      </p>
-
       <do-month-tabs
         *ngIf="!isEditJornalEntries"
         [editBookingDialogData]="editBookingDialogData"
@@ -57,7 +51,8 @@
         [informationUnit]="editBookingDialogData?.informationUnit"
         [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING"
         (createEditJournalEntries)="createEditJournalEntries($event)"
-        (deleteJournalEntries)="deletePymentInstanceOrJournalEntry($event)">
+        (deleteJournalEntries)="deletePymentInstanceOrJournalEntry($event)"
+        (sidesDifferenceChange)="isSidesDifference = !!$event">
       </do-position-form>
 
       <do-history-information
@@ -80,7 +75,8 @@
     <button mat-raised-button
       color="primary"
       (click)="onSave()"
-      [disabled]="(!bookingInformationComponent?.isEditBookingInformation && !isEditJornalEntries) || (!!positionFormComponent?.sidesDifference)">
+      [disabled]="
+      (!bookingInformationComponent?.isEditBookingInformation && !isEditJornalEntries) || (isSidesDifference)">
       {{'actions.saveChanges' | translate }}
     </button>
     <button

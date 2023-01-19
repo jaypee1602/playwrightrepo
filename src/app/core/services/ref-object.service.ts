@@ -90,4 +90,8 @@ export class RefObjectService {
   getLastStoredRefObjectId(): number {
     return +this.storeService.getPersisted(STORED_REFOBJECT_KEY);
   }
+
+  public getAllRefObjects(): Observable<RefObject[]> {
+    return this.store.select(getRefObjectsAll);
+  }
 }

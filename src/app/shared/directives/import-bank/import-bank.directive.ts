@@ -1,5 +1,6 @@
-import { Directive, HostListener, OnInit } from '@angular/core';
+import { Directive, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { StoreService } from '@app/core/services';
 import { NotificationService } from '@app/core/services/notification.service';
 import { BankService } from '@app/features/settings/payments/services/bank/bank.service';
 import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
@@ -9,7 +10,9 @@ import { take } from 'rxjs/operators';
   selector: '[importBank]',
   exportAs: 'importBank',
 })
-export class ImportBankDirective implements OnInit {
+export class ImportBankDirective implements OnInit, OnDestroy {
+  @Input() importedBanksAmount = 0;
+
   public isBankImporting: boolean;
 
   @HostListener('click') onClick() {
@@ -37,6 +40,10 @@ export class ImportBankDirective implements OnInit {
     if (isBankImported === 'fail') {
       this.notificationService.open('Something is wrong, bank is not imported', 'Fail', 'snackbar-fail');
       this.clearRouteParams();
+    } else if (isBankImported === 'success') {
+      this.storeService.persist('banksImporting', this.importedBanksAmount);
+      this.notificationService.openRequestNotification();
+      this.clearRouteParams();
     }
   }
 
@@ -52,5 +59,10 @@ export class ImportBankDirective implements OnInit {
     private router: Router,
     private notificationService: NotificationService,
     private finApiService: FinApiService,
+    private storeService: StoreService,
   ) {}
+
+  ngOnDestroy(): void {
+    this.notificationService.closeBankRequestNotification();
+  }
 }

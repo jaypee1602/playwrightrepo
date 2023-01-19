@@ -2,7 +2,7 @@
   <div class="col-sm-12 column">
     <div class="column-body has-table">
       <div class="column-head flex-h-center">
-        <h4 translate>views.payment.paymentAccountsList</h4>
+        <h4 translate>views.importBank.pageTitle</h4>
 
         <teal-button
           *ngIf="payments.length"
@@ -17,6 +17,7 @@
 
         <button
           importBank
+          [importedBanksAmount]="payments.length"
           #bank="importBank"
           mat-raised-button
           color="primary"
@@ -24,7 +25,7 @@
           <mat-icon *ngIf="bank?.isBankImporting">
             <mat-spinner diameter="20"></mat-spinner>
           </mat-icon>
-          {{'views.payment.importBank' | translate }}
+          {{ 'views.importBank.importBank' | translate }}
         </button>
       </div>
       <div class="column-body has-table">
@@ -53,7 +54,7 @@
         </div>
         <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
         <div *ngIf="!(isLoading$ | async) && !payments.length">
-          <span translate>views.payment.pleaseImportBank</span>
+          <span translate>views.importBank.pageInnerTitle</span>
         </div>
         <div class="loading-shade" *ngIf="isLoadingRefreshConnection$ | async">
           <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>

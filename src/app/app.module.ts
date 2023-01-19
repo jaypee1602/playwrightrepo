@@ -17,7 +17,7 @@ import {
   OtelColExporterModule,
 } from '@jufab/opentelemetry-angular-interceptor';
 import { environment } from 'src/environments/environment';
-import { DashboardModule } from './features/dashboard/dashboard.module';
+import { DashboardModule } from './features/dashboard-new/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { CoreModule } from './core/core.module';
@@ -26,6 +26,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
 import { WINDOW_PROVIDERS } from './core/services/window.service';
 import { ManageHttpInterceptor } from './core/interceptors/manage-http.interceptor';
+import { OldDashboardModule } from './features/dashboard/dashboard.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -36,6 +37,7 @@ import { ManageHttpInterceptor } from './core/interceptors/manage-http.intercept
     CoreModule,
     NavigationModule,
     DashboardModule,
+    OldDashboardModule,
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,

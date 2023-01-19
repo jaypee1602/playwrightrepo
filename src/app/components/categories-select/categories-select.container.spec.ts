@@ -13,28 +13,26 @@ describe('CategoriesSelectContainer', () => {
   let instance: CategoriesSelectContainer;
   const formBuilder: FormBuilder = new FormBuilder();
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CategoriesSelectContainer, CategoriesSelectComponent],
-        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
-        providers: [
-          provideMockStore({
-            selectors: [{ selector: getCategoriesAll, value: [] }],
-          }),
-          { provide: FormBuilder, useValue: formBuilder },
-        ],
-      });
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CategoriesSelectContainer, CategoriesSelectComponent],
+      imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+      providers: [
+        provideMockStore({
+          selectors: [{ selector: getCategoriesAll, value: [] }],
+        }),
+        { provide: FormBuilder, useValue: formBuilder },
+      ],
+    });
 
-      fixture = TestBed.createComponent(CategoriesSelectContainer);
-      instance = fixture.componentInstance;
+    fixture = TestBed.createComponent(CategoriesSelectContainer);
+    instance = fixture.componentInstance;
 
-      instance.formGroup = formBuilder.group({
-        category: [''],
-        subCategory: [''],
-      });
-    }),
-  );
+    instance.formGroup = formBuilder.group({
+      category: [''],
+      subCategory: [''],
+    });
+  }));
 
   it('should create', () => {
     fixture.detectChanges();

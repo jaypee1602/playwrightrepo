@@ -1,6 +1,6 @@
 <div class="booking-review-grid_wrap">
   <h5 class="table-heading">
-    <span translate>journalEntry.preliminaryVatReturnDate </span>
+    <span translate>views.dateTypes.{{dateType}}</span>
     {{bookingReviewTableData?.date | localizedDate: 'MMMM yyyy'}}
   </h5>
   <table mat-table
@@ -281,12 +281,12 @@
         <table class="booking-review_inner-table" *ngIf="element?.length;">
           <tr *ngFor="let journalEntry of element let i = index">
             <td [hidden]="i !== 0">
-              {{(journalEntry?.serviceDateStart | localizedDate: 'MM.dd.yyy') || '-'}}
+              {{(journalEntry?.serviceDateStart | localizedDate) || '-'}}
             </td>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{(element?.serviceDateStart | localizedDate: 'MM.dd.yyy') || '-'}}
+          {{(element?.serviceDateStart | localizedDate) || '-'}}
         </ng-container>
       </td>
     </ng-container>

@@ -1,22 +1,20 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
-import { Store } from '@ngrx/store';
-import { AuthService } from '@app/core/services/auth.service';
-import * as fromAuth from '../store/auth';
+import { CanActivate } from '@angular/router';
+import { AuthService } from '@app/auth/services/auth.service';
+import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private store: Store<fromAuth.AuthState>, private authService: AuthService) {}
+  constructor(private authFacadeService: AuthFacadeService, private authService: AuthService) {}
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
+  public canActivate(): boolean {
     const hasIdToken = this.authService.hasValidIdToken();
     const hasAccessToken = this.authService.hasValidAccessToken();
-
     if (hasIdToken && hasAccessToken) {
       return true;
     }
 
-    this.store.dispatch(fromAuth.logout());
+    this.authFacadeService.logoutUser();
     return false;
   }
 }

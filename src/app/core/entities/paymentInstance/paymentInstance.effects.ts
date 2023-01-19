@@ -135,6 +135,33 @@ export class PaymentInstanceEffects {
     ),
   );
 
+  deleteScheduledPaymentInstances$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.DeleteScheduledPaymentInstances),
+      switchMap(({ paymentInstanceId, infoUnitId, deleteAll }) =>
+        this.paymentInstanceService.deleteScheduledPaymentInstances(paymentInstanceId).pipe(
+          map(() =>
+            paymentInstanceAction.DeleteScheduledPaymentInstancesSuccess({
+              deleteAll,
+              infoUnitId,
+              paymentInstanceId,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.DeleteScheduledPaymentInstancesFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  DeleteScheduledPaymentInstanceSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.DeleteScheduledPaymentInstancesSuccess),
+      switchMap(({ deleteAll, infoUnitId }) =>
+        !deleteAll ? EMPTY : of(InfoUnitsActions.loadInfoUnitById({ infoUnitId })),
+      ),
+    ),
+  );
+
   deletePaymentInstanceJournalEntry$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstanceJournalEntry),
@@ -150,35 +177,6 @@ export class PaymentInstanceEffects {
           ),
           catchError((error) => of(paymentInstanceAction.DeletePaymentInstanceJournalEntryFail({ error }))),
         ),
-      ),
-    ),
-  );
-
-  deletePaymentInstanceById$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.DeletePaymentInstance),
-      switchMap(({ paymentInstanceId, infoUnitId, deleteAll }) => {
-        return forkJoin(
-          ...paymentInstanceId.map((id) => this.paymentInstanceService.deletePaymentInstancesById(id)),
-        ).pipe(
-          map(() =>
-            paymentInstanceAction.DeletePaymentInstanceSuccess({
-              deleteAll,
-              infoUnitId,
-              paymentInstanceId,
-            }),
-          ),
-          catchError((error) => of(paymentInstanceAction.DeletePaymentInstanceFail({ error }))),
-        );
-      }),
-    ),
-  );
-
-  DeletePaymentInstanceSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.DeletePaymentInstanceSuccess),
-      switchMap(({ deleteAll, infoUnitId }) =>
-        !deleteAll ? EMPTY : of(InfoUnitsActions.loadInfoUnitById({ infoUnitId })),
       ),
     ),
   );

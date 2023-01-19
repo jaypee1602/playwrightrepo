@@ -10,6 +10,7 @@ import {
   JournalEntrySourceType,
   TaxAccountGroup,
   TaxAccountGroupType,
+  TaxAccountType,
 } from '@app/core/models';
 import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
@@ -33,6 +34,8 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class DetailsRegistrationFormComponent implements OnChanges {
   isDisabled = false;
+
+  taxAccountType = TaxAccountType;
 
   summ = {
     netto: 0,
@@ -163,6 +166,9 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setFormGroupValidation();
       this.onChangePositions();
       this.prefillAccountingData(this.accountingData);
+      if (this.formPositions.at(0)) {
+        this.addPositionRecurringHandlers(this.formPositions.at(0));
+      }
     }
   }
 

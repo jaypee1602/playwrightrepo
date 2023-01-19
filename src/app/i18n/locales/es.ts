@@ -208,6 +208,13 @@ export const es = {
       preRegistration: 'Pre-grabación',
       detailsRecording: 'Entrada detallada',
       transactions: 'Las transacciones bancarias',
+      organigramChartHeader: 'Organigramm der Einheinten',
+      myTasks: 'Meine Aufgaben',
+      totalBalance: 'Saldo gesamt',
+      bankAccountSummary: 'Bankkontenübersicht',
+      inTotal: 'Gesamt',
+      updated: 'Aktualisiert',
+      balance: 'saldo',
     },
     costCenter: {
       costCenter: 'Centre de coste',
@@ -216,7 +223,14 @@ export const es = {
       alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
-      importBank: 'Bankverbindung importieren',
+      importBank: 'Bank importieren',
+      pageTitle: 'Bankverbindungen',
+      pageInnerTitle: 'Bitte importiere hier deine Bankkonten für deine Einheiten.',
+      notification: {
+        title: 'Bankimport läuft... ',
+        description: `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
+        abgeschlossen und deine Bankverbindung erfolgreich importiert ist, kann es einen Moment dauern.`,
+      },
     },
     user: {
       user: 'Nutzer',
@@ -376,6 +390,8 @@ export const es = {
       reviewed: 'Reviewed',
       notReviewed: 'Not reviewed',
       serviceDate: 'Service Date',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
@@ -406,6 +422,7 @@ export const es = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDateEnd: 'Service date',
       serviceDate: 'Service date',
       preliminaryVatReturnDate: 'Preliminary vat return date',
       bookingDate: 'Booking date',
@@ -637,6 +654,7 @@ export const es = {
     rcTooltipText:
       'Das RC-Verfahren ist eine Sonderregelung bei der Umsatzsteuer. Nach diesem Spezialfall muss' +
       ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer die Umsatzsteuer entrichten.',
+    taxAmounPercentage: 'Vorsteuerquote werden angewedent',
   },
   tasksNotifications: {
     assignRefObject: {

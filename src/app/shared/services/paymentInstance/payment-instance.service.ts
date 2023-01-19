@@ -22,11 +22,15 @@ export class PaymentInstanceService {
 
   public getPaymentInstancesByRefObjectId(
     refObjectId: number,
-    status?: string,
+    status?: string | string[],
   ): Observable<PaymentInstance[]> {
     let httpParams = new HttpParams();
     httpParams = httpParams.append('refObjectId', refObjectId);
-    if (status) {
+    if (Array.isArray(status)) {
+      status.forEach((s) => {
+        httpParams = httpParams.append('status', s);
+      });
+    } else if (status) {
       httpParams = httpParams.append('status', status);
     }
     const httpOptions = { params: httpParams };
@@ -46,6 +50,16 @@ export class PaymentInstanceService {
     return this.http.delete(
       `${environment.api().paymentInstanceAPI}/${paymentInstanceId}/journalEntries/${journalEntryId}`,
     );
+  }
+
+  public deleteScheduledPaymentInstances(
+    paymentInstanceId: number[],
+  ): Observable<{ paymentInstance?: PaymentInstance }> {
+    return this.http.delete(`${environment.api().paymentInstanceAPI}`, {
+      params: {
+        paymentInstanceIds: paymentInstanceId,
+      },
+    });
   }
 
   public createScheduledPaymentInstance(paymentInstaces: PaymentInstance): Observable<PaymentInstance[]> {

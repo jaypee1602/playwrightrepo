@@ -13,22 +13,20 @@ describe('PreRegistrationFormComponent', () => {
   let component: PreRegistrationFormComponent;
   let fixture: ComponentFixture<PreRegistrationFormComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PreRegistrationFormComponent],
-        imports: [
-          ReactiveFormsModule,
-          CostCentersSelectModule,
-          RefObjectSelectModule,
-          CategoriesSelectModule,
-          PaymentMethodSelectModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PreRegistrationFormComponent],
+      imports: [
+        ReactiveFormsModule,
+        CostCentersSelectModule,
+        RefObjectSelectModule,
+        CategoriesSelectModule,
+        PaymentMethodSelectModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PreRegistrationFormComponent);

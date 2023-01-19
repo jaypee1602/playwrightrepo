@@ -13,27 +13,25 @@ describe('PaymentMethodSelectContainer', () => {
   let instance: PaymentMethodSelectContainer;
   const formBuilder: FormBuilder = new FormBuilder();
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PaymentMethodSelectContainer, PaymentMethodSelectComponent],
-        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
-        providers: [
-          provideMockStore({
-            selectors: [{ selector: getPaymentsAll, value: [] }],
-          }),
-          { provide: FormBuilder, useValue: formBuilder },
-        ],
-      });
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PaymentMethodSelectContainer, PaymentMethodSelectComponent],
+      imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+      providers: [
+        provideMockStore({
+          selectors: [{ selector: getPaymentsAll, value: [] }],
+        }),
+        { provide: FormBuilder, useValue: formBuilder },
+      ],
+    });
 
-      fixture = TestBed.createComponent(PaymentMethodSelectContainer);
-      instance = fixture.componentInstance;
+    fixture = TestBed.createComponent(PaymentMethodSelectContainer);
+    instance = fixture.componentInstance;
 
-      instance.formGroup = formBuilder.group({
-        paymentAccount: null,
-      });
-    }),
-  );
+    instance.formGroup = formBuilder.group({
+      paymentAccount: null,
+    });
+  }));
 
   it('should create', () => {
     expect(instance).toBeTruthy();

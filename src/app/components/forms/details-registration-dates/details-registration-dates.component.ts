@@ -197,6 +197,17 @@ export class DetailsRegistrationDatesComponent
 
   public onServiceDateStartChange(date: Date): void {
     this.minDate = date;
+    if (!this.formAccounting.get('serviceDateEnd').value) {
+      this.changeUstVaDates(date);
+    }
+  }
+
+  public onServiceDateEndChange(date: Date): void {
+    this.maxDate = date;
+    this.changeUstVaDates(date);
+  }
+
+  public changeUstVaDates(date: Date) {
     this.formService.prefillPreliminaryVatReturnDateByServiceDate(
       this.utilsService.dateToISOString(date),
       this.initialValue?.accounting?.preliminaryVatReturnDate,

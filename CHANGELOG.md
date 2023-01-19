@@ -14,6 +14,61 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.6.2] - 2022-12-15
+### Added
+- feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+- feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
+- organization chart [DWA-563-organization-chart]
+- feat: sidebar: block 2: Offene Rechungen & Bankkontenübersicht [DWA-565-dashboard-sidebar-block-2]
+- feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: bank widget  [DWA-541-bank-widget)]
+- feat: user can select vat applicability on transaction assign [DWA-530-vat-dropdown-on-transaction-assign]
+
+### Removed
+- Zahlugen page deleted [DWA-365-zahlungen-page]
+
+### Fixed
+- workflow: credit debit sum up [DWA-532-cred-deb-sum]
+- fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
+- fix: document upload button [DWA-418-upload-button-styles]
+- fix: old "edit" icon design [DWA-419-edit-button]
+- fix: show bank import notification [DWA-363-bank-import-notification]
+- UStVA Monat should be equal to Bis [DWA-501-bis-field]
+- zahlen page get payments with statuses [DWA-333-get-all-status]
+- refObject ClientNumber validation [DWA-361-validation-input-numbers]
+- feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
+- fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
+- fix: matching does not work [DWA-569-matching-doesnt-work]
+- Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
+
+## [3.6.1] - 2022-12-15
+
+### Added
+- new delete api for scheduled payments [DWA-523-2-delete-all-scheduled]
+
+### Fixed
+- fix: recurring info unit can't be created if From To dates aren't set [DWA-521-add-validation-of-info-unit]
+- fix: displayed status not reflecting document status[DWA-522-stepper-component-issue]
+- fix: matching page info unit amount > transactionAmount [DWA-416-reduce-dropdown]
+- fix: date format, workflow scheduled payment [DWA-520-date-format)]
+- fix: show bank import notification [DWA-363-bank-import-success-message]
+- fix: displayed status not reflecting document status[DWA-522-button-disabled-status-update]
+- fix: file name and format are broken on Booking page modal pop up [DWA-495-booking-page-modal-filename]
+- fix: workflow: changing the data in the "Ust-Bet*" field should be possible for every selection except for 0% [DWA-483-update-ust-bet-logic]
+- fix: transaction table header [DWA-312-transaction-table-header)]
+- fix booking review: UST% value displays broken on modal pop up [DWA-529-ust-value-displays-broken]
+- fix: click on filter option on Booking Review page is not visibl[DWA-442-filter-option-on-booking-review]
+- fix: booking review incorrect Leistungsdatum date format [DWA-481-incorrect-leistungsdatum-date-format]
+- fix change table content instead of journal entries we display payment instances [DWA-502-journal-entries-instead-of-payment-instances]
+- fix: info unit has 12 scheduled payment instances but in the modal there are only shown 2 of them [DWA-507-scheduled-payment-instances-modal]
+- fix: journal entries aren't displayed in Dokumente page [DWA-436-journal-entries-display]
+- fix: scheduled payment instance with preliminary VAT return date november 2022 is displayed in the month tab of december 2022 [DWA-506-sort-by-date-types]
+
+### Changed
+- replace the calculation component for editing payment instances in the booking review [DWA-472-calculation-component]
+
 ## [3.5.11] - 2022-11-22
 
 ### Fixed

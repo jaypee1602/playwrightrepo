@@ -3,7 +3,6 @@ import { Observable, combineLatest } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { InfoUnitService } from '@app/core/services';
 import {
   JournalEntry,
   JournalEntryStatus,
@@ -79,7 +78,6 @@ export class BookingsReviewComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private infoUnitService: InfoUnitService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -143,13 +141,13 @@ export class BookingsReviewComponent implements OnInit {
       maxHeight: '95vh',
       panelClass: [''],
       data: {
-        informationUnit,
-        paymentInstances,
-        journalEntry,
         refObjectId,
+        journalEntry,
+        informationUnit,
         dateType: this.dateType,
         disableNextNavigation: false,
         disablePrevNavigation: false,
+        paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances),
       },
     });
     this.editBookingDialogRefCallbacks();
@@ -170,13 +168,13 @@ export class BookingsReviewComponent implements OnInit {
     );
     if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
       this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-        informationUnit,
-        paymentInstances: paymentInstances || [],
-        journalEntry,
         refObjectId,
-        dateType: this.dateType,
+        journalEntry,
+        informationUnit,
         disableNextNavigation,
         disablePrevNavigation,
+        dateType: this.dateType,
+        paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
     }
   }
@@ -205,13 +203,13 @@ export class BookingsReviewComponent implements OnInit {
         if (journalEntry) {
           this.selectedJournalEntryId = journalEntry?.id;
           this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-            informationUnit,
-            paymentInstances: paymentInstances || [],
             journalEntry,
-            refObjectId: journalEntry?.refObjectId,
+            informationUnit,
             dateType: this.dateType,
+            refObjectId: journalEntry?.refObjectId,
             disableNextNavigation: isLastJournalEntry,
             disablePrevNavigation: isFirsJournalEntry,
+            paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
           };
         }
       });
@@ -264,5 +262,16 @@ export class BookingsReviewComponent implements OnInit {
     this.editBookingDialogRef.componentInstance.tabNavigate
       .pipe(untilDestroyed(this))
       .subscribe(({ id, tabSelect }) => this.navigateJournalEntry(id, false, tabSelect));
+  }
+
+  private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
+    return paymentInstances
+      ?.map((paymentInstance) => ({
+        ...paymentInstance,
+        journalEntries: paymentInstance.journalEntries?.filter(
+          (journalEntry) => journalEntry?.[this.dateType],
+        ),
+      }))
+      ?.filter((paymentInstance) => paymentInstance?.journalEntries?.length);
   }
 }

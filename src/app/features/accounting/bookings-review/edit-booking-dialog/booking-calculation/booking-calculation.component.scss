@@ -1,0 +1,66 @@
+
+:host {
+  position: sticky;
+  top: 0;
+  bottom: 0;
+
+  .total_amount {
+    background-color: white;
+
+
+    &-edit-info_sucess, &-edit-info_warning {
+      font-size: 12px;
+      color: #022624;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    &-edit-info_sucess {
+      background-color: #D8E5E5;
+    }
+
+    &-edit-info_warning {
+      background-color: #E5B545;
+    }
+
+    &-info {
+      gap: 8px;
+
+      hr {
+        width: 100%;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      p {
+        margin-bottom: 0;
+      }
+
+      &_haben {
+       color: #022624;
+      }
+
+      &_count {
+        font-weight: bold;
+      }
+
+      &_soll, &_haben, &_count {
+        display: flex;
+        gap: 16px;
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  .count_positive {
+    color: #1A7157;
+  }
+
+  .count_negative {
+    color: #B20000;
+  }
+
+  .count_diff {
+    color: #B20000;
+  }
+}

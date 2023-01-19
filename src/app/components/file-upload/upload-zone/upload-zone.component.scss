@@ -1,3 +1,5 @@
+@import '../../../../../projects/teal-ui/src/lib/scss/colors.scss';
+
 .upload-zone {
   height: 152.29px;
   padding: 16px;
@@ -21,6 +23,9 @@
   }
 
   label {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
     color: white;
     height: 36px;
     background: #04403D;
@@ -38,6 +43,10 @@
       width: auto;
       height: auto;
     }
+
+    &:hover {
+      background-color: $tial-900;
+    }
   }
 
   label.outline {
@@ -47,6 +56,11 @@
 
     mat-icon {
       color: #04403D;
+    }
+
+    &:hover {
+      border-color: transparent;
+      background-color: $tial-light-600;
     }
   }
 

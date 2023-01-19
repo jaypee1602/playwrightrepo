@@ -1,0 +1,98 @@
+:host ::ng-deep .mat-card-content {
+  max-height: 330px;
+  height: 270px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+:host {
+  .title-balance {
+    font-size: 14px;
+    color: #5c7372;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+  }
+  .balance-amount {
+    font-size: 18px;
+    color: #022624;
+    float: right;
+    font-weight: 500;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
+  }
+
+
+
+  .bank-account-widget {
+    width: 100%;
+    padding-left: 0;
+    margin-top: 16px;
+    li {
+      list-style: none;
+      background: #f7f9f9;
+      padding: 16px;
+      height: 198px;
+      border-radius: 8px;
+      .bank-info {
+        position: relative;
+        .bank-acc-name {
+          font-size: 14px;
+          color: #022624;
+          font-family: "EuclidSquareRegularWebS", sans-serif;
+        }
+        .bank-acc-amount {
+          font-size: 14px;
+          color: #022624;
+          font-weight: 500;
+          position: absolute;
+          top: 124px;
+          right: 0;
+          font-family: "EuclidSquareMediumWebS", sans-serif;
+        }
+        .bank-acc-date {
+          font-size: 12px;
+          color: #5c7372;
+          position: absolute;
+          right: 0;
+          top: 143px;
+          line-height: 18px;
+          font-family: "EuclidSquareRegularWebS", sans-serif;
+        }
+      }
+    }
+  }
+
+  .two-bank {
+    height: 78px !important;
+    .bank-acc-name {
+      position: absolute;
+    }
+    .bank-acc-amount {
+      position: relative !important;
+      top: 4px !important;
+      right: 1px !important;
+      float: right;
+    }
+    .bank-acc-date {
+      position: absolute;
+      line-height: 18px;
+      right: 0px;
+      top: 0 !important;
+      margin-top: 31px;
+      width: 100%;
+      text-align: right;
+    }
+  }
+
+  ul .two-bank:not(:last-child) {
+    margin-bottom: 8px;
+  }
+
+  .nav-controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    i {
+      font-size: 23px;
+    }
+  }
+}

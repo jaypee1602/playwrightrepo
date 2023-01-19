@@ -12,6 +12,7 @@ import {
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import {
+  DateTypes,
   InformationUnit,
   JournalEntry,
   JournalEntryStatus,
@@ -30,6 +31,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     date: string;
     journalEntries: JournalEntry[];
   };
+
+  @Input() public dateType: DateTypes;
 
   @Input() public paymentInstances: PaymentInstance[];
 

@@ -209,6 +209,13 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
+      organigramChartHeader: 'Organigramm der Einheinten',
+      myTasks: 'Meine Aufgaben',
+      totalBalance: 'Saldo gesamt',
+      bankAccountSummary: 'Bankkontenübersicht',
+      inTotal: 'Gesamt',
+      updated: 'Aktualisiert',
+      balance: 'saldo',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
@@ -217,7 +224,14 @@ export const de = {
       alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
-      importBank: 'Bankverbindung importieren',
+      importBank: 'Bank importieren',
+      pageTitle: 'Bankverbindungen',
+      pageInnerTitle: 'Bitte importiere hier deine Bankkonten für deine Einheiten.',
+      notification: {
+        title: 'Bankimport läuft... ',
+        description: `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
+        abgeschlossen und deine Bankverbindung erfolgreich importiert ist, kann es einen Moment dauern.`,
+      },
     },
     user: {
       user: 'Nutzer',
@@ -243,8 +257,8 @@ export const de = {
       nodeType: 'Einheit - Typ',
       parents: 'Besitzer',
       refSystem: 'Organigramm der Einheiten',
-      consultantNumber: 'Consultant Number',
-      clientNumber: 'Client Number',
+      consultantNumber: 'Beraternummer',
+      clientNumber: 'Kundennummer',
       accountingBeginsAtDate: 'Buchhaltung beginnen ab',
       select: 'Einheit wählen',
     },
@@ -378,6 +392,8 @@ export const de = {
       reviewed: 'Reviewed',
       notReviewed: 'Zu reviewen',
       serviceDate: 'Leistungsdatum',
+      originalAmount: 'Ursprünglicher Betrag',
+      newAmount: 'Neuer Betrag',
     },
     cashBook: {
       balance: 'Balance',
@@ -408,6 +424,7 @@ export const de = {
       dateTypes: 'Date type',
       fromDate: 'From Date',
       toDate: 'To Date',
+      serviceDateEnd: 'Leistungsdatum',
       serviceDate: 'Leistungsdatum',
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
@@ -640,6 +657,7 @@ export const de = {
     rcTooltipText:
       'Das RC-Verfahren ist eine Sonderregelung bei der Umsatzsteuer. Nach diesem Spezialfall muss' +
       ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer die Umsatzsteuer entrichten.',
+    taxAmounPercentage: 'Vorsteuerquote werden angewedent',
   },
   tasksNotifications: {
     assignRefObject: {

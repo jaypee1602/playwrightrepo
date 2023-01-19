@@ -15,24 +15,22 @@ describe('BankAccountPaymentsComponent', () => {
   let component: BankAccountPaymentsComponent;
   let fixture: ComponentFixture<BankAccountPaymentsComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        imports: [
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          RefObjectSelectModule,
-          BrowserAnimationsModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          TranslateModule.forRoot(),
-          PaymentMethodSelectModule,
-        ],
-        declarations: [BankAccountPaymentsComponent, BankAccountPaymentsGridComponent],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        RefObjectSelectModule,
+        BrowserAnimationsModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        TranslateModule.forRoot(),
+        PaymentMethodSelectModule,
+      ],
+      declarations: [BankAccountPaymentsComponent, BankAccountPaymentsGridComponent],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(BankAccountPaymentsComponent);

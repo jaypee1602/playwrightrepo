@@ -9,14 +9,12 @@ describe('TransactionsGridComponent', () => {
   let component: TransactionsGridComponent;
   let fixture: ComponentFixture<TransactionsGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TransactionsGridComponent],
-        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [TransactionsGridComponent],
+      imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TransactionsGridComponent);

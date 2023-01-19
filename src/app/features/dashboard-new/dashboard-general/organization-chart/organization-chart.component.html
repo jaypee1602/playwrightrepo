@@ -1,0 +1,26 @@
+<div class="chart-container">
+  <h1 translate>views.dashBoard.organigramChartHeader</h1>
+  <!-- OPTIONAL: zoom button with an ugly png -->
+  <angular-org-chart [nodeTemplate]="nodeTemplate" [data]="tree" #exampleChart="orgChart" class="parent-chart">
+  </angular-org-chart>
+
+
+  <ng-template #nodeTemplate let-node>
+    <div class="chart-node">
+      <div class="ref-icon">
+          <i class="{{node?.icon}}"></i>
+      </div>
+      <div class="ref-object-info">
+        <div class="do-chart-name"
+             *ngIf="node?.name?.length > 25"
+             matTooltip="{{node?.name}}">
+          {{node?.name.substring(0, 25)}}...</div>
+
+        <div class="do-chart-name"
+             *ngIf="node?.name?.length <= 25">
+          {{node?.name}}</div>
+        <div class="do-chart-description">{{node?.description}} </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

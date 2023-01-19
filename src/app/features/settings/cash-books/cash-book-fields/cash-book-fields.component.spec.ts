@@ -9,14 +9,12 @@ describe('CashBookFieldsComponent', () => {
   let component: CashBookFieldsComponent;
   let fixture: ComponentFixture<CashBookFieldsComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CashBookFieldsComponent],
-        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), RefObjectSelectModule],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CashBookFieldsComponent],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), RefObjectSelectModule],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CashBookFieldsComponent);

@@ -50,7 +50,7 @@
     size="medium"
     buttonClass="primary"
     [text]="'views.matching.createMatching' | translate "
-    [disabled]="!(paymentInstancesId.length && transactionIds.length)"
+    [disabled]="!(paymentInstancesId.length && transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount"
     (buttonClickHandler)="onMatching()">
   </teal-button>
 </div>

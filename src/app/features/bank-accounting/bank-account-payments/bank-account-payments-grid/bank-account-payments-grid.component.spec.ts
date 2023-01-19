@@ -10,19 +10,17 @@ describe('BankAccountPaymentsGridComponent', () => {
   let component: BankAccountPaymentsGridComponent;
   let fixture: ComponentFixture<BankAccountPaymentsGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [BankAccountPaymentsGridComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          PositionsGridModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [BankAccountPaymentsGridComponent],
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        PositionsGridModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(BankAccountPaymentsGridComponent);

@@ -10,20 +10,18 @@ describe('PartnersWidgetComponent', () => {
   let component: PartnersWidgetComponent;
   let fixture: ComponentFixture<PartnersWidgetComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PartnersWidgetComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          CardViewModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PartnersWidgetComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        CardViewModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PartnersWidgetComponent);
