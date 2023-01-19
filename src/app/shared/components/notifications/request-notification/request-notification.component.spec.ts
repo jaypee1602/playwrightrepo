@@ -8,22 +8,20 @@ describe('RequestNotificationComponent', () => {
   let component: RequestNotificationComponent;
   let fixture: ComponentFixture<RequestNotificationComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [RequestNotificationComponent],
-        imports: [MatProgressSpinnerModule],
-        providers: [
-          {
-            provide: NotificationService,
-            useValue: {
-              celebrate: jest.fn(),
-            },
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [RequestNotificationComponent],
+      imports: [MatProgressSpinnerModule],
+      providers: [
+        {
+          provide: NotificationService,
+          useValue: {
+            celebrate: jest.fn(),
           },
-        ],
-      }).compileComponents();
-    }),
-  );
+        },
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(RequestNotificationComponent);

@@ -7,7 +7,6 @@ import {
   MatSnackBarDismiss,
 } from '@angular/material/snack-bar';
 
-import * as confetti from 'canvas-confetti';
 import { WidgetNotificationComponent } from '@app/shared/components/notifications/widget-notification/widget-notification.component';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { Observable } from 'rxjs';
@@ -71,31 +70,5 @@ export class NotificationService {
 
   celebrate(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {
     this.open(this.translateService.instant(message), action, panelClass, duration);
-    this.confeti();
-  }
-
-  confeti(
-    settings = {
-      y: 0.95,
-      x: 0.5,
-      particleCount: 200,
-      spread: 120,
-      count: 3,
-    },
-  ): void {
-    const { x, y, particleCount, spread } = settings;
-    let { count } = settings;
-
-    while (count >= 0) {
-      count -= 1;
-      setTimeout(() => {
-        confetti.create(0, { resize: true })({
-          shapes: ['square'],
-          particleCount,
-          spread,
-          origin: { y, x },
-        });
-      }, count * 1000);
-    }
   }
 }

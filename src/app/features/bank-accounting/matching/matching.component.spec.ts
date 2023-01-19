@@ -24,32 +24,30 @@ describe('MatchingComponent', () => {
   let component: MatchingComponent;
   let fixture: ComponentFixture<MatchingComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
-        imports: [
-          HttpClientModule,
-          RouterModule.forRoot([]),
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          NoopAnimationsModule,
-          RefObjectSelectModule,
-          TransactionsModule,
-          PaymentMethodSelectModule,
-          InfoUnitGridModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          TranslateModule.forRoot(),
-          CashBookDetailsModule,
-          JournalEntriesGridModule,
-          TealUIModule,
-        ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
+      imports: [
+        HttpClientModule,
+        RouterModule.forRoot([]),
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        NoopAnimationsModule,
+        RefObjectSelectModule,
+        TransactionsModule,
+        PaymentMethodSelectModule,
+        InfoUnitGridModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        TranslateModule.forRoot(),
+        CashBookDetailsModule,
+        JournalEntriesGridModule,
+        TealUIModule,
+      ],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MatchingComponent);

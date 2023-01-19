@@ -10,19 +10,17 @@ describe('JournalEntriesExportReviewGridComponent', () => {
   let component: JournalEntriesExportReviewGridComponent;
   let fixture: ComponentFixture<JournalEntriesExportReviewGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        imports: [
-          JournalEntriesGridModule,
-          RouterModule.forRoot([]),
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
-        declarations: [JournalEntriesExportReviewGridComponent],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        JournalEntriesGridModule,
+        RouterModule.forRoot([]),
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
+      declarations: [JournalEntriesExportReviewGridComponent],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(JournalEntriesExportReviewGridComponent);

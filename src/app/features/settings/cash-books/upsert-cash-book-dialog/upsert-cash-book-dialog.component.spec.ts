@@ -11,19 +11,17 @@ describe('CreateCashBookDialogComponent', () => {
   let component: UpsertCashBookDialogComponent;
   let fixture: ComponentFixture<UpsertCashBookDialogComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [UpsertCashBookDialogComponent, CashBookFieldsComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          RefObjectSelectModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [UpsertCashBookDialogComponent, CashBookFieldsComponent],
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        RefObjectSelectModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(UpsertCashBookDialogComponent);

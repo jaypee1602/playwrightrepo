@@ -19,27 +19,25 @@ describe('UsersComponent', () => {
   let component: UsersComponent;
   let fixture: ComponentFixture<UsersComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [UsersComponent, UsersGridComponent, UpsertUserComponent],
-        imports: [
-          BrowserAnimationsModule,
-          MatDialogModule,
-          RouterModule.forRoot([]),
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          CardViewModule,
-          UsersSelectModule,
-          TealUIModule,
-        ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [UsersComponent, UsersGridComponent, UpsertUserComponent],
+      imports: [
+        BrowserAnimationsModule,
+        MatDialogModule,
+        RouterModule.forRoot([]),
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        CardViewModule,
+        UsersSelectModule,
+        TealUIModule,
+      ],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(UsersComponent);

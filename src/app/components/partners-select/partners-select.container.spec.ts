@@ -11,24 +11,22 @@ describe('PartnersSelectContainer', () => {
   let fixture: ComponentFixture<PartnersSelectContainer>;
   let instance: PartnersSelectContainer;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PartnersSelectContainer, PartnersSelectComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-        ],
-        providers: [PartnerService],
-      });
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PartnersSelectContainer, PartnersSelectComponent],
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+      ],
+      providers: [PartnerService],
+    });
 
-      fixture = TestBed.createComponent(PartnersSelectContainer);
-      instance = fixture.componentInstance;
-    }),
-  );
+    fixture = TestBed.createComponent(PartnersSelectContainer);
+    instance = fixture.componentInstance;
+  }));
 
   it('should create', () => {
     expect(instance).toBeTruthy();

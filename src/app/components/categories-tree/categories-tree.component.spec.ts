@@ -6,14 +6,12 @@ describe('CategoriesTreeComponent', () => {
   let component: CategoriesTreeComponent;
   let fixture: ComponentFixture<CategoriesTreeComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CategoriesTreeComponent],
-        imports: [],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CategoriesTreeComponent],
+      imports: [],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CategoriesTreeComponent);

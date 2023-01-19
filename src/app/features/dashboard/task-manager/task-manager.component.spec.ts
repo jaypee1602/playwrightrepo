@@ -12,22 +12,20 @@ describe('TaskManagerComponent', () => {
   let component: TaskManagerComponent;
   let fixture: ComponentFixture<TaskManagerComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TaskManagerComponent],
-        imports: [
-          RouterModule,
-          CardViewModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [TaskManagerComponent],
+      imports: [
+        RouterModule,
+        CardViewModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TaskManagerComponent);

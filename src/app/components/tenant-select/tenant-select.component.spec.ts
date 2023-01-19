@@ -10,19 +10,17 @@ describe('TenantSelectComponent', () => {
   let component: TenantSelectComponent;
   let fixture: ComponentFixture<TenantSelectComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TenantSelectComponent],
-        imports: [
-          BrowserAnimationsModule,
-          MatSelectModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [TenantSelectComponent],
+      imports: [
+        BrowserAnimationsModule,
+        MatSelectModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TenantSelectComponent);

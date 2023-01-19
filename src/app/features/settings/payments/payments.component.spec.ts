@@ -19,26 +19,24 @@ describe('PaymentComponent', () => {
   let component: PaymentsComponent;
   let fixture: ComponentFixture<PaymentsComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PaymentsComponent, PaymentsGridComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          BrowserAnimationsModule,
-          CardViewModule,
-          RefObjectSelectModule,
-          HttpClientModule,
-          RouterModule.forRoot([]),
-          TranslateModule.forRoot(),
-          MatSnackBarModule,
-          NumberInputModule,
-          TealUIModule,
-        ],
-        providers: [FinApiService, { provide: WINDOW, useValue: {} }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PaymentsComponent, PaymentsGridComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        BrowserAnimationsModule,
+        CardViewModule,
+        RefObjectSelectModule,
+        HttpClientModule,
+        RouterModule.forRoot([]),
+        TranslateModule.forRoot(),
+        MatSnackBarModule,
+        NumberInputModule,
+        TealUIModule,
+      ],
+      providers: [FinApiService, { provide: WINDOW, useValue: {} }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PaymentsComponent);
