@@ -55,6 +55,7 @@ const COMPONENTS_TO_EXPORT = [
   imports: [
     CommonModule,
     FormsModule,
+    NgChartsModule,
     ReactiveFormsModule,
     MatInputModule,
     MatAutocompleteModule,
@@ -72,7 +73,6 @@ const COMPONENTS_TO_EXPORT = [
     PipesModule,
     TealUIModule,
     MatExpansionModule,
-    NgChartsModule,
   ],
 })
 export class ComponentsModule {}

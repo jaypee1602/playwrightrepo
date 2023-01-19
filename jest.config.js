@@ -28,10 +28,12 @@ module.exports = {
     '^@app/(.*)$': '<rootDir>/src/app/$1',
     '^assets/(.*)$': '<rootDir>/src/assets/$1',
     '^environments/(.*)$': '<rootDir>/src/environments/$1',
-    '@teal-ui': '<rootDir>/projects/teal-ui/src/public-api'
+    '@teal-ui': '<rootDir>/projects/teal-ui/src/public-api',
+    "^lodash-es$": "lodash",
+    'chart.js': '<rootDir>node_modules/chart.js/dist/chart.mjs'
   },
   resolver: 'jest-preset-angular/build/resolvers/ng-jest-resolver.js',
-  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
+  transformIgnorePatterns: ['node_modules/(?!.*.mjs$)', '/!node_modules\\/lodash-es/'],
   modulePathIgnorePatterns: ['dist'],
   preset: "jest-preset-angular",
   snapshotSerializers: jestPresetAngularSerializers
