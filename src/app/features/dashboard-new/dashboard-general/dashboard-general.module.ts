@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { NgChartsModule } from 'ng2-charts';
 import { SharedModule } from '@app/shared/shared.module';
 import { OrgChartModule } from 'angular13-organization-chart';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
@@ -13,6 +12,6 @@ const COMPONENTS_TO_EXPORT = [OrganizationChartComponent, DashboardGeneralCompon
 @NgModule({
   declarations: [...COMPONENTS_TO_EXPORT],
   exports: [...COMPONENTS_TO_EXPORT],
-  imports: [SharedModule, OrgChartModule, NgChartsModule, CardViewModule],
+  imports: [SharedModule, OrgChartModule, CardViewModule],
 })
 export class DashboardGeneralModule {}

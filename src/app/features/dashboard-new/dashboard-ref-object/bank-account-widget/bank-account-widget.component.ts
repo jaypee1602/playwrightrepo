@@ -6,7 +6,6 @@ import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-
 import { getPaymentsAll } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { RefObjectService } from '@app/core/services';
 import { BankAccount } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 
@@ -34,7 +33,6 @@ export class BankAccountWidgetComponent {
   constructor(
     private infoUnitFacadeService: InfoUnitFacadeService,
     private store: Store<State>,
-    private refObjectService: RefObjectService,
     private route: ActivatedRoute,
   ) {
     this.infoUnitFacadeService.loadInfoUnits();

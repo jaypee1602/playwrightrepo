@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { DndModule } from 'ngx-drag-drop';
-import { NgChartsModule } from 'ng2-charts';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { TransactionsModule } from '@app/features/bank-accounting/transactions/transactions.module';
 import { SettingsRefObjModule } from '@app/features/settings/refObjects/refObjects.module';
@@ -12,6 +11,7 @@ import { AddWidgetsDialogComponent } from '@app/features/dashboard/add-widgets-d
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { NgChartsModule } from 'ng2-charts';
 import { OldDashboardComponent } from './dashboard.component';
 import { OrganigramComponent } from './organigram/organigram.component';
 import { GuvComponent } from './guv/guv.component';
@@ -41,7 +41,6 @@ import { BankBalanceComponent } from './bank-balance/bank-balance.component';
   ],
   imports: [
     SharedModule,
-    NgChartsModule,
     PaymentMethodSelectModule,
     TransactionsModule,
     SettingsRefObjModule,
@@ -52,6 +51,7 @@ import { BankBalanceComponent } from './bank-balance/bank-balance.component';
     RefObjectSelectModule,
     CategoriesTreeModule,
     TealUIModule,
+    NgChartsModule,
   ],
 })
 export class OldDashboardModule {}
