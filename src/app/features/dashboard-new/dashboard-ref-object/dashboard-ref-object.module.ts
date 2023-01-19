@@ -9,8 +9,18 @@ import { BalanceWidgetComponent } from './balance-widget/balance-widget.componen
 import { PartnersWidgetComponent } from './partners-widget/partners-widget.component';
 
 @NgModule({
-  declarations: [DashboardRefObjectComponent, PartnersWidgetComponent, BalanceWidgetComponent, BankAccountWidgetComponent],
-  exports: [DashboardRefObjectComponent, PartnersWidgetComponent, BalanceWidgetComponent, BankAccountWidgetComponent],
+  declarations: [
+    DashboardRefObjectComponent,
+    PartnersWidgetComponent,
+    BalanceWidgetComponent,
+    BankAccountWidgetComponent,
+  ],
+  exports: [
+    DashboardRefObjectComponent,
+    PartnersWidgetComponent,
+    BalanceWidgetComponent,
+    BankAccountWidgetComponent,
+  ],
   imports: [SharedModule, CardViewModule, DashboardGeneralModule],
 })
 export class DashboardRefObjectModule {}
