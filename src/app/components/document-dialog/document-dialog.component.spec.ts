@@ -6,14 +6,12 @@ describe('DocumentDialogComponent', () => {
   let component: DocumentDialogComponent;
   let fixture: ComponentFixture<DocumentDialogComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [DocumentDialogComponent, DocumentDialogComponent],
-        imports: [SharedTestModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [DocumentDialogComponent, DocumentDialogComponent],
+      imports: [SharedTestModule.forRoot()],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DocumentDialogComponent);

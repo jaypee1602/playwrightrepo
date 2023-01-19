@@ -14,24 +14,22 @@ describe('PaymentAccountsSumComponent', () => {
   let component: PaymentAccountsSumComponent;
   let fixture: ComponentFixture<PaymentAccountsSumComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PaymentAccountsSumComponent],
-        imports: [
-          RouterModule.forRoot([]),
-          SharedTestModule.forRoot(),
-          CardViewModule,
-          TealUIModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          TranslateModule.forRoot(),
-        ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PaymentAccountsSumComponent],
+      imports: [
+        RouterModule.forRoot([]),
+        SharedTestModule.forRoot(),
+        CardViewModule,
+        TealUIModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        TranslateModule.forRoot(),
+      ],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PaymentAccountsSumComponent);

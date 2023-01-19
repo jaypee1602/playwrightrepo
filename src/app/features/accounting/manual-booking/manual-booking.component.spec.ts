@@ -17,26 +17,24 @@ describe('ManualBookingComponent', () => {
   let component: ManualBookingComponent;
   let fixture: ComponentFixture<ManualBookingComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [ManualBookingComponent, JournalEntriesGridComponent, PositionsGridComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          BrowserAnimationsModule,
-          MatDialogModule,
-          TranslateModule.forRoot(),
-          MatSnackBarModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          RefObjectSelectModule,
-          ManualBookingFormModule,
-          DateTypesModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [ManualBookingComponent, JournalEntriesGridComponent, PositionsGridComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        BrowserAnimationsModule,
+        MatDialogModule,
+        TranslateModule.forRoot(),
+        MatSnackBarModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        RefObjectSelectModule,
+        ManualBookingFormModule,
+        DateTypesModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ManualBookingComponent);

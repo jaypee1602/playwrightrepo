@@ -11,20 +11,18 @@ describe('GuvComponent', () => {
   let component: GuvComponent;
   let fixture: ComponentFixture<GuvComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [GuvComponent],
-        imports: [
-          CardViewModule,
-          RefObjectSelectModule,
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [GuvComponent],
+      imports: [
+        CardViewModule,
+        RefObjectSelectModule,
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(GuvComponent);

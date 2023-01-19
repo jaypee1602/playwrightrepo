@@ -8,14 +8,12 @@ describe('CostCentersGridComponent', () => {
   let component: CostCentersGridComponent;
   let fixture: ComponentFixture<CostCentersGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        imports: [MatTableModule, MatIconModule],
-        declarations: [CostCentersGridComponent],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [MatTableModule, MatIconModule],
+      declarations: [CostCentersGridComponent],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CostCentersGridComponent);

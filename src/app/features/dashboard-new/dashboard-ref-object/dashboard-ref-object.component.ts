@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'do-dashboard-ref-object',
-  templateUrl: './dashboard-ref-object.oomponent.html',
+  templateUrl: './dashboard-ref-object.component.html',
 })
 export class DashboardRefObjectComponent implements OnInit {
   public refObjectId$: Observable<number>;

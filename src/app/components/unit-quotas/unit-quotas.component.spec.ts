@@ -8,14 +8,12 @@ describe('UnitQuotasComponent', () => {
   let component: UnitQuotasComponent;
   let fixture: ComponentFixture<UnitQuotasComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [UnitQuotasComponent],
-        imports: [SharedTestModule.forRoot(), NumberInputModule, TranslateModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [UnitQuotasComponent],
+      imports: [SharedTestModule.forRoot(), NumberInputModule, TranslateModule.forRoot()],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(UnitQuotasComponent);
