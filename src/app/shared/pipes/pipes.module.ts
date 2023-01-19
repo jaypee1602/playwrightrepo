@@ -23,6 +23,7 @@ import { UserRightsPipe } from './user-rights.pipe';
 import { PartnerIbanPipe } from './partner-iban.pipe';
 import { CategoryPipe } from './category.pipe';
 import { InfoUnitPipe } from './info-unit.pipe';
+import { DateTimePipe } from './date-time.pipe';
 
 @NgModule({
   declarations: [
@@ -50,6 +51,7 @@ import { InfoUnitPipe } from './info-unit.pipe';
     PartnerIbanPipe,
     CategoryPipe,
     InfoUnitPipe,
+    DateTimePipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -76,6 +78,7 @@ import { InfoUnitPipe } from './info-unit.pipe';
     PartnerIbanPipe,
     CategoryPipe,
     InfoUnitPipe,
+    DateTimePipe,
   ],
 })
 export class PipesModule {}

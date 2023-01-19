@@ -84,45 +84,36 @@ describe('InfoUnitsEffects', () => {
   // });
 
   describe('infoUnitStatusBumped', () => {
-    it(
-      'should call celebrate function',
-      waitForAsync(() => {
-        const action = InfoUnitStatusBumped({ infoUnit });
+    it('should call celebrate function', waitForAsync(() => {
+      const action = InfoUnitStatusBumped({ infoUnit });
 
-        actions$ = of(action);
+      actions$ = of(action);
 
-        effects.infoUnitStatusBumped$.subscribe(() => {
-          expect(notificationService.celebrate).toHaveBeenCalled();
-        });
-      }),
-    );
+      effects.infoUnitStatusBumped$.subscribe(() => {
+        expect(notificationService.celebrate).toHaveBeenCalled();
+      });
+    }));
   });
 
   describe('isStatusHigherThanAllowedToUser', () => {
-    it(
-      'should return false if infoUnit.status !== ASCERTAINED',
-      waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn(
-          (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
-        );
+    it('should return false if infoUnit.status !== ASCERTAINED', waitForAsync(() => {
+      effects.isStatusHigherThanAllowedToUser = jest.fn(
+        (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
+      );
 
-        infoUnit.status = InfoUnitStatusString.PRE_ASCERTAINED;
+      infoUnit.status = InfoUnitStatusString.PRE_ASCERTAINED;
 
-        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
-      }),
-    );
+      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
+    }));
 
-    it(
-      'should return true if infoUnit.status === ASCERTAINED',
-      waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn(
-          (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
-        );
+    it('should return true if infoUnit.status === ASCERTAINED', waitForAsync(() => {
+      effects.isStatusHigherThanAllowedToUser = jest.fn(
+        (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
+      );
 
-        infoUnit.status = InfoUnitStatusString.ASCERTAINED;
+      infoUnit.status = InfoUnitStatusString.ASCERTAINED;
 
-        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
-      }),
-    );
+      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
+    }));
   });
 });

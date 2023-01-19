@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { UtilsService } from '@app/core/services';
 import { ChartConfiguration, CoreChartOptions } from 'chart.js';
-import { _DeepPartialObject } from 'chart.js/dist/types/utils';
+import { _DeepPartialObject } from 'chart.js/types/utils';
 import { LINE_CHART_OPTION } from './chart-constants';
 
 export interface AmountChartData {

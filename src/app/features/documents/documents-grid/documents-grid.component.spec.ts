@@ -13,23 +13,21 @@ describe('DocumentsGridComponent', () => {
   let component: DocumentsGridComponent;
   let fixture: ComponentFixture<DocumentsGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [DocumentsGridComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          RefObjectSelectModule,
-          TranslateModule.forRoot(),
-          CategoriesSelectModule,
-          PartnersSelectModule,
-          UsersSelectModule,
-          StatusSelectModule,
-          TealUIModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [DocumentsGridComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        RefObjectSelectModule,
+        TranslateModule.forRoot(),
+        CategoriesSelectModule,
+        PartnersSelectModule,
+        UsersSelectModule,
+        StatusSelectModule,
+        TealUIModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DocumentsGridComponent);

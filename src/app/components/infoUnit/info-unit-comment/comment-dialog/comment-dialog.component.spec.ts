@@ -24,22 +24,20 @@ describe('CommentDialogComponent', () => {
   let component: CommentDialogComponent;
   let fixture: ComponentFixture<CommentDialogComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [CommentDialogComponent],
-        imports: [
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
-        providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }, UserService],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [CommentDialogComponent],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
+      providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }, UserService],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CommentDialogComponent);
