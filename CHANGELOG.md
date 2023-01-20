@@ -42,6 +42,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
 - fix: matching does not work [DWA-569-matching-doesnt-work]
 - Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
+- fix: workflow: error message blocking workflow process [DWA-601-workflow-loader-issue-on-error]
 
 ## [3.6.1] - 2022-12-15
 
