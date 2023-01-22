@@ -2,7 +2,8 @@
   <ng-container *ngIf="!(isLoading$ | async)">
    <div>
      <span class="title-balance">{{('views.dashBoard.balance' | translate)}}</span>
-     <span class="balance-amount">{{totalBalance}}€</span>
+     <span class="balance-amount">
+       {{(totalBalance ? totalBalance : 0) | localizedCurrency: 'EUR'}}</span>
    </div>
     <ul class="bank-account-widget">
       <ng-container *ngFor="let bank of bankData" >
