@@ -6,7 +6,13 @@ import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthFacadeService } from './auth-facade.service';
-import { SESSION_ERROR, SESSION_TERMINATED, TOKEN_RECEIVED } from '../constants/auth.constants';
+import {
+  LOGOUT,
+  SESSION_ERROR,
+  SESSION_TERMINATED,
+  TOKEN_ERROR,
+  TOKEN_RECEIVED,
+} from '../constants/auth.constants';
 import { SessionComponent } from '../session/session.component';
 
 @Injectable({
@@ -40,18 +46,7 @@ export class AuthService {
 
       this.authTokenEvents().subscribe(() => this.handleNewToken());
 
-      this.authSessionEvents().subscribe({
-        complete: () => {
-          this.dialog.open(SessionComponent, {
-            width: '92vw',
-            maxWidth: '92vw',
-            height: '92vh',
-            maxHeight: '92vh',
-            disableClose: true,
-            panelClass: ['session-modal'],
-          });
-        },
-      });
+      this.authSessionEvents().subscribe(() => ({ complete: () => this.openSessionExpiredDialog() }));
 
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then((isLoggedIn) => {
@@ -82,6 +77,17 @@ export class AuthService {
     return this.oauthService.hasValidAccessToken();
   }
 
+  public openSessionExpiredDialog() {
+    return this.dialog.open(SessionComponent, {
+      width: '92vw',
+      maxWidth: '92vw',
+      height: '92vh',
+      maxHeight: '92vh',
+      disableClose: true,
+      panelClass: ['session-modal'],
+    });
+  }
+
   private handleNewToken(): void {
     this._decodedAccessToken = this.oauthService.getAccessToken();
   }
@@ -108,7 +114,7 @@ export class AuthService {
 
   private authSessionEvents(): Observable<OAuthEvent> {
     return this.oauthService.events.pipe(
-      filter((event) => [SESSION_TERMINATED, SESSION_ERROR].includes(event.type)),
+      filter((event) => [SESSION_TERMINATED, SESSION_ERROR, TOKEN_ERROR, LOGOUT].includes(event.type)),
       take(1),
     );
   }

@@ -1,0 +1,13 @@
+<div class="col-sm-12 col-md-12 col-lg-12 column">
+  <do-balance-widget class="mb-3" [refObjectId]="refObjectId$ | async"></do-balance-widget>
+  <div class="custom-grid-row">
+    <div class=""></div>
+    <div class=""></div>
+    <div class=""></div>
+  </div>
+  <div class="custom-grid-row">
+    <do-partners-widget [partnerType]="partnerType.creditor"></do-partners-widget>
+    <do-partners-widget [partnerType]="partnerType.debtor"></do-partners-widget>
+    <do-bank-account-widget></do-bank-account-widget>
+  </div>
+</div>

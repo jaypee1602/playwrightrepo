@@ -8,14 +8,12 @@ describe('BuhaReviewGridComponent', () => {
   let component: BuhaReviewGridComponent;
   let fixture: ComponentFixture<BuhaReviewGridComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
-        declarations: [BuhaReviewGridComponent],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+      declarations: [BuhaReviewGridComponent],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(BuhaReviewGridComponent);

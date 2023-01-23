@@ -7,4 +7,6 @@ import { Component, Input } from '@angular/core';
 })
 export class CardViewComponent {
   @Input() public title: string;
+
+  @Input() public newWidget = false;
 }

@@ -10,19 +10,17 @@ describe('DateTypesComponent', () => {
   let component: DateTypesComponent;
   let fixture: ComponentFixture<DateTypesComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [DateTypesComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          MatNativeDateModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [DateTypesComponent],
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        MatNativeDateModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DateTypesComponent);

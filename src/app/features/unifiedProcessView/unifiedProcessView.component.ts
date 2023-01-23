@@ -416,8 +416,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             }
           });
 
-          const defaultInfoUnitId = taskStatusArray[params?.status][0]?.id || infoUnits[0]?.id;
-          const defaultInfoUnitStatus = taskStatusArray[params?.status][0]?.status || infoUnits[0]?.status;
+          const defaultInfoUnitId =
+            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.id) || infoUnits[0]?.id;
+          const defaultInfoUnitStatus =
+            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.status) ||
+            infoUnits[0]?.status;
 
           this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);

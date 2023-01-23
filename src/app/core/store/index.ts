@@ -3,7 +3,7 @@ import { Action, ActionReducer, ActionReducerMap, MetaReducer } from '@ngrx/stor
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
-import * as dashboard from '@app/features/dashboard';
+import * as dashboard from '@app/features/dashboard-new/dashboard-state';
 import { EntityState, EntityReducer, EntityEffects } from '@app/core/entities';
 import { environment } from '../../../environments/environment';
 import * as auth from './auth';

@@ -1,0 +1,23 @@
+<div class="partners-widget-wrapper">
+  <do-card-view [title]="title" [newWidget]="true">
+    <div class="total-amount">
+      <h4 class="total-amount-title">{{ 'views.dashBoard.inTotal' | translate }}</h4>
+      <p class="total-amount-value">{{ getTotalAmountSum | localizedCurrency }}</p>
+    </div>
+    <div class="wiget-content">
+      <div class="content-filter">
+        <h6 class="filter-title">{{ 'views.infoUnitGrid.partner' | translate }}</h6>
+        <div class="filter-action" (click)="sortItems()">
+          <i [class]="expanded ? 'mi-caret-up' : 'mi-caret-down'"></i>
+          {{ 'labels.amount' | translate }}
+        </div>
+      </div>
+      <ul *ngIf="getTotalAmountByRefId" class="content-list">
+        <li *ngFor="let account of getTotalAmountByRefId.amountCalculations | slice: 0:6" class="li-item">
+          <p class="li-item-name">{{ account.accountName}}</p>
+          <p class="li-item-value">{{ account.totalAmount | localizedCurrency: account.currency}}</p>
+        </li>
+      </ul>
+    </div>
+  </do-card-view>
+</div>

@@ -8,14 +8,12 @@ describe('MonthSelectComponent', () => {
   let component: MonthSelectComponent;
   let fixture: ComponentFixture<MonthSelectComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [MonthSelectComponent],
-        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [MonthSelectComponent],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MonthSelectComponent);

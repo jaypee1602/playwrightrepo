@@ -18,6 +18,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.6.2] - 2022-12-15
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+- feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
+- organization chart [DWA-563-organization-chart]
+- feat: sidebar: block 2: Offene Rechungen & Bankkontenübersicht [DWA-565-dashboard-sidebar-block-2]
+- feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: bank widget  [DWA-541-bank-widget)]
+- feat: user can select vat applicability on transaction assign [DWA-530-vat-dropdown-on-transaction-assign]
 
 ### Removed
 - Zahlugen page deleted [DWA-365-zahlungen-page]
@@ -31,6 +38,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - UStVA Monat should be equal to Bis [DWA-501-bis-field]
 - zahlen page get payments with statuses [DWA-333-get-all-status]
 - refObject ClientNumber validation [DWA-361-validation-input-numbers]
+- feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
+- fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
+- fix: matching does not work [DWA-569-matching-doesnt-work]
+- Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
+- fix: workflow: error message blocking workflow process [DWA-601-workflow-loader-issue-on-error]
+- fix: workflow: TaskStatusArray issue [DWA-510-fix-taskstatusarray-issue]
+- fix: Style: Update gutters for new widgets [DWA-539-DWA-540-DWA-541-update-gutters-for-widgets]
+
 
 ## [3.6.1] - 2022-12-15
 

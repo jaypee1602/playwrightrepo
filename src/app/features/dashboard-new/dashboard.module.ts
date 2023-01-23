@@ -1,11 +1,23 @@
 import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
+import { MatTabsModule } from '@angular/material/tabs';
 import { SharedModule } from '@app/shared/shared.module';
-import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar.component';
+
+import { DashboardRoutingModule } from './dashboard-routing.module';
+import { DashboardGeneralModule } from './dashboard-general/dashboard-general.module';
+import { DashboardRefObjectModule } from './dashboard-ref-object/dashboard-ref-object.module';
+
 import { DashboardComponent } from './dashboard.component';
+import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar.component';
+import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/dashboard-ref-object-tabs.component';
 
 @NgModule({
-  declarations: [DashboardComponent, DashboardSidebarComponent],
-  imports: [SharedModule, BrowserModule],
+  declarations: [DashboardComponent, DashboardSidebarComponent, DashboardRefObjectTabsComponent],
+  imports: [
+    SharedModule,
+    MatTabsModule,
+    DashboardGeneralModule,
+    DashboardRoutingModule,
+    DashboardRefObjectModule,
+  ],
 })
 export class DashboardModule {}

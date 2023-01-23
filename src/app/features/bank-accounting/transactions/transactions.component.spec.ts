@@ -19,28 +19,26 @@ describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
   let fixture: ComponentFixture<TransactionsComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TransactionsComponent, TransactionsGridComponent],
-        imports: [
-          HttpClientModule,
-          RouterModule.forRoot([]),
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          PaymentMethodSelectModule,
-          CashBookDetailsModule,
-          TranslateModule.forRoot(),
-          RefObjectSelectModule,
-        ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [TransactionsComponent, TransactionsGridComponent],
+      imports: [
+        HttpClientModule,
+        RouterModule.forRoot([]),
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        PaymentMethodSelectModule,
+        CashBookDetailsModule,
+        TranslateModule.forRoot(),
+        RefObjectSelectModule,
+      ],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TransactionsComponent);

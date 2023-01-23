@@ -46,7 +46,16 @@
               "o-ngx-tree",
               "chart.js",
               "webcola",
-              "dagre"
+              "dagre",
+              "moment",
+              "fast-sha256",
+              "mobile-drag-drop",
+              "mobile-drag-drop/scroll-behaviour",
+              "opentelemetry/api/build/src/propagation/NoopTextMapPropagator",
+              "@opentelemetry/api/build/src/propagation/NoopTextMapPropagator",
+              "@opentelemetry/exporter-trace-otlp-http/build/src/platform/browser/OTLPTraceExporter",
+              "opentelemetry/exporter-trace-otlp-http/build/src/platform/browser/OTLPTraceExporter",
+              "shimmer"
             ]
           },
           "configurations": {

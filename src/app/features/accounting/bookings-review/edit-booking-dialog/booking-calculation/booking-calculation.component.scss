@@ -47,7 +47,7 @@
       &_soll, &_haben, &_count {
         display: flex;
         gap: 16px;
-        justify-content: end;
+        justify-content: flex-end;
       }
     }
   }

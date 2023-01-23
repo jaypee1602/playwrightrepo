@@ -18,6 +18,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { TealUIModule } from '@teal-ui';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { NgChartsModule } from 'ng2-charts';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -30,6 +31,7 @@ import { MatchingTransactionsGridComponent } from './matching-transactions-grid/
 import { SummaryDialogComponent } from './summary-dialog/summary-dialog.component';
 import { FilePreviewComponent } from './file-preview/file-preview.component';
 import { DocumentActivitiesComponent } from './document-activities/document-activities.component';
+import { DashboardChartWidgetComponent } from './dashboard-chart-widget/dashboard-chart-widget.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -44,6 +46,7 @@ const COMPONENTS_TO_EXPORT = [
   SummaryDialogComponent,
   FilePreviewComponent,
   DocumentActivitiesComponent,
+  DashboardChartWidgetComponent,
 ];
 
 @NgModule({
@@ -52,6 +55,7 @@ const COMPONENTS_TO_EXPORT = [
   imports: [
     CommonModule,
     FormsModule,
+    NgChartsModule,
     ReactiveFormsModule,
     MatInputModule,
     MatAutocompleteModule,

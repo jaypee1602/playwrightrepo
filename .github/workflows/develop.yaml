@@ -1,3 +1,4 @@
+---
 name: Publish and Deploy Snapshot
 
 on:
@@ -121,5 +122,5 @@ jobs:
           SLACK_COLOR: ${{ job.status }}
           SLACK_ICON: https://app.do24.eu/favicon-96.png
           SLACK_TITLE: 'Snapshot: new frontend has been deployed'
-          SLACK_MESSAGE: A new Frontend is availalbe at https://dev.do24.eu/.
+          SLACK_MESSAGE: A new Frontend is available at https://dev.do24.eu/.
           SLACK_FOOTER: ''

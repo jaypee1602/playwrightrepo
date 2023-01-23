@@ -1,7 +1,7 @@
-<mat-card>
+<mat-card [ngClass]="{'new-widget-box-shadow': newWidget}">
   <mat-card-header>
     <mat-card-title>
-      <div class="title-text">{{title}}</div>
+      <div class="title-text" [ngClass]="{'title-text-new': newWidget}">{{title}}</div>
     </mat-card-title>
   </mat-card-header>
   <mat-card-content>
