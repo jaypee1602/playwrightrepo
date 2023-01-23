@@ -43,6 +43,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching does not work [DWA-569-matching-doesnt-work]
 - Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
 - fix: workflow: error message blocking workflow process [DWA-601-workflow-loader-issue-on-error]
+- fix: workflow: TaskStatusArray issue [DWA-510-fix-taskstatusarray-issue]
 
 ## [3.6.1] - 2022-12-15
 
