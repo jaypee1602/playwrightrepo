@@ -100,7 +100,7 @@
                            type="number"
                            oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');
                                     if (+this.value > +this.max) this.value = this.value.substring(0, this.value.length - 1);"
-                           max="147483647"
+                           max="2147483647"
                            placeholder="{{'views.refObject.consultantNumber' | translate}}"
                            [value]="refObject.controls.consultantNumber.value" formControlName="consultantNumber">
                   </mat-form-field>
@@ -112,7 +112,7 @@
                            type="number"
                            oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');
                                    if (+this.value > +this.max) this.value = this.value.substring(0, this.value.length - 1);"
-                           max="147483647"
+                           max="2147483647"
                            placeholder="{{('views.refObject.clientNumber' | translate)}}"
                            [value]="refObject.controls.clientNumber.value" formControlName="clientNumber">
                   </mat-form-field>
