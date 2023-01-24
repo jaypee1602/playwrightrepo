@@ -374,7 +374,7 @@ export class FormService {
       const oppositeTarget = !isReversed ? debitPositions : creditPositions;
       if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
         if (!isReverseChargeBooking) {
-          target[0].amount += ustNumber;
+          target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
           oppositeTarget[0].amount += ustDiff;
         } else {
           oppositeTarget[0].amount = target[0].amount + ustDiff;
