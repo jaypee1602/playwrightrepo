@@ -3,11 +3,11 @@
 }
 
 .dashboard-sidebar {
-    max-width: 221px;
+    min-width: 237px;
+    max-width: 237px;
     width: 100%;
     min-height: 100%;
     padding: 16px;
-    padding-bottom: 0;
     border-radius: 8px;
     background-color: white;
 }
@@ -15,7 +15,7 @@
 .sidebar-title {
     font-size: 16px;
     letter-spacing: 0.2px;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 16px;
 }
 
