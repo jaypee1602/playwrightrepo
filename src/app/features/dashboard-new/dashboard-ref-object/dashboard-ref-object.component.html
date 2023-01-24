@@ -1,13 +1,13 @@
-<div class="col-sm-12 col-md-12 col-lg-12 column px-0">
-  <do-balance-widget class="mb-3" [refObjectId]="refObjectId$ | async"></do-balance-widget>
-  <div class="custom-grid-row">
-    <div class=""></div>
-    <div class=""></div>
-    <div class=""></div>
-  </div>
-  <div class="custom-grid-row">
+<div class="widgets-wrapper">
+  <do-balance-widget [refObjectId]="refObjectId$ | async"></do-balance-widget>
+  <div class="widgets-wrapper_custom-grid-row">
     <do-partners-widget [partnerType]="partnerType.creditor"></do-partners-widget>
     <do-partners-widget [partnerType]="partnerType.debtor"></do-partners-widget>
     <do-bank-account-widget></do-bank-account-widget>
+  </div>
+  <div class="widgets-wrapper_custom-grid-row">
+    <do-ref-object-earn-widget></do-ref-object-earn-widget>
+    <do-assets-structure-widget></do-assets-structure-widget>
+    <div></div>
   </div>
 </div>
