@@ -18,6 +18,8 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
 
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
+  @Output() displaySummary = new EventEmitter();
+
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
       clearSelection.pipe(untilDestroyed(this)).subscribe(() => {
@@ -66,5 +68,9 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
       'totalAmount',
       'action',
     ];
+  }
+
+  public onDisplaySummary(paymentInstance: PaymentInstance): void {
+    this.displaySummary.emit(paymentInstance);
   }
 }

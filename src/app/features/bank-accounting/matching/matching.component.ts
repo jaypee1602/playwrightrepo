@@ -20,6 +20,7 @@ import { FilterNames, MatchingDifferenceAction } from '@app/constants';
 import { map } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { InfoUnitSummaryService } from '@app/core/services';
 
 @UntilDestroy()
 @Component({
@@ -67,6 +68,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
     private changeRef: ChangeDetectorRef,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
+    private infoUnitSummaryService: InfoUnitSummaryService,
   ) {}
 
   public ngOnInit(): void {
@@ -197,5 +199,16 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   public onNotPaidPaymentInstance(id: number): void {
     this.paymentInstanceFacadeService.notPayPaymentInstance(id);
+  }
+
+  public onDisplaySummary(paymentInstance: PaymentInstance) {
+    if (paymentInstance?.informationUnitId) {
+      this.infoUnitFacadeService
+        .getInfoUnitById(paymentInstance?.informationUnitId)
+        .pipe(untilDestroyed(this))
+        .subscribe((informationUnit: InformationUnit) => {
+          this.infoUnitSummaryService.openSummaryDialog(informationUnit);
+        });
+    }
   }
 }
