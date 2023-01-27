@@ -10,7 +10,7 @@
 .chart-container {
   display: block;
   text-align: center;
-  overflow-y: scroll;
+  overflow-y: auto;
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0px 1px 2px #AEB9D5;
@@ -45,12 +45,14 @@
         color: #04403d;
         text-align: left;
         white-space: nowrap;
+        font-weight: 500;
       }
 
       .do-chart-description {
         color: #5c7372;
         font-size: 12px;
         text-align: left;
+        font-weight: 500;
       }
     }
   }
@@ -73,9 +75,18 @@
   display: none;
 }
 
-.ng13-org-chart-entity-border {
-  border-left: 1px solid #b2bfbf;
-  border-top: 1px solid #b2bfbf;
+.ng13-org-chart-connector-container {
+  .ng13-org-chart-entity-border {
+    border-left: 1px solid #B2BFBF;
+    border-top: 1px solid #B2BFBF;
+  }
+}
+
+.ng13-org-chart-entity {
+  .ng13-org-chart-entity-border {
+    border-left: 1px solid #B2BFBF;
+    border-top: 1px solid #B2BFBF;
+  }
 }
 
 
