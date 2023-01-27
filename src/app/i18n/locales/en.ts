@@ -218,6 +218,7 @@ export const en = {
       resultAfterTaxes: 'Result after taxes',
       ownAssets: 'Own assets',
       assetStructure: 'Asset structure',
+      today: 'Today',
       structureWidget: {
         EBIT: 'EBIT',
         gross_profit: 'Gross Profit',

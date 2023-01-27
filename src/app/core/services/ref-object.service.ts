@@ -1,13 +1,26 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, map, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { UtilsService, ApiService, StoreService, RefObjectsApiService } from '@app/core/services';
-import { getRefObjectsAll, getRefObjectsLoading, getRefObjectsAccountsLoading } from '@app/core/entities';
-import { RefObjActions } from '@app/core/entities/refObjects';
+import { UtilsService, StoreService, RefObjectsApiService } from '@app/core/services';
+import {
+  getRefObjectsAll,
+  getRefObjectsLoading,
+  getrefObjectsWinAmounts,
+  getRefObjectAmountsByType,
+  getRefObjectsAccountsLoading,
+  getRefObjectsAmountsCalculationLoading,
+} from '@app/core/entities';
+import {
+  clearRefObjectAmountsCalculation,
+  loadRefObjectAmountsCalculation,
+  RefObjActions,
+} from '@app/core/entities/refObjects';
 import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
-import { NodeTypeIds, RefObject } from '../models';
+import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
+import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
+import { NodeTypeIds, RefObject, RefObjectsAmounts } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +37,6 @@ export class RefObjectService {
   constructor(
     private utilsService: UtilsService,
     private store: Store<State>,
-    private apiService: ApiService,
     private refObjectsApiService: RefObjectsApiService,
     private storeService: StoreService,
   ) {
@@ -93,5 +105,77 @@ export class RefObjectService {
 
   public getAllRefObjects(): Observable<RefObject[]> {
     return this.store.select(getRefObjectsAll);
+  }
+
+  public loadRefObjectAmountsCalculation(
+    endDate: string,
+    startDate: string,
+    refObjectAmountTypes: RefObjectAmountTypes,
+    refObjectId?: number,
+  ): void {
+    this.store.dispatch(
+      loadRefObjectAmountsCalculation({ refObjectId, endDate, startDate, refObjectAmountTypes }),
+    );
+  }
+
+  public getrefObjectsWinAmounts(): Observable<AmountChartData[]> {
+    return this.store
+      .select(getrefObjectsWinAmounts)
+      .pipe(
+        map((refObjectsWinAmount) =>
+          refObjectsWinAmount.map((refObjectWinAmount) =>
+            this.getrefObjectAmountsCalculation(refObjectWinAmount),
+          ),
+        ),
+      );
+  }
+
+  public getRefObjectWinAmount(): Observable<AmountChartData | null> {
+    return this.store
+      .select(getRefObjectAmountsByType('refObjectWinAmount'))
+      .pipe(
+        map((refObjectWinAmount) =>
+          refObjectWinAmount ? this.getrefObjectAmountsCalculation(refObjectWinAmount) : null,
+        ),
+      );
+  }
+
+  public getRefObjectCostAmount(): Observable<AmountChartData | null> {
+    return this.store
+      .select(getRefObjectAmountsByType('refObjectCostAmount'))
+      .pipe(
+        map((refObjectCostAmount) =>
+          refObjectCostAmount ? this.getrefObjectAmountsCalculation(refObjectCostAmount) : null,
+        ),
+      );
+  }
+
+  public getRefObjectRevenueAmount(): Observable<AmountChartData | null> {
+    return this.store
+      .select(getRefObjectAmountsByType('refObjectRevenueAmount'))
+      .pipe(
+        map((refObjectRevenueAmount) =>
+          refObjectRevenueAmount ? this.getrefObjectAmountsCalculation(refObjectRevenueAmount) : null,
+        ),
+      );
+  }
+
+  public getRefObjectsAmountsCalculationLoading(): Observable<boolean> {
+    return this.store.select(getRefObjectsAmountsCalculationLoading);
+  }
+
+  public clearRefObjectAmountsCalculation(): void {
+    this.store.dispatch(clearRefObjectAmountsCalculation());
+  }
+
+  private getrefObjectAmountsCalculation(refObjectAmounts: RefObjectsAmounts): AmountChartData {
+    const { monthlyAmounts, ...rest } = refObjectAmounts;
+    return {
+      ...rest,
+      yearRatePeriod: {
+        months: Object.keys(monthlyAmounts).map((month) => Number(month.slice(6))),
+        amounts: Object.values(monthlyAmounts),
+      },
+    };
   }
 }

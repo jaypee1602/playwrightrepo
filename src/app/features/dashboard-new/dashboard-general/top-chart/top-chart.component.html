@@ -1,7 +1,7 @@
 <div class="top-charts">
   <do-dashboard-chart-widget
-    *ngFor="let data of mockTopChartData"
-    [title]="data?.id | refObjectName"
+    *ngFor="let data of refObjectsWinAmounts$ | async"
+    [title]="data.refObjectId | refObjectName"
     [chartData]="data"
     borderColor="#6C9190"
     backgroundColor="rgba(6, 89, 85, 0.25)">

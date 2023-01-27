@@ -1,6 +1,6 @@
 <div class="top-chart">
   <h3 class="top-chart_title">{{title}}</h3>
-  <h4 class="top-chart_amount">{{chartData?.amount | localizedCurrency}}</h4>
+  <h4 class="top-chart_amount">{{chartData?.totalAmount | localizedCurrency}}</h4>
   <div class="top-chart_difference">
     <div class="top-chart_difference_number" [ngClass]="{'negative': !growthRateDynamics}">
       <i [class]="growthRateDynamics ? 'mi-arrow-up' : 'mi-arrow-down'"></i>
@@ -21,9 +21,7 @@
     </div>
     <div class="top-chart_graphics_labels">
       <p translate>months.{{chartData?.yearRatePeriod?.months[0]}} <span>{{currentYear}}</span></p>
-      <p translate>months.{{chartData?.yearRatePeriod?.months[
-         chartData?.yearRatePeriod?.months?.length - 1
-        ]}} <span>{{currentYear}}</span> </p>
+      <p translate>views.dashBoard.today</p>
     </div>
   </div>
 </div>

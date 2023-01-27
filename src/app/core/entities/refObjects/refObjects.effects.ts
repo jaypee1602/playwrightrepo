@@ -159,6 +159,24 @@ export class RefObjEffects {
     ),
   );
 
+  getRefObjecstAmountsCalculation$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(RefObjActions.loadRefObjectAmountsCalculation),
+      mergeMap(({ refObjectId, startDate, endDate, refObjectAmountTypes }) =>
+        this.refObjectsApiService
+          .getRefObjecstAmountsCalculation(endDate, startDate, refObjectAmountTypes, refObjectId)
+          .pipe(
+            map((result) => {
+              return result?.refObjectsAmountsCalculation
+                ? RefObjActions.LoadRefObjectsAmountsCalculationSuccess(result)
+                : RefObjActions.LoadRefObjectAmountsCalculationSuccess(result);
+            }),
+            catchError((error) => of(RefObjActions.LoadRefObjecstAmountsCalculationFail({ error }))),
+          ),
+      ),
+    ),
+  );
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,

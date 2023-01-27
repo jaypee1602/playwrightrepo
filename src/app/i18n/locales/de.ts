@@ -219,6 +219,7 @@ export const de = {
       resultAfterTaxes: 'Ergebnis nach Steuern',
       ownAssets: 'Eigenes Vermögen',
       assetStructure: 'Vermögensstruktur',
+      today: 'Heute',
       structureWidget: {
         EBIT: 'EBIT',
         gross_profit: 'Rohertrag',

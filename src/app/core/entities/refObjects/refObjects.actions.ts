@@ -1,6 +1,13 @@
 import { createAction, props } from '@ngrx/store';
-import { Account, RefObject, TotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
+import {
+  Account,
+  RefObject,
+  TotalsDescriptor,
+  AccountAmountsCalculation,
+  RefObjectsAmountsCalculation,
+} from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
 
 export const RefObjLoad = createAction('[RefObjects API] Load RefObjects');
 
@@ -173,6 +180,33 @@ export const RefObjLoadAfterBatchSaving = createAction(
   '[RefObjects API] Load RefObjects After Batch RefObjects Saving',
 );
 
+export const loadRefObjectAmountsCalculation = createAction(
+  '[RefObjects API] Load Amounts By Type',
+  props<{
+    endDate: string;
+    startDate: string;
+    refObjectAmountTypes: RefObjectAmountTypes;
+    refObjectId?: number;
+  }>(),
+);
+
+export const LoadRefObjectsAmountsCalculationSuccess = createAction(
+  '[RefObjects API] Load Ref Objects Amounts  Success',
+  props<{ refObjectsAmountsCalculation: RefObjectsAmountsCalculation[] }>(),
+);
+
+export const LoadRefObjectAmountsCalculationSuccess = createAction(
+  '[RefObjects API] Load Ref Object Amounts  Success',
+  props<{ refObjectAmountsCalculation: RefObjectsAmountsCalculation }>(),
+);
+
+export const LoadRefObjecstAmountsCalculationFail = createAction(
+  '[RefObjects API] Load Ref Objects Amounts Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const clearRefObjectAmountsCalculation = createAction('[RefObjects API] Clear Ref Object Amounts');
+
 export const RefObjActions = {
   getAllSpecificAccounts,
   batchBookingAccountsLoad,
@@ -208,4 +242,9 @@ export const RefObjActions = {
   loadGuvAccounts,
   loadGuvAccountsSuccess,
   loadGuvAccountsFail,
+  loadRefObjectAmountsCalculation,
+  LoadRefObjectsAmountsCalculationSuccess,
+  LoadRefObjectAmountsCalculationSuccess,
+  LoadRefObjecstAmountsCalculationFail,
+  clearRefObjectAmountsCalculation,
 };
