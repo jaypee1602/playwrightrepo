@@ -1,22 +1,22 @@
 <div class="balance-widgets">
   <do-dashboard-chart-widget
-    *ngIf="refObjectWinAmount$ | async as refObjectWinAmount"
-    [title]="refObjectWinAmount?.refObjectId | refObjectName"
-    [chartData]="refObjectWinAmount"
+    [title]="(refObjectWinAmount$ | async)?.refObjectId | refObjectName"
+    [chartData]="refObjectWinAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
     borderColor="#6C9190"
     backgroundColor="rgba(6, 89, 85, 0.25)">
   </do-dashboard-chart-widget>
   <do-dashboard-chart-widget
-    *ngIf="refObjectRevenueAmount$ | async as refObjectRevenueAmount"
     title="Umsatz"
-    [chartData]="refObjectRevenueAmount"
+    [chartData]="refObjectRevenueAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
     borderColor="#6C9190"
     backgroundColor="rgba(6, 89, 85, 0.25)">
   </do-dashboard-chart-widget>
   <do-dashboard-chart-widget
-    *ngIf="refObjectCostAmount$ | async as refObjectCostAmount"
     title="Kosten"
-    [chartData]="refObjectCostAmount"
+    [chartData]="refObjectCostAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
     borderColor="#FFAC80"
     backgroundColor="#FFCDB3">
   </do-dashboard-chart-widget>

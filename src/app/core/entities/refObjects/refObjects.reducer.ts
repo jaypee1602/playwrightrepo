@@ -208,7 +208,7 @@ const reducer = createReducer(
     return {
       ...state,
       refObjectsAmountsCalculation,
-      isLoading: false,
+      refObjectAmountsCalculationLoading: false,
     };
   }),
   on(RefObjActions.LoadRefObjectAmountsCalculationSuccess, (state, { refObjectAmountsCalculation }) => ({
