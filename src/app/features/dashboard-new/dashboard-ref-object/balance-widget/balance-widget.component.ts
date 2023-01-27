@@ -9,6 +9,8 @@ import { Observable } from 'rxjs';
   styleUrls: ['./balance-widget.component.scss'],
 })
 export class BalanceWidgetComponent implements OnInit {
+  public isRefObjectAmountLoading$: Observable<boolean>;
+
   public refObjectWinAmount$: Observable<AmountChartData>;
 
   public refObjectCostAmount$: Observable<AmountChartData>;
@@ -21,5 +23,6 @@ export class BalanceWidgetComponent implements OnInit {
     this.refObjectWinAmount$ = this.refObjectService.getRefObjectWinAmount();
     this.refObjectCostAmount$ = this.refObjectService.getRefObjectCostAmount();
     this.refObjectRevenueAmount$ = this.refObjectService.getRefObjectRevenueAmount();
+    this.isRefObjectAmountLoading$ = this.refObjectService.getRefObjectsAmountsCalculationLoading();
   }
 }

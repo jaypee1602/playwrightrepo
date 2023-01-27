@@ -28,6 +28,8 @@ export class DashboardChartWidgetComponent implements OnInit {
 
   @Input() public chartData: AmountChartData;
 
+  @Input() public isLoading: boolean;
+
   public growthRateDynamics: boolean;
 
   public lineChartData: ChartConfiguration<'line'>['data'];
@@ -40,8 +42,10 @@ export class DashboardChartWidgetComponent implements OnInit {
 
   public ngOnInit(): void {
     this.lineChartOptions = LINE_CHART_OPTION;
-    this.growthRateDynamics = this.getGrowthRateDynamics(this.chartData);
-    this.lineChartData = this.createlineChart(this.chartData, this.borderColor, this.backgroundColor);
+    this.growthRateDynamics = this.chartData ? this.getGrowthRateDynamics(this.chartData) : false;
+    this.lineChartData = this.chartData
+      ? this.createlineChart(this.chartData, this.borderColor, this.backgroundColor)
+      : null;
   }
 
   private createlineChart(

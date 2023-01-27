@@ -88,6 +88,42 @@
     }
 
   }
+}
 
+.top-chart-ghost {
+  min-height: 200px;
 
+  &_title {
+    margin-bottom: 8px;
+    min-width: 70%;
+    width: 70%;
+    min-height: 15px;
+    border-radius: 5px;
+    animation: ghost-loading 1s linear infinite alternate;
+  }
+
+  &_sub_title {
+    min-width: 90%;
+    width: 90%;
+    min-height: 15px;
+    margin-bottom: 16px;
+    border-radius: 5px;
+    animation: ghost-loading 1s linear infinite alternate;
+  }
+
+  &_content {
+    min-width: 100%;
+    min-height: 100px;
+    animation: ghost-loading 1s linear infinite alternate;
+    border-radius: 5px;
+  }
+}
+
+@keyframes ghost-loading {
+  0% {
+    background-color: hsl(200, 20%, 80%);
+  }
+  100% {
+    background-color: hsl(200, 20%, 95%);
+  }
 }

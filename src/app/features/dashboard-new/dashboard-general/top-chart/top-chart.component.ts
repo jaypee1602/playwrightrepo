@@ -9,11 +9,14 @@ import { Observable } from 'rxjs';
   styleUrls: ['./top-chart.component.scss'],
 })
 export class TopChartComponent implements OnInit {
+  public isRefObjectsWinAmountsLoading$: Observable<boolean>;
+
   public refObjectsWinAmounts$: Observable<AmountChartData[]>;
 
   constructor(private refObjectService: RefObjectService) {}
 
   public ngOnInit(): void {
     this.refObjectsWinAmounts$ = this.refObjectService.getrefObjectsWinAmounts();
+    this.isRefObjectsWinAmountsLoading$ = this.refObjectService.getRefObjectsAmountsCalculationLoading();
   }
 }
