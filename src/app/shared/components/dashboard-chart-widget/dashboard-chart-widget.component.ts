@@ -5,8 +5,8 @@ import { _DeepPartialObject } from 'chart.js/types/utils';
 import { LINE_CHART_OPTION } from './chart-constants';
 
 export interface AmountChartData {
-  id: number;
-  amount: number;
+  refObjectId: number;
+  totalAmount: number;
   growthRate: number;
   yearRatePeriod: {
     months: number[];

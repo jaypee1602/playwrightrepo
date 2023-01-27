@@ -1,22 +1,22 @@
-<div class="balance-widgets" *ngIf="refObjectId">
+<div class="balance-widgets">
   <do-dashboard-chart-widget
-    *ngFor="let data of mockWinAmountWidget"
-    [title]="data?.id | refObjectName"
-    [chartData]="data"
+    *ngIf="refObjectWinAmount$ | async as refObjectWinAmount"
+    [title]="refObjectWinAmount?.refObjectId | refObjectName"
+    [chartData]="refObjectWinAmount"
     borderColor="#6C9190"
     backgroundColor="rgba(6, 89, 85, 0.25)">
   </do-dashboard-chart-widget>
   <do-dashboard-chart-widget
-    *ngFor="let data of mockRevenueAmountWidget"
+    *ngIf="refObjectRevenueAmount$ | async as refObjectRevenueAmount"
     title="Umsatz"
-    [chartData]="data"
+    [chartData]="refObjectRevenueAmount"
     borderColor="#6C9190"
     backgroundColor="rgba(6, 89, 85, 0.25)">
   </do-dashboard-chart-widget>
   <do-dashboard-chart-widget
-    *ngFor="let data of mockCostAmountWidget"
+    *ngIf="refObjectCostAmount$ | async as refObjectCostAmount"
     title="Kosten"
-    [chartData]="data"
+    [chartData]="refObjectCostAmount"
     borderColor="#FFAC80"
     backgroundColor="#FFCDB3">
   </do-dashboard-chart-widget>

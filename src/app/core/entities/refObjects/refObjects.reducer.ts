@@ -1,6 +1,12 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
-import { Account, RefObject, TotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
+import {
+  Account,
+  RefObject,
+  TotalsDescriptor,
+  AccountAmountsCalculation,
+  RefObjectsAmountsCalculation,
+} from '@app/core/models';
 import { TAX_ACCOUNT_NUMBERS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
@@ -17,6 +23,9 @@ export interface RefObjectsState extends EntityState<RefObject> {
   accountCategories: Dictionary<TotalsDescriptor[]>;
   commonAccounts: Account[];
   taxAccounts: Account[];
+  refObjectAmountsCalculationLoading: boolean;
+  refObjectAmountsCalculation: RefObjectsAmountsCalculation;
+  refObjectsAmountsCalculation: RefObjectsAmountsCalculation[];
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
@@ -32,6 +41,9 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   guvAccountTotals: {},
   commonAccounts: [],
   taxAccounts: null,
+  refObjectsAmountsCalculation: [],
+  refObjectAmountsCalculation: null,
+  refObjectAmountsCalculationLoading: false,
 });
 
 const getAccounts = (accounts) => {
@@ -192,6 +204,31 @@ const reducer = createReducer(
       };
     },
   ),
+  on(RefObjActions.LoadRefObjectsAmountsCalculationSuccess, (state, { refObjectsAmountsCalculation }) => {
+    return {
+      ...state,
+      refObjectsAmountsCalculation,
+      isLoading: false,
+    };
+  }),
+  on(RefObjActions.LoadRefObjectAmountsCalculationSuccess, (state, { refObjectAmountsCalculation }) => ({
+    ...state,
+    refObjectAmountsCalculation,
+    refObjectAmountsCalculationLoading: false,
+  })),
+  on(RefObjActions.loadRefObjectAmountsCalculation, (state) => ({
+    ...state,
+    refObjectAmountsCalculationLoading: true,
+  })),
+  on(RefObjActions.LoadRefObjecstAmountsCalculationFail, (state) => ({
+    ...state,
+    refObjectAmountsCalculationLoading: false,
+  })),
+  on(RefObjActions.clearRefObjectAmountsCalculation, (state) => ({
+    ...state,
+    refObjectAmountsCalculation: null,
+    refObjectAmountsCalculationLoading: false,
+  })),
 );
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action): RefObjectsState {
