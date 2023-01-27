@@ -3,7 +3,6 @@ import { Observable, combineLatest } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { InfoUnitService } from '@app/core/services';
 import {
   JournalEntry,
   JournalEntryStatus,
@@ -79,7 +78,6 @@ export class BookingsReviewComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private infoUnitService: InfoUnitService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,

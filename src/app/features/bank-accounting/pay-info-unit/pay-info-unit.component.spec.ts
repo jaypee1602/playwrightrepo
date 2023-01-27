@@ -21,33 +21,31 @@ describe('PayInfoUnitComponent', () => {
   let component: PayInfoUnitComponent;
   let fixture: ComponentFixture<PayInfoUnitComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PayInfoUnitComponent],
-        imports: [
-          HttpClientModule,
-          NoopAnimationsModule,
-          RouterModule.forRoot([]),
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          InfoUnitGridModule,
-          PaymentsModule,
-          TranslateModule.forRoot(),
-          RefObjectSelectModule,
-          TealUIModule,
-        ],
-        providers: [
-          { provide: APP_BASE_HREF, useValue: '/' },
-          FinApiService,
-          { provide: WINDOW, useValue: {} },
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PayInfoUnitComponent],
+      imports: [
+        HttpClientModule,
+        NoopAnimationsModule,
+        RouterModule.forRoot([]),
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        InfoUnitGridModule,
+        PaymentsModule,
+        TranslateModule.forRoot(),
+        RefObjectSelectModule,
+        TealUIModule,
+      ],
+      providers: [
+        { provide: APP_BASE_HREF, useValue: '/' },
+        FinApiService,
+        { provide: WINDOW, useValue: {} },
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PayInfoUnitComponent);

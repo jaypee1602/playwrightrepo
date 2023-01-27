@@ -16,6 +16,7 @@ import {
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { StoreService } from '@app/core/services';
 import { map } from 'rxjs/operators';
+import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
 import { environment } from '../../../../environments/environment';
 
 type DeleteResponse = { message: string; errors: string[] };
@@ -310,5 +311,28 @@ export class RefObjectsApiService {
     return this.http
       .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers/prepare`, fd)
       .pipe(map((data: { importData: ImportData }) => data.importData));
+  }
+
+  public getRefObjecstAmountsCalculation(
+    endDate: string,
+    startDate: string,
+    refObjectAmountTypes: RefObjectAmountTypes,
+    refObjectId?,
+  ): Observable<any> {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    if (refObjectAmountTypes) {
+      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+      Array.isArray(refObjectAmountTypes)
+        ? (params = params.append('refObjectAmountTypes', refObjectAmountTypes.join(', ')))
+        : (params = params.set('refObjectAmountTypes', refObjectAmountTypes));
+    }
+    const amountsByTypeUrl = refObjectId ? `${refObjectId}/amounts` : 'amounts';
+    return this.http.get(`${environment.api().refObjectsApi}/${amountsByTypeUrl}`, { params });
   }
 }

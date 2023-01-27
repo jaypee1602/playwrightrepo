@@ -17,26 +17,24 @@ describe('CostCentersComponent', () => {
   let component: CostCentersComponent;
   let fixture: ComponentFixture<CostCentersComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          RefObjectSelectModule,
-          CardViewModule,
-          CardViewModule,
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          TranslateModule.forRoot(),
-          TealUIModule,
-        ],
-        declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        RefObjectSelectModule,
+        CardViewModule,
+        CardViewModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        TranslateModule.forRoot(),
+        TealUIModule,
+      ],
+      declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CostCentersComponent);

@@ -9,15 +9,13 @@ describe('TasksNotificationsComponent', () => {
   let component: TasksNotificationsComponent;
   let fixture: ComponentFixture<TasksNotificationsComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        providers: [TasksNotificationsService],
-        declarations: [TasksNotificationsComponent],
-        imports: [BrowserAnimationsModule, SharedTestModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      providers: [TasksNotificationsService],
+      declarations: [TasksNotificationsComponent],
+      imports: [BrowserAnimationsModule, SharedTestModule.forRoot()],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TasksNotificationsComponent);

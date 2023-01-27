@@ -1,8 +1,36 @@
 :host {
+  &::ng-deep circle {
+    stroke: white;
+  }
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.notification-title {
   display: flex;
   align-items: center;
 }
 
 .notification-message {
+  margin-bottom: 0;
   margin-left: 10px;
+  font-size: 18px;
+  line-height: 23px;
+}
+
+.notification-close {
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.notification-description {
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+  letter-spacing: 0.2px;
 }

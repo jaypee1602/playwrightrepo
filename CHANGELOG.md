@@ -15,6 +15,48 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.6.2] - 2022-01-27
+### Added
+- feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
+- feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
+- organization chart [DWA-563-organization-chart]
+- feat: sidebar: block 2: Offene Rechungen & Bankkontenübersicht [DWA-565-dashboard-sidebar-block-2]
+- feat: creditors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: debitors widget [DWA-539-DWA-540-create-partners-widget]
+- feat: bank widget  [DWA-541-bank-widget)]
+- feat: user can select vat applicability on transaction assign [DWA-530-vat-dropdown-on-transaction-assign]
+- feat: InfoUnit modal on matching page [DWA-554-transaction-doc-info]
+- feat: balance widget [DWA-538-balance-widget]
+- feat: top chart widget [DWA-562-top-chart]
+- feat: unit tab [DWA-559-unit-tab]
+- feat: assets structure widget design [DWA-543-assets-structure-widget]
+- what did I earn? widget design [DWA-542-what-did-I-earn-widget]
+### Removed
+- Zahlugen page deleted [DWA-365-zahlungen-page]
+
+### Fixed
+- workflow: credit debit sum up [DWA-532-cred-deb-sum]
+- fix: workflow: preview of previous info unit opens after upload another file [DWA-510-update-info-unit-selection]
+- fix: document upload button [DWA-418-upload-button-styles]
+- fix: old "edit" icon design [DWA-419-edit-button]
+- fix: show bank import notification [DWA-363-bank-import-notification]
+- UStVA Monat should be equal to Bis [DWA-501-bis-field]
+- zahlen page get payments with statuses [DWA-333-get-all-status]
+- refObject ClientNumber validation [DWA-361-validation-input-numbers]
+- feat: sidebar: block 1: Meine Aufgaben. Fix clickable area radius [DWA-564-sidebar-block-1-clickable-area]
+- fix: workflow: changing the data in the "Ust-Bet*" field for RC, IG Erw [DWA-566-ust-bet-disable-state-update] 
+- fix: matching does not work [DWA-569-matching-doesnt-work]
+- Fix: Style: Update font family for new widgets [DWA-539-DWA-540-DWA-541-update-font-for-widgets]
+- fix: workflow: error message blocking workflow process [DWA-601-workflow-loader-issue-on-error]
+- fix: workflow: TaskStatusArray issue [DWA-510-fix-taskstatusarray-issue]
+- fix: Style: Update gutters for new widgets [DWA-539-DWA-540-DWA-541-update-gutters-for-widgets]
+- fix: Style: General style fixes for new dashboard components [new-dashboard-widget-general-fixes]
+- fix: workflow wum up [DWA-609-workflow]
+- fix: dashboard layout responseive [DWA-646-chart-responsive]
+
+### Changed
+- replace icon button with button with label on booking review modal [DWA-471-booking-review-modal-icons]
+
 ## [3.6.1] - 2022-12-15
 
 ### Added
@@ -71,6 +113,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Internal 
 - add resource limits [DEVOPS-20]
+- resolve all peer dependencies
 
 
 ### Dependency updates 

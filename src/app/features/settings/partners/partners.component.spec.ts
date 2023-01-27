@@ -14,21 +14,19 @@ describe('PartnersComponent', () => {
   let component: PartnersComponent;
   let fixture: ComponentFixture<PartnersComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          PartnerFieldsModule,
-          CardViewModule,
-          TealUIModule,
-        ],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
+      imports: [
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        PartnerFieldsModule,
+        CardViewModule,
+        TealUIModule,
+      ],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PartnersComponent);

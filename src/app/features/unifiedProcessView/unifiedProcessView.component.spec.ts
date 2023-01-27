@@ -20,30 +20,28 @@ describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
   let fixture: ComponentFixture<UnifiedProcessViewComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [UnifiedProcessViewComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          MatDialogModule,
-          MatSnackBarModule,
-          RouterModule.forRoot([]),
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          InfoUnitFilePreviewModule,
-          InfoUnitFormModule,
-          InfoUnitGridModule,
-          InfoUnitForwardModule,
-          InfoUnitCommentModule,
-          InfoUnitPauseModule,
-          FileUploadModule,
-        ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [UnifiedProcessViewComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        MatSnackBarModule,
+        RouterModule.forRoot([]),
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        InfoUnitFilePreviewModule,
+        InfoUnitFormModule,
+        InfoUnitGridModule,
+        InfoUnitForwardModule,
+        InfoUnitCommentModule,
+        InfoUnitPauseModule,
+        FileUploadModule,
+      ],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(UnifiedProcessViewComponent);

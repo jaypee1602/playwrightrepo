@@ -1,0 +1,24 @@
+<div class="balance-widgets">
+  <do-dashboard-chart-widget
+    [title]="(refObjectWinAmount$ | async)?.refObjectId | refObjectName"
+    [chartData]="refObjectWinAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#6C9190"
+    backgroundColor="rgba(6, 89, 85, 0.25)">
+  </do-dashboard-chart-widget>
+  <do-dashboard-chart-widget
+    title="Umsatz"
+    [chartData]="refObjectRevenueAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#6C9190"
+    backgroundColor="rgba(6, 89, 85, 0.25)">
+  </do-dashboard-chart-widget>
+  <do-dashboard-chart-widget
+    title="Kosten"
+    [chartData]="refObjectCostAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#FFAC80"
+    backgroundColor="#FFCDB3">
+  </do-dashboard-chart-widget>
+</div>
+

@@ -1,0 +1,13 @@
+<div class="widgets-wrapper">
+  <do-balance-widget></do-balance-widget>
+  <div class="widgets-wrapper_custom-grid-row">
+    <do-partners-widget [partnerType]="partnerType.creditor"></do-partners-widget>
+    <do-partners-widget [partnerType]="partnerType.debtor"></do-partners-widget>
+    <do-bank-account-widget></do-bank-account-widget>
+  </div>
+  <div class="widgets-wrapper_custom-grid-row">
+    <do-ref-object-earn-widget></do-ref-object-earn-widget>
+    <do-assets-structure-widget></do-assets-structure-widget>
+    <div></div>
+  </div>
+</div>

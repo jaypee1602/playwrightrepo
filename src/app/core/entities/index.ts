@@ -226,6 +226,20 @@ export const getBookingAccounts = createSelector(
   },
 );
 
+export const getrefObjectsWinAmounts = createSelector(getRefObjectsState, (state) =>
+  state?.refObjectsAmountsCalculation.map(
+    (refObjectAmountsCalculation) => refObjectAmountsCalculation?.refObjectWinAmount,
+  ),
+);
+
+export const getRefObjectAmountsByType = (amountType: string) =>
+  createSelector(getRefObjectsState, (state) => state?.refObjectAmountsCalculation?.[amountType]);
+
+export const getRefObjectsAmountsCalculationLoading = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectAmountsCalculationLoading,
+);
+
 // Totals
 export const getAccountsTotalsLoading = createSelector(
   getRefObjectsState,

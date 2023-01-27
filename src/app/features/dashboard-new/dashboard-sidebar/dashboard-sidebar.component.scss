@@ -1,0 +1,96 @@
+:host {
+    height: 100%;
+}
+
+.dashboard-sidebar {
+    min-width: 237px;
+    max-width: 237px;
+    width: 100%;
+    min-height: 100%;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: white;
+}
+
+.sidebar-title {
+    font-size: 16px;
+    letter-spacing: 0.2px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.tasks-item {
+    cursor: pointer;
+    padding: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+
+    &.disabled {
+        pointer-events: none;
+        cursor: default;
+    }
+}
+
+.task-item-number {
+    width: 40px;
+    height: 40px;
+    background-color: #F0F2F2;
+    color: #022624;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    margin-right: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.task-item-text {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    margin-bottom: 0;
+    color: #001412;
+}
+
+.invoice-item {
+    &:not(:last-child) {
+        margin-bottom: 32px;
+    }
+}
+
+.invoice-item-title {
+    color: #5C7372;
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.invoice-item-price {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+}
+
+.invoice-item-info {
+    font-size: 10px;
+    letter-spacing: 0.1px;
+    color: #B20000;
+}
+
+.overview-item-title {
+    color: #5C7372;
+    margin-bottom: 16px;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.overview-item-amount {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}

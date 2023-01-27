@@ -286,7 +286,7 @@ export class FormService {
 
   getCurrentTaxQuotaByPreliminaryObject(
     refObjectId: number,
-    preliminaryVatReturnDate: string,
+    preliminaryVatReturnDate: string | { year: string; month: string },
   ): number | null {
     return this.getCurrentTaxQuota(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
@@ -350,7 +350,7 @@ export class FormService {
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
           : this.accountService.getTaxTypeById(vatType).value;
-      const taxQuotaIsExist = currentVat !== 0;
+      const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
       const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ustNumber).toFixed(2) : ustNumber;
       const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
@@ -374,7 +374,7 @@ export class FormService {
       const oppositeTarget = !isReversed ? debitPositions : creditPositions;
       if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
         if (!isReverseChargeBooking) {
-          target[0].amount += ustNumber;
+          target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
           oppositeTarget[0].amount += ustDiff;
         } else {
           oppositeTarget[0].amount = target[0].amount + ustDiff;

@@ -1,0 +1,129 @@
+.top-chart {
+  background-color: white;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0px 1px 2px #AEB9D5;
+
+
+  &_title {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: #022624;
+
+  }
+
+  &_amount {
+    font-size: 18px;
+    color: #022624;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
+    margin-bottom: 10px;
+  }
+
+
+  &_difference {
+    display: flex;
+    gap: 8px;
+
+    .negative {
+      color: #B20000;
+    }
+
+   &_number {
+    display: flex;
+    gap: 3.33px;
+    color: #1A7157;
+    font-size: 14px;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
+    justify-content: center;
+
+    .arrow-up {
+      text-stroke: 0.5px;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+
+   }
+
+   &_title {
+    color: #5C7372;
+    font-size: 14px;
+    width: 100%;
+
+    p {
+      width: 90%;
+      margin-bottom: 0;
+    }
+   }
+
+  }
+
+  &_graphics {
+
+    &_chart {
+      display: block;
+      height: 10vh;
+
+      .chart-line {
+        border-bottom: 1px solid #6C9190;
+        margin: 0 auto;
+        position: relative;
+        top: -1px;
+        border-radius: 5px;
+      }
+    }
+
+    &_labels {
+      margin-top: 8px;
+      display: flex;
+      font-size: 12px;
+      justify-content: space-between;
+
+      p {
+        margin-bottom: 0;
+        color: #5C7372;
+      }
+
+    }
+
+  }
+}
+
+.top-chart-ghost {
+  min-height: 200px;
+
+  &_title {
+    margin-bottom: 8px;
+    min-width: 70%;
+    width: 70%;
+    min-height: 15px;
+    border-radius: 5px;
+    animation: ghost-loading 1s linear infinite alternate;
+  }
+
+  &_sub_title {
+    min-width: 90%;
+    width: 90%;
+    min-height: 15px;
+    margin-bottom: 16px;
+    border-radius: 5px;
+    animation: ghost-loading 1s linear infinite alternate;
+  }
+
+  &_content {
+    min-width: 100%;
+    min-height: 100px;
+    animation: ghost-loading 1s linear infinite alternate;
+    border-radius: 5px;
+  }
+}
+
+@keyframes ghost-loading {
+  0% {
+    background-color: hsl(200, 20%, 80%);
+  }
+  100% {
+    background-color: hsl(200, 20%, 95%);
+  }
+}

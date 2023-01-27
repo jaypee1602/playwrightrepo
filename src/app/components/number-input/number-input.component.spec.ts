@@ -5,14 +5,12 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { NumberInputComponent } from './number-input.component';
 
 describe('NumberInputComponent', () => {
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [NumberInputComponent],
-        imports: [SharedTestModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [NumberInputComponent],
+      imports: [SharedTestModule.forRoot()],
+    }).compileComponents();
+  }));
   const createComponent = createComponentFactory({
     component: NumberInputComponent,
     imports: [SharedTestModule.forRoot()],

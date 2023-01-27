@@ -44,6 +44,7 @@ const reducer = createReducer(
     PaymentInstanceActions.CreateRegularPaymentInstanceFail,
     PaymentInstanceActions.RevokeValidatePaymentInstanceFail,
     PaymentInstanceActions.RevokeApprovalPaymentInstanceFail,
+    PaymentInstanceActions.CreateScheduledPaymentInstanceFail,
     (state) => ({
       ...state,
       isLoading: false,

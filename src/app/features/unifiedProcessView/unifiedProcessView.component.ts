@@ -30,7 +30,7 @@ import {
   InfoUnitStatusNumber,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { routesList } from '@app/constants';
+import { routesList, TaskStatus } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { getIsLoadingComments } from './unifiedProcessView.selectors';
@@ -400,8 +400,28 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnitId);
         }
         if (infoUnits?.length && !infoUnitId) {
-          const defaultInfoUnitId = infoUnits[0]?.id;
-          const defaultInfoUnitStatus = infoUnits[0]?.status;
+          const taskStatusArray = {
+            [TaskStatus.preAscertainment]: [],
+            [TaskStatus.ascertainment]: [],
+            [TaskStatus.toBeApproved]: [],
+          };
+
+          infoUnits.forEach((infoUnit: InformationUnit) => {
+            if (InfoUnitStatusNumber[infoUnit.status] <= InfoUnitStatusNumber.PRE_ASCERTAINED) {
+              taskStatusArray[TaskStatus.preAscertainment].push(infoUnit);
+            } else if (InfoUnitStatusNumber[infoUnit.status] <= InfoUnitStatusNumber.ASCERTAINED) {
+              taskStatusArray[TaskStatus.ascertainment].push(infoUnit);
+            } else if (InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber.PAYMENT_APPROVED) {
+              taskStatusArray[TaskStatus.toBeApproved].push(infoUnit);
+            }
+          });
+
+          const defaultInfoUnitId =
+            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.id) || infoUnits[0]?.id;
+          const defaultInfoUnitStatus =
+            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.status) ||
+            infoUnits[0]?.status;
+
           this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);
           this.addRouteParamsToUrl(defaultInfoUnitId, defaultInfoUnitStatus);

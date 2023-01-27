@@ -1,0 +1,35 @@
+<div class="top-chart" *ngIf="!isLoading && chartData; else ghost_content">
+  <h3 class="top-chart_title">{{title}}</h3>
+  <h4 class="top-chart_amount">{{chartData?.totalAmount | localizedCurrency}}</h4>
+  <div class="top-chart_difference">
+    <div class="top-chart_difference_number" [ngClass]="{'negative': !growthRateDynamics}">
+      <i [class]="growthRateDynamics ? 'mi-arrow-up' : 'mi-arrow-down'"></i>
+      <p>{{chartData?.growthRate}}%</p>
+    </div>
+    <div class="top-chart_difference_title">
+      <p>Im Vergleich zum Vormonat</p>
+    </div>
+  </div>
+  <div class="top-chart_graphics">
+    <div class="top-chart_graphics_chart">
+      <canvas baseChart
+        [type]="'line'"
+        [data]="lineChartData"
+        [options]="lineChartOptions">
+      </canvas>
+      <div class="chart-line"></div>
+    </div>
+    <div class="top-chart_graphics_labels">
+      <p translate>months.{{chartData?.yearRatePeriod?.months[0]}} <span>{{currentYear}}</span></p>
+      <p translate>views.dashBoard.today</p>
+    </div>
+  </div>
+</div>
+<ng-template #ghost_content>
+  <div class="top-chart top-chart-ghost">
+    <div class="top-chart-ghost_title"></div>
+    <div class="top-chart-ghost_sub_title"></div>
+    <div class="top-chart-ghost_content"></div>
+  </div>
+</ng-template>
+

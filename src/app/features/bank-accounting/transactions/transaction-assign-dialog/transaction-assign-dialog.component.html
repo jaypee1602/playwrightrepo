@@ -36,17 +36,24 @@
             </do-tax-accounts-select>
           </div>
           <div class="col-sm-3">
-            <do-number-input
-              [decimal]="true"
-              [disabledControl]="isIdOfReverseChargeTaxAccountGroup &&
-              formGroup.get('taxType').value ||
-              formGroup.get('taxType').value === 0"
-              label="{{'journalEntry.ust' | translate}}"
-              class="full-width-field no-wrap"
-              formControlName="taxValue">
-            </do-number-input>
+            <mat-form-field class="mat-for-field" floatLabel="never" appearance="outline">
+              <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
+              <mat-select
+                formControlName="vatType">
+                <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
+                  {{ quota.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
           </div>
         </div>
+        <h5
+          *ngIf="formGroup.get('vatType').value === 'QUOTA' && taxPercentageAmount"
+          class="transaction-form_title"
+        >
+          {{ taxPercentageAmount }} {{ 'journalEntry.taxAmounPercentage' | translate }}
+        </h5>
+
         <div class="transaction-form_warning"
           *ngIf="isIdOfReverseChargeTaxAccountGroup">
           <mat-icon>info_outline</mat-icon>

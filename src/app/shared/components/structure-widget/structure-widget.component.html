@@ -1,0 +1,19 @@
+<div class="structure-widget">
+  <h5 class="structure-widget_title" translate>{{title}}</h5>
+  <div class="structure-widget_ammount">
+    <div class="structure-widget_ammount_header">
+      <p translate>{{subTitle}}</p>
+      <p>{{structureWidgetData?.amount | localizedCurrency}} </p>
+    </div>
+    <div class="structure-widget_ammount_period">
+      <p>Januar 2022</p>
+      <p> - heute</p>
+    </div>
+    <ul class="structure-widget_categories">
+      <li class="structure-widget_categories_block" *ngFor="let category of structureWidgetData?.categories | keyvalue: sortCategories">
+        <p translate>views.dashBoard.structureWidget.{{category?.key}}</p>
+        <p>{{category?.value | localizedCurrency}}</p>
+      </li>
+    </ul>
+  </div>
+</div>

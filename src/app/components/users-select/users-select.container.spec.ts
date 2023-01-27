@@ -13,26 +13,24 @@ describe('UsersSelectContainer', () => {
   let fixture: ComponentFixture<UsersSelectContainer>;
   let instance: UsersSelectContainer;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [UsersSelectContainer, UsersSelectComponent],
-        imports: [
-          StoreModule.forRoot(fromStore.reducers, {
-            metaReducers: fromStore.metaReducers,
-          }),
-          BrowserAnimationsModule,
-          MatProgressSpinnerModule,
-          TranslateModule.forRoot(),
-          MatSelectModule,
-        ],
-        providers: [UserService],
-      });
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [UsersSelectContainer, UsersSelectComponent],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        BrowserAnimationsModule,
+        MatProgressSpinnerModule,
+        TranslateModule.forRoot(),
+        MatSelectModule,
+      ],
+      providers: [UserService],
+    });
 
-      fixture = TestBed.createComponent(UsersSelectContainer);
-      instance = fixture.componentInstance;
-    }),
-  );
+    fixture = TestBed.createComponent(UsersSelectContainer);
+    instance = fixture.componentInstance;
+  }));
 
   it('should create', () => {
     expect(instance).toBeTruthy();

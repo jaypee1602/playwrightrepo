@@ -6,14 +6,12 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TaxAccountsSelectComponent } from './tax-accounts-select.component';
 
 describe('TaxAccountsSelectComponent', () => {
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [TaxAccountsSelectComponent],
-        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [TaxAccountsSelectComponent],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    }).compileComponents();
+  }));
   const createComponent = createComponentFactory({
     component: TaxAccountsSelectComponent,
     imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
