@@ -13,7 +13,7 @@
         </div>
       </div>
       <ul *ngIf="getTotalAmountByRefId" class="content-list">
-        <li *ngFor="let account of getTotalAmountByRefId.amountCalculations | slice: 0:6" class="li-item">
+        <li *ngFor="let account of getSortedItems(getTotalAmountByRefId.amountCalculations) | slice: 0:6" class="li-item">
           <p class="li-item-name">{{ account.accountName}}</p>
           <p class="li-item-value">{{ account.totalAmount | localizedCurrency: account.currency}}</p>
         </li>

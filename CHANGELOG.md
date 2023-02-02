@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 ref object client number validation [DWA-360-ref-numver-fix]
 - Style: sidebar height and shadow updates [DWA-564-sidebar-updates]
+- Fix: Update partners widget sorting logic [DWA-539-DWA-540-update-partners-widget-sorting]
 ## [3.6.2] - 2022-01-27
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
