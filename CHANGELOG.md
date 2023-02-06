@@ -15,6 +15,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.6.2] - 2022-01-27
+### Added
+- Feat: Overdue amounts for sidebar block 2 [DWA-565-overdue-amounts]
 
 ### Fixed
 ref object client number validation [DWA-360-ref-numver-fix]

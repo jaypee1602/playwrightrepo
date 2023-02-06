@@ -49,7 +49,11 @@ export class DashboardSidebarComponent implements OnInit {
 
   public creditorsTotalAmountAccounts = 0;
 
+  public creditorsOverdueAmount = 0;
+
   public debtorsTotalAmountAccounts = 0;
+
+  public debtorsOverdueAmount = 0;
 
   constructor(
     private infoUnitFacadeService: InfoUnitFacadeService,
@@ -138,10 +142,16 @@ export class DashboardSidebarComponent implements OnInit {
           }[],
         ) => {
           this.creditorsTotalAmountAccounts = 0;
+          this.creditorsOverdueAmount = 0;
           creditorAccounts.forEach((item) => {
             if (item && item.amountCalculations && item.amountCalculations.length) {
               this.creditorsTotalAmountAccounts += item.amountCalculations.reduce(
                 (curr, { totalAmount }) => curr + totalAmount,
+                0,
+              );
+
+              this.creditorsOverdueAmount += item.amountCalculations.reduce(
+                (curr, { overdueAmount }) => curr + overdueAmount,
                 0,
               );
             }
@@ -159,10 +169,15 @@ export class DashboardSidebarComponent implements OnInit {
           }[],
         ) => {
           this.debtorsTotalAmountAccounts = 0;
+          this.debtorsOverdueAmount = 0;
           debtorAccounts.forEach((item) => {
             if (item && item.amountCalculations && item.amountCalculations.length) {
               this.debtorsTotalAmountAccounts += item.amountCalculations.reduce(
                 (curr, { totalAmount }) => curr + totalAmount,
+                0,
+              );
+              this.debtorsOverdueAmount += item.amountCalculations.reduce(
+                (curr, { overdueAmount }) => curr + overdueAmount,
                 0,
               );
             }
