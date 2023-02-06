@@ -47,6 +47,7 @@ export interface AccountTotalsDescriptor {
   currency?: string;
   displayName?: string; // added for handling unique name
   position?: number;
+  overdueAmount?: number;
 }
 
 export enum NodeTypeIds {
