@@ -3,7 +3,12 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { EntityActions, getMatchingsAll, getTransactionAssignsAll } from '@app/core/entities';
+import {
+  EntityActions,
+  getFilteredMatching,
+  getMatchingsAll,
+  getTransactionAssignsAll,
+} from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
@@ -21,6 +26,12 @@ import { map } from 'rxjs/operators';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { InfoUnitSummaryService } from '@app/core/services';
+
+enum NavBar {
+  notMatched,
+  matched,
+  transactionAssigns,
+}
 
 @UntilDestroy()
 @Component({
@@ -61,6 +72,12 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   filterValue: { value: RefObject[]; name: FilterNames };
 
+  activeNav = NavBar.notMatched;
+
+  navBar: typeof NavBar = NavBar;
+
+  matchingFilterDates: Date[];
+
   constructor(
     private store: Store<State>,
     private dialogService: MatDialog,
@@ -77,9 +94,20 @@ export class MatchingComponent implements OnInit, OnDestroy {
       .getAllPaymentInstances()
       .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
     this.matchings$ = this.store.select(getMatchingsAll);
+    this.getMatchingFilter();
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
     this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.changeRef.detectChanges();
+  }
+
+  public onFilter($event: any) {
+    this.matchings$ = this.store.select(getFilteredMatching, $event);
+  }
+
+  public getMatchingFilter() {
+    this.matchings$.subscribe((matching: Matching[]) => {
+      this.matchingFilterDates = matching?.map((item: any) => new Date(item.created));
+    });
   }
 
   public ngOnDestroy(): void {
