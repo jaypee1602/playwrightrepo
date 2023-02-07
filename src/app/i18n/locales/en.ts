@@ -370,6 +370,11 @@ export const en = {
       journalEntryIdColumn: 'Journal Entry ID',
       transactionIdColumn: 'Transaction ID',
       journalEntryTitle: 'Journal Entry',
+      openTransactions: 'Nicht Zugeordnete Umsätze',
+      matchingTab: 'Zugeordnete Umsätze',
+      transactionAssignTab: 'Zugeordnete Umsätze ohne Belege',
+      transaction: 'Bankumsätze',
+      belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
         partialPayment: 'Partial payment',
         discount: 'Discount',
