@@ -14,7 +14,7 @@ import { UtilsService, RefObjectService } from '@app/core/services';
 import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
 import { getMyUserSettingsIsLoading, getMyUserSettings } from '@app/core/store/my-user/my-user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
-import { WIDGETS_LIST, WIDGETS_LIST_OLD } from '@app/constants';
+import { WIDGETS_LIST_OLD } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { WidgetDescriptor } from './@types/widget-descriptor.model';
 import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dialog.component';
