@@ -84,8 +84,6 @@ export class MoveableWidgetsComponent {
 
   private saveLayout(): void {
     this.animationEnds = true;
-    // this.isEditMode = false;
-    // this.moveableWidgetsService.setEditMode(false);
     const userSettings = {
       ...this.userSettings,
       widgets: this.widgetsList.map(({ width, type }, index) => ({
