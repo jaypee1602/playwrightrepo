@@ -188,6 +188,7 @@ export const de = {
     dashBoard: {
       creditors: 'Lieferanten',
       debtors: 'Kunden',
+      overdue: 'Überfällig',
       others: 'Sonstiges',
       futureTaxPayments: 'Zukünftige Steuerzahlungen',
       futurePaymentsFromContracts: 'Zukünftige Zahlungen aus Verträgen',

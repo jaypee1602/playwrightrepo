@@ -56,14 +56,16 @@
         <div class="invoice-item">
             <h4 class="invoice-item-title">{{ 'views.dashBoard.demands' | translate }}</h4>
             <p class="invoice-item-price">{{ debtorsTotalAmountAccounts | localizedCurrency }}</p>
-            <!-- waiting for backend implementation -->
-            <!-- <p class="invoice-item-info">Überfällig: 2323,45€</p> -->
+            <p *ngIf="debtorsOverdueAmount" class="invoice-item-info">
+                {{ 'views.dashBoard.overdue' | translate }}: {{ debtorsOverdueAmount | localizedCurrency }}
+            </p>
         </div>
         <div class="invoice-item">
             <h4 class="invoice-item-title">{{ 'views.dashBoard.liabilities' | translate }}</h4>
             <p class="invoice-item-price">{{ creditorsTotalAmountAccounts | localizedCurrency }}</p>
-            <!-- waiting for backend implementation -->
-            <!-- <p class="invoice-item-info">Überfällig: 2323,45€</p> -->
+            <p *ngIf="creditorsOverdueAmount" class="invoice-item-info">
+                {{ 'views.dashBoard.overdue' | translate }}: {{ creditorsOverdueAmount | localizedCurrency }}
+            </p>
         </div>
     </div>
     <hr>

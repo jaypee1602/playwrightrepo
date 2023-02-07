@@ -15,12 +15,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.6.3] - 2022-01-27
+### Added
+- Feat: Overdue amounts for sidebar block 2 [DWA-565-overdue-amounts]
+- Feat: matching page tabs, month filters [DWA-653-transaction-table]
 
 ### Fixed
--fix: ref object client number validation [DWA-360-ref-numver-fix]
-
-### Added
-- feat: matching page tabs, month filters [DWA-653-transaction-table]
+- fix: ref object client number validation [DWA-360-ref-numver-fix]
+- Style: sidebar height and shadow updates [DWA-564-sidebar-updates]
+- Fix: Update partners widget sorting logic [DWA-539-DWA-540-update-partners-widget-sorting]
 
 ## [3.6.2] - 2022-01-27
 ### Added
