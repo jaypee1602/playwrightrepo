@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: ref object client number validation [DWA-360-ref-numver-fix]
 - Style: sidebar height and shadow updates [DWA-564-sidebar-updates]
 - Fix: Update partners widget sorting logic [DWA-539-DWA-540-update-partners-widget-sorting]
+- Fix: Zahlen disabled cancel/paid action [DWA-630-payment-status]
 
 ## [3.6.2] - 2022-01-27
 ### Added
