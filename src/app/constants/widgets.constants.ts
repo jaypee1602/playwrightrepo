@@ -27,9 +27,6 @@ export const WIDGETS_LIST = [
   { width: 1, type: WidgetName.bankAccountsOverview },
   { width: 1, type: WidgetName.whatHaveIEarned },
   { width: 1, type: WidgetName.assets },
-  // { width: 1, type: WidgetName.premilitaryVatReturn },
-  // { width: 1, type: WidgetName.vendors },
-  // { width: 1, type: WidgetName.customers },
 ];
 
 export const WIDGETS_LIST_OLD = [

@@ -45,21 +45,6 @@ export class AddWidgetsDialogComponent {
       name: 'Vermögensstruktur',
       selected: false,
     },
-    // [WidgetName.premilitaryVatReturn]: {
-    //   description: 'Here could be some widget description.',
-    //   name: 'Umsatzsteuervoranmeldung',
-    //   selected: false,
-    // },
-    // [WidgetName.vendors]: {
-    //   description: 'Here could be some widget description.',
-    //   name: 'Lieferanten',
-    //   selected: false,
-    // },
-    // [WidgetName.customers]: {
-    //   description: 'Here could be some widget description.',
-    //   name: 'Kunden',
-    //   selected: false,
-    // },
   };
 
   constructor(
