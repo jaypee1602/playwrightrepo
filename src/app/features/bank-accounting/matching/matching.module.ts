@@ -6,6 +6,7 @@ import { SharedModule } from '@app/shared/shared.module';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { MonthTabPanelModule } from '@app/components/month-tab-panel/month-tab-panel.module';
 import { MatchingComponent } from './matching.component';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
@@ -28,6 +29,7 @@ import { PaymentInstancesGridComponent } from './payment-instances-grid/payment-
     PaymentMethodSelectModule,
     JournalEntriesGridModule,
     TealUIModule,
+    MonthTabPanelModule,
   ],
   exports: [MatchingComponent],
 })

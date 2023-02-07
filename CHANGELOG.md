@@ -14,10 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.2] - 2022-01-27
+## [3.6.3] - 2022-01-27
 
 ### Fixed
-ref object client number validation [DWA-360-ref-numver-fix]
+-fix: ref object client number validation [DWA-360-ref-numver-fix]
+
+### Added
+- feat: matching page tabs, month filters [DWA-653-transaction-table]
 
 ## [3.6.2] - 2022-01-27
 ### Added
