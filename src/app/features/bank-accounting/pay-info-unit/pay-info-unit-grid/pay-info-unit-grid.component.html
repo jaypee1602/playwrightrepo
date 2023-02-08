@@ -17,6 +17,7 @@
         <mat-checkbox (click)="$event.stopPropagation()"
                       (change)="$event ? toggle(paymentInstance) : null"
                       [checked]="selection.isSelected(paymentInstance)"
+                      [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
                       color="primary">
         </mat-checkbox>
       </td>
@@ -59,9 +60,11 @@
       <th mat-header-cell id="purpose" *matHeaderCellDef mat-sort-header>
         <span translate>labels.purpose</span>
       </th>
-      <td mat-cell *matCellDef="let rowIndex = index" [formGroupName]="rowIndex">
+      <td mat-cell *matCellDef="let rowIndex = index;let paymentInstance" [formGroupName]="rowIndex">
         <mat-form-field floatLabel="never" class="full-width-field">
-          <input matInput placeholder="{{'labels.purpose' | translate}}" formControlName="purpose" (click)="$event.stopPropagation()">
+          <input matInput placeholder="{{'labels.purpose' | translate}}" formControlName="purpose"
+                 [readonly]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                 (click)="$event.stopPropagation()">
         </mat-form-field>
       </td>
     </ng-container>
@@ -70,7 +73,8 @@
     <ng-container matColumnDef="isScheduled">
       <th mat-header-cell id="isScheduled" *matHeaderCellDef class="header-align-right"></th>
       <td mat-cell *matCellDef="let paymentInstance" class="text-right">
-        <mat-icon *ngIf="paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+        <mat-icon *ngIf="paymentInstance?.type === paymentInstanceTypes.SCHEDULED"
+                  [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}">sync</mat-icon>
       </td>
     </ng-container>
 
@@ -94,18 +98,17 @@
           <i class="mi-circle-information"></i>
         </button>
         <button mat-icon-button (click)="$event.stopPropagation()"
+                [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
                 [matMenuTriggerFor]="paymentInstancesMenu" aria-label="payment instances action menu">
          <i class="mi-options-vertical"></i>
         </button>
         <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
           <button mat-menu-item
-                  [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
                   (click)="onRevokePaymentInstanceApproval(paymentInstance?.id)">
             <i class="mi-refresh"></i>
             <span> Zahlungsfreigabe rückgängig machen</span>
           </button>
           <button mat-menu-item
-                  [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
                   (click)="onPayPaymentInstance(paymentInstance?.id)">
             <i class="mi-credit-card"></i>
             <span> Zahlungsstatus ändern zu “bezahlt”</span>
@@ -117,6 +120,7 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
     <tr mat-row *matRowDef="let paymentInstance; columns: displayedColumns"
         class="table-row"
+        [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}"
         (click)="toggle(paymentInstance)"
         [class.selected]="selection.isSelected(paymentInstance)"></tr>
   </table>
