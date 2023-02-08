@@ -9,6 +9,7 @@ import { DashboardRefObjectModule } from './dashboard-ref-object/dashboard-ref-o
 import { DashboardComponent } from './dashboard.component';
 import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar.component';
 import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/dashboard-ref-object-tabs.component';
+import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
 
 @NgModule({
   declarations: [DashboardComponent, DashboardSidebarComponent, DashboardRefObjectTabsComponent],
@@ -19,5 +20,6 @@ import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/das
     DashboardRoutingModule,
     DashboardRefObjectModule,
   ],
+  providers: [MoveableWidgetsService],
 })
 export class DashboardModule {}
