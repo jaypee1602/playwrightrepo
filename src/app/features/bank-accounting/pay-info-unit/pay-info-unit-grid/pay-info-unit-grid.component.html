@@ -98,11 +98,15 @@
          <i class="mi-options-vertical"></i>
         </button>
         <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
-          <button mat-menu-item (click)="onRevokePaymentInstanceApproval(paymentInstance?.id)">
+          <button mat-menu-item
+                  [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                  (click)="onRevokePaymentInstanceApproval(paymentInstance?.id)">
             <i class="mi-refresh"></i>
             <span> Zahlungsfreigabe rückgängig machen</span>
           </button>
-          <button mat-menu-item (click)="onPayPaymentInstance(paymentInstance?.id)">
+          <button mat-menu-item
+                  [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                  (click)="onPayPaymentInstance(paymentInstance?.id)">
             <i class="mi-credit-card"></i>
             <span> Zahlungsstatus ändern zu “bezahlt”</span>
           </button>
