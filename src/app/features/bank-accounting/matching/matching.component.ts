@@ -3,29 +3,20 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  EntityActions,
-  getFilteredMatching,
-  getMatchingsAll,
-  getTransactionAssignsAll,
-} from '@app/core/entities';
+import { EntityActions, getFilteredMatching, getTransactionAssignsAll } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
   Matching,
-  PaymentInstance,
   RefObject,
   TransactionAssign,
-  TransactionAugmented,
 } from '@app/core/models';
-import { MatDialog } from '@angular/material/dialog';
-import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { FilterNames, MatchingDifferenceAction } from '@app/constants';
-import { map } from 'rxjs/operators';
+import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { InfoUnitSummaryService } from '@app/core/services';
+import { MatchingMediatorService } from './matching-mediator.service';
+import { MatchingFacadeService } from './matching-facade.service';
 
 enum NavBar {
   notMatched,
@@ -42,27 +33,11 @@ enum NavBar {
 export class MatchingComponent implements OnInit, OnDestroy {
   isInfoUnitsLoading$: Observable<boolean>;
 
-  isPaymentInstancesLoading$: Observable<boolean>;
-
   notMatchedInfoUnits: InformationUnit[] = [];
 
   matchings$: Observable<Matching[]>;
 
-  paymentInstances$: Observable<PaymentInstance[]>;
-
-  transactionIds: number[] = [];
-
-  paymentInstancesId: number[] = [];
-
-  transactionsAmount: number;
-
-  paymentInstancesAmount: number;
-
   clearSelection: Subject<void> = new Subject();
-
-  refIdFromTransactions: number;
-
-  refIdFromInfoUnits: number;
 
   infoUnits: InformationUnit[];
 
@@ -70,40 +45,47 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   selectedRefObject: RefObject;
 
-  filterValue: { value: RefObject[]; name: FilterNames };
-
   activeNav = NavBar.notMatched;
 
   navBar: typeof NavBar = NavBar;
 
   matchingFilterDates: Date[];
 
+  routesList: typeof routesList;
+
   constructor(
     private store: Store<State>,
-    private dialogService: MatDialog,
-    private confirmDialogService: ConfirmDialogService,
     private changeRef: ChangeDetectorRef,
-    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private confirmDialogService: ConfirmDialogService,
+    private matchingFacadeService: MatchingFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
-    private infoUnitSummaryService: InfoUnitSummaryService,
+    public matchingMediatorService: MatchingMediatorService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
   public ngOnInit(): void {
+    this.routesList = routesList;
     this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.paymentInstances$ = this.paymentInstanceFacadeService
-      .getAllPaymentInstances()
-      .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
-    this.matchings$ = this.store.select(getMatchingsAll);
+    this.matchings$ = this.matchingFacadeService.getMatchings();
     this.getMatchingFilter();
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
-    this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.changeRef.detectChanges();
   }
 
+  public onSelectRefObject(refObject: RefObject): void {
+    this.matchingMediatorService.selectRefObject(refObject);
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
+      refObject?.id,
+      InfoUnitStatusString.PAID,
+    );
+  }
+
+  // move to matched component/module
   public onFilter($event: any) {
     this.matchings$ = this.store.select(getFilteredMatching, $event);
   }
 
+  // move to matched component/module
   public getMatchingFilter() {
     this.matchings$.subscribe((matching: Matching[]) => {
       this.matchingFilterDates = matching?.map((item: any) => new Date(item.created));
@@ -114,43 +96,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
-  public onMatching(): void {
-    const matchingObj = {
-      paymentInstanceIds: this.paymentInstancesId,
-      transactionIds: this.transactionIds,
-    };
-
-    if (this.paymentInstancesAmount !== this.transactionsAmount) {
-      const dialogRef = this.dialogService.open(MatchingDialogComponent, {
-        width: '450px',
-        panelClass: 'dialog-centered',
-      });
-      dialogRef.componentInstance.saveDifferenceAction
-        .pipe(untilDestroyed(this))
-        .subscribe((differenceAction) => {
-          this.createMatching({ ...matchingObj, differenceAction });
-          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
-          return dialogRef.close();
-        });
-    } else {
-      this.createMatching(matchingObj);
-    }
-  }
-
-  public createMatching(matchingObj: {
-    paymentInstanceIds: number[];
-    transactionIds: number[];
-    differenceAction?;
-  }): void {
-    this.store.dispatch(
-      EntityActions.MatchingsActions.CreateMatching({
-        ...matchingObj,
-        refObjectId: this.selectedRefObject?.id,
-      }),
-    );
-    this.clearValues();
-  }
-
+  // check if its working
   updateMatching(
     matchingObj: { paymentInstanceIds: number[]; transactionIds: number[] },
     matchedInfoUnits: InformationUnit[],
@@ -167,29 +113,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
         matchingId: matchedInfoUnits[0].matching?.id,
       }),
     );
-    this.clearValues();
   }
 
-  clearValues(): void {
-    this.clearSelection.next();
-    this.paymentInstancesId = [];
-    this.transactionIds = [];
-  }
-
-  onSelectTransactions(transactions: TransactionAugmented[]): void {
-    this.transactionIds = transactions.map((item) => item.id);
-    this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
-  }
-
-  onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
-    const selectedPaymentInstances = paymentInstances.filter((item) => item.id);
-    this.paymentInstancesId = selectedPaymentInstances.map((item) => item.id);
-    this.paymentInstancesAmount = selectedPaymentInstances.reduce(
-      (prev, next) => prev + next.currentlyUnmatchedAmount,
-      0,
-    );
-  }
-
+  // move to matched component/module
   onDeleteMatching(id: number): void {
     this.confirmDialogService
       .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
@@ -203,6 +129,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
       });
   }
 
+  // move to transaction-assign component/module
+
   onDeleteTransactionAssign(id: number): void {
     this.confirmDialogService
       .open('views.dialogues.deleteTransactionAssign', undefined, undefined, 'dialog-danger')
@@ -212,31 +140,5 @@ export class MatchingComponent implements OnInit, OnDestroy {
           this.store.dispatch(EntityActions.TransactionAssignsActions.DeleteTransactionAssign({ id }));
         }
       });
-  }
-
-  onSelectRefObject(refObject: RefObject): void {
-    this.selectedRefObject = refObject;
-    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
-      this.selectedRefObject?.id,
-      InfoUnitStatusString.PAID,
-    );
-    this.refIdFromInfoUnits = this.selectedRefObject?.id;
-    this.clearValues();
-  }
-
-  public onNotPaidPaymentInstance(id: number): void {
-    this.paymentInstanceFacadeService.notPayPaymentInstance(id);
-  }
-
-  public onDisplaySummary(paymentInstance: PaymentInstance) {
-    if (paymentInstance?.informationUnitId) {
-      this.infoUnitFacadeService
-        .getInfoUnitById(paymentInstance?.informationUnitId)
-        .pipe(untilDestroyed(this))
-        .subscribe((informationUnit: InformationUnit) => {
-          this.infoUnitSummaryService.openSummaryDialog(informationUnit);
-        });
-    }
   }
 }

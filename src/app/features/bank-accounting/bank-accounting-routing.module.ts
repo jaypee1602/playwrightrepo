@@ -1,11 +1,9 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/constants';
-import { MatchingComponent } from './matching/matching.component';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
 import { TransactionsContainer } from './transactions/transactions.container';
-import { MatchingResolver } from './matching/matching.resolver';
 
 const routes: Routes = [
   {
@@ -18,10 +16,7 @@ const routes: Routes = [
       },
       {
         path: routesList.matching,
-        component: MatchingComponent,
-        resolve: {
-          matching: MatchingResolver,
-        },
+        loadChildren: async () => (await import('./matching/matching.module')).MatchingModule,
       },
       {
         path: routesList.payInfoUnit,

@@ -23,4 +23,6 @@ export const routesList = {
   journalEntriesExport: 'journal-entries-export',
   tenants: 'tenants',
   importDatev: 'import-datev',
+  notMatched: 'not-matched',
+  matched: 'matched',
 };
