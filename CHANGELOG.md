@@ -25,6 +25,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Style: sidebar height and shadow updates [DWA-564-sidebar-updates]
 - Fix: Update partners widget sorting logic [DWA-539-DWA-540-update-partners-widget-sorting]
 - Fix: Zahlen disabled cancel/paid action [DWA-630-payment-status]
+- fix: workflow: empty workflow, as the user can click on "weiter" without filing required fields [DWA-637-DWA-629-worklow-buttons]
+- fix: workflow: save button clickable although nothing was changed [DWA-637-DWA-629-worklow-buttons]
 
 ## [3.6.2] - 2022-01-27
 ### Added

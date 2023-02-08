@@ -97,9 +97,10 @@
       <ng-template #options>
         <div class="options">
           <mat-slide-toggle
-            formControlName="isAdvanced"
-            color="primary"
-            [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+          formControlName="isAdvanced"
+          color="primary"
+          (toggleChange)="isAdvancedToggleHandler(i)"
+          [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
             <span translate>journalEntry.advanced</span>
           </mat-slide-toggle>
           <mat-checkbox
@@ -107,7 +108,8 @@
             disableRipple
             color="primary"
             formControlName="isRecurring"
-            (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()">
+            (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()"
+            (change)="isRecurringCheckboxHandler($event, i)">
             <span translate>labels.recurring</span>
           </mat-checkbox>
         </div>
@@ -120,7 +122,8 @@
             color="primary"
             formControlName="isRecurring"
             (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()"
-            [disableRipple]="true">
+            [disableRipple]="true"
+            (change)="isRecurringCheckboxHandler($event, i)">
             <span translate>labels.recurring</span>
         </mat-checkbox>
       </div>
@@ -278,7 +281,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [disabled]="!formGroup.touched || !formGroup.valid"
+    [disabled]="!formGroup.dirty || !formGroup.valid"
     [text]="'actions.save' | translate"
     (buttonClickHandler)="onSavePaymentInstances()">
   </teal-button>
