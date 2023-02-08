@@ -78,6 +78,10 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   matchingFilterDates: Date[];
 
+  infoUnits$: Observable<InformationUnit[]>;
+
+  selectedNotMatchedTab: string;
+
   constructor(
     private store: Store<State>,
     private dialogService: MatDialog,
@@ -100,7 +104,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.changeRef.detectChanges();
   }
 
-  public onFilter($event: any) {
+  public onSelectTab($event: any) {
+    this.selectedNotMatchedTab = $event;
     this.matchings$ = this.store.select(getFilteredMatching, $event);
   }
 
@@ -216,6 +221,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
+    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnitsByRefObject(this.selectedRefObject.id);
     this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
       this.selectedRefObject?.id,

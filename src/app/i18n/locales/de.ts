@@ -67,7 +67,7 @@ export const de = {
     bookingsReview: 'Bookings Review',
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
-    matching: 'Matching',
+    matching: 'Bankbuchhaltung',
     cashBooks: 'Kassenbücher',
     bankAccountPayments: 'Zahlungen',
     payInfoUnit: 'Zahlen',

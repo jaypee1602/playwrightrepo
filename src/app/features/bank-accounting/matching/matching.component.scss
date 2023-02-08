@@ -5,9 +5,27 @@
 
   .grid-container {
     background: #ffffff;
-    padding-top: 32px;
+    padding-top: 20px;
     h5 {
       margin-left: 15px;
+    }
+  }
+  .grid-container-tabs {
+    background: #ffffff;
+    padding-top: 4px;
+    h5 {
+      color: #022624;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+      margin-left: 20px;
+    }
+    h6 {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 16px;
+      margin-left: 20px;
+      color: #5C7372;
     }
   }
 

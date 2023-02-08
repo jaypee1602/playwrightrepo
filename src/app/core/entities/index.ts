@@ -286,6 +286,9 @@ export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =
 );
 
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, (state) => state.isBumped);
+export const getInfoUnitsByRefObject = createSelector(getInfoUnitsAll, (infoUnits, refObjectId) =>
+  infoUnits.filter((infoUnit) => infoUnit.refObjectId === refObjectId),
+);
 
 // --- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);

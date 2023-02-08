@@ -16,7 +16,7 @@
 
 <ul class="nav-bar">
   <li [ngClass]="{ active: activeNav === navBar.notMatched }" (click)="activeNav = navBar.notMatched">
-    <span translate>views.matching.openTransactions</span> ()
+    <span translate>views.matching.openTransactions</span> ({{(infoUnits$ | async)?.length}})
   </li>
   <li [ngClass]="{ active: activeNav === navBar.matched }" (click)="activeNav = navBar.matched">
     <span translate>views.matching.matchingTab</span>
@@ -70,10 +70,12 @@
   </teal-button>
 </div>
 
-<div class="row row-mb grid-container" *ngIf="activeNav === navBar.matched">
+<div class="row row-mb grid-container-tabs" *ngIf="activeNav === navBar.matched">
   <div class="col-sm-12">
-    <do-month-tab-panel [dateArray]="matchingFilterDates" (selectDateTab)="onFilter($event)"></do-month-tab-panel>
+    <do-month-tab-panel [dateArray]="matchingFilterDates" (selectDateTab)="onSelectTab($event)"></do-month-tab-panel>
     <div class="column-body has-table">
+      <h5 translate>views.matching.transaction</h5>
+      <h6><span>Zahlungsdatum</span>: {{selectedNotMatchedTab | localizedDate: 'MMMM yyyy'}}</h6>
       <do-matchings-grid
         class="table-component"
         [matchings]="matchings$ | async"
