@@ -2,6 +2,7 @@ import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { WidgetName } from '@app/constants';
 import { WidgetDescriptor } from '@app/features/dashboard/@types/widget-descriptor.model';
+import { TranslateService } from '@ngx-translate/core';
 
 declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
   description: string;
@@ -21,33 +22,29 @@ export class AddWidgetsDialogComponent {
 
   private WIDGETS_DATA = {
     [WidgetName.bankAccountsOverview]: {
-      description: 'Here could be some widget description.',
-      name: 'Bankkontenübersicht',
+      name: this.translateService.instant('views.dashBoard.bankAccountSummary'),
       selected: false,
     },
     [WidgetName.creditorsWidget]: {
-      description: 'Here could be some widget description.',
-      name: 'Kreditoren',
+      name: this.translateService.instant('views.partner.creditor'),
       selected: false,
     },
     [WidgetName.debtorsWidget]: {
-      description: 'Here could be some widget description.',
-      name: 'Debitoren',
+      name: this.translateService.instant('views.partner.debtor'),
       selected: false,
     },
     [WidgetName.whatHaveIEarned]: {
-      description: 'Here could be some widget description.',
-      name: 'Was habe ich verdient?',
+      name: this.translateService.instant('views.dashBoard.guv'),
       selected: false,
     },
     [WidgetName.assets]: {
-      description: 'Here could be some widget description.',
-      name: 'Vermögensstruktur',
+      name: this.translateService.instant('views.dashBoard.assetStructure'),
       selected: false,
     },
   };
 
   constructor(
+    private translateService: TranslateService,
     @Optional()
     @Inject(MAT_DIALOG_DATA)
     public widgets: WidgetDescriptor[] = [],
