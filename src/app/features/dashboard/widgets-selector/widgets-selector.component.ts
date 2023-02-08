@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { PartnerType } from '@app/core/models';
-import { WidgetName } from '@app/constants';
+import { WidgetNameOld } from '@app/constants';
 
 @Component({
   selector: 'do-widgets-selector',
@@ -10,7 +10,7 @@ import { WidgetName } from '@app/constants';
 export class WidgetsSelectorComponent {
   partnerType = PartnerType;
 
-  widgetName = WidgetName;
+  widgetName = WidgetNameOld;
 
   @Input() type: string;
 }

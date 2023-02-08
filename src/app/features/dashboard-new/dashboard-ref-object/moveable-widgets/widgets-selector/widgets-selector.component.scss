@@ -1,0 +1,25 @@
+:host {
+  display: block;
+  height: 100%;
+
+  .widget-wrapper {
+    height: calc(100% - 30px);
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .widget {
+    display: block;
+    height: 100%;
+  }
+
+  ::ng-deep .widget-wrapper {
+    .mat-card {
+      margin-bottom: 0;
+      height: 100%;
+    }
+    do-card-view {
+      height: 100%;
+    }
+  }
+}

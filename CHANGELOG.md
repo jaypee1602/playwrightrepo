@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - Feat: Overdue amounts for sidebar block 2 [DWA-565-overdue-amounts]
 - Feat: matching page tabs, month filters [DWA-653-transaction-table]
+- Feat: show/hide functionality of widgets [DWA-640-show-hide-functionality-of-widgets]
 
 ### Fixed
 - fix: ref object client number validation [DWA-360-ref-numver-fix]

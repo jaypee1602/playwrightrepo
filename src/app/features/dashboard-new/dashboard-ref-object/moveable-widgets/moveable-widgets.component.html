@@ -1,0 +1,34 @@
+<div
+  class="dropzone custom-grid-row"
+  [ngClass]="{'animation-ends': animationEnds}"
+  dndDropzone
+  [dndHorizontal]="layout.dndHorizontal"
+  [dndDisableIf]="!isEditMode"
+  dndEffectAllowed="copyMove"
+  (dndDrop)="onDrop($event)"
+>
+  <div dndPlaceholderRef class="dnd-placeholder"></div>
+
+  <div
+    *ngFor="let item of widgetsList; let i = index"
+    class="widget-wrapper for-card"
+    dndEffectAllowed="move"
+    [dndDraggable]="item"
+    [dndDisableDragIf]="!isEditMode"
+    (dndCopied)="onDragged(item)"
+    (dndLinked)="onDragged(item)"
+    (dndMoved)="onDragged(item)"
+    [ngClass]="{}"
+  >
+    <do-widgets-selector [type]="item.type">
+      <ng-container *ngIf="isEditMode">
+
+        <do-button
+          type="circle-remove"
+          class="remove-widget-button"
+          (click)="onRemoveWidget(item.type)"
+        ></do-button>
+      </ng-container>
+    </do-widgets-selector>
+  </div>
+</div>

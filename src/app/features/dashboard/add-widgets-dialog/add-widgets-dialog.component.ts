@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { WidgetName } from '@app/constants';
+import { WidgetNameOld } from '@app/constants';
 import { WidgetDescriptor } from '../@types/widget-descriptor.model';
 
 declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
@@ -20,37 +20,37 @@ export class AddWidgetsDialogComponent {
   localWidgets: WidgetDescriptorAugmented[];
 
   private WIDGETS_DATA = {
-    [WidgetName.taskManager]: {
+    [WidgetNameOld.taskManager]: {
       description: 'Here could be some widget description.',
       name: 'Task Manager',
       selected: false,
     },
-    [WidgetName.organigram]: {
+    [WidgetNameOld.organigram]: {
       description: 'Here could be some widget description.',
       name: 'Organigramm',
       selected: false,
     },
-    [WidgetName.paymentAccountsSum]: {
+    [WidgetNameOld.paymentAccountsSum]: {
       description: 'Here could be some widget description.',
       name: 'Payment accounts balance',
       selected: false,
     },
-    [WidgetName.creditorsWidget]: {
+    [WidgetNameOld.creditorsWidget]: {
       description: 'Here could be some widget description.',
       name: 'Kreditoren',
       selected: false,
     },
-    [WidgetName.debtorsWidget]: {
+    [WidgetNameOld.debtorsWidget]: {
       description: 'Here could be some widget description.',
       name: 'Debitoren',
       selected: false,
     },
-    [WidgetName.openPositions]: {
+    [WidgetNameOld.openPositions]: {
       description: 'Here could be some widget description.',
       name: 'Offene Posten',
       selected: false,
     },
-    [WidgetName.guv]: {
+    [WidgetNameOld.guv]: {
       description: 'Here could be some widget description.',
       name: 'GuV',
       selected: false,
