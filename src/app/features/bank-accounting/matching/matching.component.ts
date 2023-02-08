@@ -12,7 +12,7 @@ import {
   TransactionAssign,
 } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { MatchingMediatorService } from './matching-mediator.service';
@@ -51,6 +51,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   matchingFilterDates: Date[];
 
+  routesList: typeof routesList;
+
   constructor(
     private store: Store<State>,
     private changeRef: ChangeDetectorRef,
@@ -62,6 +64,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   ) {}
 
   public ngOnInit(): void {
+    this.routesList = routesList;
     this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.matchings$ = this.matchingFacadeService.getMatchings();
     this.getMatchingFilter();

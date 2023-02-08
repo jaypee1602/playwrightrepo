@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { routesList } from '@app/constants';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
 import { MatchingResolver } from './matching.resolver';
@@ -14,11 +15,11 @@ const routes: Routes = [
     },
     children: [
       {
-        path: 'not-matched',
+        path: routesList.notMatched,
         component: NotMatchedComponent,
       },
       {
-        path: 'matched',
+        path: routesList.matched,
         component: MatchedComponent,
       },
     ],
