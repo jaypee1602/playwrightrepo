@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { EntityActions, getMatchingsAll } from '@app/core/entities';
+import { EntityActions, getFilteredMatching, getMatchingsAll } from '@app/core/entities';
 import { Matching } from '@app/core/models';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +22,16 @@ export class MatchingFacadeService {
 
   public getMatchings(): Observable<Matching[]> {
     return this.store.select(getMatchingsAll);
+  }
+
+  public getMatchigsCreateDate(): Observable<Date[]> {
+    return this.store
+      .select(getMatchingsAll)
+      .pipe(map((matchings: Matching[]) => matchings?.map((matching) => new Date(matching?.created))));
+  }
+
+  public getMatchingsByDate(date: Date): Observable<Matching[]> {
+    return this.store.select(getFilteredMatching, date);
   }
 
   public loadMatchings(): void {

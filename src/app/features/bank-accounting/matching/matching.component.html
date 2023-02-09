@@ -28,24 +28,9 @@
     <span translate>views.matching.transactionAssignTab</span>
   </li>
 </ul>
-
-<!-- Move to matched module !!! -->
-
-<!-- <div class="row row-mb grid-container" *ngIf="activeNav === navBar.matched">
-  <div class="col-sm-12">
-    <do-month-tab-panel [dateArray]="matchingFilterDates" (selectDateTab)="onFilter($event)"></do-month-tab-panel>
-    <div class="column-body has-table">
-      <do-matchings-grid
-        class="table-component"
-        [matchings]="matchings$ | async"
-        (deleteMatching)="onDeleteMatching($event?.id)">
-      </do-matchings-grid>
-    </div>
-  </div>
-</div> -->
+<router-outlet></router-outlet>
 
 <!-- Move to transactionAssigns module !!! -->
-
 <!-- <div class="row grid-container" *ngIf="activeNav === navBar.transactionAssigns">
   <div class="col-sm-12">
     <div class="column-body has-table">
@@ -58,5 +43,3 @@
     </div>
   </div>
 </div> -->
-
-  <router-outlet></router-outlet>

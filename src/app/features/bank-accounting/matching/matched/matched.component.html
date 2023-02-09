@@ -1,1 +1,7 @@
-<h2>Matched</h2>
+<div class="matched-wrapper">
+    <do-month-tab-panel
+      [dateArray]="matchingFilterDates$ | async"
+      (selectDateTab)="selectMonth($event)">
+    </do-month-tab-panel>
+    <do-matched-table [matchings]="matchings$ | async"></do-matched-table>
+</div>
