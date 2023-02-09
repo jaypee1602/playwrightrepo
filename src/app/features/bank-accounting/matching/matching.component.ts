@@ -3,14 +3,8 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { EntityActions, getFilteredMatching, getTransactionAssignsAll } from '@app/core/entities';
-import {
-  InformationUnit,
-  InfoUnitStatusString,
-  Matching,
-  RefObject,
-  TransactionAssign,
-} from '@app/core/models';
+import { EntityActions, getTransactionAssignsAll } from '@app/core/entities';
+import { InformationUnit, InfoUnitStatusString, RefObject, TransactionAssign } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
@@ -35,8 +29,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   notMatchedInfoUnits: InformationUnit[] = [];
 
-  matchings$: Observable<Matching[]>;
-
   clearSelection: Subject<void> = new Subject();
 
   infoUnits: InformationUnit[];
@@ -48,8 +40,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
   activeNav = NavBar.notMatched;
 
   navBar: typeof NavBar = NavBar;
-
-  matchingFilterDates: Date[];
 
   routesList: typeof routesList;
 
@@ -66,8 +56,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.routesList = routesList;
     this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.getMatchingFilter();
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
     this.changeRef.detectChanges();
   }
@@ -78,18 +66,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
       refObject?.id,
       InfoUnitStatusString.PAID,
     );
-  }
-
-  // move to matched component/module
-  public onFilter($event: any) {
-    this.matchings$ = this.store.select(getFilteredMatching, $event);
-  }
-
-  // move to matched component/module
-  public getMatchingFilter() {
-    this.matchings$.subscribe((matching: Matching[]) => {
-      this.matchingFilterDates = matching?.map((item: any) => new Date(item.created));
-    });
   }
 
   public ngOnDestroy(): void {
