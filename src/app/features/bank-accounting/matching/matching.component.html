@@ -15,85 +15,18 @@
 </div>
 
 <ul class="nav-bar">
-  <li [ngClass]="{ active: activeNav === navBar.notMatched }" (click)="activeNav = navBar.notMatched">
+  <li routerLink="./{{routesList.notMatched}}"
+      routerLinkActive="active">
     <span translate>views.matching.openTransactions</span> ({{(infoUnits$ | async)?.length}})
   </li>
-  <li [ngClass]="{ active: activeNav === navBar.matched }" (click)="activeNav = navBar.matched">
+  <li routerLink="./{{routesList.matched}}"
+      routerLinkActive="active">
     <span translate>views.matching.matchingTab</span>
   </li>
-  <li
-    [ngClass]="{ active: activeNav === navBar.transactionAssigns }"
-    (click)="activeNav = navBar.transactionAssigns">
+  <li routerLink="./{{routesList.transactionAssign}}"
+      routerLinkActive="active">
     <span translate>views.matching.transactionAssignTab</span>
   </li>
 </ul>
+<router-outlet></router-outlet>
 
-<div class="row grid-container" *ngIf="activeNav === navBar.notMatched">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <h5 translate>views.matching.belege</h5>
-    <div class="column-body has-table info-units-list">
-      <do-payment-instances-grid
-        *ngIf="(paymentInstances$ | async).length"
-        [clearSelection]="clearSelection"
-        [paymentInstances]="paymentInstances$ | async"
-        (selectPaymentInstances)="onSelectPaymentInstances($event)"
-        (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
-        (displaySummary)="onDisplaySummary($event)">
-      </do-payment-instances-grid>
-      <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
-    </div>
-  </div>
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <h5 translate>views.matching.transaction</h5>
-    <div class="column-body has-table">
-      <do-transactions
-        [selectedRefObject]="selectedRefObject"
-        [refIdFromInfoUnits]="refIdFromInfoUnits"
-        [isFilteredByStatus]="true"
-        [isSelection]="true"
-        [isViewMode]="false"
-        [clearSelection]="clearSelection"
-        (selectTransactions)="onSelectTransactions($event)"
-        class="transactions-list elements-list">
-      </do-transactions>
-    </div>
-  </div>
-</div>
-<div class="bottom-button text-right" *ngIf="activeNav === navBar.notMatched">
-  <teal-button
-    type="button"
-    size="medium"
-    buttonClass="primary"
-    [text]="'views.matching.createMatching' | translate "
-    [disabled]="!(paymentInstancesId.length && transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount"
-    (buttonClickHandler)="onMatching()">
-  </teal-button>
-</div>
-
-<div class="row row-mb grid-container-tabs" *ngIf="activeNav === navBar.matched">
-  <div class="col-sm-12">
-    <do-month-tab-panel [dateArray]="matchingFilterDates" (selectDateTab)="onSelectTab($event)"></do-month-tab-panel>
-    <div class="column-body has-table">
-      <h5 translate>views.matching.transaction</h5>
-      <h6><span>Zahlungsdatum</span>: {{selectedNotMatchedTab | localizedDate: 'MMMM yyyy'}}</h6>
-      <do-matchings-grid
-        class="table-component"
-        [matchings]="matchings$ | async"
-        (deleteMatching)="onDeleteMatching($event?.id)">
-      </do-matchings-grid>
-    </div>
-  </div>
-</div>
-
-<div class="row grid-container" *ngIf="activeNav === navBar.transactionAssigns">
-  <div class="col-sm-12">
-    <div class="column-body has-table">
-      <do-transaction-assigns-grid
-        class="table-component"
-        [refObjectId]="selectedRefObject?.id"
-        [transactionAssigns]="transactionAssigns$ | async"
-        (deleteTransactionAssign)="onDeleteTransactionAssign($event?.id)">
-      </do-transaction-assigns-grid>
-    </div>
-  </div>
-</div>

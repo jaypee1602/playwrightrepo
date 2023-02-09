@@ -1,0 +1,9 @@
+<div class="widget-wrapper" [ngSwitch]="type">
+  <do-ref-object-earn-widget *ngSwitchCase="widgetName.whatHaveIEarned"></do-ref-object-earn-widget>
+  <do-assets-structure-widget *ngSwitchCase="widgetName.assets"></do-assets-structure-widget>
+  <do-partners-widget *ngSwitchCase="widgetName.creditorsWidget" [partnerType]="partnerType.creditor"></do-partners-widget>
+  <do-partners-widget *ngSwitchCase="widgetName.debtorsWidget" [partnerType]="partnerType.debtor"></do-partners-widget>
+  <do-bank-account-widget *ngSwitchCase="widgetName.bankAccountsOverview"></do-bank-account-widget>
+  <div *ngSwitchDefault>Type is not supported</div>
+  <ng-content></ng-content>
+</div>

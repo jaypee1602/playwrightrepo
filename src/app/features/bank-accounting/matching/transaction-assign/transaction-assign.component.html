@@ -1,0 +1,12 @@
+<div class="transaction-assign-wrapper">
+<!--  <do-month-tab-panel-->
+<!--    [dateArray]="[]"-->
+<!--    (selectDateTab)="selectMonth($event)">-->
+<!--  </do-month-tab-panel>-->
+  <do-transaction-assigns-grid
+    class="table-component"
+    [refObjectId]="matchingMediatorService?.selectedRefObject?.id"
+    [transactionAssigns]="transactionAssigns$ | async"
+    (deleteTransactionAssign)="onDeleteTransactionAssign($event?.id)">
+  </do-transaction-assigns-grid>
+</div>

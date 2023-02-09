@@ -1,0 +1,41 @@
+
+<div class="row grid-container">
+  <div class="col-sm-12 col-md-6 col-lg-6 column">
+    <h5 translate>views.matching.belege</h5>
+    <div class="column-body has-table info-units-list">
+      <do-payment-instances-grid
+        *ngIf="(paymentInstances$ | async).length"
+        [clearSelection]="matchingMediatorService?.clearSelection$"
+        [paymentInstances]="paymentInstances$ | async"
+        (selectPaymentInstances)="onSelectPaymentInstances($event)"
+        (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
+        (displaySummary)="onDisplaySummary($event)">
+      </do-payment-instances-grid>
+      <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
+    </div>
+  </div>
+  <div class="col-sm-12 col-md-6 col-lg-6 column">
+    <h5 translate>views.matching.transaction</h5>
+    <div class="column-body has-table">
+      <do-transactions
+        [selectedRefObject]="matchingMediatorService?.selectedRefObject"
+        [refIdFromInfoUnits]="matchingMediatorService?.selectedRefObject?.id"
+        [isFilteredByStatus]="true"
+        [isSelection]="true"
+        [isViewMode]="false"
+        [clearSelection]="matchingMediatorService?.clearSelection$"
+        (selectTransactions)="onSelectTransactions($event)"
+        class="transactions-list elements-list">
+      </do-transactions>
+    </div>
+  </div>
+</div>
+<div class="bottom-button text-right">
+  <button
+    mat-button
+    color="primary"
+    (click)="onMatching()"
+    [disabled]="!(paymentInstancesId.length && transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount">
+    <span translate>views.matching.createMatching</span>
+  </button>
+</div>

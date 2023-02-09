@@ -230,8 +230,9 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-           || (!stepper?.steps?.last?.completed && (formGroup200.dirty || formGroup200.invalid)) || (isUpdating$ | async)
-           || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
+            || ((!scheduledJournalEntries?.length || formGroup200.touched) 
+            && (formGroup200.invalid || !formGroup200.pristine)) || (isUpdating$ | async)
+            || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedAscertainedStep()">
         </teal-button>
