@@ -46,7 +46,7 @@ export class AuthService {
 
       this.authTokenEvents().subscribe(() => this.handleNewToken());
 
-      this.authSessionEvents().subscribe(() => ({ complete: () => this.openSessionExpiredDialog() }));
+      this.authSessionEvents().subscribe(() => ({ complete: () => this.endSession() }));
 
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then((isLoggedIn) => {
@@ -86,6 +86,10 @@ export class AuthService {
       disableClose: true,
       panelClass: ['session-modal'],
     });
+  }
+
+  public endSession(): void {
+    this.authFacadeService.logoutUser();
   }
 
   private handleNewToken(): void {

@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Fix: Zahlen disabled cancel/paid action [DWA-630-payment-status]
 - fix: workflow: empty workflow, as the user can click on "weiter" without filing required fields [DWA-637-DWA-629-worklow-buttons]
 - fix: workflow: save button clickable although nothing was changed [DWA-637-DWA-629-worklow-buttons]
+- fix: after logout by timeout user can see some page before logout actually happens [DWA-424-session-end-logic-update]
 
 ## [3.6.2] - 2022-01-27
 ### Added
