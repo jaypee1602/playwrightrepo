@@ -7,13 +7,13 @@ import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { MatchingComponent } from './matching.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
-import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 import { MatchedModule } from './matched/matched.module';
 import { NotMatchedModule } from './not-matched/not-matched.module';
 import { MatchingRoutingModule } from './matching-routing.module';
+import { TransactionAssignModule } from './transaction-assign/transaction-assign.module';
 
 @NgModule({
-  declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
+  declarations: [MatchingComponent, MatchingsGridComponent],
   imports: [
     SharedModule,
     InfoUnitGridModule,
@@ -24,6 +24,7 @@ import { MatchingRoutingModule } from './matching-routing.module';
     MatchedModule,
     NotMatchedModule,
     MatchingRoutingModule,
+    TransactionAssignModule,
   ],
   exports: [MatchingComponent],
 })

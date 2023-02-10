@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { EntityActions, getTransactionAssignsAll } from '@app/core/entities';
+import { EntityActions } from '@app/core/entities';
 import { InformationUnit, InfoUnitStatusString, RefObject, TransactionAssign } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
@@ -43,6 +43,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   routesList: typeof routesList;
 
+  infoUnits$: Observable<InformationUnit[]>;
+
   constructor(
     private store: Store<State>,
     private changeRef: ChangeDetectorRef,
@@ -56,11 +58,13 @@ export class MatchingComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.routesList = routesList;
     this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
     this.changeRef.detectChanges();
+    this.infoUnitFacadeService.loadInfoUnits();
   }
 
   public onSelectRefObject(refObject: RefObject): void {
+    console.warn(refObject);
+    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnitsByRefObject(refObject.id);
     this.matchingMediatorService.selectRefObject(refObject);
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
       refObject?.id,
@@ -101,19 +105,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
           this.store.dispatch(
             EntityActions.MatchingsActions.DeleteMatching({ id, refObjectId: this.selectedRefObject?.id }),
           );
-        }
-      });
-  }
-
-  // move to transaction-assign component/module
-
-  onDeleteTransactionAssign(id: number): void {
-    this.confirmDialogService
-      .open('views.dialogues.deleteTransactionAssign', undefined, undefined, 'dialog-danger')
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (result) {
-          this.store.dispatch(EntityActions.TransactionAssignsActions.DeleteTransactionAssign({ id }));
         }
       });
   }

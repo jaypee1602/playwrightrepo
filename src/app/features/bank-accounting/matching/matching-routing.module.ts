@@ -5,6 +5,7 @@ import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
 import { MatchingResolver } from './matching.resolver';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
+import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
 
 const routes: Routes = [
   {
@@ -21,6 +22,10 @@ const routes: Routes = [
       {
         path: routesList.matched,
         component: MatchedComponent,
+      },
+      {
+        path: routesList.transactionAssign,
+        component: TransactionAssignComponent,
       },
     ],
   },

@@ -70,6 +70,10 @@ export class NotMatchedComponent implements OnInit {
     }
   }
 
+  public onNotPaidPaymentInstance(id: number): void {
+    this.paymentInstanceFacadeService.notPayPaymentInstance(id);
+  }
+
   public onMatching(): void {
     const matchingObj = {
       paymentInstanceIds: this.paymentInstancesId,

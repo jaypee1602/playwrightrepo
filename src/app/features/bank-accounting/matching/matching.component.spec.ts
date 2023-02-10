@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
+import { TransactionAssignsGridComponent } from './transaction-assign/transaction-assigns-grid/transaction-assigns-grid.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
 

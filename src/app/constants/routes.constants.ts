@@ -25,4 +25,5 @@ export const routesList = {
   importDatev: 'import-datev',
   notMatched: 'not-matched',
   matched: 'matched',
+  transactionAssign: 'transaction-assign',
 };

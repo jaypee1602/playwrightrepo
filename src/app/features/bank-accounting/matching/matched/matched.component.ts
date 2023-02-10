@@ -13,13 +13,16 @@ export class MatchedComponent implements OnInit {
 
   public matchings$: Observable<Matching[]>;
 
+  selectedNotMatchedTab: string;
+
   constructor(private matchingFacadeService: MatchingFacadeService) {}
 
   public ngOnInit(): void {
     this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate();
   }
 
-  public selectMonth(date: Date): void {
-    this.matchings$ = this.matchingFacadeService.getMatchingsByDate(date);
+  public selectMonth(dateString: string): void {
+    this.matchings$ = this.matchingFacadeService.getMatchingsByDate(dateString);
+    this.selectedNotMatchedTab = dateString;
   }
 }
