@@ -28,7 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: empty workflow, as the user can click on "weiter" without filing required fields [DWA-637-DWA-629-worklow-buttons]
 - fix: workflow: save button clickable although nothing was changed [DWA-637-DWA-629-worklow-buttons]
 - fix: after logout by timeout user can see some page before logout actually happens [DWA-424-session-end-logic-update]
-
+- fix: weird workflow step numbering [DWA-635-stepper-component-numbering]
 ## [3.6.2] - 2022-01-27
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
