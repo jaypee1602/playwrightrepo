@@ -109,7 +109,7 @@ export class PayInfoUnitGridComponent implements OnInit {
       this.selection.clear();
     } else {
       const filteredData = this.dataSource.data.filter(
-        (item) => item.status !== this.paymentStatusTypes.paymentTo,
+        (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
       );
       this.selection.select(...filteredData);
     }
