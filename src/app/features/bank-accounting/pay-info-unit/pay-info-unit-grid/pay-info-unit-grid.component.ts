@@ -83,8 +83,7 @@ export class PayInfoUnitGridComponent implements OnInit {
     return this.tableForm.get('paymentInstances') as FormArray;
   }
 
-  public toggle(row: PaymentInstance): void {
-    // @ts-ignore
+  public toggle(row: PaymentInstance | any): void {
     if (row.status !== this.paymentStatusTypes.paymentIn) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.mapPaymentInstances());
