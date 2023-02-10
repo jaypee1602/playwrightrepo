@@ -109,6 +109,10 @@ export class NotMatchedComponent implements OnInit {
     this.clearValues();
   }
 
+  public isCreateMatchingDisabled () {
+    return !(this.paymentInstancesId.length && this.transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount
+  }
+
   private clearValues(): void {
     this.paymentInstancesId = [];
     this.transactionIds = [];
