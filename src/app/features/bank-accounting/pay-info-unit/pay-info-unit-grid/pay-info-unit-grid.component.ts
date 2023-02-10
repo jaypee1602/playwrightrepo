@@ -96,7 +96,9 @@ export class PayInfoUnitGridComponent implements OnInit {
       return null;
     }
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource.data.filter(
+      (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
+    ).length;
     return numSelected === numRows;
   }
 
