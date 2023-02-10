@@ -357,7 +357,7 @@ export const en = {
       pleaseAssignRefObject: 'Please assign unit to the bank account',
     },
     matching: {
-      createMatching: 'Create Matching',
+      createMatching: 'Zuordnen',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
