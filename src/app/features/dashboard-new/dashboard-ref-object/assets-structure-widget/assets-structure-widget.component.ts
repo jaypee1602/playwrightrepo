@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { RefObjectService } from '@app/core/services';
 import { StructureWidgetData } from '@app/shared/components/structure-widget/structure-widget.component';
+import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'do-assets-structure-widget',
@@ -8,10 +10,19 @@ import { StructureWidgetData } from '@app/shared/components/structure-widget/str
 export class AssetsStructureWidgeDataComponent implements OnInit {
   public assetsStructureWidgeData: StructureWidgetData;
 
+  public isAssetsWidgetLoading$: Observable<boolean>;
+
+  public assetsStructureWidgeData$: Observable<StructureWidgetData>;
+
+  constructor(private refObjectService: RefObjectService) {}
+
   public ngOnInit(): void {
-    this.assetsStructureWidgeData = {
-      winAmount: 0,
-      categories: {},
-    };
+    this.isAssetsWidgetLoading$ = this.refObjectService.getRefObjectAssetsAmountsCalculationLoading();
+    this.assetsStructureWidgeData$ = this.refObjectService.getRefObjectAssetsAmountsCalculation().pipe(
+      map((assetsAmounts) => ({
+        categories: assetsAmounts?.assetsAmountsTable,
+        winAmount: assetsAmounts?.ownAssetsAmount,
+      })),
+    );
   }
 }

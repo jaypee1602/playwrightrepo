@@ -1,5 +1,6 @@
 <do-structure-widget
   title="views.dashBoard.assetStructure"
   subTitle="views.dashBoard.ownAssets"
-  [structureWidgetData]="assetsStructureWidgeData">
+  [structureWidgetData]="assetsStructureWidgeData$ | async"
+  [isLoading]="isAssetsWidgetLoading$ | async">
 </do-structure-widget>

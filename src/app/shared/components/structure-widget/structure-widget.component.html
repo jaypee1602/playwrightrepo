@@ -11,7 +11,14 @@
     </div>
     <ul class="structure-widget_categories">
       <li class="structure-widget_categories_block" *ngFor="let category of structureWidgetData?.categories | keyvalue: sortCategories">
-        <p translate>views.dashBoard.structureWidget.{{category?.key}}</p>
+        <p translate>views.dashBoard.structureWidget.{{category?.key}}
+          <i
+              matTooltip="{{'views.dashBoard.structureWidgetTooltip.'+category?.key | translate}}"
+              matTooltipPosition="above"
+              matTooltipClass="above"
+              class="mi-circle-help"
+              *ngIf="structureTooltipKeys?.includes(category?.key)"></i>
+          </p>
         <p>{{category?.value | localizedCurrency}}</p>
       </li>
     </ul>

@@ -81,6 +81,11 @@
 
       p:nth-child(1) {
         font-family: "EuclidSquareMediumWebS", sans-serif;
+
+        i {
+          cursor: pointer;
+          color: #657373;
+        }
       }
 
     }
