@@ -30,6 +30,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: after logout by timeout user can see some page before logout actually happens [DWA-424-session-end-logic-update]
 - fix: weird workflow step numbering [DWA-635-stepper-component-numbering]
 - fix: dashboard styles org chart [DWA-563-fix-org-chart]
+- Fix: matching page data on sidebar. Widgets margin-bottoms [DWA-670-mathing-page-data-on-sidebar]
 
 ## [3.6.2] - 2022-01-27
 ### Added
