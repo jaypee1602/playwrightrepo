@@ -36,7 +36,7 @@ export class DashboardSidebarComponent implements OnInit {
     ascertainment: 0,
     toBeApproved: 0,
     approved: 0,
-    toBeMatched: 0,
+    paid: 0,
   };
 
   public routesList = routesList;
@@ -84,6 +84,8 @@ export class DashboardSidebarComponent implements OnInit {
                 acc.toBeApproved += 1;
               } else if (status === InfoUnitStatusString.PAYMENT_APPROVED) {
                 acc.approved += 1;
+              } else if (status === InfoUnitStatusString.PAID) {
+                acc.paid += 1;
               }
               return acc;
             },
@@ -92,7 +94,7 @@ export class DashboardSidebarComponent implements OnInit {
               ascertainment: 0,
               toBeApproved: 0,
               approved: 0,
-              toBeMatched: 0,
+              paid: 0,
             },
           );
         }

@@ -41,9 +41,9 @@
             </span>
         </a>
         <a routerLink="/bank-accounting/{{routesList.matching}}" class="tasks-item"
-            [ngClass]="{'disabled': count.toBeMatched === 0}">
+            [ngClass]="{'disabled': count.paid === 0}">
             <div class="task-item-number">
-                <span>{{ count.toBeMatched }}</span>
+                <span>{{ count.paid }}</span>
             </div>
             <span class="task-item-text">
                 {{ 'navigation.matching' | translate }}
