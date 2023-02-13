@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { InformationUnit, PaymentInstance, TransactionAugmented } from '@app/core/models';
 import { InfoUnitSummaryService } from '@app/core/services';
@@ -17,7 +17,7 @@ import { MatchingDialogComponent } from './matching-dialog/matching-dialog.compo
   templateUrl: './not-matched.component.html',
   styleUrls: ['./not-matched.component.scss'],
 })
-export class NotMatchedComponent implements OnInit {
+export class NotMatchedComponent implements OnInit, OnDestroy {
   public transactionsAmount: number;
 
   public transactionIds: number[] = [];
@@ -43,6 +43,10 @@ export class NotMatchedComponent implements OnInit {
     this.paymentInstances$ = this.paymentInstanceFacadeService
       .getAllPaymentInstances()
       .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
+  }
+
+  public ngOnDestroy(): void {
+    this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {

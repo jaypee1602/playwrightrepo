@@ -10,7 +10,6 @@ import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { MatchingMediatorService } from './matching-mediator.service';
-import { MatchingFacadeService } from './matching-facade.service';
 
 enum NavBar {
   notMatched,
@@ -47,7 +46,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private changeRef: ChangeDetectorRef,
     private confirmDialogService: ConfirmDialogService,
-    private matchingFacadeService: MatchingFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -89,20 +87,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
         matchingId: matchedInfoUnits[0].matching?.id,
       }),
     );
-  }
-
-  // move to matched component/module
-  onDeleteMatching(id: number): void {
-    this.confirmDialogService
-      .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (result) {
-          this.store.dispatch(
-            EntityActions.MatchingsActions.DeleteMatching({ id, refObjectId: this.selectedRefObject?.id }),
-          );
-        }
-      });
   }
 
   // move to transaction-assign component/module

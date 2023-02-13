@@ -25,7 +25,9 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class RefObjectsApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient, private storeService: StoreService) {
+    this.getRefObjecstEarnings(2, '2023-04-01', '2023-01-01').subscribe((val) => console.log(val));
+  }
 
   getBatchTotalAmountAccounts(
     refObjectIds: number[],
@@ -334,5 +336,16 @@ export class RefObjectsApiService {
     }
     const amountsByTypeUrl = refObjectId ? `${refObjectId}/amounts` : 'amounts';
     return this.http.get(`${environment.api().refObjectsApi}/${amountsByTypeUrl}`, { params });
+  }
+
+  public getRefObjecstEarnings(refObjectId: number, endDate: string, startDate: string): Observable<any> {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`, { params });
   }
 }

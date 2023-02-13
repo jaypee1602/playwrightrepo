@@ -9,6 +9,8 @@ export const PaymentInstancesLoadByInfoUnitId = createAction(
   props<{ informationUnitId: number }>(),
 );
 
+export const PaymentInstancesLoad = createAction('[PaymentInstance API] Load PaymentInstances');
+
 export const PaymentInstancesLoadByRefObjectId = createAction(
   '[PaymentInstance API] Load PaymentInstances By RefObject Id',
   props<{ refObjectId: number; status?: string | string[] }>(),
@@ -219,6 +221,7 @@ export const NotPayPaymentInstanceFail = createAction(
 );
 
 export const PaymentInstanceActions = {
+  PaymentInstancesLoad,
   PaymentInstancesLoadByInfoUnitId,
   PaymentInstancesLoadByRefObjectId,
   PaymentInstancesLoadSuccess,

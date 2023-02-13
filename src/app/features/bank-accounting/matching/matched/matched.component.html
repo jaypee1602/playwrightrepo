@@ -3,5 +3,8 @@
       [dateArray]="matchingFilterDates$ | async"
       (selectDateTab)="selectMonth($event)">
     </do-month-tab-panel>
-    <do-matched-table [matchings]="matchings$ | async"></do-matched-table>
+    <do-matched-table
+      [matchings]="matchings$ | async"
+      (deleteMatching)="deleteMatching($event)"
+      ></do-matched-table>
 </div>

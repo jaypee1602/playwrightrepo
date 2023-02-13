@@ -1,43 +1,51 @@
-<div class="matched-table">
+<div class="matched-table" *ngFor="let matching of matchings; let matchingIndex = index">
   <div class="payment-instance_wrapper">
-    <ul class="payment-instance_grid_header">
+    <ul class="payment-instance_grid_header" [hidden]="matchingIndex !== 0">
       <li>Aktion</li>
-
       <li>Partner</li>
-
       <li>Belegnummer</li>
-
       <li>Beleg - datum</li>
-
       <li>Bankkonto</li>
-
-      <li>Icon</li>
-
+      <li></li>
       <li>Betrag</li>
-
       <li>Info</li>
     </ul>
-    <div class="payment-instance">
+    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances">
       <div class="payment-instance_grid">
         <ul class="payment-instance_grid_rows">
-          <li>
+          <li class="payment-instance_matching_type">
             <div>
-              <p>174,00 €</p>
-              <p>skonto</p>
+              <p>
+                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">Offen: </span>
+                {{ matching?.correctedDifference | localizedCurrency}}</p>
+              <p>{{matchingDifferenceName[matching?.differenceAction] | translate}}</p>
             </div>
           </li>
 
-          <li>BoConcept Frankfurt</li>
+          <li>{{paymentInstance?.partnerCompany}}</li>
 
-          <li>RE138230945828193930ß1ß94</li>
+          <li>{{(paymentInstance?.purpose) || '-'}}</li>
 
-          <li>11.01.2021</li>
+          <li>{{paymentInstance?.dueDate | localizedDate}}</li>
 
-          <li>Eingangsrechnung</li>
+          <li> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
 
-          <li>icon type</li>
+          <li class="types-icons">
+            <mat-icon
+              matTooltip="Buchungstyp: Wiederkehrende Buchung."
+              matTooltipPosition="below"
+              matTooltipClass="below"
+              *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED">sync</mat-icon>
+              <div
+                class="regular-type"
+                matTooltip="Buchungstyp: Einmalige Buchung."
+                matTooltipPosition="below"
+                matTooltipClass="below"
+                *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"><span>•</span>
+            </div>
+          </li>
 
-          <li>-8.700.00€</li>
+          <li>{{(paymentInstance?.totalAmount | localizedCurrency: element?.currency)}}</li>
 
           <li>info</li>
         </ul>
@@ -48,7 +56,7 @@
     </div>
   </div>
   <div class="transaction_wrapper">
-    <ul class="transaction_grid_header">
+    <ul class="transaction_grid_header" [hidden]="matchingIndex !== 0">
       <li>Name</li>
       <li>Verweis</li>
       <li>Zahlungs-datum</li>
@@ -56,54 +64,23 @@
       <li>Betrag</li>
       <li>Erstellungs - datum</li>
     </ul>
-    <div class="transaction">
-      <div class="transaction_connection first">
+    <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index">
+      <div [ngClass]="{transaction_connection: true, first: i === 0}"
+          (click)="onDeleteMatching(matching?.id)">
         <div class="circle"></div>
         <div class="line"></div>
       </div>
       <div class="transaction_grid">
-        <ul class="transaction_grid_rows first">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li>18.02.2021</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="transaction">
-      <div class="transaction_connection">
-        <div class="circle"></div>
-        <div class="line"></div>
-      </div>
-      <div class="transaction_grid">
-        <ul class="transaction_grid_rows">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li></li>
-        </ul>
-      </div>
-    </div>
-    <div class="transaction">
-      <div class="transaction_connection">
-        <div class="circle"></div>
-        <div class="line"></div>
-      </div>
-      <div class="transaction_grid">
-        <ul class="transaction_grid_rows last">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li></li>
+        <ul [ngClass]="{transaction_grid_rows: true, first: i === 0}" >
+          <li>{{transaction?.counterpart?.name}}</li>
+          <li>{{transaction?.purpose}}</li>
+          <li>{{transaction?.valueDate | localizedDate}}</li>
+          <li>{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
+          <li>{{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}</li>
+          <li>{{transaction?.created | localizedDate}}</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
+

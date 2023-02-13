@@ -12,6 +12,12 @@ import { environment } from '../../../../environments/environment';
 export class PaymentInstanceService {
   constructor(private http: HttpClient) {}
 
+  public getPaymentInstances(): Observable<PaymentInstance[]> {
+    return this.http
+      .get(environment.api().paymentInstanceAPI)
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
+  }
+
   public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
