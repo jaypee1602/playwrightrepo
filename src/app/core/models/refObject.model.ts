@@ -122,6 +122,12 @@ export interface RefObjectsAmountsCalculation {
   refObjectWinAmount: RefObjectsAmounts;
 }
 
+export interface RefObjectEarningsCalculation {
+  earningsTable: { [key: string]: number };
+  refObjectId: number;
+  winAmount: number;
+}
+
 export function generateMockRefObject(): RefObject {
   return {
     id: 11565,

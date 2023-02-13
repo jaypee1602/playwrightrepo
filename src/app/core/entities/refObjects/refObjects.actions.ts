@@ -5,6 +5,7 @@ import {
   TotalsDescriptor,
   AccountAmountsCalculation,
   RefObjectsAmountsCalculation,
+  RefObjectEarningsCalculation,
 } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
@@ -205,6 +206,25 @@ export const LoadRefObjecstAmountsCalculationFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const loadRefObjectErningsAmountsCalculation = createAction(
+  '[RefObjects API] Load Ref Object Ernings Amounts',
+  props<{
+    endDate: string;
+    startDate: string;
+    refObjectId: number;
+  }>(),
+);
+
+export const loadRefObjectErningsAmountsCalculationSuccess = createAction(
+  '[RefObjects API] Load Ref Object Ernings Amounts Success',
+  props<{ refObjectEarningsCalculation: RefObjectEarningsCalculation }>(),
+);
+
+export const loadRefObjectErningsAmountsCalculationFail = createAction(
+  '[RefObjects API] Load Ref Object Ernings Amounts Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const clearRefObjectAmountsCalculation = createAction('[RefObjects API] Clear Ref Object Amounts');
 
 export const RefObjActions = {
@@ -247,4 +267,7 @@ export const RefObjActions = {
   LoadRefObjectAmountsCalculationSuccess,
   LoadRefObjecstAmountsCalculationFail,
   clearRefObjectAmountsCalculation,
+  loadRefObjectErningsAmountsCalculation,
+  loadRefObjectErningsAmountsCalculationSuccess,
+  loadRefObjectErningsAmountsCalculationFail,
 };

@@ -177,6 +177,18 @@ export class RefObjEffects {
     ),
   );
 
+  getRefObjectErningsAmountsCalculation$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(RefObjActions.loadRefObjectErningsAmountsCalculation),
+      mergeMap(({ refObjectId, startDate, endDate }) =>
+        this.refObjectsApiService.getRefObjectErningsAmountsCalculation(refObjectId, startDate, endDate).pipe(
+          map((result) => RefObjActions.loadRefObjectErningsAmountsCalculationSuccess(result)),
+          catchError((error) => of(RefObjActions.loadRefObjectErningsAmountsCalculationFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
