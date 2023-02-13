@@ -210,7 +210,6 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
-      organigramChartHeader: 'Organigramm der Einheinten',
       myTasks: 'Meine Aufgaben',
       totalBalance: 'Saldo gesamt',
       bankAccountSummary: 'Bankkontenübersicht',

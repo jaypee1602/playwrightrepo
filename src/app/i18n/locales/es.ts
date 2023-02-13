@@ -209,7 +209,6 @@ export const es = {
       preRegistration: 'Pre-grabación',
       detailsRecording: 'Entrada detallada',
       transactions: 'Las transacciones bancarias',
-      organigramChartHeader: 'Organigramm der Einheinten',
       myTasks: 'Meine Aufgaben',
       totalBalance: 'Saldo gesamt',
       bankAccountSummary: 'Bankkontenübersicht',
