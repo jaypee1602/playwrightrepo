@@ -10,14 +10,8 @@ export class AssetsStructureWidgeDataComponent implements OnInit {
 
   public ngOnInit(): void {
     this.assetsStructureWidgeData = {
-      amount: 90000000,
-      categories: {
-        investment: 150000000,
-        receivables: 50000000,
-        bankBalance: 15000000,
-        debtLongTerm: 90000000,
-        debtShortTerm: 35000000,
-      },
+      winAmount: 0,
+      categories: {},
     };
   }
 }

@@ -16,11 +16,16 @@ export class DasboardRefObjectResolver implements Resolve<boolean> {
     const refObjectId = Number(route.paramMap.get('id'));
     const endDate = this.utilsService.dateToStringOfYearAndMonthAndDay(this.utilsService.today());
     const startDate = this.utilsService.dateToStringOfYearAndMonthAndDay(this.utilsService.startOfYear());
-    this.loadRefObjectsAmounts(endDate, startDate, refObjectId);
+    this.loadRefObjectAmounts(endDate, startDate, refObjectId);
+    this.loadRefObjectErningsAmounts(endDate, startDate, refObjectId);
     return this.refObjectFacadeService.getRefObjectsAmountsCalculationLoading().pipe(take(1));
   }
 
-  private loadRefObjectsAmounts(endDate: string, startDate: string, refObjectId: number): void {
+  private loadRefObjectAmounts(endDate: string, startDate: string, refObjectId: number): void {
     this.refObjectFacadeService.loadRefObjectAmountsCalculation(endDate, startDate, AMOUNTS, refObjectId);
+  }
+
+  private loadRefObjectErningsAmounts(endDate: string, startDate: string, refObjectId: number): void {
+    this.refObjectFacadeService.loadRefObjectErningsAmountsCalculation(endDate, startDate, refObjectId);
   }
 }
