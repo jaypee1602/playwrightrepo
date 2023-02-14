@@ -9,6 +9,7 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
     },
     y: {
       display: false,
+      beginAtZero: true,
     },
   },
   elements: {

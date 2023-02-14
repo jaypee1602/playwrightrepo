@@ -240,6 +240,26 @@ export const getRefObjectsAmountsCalculationLoading = createSelector(
   (state) => state.refObjectAmountsCalculationLoading,
 );
 
+export const getRefObjectErningsAmountsCalculation = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectEarningsCalculation,
+);
+
+export const getRefObjectAssetsAmountsCalculation = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectAssetsAmountsCalculation,
+);
+
+export const getRefObjectErningsAmountsCalculationLoading = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectEarningsCalculationLoading,
+);
+
+export const getRefObjectAssetsAmountsCalculationLoading = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectAssetsCalculationLoading,
+);
+
 // Totals
 export const getAccountsTotalsLoading = createSelector(
   getRefObjectsState,
