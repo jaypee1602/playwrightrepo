@@ -237,6 +237,26 @@ export const de = {
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: 'Sonstige private Konsumausgaben',
         ACQUISITIONS_SAVINGS_DEBT: 'Anschaffung/Sparen/Schulden',
         UNASSIGNED_ITEMS: 'Nicht zugeordnete Posten',
+        OWN_ASSETS: 'Eigenes Vermögen',
+        LONG_TERM_INVESTMENTS: 'Vermögensanlage (langfristig)',
+        LONG_TERM_REAL_ESTATE_OWNERSHIP: 'Immobilienbesitz (langfristig)',
+        CURRENT_RECEIVABLES: 'Forderungen (kurzfristig)',
+        BANK_BALANCE_AND_CASH: 'Bankguthaben/Kasse',
+        LONG_TERM_LIQUIDITY: 'Liquidität (langfristig)',
+        PENSIONS_AND_SIMILAR_INVESTMENTS: 'Renten und ähnliche Anlagen',
+        STOCKS_AND_SIMILAR_INVESTMENTS: 'Aktien und ähnliche Anlagen',
+        ALTERNATIVE_INVESTMENTS: 'Alternativen Anlagen',
+        LONG_TERM_DEBT: 'Schulden (langfristig)',
+        SHORT_TERM_DEBT: 'Schulden (kurzfristig)',
+      },
+      structureWidgetTooltip: {
+        EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
+        GROSS_PROFIT:
+          // eslint-disable-next-line max-len
+          'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
+        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
+          // eslint-disable-next-line max-len
+          'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
     },
     costCenter: {
