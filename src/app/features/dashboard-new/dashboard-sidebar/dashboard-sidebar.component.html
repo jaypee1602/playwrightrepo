@@ -4,7 +4,7 @@
     </h3>
 
     <div class="tasks">
-        <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.preAscertainment}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.preAscertainment}"
             class="tasks-item" [ngClass]="{'disabled': count.preAscertainment === 0}">
             <div class="task-item-number">
                 <span>{{ count.preAscertainment }}</span>
@@ -13,7 +13,7 @@
                 {{ 'views.dashBoard.preRegistration' | translate }}
             </span>
         </a>
-        <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.ascertainment}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.ascertainment}"
             class="tasks-item" [ngClass]="{'disabled': count.ascertainment === 0}">
             <div class="task-item-number">
                 <span>{{ count.ascertainment }}</span>
@@ -22,7 +22,7 @@
                 {{ 'views.dashBoard.detailsRecording' | translate }}
             </span>
         </a>
-        <a routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{status: taskStatus.toBeApproved}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.toBeApproved}"
             class="tasks-item" [ngClass]="{'disabled': count.toBeApproved === 0}">
             <div class="task-item-number">
                 <span>{{ count.toBeApproved }}</span>
@@ -31,7 +31,7 @@
                 {{ 'basicEntities.release' | translate }}
             </span>
         </a>
-        <a routerLink="/bank-accounting/{{routesList.payInfoUnit}}" class="tasks-item"
+        <a [routerLink]="['/', routesList.bankAccounting, routesList.payInfoUnit]" class="tasks-item"
             [ngClass]="{'disabled': count.approved === 0}">
             <div class="task-item-number">
                 <span>{{ count.approved }}</span>
@@ -40,7 +40,7 @@
                 {{ 'navigation.payInfoUnit' | translate }}
             </span>
         </a>
-        <a routerLink="/bank-accounting/{{routesList.matching}}" class="tasks-item"
+        <a [routerLink]="['/', routesList.bankAccounting, routesList.matching, routesList.notMatched]" class="tasks-item"
             [ngClass]="{'disabled': count.paid === 0}">
             <div class="task-item-number">
                 <span>{{ count.paid }}</span>
