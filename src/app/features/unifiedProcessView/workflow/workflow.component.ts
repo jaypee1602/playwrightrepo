@@ -296,6 +296,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   public onSavePaymentInstances(stepStatus?: InfoUnitStatusString) {
     this.stepper.canChangeStep = true;
     this.formGroup200.markAsPristine();
+    this.formGroup200.markAsUntouched();
     const accountingData = this.getAccountingData();
     const journalEntries = this.getJournalEntries();
     const partner = this.selectedPartner;
@@ -341,6 +342,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   public proceedAscertainedStep(): void {
     this.formGroup200.markAsPristine();
+    this.formGroup200.markAsUntouched();
     this.detailsRegistrationDates.formGroup.markAsPristine();
     if (this.isInfoUnitValidated) {
       const accountingData = this.getAccountingData();

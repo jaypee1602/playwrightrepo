@@ -1,5 +1,23 @@
 <div class="dashboard">
-    <h1 class="dashboard-title">Dashboard</h1>
+    <div class="dashboard-actions">
+      <h1 class="dashboard-title">Dashboard</h1>
+
+      <div *ngIf="showWidgetsEditActions" class="action-buttons">
+        <button *ngIf="!isEditMode; else editModeActions" (click)="setWidgetsEditMode(true)">
+          <i class="mi-edit"></i>
+        </button>
+
+        <ng-template #editModeActions>
+          <button *ngIf="showRestoreWidgetsButton" class="add-widget" (click)="openRemovedWidges()">
+            <i class="mi-add"></i>
+          </button>
+          
+          <button (click)="saveWidgetsLayout()">
+            <i class="mi-save"></i>
+          </button>
+        </ng-template>
+      </div>
+    </div>
 
     <do-dashboard-ref-object-tabs
       [refObjects]="refObjects$ | async">

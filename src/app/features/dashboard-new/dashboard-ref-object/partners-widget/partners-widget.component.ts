@@ -71,6 +71,11 @@ export class PartnersWidgetComponent {
 
   sortItems(): void {
     this.expanded = !this.expanded;
-    this.getTotalAmountByRefId.amountCalculations.reverse();
+  }
+
+  getSortedItems(array: AccountTotalsDescriptor[]): AccountTotalsDescriptor[] {
+    return array.sort((a, b) =>
+      this.expanded ? a.totalAmount - b.totalAmount : b.totalAmount - a.totalAmount,
+    );
   }
 }

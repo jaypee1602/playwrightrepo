@@ -1,0 +1,11 @@
+:host {
+  display: contents;
+
+  mat-tab-group {
+    margin-bottom: 32px;
+  }
+}
+
+:host ::ng-deep .mat-tab-label .mat-tab-label-content {
+  font-size: 14px;
+}

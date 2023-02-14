@@ -11,16 +11,28 @@ import {
   getRefObjectAmountsByType,
   getRefObjectsAccountsLoading,
   getRefObjectsAmountsCalculationLoading,
+  getRefObjectErningsAmountsCalculation,
+  getRefObjectErningsAmountsCalculationLoading,
+  getRefObjectAssetsAmountsCalculation,
+  getRefObjectAssetsAmountsCalculationLoading,
 } from '@app/core/entities';
 import {
   clearRefObjectAmountsCalculation,
   loadRefObjectAmountsCalculation,
+  loadRefObjectAssetsAmountsCalculation,
+  loadRefObjectErningsAmountsCalculation,
   RefObjActions,
 } from '@app/core/entities/refObjects';
 import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
 import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
 import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
-import { NodeTypeIds, RefObject, RefObjectsAmounts } from '../models';
+import {
+  NodeTypeIds,
+  RefObject,
+  RefObjectAssetsCalculation,
+  RefObjectEarningsCalculation,
+  RefObjectsAmounts,
+} from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -116,6 +128,38 @@ export class RefObjectService {
     this.store.dispatch(
       loadRefObjectAmountsCalculation({ refObjectId, endDate, startDate, refObjectAmountTypes }),
     );
+  }
+
+  public loadRefObjectErningsAmountsCalculation(
+    endDate: string,
+    startDate: string,
+    refObjectId: number,
+  ): void {
+    this.store.dispatch(loadRefObjectErningsAmountsCalculation({ refObjectId, endDate, startDate }));
+  }
+
+  public loadRefObjectAssetsAmountsCalculation(
+    endDate: string,
+    startDate: string,
+    refObjectId: number,
+  ): void {
+    this.store.dispatch(loadRefObjectAssetsAmountsCalculation({ refObjectId, endDate, startDate }));
+  }
+
+  public getRefObjectErningsAmountsCalculation(): Observable<RefObjectEarningsCalculation> {
+    return this.store.select(getRefObjectErningsAmountsCalculation);
+  }
+
+  public getRefObjectAssetsAmountsCalculation(): Observable<RefObjectAssetsCalculation> {
+    return this.store.select(getRefObjectAssetsAmountsCalculation);
+  }
+
+  public getRefObjectErningsAmountsCalculationLoading(): Observable<boolean> {
+    return this.store.select(getRefObjectErningsAmountsCalculationLoading);
+  }
+
+  public getRefObjectAssetsAmountsCalculationLoading(): Observable<boolean> {
+    return this.store.select(getRefObjectAssetsAmountsCalculationLoading);
   }
 
   public getrefObjectsWinAmounts(): Observable<AmountChartData[]> {

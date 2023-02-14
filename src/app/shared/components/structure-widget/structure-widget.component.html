@@ -1,19 +1,33 @@
-<div class="structure-widget">
+<div class="structure-widget" *ngIf="!isLoading && structureWidgetData; else ghost_content">
   <h5 class="structure-widget_title" translate>{{title}}</h5>
   <div class="structure-widget_ammount">
     <div class="structure-widget_ammount_header">
       <p translate>{{subTitle}}</p>
-      <p>{{structureWidgetData?.amount | localizedCurrency}} </p>
+      <p>{{structureWidgetData?.winAmount | localizedCurrency}} </p>
     </div>
     <div class="structure-widget_ammount_period">
-      <p>Januar 2022</p>
-      <p> - heute</p>
+      <p>{{startDate | localizedDate: 'MMMM yyyy'}}&nbsp;</p>
+      <p> - <span translate>views.dashBoard.today</span></p>
     </div>
     <ul class="structure-widget_categories">
       <li class="structure-widget_categories_block" *ngFor="let category of structureWidgetData?.categories | keyvalue: sortCategories">
-        <p translate>views.dashBoard.structureWidget.{{category?.key}}</p>
+        <p translate>views.dashBoard.structureWidget.{{category?.key}}
+          <i
+              matTooltip="{{'views.dashBoard.structureWidgetTooltip.'+category?.key | translate}}"
+              matTooltipPosition="above"
+              matTooltipClass="above"
+              class="mi-circle-help"
+              *ngIf="structureTooltipKeys?.includes(category?.key)"></i>
+          </p>
         <p>{{category?.value | localizedCurrency}}</p>
       </li>
     </ul>
   </div>
 </div>
+<ng-template #ghost_content>
+  <div class="structure-widget structure-widget-ghost">
+    <div class="structure-widget-ghost_title"></div>
+    <div class="structure-widget-ghost_sub_title"></div>
+    <div class="structure-widget-ghost_content" *ngFor="let category of ['', '', '', '' , '']"></div>
+  </div>
+</ng-template>

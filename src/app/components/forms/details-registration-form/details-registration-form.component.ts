@@ -17,6 +17,7 @@ import { FormService, RefObjectService, AccountService } from '@app/core/service
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 import { TranslateService } from '@ngx-translate/core';
+import { MatCheckboxChange } from '@angular/material/checkbox';
 
 @UntilDestroy()
 @Component({
@@ -160,15 +161,17 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     private translateService: TranslateService,
   ) {}
 
-  public ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(changes: SimpleChanges): void {
     const { formGroup } = changes;
     if (formGroup?.currentValue) {
-      this.setFormGroupValidation();
-      this.onChangePositions();
-      this.prefillAccountingData(this.accountingData);
-      if (this.formPositions.at(0)) {
-        this.addPositionRecurringHandlers(this.formPositions.at(0));
-      }
+      setTimeout(() => {
+        this.setFormGroupValidation();
+        this.onChangePositions();
+        this.prefillAccountingData(this.accountingData);
+        if (this.formPositions.at(0)) {
+          this.addPositionRecurringHandlers(this.formPositions.at(0));
+        }
+      }, 0);
     }
   }
 
@@ -197,6 +200,22 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         this.handleTaxChange(taxBookingAccountId, i);
       });
     });
+  }
+
+  public isRecurringCheckboxHandler(event: MatCheckboxChange, index: number): void {
+    setTimeout(() => {
+      if (!event.checked) {
+        this.formPositions.at(index).get('isRecurring').markAsUntouched();
+        this.formPositions.at(index).get('isRecurring').markAsPristine();
+      }
+    }, 0);
+  }
+
+  public isAdvancedToggleHandler(index: number): void {
+    setTimeout(() => {
+      this.formPositions.at(index).get('isAdvanced').markAsUntouched();
+      this.formPositions.at(index).get('isAdvanced').markAsPristine();
+    }, 0);
   }
 
   private prefillAccountingData(accounting: JournalEntryAccounting): void {
@@ -413,6 +432,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   public onSavePaymentInstances(): void {
     this.savePaymentInstances.emit();
     this.formGroup.markAsUntouched();
+    this.formGroup.markAsPristine();
   }
 
   private createOnlyScheduledPaymentInstancesIfRegularApproved(index: number): void {

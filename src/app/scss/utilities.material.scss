@@ -458,6 +458,10 @@
 // mat-menu
 
 .payment-instances-mat-menu {
+  button:disabled,
+  button[disabled] {
+    color: #00000042 !important;
+  }
   .mat-menu-content:not(:empty) {
     border-radius: 8px;
 
@@ -549,6 +553,7 @@
   background: #022624 !important;
   font-size: 12px !important;
   position: relative;
+  white-space: pre-line !important;
 
   &::after {
     width: 0;

@@ -1,0 +1,260 @@
+.matched-table {
+  width: 100%;
+  display: flex;
+
+  ul {
+    list-style: none;
+  }
+
+  .payment-instance_wrapper {
+    width: 50%;
+
+    .payment-instance_grid_header {
+      display: grid;
+      grid-template-columns: 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5%;
+      color: #657373;
+      width: calc(100% - 13px);
+      height: 46px;
+      padding: 0;
+      margin: 0px 0px 0px 0px;
+      align-items: end;
+
+      li {
+        overflow: hidden;
+        padding: 15px;
+        font-size: 12px;
+        text-overflow: ellipsis;
+      }
+
+    }
+
+    .payment-instance {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .payment-instance_grid {
+      width: 100%;
+    }
+
+    .payment-instance_grid_rows {
+      display: grid;
+      grid-template-columns: 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5%;
+      color: #022624;
+      box-shadow: 0px 1px 2px #aeb9d5;
+      border-radius: 8px;
+      font-size: 10px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      background-color: white;
+      height: 46px;
+      margin: 0;
+      padding: 0;
+
+      li {
+        overflow: hidden;
+        padding: 15px;
+        font-size: 10px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        display: flex;
+        align-items: center;
+
+        p {
+          margin: 0;
+        }
+
+        div:nth-child(1) {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+        }
+
+        &:nth-child(2) {
+          box-shadow: -5px 0px 6px -4px #aeb9d4;
+        }
+      }
+    }
+
+    .payment-instance_connection  {
+      display: flex;
+      align-items: center;
+      background: #065955;
+      height: 2px;
+
+      .line {
+        min-width: 13px;
+        background: #065955;
+        height: 2px;
+      }
+    }
+  }
+}
+
+.transaction_wrapper {
+  width: 50%;
+
+  .transaction_grid_header {
+    display: grid;
+    grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
+    color: #657373;
+    margin-left: 33px;
+    padding: 0;
+    margin: 0 0 0 33px;
+    height: 46px;
+    align-items: end;
+
+    li {
+      overflow: hidden;
+      padding: 15px;
+      font-size: 12px;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.transaction_grid_header li {
+  overflow: hidden;
+  padding: 15px;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.transaction_grid_rows li {
+  overflow: hidden;
+  padding: 15px;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  background-color: white;
+}
+
+.transaction_grid_rows li:nth-child(6) {
+  background-color: transparent;
+}
+
+.transaction_grid_rows.first li:nth-child(5) {
+  border-top-right-radius: 8px;
+}
+
+.transaction_grid_rows.first li:nth-child(1) {
+  border-top-left-radius: 8px;
+}
+
+.transaction_grid_rows.last li:nth-child(5) {
+  border-bottom-right-radius: 8px;
+}
+
+.transaction_grid_rows.last li:nth-child(1) {
+  border-bottom-left-radius: 8px;
+}
+
+.transaction_grid_rows.last {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.transaction_grid_rows {
+  display: grid;
+  grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
+  color: #022624;
+  box-shadow: 0px 1px 2px #aeb9d5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+}
+
+.transaction {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.transaction_connection {
+  display: flex;
+  align-items: center;
+  height: 0;
+  position: relative;
+
+  .line {
+    min-width: 13px;
+    background: #065955;
+    height: 2px;
+  }
+}
+
+.transaction_connection::after {
+  content: "";
+  width: 31px;
+  height: 2px;
+  background: #065955;
+  position: absolute;
+  top: -22px;
+  transform: rotate(90deg);
+  left: -5px;
+}
+
+.transaction_connection.first::after {
+  content: none;
+}
+
+.transaction_grid {
+  width: 100%;
+  overflow-y: hidden;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid #065955;
+  margin: 30vh auto;
+  cursor: pointer;
+  z-index: 2;
+  transform: rotate(225deg);
+  background: #065955;
+}
+
+.circle::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background-color: #fff;
+  top: 7px;
+  left: 1px;
+  border-radius: 30px;
+}
+
+.circle::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background-color: #fff;
+  top: 7px;
+  z-index: 0;
+  right: 1px;
+  transform: rotate(-90deg);
+  border-radius: 30px;
+}
+
+.circle:hover {
+  background-color: white;
+}
+
+.circle:hover::before {
+  background-color: #065955;
+}
+.circle:hover::after {
+  background-color: #065955;
+}

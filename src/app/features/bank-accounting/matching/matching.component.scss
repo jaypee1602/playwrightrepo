@@ -2,14 +2,29 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-}
 
-.transactions-list {
-  max-height: 580px;
-}
-
-.info-units-list {
-  max-height: 586px;
+  .nav-bar {
+    width: 100%;
+    padding-left: 0;
+    margin-bottom: 0;
+    li {
+      display: inline-block;
+      list-style: none;
+      background: #f0f2f2;
+      border-radius: 8px 8px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 16px;
+      color: #657373;
+      padding: 16px;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    li.active {
+      background: #ffffff;
+      color: #04403d;
+    }
+  }
 }
 
 .row-mb {

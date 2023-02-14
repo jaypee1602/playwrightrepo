@@ -240,6 +240,26 @@ export const getRefObjectsAmountsCalculationLoading = createSelector(
   (state) => state.refObjectAmountsCalculationLoading,
 );
 
+export const getRefObjectErningsAmountsCalculation = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectEarningsCalculation,
+);
+
+export const getRefObjectAssetsAmountsCalculation = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectAssetsAmountsCalculation,
+);
+
+export const getRefObjectErningsAmountsCalculationLoading = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectEarningsCalculationLoading,
+);
+
+export const getRefObjectAssetsAmountsCalculationLoading = createSelector(
+  getRefObjectsState,
+  (state) => state.refObjectAssetsCalculationLoading,
+);
+
 // Totals
 export const getAccountsTotalsLoading = createSelector(
   getRefObjectsState,
@@ -286,6 +306,9 @@ export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =
 );
 
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, (state) => state.isBumped);
+export const getInfoUnitsByRefObject = createSelector(getInfoUnitsAll, (infoUnits, refObjectId) =>
+  infoUnits.filter((infoUnit) => infoUnit.refObjectId === refObjectId),
+);
 
 // --- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
@@ -594,6 +617,11 @@ export const getImportContainerIsCreating = createSelector(
 export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
 
 export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
+export const getFilteredMatching = createSelector(getMatchingsAll, (matching, month) => {
+  return matching.filter(
+    (item) => `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === month,
+  );
+});
 export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
 export const getMatchingTransactions = createSelector(matchingsState, (state) => state.matchingTransactions);
 export const getIsLoadingMatchingTransactions = createSelector(

@@ -83,9 +83,11 @@ export class PayInfoUnitGridComponent implements OnInit {
     return this.tableForm.get('paymentInstances') as FormArray;
   }
 
-  public toggle(row: PaymentInstance): void {
-    this.selection.toggle(row);
-    this.selectPaymentInstances.emit(this.mapPaymentInstances());
+  public toggle(row: PaymentInstance | any): void {
+    if (row.status !== this.paymentStatusTypes.paymentIn) {
+      this.selection.toggle(row);
+      this.selectPaymentInstances.emit(this.mapPaymentInstances());
+    }
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -94,7 +96,9 @@ export class PayInfoUnitGridComponent implements OnInit {
       return null;
     }
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource.data.filter(
+      (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
+    ).length;
     return numSelected === numRows;
   }
 
@@ -106,7 +110,10 @@ export class PayInfoUnitGridComponent implements OnInit {
     if (this.isAllSelected()) {
       this.selection.clear();
     } else {
-      this.selection.select(...this.dataSource.data);
+      const filteredData = this.dataSource.data.filter(
+        (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
+      );
+      this.selection.select(...filteredData);
     }
     this.selectPaymentInstances.emit(this.mapPaymentInstances());
   }

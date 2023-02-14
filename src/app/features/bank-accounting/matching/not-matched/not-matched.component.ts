@@ -1,0 +1,124 @@
+import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { InformationUnit, PaymentInstance, TransactionAugmented } from '@app/core/models';
+import { InfoUnitSummaryService } from '@app/core/services';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { map, Observable } from 'rxjs';
+
+import { MatchingFacadeService } from '../matching-facade.service';
+import { MatchingMediatorService } from '../matching-mediator.service';
+import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
+
+@UntilDestroy()
+@Component({
+  selector: 'do-not-matched',
+  templateUrl: './not-matched.component.html',
+  styleUrls: ['./not-matched.component.scss'],
+})
+export class NotMatchedComponent implements OnInit {
+  public transactionsAmount: number;
+
+  public transactionIds: number[] = [];
+
+  public paymentInstancesAmount: number;
+
+  public paymentInstancesId: number[] = [];
+
+  public isPaymentInstancesLoading$: Observable<boolean>;
+
+  public paymentInstances$: Observable<PaymentInstance[]>;
+
+  constructor(
+    private dialogService: MatDialog,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+    private matchingFacadeService: MatchingFacadeService,
+    private infoUnitSummaryService: InfoUnitSummaryService,
+    public matchingMediatorService: MatchingMediatorService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+  ) {}
+
+  public ngOnInit(): void {
+    this.paymentInstances$ = this.paymentInstanceFacadeService
+      .getAllPaymentInstances()
+      .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
+  }
+
+  public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
+    const selectedPaymentInstances = paymentInstances.filter((item) => item.id);
+    this.paymentInstancesId = selectedPaymentInstances.map((item) => item.id);
+    this.paymentInstancesAmount = selectedPaymentInstances.reduce(
+      (prev, next) => prev + next.currentlyUnmatchedAmount,
+      0,
+    );
+  }
+
+  public onSelectTransactions(transactions: TransactionAugmented[]): void {
+    this.transactionIds = transactions.map((item) => item.id);
+    this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
+  }
+
+  public onDisplaySummary(paymentInstance: PaymentInstance): void {
+    if (paymentInstance?.informationUnitId) {
+      this.infoUnitFacadeService
+        .getInfoUnitById(paymentInstance?.informationUnitId)
+        .pipe(untilDestroyed(this))
+        .subscribe((informationUnit: InformationUnit) => {
+          this.infoUnitSummaryService.openSummaryDialog(informationUnit);
+        });
+    }
+  }
+
+  public onNotPaidPaymentInstance(id: number): void {
+    this.paymentInstanceFacadeService.notPayPaymentInstance(id);
+  }
+
+  public onMatching(): void {
+    const matchingObj = {
+      paymentInstanceIds: this.paymentInstancesId,
+      transactionIds: this.transactionIds,
+    };
+
+    if (this.paymentInstancesAmount !== this.transactionsAmount) {
+      const dialogRef = this.dialogService.open(MatchingDialogComponent, {
+        width: '450px',
+        panelClass: 'dialog-centered',
+      });
+      dialogRef.componentInstance.saveDifferenceAction
+        .pipe(untilDestroyed(this))
+        .subscribe((differenceAction) => {
+          this.createMatching({ ...matchingObj, differenceAction });
+          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
+          return dialogRef.close();
+        });
+    } else {
+      this.createMatching(matchingObj);
+    }
+  }
+
+  private createMatching(matchingObj: {
+    paymentInstanceIds: number[];
+    transactionIds: number[];
+    differenceAction?;
+  }): void {
+    this.matchingFacadeService.createMatching({
+      ...matchingObj,
+      refObjectId: this.matchingMediatorService?.selectedRefObject?.id,
+    });
+    this.clearValues();
+  }
+
+  public isCreateMatchingDisabled() {
+    return (
+      !(this.paymentInstancesId.length && this.transactionIds.length) ||
+      this.paymentInstancesAmount < this.transactionsAmount
+    );
+  }
+
+  private clearValues(): void {
+    this.paymentInstancesId = [];
+    this.transactionIds = [];
+    this.matchingMediatorService.clearSelection();
+  }
+}

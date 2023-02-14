@@ -47,6 +47,7 @@ export interface AccountTotalsDescriptor {
   currency?: string;
   displayName?: string; // added for handling unique name
   position?: number;
+  overdueAmount?: number;
 }
 
 export enum NodeTypeIds {
@@ -119,6 +120,17 @@ export interface RefObjectsAmountsCalculation {
   refObjectCostAmount: RefObjectsAmounts;
   refObjectRevenueAmount: RefObjectsAmounts;
   refObjectWinAmount: RefObjectsAmounts;
+}
+
+export interface RefObjectEarningsCalculation {
+  earningsTable: { [key: string]: number };
+  refObjectId: number;
+  winAmount: number;
+}
+export interface RefObjectAssetsCalculation {
+  assetsAmountsTable: { [key: string]: number };
+  refObjectId: number;
+  ownAssetsAmount: number;
 }
 
 export function generateMockRefObject(): RefObject {

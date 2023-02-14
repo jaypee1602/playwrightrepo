@@ -1,0 +1,56 @@
+:host {
+  .dropzone {
+    .widget-wrapper {
+      opacity: 1;
+      transition: opacity .5s ease-in;
+    }
+
+    .dnd-placeholder {
+      background: rgba(220, 220, 220, .5);
+      border-radius: 5%;
+      border: 1px dashed #888;
+      height: 330px;
+      display: block;
+      width: 10px;
+      opacity: .35;
+      padding: 0;
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+
+    .dndDragging {
+      opacity: .4;
+      cursor: move;
+    }
+  }
+
+  .dropzone:not(.dndDropzoneDisabled):not(.dndDragover) {
+    do-widgets-selector:hover {
+      cursor: grab;
+    }
+  }
+}
+
+.remove-widget-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+
+.custom-grid-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.for-card {
+  width: calc(calc( 100% - 48px) / 3);
+  margin-right: 8px;
+  margin-left: 8px;
+
+  @media (max-width: 870px) {
+    width: 100%;
+  }
+}

@@ -5,16 +5,41 @@
 
 .dashboard {
     padding: 18px 0;
-    height: calc(100% - 48px);
 }
 
 .dashboard-title {
     font-size: 24px;
 }
 
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.action-buttons {
+
+    & > button {
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        background-color: #04403D;
+        border-radius: 100%;
+        border: none;
+        color: #ffffff;
+
+        &:hover {
+            background-color: #022624;
+        }
+
+        &.add-widget {
+            margin-right: 8px;
+        }
+    }
+}
+
 .dashboard-wrapper {
     display: flex;
-    align-items: flex-start;
     height: 100%;
 }
 

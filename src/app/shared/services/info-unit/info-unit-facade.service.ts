@@ -7,6 +7,7 @@ import {
   getInfoUnitIsBumped,
   getInfoUnitIsUpdating,
   getInfoUnitsAll,
+  getInfoUnitsByRefObject,
   getInfoUnitsByStatusRange,
   getInfoUnitsIsLoading,
 } from '@app/core/entities';
@@ -62,5 +63,9 @@ export class InfoUnitFacadeService {
 
   public getSelectedInformationUnit(): Observable<InformationUnit> {
     return this.store.select(getSelectedInformationUnit);
+  }
+
+  public getInfoUnitsByRefObject(refObjectId: number): Observable<InformationUnit[]> {
+    return this.store.select(getInfoUnitsByRefObject, refObjectId);
   }
 }
