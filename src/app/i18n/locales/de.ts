@@ -316,6 +316,7 @@ export const de = {
     },
     transactions: {
       purpose: 'Verweis',
+      dateOfPayment: 'Zahlungsdatum',
       goTo: 'Import von Bankumsätzen auf der Seite',
       paymentMethodsPage: 'Bankverbindung',
       bankAccountName: 'Kontenname',
@@ -634,6 +635,7 @@ export const de = {
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
     applyTaxQuota: 'Vorsteuerquote anwenden',
+    inputTax: 'Vorsteuer',
     taxQuota: 'Tax quota',
     quotaSummary: 'Vorsteuerquote',
     vat: 'USt',

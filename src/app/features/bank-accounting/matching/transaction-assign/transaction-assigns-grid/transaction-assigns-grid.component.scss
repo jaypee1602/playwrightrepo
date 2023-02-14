@@ -2,6 +2,41 @@
   td.mat-column-expandedDetail {
     padding: 0;
   }
+
+  .mat-table {
+    border-spacing: 8px;
+    padding: 0 9px;
+    td {
+      border: none !important;
+      height: 55px;
+      line-height: 15px;
+      font-size: 10px;
+      font-family: 'EuclidSquareRegularWebS', sans-serif;
+      font-weight: 400;
+    }
+    th {
+      border: none !important;
+      font-weight: 400;
+    }
+  }
+
+  th.mat-header-cell:first-of-type,
+  td.mat-cell:first-of-type,
+  td.mat-footer-cell:first-of-type {
+    padding-left: 16px;
+    font-weight: 500;
+  }
+
+  .mat-header-row {
+    height: 28px;
+  }
+
+  .mat-row {
+    height: 48px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px #aeb9d5;
+    border-radius: 8px;
+  }
 }
 
 .table-item + .table-item {

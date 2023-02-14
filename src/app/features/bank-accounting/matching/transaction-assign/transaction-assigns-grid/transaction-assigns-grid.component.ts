@@ -14,18 +14,11 @@ import * as actions from '../../../bank-accounting.actions';
   selector: 'do-transaction-assigns-grid',
   templateUrl: './transaction-assigns-grid.component.html',
   styleUrls: ['./transaction-assigns-grid.component.scss'],
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ]),
-  ],
 })
 export class TransactionAssignsGridComponent {
   dataSource: MatTableDataSource<TransactionAssign>;
 
-  displayedColumns = ['date', 'journalEntryId', 'transactionId', 'expandColumn', 'deleteColumn'];
+  displayedColumns = ['date', 'journalEntryId', 'transactionId', 'bankAccount', 'bookingAccount', 'vat', 'inputTax',  'amount', 'deleteColumn'];
 
   expandedElement: TransactionAssign | null;
 
