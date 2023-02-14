@@ -12,6 +12,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
+    font-weight: 600;
 
   }
 
@@ -31,6 +32,10 @@
       color: #B20000;
     }
 
+    .empty {
+      color: #6686CC;
+    }
+
    &_number {
     display: flex;
     gap: 3.33px;
@@ -45,6 +50,7 @@
 
     p {
       margin-bottom: 0;
+      white-space: nowrap;
     }
 
    }
@@ -124,9 +130,9 @@
 
 @keyframes ghost-loading {
   0% {
-    background-color: hsl(200, 20%, 80%);
+    background-color: #F0F2F2;
   }
   100% {
-    background-color: hsl(200, 20%, 95%);
+    background-color:#D2D9D9;
   }
 }
