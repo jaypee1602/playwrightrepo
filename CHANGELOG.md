@@ -33,6 +33,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Fix: matching page data on sidebar. Widgets margin-bottoms [DWA-670-mathing-page-data-on-sidebar]
 - Fix: Sidebar block 1 navlink routerlink value updates [DWA-670-sidebar-block-1-navlink]
 - Fix: Dashboard visual updates [DWA-564-dashboard-visual-updates]
+- Fix: Dashboard visual updates vol.2 [DWA-564-dashboard-visual-updates]
 
 ## [3.6.2] - 2022-01-27
 ### Added
