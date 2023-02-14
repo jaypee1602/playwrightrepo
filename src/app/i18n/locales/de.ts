@@ -186,6 +186,8 @@ export const de = {
       workspaceAdmin: 'Workspaceadministrator',
     },
     dashBoard: {
+      costs: 'Kosten',
+      salesVolume: 'Umsatz',
       creditors: 'Lieferanten',
       debtors: 'Kunden',
       overdue: 'Überfällig',
