@@ -249,7 +249,9 @@ export class FormService {
       linesFormArray.push(this.getPaymentPosition(sourceType));
       const target = this.setJournalEntry(item);
       linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
-
+      if (sourceType === JournalEntrySourceType.UPV) {
+        linesFormArray.at(i).get('konto').setValidators(Validators.required);
+      }
       this.checkJournalEntryStatus(linesFormArray, item, i);
     });
   }
