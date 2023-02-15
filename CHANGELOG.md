@@ -19,7 +19,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - Fix: Workflow: Inaccurate validation of a Konto field [DWA-637-workflow-konto-field-validation]
-- fix: booking review modal: editing mode: calculation component is not sticky [DWA-647-booking-calculation-sticky-issue]
+- Fix: booking review modal: editing mode: calculation component is not sticky [DWA-647-booking-calculation-sticky-issue]
+- Fixed: top charts widget [DWA-562]
+
 
 ## [3.6.3] - 2022-02-14
 ### Added
