@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.g] - 2022-02-14
+## [3.6.5] - 2022-02-14
 ### Fixed
 - Fix: Partner IBAN save without space [DWA-625]
 
