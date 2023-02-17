@@ -22,13 +22,21 @@
             </div>
           </li>
 
-          <li>{{paymentInstance?.partnerCompany}}</li>
+          <li [matTooltip]="paymentInstance?.partnerCompany"
+              matTooltipPosition="below"
+              matTooltipClass="below">
+              {{paymentInstance?.partnerCompany}}
+          </li>
 
-          <li>{{(paymentInstance?.purpose) || '-'}}</li>
+          <li [matTooltip]="paymentInstance?.purpose"
+              matTooltipPosition="below"
+              matTooltipClass="below">{{(paymentInstance?.purpose) || '-'}}</li>
 
           <li>{{paymentInstance?.dueDate | localizedDate}}</li>
 
-          <li> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
+          <li matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltipPosition="below"
+              matTooltipClass="below"> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
 
           <li class="types-icons">
             <mat-icon
@@ -65,7 +73,7 @@
       <li translate>views.transactions.purpose</li>
       <li>Zahlungs-datum</li>
       <li translate>labels.bankAccount</li>
-      <li>labels.amount</li>
+      <li translate>labels.amount</li>
       <li>Erstellungs - datum</li>
     </ul>
     <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
@@ -75,11 +83,18 @@
         <div class="line" [style.visibility]="transaction?.id ? 'visible' : 'hidden'"></div>
       </div>
       <div class="transaction_grid" [style.visibility]="transaction?.id ? 'visible' : 'hidden'">
-        <ul [ngClass]="{transaction_grid_rows: true, first: i === 0, last: last}" >
-          <li>{{transaction?.counterpart?.name}}</li>
-          <li>{{transaction?.purpose}}</li>
+        <ul [ngClass]="{transaction_grid_rows: true, first: (i === 0 && transaction?.id) ,
+          last: (last || !matching?.transactions?.[i + 1]?.id)}" >
+          <li [matTooltip]="transaction?.counterpart?.name"
+              matTooltipPosition="below"
+              matTooltipClass="below">{{transaction?.counterpart?.name}}</li>
+          <li [matTooltip]="transaction?.purpose"
+              matTooltipPosition="below"
+              matTooltipClass="below">{{transaction?.purpose}}</li>
           <li>{{transaction?.valueDate | localizedDate}}</li>
-          <li>{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
+          <li matTooltip="{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltipPosition="below"
+              matTooltipClass="below">{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
           <li>{{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}</li>
           <li>{{transaction?.created | localizedDate}}</li>
         </ul>

@@ -12,7 +12,7 @@
 
     .payment-instance_grid_header {
       display: grid;
-      grid-template-columns: 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5%;
+      grid-template-columns: 15% 13% 11.6% 11.6% 14% 11.6% 11.6% 11.6%;
       color: #657373;
       width: calc(100% - 13px);
       height: 46px;
@@ -25,6 +25,10 @@
         padding: 15px;
         font-size: 12px;
         text-overflow: ellipsis;
+
+        &:nth-child(1) {
+          text-align: center;
+        }
       }
 
     }
@@ -42,7 +46,7 @@
 
     .payment-instance_grid_rows {
       display: grid;
-      grid-template-columns: 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5% 12.5%;
+      grid-template-columns: 15% 13% 11.6% 11.6% 14% 11.6% 11.6% 11.6%;
       color: #022624;
       box-shadow: 0px 1px 2px #aeb9d5;
       font-size: 10px;
@@ -61,6 +65,7 @@
         text-overflow: ellipsis;
         display: flex;
         align-items: center;
+        cursor: pointer;
 
         p {
           margin: 0;
@@ -74,7 +79,7 @@
         }
 
         &:nth-child(2) {
-          box-shadow: -5px 0px 6px -4px #aeb9d4;
+          box-shadow: -2px 1px 5px -2px #aeb9d4;
           font-weight: bolder;
         }
 
@@ -164,11 +169,29 @@
   display: flex;
   align-items: center;
   background-color: white;
+  cursor: pointer;
 }
 
-// .transaction_grid_rows li:nth-child(6) {
-//   background-color: transparent;
-// }
+.transaction_grid_rows li:nth-child(5) {
+  z-index: 2;
+  font-weight: bolder;
+  box-shadow: 2px 0.9px 2px #aeb9d5;
+}
+
+.transaction_grid_rows li:nth-child(6) {
+  z-index: 1;
+}
+
+.transaction_grid_rows li:nth-child(6)::after {
+  background-color: #ffffff;
+  content: " ";
+  display: flow-root;
+  width: 15.9%;
+  height: 60px;
+  position: absolute;
+  z-index: -1;
+  right: 21px;
+}
 
 
 .transaction_grid_rows li:nth-child(1) {
