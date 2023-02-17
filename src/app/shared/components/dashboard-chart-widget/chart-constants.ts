@@ -3,12 +3,14 @@ import { ChartOptions } from 'chart.js';
 export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   responsive: true,
   maintainAspectRatio: false,
+  events: [],
   scales: {
     x: {
       display: false,
     },
     y: {
       display: false,
+      beginAtZero: true,
     },
   },
   elements: {
@@ -23,6 +25,9 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   plugins: {
     legend: {
       display: false,
+    },
+    tooltip: {
+      enabled: false,
     },
   },
 };

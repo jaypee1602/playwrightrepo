@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { UtilsService } from '@app/core/services';
 import { ChartConfiguration, CoreChartOptions } from 'chart.js';
 import { _DeepPartialObject } from 'chart.js/types/utils';
@@ -19,7 +19,7 @@ export interface AmountChartData {
   templateUrl: './dashboard-chart-widget.component.html',
   styleUrls: ['./dashboard-chart-widget.component.scss'],
 })
-export class DashboardChartWidgetComponent implements OnInit {
+export class DashboardChartWidgetComponent implements OnInit, OnChanges {
   @Input() public title: string;
 
   @Input() public borderColor: string;
@@ -42,10 +42,15 @@ export class DashboardChartWidgetComponent implements OnInit {
 
   public ngOnInit(): void {
     this.lineChartOptions = LINE_CHART_OPTION;
-    this.growthRateDynamics = this.chartData ? this.getGrowthRateDynamics(this.chartData) : false;
-    this.lineChartData = this.chartData
-      ? this.createlineChart(this.chartData, this.borderColor, this.backgroundColor)
-      : null;
+  }
+
+  public ngOnChanges({ isLoading }: SimpleChanges): void {
+    if (!isLoading?.currentValue) {
+      this.growthRateDynamics = this.chartData ? this.getGrowthRateDynamics(this.chartData) : false;
+      this.lineChartData = this.chartData
+        ? this.createlineChart(this.chartData, this.borderColor, this.backgroundColor)
+        : null;
+    }
   }
 
   private createlineChart(

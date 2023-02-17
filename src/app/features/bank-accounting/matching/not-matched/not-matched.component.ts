@@ -74,6 +74,10 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     }
   }
 
+  public onNotPaidPaymentInstance(id: number): void {
+    this.paymentInstanceFacadeService.notPayPaymentInstance(id);
+  }
+
   public onMatching(): void {
     const matchingObj = {
       paymentInstanceIds: this.paymentInstancesId,
@@ -107,6 +111,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
       refObjectId: this.matchingMediatorService?.selectedRefObject?.id,
     });
     this.clearValues();
+  }
+
+  public isCreateMatchingDisabled() {
+    return (
+      !(this.paymentInstancesId.length && this.transactionIds.length) ||
+      this.paymentInstancesAmount < this.transactionsAmount
+    );
   }
 
   private clearValues(): void {

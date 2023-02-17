@@ -1,17 +1,26 @@
 import { Component, OnInit } from '@angular/core';
+import { RefObjectService } from '@app/core/services';
 import { StructureWidgetData } from '@app/shared/components/structure-widget/structure-widget.component';
+import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'do-ref-object-earn-widget',
   templateUrl: './ref-object-earn-widget.component.html',
 })
 export class RefObjectEarnWidgetComponent implements OnInit {
-  public earnWidgeData: StructureWidgetData;
+  public isEarnWidgetLoading$: Observable<boolean>;
+
+  public earnWidgeData$: Observable<StructureWidgetData>;
+
+  constructor(private refObjectService: RefObjectService) {}
 
   public ngOnInit(): void {
-    this.earnWidgeData = {
-      amount: 68000000,
-      categories: { income: 200000000, gross_profit: 200000000, EBIT: 200000000 },
-    };
+    this.isEarnWidgetLoading$ = this.refObjectService.getRefObjectErningsAmountsCalculationLoading();
+    this.earnWidgeData$ = this.refObjectService.getRefObjectErningsAmountsCalculation().pipe(
+      map((erningsAmounts) => ({
+        categories: erningsAmounts?.earningsTable,
+        winAmount: erningsAmounts?.winAmount,
+      })),
+    );
   }
 }

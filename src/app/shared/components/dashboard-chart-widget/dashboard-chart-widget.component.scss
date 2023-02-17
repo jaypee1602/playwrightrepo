@@ -12,6 +12,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
+    font-weight: 600;
 
   }
 
@@ -26,16 +27,21 @@
   &_difference {
     display: flex;
     gap: 8px;
+    margin-bottom: 9px;
 
     .negative {
       color: #B20000;
+    }
+
+    .empty {
+      color: #6686CC;
     }
 
    &_number {
     display: flex;
     gap: 3.33px;
     color: #1A7157;
-    font-size: 14px;
+    font-size: 12px;
     font-family: "EuclidSquareMediumWebS", sans-serif;
     justify-content: center;
 
@@ -45,13 +51,14 @@
 
     p {
       margin-bottom: 0;
+      white-space: nowrap;
     }
 
    }
 
    &_title {
     color: #5C7372;
-    font-size: 14px;
+    font-size: 12px;
     width: 100%;
 
     p {
@@ -124,9 +131,9 @@
 
 @keyframes ghost-loading {
   0% {
-    background-color: hsl(200, 20%, 80%);
+    background-color: #F0F2F2;
   }
   100% {
-    background-color: hsl(200, 20%, 95%);
+    background-color:#D2D9D9;
   }
 }

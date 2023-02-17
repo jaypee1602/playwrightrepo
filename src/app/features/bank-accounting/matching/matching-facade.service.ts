@@ -30,8 +30,8 @@ export class MatchingFacadeService {
       .pipe(map((matchings: Matching[]) => matchings?.map((matching) => new Date(matching?.created))));
   }
 
-  public getMatchingsByDate(date: Date): Observable<Matching[]> {
-    return this.store.select(getFilteredMatching, date);
+  public getMatchingsByDate(dateString: string): Observable<Matching[]> {
+    return this.store.select(getFilteredMatching, dateString);
   }
 
   public loadMatchings(): void {

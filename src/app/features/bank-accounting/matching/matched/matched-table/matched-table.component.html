@@ -1,18 +1,18 @@
 <div class="matched-table" *ngFor="let matching of matchings; let matchingIndex = index">
   <div class="payment-instance_wrapper">
     <ul class="payment-instance_grid_header" [hidden]="matchingIndex !== 0">
-      <li>Aktion</li>
-      <li>Partner</li>
+      <li translate>actions.action</li>
+      <li translate>basicEntities.partner</li>
       <li>Belegnummer</li>
       <li>Beleg - datum</li>
-      <li>Bankkonto</li>
+      <li translate>labels.bankAccount</li>
       <li></li>
-      <li>Betrag</li>
-      <li>Info</li>
+      <li translate>labels.amount</li>
+      <li></li>
     </ul>
-    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances">
+    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances let first = first; let last = last">
       <div class="payment-instance_grid">
-        <ul class="payment-instance_grid_rows">
+        <ul [ngClass]="{'payment-instance_grid_rows': true, first, last}">
           <li class="payment-instance_matching_type">
             <div>
               <p>
@@ -47,7 +47,11 @@
 
           <li>{{(paymentInstance?.totalAmount | localizedCurrency: element?.currency)}}</li>
 
-          <li>info</li>
+          <li>
+            <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
+              <i class="mi-circle-information"></i>
+            </button>
+          </li>
         </ul>
       </div>
       <div class="payment-instance_connection">
@@ -57,21 +61,21 @@
   </div>
   <div class="transaction_wrapper">
     <ul class="transaction_grid_header" [hidden]="matchingIndex !== 0">
-      <li>Name</li>
-      <li>Verweis</li>
+      <li translate="">basicEntities.name</li>
+      <li translate>views.transactions.purpose</li>
       <li>Zahlungs-datum</li>
-      <li>Bankkonto</li>
-      <li>Betrag</li>
+      <li translate>labels.bankAccount</li>
+      <li>labels.amount</li>
       <li>Erstellungs - datum</li>
     </ul>
-    <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index">
+    <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
       <div [ngClass]="{transaction_connection: true, first: i === 0}"
           (click)="onDeleteMatching(matching?.id)">
         <div class="circle"></div>
-        <div class="line"></div>
+        <div class="line" [style.visibility]="transaction?.id ? 'visible' : 'hidden'"></div>
       </div>
-      <div class="transaction_grid">
-        <ul [ngClass]="{transaction_grid_rows: true, first: i === 0}" >
+      <div class="transaction_grid" [style.visibility]="transaction?.id ? 'visible' : 'hidden'">
+        <ul [ngClass]="{transaction_grid_rows: true, first: i === 0, last: last}" >
           <li>{{transaction?.counterpart?.name}}</li>
           <li>{{transaction?.purpose}}</li>
           <li>{{transaction?.valueDate | localizedDate}}</li>

@@ -3,8 +3,11 @@
       [dateArray]="matchingFilterDates$ | async"
       (selectDateTab)="selectMonth($event)">
     </do-month-tab-panel>
+    <h5 translate>views.matching.transaction</h5>
+    <h6><span>Zahlungsdatum</span>: {{selectedNotMatchedTab | localizedDate: 'MMMM yyyy'}}</h6>
     <do-matched-table
       [matchings]="matchings$ | async"
       (deleteMatching)="deleteMatching($event)"
-      ></do-matched-table>
+      (displaySummary)="displaySummary($event)">
+    </do-matched-table>
 </div>

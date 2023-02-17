@@ -6,6 +6,8 @@ import {
   TotalsDescriptor,
   AccountAmountsCalculation,
   RefObjectsAmountsCalculation,
+  RefObjectEarningsCalculation,
+  RefObjectAssetsCalculation,
 } from '@app/core/models';
 import { TAX_ACCOUNT_NUMBERS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
@@ -26,6 +28,10 @@ export interface RefObjectsState extends EntityState<RefObject> {
   refObjectAmountsCalculationLoading: boolean;
   refObjectAmountsCalculation: RefObjectsAmountsCalculation;
   refObjectsAmountsCalculation: RefObjectsAmountsCalculation[];
+  refObjectEarningsCalculation: RefObjectEarningsCalculation;
+  refObjectEarningsCalculationLoading: boolean;
+  refObjectAssetsAmountsCalculation: RefObjectAssetsCalculation;
+  refObjectAssetsCalculationLoading: boolean;
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
@@ -44,6 +50,10 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   refObjectsAmountsCalculation: [],
   refObjectAmountsCalculation: null,
   refObjectAmountsCalculationLoading: false,
+  refObjectEarningsCalculation: null,
+  refObjectEarningsCalculationLoading: false,
+  refObjectAssetsAmountsCalculation: null,
+  refObjectAssetsCalculationLoading: false,
 });
 
 const getAccounts = (accounts) => {
@@ -226,8 +236,44 @@ const reducer = createReducer(
   })),
   on(RefObjActions.clearRefObjectAmountsCalculation, (state) => ({
     ...state,
+    refObjectAssetsCalculation: null,
     refObjectAmountsCalculation: null,
+    refObjectEarningsCalculation: null,
+    refObjectAssetsCalculationLoading: false,
     refObjectAmountsCalculationLoading: false,
+    refObjectEarningsCalculationLoading: false,
+  })),
+  on(
+    RefObjActions.loadRefObjectErningsAmountsCalculationSuccess,
+    (state, { refObjectEarningsCalculation }) => ({
+      ...state,
+      refObjectEarningsCalculation,
+      refObjectEarningsCalculationLoading: false,
+    }),
+  ),
+  on(RefObjActions.loadRefObjectErningsAmountsCalculationFail, (state) => ({
+    ...state,
+    refObjectEarningsCalculationLoading: false,
+  })),
+  on(RefObjActions.loadRefObjectErningsAmountsCalculation, (state) => ({
+    ...state,
+    refObjectEarningsCalculationLoading: true,
+  })),
+  on(RefObjActions.loadRefObjectAssetsAmountsCalculation, (state) => ({
+    ...state,
+    refObjectAssetsCalculationLoading: true,
+  })),
+  on(
+    RefObjActions.loadRefObjectAssetsAmountsCalculationSuccess,
+    (state, { refObjectAssetsAmountsCalculation }) => ({
+      ...state,
+      refObjectAssetsAmountsCalculation,
+      refObjectAssetsCalculationLoading: false,
+    }),
+  ),
+  on(RefObjActions.loadRefObjectAssetsAmountsCalculationFail, (state) => ({
+    ...state,
+    refObjectAssetsCalculationLoading: false,
   })),
 );
 

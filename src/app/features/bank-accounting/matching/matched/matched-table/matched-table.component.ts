@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatchingDifferenceAction, MATCHING_DIFFERENCE_I18N_NAME } from '@app/constants';
-import { PaymentAccountType, PaymentInstanceTypes } from '@app/core/models';
+import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 
 @Component({
   selector: 'do-matched-table',
@@ -11,6 +11,8 @@ export class MatchedTableComponent implements OnInit {
   @Input() public matchings;
 
   @Output() public deleteMatching = new EventEmitter<number>();
+
+  @Output() public displaySummary = new EventEmitter<PaymentInstance>();
 
   public bankAccountType: PaymentAccountType;
 
@@ -29,5 +31,9 @@ export class MatchedTableComponent implements OnInit {
 
   public onDeleteMatching(id: number) {
     this.deleteMatching.emit(id);
+  }
+
+  public onDisplaySummary(paymentInstance: PaymentInstance): void {
+    this.displaySummary.emit(paymentInstance);
   }
 }

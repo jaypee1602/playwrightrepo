@@ -7,8 +7,8 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
-import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '../../bank-accounting.selectors';
-import * as actions from '../../bank-accounting.actions';
+import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '../../../bank-accounting.selectors';
+import * as actions from '../../../bank-accounting.actions';
 
 @Component({
   selector: 'do-transaction-assigns-grid',

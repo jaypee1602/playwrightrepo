@@ -56,7 +56,8 @@
       <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
         <i class="mi-circle-information"></i>
       </button>
-      <button mat-icon-button [matMenuTriggerFor]="paymentInstancesMenu" aria-label="payment instances action menu">
+      <button mat-icon-button [matMenuTriggerFor]="paymentInstancesMenu"
+              (click)="$event.stopPropagation()" aria-label="payment instances action menu">
        <i class="mi-options-vertical"></i>
       </button>
       <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">

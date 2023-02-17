@@ -34,8 +34,10 @@
   <button
     mat-button
     color="primary"
+    class="create-matching"
+    [ngClass]="{'create-matching': !isCreateMatchingDisabled()}"
     (click)="onMatching()"
-    [disabled]="!(paymentInstancesId.length && transactionIds.length) || this.paymentInstancesAmount < this.transactionsAmount">
+    [disabled]="isCreateMatchingDisabled()">
     <span translate>views.matching.createMatching</span>
   </button>
 </div>

@@ -14,7 +14,8 @@ export class MonthTabPanelComponent {
     this.dates = [
       ...new Set(data.map((x) => `${new Date(x).getFullYear()}-${new Date(x).getUTCMonth() + 1}`)),
     ];
-    this.selectDateTab.emit(this.dates[0]);
+    this.selectedIndex = this.dates.length - 1;
+    this.selectDateTab.emit(this.dates[this.dates.length - 1]);
   }
 
   @Output() public selectDateTab = new EventEmitter<string>();
