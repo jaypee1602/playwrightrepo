@@ -1,16 +1,17 @@
 .grid-container {
   background: #ffffff;
   padding-top: 32px;
+  border-radius: 0 8px 8px;
+  box-shadow: 0 1px 0 #aeb9d5;
+  margin: 0 0 14px 0;
   h5 {
     margin-left: 15px;
   }
 }
 
-
 .info-units-list {
   max-height: 586px;
 }
-
 
 .transactions-list {
   max-height: 580px;
@@ -20,4 +21,9 @@
   background-color: rgb(4, 64, 61);
   border-bottom-color: rgba(0, 0, 0, 0);
   color: rgb(255, 255, 255);
+}
+
+.button-container {
+  padding: 20px 30px;
+  text-align: right;
 }
