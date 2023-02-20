@@ -21,8 +21,10 @@
   background: #B3CBFF;
 }
 
-.row-disabled {
+.row-disabled, .row-disabled:hover {
   color: #96A6A6;
+  cursor: default !important;
+  background: inherit !important;
   > td {
     color: #96A6A6;
   }
@@ -31,6 +33,7 @@
   }
 }
 
-input:read-only {
-  color: #96A6A6;
+input:read-only, input:read-only:hover {
+  color: #96A6A6 !important;
+  cursor: default;
 }

@@ -593,10 +593,13 @@ export class FormService {
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
     if (bankConnectionsForm) {
       // filter duplicates and items without IBAN, replaced spaces
-      const filteredConnections = bankConnectionsForm.value.filter(
-        (obj, pos, arr) =>
-          obj.iban && arr.map((mapObj) => mapObj.iban?.replace(/\s/g, '')).indexOf(obj.iban) === pos,
-      );
+      const filteredConnections = bankConnectionsForm.value
+        .filter((obj, pos, arr) => obj.iban && arr.map((mapObj) => mapObj.iban).indexOf(obj.iban) === pos)
+        .map((x) => {
+          const item = { ...x };
+          item.iban = item?.iban.replace(/\s/g, '');
+          return item;
+        });
       // Set preferred value
       partner.bankConnections = filteredConnections;
       const preferredIban = partnerForm.get('preferredIban').value;
