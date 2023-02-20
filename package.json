@@ -60,7 +60,7 @@
     "net": "^1.0.2",
     "ng2-charts": "^3.1.0",
     "ngx-drag-drop": "^14.0.0",
-    "ngx-image-compress": "^13.1.13",
+    "ngx-image-compress": "^13.1.14",
     "o-ngx-tree": "^8.0.1",
     "rrule": "^2.7.1",
     "rxjs": "~7.5.0",
