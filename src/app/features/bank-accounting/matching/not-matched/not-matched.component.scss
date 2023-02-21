@@ -1,9 +1,19 @@
+:host {
+  .column {
+    height: calc(100% - 78px);
+  }
+}
+
 .grid-container {
   background: #ffffff;
   padding-top: 32px;
   border-radius: 0 8px 8px;
-  box-shadow: 0 1px 0 #aeb9d5;
-  margin: 0 0 14px 0;
+  box-shadow: 0 1px #aeb9d5;
+  margin: 0 16px 0 0;
+  display: flex;
+  height: calc(100% - 215px);
+  width: calc(100% - 32px);
+  position: absolute;
   h5 {
     margin-left: 15px;
   }
