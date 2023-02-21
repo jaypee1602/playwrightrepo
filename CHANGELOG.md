@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - Fix: Partner IBAN save without space [DWA-625]
 - Fix: Zahlen page Styles [DWA-630]
+- Fix: matchin page styles [DWA-652]
 
 
 ## [3.6.4] - 2022-02-14

@@ -400,7 +400,7 @@ export const de = {
       journalEntryTitle: 'Journal Entry',
       openTransactions: 'Nicht Zugeordnete Umsätze',
       matchingTab: 'Zugeordnete Umsätze',
-      transactionAssignTab: 'Zugeordnete Umsätze ohne Belege',
+      transactionAssignTab: 'Zugeordnete Umsätze ohne Beleg',
       transaction: 'Bankumsätze',
       belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
