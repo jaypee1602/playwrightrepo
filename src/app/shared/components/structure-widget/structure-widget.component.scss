@@ -60,19 +60,6 @@
     padding: 0;
     margin-top: 16px;
     display: grid;
-    grid-gap: 20px;
-
-    &:has(> :nth-child(3):last-child) {
-      grid-gap: 30px;
-    }
-
-    &:has(> :nth-child(5):last-child), &:has(> :nth-child(6):last-child)  {
-      grid-gap: 16px;
-    }
-
-    &:has(> :nth-child(7):last-child) {
-      grid-gap: 10px;
-    }
 
     li {
       display: flex;
@@ -95,6 +82,18 @@
 
     }
 
+  }
+
+  .categories_medium {
+    grid-gap: 16px;
+  }
+
+  .categories_large {
+    grid-gap: 10px;
+  }
+
+  .categories_small {
+    grid-gap: 30px;
   }
 }
 

@@ -32,7 +32,7 @@ import { SummaryDialogComponent } from './summary-dialog/summary-dialog.componen
 import { FilePreviewComponent } from './file-preview/file-preview.component';
 import { DocumentActivitiesComponent } from './document-activities/document-activities.component';
 import { DashboardChartWidgetComponent } from './dashboard-chart-widget/dashboard-chart-widget.component';
-import { StructureWidgetComponent } from './structure-widget/structure-widget.component';
+import { TooltipComponent } from './tooltip/tooltip.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -48,11 +48,10 @@ const COMPONENTS_TO_EXPORT = [
   FilePreviewComponent,
   DocumentActivitiesComponent,
   DashboardChartWidgetComponent,
-  StructureWidgetComponent,
 ];
 
 @NgModule({
-  declarations: [...COMPONENTS_TO_EXPORT],
+  declarations: [TooltipComponent, ...COMPONENTS_TO_EXPORT],
   exports: [...COMPONENTS_TO_EXPORT],
   imports: [
     CommonModule,

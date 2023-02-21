@@ -1,0 +1,13 @@
+<div class="tooltip"
+     [ngClass]="['tooltip--'+position]"
+     [class.tooltip--visible]="visible"
+     [style.left]="left + 'px'"
+     [style.top]="top + 'px'">
+     <div class="tooltip_title">
+      <h5>{{title}}</h5>
+      <button mat-icon-button>
+        <i class="mi-close" (click)="onClose()"></i>
+      </button>
+     </div>
+    <p>{{tooltip}}</p>
+</div>
