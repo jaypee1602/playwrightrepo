@@ -7,14 +7,14 @@ import {
   OnInit,
   Output,
   SimpleChanges,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {MatSort} from "@angular/material/sort";
+import { MatSort } from '@angular/material/sort';
 
 @UntilDestroy()
 @Component({
