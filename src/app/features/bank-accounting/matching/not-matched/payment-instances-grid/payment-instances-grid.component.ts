@@ -1,9 +1,20 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ViewChild
+} from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {MatSort} from "@angular/material/sort";
 
 @UntilDestroy()
 @Component({
@@ -11,7 +22,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './payment-instances-grid.component.html',
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
-export class PaymentInstancesGridComponent implements OnInit, OnChanges {
+export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterViewInit {
   @Input() public paymentInstances: PaymentInstance[];
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
@@ -27,6 +38,8 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
       });
     }
   }
+
+  @ViewChild(MatSort) sort: MatSort;
 
   public displayedColumns: string[];
 
@@ -46,6 +59,10 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
     if (changes?.paymentInstances) {
       this.dataSource = new MatTableDataSource<any>(this.paymentInstances);
     }
+  }
+
+  ngAfterViewInit() {
+    this.dataSource.sort = this.sort;
   }
 
   public toggle(row: PaymentInstance): void {
