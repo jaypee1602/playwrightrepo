@@ -17,7 +17,7 @@
 <ul class="nav-bar">
   <li routerLink="./{{routesList.notMatched}}"
       routerLinkActive="active">
-    <span translate>views.matching.openTransactions</span> ({{(infoUnits$ | async)?.length}})
+    <span translate>views.matching.openTransactions</span> ({{(paymentInstances$ | async)?.length}})
   </li>
   <li routerLink="./{{routesList.matched}}"
       routerLinkActive="active">

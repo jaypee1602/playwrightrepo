@@ -1,10 +1,15 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { Observable, Subject } from 'rxjs';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { map, Observable, Subject } from 'rxjs';
 import { EntityActions } from '@app/core/entities';
-import { InformationUnit, InfoUnitStatusString, RefObject, TransactionAssign } from '@app/core/models';
+import {
+  InformationUnit,
+  InfoUnitStatusString,
+  PaymentInstance,
+  RefObject,
+  TransactionAssign,
+} from '@app/core/models';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
@@ -16,7 +21,6 @@ enum NavBar {
   transactionAssigns,
 }
 
-@UntilDestroy()
 @Component({
   selector: 'do-matching',
   templateUrl: './matching.component.html',
@@ -24,6 +28,8 @@ enum NavBar {
 })
 export class MatchingComponent implements OnInit, OnDestroy {
   isInfoUnitsLoading$: Observable<boolean>;
+
+  paymentInstances$: Observable<PaymentInstance[]>;
 
   notMatchedInfoUnits: InformationUnit[] = [];
 
@@ -41,8 +47,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   routesList: typeof routesList;
 
-  infoUnits$: Observable<InformationUnit[]>;
-
   constructor(
     private store: Store<State>,
     private changeRef: ChangeDetectorRef,
@@ -56,10 +60,12 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.changeRef.detectChanges();
     this.infoUnitFacadeService.loadInfoUnits();
+    this.paymentInstances$ = this.paymentInstanceFacadeService
+      .getAllPaymentInstances()
+      .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
   }
 
   public onSelectRefObject(refObject: RefObject): void {
-    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnitsByRefObject(refObject.id);
     this.matchingMediatorService.selectRefObject(refObject);
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
       refObject?.id,
