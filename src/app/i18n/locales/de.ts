@@ -408,6 +408,10 @@ export const de = {
         discount: 'Skonto',
         defectivePerformance: 'Schlechtleistung',
       },
+      documentNumber: 'Belegnummer',
+      ReceiptDate: 'Beleg - datum',
+      dateOfPayment: 'Zahlungs-datum',
+      creationDate: 'Erstellungs - datum',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Getätigte und offene Zahlungen',

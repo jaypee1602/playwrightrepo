@@ -6,7 +6,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { State } from '@app/core/store';
-import { EntityActions } from '@app/core/entities';
+import { EntityActions, getTransactionsIsLoading } from '@app/core/entities';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { InfoUnitSummaryService } from '@app/core/services';
 import { MatchingFacadeService } from '../matching-facade.service';
@@ -19,11 +19,17 @@ import { MatchingMediatorService } from '../matching-mediator.service';
   styleUrls: ['./matched.component.scss'],
 })
 export class MatchedComponent implements OnInit, OnDestroy {
-  public matchingFilterDates$: Observable<Date[]>;
+  public selectedNotMatchedTab: string;
 
   public matchings$: Observable<Matching[]>;
 
-  public selectedNotMatchedTab: string;
+  public isMatchingsLoading$: Observable<boolean>;
+
+  public matchingFilterDates$: Observable<Date[]>;
+
+  public isTransactionsLoading$: Observable<boolean>;
+
+  public isPaymentInstancesLoading$: Observable<boolean>;
 
   constructor(
     private store: Store<State>,
@@ -36,7 +42,10 @@ export class MatchedComponent implements OnInit, OnDestroy {
   ) {}
 
   public ngOnInit(): void {
+    this.isTransactionsLoading$ = this.store.select(getTransactionsIsLoading);
+    this.isMatchingsLoading$ = this.matchingFacadeService.isMatchingsLoading();
     this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate();
+    this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
   }
 
   public ngOnDestroy(): void {
@@ -44,9 +53,8 @@ export class MatchedComponent implements OnInit, OnDestroy {
   }
 
   public selectMonth(dateString: string): void {
-    this.matchings$ = this.matchingFacadeService.getMatchingsByDate(dateString);
-    this.matchingFacadeService.getMatchingsByDate(dateString).subscribe((val) => console.log(val, ' val'));
     this.selectedNotMatchedTab = dateString;
+    this.matchings$ = this.matchingFacadeService.getMatchingsByDate(dateString);
   }
 
   public deleteMatching(id: number): void {

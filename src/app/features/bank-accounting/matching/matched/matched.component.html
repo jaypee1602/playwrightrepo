@@ -7,6 +7,9 @@
     <h6><span>Zahlungsdatum</span>: {{selectedNotMatchedTab | localizedDate: 'MMMM yyyy'}}</h6>
     <do-matched-table
       [matchings]="matchings$ | async"
+      [isMatchingsLoading]="isMatchingsLoading$ | async"
+      [isTransactionsLoading]="isTransactionsLoading$ | async"
+      [isPaymentInstancesLoading]="isPaymentInstancesLoading$ | async"
       (deleteMatching)="deleteMatching($event)"
       (displaySummary)="displaySummary($event)">
     </do-matched-table>

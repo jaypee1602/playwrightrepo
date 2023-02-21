@@ -10,6 +10,12 @@ import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/
 export class MatchedTableComponent implements OnInit {
   @Input() public matchings;
 
+  @Input() public isMatchingsLoading: boolean;
+
+  @Input() public isTransactionsLoading: boolean;
+
+  @Input() public isPaymentInstancesLoading: boolean;
+
   @Output() public deleteMatching = new EventEmitter<number>();
 
   @Output() public displaySummary = new EventEmitter<PaymentInstance>();

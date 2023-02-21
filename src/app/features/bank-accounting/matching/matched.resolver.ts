@@ -22,8 +22,7 @@ export class MatchedResolver implements Resolve<boolean> {
 
   public resolve(): Observable<boolean> {
     this.store.dispatch(
-      EntityActions.TransactionsActions.TransactionsLoad({
-        bankAccountIds: [1],
+      EntityActions.TransactionsActions.TransactionsLoadByRefObjectBankAccountIds({
         status: TransactionStatus?.MATCHED,
       }),
     );
