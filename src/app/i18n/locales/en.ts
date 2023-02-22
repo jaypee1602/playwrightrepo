@@ -407,6 +407,10 @@ export const en = {
         discount: 'Discount',
         defectivePerformance: 'Defective Performance',
       },
+      documentNumber: 'Belegnummer',
+      ReceiptDate: 'Beleg - datum',
+      dateOfPayment: 'Zahlungs-datum',
+      creationDate: 'Erstellungs - datum',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',

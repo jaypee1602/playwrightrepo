@@ -617,11 +617,37 @@ export const getImportContainerIsCreating = createSelector(
 export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
 
 export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
-export const getFilteredMatching = createSelector(getMatchingsAll, (matching, month) => {
-  return matching.filter(
-    (item) => `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === month,
-  );
-});
+
+export const getFilteredMatching = createSelector(
+  getMatchingsAll,
+  paymentInstanceState,
+  getTransactionsState,
+  (matchings, paymentInstance, transactions, month) => {
+    return matchings
+      .filter(
+        (item) =>
+          `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === month,
+      )
+      .map((matching) => ({
+        ...matching,
+        paymentInstances: matching?.paymentInstanceIds?.map((id) => paymentInstance?.entities[id]),
+        transactions: matching?.transactionIds?.map((id) => transactions?.entities[id]),
+      }))
+      .map((matching) => ({
+        ...matching,
+        transactions:
+          matching?.paymentInstances?.length > matching?.transactions?.length
+            ? [
+                ...matching.transactions,
+
+                ...[...new Array(matching.paymentInstances.length - matching.transactions.length)].map(
+                  () => ({}),
+                ),
+              ]
+            : matching?.transactions,
+      }));
+  },
+);
 export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
 export const getMatchingTransactions = createSelector(matchingsState, (state) => state.matchingTransactions);
 export const getIsLoadingMatchingTransactions = createSelector(
