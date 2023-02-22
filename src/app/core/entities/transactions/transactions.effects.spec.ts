@@ -4,9 +4,11 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { TransactionsEffects } from '@app/core/entities/transactions/transactions.effects';
 import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
-import { Action } from '@ngrx/store';
+import { Action, StoreModule } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import * as fromStore from '@app/core/store';
+import { RefObjectService } from '@app/core/services';
 import { TransactionsLoad, TransactionsLoadSuccess, TransactionsLoadFail } from './transactions.actions';
 
 describe('TransactionsEffects', () => {
@@ -26,7 +28,18 @@ describe('TransactionsEffects', () => {
             getTransactions: jest.fn(),
           },
         },
+        {
+          provide: RefObjectService,
+          useValue: {
+            getLastStoredRefObjectId: jest.fn(),
+          },
+        },
         provideMockActions(() => actions$),
+      ],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
       ],
     });
 
