@@ -6,9 +6,11 @@ import { EntityActions } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
+  BankAccount,
   PaymentInstance,
   RefObject,
   TransactionAssign,
+  CashBook,
 } from '@app/core/models';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
@@ -41,6 +43,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   selectedRefObject: RefObject;
 
+  selectedPaymentAccount: BankAccount | CashBook;
+
   activeNav = NavBar.notMatched;
 
   navBar: typeof NavBar = NavBar;
@@ -66,11 +70,21 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
+    this.selectedRefObject = refObject;
+    this.selectedPaymentAccount = null;
     this.matchingMediatorService.selectRefObject(refObject);
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
       refObject?.id,
       InfoUnitStatusString.PAID,
     );
+  }
+
+  public onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
+    this.selectedPaymentAccount = paymentAccount;
+    this.matchingMediatorService.selectRefObject({
+      ...this.selectedRefObject,
+      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject.bankAccountIds,
+    });
   }
 
   public ngOnDestroy(): void {
