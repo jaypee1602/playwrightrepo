@@ -14,7 +14,7 @@
         <do-payment-method-select-container
           class="inline-select select-margin outline-rounded-mat-form-field"
           appearance="outline"
-          [limitByRefObject]="selectedRefObject.id"
+          [limitByRefObject]="selectedRefObject?.id"
           (selectPaymentAccount)="onSelectPaymentAccount($event)">
         </do-payment-method-select-container>
       </div>

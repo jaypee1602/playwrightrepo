@@ -7,10 +7,11 @@ import { EntityActions } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
-  PaymentAccountObj,
+  BankAccount,
   PaymentInstance,
   RefObject,
   TransactionAssign,
+  CashBook,
 } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
@@ -46,7 +47,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   selectedRefObject: RefObject;
 
-  selectedPaymentAccount: PaymentAccountObj;
+  selectedPaymentAccount: BankAccount | CashBook;
 
   activeNav = NavBar.notMatched;
 
@@ -84,12 +85,12 @@ export class MatchingComponent implements OnInit, OnDestroy {
     );
   }
 
-  public onSelectPaymentAccount(paymentAccount: PaymentAccountObj): void {
+  public onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.selectedPaymentAccount = paymentAccount;
     this.matchingMediatorService.selectRefObject({
       ...this.selectedRefObject,
-      bankAccountIds: this.selectedPaymentAccount?.id
-        ? [this.selectedPaymentAccount?.id]
+      bankAccountIds: paymentAccount?.id
+        ? [paymentAccount?.id]
         : this.selectedRefObject.bankAccountIds,
     });
   }
