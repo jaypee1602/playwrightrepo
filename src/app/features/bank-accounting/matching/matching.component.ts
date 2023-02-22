@@ -89,9 +89,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.selectedPaymentAccount = paymentAccount;
     this.matchingMediatorService.selectRefObject({
       ...this.selectedRefObject,
-      bankAccountIds: paymentAccount?.id
-        ? [paymentAccount?.id]
-        : this.selectedRefObject.bankAccountIds,
+      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject.bankAccountIds,
     });
   }
 
