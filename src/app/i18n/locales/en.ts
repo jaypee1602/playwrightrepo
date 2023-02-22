@@ -377,7 +377,7 @@ export const en = {
       balance: 'Balance',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
-      selectPaymentAccounts: 'Select bank account',
+      selectPaymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
       aliasName: 'Bank account name',

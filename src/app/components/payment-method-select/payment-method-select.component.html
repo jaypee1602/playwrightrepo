@@ -1,9 +1,10 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
   <mat-form-field class="full-width-field" [appearance]="appearance">
-    <mat-label translate>views.payment.selectPaymentAccounts</mat-label>
+    <mat-label *ngIf="appearance !== 'outline'"  translate>views.payment.selectPaymentAccounts</mat-label>
     <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
                 [matTooltip]="_disabled ? null : tooltip"
-                formControlName="paymentAccount">
+                formControlName="paymentAccount"
+                [placeholder]="appearance === 'outline' ? ('views.payment.selectPaymentAccounts' | translate) : ''">
       <mat-option [value]="null">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
