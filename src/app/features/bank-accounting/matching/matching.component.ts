@@ -2,21 +2,20 @@ import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { map, Observable, Subject } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { EntityActions } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitStatusString,
+  BankAccount,
   PaymentInstance,
   RefObject,
   TransactionAssign,
+  CashBook,
 } from '@app/core/models';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { MatchingDifferenceAction, routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { MatchingMediatorService } from './matching-mediator.service';
-import { MatchingFacadeService } from './matching-facade.service';
 
 enum NavBar {
   notMatched,
@@ -24,7 +23,6 @@ enum NavBar {
   transactionAssigns,
 }
 
-@UntilDestroy()
 @Component({
   selector: 'do-matching',
   templateUrl: './matching.component.html',
@@ -45,6 +43,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   selectedRefObject: RefObject;
 
+  selectedPaymentAccount: BankAccount | CashBook;
+
   activeNav = NavBar.notMatched;
 
   navBar: typeof NavBar = NavBar;
@@ -54,8 +54,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private changeRef: ChangeDetectorRef,
-    private confirmDialogService: ConfirmDialogService,
-    private matchingFacadeService: MatchingFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -72,11 +70,21 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
+    this.selectedRefObject = refObject;
+    this.selectedPaymentAccount = null;
     this.matchingMediatorService.selectRefObject(refObject);
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
       refObject?.id,
       InfoUnitStatusString.PAID,
     );
+  }
+
+  public onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
+    this.selectedPaymentAccount = paymentAccount;
+    this.matchingMediatorService.selectRefObject({
+      ...this.selectedRefObject,
+      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject.bankAccountIds,
+    });
   }
 
   public ngOnDestroy(): void {
@@ -100,19 +108,5 @@ export class MatchingComponent implements OnInit, OnDestroy {
         matchingId: matchedInfoUnits[0].matching?.id,
       }),
     );
-  }
-
-  // move to matched component/module
-  onDeleteMatching(id: number): void {
-    this.confirmDialogService
-      .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (result) {
-          this.store.dispatch(
-            EntityActions.MatchingsActions.DeleteMatching({ id, refObjectId: this.selectedRefObject?.id }),
-          );
-        }
-      });
   }
 }

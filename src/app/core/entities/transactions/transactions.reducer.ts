@@ -15,10 +15,14 @@ export const initialState: TransactionsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(TransactionsActions.TransactionsLoad, (state) => ({
-    ...state,
-    isLoading: true,
-  })),
+  on(
+    TransactionsActions.TransactionsLoad,
+    TransactionsActions.TransactionsLoadByRefObjectBankAccountIds,
+    (state) => ({
+      ...state,
+      isLoading: true,
+    }),
+  ),
   on(TransactionsActions.TransactionsLoadSuccess, (state, { transactions, paging }) =>
     adapter.setAll(transactions, { ...state, isLoading: false, paging }),
   ),

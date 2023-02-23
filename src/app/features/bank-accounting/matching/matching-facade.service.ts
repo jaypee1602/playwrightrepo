@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { EntityActions, getFilteredMatching, getMatchingsAll } from '@app/core/entities';
+import {
+  EntityActions,
+  getFilteredMatching,
+  getMatchingsAll,
+  getMatchingsIsLoading,
+} from '@app/core/entities';
 import { Matching } from '@app/core/models';
 import { map, Observable } from 'rxjs';
 
@@ -36,5 +41,9 @@ export class MatchingFacadeService {
 
   public loadMatchings(): void {
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
+  }
+
+  public isMatchingsLoading(): Observable<boolean> {
+    return this.store.select(getMatchingsIsLoading);
   }
 }

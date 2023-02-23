@@ -60,6 +60,10 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getpaymentInstanceById(paymentInstanceId));
   }
 
+  public loadPaymentInstances(): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoad());
+  }
+
   public loadPaymentInstancesByInfoUnitId(informationUnitId: number): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId({ informationUnitId }));
   }
