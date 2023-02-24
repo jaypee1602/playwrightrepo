@@ -7,6 +7,11 @@
   .mat-table {
     border-spacing: 8px;
     padding: 0;
+    font-family: EuclidSquareRegularWebS,sans-serif !important;
+    th {
+      font-weight: 400;
+      color: #657373;
+    }
     td {
       border: none !important;
       height: 55px;
