@@ -30,6 +30,9 @@ const routes: Routes = [
       {
         path: routesList.transactionAssign,
         component: TransactionAssignComponent,
+        resolve: {
+          notMatched: NotMatchedResolver,
+        },
       },
     ],
   },

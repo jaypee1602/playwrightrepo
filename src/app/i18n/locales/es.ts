@@ -335,6 +335,7 @@ export const es = {
     },
     transactions: {
       purpose: 'Verweis',
+      dateOfPayment: 'Zahlungsdatum',
       goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
@@ -344,6 +345,7 @@ export const es = {
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
       assignTooltip: 'Bank account has no refObject',
+      transactionAssignTitle: 'Zugeordnete Umsätze ohne Beleg',
       assignDialog: {
         title: 'Bank transaction assign',
         IGTaxAccountGroupWarning: `Ein Innergemeinschaftlicher Erwerb liegt vor,
@@ -657,6 +659,7 @@ export const es = {
     vat: 'Tasa de IVA',
     vat2: 'USt%',
     applyTaxQuota: 'Apply tax quota',
+    inputTax: 'Vorsteuer',
     taxQuota: 'Tax quota',
     quotaSummary: 'Tax quota',
     dueDate: 'Vencimiento',

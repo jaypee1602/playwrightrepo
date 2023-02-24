@@ -6,8 +6,10 @@ import {
   getFilteredMatching,
   getMatchingsAll,
   getMatchingsIsLoading,
+  getFilteredTransaction,
+  getTransactionAssignsAll,
 } from '@app/core/entities';
-import { Matching } from '@app/core/models';
+import { Matching, TransactionAssign } from '@app/core/models';
 import { map, Observable } from 'rxjs';
 
 @Injectable({
@@ -33,6 +35,20 @@ export class MatchingFacadeService {
     return this.store
       .select(getMatchingsAll)
       .pipe(map((matchings: Matching[]) => matchings?.map((matching) => new Date(matching?.created))));
+  }
+
+  public getTransactionAssignCreateDate(): Observable<Date[]> {
+    return this.store
+      .select(getTransactionAssignsAll)
+      .pipe(
+        map((transactions: TransactionAssign[]) =>
+          transactions?.map((transaction) => new Date(transaction?.created)),
+        ),
+      );
+  }
+
+  public getTransactionAssignsByDate(dateString: string): Observable<TransactionAssign[]> {
+    return this.store.select(getFilteredTransaction, dateString);
   }
 
   public getMatchingsByDate(dateString: string): Observable<Matching[]> {

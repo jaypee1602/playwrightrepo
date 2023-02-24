@@ -335,6 +335,7 @@ export const en = {
     },
     transactions: {
       purpose: 'Verweis',
+      dateOfPayment: 'Zahlungsdatum',
       goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
@@ -344,6 +345,7 @@ export const en = {
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
       assignTooltip: 'Bank account has no refObject',
+      transactionAssignTitle: 'Zugeordnete Umsätze ohne Beleg',
       title: 'Transaction',
       assignDialog: {
         title: 'Bank transaction assign',
@@ -660,6 +662,7 @@ export const en = {
     vat: 'VAT rate',
     vat2: 'USt%',
     applyTaxQuota: 'Apply tax quota',
+    inputTax: 'Vorsteuer',
     quotaSummary: 'Tax quota',
     taxQuota: 'Tax quota',
     dueDate: 'Due Date',

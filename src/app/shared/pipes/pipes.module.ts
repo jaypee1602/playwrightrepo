@@ -24,6 +24,7 @@ import { PartnerIbanPipe } from './partner-iban.pipe';
 import { CategoryPipe } from './category.pipe';
 import { InfoUnitPipe } from './info-unit.pipe';
 import { DateTimePipe } from './date-time.pipe';
+import { VatAccountLabelPipe } from './vat-account-label.pipe';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import { DateTimePipe } from './date-time.pipe';
     ImportMappingNamePipe,
     JournalEntryTagPipe,
     TaxAccountLabelPipe,
+    VatAccountLabelPipe,
     UserInitialsPipe,
     CardIbanPipe,
     BankAccountCurrencyPipe,
@@ -71,6 +73,7 @@ import { DateTimePipe } from './date-time.pipe';
     ImportMappingNamePipe,
     JournalEntryTagPipe,
     TaxAccountLabelPipe,
+    VatAccountLabelPipe,
     UserInitialsPipe,
     CardIbanPipe,
     BankAccountCurrencyPipe,
