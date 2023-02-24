@@ -186,6 +186,8 @@ export const de = {
       workspaceAdmin: 'Workspaceadministrator',
     },
     dashBoard: {
+      costs: 'Kosten',
+      salesVolume: 'Umsatz',
       creditors: 'Lieferanten',
       debtors: 'Kunden',
       overdue: 'Überfällig',
@@ -237,6 +239,26 @@ export const de = {
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: 'Sonstige private Konsumausgaben',
         ACQUISITIONS_SAVINGS_DEBT: 'Anschaffung/Sparen/Schulden',
         UNASSIGNED_ITEMS: 'Nicht zugeordnete Posten',
+        OWN_ASSETS: 'Eigenes Vermögen',
+        LONG_TERM_INVESTMENTS: 'Vermögensanlage (langfristig)',
+        LONG_TERM_REAL_ESTATE_OWNERSHIP: 'Immobilienbesitz (langfristig)',
+        CURRENT_RECEIVABLES: 'Forderungen (kurzfristig)',
+        BANK_BALANCE_AND_CASH: 'Bankguthaben/Kasse',
+        LONG_TERM_LIQUIDITY: 'Liquidität (langfristig)',
+        PENSIONS_AND_SIMILAR_INVESTMENTS: 'Renten und ähnliche Anlagen',
+        STOCKS_AND_SIMILAR_INVESTMENTS: 'Aktien und ähnliche Anlagen',
+        ALTERNATIVE_INVESTMENTS: 'Alternativen Anlagen',
+        LONG_TERM_DEBT: 'Schulden (langfristig)',
+        SHORT_TERM_DEBT: 'Schulden (kurzfristig)',
+      },
+      structureWidgetTooltip: {
+        EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
+        GROSS_PROFIT:
+          // eslint-disable-next-line max-len
+          'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
+        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
+          // eslint-disable-next-line max-len
+          'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
     },
     costCenter: {
@@ -322,6 +344,7 @@ export const de = {
       bankAccountName: 'Kontenname',
       matchingDialogTitle: 'Matching',
       journalEntryDialogTitle: 'Journal Entry',
+      transactionAssignTitle: 'Zugeordnete Umsätze ohne Beleg',
       assignColumn: 'Assign',
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
@@ -357,7 +380,7 @@ export const de = {
       balance: 'Balance',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
-      selectPaymentAccounts: 'Bankkonto wählen',
+      selectPaymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
       aliasName: 'Bezeichnung Bankkonto',
@@ -379,7 +402,7 @@ export const de = {
       journalEntryTitle: 'Journal Entry',
       openTransactions: 'Nicht Zugeordnete Umsätze',
       matchingTab: 'Zugeordnete Umsätze',
-      transactionAssignTab: 'Zugeordnete Umsätze ohne Belege',
+      transactionAssignTab: 'Zugeordnete Umsätze ohne Beleg',
       transaction: 'Bankumsätze',
       belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
@@ -387,6 +410,10 @@ export const de = {
         discount: 'Skonto',
         defectivePerformance: 'Schlechtleistung',
       },
+      documentNumber: 'Belegnummer',
+      ReceiptDate: 'Beleg - datum',
+      dateOfPayment: 'Zahlungs-datum',
+      creationDate: 'Erstellungs - datum',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Getätigte und offene Zahlungen',
@@ -521,7 +548,7 @@ export const de = {
       deleteUserLinkText: 'processing information units',
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
-      deleteMatching: 'Do you really want to delete the matching?',
+      deleteMatching: 'Willst du die Zuordnung wirklich löschen?',
       deleteTransactionAssign: 'Do you really want to delete the transaction assign?',
       logOut: 'Sicher, das Du Dich melden möchtest?',
     },

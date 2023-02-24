@@ -5,3 +5,12 @@
   width: auto;
   height: auto;
 }
+
+.action-column {
+  min-width: 110px;
+  width: 110px;
+}
+
+:host {
+  overflow-y: scroll;
+}

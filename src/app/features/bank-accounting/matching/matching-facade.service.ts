@@ -4,8 +4,9 @@ import { State } from '@app/core/store';
 import {
   EntityActions,
   getFilteredMatching,
-  getFilteredTransaction,
   getMatchingsAll,
+  getMatchingsIsLoading,
+  getFilteredTransaction,
   getTransactionAssignsAll,
 } from '@app/core/entities';
 import { Matching, TransactionAssign } from '@app/core/models';
@@ -39,7 +40,11 @@ export class MatchingFacadeService {
   public getTransactionAssignCreateDate(): Observable<Date[]> {
     return this.store
       .select(getTransactionAssignsAll)
-      .pipe(map((matchings: Matching[]) => matchings?.map((matching) => new Date(matching?.created))));
+      .pipe(
+        map((transactions: TransactionAssign[]) =>
+          transactions?.map((transaction) => new Date(transaction?.created)),
+        ),
+      );
   }
 
   public getTransactionAssignsByDate(dateString: string): Observable<TransactionAssign[]> {
@@ -52,5 +57,9 @@ export class MatchingFacadeService {
 
   public loadMatchings(): void {
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
+  }
+
+  public isMatchingsLoading(): Observable<boolean> {
+    return this.store.select(getMatchingsIsLoading);
   }
 }

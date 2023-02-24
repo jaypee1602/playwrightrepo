@@ -349,4 +349,19 @@ export class RefObjectsApiService {
     }
     return this.http.get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`, { params });
   }
+
+  public getRefObjectAssetsAmountsCalculation(
+    refObjectId: number,
+    startDate: string,
+    endDate: string,
+  ): Observable<any> {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/assets`, { params });
+  }
 }

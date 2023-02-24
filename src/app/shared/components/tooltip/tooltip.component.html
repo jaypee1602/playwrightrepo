@@ -1,0 +1,8 @@
+<div class="tooltip"
+     [ngClass]="['tooltip--'+position]"
+     [class.tooltip--visible]="visible"
+     [style.left]="left + 'px'"
+     [style.top]="top + 'px'">
+     <h5>{{title}}</h5>
+    <p>{{tooltip}}</p>
+</div>

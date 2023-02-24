@@ -6,12 +6,24 @@
       <p>{{structureWidgetData?.winAmount | localizedCurrency}} </p>
     </div>
     <div class="structure-widget_ammount_period">
-      <p>{{startDate | date: 'MMMM yyyy'}}</p>
+      <p>{{startDate | localizedDate: 'MMMM yyyy'}}&nbsp;</p>
       <p> - <span translate>views.dashBoard.today</span></p>
     </div>
-    <ul class="structure-widget_categories">
+    <ul class="structure-widget_categories"
+    [ngClass]="{
+      categories_medium: (structureWidgetData?.categories | keyvalue: sortCategories)?.length >= 6
+      || (structureWidgetData?.categories | keyvalue: sortCategories)?.length >= 5,
+      categories_large: (structureWidgetData?.categories | keyvalue: sortCategories)?.length >= 7  ,
+      categories_small: (structureWidgetData?.categories | keyvalue: sortCategories)?.length <= 3 }">
       <li class="structure-widget_categories_block" *ngFor="let category of structureWidgetData?.categories | keyvalue: sortCategories">
-        <p translate>views.dashBoard.structureWidget.{{category?.key}}</p>
+        <p translate>views.dashBoard.structureWidget.{{category?.key}}
+            <i class="mi-circle-help"
+              [customTooltip]="'views.dashBoard.structureWidgetTooltip.'+category?.key | translate"
+              [title]="'views.dashBoard.structureWidget.'+category?.key | translate"
+              *ngIf="structureTooltipKeys?.includes(category?.key)">
+            </i>
+          </p>
+
         <p>{{category?.value | localizedCurrency}}</p>
       </li>
     </ul>

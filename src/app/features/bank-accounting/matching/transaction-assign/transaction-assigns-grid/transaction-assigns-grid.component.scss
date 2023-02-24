@@ -1,13 +1,12 @@
 :host {
 
-
   td.mat-column-expandedDetail {
     padding: 0;
   }
 
   .mat-table {
     border-spacing: 8px;
-    padding: 0 9px;
+    padding: 0;
     td {
       border: none !important;
       height: 55px;
@@ -16,18 +15,20 @@
       font-family: 'EuclidSquareRegularWebS', sans-serif;
       font-weight: 400;
       color: #022624;
+
       button {
         color: #065955;
       }
     }
+
+    .negative-color {
+      color: #B20000;
+    }
+
     th {
       border: none !important;
       font-weight: 400;
     }
-  }
-
-  .negative-color {
-    color: #B20000;
   }
 
   th.mat-header-cell:first-of-type,
@@ -56,10 +57,13 @@
 .disabled-row {
   td {
     color: #657373 !important;
+
     button {
       color: #96A6A6 !important;
+      cursor: default;
     }
   }
+
   .negative-color {
     color: #B20000 !important;
   }

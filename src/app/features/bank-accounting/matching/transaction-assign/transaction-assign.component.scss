@@ -1,22 +1,24 @@
 .transaction-assign-wrapper {
   background-color: white;
   height: 100%;
-  border-radius: 0 8px 8px;
+  border-radius: 0 8px 8px 8px;
   box-shadow: 0 1px #aeb9d5;
   margin: 0 0 15px 0;
+  overflow-x: auto;
+  padding: 16px 16px 0 16px;
 
   h5 {
     color: #022624;
     font-weight: 500;
     font-size: 14px;
     line-height: 16px;
-    margin-left: 20px;
+    margin-left: 7px;
   }
   h6 {
     font-weight: 400;
     font-size: 14px;
     line-height: 16px;
-    margin-left: 20px;
     color: #5C7372;
+    margin-left: 7px;
   }
 }

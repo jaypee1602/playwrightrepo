@@ -17,7 +17,7 @@ export class RefObjEffects {
     ),
   );
 
-  createRefObject$ = createEffect(() =>
+  public createRefObject$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.CreateRefObject),
       mergeMap(({ refObject }) => this.refObjectsApiService.createRefObject(refObject)),
@@ -26,7 +26,7 @@ export class RefObjEffects {
     ),
   );
 
-  deleteRefObject$ = createEffect(() =>
+  public deleteRefObject$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.DeleteRefObject),
       switchMap(({ id }) =>
@@ -43,7 +43,7 @@ export class RefObjEffects {
     ),
   );
 
-  updateRefObject$ = createEffect(() =>
+  public updateRefObject$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.UpdateRefObject),
       mergeMap(({ refObject }) => this.refObjectsApiService.updateRefObject(refObject)),
@@ -52,7 +52,7 @@ export class RefObjEffects {
     ),
   );
 
-  loadRefObjectAfterAction$ = createEffect(() =>
+  public loadRefObjectAfterAction$ = createEffect(() =>
     this.actions$.pipe(
       ofType(
         RefObjActions.RefObjLoadAfterBatchSaving,
@@ -66,7 +66,7 @@ export class RefObjEffects {
     ),
   );
 
-  initLoadCommonBookingAccounts$ = createEffect(() =>
+  public initLoadCommonBookingAccounts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.initLoadCommonAccounts),
       mergeMap(() =>
@@ -78,7 +78,7 @@ export class RefObjEffects {
     ),
   );
 
-  loadCommonBookingAccounts$ = createEffect(() =>
+  public loadCommonBookingAccounts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadCommonAccounts),
       mergeMap(() =>
@@ -90,7 +90,7 @@ export class RefObjEffects {
     ),
   );
 
-  getBookingAccountsByRefObjectId$ = createEffect(() =>
+  public getBookingAccountsByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadBookingAccounts),
       mergeMap(({ refObjectId }) =>
@@ -102,7 +102,7 @@ export class RefObjEffects {
     ),
   );
 
-  getBookingAccountsTotalsByRefObjectId$ = createEffect(() =>
+  public getBookingAccountsTotalsByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadBookingAccountsTotals),
       mergeMap(({ refObjectId, startDate, endDate }) =>
@@ -121,7 +121,7 @@ export class RefObjEffects {
     ),
   );
 
-  getBalanceSheestItemsTotalsByRefObjectId$ = createEffect(() =>
+  public getBalanceSheestItemsTotalsByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadAccountCategories),
       mergeMap(({ refObjectId, startDate, endDate }) =>
@@ -140,7 +140,7 @@ export class RefObjEffects {
     ),
   );
 
-  getGuvAccountsByRefObjectId$ = createEffect(() =>
+  public getGuvAccountsByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadGuvAccounts),
       mergeMap(({ refObjectId, startDate, endDate }) =>
@@ -159,7 +159,7 @@ export class RefObjEffects {
     ),
   );
 
-  getRefObjecstAmountsCalculation$ = createEffect(() =>
+  public getRefObjecstAmountsCalculation$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadRefObjectAmountsCalculation),
       mergeMap(({ refObjectId, startDate, endDate, refObjectAmountTypes }) =>
@@ -177,13 +177,25 @@ export class RefObjEffects {
     ),
   );
 
-  getRefObjectErningsAmountsCalculation$ = createEffect(() =>
+  public getRefObjectErningsAmountsCalculation$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadRefObjectErningsAmountsCalculation),
       mergeMap(({ refObjectId, startDate, endDate }) =>
         this.refObjectsApiService.getRefObjectErningsAmountsCalculation(refObjectId, startDate, endDate).pipe(
           map((result) => RefObjActions.loadRefObjectErningsAmountsCalculationSuccess(result)),
           catchError((error) => of(RefObjActions.loadRefObjectErningsAmountsCalculationFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  public getRefObjectAssetsAmountsCalculation$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(RefObjActions.loadRefObjectAssetsAmountsCalculation),
+      mergeMap(({ refObjectId, startDate, endDate }) =>
+        this.refObjectsApiService.getRefObjectAssetsAmountsCalculation(refObjectId, startDate, endDate).pipe(
+          map((result) => RefObjActions.loadRefObjectAssetsAmountsCalculationSuccess(result)),
+          catchError((error) => of(RefObjActions.loadRefObjectAssetsAmountsCalculationFail({ error }))),
         ),
       ),
     ),

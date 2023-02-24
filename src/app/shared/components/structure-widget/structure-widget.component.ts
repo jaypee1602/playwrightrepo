@@ -1,6 +1,7 @@
 import { KeyValue } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { UtilsService } from '@app/core/services';
+import { STRUCTURE_TOOLTIP_KEYS } from './structure.constants';
 
 export interface StructureWidgetData {
   winAmount: number;
@@ -25,9 +26,12 @@ export class StructureWidgetComponent implements OnInit {
 
   public startDate: string;
 
+  public structureTooltipKeys: string[];
+
   constructor(private utilsService: UtilsService) {}
 
   public ngOnInit(): void {
+    this.structureTooltipKeys = STRUCTURE_TOOLTIP_KEYS;
     this.startDate = this.utilsService.dateToStringOfYearAndMonthAndDay(this.utilsService.startOfYear());
   }
 

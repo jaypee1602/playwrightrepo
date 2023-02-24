@@ -14,11 +14,36 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.3] - 2022-01-27
+## [3.6.5] - 2022-02-14
+### Added
+- feat: add bank accounts filter to the matching page [DWA-651]
+
+### Fixed
+- Fix: Partner IBAN save without space [DWA-625]
+- Fix: Zahlen page Styles [DWA-630]
+- Fix: matchin page styles [DWA-652]
+- Fix: Month Tab UI  [DWA-654]
+
+
+## [3.6.4] - 2022-02-14
+### Added
+
+### Fixed
+- Fix: Workflow: Inaccurate validation of a Konto field [DWA-637-workflow-konto-field-validation]
+- Fix: booking review modal: editing mode: calculation component is not sticky [DWA-647-booking-calculation-sticky-issue]
+- Fixed: top charts widget [DWA-562]
+
+
+## [3.6.3] - 2022-02-14
 ### Added
 - Feat: Overdue amounts for sidebar block 2 [DWA-565-overdue-amounts]
 - Feat: matching page tabs, month filters [DWA-653-transaction-table]
 - Feat: show/hide functionality of widgets [DWA-640-show-hide-functionality-of-widgets]
+- Feat: top charts widget  [DWA-562-top-charts-widget]
+- Feat: balance widget  [DWA-538-balance-widget]
+- Feat: what did I earn?  widget [DWA-542-what-did-I-earn-widget]
+- Feat: assets structure widget [DWA-543-assets-structure-widget]
+
 
 ### Fixed
 - fix: ref object client number validation [DWA-360-ref-numver-fix]
@@ -31,6 +56,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: weird workflow step numbering [DWA-635-stepper-component-numbering]
 - fix: dashboard styles org chart [DWA-563-fix-org-chart]
 - Fix: matching page data on sidebar. Widgets margin-bottoms [DWA-670-mathing-page-data-on-sidebar]
+- Fix: Sidebar block 1 navlink routerlink value updates [DWA-670-sidebar-block-1-navlink]
+- Fix: Dashboard visual updates [DWA-564-dashboard-visual-updates]
+- Fix: Dashboard visual updates vol.2 [DWA-564-dashboard-visual-updates]
 
 ## [3.6.2] - 2022-01-27
 ### Added
