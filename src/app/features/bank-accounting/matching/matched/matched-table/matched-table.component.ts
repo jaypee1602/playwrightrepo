@@ -47,6 +47,6 @@ export class MatchedTableComponent implements OnInit {
   }
 
   private preloadContent(): void {
-    setTimeout(() => (this.preloadContentDebounce = true), 10000);
+    setTimeout(() => (this.preloadContentDebounce = true), 20000);
   }
 }
