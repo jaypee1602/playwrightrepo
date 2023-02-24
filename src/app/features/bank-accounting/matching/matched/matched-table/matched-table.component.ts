@@ -28,7 +28,10 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
+  public preloadContentDebounce: boolean;
+
   public ngOnInit(): void {
+    this.preloadContent();
     this.bankAccountType = PaymentAccountType.BANK_ACCOUNT;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.matchingDifferenceName = MATCHING_DIFFERENCE_I18N_NAME;
@@ -41,5 +44,9 @@ export class MatchedTableComponent implements OnInit {
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     this.displaySummary.emit(paymentInstance);
+  }
+
+  private preloadContent(): void {
+    setTimeout(() => (this.preloadContentDebounce = true), 10000);
   }
 }

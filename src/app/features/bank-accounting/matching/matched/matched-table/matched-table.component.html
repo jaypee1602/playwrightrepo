@@ -26,18 +26,18 @@
           <li [matTooltip]="paymentInstance?.partnerCompany"
               matTooltipPosition="below"
               matTooltipClass="below"
-              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading; else ghost_content">
+              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
               {{paymentInstance?.partnerCompany}}
           </li>
 
           <li [matTooltip]="paymentInstance?.purpose"
               matTooltipPosition="below"
               matTooltipClass="below"
-              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading; else ghost_content">
+              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
               {{(paymentInstance?.purpose) || '-'}}
             </li>
 
-          <li  *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading; else ghost_content">
+          <li  *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
             {{paymentInstance?.dueDate | localizedDate}}
           </li>
 
@@ -45,22 +45,22 @@
               matTooltipPosition="below"
               matTooltipClass="below"> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
 
-          <li class="types-icons">
+          <li class="types-icons" *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
             <mat-icon
-              matTooltip="Buchungstyp: Wiederkehrende Buchung."
+              matTooltip="Buchungstyp: Wiederkehrende Buchung"
               matTooltipPosition="below"
               matTooltipClass="below"
               *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
-                matTooltip="Buchungstyp: Einmalige Buchung."
+                matTooltip="Buchungstyp: Einmalige Buchung"
                 matTooltipPosition="below"
                 matTooltipClass="below"
                 *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"><span>•</span>
             </div>
           </li>
 
-          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading; else ghost_content">
+          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
             {{(paymentInstance?.totalAmount | localizedCurrency: element?.currency)}}
           </li>
 

@@ -3,7 +3,7 @@
       [dateArray]="matchingFilterDates$ | async"
       (selectDateTab)="selectMonth($event)">
     </do-month-tab-panel>
-    <h5 translate>views.matching.transaction</h5>
+    <h5 translate>views.matching.matchingTab</h5>
   <h6><span translate>views.transactions.dateOfPayment</span>: {{selectedNotMatchedTab | localizedDate: 'MMMM yyyy'}}</h6>
     <do-matched-table
       [matchings]="matchings$ | async"
