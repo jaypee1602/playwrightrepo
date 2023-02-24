@@ -335,6 +335,7 @@ export const es = {
     },
     transactions: {
       purpose: 'Verweis',
+      dateOfPayment: 'Zahlungsdatum',
       goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
@@ -344,6 +345,7 @@ export const es = {
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
       assignTooltip: 'Bank account has no refObject',
+      transactionAssignTitle: 'Zugeordnete Umsätze ohne Beleg',
       assignDialog: {
         title: 'Bank transaction assign',
         IGTaxAccountGroupWarning: `Ein Innergemeinschaftlicher Erwerb liegt vor,
@@ -374,7 +376,7 @@ export const es = {
       balance: 'Balance',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Los cuentas bancaria',
-      selectPaymentAccounts: 'Resumen de pagos',
+      selectPaymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
       aliasName: 'Bank account name',
@@ -396,7 +398,7 @@ export const es = {
       journalEntryTitle: 'Journal Entry',
       openTransactions: 'Nicht Zugeordnete Umsätze',
       matchingTab: 'Zugeordnete Umsätze',
-      transactionAssignTab: 'Zugeordnete Umsätze ohne Belege',
+      transactionAssignTab: 'Zugeordnete Umsätze ohne Beleg',
       transaction: 'Bankumsätze',
       belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
@@ -404,6 +406,10 @@ export const es = {
         discount: 'Discount',
         defectivePerformance: 'Defective Performance',
       },
+      documentNumber: 'Belegnummer',
+      ReceiptDate: 'Beleg - datum',
+      dateOfPayment: 'Zahlungs-datum',
+      creationDate: 'Erstellungs - datum',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -653,6 +659,7 @@ export const es = {
     vat: 'Tasa de IVA',
     vat2: 'USt%',
     applyTaxQuota: 'Apply tax quota',
+    inputTax: 'Vorsteuer',
     taxQuota: 'Tax quota',
     quotaSummary: 'Tax quota',
     dueDate: 'Vencimiento',

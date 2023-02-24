@@ -96,10 +96,10 @@ const MODULES_TO_EXPORT = [
   LayoutModule,
   MatChipsModule,
   MatIconModule,
+  ComponentsModule,
   MatExpansionModule,
   PipesModule,
   DirectivesModule,
-  ComponentsModule,
 ];
 
 @NgModule({

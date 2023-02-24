@@ -1,45 +1,83 @@
-<div class="matched-table">
+<div class="matched-table" *ngFor="let matching of matchings; let matchingIndex = index">
   <div class="payment-instance_wrapper">
-    <ul class="payment-instance_grid_header">
-      <li>Aktion</li>
-
-      <li>Partner</li>
-
-      <li>Belegnummer</li>
-
-      <li>Beleg - datum</li>
-
-      <li>Bankkonto</li>
-
-      <li>Icon</li>
-
-      <li>Betrag</li>
-
-      <li>Info</li>
+    <ul class="payment-instance_grid_header" [hidden]="matchingIndex !== 0">
+      <li translate>actions.action</li>
+      <li translate>basicEntities.partner</li>
+      <li translate>views.matching.documentNumber</li>
+      <li translate>views.matching.ReceiptDate</li>
+      <li translate>labels.bankAccount</li>
+      <li></li>
+      <li translate>labels.amount</li>
+      <li></li>
     </ul>
-    <div class="payment-instance">
+    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances;  let i = index;  let first = first; let last = last">
       <div class="payment-instance_grid">
-        <ul class="payment-instance_grid_rows">
-          <li>
+        <ul [ngClass]="{'payment-instance_grid_rows': true, first, last}">
+          <li class="payment-instance_matching_type"
+            *ngIf="!isMatchingsLoading; else ghost_content">
             <div>
-              <p>174,00 €</p>
-              <p>skonto</p>
+              <p>
+                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">Offen: </span>
+                <span *ngIf="matching?.differenceAction !== matchingDifferenceAction.PARTIAL_PAYMENT">
+                  {{ matching?.correctedDifference | localizedCurrency}}
+                </span>
+                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
+                  {{(paymentInstance?.totalDueAmount + paymentInstance?.currentlyMatchedAmount + paymentInstance?.currentlyUnmatchedAmount)
+                  | localizedCurrency}}
+                </span>
+              </p>
+              <p>
+                {{matchingDifferenceName[matching?.differenceAction] | translate}}
+              </p>
             </div>
           </li>
 
-          <li>BoConcept Frankfurt</li>
+          <li [matTooltip]="paymentInstance?.partnerCompany"
+              matTooltipPosition="below"
+              matTooltipClass="below"
+              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+              {{paymentInstance?.partnerCompany}}
+          </li>
 
-          <li>RE138230945828193930ß1ß94</li>
+          <li [matTooltip]="paymentInstance?.purpose"
+              matTooltipPosition="below"
+              matTooltipClass="below"
+              *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+              {{(paymentInstance?.purpose) || '-'}}
+            </li>
 
-          <li>11.01.2021</li>
+          <li  *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+            {{paymentInstance?.dueDate | localizedDate}}
+          </li>
 
-          <li>Eingangsrechnung</li>
+          <li matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltipPosition="below"
+              matTooltipClass="below"> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
 
-          <li>icon type</li>
+          <li class="types-icons" *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+            <mat-icon
+              matTooltip="Buchungstyp: Wiederkehrende Buchung"
+              matTooltipPosition="below"
+              matTooltipClass="below"
+              *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED">sync</mat-icon>
+              <div
+                class="regular-type"
+                matTooltip="Buchungstyp: Einmalige Buchung"
+                matTooltipPosition="below"
+                matTooltipClass="below"
+                *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"><span>•</span>
+            </div>
+          </li>
 
-          <li>-8.700.00€</li>
+          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+            {{(paymentInstance?.totalDueAmount | localizedCurrency: element?.currency)}}
+          </li>
 
-          <li>info</li>
+          <li>
+            <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
+              <i class="mi-circle-information"></i>
+            </button>
+          </li>
         </ul>
       </div>
       <div class="payment-instance_connection">
@@ -48,62 +86,65 @@
     </div>
   </div>
   <div class="transaction_wrapper">
-    <ul class="transaction_grid_header">
-      <li>Name</li>
-      <li>Verweis</li>
-      <li>Zahlungs-datum</li>
-      <li>Bankkonto</li>
-      <li>Betrag</li>
-      <li>Erstellungs - datum</li>
+    <ul class="transaction_grid_header" [hidden]="matchingIndex !== 0">
+      <li translate="">basicEntities.name</li>
+      <li translate>views.transactions.purpose</li>
+      <li translate>views.matching.dateOfPayment</li>
+      <li translate>labels.bankAccount</li>
+      <li translate>labels.amount</li>
+      <li translate>views.matching.creationDate</li>
     </ul>
-    <div class="transaction">
-      <div class="transaction_connection first">
+    <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
+      <div [ngClass]="{
+          transaction_connection: true,
+          first: i === 0 ,
+          isLoading: isPaymentInstancesLoading || isTransactionsLoading || isMatchingsLoading }"
+          (click)="onDeleteMatching(matching?.id)">
         <div class="circle"></div>
-        <div class="line"></div>
+        <div class="line" [style.visibility]="transaction?.id ? 'visible' : 'hidden'"></div>
       </div>
-      <div class="transaction_grid">
-        <ul class="transaction_grid_rows first">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li>18.02.2021</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="transaction">
-      <div class="transaction_connection">
-        <div class="circle"></div>
-        <div class="line"></div>
-      </div>
-      <div class="transaction_grid">
-        <ul class="transaction_grid_rows">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li></li>
-        </ul>
-      </div>
-    </div>
-    <div class="transaction">
-      <div class="transaction_connection">
-        <div class="circle"></div>
-        <div class="line"></div>
-      </div>
-      <div class="transaction_grid">
-        <ul class="transaction_grid_rows last">
-          <li>BoConcept Frankfurt</li>
-          <li>RE138230945828193930ß1ß94</li>
-          <li>11.02.2021</li>
-          <li>Main-TestAccount</li>
-          <li>-8.700,00 €</li>
-          <li></li>
+      <div class="transaction_grid" [style.visibility]="transaction?.id ? 'visible' : 'hidden'">
+        <ul
+          *ngIf="!isPaymentInstancesLoading && !isTransactionsLoading && !isMatchingsLoading; else ghost_content_list"
+          [ngClass]="{transaction_grid_rows: true, first: (i === 0 && transaction?.id) ,
+          last: (last || !matching?.transactions?.[i + 1]?.id)}" >
+          <li [matTooltip]="transaction?.counterpart?.name"
+              matTooltipPosition="below"
+              matTooltipClass="below">
+              {{transaction?.counterpart?.name}}
+            </li>
+          <li [matTooltip]="transaction?.purpose"
+              matTooltipPosition="below"
+              matTooltipClass="below">
+              {{transaction?.purpose}}
+            </li>
+          <li>
+            {{transaction?.valueDate | localizedDate}}
+          </li>
+          <li matTooltip="{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltipPosition="below"
+              matTooltipClass="below">
+              {{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}
+            </li>
+          <li>
+            {{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}
+          </li>
+          <li>
+            {{transaction?.created | localizedDate}}
+          </li>
         </ul>
       </div>
     </div>
   </div>
 </div>
+<ng-template #ghost_content>
+  <li class="matched-table-ghost">
+    <div class="matched-table-ghost_content"></div>
+  </li>
+</ng-template>
+
+<ng-template #ghost_content_list>
+  <ul class="transaction_grid_rows matched-table-ghost_list">
+  </ul>
+</ng-template>
+

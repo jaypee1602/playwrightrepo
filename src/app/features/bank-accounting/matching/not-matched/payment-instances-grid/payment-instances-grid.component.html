@@ -1,4 +1,5 @@
 <table mat-table
+       matSort
   [dataSource]="dataSource"
   class="styled-table table-row-pointer matching-payment"
   aria-label="Matchings list"
@@ -8,6 +9,7 @@
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let row">
       <mat-checkbox
+        (click)="$event.stopPropagation()"
         (change)="$event ? toggle(row) : null"
         [checked]="selection.isSelected(row)"
         color="primary">
@@ -16,12 +18,12 @@
   </ng-container>
 
   <ng-container matColumnDef="partnerCompany">
-    <th mat-header-cell *matHeaderCellDef> Partner </th>
+    <th mat-header-cell *matHeaderCellDef  mat-sort-header> Partner </th>
     <td mat-cell *matCellDef="let element"> {{element.partnerCompany}} </td>
   </ng-container>
 
   <ng-container matColumnDef="purpose">
-    <th mat-header-cell *matHeaderCellDef> Beleg-Nr. </th>
+    <th mat-header-cell *matHeaderCellDef  mat-sort-header> Beleg-Nr. </th>
     <td mat-cell *matCellDef="let element"> {{element.purpose}} </td>
   </ng-container>
 
@@ -31,7 +33,7 @@
   </ng-container>
 
   <ng-container matColumnDef="dueDate">
-    <th mat-header-cell *matHeaderCellDef> Datum </th>
+    <th mat-header-cell *matHeaderCellDef  mat-sort-header> Datum </th>
     <td mat-cell *matCellDef="let element"> {{element.dueDate | localizedDate}} </td>
   </ng-container>
 
@@ -44,7 +46,7 @@
   </ng-container>
 
   <ng-container matColumnDef="totalAmount">
-    <th mat-header-cell *matHeaderCellDef> Betrag </th>
+    <th mat-header-cell *matHeaderCellDef  mat-sort-header> Betrag </th>
     <td mat-cell *matCellDef="let element"> {{element.totalAmount | localizedCurrency: element?.currency}} </td>
   </ng-container>
 
@@ -52,7 +54,7 @@
     <th mat-header-cell id="action" *matHeaderCellDef>
       <span translate>actions.action</span>
     </th>
-    <td mat-cell *matCellDef="let paymentInstance">
+    <td mat-cell *matCellDef="let paymentInstance" class="action-column">
       <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
         <i class="mi-circle-information"></i>
       </button>

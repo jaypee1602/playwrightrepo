@@ -335,6 +335,7 @@ export const en = {
     },
     transactions: {
       purpose: 'Verweis',
+      dateOfPayment: 'Zahlungsdatum',
       goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
@@ -344,6 +345,7 @@ export const en = {
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
       assignTooltip: 'Bank account has no refObject',
+      transactionAssignTitle: 'Zugeordnete Umsätze ohne Beleg',
       title: 'Transaction',
       assignDialog: {
         title: 'Bank transaction assign',
@@ -377,7 +379,7 @@ export const en = {
       balance: 'Balance',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
-      selectPaymentAccounts: 'Select bank account',
+      selectPaymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
       aliasName: 'Bank account name',
@@ -399,7 +401,7 @@ export const en = {
       journalEntryTitle: 'Journal Entry',
       openTransactions: 'Nicht Zugeordnete Umsätze',
       matchingTab: 'Zugeordnete Umsätze',
-      transactionAssignTab: 'Zugeordnete Umsätze ohne Belege',
+      transactionAssignTab: 'Zugeordnete Umsätze ohne Beleg',
       transaction: 'Bankumsätze',
       belege: 'Erfasste Umsätze (Belege)',
       diffAction: {
@@ -407,6 +409,10 @@ export const en = {
         discount: 'Discount',
         defectivePerformance: 'Defective Performance',
       },
+      documentNumber: 'Belegnummer',
+      ReceiptDate: 'Beleg - datum',
+      dateOfPayment: 'Zahlungs-datum',
+      creationDate: 'Erstellungs - datum',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -656,6 +662,7 @@ export const en = {
     vat: 'VAT rate',
     vat2: 'USt%',
     applyTaxQuota: 'Apply tax quota',
+    inputTax: 'Vorsteuer',
     quotaSummary: 'Tax quota',
     taxQuota: 'Tax quota',
     dueDate: 'Due Date',

@@ -1,31 +1,40 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { JournalEntry, Transaction, TransactionAssign } from '@app/core/models';
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import {
+  JournalEntry,
+  JournalEntryStatus,
+  PaymentAccountType,
+  Transaction,
+  TransactionAssign,
+} from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
+import { getIsLoadingAssignedJournalEntry } from '@app/core/entities';
 import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '../../../bank-accounting.selectors';
-import * as actions from '../../../bank-accounting.actions';
 
 @Component({
   selector: 'do-transaction-assigns-grid',
   templateUrl: './transaction-assigns-grid.component.html',
   styleUrls: ['./transaction-assigns-grid.component.scss'],
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ]),
-  ],
 })
 export class TransactionAssignsGridComponent {
   dataSource: MatTableDataSource<TransactionAssign>;
 
-  displayedColumns = ['date', 'journalEntryId', 'transactionId', 'expandColumn', 'deleteColumn'];
+  journalEntryStatus: typeof JournalEntryStatus;
+
+  displayedColumns = [
+    'transaction.partner',
+    'transaction.purpose',
+    'created',
+    'transaction.bankAccount',
+    'journalEntry.bookingAccount',
+    'journalEntry.tax',
+    'journalEntry.vat',
+    'transaction.amount',
+    'deleteColumn',
+  ];
 
   expandedElement: TransactionAssign | null;
 
@@ -37,7 +46,10 @@ export class TransactionAssignsGridComponent {
 
   isLoadingJournalEntry$: Observable<boolean>;
 
+  bankAccountType = PaymentAccountType.BANK_ACCOUNT;
+
   constructor(private store: Store<State>) {
+    this.journalEntryStatus = JournalEntryStatus;
     this.isLoadingJournalEntry$ = store.select(getIsLoadingAssignedJournalEntry);
     this.isLoadingTransaction$ = store.select(getIsLoadingAssignedTransaction);
     this.transaction$ = store.select(getAssignedTransaction);
@@ -57,22 +69,30 @@ export class TransactionAssignsGridComponent {
 
   initTable(transactionAssigns: TransactionAssign[]): void {
     this.dataSource = new MatTableDataSource<TransactionAssign>(transactionAssigns);
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      switch (property) {
+        case this.displayedColumns[0]:
+          return item.transaction.counterpart.name;
+        case this.displayedColumns[1]:
+          return item.transaction.purpose;
+        case this.displayedColumns[3]:
+          return item.transaction.accountId;
+        case this.displayedColumns[4]:
+          return item.journalEntry.debitPositions[0]?.bookingAccountId;
+        case this.displayedColumns[5]:
+          return item.journalEntry.taxType;
+        case this.displayedColumns[6]:
+          return item.journalEntry.vatType;
+        case this.displayedColumns[7]:
+          return item.transaction.amount;
+        default:
+          return item[property];
+      }
+    };
     this.dataSource.sort = this.sort;
   }
 
-  openDetails(transactionAssign: TransactionAssign): void {
-    if (this.expandedElement === transactionAssign) {
-      this.expandedElement = null;
-    } else {
-      this.expandedElement = transactionAssign;
-      this.getData(transactionAssign);
-    }
-  }
-
-  getData(transactionAssign: TransactionAssign): void {
-    const { journalEntryId, transactionId } = transactionAssign;
-    this.store.dispatch(EntityActions.JournalEntriesActions.GetJournalEntryById({ id: journalEntryId }));
-    this.store.dispatch(actions.loadAssignedTransaction({ id: transactionId }));
-    this.journalEntry$ = this.store.select(getJournalEntryById, journalEntryId);
+  public isExported(status: string) {
+    return this.journalEntryStatus.EXPORTED === status;
   }
 }

@@ -14,6 +14,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.6.5] - 2022-02-24
+### Added
+- feat: add bank accounts filter to the matching page [DWA-651]
+
+### Fixed
+- fix: Partner IBAN save without space [DWA-625]
+- fix: Zahlen page Styles [DWA-630]
+- fix: matchin page styles [DWA-652]
+- fix: Month Tab UI  [DWA-654]
+- fix: style outline select bottom padding [DWA-651]
+- fix: booking review: modals not working in Safari [DWA-683]
+
+
 ## [3.6.4] - 2022-02-14
 ### Added
 

@@ -8,6 +8,7 @@ import {
   PaymentAccountType,
 } from '@app/core/models';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
+import { OUTLINE } from '@app/constants';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -30,6 +31,8 @@ export class PaymentMethodSelectComponent implements OnChanges {
   private refObjectId: number;
 
   private originalPaymentAccounts: (BankAccount | CashBook)[] | BankAccount[] | CashBook[] = [];
+
+  public outline = OUTLINE;
 
   @Input() tooltip: string;
 

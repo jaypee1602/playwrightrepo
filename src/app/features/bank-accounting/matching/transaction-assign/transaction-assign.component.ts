@@ -7,6 +7,7 @@ import { State } from '@app/core/store';
 import { MatchingMediatorService } from '@app/features/bank-accounting/matching/matching-mediator.service';
 import { Observable } from 'rxjs';
 import { TransactionAssign } from '@app/core/models';
+import { MatchingFacadeService } from '@app/features/bank-accounting/matching/matching-facade.service';
 
 @Component({
   selector: 'do-transaction-assign',
@@ -14,16 +15,22 @@ import { TransactionAssign } from '@app/core/models';
   styleUrls: ['./transaction-assign.component.scss'],
 })
 export class TransactionAssignComponent implements OnInit {
-  transactionAssigns$: Observable<TransactionAssign[]>;
+  public transactionAssigns$: Observable<TransactionAssign[]>;
+
+  public transactionAssignFilterDates$: Observable<Date[]>;
+
+  public selectedTab: string;
 
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
+    private matchingFacadeService: MatchingFacadeService,
     public matchingMediatorService: MatchingMediatorService,
   ) {}
 
   public ngOnInit(): void {
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
+    this.transactionAssignFilterDates$ = this.matchingFacadeService.getTransactionAssignCreateDate();
   }
 
   public onDeleteTransactionAssign(id: number): void {
@@ -37,7 +44,8 @@ export class TransactionAssignComponent implements OnInit {
       });
   }
 
-  public selectMonth($event: string) {
-    // TODO:: filter
+  public selectMonth(dateString: string) {
+    this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(dateString);
+    this.selectedTab = dateString;
   }
 }

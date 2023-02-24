@@ -11,6 +11,7 @@ import { ImportBankDirective } from './import-bank/import-bank.directive';
 import { ReactiveFormGroupDirective } from './reactive-form/reactive-form-group.directive';
 import { ReactiveInputDirective } from './reactive-form/reactive-input.directive';
 import { BookingReviewTagDirective } from './booking-review-tag/booking-review-tag.directive';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -24,6 +25,7 @@ const DIRECTIVES_TO_EXPORT = [
   ReactiveFormGroupDirective,
   ReactiveInputDirective,
   BookingReviewTagDirective,
+  TooltipDirective,
 ];
 
 @NgModule({

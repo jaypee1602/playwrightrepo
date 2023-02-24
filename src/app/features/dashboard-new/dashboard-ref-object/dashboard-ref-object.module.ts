@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { StructureWidgetModule } from '@app/shared/components/structure-widget/structure-widget.module';
 import { SharedModule } from '@app/shared/shared.module';
 
 import { DndModule } from 'ngx-drag-drop';
@@ -34,6 +35,6 @@ import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-objec
     RefObjectEarnWidgetComponent,
     AssetsStructureWidgeDataComponent,
   ],
-  imports: [SharedModule, CardViewModule, DashboardGeneralModule, DndModule],
+  imports: [SharedModule, CardViewModule, DashboardGeneralModule, DndModule, StructureWidgetModule],
 })
 export class DashboardRefObjectModule {}

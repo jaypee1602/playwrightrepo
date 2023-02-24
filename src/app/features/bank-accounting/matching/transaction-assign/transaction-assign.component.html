@@ -1,8 +1,11 @@
 <div class="transaction-assign-wrapper">
-<!--  <do-month-tab-panel-->
-<!--    [dateArray]="[]"-->
-<!--    (selectDateTab)="selectMonth($event)">-->
-<!--  </do-month-tab-panel>-->
+  <do-month-tab-panel
+
+    [dateArray]="transactionAssignFilterDates$ | async"
+    (selectDateTab)="selectMonth($event)">
+  </do-month-tab-panel>
+  <h5 translate>views.transactions.transactionAssignTitle</h5>
+  <h6><span translate>views.transactions.dateOfPayment</span>: {{selectedTab | localizedDate: 'MMMM yyyy'}}</h6>
   <do-transaction-assigns-grid
     class="table-component"
     [refObjectId]="matchingMediatorService?.selectedRefObject?.id"

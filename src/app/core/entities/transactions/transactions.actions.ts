@@ -6,8 +6,20 @@ export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
   props<{
     bankAccountIds: number[] | string[];
-    page: number;
-    size: number;
+    page?: number;
+    size?: number;
+    sortProperty?: string;
+    sortDirection?: string;
+    status?: number;
+    fromDate?: string;
+  }>(),
+);
+
+export const TransactionsLoadByRefObjectBankAccountIds = createAction(
+  '[Transactions API] Load Transactions By RefObject Bank AccountIds',
+  props<{
+    page?: number;
+    size?: number;
     sortProperty?: string;
     sortDirection?: string;
     status?: number;
@@ -17,7 +29,7 @@ export const TransactionsLoad = createAction(
 
 export const TransactionsLoadSuccess = createAction(
   '[Transactions API] Loaded Transactions Successfully',
-  props<{ transactions: Transaction[]; paging: Paging }>(),
+  props<{ transactions: Transaction[]; paging?: Paging }>(),
 );
 
 export const TransactionsLoadFail = createAction(
@@ -29,4 +41,5 @@ export const TransactionsActions = {
   TransactionsLoad,
   TransactionsLoadSuccess,
   TransactionsLoadFail,
+  TransactionsLoadByRefObjectBankAccountIds,
 };

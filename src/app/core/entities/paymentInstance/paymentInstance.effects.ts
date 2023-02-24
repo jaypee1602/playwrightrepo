@@ -18,6 +18,20 @@ export class PaymentInstanceEffects {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
+  loadPaymentInstances$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesLoad),
+      switchMap(() =>
+        this.paymentInstanceService.getPaymentInstances().pipe(
+          map((paymentInstances: PaymentInstance[]) =>
+            paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
+          ),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   loadPaymentInstancesByInfoUnitId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PaymentInstancesLoadByInfoUnitId),

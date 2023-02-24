@@ -29,15 +29,16 @@
       </do-transactions>
     </div>
   </div>
+  <div class="col-sm-12 col-md-12 col-lg-12 button-container">
+    <button
+      mat-button
+      color="primary"
+      class="create-matching"
+      [ngClass]="{'create-matching': !isCreateMatchingDisabled()}"
+      (click)="onMatching()"
+      [disabled]="isCreateMatchingDisabled()">
+      <span translate>views.matching.createMatching</span>
+    </button>
+  </div>
 </div>
-<div class="bottom-button text-right">
-  <button
-    mat-button
-    color="primary"
-    class="create-matching"
-    [ngClass]="{'create-matching': !isCreateMatchingDisabled()}"
-    (click)="onMatching()"
-    [disabled]="isCreateMatchingDisabled()">
-    <span translate>views.matching.createMatching</span>
-  </button>
-</div>
+

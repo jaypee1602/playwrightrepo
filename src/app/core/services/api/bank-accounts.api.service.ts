@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { StoreService } from '@app/core/services';
 import { Observable, zip } from 'rxjs';
 import {
   BankAccount,
@@ -20,7 +19,7 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class BankAccountsApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient) {}
 
   getPaymentAccounts(): Observable<BankAccount[]> {
     return this.http

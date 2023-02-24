@@ -7,6 +7,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
+  outline={[Function String]}
   paymentAccountType={[Function Object]}
   selectPaymentAccount={[Function EventEmitter_]}
 >
@@ -20,6 +21,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
+  outline={[Function String]}
   paymentAccountType={[Function Object]}
   selectPaymentAccount={[Function EventEmitter_]}
   tooltip={[Function String]}
@@ -119,6 +121,7 @@ exports[`PaymentMethodSelectComponent should match snapshot without params 1`] =
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
+  outline={[Function String]}
   paymentAccountType={[Function Object]}
   selectPaymentAccount={[Function EventEmitter_]}
 >

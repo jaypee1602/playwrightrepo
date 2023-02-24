@@ -2,9 +2,10 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Matching } from '@app/core/models';
 import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import { MatchingApiService } from '@app/core/services';
+import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
+import { Matching } from '@app/core/models';
 import * as actions from './matchings.actions';
 
 @Injectable()
@@ -32,20 +33,6 @@ export class MatchingsEffects {
       ),
     ),
   );
-
-  // updateMatching$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(actions.UpdateMatching),
-  //     switchMap(({ matchingId, informationUnitIds, transactionIds, differenceAction }) =>
-  //       this.apiService
-  //         .updateMatching(matchingId, { informationUnitIds, transactionIds, differenceAction })
-  //         .pipe(
-  //           map((matching) => actions.CreateMatchingSuccess({ matching })),
-  //           catchError((error) => of(actions.CreateMatchingFail({ error }))),
-  //         ),
-  //     ),
-  //   ),
-  // );
 
   deleteMatching$ = createEffect(() =>
     this.actions$.pipe(
@@ -75,5 +62,6 @@ export class MatchingsEffects {
     private actions$: Actions,
     private bankAccountsApiService: BankAccountsApiService,
     private matchingApiService: MatchingApiService,
+    private paymentInstanceService: PaymentInstanceService,
   ) {}
 }
