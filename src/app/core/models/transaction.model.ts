@@ -1,8 +1,7 @@
+import { JournalEntry } from '@app/core/models/journalEntry.model';
 import { components } from './openapi';
 
 export type TransactionAssignCreate = components['schemas']['TransactionAssignCreateDTO'];
-
-export type TransactionAssign = components['schemas']['TransactionAssign'];
 
 export type Transaction = components['schemas']['FinApiBankTransactionDTO'];
 
@@ -14,6 +13,15 @@ export interface TransactionAugmented extends Transaction {
 export enum TransactionStatus {
   SYNCHRONIZED = 100,
   MATCHED = 300,
+}
+
+export interface TransactionAssign {
+  journalEntry: JournalEntry;
+  transactionId: Transaction;
+  id?: number;
+  uuid?: string;
+  created?: string;
+  updated?: string;
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types

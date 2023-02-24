@@ -13,7 +13,7 @@ export class MatchedComponent implements OnInit {
 
   public matchings$: Observable<Matching[]>;
 
-  selectedNotMatchedTab: string;
+  public selectedNotMatchedTab: string;
 
   constructor(private matchingFacadeService: MatchingFacadeService) {}
 

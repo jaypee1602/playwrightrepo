@@ -63,7 +63,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
-    console.warn(refObject);
     this.infoUnits$ = this.infoUnitFacadeService.getInfoUnitsByRefObject(refObject.id);
     this.matchingMediatorService.selectRefObject(refObject);
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
