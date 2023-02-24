@@ -10,7 +10,7 @@
       <li translate>labels.amount</li>
       <li></li>
     </ul>
-    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances let first = first; let last = last">
+    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances;  let i = index;  let first = first; let last = last">
       <div class="payment-instance_grid">
         <ul [ngClass]="{'payment-instance_grid_rows': true, first, last}">
           <li class="payment-instance_matching_type"
@@ -18,8 +18,17 @@
             <div>
               <p>
                 <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">Offen: </span>
-                {{ matching?.correctedDifference | localizedCurrency}}</p>
-              <p>{{matchingDifferenceName[matching?.differenceAction] | translate}}</p>
+                <span *ngIf="matching?.differenceAction !== matchingDifferenceAction.PARTIAL_PAYMENT">
+                  {{ matching?.correctedDifference | localizedCurrency}}
+                </span>
+                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
+                  {{(paymentInstance?.totalDueAmount + paymentInstance?.currentlyMatchedAmount + paymentInstance?.currentlyUnmatchedAmount)
+                  | localizedCurrency}}
+                </span>
+              </p>
+              <p>
+                {{matchingDifferenceName[matching?.differenceAction] | translate}}
+              </p>
             </div>
           </li>
 
@@ -61,7 +70,7 @@
           </li>
 
           <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
-            {{(paymentInstance?.totalAmount | localizedCurrency: element?.currency)}}
+            {{(paymentInstance?.totalDueAmount | localizedCurrency: element?.currency)}}
           </li>
 
           <li>
