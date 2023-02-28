@@ -10,12 +10,19 @@ export class MonthTabPanelComponent {
 
   public selectedIndex: number;
 
+  private initLoad = true;
+
   @Input() set dateArray(data: Date[]) {
-    this.dates = [
-      ...new Set(data.map((x) => `${new Date(x).getFullYear()}-${new Date(x).getUTCMonth() + 1}`)),
-    ];
-    this.selectedIndex = this.dates.length - 1;
-    this.selectDateTab.emit(this.dates[this.dates.length - 1]);
+    if (data.length > 0) {
+      this.dates = [
+        ...new Set(data.map((x) => `${new Date(x).getFullYear()}-${new Date(x).getUTCMonth() + 1}`)),
+      ];
+      if (this.initLoad) {
+        this.selectedIndex = this.dates.length - 1;
+        this.selectDateTab.emit(this.dates[this.dates.length - 1]);
+        this.initLoad = false;
+      }
+    }
   }
 
   @Output() public selectDateTab = new EventEmitter<string>();
