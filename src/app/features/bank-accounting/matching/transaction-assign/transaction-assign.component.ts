@@ -45,7 +45,6 @@ export class TransactionAssignComponent implements OnInit {
   }
 
   public selectMonth(dateString: string) {
-    console.warn('selectMonth', dateString);
     this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(dateString);
     this.selectedTab = dateString;
   }
