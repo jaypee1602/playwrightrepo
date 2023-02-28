@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.6.6] - 2022-02-24
+- fix: open info Unit after upload [DWA-627]
+
+
 ## [3.6.5] - 2022-02-24
 ### Added
 - feat: add bank accounts filter to the matching page [DWA-651]
