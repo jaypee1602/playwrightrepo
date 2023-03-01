@@ -15,6 +15,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.6.6] - 2022-02-24
+
+### Added
+- feat: add bank accounts filter to the matched table [DWA-696]
+
+### Fixed
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
 
