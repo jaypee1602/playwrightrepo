@@ -15,7 +15,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.6.6] - 2022-02-24
-- fix: open info Unit after upload [DWA-627]
+- fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border [DWA-653]
 
 
