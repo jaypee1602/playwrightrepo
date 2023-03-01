@@ -34,8 +34,8 @@ export class TransactionsEffects {
   loadTransactionsByRefObjectBankAccountIds$ = createEffect(() =>
     this.actions$.pipe(
       ofType(TransactionsActions.TransactionsLoadByRefObjectBankAccountIds),
-      switchMap(({ page, size, sortProperty, sortDirection, status, fromDate }) =>
-        of({ page, size, sortProperty, sortDirection, status, fromDate }).pipe(
+      switchMap(({ bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate }) =>
+        of({ bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate }).pipe(
           withLatestFrom(
             this.store.select(getRefObjectById, {
               id: this.refObjectFacadeService.getLastStoredRefObjectId(),
@@ -44,7 +44,7 @@ export class TransactionsEffects {
           switchMap(([, data]: any) =>
             this.bankAccountsApiService
               .getTransactions(
-                data?.bankAccountIds,
+                bankAccountIds || data?.bankAccountIds,
                 page,
                 size,
                 sortProperty,
