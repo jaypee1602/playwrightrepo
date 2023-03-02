@@ -22,7 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
-
+- fix: matching button style [DWA-691]
 
 ## [3.6.5] - 2022-02-24
 ### Added
