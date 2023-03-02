@@ -35,6 +35,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Month Tab UI  [DWA-654]
 - fix: style outline select bottom padding [DWA-651]
 - fix: booking review: modals not working in Safari [DWA-683]
+- fix: matching button style [DWA-691]
 
 
 ## [3.6.4] - 2022-02-14
