@@ -5,7 +5,6 @@ import { map, Observable, Subject } from 'rxjs';
 import { EntityActions } from '@app/core/entities';
 import {
   InformationUnit,
-  InfoUnitStatusString,
   BankAccount,
   PaymentInstance,
   RefObject,
@@ -73,17 +72,14 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.selectedRefObject = refObject;
     this.selectedPaymentAccount = null;
     this.matchingMediatorService.selectRefObject(refObject);
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
-      refObject?.id,
-      InfoUnitStatusString.PAID,
-    );
   }
 
   public onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.selectedPaymentAccount = paymentAccount;
     this.matchingMediatorService.selectRefObject({
       ...this.selectedRefObject,
-      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject?.bankAccountIds,
+      // eslint-disable-next-line max-len
+      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject?.bankAccountIds, // looks like we lose state here and can't come back to original;  it should be selectedbankAccountIds
     });
   }
 
