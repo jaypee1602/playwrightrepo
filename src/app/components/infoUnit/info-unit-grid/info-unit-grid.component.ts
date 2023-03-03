@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subject } from 'rxjs';
@@ -49,6 +49,8 @@ export class InfoUnitGridComponent {
     'refObjectId',
     'userIds',
   ];
+
+  @ViewChild('scrollMe') private myScrollContainer: ElementRef;
 
   selection = new SelectionModel<InformationUnit>(true, []);
 
@@ -107,6 +109,7 @@ export class InfoUnitGridComponent {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
       this.handleRoute();
+      this.scrollBottom(informationUnits);
     }
   }
 
@@ -209,6 +212,17 @@ export class InfoUnitGridComponent {
       this.selectedRowIndexes.length > 1
     ) {
       this.selectInfoUnit.emit(infoUnit);
+    }
+  }
+
+  scrollBottom(informationUnits: InformationUnit[]) {
+    if (this.selectedInformationUnit) {
+      const indexSelected = informationUnits.findIndex((item: InformationUnit) => {
+        return item.id === this.selectedInformationUnit.id;
+      });
+      if (indexSelected === informationUnits.length - 1) {
+        this.myScrollContainer.nativeElement.scrollTop = this.myScrollContainer.nativeElement.scrollHeight;
+      }
     }
   }
 
