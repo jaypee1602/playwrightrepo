@@ -79,8 +79,7 @@
     </th>
     <td mat-cell *matCellDef="let transactionAssign"
         [ngClass]="{'negative-color': transactionAssign?.transaction?.amount < 0}">
-      {{ transactionAssign?.transaction?.amount}}
-      {{transactionAssign?.journalEntry?.currency | localizedCurrency}}
+      {{transactionAssign?.transaction?.amount | localizedCurrency: transactionAssign?.journalEntry?.currency}}
     </td>
   </ng-container>
 

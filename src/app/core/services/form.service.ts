@@ -59,8 +59,8 @@ export class FormService {
       costCenter2Id: [null],
       ust: [null],
       betrag: [null],
-      bookingNote1: [null],
-      bookingNote2: [null],
+      bookingNote: [null],
+      belegfeld2: [null],
       preliminaryVatReturnDate: this.fb.group({
         year: [null, Validators.required],
         month: [null, Validators.required],
@@ -127,7 +127,7 @@ export class FormService {
     return {
       betrag: amount / 100,
       netto: amountExVat / 100,
-      bookingNote1: title,
+      bookingNote: title,
       ust: vatAmount ? vatAmount / 100 : null,
       taxBookingAccountId,
     };
@@ -328,8 +328,8 @@ export class FormService {
         costCenter2Id,
         serviceDateStart,
         serviceDateEnd,
-        bookingNote1,
-        bookingNote2,
+        bookingNote,
+        belegfeld2,
         status,
         isRecurring,
         recurrences,
@@ -430,8 +430,8 @@ export class FormService {
         id,
         status,
         refObjectId,
-        bookingNote1,
-        bookingNote2,
+        bookingNote,
+        belegfeld2,
         taxDeductionQuota: taxQuotaIsExist ? +currentVat / 100 : null,
         vatType,
         isRecurring,
@@ -481,8 +481,8 @@ export class FormService {
       costCenter2Id,
       creditPositions,
       debitPositions,
-      bookingNote1,
-      bookingNote2,
+      bookingNote,
+      belegfeld2,
       status,
       taxDeductionQuota,
     } = entry;
@@ -510,8 +510,8 @@ export class FormService {
       serviceDateEnd,
       costCenter1Id,
       costCenter2Id,
-      bookingNote1,
-      bookingNote2,
+      bookingNote,
+      belegfeld2,
       netto: entry?.lineItemValues?.net || Math.min(debitPositions[0].amount, creditPositions[0].amount),
       konto: debitPositions[0].bookingAccountId,
       gegenKonto: creditPositions[0].bookingAccountId,
@@ -735,8 +735,8 @@ export class FormService {
       costCenter2Id,
       creditPositions,
       debitPositions,
-      bookingNote1,
-      bookingNote2,
+      bookingNote,
+      belegfeld2,
       documentDate,
       currency,
       id,
@@ -762,8 +762,8 @@ export class FormService {
       serviceDateEnd,
       costCenter1Id,
       costCenter2Id,
-      bookingNote1,
-      bookingNote2,
+      bookingNote,
+      belegfeld2,
       paymentInstanceId,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
@@ -804,14 +804,15 @@ export class FormService {
     const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
     const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
     const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(position.preliminaryVatReturnDate);
-
     const currentVat =
-      position.vatType === 'QUOTA'
+      position?.vatType === 'QUOTA'
         ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
-    const ustNumber = ust ? +ust.toFixed(2) : +betrag - netto;
-    const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
+    // eslint-disable-next-line no-nested-ternary
+    const ustNumber = ust ? +ust.toFixed(2) : typeof betrag === 'string' ? +betrag - netto : betrag - netto;
+    const ustFinal =
+      position?.vatType && taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
     const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
     const isReverseChargeBooking =
       this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
@@ -822,7 +823,6 @@ export class FormService {
         bookingAccountId: creditBookingAccountId,
       },
     ] as Position[];
-
     const debitPositions = [
       {
         amount: position.netto ? +position.netto.toFixed(2) : null,
@@ -882,7 +882,10 @@ export class FormService {
         lineItemValues: {
           net: position?.netto?.toFixed(2),
           taxAmount: position?.ust?.toFixed(2),
-          gross: position?.betrag?.toFixed(2),
+          gross:
+            typeof position?.betrag === 'string'
+              ? Number(position?.betrag)?.toFixed(2)
+              : position?.betrag?.toFixed(2),
         },
       };
     }

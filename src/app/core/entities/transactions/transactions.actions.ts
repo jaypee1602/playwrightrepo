@@ -18,6 +18,7 @@ export const TransactionsLoad = createAction(
 export const TransactionsLoadByRefObjectBankAccountIds = createAction(
   '[Transactions API] Load Transactions By RefObject Bank AccountIds',
   props<{
+    bankAccountIds?: number[];
     page?: number;
     size?: number;
     sortProperty?: string;

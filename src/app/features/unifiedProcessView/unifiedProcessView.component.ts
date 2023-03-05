@@ -33,6 +33,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList, TaskStatus } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { UploadService } from '@app/core/services/upload.service';
 import { getIsLoadingComments } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
@@ -88,6 +89,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   private subscribedRefObjectId: number = null;
 
+  private selectLastInfoUnit = false;
+
   infoUnitRequestsLoadings$ = [
     this.infoUnitFacadeService.getInfoUnitIsUpdating(),
     this.journalEntryService.isLoadingJournalEntries$,
@@ -107,6 +110,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private router: Router,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
+    private uploadService: UploadService,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -133,11 +137,18 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.selectInformationUnits();
     this.getSelectedInformationUnit();
     this.selectInformationUnitByParams();
+    this.listener();
   }
 
   public ngOnDestroy(): void {
     this.deselectInfoUnit();
     this.paymentInstanceFacadeService.clearPaymentInstance();
+  }
+
+  public listener() {
+    this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
+      this.selectLastInfoUnit = true;
+    });
   }
 
   private handleInitJournalEntries(selectedInfoUnit: InformationUnit): void {
@@ -359,6 +370,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(untilDestroyed(this))
       .subscribe((informationUnits: InformationUnit[]) => {
+        if (this.selectLastInfoUnit) {
+          this.selectSingleInfoUnit(informationUnits[informationUnits.length - 1]);
+          this.selectLastInfoUnit = false;
+        }
         this.informationUnits = informationUnits;
       });
   }

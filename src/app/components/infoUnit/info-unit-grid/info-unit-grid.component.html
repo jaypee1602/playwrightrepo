@@ -1,3 +1,4 @@
+<div #scrollMe class="scroll-units">
 <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="columns-padding"
        aria-label="Information units list">
 
@@ -224,6 +225,7 @@
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>
 
 </table>
+</div>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
 </div>

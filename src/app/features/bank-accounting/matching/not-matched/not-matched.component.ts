@@ -1,14 +1,15 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { InformationUnit, PaymentInstance, TransactionAugmented } from '@app/core/models';
+import { InformationUnit, PaymentInstance, RefObject, TransactionAugmented } from '@app/core/models';
 import { InfoUnitSummaryService } from '@app/core/services';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { map, Observable } from 'rxjs';
+import { distinctUntilChanged, filter, map, Observable, skip } from 'rxjs';
 
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
+import { NotMatchedResolver } from '../not-matched.resolver';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 
 @UntilDestroy()
@@ -37,16 +38,32 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private notMatchedResolver: NotMatchedResolver,
   ) {}
 
   public ngOnInit(): void {
     this.paymentInstances$ = this.paymentInstanceFacadeService
       .getAllPaymentInstances()
       .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
+    this.onChangeRefObject();
   }
 
   public ngOnDestroy(): void {
     this.paymentInstanceFacadeService.clearPaymentInstance();
+  }
+
+  public onChangeRefObject(): void {
+    this.matchingMediatorService.selectedRefObject$
+      .pipe(
+        skip(3),
+        distinctUntilChanged(),
+        map((refObject: RefObject) => refObject?.id),
+        filter((refObjectId: number) => !!refObjectId),
+        untilDestroyed(this),
+      )
+      .subscribe((refObjectId: number) =>
+        this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(refObjectId),
+      );
   }
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
