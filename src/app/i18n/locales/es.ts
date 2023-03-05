@@ -689,7 +689,7 @@ export const es = {
     journalEntryId: 'Buchungsnummer',
     invoiceNumber: 'Número de factura',
     executionDate: 'Execution date',
-    bookingNote1: 'Texto de contabilización 1',
+    bookingNote: 'Texto de contabilización',
     bookingNote2: 'Texto de contabilización 2',
     cost1: 'Cost center 1',
     cost2: 'Cost center 2',

@@ -16,14 +16,6 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
 
-// interface ScheduledPaymentAugmented extends {
-//   $isChanged?: boolean;
-//   $amount?: number;
-//   $newDate?: string;
-//   $newValue?: JournalEntry[];
-//   executionDateTime: string;
-// }
-
 @Component({
   selector: 'do-schedule-grid',
   templateUrl: './schedule-grid.component.html',
@@ -169,8 +161,8 @@ export class ScheduleGridComponent {
     };
 
     const {
-      bookingNote1,
-      bookingNote2,
+      bookingNote,
+      belegfeld2,
       costCenter1Id,
       costCenter2Id,
       serviceDateStart,
@@ -181,8 +173,8 @@ export class ScheduleGridComponent {
     } = entry;
 
     return {
-      bookingNote1: bookingNote1 ?? '',
-      bookingNote2: bookingNote2 ?? '',
+      bookingNote: bookingNote ?? '',
+      belegfeld2: belegfeld2 ?? '',
       costCenter1Id,
       costCenter2Id,
       serviceDateStart,
