@@ -1,6 +1,7 @@
 <div class="matched-table" *ngFor="let matching of matchings; let matchingIndex = index">
   <div class="payment-instance_wrapper">
-    <ul class="payment-instance_grid_header" [hidden]="matchingIndex !== 0">
+    <ul class="payment-instance_grid_header"
+      [hidden]="matchingIndex !== 0">
       <li translate>actions.action</li>
       <li translate>basicEntities.partner</li>
       <li translate>views.matching.documentNumber</li>
@@ -10,12 +11,14 @@
       <li translate>labels.amount</li>
       <li></li>
     </ul>
-    <div class="payment-instance" *ngFor="let paymentInstance of matching?.paymentInstances;  let i = index;  let first = first; let last = last">
+    <div class="payment-instance"
+      [hidden]="matching?.paymentInstances?.[0] === undefined"
+      *ngFor="let paymentInstance of matching?.paymentInstances;  let i = index;  let first = first; let last = last">
       <div class="payment-instance_grid">
         <ul [ngClass]="{'payment-instance_grid_rows': true, first, last}">
           <li class="payment-instance_matching_type"
             *ngIf="!isMatchingsLoading; else ghost_content">
-            <div>
+            <div *ngIf="matching?.paymentInstances?.length">
               <p>
                 <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">Offen: </span>
                 <span *ngIf="matching?.differenceAction !== matchingDifferenceAction.PARTIAL_PAYMENT">
@@ -94,7 +97,9 @@
       <li translate>labels.amount</li>
       <li translate>views.matching.creationDate</li>
     </ul>
-    <div class="transaction" *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
+    <div class="transaction"
+      [hidden]="matching?.transactions?.[0] === undefined"
+      *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
       <div [ngClass]="{
           transaction_connection: true,
           first: i === 0 ,
@@ -147,4 +152,5 @@
   <ul class="transaction_grid_rows matched-table-ghost_list">
   </ul>
 </ng-template>
+
 
