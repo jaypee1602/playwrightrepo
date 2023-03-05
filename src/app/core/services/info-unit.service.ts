@@ -75,25 +75,18 @@ export class InfoUnitService {
           infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))
     ) {
       const filteredJournalEntries = journalEntries.value
-        .filter((item) => item.debitPositions[0])
-        .filter((item) => item.debitPositions[0].bookingAccountId)
-        .filter((item) => item.debitPositions[0].amount)
-        .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
+        .filter((item) => item.debitPositions[0]?.amount)
+        .filter((item) => item.debitPositions[0]?.bookingAccountId)
+        .filter((item) => item?.status !== JournalEntryStatus.EXPORTED)
         .map((item) => {
           const { refObjectId, category } = infoUnit;
-          // const newItem = { ...item, refObjectId };
-          // const target = this.isCategoryDirectionReversed(category)
-          //   ? newItem.debitPositions[0]
-          //   : newItem.creditPositions[0];
-          // target.bookingAccountId = partner?.bookingAccountId ?? null;
-
           return {
             ...item,
             refObjectId,
             category: {
               ...(this.isCategoryDirectionReversed(category)
-                ? item.debitPositions[0]
-                : item.creditPositions[0]),
+                ? item?.debitPositions[0]
+                : item?.creditPositions[0]),
               bookingAccountId: partner?.bookingAccountId ?? null,
             },
           };

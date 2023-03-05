@@ -463,8 +463,7 @@ export interface components {
         leapYear?: boolean;
       };
       cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
-      bookingNote1?: string;
-      bookingNote2?: string;
+      bookingNote?: string;
       belegfeld1?: string;
       belegfeld2?: string;
       /** Format: double */
@@ -527,8 +526,8 @@ export interface components {
         monthValue?: number;
         leapYear?: boolean;
       };
-      bookingNote1?: string;
-      bookingNote2?: string;
+      bookingNote?: string;
+      belegfeld2?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       /** @enum {string} */

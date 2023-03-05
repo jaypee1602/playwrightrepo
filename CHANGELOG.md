@@ -18,11 +18,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Added
 - feat: add bank accounts filter to the matched table [DWA-696]
+- feat: update datev fields for info units/journal entries [DWA-650]
 
 ### Fixed
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
 - fix: matching button style [DWA-691]
+- fix: change naming Vorsteuerquote in Vorsteuer [DWA-575]
 
 ## [3.6.5] - 2022-02-24
 ### Added
