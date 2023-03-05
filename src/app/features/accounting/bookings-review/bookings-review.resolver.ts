@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Resolve } from '@angular/router';
+import { PartnerService } from '@app/core/services';
 import { RefObjectService } from '@app/core/services/ref-object.service';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
@@ -11,6 +12,7 @@ import { map, take } from 'rxjs/operators';
 })
 export class BookingsReviewResolver implements Resolve<boolean> {
   constructor(
+    private partnerService: PartnerService,
     private refObjectService: RefObjectService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -18,6 +20,7 @@ export class BookingsReviewResolver implements Resolve<boolean> {
 
   public resolve(): Observable<boolean> {
     const refObjectId = this.refObjectService.getLastStoredRefObjectId();
+    this.partnerService.loadPartners();
     this.journalEntryFacadeService.loadJournalEntries({});
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId);
     return forkJoin([

@@ -46,6 +46,11 @@ export class PartnerService {
       this.partners = partners;
     });
 
+    // shoud be deleted form constructor
+    this.store.dispatch(PartnersActions.PartnersLoad());
+  }
+
+  public loadPartners(): void {
     this.store.dispatch(PartnersActions.PartnersLoad());
   }
 
