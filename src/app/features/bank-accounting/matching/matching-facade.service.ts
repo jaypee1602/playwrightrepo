@@ -47,8 +47,17 @@ export class MatchingFacadeService {
       );
   }
 
-  public getTransactionAssignsByDate(dateString: string): Observable<TransactionAssign[]> {
-    return this.store.select(getFilteredTransaction, dateString);
+  public getTransactionAssignsByDate(
+    dateString: string,
+    pRefObjectId: number,
+    bankAccountIds = [],
+  ): Observable<TransactionAssign[]> {
+    const pBankAccountId = bankAccountIds?.length ? bankAccountIds[0] : undefined;
+    return this.store.select(getFilteredTransaction, {
+      month: dateString,
+      refObjectId: pRefObjectId,
+      bankAccountId: pBankAccountId,
+    });
   }
 
   public getMatchingsByDate(dateString: string): Observable<Matching[]> {
