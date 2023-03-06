@@ -17,7 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.6.7] - 2023-03-05
 ### Added
 - feat: filter for Transaction assign table [DWA-695]
-
+- fix: update datev fields for info units/journal entries [DWA-650]
 
 ## [3.6.6] - 2023-03-05
 
