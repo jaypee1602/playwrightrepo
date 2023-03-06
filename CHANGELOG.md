@@ -14,7 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.6] - 2022-02-24
+## [3.6.7] - 2023-03-05
+### Added
+- feat: filter for Transaction assign table [DWA-695]
+
+
+## [3.6.6] - 2023-03-05
+
+### Added
+- feat: add bank accounts filter to the matched table [DWA-696]
+- feat: update datev fields for info units/journal entries [DWA-650]
 
 ### Added
 - feat: add bank accounts filter to the matched table [DWA-696]
@@ -26,7 +35,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching button style [DWA-691]
 - fix: change naming Vorsteuerquote in Vorsteuer [DWA-575]
 
-## [3.6.5] - 2022-02-24
+## [3.6.5] - 2023-02-24
 ### Added
 - feat: add bank accounts filter to the matching page [DWA-651]
 
@@ -39,7 +48,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: modals not working in Safari [DWA-683]
 
 
-## [3.6.4] - 2022-02-14
+## [3.6.4] - 2023-02-14
 ### Added
 
 ### Fixed
@@ -48,7 +57,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Fixed: top charts widget [DWA-562]
 
 
-## [3.6.3] - 2022-02-14
+## [3.6.3] - 2023-02-14
 ### Added
 - Feat: Overdue amounts for sidebar block 2 [DWA-565-overdue-amounts]
 - Feat: matching page tabs, month filters [DWA-653-transaction-table]
@@ -74,7 +83,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Fix: Dashboard visual updates [DWA-564-dashboard-visual-updates]
 - Fix: Dashboard visual updates vol.2 [DWA-564-dashboard-visual-updates]
 
-## [3.6.2] - 2022-01-27
+## [3.6.2] - 2023-01-27
 ### Added
 - feat: skeleton for dashboard frame [DWA-558-dashboard-skeleton]
 - feat: feat: sidebar: block 1: Meine Aufgaben [DWA-564-dashboard-sidebar-block-1]
