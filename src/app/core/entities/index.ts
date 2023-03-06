@@ -669,8 +669,14 @@ export const getTransactionAssignsIsLoading = createSelector(
   transactionAssignsState,
   (state) => state.isLoading,
 );
-export const getFilteredTransaction = createSelector(getTransactionAssignsAll, (transactionAssign, month) => {
-  return transactionAssign.filter(
-    (item) => `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === month,
-  );
-});
+export const getFilteredTransaction = createSelector(
+  getTransactionAssignsAll,
+  (transactionAssign, filter) => {
+    return transactionAssign.filter(
+      (item) =>
+        `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === filter.month &&
+        item.journalEntry.refObjectId === filter.refObjectId &&
+        (filter.bankAccountId ? item.transaction.accountId === filter.bankAccountId : true),
+    );
+  },
+);

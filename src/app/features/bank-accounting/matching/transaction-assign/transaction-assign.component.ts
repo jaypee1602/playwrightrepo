@@ -5,9 +5,10 @@ import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confir
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { MatchingMediatorService } from '@app/features/bank-accounting/matching/matching-mediator.service';
-import { Observable } from 'rxjs';
-import { TransactionAssign } from '@app/core/models';
+import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
+import { RefObject, TransactionAssign } from '@app/core/models';
 import { MatchingFacadeService } from '@app/features/bank-accounting/matching/matching-facade.service';
+import { RefObjectService } from '@app/core/services';
 
 @Component({
   selector: 'do-transaction-assign',
@@ -25,12 +26,31 @@ export class TransactionAssignComponent implements OnInit {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private matchingFacadeService: MatchingFacadeService,
+    private refObjectService: RefObjectService,
     public matchingMediatorService: MatchingMediatorService,
   ) {}
 
   public ngOnInit(): void {
+    this.onChangeRefObject();
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
     this.transactionAssignFilterDates$ = this.matchingFacadeService.getTransactionAssignCreateDate();
+  }
+
+  private onChangeRefObject(): void {
+    this.matchingMediatorService.selectedRefObject$
+      .pipe(
+        skip(1),
+        distinctUntilChanged(),
+        filter((refObject: RefObject) => !!refObject?.nodeType),
+        untilDestroyed(this),
+      )
+      .subscribe(({ id, bankAccountIds }) => {
+        this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(
+          this.selectedTab,
+          id,
+          bankAccountIds,
+        );
+      });
   }
 
   public onDeleteTransactionAssign(id: number): void {
@@ -45,7 +65,11 @@ export class TransactionAssignComponent implements OnInit {
   }
 
   public selectMonth(dateString: string) {
-    this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(dateString);
+    const refObjectId = this.refObjectService.getLastStoredRefObjectId();
+    this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(
+      dateString,
+      refObjectId,
+    );
     this.selectedTab = dateString;
   }
 }
