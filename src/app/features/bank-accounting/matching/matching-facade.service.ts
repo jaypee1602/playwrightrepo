@@ -52,7 +52,11 @@ export class MatchingFacadeService {
     pRefObjectId: number,
     bankAccountIds = [],
   ): Observable<TransactionAssign[]> {
+<<<<<<< HEAD
     const pBankAccountId = bankAccountIds?.length ? bankAccountIds[0] : undefined;
+=======
+    const pBankAccountId = bankAccountIds?.length === 1 ? bankAccountIds[0] : undefined;
+>>>>>>> DWA-695
     return this.store.select(getFilteredTransaction, {
       month: dateString,
       refObjectId: pRefObjectId,
