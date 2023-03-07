@@ -114,12 +114,13 @@ export class PaymentInstanceEffects {
   updateScheduledPaymentInstance = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdateScheduledPaymentInstance),
-      switchMap(({ journalEntries }) => {
+      switchMap(({ journalEntries, journalEntriesToDelete }) => {
         return forkJoin(
           ...journalEntries.map((entry) =>
             this.paymentInstanceService.updatePaymentInstance(entry?.paymentInstanceId, {
               journalEntriesToCreate: [],
               journalEntriesToUpdate: [entry],
+              journalEntriesToDelete: [...journalEntriesToDelete],
             }),
           ),
         ).pipe(
