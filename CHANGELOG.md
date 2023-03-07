@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: filter for Transaction assign table [DWA-695]
 - fix: update datev fields for info units/journal entries [DWA-650]
+- feat: update journal entry removing flow in booking review page [DWA-574]
 
 ## [3.6.6] - 2023-03-05
 

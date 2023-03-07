@@ -67,6 +67,7 @@ export class InfoUnitService {
     partner: Partner,
     status: InfoUnitStatusString,
     isbookingsReview?: boolean,
+    journalEntriesToDelete?,
   ) {
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
@@ -91,6 +92,28 @@ export class InfoUnitService {
             },
           };
         });
+
+      let filteredRemovedJournalEntries;
+      if (journalEntriesToDelete) {
+        filteredRemovedJournalEntries = journalEntriesToDelete
+          .filter((item) => item.debitPositions[0])
+          .filter((item) => item.debitPositions[0].bookingAccountId)
+          .filter((item) => item.debitPositions[0].amount)
+          .filter((item) => item.status !== JournalEntryStatus.EXPORTED)
+          .map((item) => {
+            const { refObjectId, category } = infoUnit;
+            return {
+              ...item,
+              refObjectId,
+              category: {
+                ...(this.isCategoryDirectionReversed(category)
+                  ? item.debitPositions[0]
+                  : item.creditPositions[0]),
+                bookingAccountId: partner?.bookingAccountId ?? null,
+              },
+            };
+          });
+      }
 
       if (filteredJournalEntries.length) {
         const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry?.isRecurring);
@@ -131,7 +154,10 @@ export class InfoUnitService {
             );
           }
           if (scheduledJournalEntriesToUpdate?.length) {
-            this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate);
+            this.paymentInstanceFacadeService.updateScheduledPymentInstance(
+              scheduledJournalEntriesToUpdate,
+              filteredRemovedJournalEntries,
+            );
           }
           if (regularPaymentInstanceId) {
             this.paymentInstanceFacadeService.updatePymentInstance(
@@ -139,6 +165,7 @@ export class InfoUnitService {
               {
                 journalEntriesToCreate,
                 journalEntriesToUpdate,
+                journalEntriesToDelete: filteredRemovedJournalEntries,
               },
               isbookingsReview,
             );
