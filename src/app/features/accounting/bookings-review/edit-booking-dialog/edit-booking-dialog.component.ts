@@ -56,6 +56,8 @@ export class EditBookingDialogComponent implements OnInit {
 
   public sourceTypes: typeof JournalEntrySourceType;
 
+  private deletedJournalEntries: JournalEntry[] = [];
+
   @ViewChild(MonthTabsComponent) public monthTabsComponent: MonthTabsComponent;
 
   @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
@@ -136,14 +138,11 @@ export class EditBookingDialogComponent implements OnInit {
 
   public deletePymentInstanceOrJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry.sourceType === this.sourceTypes.UPV) {
-      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-      journalEntry?.isRecurring
-        ? this.deletePymentInstance(journalEntry?.paymentInstanceId)
-        : this.deletePymentInstanceJournalEntry(journalEntry?.id);
+      this.deletedJournalEntries.push(journalEntry);
     } else {
       this.deleteJournalEntry(journalEntry.id);
+      this.dialogRef.close();
     }
-    this.dialogRef.close();
   }
 
   public deletePymentInstanceJournalEntry(entryId: number): void {
@@ -208,6 +207,7 @@ export class EditBookingDialogComponent implements OnInit {
       this.partner,
       informationUnit.status,
       isbookingsReview,
+      this.deletedJournalEntries,
     );
   }
 

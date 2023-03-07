@@ -90,8 +90,13 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public updateScheduledPymentInstance(journalEntries): void {
-    this.store.dispatch(PaymentInstanceActions.UpdateScheduledPaymentInstance({ journalEntries }));
+  public updateScheduledPymentInstance(journalEntries, journalEntriesToDelete): void {
+    this.store.dispatch(
+      PaymentInstanceActions.UpdateScheduledPaymentInstance({
+        journalEntries,
+        journalEntriesToDelete,
+      }),
+    );
   }
 
   public deletePymentInstanceJournalEntry(
