@@ -14,17 +14,23 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.7] - 2023-03-05
+## [3.6.8] - 2023-03-10
+
+### Fixed
+- fix: OCR workflow [DWA-614]
+
+## [3.6.7] - 2023-03-10
 ### Added
-- feat: filter for Transaction assign table [DWA-695]
-- fix: update datev fields for info units/journal entries [DWA-650]
+- feat: update labels on booking review page [DWA-650]
+- feat: filters for transactionAssign table [DWA-695]
 - feat: update journal entry removing flow in booking review page [DWA-574]
 
-## [3.6.6] - 2023-03-05
 
-### Added
-- feat: add bank accounts filter to the matched table [DWA-696]
-- feat: update datev fields for info units/journal entries [DWA-650]
+### Fixed
+- fix: matching page tables design improve [DWA-653]
+- fix: change font for filter dropdown [DWA-651]
+
+## [3.6.6] - 2023-03-05
 
 ### Added
 - feat: add bank accounts filter to the matched table [DWA-696]
