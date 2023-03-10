@@ -42,14 +42,12 @@
 
   td.mat-cell:first-of-type,
   td.mat-footer-cell:first-of-type {
-    box-shadow: -1px 1px 1px #aeb9d5;
     border-bottom-left-radius: 8px;
     border-top-left-radius: 8px;
   }
 
   td.mat-cell:last-of-type,
   td.mat-footer-cell:last-of-type {
-    box-shadow: 1px 1px 1px #aeb9d5;
     border-bottom-right-radius: 8px;
     border-top-right-radius: 8px;
   }
@@ -60,8 +58,8 @@
 
   .mat-row {
     height: 48px;
-    background: #ffffff;
-    box-shadow: 0 2px 2px #aeb9d5;
+    background: transparent;
+    box-shadow: 0 1px 3px #aeb9d5;
     border-radius: 8px;
   }
 }
