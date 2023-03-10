@@ -7,6 +7,7 @@ import { MatchingComponent } from './matching.component';
 import { NotMatchedResolver } from './not-matched.resolver';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
 import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
+import { TransactionAssignResolver } from './transaction-assign/transaction-assign.resolver';
 
 const routes: Routes = [
   {
@@ -31,7 +32,7 @@ const routes: Routes = [
         path: routesList.transactionAssign,
         component: TransactionAssignComponent,
         resolve: {
-          notMatched: NotMatchedResolver,
+          notMatched: TransactionAssignResolver,
         },
       },
     ],
