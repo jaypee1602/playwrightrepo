@@ -5,9 +5,9 @@
 import { DiagLogLevel } from '@opentelemetry/api';
 
 // Don't push changes to this variables
-const baseUrl = 'http://localhost:2368' || 'http://18.196.100.136:2368';
+const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const traceUrl = 'http://localhost:4318/v1/traces';
-const apiVersion = 'api/v1' || 'api/v1';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
@@ -52,9 +52,9 @@ export const environment = {
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: 'http://localhost:28080/auth',
-    keycloakClientId: 'do24test',
-    keycloakClientSecret: 'a37ee1ac-c4a5-4383-a3c9-3af91eb742fe',
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 

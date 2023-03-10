@@ -17,9 +17,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.6.7] - 2023-03-10
 ### Added
 - feat: update labels on booking review page [DWA-650]
+- feat: filters for transactionAssign table [DWA-695]
+- feat: update journal entry removing flow in booking review page [DWA-574]
+
 
 ### Fixed
 - fix: matching page tables design improve [DWA-653]
+- fix: change font for filter dropdown [DWA-651]
 
 ## [3.6.6] - 2023-03-05
 
