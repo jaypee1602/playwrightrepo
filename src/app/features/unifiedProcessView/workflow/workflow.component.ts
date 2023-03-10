@@ -207,6 +207,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       this.stepper.canChangeStep = true;
     }
     const { scheduledJournalEntries, journalEntries } = changes;
+
+    console.warn()
     if (
       (scheduledJournalEntries?.currentValue?.length ||
         journalEntries?.currentValue?.length ||
@@ -502,7 +504,13 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   private createForm200() {
-    this.formGroup200 = this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
+    const { status, lineItems } = this.infoUnit;
+    const isFilledFromOCR = !!(
+      InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED && lineItems?.length
+    );
+    this.formGroup200 = isFilledFromOCR
+      ? this.formService.getPrePopulatedDetailsForm(lineItems)
+      : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.changeForm(this.formGroup200.dirty);
     });
