@@ -193,11 +193,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         this.informationUnit,
       );
       this.deleteJournalEntries.emit(curentJournalEntries);
+      this.positions.splice(formIndex, 1);
     } else {
       this.positions = this.positions.filter((val) => val);
-      const formArray = <FormArray>this.form.controls.positions;
-      formArray.removeAt(formIndex);
     }
+    const formArray = <FormArray>this.form.controls.positions;
+    formArray.removeAt(formIndex);
     this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== formIndex);
   }
 
