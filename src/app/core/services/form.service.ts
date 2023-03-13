@@ -149,7 +149,9 @@ export class FormService {
       [],
     );
 
-    const positions = flattedArray.map((lineItemList) => this.prePopulatePosition(lineItemList));
+    const flattedFilteredArray = flattedArray.filter((x) => x.amountExVat !== 0);
+
+    const positions = flattedFilteredArray.map((lineItemList) => this.prePopulatePosition(lineItemList));
     const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
