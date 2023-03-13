@@ -207,6 +207,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       this.stepper.canChangeStep = true;
     }
     const { scheduledJournalEntries, journalEntries } = changes;
+    // DEBUG
+    console.warn('scheduledJournalEntries', scheduledJournalEntries?.currentValue);
+    console.warn('journalEntries?', journalEntries?.currentValue);
+    console.warn('this.journalEntries?', this.journalEntries);
     if (
       (scheduledJournalEntries?.currentValue?.length ||
         journalEntries?.currentValue?.length ||
@@ -502,6 +506,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   private createForm200() {
+    // DEBUG DEV server
+    console.warn('createForm200');
     const { status, lineItems } = this.infoUnit;
     const isFilledFromOCR = !!(
       InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED && lineItems?.length
