@@ -25,11 +25,10 @@
                   {{ matching?.correctedDifference | localizedCurrency}}
                 </span>
                 <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
-                  {{(paymentInstance?.totalDueAmount + paymentInstance?.currentlyMatchedAmount + paymentInstance?.currentlyUnmatchedAmount)
-                  | localizedCurrency}}
+                  {{matching?.paymentInstances | sum: 'currentlyUnmatchedAmount' | localizedCurrency}}
                 </span>
               </p>
-              <p>
+              <p *ngIf="matching?.differenceAction">
                 {{matchingDifferenceName[matching?.differenceAction] | translate}}
               </p>
             </div>
