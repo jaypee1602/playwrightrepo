@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.6.8] - 2023-03-10
+
+### Fixed
+- fix: OCR workflow [DWA-614]
+
 ## [3.6.7] - 2023-03-10
 ### Added
 - feat: update labels on booking review page [DWA-650]
