@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: OCR workflow [DWA-614]
+- fix matching open amount [DWA-721]
 
 ## [3.6.7] - 2023-03-10
 ### Added

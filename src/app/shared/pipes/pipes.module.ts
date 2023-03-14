@@ -25,6 +25,7 @@ import { CategoryPipe } from './category.pipe';
 import { InfoUnitPipe } from './info-unit.pipe';
 import { DateTimePipe } from './date-time.pipe';
 import { VatAccountLabelPipe } from './vat-account-label.pipe';
+import { SumPipe } from './sum.pipe';
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import { VatAccountLabelPipe } from './vat-account-label.pipe';
     CategoryPipe,
     InfoUnitPipe,
     DateTimePipe,
+    SumPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -82,6 +84,7 @@ import { VatAccountLabelPipe } from './vat-account-label.pipe';
     CategoryPipe,
     InfoUnitPipe,
     DateTimePipe,
+    SumPipe,
   ],
 })
 export class PipesModule {}
