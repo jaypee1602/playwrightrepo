@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -14,7 +14,7 @@ import { startWith, tap } from 'rxjs/operators';
   templateUrl: './transactions-grid.component.html',
   styleUrls: ['./transactions-grid.component.scss'],
 })
-export class TransactionsGridComponent implements AfterViewInit {
+export class TransactionsGridComponent implements AfterViewInit, OnInit {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
   displayedColumns = [
@@ -54,6 +54,8 @@ export class TransactionsGridComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   @ViewChild(MatSort) sort: MatSort;
+
+  @Input() hideRefObj = false;
 
   @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
@@ -104,6 +106,12 @@ export class TransactionsGridComponent implements AfterViewInit {
   @Output() viewMatching = new EventEmitter<TransactionAugmented>();
 
   @Output() viewJournalEntry = new EventEmitter<TransactionAugmented>();
+
+  ngOnInit() {
+    if (this.hideRefObj) {
+      this.displayedColumns.splice(6, 1);
+    }
+  }
 
   ngAfterViewInit() {
     merge(this.sort.sortChange, this.paginator.page)
