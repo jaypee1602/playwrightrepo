@@ -506,8 +506,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   private createForm200() {
-    // DEBUG DEV server
-    console.warn('createForm200');
     const { status, lineItems } = this.infoUnit;
     const isFilledFromOCR = !!(
       InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED && lineItems?.length

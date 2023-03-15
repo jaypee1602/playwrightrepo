@@ -740,9 +740,15 @@ export class FormService {
       bookingNote,
       belegfeld2,
       documentDate,
-      currency,
+      // currency,
       id,
     } = entry;
+    // this is temporary.. it will be removed when we fix ticket 738
+    let { currency } = entry;
+    if (!currency) {
+      currency = 'EUR';
+    }
+
     let target = null;
     const paymentInstance = paymentInstances?.find((val) => val.id === paymentInstanceId);
     const isRecurring = paymentInstance?.type === PaymentInstanceTypes.SCHEDULED;
@@ -781,7 +787,12 @@ export class FormService {
           .toFixed(2),
     } as any;
 
-    if (entry.sourceType === sourceTypes.MANUAL_BOOKING || isReversed) {
+    if (
+      entry.sourceType === sourceTypes.MANUAL_BOOKING ||
+      entry.sourceType === sourceTypes.MATCHING ||
+      entry.sourceType === sourceTypes.TX_ASSIGN ||
+      isReversed
+    ) {
       position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
     }
     if (!isReversed) {

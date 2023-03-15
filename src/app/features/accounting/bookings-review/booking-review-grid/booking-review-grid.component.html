@@ -54,7 +54,7 @@
       </th>
       <td mat-cell *matCellDef="let element" [class.status-colum]="!element?.length">
         <table class="booking-review_inner-table status-table" *ngIf="element?.length;">
-          <tr *ngFor="let journalEntry of element let i = index">
+          <tr *ngFor="let journalEntry of element; let i = index">
             <td>
               <div class="reviw-tag"
                   [hidden]="i !== 0"
