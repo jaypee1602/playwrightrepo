@@ -10,3 +10,21 @@
   min-width: 110px;
   width: 110px;
 }
+
+.mat-header-row  {
+  background: white;
+}
+
+tr.mat-header-row {
+  height: auto;
+}
+
+td.mat-cell,
+td.mat-footer-cell,
+th.mat-header-cell {
+  padding-left: 20px;
+  padding-right: 20px;
+  top: -3px !important;
+}
+
+
