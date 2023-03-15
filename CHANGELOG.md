@@ -15,7 +15,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
-## [3.6.9] - 2023-03-14
+## Unreleased
 
 ### Fixed
 - fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
