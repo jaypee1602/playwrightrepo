@@ -220,7 +220,7 @@ export class EditBookingDialogComponent implements OnInit {
     } else if (journalEntriesToCreate.length) {
       this.journalEntryFacadeService.createJournalEntriesByInfoUnitId(
         journalEntriesToCreate,
-        informationUnit.id,
+        informationUnit?.id,
       );
     }
   }

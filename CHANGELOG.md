@@ -14,7 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.6.8] - 2023-03-10
+
+## [3.6.9] - 2023-03-14
+
+### Fixed
+- fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
+
+## [3.6.8] - 2023-03-14
 
 ### Fixed
 - fix: OCR workflow [DWA-614]
