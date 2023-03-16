@@ -526,7 +526,7 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
           .sort((a, b) => {
             const obj1 = new Date(b[dateType]).setHours(0, 0, 0, 0);
             const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
-            return obj1 - obj2;
+            return obj2 - obj1;
           })
           .filter((journalEntrie) =>
             journalEntrie?.paymentInstance
