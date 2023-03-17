@@ -30,7 +30,8 @@
     </mat-spinner>
 
       <div class="journals-group"
-        *ngIf="(filteredJournalEntries$ | async)?.length">
+        *ngIf="(filteredJournalEntries$ | async)?.length && !(isLoadingPaymentInstances$ | async)
+               && !(isLoadingJournalEntries$ | async)">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
           <do-booking-review-grid
             [dateType]="dateType"

@@ -67,7 +67,7 @@
   </ng-container>
 
  <!-- RefObject Column -->
-  <ng-container matColumnDef="refObject">
+  <ng-container matColumnDef="refObject" *ngIf="!hideRefObj">
     <th mat-header-cell id="refObject" *matHeaderCellDef>
       <span translate>basicEntities.refObject</span>
     </th>
