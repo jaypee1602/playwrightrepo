@@ -15,11 +15,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.6.9] - 2023-03-17
+### Fixed
 - fix: booking review: list tables starting with oldest date [DWA-586]
 - fix: loader on Booking Review [DWA-709]
 - fix: belege table header sticky [DWA-687]
-
-
+- fix: remove refObject from transaction table [DWA-711]
 
 ## [3.6.8] - 2023-03-14
 
