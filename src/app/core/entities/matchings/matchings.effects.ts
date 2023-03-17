@@ -4,7 +4,6 @@ import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
 import { MatchingApiService } from '@app/core/services';
-import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { Matching } from '@app/core/models';
 import * as actions from './matchings.actions';
 
@@ -30,6 +29,20 @@ export class MatchingsEffects {
           map((matching) => actions.CreateMatchingSuccess({ matching, refObjectId })),
           catchError((error) => of(actions.CreateMatchingFail({ error }))),
         ),
+      ),
+    ),
+  );
+
+  updateMatching$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.UpdateMatching),
+      switchMap(({ matchingId, paymentInstanceIds, transactionIds, differenceAction }) =>
+        this.matchingApiService
+          .updateMatching(matchingId, { paymentInstanceIds, transactionIds, differenceAction })
+          .pipe(
+            map((matching) => actions.CreateMatchingSuccess({ matching })),
+            catchError((error) => of(actions.CreateMatchingFail({ error }))),
+          ),
       ),
     ),
   );
@@ -62,6 +75,5 @@ export class MatchingsEffects {
     private actions$: Actions,
     private bankAccountsApiService: BankAccountsApiService,
     private matchingApiService: MatchingApiService,
-    private paymentInstanceService: PaymentInstanceService,
   ) {}
 }

@@ -1,8 +1,5 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { map, Observable, Subject } from 'rxjs';
-import { EntityActions } from '@app/core/entities';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
 import {
   InformationUnit,
   BankAccount,
@@ -10,17 +7,11 @@ import {
   RefObject,
   TransactionAssign,
   CashBook,
+  Matching,
 } from '@app/core/models';
-import { MatchingDifferenceAction, routesList } from '@app/constants';
+import { routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { MatchingMediatorService } from './matching-mediator.service';
-
-enum NavBar {
-  notMatched,
-  matched,
-  transactionAssigns,
-}
 
 @Component({
   selector: 'do-matching',
@@ -31,6 +22,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
   isInfoUnitsLoading$: Observable<boolean>;
 
   paymentInstances$: Observable<PaymentInstance[]>;
+
+  matchings$: Observable<Matching[]>;
 
   notMatchedInfoUnits: InformationUnit[] = [];
 
@@ -44,28 +37,20 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   selectedPaymentAccount: BankAccount | CashBook;
 
-  activeNav = NavBar.notMatched;
-
-  navBar: typeof NavBar = NavBar;
-
   routesList: typeof routesList;
 
   constructor(
-    private store: Store<State>,
-    private changeRef: ChangeDetectorRef,
-    private infoUnitFacadeService: InfoUnitFacadeService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
   public ngOnInit(): void {
     this.routesList = routesList;
-    this.isInfoUnitsLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.changeRef.detectChanges();
-    this.infoUnitFacadeService.loadInfoUnits();
-    this.paymentInstances$ = this.paymentInstanceFacadeService
-      .getAllPaymentInstances()
-      .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
+  }
+
+  public ngOnDestroy(): void {
+    this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
   public onSelectRefObject(refObject: RefObject): void {
@@ -81,28 +66,5 @@ export class MatchingComponent implements OnInit, OnDestroy {
       // eslint-disable-next-line max-len
       bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject?.bankAccountIds, // looks like we lose state here and can't come back to original;  it should be selectedbankAccountIds
     });
-  }
-
-  public ngOnDestroy(): void {
-    this.paymentInstanceFacadeService.clearPaymentInstance();
-  }
-
-  // check if its working
-  updateMatching(
-    matchingObj: { paymentInstanceIds: number[]; transactionIds: number[] },
-    matchedInfoUnits: InformationUnit[],
-  ): void {
-    this.store.dispatch(
-      EntityActions.MatchingsActions.UpdateMatching({
-        ...{
-          ...matchingObj,
-          informationUnitIds: matchingObj.paymentInstanceIds.filter((id) =>
-            matchedInfoUnits.some((unit) => unit.id !== id),
-          ),
-        },
-        differenceAction: MatchingDifferenceAction.PARTIAL_PAYMENT,
-        matchingId: matchedInfoUnits[0].matching?.id,
-      }),
-    );
   }
 }
