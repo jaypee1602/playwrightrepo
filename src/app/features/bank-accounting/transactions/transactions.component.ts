@@ -73,6 +73,8 @@ export class TransactionsComponent implements OnInit {
 
   @Input() isFilteredByStatus = false;
 
+  @Input() hideRefObj = false;
+
   @Input() isViewMode = true;
 
   @Input() set selectedRefObject(selectedRefObject: RefObject) {
