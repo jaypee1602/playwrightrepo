@@ -27,6 +27,15 @@ export class MatchingFacadeService {
     this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matching));
   }
 
+  public updateMatching(matching: {
+    paymentInstanceIds: number[];
+    transactionIds: number[];
+    matchingId: number;
+    differenceAction;
+  }): void {
+    this.store.dispatch(EntityActions.MatchingsActions.UpdateMatching(matching));
+  }
+
   public getMatchings(): Observable<Matching[]> {
     return this.store.select(getMatchingsAll);
   }

@@ -27,7 +27,7 @@ export const UpdateMatching = createAction(
   '[Matching API] Update Matching',
   props<{
     matchingId: number;
-    informationUnitIds: number[];
+    paymentInstanceIds: number[];
     transactionIds: number[];
     differenceAction?: MatchingDifferenceAction;
   }>(),

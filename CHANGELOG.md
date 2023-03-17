@@ -14,15 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-
-## Unreleased
-
+## [3.6.9] - 2023-03-17
 ### Fixed
-- fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
-- fix: remove refObject from transaction table [DWA-711]
-- fix: belege table header sticky [DWA-687]
 - fix: booking review: list tables starting with oldest date [DWA-586]
 - fix: loader on Booking Review [DWA-709]
+- fix: belege table header sticky [DWA-687]
+- fix: remove refObject from transaction table [DWA-711]
+- fix: partially matched [DWA-722]
 
 ## [3.6.8] - 2023-03-14
 
