@@ -755,6 +755,7 @@ export interface components {
         | "PAYMENT_APPROVED"
         | "PAID"
         | "MATCHED"
+        | "PARTIALLY_MATCHED"
         | "REVIEWED"
         | "EXPORTED"
         | "MAX_STATUS";
