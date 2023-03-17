@@ -342,7 +342,7 @@ export class PaymentInstanceEffects {
       map(({ refObjectId }) =>
         paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
           refObjectId,
-          status: InfoUnitStatusString.PAID,
+          status: [InfoUnitStatusString.PAID, InfoUnitStatusString.PARTIALLY_MATCHED],
         }),
       ),
     ),
