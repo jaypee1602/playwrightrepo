@@ -20,6 +20,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: loader on Booking Review [DWA-709]
 - fix: belege table header sticky [DWA-687]
 - fix: remove refObject from transaction table [DWA-711]
+- fix: partially matched [DWA-722]
+
+
 
 ## [3.6.8] - 2023-03-14
 
