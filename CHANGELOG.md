@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased 
 ### Fixed
 - fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
+- fix: booking review: there should be the information of a PI and a matching JE but it's missing [DWA-723]
 
 ## [3.6.9] - 2023-03-17
 ### Fixed
