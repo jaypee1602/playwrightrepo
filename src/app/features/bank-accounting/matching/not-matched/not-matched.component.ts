@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatchingDifferenceAction } from '@app/constants';
 import {
   InformationUnit,
+  InfoUnitStatusString,
   Matching,
   PaymentInstance,
   RefObject,
@@ -14,6 +15,9 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstan
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, map, Observable, skip } from 'rxjs';
 
+import { State } from '@app/core/store';
+import { Store } from '@ngrx/store';
+import { EntityActions } from '@app/core/entities';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { NotMatchedResolver } from '../not-matched.resolver';
@@ -36,11 +40,14 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public matchings$: Observable<Matching[]>;
 
+  public selectedPaymentInstances: PaymentInstance[];
+
   public isPaymentInstancesLoading$: Observable<boolean>;
 
   public paymentInstances$: Observable<PaymentInstance[]>;
 
   constructor(
+    private store: Store<State>,
     private dialogService: MatDialog,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private matchingFacadeService: MatchingFacadeService,
@@ -57,6 +64,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
+    this.clearTransactions();
+    this.matchingFacadeService.clearMatchings();
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
@@ -75,9 +84,9 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   }
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
-    const selectedPaymentInstances = paymentInstances.filter((item) => item.id);
-    this.paymentInstancesId = selectedPaymentInstances.map((item) => item.id);
-    this.paymentInstancesAmount = selectedPaymentInstances.reduce(
+    this.selectedPaymentInstances = paymentInstances.filter((item) => item.id);
+    this.paymentInstancesId = this.selectedPaymentInstances.map((item) => item.id);
+    this.paymentInstancesAmount = this.selectedPaymentInstances.reduce(
       (prev, next) => prev + next.currentlyUnmatchedAmount,
       0,
     );
@@ -105,7 +114,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public onMatching(matchings: Matching[]): void {
     const matchingObj = {
-      paymentInstanceIds: this.paymentInstancesId,
+      paymentInstances: this.selectedPaymentInstances,
       transactionIds: this.transactionIds,
     };
 
@@ -118,44 +127,61 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     if (matchingId) {
       this.updateMatching({ ...matchingObj, matchingId });
     } else if (this.paymentInstancesAmount !== this.transactionsAmount) {
-      const dialogRef = this.dialogService.open(MatchingDialogComponent, {
-        width: '450px',
-        panelClass: 'dialog-centered',
-      });
-      dialogRef.componentInstance.saveDifferenceAction
-        .pipe(untilDestroyed(this))
-        .subscribe((differenceAction) => {
-          this.createMatching({ ...matchingObj, differenceAction });
-          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
-          return dialogRef.close();
-        });
+      this.createDifferenceMatching({ ...matchingObj });
     } else {
       this.createMatching(matchingObj);
     }
   }
 
   private createMatching(matchingObj: {
-    paymentInstanceIds: number[];
+    paymentInstances: PaymentInstance[];
     transactionIds: number[];
     differenceAction?;
   }): void {
+    const { paymentInstances, ...matching } = matchingObj;
+    const { selectedRefObject } = this.matchingMediatorService;
     this.matchingFacadeService.createMatching({
-      ...matchingObj,
-      refObjectId: this.matchingMediatorService?.selectedRefObject?.id,
+      ...matching,
+      paymentInstanceIds: paymentInstances.map((paymentInstance) => paymentInstance?.id),
+      refObjectId: selectedRefObject?.id,
+      bankAccountIds: selectedRefObject?.selectedbankAccountIds || selectedRefObject.bankAccountIds,
     });
     this.clearValues();
   }
 
   private updateMatching(matchingObj: {
-    paymentInstanceIds: number[];
+    paymentInstances: PaymentInstance[];
     transactionIds: number[];
     matchingId: number;
   }): void {
+    const { paymentInstances, ...matching } = matchingObj;
+    const { selectedRefObject } = this.matchingMediatorService;
     this.matchingFacadeService.updateMatching({
-      ...matchingObj,
+      ...matching,
+      paymentInstanceIds: paymentInstances
+        .filter((paymentInstance) => paymentInstance.status !== InfoUnitStatusString.PARTIALLY_MATCHED)
+        .map((paymentInstance) => paymentInstance?.id),
       differenceAction: MatchingDifferenceAction.PARTIAL_PAYMENT,
+      bankAccountIds: selectedRefObject?.selectedbankAccountIds || selectedRefObject.bankAccountIds,
     });
     this.clearValues();
+  }
+
+  private createDifferenceMatching(matchingObj: {
+    paymentInstances: PaymentInstance[];
+    transactionIds: number[];
+  }): void {
+    const dialogRef = this.dialogService.open(MatchingDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+    });
+    dialogRef.componentInstance.saveDifferenceAction
+      .pipe(untilDestroyed(this))
+      .subscribe((differenceAction) => {
+        this.createMatching({ ...matchingObj, differenceAction });
+        dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
+        return dialogRef.close();
+      });
   }
 
   private clearValues(): void {
@@ -163,6 +189,11 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.transactionsAmount = 0;
     this.paymentInstancesId = [];
     this.transactionIds = [];
+    this.selectedPaymentInstances = null;
     this.matchingMediatorService.clearSelection();
+  }
+
+  private clearTransactions(): void {
+    this.store.dispatch(EntityActions.TransactionsActions.ClearTransactionsState());
   }
 }

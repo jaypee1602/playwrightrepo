@@ -27,6 +27,7 @@ import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
+import { SelectedRefObject } from '../matching/matching-mediator.service';
 
 @UntilDestroy()
 @Component({
@@ -139,11 +140,11 @@ export class TransactionsComponent implements OnInit {
     this.paymentId = payment?.id;
   }
 
-  onSelectRefObject(refObject: RefObject): void {
+  onSelectRefObject(refObject: SelectedRefObject): void {
     this.resetPaginate();
     this.fromDate = refObject && !this.isViewMode ? refObject.accountingBeginsAtDate : null;
     if (refObject) {
-      this.loadTransactions(refObject?.bankAccountIds);
+      this.loadTransactions(refObject?.selectedbankAccountIds || refObject?.bankAccountIds);
       if (this.paymentId) {
         this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
         this.paymentId = null;
@@ -180,7 +181,7 @@ export class TransactionsComponent implements OnInit {
     this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds: number[]): void {
+  loadTransactions(bankAccountIds: number | number[]): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
     this.store.dispatch(

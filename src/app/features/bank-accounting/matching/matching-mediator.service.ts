@@ -2,19 +2,23 @@ import { Injectable } from '@angular/core';
 import { RefObject } from '@app/core/models';
 import { BehaviorSubject, Subject } from 'rxjs';
 
+export interface SelectedRefObject extends RefObject {
+  selectedbankAccountIds?: number | number[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class MatchingMediatorService {
   public clearSelection$: Subject<void> = new Subject();
 
-  public selectedRefObject: RefObject;
+  public selectedRefObject: SelectedRefObject;
 
-  private selectedRefObjectSubject = new BehaviorSubject<RefObject>(null);
+  private selectedRefObjectSubject = new BehaviorSubject<SelectedRefObject>(null);
 
   public readonly selectedRefObject$ = this.selectedRefObjectSubject.asObservable();
 
-  public selectRefObject(refObject: RefObject): void {
+  public selectRefObject(refObject: SelectedRefObject): void {
     this.selectedRefObject = refObject;
     this.selectedRefObjectSubject.next(refObject);
     this.clearSelection();
