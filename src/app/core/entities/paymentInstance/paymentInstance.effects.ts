@@ -337,10 +337,7 @@ export class PaymentInstanceEffects {
 
   loadInfoPaymentInstanceAfterSuccessMatching$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(
-        EntityActions.MatchingsActions.CreateMatchingSuccess,
-        // EntityActions.MatchingsActions.DeleteMatchingSuccess,
-      ),
+      ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
       map(({ refObjectId }) => {
         const lastStoredRefObjectId = this.refObjectService.getLastStoredRefObjectId();
         return paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
