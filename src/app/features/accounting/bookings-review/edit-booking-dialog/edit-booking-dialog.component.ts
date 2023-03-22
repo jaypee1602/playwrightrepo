@@ -48,6 +48,8 @@ export class EditBookingDialogComponent implements OnInit {
 
   public isSidesDifference: boolean;
 
+  public isPositionsFormStateValid: boolean;
+
   public isEditJornalEntries: boolean;
 
   public accounts$: Observable<Account[]>;
