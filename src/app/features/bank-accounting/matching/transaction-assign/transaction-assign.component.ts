@@ -4,9 +4,12 @@ import { EntityActions, getTransactionAssignsAll } from '@app/core/entities';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { MatchingMediatorService } from '@app/features/bank-accounting/matching/matching-mediator.service';
+import {
+  MatchingMediatorService,
+  SelectedRefObject,
+} from '@app/features/bank-accounting/matching/matching-mediator.service';
 import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
-import { RefObject, TransactionAssign } from '@app/core/models';
+import { TransactionAssign } from '@app/core/models';
 import { MatchingFacadeService } from '@app/features/bank-accounting/matching/matching-facade.service';
 import { RefObjectService } from '@app/core/services';
 
@@ -41,14 +44,14 @@ export class TransactionAssignComponent implements OnInit {
       .pipe(
         skip(1),
         distinctUntilChanged(),
-        filter((refObject: RefObject) => !!refObject?.nodeType),
+        filter((refObject: SelectedRefObject) => !!refObject?.nodeType),
         untilDestroyed(this),
       )
-      .subscribe(({ id, bankAccountIds }) => {
+      .subscribe(({ id, bankAccountIds, selectedbankAccountIds }) => {
         this.transactionAssigns$ = this.matchingFacadeService.getTransactionAssignsByDate(
           this.selectedTab,
           id,
-          bankAccountIds,
+          selectedbankAccountIds || bankAccountIds,
         );
       });
   }

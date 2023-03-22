@@ -7,6 +7,7 @@ import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RefObjectService } from '@app/core/services';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 
@@ -14,6 +15,7 @@ import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 export class PaymentInstanceEffects {
   constructor(
     private actions$: Actions,
+    private refObjectService: RefObjectService,
     private paymentInstanceService: PaymentInstanceService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
@@ -333,18 +335,32 @@ export class PaymentInstanceEffects {
     ),
   );
 
-  loadInfoPaymentInstanceAfterMatchingActions$ = createEffect(() =>
+  loadInfoPaymentInstanceAfterSuccessMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(
         EntityActions.MatchingsActions.CreateMatchingSuccess,
-        EntityActions.MatchingsActions.DeleteMatchingSuccess,
+        // EntityActions.MatchingsActions.DeleteMatchingSuccess,
       ),
-      map(({ refObjectId }) =>
-        paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
-          refObjectId,
+      map(({ refObjectId }) => {
+        const lastStoredRefObjectId = this.refObjectService.getLastStoredRefObjectId();
+        return paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
+          refObjectId: refObjectId || lastStoredRefObjectId,
           status: [InfoUnitStatusString.PAID, InfoUnitStatusString.PARTIALLY_MATCHED],
-        }),
-      ),
+        });
+      }),
+    ),
+  );
+
+  loadInfoPaymentInstanceAfterDeleteMatching$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),
+      map(({ refObjectId }) => {
+        const lastStoredRefObjectId = this.refObjectService.getLastStoredRefObjectId();
+        return paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
+          refObjectId: refObjectId || lastStoredRefObjectId,
+          status: [InfoUnitStatusString.MATCHED, InfoUnitStatusString.PARTIALLY_MATCHED],
+        });
+      }),
     ),
   );
 }
