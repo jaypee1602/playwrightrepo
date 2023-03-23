@@ -22,6 +22,7 @@ export class MatchingFacadeService {
     paymentInstanceIds: number[];
     transactionIds: number[];
     refObjectId: number;
+    bankAccountIds: number | number[];
     differenceAction?;
   }): void {
     this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matching));
@@ -31,6 +32,7 @@ export class MatchingFacadeService {
     paymentInstanceIds: number[];
     transactionIds: number[];
     matchingId: number;
+    bankAccountIds: number | number[];
     differenceAction;
   }): void {
     this.store.dispatch(EntityActions.MatchingsActions.UpdateMatching(matching));
@@ -57,24 +59,33 @@ export class MatchingFacadeService {
   }
 
   public getTransactionAssignsByDate(
-    dateString: string,
-    pRefObjectId: number,
-    bankAccountIds = [],
+    month: string,
+    refObjectId: number,
+    bankAccountIds: number | number[] = [],
   ): Observable<TransactionAssign[]> {
-    const pBankAccountId = bankAccountIds?.length === 1 ? bankAccountIds[0] : undefined;
+    const accountIds = bankAccountIds as number[];
+    const bankAccountId = accountIds?.length === 1 ? bankAccountIds[0] : undefined;
     return this.store.select(getFilteredTransaction, {
-      month: dateString,
-      refObjectId: pRefObjectId,
-      bankAccountId: pBankAccountId,
+      month,
+      refObjectId,
+      bankAccountId,
     });
   }
 
-  public getMatchingsByDate(dateString: string): Observable<Matching[]> {
-    return this.store.select(getFilteredMatching, dateString);
+  public getMatchingsByFilters({ month, accountId }): Observable<Matching[]> {
+    return this.store.select(getFilteredMatching, { month, accountId });
+  }
+
+  public deleteMatching(id: number, refObjectId: number): void {
+    this.store.dispatch(EntityActions.MatchingsActions.DeleteMatching({ id, refObjectId }));
   }
 
   public loadMatchings(): void {
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
+  }
+
+  public clearMatchings(): void {
+    this.store.dispatch(EntityActions.MatchingsActions.ClearMatchingsState());
   }
 
   public isMatchingsLoading(): Observable<boolean> {

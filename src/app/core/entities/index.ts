@@ -622,7 +622,8 @@ export const getFilteredMatching = createSelector(
   getMatchingsAll,
   paymentInstanceState,
   getTransactionsState,
-  (matchings, paymentInstance, transactions, month) => {
+  (matchings, paymentInstance, transactions, filters: { month: string; accountId: number }) => {
+    const { month, accountId } = filters;
     return matchings
       .filter(
         (item) =>
@@ -633,6 +634,13 @@ export const getFilteredMatching = createSelector(
         paymentInstances: matching?.paymentInstanceIds?.map((id) => paymentInstance?.entities[id]),
         transactions: matching?.transactionIds?.map((id) => transactions?.entities[id]),
       }))
+      .map((matching) => ({
+        ...matching,
+        accountId: matching?.transactions?.[0]?.accountId,
+        refObjectId: matching?.paymentInstances?.[0]?.journalEntrie?.[0]?.refObjectId,
+      }))
+      .filter((matching) => (accountId ? matching?.accountId === accountId : matching))
+      .filter((matching) => matching?.paymentInstances?.[0])
       .map((matching) => ({
         ...matching,
         transactions:
