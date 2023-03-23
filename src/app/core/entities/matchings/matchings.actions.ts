@@ -8,14 +8,15 @@ export const CreateMatching = createAction(
   props<{
     paymentInstanceIds: number[];
     transactionIds: number[];
-    differenceAction?: MatchingDifferenceAction;
     refObjectId: number;
+    bankAccountIds: number | number[];
+    differenceAction?: MatchingDifferenceAction;
   }>(),
 );
 
 export const CreateMatchingSuccess = createAction(
   '[Matching API] Create Matching Success',
-  props<{ matching: Matching; refObjectId?: number }>(),
+  props<{ matching: Matching; refObjectId?: number; bankAccountIds?: number | number[] }>(),
 );
 
 export const CreateMatchingFail = createAction(
@@ -29,6 +30,7 @@ export const UpdateMatching = createAction(
     matchingId: number;
     paymentInstanceIds: number[];
     transactionIds: number[];
+    bankAccountIds: number | number[];
     differenceAction?: MatchingDifferenceAction;
   }>(),
 );
@@ -75,6 +77,8 @@ export const loadMatchingTransactionsFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const ClearMatchingsState = createAction('[Matching API] Clear Matching State');
+
 export const MatchingsActions = {
   LoadMatchings,
   LoadMatchingsSuccess,
@@ -89,4 +93,5 @@ export const MatchingsActions = {
   loadMatchingTransactions,
   loadMatchingTransactionsSuccess,
   loadMatchingTransactionsFail,
+  ClearMatchingsState,
 };

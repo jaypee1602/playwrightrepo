@@ -54,7 +54,7 @@ export class BankAccountsApiService {
   }
 
   getTransactions(
-    bankAccountIds: string[] | number[],
+    bankAccountIds: number | number[],
     page?: number,
     size?: number,
     sortProperty?: string,
@@ -78,9 +78,8 @@ export class BankAccountsApiService {
     if (fromDate) {
       httpParams = httpParams.append('fromDate', fromDate);
     }
-    if (bankAccountIds) {
-      httpParams = httpParams.append('bankAccountIds', bankAccountIds.toString());
-    }
+    const bankAccountIdsParam = bankAccountIds ? bankAccountIds.toString() : '';
+    httpParams = httpParams.append('bankAccountIds', bankAccountIdsParam);
     const httpOptions = { params: httpParams };
     return this.http.get<{ transactions: Transaction[]; pageable: Paging }>(
       `${environment.api().bankAccountsApi}/transactions`,

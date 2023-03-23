@@ -1,0 +1,1 @@
+export const MAX_ELEMENTS_SIZE = 1000000000;
