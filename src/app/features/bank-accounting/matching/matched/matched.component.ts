@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { InformationUnit, Matching, PaymentInstance, RefObject } from '@app/core/models';
+import { InformationUnit, Matching, PaymentInstance } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -10,7 +10,7 @@ import { EntityActions, getTransactionsIsLoading } from '@app/core/entities';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { InfoUnitSummaryService } from '@app/core/services';
 import { MatchingFacadeService } from '../matching-facade.service';
-import { MatchingMediatorService } from '../matching-mediator.service';
+import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 import { MatchedResolver } from './matched.resolver';
 
 @UntilDestroy()
@@ -20,7 +20,9 @@ import { MatchedResolver } from './matched.resolver';
   styleUrls: ['./matched.component.scss'],
 })
 export class MatchedComponent implements OnInit, OnDestroy {
-  public selectedNotMatchedTab: string;
+  public selectedMatchedTab: string;
+
+  public selectedBankAccountId: number;
 
   public matchings$: Observable<Matching[]>;
 
@@ -34,30 +36,35 @@ export class MatchedComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
+    private matchedResolver: MatchedResolver,
     private confirmDialogService: ConfirmDialogService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private matchingFacadeService: MatchingFacadeService,
     private infoUnitSummaryService: InfoUnitSummaryService,
     private matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private matchedResolver: MatchedResolver,
   ) {}
 
   public ngOnInit(): void {
     this.onChangeRefObject();
-    this.isTransactionsLoading$ = this.store.select(getTransactionsIsLoading);
     this.isMatchingsLoading$ = this.matchingFacadeService.isMatchingsLoading();
     this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate();
+    this.isTransactionsLoading$ = this.store.select(getTransactionsIsLoading);
     this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
   }
 
   public ngOnDestroy(): void {
+    this.clearTransactions();
+    this.matchingFacadeService.clearMatchings();
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
   public selectMonth(dateString: string): void {
-    this.selectedNotMatchedTab = dateString;
-    this.matchings$ = this.matchingFacadeService.getMatchingsByDate(dateString);
+    this.selectedMatchedTab = dateString;
+    this.matchings$ = this.getMatchings({
+      month: dateString,
+      accountId: this.selectedBankAccountId,
+    });
   }
 
   public deleteMatching(id: number): void {
@@ -66,12 +73,7 @@ export class MatchedComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
-          this.store.dispatch(
-            EntityActions.MatchingsActions.DeleteMatching({
-              id,
-              refObjectId: this.matchingMediatorService?.selectedRefObject?.id,
-            }),
-          );
+          this.matchingFacadeService.deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id);
         }
       });
   }
@@ -87,17 +89,32 @@ export class MatchedComponent implements OnInit, OnDestroy {
     }
   }
 
+  private clearTransactions(): void {
+    this.store.dispatch(EntityActions.TransactionsActions.ClearTransactionsState());
+  }
+
+  private getMatchings(filters: { month: string; accountId: number }) {
+    return this.matchingFacadeService.getMatchingsByFilters(filters);
+  }
+
   private onChangeRefObject(): void {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
         skip(1),
         distinctUntilChanged(),
-        filter((refObject: RefObject) => !!refObject?.nodeType),
+        filter((refObject: SelectedRefObject) => !!refObject?.nodeType),
         untilDestroyed(this),
       )
-      .subscribe(({ id, bankAccountIds }) => {
+      .subscribe(({ id, selectedbankAccountIds }) => {
+        const selectedAccountIds = selectedbankAccountIds as number[];
+        this.selectedBankAccountId = selectedAccountIds?.length > 1 ? null : selectedbankAccountIds?.[0];
         this.matchedResolver.loadPaymentInstancesByRefObjectId(id);
-        this.matchedResolver.transactionsLoadByRefObjectBankAccountIds(bankAccountIds);
+        this.matchedResolver.transactionsLoadByRefObjectBankAccountIds(selectedbankAccountIds);
+        this.matchedResolver.loadMatchings();
+        this.matchings$ = this.getMatchings({
+          month: this.selectedMatchedTab,
+          accountId: this.selectedBankAccountId,
+        });
       });
   }
 }

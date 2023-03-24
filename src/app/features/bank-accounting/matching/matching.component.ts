@@ -1,16 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
-import {
-  InformationUnit,
-  BankAccount,
-  PaymentInstance,
-  RefObject,
-  TransactionAssign,
-  CashBook,
-  Matching,
-} from '@app/core/models';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Observable } from 'rxjs';
+import { BankAccount, PaymentInstance, RefObject, CashBook } from '@app/core/models';
 import { routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
 import { MatchingMediatorService } from './matching-mediator.service';
 
 @Component({
@@ -19,30 +12,16 @@ import { MatchingMediatorService } from './matching-mediator.service';
   styleUrls: ['./matching.component.scss'],
 })
 export class MatchingComponent implements OnInit, OnDestroy {
-  isInfoUnitsLoading$: Observable<boolean>;
+  public routesList: typeof routesList;
 
-  paymentInstances$: Observable<PaymentInstance[]>;
-
-  matchings$: Observable<Matching[]>;
-
-  notMatchedInfoUnits: InformationUnit[] = [];
-
-  clearSelection: Subject<void> = new Subject();
-
-  infoUnits: InformationUnit[];
-
-  transactionAssigns$: Observable<TransactionAssign[]>;
-
-  selectedRefObject: RefObject;
-
-  selectedPaymentAccount: BankAccount | CashBook;
-
-  routesList: typeof routesList;
+  public paymentInstances$: Observable<PaymentInstance[]>;
 
   constructor(
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
+
+  @ViewChild(PaymentMethodSelectContainer) public paymentMethodSelectContainer: PaymentMethodSelectContainer;
 
   public ngOnInit(): void {
     this.routesList = routesList;
@@ -53,18 +32,19 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
+  public onChangeTabs(): void {
+    this.onSelectPaymentAccount();
+    this.paymentMethodSelectContainer.clearPaymentSelect();
+  }
+
   public onSelectRefObject(refObject: RefObject): void {
-    this.selectedRefObject = refObject;
-    this.selectedPaymentAccount = null;
     this.matchingMediatorService.selectRefObject(refObject);
   }
 
-  public onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
-    this.selectedPaymentAccount = paymentAccount;
+  public onSelectPaymentAccount(paymentAccount?: BankAccount | CashBook): void {
     this.matchingMediatorService.selectRefObject({
-      ...this.selectedRefObject,
-      // eslint-disable-next-line max-len
-      bankAccountIds: paymentAccount?.id ? [paymentAccount?.id] : this.selectedRefObject?.bankAccountIds, // looks like we lose state here and can't come back to original;  it should be selectedbankAccountIds
+      ...this.matchingMediatorService.selectedRefObject,
+      selectedbankAccountIds: paymentAccount ? [paymentAccount?.id] : null,
     });
   }
 }

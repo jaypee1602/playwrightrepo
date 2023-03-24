@@ -29,6 +29,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: belege table header sticky [DWA-687]
 - fix: remove refObject from transaction table [DWA-711]
 - fix: partially matched [DWA-722]
+- fix: bank filter on matching page does not filter existing matchings [DWA-719]
+
 
 
 
@@ -59,7 +61,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
 - fix: matching button style [DWA-691]
-
+- 
 ## [3.6.5] - 2023-02-24
 ### Added
 - feat: add bank accounts filter to the matching page [DWA-651]

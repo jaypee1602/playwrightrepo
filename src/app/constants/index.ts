@@ -12,3 +12,4 @@ export * from './tax-accounts.constants';
 export * from './accounts.constants';
 export * from './matching.constants';
 export * from './utilities-material.constants';
+export * from './pagination.constants';

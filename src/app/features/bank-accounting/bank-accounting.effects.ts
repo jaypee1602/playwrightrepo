@@ -10,28 +10,16 @@ import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
 import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
 import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { TransactionStatus } from '@app/core/models';
+import { MAX_ELEMENTS_SIZE } from '@app/constants';
 import * as actions from './bank-accounting.actions';
 import { BankService } from '../settings/payments/services/bank/bank.service';
 
 @Injectable()
 export class BankAccountingEffects {
-  loadInfoUnitsAfterActions$ = createEffect(() =>
+  loadTransactionsAfterTransactionAssignSuccess$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(
-        EntityActions.MatchingsActions.CreateMatchingSuccess,
-        EntityActions.MatchingsActions.DeleteMatchingSuccess,
-      ),
-      map(() => EntityActions.InfoUnitsActions.loadInfoUnits({})),
-    ),
-  );
-
-  loadTransactionsAfterActions$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(
-        EntityActions.MatchingsActions.CreateMatchingSuccess,
-        EntityActions.MatchingsActions.DeleteMatchingSuccess,
-        EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess,
-      ),
+      ofType(EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess),
       switchMap(() =>
         this.store.select(getRefObjectById, {
           id: this.refObjectService.getLastStoredRefObjectId(),
@@ -39,6 +27,39 @@ export class BankAccountingEffects {
       ),
       map(({ bankAccountIds }) =>
         EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
+      ),
+    ),
+  );
+
+  loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
+      map(({ bankAccountIds }) =>
+        EntityActions.TransactionsActions.TransactionsLoad({
+          bankAccountIds,
+          page: 0,
+          size: 20,
+          status: TransactionStatus?.SYNCHRONIZED,
+        }),
+      ),
+    ),
+  );
+
+  loadTransactionsAfteDeleteMatching$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),
+      switchMap(() =>
+        this.store.select(getRefObjectById, {
+          id: this.refObjectService.getLastStoredRefObjectId(),
+        }),
+      ),
+      map(({ bankAccountIds }) =>
+        EntityActions.TransactionsActions.TransactionsLoad({
+          bankAccountIds,
+          page: 0,
+          size: MAX_ELEMENTS_SIZE,
+          status: TransactionStatus?.MATCHED,
+        }),
       ),
     ),
   );
