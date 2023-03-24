@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: required fields should be highlighted on booking review modal [DWA-735]
 - fix: chart X axis [DWA-675]
 - fix: bank filter on matching page does not filter existing matchings [DWA-719]
+- fix: matching: table shows only one of two transactions [DWA-729]
 
 
 ## [3.6.9] - 2023-03-17
