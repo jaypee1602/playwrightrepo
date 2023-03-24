@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching: table shows only one of two transactions [DWA-729]
 - fix: betrag amount on mtaching oage [DWA-744]
 - fix: booking review: document should be editable until it is marked as paid [DWA-747]
+- fix: booking review: position disappears when pressing enter when editing [DWA-745]
 
 ## [3.6.9] - 2023-03-17
 ### Fixed
