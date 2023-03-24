@@ -45,9 +45,9 @@
     </td>
   </ng-container>
 
-  <ng-container matColumnDef="totalAmount">
+  <ng-container matColumnDef="totalDueAmount">
     <th mat-header-cell *matHeaderCellDef  mat-sort-header> Betrag </th>
-    <td mat-cell *matCellDef="let element"> {{element.totalAmount | localizedCurrency: element?.currency}} </td>
+    <td mat-cell *matCellDef="let element"> {{element.totalDueAmount | localizedCurrency: element?.currency}} </td>
   </ng-container>
 
    <ng-container matColumnDef="action">

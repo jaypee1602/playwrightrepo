@@ -82,7 +82,7 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
       'informationUnitId',
       'dueDate',
       'type',
-      'totalAmount',
+      'totalDueAmount',
       'action',
     ];
   }
