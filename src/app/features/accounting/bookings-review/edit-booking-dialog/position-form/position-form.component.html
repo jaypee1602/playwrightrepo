@@ -13,8 +13,8 @@
       [formGroupName]="i"
       class="position-form">
       <div class="d-flex justify-content-end">
-        <button mat-raised-button 
-          type="button" 
+        <button mat-raised-button
+          type="button"
           (click)="onRemovePosition(position, i)"
         >
           <i class="mi-delete"></i>
@@ -37,7 +37,6 @@
             [formGroup]="form?.controls?.positions?.controls[i]"
             formControlName="gegenKonto"
             [accounts]="accounts"
-            [groupAccountsByRefObjectType]="refObjectType"
             label="{{'journalEntry.account' | translate}}*"
             required>
           </do-accounts-select>
@@ -47,8 +46,7 @@
             [formGroup]="form?.controls?.positions?.controls[i]"
             formControlName="konto"
             [accounts]="accounts"
-            [groupAccountsByRefObjectType]="refObjectType"
-            [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
+            [filterAccountId]="form?.controls?.positions?.controls?.[i]?.controls?.gegenKonto?.value"
             label="{{'journalEntry.account' | translate}}*"
             required>
           </do-accounts-select>
@@ -62,8 +60,8 @@
                   [formGroup]="form?.controls?.positions?.controls[i]"
                   formControlName="gegenKonto"
                   [accounts]="accounts"
-                  [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
-                  label="{{'journalEntry.outgoingAccount' | translate}}*">
+                  label="{{'journalEntry.outgoingAccount' | translate}}*"
+                  [filterAccountId]="form?.controls?.positions?.controls?.[i]?.controls?.konto?.value">
                 </do-accounts-select>
               </div>
             <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">

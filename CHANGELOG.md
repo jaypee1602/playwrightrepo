@@ -15,6 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## Unreleased
+
+### Added
+- feat: same accounts in booking review as in manual booking
 ### Fixed
 - fix: booking review: document should be editable until it is marked as paid [DWA-747]
 - fix: booking review: position disappears when pressing enter when editing [DWA-745]
