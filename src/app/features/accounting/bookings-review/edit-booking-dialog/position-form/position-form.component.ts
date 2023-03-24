@@ -76,6 +76,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   @Output() public createEditJournalEntries = new EventEmitter<JournalEntry[]>();
 
+  @Output() public isFormStateValid = new EventEmitter<boolean>();
+
   @ViewChild(BookingCalculationComponent) public bookingCalculationComponent: BookingCalculationComponent;
 
   public positions: any[];
@@ -128,6 +130,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
+    this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.isFormStateValid.emit(this.form.valid);
+    });
+
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     if (informationUnit?.category) {

@@ -14,6 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.6.10] - 2023-03-24
+### Fixed
+- fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
+- fix: booking review: there should be the information of a PI and a matching JE but it's missing [DWA-723]
+- fix: required fields should be highlighted on booking review modal [DWA-735]
+- fix: chart X axis [DWA-675]
+- fix: bank filter on matching page does not filter existing matchings [DWA-719]
+- fix: matching: table shows only one of two transactions [DWA-729]
+
+
 ## [3.6.9] - 2023-03-17
 ### Fixed
 - fix: booking review: list tables starting with oldest date [DWA-586]
@@ -51,7 +61,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
 - fix: matching button style [DWA-691]
-
+- 
 ## [3.6.5] - 2023-02-24
 ### Added
 - feat: add bank accounts filter to the matching page [DWA-651]

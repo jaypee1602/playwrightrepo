@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { BankAccount, CashBook, PaymentAccountObj } from '@app/core/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { combineLatest, Observable } from 'rxjs';
@@ -8,6 +8,7 @@ import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
 import { CashBooksActions } from '@app/core/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
+import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
 @UntilDestroy()
 @Component({
@@ -46,6 +47,8 @@ export class PaymentMethodSelectContainer {
     }
   }
 
+  @ViewChild(PaymentMethodSelectComponent) public paymentMethodSelectComponent: PaymentMethodSelectComponent;
+
   constructor(private fb: FormBuilder, private store: Store<State>) {
     this.getBankAccounts();
     this._formGroup = this.fb.group({
@@ -75,5 +78,9 @@ export class PaymentMethodSelectContainer {
       this.store.select(getPaymentsAll),
       this.store.select(getCashBooksAll),
     ]);
+  }
+
+  public clearPaymentSelect(): void {
+    this.paymentMethodSelectComponent.clearSelect();
   }
 }

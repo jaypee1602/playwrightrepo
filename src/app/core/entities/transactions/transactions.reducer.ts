@@ -30,6 +30,9 @@ const reducer = createReducer(
     ...state,
     isLoading: false,
   })),
+  on(TransactionsActions.ClearTransactionsState, () => ({
+    ...initialState,
+  })),
 );
 
 export function TransactionsReducer(state: TransactionsState, action: Action): TransactionsState {

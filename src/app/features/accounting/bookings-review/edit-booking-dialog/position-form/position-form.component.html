@@ -45,6 +45,7 @@
             formControlName="konto"
             [accounts]="accounts"
             [groupAccountsByRefObjectType]="refObjectType"
+            [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
             label="{{'journalEntry.account' | translate}}*"
             required>
           </do-accounts-select>
@@ -58,6 +59,7 @@
                   [formGroup]="form?.controls?.positions?.controls[i]"
                   formControlName="gegenKonto"
                   [accounts]="accounts"
+                  [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
                   label="{{'journalEntry.outgoingAccount' | translate}}*">
                 </do-accounts-select>
               </div>

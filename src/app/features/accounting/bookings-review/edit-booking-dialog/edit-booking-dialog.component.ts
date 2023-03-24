@@ -48,6 +48,8 @@ export class EditBookingDialogComponent implements OnInit {
 
   public isSidesDifference: boolean;
 
+  public isPositionsFormStateValid: boolean;
+
   public isEditJornalEntries: boolean;
 
   public accounts$: Observable<Account[]>;
@@ -220,7 +222,7 @@ export class EditBookingDialogComponent implements OnInit {
     } else if (journalEntriesToCreate.length) {
       this.journalEntryFacadeService.createJournalEntriesByInfoUnitId(
         journalEntriesToCreate,
-        informationUnit.id,
+        informationUnit?.id,
       );
     }
   }

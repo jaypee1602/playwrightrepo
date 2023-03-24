@@ -40,6 +40,9 @@ const reducer = createReducer(
     ...state,
     isLoadingMatchingTransactions: false,
   })),
+  on(actions.ClearMatchingsState, () => ({
+    ...initialState,
+  })),
 );
 
 export function MatchingsReducer(state: MatchingsState, action: Action): MatchingsState {

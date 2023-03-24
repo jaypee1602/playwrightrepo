@@ -5,7 +5,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
   props<{
-    bankAccountIds: number[] | string[];
+    bankAccountIds: number | number[];
     page?: number;
     size?: number;
     sortProperty?: string;
@@ -18,7 +18,7 @@ export const TransactionsLoad = createAction(
 export const TransactionsLoadByRefObjectBankAccountIds = createAction(
   '[Transactions API] Load Transactions By RefObject Bank AccountIds',
   props<{
-    bankAccountIds?: number[];
+    bankAccountIds?: number | number[];
     page?: number;
     size?: number;
     sortProperty?: string;
@@ -38,9 +38,12 @@ export const TransactionsLoadFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const ClearTransactionsState = createAction('[Transactions API] Clear Transaction State');
+
 export const TransactionsActions = {
   TransactionsLoad,
-  TransactionsLoadSuccess,
   TransactionsLoadFail,
+  ClearTransactionsState,
+  TransactionsLoadSuccess,
   TransactionsLoadByRefObjectBankAccountIds,
 };

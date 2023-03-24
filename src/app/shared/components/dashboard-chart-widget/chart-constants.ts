@@ -6,7 +6,15 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   events: [],
   scales: {
     x: {
-      display: false,
+      position: { y: 0 },
+      grid: {
+        color: 'rgba(0, 0, 0, 0)',
+        borderColor: '#6C9190',
+        lineWidth: 1,
+      },
+      ticks: {
+        display: false,
+      },
     },
     y: {
       display: false,

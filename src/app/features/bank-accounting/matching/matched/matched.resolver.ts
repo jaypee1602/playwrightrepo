@@ -7,8 +7,9 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstan
 import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
 import { EntityActions } from '@app/core/entities';
-import { TransactionStatus } from '@app/core/models';
+import { InfoUnitStatusString, TransactionStatus } from '@app/core/models';
 import { RefObjectService } from '@app/core/services';
+import { MAX_ELEMENTS_SIZE } from '@app/constants';
 import { MatchingFacadeService } from '../matching-facade.service';
 
 @Injectable({
@@ -26,19 +27,29 @@ export class MatchedResolver implements Resolve<boolean> {
     const refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.transactionsLoadByRefObjectBankAccountIds();
     this.loadPaymentInstancesByRefObjectId(refObjectId);
-    this.matchingFacadeService.loadMatchings();
+    this.loadMatchings();
     return this.paymentInstanceFacadeService.isPaymentInstancesLoading().pipe(take(1));
   }
 
-  public loadPaymentInstancesByRefObjectId(refObjectId: number): void {
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId);
+  public loadMatchings(): void {
+    this.matchingFacadeService.loadMatchings();
   }
 
-  public transactionsLoadByRefObjectBankAccountIds(bankAccountIds?: number[]): void {
+  public loadPaymentInstancesByRefObjectId(refObjectId: number): void {
+    const { PARTIALLY_MATCHED, MATCHED } = InfoUnitStatusString;
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId, [
+      MATCHED,
+      PARTIALLY_MATCHED,
+    ]);
+  }
+
+  public transactionsLoadByRefObjectBankAccountIds(bankAccountIds?: any): void {
     this.store.dispatch(
       EntityActions.TransactionsActions.TransactionsLoadByRefObjectBankAccountIds({
         bankAccountIds,
         status: TransactionStatus?.MATCHED,
+        size: MAX_ELEMENTS_SIZE,
+        page: 0,
       }),
     );
   }
