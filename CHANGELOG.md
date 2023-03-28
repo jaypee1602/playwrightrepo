@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: booking review: document should be editable until it is marked as paid [DWA-747]
 - fix: booking review: position disappears when pressing enter when editing [DWA-745]
+- fix: error message appears when user click on Booking Review icon on Transactions page [DWA-708]
 
 ## [3.6.10] - 2023-03-24 
 ### Fixed

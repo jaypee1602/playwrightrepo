@@ -16,8 +16,8 @@ export enum TransactionStatus {
 }
 
 export interface TransactionAssign {
-  journalEntry: JournalEntry;
-  transaction: Transaction;
+  journalEntry?: JournalEntry;
+  transaction?: Transaction;
   id?: number;
   uuid?: string;
   created?: string;
