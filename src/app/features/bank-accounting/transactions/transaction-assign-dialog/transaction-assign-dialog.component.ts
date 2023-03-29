@@ -66,9 +66,9 @@ export class TransactionAssignDialogComponent {
     private bookingCalculationService: BookingCalculationService,
     @Inject(MAT_DIALOG_DATA) public transaction: TransactionAugmented,
   ) {
+    this.setRefObject(transaction);
     this.formGroup = this.createTransactionAssignDialogForm(this.fb);
     this.isLoading$ = accountService.isLoadingBookingAccounts$;
-    this.setRefObject(transaction);
     this.setTaxPercentageAmount();
   }
 
