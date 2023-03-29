@@ -17,13 +17,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased
 
 ### Added
-- feat: same accounts in booking review as in manual booking
-- feat: remove Vat dropdown from transactionAssign [DWA-713]
+- feat: same accounts in booking review as in manual booking [DWA-748]
 ### Fixed
 - fix: booking review: document should be editable until it is marked as paid [DWA-747]
 - fix: booking review: position disappears when pressing enter when editing [DWA-745]
-- fix: error message appears when user click on Booking Review icon on Transactions page [DWA-708]
-- fix: empty page after a document was finalised on the workflow page [DWA-705]
+- fix: categories tab becomes empty after uploading new document [DWA-707]
 
 ## [3.6.10] - 2023-03-24 
 ### Fixed
