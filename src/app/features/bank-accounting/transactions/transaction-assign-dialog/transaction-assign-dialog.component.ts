@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AccountService, FormService, RefObjectService } from '@app/core/services';
 import {
   Account,
+  NodeTypeIds,
   PaymentAccountType,
   TaxAccountGroupType,
   TransactionAssignCreate,
@@ -34,6 +35,8 @@ export class TransactionAssignDialogComponent {
   taxAccountGroupType = TaxAccountGroupType;
 
   bankAccountType = PaymentAccountType.BANK_ACCOUNT;
+
+  isRefObjectTypePerson = false;
 
   public quotaPerYearList = [
     {
@@ -78,6 +81,7 @@ export class TransactionAssignDialogComponent {
     if (transaction) {
       const { refObjectId$ } = transaction;
       this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
+      this.isRefObjectTypePerson = this.refObjectType && this.refObjectType === NodeTypeIds.RefPerson;
       this.accounts$ = this.accountService.getBookingAccounts(refObjectId$);
     }
   }
@@ -104,7 +108,7 @@ export class TransactionAssignDialogComponent {
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
       taxType: [this.transaction.amount > 0 ? 'I_0' : 'O_0'],
-      vatType: ['VAT_100'],
+      vatType: [this.isRefObjectTypePerson ? null : 'VAT_100'],
     });
   }
 
