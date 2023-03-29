@@ -27,7 +27,7 @@
           mat-icon-button
           color="primary"
           (click)="togglePreviewMode()"
-          *ngIf="!showGrid">
+          *ngIf="!showGrid && selectedInfoUnit">
           <i class="mi-arrow-left"></i>
         </button>
         <span [title]="selectedInfoUnit?.fileData?.originalFileName">
