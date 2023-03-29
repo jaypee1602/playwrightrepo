@@ -35,7 +35,7 @@
               (taxAccountChange)="changeTaxRate($event)">
             </do-tax-accounts-select>
           </div>
-          <div class="col-sm-3">
+          <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
             <mat-form-field class="mat-for-field" floatLabel="never" appearance="outline">
               <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
               <mat-select

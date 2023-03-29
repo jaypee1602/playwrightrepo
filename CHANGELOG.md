@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Added
 - feat: same accounts in booking review as in manual booking
+- feat: remove Vat dropdown from transactionAssign [DWA-713]
 ### Fixed
 - fix: booking review: document should be editable until it is marked as paid [DWA-747]
 - fix: booking review: position disappears when pressing enter when editing [DWA-745]
