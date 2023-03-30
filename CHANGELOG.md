@@ -25,6 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: error message appears when user click on Booking Review icon on Transactions page [DWA-708]
 - fix: empty page after a document was finalised on the workflow page [DWA-705]
 - fix: categories tab becomes empty after uploading new document [DWA-707]
+- fix: booking review: preview in modal does not show Vorsteuer rate [DWA-746]
 
 ## [3.6.10] - 2023-03-24 
 ### Fixed

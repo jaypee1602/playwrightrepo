@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { TAX_TYPES } from '@app/constants';
 import { JournalEntry } from '@app/core/models';
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
@@ -15,4 +16,8 @@ export class PositionAccordionComponent {
   @Input() public editBookingDialogData: EditBookingDialogData;
 
   @Output() public review = new EventEmitter<JournalEntry>();
+
+  public getVatTypeLabelById(id: string): string {
+    return TAX_TYPES.find((item) => item.id === id)?.label || '-';
+  }
 }
