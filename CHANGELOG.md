@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.7.0] - 2023-03-31
+## [3.6.11] - 2023-03-31
 
 ### Fixed
 - fix: categories tab becomes empty after uploading new document [DWA-707]
@@ -31,7 +31,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: chart X axis [DWA-675]
 - fix: bank filter on matching page does not filter existing matchings [DWA-719]
 - fix: matching: table shows only one of two transactions [DWA-729]
-
+- fix: betrag amount on matching page [DWA-744]
 
 ## [3.6.9] - 2023-03-17
 ### Fixed
