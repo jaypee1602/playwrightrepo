@@ -13,7 +13,10 @@
       [formGroupName]="i"
       class="position-form">
       <div class="d-flex justify-content-end">
-        <button mat-raised-button (click)="onRemovePosition(position, i)">
+        <button mat-raised-button 
+          type="button" 
+          (click)="onRemovePosition(position, i)"
+        >
           <i class="mi-delete"></i>
         </button>
       </div>
@@ -351,12 +354,14 @@
 <hr/>
 
 <button mat-raised-button
+  type="button"
   (click)="onAddPosition()"
   [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
   <i class="mi-add"></i> Position hinzufügen
 </button>
 
 <do-calculation-component
+  *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.paid"
   [sourceType]="sourceType"
   [editBookingDialogData]="editBookingDialogData">
 </do-calculation-component>
