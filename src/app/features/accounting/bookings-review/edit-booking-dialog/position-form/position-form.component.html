@@ -361,6 +361,7 @@
 </button>
 
 <do-calculation-component
+  *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.paid"
   [sourceType]="sourceType"
   [editBookingDialogData]="editBookingDialogData">
 </do-calculation-component>
