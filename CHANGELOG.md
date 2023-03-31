@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.7.0] - 2023-03-31
+
+### Fixed
+- fix: categories tab becomes empty after uploading new document [DWA-707]
+
 ## [3.6.10] - 2023-03-24
 ### Fixed
 - fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
