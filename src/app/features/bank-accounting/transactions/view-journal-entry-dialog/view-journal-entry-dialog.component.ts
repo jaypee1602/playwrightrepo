@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { JournalEntry, Transaction } from '@app/core/models';
+import { JournalEntry, Transaction, TransactionAssign } from '@app/core/models';
 import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -17,12 +17,14 @@ export class ViewJournalEntryDialogComponent {
 
   constructor(@Inject(MAT_DIALOG_DATA) public transaction: Transaction, private store: Store<State>) {
     this.isLoadingJournalEntry$ = store.select(getIsLoadingAssignedJournalEntry);
-    this.getJournalEntry(transaction);
+    if (transaction?.transactionAssign) {
+      this.getJournalEntry(transaction.transactionAssign);
+    }
   }
 
-  getJournalEntry(transaction: Transaction): void {
-    if (transaction && transaction.transactionAssign) {
-      const { journalEntryId } = transaction.transactionAssign;
+  getJournalEntry(transactionAssign: TransactionAssign): void {
+    if (transactionAssign) {
+      const journalEntryId = transactionAssign.journalEntry?.id;
       this.store.dispatch(EntityActions.JournalEntriesActions.GetJournalEntryById({ id: journalEntryId }));
       this.journalEntry$ = this.store.select(getJournalEntryById, journalEntryId);
     }
