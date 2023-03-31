@@ -384,6 +384,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
+        if (!this.selectedInfoUnit && !this.showGrid) {
+          this.showGrid = true;
+        }
+
         this.handleInfoUnitSelection();
       });
   }
