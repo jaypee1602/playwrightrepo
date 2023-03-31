@@ -67,10 +67,10 @@
                 <p>UStVA:</p>
                 <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
               </div>
-              <div class="info_content-category">
+              <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
                 <i class="mi-percentage"></i>
                 <p>Vorsteuer<span>:</span></p>
-                <p>{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
+                <p class="text-capitalize">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-archive"></i>
@@ -184,10 +184,10 @@
                   <p>UStVA:</p>
                   <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
                 </div>
-                <div class="info_content-category">
+                <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
                   <i class="mi-percentage"></i>
                   <p>Vorsteuer<span>:</span></p>
-                  <p>{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
+                  <p class="text-capitalize ">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
                 </div>
                 <div class="info_content-category">
                   <i class="mi-archive"></i>
