@@ -14,20 +14,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased
+## UnReleased
+- feat: update due amount of partially matched payment instances [DWA-718]
 
-### Added
-- feat: same accounts in booking review as in manual booking [DWA-748]
-- feat: remove Vat dropdown from transactionAssign [DWA-713]
+## [3.6.11] - 2023-03-31
+
 ### Fixed
-- fix: booking review: document should be editable until it is marked as paid [DWA-747]
-- fix: booking review: position disappears when pressing enter when editing [DWA-745]
-- fix: error message appears when user click on Booking Review icon on Transactions page [DWA-708]
-- fix: empty page after a document was finalised on the workflow page [DWA-705]
 - fix: categories tab becomes empty after uploading new document [DWA-707]
-- fix: booking review: preview in modal does not show Vorsteuer rate [DWA-746]
+- fix: booking review: position disappears when pressing enter when editing [DWA-745]
+- fix: booking review: document should be editable until it is marked as paid [DWA-747]
+- fix: empty page after a document was finalised on the workflow page [DWA-705]
+- fix: error message appears when user click on Booking Review icon on Transactions page [DWA-708]
 
-## [3.6.10] - 2023-03-24 
+## [3.6.10] - 2023-03-24
 ### Fixed
 - fix: booking review: tx assign cannot be edited and set to reviewed [DWA-684]
 - fix: booking review: there should be the information of a PI and a matching JE but it's missing [DWA-723]
@@ -35,7 +34,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: chart X axis [DWA-675]
 - fix: bank filter on matching page does not filter existing matchings [DWA-719]
 - fix: matching: table shows only one of two transactions [DWA-729]
-- fix: betrag amount on mtaching oage [DWA-744]
+- fix: betrag amount on matching page [DWA-744]
 
 ## [3.6.9] - 2023-03-17
 ### Fixed
@@ -74,8 +73,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: open info Unit after upload / auto scroll  [DWA-627]
 - fix: transaction delete/table border / fix currency format[DWA-653]
 - fix: matching button style [DWA-691]
-- fix: change naming Vorsteuerquote in Vorsteuer [DWA-575]
-
+- 
 ## [3.6.5] - 2023-02-24
 ### Added
 - feat: add bank accounts filter to the matching page [DWA-651]
