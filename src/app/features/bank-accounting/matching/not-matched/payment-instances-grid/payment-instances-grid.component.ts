@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { PaymentInstance, PaymentInstanceTypes, PaymentInstanceWithInfoUnit } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
@@ -23,11 +23,11 @@ import { MatSort } from '@angular/material/sort';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterViewInit {
-  @Input() public paymentInstances: PaymentInstance[];
+  @Input() public paymentInstances: PaymentInstanceWithInfoUnit[];
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
 
-  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
+  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstanceWithInfoUnit[]>();
 
   @Output() displaySummary = new EventEmitter();
 
@@ -43,21 +43,31 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
 
   public displayedColumns: string[];
 
-  public dataSource: MatTableDataSource<PaymentInstance[]>;
+  public dataSource: MatTableDataSource<PaymentInstanceWithInfoUnit>;
 
-  public selection: SelectionModel<PaymentInstance>;
+  public selection: SelectionModel<PaymentInstanceWithInfoUnit>;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
-    this.selection = new SelectionModel<PaymentInstance>(true, []);
+    this.selection = new SelectionModel<PaymentInstanceWithInfoUnit>(true, []);
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
     if (changes?.paymentInstances) {
       this.dataSource = new MatTableDataSource<any>(this.paymentInstances);
+
+      this.dataSource.sortingDataAccessor = (item, property) => {
+        switch (property) {
+          case this.displayedColumns[4]:
+            return item.infoUnit.category;
+          default:
+            return item[property];
+        }
+      };
+      this.dataSource.sort = this.sort;
     }
   }
 
@@ -65,7 +75,7 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
     this.dataSource.sort = this.sort;
   }
 
-  public toggle(row: PaymentInstance): void {
+  public toggle(row: PaymentInstanceWithInfoUnit): void {
     this.selection.toggle(row);
     this.selectPaymentInstances.emit(this.selection.selected);
   }
@@ -79,8 +89,8 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
       'select',
       'partnerCompany',
       'purpose',
-      'informationUnitId',
       'dueDate',
+      'infoUnit.category',
       'type',
       'totalDueAmount',
       'action',

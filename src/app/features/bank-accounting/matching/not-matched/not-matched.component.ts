@@ -6,6 +6,7 @@ import {
   InfoUnitStatusString,
   Matching,
   PaymentInstance,
+  PaymentInstanceWithInfoUnit,
   RefObject,
   TransactionAugmented,
 } from '@app/core/models';
@@ -44,7 +45,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
-  public paymentInstances$: Observable<PaymentInstance[]>;
+  public paymentInstances$: Observable<PaymentInstanceWithInfoUnit[]>;
 
   constructor(
     private store: Store<State>,
@@ -60,7 +61,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstancesWithInfoUnit();
   }
 
   public ngOnDestroy(): void {
@@ -83,7 +84,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
       );
   }
 
-  public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
+  public onSelectPaymentInstances(paymentInstances: PaymentInstanceWithInfoUnit[]): void {
     this.selectedPaymentInstances = paymentInstances.filter((item) => item.id);
     this.paymentInstancesId = this.selectedPaymentInstances.map((item) => item.id);
     this.paymentInstancesAmount = this.selectedPaymentInstances.reduce(
