@@ -20,7 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: remove scroll on the Dashboard unit view for Lieferanten [DWA-737]
-
+- fix: only include UPV bookings in summary of document [DWA-702]
 ## [3.6.11] - 2023-03-31
 
 ### Fixed
