@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -11,6 +11,7 @@ import { PartnerService, RefObjectService, InformationUnitsApiService } from '@a
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -52,8 +53,19 @@ export class InfoUnitSummaryService {
         costCenters2$:
           refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
-        regularJournalEntries$: this.paymentInstanceFacadeService.getRegularJournalEntriesByInfoUnitId(id),
-        sheduledJournalEntries$: this.paymentInstanceFacadeService.getSheduledJournalEntriesByInfoUnitId(id),
+        regularJournalEntries$: this.paymentInstanceFacadeService
+          .getRegularJournalEntriesByInfoUnitId(id)
+          .pipe(map((journalEntries) => this.getUPVJournalEntries(journalEntries))),
+        sheduledJournalEntries$: this.paymentInstanceFacadeService
+          .getSheduledJournalEntriesByInfoUnitId(id)
+          .pipe(
+            map((sheduledJournalEntries) =>
+              sheduledJournalEntries.map(({ journalEntries, executionDateTime }) => ({
+                journalEntries: this.getUPVJournalEntries(journalEntries),
+                executionDateTime,
+              })),
+            ),
+          ),
         isRefObjectTypePerson: this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId),
       },
     });
@@ -67,5 +79,9 @@ export class InfoUnitSummaryService {
         }),
       );
     }
+  }
+
+  private getUPVJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
+    return journalEntries?.filter((journalEntry) => journalEntry?.sourceType === JournalEntrySourceType.UPV);
   }
 }
