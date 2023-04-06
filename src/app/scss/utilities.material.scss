@@ -57,6 +57,30 @@
   }
 }
 
+.date-range-start {
+  .mat-form-field-outline {
+    max-width: 112px;
+  }
+  .mat-form-field-infix, .mat-date-range-input-start-wrapper {
+    max-width: 55px;
+  }
+  .mat-date-range-input-separator, .mat-date-range-input-end-wrapper {
+    display: none;
+  }
+}
+
+.date-range-end {
+  .mat-form-field-outline {
+    max-width: 112px;
+  }
+  .mat-form-field-infix, .mat-date-range-input-end-wrapper {
+    max-width: 55px;
+  }
+  .mat-date-range-input-separator, .mat-date-range-input-start-wrapper {
+    display: none;
+  }
+}
+
 .outline-rounded-mat-form-field {
   .mat-form-field.mat-form-field-appearance-outline {
     font-size: 14px;
@@ -310,7 +334,7 @@
   height: 2em;
   font-size: 12px;
   position: relative;
-  top: -1px;
+  top: -3px;
   right: -5px;
 }
 
