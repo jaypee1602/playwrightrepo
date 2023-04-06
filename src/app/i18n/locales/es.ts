@@ -158,6 +158,8 @@ export const es = {
     paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
+    from: 'Von',
+    to: 'Bis',
   },
   views: {
     permissions: {

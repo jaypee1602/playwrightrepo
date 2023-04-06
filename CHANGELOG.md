@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## UnReleased
 - feat: update due amount of partially matched payment instances [DWA-718]
 - feat: transaction payment info tables upgrade [DWA-715 DWA-716]
+- feat: new date range component [DWA-712]
 
 ### Fixed
 - fix: remove scroll on the Dashboard unit view for Lieferanten [DWA-737]
