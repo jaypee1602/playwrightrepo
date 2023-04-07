@@ -6,6 +6,7 @@ import {
   PartnerType,
   PaymentInstance,
   PaymentInstanceTypes,
+  PaymentInstanceWithInfoUnit,
   RefObject,
 } from '@app/core/models';
 import {
@@ -409,6 +410,18 @@ export const paymentInstanceState = createSelector(
 );
 
 export const getPaymentInstanceAll = createSelector(paymentInstanceState, PaymentInstanceSelectors.selectAll);
+
+export const getPaymentInstanceWithInfoUnit = createSelector(
+  getPaymentInstanceAll,
+  getInfoUnitsAll,
+  (payments: PaymentInstanceWithInfoUnit[], info) => {
+    return payments.map((payment: PaymentInstanceWithInfoUnit) => {
+      const item: PaymentInstanceWithInfoUnit = { ...payment };
+      item.infoUnit = info.filter((x) => x.id === payment.informationUnitId).shift();
+      return item;
+    });
+  },
+);
 
 export const getPaymentInstancesIsLoading = createSelector(paymentInstanceState, (state) => state.isLoading);
 

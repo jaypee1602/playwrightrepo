@@ -337,6 +337,7 @@ export const de = {
       mappingName: 'Mapping name',
     },
     transactions: {
+      date: 'Verbuchungsdatum',
       purpose: 'Verweis',
       dateOfPayment: 'Zahlungsdatum',
       goTo: 'Import von Bankumsätzen auf der Seite',
@@ -387,6 +388,7 @@ export const de = {
       pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
     },
     matching: {
+      receiptDate: 'Belegdatum',
       createMatching: 'Zuordnen',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',

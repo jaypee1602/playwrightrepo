@@ -10,9 +10,10 @@ import {
   getRegularJournalEntriesByInfoUnitId,
   getSheduledJournalEntriesByInfoUnitId,
   getPaymentsForApproveAndValidateByInfoUnitId,
+  getPaymentInstanceWithInfoUnit,
 } from '@app/core/entities';
 import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
-import { JournalEntry, PaymentInstance } from '@app/core/models';
+import { JournalEntry, PaymentInstance, PaymentInstanceWithInfoUnit } from '@app/core/models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -27,6 +28,10 @@ export class PaymentInstanceFacadeService {
 
   public getAllPaymentInstances(): Observable<PaymentInstance[]> {
     return this.store.select(getPaymentInstanceAll);
+  }
+
+  public getAllPaymentInstancesWithInfoUnit(): Observable<PaymentInstanceWithInfoUnit[]> {
+    return this.store.select(getPaymentInstanceWithInfoUnit);
   }
 
   public getRegularJournalEntriesByInfoUnitId(informationUnitId: number): Observable<JournalEntry[]> {

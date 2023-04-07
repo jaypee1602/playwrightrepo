@@ -207,10 +207,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       this.stepper.canChangeStep = true;
     }
     const { scheduledJournalEntries, journalEntries } = changes;
-    // DEBUG
-    console.warn('scheduledJournalEntries', scheduledJournalEntries?.currentValue);
-    console.warn('journalEntries?', journalEntries?.currentValue);
-    console.warn('this.journalEntries?', this.journalEntries);
     if (
       (scheduledJournalEntries?.currentValue?.length ||
         journalEntries?.currentValue?.length ||
