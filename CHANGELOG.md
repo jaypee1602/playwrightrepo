@@ -14,6 +14,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.7.0] - 2023-04-07
+- feat: update due amount of partially matched payment instances [DWA-718]
+
 ## [3.6.11] - 2023-03-31
 
 ### Fixed
