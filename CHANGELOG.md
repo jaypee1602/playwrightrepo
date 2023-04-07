@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - 
 ### Fixed
 - fix: remove scroll on the Dashboard unit view for Lieferanten [DWA-737]
+- fix: update Vorsteuer value with ref object and invoice type [DWA-746]
 
 
 ## [3.6.11] - 2023-03-31
