@@ -8,6 +8,10 @@ export type PaymentPositions = components['schemas']['CreatePaymentPositionDTO']
 
 export type CreatePayment = components['schemas']['CreatePaymentDTO']; // generate API model
 
+export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
+  infoUnit: components['schemas']['InformationUnitDTO'];
+}
+
 export enum PaymentInstanceTypes {
   SCHEDULED = 'SCHEDULED',
   REGULAR = 'REGULAR',

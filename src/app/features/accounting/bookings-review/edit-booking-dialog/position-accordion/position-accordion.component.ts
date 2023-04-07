@@ -1,5 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { TAX_TYPES } from '@app/constants';
 import { JournalEntry } from '@app/core/models';
+import { AccountService, RefObjectService } from '@app/core/services';
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({
@@ -7,7 +9,7 @@ import { EditBookingDialogData } from '../edit-booking-dialog.component';
   templateUrl: './position-accordion.component.html',
   styleUrls: ['./position-accordion.component.scss'],
 })
-export class PositionAccordionComponent {
+export class PositionAccordionComponent implements OnInit {
   @Input() public showAllPosition: boolean;
 
   @Input() public selectedScheduledDateTab: number;
@@ -15,4 +17,25 @@ export class PositionAccordionComponent {
   @Input() public editBookingDialogData: EditBookingDialogData;
 
   @Output() public review = new EventEmitter<JournalEntry>();
+
+  public isIncomingInvoice: boolean;
+
+  public isRefObjectTypePerson: boolean;
+
+  constructor(private refObjectService: RefObjectService, private accountService: AccountService) {}
+
+  ngOnInit(): void {
+    const { informationUnit, refObjectId } = this.editBookingDialogData;
+    if (informationUnit?.category) {
+      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+    }
+
+    if (refObjectId) {
+      this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(refObjectId);
+    }
+  }
+
+  public getVatTypeLabelById(id: string): string {
+    return TAX_TYPES.find((item) => item.id === id)?.label || '-';
+  }
 }

@@ -18,10 +18,10 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
   displayedColumns = [
-    'name',
+    'counterpart.name',
     'purpose',
-    'bankAccountName',
     'valueDate',
+    'account.name',
     'amount',
     'refObject',
     'assignColumn',
@@ -132,12 +132,6 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
-    this.dataSource.sortingDataAccessor = (item, property) => {
-      if (property === 'name') {
-        return item.counterpart.name;
-      }
-      return item[property];
-    };
     this.emitTransactions();
   }
 
