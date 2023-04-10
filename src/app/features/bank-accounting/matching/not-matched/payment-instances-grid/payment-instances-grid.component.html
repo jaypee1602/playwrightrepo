@@ -49,9 +49,7 @@
   </ng-container>
 
   <ng-container matColumnDef="totalDueAmount">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
-      <span translate>labels.amount</span>
-    </th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Betrag</th>
     <td mat-cell *matCellDef="let element">
       <span [ngClass]="{ 'negative-amount': element.totalDueAmount < 0 }"
         >{{ element.currentlyUnmatchedAmount | localizedCurrency : element?.currency }}
