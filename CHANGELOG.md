@@ -14,14 +14,21 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## UnReleased
+## Unreleased
+### Fixed
+- fix: edit mode on booking review looks broken after deletion of JE [DWA-734]
+
+## [3.7.0] - 2023-04-07
+### Added
 - feat: update due amount of partially matched payment instances [DWA-718]
 - feat: transaction payment info tables upgrade [DWA-715 DWA-716]
-- feat: new date range component [DWA-712]
+- feat: remove vat dropdown for person [DWA-713]
 
 ### Fixed
 - fix: remove scroll on the Dashboard unit view for Lieferanten [DWA-737]
+- fix: update Vorsteuer value with ref object and invoice type [DWA-746]
 - fix: only include UPV bookings in summary of document [DWA-702]
+
 ## [3.6.11] - 2023-03-31
 
 ### Fixed
