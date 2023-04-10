@@ -5,6 +5,7 @@ import { routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
 import { MatchingMediatorService } from './matching-mediator.service';
+import { NotMatchedResolver } from './not-matched.resolver';
 
 @Component({
   selector: 'do-matching',
@@ -18,6 +19,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   constructor(
     public matchingMediatorService: MatchingMediatorService,
+    private notMatchedResolver: NotMatchedResolver,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
@@ -25,7 +27,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.routesList = routesList;
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
   public ngOnDestroy(): void {
@@ -38,7 +39,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
+    const { id } = refObject;
     this.matchingMediatorService.selectRefObject(refObject);
+    this.paymentInstances$ = this.notMatchedResolver.getPaidPaymentInstancesCounterByRefObjectId(id);
   }
 
   public onSelectPaymentAccount(paymentAccount?: BankAccount | CashBook): void {
