@@ -4,7 +4,7 @@ import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confir
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { distinctUntilChanged, filter, Observable, skip, tap } from 'rxjs';
+import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
 import { State } from '@app/core/store';
 import { EntityActions, getTransactionsIsLoading } from '@app/core/entities';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
@@ -48,9 +48,7 @@ export class MatchedComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.onChangeRefObject();
     this.isMatchingsLoading$ = this.matchingFacadeService.isMatchingsLoading();
-    this.matchingFilterDates$ = this.matchingFacadeService
-      .getMatchigsCreateDate()
-      .pipe(tap((val) => console.log(val)));
+    this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate();
     this.isTransactionsLoading$ = this.store.select(getTransactionsIsLoading);
     this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
   }
