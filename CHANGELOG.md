@@ -18,6 +18,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: edit mode on booking review looks broken after deletion of JE [DWA-734]
 - fix: Booking review edit: after delete all positions you can't add new one [DWA-776]
+- fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
+- fix: matching: table UI improvements [DWA-706]
 
 ## [3.7.0] - 2023-04-07
 ### Added

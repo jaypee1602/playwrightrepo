@@ -8,7 +8,8 @@ import { map, take } from 'rxjs/operators';
 
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { RefObjectService } from '@app/core/services';
-import { InfoUnitStatusString } from '@app/core/models';
+import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
+import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { MatchingFacadeService } from './matching-facade.service';
 
 @Injectable({
@@ -19,6 +20,7 @@ export class NotMatchedResolver implements Resolve<boolean> {
     private store: Store<State>,
     private refObjectService: RefObjectService,
     private matchingFacadeService: MatchingFacadeService,
+    private paymentInstanceService: PaymentInstanceService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
@@ -36,6 +38,14 @@ export class NotMatchedResolver implements Resolve<boolean> {
   public loadPaidPaymentInstancesByRefObjectId(refObjectId: number): void {
     const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
     this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId, [
+      PAID,
+      PARTIALLY_MATCHED,
+    ]);
+  }
+
+  public getPaidPaymentInstancesCounterByRefObjectId(refObjectId: number): Observable<PaymentInstance[]> {
+    const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
+    return this.paymentInstanceService.getPaymentInstancesByRefObjectId(refObjectId, [
       PAID,
       PARTIALLY_MATCHED,
     ]);

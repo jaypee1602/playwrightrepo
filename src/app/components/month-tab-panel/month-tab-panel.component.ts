@@ -15,7 +15,11 @@ export class MonthTabPanelComponent {
   @Input() set dateArray(data: Date[]) {
     if (data.length > 0) {
       this.dates = [
-        ...new Set(data.map((x) => `${new Date(x).getFullYear()}-${new Date(x).getUTCMonth() + 1}`)),
+        ...new Set(
+          data
+            .sort((a, b) => a.getTime() - b.getTime())
+            .map((x) => `${new Date(x).getFullYear()}-${new Date(x).getUTCMonth() + 1}`),
+        ),
       ];
       if (this.initLoad) {
         this.selectedIndex = this.dates.length - 1;
