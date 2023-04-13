@@ -63,6 +63,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   @Input() isLoading: boolean;
 
+  @Input() isDisabled: boolean;
+
   @Input() filterAccountId: number;
 
   @Input() formControlName = 'account';
