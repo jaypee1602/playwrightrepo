@@ -152,7 +152,17 @@ export class RefObjectSelectContainer implements OnInit {
           // no need to emit select event if selected id already provided
           this.selectRefObject.emit(targetRefObject);
         }, 20);
+      } else {
+        this.selectDefaultRefObject();
       }
     }
+  }
+
+  private selectDefaultRefObject(): void {
+    if (!this._refObjects?.length) return;
+    const defaultRefObject = this._refObjects?.[0];
+    this.setRefObjectId(defaultRefObject?.id);
+    this.storeService.persist(this.storedRefObjectKey, defaultRefObject?.id);
+    this.selectRefObject.emit(defaultRefObject);
   }
 }

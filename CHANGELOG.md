@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
 - fix: matching: table UI improvements [DWA-706]
 - fix: booking review edit modal:  matching journalEntries remove from form [DWA-736]
+- fix: matching: unit should be selected as default [DWA-762]
 
 ## [3.7.0] - 2023-04-07
 ### Added
