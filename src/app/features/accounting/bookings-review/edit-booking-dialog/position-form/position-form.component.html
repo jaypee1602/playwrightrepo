@@ -2,8 +2,7 @@
 <form
   libReactiveFormGroup
   [formGroup]="form"
-  (ngSubmit)="onFormSubmit()"
-  *ngIf="positions?.length">
+  (ngSubmit)="onFormSubmit()">
   <ng-container
     libReactiveFormGroup
     formArrayName="positions">
