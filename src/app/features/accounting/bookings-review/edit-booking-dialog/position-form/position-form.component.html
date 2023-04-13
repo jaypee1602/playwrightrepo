@@ -256,7 +256,7 @@
                 formControlName="documentDate"
                 [matDatepicker]="documentDatePicker"
                 [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                  value: form?.controls?.positions?.controls[0]?.controls?.documentDate?.value }"
+                  value: documentDate }"
                 required>
               <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
               <mat-datepicker #documentDatePicker></mat-datepicker>
@@ -272,7 +272,7 @@
                 libReactiveInput
                 formControlName="currency"
                 [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                value: form?.controls?.positions?.controls[0]?.controls?.currency?.value }"
+                value: currency }"
                 required>
                 <mat-option *ngFor="let currency of currencyList"
                   [value]="currency.value">

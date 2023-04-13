@@ -102,6 +102,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public sourceTypes: typeof JournalEntrySourceType;
 
+  public currency: string;
+
+  public documentDate: string;
+
   public quotaPerYearList = [
     {
       name: '0%',
@@ -145,6 +149,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);
+    this.currency = this.positions[0]?.currency;
+    this.documentDate = this.positions[0]?.documentDate;
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
   }
