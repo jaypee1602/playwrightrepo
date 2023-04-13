@@ -55,6 +55,7 @@ export class BookingCalculationComponent implements OnInit {
       return 0;
     }
     return positions
+      .filter((item) => item.sourceType !== JournalEntrySourceType.MATCHING)
       ?.map((value) =>
         value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
       )
@@ -64,7 +65,9 @@ export class BookingCalculationComponent implements OnInit {
   private calculatePaymentInstancesTotalSum(paymentInstances: PaymentInstance[]): number {
     return paymentInstances?.length
       ? paymentInstances
-          ?.map((value) => (value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalAmount) : 0))
+          ?.map((value) =>
+            value?.totalAmount ? this.utilsService.toMoneyPrecision(value?.totalDueAmount) : 0,
+          )
           ?.reduce((prev, next) => prev + next)
       : 0;
   }

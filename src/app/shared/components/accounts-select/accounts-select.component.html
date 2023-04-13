@@ -7,7 +7,7 @@
       type="text"
       autocomplete="off"
       placeholder="{{(placeholder || 'actions.pickOne') | translate}}"
-      [disabled]="disabled"
+      [disabled]="disabled || isDisabled"
       [(ngModel)]="searchString"
       [errorStateMatcher]="errorMatcher"
       (ngModelChange)="filter()"
