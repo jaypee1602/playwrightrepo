@@ -39,6 +39,8 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() readonly: boolean;
 
+  @Input() disabled: boolean;
+
   constructor(
     protected _focusMonitor: FocusMonitor,
     protected _elementRef: ElementRef<HTMLElement>,

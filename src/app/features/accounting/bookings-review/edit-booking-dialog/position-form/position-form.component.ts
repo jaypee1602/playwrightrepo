@@ -102,6 +102,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public sourceTypes: typeof JournalEntrySourceType;
 
+  public currency: string;
+
+  public documentDate: string;
+
   public quotaPerYearList = [
     {
       name: '0%',
@@ -145,6 +149,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);
+    this.currency = this.positions[0]?.currency;
+    this.documentDate = this.positions[0]?.documentDate;
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
   }
@@ -169,12 +175,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     if (this.form.valid) {
       const formValue = positions
         .filter((position: any) => position?.documentDate)
+        .filter((position: any) => position.sourceType !== JournalEntrySourceType.MATCHING)
         .map((position) =>
           this.formService.createJornalEntryFromPosition(
             position,
             this.partner,
             this.selectedRefObjectId,
-            this.sourceType,
             this.informationUnit,
           ),
         );
@@ -195,7 +201,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         position,
         this.partner,
         this.selectedRefObjectId,
-        this.sourceType,
         this.informationUnit,
       );
       this.deleteJournalEntries.emit(curentJournalEntries);
@@ -229,6 +234,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.selectedRefObjectId,
       value,
     );
+  }
+
+  public isSourceTypeMatching(i: number) {
+    return this.form.controls.positions.value[i].sourceType === JournalEntrySourceType.MATCHING;
   }
 
   private setPositons(positions): void {
