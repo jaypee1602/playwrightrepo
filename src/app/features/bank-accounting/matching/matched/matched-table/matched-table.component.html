@@ -35,15 +35,15 @@
           </li>
 
           <li [matTooltip]="paymentInstance?.partnerCompany"
-              matTooltipPosition="below"
-              matTooltipClass="below"
+              matTooltipPosition="above"
+              matTooltipClass="above"
               *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
               {{paymentInstance?.partnerCompany}}
           </li>
 
           <li [matTooltip]="paymentInstance?.purpose"
-              matTooltipPosition="below"
-              matTooltipClass="below"
+              matTooltipPosition="above"
+              matTooltipClass="above"
               *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
               {{(paymentInstance?.purpose) || '-'}}
             </li>
@@ -53,20 +53,20 @@
           </li>
 
           <li matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
-              matTooltipPosition="below"
-              matTooltipClass="below"> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
+              matTooltipPosition="above"
+              matTooltipClass="above"> {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
 
           <li class="types-icons" *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
             <mat-icon
               matTooltip="Buchungstyp: Wiederkehrende Buchung"
-              matTooltipPosition="below"
-              matTooltipClass="below"
+              matTooltipPosition="above"
+              matTooltipClass="above"
               *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
                 matTooltip="Buchungstyp: Einmalige Buchung"
-                matTooltipPosition="below"
-                matTooltipClass="below"
+                matTooltipPosition="above"
+                matTooltipClass="above"
                 *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"><span>•</span>
             </div>
           </li>
@@ -113,21 +113,21 @@
           [ngClass]="{transaction_grid_rows: true, first: (i === 0 && transaction?.id) ,
           last: (last || !matching?.transactions?.[i + 1]?.id)}" >
           <li [matTooltip]="transaction?.counterpart?.name"
-              matTooltipPosition="below"
-              matTooltipClass="below">
+              matTooltipPosition="above"
+              matTooltipClass="above">
               {{transaction?.counterpart?.name}}
             </li>
           <li [matTooltip]="transaction?.purpose"
-              matTooltipPosition="below"
-              matTooltipClass="below">
+              matTooltipPosition="above"
+              matTooltipClass="above">
               {{transaction?.purpose}}
             </li>
           <li>
             {{transaction?.valueDate | localizedDate}}
           </li>
           <li matTooltip="{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}"
-              matTooltipPosition="below"
-              matTooltipClass="below">
+              matTooltipPosition="above"
+              matTooltipClass="above">
               {{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}
             </li>
           <li>
