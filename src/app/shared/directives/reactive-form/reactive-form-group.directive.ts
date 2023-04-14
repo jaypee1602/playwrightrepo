@@ -43,9 +43,11 @@ export class ReactiveFormGroupDirective extends ReactiveControlContainer impleme
 
   @Input()
   set formGroupName(name: string) {
-    this.type = FormGroup;
-    this.container = this.formBuilder.group({});
-    this.parent?.registerControl(name, this.container);
+    if (!this.isInitialized) {
+      this.type = FormGroup;
+      this.container = this.formBuilder.group({});
+      this.parent?.registerControl(name, this.container);
+    }
   }
 
   public ngOnInit(): void {

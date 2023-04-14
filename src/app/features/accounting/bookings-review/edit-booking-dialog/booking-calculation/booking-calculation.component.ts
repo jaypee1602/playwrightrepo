@@ -51,6 +51,9 @@ export class BookingCalculationComponent implements OnInit {
   }
 
   private calculatePaymentInstancesSum(positions): number {
+    if (positions.length === 0) {
+      return 0;
+    }
     return positions
       ?.map((value) =>
         value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),

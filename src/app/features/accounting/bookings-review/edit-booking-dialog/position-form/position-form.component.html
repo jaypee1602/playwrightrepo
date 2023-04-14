@@ -2,8 +2,7 @@
 <form
   libReactiveFormGroup
   [formGroup]="form"
-  (ngSubmit)="onFormSubmit()"
-  *ngIf="positions?.length">
+  (ngSubmit)="onFormSubmit()">
   <ng-container
     libReactiveFormGroup
     formArrayName="positions">
@@ -13,8 +12,8 @@
       [formGroupName]="i"
       class="position-form">
       <div class="d-flex justify-content-end">
-        <button mat-raised-button 
-          type="button" 
+        <button mat-raised-button
+          type="button"
           (click)="onRemovePosition(position, i)"
         >
           <i class="mi-delete"></i>
@@ -248,7 +247,7 @@
                 formControlName="documentDate"
                 [matDatepicker]="documentDatePicker"
                 [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                  value: form?.controls?.positions?.controls[0]?.controls?.documentDate?.value }"
+                  value: documentDate }"
                 required>
               <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
               <mat-datepicker #documentDatePicker></mat-datepicker>
@@ -264,7 +263,7 @@
                 libReactiveInput
                 formControlName="currency"
                 [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                value: form?.controls?.positions?.controls[0]?.controls?.currency?.value }"
+                value: currency }"
                 required>
                 <mat-option *ngFor="let currency of currencyList"
                   [value]="currency.value">
