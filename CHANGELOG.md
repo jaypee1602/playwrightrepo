@@ -15,8 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.7.1] - 2023-04-07
-- fix: booking review edit modal:  matching journalEntries remove from form [DWA-736]
+- fix: edit mode on booking review looks broken after deletion of JE [DWA-734]
 - fix: Booking review edit: after delete all positions you can't add new one [DWA-776]
+- fix: booking review edit modal:  matching journalEntries remove from form [DWA-736]
 
 
 ## [3.7.0] - 2023-04-07

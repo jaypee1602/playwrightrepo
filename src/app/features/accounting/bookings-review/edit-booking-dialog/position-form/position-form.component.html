@@ -11,7 +11,7 @@
       *ngFor="let position of positions; let i = index"
       [formGroupName]="i"
       class="position-form">
-      <div class="d-flex justify-content-end">
+      <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
         <button mat-raised-button
           type="button"
           (click)="onRemovePosition(position, i)"
@@ -26,6 +26,11 @@
             type="number"
             libReactiveInput
             formControlName="id">
+          <input
+            [hidden]="true"
+            type="text"
+            libReactiveInput
+            formControlName="sourceType">
           <input type="number"
             [hidden]="true"
             libReactiveInput
@@ -35,6 +40,7 @@
             libReactiveInput
             [formGroup]="form?.controls?.positions?.controls[i]"
             formControlName="gegenKonto"
+            [isDisabled]="isSourceTypeMatching(i)"
             [accounts]="accounts"
             [groupAccountsByRefObjectType]="refObjectType"
             label="{{'journalEntry.account' | translate}}*"
@@ -45,6 +51,7 @@
             libReactiveInput
             [formGroup]="form?.controls?.positions?.controls[i]"
             formControlName="konto"
+            [isDisabled]="isSourceTypeMatching(i)"
             [accounts]="accounts"
             [groupAccountsByRefObjectType]="refObjectType"
             [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
@@ -75,6 +82,7 @@
                 formControlName="netto"
                 [decimal]="true"
                 required
+                [disabled]="isSourceTypeMatching(i)"
                 (drop)="changeNetto($event.target.value, i)"
                 (paste)="changeNetto($event.target.value, i)"
                 (input)="changeNetto($event.target.value, i)">
@@ -83,6 +91,7 @@
             <ng-container>
               <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-tax-accounts-select
+                  [hidden]="isSourceTypeMatching(i)"
                   libReactiveInput
                   formControlName="taxBookingAccountId"
                   [taxGroupType]="isIncomingInvoice?
@@ -96,6 +105,7 @@
               <div class="col-sm-3"
                 [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-number-input
+                  [hidden]="isSourceTypeMatching(i)"
                   libReactiveInput
                   [decimal]="true"
                   label="{{'journalEntry.ust2' | translate}}*"
@@ -110,6 +120,7 @@
               <div class="col-sm-3"
                 [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-number-input
+                  [hidden]="isSourceTypeMatching(i)"
                   libReactiveInput
                   class="full-width-field"
                   label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
@@ -125,7 +136,7 @@
         </div>
       </div>
       <div class="options"
-        [hidden]="sourceType === sourceTypes.MANUAL_BOOKING">
+        [hidden]="sourceType === sourceTypes.MANUAL_BOOKING || isSourceTypeMatching(i)">
         <mat-checkbox
           #isRecurringToggle
           libReactiveInput
@@ -137,7 +148,7 @@
         </mat-checkbox>
       </div>
       <div>
-        <div class="row no-gutters">
+        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
           <div class="col-sm-6">
             <do-month-select
               libReactiveFormGroup
@@ -183,7 +194,7 @@
             </div>
           </div>
         </div>
-        <div class="row no-gutters">
+        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
           <div class="col-sm-6">
             <do-cost-centers-select
               [costCenters1]="costCenters1"
@@ -232,7 +243,7 @@
             </div>
           </div>
         </div>
-        <div class="row no-gutters">
+        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
           <div [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
             <mat-form-field
               appearance="outline"

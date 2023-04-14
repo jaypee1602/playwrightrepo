@@ -742,6 +742,7 @@ export class FormService {
       documentDate,
       // currency,
       id,
+      sourceType,
     } = entry;
     // this is temporary.. it will be removed when we fix ticket 738
     let { currency } = entry;
@@ -772,6 +773,7 @@ export class FormService {
       costCenter2Id,
       bookingNote,
       belegfeld2,
+      sourceType,
       paymentInstanceId,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
@@ -805,12 +807,12 @@ export class FormService {
     position,
     partner: Partner,
     refObjectId: number,
-    sourceType: JournalEntrySourceType,
     infonUnit: InformationUnit,
   ): JournalEntry {
     let taxType;
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { konto, gegenKonto, taxBookingAccountId, ust, netto, betrag, ...newPostion } = position;
+    const { konto, gegenKonto, sourceType, taxBookingAccountId, ust, netto, betrag, ...newPostion } =
+      position;
     const isReversed =
       infonUnit?.category === Categories.DEBIT_CONTRACT ||
       infonUnit?.category === Categories.OUTGOING_INVOICE;
