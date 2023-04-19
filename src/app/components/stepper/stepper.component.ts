@@ -52,6 +52,11 @@ export class StepperComponent extends CdkStepper {
     }
   }
 
+  public previousStep(step: number): void {
+    this.previous();
+    this.changeUrl(step - 1);
+  }
+
   public changeUrl(step) {
     this.selectedIndex = step - 1;
     let qParams;

@@ -129,7 +129,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   currentRouter: string[];
 
-  private urlStep: number;
+  urlStep: number;
 
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     [this._infoUnit] = infoUnits;
@@ -265,6 +265,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public proceedPreAscertainedStep(stepStatus?: InfoUnitStatusString): void {
+    console.log(this.urlStep, 'urlStep');
     this.stepper.canChangeStep = true;
     this.preAscertainedForm.formGroup.markAsPristine();
     const preAscertainedFormData = { ...this.preAscertainedForm.value, id: this.infoUnit.id };
@@ -679,6 +680,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   private stepBack() {
     this.stepper.canChangeStep = true;
-    this.stepper.previous();
+    this.stepper.previousStep(this.urlStep);
   }
 }
