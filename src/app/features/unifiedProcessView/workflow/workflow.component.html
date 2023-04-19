@@ -28,7 +28,7 @@
         buttonClass="secondary"
         [disabled]="true"
         [text]="'actions.back' | translate"
-        (buttonClickHandler)="stepper.previous()">
+        (buttonClickHandler)="stepper.previousStep(urlStep)">
       </teal-button>
       <teal-button
         type="button"
@@ -230,7 +230,7 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-            || ((!scheduledJournalEntries?.length || formGroup200.touched) 
+            || ((!scheduledJournalEntries?.length || formGroup200.touched)
             && (formGroup200.invalid || !formGroup200.pristine)) || (isUpdating$ | async)
             || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
           [text]="'actions.continue' | translate"
@@ -285,7 +285,7 @@
           size="medium"
           buttonClass="secondary"
           [text]="'actions.back' | translate"
-          (buttonClickHandler)="stepper.previous()">
+          (buttonClickHandler)="stepper.previousStep(urlStep)">
         </teal-button>
         <teal-button
           type="button"
