@@ -13,12 +13,6 @@
     <span translate>navigation.upv</span>
   </a>
 
-  <a mat-list-item disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
-    <span class="icon-holder">
-      <i class="mi-document-empty"></i>
-    </span>
-    <span translate>navigation.documents</span>
-  </a>
   <mat-accordion>
     <mat-expansion-panel #panel1 (afterExpand)="afterExpand(panel1)">
       <mat-expansion-panel-header>
@@ -64,6 +58,12 @@
         </a>
       </mat-nav-list>
     </mat-expansion-panel>
+    <a mat-list-item disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
+      <span class="icon-holder">
+        <i class="mi-document-empty"></i>
+      </span>
+      <span translate>navigation.archive</span>
+    </a>
     <mat-expansion-panel #panel3 (afterExpand)="afterExpand(panel3)">
       <mat-expansion-panel-header>
         <span class="icon-holder">
