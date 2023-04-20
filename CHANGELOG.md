@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: not matched table negative mount color minus symbol [DWA-771]
 - tech: make currency of journal entry mandatory [DWA-779]
 - fix: ask for confirmation in step 1 with unsaved changes [DWA-699]
+- fix: workflow: 4th step is empty after re-saving 3rd step [DWA-777]
 
 ## [3.7.1] - 2023-04-14
 ### Fixed
