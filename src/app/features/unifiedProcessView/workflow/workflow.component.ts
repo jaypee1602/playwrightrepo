@@ -657,6 +657,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public changeForm(dirty: boolean) {
+    this.isChanged.next(dirty);
     if (dirty) {
       this.stepper.canChangeStep = false;
     }
