@@ -265,7 +265,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public proceedPreAscertainedStep(stepStatus?: InfoUnitStatusString): void {
-    console.log(this.urlStep, 'urlStep');
     this.stepper.canChangeStep = true;
     this.preAscertainedForm.formGroup.markAsPristine();
     const preAscertainedFormData = { ...this.preAscertainedForm.value, id: this.infoUnit.id };
