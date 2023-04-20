@@ -15,6 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## Unreleased
+### Added
+- feat: change navigation header of do24 app [DWA-710]
+
 ### Fixed
 - fix: matching: unit should be selected as default [DWA-762]
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]

@@ -60,6 +60,7 @@ export const es = {
     upv: 'Workflow',
     dashboard: 'Dashboard',
     documents: 'Documento',
+    archive: 'Archiv',
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
