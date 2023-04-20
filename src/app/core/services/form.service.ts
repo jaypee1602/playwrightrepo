@@ -740,15 +740,10 @@ export class FormService {
       bookingNote,
       belegfeld2,
       documentDate,
-      // currency,
+      currency,
       id,
       sourceType,
     } = entry;
-    // this is temporary.. it will be removed when we fix ticket 738
-    let { currency } = entry;
-    if (!currency) {
-      currency = 'EUR';
-    }
 
     let target = null;
     const paymentInstance = paymentInstances?.find((val) => val.id === paymentInstanceId);
