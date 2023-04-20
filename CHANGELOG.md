@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching: unit should be selected as default [DWA-762]
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
 - fix: not matched table negative mount color minus symbol [DWA-771]
+- tech: make currency of journal entry mandatory [DWA-779]
 
 ## [3.7.1] - 2023-04-14
 ### Fixed
