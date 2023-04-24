@@ -14,7 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.7.2] - 2023-04-24
+### Fixed
+- fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
+
+
 ## [3.7.1] - 2023-04-14
+### Fixed
 - fix: edit mode on booking review looks broken after deletion of JE [DWA-734]
 - fix: Booking review edit: after delete all positions you can't add new one [DWA-776]
 - fix: booking review edit modal:  matching journalEntries remove from form [DWA-736]
@@ -22,6 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 
 ## [3.7.0] - 2023-04-07
+### Added
 - feat: update due amount of partially matched payment instances [DWA-718]
 - feat: transaction payment info tables upgrade [DWA-715 DWA-716]
 - feat: remove vat dropdown for person [DWA-713]
