@@ -20,12 +20,17 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: matching: unit should be selected as default [DWA-762]
+- fix: switching workspaces can cause info units to not be pre-selected [DWA-754]
+
+## [3.7.2] - 2023-04-24
+### Fixed
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
-- fix: not matched table negative mount color minus symbol [DWA-771]
-- tech: make currency of journal entry mandatory [DWA-779]
-- fix: ask for confirmation in step 1 with unsaved changes [DWA-699]
 - fix: workflow: 4th step is empty after re-saving 3rd step [DWA-777]
 - fix matching table: UI improvement for too long words [DWA-772]
+- tech: make currency of journal entry mandatory [DWA-779]
+- fix: not matched table negative mount color minus symbol [DWA-771]
+- fix: ask for confirmation in step 1 with unsaved changes [DWA-699]
+
 
 ## [3.7.1] - 2023-04-14
 ### Fixed
