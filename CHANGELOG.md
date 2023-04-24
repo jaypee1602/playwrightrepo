@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.7.2] - 2023-04-24
 ### Fixed
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
+- fix: workflow: 4th step is empty after re-saving 3rd step [DWA-777]
 
 
 ## [3.7.1] - 2023-04-14
