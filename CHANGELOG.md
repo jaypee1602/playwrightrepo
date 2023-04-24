@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: 4th step is empty after re-saving 3rd step [DWA-777]
 - fix matching table: UI improvement for too long words [DWA-772]
 - tech: make currency of journal entry mandatory [DWA-779]
+- fix: not matched table negative mount color minus symbol [DWA-771]
 
 
 ## [3.7.1] - 2023-04-14

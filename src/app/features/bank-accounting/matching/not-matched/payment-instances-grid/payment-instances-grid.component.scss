@@ -55,4 +55,9 @@ td.mat-cell {
   text-decoration: line-through;
 }
 
+.negative-amount::before {
+  content: '-';
+  margin-right: -3px;
+}
+
 
