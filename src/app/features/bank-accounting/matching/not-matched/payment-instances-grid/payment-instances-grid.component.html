@@ -66,10 +66,10 @@
       <span translate>actions.action</span>
     </th>
     <td mat-cell *matCellDef="let paymentInstance" class="action-column">
-      <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
+      <button mat-icon-button disableRipple (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
         <i class="mi-circle-information"></i>
       </button>
-      <button mat-icon-button [matMenuTriggerFor]="paymentInstancesMenu"
+      <button mat-icon-button disableRipple [matMenuTriggerFor]="paymentInstancesMenu"
               (click)="$event.stopPropagation()" aria-label="payment instances action menu">
        <i class="mi-options-vertical"></i>
       </button>
