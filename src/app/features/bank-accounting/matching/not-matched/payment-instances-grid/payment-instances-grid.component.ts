@@ -11,7 +11,12 @@ import {
 } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { PaymentInstance, PaymentInstanceTypes, PaymentInstanceWithInfoUnit } from '@app/core/models';
+import {
+  Categories,
+  PaymentInstance,
+  PaymentInstanceTypes,
+  PaymentInstanceWithInfoUnit,
+} from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
@@ -48,6 +53,8 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   public selection: SelectionModel<PaymentInstanceWithInfoUnit>;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
+
+  readonly categories = Categories;
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;

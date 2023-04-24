@@ -23,11 +23,41 @@ th.mat-header-cell {
   top: -3px !important;
 }
 
+th.mat-header-cell {
+
+  &:nth-child(7) {
+    ::ng-deep .mat-sort-header-container {
+      justify-content: end !important;
+    }
+  }
+
+  &:nth-child(8) {
+    text-align: end;
+  }
+}
+
+td.mat-cell {
+  &:nth-child(7) {
+    text-align: right;
+  }
+
+  &:nth-child(8) {
+    button:nth-child(1) {
+      text-align: end;
+    }
+  }
+}
+
 .total-value {
   display: block;
   margin-top: 4px;
   color: #5C7372;
   text-decoration: line-through;
+}
+
+.negative-amount::before {
+  content: '-';
+  margin-right: -3px;
 }
 
 
