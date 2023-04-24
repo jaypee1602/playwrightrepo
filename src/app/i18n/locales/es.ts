@@ -134,6 +134,7 @@ export const es = {
     relevantForTaxes: 'Tax relevant',
     notRelevantForTaxes: 'Not relevant for tax',
     myDocuments: 'Mis documentos',
+    archive: 'Archiv',
     document: 'Dokument',
     documentPlural: 'Dokumente',
     description: 'Beschreibung',
