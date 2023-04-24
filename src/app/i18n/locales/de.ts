@@ -135,6 +135,7 @@ export const de = {
     relevantForTaxes: 'Steuerlich relevant',
     notRelevantForTaxes: 'Steuerlich nicht relevant',
     myDocuments: 'Meine Dokumente',
+    archive: 'Archiv',
     document: 'Dokument',
     documentPlural: 'Dokumente',
     description: 'Beschreibung',
