@@ -96,6 +96,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public editJornalEntries(): void {
+    this.deletedJournalEntries = [];
     this.isEditJornalEntries = !this.isEditJornalEntries;
   }
 
