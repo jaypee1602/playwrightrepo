@@ -1,12 +1,15 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { Observable } from 'rxjs';
-import { BankAccount, PaymentInstance, RefObject, CashBook } from '@app/core/models';
-import { routesList } from '@app/constants';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { NavigationEnd, Router } from '@angular/router';
 import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
+import { routesList } from '@app/constants';
+import { BankAccount, CashBook, PaymentInstance, RefObject } from '@app/core/models';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { filter, Observable } from 'rxjs';
 import { MatchingMediatorService } from './matching-mediator.service';
 import { NotMatchedResolver } from './not-matched.resolver';
 
+@UntilDestroy()
 @Component({
   selector: 'do-matching',
   templateUrl: './matching.component.html',
@@ -21,12 +24,21 @@ export class MatchingComponent implements OnInit, OnDestroy {
     public matchingMediatorService: MatchingMediatorService,
     private notMatchedResolver: NotMatchedResolver,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private router: Router,
   ) {}
 
   @ViewChild(PaymentMethodSelectContainer) public paymentMethodSelectContainer: PaymentMethodSelectContainer;
 
   public ngOnInit(): void {
     this.routesList = routesList;
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        filter((ev) => ev instanceof NavigationEnd),
+      )
+      .subscribe(() => {
+        this.onChangeTabs();
+      });
   }
 
   public ngOnDestroy(): void {
