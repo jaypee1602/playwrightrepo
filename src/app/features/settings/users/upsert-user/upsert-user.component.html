@@ -3,13 +3,17 @@
     <div class="col-sm-6">
       <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
         <mat-label>{{'views.user.firstName' | translate}}*</mat-label>
-        <input formControlName="firstName" matInput placeholder="{{'views.user.firstName' | translate}}">
+        <input formControlName="firstName"
+               oninput="this.value = this.value.replace(/[^A-Za-z0-9()+\-':\\,./?\s]/g, '')"
+               matInput placeholder="{{'views.user.firstName' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
         <mat-label>{{'views.user.lastName' | translate}}*</mat-label>
-        <input formControlName="lastName" matInput placeholder="{{'views.user.lastName' | translate}}">
+        <input formControlName="lastName"
+               oninput="this.value = this.value.replace(/[^A-Za-z0-9()+\-':\\,./?\s]/g, '')"
+               matInput placeholder="{{'views.user.lastName' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
