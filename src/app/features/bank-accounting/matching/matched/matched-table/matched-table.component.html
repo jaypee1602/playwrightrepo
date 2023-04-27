@@ -62,7 +62,7 @@
             </div>
           </li>
 
-          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
               <span
                 [matTooltip]="paymentInstance?.partnerCompany"
                 matTooltipPosition="above"
@@ -71,14 +71,14 @@
               </span>
           </li>
 
-          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
               <span
                 [matTooltip]="paymentInstance?.purpose"
                 matTooltipPosition="above"
                 matTooltipClass="above"> {{(paymentInstance?.purpose) || '-'}}</span>
             </li>
 
-          <li  *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+          <li  *ngIf="!isMatchingsLoading; else ghost_content">
             {{paymentInstance?.dueDate | localizedDate}}
           </li>
 
@@ -90,7 +90,7 @@
               </span>
             </li>
 
-          <li class="types-icons" *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+          <li class="types-icons" *ngIf="!isMatchingsLoading; else ghost_content">
             <mat-icon
               matTooltip="Buchungstyp: Wiederkehrende Buchung"
               matTooltipPosition="above"
@@ -105,7 +105,7 @@
             </div>
           </li>
 
-          <li *ngIf="!isPaymentInstancesLoading && !isMatchingsLoading && preloadContentDebounce; else ghost_content">
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
             {{(paymentInstance?.totalDueAmount | localizedCurrency: element?.currency)}}
           </li>
 
@@ -160,14 +160,14 @@
       <div [ngClass]="{
           transaction_connection: true,
           first: i === 0 ,
-          isLoading: isPaymentInstancesLoading || isTransactionsLoading || isMatchingsLoading }"
+          isLoading: isMatchingsLoading }"
           (click)="onDeleteMatching(matching?.id)">
         <div class="circle"></div>
         <div class="line" [style.visibility]="transaction?.id ? 'visible' : 'hidden'"></div>
       </div>
       <div class="transaction_grid" [style.visibility]="transaction?.id ? 'visible' : 'hidden'">
         <ul
-          *ngIf="!isPaymentInstancesLoading && !isTransactionsLoading && !isMatchingsLoading; else ghost_content_list"
+          *ngIf="!isMatchingsLoading; else ghost_content_list"
           [ngClass]="{transaction_grid_rows: true, first: (i === 0 && transaction?.id) ,
           last: (last || !matching?.transactions?.[i + 1]?.id)}" >
           <li>

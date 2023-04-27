@@ -12,10 +12,6 @@ export class MatchedTableComponent implements OnInit {
 
   @Input() public isMatchingsLoading: boolean;
 
-  @Input() public isTransactionsLoading: boolean;
-
-  @Input() public isPaymentInstancesLoading: boolean;
-
   @Output() public deleteMatching = new EventEmitter<number>();
 
   @Output() public displaySummary = new EventEmitter<PaymentInstance>();
@@ -28,10 +24,7 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
-  public preloadContentDebounce: boolean;
-
   public ngOnInit(): void {
-    this.preloadContent();
     this.bankAccountType = PaymentAccountType.BANK_ACCOUNT;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.matchingDifferenceName = MATCHING_DIFFERENCE_I18N_NAME;
@@ -44,9 +37,5 @@ export class MatchedTableComponent implements OnInit {
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     this.displaySummary.emit(paymentInstance);
-  }
-
-  private preloadContent(): void {
-    setTimeout(() => (this.preloadContentDebounce = true), 20000);
   }
 }
