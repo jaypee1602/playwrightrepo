@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
 - fix: click outside Bankumsätze table makes table refresh [DWA-753]
 - fix: borders of Bankumsätze are invisible [DWA-752]
+- fix: transactions are not displayed [DWA-786]
 
 ## [3.7.2] - 2023-04-24
 ### Fixed
