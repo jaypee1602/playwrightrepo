@@ -2,6 +2,7 @@ export const routesList = {
   dashboard: 'dashboard',
   oldDashboard: 'old-dashboard',
   documents: 'documents',
+  archive: 'archive',
   unifiedProcessView: 'upv',
   settings: 'settings',
   bankAccounting: 'bank-accounting',

@@ -17,6 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.8.0] - 2023-05-02
 ### Fixed
 - fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
+- fix: transactions are not displayed [DWA-786]
+- feat: change navigation header of do24 app [DWA-710]
 
 ## [3.7.2] - 2023-04-24
 ### Fixed
