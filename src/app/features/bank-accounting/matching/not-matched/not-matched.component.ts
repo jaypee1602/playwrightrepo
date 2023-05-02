@@ -73,7 +73,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public onChangeRefObject(): void {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
-        skip(3),
+        skip(1),
         distinctUntilChanged(),
         map((refObject: RefObject) => refObject?.id),
         filter((refObjectId: number) => !!refObjectId),

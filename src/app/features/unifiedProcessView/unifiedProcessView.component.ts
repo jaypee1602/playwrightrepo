@@ -418,7 +418,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnitId);
         }
-        if (infoUnits?.length && !infoUnitId) {
+        if (infoUnits?.length && !ifInfoUnitExists) {
           const taskStatusArray = {
             [TaskStatus.preAscertainment]: [],
             [TaskStatus.ascertainment]: [],

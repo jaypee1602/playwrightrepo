@@ -484,6 +484,14 @@ export const getPaymentInstancesSortedByDueDate = () =>
     paymentInstances
       .filter((paymentInstance) => paymentInstance?.approvedDate)
       .filter((paymentInstance) => !paymentInstance?.paid)
+      .sort((a, b) => {
+        const dateA = new Date(a.dueDate);
+        const dateB = new Date(b.dueDate);
+        if (isNaN(dateA.getTime()) || isNaN(dateB.getTime())) {
+          return 0;
+        }
+        return dateA.getTime() - dateB.getTime();
+      })
       .reduce((groups, paymentInstance) => {
         const date = paymentInstance.dueDate.slice(0, 7);
         if (!groups[date]) {
@@ -633,10 +641,9 @@ export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors
 
 export const getFilteredMatching = createSelector(
   getMatchingsAll,
-  paymentInstanceState,
-  getTransactionsState,
-  (matchings, paymentInstance, transactions, filters: { month: string; accountId: number }) => {
-    const { month, accountId } = filters;
+  (matchings, filters: { month: string; accountId: number; refObjectId: number }) => {
+    const { month, accountId, refObjectId } = filters;
+
     return matchings
       .filter(
         (item) =>
@@ -644,14 +651,10 @@ export const getFilteredMatching = createSelector(
       )
       .map((matching) => ({
         ...matching,
-        paymentInstances: matching?.paymentInstanceIds?.map((id) => paymentInstance?.entities[id]),
-        transactions: matching?.transactionIds?.map((id) => transactions?.entities[id]),
-      }))
-      .map((matching) => ({
-        ...matching,
         accountId: matching?.transactions?.[0]?.accountId,
-        refObjectId: matching?.paymentInstances?.[0]?.journalEntrie?.[0]?.refObjectId,
+        refObjectId: matching?.paymentInstances?.[0]?.journalEntries?.[0]?.refObjectId,
       }))
+      .filter((matching) => (refObjectId ? matching?.refObjectId === refObjectId : matching))
       .filter((matching) => (accountId ? matching?.accountId === accountId : matching))
       .filter((matching) => matching?.paymentInstances?.[0])
       .map((matching) => ({

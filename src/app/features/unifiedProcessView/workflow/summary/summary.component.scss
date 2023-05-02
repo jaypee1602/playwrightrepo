@@ -2,6 +2,15 @@
   display: block;
 }
 
+.flex-align-center {
+  display: flex;
+  align-items: center;
+}
+
+.icon-company{
+  height: 14px;
+}
+
 .icon-company::before {
   content: "";
   background-image: url("/assets/images/icons/icon_company.svg");
