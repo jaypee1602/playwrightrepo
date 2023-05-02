@@ -272,8 +272,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   private onPositionsChanges(form: FormGroup): void {
     form.controls.positions.valueChanges.pipe(untilDestroyed(this)).subscribe((positions) => {
-      this.bookingCalculationComponent.calculatePositionsSum(positions);
-      this.sidesDifferenceChange.emit(this.bookingCalculationComponent.sidesDifference);
+      if (this.bookingCalculationComponent) {
+        this.bookingCalculationComponent.calculatePositionsSum(positions);
+        this.sidesDifferenceChange.emit(this.bookingCalculationComponent.sidesDifference);
+      }
     });
   }
 }

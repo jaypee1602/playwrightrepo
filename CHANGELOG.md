@@ -21,7 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: matching: unit should be selected as default [DWA-762]
 - fix: switching workspaces can cause info units to not be pre-selected [DWA-754]
-- fix: no ability to delete entry on modal [DWA-782]
+- fix: booking review edit form make more stable [DWA-782]
 - fix: display and order of date on Zahlen page [DWA-714]
 - fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
 - fix: click outside Bankumsätze table makes table refresh [DWA-753]

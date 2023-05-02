@@ -30,7 +30,9 @@
             [hidden]="true"
             type="text"
             libReactiveInput
-            formControlName="sourceType">
+            formControlName="sourceType"
+            [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                  value: this.sourceType }">
           <input type="number"
             [hidden]="true"
             libReactiveInput
