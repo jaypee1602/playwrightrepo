@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.8.0] - 2023-05-02
+### Fixed
+- fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
+
 ## [3.7.2] - 2023-04-24
 ### Fixed
 - fix: matching tab counter shows incorrect value when user is on another tab [DWA-733]
