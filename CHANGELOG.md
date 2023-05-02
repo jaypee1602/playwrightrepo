@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: click outside Bankumsätze table makes table refresh [DWA-753]
 - fix: borders of Bankumsätze are invisible [DWA-752]
 - fix: transactions are not displayed [DWA-786]
+- fix: booking review: change of the amount is updated only after refreshing [DWA-770]
 
 ## [3.7.2] - 2023-04-24
 ### Fixed
