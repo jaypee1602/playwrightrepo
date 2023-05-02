@@ -176,6 +176,7 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
+      this.journalEntryFacadeService.loadJournalEntries({});
     }
   }
 
@@ -211,6 +212,7 @@ export class BookingsReviewComponent implements OnInit {
             disablePrevNavigation: isFirsJournalEntry,
             paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
           };
+          this.journalEntryFacadeService.loadJournalEntries({});
         }
       });
   }
