@@ -77,7 +77,8 @@
       color="primary"
       (click)="onSave()"
       [disabled]="
-      (!bookingInformationComponent?.isEditBookingInformation && !isEditJornalEntries) || (isSidesDifference) || !isPositionsFormStateValid">
+      (!bookingInformationComponent?.isEditBookingInformation && !isEditJornalEntries) || (isSidesDifference) || !isPositionsFormStateValid
+      || editBookingDialogData.journalEntry.sourceType === sourceTypes.TX_ASSIGN">
       {{'actions.saveChanges' | translate }}
     </button>
     <button

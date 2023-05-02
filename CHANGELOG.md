@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
 - fix: transactions are not displayed [DWA-786]
 - fix: matching: unit should be selected as default [DWA-762]
+- fix: booking review edit form make more stable [DWA-782]
 
 ## [3.7.2] - 2023-04-24
 ### Fixed
