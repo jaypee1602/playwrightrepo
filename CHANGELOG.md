@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching: unit should be selected as default [DWA-762]
 - fix: booking review edit form make more stable [DWA-782]
 - fix: display and order of date on Zahlen page [DWA-714]
+- fix: click outside Bankumsätze table makes table refresh [DWA-753]
 
 ## [3.7.2] - 2023-04-24
 ### Fixed
