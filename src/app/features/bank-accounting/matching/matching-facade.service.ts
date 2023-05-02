@@ -72,8 +72,8 @@ export class MatchingFacadeService {
     });
   }
 
-  public getMatchingsByFilters({ month, accountId }): Observable<Matching[]> {
-    return this.store.select(getFilteredMatching, { month, accountId });
+  public getMatchingsByFilters({ month, accountId, refObjectId }): Observable<Matching[]> {
+    return this.store.select(getFilteredMatching, { month, accountId, refObjectId });
   }
 
   public deleteMatching(id: number, refObjectId: number): void {
