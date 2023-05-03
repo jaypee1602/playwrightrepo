@@ -451,6 +451,9 @@ export const es = {
       serviceDate: 'Service Date',
       originalAmount: 'Ursprünglicher Betrag',
       newAmount: 'Neuer Betrag',
+      reviewFilter: 'Review',
+      reviewedFilter: 'Reviewed',
+      exportedFilter: 'Exported',
     },
     cashBook: {
       balance: 'Balance',

@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased - 2023-05-02
 ### Fixed
 - fix: borders of Bankumsätze are invisible [DWA-752]
+- fix: booking review page: translate labels into german [DWA-665]
 
 
 ## [3.8.0] - 2023-05-02
