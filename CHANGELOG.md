@@ -14,19 +14,23 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased
+## Unreleased - 2023-05-02
+### Fixed
+- fix: borders of Bankumsätze are invisible [DWA-752]
+
+
+## [3.8.0] - 2023-05-02
 ### Added
 - feat: change navigation header of do24 app [DWA-710]
 
 ### Fixed
+- fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
+- fix: transactions are not displayed [DWA-786]
 - fix: matching: unit should be selected as default [DWA-762]
-- fix: switching workspaces can cause info units to not be pre-selected [DWA-754]
 - fix: booking review edit form make more stable [DWA-782]
 - fix: display and order of date on Zahlen page [DWA-714]
-- fix: payments with öäü in the name of a contract partner are not possible [DWA-758]
 - fix: click outside Bankumsätze table makes table refresh [DWA-753]
-- fix: borders of Bankumsätze are invisible [DWA-752]
-- fix: transactions are not displayed [DWA-786]
+- fix: switching workspaces can cause info units to not be pre-selected [DWA-754]
 - fix: booking review: change of the amount is updated only after refreshing [DWA-770]
 - fix: UI: workflow: horizontally align partner name with partner title in summary info [DWA-766]
 
