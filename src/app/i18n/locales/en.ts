@@ -441,7 +441,7 @@ export const en = {
       status: 'Status',
     },
     bookingReview: {
-      bookingReview: 'Bookings review',
+      bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',
