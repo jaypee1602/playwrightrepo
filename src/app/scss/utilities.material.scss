@@ -624,14 +624,18 @@
   font-size: 12px !important;
   position: relative;
   white-space: pre-line !important;
+  font-weight: 400 !important;
+  line-height: 18px !important;
+  letter-spacing: 0.2px !important;
+  max-width: 322px !important;
 
   &::after {
     width: 0;
     height: 0;
     content: '';
     position: absolute;
-    border-left: 0.5rem solid transparent;
-    border-right: 0.5rem solid transparent;
+    border-left: 0.4rem solid transparent;
+    border-right: 0.4rem solid transparent;
     border-bottom: 0.5rem solid #022624;
   }
   &.below {
@@ -654,11 +658,35 @@
     }
   }
 
+  &.above-left {
+    overflow: initial;
+    margin-bottom: 1rem;
+    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
+
+    &:after {
+      bottom: -0.5rem;
+      left: 16px;
+      transform: rotate(180deg);
+    }
+  }
+
+  &.above-right {
+    overflow: initial;
+    margin-bottom: 1rem;
+    transform: translateX(calc(-50% + 16px + 0.5rem)) !important;
+
+    &:after {
+      bottom: -0.5rem;
+      right: 16px;
+      transform: rotate(180deg);
+    }
+  }
+
   &.right {
     overflow: initial;
     margin-left: 1rem;
     &:after {
-      left: -0.75rem;
+      left: -0.64rem;
       top: calc(50% - 0.25rem);
       transform: rotate(270deg);
     }
@@ -668,7 +696,7 @@
     overflow: initial;
     margin-right: 1rem;
     &:after {
-      right: -0.75rem;
+      right: -0.64rem;
       top: calc(50% - 0.25rem);
       transform: rotate(90deg);
     }
