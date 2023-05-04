@@ -430,7 +430,7 @@ export const es = {
       status: 'Estado',
     },
     bookingReview: {
-      bookingReview: 'Bookings review',
+      bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',
