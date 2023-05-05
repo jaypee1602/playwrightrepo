@@ -428,7 +428,7 @@ export const es = {
       status: 'Estado',
     },
     bookingReview: {
-      bookingReview: 'Bookings review',
+      bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',
@@ -449,6 +449,9 @@ export const es = {
       serviceDate: 'Service Date',
       originalAmount: 'Ursprünglicher Betrag',
       newAmount: 'Neuer Betrag',
+      reviewFilter: 'Review',
+      reviewedFilter: 'Reviewed',
+      exportedFilter: 'Exported',
     },
     cashBook: {
       balance: 'Balance',

@@ -142,9 +142,9 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
   }
 
   private isJournalEntriesReviwed(): boolean {
-    return this.selection.selected.some(
-      (journalEntry) => journalEntry?.status === JournalEntryStatus.REVIEWED,
-    );
+    return this.selection.selected
+      .reduce((acc, val: any) => [...acc, ...val], [])
+      .some((journalEntry) => journalEntry?.status === JournalEntryStatus.REVIEWED);
   }
 
   private getDisplayedColumns(): string[] {
