@@ -648,9 +648,33 @@
     }
   }
 
+  &.below-left {
+    overflow: initial;
+    margin-top: 1rem;
+    transform: translateX(calc(-50% + 16px + 0.5rem)) !important;
+    &:after {
+      top: -0.5rem;
+      right: 16px;
+      transform: rotate(0);
+    }
+  }
+
+  &.below-right {
+    overflow: initial;
+    margin-top: 1rem;
+    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
+
+    &:after {
+      top: -0.5rem;
+      left: 16px;
+      transform: rotate(0);
+    }
+  }
+
   &.above {
     overflow: initial;
     margin-bottom: 1rem;
+
     &:after {
       bottom: -0.5rem;
       right: calc(50% - 0.5rem);
@@ -659,18 +683,6 @@
   }
 
   &.above-left {
-    overflow: initial;
-    margin-bottom: 1rem;
-    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
-
-    &:after {
-      bottom: -0.5rem;
-      left: 16px;
-      transform: rotate(180deg);
-    }
-  }
-
-  &.above-right {
     overflow: initial;
     margin-bottom: 1rem;
     transform: translateX(calc(-50% + 16px + 0.5rem)) !important;
@@ -682,12 +694,49 @@
     }
   }
 
+  &.above-right {
+    overflow: initial;
+    margin-bottom: 1rem;
+    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
+
+    &:after {
+      bottom: -0.5rem;
+      left: 16px;
+      transform: rotate(180deg);
+    }
+  }
+
   &.right {
     overflow: initial;
     margin-left: 1rem;
+
     &:after {
-      left: -0.64rem;
+      left: -0.63rem;
       top: calc(50% - 0.25rem);
+      transform: rotate(270deg);
+    }
+  }
+
+  &.right-above {
+    overflow: initial;
+    margin-left: 1rem;
+    transform: translateY(calc(-50% + 16px + 0.25rem)) !important;
+
+    &:after {
+      left: -0.63rem;
+      bottom: 16px;
+      transform: rotate(270deg);
+    }
+  }
+
+  &.right-below {
+    overflow: initial;
+    margin-left: 1rem;
+    transform: translateY(calc(50% - 16px - 0.25rem)) !important;
+
+    &:after {
+      left: -0.63rem;
+      top: 16px;
       transform: rotate(270deg);
     }
   }
@@ -696,8 +745,32 @@
     overflow: initial;
     margin-right: 1rem;
     &:after {
-      right: -0.64rem;
+      right: -0.63rem;
       top: calc(50% - 0.25rem);
+      transform: rotate(90deg);
+    }
+  }
+
+  &.left-above {
+    overflow: initial;
+    margin-right: 1rem;
+    transform: translateY(calc(-50% + 16px + 0.25rem)) !important;
+
+    &:after {
+      right: -0.63rem;
+      bottom: 16px;
+      transform: rotate(90deg);
+    }
+  }
+
+  &.left-below {
+    overflow: initial;
+    margin-right: 1rem;
+    transform: translateY(calc(50% - 16px - 0.25rem)) !important;
+
+    &:after {
+      right: -0.63rem;
+      top: 16px;
       transform: rotate(90deg);
     }
   }
