@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: show alias name in bank account overview widget [DWA-681]
 
 ### Fixed
+- fix: borders of Bankumsätze are invisible [DWA-752]
 
 
 ## [3.8.0] - 2023-05-02
