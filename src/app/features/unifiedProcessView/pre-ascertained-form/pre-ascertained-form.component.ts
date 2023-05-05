@@ -9,6 +9,7 @@ import {
   InformationUnit,
   BankAccount,
   CashBook,
+  BankAccountType,
 } from '@app/core/models';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { FormGroup } from '@angular/forms';
@@ -94,6 +95,8 @@ export class PreAscertainedFormComponent
   @Output() changes = new EventEmitter();
 
   @Output() focusOut = new EventEmitter();
+
+  bankAccountType = BankAccountType;
 
   constructor(public formService: FormService) {
     super(formService);

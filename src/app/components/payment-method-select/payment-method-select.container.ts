@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { combineLatest, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
+import { getCashBooksAll, getFilteredPayments, getPaymentsAll } from '@app/core/entities';
 import { CashBooksActions } from '@app/core/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
@@ -31,6 +31,8 @@ export class PaymentMethodSelectContainer {
   @Input() limitByRefObject: number;
 
   @Input() appearance: MatFormFieldAppearance;
+
+  @Input() filterPaymentAccountsBy: string[] = [];
 
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 
@@ -75,7 +77,9 @@ export class PaymentMethodSelectContainer {
 
   getAllPaymentAccounts(): void {
     this.paymentAccounts$ = combineLatest([
-      this.store.select(getPaymentsAll),
+      this.filterPaymentAccountsBy.length > 0
+        ? this.store.select(getFilteredPayments, this.filterPaymentAccountsBy)
+        : this.store.select(getPaymentsAll),
       this.store.select(getCashBooksAll),
     ]);
   }
