@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.9.0] - 2023-05-05
+### Added
+- feat: show alias name in bank account overview widget [DWA-681]
+
+### Fixed
+
+
 ## [3.8.0] - 2023-05-02
 ### Added
 - feat: change navigation header of do24 app [DWA-710]
