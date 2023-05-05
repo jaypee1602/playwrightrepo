@@ -360,7 +360,16 @@ export const getBankAccountIds = createSelector(getPaymentsState, (state) => sta
 
 export const getPaymentsAll = createSelector(getPaymentsState, PaymentsSelectors.selectAll);
 export const getPaymentsIsLoading = createSelector(getPaymentsState, (state) => state.isLoading);
-
+export const getFilteredPayments = createSelector(getPaymentsAll, (bankAccounts, filters: string[]) => {
+  let arrayCollector = [];
+  filters.forEach((filter) => {
+    arrayCollector = [
+      ...arrayCollector,
+      ...bankAccounts.filter((bankAccount) => bankAccount.type === filter),
+    ];
+  });
+  return arrayCollector;
+});
 // --- Transactions ---
 export const getTransactionsState = createSelector(
   getEntityState,

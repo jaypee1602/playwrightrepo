@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: show alias name in bank account overview widget [DWA-681]
 - feat: introduce redesigned tooltips [DWA-807]
+- feat: filter bank account type in workflow [DWA-814]
 
 ### Fixed
 - fix: borders of Bankumsätze are invisible [DWA-752]
