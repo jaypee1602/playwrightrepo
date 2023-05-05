@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: borders of Bankumsätze are invisible [DWA-752]
 - fix: booking review page: translate labels into german [DWA-665]
+- fix: payments page: missing tooltip for payments marked as "in bearbeitung" [DWA-797]
 
 
 ## [3.8.0] - 2023-05-02
