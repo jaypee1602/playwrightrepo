@@ -160,6 +160,14 @@ export const es = {
     paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
+    paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
+      und der Zahlungsvorgang abgebrochen. Probiere es
+      erneut oder Zahle den Beleg anderweitig und markiere
+      ihn als “anderweitig bezahlt” über das Menü.`,
+    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung
+      bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
+      wird der Beleg hier nicht mehr angezeigt und befindet
+      sich in der Bankbuchhaltung.`,
   },
   views: {
     permissions: {
@@ -428,7 +436,7 @@ export const es = {
       status: 'Estado',
     },
     bookingReview: {
-      bookingReview: 'Bookings review',
+      bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',
@@ -449,6 +457,9 @@ export const es = {
       serviceDate: 'Service Date',
       originalAmount: 'Ursprünglicher Betrag',
       newAmount: 'Neuer Betrag',
+      reviewFilter: 'Review',
+      reviewedFilter: 'Reviewed',
+      exportedFilter: 'Exported',
     },
     cashBook: {
       balance: 'Balance',

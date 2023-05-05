@@ -65,7 +65,7 @@ export const de = {
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
-    bookingsReview: 'Bookings Review',
+    bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
     matching: 'Bankbuchhaltung',
@@ -161,6 +161,14 @@ export const de = {
     paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
+    paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
+      und der Zahlungsvorgang abgebrochen. Probiere es
+      erneut oder Zahle den Beleg anderweitig und markiere
+      ihn als “anderweitig bezahlt” über das Menü.`,
+    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung
+      bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
+      wird der Beleg hier nicht mehr angezeigt und befindet
+      sich in der Bankbuchhaltung.`,
   },
   views: {
     permissions: {
@@ -432,7 +440,7 @@ export const de = {
       status: 'Status',
     },
     bookingReview: {
-      bookingReview: 'BuHa Review',
+      bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',
@@ -448,11 +456,14 @@ export const de = {
       invoiceNumber: 'Dokumentnummer',
       createdDate: 'Dokumentdatum',
       costCenter: 'Kost1',
-      reviewed: 'Reviewed',
-      notReviewed: 'Zu reviewen',
+      reviewed: 'Geprüft',
+      notReviewed: 'Prüfung widerrufen',
       serviceDate: 'Leistungsdatum',
       originalAmount: 'Ursprünglicher Betrag',
       newAmount: 'Neuer Betrag',
+      reviewFilter: 'Zu prüfen',
+      reviewedFilter: 'Geprüft',
+      exportedFilter: 'Exportiert',
     },
     cashBook: {
       balance: 'Balance',
