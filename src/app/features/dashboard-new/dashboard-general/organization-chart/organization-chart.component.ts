@@ -31,7 +31,16 @@ export class OrganizationChartComponent implements OnInit {
 
   public createChartTree() {
     const refObjArr = [];
+    let topParentId;
     this.refObjectService.refObjects.forEach((refObj: RefObject) => {
+      refObj.parentIds.forEach((parentId) => {
+        if (!topParentId) {
+          const findParent = this.refObjectService.refObjects.find((item) => item.id === parentId);
+          if (!findParent) {
+            topParentId = parentId;
+          }
+        }
+      });
       refObjArr.push({
         description: this.getNodeCategory(refObj.nodeType),
         name: this.getNodeName(refObj),
@@ -46,7 +55,7 @@ export class OrganizationChartComponent implements OnInit {
       arr
         .filter((item) => item.parentIds[0] === parent)
         .map((child) => ({ ...child, children: arrayToTree(arr, child.id) }));
-    this.tree.children = arrayToTree(refObjArr);
+    this.tree.children = arrayToTree(refObjArr, topParentId);
     // eslint-disable-next-line no-param-reassign
     this.tree.children.forEach((item) => (item.cssClass = 'remove-stroke node-block'));
   }
