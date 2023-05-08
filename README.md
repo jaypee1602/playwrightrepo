@@ -5,7 +5,7 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 ## Development setup
 
 There are multiple environment variables, that are used in the `src/environments/environment.ts` file, that need to change.
-Currently, it seems, that neither changing them in the .env file, not in the run configuration of the IDE works.
+Currently, it seems, that neither changing them in the .env file, nor in the run configuration of the IDE works.
 As such you will need to change the values in the `src/environments/environment.ts` file itself.
 
 When setting up the local dev ecosystem, using the `local-dev-deployment` repository, the following things need to be adapted:
