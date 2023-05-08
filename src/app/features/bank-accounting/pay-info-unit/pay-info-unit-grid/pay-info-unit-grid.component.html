@@ -29,7 +29,10 @@
         <span translate>journalEntry.dueDate</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
-        {{paymentInstance?.type === paymentInstanceTypes.SCHEDULED ? paymentInstance?.executionDate : paymentInstance?.dueDate | localizedDate : 'dd.MM.yyyy'}}
+        {{ 
+          paymentInstance?.type === paymentInstanceTypes.SCHEDULED ? 
+          paymentInstance?.executionDate : paymentInstance?.dueDate | localizedDate : 'dd.MM.yyyy'
+        }}
       </td>
     </ng-container>
     <!-- Due Date Column -->
