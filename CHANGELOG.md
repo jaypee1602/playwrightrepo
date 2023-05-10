@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: introduce redesigned tooltips [DWA-807]
 - feat: filter bank account type in workflow [DWA-814]
+- feat: remove the second line of area A for scheduled payments [DWA-512]
 
 ### Fixed
 - fix: user should be able to create a user name with äöüß [DWA-811]

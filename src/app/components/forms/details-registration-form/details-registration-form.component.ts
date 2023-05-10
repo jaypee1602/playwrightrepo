@@ -13,7 +13,7 @@ import {
   TaxAccountType,
 } from '@app/core/models';
 import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/constants';
-import { FormService, RefObjectService, AccountService } from '@app/core/services';
+import { FormService, RefObjectService, AccountService, UtilsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 import { TranslateService } from '@ngx-translate/core';
@@ -85,6 +85,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       value: 'QUOTA',
     },
   ];
+
+  @Input() public isScheduledPaymentInstance: boolean;
 
   @Input() public formGroup: FormGroup;
 
@@ -159,6 +161,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     private accountService: AccountService,
     private bookingCalculationService: BookingCalculationService,
     private translateService: TranslateService,
+    private utilsService: UtilsService,
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -493,5 +496,19 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         : formGroup.get(input).clearValidators();
       formGroup.get(input).updateValueAndValidity();
     });
+  }
+
+  public onServiceDateEndChange(date: Date, positionIndex: number): void {
+    if (this.isScheduledPaymentInstance) {
+      this.onChangeUstVaDates(date, positionIndex);
+    }
+  }
+
+  public onChangeUstVaDates(date: Date, positionIndex: number): void {
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      null,
+      this.formPositions.controls.at(positionIndex).get('preliminaryVatReturnDate'),
+    );
   }
 }

@@ -36,6 +36,8 @@ export class DetailsRegistrationDatesComponent
 
   private _isContract: boolean;
 
+  @Input() public isScheduledPaymentInstance: boolean;
+
   @Input() set infoUnit(iu: InformationUnit) {
     if (!iu) return;
     this.setInitialValue(iu);

@@ -44,7 +44,7 @@
     </div>
   </div>
 
-  <div class="row" formGroupName="accounting">
+  <div *ngIf="!isScheduledPaymentInstance" class="row" formGroupName="accounting">
     <div class="col-sm-4">
       <mat-form-field appearance="outline" class="full-width-field">
         <mat-label translate>
