@@ -9,25 +9,25 @@
   <div class="info_content">
     <div class="info_content-left">
       <div class="info_content-category">
-        <i class="mi-tablet"></i>
+        <i [ngClass]="editBookingDialogData?.journalEntry?.refObjectId | refObjectType:true"></i>
         <p translate>basicEntities.referenceObject<span>:</span></p>
         <p>{{((editBookingDialogData?.informationUnit?.refObjectId
           || editBookingDialogData?.journalEntry?.refObjectId) | refObjectName) || '-'}}</p>
       </div>
       <div class="info_content-category">
-        <i class="mi-folder"></i>
+        <i class="mi-document"></i>
         <p translate>basicEntities.category<span>:</span></p>
         <p> {{(editBookingDialogData?.informationUnit?.category | categoryName) || '-'}}</p>
       </div>
     </div>
     <div class="info_content-right">
       <div class="info_content-category">
-        <i class="mi-user"></i>
+        <i class="icon-company"></i>
         <p translate>basicEntities.partner<span>:</span></p>
         <p> {{(editBookingDialogData?.informationUnit?.partnerId| partnerName | async) || '-'}}</p>
       </div>
       <div class="info_content-category">
-        <i class="mi-folder"></i>
+        <i class="mi-document"></i>
         <p translate>basicEntities.subCategory<span>:</span></p>
         <p>{{(editBookingDialogData?.informationUnit?.subCategory | categoryName) || '-'}}</p>
       </div>

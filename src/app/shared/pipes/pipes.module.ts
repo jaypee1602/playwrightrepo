@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { RefObjectTypePipe } from '@app/shared/pipes/ref-object-type.pipe';
 import { TaxAccountLabelPipe } from './tax-account-label.pipe';
 import { LocalizedCurrencyPipe } from './localized-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
@@ -33,6 +34,7 @@ import { SumPipe } from './sum.pipe';
     LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,
+    RefObjectTypePipe,
     PartnerNamePipe,
     AccountNamePipe,
     DocumentIconNamePipe,
@@ -62,6 +64,7 @@ import { SumPipe } from './sum.pipe';
     LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,
+    RefObjectTypePipe,
     PartnerNamePipe,
     AccountNamePipe,
     DocumentIconNamePipe,
