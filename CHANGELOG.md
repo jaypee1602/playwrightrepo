@@ -16,17 +16,26 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased - 2023-05-02
 ### Added
-- feat: show alias name in bank account overview widget [DWA-681]
 - feat: introduce redesigned tooltips [DWA-807]
 - feat: filter bank account type in workflow [DWA-814]
+
+### Fixed
+- fix: user should be able to create a user name with äöüß [DWA-811]
+- fix: payment page: date format [DWA-819]
+- fix: change icons [DWA-555] [DWA-825]
+
+## [3.9.1] - 2023-05-07
+### Fixed
+- fix: dashboard graph
+
+## [3.9.0] - 2023-05-05
+### Added
+- feat: show alias name in bank account overview widget [DWA-681]
 
 ### Fixed
 - fix: borders of Bankumsätze are invisible [DWA-752]
 - fix: booking review page: translate labels into german [DWA-665]
 - fix: payments page: missing tooltip for payments marked as "in bearbeitung" [DWA-797]
-- fix: user should be able to create a user name with äöüß [DWA-811]
-- fix: dashboard graph
-- fix: payment page: date format [DWA-819]
 
 ## [3.8.0] - 2023-05-02
 ### Added

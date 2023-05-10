@@ -42,7 +42,7 @@ export class OrganizationChartComponent implements OnInit {
         name: this.getNodeName(refObj),
         cssClass: 'node-block',
         css: 'box-shadow: 1px 2px 4px 0px #0000001A !important',
-        icon: this.getIconName(refObj),
+        icon: this.refObjectService.getRefObjectIcon(refObj.id),
         parentIds,
         id: refObj.id,
       });
@@ -54,23 +54,6 @@ export class OrganizationChartComponent implements OnInit {
     this.tree.children = arrayToTree(refObjArr);
     // eslint-disable-next-line no-param-reassign
     this.tree.children.forEach((item) => (item.cssClass = 'remove-stroke node-block'));
-  }
-
-  public getIconName(refObj: RefObject) {
-    switch (refObj.nodeType) {
-      case this.nodeTypeIds.RefPerson: {
-        return 'mi-user';
-      }
-      case this.nodeTypeIds.RefEnterprise: {
-        return 'mi-home';
-      }
-      case this.nodeTypeIds.RefEstate: {
-        return 'icon-company';
-      }
-      default: {
-        return false;
-      }
-    }
   }
 
   public getNodeName(refObj: RefObject) {

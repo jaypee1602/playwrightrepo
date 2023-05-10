@@ -5,7 +5,7 @@
 
       <div class="summary-block">
         <span class="summary-title">
-          <i class="mi-folder"></i>
+          <i class="mi-document"></i>
           <span translate>basicEntities.category</span>:&nbsp;
         </span>
         {{infoUnit?.category | categoryName}}
@@ -13,7 +13,7 @@
 
       <div class="summary-block">
         <span class="summary-title">
-          <i class="mi-user"></i>
+          <i [ngClass]="infoUnit?.refObjectId | refObjectType: true"></i>
           <span translate>basicEntities.referenceObject</span>:&nbsp;
         </span>
         {{infoUnit?.refObjectId | refObjectName}}
@@ -90,7 +90,7 @@
     <div class="summary-group summary-group-equal">
       <div class="summary-block" *ngIf="isContract">
         <span class="summary-title">
-          <i class="mi-folder"></i>
+          <i class="mi-document"></i>
           <span translate>infoUnit.contractNumberShort</span>:&nbsp;
         </span>
         {{infoUnit?.contract?.contractNumber || '-'}}
@@ -98,7 +98,7 @@
 
       <div class="summary-block" *ngIf="!isContract">
         <span class="summary-title">
-          <i class="mi-folder"></i>
+          <i class="mi-document"></i>
           <span translate>journalEntry.invoiceNumber</span>:&nbsp;
         </span>
         {{infoUnit?.invoiceNumber || '-'}}
