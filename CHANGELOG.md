@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.10.0] - 2023-05-11
 ### Added
 - feat: remove the second line of area A for scheduled payments [DWA-512]
+- feat: introduce redesigned tooltips [DWA-807]
 
 ### Fixed
 - fix: payment page: date format [DWA-819]
