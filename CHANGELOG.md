@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.10.0] - 2023-05-11
+### Fixed
+- fix: payment page: date format [DWA-819]
+
+
 ## [3.9.1] - 2023-05-05
 ### Fixed
 - fix: dashboard graph
