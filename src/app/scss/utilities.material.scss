@@ -643,7 +643,7 @@
     margin-top: 1rem;
     &:after {
       top: -0.5rem;
-      right: calc(50% - 0.5rem);
+      right: calc(50% - 0.4rem);
       transform: rotate(0);
     }
   }
@@ -651,7 +651,7 @@
   &.below-left {
     overflow: initial;
     margin-top: 1rem;
-    transform: translateX(calc(-50% + 16px + 0.5rem)) !important;
+    transform: translateX(calc(-50% + 16px + 0.4rem)) !important;
     &:after {
       top: -0.5rem;
       right: 16px;
@@ -662,7 +662,7 @@
   &.below-right {
     overflow: initial;
     margin-top: 1rem;
-    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
+    transform: translateX(calc(50% - 16px - 0.4rem)) !important;
 
     &:after {
       top: -0.5rem;
@@ -677,7 +677,7 @@
 
     &:after {
       bottom: -0.5rem;
-      right: calc(50% - 0.5rem);
+      right: calc(50% - 0.4rem);
       transform: rotate(180deg);
     }
   }
@@ -685,7 +685,7 @@
   &.above-left {
     overflow: initial;
     margin-bottom: 1rem;
-    transform: translateX(calc(-50% + 16px + 0.5rem)) !important;
+    transform: translateX(calc(-50% + 16px + 0.4rem)) !important;
 
     &:after {
       bottom: -0.5rem;
@@ -697,7 +697,7 @@
   &.above-right {
     overflow: initial;
     margin-bottom: 1rem;
-    transform: translateX(calc(50% - 16px - 0.5rem)) !important;
+    transform: translateX(calc(50% - 16px - 0.4rem)) !important;
 
     &:after {
       bottom: -0.5rem;
