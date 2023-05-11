@@ -37,6 +37,16 @@ export enum TaxAccountType {
   IG7 = 'I_RC_ICA_7',
 }
 
+export enum BankAccountType {
+  CHECKING = 'Checking',
+  SAVINGS = 'Savings',
+  CREDIT_CARD = 'CreditCard',
+  SECURITY = 'Security',
+  LOAN = 'Loan',
+  MEMBERSHIP = 'Membership',
+  BUASPAREN = 'Buasparen',
+}
+
 export enum TaxAccountGroupType {
   INCOMING = 'INCOMING',
   OUTGOING = 'OUTGOING',
