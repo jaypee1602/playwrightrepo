@@ -18,8 +18,9 @@
       <li class="structure-widget_categories_block" *ngFor="let category of structureWidgetData?.categories | keyvalue: sortCategories">
         <p translate>views.dashBoard.structureWidget.{{category?.key}}
             <i class="mi-circle-help"
-              [customTooltip]="'views.dashBoard.structureWidgetTooltip.'+category?.key | translate"
-              [title]="'views.dashBoard.structureWidget.'+category?.key | translate"
+              [matTooltip]="'views.dashBoard.structureWidgetTooltip.'+category?.key | translate"
+              matTooltipPosition="right"
+              matTooltipClass="right"
               *ngIf="structureTooltipKeys?.includes(category?.key)">
             </i>
           </p>
