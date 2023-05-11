@@ -29,7 +29,7 @@
         <span translate>journalEntry.dueDate</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
-        {{paymentInstance?.type === paymentInstanceTypes.SCHEDULED ? paymentInstance?.executionDate : paymentInstance?.dueDate | localizedDate}}
+        {{paymentInstance?.type === paymentInstanceTypes.SCHEDULED ? paymentInstance?.executionDate : paymentInstance?.dueDate | localizedDate : 'dd.MM.yyyy'}}
       </td>
     </ng-container>
     <!-- Due Date Column -->
@@ -39,25 +39,25 @@
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
         <ng-container [ngSwitch]="paymentInstance.status">
-        <span 
-          *ngSwitchCase="paymentStatusTypes.paymentTo" 
+        <span
+          *ngSwitchCase="paymentStatusTypes.paymentTo"
           class="status-label payment-to"
           translate
         >labels.paymentTo</span>
         <span
           *ngSwitchCase="paymentStatusTypes.paymentFailed"
-          class="status-label payment-failed" 
+          class="status-label payment-failed"
           translate
           [matTooltip]="'labels.paymentFailedTooltip' | translate"
           matTooltipPosition="above"
-          matTooltipClass="above-left"
+          matTooltipClass="above"
           paymentFailedTooltip
         >labels.paymentFailed</span>
         <span
           *ngSwitchCase="paymentStatusTypes.paymentIn"
           [matTooltip]="'labels.paymentInTooltip' | translate"
           matTooltipPosition="above"
-          matTooltipClass="above-left"
+          matTooltipClass="above"
           class="status-label payment-in"
           translate
         >labels.paymentIn</span>

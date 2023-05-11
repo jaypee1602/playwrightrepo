@@ -129,6 +129,7 @@
               <do-details-registration-dates
                 #detailsRegistrationDates
                 class="grid-sm"
+                [isScheduledPaymentInstance]="scheduledJournalEntries?.length > 0"
                 [isContract]="isContract"
                 [infoUnit]="infoUnit"
                 (changes)="onChangeAccountingDate($event);changeForm(detailsRegistrationDates.formGroup.dirty)">
@@ -171,6 +172,7 @@
               <h3 class="h3-title" translate>basicEntities.position</h3>
               <do-details-registration-form
                 class="grid-sm"
+                [isScheduledPaymentInstance]="scheduledJournalEntries?.length > 0"
                 [sourceType]="UPV_SOURCE_TYPE"
                 [accountFormName]="accountFormName"
                 [formGroup]="formGroup200"

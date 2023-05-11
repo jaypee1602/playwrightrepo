@@ -157,9 +157,11 @@
                   <input
                     matInput
                     [matDatepicker]="serviceDateEndPickerJE"
+                    (dateChange)="onServiceDateEndChange($event.value, position.controls.preliminaryVatReturnDate);"
                     [min]="position.controls.serviceDateStart.value"
                     placeholder="tt.mm.jjjj"
-                    formControlName="serviceDateEnd">
+                    formControlName="serviceDateEnd"
+                  >
                   <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
                   <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
                 </mat-form-field>
