@@ -46,6 +46,8 @@ export class RefObjectService {
 
   refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject([]);
 
+  refObjectTypes = NodeTypeIds;
+
   constructor(
     private utilsService: UtilsService,
     private store: Store<State>,
@@ -71,6 +73,23 @@ export class RefObjectService {
 
   getRefObjectType(id: number): NodeTypeIds {
     return this.utilsService.getRefObjectType(id, this.refObjects);
+  }
+
+  public getRefObjectIcon(id: number) {
+    switch (this.getRefObjectType(id)) {
+      case this.refObjectTypes.RefPerson: {
+        return 'mi-user';
+      }
+      case this.refObjectTypes.RefEnterprise: {
+        return 'icon-company';
+      }
+      case this.refObjectTypes.RefEstate: {
+        return 'mi-home';
+      }
+      default: {
+        return '';
+      }
+    }
   }
 
   isRefObjectTypePerson(id: number): boolean {
