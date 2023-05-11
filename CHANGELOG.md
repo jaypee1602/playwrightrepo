@@ -18,9 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: payment page: date format [DWA-819]
 - fix: change icons [DWA-555] [DWA-825]
+- fix: user should be able to create a user name with äöüß [DWA-811]
 
-
-## [3.9.1] - 2023-05-05
+## [3.9.1] - 2023-05-07
 ### Fixed
 - fix: dashboard graph
 
