@@ -44,6 +44,7 @@
             formControlName="gegenKonto"
             [isDisabled]="isSourceTypeMatching(i)"
             [accounts]="accounts"
+            [groupAccountsByRefObjectType]="refObjectType"
             label="{{'journalEntry.account' | translate}}*"
             required>
           </do-accounts-select>
@@ -54,6 +55,7 @@
             formControlName="konto"
             [isDisabled]="isSourceTypeMatching(i)"
             [accounts]="accounts"
+            [groupAccountsByRefObjectType]="refObjectType"
             [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
             label="{{'journalEntry.account' | translate}}*"
             required>
