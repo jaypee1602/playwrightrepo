@@ -11,8 +11,8 @@ const getApiUrl = () => {
   console.warn('baseName', baseName);
   console.warn('baseTLD', baseTLD);
   console.warn('tenant', localStorage.getItem('tenant'));
-  if (baseUrl == 'FAKE_NOT_IN_USE') {
-    const namespaceId = localStorage.getItem('tenant');
+  const namespaceId = localStorage.getItem('tenant');
+  if (baseUrl == 'FAKE_NOT_IN_USE' || namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
   return env.API_URL || baseUrl + '/' + apiVersion;
