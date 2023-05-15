@@ -7,10 +7,6 @@ const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const traceUrl = '';
 
 const getApiUrl = () => {
-  console.warn('baseUrl', baseUrl);
-  console.warn('baseName', baseName);
-  console.warn('baseTLD', baseTLD);
-  console.warn('tenant', localStorage.getItem('tenant'));
   const namespaceId = localStorage.getItem('tenant');
   if (baseUrl == 'FAKE_NOT_IN_USE' || namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;

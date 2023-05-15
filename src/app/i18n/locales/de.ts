@@ -161,8 +161,6 @@ export const de = {
     paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
-    from: 'Von',
-    to: 'Bis',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
       und der Zahlungsvorgang abgebrochen. Probiere es
       erneut oder Zahle den Beleg anderweitig und markiere

@@ -160,13 +160,11 @@ export const en = {
     paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
-    from: 'Von',
-    to: 'Bis',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
       und der Zahlungsvorgang abgebrochen. Probiere es
       erneut oder Zahle den Beleg anderweitig und markiere
       ihn als “anderweitig bezahlt” über das Menü.`,
-    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung 
+    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung
       bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,

@@ -14,16 +14,21 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased - 2023-05-02
+## Unreleased - 
 ### Added
-- feat: introduce redesigned tooltips [DWA-807]
-- feat: filter bank account type in workflow [DWA-814]
-- feat: remove the second line of area A for scheduled payments [DWA-512]
 
 ### Fixed
-- fix: user should be able to create a user name with äöüß [DWA-811]
+
+## [3.10.0] - 2023-05-11
+### Added
+- feat: remove the second line of area A for scheduled payments [DWA-512]
+- feat: introduce redesigned tooltips [DWA-807]
+- feat: filter bank account type in workflow [DWA-814]
+
+### Fixed
 - fix: payment page: date format [DWA-819]
 - fix: change icons [DWA-555] [DWA-825]
+- fix: user should be able to create a user name with äöüß [DWA-811]
 
 ## [3.9.1] - 2023-05-07
 ### Fixed
