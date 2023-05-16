@@ -309,7 +309,12 @@ export class UsersRightsComponent implements OnInit {
     selectedUser: User,
     permissionId: UserRefObjPermissionsEnum,
     type: keyof FormattedUsersRights,
+    htmlInputElement: HTMLInputElement,
   ): void {
+    const inputElement = htmlInputElement;
+    inputElement.value = null;
+    this.refObjectPermissionCtrl.reset();
+    this.paymentAccountPermissionCtrl.reset();
     let selectedUsers;
     if (type === UsersRightsType.RefObjectType && this.selectedRefObjectId) {
       selectedUsers = this.formattedUsersRights?.[type]?.[this.selectedRefObjectId]?.[permissionId] || [];
