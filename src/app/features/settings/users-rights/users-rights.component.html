@@ -59,6 +59,7 @@
                 </button>
               </mat-chip>
               <input
+                #refObjectInput
                 [formControl]="refObjectPermissionCtrl"
                 [matAutocomplete]="auto"
                 [matChipInputFor]="chipList"
@@ -67,7 +68,7 @@
             </mat-chip-list>
             <mat-autocomplete
                #auto="matAutocomplete"
-              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.RefObjectType)">
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.RefObjectType, refObjectInput)">
               <mat-option
                 *ngFor="let user of users | userRights: originalUsersRights:
                 refObjectPermissionCtrl : formattedUsersRights?.refObjectRights?.[selectedRefObjectId]?.[permission.id]
@@ -106,6 +107,7 @@
                 </button>
               </mat-chip>
               <input
+                #paymentAccountInput
                 [formControl]="paymentAccountPermissionCtrl"
                 [matAutocomplete]="auto"
                 [matChipInputFor]="chipList"
@@ -114,7 +116,7 @@
             </mat-chip-list>
             <mat-autocomplete
                #auto="matAutocomplete"
-              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.PaymentAccountType)">
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.PaymentAccountType, paymentAccountInput)">
               <mat-option
                 *ngFor="let user of users | userRights: originalUsersRights:
                 paymentAccountPermissionCtrl : formattedUsersRights?.paymentAccountRights?.[selectedPaymentAccountId]?.[permission.id]

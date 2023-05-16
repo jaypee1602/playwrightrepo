@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
 ### Fixed
+- fix: user rights: +Nutzer dropdown [DWA-611]
 
 ## [3.10.0] - 2023-05-11
 ### Added
