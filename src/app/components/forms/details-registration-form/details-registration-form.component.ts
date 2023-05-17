@@ -222,15 +222,16 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   private prefillAccountingData(accounting: JournalEntryAccounting): void {
-    const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
-    if (year) {
-      this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
-      this.updateVatReturnDateForAllPositions();
-    }
-    if (month) {
-      this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
-      this.updateVatReturnDateForAllPositions();
-    }
+    // TODO:: delete later. First, let's make sure that we really don't need it
+    // const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
+    // if (year) {
+    //   this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+    //   this.updateVatReturnDateForAllPositions();
+    // }
+    // if (month) {
+    //   this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+    //   this.updateVatReturnDateForAllPositions();
+    // }
     if (accounting?.serviceDateStart) {
       this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
     }
