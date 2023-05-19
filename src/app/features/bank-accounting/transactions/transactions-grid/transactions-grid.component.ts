@@ -51,6 +51,8 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   bankAccountType = PaymentAccountType.BANK_ACCOUNT;
 
+  selectedTransactions: TransactionAugmented[] = [];
+
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   @ViewChild(MatSort) sort: MatSort;
@@ -59,6 +61,7 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
+    this.reSelectTable(transactions);
   }
 
   @Input() set paging(paging: Paging) {
@@ -142,15 +145,17 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
   }
 
   toggle(transaction: TransactionAugmented): void {
-    if (!this.selection.hasValue() && !this._refIdFromInfoUnits) {
-      this.selectedRefObjectId = transaction.refObjectId$;
-    }
-    if (!this.checkTransaction(transaction)) {
-      this.selection.toggle(transaction);
-      this.emitTransactions();
-    }
-    if (!this.selection.selected.length) {
-      this.selectedRefObjectId = null;
+    if (!this.disableCheckbox(transaction)) {
+      if (!this.selection.hasValue() && !this._refIdFromInfoUnits) {
+        this.selectedRefObjectId = transaction.refObjectId$;
+      }
+      if (!this.checkTransaction(transaction)) {
+        this.selection.toggle(transaction);
+        this.emitTransactions();
+      }
+      if (!this.selection.selected.length) {
+        this.selectedRefObjectId = null;
+      }
     }
   }
 
@@ -195,5 +200,24 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
       this._isViewMode = true;
       this.displayedColumns = [...this.displayedColumns, 'viewMatchingColumn', 'viewJournalEntryColumn'];
     }
+  }
+
+  public reSelectTable(transactions: TransactionAugmented[]) {
+    const itemsToAdd = transactions.filter((item) => {
+      const foundItem = this.selection.selected.find((selectedItem) => selectedItem.id === item.id);
+      if (foundItem) {
+        this.selection.deselect(foundItem);
+        return item;
+      }
+      return false;
+    });
+    this.selection.select(...itemsToAdd);
+  }
+
+  public disableCheckbox(row) {
+    if (this.selection.selected.length > 0) {
+      return this.selection.selected[0].amount < 0 ? row.amount > 0 : row.amount < 0;
+    }
+    return false;
   }
 }

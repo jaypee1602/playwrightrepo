@@ -9,6 +9,7 @@
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let row">
       <mat-checkbox
+        [disabled]="isRowDisabled(row.informationUnitId | category | async)"
         (click)="$event.stopPropagation()"
         (change)="$event ? toggle(row) : null"
         [checked]="selection.isSelected(row)"
@@ -53,9 +54,7 @@
       <span translate>labels.amount</span>
     </th>
     <td mat-cell *matCellDef="let element">
-      <span [ngClass]="{ 'negative-amount':
-      (element.informationUnitId | category | async) === categories.CREDIT_CONTRACT ||
-      (element.informationUnitId | category | async) === categories.INCOMING_INVOICE}">
+      <span [ngClass]="{ 'negative-amount': utilsService.isCategoryNegativeAmount(element?.infoUnit?.category)}">
         {{ element.currentlyUnmatchedAmount | localizedCurrency : element?.currency }}
       </span>
       <span class="total-value" *ngIf="element.totalDueAmount !== element.totalAmount">

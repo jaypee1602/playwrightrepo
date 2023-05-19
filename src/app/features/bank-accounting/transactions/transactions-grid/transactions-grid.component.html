@@ -14,8 +14,8 @@
       <mat-checkbox (click)="$event.stopPropagation()"
                     (change)="$event ? toggle(row) : null"
                     [checked]="selection.isSelected(row)"
-                    [disabled]="selectedRefObjectId || _refIdFromInfoUnits ?
-                      row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null"
+                    [disabled]="(selectedRefObjectId || _refIdFromInfoUnits ?
+                      row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null) || this.disableCheckbox(row)"
                     [aria-label]="checkboxLabel(row)"
                     color="primary">
       </mat-checkbox>
