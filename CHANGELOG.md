@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased - 
 ### Added
 - feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
+- feat: workflow/booking review: editing the amounts in modal [DWA-763]
 ### Fixed
 - fix: user rights: +Nutzer dropdown [DWA-611]
 - fix: workflow: display error of preliminary VAT return dates for scheduled payment instances [DWA-612]
@@ -47,6 +48,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review page: translate labels into german [DWA-665]
 - fix: payments page: missing tooltip for payments marked as "in bearbeitung" [DWA-797]
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> DWA-763
 ## [3.8.0] - 2023-05-02
 ### Added
 - feat: change navigation header of do24 app [DWA-710]

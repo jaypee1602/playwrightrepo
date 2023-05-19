@@ -111,6 +111,8 @@ export const es = {
     resubmissionDate: 'Wiedervorlagedatum',
     notes: 'Note',
     documentTitle: 'Document title',
+    bruttoCalculationError:
+      'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
   labels: {
     none: 'keine',

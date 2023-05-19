@@ -63,3 +63,19 @@ do-cost-centers-select {
   margin-left: 20px;
 }
 
+.brutto-calculation-error {
+  color: #E50000;
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  font-size: 10px;
+  letter-spacing: 0.1px;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  i {
+    font-size: 12px;
+  }
+}

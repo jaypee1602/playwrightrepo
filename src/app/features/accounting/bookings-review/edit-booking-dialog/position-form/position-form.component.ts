@@ -170,6 +170,41 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.onPositionsChanges(this.form);
   }
 
+  public showBruttoSumUpError(positionControls): boolean {
+    if (!positionControls?.betrag?.touched) {
+      return false;
+    }
+
+    const result =
+      (positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0) !==
+      positionControls?.betrag?.value;
+
+    return result;
+  }
+
+  public checkNettoAndUstSum(positionControls) {
+    if (
+      Number(positionControls?.netto?.value) + Number(positionControls?.ust?.value || 0) !==
+      Number(positionControls?.betrag?.value)
+    ) {
+      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
+    } else {
+      this.setErrorsForNettoAndUstSumUp(positionControls, null);
+    }
+  }
+
+  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
+    positionControls?.ust?.setErrors(error);
+    positionControls?.taxBookingAccountId?.setErrors(error);
+    positionControls?.netto?.setErrors(error);
+    positionControls?.betrag?.setErrors(error);
+
+    positionControls?.netto?.markAsTouched();
+    positionControls?.ust?.markAsTouched();
+    positionControls?.taxBookingAccountId?.markAsTouched();
+    positionControls?.betrag?.markAsTouched();
+  }
+
   public onFormSubmit(): void {
     const { positions } = this.form.value;
     if (this.form.valid) {
@@ -215,10 +250,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public changeNetto(netto: number, index: number): void {
     this.positionService.changeNetto(netto, index);
-  }
-
-  public changeUst(value: number, index: number): void {
-    this.positionService.changeUst(value, index);
   }
 
   public changeBetrag(betrag: number, index: number): void {
