@@ -374,6 +374,10 @@ export class UtilsService {
       : null;
   }
 
+  public isCategoryNegativeAmount(category: string) {
+    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+  }
+
   getRefObjectType(id: number, refObjects: RefObject[]): NodeTypeIds | null {
     if (!id) {
       return null;
