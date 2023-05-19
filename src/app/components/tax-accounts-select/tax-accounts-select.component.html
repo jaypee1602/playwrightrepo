@@ -5,6 +5,7 @@
     [disabled]="disabled"
     [required]="required"
     (blur)="onTouched()"
+    [errorStateMatcher]="errorMatcher"
     [(ngModel)]="val">
     <mat-option *ngFor="let account of taxAccounts" [value]="account.id">
       {{account.label}}

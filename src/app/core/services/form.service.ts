@@ -58,7 +58,7 @@ export class FormService {
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [null],
-      betrag: [null],
+      betrag: [null, Validators.required],
       bookingNote: [null],
       belegfeld2: [null],
       preliminaryVatReturnDate: this.fb.group({

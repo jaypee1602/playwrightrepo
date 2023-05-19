@@ -3,6 +3,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { TaxAccountGroup, TaxAccountGroupType } from '@app/core/models';
 import { AccountService } from '@app/core/services';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
+import currency from 'currency.js';
 
 @Injectable({
   providedIn: 'root',
@@ -26,37 +27,41 @@ export class PositionService {
   }
 
   public changeNetto(netto: number, index: number): void {
-    const taxBookingAccountId = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
-    const { value } = this.getTaxRate(taxBookingAccountId);
-    const ustValue = this.bookingCalculationService.calculateUst(netto, value);
-    const betrag = +((+netto || 0) + (ustValue || 0)).toFixed(2);
-    this.setValue('ust', ustValue, index);
-    this.setValue('betrag', betrag, index);
+    const nettoToCurrency = currency(netto).value;
+    const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
+    if (nettoToCurrency > betrag) {
+      this.setValue('netto', betrag, index);
+    }
   }
 
   public changeBetrag(betrag: number, index: number): void {
+    const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
-    const taxRateValue = this.getTaxRate(taxBookingAccountId)?.value;
-    const netto = +(betrag / (1 + taxRateValue)).toFixed(2);
-    const ustValue = this.bookingCalculationService.calculateUst(netto, taxRateValue);
+    const taxRateValue = currency(this.getTaxRate(taxBookingAccountId)?.value).value;
+    const ustValue = currency(betragToCurrency * taxRateValue).value;
+    const netto =
+      currency(betragToCurrency - ustValue).value >= 0 ? currency(betragToCurrency - ustValue).value : 0;
+
     this.setValue('ust', ustValue, index);
     this.setValue('netto', netto, index);
   }
 
   public changeUst(value: number, index: number): void {
-    const netto = this.formPositionsArray.at(index).get('netto').value;
-    const betrag = +(+value + (netto || 0)).toFixed(2);
-    this.setValue('betrag', betrag, index);
+    const ustToCurrency = currency(value).value;
+    const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
+    const netto = currency(betrag - ustToCurrency).value >= 0 ? currency(betrag - ustToCurrency).value : 0;
+
+    this.setValue('netto', netto, index);
   }
 
   public changeTaxRate(id: number, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(id);
-    const netto = this.formPositionsArray.at(index).get('netto').value;
-    if (netto) {
-      const ust = this.bookingCalculationService.calculateUst(netto, value);
+    const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
+    if (betrag) {
+      const ust = currency(betrag * value).value;
       this.setValue('ust', ust, index);
-      const betrag = +(netto + ust).toFixed(2);
-      this.setValue('betrag', betrag, index);
+      const netto = currency(betrag - ust).value;
+      this.setValue('netto', netto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
   }
@@ -88,12 +93,12 @@ export class PositionService {
   private setFieldsAfterTaxTypeChange(index: number): void {
     if (index > 0) {
       this.setValue('taxBookingAccountId', null, index);
-      const netto = this.formPositionsArray.at(index).get('netto').value;
-      if (netto) {
-        const betrag = +netto.toFixed(2);
-        this.setValue('betrag', betrag, index);
+      const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
+      if (betrag) {
+        const netto = betrag;
+        this.setValue('netto', netto, index);
       } else {
-        this.setValue('betrag', null, index);
+        this.setValue('netto', null, index);
       }
       this.setValue('ust', null, index);
     }

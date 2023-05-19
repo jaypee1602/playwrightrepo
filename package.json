@@ -47,6 +47,7 @@
     "angular-resizable-element": "^6.0.1",
     "angular13-organization-chart": "^2.0.0",
     "chart.js": "^3.9.1",
+    "currency.js": "^2.0.4",
     "debounce-decorator": "^1.0.6",
     "file-saver": "^2.0.5",
     "hash-it": "^6.0.0",
