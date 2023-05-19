@@ -48,10 +48,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review page: translate labels into german [DWA-665]
 - fix: payments page: missing tooltip for payments marked as "in bearbeitung" [DWA-797]
 
-<<<<<<< HEAD
-=======
-
->>>>>>> DWA-763
 ## [3.8.0] - 2023-05-02
 ### Added
 - feat: change navigation header of do24 app [DWA-710]
