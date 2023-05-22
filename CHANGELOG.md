@@ -15,6 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.11.0] - 2023-05-22
+### Added
+- feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
+
 ### Fixed
 - fix: user rights: +Nutzer dropdown [DWA-611]
 
