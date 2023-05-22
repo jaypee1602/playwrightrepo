@@ -118,6 +118,18 @@
                   #bankLinkRef3="routerLinkActive">
                   <span translate>navigation.payInfoUnit</span>
                 </a>
+                <a mat-menu-item
+                  routerLink="/settings/{{routesList.payments}}" 
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.payments</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/settings/{{routesList.cashBooks}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.cashBooks</span>
+                </a>
               </mat-menu>
 
               <a mat-button disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
@@ -154,17 +166,11 @@
                    *ngIf="isUserAdmin$ | async">
                   <span translate>navigation.usersRights</span>
                 </a>
-                <a mat-menu-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active">
-                  <span translate>navigation.payments</span>
-                </a>
                 <a mat-menu-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active">
                   <span translate>navigation.partners</span>
                 </a>
                 <a mat-menu-item routerLink="/settings/{{routesList.costCenters}}" routerLinkActive="active">
                   <span translate>navigation.costCenters</span>
-                </a>
-                <a mat-menu-item routerLink="/settings/{{routesList.cashBooks}}" routerLinkActive="active">
-                  <span translate>navigation.cashBooks</span>
                 </a>
               </mat-menu>
               <do-tenant-select

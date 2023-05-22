@@ -14,6 +14,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.11.0] - 2023-05-22
+### Added
+- feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
+
+### Fixed
+- fix: user rights: +Nutzer dropdown [DWA-611]
+- fix: workflow: display error of preliminary VAT return dates for scheduled payment instances [DWA-612]
+- fix: login page is not loading [DWA-781]
+
 ## [3.10.0] - 2023-05-11
 ### Added
 - feat: remove the second line of area A for scheduled payments [DWA-512]
