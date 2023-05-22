@@ -170,7 +170,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       setTimeout(() => {
         this.setFormGroupValidation();
         this.onChangePositions();
-        this.prefillAccountingData(this.accountingData);
+        this.prefillAccountingData(this.accountingData, formGroup?.currentValue.value.positions[0].id);
         if (this.formPositions.at(0)) {
           this.addPositionRecurringHandlers(this.formPositions.at(0));
         }
@@ -221,16 +221,19 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     }, 0);
   }
 
-  private prefillAccountingData(accounting: JournalEntryAccounting): void {
-    const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
-    if (year) {
-      this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
-      this.updateVatReturnDateForAllPositions();
+  private prefillAccountingData(accounting: JournalEntryAccounting, id: number): void {
+    if (!id) {
+      const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
+      if (year) {
+        this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+        this.updateVatReturnDateForAllPositions();
+      }
+      if (month) {
+        this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+        this.updateVatReturnDateForAllPositions();
+      }
     }
-    if (month) {
-      this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
-      this.updateVatReturnDateForAllPositions();
-    }
+
     if (accounting?.serviceDateStart) {
       this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
     }
