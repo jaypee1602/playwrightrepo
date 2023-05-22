@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: user rights: +Nutzer dropdown [DWA-611]
 - fix: workflow: display error of preliminary VAT return dates for scheduled payment instances [DWA-612]
+- fix: login page is not loading [DWA-781]
 
 ## [3.10.0] - 2023-05-11
 ### Added
