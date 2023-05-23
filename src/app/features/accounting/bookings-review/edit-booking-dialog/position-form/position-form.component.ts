@@ -33,6 +33,7 @@ import { AccountService, FormService, NotificationService, RefObjectService } fr
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
+import currency from 'currency.js';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
@@ -176,17 +177,14 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     }
 
     const result =
-      (positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0) !==
-      positionControls?.betrag?.value;
+      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+      currency(positionControls?.betrag?.value).value;
 
     return result;
   }
 
   public checkNettoAndUstSum(positionControls) {
-    if (
-      Number(positionControls?.netto?.value) + Number(positionControls?.ust?.value || 0) !==
-      Number(positionControls?.betrag?.value)
-    ) {
+    if (this.showBruttoSumUpError(positionControls)) {
       this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
     } else {
       this.setErrorsForNettoAndUstSumUp(positionControls, null);
