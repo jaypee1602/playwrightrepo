@@ -33,12 +33,12 @@ import { AccountService, FormService, NotificationService, RefObjectService } fr
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
+import currency from 'currency.js';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
 // eslint-disable-next-line import/no-cycle
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
-import currency from 'currency.js';
 
 @UntilDestroy()
 @Component({
