@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]
+- feat: site logo should be clickable [DWA-615]
 ### Fixed
 - fix: user rights: +Nutzer dropdown [DWA-611]
 - fix: workflow: display error of preliminary VAT return dates for scheduled payment instances [DWA-612]
