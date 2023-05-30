@@ -73,7 +73,7 @@ readinessProbe:
 
 resources:
   limits:
-    cpu: 10m
+    cpu: 500m
     memory: 10Mi
   requests:
     cpu: 10m

@@ -5,8 +5,8 @@
   </angular-org-chart>
 
 
-  <ng-template #nodeTemplate let-node>
-    <div class="chart-node">
+  <ng-template #nodeTemplate let-node >
+    <div class="chart-node" (click)="navigateToTab(node)">
       <div class="ref-icon">
           <i class="{{node?.icon}}"></i>
       </div>

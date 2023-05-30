@@ -3,6 +3,7 @@
   <do-dashboard-chart-widget
     *ngFor="let data of refObjectsWinAmounts$ | async"
     [title]="data?.refObjectId | refObjectName"
+    [refObjectId]="data?.refObjectId"
     [chartData]="data"
     [isLoading]="isRefObjectsWinAmountsLoading$ | async"
     borderColor="#065955"
