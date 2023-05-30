@@ -2,6 +2,8 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { UtilsService } from '@app/core/services';
 import { ChartConfiguration, CoreChartOptions } from 'chart.js';
 import { _DeepPartialObject } from 'chart.js/types/utils';
+import { Router } from '@angular/router';
+import { routesList } from '@app/constants';
 import { LINE_CHART_OPTION } from './chart-constants';
 
 export interface AmountChartData {
@@ -22,6 +24,8 @@ export interface AmountChartData {
 export class DashboardChartWidgetComponent implements OnInit, OnChanges {
   @Input() public title: string;
 
+  @Input() public refObjectId: number;
+
   @Input() public borderColor: string;
 
   @Input() public backgroundColor: string;
@@ -38,7 +42,7 @@ export class DashboardChartWidgetComponent implements OnInit, OnChanges {
 
   readonly currentYear = this.utilsService.currentYearAsNumber();
 
-  constructor(private utilsService: UtilsService) {}
+  constructor(private utilsService: UtilsService, private router: Router) {}
 
   public ngOnInit(): void {
     this.lineChartOptions = LINE_CHART_OPTION;
@@ -76,5 +80,11 @@ export class DashboardChartWidgetComponent implements OnInit, OnChanges {
     const { yearRatePeriod } = chartData;
     const amounts = yearRatePeriod?.amounts;
     return amounts[amounts.length - 1] >= amounts[amounts.length - 2];
+  }
+
+  public navigateToTab() {
+    if (this.refObjectId) {
+      this.router.navigate([`${routesList.dashboard}/${this.refObjectId}`]);
+    }
   }
 }

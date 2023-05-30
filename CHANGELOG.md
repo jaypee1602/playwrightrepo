@@ -14,16 +14,27 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased - 
+## Unreleased -
 ### Added
-- feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]
 - feat: site logo should be clickable [DWA-615]
+- feat: as a user, I want the cards and orgchart elements to be clickable [DWA-850]
+
+### Fixed
+- fix: matching with contracts [DWA-802]
+- fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
+
+## [3.11.1] - 2023-05-23
+### Fixed
+- fix: login page is not loading (hot fix) [DWA-781]
+
+## [3.11.0] - 2023-05-22
+### Added
+- feat: move Bankverbindung/Kassenbücher to navigation item Finanzen [DWA-816]
+
 ### Fixed
 - fix: user rights: +Nutzer dropdown [DWA-611]
 - fix: workflow: display error of preliminary VAT return dates for scheduled payment instances [DWA-612]
-- fix: matching with contracts [DWA-802]
-- fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
 - fix: login page is not loading [DWA-781]
 
 ## [3.10.0] - 2023-05-11
