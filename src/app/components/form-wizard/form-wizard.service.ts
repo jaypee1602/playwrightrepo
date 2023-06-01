@@ -71,6 +71,7 @@ export class FormWizardService {
         this.storeService.removePersisted(STORED_WIZARD_DATA);
       } else {
         this.updateWizardExpirationDate();
+        this.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, false);
       }
     }
   }

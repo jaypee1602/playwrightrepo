@@ -1,5 +1,5 @@
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { BankAccessComponent } from '@app/components/form-wizard/bank-access/bank-access.component';
 import { CreateRefObjectComponent } from '@app/components/form-wizard/create-ref-object/create-ref-object.component';
 import { CreateUserComponent } from '@app/components/form-wizard/create-user/create-user.component';
@@ -23,7 +23,7 @@ import { FormWizardService } from './form-wizard.service'; // eslint-disable-lin
   templateUrl: './form-wizard.component.html',
   styleUrls: ['./form-wizard.component.scss'],
 })
-export class FormWizardComponent implements OnInit, OnDestroy {
+export class FormWizardComponent implements OnInit {
   @ViewChild('stepper') stepper: ProgressbarComponent;
 
   @ViewChild('createRefObjectComponent') createRefObjectComponent: CreateRefObjectComponent;
@@ -148,10 +148,6 @@ export class FormWizardComponent implements OnInit, OnDestroy {
     if (value) {
       this.stepper.next();
     }
-  }
-
-  ngOnDestroy(): void {
-    this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, false);
   }
 
   onBankAccessForUser() {
