@@ -53,7 +53,7 @@ export class OrganizationChartComponent implements OnInit {
         id: refObj.id,
         onClick: () => {
           this.navigateToTab(refObj);
-        }
+        },
       });
     });
     const arrayToTree = (arr, parent = 1) =>
