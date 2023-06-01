@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.12.0] - 2023-06-01
+### Added
+- feat: workflow/booking review: editing the amounts in modal [DWA-763]
+
 ## [3.11.1] - 2023-05-23
 ### Fixed
 - fix: login page is not loading (hot fix) [DWA-781]

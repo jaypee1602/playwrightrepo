@@ -33,6 +33,7 @@ import { AccountService, FormService, NotificationService, RefObjectService } fr
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
+import currency from 'currency.js';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
@@ -170,6 +171,38 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.onPositionsChanges(this.form);
   }
 
+  public showBruttoSumUpError(positionControls): boolean {
+    if (!positionControls?.betrag?.touched) {
+      return false;
+    }
+
+    const result =
+      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+      currency(positionControls?.betrag?.value).value;
+
+    return result;
+  }
+
+  public checkNettoAndUstSum(positionControls) {
+    if (this.showBruttoSumUpError(positionControls)) {
+      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
+    } else {
+      this.setErrorsForNettoAndUstSumUp(positionControls, null);
+    }
+  }
+
+  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
+    positionControls?.ust?.setErrors(error);
+    positionControls?.taxBookingAccountId?.setErrors(error);
+    positionControls?.netto?.setErrors(error);
+    positionControls?.betrag?.setErrors(error);
+
+    positionControls?.netto?.markAsTouched();
+    positionControls?.ust?.markAsTouched();
+    positionControls?.taxBookingAccountId?.markAsTouched();
+    positionControls?.betrag?.markAsTouched();
+  }
+
   public onFormSubmit(): void {
     const { positions } = this.form.value;
     if (this.form.valid) {
@@ -215,10 +248,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public changeNetto(netto: number, index: number): void {
     this.positionService.changeNetto(netto, index);
-  }
-
-  public changeUst(value: number, index: number): void {
-    this.positionService.changeUst(value, index);
   }
 
   public changeBetrag(betrag: number, index: number): void {
