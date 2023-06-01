@@ -26,7 +26,9 @@
       <header class="header">
         <mat-toolbar color="primary">
           <div class="logo">
-           <img src="../../../assets/icons/logo.svg" alt="do24">
+            <a routerLink="/{{routesList.dashboard}}">
+              <img src="../../../assets/icons/logo.svg" alt="do24">
+            </a>
           </div>
           <div class="menu-holder">
             <div class="menu" *ngIf="!(isHandset$ | async)">

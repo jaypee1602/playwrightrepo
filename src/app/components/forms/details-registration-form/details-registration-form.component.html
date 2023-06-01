@@ -23,12 +23,13 @@
             <div class="col-sm-3">
               <do-number-input
                 class="full-width-field"
-                label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
-                formControlName="netto"
+                label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
+                formControlName="betrag"
                 [decimal]="true"
-                (drop)="changeNetto($event.target.value, i);"
-                (paste)="changeNetto($event.target.value, i);"
-                (input)="changeNetto($event.target.value, i);"
+                [value]="position.controls.betrag.value"
+                (drop)="changeBetrag($event.target.value, i)"
+                (paste)="changeBetrag($event.target.value, i)"
+                (input)="changeBetrag($event.target.value, i); checkNettoAndUstSum(position?.controls)"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
@@ -44,7 +45,7 @@
                   [taxGroupType]="isApplicableForReverseCharge && isIncomingInvoice?
                     i > 0 ? taxAccountGroupType.INCOMING : taxAccountGroupType.ALL
                     : taxAccountGroupType.OUTGOING"
-                  (taxAccountChange)="changeTaxRate($event, i)"
+                  (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(position?.controls)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
               </div>
@@ -53,9 +54,7 @@
                   [decimal]="true"
                   label="{{'journalEntry.ust2' | translate}}*"
                   class="full-width-field no-wrap"
-                  (drop)="changeUst($event.target.value, i)"
-                  (paste)="changeUst($event.target.value, i)"
-                  (input)="changeUst($event.target.value, i)"
+                  (input)="checkNettoAndUstSum(position?.controls)"
                   formControlName="ust"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled
                   || isReverseChargeValuesArray[i]
@@ -67,13 +66,12 @@
               <div class="col-sm-3">
                 <do-number-input
                   class="full-width-field"
-                  label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
-                  formControlName="betrag"
+                  label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
+                  formControlName="netto"
                   [decimal]="true"
-                  [value]="position.controls.betrag.value"
-                  (drop)="changeBetrag($event.target.value, i)"
-                  (paste)="changeBetrag($event.target.value, i)"
-                  (input)="changeBetrag($event.target.value, i)"
+                  (drop)="changeNetto($event.target.value, i);"
+                  (paste)="changeNetto($event.target.value, i);"
+                  (input)="changeNetto($event.target.value, i); checkNettoAndUstSum(position?.controls)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-number-input>
               </div>
@@ -91,6 +89,16 @@
                   matTooltip="{{'actions.remove' | translate}}">
             <i class="mi-delete"></i>
           </button>
+        </div>
+      </div>
+      <div
+        *ngIf="showBruttoSumUpError(position.controls)"
+        class="col-sm-10 mb-3">
+        <div class="row">
+          <div class="brutto-calculation-error">
+            <i class="mi-warning"></i>
+            <p translate>infoUnit.bruttoCalculationError</p>
+          </div>
         </div>
       </div>
 

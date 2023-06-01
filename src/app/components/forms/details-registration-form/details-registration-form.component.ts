@@ -18,6 +18,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 import { TranslateService } from '@ngx-translate/core';
 import { MatCheckboxChange } from '@angular/material/checkbox';
+import currency from 'currency.js';
 
 @UntilDestroy()
 @Component({
@@ -178,6 +179,38 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     }
   }
 
+  public showBruttoSumUpError(positionControls): boolean {
+    if (!positionControls?.betrag?.touched) {
+      return false;
+    }
+
+    const result =
+      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+      currency(positionControls?.betrag?.value).value;
+
+    return result;
+  }
+
+  public checkNettoAndUstSum(positionControls) {
+    if (this.showBruttoSumUpError(positionControls)) {
+      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
+    } else {
+      this.setErrorsForNettoAndUstSumUp(positionControls, null);
+    }
+  }
+
+  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
+    positionControls?.ust?.setErrors(error);
+    positionControls?.taxBookingAccountId?.setErrors(error);
+    positionControls?.netto?.setErrors(error);
+    positionControls?.betrag?.setErrors(error);
+
+    positionControls?.netto?.markAsTouched();
+    positionControls?.ust?.markAsTouched();
+    positionControls?.taxBookingAccountId?.markAsTouched();
+    positionControls?.betrag?.markAsTouched();
+  }
+
   private setFormGroupValidation(): void {
     const positionsArray = this.formPositions.getRawValue();
     positionsArray.forEach((item, i) => {
@@ -288,12 +321,6 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
   }
 
-  public changeUst(value: number, index: number): void {
-    const netto = this.formPositions.at(index).get('netto').value;
-    const betrag = +(+value + (+netto || 0)).toFixed(2);
-    this.setValue('betrag', betrag, index);
-  }
-
   public addPositionValidationHandlers(formGroup: AbstractControl): void {
     // notifying conditional validator that the dependent field was changed
     formGroup
@@ -355,14 +382,11 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   public changeNetto(netto: number, index: number): void {
     if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
       this.setValue('ust', 0, index);
-      this.setValue('betrag', netto, index);
-    } else {
-      const taxBookingAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-      const { value } = this.getTaxRate(index, taxBookingAccountId);
-      const ustValue = this.bookingCalculationService.calculateUst(netto, value);
-      const betrag = +((+netto || 0) + (+ustValue || 0)).toFixed(2);
-      this.setValue('ust', ustValue, index);
-      this.setValue('betrag', betrag, index);
+    }
+    const nettoToCurrency = currency(netto).value;
+    const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
+    if (nettoToCurrency > betrag) {
+      this.setValue('netto', betrag, index);
     }
   }
 
@@ -371,10 +395,13 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setValue('ust', 0, index);
       this.setValue('netto', betrag, index);
     } else {
+      const betragToCurrency = currency(betrag).value;
       const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
-      const taxRateValue = this.getTaxRate(index, taxBookingAccountId)?.value;
-      const netto = +(+betrag / (1 + taxRateValue)).toFixed(2);
-      const ustValue = this.bookingCalculationService.calculateUst(netto, taxRateValue);
+      const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
+      const ustValue = currency(betragToCurrency * taxRateValue).value;
+      const netto =
+        currency(betragToCurrency - ustValue).value >= 0 ? currency(betragToCurrency - ustValue).value : 0;
+
       this.setValue('ust', ustValue, index);
       this.setValue('netto', netto, index);
     }
@@ -383,16 +410,19 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   public changeTaxRate(id: string | number, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
-    if (netto) {
-      if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
-        this.setValue('ust', 0, index);
-        this.setValue('betrag', netto, index);
-      } else {
-        const ust = this.bookingCalculationService.calculateUst(netto, value);
-        this.setValue('ust', ust, index);
-        const betrag = +(+netto + +ust).toFixed(2);
-        this.setValue('betrag', betrag, index);
-      }
+    const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
+
+    if (
+      netto &&
+      this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)
+    ) {
+      this.setValue('ust', 0, index);
+      this.setValue('netto', betrag, index);
+    } else if (betrag) {
+      const ust = currency(betrag * value).value;
+      this.setValue('ust', ust, index);
+      const calculatedNetto = currency(betrag - ust).value;
+      this.setValue('netto', calculatedNetto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
   }

@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+
+######################################################################
+# @author      : Frank Förster (f.foerster@do24.eu)
+# @file        : deploy
+# @created     : Friday Apr 14, 2023 22:08:36 CEST
+#
+# @description : Manual deployment script before we have it in CI/CD
+######################################################################
+
+_error()
+{
+    echo "Error at: ${1} while executing '${2}'" >&2
+}
+
+trap '_error "${LINENO}" "${BASH_COMMAND}"' ERR
+
+set -euo pipefail
+
+if [ "${DEBUG:=false}" == "true" ]
+then
+    set -x
+fi
+
+: "${TIMEOUT:=5m0s}"
+: "${IMAGE_VERSION:="$(git describe --tags)"}"
+
+if [ "${ACTION:="diff"}" == "deploy" ]
+then
+    declare -a helm_action_args=(
+        upgrade --install --atomic --debug --timeout "${TIMEOUT}"
+    )
+elif [ "${ACTION}" == "dry-run" ]
+then
+    declare -a helm_action_args=(
+        upgrade --install --atomic --debug --timeout "${TIMEOUT}" --dry-run
+    )
+else
+    declare -a helm_action_args=(
+        diff upgrade --allow-unreleased
+    )
+fi
+
+context="$(kubectl config current-context)"
+
+helm "${helm_action_args[@]}" --namespace "do24-core" \
+    --values "deployment/helm/values-${context}.yaml" \
+    --set image.version="${IMAGE_VERSION}" \
+    "f" deployment/helm/
