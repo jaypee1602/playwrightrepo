@@ -1,0 +1,75 @@
+<div class="wizard-initial">
+  <div class="info">
+    <h3 class="title" translate>wizard.step1.header</h3>
+    <p class="description" translate>wizard.step1.description</p>
+    <ul>
+      <li (click)="selectForm(refObjectType.RefPerson)">
+        <div class="wizard-button" [ngClass]="{'selected': selectedType === refObjectType.RefPerson}">
+          <i class="mi-user"></i>
+          <h3 translate>views.refObject.person</h3>
+        </div>
+      </li>
+      <li (click)="selectForm(refObjectType.RefEnterprise);">
+        <div class="wizard-button" [ngClass]="{'selected': selectedType === refObjectType.RefEnterprise}">
+          <i class="icon-company"></i>
+          <h3 translate>views.refObject.enterprise</h3>
+        </div>
+      </li>
+      <li (click)="selectForm(refObjectType.RefEstate)">
+        <div class="wizard-button" [ngClass]="{'selected': selectedType === refObjectType.RefEstate}">
+          <i class="mi-home"></i>
+          <h3 translate>views.refObject.estate</h3>
+        </div>
+      </li>
+    </ul>
+    <form *ngIf="selectedType === refObjectType.RefPerson" [formGroup]="form">
+      <h3 class="title" translate>wizard.step1.personQuestion</h3>
+      <div class="form-wrap">
+        <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
+          <mat-label translate>views.refObject.firstName</mat-label>
+          <input
+            matInput
+            type="tel"
+            formControlName="firstName"
+            placeholder="{{ 'views.refObject.firstName' | translate }}"/>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
+          <mat-label translate>basicEntities.name</mat-label>
+          <input
+            matInput
+            type="tel"
+            formControlName="lastName"
+            placeholder="{{ 'basicEntities.name' | translate }}"/>
+        </mat-form-field>
+      </div>
+    </form>
+
+    <form *ngIf="selectedType === refObjectType.RefEnterprise"  [formGroup]="form">
+      <h3 class="title" translate>wizard.step1.enterpriseQuestion</h3>
+      <div class="form-wrap">
+        <mat-form-field appearance="outline" class="full-width-field">
+          <mat-label translate>basicEntities.name</mat-label>
+          <input
+            matInput
+            type="tel"
+            formControlName="name"
+            placeholder="{{ 'basicEntities.name' | translate }}"/>
+        </mat-form-field>
+      </div>
+    </form>
+    <form *ngIf="selectedType === refObjectType.RefEstate"  [formGroup]="form">
+      <h3 class="title" translate>wizard.step1.estateQuestion</h3>
+      <div class="form-wrap">
+        <mat-form-field appearance="outline" class="full-width-field">
+          <mat-label translate>basicEntities.name</mat-label>
+          <input
+            matInput
+            type="tel"
+            formControlName="name"
+            placeholder="{{ 'basicEntities.name' | translate }}"/>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+</div>

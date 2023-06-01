@@ -27,6 +27,7 @@ import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor'
 import { WINDOW_PROVIDERS } from './core/services/window.service';
 import { ManageHttpInterceptor } from './core/interceptors/manage-http.interceptor';
 import { OldDashboardModule } from './features/dashboard/dashboard.module';
+import { FormWizardModule } from './components/form-wizard/form-wizard.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -48,6 +49,7 @@ import { OldDashboardModule } from './features/dashboard/dashboard.module';
     OtelColExporterModule,
     CompositePropagatorModule,
     JaegerHttpTracePropagatorModule,
+    FormWizardModule,
   ],
   providers: [
     InitGuard,

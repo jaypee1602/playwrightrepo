@@ -1,0 +1,88 @@
+:host {
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+
+    max-height: 420px;
+    overflow-x: auto;
+    margin: auto;
+
+    .success {
+        width: 384px;
+    }
+
+    .text-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        .title {
+            font-size: 14px;
+            line-height: 21px;
+            letter-spacing: 0.2px;
+            font-family: "EuclidSquareMediumWebS", sans-serif;
+            color: #022624;
+            margin-bottom: 16px;
+            max-width: 340px;
+            text-align: center;
+        }
+
+        .description {
+            font-size: 12px;
+            line-height: 18px;
+            letter-spacing: 0.2px;
+            font-family: "EuclidSquareRegularWebS", sans-serif;
+            color: #364040;
+            margin-bottom: 0;
+            text-align: center;
+            max-width: 360px;
+        }
+    }
+
+
+    .select-with-data {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        max-width: 384px;
+
+        .selector {
+            width: 100%;
+        }
+
+        .selected-items {
+            width: 100%;
+        }
+
+    }
+}
+
+::ng-deep {
+    mat-option {
+      &.wizard-data-select {
+        &>.mat-pseudo-checkbox {
+          margin-top: 15px;
+        }
+  
+        &.mat-option-custom {
+          height: auto !important;
+          display: flex !important;
+          align-items: flex-start !important;
+  
+          &:not(:last-of-type) {
+            margin-bottom: 5px !important;
+          }
+        }
+      }
+    }
+}

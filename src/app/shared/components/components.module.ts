@@ -33,6 +33,7 @@ import { FilePreviewComponent } from './file-preview/file-preview.component';
 import { DocumentActivitiesComponent } from './document-activities/document-activities.component';
 import { DashboardChartWidgetComponent } from './dashboard-chart-widget/dashboard-chart-widget.component';
 import { TooltipComponent } from './tooltip/tooltip.component';
+import { MessagesComponent } from './messages/messages.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -48,6 +49,7 @@ const COMPONENTS_TO_EXPORT = [
   FilePreviewComponent,
   DocumentActivitiesComponent,
   DashboardChartWidgetComponent,
+  MessagesComponent,
 ];
 
 @NgModule({
