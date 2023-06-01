@@ -6,6 +6,8 @@ import { RefObjectService } from '@app/core/services';
 import { NodeTypeIds, RefObject } from '@app/core/models';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'angular13-organization-chart/src/app/modules/org-chart/tree-node';
+import { routesList } from '@app/constants';
+import { Router } from '@angular/router';
 
 @UntilDestroy()
 @Component({
@@ -23,7 +25,11 @@ export class OrganizationChartComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
-  constructor(private refObjectService: RefObjectService, private translateService: TranslateService) {}
+  constructor(
+    private refObjectService: RefObjectService,
+    private translateService: TranslateService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     this.createChartTree();
@@ -41,10 +47,13 @@ export class OrganizationChartComponent implements OnInit {
         description: this.getNodeCategory(refObj.nodeType),
         name: this.getNodeName(refObj),
         cssClass: 'node-block',
-        css: 'box-shadow: 1px 2px 4px 0px #0000001A !important',
+        css: 'box-shadow: 1px 2px 4px 0px #0000001A !important;cursor:pointer',
         icon: this.refObjectService.getRefObjectIcon(refObj.id),
         parentIds,
         id: refObj.id,
+        onClick: () => {
+          this.navigateToTab(refObj);
+        },
       });
     });
     const arrayToTree = (arr, parent = 1) =>
@@ -77,5 +86,9 @@ export class OrganizationChartComponent implements OnInit {
         return false;
       }
     }
+  }
+
+  public navigateToTab(node: RefObject) {
+    this.router.navigate([`${routesList.dashboard}/${node.id}`]);
   }
 }

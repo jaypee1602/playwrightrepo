@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]
 - feat: site logo should be clickable [DWA-615]
+- feat: as a user, I want the cards and orgchart elements to be clickable [DWA-850]
 
 ## [3.11.1] - 2023-05-23
 ### Fixed

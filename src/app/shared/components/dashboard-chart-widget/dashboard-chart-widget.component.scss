@@ -16,6 +16,7 @@
 
   }
 
+
   &_amount {
     font-size: 18px;
     color: #022624;
@@ -127,6 +128,10 @@
     animation: ghost-loading 1s linear infinite alternate;
     border-radius: 5px;
   }
+}
+
+.cursorPointer {
+  cursor: pointer;
 }
 
 @keyframes ghost-loading {
