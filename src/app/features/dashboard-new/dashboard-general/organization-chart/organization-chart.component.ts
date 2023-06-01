@@ -47,10 +47,13 @@ export class OrganizationChartComponent implements OnInit {
         description: this.getNodeCategory(refObj.nodeType),
         name: this.getNodeName(refObj),
         cssClass: 'node-block',
-        css: 'box-shadow: 1px 2px 4px 0px #0000001A !important',
+        css: 'box-shadow: 1px 2px 4px 0px #0000001A !important;cursor:pointer',
         icon: this.refObjectService.getRefObjectIcon(refObj.id),
         parentIds,
         id: refObj.id,
+        onClick: () => {
+          this.navigateToTab(refObj);
+        },
       });
     });
     const arrayToTree = (arr, parent = 1) =>
