@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.12.0] - 2023-06-01
 ### Added
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]
+- feat: site logo should be clickable [DWA-615]
 
 ## [3.11.1] - 2023-05-23
 ### Fixed
