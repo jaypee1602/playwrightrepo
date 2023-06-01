@@ -1,0 +1,10 @@
+<div class="progress-bar-header">
+  <span>Schritt {{selectedIndex + 1}} von {{steps.length}}:</span> {{selected.label}}
+</div>
+<ul class="steps-list">
+  <li
+    *ngFor="let step of steps; let i = index"
+    [ngClass]="{'selected': selectedIndex === i, 'completed': i < selectedIndex}">
+  </li>
+</ul>
+<ng-container [ngTemplateOutlet]="selected?.content"></ng-container>

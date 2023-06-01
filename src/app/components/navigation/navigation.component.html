@@ -141,12 +141,15 @@
           </div>
 
           <div class="nav-right">
+            <button class="btn medium btn--light wizard-button" (click)="openWizardComponent()" translate>wizard.createStructure</button>
+
             <do-file-upload-container
               class="file-upload"
               *ngIf="!(isHandset$ | async)"
               [isButtonView]="true"
               [disabled]="!(canUpload$ | async)">
             </do-file-upload-container>
+
             <do-tasks-notifications
               #tasksNotificationsComponent
               *ngIf="isUserAdmin$ | async"

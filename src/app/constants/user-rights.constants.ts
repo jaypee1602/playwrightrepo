@@ -1,4 +1,4 @@
-import { UserRefObjPermissionsEnum } from '@app/core/models';
+import { UserPermissionsEnum, UserRefObjPermissionsEnum } from '@app/core/models';
 
 export const RIGHTS_FOR_FILE_UPLOAD = [UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT];
 
@@ -7,7 +7,6 @@ export const RIGHTS_FOR_PRE_ASCERTAINMENT = [
   UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
   UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT,
   UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE,
-  UserRefObjPermissionsEnum.INFO_UNIT_APPROVE_PAYMENT,
 ];
 
 export const RIGHTS_FOR_ASCERTAINMENT = [
@@ -69,4 +68,11 @@ export const CONTRACT_RIGHTS_FOR_APPROVE_PAYMENT = [UserRefObjPermissionsEnum.CO
 export const CATEGORIES_RIGHTS = [
   ...INCOMING_INVOICE_RIGHTS_FOR_PRE_ASCERTAINMENT,
   ...CONTRACT_RIGHTS_FOR_PRE_ASCERTAINMENT,
+];
+
+export const USER_RIGHTS = [
+  UserPermissionsEnum.READ,
+  UserPermissionsEnum.WRITE,
+  UserPermissionsEnum.CREATE,
+  UserPermissionsEnum.DELETE,
 ];
