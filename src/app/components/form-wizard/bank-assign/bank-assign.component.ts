@@ -1,5 +1,5 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
 import { getPaymentsAll } from '@app/core/entities';
 import { State } from '@app/core/store';
@@ -38,7 +38,7 @@ export class BankAssignComponent implements OnInit {
 
   ngOnInit(): void {
     this.accountsForm = this.formBuilder.group({
-      bankAccounts: [null],
+      bankAccounts: [null, Validators.required],
     });
 
     this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts: any) => {

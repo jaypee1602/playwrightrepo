@@ -150,4 +150,10 @@ export class FormWizardService {
     const wizardData = JSON.parse(this.getWizardDataFromStore());
     return wizardData[STORED_WIZARD_REF_OBJECT];
   }
+
+  public removeRefObjectFromLocalStorage(refObjectId: number): void {
+    if (this.getRefObjectId() === refObjectId) {
+      this.storeService.removePersisted(STORED_WIZARD_DATA);
+    }
+  }
 }

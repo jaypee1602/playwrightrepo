@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
 import { WizardStep } from '@app/constants/wizard.constants';
 import { getUsersRights } from '@app/core/entities';
@@ -59,9 +59,9 @@ export class CreateUserComponent implements OnInit {
     add.push(
       this.fb.group({
         id: [null],
-        firstName: [],
-        lastName: [],
-        email: [],
+        firstName: [null, Validators.required],
+        lastName: [null, Validators.required],
+        email: [null, [Validators.required, Validators.email]],
       }),
     );
   }
