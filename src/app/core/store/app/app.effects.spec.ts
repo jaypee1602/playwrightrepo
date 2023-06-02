@@ -4,6 +4,7 @@ import { cold } from 'jest-marbles';
 import { Observable, of } from 'rxjs';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NotificationService } from '@app/core/services';
+import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
 import { authSuccess } from '@app/core/store/auth';
 import { EntityActions } from '@app/core/entities';
 import { generateMockUser, User } from '@app/core/models';
@@ -12,9 +13,11 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { Action } from '@ngrx/store';
 import { AppEffects } from './app.effects';
+import {MatDialog} from "@angular/material/dialog";
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
+  let formWizardService: FormWizardService;
   let actions$: Observable<Action>;
   let effects: AppEffects;
 
@@ -35,11 +38,20 @@ describe('AppEffects', () => {
             open: jest.fn(),
           },
         },
+        {
+          provide: FormWizardService,
+          useValue: {},
+        },
+        {
+          provide: MatDialog,
+          useValue: {},
+        }
       ],
       imports: [MatSnackBarModule, TranslateModule.forRoot()],
     });
 
     notificationService = TestBed.inject(NotificationService);
+    formWizardService = TestBed.inject(FormWizardService);
     effects = TestBed.inject(AppEffects);
   });
 
