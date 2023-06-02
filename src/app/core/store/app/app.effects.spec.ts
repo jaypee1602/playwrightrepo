@@ -11,8 +11,8 @@ import { MyUserLoad, MyUserLoadSuccess, MyUserRightsLoad } from '@app/core/store
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { Action } from '@ngrx/store';
-import { AppEffects } from './app.effects';
 import { MatDialog } from '@angular/material/dialog';
+import { AppEffects } from './app.effects';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
