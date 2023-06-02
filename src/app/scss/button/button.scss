@@ -58,6 +58,9 @@
       padding: list-to-rem(10px 16px);
     }
   }
+  &:focus {
+    box-shadow: none;
+  }
 }
 
 .btn:disabled {
