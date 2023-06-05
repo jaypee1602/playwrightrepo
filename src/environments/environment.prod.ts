@@ -9,12 +9,12 @@ const traceUrl = '';
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
   console.warn('namespaceId', namespaceId);
-  console.warn('baseName', baseName);
   console.warn('baseUrl', baseUrl);
-  if (baseUrl == 'FAKE_NOT_IN_USE' || namespaceId) {
+  if (baseUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
   console.warn('baseUrl', baseUrl);
+  console.warn('===============');
   return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
