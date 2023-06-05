@@ -1,0 +1,19 @@
+<div [ngSwitch]="messageType" class="wrapper">
+
+  <div *ngSwitchCase="messageTypes.Success" class="message success">
+    <i *ngIf="withIcon" class="mi-circle-check success-icon"></i>
+    <div>
+      <h4 *ngIf="title" class="title">{{ title }}</h4>
+      <p *ngIf="description" class="description">{{ description }}</p>
+    </div>
+  </div>
+
+  <div *ngSwitchCase="messageTypes.Warning" class="message warning">
+    <i *ngIf="withIcon" class="mi-warning warning-icon"></i>
+    <div>
+      <h4 *ngIf="title" class="title">{{ title }}</h4>
+      <p *ngIf="description" class="description">{{ description }}</p>
+    </div>
+  </div>
+
+</div>

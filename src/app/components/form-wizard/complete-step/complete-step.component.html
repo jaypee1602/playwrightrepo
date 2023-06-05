@@ -1,0 +1,33 @@
+<div class="wrapper">
+    <div class="titles">
+        <div class="success-icon-wrapper">
+            <i class="mi-check success-icon"></i>
+        </div>
+
+        <h2 class="complete-title" translate>wizard.complete.title</h2>
+
+        <p class="complete-description" translate>wizard.complete.description</p>
+    </div>
+
+    <div class="info">
+        <h3 class="info-title" translate>wizard.complete.info</h3>
+        <div class="info-content">
+            <div class="content-item" (click)="startWizardFromScratch()">
+                <span class="content-text" translate>wizard.complete.createMoreUnits</span>
+                <i class="mi-arrow-right content-icon"></i>
+            </div>
+            <div class="content-item" (click)="openDocumentUploadForm()">
+                <span class="content-text" translate>wizard.complete.uploadDocuments</span>
+                <i class="mi-arrow-right content-icon"></i>
+            </div>
+            <div class="content-item" importBank (click)="onBankImport()">
+                <span class="content-text" translate>wizard.complete.addBanks</span>
+                <i class="mi-arrow-right content-icon"></i>
+            </div>
+            <div class="content-item" (click)="goToUserRightsPage()">
+                <span class="content-text" translate>wizard.complete.manageUsersAndRights</span>
+                <i class="mi-arrow-right content-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>

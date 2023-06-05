@@ -8,7 +8,7 @@ const traceUrl = '';
 
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
-  if (baseUrl == 'FAKE_NOT_IN_USE' || namespaceId) {
+  if (baseUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
   return env.API_URL || baseUrl + '/' + apiVersion;

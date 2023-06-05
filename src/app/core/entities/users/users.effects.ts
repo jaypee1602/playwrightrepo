@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { of } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { select, Store } from '@ngrx/store';
@@ -80,6 +80,21 @@ export class UsersEffects {
           catchError((error) => of(UsersActions.UpsertUserFail({ error }))),
         ),
       ),
+    ),
+  );
+
+  UpsertBatchUser$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.UpsertBatchUser),
+      map(({ users }) => {
+        return users.map((user) => this.usersApiService.upsertUser(user));
+      }),
+      mergeMap((users) => {
+        return forkJoin(users).pipe(
+          map((newUsers) => UsersActions.UpsertBatchUserSuccess({ users: newUsers })),
+          catchError((error) => of(UsersActions.UpsertUserFail({ error }))),
+        );
+      }),
     ),
   );
 

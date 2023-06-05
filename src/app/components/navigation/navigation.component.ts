@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { UserService } from '@app/core/services/user.service';
 import { canUpload, isMyUserAdmin } from '@app/core/store/my-user';
 import { routesList } from '@app/constants';
-import { TenantsService } from '@app/core/services';
+import { RefObjectService, TenantsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { filter, map, withLatestFrom } from 'rxjs/operators';
@@ -14,6 +14,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
+import { FormWizardService } from '../form-wizard/form-wizard.service';
 
 @UntilDestroy()
 @Component({
@@ -40,6 +41,8 @@ export class NavigationComponent implements OnInit {
 
   @ViewChild('drawer') drawer: MatSidenav;
 
+  private isMyUserAdmin = false;
+
   constructor(
     private readonly store: Store<State>,
     private readonly userService: UserService,
@@ -48,6 +51,8 @@ export class NavigationComponent implements OnInit {
     private readonly breakpointObserver: BreakpointObserver,
     private router: Router,
     private authFacadeService: AuthFacadeService,
+    private formWizardService: FormWizardService,
+    private refObjectService: RefObjectService,
   ) {
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
@@ -60,6 +65,17 @@ export class NavigationComponent implements OnInit {
 
   ngOnInit(): void {
     this.closeSidenavOnNavigation();
+
+    this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
+      this.isMyUserAdmin = isUserAdmin;
+    });
+
+    if (
+      this.formWizardService.getWizardFormOpenState() ||
+      (this.isMyUserAdmin && !this.refObjectService.refObjects.length)
+    ) {
+      this.openWizardComponent();
+    }
   }
 
   onSelectTenant(tenant: string): void {
@@ -92,5 +108,9 @@ export class NavigationComponent implements OnInit {
           this.authFacadeService.logoutUser();
         }
       });
+  }
+
+  public openWizardComponent(): void {
+    this.formWizardService.openWizardComponent();
   }
 }

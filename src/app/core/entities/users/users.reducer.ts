@@ -1,6 +1,6 @@
-import { Action, createReducer, on } from '@ngrx/store';
-import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { User, UserRights } from '@app/core/models';
+import { EntityAdapter, EntityState, createEntityAdapter } from '@ngrx/entity';
+import { Action, createReducer, on } from '@ngrx/store';
 import { UsersActions } from './users.actions';
 
 export interface UsersState extends EntityState<User> {
@@ -53,6 +53,7 @@ const reducer = createReducer(
   on(UsersActions.UpsertUserSuccess, UsersActions.CreateUserWithRightsCloningSuccess, (state, { user }) =>
     adapter.upsertOne(user, { ...state }),
   ),
+  on(UsersActions.UpsertBatchUserSuccess, (state, { users }) => adapter.upsertMany(users, { ...state })),
   on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
   on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({
     ...state,

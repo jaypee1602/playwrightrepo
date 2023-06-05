@@ -166,10 +166,75 @@ export const en = {
       und der Zahlungsvorgang abgebrochen. Probiere es
       erneut oder Zahle den Beleg anderweitig und markiere
       ihn als “anderweitig bezahlt” über das Menü.`,
-    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung 
+    paymentInTooltip: `Die Transaktion befindet sich aktuell in Bearbeitung
       bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
+  },
+  wizard: {
+    initialPageTitle: 'Behalte immer den Überblick und mach’s dir einfach.',
+    initialPageDescription: `Vermögensverwaltung, Finanzen und Buchhaltung können kompliziert sein,
+      vor allem, wenn man nicht alles an einem Ort hat. Wir können das und
+      richten dich innerhalb weniger Schritte gemeinsam ein.`,
+    getStarted: 'Jetzt loslegen',
+    continueLater: 'Später weitermachen',
+    createStructure: 'Struktur anlegen',
+    step1: {
+      title: 'Einheit anlegen',
+      header: 'Was für eine Einheit möchtest du Anlegen?',
+      description: `Bei Einheiten handelt es sich um deine
+      Kapitalanlagen (liquide und illiquide), die zentral
+      sind für deine Finanzen und dein Vermögen.`,
+      personQuestion: 'Wie ist der Name der Person?',
+      enterpriseQuestion: 'Was ist der Name des Unternehmens?',
+      estateQuestion: 'Wie möchtest du die Immobilie benennen?',
+    },
+    step2: {
+      linkBank: 'Bank verknüpfen',
+      bankImportTitle: 'Welche Bank möchtest du importieren?',
+      bankImportDescription: 'Wir leiten dich an unseren Partner finAPI weiter.',
+      warningTitle: 'Achtung!',
+      warningDescription: `Drücke den blauen “Weitere Konten abrufen” Knopf, um Konten wie Depots,
+        Darlehen, Kreditkarten und Tagesgeldkonten hinzuzufügen.`,
+      bankImportingMessage: `Der Import deiner Bankdaten läuft...
+        Zeit für eine kurze Kaffeepause.`,
+      bankImportingInfo: `Wir warten auf die Daten von unserem Partner finAPI.
+        In der Regel dauert das 10 Minuten, bis wir alle Bankinformationen bekommen.`,
+    },
+    step3: {
+      title: `Welches der importierten Bankkonten gehört zu der Einheit?`,
+      description: `Die Zuordnung deiner Bankkonten macht die Verwaltung
+        und Buchhaltung deiner Einheiten reibungslos und einfach.`,
+      successDescription: `Fertig! Deine Bankinformationen wurden vollständig importiert.`,
+      selectLabel: 'Bankkonto auswählen',
+    },
+    step4: {
+      title: 'Nutzer anlegen',
+      header: 'Wer soll Zugriff auf deine Einheit bekommen?',
+      description: `Erleichtere die Verwaltung deines Vermögens
+      und arbeite mit deinen Partnern zusammen. Lade alle Personen
+      ein, die dich bei der Arbeit unterstützen und Aufgaben übernehmen.`,
+      email: 'Emailadresse',
+      selectUsers: 'Nutzer auswählen',
+    },
+    step5: {
+      title: 'Rechte vergeben',
+      header: 'Wer darf welche Bankkonten sehen?',
+      description: `Damit jeder nur das sieht was er sehen soll,
+      definiere nach deinen individuellen Bedürfnissen, die Zugriffsrechte der Bankkonten.`,
+      save: 'Später',
+    },
+    complete: {
+      title: 'Fertig!',
+      description: `Du hast deine Grundstruktur erstellt und kannst direkt
+        loslegen, dein Vermögen, Finanzen und Buchhaltung zu verwalten.`,
+      info: 'Mögliche nächste Schritte:',
+      createMoreUnits: 'Weitere Einheiten erstellen',
+      uploadDocuments: 'Dokumente hochladen',
+      addBanks: 'Weitere Banken hinzufügen',
+      manageUsersAndRights: 'Nutzer und Rechte verwalten',
+      ready: 'Fertig',
+    },
   },
   views: {
     permissions: {
