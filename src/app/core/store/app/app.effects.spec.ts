@@ -11,6 +11,7 @@ import { MyUserLoad, MyUserLoadSuccess, MyUserRightsLoad } from '@app/core/store
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { Action } from '@ngrx/store';
+import { MatDialog } from '@angular/material/dialog';
 import { AppEffects } from './app.effects';
 
 describe('AppEffects', () => {
@@ -34,6 +35,10 @@ describe('AppEffects', () => {
           useValue: {
             open: jest.fn(),
           },
+        },
+        {
+          provide: MatDialog,
+          useValue: {},
         },
       ],
       imports: [MatSnackBarModule, TranslateModule.forRoot()],

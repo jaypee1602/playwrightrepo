@@ -1,11 +1,13 @@
 <div class="wizard">
   <div class="wizard-bg"></div>
   <div class="wizard-content">
-    <divr *ngIf="formWizardService.getStep() !== wizardStep.end" class="state-action-buttons">
+    <div *ngIf="formWizardService.getStep() !== wizardStep.end" class="state-action-buttons">
       <button class="btn btn--secondary" type="button" (click)="closeFormWizard()" translate>actions.cancel</button>
 
-      <button class="btn btn--secondary" type="button" (click)="closeFormWizard(false)" translate>wizard.continueLater</button>
-    </divr>
+      <button class="btn btn--secondary"
+              *ngIf="formWizardService.getStep() !== wizardStep.init"
+              type="button" (click)="closeFormWizard(false)" translate>wizard.continueLater</button>
+    </div>
 
     <do-initial-step *ngIf="formWizardService.getStep() === wizardStep.init"></do-initial-step>
     <do-progressbar #stepper [style]="{ width: '622px' }" selectedIndex="{{formWizardService.getProgress()}}"
@@ -55,7 +57,9 @@
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary" (click)="formatPaymentsData()" translate>
+            <button type="button" class="btn btn--primary"
+                    [disabled]="!bankAssignComponent.accountsForm.valid"
+                    (click)="formatPaymentsData()" translate>
               actions.continue
             </button>
           </div>
@@ -69,7 +73,9 @@
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary" (click)="createUsersRights()" translate>
+            <button type="button" class="btn btn--primary"
+                    [disabled]="!createUser.form.valid"
+                    (click)="createUsersRights()" translate>
               actions.continue
             </button>
           </div>

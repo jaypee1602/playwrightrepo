@@ -15,7 +15,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
-import { FormWizardService } from './form-wizard.service'; // eslint-disable-line 
+import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
 
 @UntilDestroy()
 @Component({
@@ -95,11 +95,15 @@ export class FormWizardComponent implements OnInit {
   }
 
   public createUsersRights() {
-    this.userService.updateBatch(this.createUser.form.value.users);
-    if (this.createUser.form.value.users.length === 0) {
-      this.giveAllPermissionsToRefObject();
+    if (this.createUser.selectedUserIds.length > 0 || this.createUser.form.value.users.length > 0) {
+      this.userService.updateBatch(this.createUser.form.value.users);
+      if (this.createUser.form.value.users.length === 0) {
+        this.giveAllPermissionsToRefObject();
+      }
+      this.listenCreatedUsers();
+    } else {
+      this.stepper.next();
     }
-    this.listenCreatedUsers();
   }
 
   public giveAllPermissionsToRefObject() {
@@ -151,13 +155,17 @@ export class FormWizardComponent implements OnInit {
   }
 
   onBankAccessForUser() {
-    this.store.dispatch(
-      UsersActions.BatchUsersRightsUpdate({
-        rightsForUsers: this.userService.userRightsBank(
-          this.createUser.originalUsersRights,
-          this.bankAccessComponent.userBankAccounts,
-        ),
-      }),
-    );
+    if (this.bankAccessComponent.userBankAccounts.length > 0) {
+      this.store.dispatch(
+        UsersActions.BatchUsersRightsUpdate({
+          rightsForUsers: this.userService.userRightsBank(
+            this.createUser.originalUsersRights,
+            this.bankAccessComponent.userBankAccounts,
+          ),
+        }),
+      );
+    } else {
+      this.formWizardService.setStep(this.wizardStep.end);
+    }
   }
 }
