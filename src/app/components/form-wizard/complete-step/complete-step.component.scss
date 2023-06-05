@@ -1,0 +1,109 @@
+:host {
+    width: 100%;
+    height: 100%;
+}
+
+.wrapper {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+
+    .titles {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+
+        .success-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 100%;
+            background-color: #B4D6D5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .success-icon {
+                font-size: 22px;
+                color: #065955;
+            }
+        }
+
+        .complete-title {
+            font-size: 18px;
+            line-height: 23px;
+            letter-spacing: 0.1px;
+            text-align: center;
+            font-family: "EuclidSquareMediumWebS", sans-serif;
+            color: #022624;
+            margin-bottom: 0;
+        }
+
+        .complete-description {
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0.2px;
+            text-align: center;
+            font-family: "EuclidSquareRegularWebS", sans-serif;
+            max-width: 404px;
+            color: #022624;
+            margin-bottom: 0;
+        }
+    }
+
+    .info {
+        width: 100%;
+        max-width: 324px;
+        padding: 22px 0;
+
+        .info-title {
+            font-size: 14px;
+            line-height: 21px;
+            letter-spacing: 0.2px;
+            text-align: center;
+            font-family: "EuclidSquareMediumWebS", sans-serif;
+            color: #022624;
+            margin-bottom: 32px;
+        }
+
+        .info-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+
+            .content-item {
+                cursor: pointer;
+                width: 100%;
+                padding: 8px;
+                padding-bottom: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+
+                &:not(:last-of-type) {
+                    padding-bottom: 27px;
+                    border-bottom: 1px solid #D2D9D9;
+                }
+
+                .content-text {
+                    font-family: "EuclidSquareLightWebS", sans-serif;
+                    font-size: 14px;
+                    line-height: 21px;
+                    letter-spacing: 0.2px;
+                    color: #065955;
+                }
+
+                .content-icon {
+                    font-size: 22px;
+                    color: #065955;
+                }
+            }
+        }
+    }
+}

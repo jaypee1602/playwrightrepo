@@ -1,14 +1,15 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { UtilsService } from '@app/core/services/utils.service';
+import { State } from '@app/core/store';
+import { Store } from '@ngrx/store';
 
-import { User } from '@app/core/models';
+import { RIGHTS_FOR_PRE_ASCERTAINMENT, USER_RIGHTS } from '@app/constants';
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
 import { UsersActions } from '@app/core/entities/users';
+import { User, UserRights } from '@app/core/models';
 import { getMyUser, getMyUserIsLoading } from '@app/core/store/my-user';
 
 @Injectable({
@@ -62,8 +63,17 @@ export class UserService {
     this.store.dispatch(UsersActions.UpsertUser({ user }));
   }
 
+  updateBatch(users: Partial<User>[]): void {
+    this.store.dispatch(UsersActions.UpsertBatchUser({ users }));
+  }
+
   createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number): void {
     this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
+  }
+
+  getUserRights(): void {
+    const { users } = this;
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
   }
 
   getUsersEmails(userIds: number[]): string {
@@ -86,5 +96,35 @@ export class UserService {
   getUserName(userId: number): string {
     const user = this.users.find((item) => item.id === userId);
     return user ? user.username : null;
+  }
+
+  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId) {
+    return userRights.map((userRight) => {
+      if (users.includes(userRight.userId)) {
+        userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
+          .map((refObjectRight) => {
+            if (refObjectRight.refObjectId === refObjectId) {
+              refObjectRight.permissions = [...RIGHTS_FOR_PRE_ASCERTAINMENT]; // eslint-disable-line no-param-reassign
+            }
+            return refObjectRight;
+          });
+      }
+      return userRight;
+    });
+  }
+
+  userRightsBank(userRights: UserRights[], permissionData) {
+    permissionData.forEach((permission) => {
+      userRights
+        .filter((userRight) => userRight.userId === permission.userId)[0]
+        .paymentAccountRights.filter((paymentAccountRight) =>
+          permission.accountIds.includes(paymentAccountRight.paymentAccountId),
+        )
+        .map((item) => {
+          item.permissions = [...USER_RIGHTS]; // eslint-disable-line no-param-reassign
+          return item;
+        });
+    });
+    return userRights;
   }
 }

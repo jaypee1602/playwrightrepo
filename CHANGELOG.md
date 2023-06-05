@@ -15,6 +15,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.13.0] - 2023-06-05
+### Added
+- feat: wizard component [DWA-854]
+
 ## [3.12.0] - 2023-06-01
 ### Added
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]

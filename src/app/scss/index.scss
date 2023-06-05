@@ -1245,3 +1245,65 @@ button.button-ml {
 }
 
 // end summary
+
+// wizard form start
+.wizard-data-list {
+  padding-bottom: 16px;
+
+  &.with-p-top {
+    padding-top: 16px;
+
+  }
+
+  &>p {
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+  }
+
+  .title {
+    color: #04403D;
+    margin-bottom: 8px;
+  }
+
+  .description {
+    color: #657373;
+    margin-bottom: 4px;
+  }
+
+  .amount {
+    margin-bottom: 0;
+
+    &.green {
+        color: #1A7157;
+    }
+
+    &.red {
+        color: #B20000;
+    }
+  }
+}
+
+.wizard-selected-items {
+  width: 100%;
+
+  .data-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+
+    &:not(:last-of-type) {
+      border-bottom: 1px solid #B2BFBF;
+      margin-bottom: 16px;
+    }
+
+    .remove-icon {
+      cursor: pointer;
+      color: #E50000;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  }
+}
+// wizard form end

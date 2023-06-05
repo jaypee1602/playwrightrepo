@@ -1,6 +1,6 @@
-import { createAction, props } from '@ngrx/store';
-import { User, UserRights } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { User, UserRights } from '@app/core/models';
+import { createAction, props } from '@ngrx/store';
 
 export const UsersLoad = createAction('[Users API] Load Users');
 
@@ -48,6 +48,16 @@ export const UpsertUserSuccess = createAction(
 export const UpsertUserFail = createAction(
   '[Users API] Create/Update User Failed',
   props<{ error: HttpErrorResponse }>(),
+);
+
+export const UpsertBatchUser = createAction(
+  '[Users API] Create Batch of Users',
+  props<{ users: Partial<User>[] }>(),
+);
+
+export const UpsertBatchUserSuccess = createAction(
+  '[Users API] Create/Update Batch of User Successfully',
+  props<{ users: User[] }>(),
 );
 
 export const DeleteUser = createAction('[Users API] Delete', props<{ id: number }>());
@@ -105,6 +115,8 @@ export const UsersActions = {
   UpsertUser,
   UpsertUserSuccess,
   UpsertUserFail,
+  UpsertBatchUser,
+  UpsertBatchUserSuccess,
   UpdateUserRights,
   UpdateUserRightsSuccess,
   UpdateUserRightsFail,

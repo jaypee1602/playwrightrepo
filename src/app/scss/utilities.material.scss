@@ -752,4 +752,32 @@
   }
 }
 
+.wizard-button {
+  width: 106.33px;
+  height: 80px;background: #FFFFFF;
+  border: 1px solid #B2BFBF;
+  box-shadow: 0 1px 2px #AEB9D5;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  i {
+    font-size: 18px;
+    margin-top: 16px;
+    display: block;
+  }
+  h3 {
+    font-size: 10px;
+    margin-top: 8px;
+  }
+
+  &.selected {
+    background: #A1BFBE;
+  }
+
+  &:hover {
+    background: #B6D9D8;
+  }
+
+}
+
 // End mat-tooltip

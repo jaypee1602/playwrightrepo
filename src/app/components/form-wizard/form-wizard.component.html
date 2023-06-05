@@ -1,0 +1,117 @@
+<div class="wizard">
+  <div class="wizard-bg"></div>
+  <div class="wizard-content">
+    <div *ngIf="formWizardService.getStep() !== wizardStep.end" class="state-action-buttons">
+      <button class="btn btn--secondary" type="button" (click)="closeFormWizard()" translate>actions.cancel</button>
+
+      <button class="btn btn--secondary"
+              *ngIf="formWizardService.getStep() !== wizardStep.init"
+              type="button" (click)="closeFormWizard(false)" translate>wizard.continueLater</button>
+    </div>
+
+    <do-initial-step *ngIf="formWizardService.getStep() === wizardStep.init"></do-initial-step>
+    <do-progressbar #stepper [style]="{ width: '622px' }" selectedIndex="{{formWizardService.getProgress()}}"
+      (selectionChange)="onChangeProgress($event)" *ngIf="formWizardService.getStep() === wizardStep.progressbar">
+      <cdk-step [label]="'wizard.step1.title' | translate">
+        <ng-container>
+          <do-create-ref-object #createRefObjectComponent></do-create-ref-object>
+          <div class="buttons-wrapper">
+            <button type="button" class="btn btn--secondary" (click)="this.formWizardService.setStep(wizardStep.init)"
+              translate>
+              actions.back
+            </button>
+
+            <button type="button" class="btn btn--primary"
+                    [disabled]="!createRefObjectComponent.form.valid"
+                    (click)="onSaveRefObject()" translate>
+              actions.continue
+            </button>
+          </div>
+        </ng-container>
+      </cdk-step>
+      <cdk-step [label]="'Bank importieren'">
+        <ng-container>
+          <do-bank-import
+            [paymentAccounts]="paymentAccounts"
+            (banksAreImporting)="showActionButtonsOnBankImport = !$event"
+            (isAvailableBanks)="isBanksAvailable($event)"
+          ></do-bank-import>
+
+          <div *ngIf="showActionButtonsOnBankImport" class="buttons-wrapper">
+            <button type="button" class="btn btn--secondary" (click)="this.stepper.previous()" translate>
+              actions.back
+            </button>
+
+            <button type="button" class="btn btn--primary" (click)="this.stepper.next()" translate>
+              actions.continue
+            </button>
+          </div>
+        </ng-container>
+      </cdk-step>
+      <cdk-step [label]="'Bankkonten zuordnen'">
+        <ng-container>
+          <do-bank-assign #bankAssignComponent (assignBankAccounts)="this.stepper.next()"></do-bank-assign>
+
+          <div class="buttons-wrapper">
+            <button type="button" class="btn btn--secondary" (click)="this.stepper.previous()" translate>
+              actions.back
+            </button>
+
+            <button type="button" class="btn btn--primary"
+                    [disabled]="!bankAssignComponent.accountsForm.valid"
+                    (click)="formatPaymentsData()" translate>
+              actions.continue
+            </button>
+          </div>
+        </ng-container>
+      </cdk-step>
+      <cdk-step [label]="'wizard.step4.title' | translate">
+        <ng-container>
+          <do-create-user #createUser></do-create-user>
+          <div class="buttons-wrapper">
+            <button type="button" class="btn btn--secondary" (click)="this.stepper.previous()" translate>
+              actions.back
+            </button>
+
+            <button type="button" class="btn btn--primary"
+                    [disabled]="!createUser.form.valid"
+                    (click)="createUsersRights()" translate>
+              actions.continue
+            </button>
+          </div>
+        </ng-container>
+      </cdk-step>
+      <cdk-step [label]="'wizard.step5.title' | translate">
+        <ng-container>
+          <do-bank-access #bankAccessComponent></do-bank-access>
+
+          <div class="buttons-wrapper">
+            <button type="button" class="btn btn--secondary" (click)="this.stepper.previous()" translate>
+              actions.back
+            </button>
+
+            <button type="button" class="btn btn--primary" (click)="onBankAccessForUser()"
+              translate>
+              wizard.step5.save
+            </button>
+          </div>
+        </ng-container>
+      </cdk-step>
+    </do-progressbar>
+
+    <div *ngIf="formWizardService.getStep() === wizardStep.end" class="complete-step-wrapper">
+      <do-complete-step></do-complete-step>
+
+      <div class="buttons-wrapper">
+        <button type="button" class="btn btn--secondary" (click)="formWizardService.setStep(wizardStep.progressbar)"
+          translate>
+          actions.back
+        </button>
+
+        <button type="button" class="btn btn--primary" (click)="closeFormWizard()" translate>
+          wizard.complete.ready
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

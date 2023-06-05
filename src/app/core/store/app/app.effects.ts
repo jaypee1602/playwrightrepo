@@ -7,6 +7,7 @@ import { RefObjActions } from '@app/core/entities/refObjects';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
 import * as AuthActions from '../auth/auth.actions';
 import * as MyUserActions from '../my-user/my-user.actions';
 
@@ -87,9 +88,20 @@ export class AppEffects {
     { dispatch: false },
   );
 
+  localStorage$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(EntityActions.RefObjActions.DeleteRefObjectSuccess),
+        map(({ id }) => id),
+        tap((id) => this.formWizardService.removeRefObjectFromLocalStorage(id)),
+      ),
+    { dispatch: false },
+  );
+
   constructor(
     private store: Store<State>,
     private actions$: Actions,
     private notificationService: NotificationService,
+    private formWizardService: FormWizardService,
   ) {}
 }

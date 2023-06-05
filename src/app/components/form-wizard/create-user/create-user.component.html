@@ -1,0 +1,69 @@
+<div class="wizard-initial">
+  <div class="info">
+    <h3 class="title" translate>wizard.step4.header</h3>
+    <p class="description" translate>wizard.step4.description</p>
+
+    <form *ngIf="selectedType === refObjectType.RefPerson" [formGroup]="form">
+      <div class="form-wrap user-select">
+        <ng-container>
+          <do-users-select-container
+            appearance="outline"
+            title="{{ 'wizard.step4.selectUsers' | translate }}"
+            (selectUsers)="onSelectUser($event)"
+            [selectedUserIds]="selectedUserIds"
+            [multiple]="true"
+            [isEmptyValue]="true"
+          >
+          </do-users-select-container>
+          <div class="wizard-selected-items" *ngIf="this.selectedUsers.length > 0">
+            <div class="data-wrapper" *ngFor="let user of selectedUsers">
+              <i class="mi-circle-remove remove-icon" (click)="removeUsers(user.id)"></i>
+              <div class="wizard-data-list">
+                <p class="title">{{ user.firstName }} {{ user.lastName }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-divider"></div>
+        </ng-container>
+        <ng-container
+          *ngFor="let usersGroup of form.get('users').controls; let i = index"
+          [formGroup]="usersGroup"
+        >
+          <i class="mi-close" (click)="removeUser(i)" *ngIf="showRemove()"></i>
+          <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
+            <mat-label translate>basicEntities.name</mat-label>
+            <input
+              matInput
+              type="tel"
+              formControlName="firstName"
+              placeholder="{{ 'basicEntities.name' | translate }}"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
+            <mat-label translate>views.refObject.firstName</mat-label>
+            <input
+              matInput
+              type="tel"
+              formControlName="lastName"
+              placeholder="{{ 'views.refObject.firstName' | translate }}"
+            />
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width-field col-sm-12 field-padding email-field">
+            <mat-label translate>wizard.step4.email</mat-label>
+            <input
+              matInput
+              type="tel"
+              formControlName="email"
+              placeholder="{{ 'wizard.step4.email' | translate }}"
+            />
+          </mat-form-field>
+          <div class="form-divider"></div>
+        </ng-container>
+        <div class="action-container" (click)="addNewAddressGroup()">
+          <i class="mi-add"></i>
+          <span translate>views.user.addUser</span>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
