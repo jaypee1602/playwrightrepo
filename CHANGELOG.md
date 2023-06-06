@@ -17,7 +17,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: I want to be able to delete the input of a position when it hasn't been saved yet [DWA-842]
-
 ## [3.13.0] - 2023-06-05
 ### Added
 - feat: wizard component [DWA-854]
@@ -27,6 +26,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: workflow/booking review: editing the amounts in modal [DWA-763]
 - feat: site logo should be clickable [DWA-615]
 - feat: as a user, I want the cards and orgchart elements to be clickable [DWA-850]
+
+### Fixed
+- fix: matching with contracts [DWA-802]
+- fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
 
 ## [3.11.1] - 2023-05-23
 ### Fixed
