@@ -7,6 +7,7 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
+                #accountsSelectComponent
                 [formControlName]="accountFormName"
                 [formGroup]="position"
                 [isLoading]="isLoading"
@@ -80,14 +81,14 @@
           </div>
         </div>
         <div class="col-sm-1 remove-btn_container">
-          <button *ngIf="(position.controls.id.value || formPositions.controls.length > 1) && !noSummary"
-                  (click)="removePosition(position, i)"
+          <button *ngIf="(position.dirty || position.controls.id.value || formPositions.controls.length > 1) && !noSummary"
+                  (click)="removePosition(position, i, formPositions.controls?.length)"
                   [disabled]="formPositions.at(i).disabled || formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved"
                   mat-icon-button
                   disableRipple
                   class="icon-btn remove-btn"
                   matTooltip="{{'actions.remove' | translate}}">
-            <i class="mi-delete"></i>
+            <i class="mi-close"></i>
           </button>
         </div>
       </div>
