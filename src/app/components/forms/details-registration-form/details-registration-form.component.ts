@@ -298,6 +298,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     } else {
       this.accountsSelectComponent.resetValueAndAccountFilter();
       position.reset();
+      this.prefillAccountingData(this.accountingData, null);
     }
 
     this.taxQuotaApplicabilityArray = this.taxQuotaApplicabilityArray.filter((item, i) => i !== index);
