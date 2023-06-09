@@ -35,8 +35,10 @@
       mat-raised-button
       color="primary"
       (click)="onMatching(matchings)"
-      [disabled]="!(this.paymentInstancesId?.length && this.transactionIds?.length) ||
-      this.paymentInstancesAmount < this.transactionsAmount">
+      [disabled]="!(paymentInstancesId?.length && transactionIds?.length) ||
+      paymentInstancesAmount < transactionsAmount ||
+      (utilsService.isCategoryNegativeAmount(selectedPaymentInstances[0].infoUnit.category) ===
+      selectedTransactions[0].amount > 0)">
       <span translate>views.matching.createMatching</span>
     </button>
   </div>

@@ -20,6 +20,7 @@ import {
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
+import { UtilsService } from '@app/core/services';
 
 @UntilDestroy()
 @Component({
@@ -54,7 +55,11 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
+  public positiveAmount: boolean;
+
   readonly categories = Categories;
+
+  constructor(private utilsService: UtilsService) {}
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
@@ -74,6 +79,7 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
             return item[property];
         }
       };
+      this.reSelectTable(this.paymentInstances);
       this.dataSource.sort = this.sort;
     }
   }
@@ -83,8 +89,26 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   }
 
   public toggle(row: PaymentInstanceWithInfoUnit): void {
-    this.selection.toggle(row);
-    this.selectPaymentInstances.emit(this.selection.selected);
+    if (!this.isRowDisabled(row.infoUnit.category)) {
+      this.selection.toggle(row);
+      this.selectPaymentInstances.emit(this.selection.selected);
+      this.positiveAmount = undefined;
+      if (this.selection.selected.length !== 0) {
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.infoUnit.category);
+      }
+    }
+  }
+
+  public reSelectTable(payments: PaymentInstanceWithInfoUnit[]) {
+    const itemsToAdd = payments.filter((item) => {
+      const foundItem = this.selection.selected.find((selectedItem) => selectedItem.id === item.id);
+      if (foundItem) {
+        this.selection.deselect(foundItem);
+        return item;
+      }
+      return false;
+    });
+    this.selection.select(...itemsToAdd);
   }
 
   public onNotPaidPaymentInstance(id: number): void {
@@ -106,5 +130,14 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     this.displaySummary.emit(paymentInstance);
+  }
+
+  public isRowDisabled(category: string) {
+    if (this.selection.selected.length !== 0) {
+      return this.positiveAmount
+        ? this.utilsService.isCategoryNegativeAmount(category)
+        : !this.utilsService.isCategoryNegativeAmount(category);
+    }
+    return false;
   }
 }

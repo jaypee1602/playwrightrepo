@@ -16,6 +16,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 
 ## [3.13.0] - 2023-06-05
+### Fixed
+- fix: matching with contracts [DWA-802]
+- fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
+
+## [3.13.0] - 2023-06-05
 ### Added
 - feat: wizard component [DWA-854]
 
