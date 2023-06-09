@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { AuthService } from '@app/auth/services/auth.service';
 import { StoreService } from '@app/core/services/store.service';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -15,10 +14,10 @@ export class WebSocketService {
 
   notificationObservable = this.notificationSubject.asObservable();
 
-  constructor(private authService: AuthService, private storeService: StoreService) {}
+  constructor(private storeService: StoreService) {}
 
   connect() {
-    const token = this.authService.decodedAccessToken || this.storeService.retrieve();
+    const token =this.storeService.retrieve();
     const url = `${environment.api().ws}?auth_token=${token}`;
     const stompClient = Stomp.client(url);
 
@@ -56,16 +55,16 @@ export class WebSocketService {
   }
 
   getTopic() {
-    const token = this.authService.decodedAccessToken || this.storeService.retrieve();
-    this.stompClient.sub(
-      `/topic`,
-      {},
-      { Authorization: `Bearer ${token}` },
-      (res) => {
-        this.notificationSubject.next(res);
-      },
-      {},
-    );
+    // const token = this.storeService.retrieve();
+    // this.stompClient.sub(
+    //   `/topic`,
+    //   {},
+    //   { Authorization: `Bearer ${token}` },
+    //   (res) => {
+    //     this.notificationSubject.next(res);
+    //   },
+    //   {},
+    // );
   }
 
   disconnect() {
