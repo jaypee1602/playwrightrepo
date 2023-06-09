@@ -209,6 +209,12 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
+  public resetValueAndAccountFilter(): void {
+    this.searchString = '';
+    this.selectAccount.emit(null);
+    this.filter();
+  }
+
   private clearValue(value: string) {
     if (!value.length) {
       this._formGroup.patchValue({ [this.formControlName]: null });
