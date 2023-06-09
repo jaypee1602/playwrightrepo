@@ -17,7 +17,7 @@ export class WebSocketService {
   constructor(private storeService: StoreService) {}
 
   connect() {
-    const token =this.storeService.retrieve();
+    const token = this.storeService.retrieve();
     const url = `${environment.api().ws}?auth_token=${token}`;
     const stompClient = Stomp.client(url);
 
