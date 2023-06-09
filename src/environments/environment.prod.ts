@@ -5,6 +5,7 @@ const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const traceUrl = '';
+const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
@@ -45,6 +46,7 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
+      ws: `${wsBaseName}${baseTLD}/ws`
     };
   },
   keycloak: {
