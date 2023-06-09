@@ -12,6 +12,7 @@ import {
   Category,
   FilterItemType,
   FilterType,
+  Pageable,
 } from '@app/core/models';
 import {
   TaskStatus,
@@ -22,6 +23,7 @@ import {
 } from '@app/constants';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 
 interface FilterValue {
   [FilterNames.category]?: string[];
@@ -93,6 +95,20 @@ export class InfoUnitGridComponent {
   _refIdFromTransaction: number;
 
   _amountName: string;
+
+  pageSizeOptions: number[] = [2, 5, 20];
+
+  pageEvent: { pageIndex: number; pageSize: number };
+
+  length: number;
+
+  pageSize: number;
+
+  pageIndex: number;
+
+  totalElements: number;
+
+  @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
@@ -183,7 +199,20 @@ export class InfoUnitGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private readonly route: ActivatedRoute, private readonly utilsService: UtilsService) {}
+  constructor(
+    private readonly route: ActivatedRoute,
+    private readonly infoUnitFacadeService: InfoUnitFacadeService,
+    private readonly utilsService: UtilsService,
+  ) {
+    this.pageIndex = route.snapshot.queryParams.page;
+    this.pageSize = route.snapshot.queryParams.size;
+    this.infoUnitFacadeService
+      .getInfoUnitsPagination()
+      .pipe(untilDestroyed(this))
+      .subscribe((pagination: Pageable) => {
+        this.totalElements = pagination.totalElements;
+      });
+  }
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
     if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
@@ -304,7 +333,7 @@ export class InfoUnitGridComponent {
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
-  toggle(row: InformationUnit): void {
+  public toggle(row: InformationUnit): void {
     if (!this.selection.hasValue()) {
       this.selectedPartnerId = row.partnerId;
       this.selectedRefObjectId = row.refObjectId;
@@ -319,7 +348,7 @@ export class InfoUnitGridComponent {
     }
   }
 
-  checkInfoUnit(infoUnit: InformationUnit): boolean {
+  public checkInfoUnit(infoUnit: InformationUnit): boolean {
     if (!this._isSelection) {
       return null;
     }
@@ -334,14 +363,14 @@ export class InfoUnitGridComponent {
     return false;
   }
 
-  emitInfoUnits(): void {
+  public emitInfoUnits(): void {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     this.selectInfoUnits.emit(infoUnits);
   }
 
-  handleFilter(filters: FilterType, filterName: FilterNames): void {
+  public handleFilter(filters: FilterType, filterName: FilterNames): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
       filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
@@ -356,7 +385,17 @@ export class InfoUnitGridComponent {
     }
   }
 
-  openSelect(name: string): void {
+  public openSelect(name: string): void {
     this.openChanges.next(name);
+  }
+
+  public onPaginationChange(event: { pageIndex: number; pageSize: number }): {
+    pageIndex: number;
+    pageSize: number;
+  } {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.paginate.emit({ page: this.pageIndex, size: this.pageSize });
+    return event;
   }
 }

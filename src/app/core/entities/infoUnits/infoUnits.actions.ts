@@ -1,17 +1,17 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, InformationUnitsResponse } from '@app/core/models';
 
 export const InfoUnitsClearState = createAction('[InformationUnits API] Clear InfoUnits State');
 
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
-  props<{ min?: string; max?: string }>(),
+  props<{ min?: string; max?: string; page?: string; size?: string }>(),
 );
 
 export const loadInfoUnitsSuccess = createAction(
   '[InformationUnits API] Load InfoUnits Success',
-  props<{ infoUnits: InformationUnit[] }>(),
+  props<{ infoUnits: InformationUnitsResponse }>(),
 );
 
 export const loadInfoUnitsFail = createAction(

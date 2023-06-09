@@ -1,18 +1,20 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, Pageable } from '@app/core/models';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 export interface InfoUnitsState extends EntityState<InformationUnit> {
   isLoading: boolean;
   isBumped: boolean;
   isInfoUnitUpdating: boolean;
+  pagination: Pageable;
 }
 export const adapter: EntityAdapter<InformationUnit> = createEntityAdapter<InformationUnit>();
 export const initialState: InfoUnitsState = adapter.getInitialState({
   isLoading: false,
   isBumped: false,
   isInfoUnitUpdating: false,
+  pagination: null,
 });
 
 const reducer = createReducer(
@@ -22,7 +24,11 @@ const reducer = createReducer(
     isLoading: true,
   })),
   on(InfoUnitsActions.loadInfoUnitsSuccess, (state, { infoUnits }) =>
-    adapter.setAll(infoUnits, { ...state, isLoading: false }),
+    adapter.setAll(infoUnits.informationUnits, {
+      ...state,
+      isLoading: false,
+      pagination: infoUnits.pageable,
+    }),
   ),
   on(InfoUnitsActions.loadInfoUnitsFail, (state) => ({
     ...state,

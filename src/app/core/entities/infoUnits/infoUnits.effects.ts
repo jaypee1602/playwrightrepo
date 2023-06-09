@@ -22,7 +22,12 @@ export class InfoUnitsEffects {
       ofType(InfoUnitsActions.loadInfoUnits),
       mergeMap((infoUnitStatus) =>
         this.informationUnitsApiService
-          .getInformationUnitsForStatusRange(infoUnitStatus?.min, infoUnitStatus?.max)
+          .getInformationUnitsForStatusRange(
+            infoUnitStatus?.min,
+            infoUnitStatus?.max,
+            infoUnitStatus?.page,
+            infoUnitStatus?.size,
+          )
           .pipe(
             map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
             catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),

@@ -107,4 +107,11 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     this.displaySummary.emit(paymentInstance);
   }
+
+  public isNegativeAmount(informationUnitCategory) {
+    return (
+      informationUnitCategory === Categories.CREDIT_CONTRACT ||
+      informationUnitCategory === Categories.INCOMING_INVOICE
+    );
+  }
 }

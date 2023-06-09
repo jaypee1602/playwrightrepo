@@ -2,7 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { StoreService } from '@app/core/services';
 import { Observable } from 'rxjs';
-import { Category, InformationUnit, InformationUnitComment } from '@app/core/models';
+import {
+  Category,
+  InformationUnit,
+  InformationUnitComment,
+  InformationUnitsResponse,
+  Pageable,
+} from '@app/core/models';
 import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
@@ -18,7 +24,12 @@ export class InformationUnitsApiService {
       .pipe(map((data: { categories: Category[] }) => data.categories));
   }
 
-  getInformationUnitsForStatusRange(min?: string, max?: string): Observable<InformationUnit[]> {
+  getInformationUnitsForStatusRange(
+    min?: string,
+    max?: string,
+    page?: string,
+    size?: string,
+  ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {
       params = params.set('minStatus', min.toString());
@@ -26,9 +37,15 @@ export class InformationUnitsApiService {
     if (max) {
       params = params.set('maxStatus', max.toString());
     }
+    if (page) {
+      params = params.set('page', page.toString());
+    }
+    if (size) {
+      params = params.set('size', size.toString());
+    }
     return this.http
       .get(environment.api().informationUnitsApi, { params })
-      .pipe(map((data: { informationUnits: InformationUnit[] }) => data.informationUnits));
+      .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Pageable }) => data));
   }
 
   getInformationUnitById(id: string | number): Observable<InformationUnit> {

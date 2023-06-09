@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDifferenceAction } from '@app/constants';
 import {
-  InformationUnit,
   InfoUnitStatusString,
   Matching,
   PaymentInstance,
@@ -18,7 +17,10 @@ import { distinctUntilChanged, filter, map, Observable, skip } from 'rxjs';
 
 import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
+import { tap } from 'rxjs/operators';
+import { Actions, ofType } from '@ngrx/effects';
 import { EntityActions } from '@app/core/entities';
+import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { NotMatchedResolver } from '../not-matched.resolver';
@@ -56,6 +58,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private notMatchedResolver: NotMatchedResolver,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
@@ -100,12 +103,16 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     if (paymentInstance?.informationUnitId) {
-      this.infoUnitFacadeService
-        .getInfoUnitById(paymentInstance?.informationUnitId)
-        .pipe(untilDestroyed(this))
-        .subscribe((informationUnit: InformationUnit) => {
-          this.infoUnitSummaryService.openSummaryDialog(informationUnit);
-        });
+      this.infoUnitFacadeService.loadInfoUnitById(paymentInstance?.informationUnitId);
+      this.actions$
+        .pipe(
+          ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
+          map(({ infoUnit }) => infoUnit),
+          tap((infoUnit) => {
+            this.infoUnitSummaryService.openSummaryDialog(infoUnit);
+          }),
+        )
+        .subscribe();
     }
   }
 

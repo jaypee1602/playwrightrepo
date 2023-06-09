@@ -22,8 +22,6 @@ import { CardIbanPipe } from './card-iban.pipe';
 import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
 import { UserRightsPipe } from './user-rights.pipe';
 import { PartnerIbanPipe } from './partner-iban.pipe';
-import { CategoryPipe } from './category.pipe';
-import { InfoUnitPipe } from './info-unit.pipe';
 import { DateTimePipe } from './date-time.pipe';
 import { VatAccountLabelPipe } from './vat-account-label.pipe';
 import { SumPipe } from './sum.pipe';
@@ -54,8 +52,6 @@ import { SumPipe } from './sum.pipe';
     BankAccountCurrencyPipe,
     UserRightsPipe,
     PartnerIbanPipe,
-    CategoryPipe,
-    InfoUnitPipe,
     DateTimePipe,
     SumPipe,
   ],
@@ -84,8 +80,6 @@ import { SumPipe } from './sum.pipe';
     BankAccountCurrencyPipe,
     UserRightsPipe,
     PartnerIbanPipe,
-    CategoryPipe,
-    InfoUnitPipe,
     DateTimePipe,
     SumPipe,
   ],

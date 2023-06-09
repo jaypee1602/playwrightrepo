@@ -10,6 +10,7 @@ import {
   getInfoUnitsByRefObject,
   getInfoUnitsByStatusRange,
   getInfoUnitsIsLoading,
+  getInfoUnitsPagination,
 } from '@app/core/entities';
 import { Observable } from 'rxjs';
 import { InformationUnit } from '@app/core/models';
@@ -21,8 +22,8 @@ import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/f
 export class InfoUnitFacadeService {
   constructor(private store: Store<State>) {}
 
-  public loadInfoUnits(min?: string, max?: string): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max }));
+  public loadInfoUnits(min?: string, max?: string, page?: string, size?: string): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max, page, size }));
   }
 
   public loadInfoUnitById(infoUnitId: number): void {
@@ -47,6 +48,10 @@ export class InfoUnitFacadeService {
 
   public getInfoUnitsByStatusRange(min?: string, max?: string) {
     return this.store.select(getInfoUnitsByStatusRange, { min, max });
+  }
+
+  public getInfoUnitsPagination() {
+    return this.store.select(getInfoUnitsPagination);
   }
 
   public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {

@@ -36,7 +36,9 @@
                 <span translate>navigation.dashboard</span>
               </a>
 
-              <a mat-button disableRipple routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active" queryParamsHandling="merge">
+              <a mat-button disableRipple routerLink="/{{routesList.unifiedProcessView}}"
+                 [queryParams]="{page: 0, size: 10}"
+                 routerLinkActive="active" queryParamsHandling="merge">
                 <span translate>navigation.upv</span>
               </a>
 
@@ -121,7 +123,7 @@
                   <span translate>navigation.payInfoUnit</span>
                 </a>
                 <a mat-menu-item
-                  routerLink="/settings/{{routesList.payments}}" 
+                  routerLink="/settings/{{routesList.payments}}"
                   routerLinkActive="active"
                   #bankLinkRef4="routerLinkActive">
                   <span translate>navigation.payments</span>

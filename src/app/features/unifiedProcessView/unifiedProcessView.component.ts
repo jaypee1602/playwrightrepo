@@ -149,6 +149,17 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
       this.selectLastInfoUnit = true;
     });
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      // if (params?.page) {
+      console.warn(params);
+        this.infoUnitFacadeService.loadInfoUnits(
+          InfoUnitStatusString.UPLOADED,
+          InfoUnitStatusString.SERVICE_VALIDATED,
+          params.page ? params.page : '0',
+          params.size ? params.size : '10',
+        );
+      // }
+    });
   }
 
   private handleInitJournalEntries(selectedInfoUnit: InformationUnit): void {
@@ -335,8 +346,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private addRouteParamsToUrl(infoUnitId, infoUnitStatus) {
+    console.warn('addRouteParamsToUrl', this.route.snapshot.queryParams);
     this.router.navigate([routesList.unifiedProcessView], {
-      queryParams: { infoUnitId, step: this.detectStepFromStatus(infoUnitStatus) },
+      queryParams: {
+        page: this.route.snapshot.queryParams.page,
+        size: this.route.snapshot.queryParams.size,
+        infoUnitId,
+        step: this.detectStepFromStatus(infoUnitStatus),
+      },
       queryParamsHandling: 'merge',
     });
   }
@@ -446,5 +463,15 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.addRouteParamsToUrl(defaultInfoUnitId, defaultInfoUnitStatus);
         }
       });
+  }
+
+  public onPaginate({ page, size }: { page: number; size: number }) {
+    const params = { ...this.route.snapshot.queryParams };
+    params.page = page;
+    params.size = size;
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
   }
 }

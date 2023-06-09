@@ -45,6 +45,7 @@
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
         [isPaused]="true"
+        (paginate)="onPaginate($event)"
       >
       </do-infounit-grid>
       <do-infounit-file-preview
