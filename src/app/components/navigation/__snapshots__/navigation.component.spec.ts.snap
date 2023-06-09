@@ -8,8 +8,11 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   canUpload$={[Function Store]}
   confirmDialogService={[Function ConfirmDialogService]}
   drawer={[Function ElementRef]}
+  formWizardService={[Function FormWizardService]}
   isHandset$={[Function Observable]}
+  isMyUserAdmin="null"
   isUserAdmin$={[Function Store]}
+  refObjectService={[Function RefObjectService]}
   router={[Function Router]}
   routesList={[Function Object]}
   selectedTenant="null"
@@ -87,10 +90,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <div
               class="logo"
             >
-              <img
-                alt="do24"
-                src="../../../assets/icons/logo.svg"
-              />
+              <a
+                href="/dashboard"
+              >
+                <img
+                  alt="do24"
+                  src="../../../assets/icons/logo.svg"
+                />
+              </a>
             </div>
             <div
               class="menu-holder"
@@ -139,31 +146,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                       translate=""
                     >
                       navigation.upv
-                    </span>
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
-                  />
-                  <span
-                    class="mat-button-focus-overlay"
-                  />
-                </a>
-                <a
-                  aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
-                  disableripple=""
-                  href="/documents"
-                  mat-button=""
-                  routerlinkactive="active"
-                >
-                  <span
-                    class="mat-button-wrapper"
-                  >
-                    <span
-                      translate=""
-                    >
-                      navigation.documents
                     </span>
                   </span>
                   <span
@@ -224,11 +206,42 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </button>
                 <mat-menu>
                 </mat-menu>
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/archive"
+                  mat-button=""
+                  routerlinkactive="active"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.archive
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
               </div>
             </div>
             <div
               class="nav-right"
             >
+              <button
+                class="btn medium btn--light wizard-button"
+                translate=""
+              >
+                wizard.createStructure
+              </button>
               <do-file-upload-container
                 class="file-upload"
               >
