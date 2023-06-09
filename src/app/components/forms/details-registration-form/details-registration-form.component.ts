@@ -1,8 +1,9 @@
-import { distinctUntilChanged } from 'rxjs/operators';
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormArray, FormGroup, AbstractControl, Validators } from '@angular/forms';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatCheckboxChange } from '@angular/material/checkbox';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/constants';
 import {
   Account,
   CostCenter,
@@ -12,13 +13,13 @@ import {
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/core/models';
-import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/constants';
-import { FormService, RefObjectService, AccountService, UtilsService } from '@app/core/services';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { AccountService, FormService, RefObjectService, UtilsService } from '@app/core/services';
 import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
+import { AccountsSelectComponent } from '@app/shared/components/accounts-select/accounts-select.component';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { MatCheckboxChange } from '@angular/material/checkbox';
 import currency from 'currency.js';
+import { distinctUntilChanged } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -86,6 +87,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       value: 'QUOTA',
     },
   ];
+
+  @ViewChild(AccountsSelectComponent) public accountsSelectComponent: AccountsSelectComponent;
 
   @Input() public isScheduledPaymentInstance: boolean;
 
@@ -287,12 +290,17 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     this.formPositions.at(index).patchValue({ [key]: value });
   }
 
-  public removePosition(position: FormGroup, index: number): void {
+  public removePosition(position: FormGroup, index: number, positionsLength: number): void {
     if (position.controls.id && position.controls.id.value) {
       this.deleteJournalEntry.emit(position.controls.id.value);
-    } else {
+    } else if (positionsLength > 1) {
       this.formPositions.removeAt(index);
+    } else {
+      this.accountsSelectComponent.resetValueAndAccountFilter();
+      position.reset();
+      this.prefillAccountingData(this.accountingData, null);
     }
+
     this.taxQuotaApplicabilityArray = this.taxQuotaApplicabilityArray.filter((item, i) => i !== index);
     this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== index);
   }

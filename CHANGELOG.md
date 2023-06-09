@@ -15,6 +15,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.14.0] - 2023-06-09
+### Fixed
+- fix: matching with contracts [DWA-802]
+- fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
+### Added
+- feat: I want to be able to delete the input of a position when it hasn't been saved yet [DWA-842]
+
 ## [3.13.0] - 2023-06-05
 ### Added
 - feat: wizard component [DWA-854]
@@ -62,7 +69,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review page: translate labels into german [DWA-665]
 - fix: payments page: missing tooltip for payments marked as "in bearbeitung" [DWA-797]
 
-
 ## [3.8.0] - 2023-05-02
 ### Added
 - feat: change navigation header of do24 app [DWA-710]
@@ -101,7 +107,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: update due amount of partially matched payment instances [DWA-718]
 - feat: transaction payment info tables upgrade [DWA-715 DWA-716]
 - feat: remove vat dropdown for person [DWA-713]
-- 
+
 ### Fixed
 - fix: remove scroll on the Dashboard unit view for Lieferanten [DWA-737]
 - fix: update Vorsteuer value with ref object and invoice type [DWA-746]

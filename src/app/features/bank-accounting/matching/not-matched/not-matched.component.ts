@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDifferenceAction } from '@app/constants';
 import {
+  Categories,
   InformationUnit,
   InfoUnitStatusString,
   Matching,
@@ -10,7 +11,7 @@ import {
   RefObject,
   TransactionAugmented,
 } from '@app/core/models';
-import { InfoUnitSummaryService } from '@app/core/services';
+import { InfoUnitSummaryService, UtilsService } from '@app/core/services';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -41,11 +42,15 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public matchings$: Observable<Matching[]>;
 
-  public selectedPaymentInstances: PaymentInstance[];
+  public selectedPaymentInstances: PaymentInstanceWithInfoUnit[];
+
+  public selectedTransactions: TransactionAugmented[];
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
   public paymentInstances$: Observable<PaymentInstanceWithInfoUnit[]>;
+
+  readonly categories = Categories;
 
   constructor(
     private store: Store<State>,
@@ -56,6 +61,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private notMatchedResolver: NotMatchedResolver,
+    public utilsService: UtilsService,
   ) {}
 
   public ngOnInit(): void {
@@ -94,6 +100,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   }
 
   public onSelectTransactions(transactions: TransactionAugmented[]): void {
+    this.selectedTransactions = transactions.filter((item) => item.id);
     this.transactionIds = transactions.map((item) => item.id);
     this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
   }
