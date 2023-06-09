@@ -15,7 +15,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
-## [3.13.0] - 2023-06-05
+## [3.13.0] - 2023-06-09
 ### Fixed
 - fix: matching with contracts [DWA-802]
 - fix: matching: selection of documents are removed after switching the transaction page [DWA-841]
