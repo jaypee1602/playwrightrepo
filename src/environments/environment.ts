@@ -50,7 +50,7 @@ export const environment = {
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
-      ws: `${wsBaseName}${baseTLD}/ws`,
+      ws: `${wsBaseName}-${baseTLD}/ws`,
     };
   },
   // Don't push changes to this variables
