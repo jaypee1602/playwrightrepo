@@ -9,6 +9,6 @@ fi
 
 mainFileName="$(echo /usr/share/nginx/html/main*.js)"
 # shellcheck disable=SC2016
-envsubst '$BACKEND_BASE_URL $BACKEND_BASE_NAME $BACKEND_API_VERSION $BACKEND_BASE_TLD $KEYCLOAK_BASE_URL $KEYCLOAK_CLIENT_ID $KEYCLOAK_CLIENT_SECRET' <"${mainFileName}" >main.tmp
+envsubst '$BACKEND_BASE_URL $BACKEND_WS_BASE_NAME $BACKEND_BASE_NAME $BACKEND_API_VERSION $BACKEND_BASE_TLD $KEYCLOAK_BASE_URL $KEYCLOAK_CLIENT_ID $KEYCLOAK_CLIENT_SECRET' <"${mainFileName}" >main.tmp
 mv main.tmp "${mainFileName}"
 exec nginx -g 'daemon off;'
