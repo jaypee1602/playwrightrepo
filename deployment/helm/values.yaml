@@ -41,7 +41,7 @@ envVars:
   BACKEND_BASE_TLD: dev.do24.eu
   BACKEND_BASE_URL: FAKE_NOT_IN_USE
   BACKEND_API_VERSION: api/v1
-  BACKEND_WS_BASE_NAME: ws://
+  BACKEND_WS_BASE_NAME: ws://b
 
 service:
   type: NodePort

@@ -46,7 +46,7 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
-      ws: `${wsBaseName}${baseTLD}/ws`,
+      ws: `${wsBaseName}-${baseTLD}/ws`,
     };
   },
   keycloak: {
