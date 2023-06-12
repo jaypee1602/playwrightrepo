@@ -19,6 +19,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: I want to be able to delete the input of a position when it hasn't been saved yet [DWA-842]
 - feat: notify user of failed bank updates or imports [DWA-901-vol.2]
 
+### Fixed
+- fix: wizard visible to non-admin user [DWA-913]
+
 ## [3.14.0] - 2023-06-09
 ### Fixed
 - fix: matching with contracts [DWA-802]
