@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, Pageable } from '@app/core/models';
 import { InfoUnitService } from '@app/core/services';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { untilDestroyed } from '@ngneat/until-destroy';
 
 @Component({
   selector: 'do-infounit-file-preview',
@@ -28,5 +30,40 @@ export class InfoUnitFilePreviewComponent {
 
   @Output() previous = new EventEmitter();
 
-  constructor(private infoUnitService: InfoUnitService) {}
+  paginationData: Pageable;
+
+  isFirstElementSelected: boolean;
+
+  isLastElementSelected: boolean;
+
+  constructor(
+    private infoUnitService: InfoUnitService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {
+    this.infoUnitFacadeService
+      .getInfoUnitsPagination()
+      .pipe(untilDestroyed(this))
+      .subscribe((pagination: Pageable) => {
+        this.paginationData = pagination;
+      });
+
+    this.infoUnitFacadeService
+      .getInfoUnits()
+      .pipe(untilDestroyed(this))
+      .subscribe((infoUnits) => {
+        this.isFirstElementSelected = this._informationUnit?.id === infoUnits[0].id;
+        this.isLastElementSelected = this._informationUnit?.id === infoUnits[infoUnits.length - 1].id;
+      });
+  }
+
+  public disableNextButton(): boolean {
+    return (
+      (Math.ceil(this.paginationData.totalElements / this.paginationData.pageSize - 1) ===
+        this.paginationData.currentPageNumber) && this.isLastElementSelected
+    );
+  }
+
+  public disablePrevButton() {
+    return !this.paginationData.isHasPreviousPage && this.isFirstElementSelected;
+  }
 }

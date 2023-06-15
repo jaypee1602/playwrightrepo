@@ -14,7 +14,6 @@ export class UnifiedProcessViewEffects {
   selectNextInfoUnit$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.selectNextInformationUnit),
-      map(({ order }) => order),
       withLatestFrom(
         this.infoUnitFacadeService.getSelectedInformationUnitId(),
         // making sure that we only navigating between the infoUnit's that visible at UPV
@@ -24,8 +23,8 @@ export class UnifiedProcessViewEffects {
         ),
       ),
       // leaving only infoUnits ids
-      map(([order, selectedInfoUnitId, infoUnits]) => [
-        order,
+      map(([param, selectedInfoUnitId, infoUnits]) => [
+        param.order,
         selectedInfoUnitId,
         infoUnits.map((iu) => iu.id),
       ]),

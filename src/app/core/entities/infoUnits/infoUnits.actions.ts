@@ -53,6 +53,21 @@ export const loadInfoUnitByIdFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const loadSelectedInfoUnit = createAction(
+  '[InformationUnits API] Load selected InfoUnit',
+  props<{ infoUnitId: number }>(),
+);
+
+export const loadSelectedInfoUnitSuccess = createAction(
+  '[InformationUnits API] Load selected InfoUnit Success',
+  props<{ infoUnit }>(),
+);
+
+export const loadSelectedInfoUnitFail = createAction(
+  '[InformationUnits API] Load selected InfoUnit Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const InfoUnitsActions = {
   loadInfoUnits,
   loadInfoUnitsSuccess,
@@ -65,5 +80,8 @@ export const InfoUnitsActions = {
   loadInfoUnitById,
   loadInfoUnitByIdSuccess,
   loadInfoUnitByIdFail,
+  loadSelectedInfoUnit,
+  loadSelectedInfoUnitSuccess,
+  loadSelectedInfoUnitFail,
   InfoUnitsClearState,
 };

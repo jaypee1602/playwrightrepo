@@ -8,6 +8,7 @@ export interface InfoUnitsState extends EntityState<InformationUnit> {
   isBumped: boolean;
   isInfoUnitUpdating: boolean;
   pagination: Pageable;
+  selectedInfoUnit: InformationUnit;
 }
 export const adapter: EntityAdapter<InformationUnit> = createEntityAdapter<InformationUnit>();
 export const initialState: InfoUnitsState = adapter.getInitialState({
@@ -15,6 +16,7 @@ export const initialState: InfoUnitsState = adapter.getInitialState({
   isBumped: false,
   isInfoUnitUpdating: false,
   pagination: null,
+  selectedInfoUnit: null,
 });
 
 const reducer = createReducer(
@@ -52,6 +54,13 @@ const reducer = createReducer(
         ...state,
         isInfoUnitUpdating: false,
       }),
+  ),
+  on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
+    adapter.upsertOne(infoUnit, {
+      ...state,
+      selectedInfoUnit: infoUnit,
+      isInfoUnitUpdating: false,
+    }),
   ),
   on(InfoUnitsActions.InfoUnitUpdateFail, (state) => ({
     ...state,

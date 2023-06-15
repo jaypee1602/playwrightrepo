@@ -27,8 +27,8 @@ export class InformationUnitsApiService {
   getInformationUnitsForStatusRange(
     min?: string,
     max?: string,
-    page?: string,
-    size?: string,
+    page?: string | number,
+    size?: string | number,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {

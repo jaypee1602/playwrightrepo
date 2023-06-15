@@ -289,6 +289,8 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+export const getInfoUnitsPagination = createSelector(getInfoUnitsState, (state) => state.pagination);
+export const getSelectedInfoUnit = createSelector(getInfoUnitsState, (state) => state.selectedInfoUnit);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
   infoUnits.filter((infoUnit) => {
     if (range?.min && !range?.max) {
@@ -301,7 +303,6 @@ export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUn
   }),
 );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
-export const getInfoUnitsPagination = createSelector(getInfoUnitsState, (state) => state.pagination);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
 export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =>
   infoUnits.find((infoUnit) => infoUnit.id === id),

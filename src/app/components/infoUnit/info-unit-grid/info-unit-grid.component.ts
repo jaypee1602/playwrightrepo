@@ -104,7 +104,7 @@ export class InfoUnitGridComponent {
 
   pageSize: number;
 
-  pageIndex: number;
+  pageIndex: number = 0;
 
   totalElements: number;
 

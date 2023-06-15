@@ -11,23 +11,36 @@ import {
   getInfoUnitsByStatusRange,
   getInfoUnitsIsLoading,
   getInfoUnitsPagination,
+  getSelectedInfoUnit,
 } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { InformationUnit } from '@app/core/models';
+import {InformationUnit, InformationUnitsResponse} from '@app/core/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
+import { UploadService } from '@app/core/services/upload.service';
+import {InformationUnitsApiService} from "@app/core/services";
 
 @Injectable({
   providedIn: 'root',
 })
 export class InfoUnitFacadeService {
-  constructor(private store: Store<State>) {}
+  constructor(private store: Store<State>,
+              private informationUnitsApiService: InformationUnitsApiService,) {}
 
   public loadInfoUnits(min?: string, max?: string, page?: string, size?: string): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max, page, size }));
   }
 
+  public loadApiInfoUnits(min?: string, max?: string, page?: number, size?: number): Observable<InformationUnitsResponse>{
+    return this.informationUnitsApiService.getInformationUnitsForStatusRange(min, max, page, size);
+  }
+
   public loadInfoUnitById(infoUnitId: number): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
+  }
+
+  public loadSelectedInfoUnit(infoUnitId: number): void {
+    console.warn('loadSelectedInfoUnit1111', infoUnitId);
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadSelectedInfoUnit({ infoUnitId }));
   }
 
   public infoUnitClearState(): void {
@@ -56,6 +69,14 @@ export class InfoUnitFacadeService {
 
   public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
     return this.store.select(getInfoUnitById, infoUnitId);
+  }
+
+  public getSelectedInfoUnit(): Observable<InformationUnit> {
+    return this.store.select(getSelectedInfoUnit);
+  }
+
+  public updateSelectedInfoUnit(infoUnit): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadSelectedInfoUnitSuccess({ infoUnit }));
   }
 
   public getInfoUnits(): Observable<InformationUnit[]> {
