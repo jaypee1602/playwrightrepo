@@ -37,12 +37,12 @@
     </div>
     <div class="column-body column-body-mb has-table">
       <do-infounit-grid
-        #infoUnitGrid
         class="table-component"
+        [lazyMode]="true"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-        *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
+        [hidden]="!(!(isLoading$ | async) && informationUnits.length && showGrid)"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
         [isPaused]="true"

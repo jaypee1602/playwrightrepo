@@ -1,5 +1,5 @@
 <div #scrollMe class="scroll-units">
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="columns-padding"
+<table mat-table matSort [dataSource]="dataSource"  multiTemplateDataRows class="columns-padding"
        aria-label="Information units list">
 
   <!-- Checkbox Column -->
@@ -169,7 +169,7 @@
   <ng-container matColumnDef="userIds">
     <th mat-header-cell id="userIds" *matHeaderCellDef>
       <div class="filter-head">
-        <div mat-sort-header class="sort-text">
+        <div class="sort-text">
           <span translate>views.infoUnitGrid.users</span>
         </div>
         <ng-container *ngIf="!noTableFilter">
@@ -229,7 +229,6 @@
                  [pageIndex]="pageIndex"
                  [pageSize]="pageSize"
                  [length]="totalElements"
-                 (page)="pageEvent = onPaginationChange($event)"
                  showFirstLastButtons>
   </mat-paginator>
 </div>

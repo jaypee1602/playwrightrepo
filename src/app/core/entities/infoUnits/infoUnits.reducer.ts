@@ -56,7 +56,7 @@ const reducer = createReducer(
       }),
   ),
   on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
-    adapter.upsertOne(infoUnit, {
+    adapter.updateOne(infoUnit, {
       ...state,
       selectedInfoUnit: infoUnit,
       isInfoUnitUpdating: false,

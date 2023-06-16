@@ -3,6 +3,7 @@ import { InformationUnit, Pageable } from '@app/core/models';
 import { InfoUnitService } from '@app/core/services';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { untilDestroyed } from '@ngneat/until-destroy';
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'do-infounit-file-preview',
@@ -16,8 +17,18 @@ export class InfoUnitFilePreviewComponent {
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
     this._informationUnit = informationUnit;
+    if(informationUnit) {
+      this.isLoading = false;
+    }
     this.previewFileUrl =
       informationUnit.fileData && this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
+    this.infoUnitFacadeService
+      .getInfoUnits()
+      .pipe(untilDestroyed(this))
+      .subscribe((infoUnits) => {
+        this.isFirstElementSelected = this.informationUnit?.id === infoUnits[0].id;
+        this.isLastElementSelected = this.informationUnit?.id === infoUnits[infoUnits.length - 1].id;
+      });
   }
 
   get informationUnit(): InformationUnit {
@@ -36,6 +47,8 @@ export class InfoUnitFilePreviewComponent {
 
   isLastElementSelected: boolean;
 
+  isLoading = false;
+
   constructor(
     private infoUnitService: InfoUnitService,
     private infoUnitFacadeService: InfoUnitFacadeService,
@@ -46,20 +59,12 @@ export class InfoUnitFilePreviewComponent {
       .subscribe((pagination: Pageable) => {
         this.paginationData = pagination;
       });
-
-    this.infoUnitFacadeService
-      .getInfoUnits()
-      .pipe(untilDestroyed(this))
-      .subscribe((infoUnits) => {
-        this.isFirstElementSelected = this._informationUnit?.id === infoUnits[0].id;
-        this.isLastElementSelected = this._informationUnit?.id === infoUnits[infoUnits.length - 1].id;
-      });
   }
 
   public disableNextButton(): boolean {
     return (
-      (Math.ceil(this.paginationData.totalElements / this.paginationData.pageSize - 1) ===
-        this.paginationData.currentPageNumber) && this.isLastElementSelected
+      Math.ceil(this.paginationData.totalElements / this.paginationData.pageSize - 1) ===
+        this.paginationData.currentPageNumber && this.isLastElementSelected
     );
   }
 

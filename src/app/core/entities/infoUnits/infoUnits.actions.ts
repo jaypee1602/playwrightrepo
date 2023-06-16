@@ -6,7 +6,14 @@ export const InfoUnitsClearState = createAction('[InformationUnits API] Clear In
 
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
-  props<{ min?: string; max?: string; page?: string; size?: string }>(),
+  props<{
+    min?: string;
+    max?: string;
+    page?: string;
+    size?: string;
+    sortProperty?: string;
+    sortDirection?: string;
+  }>(),
 );
 
 export const loadInfoUnitsSuccess = createAction(

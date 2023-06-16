@@ -29,6 +29,8 @@ export class InformationUnitsApiService {
     max?: string,
     page?: string | number,
     size?: string | number,
+    sortProperty?: string,
+    sortDirection?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {
@@ -43,6 +45,10 @@ export class InformationUnitsApiService {
     if (size) {
       params = params.set('size', size.toString());
     }
+    if (sortProperty && sortDirection) {
+      params = params.set('sort', sortProperty.toString() + ','+ sortDirection.toString());
+    }
+
     return this.http
       .get(environment.api().informationUnitsApi, { params })
       .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Pageable }) => data));

@@ -27,6 +27,8 @@ export class InfoUnitsEffects {
             infoUnitStatus?.max,
             infoUnitStatus?.page,
             infoUnitStatus?.size,
+            infoUnitStatus?.sortProperty,
+            infoUnitStatus?.sortDirection,
           )
           .pipe(
             map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),

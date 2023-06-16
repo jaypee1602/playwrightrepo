@@ -4,10 +4,10 @@
     {{informationUnit?.created | localizedDate}}
   </h3>
   <div class="nav-controls">
-    <button mat-icon-button color="primary" (click)="previous.emit()" [disabled]="disablePrevButton()">
+    <button mat-icon-button color="primary" (click)="isLoading = true;previous.emit()" [disabled]="disablePrevButton() || isLoading">
       <i class="mi-chevron-left"></i>
     </button>
-    <button mat-icon-button color="primary" (click)="next.emit()" [disabled]="disableNextButton()">
+    <button mat-icon-button color="primary" (click)="isLoading = true;next.emit();" [disabled]="disableNextButton() || isLoading">
       <i class="mi-chevron-right"></i>
     </button>
   </div>
