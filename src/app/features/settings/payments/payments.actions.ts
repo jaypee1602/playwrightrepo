@@ -21,3 +21,14 @@ export const RefreshBankConnectionFail = createAction(
   '[Banks API] Refresh Bank Connections Fail',
   props<{ error: HttpErrorResponse }>(),
 );
+
+export const RefreshAllBanksConnections = createAction('[Banks API] Refresh All Banks Connections');
+
+export const RefreshAllBanksConnectionsSuccess = createAction(
+  '[Banks API] Refresh All Banks Connections Success',
+);
+
+export const RefreshAllBanksConnectionsFail = createAction(
+  '[Banks API] Refresh All Banks Connections Fail',
+  props<{ error: HttpErrorResponse }>(),
+);

@@ -27,4 +27,10 @@ export class BankService {
       callbackUrlBasePath: environment.api().baseUrl,
     });
   }
+
+  public refreshAllBanksConnections(): Observable<any> {
+    return this.http.post(`${environment.api().banksApi}/connection/update-all`, {
+      callbackUrlBasePath: environment.api().baseUrl,
+    });
+  }
 }
