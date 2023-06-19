@@ -2,7 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { StoreService } from '@app/core/services';
 import { Observable } from 'rxjs';
-import { Category, InformationUnit, InformationUnitComment } from '@app/core/models';
+import {
+  Category,
+  InformationUnit,
+  InformationUnitComment,
+  InformationUnitsResponse,
+  Pageable,
+} from '@app/core/models';
 import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
@@ -18,7 +24,17 @@ export class InformationUnitsApiService {
       .pipe(map((data: { categories: Category[] }) => data.categories));
   }
 
-  getInformationUnitsForStatusRange(min?: string, max?: string): Observable<InformationUnit[]> {
+  getInformationUnitsForStatusRange(
+    min?: string,
+    max?: string,
+    page?: string | number,
+    size?: string | number,
+    sort?: string,
+    statusId?: string,
+    category?: string,
+    refObjectId?: string,
+    userId?: string,
+  ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {
       params = params.set('minStatus', min.toString());
@@ -26,9 +42,31 @@ export class InformationUnitsApiService {
     if (max) {
       params = params.set('maxStatus', max.toString());
     }
+    if (page) {
+      params = params.set('page', page.toString());
+    }
+    if (size) {
+      params = params.set('size', size.toString());
+    }
+    if (sort) {
+      params = params.set('sort', sort.toString());
+    }
+    if (statusId) {
+      params = params.set('status', statusId.toString());
+    }
+    if (category) {
+      params = params.set('category', category.toString());
+    }
+    if (refObjectId) {
+      params = params.set('refObjectId', refObjectId.toString());
+    }
+    if (userId) {
+      params = params.set('userId', userId.toString());
+    }
+
     return this.http
       .get(environment.api().informationUnitsApi, { params })
-      .pipe(map((data: { informationUnits: InformationUnit[] }) => data.informationUnits));
+      .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Pageable }) => data));
   }
 
   getInformationUnitById(id: string | number): Observable<InformationUnit> {
@@ -78,5 +116,24 @@ export class InformationUnitsApiService {
     return this.http
       .get(`${environment.api().informationUnitsApi}/${infoUnitId}`)
       .pipe(map((data: { informationUnit: InformationUnit }) => data.informationUnit));
+  }
+
+  getPageByInfoUnitId(
+    min?: string,
+    max?: string,
+    infoUnitId?: string | number,
+  ): Observable<InformationUnitsResponse> {
+    let params = new HttpParams();
+    params = params.set('size', 10);
+    if (min && min.toString()) {
+      params = params.set('minStatus', min.toString());
+    }
+    if (max) {
+      params = params.set('maxStatus', max.toString());
+    }
+    if (infoUnitId) {
+      params = params.set('infoUnitId', infoUnitId.toString());
+    }
+    return this.http.get(`${environment.api().informationUnitsApi}/${infoUnitId}/page`, { params });
   }
 }

@@ -1,17 +1,36 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, InformationUnitsResponse } from '@app/core/models';
 
 export const InfoUnitsClearState = createAction('[InformationUnits API] Clear InfoUnits State');
 
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
-  props<{ min?: string; max?: string }>(),
+  props<{
+    min?: string;
+    max?: string;
+    page?: string;
+    size?: string;
+    sort?: string;
+    statusId?: string;
+    category?: string;
+    refObjectId?: string;
+    userId?: string;
+  }>(),
+);
+
+export const loadInfoUnitsLatestPage = createAction(
+  '[InformationUnits API] Load InfoUnits Latest Page',
+  props<{
+    min?: string;
+    max?: string;
+    infoUnitId?: string;
+  }>(),
 );
 
 export const loadInfoUnitsSuccess = createAction(
   '[InformationUnits API] Load InfoUnits Success',
-  props<{ infoUnits: InformationUnit[] }>(),
+  props<{ infoUnits: InformationUnitsResponse }>(),
 );
 
 export const loadInfoUnitsFail = createAction(
@@ -53,7 +72,23 @@ export const loadInfoUnitByIdFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const loadSelectedInfoUnit = createAction(
+  '[InformationUnits API] Load selected InfoUnit',
+  props<{ infoUnitId: number }>(),
+);
+
+export const loadSelectedInfoUnitSuccess = createAction(
+  '[InformationUnits API] Load selected InfoUnit Success',
+  props<{ infoUnit }>(),
+);
+
+export const loadSelectedInfoUnitFail = createAction(
+  '[InformationUnits API] Load selected InfoUnit Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const InfoUnitsActions = {
+  loadInfoUnitsLatestPage,
   loadInfoUnits,
   loadInfoUnitsSuccess,
   loadInfoUnitsFail,
@@ -65,5 +100,8 @@ export const InfoUnitsActions = {
   loadInfoUnitById,
   loadInfoUnitByIdSuccess,
   loadInfoUnitByIdFail,
+  loadSelectedInfoUnit,
+  loadSelectedInfoUnitSuccess,
+  loadSelectedInfoUnitFail,
   InfoUnitsClearState,
 };
