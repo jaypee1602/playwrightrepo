@@ -51,7 +51,7 @@ export class PaymentsEffects {
             }
             return of(
               actions.RefreshBankConnectionFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
+                error: errorData?.message || errorData,
               }),
             );
           }),
