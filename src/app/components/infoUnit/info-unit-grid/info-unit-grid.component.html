@@ -1,5 +1,8 @@
 <div #scrollMe class="scroll-units">
 <table mat-table matSort [dataSource]="dataSource"  multiTemplateDataRows class="columns-padding"
+       matSortActive="{{this.sortProperty}}"
+       matSortDirection="{{this.sortDirection}}"
+       matSortDisableClear
        aria-label="Information units list">
 
   <!-- Checkbox Column -->
@@ -45,7 +48,7 @@
             class="filter-select hidden-select"
             [openChanges]="openChanges"
             [selectedStatusIds]="filterValues[filterNames.statusId]"
-            (selectStatuses)="handleFilter($event, filterNames.statusId)">
+            (selectStatuses)="handleFilter($event, filterNames.statusId, true)">
           </do-status-select>
         </ng-container>
       </div>
@@ -99,7 +102,7 @@
             [isEmptyValue]="true"
             [partnerType]="partnerType.partner"
             [openChanges]="openChanges"
-            (selectPartner)="handleFilter($event, filterNames.partnerId)">
+            (selectPartner)="handleFilter($event, filterNames.partnerId, true)">
           </do-partners-select-container>
         </ng-container>
       </div>
@@ -129,7 +132,8 @@
             [onlyCategory]="true"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectCategory)="handleFilter($event, filterNames.category)">
+            [categoryId]="'OUTGOING_INVOICE'"
+            (selectCategory)="handleFilter($event, filterNames.category, true)">
           </do-categories-select-container>
         </ng-container>
       </div>
@@ -157,7 +161,7 @@
             [isEmptyValue]="true"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectRefObject)="handleFilter($event, filterNames.refObjectId)">
+            (selectRefObject)="handleFilter($event, filterNames.refObjectId, true)">
           </do-ref-object-select-container>
         </ng-container>
       </div>
@@ -185,7 +189,7 @@
             [selectedUserIds]="filterValues[filterNames.userId]"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectUsers)="handleFilter($event, filterNames.userId)">
+            (selectUsers)="handleFilter($event, filterNames.userId, true)">
           </do-users-select-container>
         </ng-container>
       </div>

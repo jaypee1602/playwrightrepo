@@ -27,9 +27,26 @@ export class InfoUnitsEffects {
             infoUnitStatus?.max,
             infoUnitStatus?.page,
             infoUnitStatus?.size,
-            infoUnitStatus?.sortProperty,
-            infoUnitStatus?.sortDirection,
+            infoUnitStatus?.sort,
+            infoUnitStatus?.statusId,
+            infoUnitStatus?.category,
+            infoUnitStatus?.refObjectId,
+            infoUnitStatus?.userId,
           )
+          .pipe(
+            map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
+            catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
+          ),
+      ),
+    ),
+  );
+
+  loadInformationUnitsLatest$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.loadInfoUnitsLatestPage),
+      mergeMap((infoUnitStatus) =>
+        this.informationUnitsApiService
+          .getPageByInfoUnitId(infoUnitStatus?.min, infoUnitStatus?.max, infoUnitStatus?.infoUnitId)
           .pipe(
             map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
             catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),

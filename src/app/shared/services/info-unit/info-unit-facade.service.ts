@@ -24,8 +24,34 @@ import { InformationUnitsApiService } from '@app/core/services';
 export class InfoUnitFacadeService {
   constructor(private store: Store<State>, private informationUnitsApiService: InformationUnitsApiService) {}
 
-  public loadInfoUnits(min?: string, max?: string, page?: string, size?: string, sortProperty?: string, sortDirection?: string): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max, page, size, sortProperty, sortDirection }));
+  public loadInfoUnits(
+    min?: string,
+    max?: string,
+    page?: string,
+    size?: string,
+    sort?: string,
+    statusId?: string,
+    category?: string,
+    refObjectId?: string,
+    userId?: string,
+  ): void {
+    this.store.dispatch(
+      EntityActions.InfoUnitsActions.loadInfoUnits({
+        min,
+        max,
+        page,
+        size,
+        sort,
+        statusId,
+        category,
+        refObjectId,
+        userId,
+      }),
+    );
+  }
+
+  public loadInfoUnitsLatestPage(min?: string, max?: string, infoUnitId?: string): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitsLatestPage({ min, max, infoUnitId }));
   }
 
   public loadApiInfoUnits(

@@ -1,7 +1,16 @@
-import {AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import {merge, of, skip, Subject} from 'rxjs';
+import { merge, Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
 import {
@@ -25,7 +34,7 @@ import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { MatPaginator } from '@angular/material/paginator';
-import { startWith, tap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
 
 interface FilterValue {
   [FilterNames.category]?: string[];
@@ -108,6 +117,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   pageSize = 10;
 
+  sortProperty;
+
+  sortDirection;
+
   pageIndex: number;
 
   totalElements: number;
@@ -118,6 +131,8 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     sortProperty: string;
     sortDirection: string;
   }>();
+
+  @Output() onFilter = new EventEmitter<FilterValue>();
 
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
@@ -132,13 +147,13 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   @Input() lazyMode = false;
 
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
-    this.initTest(informationUnits || []);
-    // if (informationUnits) {
-    //   this._infoUnits = [...informationUnits];
-    //   this.initTable(this._infoUnits);
-    //   this.handleRoute();
-    //   this.scrollBottom(informationUnits);
-    // }
+    // this.initTest(informationUnits || []);
+    if (informationUnits) {
+      this._infoUnits = [...informationUnits];
+      this.initTable(this._infoUnits);
+      this.handleRoute();
+      this.scrollBottom(informationUnits);
+    }
   }
 
   @Input() set filter(filter: { value: RefObject[]; name: FilterNames }) {
@@ -218,6 +233,9 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   ) {
     this.pageIndex = route.snapshot.queryParams.page;
     this.pageSize = route.snapshot.queryParams.size;
+    this.sortProperty = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[0] : '';
+    this.sortDirection = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[1] : '';
+
     this.infoUnitFacadeService
       .getInfoUnitsPagination()
       .pipe(untilDestroyed(this))
@@ -229,6 +247,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
+    this.handleRoute();
   }
 
   ngAfterViewInit() {
@@ -236,11 +255,11 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
       .pipe(
         untilDestroyed(this),
         tap(() => {
-          console.warn(this.sort);
+          const sortProperty = this.sort.active === 'partnerId' ? 'partner_company' : this.sort.active;
           this.paginate.emit({
             page: this.paginator.pageIndex,
             size: this.paginator.pageSize,
-            sortProperty: this.sort.active,
+            sortProperty,
             sortDirection: this.sort.direction,
           });
         }),
@@ -293,12 +312,13 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     this.previewMode.emit(infoUnit);
   }
 
-  initTest(infoUnits: InformationUnit[]) {
-    this.dataSource = new MatTableDataSource(infoUnits);
-  }
+  // initTest(infoUnits: InformationUnit[]) {
+  //   this.dataSource = new MatTableDataSource(infoUnits);
+  // }
 
   initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
+
     this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
@@ -322,7 +342,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
         const filterName = FilterNames.userId;
         this.handleFilter([{ id: +params.userId }], filterName);
       }
-      if (params.status) {
+      if (params.statusId) {
         const filterName = FilterNames.statusId;
         const { status } = params;
         if (status === TaskStatus.preAscertainment) {
@@ -410,13 +430,15 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     this.selectInfoUnits.emit(infoUnits);
   }
 
-  public handleFilter(filters: FilterType, filterName: FilterNames): void {
+  public handleFilter(filters: FilterType, filterName: FilterNames, emit = false): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
       filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
     this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
-    console.warn(this.filterValues);
+    if (emit) {
+      this.onFilter.emit(this.filterValues);
+    }
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
       const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);

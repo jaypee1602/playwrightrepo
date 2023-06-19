@@ -1,43 +1,15 @@
 import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
+import { map, switchMap, catchError } from 'rxjs/operators';
 import { InformationUnitsApiService } from '@app/core/services';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
-import { InfoUnitStatusString } from '@app/core/models';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import * as actions from './unifiedProcessView.actions';
 
 @Injectable()
 export class UnifiedProcessViewEffects {
-  selectNextInfoUnit$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.selectNextInformationUnit),
-      withLatestFrom(
-        this.infoUnitFacadeService.getSelectedInformationUnitId(),
-        // making sure that we only navigating between the infoUnit's that visible at UPV
-        this.infoUnitFacadeService.getInfoUnitsByStatusRange(
-          InfoUnitStatusString.UPLOADED,
-          InfoUnitStatusString.SERVICE_VALIDATED,
-        ),
-      ),
-      // leaving only infoUnits ids
-      map(([param, selectedInfoUnitId, infoUnits]) => [
-        param.order,
-        selectedInfoUnitId,
-        infoUnits.map((iu) => iu.id),
-      ]),
-      map(([order, selectedInfoUnitId, allInfoUnitsIds]) => {
-        const currIndex = allInfoUnitsIds.findIndex((id) => id === selectedInfoUnitId);
-        const arrLength = allInfoUnitsIds.length;
-        const nextIndex = (currIndex + order + arrLength) % arrLength;
-        return +allInfoUnitsIds[nextIndex];
-      }),
-      map((id) => actions.selectInformationUnit({ id })),
-    ),
-  );
-
   getInfoUnitComments$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.infoUnitCommentsLoad),

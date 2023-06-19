@@ -11,8 +11,20 @@ export const loadInfoUnits = createAction(
     max?: string;
     page?: string;
     size?: string;
-    sortProperty?: string;
-    sortDirection?: string;
+    sort?: string;
+    statusId?: string;
+    category?: string;
+    refObjectId?: string;
+    userId?: string;
+  }>(),
+);
+
+export const loadInfoUnitsLatestPage = createAction(
+  '[InformationUnits API] Load InfoUnits Latest Page',
+  props<{
+    min?: string;
+    max?: string;
+    infoUnitId?: string;
   }>(),
 );
 
@@ -76,6 +88,7 @@ export const loadSelectedInfoUnitFail = createAction(
 );
 
 export const InfoUnitsActions = {
+  loadInfoUnitsLatestPage,
   loadInfoUnits,
   loadInfoUnitsSuccess,
   loadInfoUnitsFail,

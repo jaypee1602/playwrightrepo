@@ -3,7 +3,6 @@ import { InformationUnit, Pageable } from '@app/core/models';
 import { InfoUnitService } from '@app/core/services';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { untilDestroyed } from '@ngneat/until-destroy';
-import {Observable} from "rxjs";
 
 @Component({
   selector: 'do-infounit-file-preview',
@@ -17,7 +16,7 @@ export class InfoUnitFilePreviewComponent {
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
     this._informationUnit = informationUnit;
-    if(informationUnit) {
+    if (informationUnit) {
       this.isLoading = false;
     }
     this.previewFileUrl =

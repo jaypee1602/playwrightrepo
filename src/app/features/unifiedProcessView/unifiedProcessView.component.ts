@@ -147,18 +147,24 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public loadInfoUnits(
-    page = this.route.snapshot.queryParams.page,
-    size = this.route.snapshot.queryParams.size,
-    sortProperty = null,
-    sortDirection = null,
+    page = this.route.snapshot.queryParams?.page,
+    size = this.route.snapshot.queryParams?.size,
+    sort = this.route.snapshot.queryParams?.sort,
+    statusId = this.route.snapshot.queryParams?.statusId,
+    category = this.route.snapshot.queryParams?.category,
+    refObjectId = this.route.snapshot.queryParams?.refObjectId,
+    userId = this.route.snapshot.queryParams?.userId,
   ) {
     this.infoUnitFacadeService.loadInfoUnits(
       InfoUnitStatusString.UPLOADED,
       InfoUnitStatusString.SERVICE_VALIDATED,
       page || '0',
       size || '10',
-      sortProperty,
-      sortDirection
+      sort,
+      statusId,
+      category,
+      refObjectId,
+      userId,
     );
   }
 
@@ -509,16 +515,48 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     sortProperty: string;
     sortDirection: string;
   }) {
-    console.warn(page, size, sortProperty, sortDirection)
     const params = { ...this.route.snapshot.queryParams };
     params.page = page;
     params.size = size;
-    params.sortProperty = sortProperty;
-    params.sortDirection = sortDirection;
+    if (sortDirection) {
+      params.sort = `${sortProperty},${sortDirection}`;
+    } else {
+      params.sort = '';
+    }
     this.router.navigate([routesList.unifiedProcessView], {
       queryParams: params,
       queryParamsHandling: 'merge',
     });
-    this.loadInfoUnits(page, size, sortProperty, sortDirection);
+    this.loadInfoUnits(page, size, params.sort);
+  }
+
+  public onFilter(filters) {
+    const params = { ...this.route.snapshot.queryParams };
+    if (filters.statusId) {
+      params.statusId = filters.statusId.join(',');
+    }
+    if (filters.category) {
+      params.category = filters.category.join(',');
+    }
+    if (filters.refObjectId) {
+      params.refObjectId = filters.refObjectId.join(',');
+    }
+    if (filters.userId) {
+      params.userId = filters.userId.join(',');
+    }
+
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
+    this.loadInfoUnits(
+      params.page,
+      params.size,
+      params.sort,
+      params.statusId,
+      params.category,
+      params.refObjectId,
+      params.userId,
+    );
   }
 }

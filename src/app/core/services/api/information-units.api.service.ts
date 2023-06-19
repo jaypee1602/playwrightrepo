@@ -29,8 +29,11 @@ export class InformationUnitsApiService {
     max?: string,
     page?: string | number,
     size?: string | number,
-    sortProperty?: string,
-    sortDirection?: string,
+    sort?: string,
+    statusId?: string,
+    category?: string,
+    refObjectId?: string,
+    userId?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {
@@ -45,8 +48,20 @@ export class InformationUnitsApiService {
     if (size) {
       params = params.set('size', size.toString());
     }
-    if (sortProperty && sortDirection) {
-      params = params.set('sort', sortProperty.toString() + ','+ sortDirection.toString());
+    if (sort) {
+      params = params.set('sort', sort.toString());
+    }
+    if (statusId) {
+      params = params.set('status', statusId.toString());
+    }
+    if (category) {
+      params = params.set('category', category.toString());
+    }
+    if (refObjectId) {
+      params = params.set('refObjectId', refObjectId.toString());
+    }
+    if (userId) {
+      params = params.set('userId', userId.toString());
     }
 
     return this.http
@@ -101,5 +116,24 @@ export class InformationUnitsApiService {
     return this.http
       .get(`${environment.api().informationUnitsApi}/${infoUnitId}`)
       .pipe(map((data: { informationUnit: InformationUnit }) => data.informationUnit));
+  }
+
+  getPageByInfoUnitId(
+    min?: string,
+    max?: string,
+    infoUnitId?: string | number,
+  ): Observable<InformationUnitsResponse> {
+    let params = new HttpParams();
+    params = params.set('size', 10);
+    if (min && min.toString()) {
+      params = params.set('minStatus', min.toString());
+    }
+    if (max) {
+      params = params.set('maxStatus', max.toString());
+    }
+    if (infoUnitId) {
+      params = params.set('infoUnitId', infoUnitId.toString());
+    }
+    return this.http.get(`${environment.api().informationUnitsApi}/${infoUnitId}/page`, { params });
   }
 }

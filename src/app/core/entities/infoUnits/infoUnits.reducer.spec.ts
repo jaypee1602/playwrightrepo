@@ -1,10 +1,18 @@
-import { InformationUnit, generateMockInfoUnits, generateMockInfoUnit } from '@app/core/models';
+import {
+  InformationUnit,
+  generateMockInfoUnits,
+  generateMockInfoUnit,
+  InformationUnitsResponse,
+} from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { InfoUnitsReducer, initialState } from './infoUnits.reducer';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 describe('RefObject Reducer', () => {
-  const infoUnits: InformationUnit[] = generateMockInfoUnits();
+  const infoUnits: InformationUnitsResponse = {
+    informationUnits: generateMockInfoUnits(),
+    pageable: null,
+  };
   const infoUnit: InformationUnit = generateMockInfoUnit();
   const updatedInfoUnit: InformationUnit = {
     ...infoUnit,
@@ -29,14 +37,14 @@ describe('RefObject Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        entities: infoUnits.reduce(
+        entities: infoUnits.informationUnits.reduce(
           (entityMap, item) => ({
             ...entityMap,
             [item.id]: item,
           }),
           {},
         ),
-        ids: infoUnits.map((item) => item.id),
+        ids: infoUnits.informationUnits.map((item) => item.id),
       });
     });
   });
@@ -47,7 +55,9 @@ describe('RefObject Reducer', () => {
 
       const state = InfoUnitsReducer(
         initialState,
-        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+        InfoUnitsActions.loadInfoUnitsSuccess({
+          infoUnits: { informationUnits: [infoUnit], pageable: null },
+        }),
       );
       expect(state).toEqual({
         ...initialState,
@@ -73,7 +83,9 @@ describe('RefObject Reducer', () => {
 
       const state = InfoUnitsReducer(
         initialState,
-        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+        InfoUnitsActions.loadInfoUnitsSuccess({
+          infoUnits: { informationUnits: [infoUnit], pageable: null },
+        }),
       );
       expect(state).toEqual({
         ...initialState,
@@ -101,7 +113,9 @@ describe('RefObject Reducer', () => {
 
       const state = InfoUnitsReducer(
         initialState,
-        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+        InfoUnitsActions.loadInfoUnitsSuccess({
+          infoUnits: { informationUnits: [infoUnit], pageable: null },
+        }),
       );
       expect(state).toEqual({
         ...initialState,

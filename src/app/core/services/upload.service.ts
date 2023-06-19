@@ -56,15 +56,18 @@ export class UploadService {
           uploadFailed = true;
           return of(error?.message);
         }),
-        tap(() => {
+        tap((success) => {
           countRequests += 1;
           const isUpvPage = this.router?.url.includes(routesList.unifiedProcessView);
           if (countRequests === filesLength) {
             if (isUpvPage) {
-              this.infoUnitFacadeService.loadInfoUnits(
-                InfoUnitStatusString.UPLOADED,
-                InfoUnitStatusString.SERVICE_VALIDATED,
-              );
+              if (success.file.id) {
+                this.infoUnitFacadeService.loadInfoUnitsLatestPage(
+                  InfoUnitStatusString.UPLOADED,
+                  InfoUnitStatusString.SERVICE_VALIDATED,
+                  success.file.id,
+                );
+              }
             }
             if (!uploadFailed) {
               this.closeUpload.next(true);
