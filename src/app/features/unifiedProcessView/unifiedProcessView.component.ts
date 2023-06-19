@@ -30,7 +30,7 @@ import {
   InfoUnitStatusNumber,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { routesList, TaskStatus } from '@app/constants';
+import { routesList } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { UploadService } from '@app/core/services/upload.service';
@@ -134,15 +134,38 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
-    this.selectInformationUnits();
+    this.loadInfoUnits();
+    this.getInformationUnits();
+    this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
-    this.selectInformationUnitByParams();
     this.listener();
   }
 
   public ngOnDestroy(): void {
     this.deselectInfoUnit();
     this.paymentInstanceFacadeService.clearPaymentInstance();
+  }
+
+  public loadInfoUnits(
+    page = this.route.snapshot.queryParams?.page,
+    size = this.route.snapshot.queryParams?.size,
+    sort = this.route.snapshot.queryParams?.sort,
+    statusId = this.route.snapshot.queryParams?.statusId,
+    category = this.route.snapshot.queryParams?.category,
+    refObjectId = this.route.snapshot.queryParams?.refObjectId,
+    userId = this.route.snapshot.queryParams?.userId,
+  ) {
+    this.infoUnitFacadeService.loadInfoUnits(
+      InfoUnitStatusString.UPLOADED,
+      InfoUnitStatusString.SERVICE_VALIDATED,
+      page || '0',
+      size || '10',
+      sort,
+      statusId,
+      category,
+      refObjectId,
+      userId,
+    );
   }
 
   public listener() {
@@ -235,7 +258,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
-      this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
+      // this.infoUnitFacadeService.loadSelectedInfoUnit(informationUnit.id);
+      this.selectedInfoUnit = informationUnit;
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
@@ -263,11 +287,59 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public selectNextInfoUnit(): void {
-    this.store.dispatch(actions.selectNextInformationUnit({ order: 1 }));
+    const index = this.informationUnits.indexOf(
+      this.informationUnits.filter((item) => item.id === this.selectedInfoUnit.id)[0],
+    );
+    if (index + 1 === this.informationUnits.length) {
+      this.infoUnitFacadeService
+        .loadApiInfoUnits(
+          InfoUnitStatusString.UPLOADED,
+          InfoUnitStatusString.SERVICE_VALIDATED,
+          +this.route.snapshot.queryParams.page + 1,
+          this.route.snapshot.queryParams.size,
+        )
+        .subscribe((data) => {
+          const nextPageInfoUnit = data.informationUnits[0];
+          this.infoUnitFacadeService.updateSelectedInfoUnit(nextPageInfoUnit);
+          this.infoUnitFacadeService.updateAllInfoUnits(data);
+          this.addRouteParamsToUrl(
+            nextPageInfoUnit.id,
+            nextPageInfoUnit.status,
+            +this.route.snapshot.queryParams.page + 1,
+          );
+        });
+    } else {
+      this.infoUnitFacadeService.updateSelectedInfoUnit(this.informationUnits[index + 1]);
+      this.addRouteParamsToUrl(this.informationUnits[index + 1].id, this.informationUnits[index + 1].status);
+    }
   }
 
   public selectPrevInfoUnit(): void {
-    this.store.dispatch(actions.selectNextInformationUnit({ order: -1 }));
+    const index = this.informationUnits.indexOf(
+      this.informationUnits.filter((item) => item.id === this.selectedInfoUnit.id)[0],
+    );
+    if (index === 0) {
+      this.infoUnitFacadeService
+        .loadApiInfoUnits(
+          InfoUnitStatusString.UPLOADED,
+          InfoUnitStatusString.SERVICE_VALIDATED,
+          +this.route.snapshot.queryParams.page - 1,
+          this.route.snapshot.queryParams.size,
+        )
+        .subscribe((data) => {
+          const nextPageInfoUnit = data.informationUnits[data.informationUnits.length - 1];
+          this.infoUnitFacadeService.updateSelectedInfoUnit(nextPageInfoUnit);
+          this.infoUnitFacadeService.updateAllInfoUnits(data);
+          this.addRouteParamsToUrl(
+            nextPageInfoUnit.id,
+            nextPageInfoUnit.status,
+            +this.route.snapshot.queryParams.page - 1,
+          );
+        });
+    } else {
+      this.infoUnitFacadeService.updateSelectedInfoUnit(this.informationUnits[index - 1]);
+      this.addRouteParamsToUrl(this.informationUnits[index - 1].id, this.informationUnits[index - 1].status);
+    }
   }
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
@@ -334,9 +406,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
   }
 
-  private addRouteParamsToUrl(infoUnitId, infoUnitStatus) {
+  private addRouteParamsToUrl(infoUnitId, infoUnitStatus, page = this.route.snapshot.queryParams.page) {
     this.router.navigate([routesList.unifiedProcessView], {
-      queryParams: { infoUnitId, step: this.detectStepFromStatus(infoUnitStatus) },
+      queryParams: {
+        page,
+        size: this.route.snapshot.queryParams.size,
+        infoUnitId,
+        step: this.detectStepFromStatus(infoUnitStatus),
+      },
       queryParamsHandling: 'merge',
     });
   }
@@ -366,7 +443,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     return stepForUrl + 1;
   }
 
-  private selectInformationUnits(): void {
+  private getInformationUnits(): void {
     this.getInformationUnits$()
       .pipe(untilDestroyed(this))
       .subscribe((informationUnits: InformationUnit[]) => {
@@ -380,7 +457,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   private getSelectedInformationUnit(): void {
     this.infoUnitFacadeService
-      .getSelectedInformationUnit()
+      .getSelectedInfoUnit()
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
@@ -394,7 +471,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   private getInformationUnits$(): Observable<InformationUnit[]> {
     return this.infoUnitFacadeService
-      .getInfoUnitsByStatusRange(InfoUnitStatusString.CREATED)
+      .getInfoUnits()
       .pipe(
         map((infoUnits: InformationUnit[]) =>
           infoUnits
@@ -404,7 +481,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       );
   }
 
-  private selectInformationUnitByParams(): void {
+  private loadInformationUnitByParams(): void {
     combineLatest([this.route.queryParams, this.getInformationUnits$()])
       .pipe(
         untilDestroyed(this),
@@ -413,38 +490,73 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       )
       .subscribe(([params, infoUnits]) => {
         const infoUnitId = params ? +params.infoUnitId : null;
-        const ifInfoUnitExists = infoUnits?.some((item) => item.id === infoUnitId);
-        if (ifInfoUnitExists && infoUnitId) {
-          this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));
-          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnitId);
-        }
-        if (infoUnits?.length && !ifInfoUnitExists) {
-          const taskStatusArray = {
-            [TaskStatus.preAscertainment]: [],
-            [TaskStatus.ascertainment]: [],
-            [TaskStatus.toBeApproved]: [],
-          };
-
-          infoUnits.forEach((infoUnit: InformationUnit) => {
-            if (InfoUnitStatusNumber[infoUnit.status] <= InfoUnitStatusNumber.PRE_ASCERTAINED) {
-              taskStatusArray[TaskStatus.preAscertainment].push(infoUnit);
-            } else if (InfoUnitStatusNumber[infoUnit.status] <= InfoUnitStatusNumber.ASCERTAINED) {
-              taskStatusArray[TaskStatus.ascertainment].push(infoUnit);
-            } else if (InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber.PAYMENT_APPROVED) {
-              taskStatusArray[TaskStatus.toBeApproved].push(infoUnit);
-            }
-          });
-
-          const defaultInfoUnitId =
-            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.id) || infoUnits[0]?.id;
-          const defaultInfoUnitStatus =
-            (taskStatusArray[params?.status] && taskStatusArray[params?.status][0]?.status) ||
-            infoUnits[0]?.status;
-
-          this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
-          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);
-          this.addRouteParamsToUrl(defaultInfoUnitId, defaultInfoUnitStatus);
+        if (infoUnitId) {
+          const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
+          if (!findInfoUnit) {
+            this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
+          } else {
+            this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
+          }
+        } else {
+          this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
+          this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
+  }
+
+  public onPaginate({
+    page,
+    size,
+    sortProperty,
+    sortDirection,
+  }: {
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }) {
+    const params = { ...this.route.snapshot.queryParams };
+    params.page = page;
+    params.size = size;
+    if (sortDirection) {
+      params.sort = `${sortProperty},${sortDirection}`;
+    } else {
+      params.sort = '';
+    }
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
+    this.loadInfoUnits(page, size, params.sort);
+  }
+
+  public onFilter(filters) {
+    const params = { ...this.route.snapshot.queryParams };
+    if (filters.statusId) {
+      params.statusId = filters.statusId.join(',');
+    }
+    if (filters.category) {
+      params.category = filters.category.join(',');
+    }
+    if (filters.refObjectId) {
+      params.refObjectId = filters.refObjectId.join(',');
+    }
+    if (filters.userId) {
+      params.userId = filters.userId.join(',');
+    }
+
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
+    this.loadInfoUnits(
+      params.page,
+      params.size,
+      params.sort,
+      params.statusId,
+      params.category,
+      params.refObjectId,
+      params.userId,
+    );
   }
 }

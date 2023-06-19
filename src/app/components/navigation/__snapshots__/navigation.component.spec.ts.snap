@@ -134,7 +134,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   aria-disabled="false"
                   class="mat-focus-indicator mat-button mat-button-base"
                   disableripple=""
-                  href="/upv"
+                  href="/upv?page=0&size=10"
                   mat-button=""
                   queryparamshandling="merge"
                   routerlinkactive="active"

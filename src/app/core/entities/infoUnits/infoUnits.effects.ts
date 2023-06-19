@@ -22,7 +22,31 @@ export class InfoUnitsEffects {
       ofType(InfoUnitsActions.loadInfoUnits),
       mergeMap((infoUnitStatus) =>
         this.informationUnitsApiService
-          .getInformationUnitsForStatusRange(infoUnitStatus?.min, infoUnitStatus?.max)
+          .getInformationUnitsForStatusRange(
+            infoUnitStatus?.min,
+            infoUnitStatus?.max,
+            infoUnitStatus?.page,
+            infoUnitStatus?.size,
+            infoUnitStatus?.sort,
+            infoUnitStatus?.statusId,
+            infoUnitStatus?.category,
+            infoUnitStatus?.refObjectId,
+            infoUnitStatus?.userId,
+          )
+          .pipe(
+            map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
+            catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
+          ),
+      ),
+    ),
+  );
+
+  loadInformationUnitsLatest$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.loadInfoUnitsLatestPage),
+      mergeMap((infoUnitStatus) =>
+        this.informationUnitsApiService
+          .getPageByInfoUnitId(infoUnitStatus?.min, infoUnitStatus?.max, infoUnitStatus?.infoUnitId)
           .pipe(
             map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
             catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
@@ -38,6 +62,18 @@ export class InfoUnitsEffects {
         this.informationUnitsApiService.getInformationUnitById(infoUnitId).pipe(
           map((infoUnit) => InfoUnitsActions.loadInfoUnitByIdSuccess({ infoUnit })),
           catchError((error) => of(InfoUnitsActions.loadInfoUnitByIdFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadSelectedInformationUnit$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.loadSelectedInfoUnit),
+      switchMap(({ infoUnitId }) =>
+        this.informationUnitsApiService.getInformationUnitById(infoUnitId).pipe(
+          map((infoUnit) => InfoUnitsActions.loadSelectedInfoUnitSuccess({ infoUnit })),
+          catchError((error) => of(InfoUnitsActions.loadSelectedInfoUnitFail({ error }))),
         ),
       ),
     ),
