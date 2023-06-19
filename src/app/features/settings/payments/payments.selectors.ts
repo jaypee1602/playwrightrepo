@@ -13,3 +13,8 @@ export const getIsLoadingRefreshConnection = createSelector(
   getPaymentsState,
   (state) => state.isLoadingRefreshConnection,
 );
+
+export const getIsLoadingRefreshAllConnections = createSelector(
+  getPaymentsState,
+  (state) => state.isLoadingRefreshAllConnection,
+);

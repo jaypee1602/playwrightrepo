@@ -77,6 +77,12 @@
         <div class="overview-item">
             <h4 class="overview-item-title">{{ 'views.dashBoard.totalBalance' | translate }}</h4>
             <p class="overview-item-amount">{{ totalBalance | localizedCurrency }}</p>
+            <button
+                class="btn btn--primary small"
+                [disabled]="isRefreshAllConnectionsLoading$ | async"
+                (click)="refreshAllBanksConnections()"
+            >{{ 'actions.refresh' | translate }}</button>
         </div>
     </div>
+    <hr>
 </div>

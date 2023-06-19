@@ -18,6 +18,8 @@ import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { combineLatest } from 'rxjs';
+import { getIsLoadingRefreshAllConnections } from '@app/features/settings/payments';
+import { BankFacadeService } from '@app/features/settings/payments/services/bank/bank-facade.service';
 
 interface PaymentAccountsSum {
   refObjectName: string;
@@ -55,16 +57,23 @@ export class DashboardSidebarComponent implements OnInit {
 
   public debtorsOverdueAmount = 0;
 
+  public isRefreshAllConnectionsLoading$ = this.store.select(getIsLoadingRefreshAllConnections);
+
   constructor(
     private infoUnitFacadeService: InfoUnitFacadeService,
     private store: Store<State>,
     private refObjectService: RefObjectService,
+    private bankFacadeService: BankFacadeService,
   ) {}
 
   ngOnInit(): void {
     this.loadInfoUnits();
     this.summarizePaymentAccounts();
     this.loadOpenPositions();
+  }
+
+  public refreshAllBanksConnections(): void {
+    this.bankFacadeService.refreshAllBanksConnections();
   }
 
   private loadInfoUnits(): void {
