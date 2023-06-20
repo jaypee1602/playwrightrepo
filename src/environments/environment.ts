@@ -15,6 +15,10 @@ const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
+const getWSUrl = () => {
+  return env.API_URL || `${wsBaseName}${baseTLD}/ws`;
+};
+
 export const environment = {
   production: false,
   openTelemetryConfig: {
@@ -50,7 +54,8 @@ export const environment = {
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
-      ws: `${wsBaseName}-${baseTLD}/ws`,
+      actionItemsApi: `${getApiUrl()}/actionItems`,
+      ws: getWSUrl(),
     };
   },
   // Don't push changes to this variables
