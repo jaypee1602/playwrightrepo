@@ -7,9 +7,9 @@ import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
 import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './core/models/actionItems.model';
 import { ActionItemsService } from './core/services/action-items.service';
-import { RxStompService } from './core/services/socket/rx-stomp.service';
-import { selectActionItems } from './core/store/action-items/action-items.selectors';
 import { FinApiService } from './shared/services/fin-api/fin-api.service';
+import { selectActionItems } from './core/store/action-items/action-items.selectors';
+import { RxStompService } from './core/services/socket/rx-stomp.service';
 
 @Component({
   selector: 'do-root',
