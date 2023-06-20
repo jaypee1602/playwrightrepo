@@ -1,6 +1,7 @@
 import { DiagLogLevel } from '@opentelemetry/api';
 
 let baseUrl = '${BACKEND_BASE_URL}';
+let baseWSUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
@@ -13,6 +14,14 @@ const getApiUrl = () => {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
   return env.API_URL || baseUrl + '/' + apiVersion;
+};
+
+const getWSUrl = () => {
+  const namespaceId = localStorage.getItem('tenant');
+  if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
+    baseWSUrl = wsBaseName + '-' + namespaceId + '.' + baseTLD;
+  }
+  return env.API_URL || baseWSUrl + '/ws';
 };
 
 export const environment = {
@@ -46,7 +55,8 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
-      ws: `${wsBaseName}-${baseTLD}/ws`,
+      actionItemsApi: `${getApiUrl()}/actionItems`,
+      ws: getWSUrl(),
     };
   },
   keycloak: {

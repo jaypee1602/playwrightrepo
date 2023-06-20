@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { TranslateService } from '@ngx-translate/core';
 import { routesList } from '@app/constants';
-import { Task, PaymentAccountStatus, RefObject, BankAccount } from '@app/core/models';
+import { BankAccount, PaymentAccountStatus, RefObject, Task } from '@app/core/models';
+import { TranslateService } from '@ngx-translate/core';
+import { BehaviorSubject } from 'rxjs';
+import { ActionItemsService } from './action-items.service';
+import { ActionItem, ActionItemStatusType } from '../models/actionItems.model';
 
 @Injectable({
   providedIn: 'root',
@@ -14,7 +16,7 @@ export class TasksNotificationsService {
     return this.tasks$.getValue();
   }
 
-  constructor(private translateService: TranslateService) {}
+  constructor(private translateService: TranslateService, private actionItemsService: ActionItemsService) {}
 
   addTask(task: Task): void {
     if (!this.tasks.find((item) => item.title === task.title)) {
@@ -54,6 +56,22 @@ export class TasksNotificationsService {
       });
     } else {
       this.removeTask(this.translateService.instant('tasksNotifications.refObjectMissingFields.title'));
+    }
+  }
+
+  checkActionItemsBankTrigger(actionItem: ActionItem, actionitemStatusType: ActionItemStatusType): void {
+    const generateBankRenewalTitlte = this.translateService.instant('actionItems.bankRenewalTitle', {
+      bankAccountName: actionItem.bankConnectionName || '',
+    });
+
+    if (actionitemStatusType === ActionItemStatusType.created) {
+      this.addTask({
+        title: generateBankRenewalTitlte,
+        text: this.translateService.instant('actionItems.bankRenewalDescription'),
+        action: () => this.actionItemsService.triggerBankLogin(actionItem.id),
+      });
+    } else {
+      this.removeTask(generateBankRenewalTitlte);
     }
   }
 }

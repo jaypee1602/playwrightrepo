@@ -20,4 +20,11 @@ export class TasksNotificationsComponent {
   constructor(private tasksNotificationsService: TasksNotificationsService) {
     this.tasks$ = this.tasksNotificationsService.tasks$;
   }
+
+  public taskAction(task: Task): void {
+    if (task.action && typeof task.action === 'function') {
+      task.action();
+    }
+    this.isOpened = !this.isOpened;
+  }
 }
