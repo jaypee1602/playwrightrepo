@@ -802,4 +802,8 @@ export const es = {
       text: 'Please fill consultant and client numbers',
     },
   },
+  actionItems: {
+    bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
+    bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+  },
 };

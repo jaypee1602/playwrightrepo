@@ -8,9 +8,15 @@ import { DiagLogLevel } from '@opentelemetry/api';
 const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const traceUrl = 'http://localhost:4318/v1/traces';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
+const baseTLD = '${BACKEND_BASE_TLD}';
+const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 
 const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
+};
+
+const getWSUrl = () => {
+  return env.API_URL || `${wsBaseName}${baseTLD}/ws`;
 };
 
 export const environment = {
@@ -48,6 +54,8 @@ export const environment = {
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
+      actionItemsApi: `${getApiUrl()}/actionItems`,
+      ws: getWSUrl(),
     };
   },
   // Don't push changes to this variables

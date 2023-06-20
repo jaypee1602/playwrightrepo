@@ -1,0 +1,21 @@
+export enum ActionItemsEnum {
+  COMPLETE_REF_OBJECT_SETUP = 'COMPLETE_REF_OBJECT_SETUP',
+  RENEW_BANK_LOGIN = 'RENEW_BANK_LOGIN',
+  ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT = 'ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT',
+}
+
+export interface ActionItem {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  type: ActionItemsEnum;
+  description: string;
+  bankConnectionId: number;
+  bankConnectionName?: string;
+}
+
+export enum ActionItemStatusType {
+  created = 'CREATED',
+  resolved = 'RESOLVED',
+}

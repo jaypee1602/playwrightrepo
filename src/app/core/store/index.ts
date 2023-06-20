@@ -10,6 +10,7 @@ import * as auth from './auth';
 import * as app from './app';
 import * as myUser from './my-user';
 import * as tasksNotifications from './tasks-notifications';
+import * as actionItems from './action-items';
 
 export interface State {
   entity: EntityState;
@@ -19,6 +20,7 @@ export interface State {
   payments: payments.PaymentsState;
   bankAccounting: bankAccounting.BankAccountingState;
   dashboard: dashboard.DashboardState;
+  actionItems: actionItems.ActionItemsState;
 }
 
 export const reducers: ActionReducerMap<State> = {
@@ -29,6 +31,7 @@ export const reducers: ActionReducerMap<State> = {
   payments: payments.reducer,
   bankAccounting: bankAccounting.reducer,
   dashboard: dashboard.reducer,
+  actionItems: actionItems.reducer,
 };
 
 export function debug(reducer: ActionReducer<State, Action>): (state: State, action: Action) => State {
@@ -47,4 +50,5 @@ export const effects = [
   bankAccounting.BankAccountingEffects,
   dashboard.DashboardEffects,
   tasksNotifications.TasksNotificationsEffects,
+  actionItems.ActionItemsEffects,
 ];

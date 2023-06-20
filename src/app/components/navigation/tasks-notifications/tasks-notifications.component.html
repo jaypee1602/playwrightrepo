@@ -8,12 +8,20 @@
 
   <div *ngIf="isOpened" class="tasks-container">
     <mat-nav-list *ngFor="let task of (tasks$ | async)">
-      <a mat-list-item routerLink="{{task.url}}" (click)="isOpened = !isOpened">
+      <a *ngIf="task.url; else action" mat-list-item routerLink="{{task.url}}" (click)="isOpened = !isOpened">
         <span class="task-content">
           <span mat-line class="task-title">{{task.title}}</span>
           <span mat-line>{{task.text}}</span>
         </span>
       </a>
+      <ng-template #action>
+        <a mat-list-item>
+          <span class="task-content" (click)="taskAction(task);">
+            <span mat-line class="task-title">{{task.title}}</span>
+            <span mat-line>{{task.text}}</span>
+          </span>
+        </a>
+      </ng-template>
     </mat-nav-list>
   </div>
 </ng-container>
