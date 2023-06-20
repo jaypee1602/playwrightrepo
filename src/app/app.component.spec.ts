@@ -9,11 +9,7 @@ import { FinApiService } from './shared/services/fin-api/fin-api.service';
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      providers: [
-        LanguageService,
-        FinApiService,
-        WINDOW_PROVIDERS,
-      ],
+      providers: [LanguageService, FinApiService, WINDOW_PROVIDERS],
       imports: [SharedTestModule.forRoot(), RouterTestingModule],
       declarations: [AppComponent],
     }).compileComponents();
