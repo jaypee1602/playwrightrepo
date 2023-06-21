@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !informationUnits.length">
+  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !selectedInfoUnit">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
@@ -42,7 +42,7 @@
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-        [hidden]="!(!(isLoading$ | async) && informationUnits.length && showGrid)"
+        [hidden]="!(!(isLoading$ | async) && selectedInfoUnit && showGrid)"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
         [isPaused]="true"
