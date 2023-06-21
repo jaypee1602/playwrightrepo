@@ -139,6 +139,17 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
+    this.route.queryParams.subscribe(queryParams => {
+      // do something with the query params
+      // console.warn('queryParams', queryParams);
+      console.warn(+queryParams.infoUnitId, this.selectedInfoUnit.id);
+      if(+queryParams.infoUnitId === this.selectedInfoUnit.id) {
+        this.loadInfoUnits();
+      } else {
+        this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
+        console.warn('dont load');
+      }
+    });
   }
 
   public ngOnDestroy(): void {
@@ -261,7 +272,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       // this.infoUnitFacadeService.loadSelectedInfoUnit(informationUnit.id);
-      this.selectedInfoUnit = informationUnit;
+      setTimeout(() => {
+        this.selectedInfoUnit = informationUnit;
+      })
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
@@ -492,8 +505,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       )
       .subscribe(([params, infoUnits]) => {
         const infoUnitId = params ? +params.infoUnitId : null;
+        console.warn('loadInformationUnitByParams', infoUnitId)
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
+          console.warn('findInfoUnit', findInfoUnit);
           if (!findInfoUnit) {
             this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
           } else {
@@ -529,7 +544,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       queryParams: params,
       queryParamsHandling: 'merge',
     });
-    this.loadInfoUnits(page, size, params.sort);
   }
 
   public onFilter(filters) {
@@ -554,15 +568,5 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       queryParams: params,
       queryParamsHandling: 'merge',
     });
-    this.loadInfoUnits(
-      params.page,
-      params.size,
-      params.sort,
-      params.statusId,
-      params.category,
-      params.refObjectId,
-      params.userId,
-      params.partnerId,
-    );
   }
 }
