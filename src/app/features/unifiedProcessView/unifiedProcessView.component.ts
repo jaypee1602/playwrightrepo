@@ -139,10 +139,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
-    this.route.queryParams.subscribe(queryParams => {
+    this.route.queryParams.subscribe((queryParams) => {
       // do something with the query params
       // console.warn('queryParams', queryParams);
-      if(+queryParams.infoUnitId === this.selectedInfoUnit.id) {
+      if (+queryParams.infoUnitId === this.selectedInfoUnit.id) {
         this.loadInfoUnits();
       } else {
         this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
@@ -272,7 +272,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       // this.infoUnitFacadeService.loadSelectedInfoUnit(informationUnit.id);
       setTimeout(() => {
         this.selectedInfoUnit = informationUnit;
-      })
+      });
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
