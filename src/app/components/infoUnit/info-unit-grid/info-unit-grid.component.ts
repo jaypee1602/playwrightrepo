@@ -306,22 +306,6 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
-
-    // this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
-    //   !!filter.refObjectId &&
-    //   (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
-    //   !!filter.category &&
-    //   (!filter.category.length || filter.category.includes(infoUnit.category)) &&
-    //   !!filter.partnerId &&
-    //   (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
-    //   !!filter.userId &&
-    //   (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
-    //   !!filter.statusId &&
-    //   (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
-    // if (!this.lazyMode) {
-    //   this.dataSource.sort = this.sort;
-    // }
-    this.dataSource.filter = this.filterValues;
   }
 
   handleRoute(): void {
@@ -440,21 +424,13 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     if (filterName === FilterNames.category && emit) {
       filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-
-    if (!FilterNames.partnerId) {
-      this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
-    } else {
+    if (filterName === FilterNames.partnerId) {
       this.filterValues[filterName] = filterValue;
+    } else {
+      this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     }
     if (emit) {
       this.onFilter.emit(this.filterValues);
-    }
-    this.dataSource.filter = this.filterValues;
-    if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
-      if (!isLength) {
-        this.dataSource.filter = '';
-      }
     }
   }
 
