@@ -4,11 +4,27 @@ export const LESS_PRE_ASCERTAINED_HAS_PARTNER_ID = 'LESS_PRE_ASCERTAINED_HAS_PAR
 export const LESS_PAID_STATUS_ID = 'LESS_PAID_STATUS_ID';
 
 export const STATUSES_LIST = [
-  { id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID, name: 'status_00' },
-  { id: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER, name: 'status_01' },
-  { id: InfoUnitStatusString.ASCERTAINED, name: 'status_02' },
-  { id: LESS_PAID_STATUS_ID, name: 'status_03' },
-  { id: InfoUnitStatusString.PAID, name: 'status_04' },
+  {
+    id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
+    name: 'status_00',
+    params: `${InfoUnitStatusString.UPLOADED},${InfoUnitStatusString.PRE_ASCERTAINED},${InfoUnitStatusString.PRE_ASCERTAINED_OCR}`,
+  },
+  {
+    id: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER,
+    name: 'status_01',
+    params: `${InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER},${InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER_OCR}`,
+  },
+  { id: InfoUnitStatusString.ASCERTAINED, name: 'status_02', params: `${InfoUnitStatusString.ASCERTAINED}` },
+  {
+    id: LESS_PAID_STATUS_ID,
+    name: 'status_03',
+    params: `${InfoUnitStatusString.ASCERTAINED_PAYMENT_INSTANCES}`,
+  },
+  {
+    id: InfoUnitStatusString.PAID,
+    name: 'status_04',
+    params: `${InfoUnitStatusString.SERVICE_VALIDATED}`,
+  },
 ];
 
 export enum TaskStatus {

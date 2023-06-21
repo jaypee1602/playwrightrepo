@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: I want to be able to delete the input of a position when it hasn't been saved yet [DWA-842]
 - feat: notify user of failed bank updates or imports [DWA-901-final]
 - feat: as a user I can update all banks at once [DWA-888]
+- feat: pagination info units [DWA-858]
 
 ### Fixed
 - fix: unable to create new manual booking entry [DWA-904]
