@@ -154,6 +154,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     category = this.route.snapshot.queryParams?.category,
     refObjectId = this.route.snapshot.queryParams?.refObjectId,
     userId = this.route.snapshot.queryParams?.userId,
+    partnerId = this.route.snapshot.queryParams?.partnerId,
   ) {
     this.infoUnitFacadeService.loadInfoUnits(
       InfoUnitStatusString.UPLOADED,
@@ -165,6 +166,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       category,
       refObjectId,
       userId,
+      partnerId,
     );
   }
 
@@ -544,6 +546,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     if (filters.userId) {
       params.userId = filters.userId.join(',');
     }
+    if (filters.partnerId) {
+      params.partnerId = filters.partnerId.join(',');
+    }
 
     this.router.navigate([routesList.unifiedProcessView], {
       queryParams: params,
@@ -557,6 +562,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       params.category,
       params.refObjectId,
       params.userId,
+      params.partnerId,
     );
   }
 }

@@ -16,20 +16,13 @@ import { UtilsService } from '@app/core/services';
 import {
   InformationUnit,
   PartnerType,
-  InfoUnitStatusString,
   RefObject,
   Category,
   FilterItemType,
   FilterType,
   Pageable,
 } from '@app/core/models';
-import {
-  TaskStatus,
-  FilterSelectNames,
-  FilterNames,
-  LESS_PAID_STATUS_ID,
-  LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
-} from '@app/constants';
+import { FilterSelectNames, FilterNames } from '@app/constants';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
@@ -151,7 +144,6 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     if (informationUnits) {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
-      this.handleRoute();
       this.scrollBottom(informationUnits);
     }
   }
@@ -312,24 +304,20 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     this.previewMode.emit(infoUnit);
   }
 
-  // initTest(infoUnits: InformationUnit[]) {
-  //   this.dataSource = new MatTableDataSource(infoUnits);
-  // }
-
   initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
 
-    this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
-      !!filter.refObjectId &&
-      (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
-      !!filter.category &&
-      (!filter.category.length || filter.category.includes(infoUnit.category)) &&
-      !!filter.partnerId &&
-      (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
-      !!filter.userId &&
-      (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
-      !!filter.statusId &&
-      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
+    // this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
+    //   !!filter.refObjectId &&
+    //   (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
+    //   !!filter.category &&
+    //   (!filter.category.length || filter.category.includes(infoUnit.category)) &&
+    //   !!filter.partnerId &&
+    //   (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
+    //   !!filter.userId &&
+    //   (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
+    //   !!filter.statusId &&
+    //   (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
     // if (!this.lazyMode) {
     //   this.dataSource.sort = this.sort;
     // }
@@ -337,29 +325,46 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   handleRoute(): void {
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      if (params.userId) {
-        const filterName = FilterNames.userId;
-        this.handleFilter([{ id: +params.userId }], filterName);
-      }
-      if (params.statusId) {
-        const filterName = FilterNames.statusId;
-        const { status } = params;
-        if (status === TaskStatus.preAscertainment) {
-          this.handleFilter([{ id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID }], filterName);
-        } else if (status === TaskStatus.ascertainment) {
-          this.handleFilter(
-            [
-              { id: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER },
-              { id: InfoUnitStatusString.ASCERTAINED },
-            ],
-            filterName,
-          );
-        } else if (status === TaskStatus.toBeApproved) {
-          this.handleFilter([{ id: LESS_PAID_STATUS_ID }], filterName);
-        }
-      }
-    });
+    if (this.route.snapshot.queryParams.statusId) {
+      const filterName = FilterNames.statusId;
+      const params = [];
+      this.route.snapshot.queryParams.statusId.split(',').forEach((x) => {
+        params.push({ id: x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.userId) {
+      const filterName = FilterNames.userId;
+      const params = [];
+      this.route.snapshot.queryParams.userId.split(',').forEach((x) => {
+        params.push({ id: +x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.refObjectId) {
+      const filterName = FilterNames.refObjectId;
+      const params = [];
+      this.route.snapshot.queryParams.refObjectId.split(',').forEach((x) => {
+        params.push({ id: +x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.category) {
+      const filterName = FilterNames.category;
+      const params = [];
+      this.route.snapshot.queryParams.category.split(',').forEach((x) => {
+        params.push({ id: x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.partnerId) {
+      const filterName = FilterNames.partnerId;
+      const params = [];
+      this.route.snapshot.queryParams.partnerId.split(',').forEach((x) => {
+        params.push(+x);
+      });
+      this.handleFilter(params, filterName);
+    }
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -432,10 +437,16 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   public handleFilter(filters: FilterType, filterName: FilterNames, emit = false): void {
     let filterValue = [...filters];
-    if (filterName === FilterNames.category) {
+    if (filterName === FilterNames.category && emit) {
       filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
+
+    if (!FilterNames.partnerId) {
+      this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
+    } else {
+      this.filterValues[filterName] = filterValue;
+    }
+    console.warn('filters', this.filterValues);
     if (emit) {
       this.onFilter.emit(this.filterValues);
     }

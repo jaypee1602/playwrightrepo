@@ -1,4 +1,4 @@
-<div [ngClass]="{'row': isHorizontalFields}" *ngIf="_formGroup" [formGroup]="_formGroup">
+<div [ngClass]="{'row': isHorizontalFields}" *ngIf="_formGroup && !filter" [formGroup]="_formGroup">
   <div [ngClass]="{'col-sm-6': isHorizontalFields && !onlyCategory, 'col-sm-12': onlyCategory}">
     <mat-form-field class="full-width-field" hideRequiredMarker [floatLabel]="floatLabel" appearance="outline">
       <mat-label>{{title ? title : 'views.categorySelect.categoryLabel' | translate}}</mat-label>
@@ -28,3 +28,17 @@
     </mat-form-field>
   </div>
 </div>
+
+<mat-form-field class="full-width-field" [appearance]="'outline'" *ngIf="filter">
+  <mat-label>{{title}}</mat-label>
+  <mat-select
+    #categorySelect
+    (selectionChange)="onSelectCat($event.source.value)"
+    [multiple]="multiple"
+    [(value)]="selectedCategoryIds">
+    <mat-option *ngIf="isEmptyValue && !multiple">
+      <span translate>labels.isEmptyValue</span>
+    </mat-option>
+    <mat-option *ngFor="let category of categories" [value]="category.name">{{category.label}}</mat-option>
+  </mat-select>
+</mat-form-field>

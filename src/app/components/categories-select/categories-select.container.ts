@@ -14,6 +14,10 @@ import { FloatLabelType } from '@angular/material/form-field';
 export class CategoriesSelectContainer {
   _formGroup: FormGroup;
 
+  @Input() filter = false;
+
+  @Input() selectedCategoryIds: string[];
+
   @Input() categoryId: string;
 
   @Input() subCategoryId: string;

@@ -32,6 +32,7 @@ export class InfoUnitsEffects {
             infoUnitStatus?.category,
             infoUnitStatus?.refObjectId,
             infoUnitStatus?.userId,
+            infoUnitStatus?.partnerId,
           )
           .pipe(
             map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),

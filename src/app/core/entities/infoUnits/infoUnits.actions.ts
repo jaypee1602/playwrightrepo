@@ -16,6 +16,7 @@ export const loadInfoUnits = createAction(
     category?: string;
     refObjectId?: string;
     userId?: string;
+    partnerId?: string;
   }>(),
 );
 
