@@ -139,15 +139,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
-    this.route.queryParams.subscribe(queryParams => {
-      // do something with the query params
-      // console.warn('queryParams', queryParams);
-      console.warn(+queryParams.infoUnitId, this.selectedInfoUnit.id);
-      if(+queryParams.infoUnitId === this.selectedInfoUnit.id) {
+    this.route.queryParams.subscribe((queryParams) => {
+      if (+queryParams.infoUnitId === this.selectedInfoUnit.id) {
         this.loadInfoUnits();
       } else {
         this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
-        console.warn('dont load');
       }
     });
   }
@@ -274,7 +270,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       // this.infoUnitFacadeService.loadSelectedInfoUnit(informationUnit.id);
       setTimeout(() => {
         this.selectedInfoUnit = informationUnit;
-      })
+      });
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
@@ -505,10 +501,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       )
       .subscribe(([params, infoUnits]) => {
         const infoUnitId = params ? +params.infoUnitId : null;
-        console.warn('loadInformationUnitByParams', infoUnitId)
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
-          console.warn('findInfoUnit', findInfoUnit);
           if (!findInfoUnit) {
             this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
           } else {

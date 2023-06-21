@@ -37,7 +37,6 @@ export class PartnersSelectComponent {
 
     // setTimeout(() => {
     if (selectedId) {
-      console.warn(selectedId);
       this._selectedId = selectedId;
       this.select?.updateErrorState();
       // this.onSelectPartner(this._selectedId);

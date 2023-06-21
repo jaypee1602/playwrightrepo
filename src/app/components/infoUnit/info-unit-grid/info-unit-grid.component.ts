@@ -446,7 +446,6 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     } else {
       this.filterValues[filterName] = filterValue;
     }
-    console.warn('filters', this.filterValues);
     if (emit) {
       this.onFilter.emit(this.filterValues);
     }
