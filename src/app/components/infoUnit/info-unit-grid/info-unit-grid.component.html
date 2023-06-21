@@ -67,6 +67,7 @@
       <span translate>actions.preview</span>
     </th>
     <td mat-cell *matCellDef="let infoUnit">
+      {{infoUnit.status}}
       <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">
         <i class="mi-attachment"></i>
       </button>
@@ -101,6 +102,8 @@
             [title]="'Filter by partner'"
             [isEmptyValue]="true"
             [partnerType]="partnerType.partner"
+            [multiple]="true"
+            [selectedId]="filterValues[filterNames.partnerId]"
             [openChanges]="openChanges"
             (selectPartner)="handleFilter($event, filterNames.partnerId, true)">
           </do-partners-select-container>
@@ -132,7 +135,8 @@
             [onlyCategory]="true"
             [multiple]="true"
             [openChanges]="openChanges"
-            [categoryId]="'OUTGOING_INVOICE'"
+            [filter]="true"
+            [selectedCategoryIds]="filterValues[filterNames.category]"
             (selectCategory)="handleFilter($event, filterNames.category, true)">
           </do-categories-select-container>
         </ng-container>
@@ -160,6 +164,8 @@
             [title]="'Filter by refObject'"
             [isEmptyValue]="true"
             [multiple]="true"
+            [filter]="true"
+            [selectedIds]="filterValues[filterNames.refObjectId]"
             [openChanges]="openChanges"
             (selectRefObject)="handleFilter($event, filterNames.refObjectId, true)">
           </do-ref-object-select-container>

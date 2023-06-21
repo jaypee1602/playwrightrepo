@@ -147,4 +147,11 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
       informationUnitCategory === Categories.INCOMING_INVOICE
     );
   }
+
+  public isNegativeAmount(informationUnitCategory) {
+    return (
+      informationUnitCategory === Categories.CREDIT_CONTRACT ||
+      informationUnitCategory === Categories.INCOMING_INVOICE
+    );
+  }
 }

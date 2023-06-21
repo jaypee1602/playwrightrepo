@@ -10,11 +10,19 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   filterNames={[Function Object]}
   filterSelectNames={[Function Object]}
   filterValues={[Function Object]}
+  infoUnitFacadeService={[Function InfoUnitFacadeService]}
   isSelectedInfoUnitSend="false"
   isSelectionChecking="false"
   isShiftPressed="false"
+  lazyMode="false"
   myScrollContainer={[Function ElementRef]}
+  onFilter={[Function EventEmitter_]}
   openChanges={[Function Subject]}
+  pageIndex="undefined"
+  pageSize="undefined"
+  pageSizeOptions={[Function Array]}
+  paginate={[Function EventEmitter_]}
+  paginator={[Function MatPaginator]}
   partnerType={[Function Object]}
   previewMode={[Function EventEmitter_]}
   route={[Function ActivatedRoute]}
@@ -24,6 +32,9 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   selectedRowIndexes={[Function Array]}
   selection={[Function SelectionModel]}
   sort={[Function MatSort]}
+  sortDirection=""
+  sortProperty=""
+  totalElements="undefined"
   utilsService={[Function UtilsService]}
 >
   <div
@@ -34,6 +45,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
       class="mat-table cdk-table mat-sort columns-padding"
       mat-table=""
       matsort=""
+      matsortdisableclear=""
       multitemplatedatarows=""
       role="table"
     >
@@ -550,114 +562,103 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 <do-categories-select
                   class="ng-untouched ng-pristine ng-valid"
                 >
-                  <div
-                    class="ng-untouched ng-pristine ng-valid"
+                  <mat-form-field
+                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
                   >
                     <div
-                      class="col-sm-12"
+                      class="mat-form-field-wrapper"
                     >
-                      <mat-form-field
-                        appearance="outline"
-                        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
-                        hiderequiredmarker=""
+                      <div
+                        class="mat-form-field-flex"
                       >
                         <div
-                          class="mat-form-field-wrapper"
+                          class="mat-form-field-outline"
                         >
                           <div
-                            class="mat-form-field-flex"
+                            class="mat-form-field-outline-start"
+                          />
+                          <div
+                            class="mat-form-field-outline-gap"
+                          />
+                          <div
+                            class="mat-form-field-outline-end"
+                          />
+                        </div>
+                        <div
+                          class="mat-form-field-outline mat-form-field-outline-thick"
+                        >
+                          <div
+                            class="mat-form-field-outline-start"
+                          />
+                          <div
+                            class="mat-form-field-outline-gap"
+                          />
+                          <div
+                            class="mat-form-field-outline-end"
+                          />
+                        </div>
+                        <div
+                          class="mat-form-field-infix"
+                        >
+                          <mat-select
+                            aria-autocomplete="none"
+                            aria-disabled="false"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                            aria-invalid="false"
+                            aria-required="false"
+                            class="mat-select mat-select-empty mat-select-multiple"
+                            role="combobox"
+                            tabindex="0"
                           >
                             <div
-                              class="mat-form-field-outline"
+                              cdk-overlay-origin=""
+                              class="mat-select-trigger"
                             >
                               <div
-                                class="mat-form-field-outline-start"
-                              />
+                                class="mat-select-value"
+                              >
+                                <span
+                                  class="mat-select-placeholder mat-select-min-line"
+                                >
+                                </span>
+                              </div>
                               <div
-                                class="mat-form-field-outline-gap"
-                              />
-                              <div
-                                class="mat-form-field-outline-end"
-                              />
-                            </div>
-                            <div
-                              class="mat-form-field-outline mat-form-field-outline-thick"
-                            >
-                              <div
-                                class="mat-form-field-outline-start"
-                              />
-                              <div
-                                class="mat-form-field-outline-gap"
-                              />
-                              <div
-                                class="mat-form-field-outline-end"
-                              />
-                            </div>
-                            <div
-                              class="mat-form-field-infix"
-                            >
-                              <mat-select
-                                aria-autocomplete="none"
-                                aria-disabled="false"
-                                aria-expanded="false"
-                                aria-haspopup="true"
-                                aria-invalid="false"
-                                aria-required="false"
-                                class="mat-select mat-select-empty mat-select-multiple ng-untouched ng-pristine ng-valid"
-                                formcontrolname="category"
-                                role="combobox"
-                                tabindex="0"
+                                class="mat-select-arrow-wrapper"
                               >
                                 <div
-                                  cdk-overlay-origin=""
-                                  class="mat-select-trigger"
-                                >
-                                  <div
-                                    class="mat-select-value"
-                                  >
-                                    <span
-                                      class="mat-select-placeholder mat-select-min-line"
-                                    >
-                                    </span>
-                                  </div>
-                                  <div
-                                    class="mat-select-arrow-wrapper"
-                                  >
-                                    <div
-                                      class="mat-select-arrow"
-                                    />
-                                  </div>
-                                </div>
-                              </mat-select>
-                              <span
-                                class="mat-form-field-label-wrapper"
-                              >
-                                <label
-                                  class="mat-form-field-label mat-empty mat-form-field-empty"
-                                >
-                                  <mat-label>
-                                    Filter by category
-                                  </mat-label>
-                                </label>
-                              </span>
+                                  class="mat-select-arrow"
+                                />
+                              </div>
                             </div>
-                          </div>
-                          <div
-                            class="mat-form-field-subscript-wrapper"
+                          </mat-select>
+                          <span
+                            class="mat-form-field-label-wrapper"
                           >
-                            <div
-                              class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                            <label
+                              class="mat-form-field-label mat-empty mat-form-field-empty"
                             >
-                              <div
-                                class="mat-form-field-hint-spacer"
-                              />
-                            </div>
-                          </div>
+                              <mat-label>
+                                Filter by category
+                              </mat-label>
+                            </label>
+                          </span>
                         </div>
-                      </mat-form-field>
+                      </div>
+                      <div
+                        class="mat-form-field-subscript-wrapper"
+                      >
+                        <div
+                          class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                        >
+                          <div
+                            class="mat-form-field-hint-spacer"
+                          />
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  </mat-form-field>
                 </do-categories-select>
               </do-categories-select-container>
             </div>
@@ -748,11 +749,9 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 <do-ref-object-select
                   class="ng-untouched ng-pristine ng-valid"
                 >
-                  <div
-                    class="ng-untouched ng-pristine ng-valid"
-                  >
+                  <div>
                     <mat-form-field
-                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
                       hiderequiredmarker=""
                     >
                       <div
@@ -771,8 +770,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               aria-haspopup="true"
                               aria-invalid="false"
                               aria-required="false"
-                              class="mat-select mat-select-empty mat-select-multiple ng-untouched ng-pristine ng-valid"
-                              formcontrolname="refObjectId"
+                              class="mat-select mat-select-empty mat-select-multiple"
                               role="combobox"
                               tabindex="0"
                             >
@@ -847,51 +845,13 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               class="filter-head"
             >
               <div
-                aria-sort="none"
-                class="mat-sort-header sort-text"
-                mat-sort-header=""
+                class="sort-text"
               >
-                <div
-                  aria-describedby="cdk-describedby-message-a-4-5"
-                  cdk-describedby-host="a-4"
-                  class="mat-sort-header-container mat-focus-indicator"
-                  role="button"
-                  tabindex="0"
+                <span
+                  translate=""
                 >
-                  <div
-                    class="mat-sort-header-content"
-                  >
-                    <span
-                      translate=""
-                    >
-                      views.infoUnitGrid.users
-                    </span>
-                  </div>
-                  <div
-                    class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                    style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
-                  >
-                    <div
-                      class="mat-sort-header-stem"
-                    />
-                    <div
-                      class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                      style="transform:translateY(0px);0:transform;"
-                    >
-                      <div
-                        class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                        style="transform:rotate(-45deg);0:transform;"
-                      />
-                      <div
-                        class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                        style="transform:rotate(45deg);0:transform;"
-                      />
-                      <div
-                        class="mat-sort-header-pointer-middle"
-                      />
-                    </div>
-                  </div>
-                </div>
+                  views.infoUnitGrid.users
+                </span>
               </div>
               <do-button
                 type="filter-alt"
@@ -1037,6 +997,222 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
       >
       </tfoot>
     </table>
+    <mat-paginator
+      class="mat-paginator"
+      role="group"
+      showfirstlastbuttons=""
+    >
+      <div
+        class="mat-paginator-outer-container"
+      >
+        <div
+          class="mat-paginator-container"
+        >
+          <div
+            class="mat-paginator-page-size"
+          >
+            <div
+              class="mat-paginator-page-size-label"
+            >
+               Items per page:
+            </div>
+            <mat-form-field
+              class="mat-form-field mat-paginator-page-size-select mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
+            >
+              <div
+                class="mat-form-field-wrapper"
+              >
+                <div
+                  class="mat-form-field-flex"
+                >
+                  <div
+                    class="mat-form-field-infix"
+                  >
+                    <mat-select
+                      aria-autocomplete="none"
+                      aria-disabled="false"
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      aria-invalid="false"
+                      aria-label="Items per page:"
+                      aria-required="false"
+                      class="mat-select mat-select-empty"
+                      role="combobox"
+                      tabindex="0"
+                    >
+                      <div
+                        cdk-overlay-origin=""
+                        class="mat-select-trigger"
+                      >
+                        <div
+                          class="mat-select-value"
+                        >
+                          <span
+                            class="mat-select-placeholder mat-select-min-line"
+                          >
+                          </span>
+                        </div>
+                        <div
+                          class="mat-select-arrow-wrapper"
+                        >
+                          <div
+                            class="mat-select-arrow"
+                          />
+                        </div>
+                      </div>
+                    </mat-select>
+                    <span
+                      class="mat-form-field-label-wrapper"
+                    >
+                    </span>
+                  </div>
+                </div>
+                <div
+                  class="mat-form-field-underline"
+                >
+                  <span
+                    class="mat-form-field-ripple"
+                  />
+                </div>
+                <div
+                  class="mat-form-field-subscript-wrapper"
+                >
+                  <div
+                    class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                    style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                  >
+                    <div
+                      class="mat-form-field-hint-spacer"
+                    />
+                  </div>
+                </div>
+              </div>
+            </mat-form-field>
+          </div>
+          <div
+            class="mat-paginator-range-actions"
+          >
+            <div
+              class="mat-paginator-range-label"
+            >
+               0 of 0
+            </div>
+            <button
+              aria-label="First page"
+              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-first mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              disabled="true"
+              mat-icon-button=""
+              type="button"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <svg
+                  class="mat-paginator-icon"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+            <button
+              aria-label="Previous page"
+              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-previous mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              disabled="true"
+              mat-icon-button=""
+              type="button"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <svg
+                  class="mat-paginator-icon"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+            <button
+              aria-label="Next page"
+              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-next mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              disabled="true"
+              mat-icon-button=""
+              type="button"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <svg
+                  class="mat-paginator-icon"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+            <button
+              aria-label="Last page"
+              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-last mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              disabled="true"
+              mat-icon-button=""
+              type="button"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <svg
+                  class="mat-paginator-icon"
+                  focusable="false"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"
+                  />
+                </svg>
+              </span>
+              <span
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+          </div>
+        </div>
+      </div>
+    </mat-paginator>
   </div><div
     class="empty-table-msg"
   >

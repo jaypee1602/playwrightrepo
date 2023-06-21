@@ -24,7 +24,7 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() multiple = false;
 
-  @Input() selectedId: number;
+  @Input() selectedId: number | number[];
 
   @Input() isEmptyValue: boolean;
 

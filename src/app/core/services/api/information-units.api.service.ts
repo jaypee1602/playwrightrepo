@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { StoreService } from '@app/core/services';
 import { Observable } from 'rxjs';
 import {
   Category,
@@ -10,13 +9,16 @@ import {
   Pageable,
 } from '@app/core/models';
 import { map } from 'rxjs/operators';
+import { STATUSES_LIST } from '@app/constants';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InformationUnitsApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  statuses = STATUSES_LIST;
+
+  constructor(private http: HttpClient) {}
 
   getCategories(): Observable<Category[]> {
     return this.http
@@ -34,6 +36,7 @@ export class InformationUnitsApiService {
     category?: string,
     refObjectId?: string,
     userId?: string,
+    partnerId?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
     if (min && min.toString()) {
@@ -52,7 +55,12 @@ export class InformationUnitsApiService {
       params = params.set('sort', sort.toString());
     }
     if (statusId) {
-      params = params.set('status', statusId.toString());
+      const pStatusString = [];
+      const arrayStatus = statusId.split(',');
+      arrayStatus.forEach((item) => {
+        pStatusString.push(this.statuses.find((x) => x.id === item).params);
+      });
+      params = params.set('status', pStatusString.toString());
     }
     if (category) {
       params = params.set('category', category.toString());
@@ -62,6 +70,9 @@ export class InformationUnitsApiService {
     }
     if (userId) {
       params = params.set('userId', userId.toString());
+    }
+    if (partnerId) {
+      params = params.set('partnerId', partnerId.toString());
     }
 
     return this.http

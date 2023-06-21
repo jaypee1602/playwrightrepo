@@ -34,6 +34,7 @@ export class InfoUnitFacadeService {
     category?: string,
     refObjectId?: string,
     userId?: string,
+    partnerId?: string,
   ): void {
     this.store.dispatch(
       EntityActions.InfoUnitsActions.loadInfoUnits({
@@ -46,6 +47,7 @@ export class InfoUnitFacadeService {
         category,
         refObjectId,
         userId,
+        partnerId,
       }),
     );
   }

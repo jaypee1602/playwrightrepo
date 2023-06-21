@@ -60,6 +60,10 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() appearance: MatFormFieldAppearance;
 
+  @Input() selectedIds: number[];
+
+  @Input() filter: boolean;
+
   @Output() selectRefObject = new EventEmitter<RefObject | RefObject[]>();
 
   @ViewChild('select') select;
