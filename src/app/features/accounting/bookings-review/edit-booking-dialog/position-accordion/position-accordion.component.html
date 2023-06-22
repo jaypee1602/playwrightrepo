@@ -54,7 +54,7 @@
                     color="primary"
                     (click)="review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]); $event.stopPropagation()"
                     [disabled]="journalEntry?.status === 'EXPORTED'">
-                    Reviewed
+                    {{journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed'}}
                   </button>
                 </div>
               </div>
@@ -171,7 +171,7 @@
                       color="primary"
                       (click)="review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]); $event.stopPropagation()"
                       [disabled]="journalEntry?.status === 'EXPORTED'">
-                      Reviewed
+                      {{journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed'}}
                     </button>
                   </div>
                 </div>

@@ -18,7 +18,6 @@ import {
   EntityActions,
   getCostCentersIsLoading,
 } from '@app/core/entities';
-import { canUpload } from '@app/core/store/my-user';
 import {
   InformationUnit,
   JournalEntry,
@@ -54,8 +53,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isInfoUnitUpdating$: Observable<boolean>;
 
   isBumped$: Observable<boolean>;
-
-  canUpload$: Observable<boolean>;
 
   isLoadingAccounts$: Observable<boolean>;
 
@@ -130,7 +127,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
     this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
-    this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
