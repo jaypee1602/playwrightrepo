@@ -542,6 +542,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public onFilter(filters) {
     const params = { ...this.route.snapshot.queryParams };
+    params.page = 0;
     if (filters.statusId) {
       params.statusId = filters.statusId.join(',');
     }
