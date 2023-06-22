@@ -8,7 +8,6 @@
         <ng-template #uploadText>
           <span translate>infoUnit.uploadText</span>
           <do-file-upload-container
-            [disabled]="!(canUpload$ | async)"
             [hasDropzone]="true"
           ></do-file-upload-container>
         </ng-template>
