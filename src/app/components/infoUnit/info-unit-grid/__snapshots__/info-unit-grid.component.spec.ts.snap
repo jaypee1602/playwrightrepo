@@ -1014,7 +1014,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             <div
               class="mat-paginator-page-size-label"
             >
-               Items per page:
+               Items per page: 
             </div>
             <mat-form-field
               class="mat-form-field mat-paginator-page-size-select mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
@@ -1095,7 +1095,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             <div
               class="mat-paginator-range-label"
             >
-               0 of 0
+               0 of 0 
             </div>
             <button
               aria-label="First page"
