@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !selectedInfoUnit">
+  <div class="col-sm-12 column" *ngIf="!selectedInfoUnit">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
@@ -13,10 +13,6 @@
         </ng-template>
       </div>
     </div>
-  </div>
-
-  <div class="col-lg-12 column column-pt" *ngIf="isLoading$ | async">
-    <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
   </div>
 
   <div class="col-lg-12 col-xl-6 column">

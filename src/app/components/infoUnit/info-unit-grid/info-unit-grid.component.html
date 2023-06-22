@@ -67,7 +67,6 @@
       <span translate>actions.preview</span>
     </th>
     <td mat-cell *matCellDef="let infoUnit">
-      {{infoUnit.status}}
       <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">
         <i class="mi-attachment"></i>
       </button>
