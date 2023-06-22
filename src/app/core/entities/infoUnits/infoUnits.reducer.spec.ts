@@ -132,6 +132,7 @@ describe('RefObject Reducer', () => {
           ...state.entities,
           [updatedInfoUnit.id]: updatedInfoUnit,
         },
+        selectedInfoUnit: updatedInfoUnit,
         ids: [...state.ids],
         isBumped: false,
       });

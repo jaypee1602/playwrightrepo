@@ -5,7 +5,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   __ngContext__={[Function Number]}
   authFacadeService={[Function AuthFacadeService]}
   breakpointObserver={[Function BreakpointObserver]}
-  canUpload$={[Function Store]}
   confirmDialogService={[Function ConfirmDialogService]}
   drawer={[Function ElementRef]}
   formWizardService={[Function FormWizardService]}
@@ -42,8 +41,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="file-upload file-upload-md"
           >
             <button
-              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
-              disabled="true"
+              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
               disableripple=""
               mat-button=""
             >
@@ -236,18 +234,11 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <div
               class="nav-right"
             >
-              <button
-                class="btn medium btn--light wizard-button"
-                translate=""
-              >
-                wizard.createStructure
-              </button>
               <do-file-upload-container
                 class="file-upload"
               >
                 <button
-                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
-                  disabled="true"
+                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
                   disableripple=""
                   mat-button=""
                 >
