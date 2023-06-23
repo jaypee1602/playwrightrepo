@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - fix: frontend spams backend with requests [DWA-815]
 - feat: pagination info units [DWA-858]
+- feat: as a user I can update all banks at once [DWA-888]
 
 ### Fixed
 - fix: unable to create new manual booking entry [DWA-904]
