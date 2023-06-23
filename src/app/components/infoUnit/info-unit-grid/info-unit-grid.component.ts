@@ -102,7 +102,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   _amountName: string;
 
-  pageSizeOptions: number[] = [10, 20, 50];
+  pageSizeOptions: number[] = [10, 20];
 
   pageEvent: { pageIndex: number; pageSize: number };
 
