@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { map, catchError, mergeMap, concatMapTo, tap } from 'rxjs/operators';
-import { StoreService, UtilsService } from '@app/core/services';
+import { NotificationService, StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import * as actions from './payments.actions';
@@ -51,7 +51,7 @@ export class PaymentsEffects {
             }
             return of(
               actions.RefreshBankConnectionFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
+                error: errorData?.message || errorData,
               }),
             );
           }),
@@ -74,10 +74,40 @@ export class PaymentsEffects {
     ),
   );
 
+  RefreshAllBanksConnections$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.RefreshAllBanksConnections),
+      mergeMap(() =>
+        this.bankService.refreshAllBanksConnections().pipe(
+          map((response) => {
+            Object.values(response?.updateSuccessfulResponsesMap).forEach(
+              (value: { message?: string; errors?: any[] }) => {
+                this.notificationService.open(value?.message);
+              },
+            );
+
+            return actions.RefreshAllBanksConnectionsSuccess();
+          }),
+          catchError((errorData) => {
+            if (errorData && errorData.status === 418) {
+              this.utilsService.handleTeapotError(errorData.error);
+            }
+            return of(
+              actions.RefreshAllBanksConnectionsFail({
+                error: errorData && errorData.message ? errorData.message : errorData,
+              }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
+
   constructor(
     private actions$: Actions,
     private utilsService: UtilsService,
     private storeService: StoreService,
     private bankService: BankService,
+    private notificationService: NotificationService,
   ) {}
 }

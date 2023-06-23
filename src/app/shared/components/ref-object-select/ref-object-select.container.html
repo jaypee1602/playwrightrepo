@@ -3,6 +3,8 @@
   [disabled]="disabled"
   [isLoading]="refObjectService.isLoading$ | async"
   [selectedId]="selectedId"
+  [selectedIds]="selectedIds"
+  [filter]="filter"
   (selectRefObject)="handleSelectRefObject($event)"
   [floatLabel]="floatLabel"
   [multiple]="multiple"

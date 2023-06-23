@@ -17,6 +17,7 @@ export type FilterType =
   | Partial<User>[]
   | Partial<Category>[]
   | Partial<Partner>[]
-  | Status[];
+  | Status[]
+  | any[];
 
 export type FilterItemType = RefObject | User | Partner | CategoryAugmented | Status;

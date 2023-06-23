@@ -9,8 +9,7 @@
         <do-file-upload-container
           class="file-upload file-upload-md"
           [isButtonView]="true"
-          [isButtonIcon]="true"
-          [disabled]="!(canUpload$ | async)">
+          [isButtonIcon]="true">
         </do-file-upload-container>
       </div>
 
@@ -36,7 +35,9 @@
                 <span translate>navigation.dashboard</span>
               </a>
 
-              <a mat-button disableRipple routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active" queryParamsHandling="merge">
+              <a mat-button disableRipple routerLink="/{{routesList.unifiedProcessView}}"
+                 [queryParams]="{page: 0, size: 10}"
+                 routerLinkActive="active" queryParamsHandling="merge">
                 <span translate>navigation.upv</span>
               </a>
 
@@ -121,7 +122,7 @@
                   <span translate>navigation.payInfoUnit</span>
                 </a>
                 <a mat-menu-item
-                  routerLink="/settings/{{routesList.payments}}" 
+                  routerLink="/settings/{{routesList.payments}}"
                   routerLinkActive="active"
                   #bankLinkRef4="routerLinkActive">
                   <span translate>navigation.payments</span>
@@ -141,13 +142,16 @@
           </div>
 
           <div class="nav-right">
-            <button class="btn medium btn--light wizard-button" (click)="openWizardComponent()" translate>wizard.createStructure</button>
+            <button 
+              *ngIf="(isUserAdmin$ | async)"
+              class="btn medium btn--light wizard-button"
+              (click)="openWizardComponent()" translate
+            >wizard.createStructure</button>
 
             <do-file-upload-container
               class="file-upload"
               *ngIf="!(isHandset$ | async)"
-              [isButtonView]="true"
-              [disabled]="!(canUpload$ | async)">
+              [isButtonView]="true">
             </do-file-upload-container>
 
             <do-tasks-notifications
@@ -201,8 +205,7 @@
       </header>
       <do-file-upload-container
         class="fixed-upload-btn"
-        *ngIf="isHandset$ | async"
-        [disabled]="!(canUpload$ | async)">
+        *ngIf="isHandset$ | async">
       </do-file-upload-container>
       <div class="main-container">
         <router-outlet></router-outlet>

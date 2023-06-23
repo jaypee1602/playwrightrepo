@@ -10,23 +10,67 @@ import {
   getInfoUnitsByRefObject,
   getInfoUnitsByStatusRange,
   getInfoUnitsIsLoading,
+  getInfoUnitsPagination,
+  getSelectedInfoUnit,
 } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, InformationUnitsResponse } from '@app/core/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
+import { InformationUnitsApiService } from '@app/core/services';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InfoUnitFacadeService {
-  constructor(private store: Store<State>) {}
+  constructor(private store: Store<State>, private informationUnitsApiService: InformationUnitsApiService) {}
 
-  public loadInfoUnits(min?: string, max?: string): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits({ min, max }));
+  public loadInfoUnits(
+    min?: string,
+    max?: string,
+    page?: string,
+    size?: string,
+    sort?: string,
+    statusId?: string,
+    category?: string,
+    refObjectId?: string,
+    userId?: string,
+    partnerId?: string,
+  ): void {
+    this.store.dispatch(
+      EntityActions.InfoUnitsActions.loadInfoUnits({
+        min,
+        max,
+        page,
+        size,
+        sort,
+        statusId,
+        category,
+        refObjectId,
+        userId,
+        partnerId,
+      }),
+    );
+  }
+
+  public loadInfoUnitsLatestPage(min?: string, max?: string, infoUnitId?: string): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitsLatestPage({ min, max, infoUnitId }));
+  }
+
+  public loadApiInfoUnits(
+    min?: string,
+    max?: string,
+    page?: number,
+    size?: number,
+  ): Observable<InformationUnitsResponse> {
+    return this.informationUnitsApiService.getInformationUnitsForStatusRange(min, max, page, size);
   }
 
   public loadInfoUnitById(infoUnitId: number): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
+  }
+
+  public loadSelectedInfoUnit(infoUnitId: number): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadSelectedInfoUnit({ infoUnitId }));
   }
 
   public infoUnitClearState(): void {
@@ -49,8 +93,24 @@ export class InfoUnitFacadeService {
     return this.store.select(getInfoUnitsByStatusRange, { min, max });
   }
 
+  public getInfoUnitsPagination() {
+    return this.store.select(getInfoUnitsPagination);
+  }
+
   public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
     return this.store.select(getInfoUnitById, infoUnitId);
+  }
+
+  public getSelectedInfoUnit(): Observable<InformationUnit> {
+    return this.store.select(getSelectedInfoUnit);
+  }
+
+  public updateSelectedInfoUnit(infoUnit): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadSelectedInfoUnitSuccess({ infoUnit }));
+  }
+
+  public updateAllInfoUnits(infoUnits): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits }));
   }
 
   public getInfoUnits(): Observable<InformationUnit[]> {

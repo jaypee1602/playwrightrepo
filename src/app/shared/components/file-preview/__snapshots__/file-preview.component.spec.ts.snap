@@ -9,7 +9,6 @@ exports[`FilePreviewComponent should match snapshot with url param 1`] = `
   <object
     class="file-object"
     data="testUrl.com"
-    type="application/pdf"
   />
 </do-file-preview>
 `;

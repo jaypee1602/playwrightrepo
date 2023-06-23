@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !informationUnits.length">
+  <div class="col-sm-12 column" *ngIf="!selectedInfoUnit && !isLoading$">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
@@ -8,16 +8,11 @@
         <ng-template #uploadText>
           <span translate>infoUnit.uploadText</span>
           <do-file-upload-container
-            [disabled]="!(canUpload$ | async)"
             [hasDropzone]="true"
           ></do-file-upload-container>
         </ng-template>
       </div>
     </div>
-  </div>
-
-  <div class="col-lg-12 column column-pt" *ngIf="isLoading$ | async">
-    <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
   </div>
 
   <div class="col-lg-12 col-xl-6 column">
@@ -38,13 +33,17 @@
     <div class="column-body column-body-mb has-table">
       <do-infounit-grid
         class="table-component"
+        [lazyMode]="true"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-        *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
+        [hidden]="!(selectedInfoUnit && showGrid)"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
         [isPaused]="true"
+        [workflow]="true"
+        (paginate)="onPaginate($event)"
+        (onFilter)="onFilter($event)"
       >
       </do-infounit-grid>
       <do-infounit-file-preview

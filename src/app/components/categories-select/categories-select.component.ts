@@ -24,6 +24,10 @@ export class CategoriesSelectComponent {
 
   @Input() categories: Category[];
 
+  @Input() selectedCategoryIds: string[];
+
+  @Input() filter: boolean;
+
   @Input() set categoryId(categoryId: string) {
     this._categoryId = categoryId;
     if (categoryId) {

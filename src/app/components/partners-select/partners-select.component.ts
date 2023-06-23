@@ -15,7 +15,7 @@ import { MatFormFieldAppearance } from '@angular/material/form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PartnersSelectComponent {
-  _selectedId: number;
+  _selectedId: number | number[];
 
   errorMatcher: ErrorStateMatcher = null;
 
@@ -32,14 +32,14 @@ export class PartnersSelectComponent {
     }
   }
 
-  @Input() set selectedId(selectedId: number) {
+  @Input() set selectedId(selectedId: number | number[]) {
     this._selectedId = null;
 
     // setTimeout(() => {
     if (selectedId) {
       this._selectedId = selectedId;
       this.select?.updateErrorState();
-      this.onSelectPartner(this._selectedId);
+      // this.onSelectPartner(this._selectedId);
     }
     // });
   }
@@ -95,7 +95,7 @@ export class PartnersSelectComponent {
   }
 
   // @Debounce(5)
-  onSelectPartner(partnerId: number): void {
+  onSelectPartner(partnerId: number | number[]): void {
     const selectedPartner = this.getSelectedPartner(partnerId);
     this.selectPartner.emit(selectedPartner);
   }

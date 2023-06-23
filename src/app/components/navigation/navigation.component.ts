@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { UserService } from '@app/core/services/user.service';
-import { canUpload, isMyUserAdmin } from '@app/core/store/my-user';
+import { isMyUserAdmin } from '@app/core/store/my-user';
 import { routesList } from '@app/constants';
 import { RefObjectService, TenantsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -24,8 +24,6 @@ import { FormWizardService } from '../form-wizard/form-wizard.service';
 })
 export class NavigationComponent implements OnInit {
   routesList = routesList;
-
-  canUpload$: Observable<boolean>;
 
   user$: Observable<User>;
 
@@ -54,7 +52,6 @@ export class NavigationComponent implements OnInit {
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
   ) {
-    this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
@@ -111,6 +108,8 @@ export class NavigationComponent implements OnInit {
   }
 
   public openWizardComponent(): void {
-    this.formWizardService.openWizardComponent();
+    if (this.isMyUserAdmin) {
+      this.formWizardService.openWizardComponent();
+    }
   }
 }

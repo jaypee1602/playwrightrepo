@@ -4,7 +4,8 @@
     </h3>
 
     <div class="tasks">
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.preAscertainment}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.preAscertainment,
+        page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': count.preAscertainment === 0}">
             <div class="task-item-number">
                 <span>{{ count.preAscertainment }}</span>
@@ -13,7 +14,8 @@
                 {{ 'views.dashBoard.preRegistration' | translate }}
             </span>
         </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.ascertainment}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.ascertainment,
+        page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': count.ascertainment === 0}">
             <div class="task-item-number">
                 <span>{{ count.ascertainment }}</span>
@@ -22,7 +24,8 @@
                 {{ 'views.dashBoard.detailsRecording' | translate }}
             </span>
         </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.toBeApproved}"
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.toBeApproved,
+        page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': count.toBeApproved === 0}">
             <div class="task-item-number">
                 <span>{{ count.toBeApproved }}</span>
@@ -74,6 +77,12 @@
         <div class="overview-item">
             <h4 class="overview-item-title">{{ 'views.dashBoard.totalBalance' | translate }}</h4>
             <p class="overview-item-amount">{{ totalBalance | localizedCurrency }}</p>
+            <button
+                class="btn btn--primary small"
+                [disabled]="isRefreshAllConnectionsLoading$ | async"
+                (click)="refreshAllBanksConnections()"
+            >{{ 'actions.refresh' | translate }}</button>
         </div>
     </div>
+    <hr>
 </div>
