@@ -41,6 +41,8 @@ export const loadInfoUnitsFail = createAction(
 
 export const InfoUnitDelete = createAction('[InformationUnits Entity] Delete', props<{ id: number }>());
 
+export const InfoUnitUnSelect = createAction('[InformationUnits Entity] unselect');
+
 export const InfoUnitUpdate = createAction('[InformationUnits API] Update InfoUnit');
 
 export const InfoUnitUpdateSuccess = createAction(
@@ -94,6 +96,7 @@ export const InfoUnitsActions = {
   loadInfoUnitsSuccess,
   loadInfoUnitsFail,
   InfoUnitDelete,
+  InfoUnitUnSelect,
   InfoUnitUpdate,
   InfoUnitUpdateSuccess,
   InfoUnitUpdateFail,

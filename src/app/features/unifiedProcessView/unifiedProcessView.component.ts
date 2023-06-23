@@ -136,6 +136,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getSelectedInformationUnit();
     this.listener();
     this.route.queryParams.subscribe((queryParams) => {
+      if (!this.selectedInfoUnit) {
+        this.loadInformationUnitByParams();
+      }
       if (+queryParams.infoUnitId === this.selectedInfoUnit?.id) {
         this.loadInfoUnits();
       } else if (queryParams.infoUnitId) {

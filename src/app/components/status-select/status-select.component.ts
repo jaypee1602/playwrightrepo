@@ -17,6 +17,12 @@ export class StatusSelectComponent {
 
   @Input() selectedStatusIds: number[];
 
+  @Input() set workflow(isWorkflow: boolean) {
+    if (isWorkflow) {
+      this.statuses.splice(-1);
+    }
+  }
+
   @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {

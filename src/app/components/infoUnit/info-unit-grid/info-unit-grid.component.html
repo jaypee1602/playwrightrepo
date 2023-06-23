@@ -46,6 +46,7 @@
           </do-button>
           <do-status-select
             class="filter-select hidden-select"
+            [workflow]="workflow"
             [openChanges]="openChanges"
             [selectedStatusIds]="filterValues[filterNames.statusId]"
             (selectStatuses)="handleFilter($event, filterNames.statusId, true)">
