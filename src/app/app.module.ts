@@ -24,8 +24,6 @@ import { CoreModule } from './core/core.module';
 import { ManageHttpInterceptor } from './core/interceptors/manage-http.interceptor';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
-import { rxStompServiceFactory } from './core/services/socket/rx-stomp-service-factory';
-import { RxStompService } from './core/services/socket/rx-stomp.service';
 import { WINDOW_PROVIDERS } from './core/services/window.service';
 import { DashboardModule } from './features/dashboard-new/dashboard.module';
 import { OldDashboardModule } from './features/dashboard/dashboard.module';
@@ -71,10 +69,6 @@ import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedP
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: ManageHttpInterceptor, multi: true },
-    {
-      provide: RxStompService,
-      useFactory: rxStompServiceFactory,
-    },
   ],
   bootstrap: [AppComponent],
 })

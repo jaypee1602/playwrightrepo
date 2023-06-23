@@ -1,3 +1,4 @@
+import { isDevMode } from '@angular/core';
 import { RxStompConfig } from '@stomp/rx-stomp';
 import { environment } from 'src/environments/environment';
 
@@ -23,6 +24,8 @@ export const myRxStompConfig: RxStompConfig = {
   // It can be quite verbose, not recommended in production
   // Skip this key to stop logging to console
   debug: (msg: string): void => {
-    console.log(new Date(), msg);
+    if (isDevMode()) { 
+      console.log(new Date(), msg);
+    }
   },
 };
