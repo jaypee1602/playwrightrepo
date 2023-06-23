@@ -3,6 +3,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { LanguageService } from '@app/shared/services/language/language.service';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { AppComponent } from './app.component';
+import { AuthConfigModule } from './auth/auth.module';
 import { WINDOW_PROVIDERS } from './core/services/window.service';
 import { FinApiService } from './shared/services/fin-api/fin-api.service';
 
@@ -10,7 +11,7 @@ describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       providers: [LanguageService, FinApiService, WINDOW_PROVIDERS],
-      imports: [SharedTestModule.forRoot(), RouterTestingModule],
+      imports: [SharedTestModule.forRoot(), RouterTestingModule, AuthConfigModule],
       declarations: [AppComponent],
     }).compileComponents();
   }));
