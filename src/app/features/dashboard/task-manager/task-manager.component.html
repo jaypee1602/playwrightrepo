@@ -4,7 +4,8 @@
     <ul class="list">
       <li>
         <ng-container *ngIf="count.preAscertainment > 0; else noPreAscertainment">
-          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.preAscertainment}">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.preAscertainment,
+          page: 0, size: 10}">
             <span translate>views.dashBoard.preRegistration </span><span class="inline-badge">{{count.preAscertainment}}</span>
           </a>
         </ng-container>
@@ -14,7 +15,8 @@
       </li>
       <li>
         <ng-container *ngIf="count.ascertainment > 0; else noAscertainment">
-          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.ascertainment}">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.ascertainment,
+          page: 0, size: 10}">
             <span translate>views.dashBoard.detailsRecording </span><span class="inline-badge">{{count.ascertainment}}</span>
           </a>
         </ng-container>
@@ -24,7 +26,8 @@
       </li>
       <li>
         <ng-container *ngIf="count.toBeApproved > 0; else noToBeApproved">
-          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.toBeApproved}">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatus.toBeApproved,
+          page: 0, size: 10}">
             <span translate>basicEntities.release </span><span class="inline-badge">{{count.toBeApproved}}</span>
           </a>
         </ng-container>

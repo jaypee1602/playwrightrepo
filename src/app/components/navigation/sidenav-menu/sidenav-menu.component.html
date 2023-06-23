@@ -6,7 +6,9 @@
     <span translate>navigation.dashboard</span>
   </a>
 
-  <a mat-list-item disableRipple routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active" queryParamsHandling="merge">
+  <a mat-list-item disableRipple routerLink="/{{routesList.unifiedProcessView}}"
+     [queryParams]="{ page: 0, size: 10 }"
+     routerLinkActive="active" queryParamsHandling="merge">
     <span class="icon-holder">
       <i class="mi-clipboard-check"></i>
     </span>

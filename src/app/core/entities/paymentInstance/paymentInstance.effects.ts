@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, switchMap, withLatestFrom } from 'rxjs/operators';
+import { catchError, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
 import { EntityActions } from '@app/core/entities';
@@ -8,6 +8,8 @@ import { PaymentInstanceService } from '@app/shared/services/paymentInstance/pay
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectService } from '@app/core/services';
+import { routesList } from '@app/constants';
+import { ActivatedRoute, Router } from '@angular/router';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 
@@ -18,6 +20,8 @@ export class PaymentInstanceEffects {
     private refObjectService: RefObjectService,
     private paymentInstanceService: PaymentInstanceService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   loadPaymentInstances$ = createEffect(() =>
@@ -326,12 +330,15 @@ export class PaymentInstanceEffects {
   loadInfoUnitsAfterApprovePaymentInstanceSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
-      map(() =>
-        EntityActions.InfoUnitsActions.loadInfoUnits({
-          min: InfoUnitStatusString.UPLOADED,
-          max: InfoUnitStatusString.SERVICE_VALIDATED,
-        }),
-      ),
+      map(() => InfoUnitsActions.InfoUnitUnSelect()),
+      tap(() => {
+        this.router.navigate([routesList.unifiedProcessView], {
+          queryParams: {
+            page: this.route.snapshot.queryParams.page,
+            size: this.route.snapshot.queryParams.size,
+          },
+        });
+      }),
     ),
   );
 

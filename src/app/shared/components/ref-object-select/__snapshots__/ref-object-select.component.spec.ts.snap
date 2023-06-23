@@ -9,8 +9,6 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
   formGroup={[Function FormGroup]}
   selectRefObject={[Function EventEmitter_]}
 >
-  <div>
-  </div>
 </do-ref-object-select>
 `;
 

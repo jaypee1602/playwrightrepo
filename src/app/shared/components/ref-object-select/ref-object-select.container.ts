@@ -25,6 +25,10 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Input() selectedId: number;
 
+  @Input() selectedIds: number[];
+
+  @Input() filter = false;
+
   @Input() floatLabel: FloatLabelType;
 
   @Input() isEmptyValue: boolean;

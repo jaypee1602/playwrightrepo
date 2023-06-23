@@ -1,5 +1,8 @@
 <div #scrollMe class="scroll-units">
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="columns-padding"
+<table mat-table matSort [dataSource]="dataSource"  multiTemplateDataRows class="columns-padding"
+       matSortActive="{{this.sortProperty}}"
+       matSortDirection="{{this.sortDirection}}"
+       matSortDisableClear
        aria-label="Information units list">
 
   <!-- Checkbox Column -->
@@ -43,9 +46,10 @@
           </do-button>
           <do-status-select
             class="filter-select hidden-select"
+            [workflow]="workflow"
             [openChanges]="openChanges"
             [selectedStatusIds]="filterValues[filterNames.statusId]"
-            (selectStatuses)="handleFilter($event, filterNames.statusId)">
+            (selectStatuses)="handleFilter($event, filterNames.statusId, true)">
           </do-status-select>
         </ng-container>
       </div>
@@ -98,8 +102,10 @@
             [title]="'Filter by partner'"
             [isEmptyValue]="true"
             [partnerType]="partnerType.partner"
+            [multiple]="true"
+            [selectedId]="filterValues[filterNames.partnerId]"
             [openChanges]="openChanges"
-            (selectPartner)="handleFilter($event, filterNames.partnerId)">
+            (selectPartner)="handleFilter($event, filterNames.partnerId, true)">
           </do-partners-select-container>
         </ng-container>
       </div>
@@ -129,7 +135,9 @@
             [onlyCategory]="true"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectCategory)="handleFilter($event, filterNames.category)">
+            [filter]="true"
+            [selectedCategoryIds]="filterValues[filterNames.category]"
+            (selectCategory)="handleFilter($event, filterNames.category, true)">
           </do-categories-select-container>
         </ng-container>
       </div>
@@ -156,8 +164,10 @@
             [title]="'Filter by refObject'"
             [isEmptyValue]="true"
             [multiple]="true"
+            [filter]="true"
+            [selectedIds]="filterValues[filterNames.refObjectId]"
             [openChanges]="openChanges"
-            (selectRefObject)="handleFilter($event, filterNames.refObjectId)">
+            (selectRefObject)="handleFilter($event, filterNames.refObjectId, true)">
           </do-ref-object-select-container>
         </ng-container>
       </div>
@@ -169,7 +179,7 @@
   <ng-container matColumnDef="userIds">
     <th mat-header-cell id="userIds" *matHeaderCellDef>
       <div class="filter-head">
-        <div mat-sort-header class="sort-text">
+        <div class="sort-text">
           <span translate>views.infoUnitGrid.users</span>
         </div>
         <ng-container *ngIf="!noTableFilter">
@@ -185,7 +195,7 @@
             [selectedUserIds]="filterValues[filterNames.userId]"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectUsers)="handleFilter($event, filterNames.userId)">
+            (selectUsers)="handleFilter($event, filterNames.userId, true)">
           </do-users-select-container>
         </ng-container>
       </div>
@@ -225,6 +235,12 @@
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>
 
 </table>
+  <mat-paginator [pageSizeOptions]="pageSizeOptions"
+                 [pageIndex]="pageIndex"
+                 [pageSize]="pageSize"
+                 [length]="totalElements"
+                 showFirstLastButtons>
+  </mat-paginator>
 </div>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>

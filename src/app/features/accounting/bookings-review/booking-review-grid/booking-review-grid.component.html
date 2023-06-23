@@ -245,12 +245,12 @@
         <table class="booking-review_inner-table" *ngIf="element?.length;">
           <tr *ngFor="let journalEntry of element let i = index">
             <td [hidden]="i !== 0">
-              {{(journalEntry?.informationUnitId | infoUnit | async)?.invoiceNumber || '-'}}
+              {{element?.purpose || '-'}}
             </td>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{(element?.informationUnitId | infoUnit | async)?.invoiceNumber || '-'}}
+          {{element?.purpose || '-'}}
         </ng-container>
       </td>
     </ng-container>
@@ -263,12 +263,12 @@
         <table class="booking-review_inner-table" *ngIf="element?.length;">
           <tr *ngFor="let journalEntry of element let i = index">
             <td [hidden]="i !== 0">
-              {{((journalEntry?.informationUnitId | infoUnit | async)?.created | localizedDate: 'MM.dd.yyy')  || '-'}}
+              {{(element?.informationUnitCreated | localizedDate: 'MM.dd.yyy')  || '-'}}
             </td>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{((element?.informationUnitId | infoUnit | async)?.created | localizedDate: 'MM.dd.yyy')  || '-'}}
+          {{(element?.informationUnitCreated | localizedDate: 'MM.dd.yyy')  || '-'}}
         </ng-container>
       </td>
     </ng-container>

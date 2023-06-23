@@ -286,7 +286,7 @@
         <button
           mat-icon-button
           routerLink="/{{ routesList.unifiedProcessView }}"
-          [queryParams]="{ infoUnitId: infoUnit?.id }"
+          [queryParams]="{ infoUnitId: infoUnit?.id, page: 0, size: 10 }"
           [disabled]="infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
         >
           <i class="mi-edit"></i>

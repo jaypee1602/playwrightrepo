@@ -15,6 +15,19 @@ export interface InformationUnit extends InformationUnitDTO {
   documentTitle?: string; // TODO: remove this when this field would be added to the backend
   status?: InfoUnitStatusString;
 }
+export interface InformationUnitsResponse {
+  informationUnits?: InformationUnit[];
+  pageable?: Pageable;
+}
+
+export interface Pageable {
+  currentPageNumber?: number;
+  pageSize?: number;
+  nextPageNumber?: Accounting;
+  isHasPreviousPage?: number;
+  numberOfElements?: number;
+  totalElements?: number;
+}
 
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling

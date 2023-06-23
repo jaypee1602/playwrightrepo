@@ -1,27 +1,33 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { Subject } from 'rxjs';
+import { merge, Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
 import {
   InformationUnit,
   PartnerType,
-  InfoUnitStatusString,
   RefObject,
   Category,
   FilterItemType,
   FilterType,
+  Pageable,
 } from '@app/core/models';
-import {
-  TaskStatus,
-  FilterSelectNames,
-  FilterNames,
-  LESS_PAID_STATUS_ID,
-  LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
-} from '@app/constants';
+import { FilterSelectNames, FilterNames } from '@app/constants';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { MatPaginator } from '@angular/material/paginator';
+import { tap } from 'rxjs/operators';
 
 interface FilterValue {
   [FilterNames.category]?: string[];
@@ -37,7 +43,7 @@ interface FilterValue {
   templateUrl: './info-unit-grid.component.html',
   styleUrls: ['./info-unit-grid.component.scss'],
 })
-export class InfoUnitGridComponent {
+export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   dataSource;
 
   displayedColumns = [
@@ -51,6 +57,8 @@ export class InfoUnitGridComponent {
   ];
 
   @ViewChild('scrollMe') private myScrollContainer: ElementRef;
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   selection = new SelectionModel<InformationUnit>(true, []);
 
@@ -94,9 +102,36 @@ export class InfoUnitGridComponent {
 
   _amountName: string;
 
+  pageSizeOptions: number[] = [10, 20];
+
+  pageEvent: { pageIndex: number; pageSize: number };
+
+  length: number;
+
+  pageSize = 10;
+
+  sortProperty;
+
+  sortDirection;
+
+  pageIndex: number;
+
+  totalElements: number;
+
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }>();
+
+  @Output() onFilter = new EventEmitter<FilterValue>();
+
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
   }
+
+  @Input() workflow = false;
 
   @Input() selectedInformationUnit: InformationUnit;
 
@@ -104,11 +139,13 @@ export class InfoUnitGridComponent {
 
   @Input() isSelectionChecking = false;
 
+  @Input() lazyMode = false;
+
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
+    // this.initTest(informationUnits || []);
     if (informationUnits) {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
-      this.handleRoute();
       this.scrollBottom(informationUnits);
     }
   }
@@ -181,9 +218,48 @@ export class InfoUnitGridComponent {
 
   @Output() selectInfoUnits = new EventEmitter();
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort) sort: MatSort;
 
-  constructor(private readonly route: ActivatedRoute, private readonly utilsService: UtilsService) {}
+  constructor(
+    private readonly route: ActivatedRoute,
+    private readonly infoUnitFacadeService: InfoUnitFacadeService,
+    private readonly utilsService: UtilsService,
+  ) {
+    this.pageIndex = route.snapshot.queryParams.page;
+    this.pageSize = route.snapshot.queryParams.size;
+    this.sortProperty = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[0] : '';
+    this.sortDirection = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[1] : '';
+
+    this.infoUnitFacadeService
+      .getInfoUnitsPagination()
+      .pipe(untilDestroyed(this))
+      .subscribe((pagination: Pageable) => {
+        this.totalElements = pagination?.totalElements;
+        this.pageIndex = pagination?.currentPageNumber;
+        this.pageSize = pagination?.pageSize;
+      });
+  }
+
+  ngOnInit() {
+    this.handleRoute();
+  }
+
+  ngAfterViewInit() {
+    merge(this.sort.sortChange, this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        tap(() => {
+          const sortProperty = this.sort.active === 'partnerId' ? 'partner_company' : this.sort.active;
+          this.paginate.emit({
+            page: this.paginator.pageIndex,
+            size: this.paginator.pageSize,
+            sortProperty,
+            sortDirection: this.sort.direction,
+          });
+        }),
+      )
+      .subscribe();
+  }
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
     if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
@@ -232,45 +308,49 @@ export class InfoUnitGridComponent {
 
   initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
-    this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
-      !!filter.refObjectId &&
-      (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
-      !!filter.category &&
-      (!filter.category.length || filter.category.includes(infoUnit.category)) &&
-      !!filter.partnerId &&
-      (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
-      !!filter.userId &&
-      (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
-      !!filter.statusId &&
-      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
-    this.dataSource.sort = this.sort;
-    this.dataSource.filter = this.filterValues;
   }
 
   handleRoute(): void {
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      if (params.userId) {
-        const filterName = FilterNames.userId;
-        this.handleFilter([{ id: +params.userId }], filterName);
-      }
-      if (params.status) {
-        const filterName = FilterNames.statusId;
-        const { status } = params;
-        if (status === TaskStatus.preAscertainment) {
-          this.handleFilter([{ id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID }], filterName);
-        } else if (status === TaskStatus.ascertainment) {
-          this.handleFilter(
-            [
-              { id: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER },
-              { id: InfoUnitStatusString.ASCERTAINED },
-            ],
-            filterName,
-          );
-        } else if (status === TaskStatus.toBeApproved) {
-          this.handleFilter([{ id: LESS_PAID_STATUS_ID }], filterName);
-        }
-      }
-    });
+    if (this.route.snapshot.queryParams.statusId) {
+      const filterName = FilterNames.statusId;
+      const params = [];
+      this.route.snapshot.queryParams.statusId.split(',').forEach((x) => {
+        params.push({ id: x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.userId) {
+      const filterName = FilterNames.userId;
+      const params = [];
+      this.route.snapshot.queryParams.userId.split(',').forEach((x) => {
+        params.push({ id: +x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.refObjectId) {
+      const filterName = FilterNames.refObjectId;
+      const params = [];
+      this.route.snapshot.queryParams.refObjectId.split(',').forEach((x) => {
+        params.push({ id: +x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.category) {
+      const filterName = FilterNames.category;
+      const params = [];
+      this.route.snapshot.queryParams.category.split(',').forEach((x) => {
+        params.push({ id: x });
+      });
+      this.handleFilter(params, filterName);
+    }
+    if (this.route.snapshot.queryParams.partnerId) {
+      const filterName = FilterNames.partnerId;
+      const params = [];
+      this.route.snapshot.queryParams.partnerId.split(',').forEach((x) => {
+        params.push(+x);
+      });
+      this.handleFilter(params, filterName);
+    }
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -304,7 +384,7 @@ export class InfoUnitGridComponent {
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
-  toggle(row: InformationUnit): void {
+  public toggle(row: InformationUnit): void {
     if (!this.selection.hasValue()) {
       this.selectedPartnerId = row.partnerId;
       this.selectedRefObjectId = row.refObjectId;
@@ -319,7 +399,7 @@ export class InfoUnitGridComponent {
     }
   }
 
-  checkInfoUnit(infoUnit: InformationUnit): boolean {
+  public checkInfoUnit(infoUnit: InformationUnit): boolean {
     if (!this._isSelection) {
       return null;
     }
@@ -334,29 +414,29 @@ export class InfoUnitGridComponent {
     return false;
   }
 
-  emitInfoUnits(): void {
+  public emitInfoUnits(): void {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     this.selectInfoUnits.emit(infoUnits);
   }
 
-  handleFilter(filters: FilterType, filterName: FilterNames): void {
+  public handleFilter(filters: FilterType, filterName: FilterNames, emit = false): void {
     let filterValue = [...filters];
-    if (filterName === FilterNames.category) {
+    if (filterName === FilterNames.category && emit) {
       filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
-    this.dataSource.filter = this.filterValues;
-    if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
-      if (!isLength) {
-        this.dataSource.filter = '';
-      }
+    if (filterName === FilterNames.partnerId) {
+      this.filterValues[filterName] = filterValue;
+    } else {
+      this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
+    }
+    if (emit) {
+      this.onFilter.emit(this.filterValues);
     }
   }
 
-  openSelect(name: string): void {
+  public openSelect(name: string): void {
     this.openChanges.next(name);
   }
 }

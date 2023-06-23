@@ -5,6 +5,8 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
 import { InformationUnit, generateMockInfoUnit, InfoUnitStatusString } from '@app/core/models';
 import { Action } from '@ngrx/store';
+import { ActivatedRoute } from '@angular/router';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
@@ -13,10 +15,16 @@ describe('InfoUnitsEffects', () => {
 
   const infoUnit: InformationUnit = generateMockInfoUnit();
 
+  const fakeActivatedRoute = {
+    snapshot: { data: { page: 1 } },
+  };
+
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [RouterTestingModule],
       providers: [
         InfoUnitsEffects,
+        { provide: ActivatedRoute, useValue: fakeActivatedRoute },
         {
           provide: NotificationService,
           useValue: {

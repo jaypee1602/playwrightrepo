@@ -1,6 +1,8 @@
 <do-categories-select
   [categories]="categories$ | async"
+  [selectedCategoryIds]="selectedCategoryIds"
   [categoryId]="categoryId"
+  [filter]="filter"
   [subCategoryId]="subCategoryId"
   [isHorizontalFields]="isHorizontalFields"
   [onlyCategory]="onlyCategory"
