@@ -24,7 +24,11 @@ export const myRxStompConfig: RxStompConfig = {
   // It can be quite verbose, not recommended in production
   // Skip this key to stop logging to console
   debug: (msg: string): void => {
+<<<<<<< HEAD
     if (isDevMode()) { 
+=======
+    if (isDevMode()) {
+>>>>>>> DWA-901-final
       console.log(new Date(), msg);
     }
   },

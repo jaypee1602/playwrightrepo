@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
+import { AuthService } from '@app/auth/services/auth.service';
 import { RxStomp, RxStompConfig } from '@stomp/rx-stomp';
 import { StoreService } from '../store.service';
-import { AuthService } from '@app/auth/services/auth.service';
 import { myRxStompConfig } from './my-rx-stomp.config';
 
 @Injectable({
@@ -22,7 +22,7 @@ export class RxStompService extends RxStomp {
         stompClient.configure({
           ...myRxStompConfig,
           brokerURL: `${myRxStompConfig.brokerURL}?auth_token=${this.token}`,
-        })
+        });
       },
     };
     this.configure(rxStompConfig);
