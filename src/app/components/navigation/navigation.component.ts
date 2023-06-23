@@ -111,6 +111,8 @@ export class NavigationComponent implements OnInit {
   }
 
   public openWizardComponent(): void {
-    this.formWizardService.openWizardComponent();
+    if (this.isMyUserAdmin) {
+      this.formWizardService.openWizardComponent();
+    }
   }
 }

@@ -20,6 +20,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: frontend spams backend with requests [DWA-815]
 - feat: pagination info units [DWA-858]
 
+### Fixed
+- fix: wizard visible to non-admin user [DWA-913]
+
 ## [3.14.0] - 2023-06-09
 ### Fixed
 - fix: matching with contracts [DWA-802]

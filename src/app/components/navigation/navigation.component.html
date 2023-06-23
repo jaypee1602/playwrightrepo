@@ -143,7 +143,11 @@
           </div>
 
           <div class="nav-right">
-            <button class="btn medium btn--light wizard-button" (click)="openWizardComponent()" translate>wizard.createStructure</button>
+            <button 
+              *ngIf="(isUserAdmin$ | async)"
+              class="btn medium btn--light wizard-button"
+              (click)="openWizardComponent()" translate
+            >wizard.createStructure</button>
 
             <do-file-upload-container
               class="file-upload"
