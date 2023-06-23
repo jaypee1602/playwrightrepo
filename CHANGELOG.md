@@ -15,6 +15,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.15.0] - 2023-06-23
+### Added
+- fix: frontend spams backend with requests [DWA-815]
+
 ## [3.14.0] - 2023-06-09
 ### Fixed
 - fix: matching with contracts [DWA-802]
