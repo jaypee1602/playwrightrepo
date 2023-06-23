@@ -18,7 +18,7 @@ export class StatusSelectComponent {
   @Input() selectedStatusIds: number[];
 
   @Input() set workflow(isWorkflow: boolean) {
-    if (isWorkflow) {
+    if (isWorkflow && this.statuses.length === 5) {
       this.statuses.splice(-1);
     }
   }
