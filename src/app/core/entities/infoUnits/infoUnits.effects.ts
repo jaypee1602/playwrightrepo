@@ -1,11 +1,13 @@
 import { Injectable } from '@angular/core';
 import { NotificationService } from '@app/core/services/notification.service';
 import { of } from 'rxjs';
-import { map, switchMap, mergeMap, catchError } from 'rxjs/operators';
+import { map, switchMap, mergeMap, catchError, tap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { InformationUnit, InfoUnitStatusString } from '@app/core/models';
 import { InformationUnitsApiService } from '@app/core/services';
+import { ActivatedRoute, Router } from '@angular/router';
+import { routesList } from '@app/constants';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 @Injectable()
@@ -15,6 +17,8 @@ export class InfoUnitsEffects {
     private actions$: Actions,
     private apiService: ApiService,
     private informationUnitsApiService: InformationUnitsApiService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   loadInformationUnits$ = createEffect(() =>
@@ -39,6 +43,21 @@ export class InfoUnitsEffects {
             catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
           ),
       ),
+    ),
+  );
+
+  redirectAfterDeleteInfoUnit$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.InfoUnitDelete),
+      map(() => InfoUnitsActions.InfoUnitUnSelect()),
+      tap(() => {
+        this.router.navigate([routesList.unifiedProcessView], {
+          queryParams: {
+            page: this.route.snapshot.queryParams.page,
+            size: this.route.snapshot.queryParams.size,
+          },
+        });
+      }),
     ),
   );
 

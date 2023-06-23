@@ -131,6 +131,8 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     this._refIdFromTransaction = refIdFromTransaction;
   }
 
+  @Input() workflow = false;
+
   @Input() selectedInformationUnit: InformationUnit;
 
   @Input() noTableFilter: boolean;

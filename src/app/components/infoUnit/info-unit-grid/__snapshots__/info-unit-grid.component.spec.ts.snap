@@ -36,6 +36,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   sortProperty=""
   totalElements="undefined"
   utilsService={[Function UtilsService]}
+  workflow="false"
 >
   <div
     class="scroll-units"

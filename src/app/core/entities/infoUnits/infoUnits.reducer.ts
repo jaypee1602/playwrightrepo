@@ -63,6 +63,12 @@ const reducer = createReducer(
       isInfoUnitUpdating: false,
     }),
   ),
+  on(InfoUnitsActions.InfoUnitUnSelect, (state) => ({
+    ...state,
+    selectedInfoUnit: null,
+    isInfoUnitUpdating: false,
+  })),
+
   on(InfoUnitsActions.InfoUnitUpdateFail, (state) => ({
     ...state,
     isInfoUnitUpdating: false,
