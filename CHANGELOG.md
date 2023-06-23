@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: pagination info units [DWA-858]
 
 ### Fixed
+- fix: unable to create new manual booking entry [DWA-904]
 - fix: wizard visible to non-admin user [DWA-913]
 
 ## [3.14.0] - 2023-06-09
