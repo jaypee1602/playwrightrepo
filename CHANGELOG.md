@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: unable to create new manual booking entry [DWA-904]
 - fix: wizard visible to non-admin user [DWA-913]
+- fix: non admin users can't upload documents [DWA-926]
 
 ## [3.14.0] - 2023-06-09
 ### Fixed

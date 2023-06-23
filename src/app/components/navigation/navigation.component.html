@@ -9,8 +9,7 @@
         <do-file-upload-container
           class="file-upload file-upload-md"
           [isButtonView]="true"
-          [isButtonIcon]="true"
-          [disabled]="!(canUpload$ | async)">
+          [isButtonIcon]="true">
         </do-file-upload-container>
       </div>
 
@@ -152,8 +151,7 @@
             <do-file-upload-container
               class="file-upload"
               *ngIf="!(isHandset$ | async)"
-              [isButtonView]="true"
-              [disabled]="!(canUpload$ | async)">
+              [isButtonView]="true">
             </do-file-upload-container>
 
             <do-tasks-notifications
@@ -207,8 +205,7 @@
       </header>
       <do-file-upload-container
         class="fixed-upload-btn"
-        *ngIf="isHandset$ | async"
-        [disabled]="!(canUpload$ | async)">
+        *ngIf="isHandset$ | async">
       </do-file-upload-container>
       <div class="main-container">
         <router-outlet></router-outlet>
