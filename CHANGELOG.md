@@ -17,14 +17,17 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: notify user of failed bank updates or imports [DWA-901-final]
-- feat: as a user I can update all banks at once [DWA-888]
-- feat: pagination info units [DWA-858]
+
+## [3.15.0] - 2023-06-23
+### Added
 - fix: frontend spams backend with requests [DWA-815]
+- feat: pagination info units [DWA-858]
+- feat: as a user I can update all banks at once [DWA-888]
 
 ### Fixed
 - fix: unable to create new manual booking entry [DWA-904]
-- fix: non admin users can't upload documents [DWA-926]
 - fix: wizard visible to non-admin user [DWA-913]
+- fix: non admin users can't upload documents [DWA-926]
 
 ## [3.14.0] - 2023-06-09
 ### Fixed
