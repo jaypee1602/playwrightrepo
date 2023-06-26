@@ -16,7 +16,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased -
 ### Added
-- feat: I want to be able to delete the input of a position when it hasn't been saved yet [DWA-842]
 - feat: notify user of failed bank updates or imports [DWA-901-final]
 - feat: as a user I can update all banks at once [DWA-888]
 - feat: pagination info units [DWA-858]
@@ -25,8 +24,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: unable to create new manual booking entry [DWA-904]
 - fix: non admin users can't upload documents [DWA-926]
-
-### Fixed
 - fix: wizard visible to non-admin user [DWA-913]
 
 ## [3.14.0] - 2023-06-09
