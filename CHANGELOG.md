@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: notify user of failed bank updates or imports [DWA-901-final]
 
+### Fixed
+- fix: bank should automatically appear after import is done [DWA-582]
+
 ## [3.15.0] - 2023-06-23
 ### Added
 - fix: frontend spams backend with requests [DWA-815]
