@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
+- fix: matching page data table fix [DWA-944]
 
 ## [3.15.0] - 2023-06-23
 ### Added
