@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: notify user of failed bank updates or imports [DWA-901-final]
+- feat: new labels for category [DWA-952]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
