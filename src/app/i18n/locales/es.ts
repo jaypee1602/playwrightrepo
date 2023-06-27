@@ -27,6 +27,8 @@ export const es = {
     OUTGOING_INVOICE: 'Factura emitidas',
     CONTRACT: 'Tratado',
     CREDIT_CONTRACT: 'Contract (costs)',
+    COST_CONTRACT: 'Vertrag (Kosten)',
+    REVENUE_CONTRACT: 'Vertrag (Umsatz)',
     DEBIT_CONTRACT: 'Contract (revenue)',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',

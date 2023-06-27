@@ -15,6 +15,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.16.0] - 2023-06-27
+### Added
+ - feat: new labels for category [DWA-952]
+
 ## [3.15.0] - 2023-06-23
 ### Added
 - fix: frontend spams backend with requests [DWA-815]
