@@ -1,15 +1,21 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderService, TasksNotificationsService } from '@app/core/services';
+import { LoaderService, NotificationService, TasksNotificationsService } from '@app/core/services';
 import { State } from '@app/core/store';
 import { LanguageService } from '@app/shared/services/language/language.service';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
-import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './core/models/actionItems.model';
+import { PaymentsLoad } from './core/entities/payments';
+import {
+  ActionItem,
+  ActionItemStatusType,
+  ActionItemsEnum,
+  BankImportStatusesForWS,
+} from './core/models/actionItems.model';
 import { ActionItemsService } from './core/services/action-items.service';
-import { FinApiService } from './shared/services/fin-api/fin-api.service';
-import { selectActionItems } from './core/store/action-items/action-items.selectors';
 import { RxStompService } from './core/services/socket/rx-stomp.service';
+import { selectActionItems } from './core/store/action-items/action-items.selectors';
+import { FinApiService } from './shared/services/fin-api/fin-api.service';
 
 @Component({
   selector: 'do-root',
@@ -26,6 +32,7 @@ export class AppComponent implements OnInit {
     private finApiService: FinApiService,
     private actionItemsService: ActionItemsService,
     private store: Store<State>,
+    private notificationService: NotificationService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
@@ -35,6 +42,7 @@ export class AppComponent implements OnInit {
     this.loadAndSetActionItems();
     this.setUpWSTopicActionItems();
     this.setUpWSQueueWebform();
+    this.setUpWSTopicBankImport();
   }
 
   private loadAndSetActionItems(): void {
@@ -69,6 +77,28 @@ export class AppComponent implements OnInit {
       try {
         const response: { webFormUrl: string } = JSON.parse(message.body);
         this.finApiService.redirectToWebForm(response.webFormUrl, true);
+      } catch {
+        throwError(() => "Response body isn't Json type");
+      }
+    });
+  }
+
+  setUpWSTopicBankImport(): void {
+    this.rxStompService.watch('/topic/bankImport').subscribe((message: Message) => {
+      try {
+        const response: { internalIds: number[]; status: BankImportStatusesForWS } = JSON.parse(message.body);
+
+        switch (response.status) {
+          case BankImportStatusesForWS.imported:
+          case BankImportStatusesForWS.synced:
+            this.store.dispatch(PaymentsLoad());
+            if (response.status === BankImportStatusesForWS.synced) {
+              this.notificationService.closeBankRequestNotification(true);
+            }
+            break;
+          default:
+            break;
+        }
       } catch {
         throwError(() => "Response body isn't Json type");
       }
