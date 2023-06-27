@@ -17,7 +17,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.16.0] - 2023-06-27
 ### Added
- - feat: new labels for category [DWA-952]
+- feat: new labels for category [DWA-952]
+
+### Fixed
+- fix: matching page data table fix [DWA-944]
 
 ## [3.15.0] - 2023-06-23
 ### Added

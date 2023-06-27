@@ -100,15 +100,17 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   }
 
   public reSelectTable(payments: PaymentInstanceWithInfoUnit[]) {
-    const itemsToAdd = payments.filter((item) => {
-      const foundItem = this.selection.selected.find((selectedItem) => selectedItem.id === item.id);
-      if (foundItem) {
-        this.selection.deselect(foundItem);
-        return item;
-      }
-      return false;
-    });
-    this.selection.select(...itemsToAdd);
+    if (this.selection) {
+      const itemsToAdd = payments.filter((item) => {
+        const foundItem = this?.selection?.selected.find((selectedItem) => selectedItem.id === item.id);
+        if (foundItem) {
+          this.selection.deselect(foundItem);
+          return item;
+        }
+        return false;
+      });
+      this.selection.select(...itemsToAdd);
+    }
   }
 
   public onNotPaidPaymentInstance(id: number): void {
