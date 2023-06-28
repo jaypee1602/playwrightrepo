@@ -246,10 +246,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== formIndex);
   }
 
-  public changeNetto(netto: number, index: number): void {
-    this.positionService.changeNetto(netto, index);
-  }
-
   public changeBetrag(betrag: number, index: number): void {
     this.positionService.changeBetrag(betrag, index);
   }
