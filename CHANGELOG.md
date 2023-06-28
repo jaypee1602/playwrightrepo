@@ -17,10 +17,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: notify user of failed bank updates or imports [DWA-901-final]
-- feat: new labels for category [DWA-952]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
+- fix: calculation of VAT is wrong in workflow [DWA-906]
+
+## [3.16.0] - 2023-06-27
+### Added
+- feat: new labels for category [DWA-952]
+
+### Fixed
 - fix: matching page data table fix [DWA-944]
 
 ## [3.15.0] - 2023-06-23
