@@ -26,14 +26,6 @@ export class PositionService {
     this.formPositions = form;
   }
 
-  public changeNetto(netto: number, index: number): void {
-    const nettoToCurrency = currency(netto).value;
-    const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
-    if (nettoToCurrency > betrag) {
-      this.setValue('netto', betrag, index);
-    }
-  }
-
   public changeBetrag(betrag: number, index: number): void {
     const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
