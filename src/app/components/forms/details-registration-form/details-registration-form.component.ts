@@ -406,10 +406,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       const betragToCurrency = currency(betrag).value;
       const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
       const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
-      const ustValue = currency(betragToCurrency * taxRateValue).value;
-      const netto =
-        currency(betragToCurrency - ustValue).value >= 0 ? currency(betragToCurrency - ustValue).value : 0;
-
+      const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
+      const ustValue = currency(betragToCurrency - netto).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', netto, index);
     }
@@ -427,9 +425,9 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setValue('ust', 0, index);
       this.setValue('netto', betrag, index);
     } else if (betrag) {
-      const ust = currency(betrag * value).value;
+      const calculatedNetto = currency(betrag / (1 + value)).value;
+      const ust = currency(betrag - calculatedNetto).value;
       this.setValue('ust', ust, index);
-      const calculatedNetto = currency(betrag - ust).value;
       this.setValue('netto', calculatedNetto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
