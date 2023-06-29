@@ -17,9 +17,6 @@ const routes: Routes = [
       {
         path: routesList.notMatched,
         component: NotMatchedComponent,
-        resolve: {
-          notMatched: NotMatchedResolver,
-        },
       },
       {
         path: routesList.matched,

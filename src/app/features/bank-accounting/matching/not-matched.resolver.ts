@@ -35,12 +35,14 @@ export class NotMatchedResolver implements Resolve<boolean> {
     ]).pipe(map((values) => values.every((value) => value)));
   }
 
-  public loadPaidPaymentInstancesByRefObjectId(refObjectId: number): void {
+  public loadPaidPaymentInstancesByRefObjectId(refObjectId: number, page?: number, size?: number): void {
     const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId, [
-      PAID,
-      PARTIALLY_MATCHED,
-    ]);
+    this.paymentInstanceFacadeService.loadPaymentInstancesPaginationByRefObjectId({
+      refObjectId,
+      status: [PAID, PARTIALLY_MATCHED],
+      page,
+      size,
+    });
   }
 
   public getPaidPaymentInstancesCounterByRefObjectId(refObjectId: number): Observable<PaymentInstance[]> {

@@ -12,15 +12,17 @@ import {
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import {
-  Categories,
+  Categories, Pageable, Paging,
   PaymentInstance,
   PaymentInstanceTypes,
   PaymentInstanceWithInfoUnit,
 } from '@app/core/models';
-import { Subject } from 'rxjs';
+import {merge, Subject} from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
+import {startWith, tap} from "rxjs/operators";
+import {MatPaginator} from "@angular/material/paginator";
 
 @UntilDestroy()
 @Component({
@@ -45,7 +47,22 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
     }
   }
 
+  @Input() set paging(paging: Pageable) {
+    if (paging) {
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
+    }
+  }
+
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }>();
+
   @ViewChild(MatSort) sort: MatSort;
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   public displayedColumns: string[];
 
@@ -56,6 +73,15 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
   public positiveAmount: boolean;
+
+  public length: number;
+
+  public pageSize = 20;
+
+  public pageIndex: number;
+
+  public pageSizeOptions: number[] = [5, 10, 20, 50, 100];
+
 
   readonly categories = Categories;
 
@@ -86,6 +112,20 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
 
   ngAfterViewInit() {
     this.dataSource.sort = this.sort;
+    merge(this.sort.sortChange, this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        startWith({}),
+        tap(() => {
+          this.paginate.emit({
+            page: this.paginator.pageIndex,
+            size: this.paginator.pageSize,
+            sortProperty: this.sort.active,
+            sortDirection: this.sort.direction,
+          });
+        }),
+      )
+      .subscribe();
   }
 
   public toggle(row: PaymentInstanceWithInfoUnit): void {
@@ -128,6 +168,12 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
       'totalDueAmount',
       'action',
     ];
+  }
+
+  public setPagination(length: number, pageIndex: number, pageSize: number): void {
+    this.length = length;
+    this.pageIndex = pageIndex;
+    this.pageSize = pageSize;
   }
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {

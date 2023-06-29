@@ -1,6 +1,7 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { PaymentInstance } from '@app/core/models/payment.model';
+import {PaymentInstance, PaymentInstanceResponse, PaymentsTableFilter} from '@app/core/models/payment.model';
+import {Pageable} from "@app/core/models";
 
 export const PaymentInstancesClearState = createAction('[PaymentInstance API] Clear PaymentInstances State');
 
@@ -22,6 +23,22 @@ export const PaymentInstancesLoadSuccess = createAction(
 );
 
 export const PaymentInstancesLoadFail = createAction(
+  '[PaymentInstance API] Loaded PaymentInstances Failed',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const PaymentInstancesLoadPagination = createAction(
+  '[PaymentInstance API] Load PaymentInstances pagination',
+  props<{ params: PaymentsTableFilter }>(),
+);
+
+
+export const PaymentInstancesLoadPaginationSuccess = createAction(
+  '[PaymentInstance API] Loaded PaymentInstances pagination Successfully',
+  props<{ paymentInstancesResponse: PaymentInstanceResponse }>(),
+);
+
+export const PaymentInstancesLoadPaginationFail = createAction(
   '[PaymentInstance API] Loaded PaymentInstances Failed',
   props<{ error: HttpErrorResponse }>(),
 );
@@ -221,6 +238,9 @@ export const NotPayPaymentInstanceFail = createAction(
 );
 
 export const PaymentInstanceActions = {
+  PaymentInstancesLoadPagination,
+  PaymentInstancesLoadPaginationSuccess,
+  PaymentInstancesLoadPaginationFail,
   PaymentInstancesLoad,
   PaymentInstancesLoadByInfoUnitId,
   PaymentInstancesLoadByRefObjectId,

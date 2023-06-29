@@ -422,6 +422,8 @@ export const paymentInstanceState = createSelector(
 
 export const getPaymentInstanceAll = createSelector(paymentInstanceState, PaymentInstanceSelectors.selectAll);
 
+export const getPaymentInstancePagination = createSelector(paymentInstanceState, (state) => state.pagination);
+
 export const getPaymentInstanceWithInfoUnit = createSelector(
   getPaymentInstanceAll,
   getInfoUnitsAll,

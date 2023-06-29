@@ -89,3 +89,12 @@
     (click)="toggle(row)"
   ></tr>
 </table>
+
+<mat-paginator
+  showFirstLastButtons
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [length]="length"
+  [pageSizeOptions]="pageSizeOptions"
+  class="mat-paginator-sticky styled-paginator">
+</mat-paginator>

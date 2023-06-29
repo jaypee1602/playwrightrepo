@@ -384,7 +384,6 @@ export class FormService {
           oppositeTarget[0].amount = target[0].amount + ustDiff;
         }
       }
-
       if (taxBookingAccountId) {
         const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
           taxBookingAccountId,
@@ -407,7 +406,7 @@ export class FormService {
           }
         }
 
-        taxType = item.taxBookingAccountId;
+        taxType = this.refObjectService.isRefObjectTypePerson(refObjectId) ? undefined : item.taxBookingAccountId;
       }
 
       if (sourceType === JournalEntrySourceType.UPV) {
