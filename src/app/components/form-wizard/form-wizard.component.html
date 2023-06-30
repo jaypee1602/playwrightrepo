@@ -90,9 +90,12 @@
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary" (click)="onBankAccessForUser()"
+            <button type="button" class="btn btn--primary" [disabled]="getRightsIsLoading$ | async" (click)="onBankAccessForUser()"
               translate>
-              wizard.step5.save
+              <mat-icon *ngIf="getRightsIsLoading$ | async">
+                <mat-spinner diameter="20"></mat-spinner>
+              </mat-icon>
+              actions.continue
             </button>
           </div>
         </ng-container>

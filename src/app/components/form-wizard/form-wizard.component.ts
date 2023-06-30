@@ -6,13 +6,14 @@ import { CreateUserComponent } from '@app/components/form-wizard/create-user/cre
 import { ProgressbarComponent } from '@app/components/progressbar/progressbar.component';
 import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/constants/store.constants';
 import { WizardStep } from '@app/constants/wizard.constants';
-import { EntityActions, getPaymentsAll } from '@app/core/entities';
+import { EntityActions, getPaymentsAll, getRightsIsLoading } from '@app/core/entities';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { RefObject } from '@app/core/models';
 import { RefObjectService, RefObjectsApiService, UserService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
 import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
@@ -41,6 +42,8 @@ export class FormWizardComponent implements OnInit {
   private paymentAccounts$ = this.store.select(getPaymentsAll);
 
   public paymentAccounts = [];
+
+  public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
 
   constructor(
     public formWizardService: FormWizardService, // eslint-disable-line

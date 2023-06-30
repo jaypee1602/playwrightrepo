@@ -22,6 +22,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: calculation of VAT is wrong in workflow [DWA-906]
 - fix: workflow: entering net not possible [DWA-909]
+- fix: wizard: unable to continue after step 5 when bank account rights are assigned [DWA-914]
+
+## [3.16.1] - 2023-06-30
+### Added
 - fix: workflow: position fix [DWA-955]
 
 ## [3.16.0] - 2023-06-27
