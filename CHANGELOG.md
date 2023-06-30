@@ -15,6 +15,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
+## [3.16.1] - 2023-06-30
+### Added
+- fix: workflow: position fix [DWA-955]
+
 ## [3.16.0] - 2023-06-27
 ### Added
 - feat: new labels for category [DWA-952]
