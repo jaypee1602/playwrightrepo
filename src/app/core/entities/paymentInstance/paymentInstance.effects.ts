@@ -32,7 +32,7 @@ export class PaymentInstanceEffects {
   loadPaymentInstancesPagination$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PaymentInstancesLoadPagination),
-      switchMap((params: any ) =>
+      switchMap(({ params } ) =>
         this.paymentInstanceService.getPaymentInstancesPagination(params).pipe(
           map((paymentInstancesResponse: PaymentInstanceResponse) =>
             paymentInstanceAction.PaymentInstancesLoadPaginationSuccess({ paymentInstancesResponse }),

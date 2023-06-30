@@ -11,7 +11,7 @@ import {
   RefObject,
   TransactionAugmented,
 } from '@app/core/models';
-import {InfoUnitSummaryService, RefObjectService, UtilsService} from '@app/core/services';
+import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/core/services';
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -100,12 +100,14 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     sortProperty: string;
     sortDirection: string;
   }): void {
+    if(this.page || this.size) {
+      console.warn('onPaginate', page, size, sortProperty, sortDirection);
+      this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(this.refObjectId, page, size, sortProperty, sortDirection);
+    }
     this.page = page;
     this.size = size;
     this.sortProperty = sortProperty;
     this.sortDirection = sortDirection;
-    this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(this.refObjectId, this.page, this.size);
-    console.warn(this.refObjectId, page, size);
   }
 
   public ngOnDestroy(): void {
@@ -123,8 +125,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
         untilDestroyed(this),
       )
       .subscribe((refObjectId: number) => {
-        console.warn('onChangeRefObject', this.refObjectId, this.page, this.size);
         this.refObjectId = refObjectId;
+        console.warn('onChangeRefObject', this.refObjectId, this.page, this.size);
         this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(refObjectId);
       });
   }

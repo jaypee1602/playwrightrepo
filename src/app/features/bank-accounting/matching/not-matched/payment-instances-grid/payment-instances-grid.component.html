@@ -1,8 +1,12 @@
+<mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+
 <table mat-table
        matSort
+       *ngIf="!(isLoading$ | async)"
   [dataSource]="dataSource"
   class="styled-table table-row-pointer matching-payment"
   aria-label="Matchings list"
+       matSortDisableClear
   multiTemplateDataRows>
 
   <ng-container matColumnDef="select">
@@ -18,7 +22,7 @@
     </td>
   </ng-container>
 
-  <ng-container matColumnDef="partnerCompany">
+  <ng-container matColumnDef="informationUnit_partner_company">
     <th mat-header-cell *matHeaderCellDef  mat-sort-header>
       <span translate>basicEntities.partner</span> </th>
     <td mat-cell *matCellDef="let element"> {{element.partnerCompany}} </td>
@@ -29,7 +33,7 @@
     <td mat-cell *matCellDef="let element"> {{element.purpose}} </td>
   </ng-container>
 
-  <ng-container matColumnDef="infoUnit.category">
+  <ng-container matColumnDef="category">
     <th mat-header-cell *matHeaderCellDef  mat-sort-header>
     <span translate>basicEntities.category</span></th>
     <td mat-cell *matCellDef="let element"> {{element.informationUnitCategory | categoryName}} </td>

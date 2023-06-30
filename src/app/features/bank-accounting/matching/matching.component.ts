@@ -2,7 +2,7 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
 import { routesList } from '@app/constants';
-import { BankAccount, CashBook, PaymentInstance, RefObject } from '@app/core/models';
+import {BankAccount, CashBook, PaymentInstance, PaymentInstanceResponse, RefObject} from '@app/core/models';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { filter, Observable } from 'rxjs';
@@ -18,7 +18,7 @@ import { NotMatchedResolver } from './not-matched.resolver';
 export class MatchingComponent implements OnInit, OnDestroy {
   public routesList: typeof routesList;
 
-  public paymentInstances$: Observable<PaymentInstance[]>;
+  public paymentInstances$: Observable<PaymentInstanceResponse>;
 
   constructor(
     public matchingMediatorService: MatchingMediatorService,

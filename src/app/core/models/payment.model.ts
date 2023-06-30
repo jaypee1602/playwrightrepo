@@ -24,6 +24,8 @@ export interface PaymentsTableFilter {
   size?: number,
   status?: string | string[],
   refObjectId?: number,
+  sortProperty?: string,
+  sortDirection?: string,
 }
 
 export enum PaymentInstanceTypes {

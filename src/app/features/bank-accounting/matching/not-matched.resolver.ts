@@ -8,7 +8,7 @@ import { map, take } from 'rxjs/operators';
 
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { RefObjectService } from '@app/core/services';
-import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
+import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/core/models';
 import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { MatchingFacadeService } from './matching-facade.service';
 
@@ -35,22 +35,34 @@ export class NotMatchedResolver implements Resolve<boolean> {
     ]).pipe(map((values) => values.every((value) => value)));
   }
 
-  public loadPaidPaymentInstancesByRefObjectId(refObjectId: number, page?: number, size?: number): void {
+  public loadPaidPaymentInstancesByRefObjectId(
+    refObjectId: number,
+    page?: number,
+    size?: number,
+    sortProperty?: string,
+    sortDirection?: string,
+  ): void {
     const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
     this.paymentInstanceFacadeService.loadPaymentInstancesPaginationByRefObjectId({
       refObjectId,
       status: [PAID, PARTIALLY_MATCHED],
       page,
       size,
+      sortProperty,
+      sortDirection,
     });
   }
 
-  public getPaidPaymentInstancesCounterByRefObjectId(refObjectId: number): Observable<PaymentInstance[]> {
+  public getPaidPaymentInstancesCounterByRefObjectId(
+    refObjectId: number,
+  ): Observable<PaymentInstanceResponse> {
     const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
-    return this.paymentInstanceService.getPaymentInstancesByRefObjectId(refObjectId, [
-      PAID,
-      PARTIALLY_MATCHED,
-    ]);
+    return this.paymentInstanceService.getPaymentInstancesPagination({
+      refObjectId,
+      status: [PAID, PARTIALLY_MATCHED],
+      page: 0,
+      size: 1,
+    });
   }
 
   private loadMatchings(): void {

@@ -18,6 +18,7 @@ const reducer = createReducer(
   initialState,
   on(
     PaymentInstanceActions.PayPaymentInstance,
+    PaymentInstanceActions.PaymentInstancesLoadPagination,
     PaymentInstanceActions.NotPayPaymentInstance,
     PaymentInstanceActions.UpdatePaymentInstance,
     PaymentInstanceActions.DeletePaymentInstance,

@@ -25,10 +25,12 @@ export class PaymentInstanceService {
   public getPaymentInstancesPagination(
     crudParams?: PaymentsTableFilter,
   ): Observable<PaymentInstanceResponse> {
-    console.warn('refObjectId', crudParams.refObjectId);
     let httpParams = new HttpParams();
     if (crudParams.refObjectId) {
       httpParams = httpParams.append('refObjectId', crudParams.refObjectId);
+    }
+    if (crudParams.sortProperty && crudParams.sortDirection) {
+      httpParams = httpParams.append('sort', `${crudParams.sortProperty},${crudParams.sortDirection}`);
     }
     if (Array.isArray(crudParams.status)) {
       crudParams.status.forEach((s) => {
