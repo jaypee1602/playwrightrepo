@@ -357,7 +357,10 @@ export class FormService {
       const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = ust ? +ust.toFixed(2) : betrag - netto;
       const ustFinal = taxQuotaIsExist ? +((+currentVat / 100) * ustNumber).toFixed(2) : ustNumber;
-      const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
+      const ustDiff =
+        taxQuotaIsExist && !this.refObjectService.isRefObjectTypePerson(refObjectId)
+          ? +(ustNumber - ustFinal).toFixed(2)
+          : ustFinal;
 
       const creditPositions = [
         {
@@ -385,7 +388,7 @@ export class FormService {
         }
       }
 
-      if (taxBookingAccountId) {
+      if (taxBookingAccountId && !this.refObjectService.isRefObjectTypePerson(refObjectId)) {
         const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
           taxBookingAccountId,
           !!currentVat,
@@ -407,7 +410,9 @@ export class FormService {
           }
         }
 
-        taxType = item.taxBookingAccountId;
+        taxType = this.refObjectService.isRefObjectTypePerson(refObjectId)
+          ? undefined
+          : item.taxBookingAccountId;
       }
 
       if (sourceType === JournalEntrySourceType.UPV) {
@@ -823,7 +828,10 @@ export class FormService {
     const ustNumber = ust ? +ust.toFixed(2) : typeof betrag === 'string' ? +betrag - netto : betrag - netto;
     const ustFinal =
       position?.vatType && taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
-    const ustDiff = taxQuotaIsExist ? +(ustNumber - ustFinal).toFixed(2) : ustFinal;
+    const ustDiff =
+      taxQuotaIsExist && !this.refObjectService.isRefObjectTypePerson(refObjectId)
+        ? +(ustNumber - ustFinal).toFixed(2)
+        : ustFinal;
     const isReverseChargeBooking =
       this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
@@ -850,7 +858,7 @@ export class FormService {
       oppositeTarget[0].amount = target[0].amount + ustDiff;
     }
 
-    if (taxBookingAccountId) {
+    if (taxBookingAccountId && !this.refObjectService.isRefObjectTypePerson(refObjectId)) {
       const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
         taxBookingAccountId,
         !!currentVat,
