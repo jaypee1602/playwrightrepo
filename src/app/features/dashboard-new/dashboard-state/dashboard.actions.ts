@@ -1,6 +1,7 @@
-import { createAction, props } from '@ngrx/store';
-import { AccountAmountsCalculation } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AccountAmountsCalculation } from '@app/core/models';
+import { DashboardSidebarWidgetInfo } from '@app/core/models/dashboard.model';
+import { createAction, props } from '@ngrx/store';
 
 export const BatchTotalAmountAccounts = createAction(
   '[RefObjects API] Load Total Amount Accounts',
@@ -24,5 +25,19 @@ export const BatchTotalAmountAccountsSuccess = createAction(
 
 export const BatchTotalAmountAccountsFail = createAction(
   '[RefObjects API] Load Total Amount Accounts Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const FetchDashboardSidebarInfo = createAction('[Dashboard API] Fetch Dashboard Sidebar Info');
+
+export const FetchDashboardSidebarInfoSuccess = createAction(
+  '[Dashboard API] Fetch Dashboard Sidebar Info Success',
+  props<{
+    dashboardSidebarInfo: DashboardSidebarWidgetInfo;
+  }>(),
+);
+
+export const FetchDashboardSidebarInfoFail = createAction(
+  '[Dashboard API] Fetch Dashboard Sidebar Info Fail',
   props<{ error: HttpErrorResponse }>(),
 );
