@@ -55,6 +55,7 @@ export const environment = {
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
       actionItemsApi: `${getApiUrl()}/actionItems`,
+      dashboardApi: `${getApiUrl()}/dashboard`,
       ws: getWSUrl(),
     };
   },
