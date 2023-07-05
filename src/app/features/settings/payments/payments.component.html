@@ -45,23 +45,12 @@
           <h5 class="table-heading">{{group?.bankName}}</h5>
           <ng-container *ngIf="!(isLoading$ | async) && payments.length">
             <do-payments-grid
-              class="table-component"
+              class="table-component mb-5"
               [payments]="group?.payments"
               [isEditable]="true"
               [isType]="true"
               (paymentChange)="onPaymentChange($event)">
             </do-payments-grid>
-            <div class="table-btns">
-              <teal-button
-                *ngIf="isUserAdmin$ | async"
-                type="button"
-                size="medium"
-                buttonClass="primary"
-                [text]="'actions.refresh' | translate "
-                [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
-                (buttonClickHandler)="refreshBankConnection(group?.bankConnectionId)">
-              </teal-button>
-            </div>
           </ng-container>
         </div>
         <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
