@@ -4,9 +4,21 @@
       <div class="column-head flex-h-center">
         <h4 translate>views.importBank.pageTitle</h4>
 
+        <button
+          class="mr-3"
+          mat-raised-button
+          color="primary"
+          [disabled]="isRefreshAllConnectionsLoading$ | async"
+          (click)="refreshAllBanksConnections()">
+          <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-icon>
+          {{ 'actions.refresh' | translate }}
+        </button>
+
         <teal-button
           *ngIf="payments.length"
-          class="button-ml"
+          class="button-ml mr-3"
           type="button"
           size="medium"
           buttonClass="primary"

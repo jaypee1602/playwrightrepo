@@ -9,6 +9,7 @@ import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/e
 import { isMyUserAdmin } from '@app/core/store/my-user';
 import {
   getIsLoadingBankData,
+  getIsLoadingRefreshAllConnections,
   getIsLoadingRefreshConnection,
 } from '@app/features/settings/payments/payments.selectors';
 import { BankAccount } from '@app/core/models';
@@ -63,6 +64,8 @@ export class PaymentsComponent {
   paymentsEntityFromEdit: PaymentsEntity = {};
 
   paymentsForSave = [];
+
+  public isRefreshAllConnectionsLoading$ = this.store.select(getIsLoadingRefreshAllConnections);
 
   constructor(
     private store: Store<State>,
@@ -226,5 +229,9 @@ export class PaymentsComponent {
       return this.confirmDialogService.open('views.dialogues.confirmUnsavedPaymentAccountsChange');
     }
     return true;
+  }
+
+  public refreshAllBanksConnections(): void {
+    this.bankFacadeService.refreshAllBanksConnections();
   }
 }
