@@ -4,8 +4,19 @@
       <div class="column-head flex-h-center">
         <h4 translate>views.importBank.pageTitle</h4>
 
-        <button
+        <teal-button
+          *ngIf="payments.length"
           class="mr-3"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'actions.save' | translate "
+          [disabled]="(isLoading$ | async) || !paymentsForSave?.length"
+          (buttonClickHandler)="saveBankAccounts()">
+        </teal-button>
+
+        <button
+          class=""
           mat-raised-button
           color="primary"
           [disabled]="isRefreshAllConnectionsLoading$ | async"
@@ -15,17 +26,6 @@
           </mat-icon>
           {{ 'actions.refresh' | translate }}
         </button>
-
-        <teal-button
-          *ngIf="payments.length"
-          class="button-ml mr-3"
-          type="button"
-          size="medium"
-          buttonClass="primary"
-          [text]="'actions.save' | translate "
-          [disabled]="(isLoading$ | async) || !paymentsForSave?.length"
-          (buttonClickHandler)="saveBankAccounts()">
-        </teal-button>
 
         <button
           importBank
@@ -45,23 +45,12 @@
           <h5 class="table-heading">{{group?.bankName}}</h5>
           <ng-container *ngIf="!(isLoading$ | async) && payments.length">
             <do-payments-grid
-              class="table-component"
+              class="table-component mb-5"
               [payments]="group?.payments"
               [isEditable]="true"
               [isType]="true"
               (paymentChange)="onPaymentChange($event)">
             </do-payments-grid>
-            <div class="table-btns">
-              <teal-button
-                *ngIf="isUserAdmin$ | async"
-                type="button"
-                size="medium"
-                buttonClass="primary"
-                [text]="'actions.refresh' | translate "
-                [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
-                (buttonClickHandler)="refreshBankConnection(group?.bankConnectionId)">
-              </teal-button>
-            </div>
           </ng-container>
         </div>
         <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
