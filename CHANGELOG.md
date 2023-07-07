@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: as a user, I want a single button that combines all my bank updates [DWA-960]
 - feat: notify user of failed bank updates or imports [DWA-901-final]
+- feat: use new endpoints for 'Meine Aufgaben' [DWA-928]
 
 ### Fixed
 - fix: workflow: entering net not possible [DWA-909]
