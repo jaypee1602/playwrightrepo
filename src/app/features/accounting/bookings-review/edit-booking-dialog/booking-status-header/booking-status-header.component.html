@@ -19,7 +19,7 @@
   </h2>
   <button mat-icon-button aria-label="next"
     [disabled]="editBookingDialogData?.disableNextNavigation ||
-    (isEditJornalEntries || isEditBookingInformation)"
+    (isEditJornalEntries || isEditBookingInformation) || isLoadingJournalEntries"
     (click)="nextJournalEntry.emit(editBookingDialogData?.journalEntry?.id)">
     <mat-icon>chevron_right</mat-icon>
   </button>
