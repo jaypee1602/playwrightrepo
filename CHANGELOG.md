@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: summary popup appears during workflow process [DWA-950]
 - fix: wizard: unable to continue after step 5 when bank account rights are assigned [DWA-914]
 - fix: calculation of VAT is wrong in workflow [DWA-906]
+- fix: container should be displayed when there's no data for workflow page [DWA-958]
 
 ## [3.16.1] - 2023-06-30
 ### Added

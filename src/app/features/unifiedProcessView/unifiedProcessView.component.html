@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!selectedInfoUnit && !isLoading$">
+  <div class="col-sm-12 column" *ngIf="!selectedInfoUnit && !(isLoading$ | async)">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
