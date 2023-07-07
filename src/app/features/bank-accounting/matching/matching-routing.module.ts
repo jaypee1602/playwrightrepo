@@ -4,7 +4,6 @@ import { routesList } from '@app/constants';
 import { MatchedResolver } from './matched/matched.resolver';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
-import { NotMatchedResolver } from './not-matched.resolver';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
 import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
 import { TransactionAssignResolver } from './transaction-assign/transaction-assign.resolver';

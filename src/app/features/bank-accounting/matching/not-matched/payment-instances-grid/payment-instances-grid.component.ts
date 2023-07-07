@@ -1,20 +1,9 @@
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import {
   Categories,
   Pageable,
-  Paging,
   PaymentInstance,
   PaymentInstanceTypes,
   PaymentInstanceWithInfoUnit,
@@ -23,9 +12,9 @@ import { merge, Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
-import { startWith, tap } from 'rxjs/operators';
+import { tap } from 'rxjs/operators';
 import { MatPaginator } from '@angular/material/paginator';
-import { getPaymentInstanceIsLoading, getPaymentsIsLoading } from '@app/core/entities';
+import { getPaymentInstanceIsLoading } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 
@@ -35,8 +24,13 @@ import { State } from '@app/core/store';
   templateUrl: './payment-instances-grid.component.html',
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
-export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterViewInit {
-  @Input() public paymentInstances: PaymentInstanceWithInfoUnit[];
+export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
+  @Input() set paymentInstances(paymentsInstance: PaymentInstanceWithInfoUnit[]) {
+    if (paymentsInstance) {
+      this.dataSource = new MatTableDataSource<PaymentInstanceWithInfoUnit>(paymentsInstance);
+      this.reSelectTable(paymentsInstance);
+    }
+  }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
 
@@ -101,23 +95,6 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
     this.selection = new SelectionModel<PaymentInstanceWithInfoUnit>(true, []);
   }
 
-  public ngOnChanges(changes: SimpleChanges): void {
-    if (changes?.paymentInstances) {
-      this.dataSource = new MatTableDataSource<any>(this.paymentInstances);
-
-      // this.dataSource.sortingDataAccessor = (item, property) => {
-      //   switch (property) {
-      //     case this.displayedColumns[4]:
-      //       return item.infoUnit.category;
-      //     default:
-      //       return item[property];
-      //   }
-      // };
-      this.reSelectTable(this.paymentInstances);
-      // this.dataSource.sort = this.sort;
-    }
-  }
-
   ngAfterViewInit() {
     merge(this.sort.sortChange, this.paginator.page)
       .pipe(
@@ -164,16 +141,7 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   }
 
   private getDisplayedColumns(): string[] {
-    return [
-      'select',
-      'informationUnit_partner_company',
-      'purpose',
-      'dueDate',
-      'category',
-      'type',
-      'totalDueAmount',
-      'action',
-    ];
+    return ['select', 'partnerCompany', 'purpose', 'dueDate', 'category', 'type', 'totalDueAmount', 'action'];
   }
 
   public setPagination(length: number, pageIndex: number, pageSize: number): void {

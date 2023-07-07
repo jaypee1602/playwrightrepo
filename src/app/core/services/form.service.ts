@@ -406,7 +406,9 @@ export class FormService {
           }
         }
 
-        taxType = this.refObjectService.isRefObjectTypePerson(refObjectId) ? undefined : item.taxBookingAccountId;
+        taxType = this.refObjectService.isRefObjectTypePerson(refObjectId)
+          ? undefined
+          : item.taxBookingAccountId;
       }
 
       if (sourceType === JournalEntrySourceType.UPV) {

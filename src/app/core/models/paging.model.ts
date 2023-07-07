@@ -1,4 +1,4 @@
-import {Accounting} from "@app/core/models/informationUnit.model";
+import { Accounting } from '@app/core/models/informationUnit.model';
 
 export interface Paging {
   currentPageNumber: number;

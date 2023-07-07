@@ -15,7 +15,7 @@ import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/cor
 import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { distinctUntilChanged, filter, map, Observable, skip } from 'rxjs';
+import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
 import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
@@ -25,7 +25,6 @@ import { EntityActions } from '@app/core/entities';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
-import { NotMatchedResolver } from '../not-matched.resolver';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 
 @UntilDestroy()
@@ -75,7 +74,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private notMatchedResolver: NotMatchedResolver,
     public utilsService: UtilsService,
     private refObjectService: RefObjectService,
     private actions$: Actions,
@@ -100,14 +98,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     sortProperty: string;
     sortDirection: string;
   }): void {
-    if(this.page || this.size) {
-      console.warn('onPaginate', page, size, sortProperty, sortDirection);
-      this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(this.refObjectId, page, size, sortProperty, sortDirection);
-    }
     this.page = page;
     this.size = size;
     this.sortProperty = sortProperty;
     this.sortDirection = sortDirection;
+    if (this.page !== undefined) {
+      this.loadPaidPaymentInstancesByRefObjectId(this.refObjectId, page, size, sortProperty, sortDirection);
+    }
   }
 
   public ngOnDestroy(): void {
@@ -126,9 +123,26 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
       )
       .subscribe((refObjectId: number) => {
         this.refObjectId = refObjectId;
-        console.warn('onChangeRefObject', this.refObjectId, this.page, this.size);
-        this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(refObjectId);
+        this.loadPaidPaymentInstancesByRefObjectId(refObjectId);
       });
+  }
+
+  public loadPaidPaymentInstancesByRefObjectId(
+    refObjectId: number,
+    page?: number,
+    size?: number,
+    sortProperty?: string,
+    sortDirection?: string,
+  ): void {
+    const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
+    this.paymentInstanceFacadeService.loadPaymentInstancesPaginationByRefObjectId({
+      refObjectId,
+      status: [PAID, PARTIALLY_MATCHED],
+      page,
+      size,
+      sortProperty,
+      sortDirection,
+    });
   }
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstanceWithInfoUnit[]): void {

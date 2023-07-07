@@ -1,7 +1,10 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import {PaymentInstance, PaymentInstanceResponse, PaymentsTableFilter} from '@app/core/models/payment.model';
-import {Pageable} from "@app/core/models";
+import {
+  PaymentInstance,
+  PaymentInstanceResponse,
+  PaymentsTableFilter,
+} from '@app/core/models/payment.model';
 
 export const PaymentInstancesClearState = createAction('[PaymentInstance API] Clear PaymentInstances State');
 
@@ -31,7 +34,6 @@ export const PaymentInstancesLoadPagination = createAction(
   '[PaymentInstance API] Load PaymentInstances pagination',
   props<{ params: PaymentsTableFilter }>(),
 );
-
 
 export const PaymentInstancesLoadPaginationSuccess = createAction(
   '[PaymentInstance API] Loaded PaymentInstances pagination Successfully',

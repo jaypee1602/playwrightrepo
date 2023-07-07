@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import {InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse, PaymentsTableFilter} from '@app/core/models';
+import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/core/models';
 import { EntityActions } from '@app/core/entities';
 import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
@@ -10,13 +10,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectService } from '@app/core/services';
 import { routesList } from '@app/constants';
 import { ActivatedRoute, Router } from '@angular/router';
+import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
-import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
-import {
-  PaymentInstancesLoadPagination,
-  PaymentInstancesLoadPaginationFail,
-  PaymentInstancesLoadPaginationSuccess
-} from "./paymentInstance.actions";
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -32,7 +27,7 @@ export class PaymentInstanceEffects {
   loadPaymentInstancesPagination$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PaymentInstancesLoadPagination),
-      switchMap(({ params } ) =>
+      switchMap(({ params }) =>
         this.paymentInstanceService.getPaymentInstancesPagination(params).pipe(
           map((paymentInstancesResponse: PaymentInstanceResponse) =>
             paymentInstanceAction.PaymentInstancesLoadPaginationSuccess({ paymentInstancesResponse }),

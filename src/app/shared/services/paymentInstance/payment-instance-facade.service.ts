@@ -13,7 +13,7 @@ import {
   getPaymentInstanceWithInfoUnit,
   getPaymentInstancePagination,
 } from '@app/core/entities';
-import { PaymentInstanceActions, PaymentInstancesLoadPagination } from '@app/core/entities/paymentInstance';
+import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
 import {
   JournalEntry,
   PaymentInstance,

@@ -26,6 +26,7 @@ export class PaymentInstanceService {
     crudParams?: PaymentsTableFilter,
   ): Observable<PaymentInstanceResponse> {
     let httpParams = new HttpParams();
+    // httpParams = httpParams.append('dueDateMonth', '2011-11');
     if (crudParams.refObjectId) {
       httpParams = httpParams.append('refObjectId', crudParams.refObjectId);
     }

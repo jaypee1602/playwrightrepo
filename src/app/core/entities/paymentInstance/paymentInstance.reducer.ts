@@ -1,8 +1,8 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { PaymentInstance } from '@app/core/models/payment.model';
-import { PaymentInstanceActions } from './paymentInstance.actions';
 import { Pageable } from '@app/core/models';
+import { PaymentInstanceActions } from './paymentInstance.actions';
 
 export interface PaymentInstanceState extends EntityState<PaymentInstance> {
   isLoading: boolean;
