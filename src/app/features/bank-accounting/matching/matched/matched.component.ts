@@ -73,6 +73,7 @@ export class MatchedComponent implements OnInit, OnDestroy {
       this.infoUnitFacadeService.loadInfoUnitById(paymentInstance?.informationUnitId);
       this.actions$
         .pipe(
+          untilDestroyed(this),
           ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
           map(({ infoUnit }) => infoUnit),
           tap((infoUnit) => {

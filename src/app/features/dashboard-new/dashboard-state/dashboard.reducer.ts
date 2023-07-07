@@ -1,16 +1,19 @@
-import { Action, createReducer, on } from '@ngrx/store';
 import { AccountAmountsCalculation } from '@app/core/models';
+import { DashboardSidebarWidgetInfo } from '@app/core/models/dashboard.model';
+import { Action, createReducer, on } from '@ngrx/store';
 import * as actions from './dashboard.actions';
 
 export interface DashboardState {
-  totalAmountAccounts: {
+  totalAmountAccounts?: {
     refObjectId: number;
     accountAmountsCalculation: AccountAmountsCalculation;
   }[];
+  dashboardSidebarInfo?: DashboardSidebarWidgetInfo;
 }
 
 export const initialState: DashboardState = {
   totalAmountAccounts: [],
+  dashboardSidebarInfo: null,
 };
 
 const dashboardReducer = createReducer(
@@ -18,6 +21,10 @@ const dashboardReducer = createReducer(
   on(actions.BatchTotalAmountAccountsSuccess, (state, { totalAmountAccounts }) => ({
     ...state,
     totalAmountAccounts,
+  })),
+  on(actions.FetchDashboardSidebarInfoSuccess, (state, { dashboardSidebarInfo }) => ({
+    ...state,
+    dashboardSidebarInfo,
   })),
 );
 

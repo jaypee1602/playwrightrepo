@@ -36,3 +36,8 @@ export const getDebtorsTotalAmount = (paid: boolean) =>
     }
     return totalAmountAccounts;
   });
+
+export const selectDashboardSidebarInfo = createSelector(
+  getDashboardState,
+  (state) => state.dashboardSidebarInfo,
+);

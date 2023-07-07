@@ -1,10 +1,12 @@
 import { DiagLogLevel } from '@opentelemetry/api';
 
 let baseUrl = '${BACKEND_BASE_URL}';
+let baseWSUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const traceUrl = '';
+const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
@@ -12,6 +14,14 @@ const getApiUrl = () => {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
   return env.API_URL || baseUrl + '/' + apiVersion;
+};
+
+const getWSUrl = () => {
+  const namespaceId = localStorage.getItem('tenant');
+  if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
+    baseWSUrl = wsBaseName + '-' + namespaceId + '.' + baseTLD;
+  }
+  return env.API_URL || baseWSUrl + '/ws';
 };
 
 export const environment = {
@@ -45,6 +55,9 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
+      actionItemsApi: `${getApiUrl()}/actionItems`,
+      dashboardApi: `${getApiUrl()}/dashboard`,
+      ws: getWSUrl(),
     };
   },
   keycloak: {
