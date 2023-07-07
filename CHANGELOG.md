@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.17.0] - 2023-07-07
 ### Fixed
 - fix: workflow: entering net not possible [DWA-909]
+- fix: summary popup appears during workflow process [DWA-950]
 
 ## [3.16.1] - 2023-06-30
 ### Added
