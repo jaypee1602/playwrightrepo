@@ -30,10 +30,8 @@ export class PositionService {
     const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
     const taxRateValue = currency(this.getTaxRate(taxBookingAccountId)?.value).value;
-    const ustValue = currency(betragToCurrency * taxRateValue).value;
-    const netto =
-      currency(betragToCurrency - ustValue).value >= 0 ? currency(betragToCurrency - ustValue).value : 0;
-
+    const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
+    const ustValue = currency(betragToCurrency - netto).value;
     this.setValue('ust', ustValue, index);
     this.setValue('netto', netto, index);
   }
@@ -50,9 +48,9 @@ export class PositionService {
     const { value, taxAccountId } = this.getTaxRate(id);
     const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
     if (betrag) {
-      const ust = currency(betrag * value).value;
+      const netto = currency(betrag / (1 + value)).value;
+      const ust = currency(betrag - netto).value;
       this.setValue('ust', ust, index);
-      const netto = currency(betrag - ust).value;
       this.setValue('netto', netto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
