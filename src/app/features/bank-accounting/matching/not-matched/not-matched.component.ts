@@ -7,7 +7,6 @@ import {
   Matching,
   Pageable,
   PaymentInstance,
-  PaymentInstanceWithInfoUnit,
   RefObject,
   TransactionAugmented,
 } from '@app/core/models';
@@ -46,13 +45,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public pagination$: Observable<Pageable>;
 
-  public selectedPaymentInstances: PaymentInstanceWithInfoUnit[];
+  public selectedPaymentInstances: PaymentInstance[];
 
   public selectedTransactions: TransactionAugmented[];
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
-  public paymentInstances$: Observable<PaymentInstanceWithInfoUnit[]>;
+  public paymentInstances$: Observable<PaymentInstance[]>;
 
   public refObjectId: number;
 
@@ -83,8 +82,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.pagination$ = this.paymentInstanceFacadeService.getInfoUnitsPagination();
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstancesWithInfoUnit();
+    this.pagination$ = this.paymentInstanceFacadeService.getPaymentInstancePagination();
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
   onPaginate({
@@ -145,7 +144,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     });
   }
 
-  public onSelectPaymentInstances(paymentInstances: PaymentInstanceWithInfoUnit[]): void {
+  public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
     this.selectedPaymentInstances = paymentInstances.filter((item) => item.id);
     this.paymentInstancesId = this.selectedPaymentInstances.map((item) => item.id);
     this.paymentInstancesAmount = this.selectedPaymentInstances.reduce(

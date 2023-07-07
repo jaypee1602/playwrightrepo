@@ -3,7 +3,7 @@ import { components } from './openapi';
 
 export type Payment = components['schemas']['FinApiPaymentDTO'];
 
-export type PaymentInstance = components['schemas']['PaymentInstanceDTO'];
+export type PaymentInstanceOenApi = components['schemas']['PaymentInstanceDTO'];
 
 export type PaymentPositions = components['schemas']['CreatePaymentPositionDTO'];
 
@@ -13,6 +13,10 @@ export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
   infoUnit: components['schemas']['InformationUnitDTO'];
 }
 
+export interface PaymentInstance extends PaymentInstanceOenApi {
+  informationUnitCategory?: string;
+  informationUnitId?: number;
+}
 export interface PaymentInstanceResponse {
   paymentInstances?: PaymentInstance[];
   pageable?: Pageable;

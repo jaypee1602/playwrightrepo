@@ -32,7 +32,7 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getPaymentInstancesIsLoading);
   }
 
-  public getInfoUnitsPagination() {
+  public getPaymentInstancePagination() {
     return this.store.select(getPaymentInstancePagination);
   }
 

@@ -1,13 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import {
-  Categories,
-  Pageable,
-  PaymentInstance,
-  PaymentInstanceTypes,
-  PaymentInstanceWithInfoUnit,
-} from '@app/core/models';
+import { Categories, Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 import { merge, Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
@@ -25,16 +19,16 @@ import { State } from '@app/core/store';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
-  @Input() set paymentInstances(paymentsInstance: PaymentInstanceWithInfoUnit[]) {
+  @Input() set paymentInstances(paymentsInstance: PaymentInstance[]) {
     if (paymentsInstance) {
-      this.dataSource = new MatTableDataSource<PaymentInstanceWithInfoUnit>(paymentsInstance);
+      this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
       this.reSelectTable(paymentsInstance);
     }
   }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
 
-  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstanceWithInfoUnit[]>();
+  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() displaySummary = new EventEmitter();
 
@@ -65,9 +59,9 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
 
   public displayedColumns: string[];
 
-  public dataSource: MatTableDataSource<PaymentInstanceWithInfoUnit>;
+  public dataSource: MatTableDataSource<PaymentInstance>;
 
-  public selection: SelectionModel<PaymentInstanceWithInfoUnit>;
+  public selection: SelectionModel<PaymentInstance>;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
@@ -92,7 +86,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
-    this.selection = new SelectionModel<PaymentInstanceWithInfoUnit>(true, []);
+    this.selection = new SelectionModel<PaymentInstance>(true, []);
   }
 
   ngAfterViewInit() {
@@ -111,18 +105,18 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  public toggle(row: PaymentInstanceWithInfoUnit): void {
-    if (!this.isRowDisabled(row.infoUnit.category)) {
+  public toggle(row: PaymentInstance): void {
+    if (!this.isRowDisabled(row.informationUnitCategory)) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
       if (this.selection.selected.length !== 0) {
-        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.infoUnit.category);
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.informationUnitCategory);
       }
     }
   }
 
-  public reSelectTable(payments: PaymentInstanceWithInfoUnit[]) {
+  public reSelectTable(payments: PaymentInstance[]) {
     if (this.selection) {
       const itemsToAdd = payments.filter((item) => {
         const foundItem = this?.selection?.selected.find((selectedItem) => selectedItem.id === item.id);
