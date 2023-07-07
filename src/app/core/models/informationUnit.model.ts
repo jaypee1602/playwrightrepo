@@ -20,15 +20,6 @@ export interface InformationUnitsResponse {
   pageable?: Pageable;
 }
 
-export interface Pageable {
-  currentPageNumber?: number;
-  pageSize?: number;
-  nextPageNumber?: Accounting;
-  isHasPreviousPage?: number;
-  numberOfElements?: number;
-  totalElements?: number;
-}
-
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
   preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
