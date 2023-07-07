@@ -391,11 +391,6 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
       this.setValue('ust', 0, index);
     }
-    const nettoToCurrency = currency(netto).value;
-    const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
-    if (nettoToCurrency > betrag) {
-      this.setValue('netto', betrag, index);
-    }
   }
 
   public changeBetrag(betrag: number, index: number): void {

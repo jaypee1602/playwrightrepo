@@ -127,9 +127,7 @@
                   [decimal]="true"
                   required
                   [disabled]="isSourceTypeMatching(i)"
-                  (drop)="changeNetto($event.target.value, i)"
-                  (paste)="changeNetto($event.target.value, i)"
-                  (input)="changeNetto($event.target.value, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                 </do-number-input>
               </div>
             </ng-container>
