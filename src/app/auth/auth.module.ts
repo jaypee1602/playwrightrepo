@@ -1,8 +1,8 @@
-import { NgModule, APP_INITIALIZER } from '@angular/core';
-import { OAuthModule, AuthConfig } from 'angular-oauth2-oidc';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { AuthService } from '@app/auth/services/auth.service';
-import { authConfig, OAuthModuleConfig } from 'auth.config';
 import { SharedModule } from '@app/shared/shared.module';
+import { AuthConfig, OAuthModule } from 'angular-oauth2-oidc';
+import { OAuthModuleConfig, authConfig } from '../../../auth.config';
 import { SessionComponent } from './session/session.component';
 
 export function initApp(authService: AuthService) {

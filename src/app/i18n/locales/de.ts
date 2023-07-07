@@ -810,4 +810,8 @@ export const de = {
       text: 'Steuerberater- und Mandanten Nummer aus Datev bitte ausfüllen',
     },
   },
+  actionItems: {
+    bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
+    bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+  },
 };
