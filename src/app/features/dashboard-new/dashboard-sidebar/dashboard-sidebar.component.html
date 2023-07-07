@@ -81,7 +81,12 @@
                 class="btn btn--primary small"
                 [disabled]="isRefreshAllConnectionsLoading$ | async"
                 (click)="refreshAllBanksConnections()"
-            >{{ 'actions.refresh' | translate }}</button>
+            >
+                <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
+                    <mat-spinner diameter="16"></mat-spinner>
+                </mat-icon>
+                {{ 'actions.refresh' | translate }}
+            </button>
         </div>
     </div>
     <hr>
