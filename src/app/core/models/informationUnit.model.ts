@@ -1,4 +1,4 @@
-import { PaymentAccountType, LineItem } from '@app/core/models';
+import { PaymentAccountType, LineItem, Pageable } from '@app/core/models';
 import { components } from './openapi';
 
 export type InformationUnitDTO = components['schemas']['InformationUnitDTO'];
@@ -18,15 +18,6 @@ export interface InformationUnit extends InformationUnitDTO {
 export interface InformationUnitsResponse {
   informationUnits?: InformationUnit[];
   pageable?: Pageable;
-}
-
-export interface Pageable {
-  currentPageNumber?: number;
-  pageSize?: number;
-  nextPageNumber?: Accounting;
-  isHasPreviousPage?: number;
-  numberOfElements?: number;
-  totalElements?: number;
 }
 
 export interface Accounting extends InformationUnitAccountingDTO {

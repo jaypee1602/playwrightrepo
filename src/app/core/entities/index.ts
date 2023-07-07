@@ -419,8 +419,11 @@ export const paymentInstanceState = createSelector(
   getEntityState,
   (state: EntityState) => state.paymentInstance,
 );
+export const getPaymentInstanceIsLoading = createSelector(paymentInstanceState, (state) => state.isLoading);
 
 export const getPaymentInstanceAll = createSelector(paymentInstanceState, PaymentInstanceSelectors.selectAll);
+
+export const getPaymentInstancePagination = createSelector(paymentInstanceState, (state) => state.pagination);
 
 export const getPaymentInstanceWithInfoUnit = createSelector(
   getPaymentInstanceAll,

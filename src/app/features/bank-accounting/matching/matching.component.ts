@@ -2,12 +2,18 @@ import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
 import { routesList } from '@app/constants';
-import { BankAccount, CashBook, PaymentInstance, RefObject } from '@app/core/models';
+import {
+  BankAccount,
+  CashBook,
+  InfoUnitStatusString,
+  PaymentInstanceResponse,
+  RefObject,
+} from '@app/core/models';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { filter, Observable } from 'rxjs';
+import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
 import { MatchingMediatorService } from './matching-mediator.service';
-import { NotMatchedResolver } from './not-matched.resolver';
 
 @UntilDestroy()
 @Component({
@@ -18,12 +24,12 @@ import { NotMatchedResolver } from './not-matched.resolver';
 export class MatchingComponent implements OnInit, OnDestroy {
   public routesList: typeof routesList;
 
-  public paymentInstances$: Observable<PaymentInstance[]>;
+  public paymentInstances$: Observable<PaymentInstanceResponse>;
 
   constructor(
     public matchingMediatorService: MatchingMediatorService,
-    private notMatchedResolver: NotMatchedResolver,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private paymentInstanceService: PaymentInstanceService,
     private router: Router,
   ) {}
 
@@ -53,7 +59,19 @@ export class MatchingComponent implements OnInit, OnDestroy {
   public onSelectRefObject(refObject: RefObject): void {
     const { id } = refObject;
     this.matchingMediatorService.selectRefObject(refObject);
-    this.paymentInstances$ = this.notMatchedResolver.getPaidPaymentInstancesCounterByRefObjectId(id);
+    this.paymentInstances$ = this.getPaidPaymentInstancesCounterByRefObjectId(id);
+  }
+
+  public getPaidPaymentInstancesCounterByRefObjectId(
+    refObjectId: number,
+  ): Observable<PaymentInstanceResponse> {
+    const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
+    return this.paymentInstanceService.getPaymentInstancesPagination({
+      refObjectId,
+      status: [PAID, PARTIALLY_MATCHED],
+      page: 0,
+      size: 1,
+    });
   }
 
   public onSelectPaymentAccount(paymentAccount?: BankAccount | CashBook): void {
