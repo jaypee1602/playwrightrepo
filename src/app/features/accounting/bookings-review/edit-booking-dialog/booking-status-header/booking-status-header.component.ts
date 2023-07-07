@@ -13,6 +13,8 @@ export class BookingStatusHeaderComponent {
 
   @Input() public isEditBookingInformation: boolean;
 
+  @Input() public isLoadingJournalEntries: boolean;
+
   @Output() public nextJournalEntry = new EventEmitter<number>();
 
   @Output() public previousJournalEntry = new EventEmitter<number>();

@@ -16,18 +16,24 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased -
 ### Added
-- feat: notify user of failed bank updates or imports [DWA-901-final]
-- feat: use new endpoints for 'Meine Aufgaben' [DWA-928]
-- feat: as a user, I want a single button that combines all my bank updates [DWA-960]
 - feat: implements pagination for payment page [DWA-935]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
-- fix: calculation of VAT is wrong in workflow [DWA-906]
+- fix: performance issue with scheduled payments [DWA-869]
+
+## [3.17.0] - 2023-07-07
+### Added
+- feat: as a user, I want a single button that combines all my bank updates [DWA-960]
+- feat: notify user of failed bank updates or imports [DWA-901-final]
+- feat: use new endpoints for 'Meine Aufgaben' [DWA-928]
+
+### Fixed
 - fix: workflow: entering net not possible [DWA-909]
-- fix: wizard: unable to continue after step 5 when bank account rights are assigned [DWA-914]
-- fix: container should be displayed when there's no data for workflow page [DWA-958]
 - fix: summary popup appears during workflow process [DWA-950]
+- fix: wizard: unable to continue after step 5 when bank account rights are assigned [DWA-914]
+- fix: calculation of VAT is wrong in workflow [DWA-906]
+- fix: container should be displayed when there's no data for workflow page [DWA-958]
 
 ## [3.16.1] - 2023-06-30
 ### Added

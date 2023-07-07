@@ -2,6 +2,7 @@
   [editBookingDialogData]="editBookingDialogData"
   [isEditJornalEntries]="isEditJornalEntries"
   [isEditBookingInformation]="bookingInformationComponent?.isEditBookingInformation"
+  [isLoadingJournalEntries]="isLoadingJournalEntries$ | async"
   (nextJournalEntry)="onNext($event)"
   (previousJournalEntry)="onPrev($event)">
 </do-booking-status-header>
