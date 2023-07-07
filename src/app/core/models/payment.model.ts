@@ -1,8 +1,9 @@
+import { Pageable } from '@app/core/models/paging.model';
 import { components } from './openapi';
 
 export type Payment = components['schemas']['FinApiPaymentDTO'];
 
-export type PaymentInstance = components['schemas']['PaymentInstanceDTO'];
+export type PaymentInstanceOenApi = components['schemas']['PaymentInstanceDTO'];
 
 export type PaymentPositions = components['schemas']['CreatePaymentPositionDTO'];
 
@@ -10,6 +11,24 @@ export type CreatePayment = components['schemas']['CreatePaymentDTO']; // genera
 
 export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
   infoUnit: components['schemas']['InformationUnitDTO'];
+}
+
+export interface PaymentInstance extends PaymentInstanceOenApi {
+  informationUnitCategory?: string;
+  informationUnitId?: number;
+}
+export interface PaymentInstanceResponse {
+  paymentInstances?: PaymentInstance[];
+  pageable?: Pageable;
+}
+
+export interface PaymentsTableFilter {
+  page?: number;
+  size?: number;
+  status?: string | string[];
+  refObjectId?: number;
+  sortProperty?: string;
+  sortDirection?: string;
 }
 
 export enum PaymentInstanceTypes {

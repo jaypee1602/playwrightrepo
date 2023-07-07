@@ -1,4 +1,4 @@
-import { PaymentAccountType, LineItem } from '@app/core/models';
+import { PaymentAccountType, LineItem, Pageable } from '@app/core/models';
 import { components } from './openapi';
 
 export type InformationUnitDTO = components['schemas']['InformationUnitDTO'];

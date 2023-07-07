@@ -11,9 +11,15 @@ import {
   getSheduledJournalEntriesByInfoUnitId,
   getPaymentsForApproveAndValidateByInfoUnitId,
   getPaymentInstanceWithInfoUnit,
+  getPaymentInstancePagination,
 } from '@app/core/entities';
 import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
-import { JournalEntry, PaymentInstance, PaymentInstanceWithInfoUnit } from '@app/core/models';
+import {
+  JournalEntry,
+  PaymentInstance,
+  PaymentInstanceWithInfoUnit,
+  PaymentsTableFilter,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -24,6 +30,10 @@ export class PaymentInstanceFacadeService {
 
   public isPaymentInstancesLoading(): Observable<boolean> {
     return this.store.select(getPaymentInstancesIsLoading);
+  }
+
+  public getPaymentInstancePagination() {
+    return this.store.select(getPaymentInstancePagination);
   }
 
   public getAllPaymentInstances(): Observable<PaymentInstance[]> {
@@ -75,6 +85,10 @@ export class PaymentInstanceFacadeService {
 
   public loadPaymentInstancesByRefObjectId(refObjectId: number, status?: string | string[]): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByRefObjectId({ refObjectId, status }));
+  }
+
+  public loadPaymentInstancesPaginationByRefObjectId(params: PaymentsTableFilter): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadPagination({ params }));
   }
 
   public createRegularPaymentInstance(informationUnitId: number, journalEntries): void {

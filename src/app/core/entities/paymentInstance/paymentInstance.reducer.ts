@@ -1,20 +1,24 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { PaymentInstance } from '@app/core/models/payment.model';
+import { Pageable } from '@app/core/models';
 import { PaymentInstanceActions } from './paymentInstance.actions';
 
 export interface PaymentInstanceState extends EntityState<PaymentInstance> {
   isLoading: boolean;
+  pagination: Pageable;
 }
 export const adapter: EntityAdapter<PaymentInstance> = createEntityAdapter<PaymentInstance>();
 export const initialState: PaymentInstanceState = adapter.getInitialState({
   isLoading: false,
+  pagination: null,
 });
 
 const reducer = createReducer(
   initialState,
   on(
     PaymentInstanceActions.PayPaymentInstance,
+    PaymentInstanceActions.PaymentInstancesLoadPagination,
     PaymentInstanceActions.NotPayPaymentInstance,
     PaymentInstanceActions.UpdatePaymentInstance,
     PaymentInstanceActions.DeletePaymentInstance,
@@ -52,6 +56,13 @@ const reducer = createReducer(
   ),
   on(PaymentInstanceActions.PaymentInstancesLoadSuccess, (state, { paymentInstances }) =>
     adapter.setAll(paymentInstances, { ...state, isLoading: false }),
+  ),
+  on(PaymentInstanceActions.PaymentInstancesLoadPaginationSuccess, (state, { paymentInstancesResponse }) =>
+    adapter.setAll(paymentInstancesResponse.paymentInstances, {
+      ...state,
+      isLoading: false,
+      pagination: paymentInstancesResponse.pageable,
+    }),
   ),
   on(
     PaymentInstanceActions.PayPaymentInstanceSuccess,
