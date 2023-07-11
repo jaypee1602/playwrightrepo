@@ -10,8 +10,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectService } from '@app/core/services';
 import { routesList } from '@app/constants';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
+import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
+import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -141,6 +142,17 @@ export class PaymentInstanceEffects {
             );
           }),
         ),
+      ),
+    ),
+  );
+
+  updatePaymentsWithJournalEntry = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.UpdatePaymentInstanceSuccess),
+      map(({ paymentInstance }) =>
+        JournalEntriesActions.UpdateJournalEntriesSuccess({
+          journalEntries: paymentInstance.journalEntries,
+        }),
       ),
     ),
   );
