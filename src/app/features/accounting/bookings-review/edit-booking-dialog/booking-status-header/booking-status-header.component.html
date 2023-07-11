@@ -2,7 +2,7 @@
   <button mat-icon-button aria-label="previous"
     (click)="previousJournalEntry.emit(editBookingDialogData?.journalEntry?.id)"
     [disabled]="editBookingDialogData?.disablePrevNavigation
-    || (isEditJornalEntries || isEditBookingInformation)">
+    || (isEditJornalEntries || isEditBookingInformation) || isLoadingJournalEntries">
     <mat-icon>chevron_left</mat-icon>
   </button>
   <h2 class="title">
