@@ -32,7 +32,7 @@
       <cdk-step [label]="'Bank importieren'">
         <ng-container>
           <do-bank-import
-            [paymentAccounts]="paymentAccounts"
+            [_paymentAccounts]="paymentAccounts"
             (banksAreImporting)="showActionButtonsOnBankImport = !$event"
             (isAvailableBanks)="isBanksAvailable($event)"
           ></do-bank-import>

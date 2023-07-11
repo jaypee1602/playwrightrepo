@@ -20,7 +20,20 @@ export class BankImportComponent implements OnInit {
 
   @Output() isAvailableBanks = new EventEmitter<boolean>();
 
-  @Input() paymentAccounts = [];
+  @Input() set _paymentAccounts(paymentAccounts) {
+    if (
+      this.formWizardService.getBankImportingState() &&
+      +this.formWizardService.getBanksSavedAmount() !== paymentAccounts.length
+    ) {
+      setTimeout(() => {
+        this.setBankImportingStateInStore(false);
+        this.isAvailableBanks.emit(true);
+        this.banksAreImporting.emit(false);
+        this.bankImportStep = BankImportSteps.initial;
+        this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_BANKS_AMOUNT, paymentAccounts.length);
+      }, 1000);
+    }
+  }
 
   public readonly bankImportSteps = BankImportSteps;
 
@@ -33,19 +46,6 @@ export class BankImportComponent implements OnInit {
   ngOnInit(): void {
     if (this.formWizardService.getBankImportingState()) {
       this.setBankImprtingStepState();
-
-      if (+this.formWizardService.getBanksSavedAmount() !== this.paymentAccounts.length) {
-        setTimeout(() => {
-          this.setBankImportingStateInStore(false);
-          this.isAvailableBanks.emit(true);
-          this.banksAreImporting.emit(false);
-          this.bankImportStep = BankImportSteps.initial;
-          this.formWizardService.updateWizardDataInStorage(
-            STORED_WIZARD_BANKS_AMOUNT,
-            this.paymentAccounts.length,
-          );
-        }, 1000);
-      }
     }
   }
 
