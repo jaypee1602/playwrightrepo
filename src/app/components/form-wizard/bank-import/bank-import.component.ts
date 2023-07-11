@@ -20,7 +20,7 @@ export class BankImportComponent implements OnInit {
 
   @Output() isAvailableBanks = new EventEmitter<boolean>();
 
-  @Input() set _paymentAccounts(paymentAccounts) {
+  @Input() set paymentAccounts(paymentAccounts) {
     if (
       this.formWizardService.getBankImportingState() &&
       +this.formWizardService.getBanksSavedAmount() !== paymentAccounts.length
