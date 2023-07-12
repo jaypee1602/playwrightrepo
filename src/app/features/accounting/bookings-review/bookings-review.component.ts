@@ -188,8 +188,6 @@ export class BookingsReviewComponent implements OnInit {
         const nextJournalEntryIndex = currentJournalEntryIndex + 1;
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         const isLastJournalEntry = journalEntries.length - 1 === nextJournalEntryIndex;
-        const isFirsJournalEntry = prevJournalEntryIndex === 0;
-
         let journalEntry;
         if (tabSelect) {
           journalEntry = journalEntries[currentJournalEntryIndex];
@@ -198,6 +196,8 @@ export class BookingsReviewComponent implements OnInit {
             ? journalEntries[nextJournalEntryIndex]
             : journalEntries[prevJournalEntryIndex];
         }
+        const realCurrentJournalEntryIndex = journalEntries?.findIndex((item) => item.id === journalEntry.id);
+        const isFirsJournalEntry = realCurrentJournalEntryIndex === 0;
         const informationUnit = data[2]?.find((value) => value?.id === journalEntry?.informationUnitId);
         const paymentInstances = data[1]?.filter((val) => val?.informationUnitId === informationUnit?.id);
         if (journalEntry) {
