@@ -5,6 +5,7 @@ import { LanguageService } from '@app/shared/services/language/language.service'
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
+import { FormWizardService } from './components/form-wizard/form-wizard.service';
 import { PaymentsLoad } from './core/entities/payments';
 import {
   ActionItem,
@@ -33,6 +34,7 @@ export class AppComponent implements OnInit {
     private actionItemsService: ActionItemsService,
     private store: Store<State>,
     private notificationService: NotificationService,
+    private formWizardService: FormWizardService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
@@ -90,11 +92,12 @@ export class AppComponent implements OnInit {
 
         switch (response.status) {
           case BankImportStatusesForWS.imported:
+            this.store.dispatch(PaymentsLoad());
+            this.formWizardService.banksAreImporting$.next(false);
+            break;
           case BankImportStatusesForWS.synced:
             this.store.dispatch(PaymentsLoad());
-            if (response.status === BankImportStatusesForWS.synced) {
-              this.notificationService.closeBankRequestNotification(true);
-            }
+            this.notificationService.closeBankRequestNotification(true);
             break;
           default:
             break;
