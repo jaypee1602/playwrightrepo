@@ -2,6 +2,21 @@ import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PaymentInstance } from '@app/core/models/payment.model';
 
+export const PaymentInstancesGroupDatesLoad = createAction(
+  '[PaymentInstance API] Load PaymentInstances group date',
+  props<{ refObjectId: number; status?: string | string[] }>(),
+);
+
+export const PaymentInstancesGroupDatesFail = createAction(
+  '[PaymentInstance API] PaymentInstances group date Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const PaymentInstancesGroupDatesSuccess = createAction(
+  '[PaymentInstance API] PaymentInstances group date Success',
+  props<{ dates: string[]; refObjectId: number; status?: string | string[] }>(),
+);
+
 export const PaymentInstancesClearState = createAction('[PaymentInstance API] Clear PaymentInstances State');
 
 export const PaymentInstancesLoadByInfoUnitId = createAction(
@@ -221,6 +236,9 @@ export const NotPayPaymentInstanceFail = createAction(
 );
 
 export const PaymentInstanceActions = {
+  PaymentInstancesGroupDatesLoad,
+  PaymentInstancesGroupDatesSuccess,
+  PaymentInstancesGroupDatesFail,
   PaymentInstancesLoad,
   PaymentInstancesLoadByInfoUnitId,
   PaymentInstancesLoadByRefObjectId,

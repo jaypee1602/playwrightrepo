@@ -12,7 +12,7 @@ import {
   getPaymentsForApproveAndValidateByInfoUnitId,
   getPaymentInstanceWithInfoUnit,
 } from '@app/core/entities';
-import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
+import {PaymentInstanceActions, PaymentInstancesGroupDatesLoad} from '@app/core/entities/paymentInstance';
 import { JournalEntry, PaymentInstance, PaymentInstanceWithInfoUnit } from '@app/core/models';
 import { Observable } from 'rxjs';
 
@@ -154,5 +154,9 @@ export class PaymentInstanceFacadeService {
 
   public clearPaymentInstance(): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
+  }
+
+  public loadPaymentsGroupDates(refObjectId: number, status?: string | string[]): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesGroupDatesLoad({ refObjectId, status }));
   }
 }

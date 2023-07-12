@@ -12,6 +12,7 @@ import { routesList } from '@app/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
+import { PaymentInstancesGroupDatesFail, PaymentInstancesGroupDatesSuccess } from './paymentInstance.actions';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -365,6 +366,44 @@ export class PaymentInstanceEffects {
           status: [InfoUnitStatusString.MATCHED, InfoUnitStatusString.PARTIALLY_MATCHED],
         });
       }),
+    ),
+  );
+
+  loadPaymentsInstanceGroupDates$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesGroupDatesLoad),
+      switchMap(({ refObjectId, status }) =>
+        this.paymentInstanceService.getPaymentsInstanceGroupDates().pipe(
+          map((dates) =>
+            paymentInstanceAction.PaymentInstancesGroupDatesSuccess({
+              dates,
+              refObjectId,
+              status,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesGroupDatesFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadPaymentsInstanceGroupDatesSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesGroupDatesSuccess),
+      switchMap(({ dates, refObjectId, status }) =>
+        forkJoin([
+          ...dates.map((date) =>
+            this.paymentInstanceService.getPaymentInstancesByRefObjectId(refObjectId, status, date),
+          ),
+        ]).pipe(
+          map((paymentInstances: any[]) => {
+            paymentInstances = paymentInstances.reduce((acc, val) => acc.concat(val), []);
+            console.warn(paymentInstances);
+            return paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances });
+          }),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
+        ),
+      ),
     ),
   );
 }
