@@ -5,7 +5,7 @@ import { CreateRefObjectComponent } from '@app/components/form-wizard/create-ref
 import { CreateUserComponent } from '@app/components/form-wizard/create-user/create-user.component';
 import { ProgressbarComponent } from '@app/components/progressbar/progressbar.component';
 import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/constants/store.constants';
-import { WizardStep } from '@app/constants/wizard.constants';
+import { WizardStep, WizardStepperSteps } from '@app/constants/wizard.constants';
 import { EntityActions, getPaymentsAll, getRightsIsLoading } from '@app/core/entities';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { RefObject } from '@app/core/models';
@@ -58,7 +58,7 @@ export class FormWizardComponent implements OnInit {
       this.userService.getUserRights();
     });
     this.actions$.pipe(ofType(UsersActions.BatchUsersRightsUpdateSuccess)).subscribe(() => {
-      if (this.stepper.selectedIndex === 4) {
+      if (this.stepper.selectedIndex === WizardStepperSteps.bankAccess) {
         this.formWizardService.setStep(this.wizardStep.end);
       } else {
         this.stepper.next();
@@ -151,8 +151,8 @@ export class FormWizardComponent implements OnInit {
     this.store.dispatch(EntityActions.PaymentsActions.BatchPaymentsUpdate({ payments }));
   }
 
-  public isBanksAvailable(value: boolean): void {
-    if (value) {
+  public onBankImportDone(value: boolean): void {
+    if (value && this.stepper.selectedIndex === WizardStepperSteps.importBanks) {
       this.stepper.next();
     }
   }
