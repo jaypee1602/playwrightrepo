@@ -92,11 +92,9 @@ export class AppComponent implements OnInit {
 
         switch (response.status) {
           case BankImportStatusesForWS.imported:
-            this.store.dispatch(PaymentsLoad());
-            this.formWizardService.banksAreImporting$.next(false);
-            break;
           case BankImportStatusesForWS.synced:
             this.store.dispatch(PaymentsLoad());
+            this.formWizardService.banksAreImporting$.next(false);
             this.notificationService.closeBankRequestNotification(true);
             break;
           default:
