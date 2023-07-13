@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents  [DWA-804]
+- fix: an invalid or illegal string was specified error on stage [DWA-990]
 
 ## [3.17.0] - 2023-07-07
 ### Added
