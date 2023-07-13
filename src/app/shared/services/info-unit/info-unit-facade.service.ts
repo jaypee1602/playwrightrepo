@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { Router } from '@angular/router';
+import { routesList } from '@app/constants';
 import {
   EntityActions,
   getInfoUnitById,
@@ -13,16 +13,22 @@ import {
   getInfoUnitsPagination,
   getSelectedInfoUnit,
 } from '@app/core/entities';
-import { Observable } from 'rxjs';
 import { InformationUnit, InformationUnitsResponse } from '@app/core/models';
-import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
 import { InformationUnitsApiService } from '@app/core/services';
+import { State } from '@app/core/store';
+import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InfoUnitFacadeService {
-  constructor(private store: Store<State>, private informationUnitsApiService: InformationUnitsApiService) {}
+  constructor(
+    private store: Store<State>,
+    private informationUnitsApiService: InformationUnitsApiService,
+    private router: Router,
+  ) {}
 
   public loadInfoUnits(
     min?: string,
@@ -52,8 +58,16 @@ export class InfoUnitFacadeService {
     );
   }
 
-  public loadInfoUnitsLatestPage(min?: string, max?: string, infoUnitId?: string): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitsLatestPage({ min, max, infoUnitId }));
+  public navigateToUPVPageWithIntoUnitId(min?: string, max?: string, infoUnitId?: number | string): void {
+    this.informationUnitsApiService.getPageByInfoUnitId(min, max, infoUnitId).subscribe((response) => {
+      this.router.navigate([routesList.unifiedProcessView], {
+        queryParams: {
+          page: response.pageNumber,
+          infoUnitId,
+        },
+        queryParamsHandling: 'merge',
+      });
+    });
   }
 
   public loadApiInfoUnits(
