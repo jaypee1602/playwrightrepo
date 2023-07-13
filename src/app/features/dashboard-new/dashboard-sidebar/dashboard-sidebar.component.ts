@@ -52,7 +52,7 @@ export class DashboardSidebarComponent implements OnInit {
         this.countedInformationUnits = dashboardInfo?.countedInformationUnits;
         this.unpaidAmountsByBookingAccountType = dashboardInfo?.unpaidAmountsByBookingAccountType;
         this.bankAccountsBalanceSum = dashboardInfo?.bankAccountsBalanceSum;
-    });
+      });
   }
 
   public refreshAllBanksConnections(): void {
