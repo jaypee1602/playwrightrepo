@@ -61,20 +61,6 @@ export class InfoUnitsEffects {
     ),
   );
 
-  loadInformationUnitsLatest$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(InfoUnitsActions.loadInfoUnitsLatestPage),
-      mergeMap((infoUnitStatus) =>
-        this.informationUnitsApiService
-          .getPageByInfoUnitId(infoUnitStatus?.min, infoUnitStatus?.max, infoUnitStatus?.infoUnitId)
-          .pipe(
-            map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
-            catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
-          ),
-      ),
-    ),
-  );
-
   loadInformationUnitById$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnitById),

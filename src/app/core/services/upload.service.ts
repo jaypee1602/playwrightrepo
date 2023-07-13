@@ -62,7 +62,7 @@ export class UploadService {
           if (countRequests === filesLength) {
             if (isUpvPage) {
               if (success.file.id) {
-                this.infoUnitFacadeService.loadInfoUnitsLatestPage(
+                this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                   InfoUnitStatusString.UPLOADED,
                   InfoUnitStatusString.SERVICE_VALIDATED,
                   success.file.id,

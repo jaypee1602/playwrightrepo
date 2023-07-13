@@ -285,9 +285,8 @@
       <td mat-cell *matCellDef="let infoUnit">
         <button
           mat-icon-button
-          routerLink="/{{ routesList.unifiedProcessView }}"
-          [queryParams]="{ infoUnitId: infoUnit?.id, page: 0, size: 10 }"
           [disabled]="infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
+          (click)="onInfoUnitEditClick(infoUnit?.id)"
         >
           <i class="mi-edit"></i>
         </button>
