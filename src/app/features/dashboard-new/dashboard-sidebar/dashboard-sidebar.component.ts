@@ -49,9 +49,9 @@ export class DashboardSidebarComponent implements OnInit {
     this.selectDashboardSidebarInfo$
       .pipe(untilDestroyed(this))
       .subscribe((dashboardInfo: DashboardSidebarWidgetInfo) => {
-        this.countedInformationUnits = dashboardInfo.countedInformationUnits;
-        this.unpaidAmountsByBookingAccountType = dashboardInfo.unpaidAmountsByBookingAccountType;
-        this.bankAccountsBalanceSum = dashboardInfo.bankAccountsBalanceSum;
+        this.countedInformationUnits = dashboardInfo?.countedInformationUnits;
+        this.unpaidAmountsByBookingAccountType = dashboardInfo?.unpaidAmountsByBookingAccountType;
+        this.bankAccountsBalanceSum = dashboardInfo?.bankAccountsBalanceSum;
       });
   }
 
