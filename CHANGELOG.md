@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.17.1] - 2023-07-13
+### Fixed
+- fix: an invalid or illegal string was specified error on stage [DWA-990]
+
 ## [3.17.0] - 2023-07-07
 ### Added
 - feat: as a user, I want a single button that combines all my bank updates [DWA-960]
