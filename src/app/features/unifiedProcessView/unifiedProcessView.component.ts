@@ -130,7 +130,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
-    this.loadInfoUnits();
     this.getInformationUnits();
     this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
@@ -140,15 +139,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.loadInformationUnitByParams();
       }
 
-      if (this.informationUnits?.length) {
-        if (
-          !this.informationUnits?.some((item) => item.id === +queryParams.infoUnitId) ||
-          +queryParams.infoUnitId === this.selectedInfoUnit?.id
-        ) {
-          this.loadInfoUnits();
-        } else if (queryParams.infoUnitId) {
-          this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
-        }
+      if (
+        !this.informationUnits?.some((item) => item.id === +queryParams.infoUnitId) ||
+        +queryParams.infoUnitId === this.selectedInfoUnit?.id
+      ) {
+        this.loadInfoUnits();
+      } else if (queryParams.infoUnitId) {
+        this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
       }
     });
   }
