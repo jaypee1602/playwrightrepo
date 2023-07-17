@@ -4,8 +4,11 @@ import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 import { PaymentStatus } from '@app/constants';
+import { merge, Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { MatPaginator } from '@angular/material/paginator';
 
 @UntilDestroy()
 @Component({
@@ -27,7 +30,7 @@ export class PayInfoUnitGridComponent implements OnInit {
     'partnerCompany',
     'purpose',
     'isScheduled',
-    'amount',
+    'totalAmount',
     'action',
   ];
 
@@ -37,11 +40,31 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public paymentStatusTypes: typeof PaymentStatus;
 
+  public length: number;
+
+  public pageSize = 1;
+
+  public pageIndex: number;
+
+  public pageSizeOptions: number[] = [5, 10, 20, 50, 100];
+
+  public isLoading$: Observable<boolean> = null;
+
+  @Input() matSortActive: string;
+
+  @Input() SortDirection: string;
+
   @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[] }) {
     if (group?.paymentInstances && group?.paymentInstances.length) {
       this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
     }
+  }
+
+  @Input() set pagination(pagination: Pageable) {
+    this.length = pagination?.totalElements;
+    this.pageSize = pagination?.pageSize;
+    this.pageIndex = pagination?.currentPageNumber;
   }
 
   @Input() selectedPayments: any[] = [];
@@ -54,7 +77,16 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   @Output() public displaySummary = new EventEmitter<number>();
 
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }>();
+
   @ViewChild(MatSort, { static: true }) sort: MatSort;
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   constructor(private formBuilder: FormBuilder) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
@@ -70,9 +102,26 @@ export class PayInfoUnitGridComponent implements OnInit {
     this.onPaymentInstancesChange();
   }
 
+  ngAfterViewInit() {
+    merge(this.sort.sortChange, this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        tap(() => {
+          this.paginate.emit({
+            page: this.paginator.pageIndex,
+            size: this.paginator.pageSize,
+            sortProperty: this.sort.active,
+            sortDirection: this.sort.direction,
+          });
+        }),
+      )
+      .subscribe();
+  }
+
   public initTable(paymentInstances): void {
     this.dataSource = new MatTableDataSource(paymentInstances);
     this.dataSource.sort = this.sort;
+    this.length = paymentInstances.length;
     this.setPaymentInstancesToForm(paymentInstances);
   }
 

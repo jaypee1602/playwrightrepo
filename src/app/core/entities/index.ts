@@ -425,6 +425,16 @@ export const getPaymentInstanceAll = createSelector(paymentInstanceState, Paymen
 
 export const getPaymentInstancePagination = createSelector(paymentInstanceState, (state) => state.pagination);
 
+export const getPaymentInstanceGroupPagination = (index: number) =>
+  createSelector(paymentInstanceState, (state) => {
+    return state.groups.pagination[index];
+  });
+
+export const getPaymentInstanceGroupDates = createSelector(
+  paymentInstanceState,
+  (state) => state.groups.dates,
+);
+
 export const getPaymentInstanceWithInfoUnit = createSelector(
   getPaymentInstanceAll,
   getInfoUnitsAll,
