@@ -27,6 +27,10 @@ export class PaymentInstanceService {
   ): Observable<PaymentInstanceResponse> {
     let httpParams = new HttpParams();
 
+    if (crudParams.dueDateMonth) {
+      httpParams = httpParams.append('dueDateMonth', crudParams.dueDateMonth);
+    }
+
     if (crudParams.refObjectId) {
       httpParams = httpParams.append('refObjectId', crudParams.refObjectId);
     }
@@ -46,6 +50,12 @@ export class PaymentInstanceService {
     return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
   }
 
+  public getPaymentsInstanceGroupDates(): Observable<any> {
+    return this.http
+      .get(`${environment.api().paymentInstanceAPI}/distinct-due-dates`)
+      .pipe(map((data: { distinctDueDates: string[] }) => data.distinctDueDates.sort()));
+  }
+
   public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
@@ -57,9 +67,13 @@ export class PaymentInstanceService {
   public getPaymentInstancesByRefObjectId(
     refObjectId: number,
     status?: string | string[],
+    date?: string,
   ): Observable<PaymentInstance[]> {
     let httpParams = new HttpParams();
     httpParams = httpParams.append('refObjectId', refObjectId);
+    if (date) {
+      httpParams = httpParams.append('dueDateMonth', date);
+    }
     if (Array.isArray(status)) {
       status.forEach((s) => {
         httpParams = httpParams.append('status', s);

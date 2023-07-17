@@ -12,6 +12,8 @@ import {
   getPaymentsForApproveAndValidateByInfoUnitId,
   getPaymentInstanceWithInfoUnit,
   getPaymentInstancePagination,
+  getPaymentInstanceGroupPagination,
+  getPaymentInstanceGroupDates,
 } from '@app/core/entities';
 import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
 import {
@@ -34,6 +36,14 @@ export class PaymentInstanceFacadeService {
 
   public getPaymentInstancePagination() {
     return this.store.select(getPaymentInstancePagination);
+  }
+
+  public getPaymentInstanceGroupPagination(index: number) {
+    return this.store.select(getPaymentInstanceGroupPagination(index));
+  }
+
+  public getPaymentInstanceGroupDates() {
+    return this.store.select(getPaymentInstanceGroupDates);
   }
 
   public getAllPaymentInstances(): Observable<PaymentInstance[]> {
@@ -142,6 +152,14 @@ export class PaymentInstanceFacadeService {
     );
   }
 
+  public removePaymentInstances(paymentInstances: PaymentInstance[]): void {
+    this.store.dispatch(PaymentInstanceActions.RemovePaymentInstances({ paymentInstances }));
+  }
+
+  public addPaymentInstancesInList(params: PaymentsTableFilter, index: number): void {
+    this.store.dispatch(PaymentInstanceActions.AddPaymentInstancesInList({ params, index }));
+  }
+
   public validatePaymentInstance(paymentInstanceId: number[]): void {
     this.store.dispatch(PaymentInstanceActions.ValidatePaymentInstance({ paymentInstanceId }));
   }
@@ -168,5 +186,9 @@ export class PaymentInstanceFacadeService {
 
   public clearPaymentInstance(): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
+  }
+
+  public loadPaymentsGroupDates(refObjectId: number, status?: string | string[]): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesGroupDatesLoad({ refObjectId, status }));
   }
 }

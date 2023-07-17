@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
+import { catchError, map, switchMap, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/core/models';
 import { EntityActions } from '@app/core/entities';
@@ -10,8 +10,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectService } from '@app/core/services';
 import { routesList } from '@app/constants';
 import { ActivatedRoute, Router } from '@angular/router';
+import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
-import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
 
 @Injectable()
@@ -34,6 +34,20 @@ export class PaymentInstanceEffects {
             paymentInstanceAction.PaymentInstancesLoadPaginationSuccess({ paymentInstancesResponse }),
           ),
           catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadPaginationFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadPaymentInstancesInList$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.AddPaymentInstancesInList),
+      switchMap(({ params, index }) =>
+        this.paymentInstanceService.getPaymentInstancesPagination(params).pipe(
+          map((paymentInstancesResponse: PaymentInstanceResponse) =>
+            paymentInstanceAction.AddPaymentInstancesInListSuccess({ paymentInstancesResponse, index }),
+          ),
+          catchError((error) => of(paymentInstanceAction.AddPaymentInstancesInListFail({ error }))),
         ),
       ),
     ),
@@ -391,6 +405,49 @@ export class PaymentInstanceEffects {
           status: [InfoUnitStatusString.MATCHED, InfoUnitStatusString.PARTIALLY_MATCHED],
         });
       }),
+    ),
+  );
+
+  loadPaymentsInstanceGroupDates$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesGroupDatesLoad),
+      switchMap(({ refObjectId, status }) =>
+        this.paymentInstanceService.getPaymentsInstanceGroupDates().pipe(
+          map((dates) =>
+            paymentInstanceAction.PaymentInstancesGroupDatesSuccess({
+              dates,
+              refObjectId,
+              status,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesGroupDatesFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadPaymentsInstanceGroupDatesSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesGroupDatesSuccess),
+      switchMap(({ dates, refObjectId, status }) =>
+        forkJoin([
+          ...dates.map((dueDateMonth) =>
+            this.paymentInstanceService.getPaymentInstancesPagination({
+              refObjectId,
+              status,
+              dueDateMonth,
+            }),
+          ),
+        ]).pipe(
+          mergeMap((paymentInstances: PaymentInstanceResponse[]) => {
+            const array = paymentInstances.map((paymentInstancesResponse) => {
+              return paymentInstanceAction.PaymentInstancesAddNewDataSuccess({ paymentInstancesResponse });
+            });
+            return array;
+          }),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
+        ),
+      ),
     ),
   );
 }

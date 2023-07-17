@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
+- feat: zahlen page: payments pagination [DWA-957]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
