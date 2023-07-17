@@ -53,7 +53,9 @@ export class PaymentInstanceService {
   public getPaymentsInstanceGroupDates(): Observable<any> {
     return this.http
       .get(`${environment.api().paymentInstanceAPI}/distinct-due-dates`)
-      .pipe(map((data: { distinctDueDates: string[] }) => data.distinctDueDates.sort()));
+      .pipe(
+        map((data: { distinctDueDates: string[] }) => data.distinctDueDates.sort((a, b) => (a > b ? 1 : -1))),
+      );
   }
 
   public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {
