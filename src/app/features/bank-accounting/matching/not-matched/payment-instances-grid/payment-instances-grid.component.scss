@@ -1,3 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: min-content;
+}
+
+.styled-paginator {
+  margin-left: 1px;
+}
+
 .mat-icon {
   background-color: #C5E8E7;
   border-radius: 100%;

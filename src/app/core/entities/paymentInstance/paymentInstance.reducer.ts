@@ -1,29 +1,34 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { PaymentInstance } from '@app/core/models/payment.model';
+import { Pageable } from '@app/core/models';
 import { PaymentInstanceActions } from './paymentInstance.actions';
-import {Pageable} from "@app/core/models";
 
 export interface PaymentInstanceState extends EntityState<PaymentInstance> {
   isLoading: boolean;
+  pagination: Pageable;
   groups: {
-    dates: string[],
-    pagination: Pageable[],
-  }
+    dates: string[];
+    pagination: Pageable[];
+    loading: boolean[];
+  };
 }
 export const adapter: EntityAdapter<PaymentInstance> = createEntityAdapter<PaymentInstance>();
 export const initialState: PaymentInstanceState = adapter.getInitialState({
   isLoading: false,
+  pagination: null,
   groups: {
     dates: undefined,
-    pagination: undefined
-  }
+    pagination: [],
+    loading: [],
+  },
 });
 
 const reducer = createReducer(
   initialState,
   on(
     PaymentInstanceActions.PayPaymentInstance,
+    PaymentInstanceActions.PaymentInstancesLoadPagination,
     PaymentInstanceActions.NotPayPaymentInstance,
     PaymentInstanceActions.UpdatePaymentInstance,
     PaymentInstanceActions.DeletePaymentInstance,
@@ -62,6 +67,38 @@ const reducer = createReducer(
   on(PaymentInstanceActions.PaymentInstancesLoadSuccess, (state, { paymentInstances }) =>
     adapter.setAll(paymentInstances, { ...state, isLoading: false }),
   ),
+  on(PaymentInstanceActions.PaymentInstancesLoadPaginationSuccess, (state, { paymentInstancesResponse }) =>
+    adapter.setAll(paymentInstancesResponse.paymentInstances, {
+      ...state,
+      isLoading: false,
+      pagination: paymentInstancesResponse.pageable,
+    }),
+  ),
+  on(
+    PaymentInstanceActions.AddPaymentInstancesInListSuccess,
+    (state, { paymentInstancesResponse, index }) => {
+      const paginationArray = [...state.groups.pagination];
+      paginationArray[index] = paymentInstancesResponse.pageable;
+      return adapter.addMany(paymentInstancesResponse.paymentInstances, {
+        ...state,
+        isLoading: false,
+        groups: {
+          ...state.groups,
+          pagination: paginationArray,
+        },
+      });
+    },
+  ),
+  on(PaymentInstanceActions.PaymentInstancesAddNewDataSuccess, (state, { paymentInstancesResponse }) =>
+    adapter.addMany(paymentInstancesResponse.paymentInstances, {
+      ...state,
+      isLoading: false,
+      groups: {
+        ...state.groups,
+        pagination: [...state.groups.pagination, paymentInstancesResponse.pageable],
+      },
+    }),
+  ),
   on(
     PaymentInstanceActions.PayPaymentInstanceSuccess,
     PaymentInstanceActions.UpdatePaymentInstanceSuccess,
@@ -69,16 +106,13 @@ const reducer = createReducer(
     (state, { paymentInstance }) =>
       adapter.updateOne({ id: paymentInstance.id, changes: paymentInstance }, { ...state, isLoading: false }),
   ),
-  on(
-    PaymentInstanceActions.PaymentInstancesGroupDatesSuccess,
-    (state, { dates }) => ({
-      ...state,
-      groups: {
-        ...state.groups,
-        dates
-      }
-    })
-  ),
+  on(PaymentInstanceActions.PaymentInstancesGroupDatesSuccess, (state, { dates }) => ({
+    ...state,
+    groups: {
+      ...state.groups,
+      dates,
+    },
+  })),
   on(
     PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
     (state, { paymentInstance, paymentInstanceId }) => {
@@ -91,6 +125,12 @@ const reducer = createReducer(
       return adapter.removeOne(paymentInstanceId, { ...state, isLoading: false });
     },
   ),
+  on(PaymentInstanceActions.RemovePaymentInstances, (state, { paymentInstances }) => {
+    return adapter.removeMany(
+      paymentInstances.map((paymentInstance) => paymentInstance.id),
+      { ...state, isLoading: false },
+    );
+  }),
   on(
     PaymentInstanceActions.CreateScheduledPaymentInstanceSuccess,
     (state, { paymentInstances: paymentInstance }) =>

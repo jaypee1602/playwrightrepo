@@ -1,6 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { PaymentInstance } from '@app/core/models/payment.model';
+import {
+  PaymentInstance,
+  PaymentInstanceResponse,
+  PaymentsTableFilter,
+} from '@app/core/models/payment.model';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
@@ -18,10 +22,38 @@ export class PaymentInstanceService {
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
+  public getPaymentInstancesPagination(
+    crudParams?: PaymentsTableFilter,
+  ): Observable<PaymentInstanceResponse> {
+    let httpParams = new HttpParams();
+
+    if (crudParams.dueDateMonth) {
+      httpParams = httpParams.append('dueDateMonth', crudParams.dueDateMonth);
+    }
+
+    if (crudParams.refObjectId) {
+      httpParams = httpParams.append('refObjectId', crudParams.refObjectId);
+    }
+    if (crudParams.sortProperty && crudParams.sortDirection) {
+      httpParams = httpParams.append('sort', `${crudParams.sortProperty},${crudParams.sortDirection}`);
+    }
+    if (Array.isArray(crudParams.status)) {
+      crudParams.status.forEach((s) => {
+        httpParams = httpParams.append('status', s);
+      });
+    } else if (crudParams.status) {
+      httpParams = httpParams.append('status', crudParams.status);
+    }
+    httpParams = httpParams.append('page', crudParams.page ? crudParams.page : 0);
+    httpParams = httpParams.append('size', crudParams.size ? crudParams.size : 10);
+    const httpOptions = { params: httpParams };
+    return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
+  }
+
   public getPaymentsInstanceGroupDates(): Observable<any> {
     return this.http
       .get(`${environment.api().paymentInstanceAPI}/distinct-due-dates`)
-      .pipe(map((data: { distinctDueDates: string[] }) => data.distinctDueDates));
+      .pipe(map((data: { distinctDueDates: string[] }) => data.distinctDueDates.sort()));
   }
 
   public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {

@@ -15,11 +15,15 @@
     <h5 translate>basicEntities.confirmingPapers</h5>
 
     <mat-spinner *ngIf="isLoadingPaymentInstances$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-    <ng-container *ngIf="!(isLoadingPaymentInstances$ | async)">
+    <ng-container
+      *ngFor="let group of paymentInstancesArr; let i = index">
       <do-pay-info-unit-grid
-        *ngFor="let group of paymentInstancesArr; let i = index"
         class="instances-item"
         [groupData]="group"
+        [matSortActive]="group.sortProperty"
+        [SortDirection]="group.sortDirection"
+        [pagination]="getGroupPagination(i) | async"
+        (paginate)="onPaginate($event, group, i)"
         [selectedPayments]="selectedPaymentInstances"
         (displaySummary)="onDisplaySummary($event)"
         (selectPaymentInstances)="onSelectPaymentInstances($event, i)"

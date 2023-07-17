@@ -1,11 +1,11 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { combineLatest, Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService, InfoUnitSummaryService, StoreService } from '@app/core/services';
 import { getPaymentsAll } from '@app/core/entities';
-import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
+import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
@@ -46,7 +46,16 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isLoadingPaymentProcess$: Observable<boolean>;
 
-  paymentInstancesArr: { date: string; paymentInstances: PaymentInstance[] }[] = [];
+  paymentInstancesArr: {
+    date: string;
+    sortProperty?: string;
+    sortDirection?: string;
+    paymentInstances: PaymentInstance[];
+  }[] = [];
+
+  sortPropertyArr: string[] = [];
+
+  sortDirectionArr: string[] = [];
 
   isBankImportedSuccess: boolean;
 
@@ -90,16 +99,19 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   public getPaymentInstancesSortedByDueDate(): void {
-    this.paymentInstanceFacadeService
-      .getpaymentInstancesSortedByDueDate()
+    combineLatest([
+      this.paymentInstanceFacadeService.getpaymentInstancesSortedByDueDate(),
+      this.paymentInstanceFacadeService.getPaymentInstanceGroupDates(),
+    ])
       .pipe(untilDestroyed(this))
-      .subscribe((paymentInstances) => {
-        if (paymentInstances) {
-          this.paymentInstancesArr = Object.keys(paymentInstances).map((date) => ({
+      .subscribe(([paymentInstances, dates]) => {
+        if (dates.length) {
+          this.paymentInstancesArr = dates.map((date, index) => ({
             date,
             paymentInstances: paymentInstances[date],
+            sortDirection: this.sortDirectionArr[index],
+            sortProperty: this.sortPropertyArr[index],
           }));
-          this.refreshSelectedPayments();
         }
       });
   }
@@ -146,14 +158,35 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     );
   }
 
+  getGroupPagination(index: number) {
+    return this.paymentInstanceFacadeService.getPaymentInstanceGroupPagination(index);
+  }
+
+  onPaginate(
+    { page, size, sortProperty, sortDirection }: PaymentsTableFilter,
+    group: { paymentInstances: PaymentInstance[]; date: string },
+    index: number,
+  ): void {
+    this.sortPropertyArr[index] = sortProperty;
+    this.sortDirectionArr[index] = sortDirection;
+    this.paymentInstanceFacadeService.removePaymentInstances(group.paymentInstances);
+    this.paymentInstanceFacadeService.addPaymentInstancesInList(
+      {
+        page,
+        size,
+        sortProperty,
+        sortDirection,
+        refObjectId: this.selectedRefObject?.id,
+        status: [PaymentStatus.paymentTo, PaymentStatus.paymentIn, PaymentStatus.paymentFailed],
+        dueDateMonth: group.date,
+      },
+      index,
+    );
+  }
+
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
     this.paymentInstanceFacadeService.loadPaymentsGroupDates(this.selectedRefObject?.id, [
-      PaymentStatus.paymentTo,
-      PaymentStatus.paymentIn,
-      PaymentStatus.paymentFailed,
-    ]);
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(this.selectedRefObject?.id, [
       PaymentStatus.paymentTo,
       PaymentStatus.paymentIn,
       PaymentStatus.paymentFailed,

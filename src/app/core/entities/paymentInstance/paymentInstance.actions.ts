@@ -1,6 +1,10 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { PaymentInstance } from '@app/core/models/payment.model';
+import {
+  PaymentInstance,
+  PaymentInstanceResponse,
+  PaymentsTableFilter,
+} from '@app/core/models/payment.model';
 
 export const PaymentInstancesGroupDatesLoad = createAction(
   '[PaymentInstance API] Load PaymentInstances group date',
@@ -37,6 +41,41 @@ export const PaymentInstancesLoadSuccess = createAction(
 );
 
 export const PaymentInstancesLoadFail = createAction(
+  '[PaymentInstance API] Loaded PaymentInstances Failed',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const AddPaymentInstancesInList = createAction(
+  '[PaymentInstance API] Add PaymentInstances in list',
+  props<{ params: PaymentsTableFilter; index: number }>(),
+);
+
+export const AddPaymentInstancesInListSuccess = createAction(
+  '[PaymentInstance API] Add payment Instance in list Successfully',
+  props<{ paymentInstancesResponse: PaymentInstanceResponse; index: number }>(),
+);
+
+export const AddPaymentInstancesInListFail = createAction(
+  '[PaymentInstance API] Add payment Instances in list Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const PaymentInstancesLoadPagination = createAction(
+  '[PaymentInstance API] Load PaymentInstances pagination',
+  props<{ params: PaymentsTableFilter }>(),
+);
+
+export const PaymentInstancesLoadPaginationSuccess = createAction(
+  '[PaymentInstance API] Loaded PaymentInstances pagination Successfully',
+  props<{ paymentInstancesResponse: PaymentInstanceResponse }>(),
+);
+
+export const PaymentInstancesAddNewDataSuccess = createAction(
+  '[PaymentInstance API] Add PaymentInstances  Successfully',
+  props<{ paymentInstancesResponse: PaymentInstanceResponse }>(),
+);
+
+export const PaymentInstancesLoadPaginationFail = createAction(
   '[PaymentInstance API] Loaded PaymentInstances Failed',
   props<{ error: HttpErrorResponse }>(),
 );
@@ -101,6 +140,11 @@ export const DeletePaymentInstance = createAction(
   props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
 );
 
+export const RemovePaymentInstances = createAction(
+  '[PaymentInstance API] Remove PaymentInstance',
+  props<{ paymentInstances: PaymentInstance[] }>(),
+);
+
 export const DeletePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Delete PaymentInstance Success',
   props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
@@ -112,7 +156,7 @@ export const DeletePaymentInstanceFail = createAction(
 );
 
 export const DeleteScheduledPaymentInstances = createAction(
-  '[PaymentInstance API] Delete PaymentInstance',
+  '[PaymentInstance API] Delete Scheduled PaymentInstance',
   props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
 );
 export const DeleteScheduledPaymentInstancesSuccess = createAction(
@@ -236,6 +280,14 @@ export const NotPayPaymentInstanceFail = createAction(
 );
 
 export const PaymentInstanceActions = {
+  PaymentInstancesLoadPagination,
+  PaymentInstancesAddNewDataSuccess,
+  PaymentInstancesLoadPaginationSuccess,
+  PaymentInstancesLoadPaginationFail,
+  RemovePaymentInstances,
+  AddPaymentInstancesInList,
+  AddPaymentInstancesInListSuccess,
+  AddPaymentInstancesInListFail,
   PaymentInstancesGroupDatesLoad,
   PaymentInstancesGroupDatesSuccess,
   PaymentInstancesGroupDatesFail,

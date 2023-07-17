@@ -5,10 +5,12 @@
     <div class="column-body has-table info-units-list">
       <do-payment-instances-grid
         *ngIf="(paymentInstances$ | async).length"
+        [paging]="pagination$ | async"
         [clearSelection]="matchingMediatorService?.clearSelection$"
         [paymentInstances]="paymentInstances$ | async"
         (selectPaymentInstances)="onSelectPaymentInstances($event)"
         (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
+        (paginate)="onPaginate($event)"
         (displaySummary)="onDisplaySummary($event)">
       </do-payment-instances-grid>
       <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>

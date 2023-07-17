@@ -11,9 +11,17 @@ import {
   getSheduledJournalEntriesByInfoUnitId,
   getPaymentsForApproveAndValidateByInfoUnitId,
   getPaymentInstanceWithInfoUnit,
+  getPaymentInstancePagination,
+  getPaymentInstanceGroupPagination,
+  getPaymentInstanceGroupDates,
 } from '@app/core/entities';
-import {PaymentInstanceActions, PaymentInstancesGroupDatesLoad} from '@app/core/entities/paymentInstance';
-import { JournalEntry, PaymentInstance, PaymentInstanceWithInfoUnit } from '@app/core/models';
+import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
+import {
+  JournalEntry,
+  PaymentInstance,
+  PaymentInstanceWithInfoUnit,
+  PaymentsTableFilter,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -24,6 +32,18 @@ export class PaymentInstanceFacadeService {
 
   public isPaymentInstancesLoading(): Observable<boolean> {
     return this.store.select(getPaymentInstancesIsLoading);
+  }
+
+  public getPaymentInstancePagination() {
+    return this.store.select(getPaymentInstancePagination);
+  }
+
+  public getPaymentInstanceGroupPagination(index: number) {
+    return this.store.select(getPaymentInstanceGroupPagination(index));
+  }
+
+  public getPaymentInstanceGroupDates() {
+    return this.store.select(getPaymentInstanceGroupDates);
   }
 
   public getAllPaymentInstances(): Observable<PaymentInstance[]> {
@@ -77,6 +97,10 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByRefObjectId({ refObjectId, status }));
   }
 
+  public loadPaymentInstancesPaginationByRefObjectId(params: PaymentsTableFilter): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadPagination({ params }));
+  }
+
   public createRegularPaymentInstance(informationUnitId: number, journalEntries): void {
     this.store.dispatch(
       PaymentInstanceActions.CreateRegularPaymentInstance({ informationUnitId, journalEntries }),
@@ -126,6 +150,14 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(
       PaymentInstanceActions.DeletePaymentInstance({ paymentInstanceId, infoUnitId, deleteAll }),
     );
+  }
+
+  public removePaymentInstances(paymentInstances: PaymentInstance[]): void {
+    this.store.dispatch(PaymentInstanceActions.RemovePaymentInstances({ paymentInstances }));
+  }
+
+  public addPaymentInstancesInList(params: PaymentsTableFilter, index: number): void {
+    this.store.dispatch(PaymentInstanceActions.AddPaymentInstancesInList({ params, index }));
   }
 
   public validatePaymentInstance(paymentInstanceId: number[]): void {
