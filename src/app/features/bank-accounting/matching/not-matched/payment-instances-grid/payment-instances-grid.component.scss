@@ -1,7 +1,6 @@
 :host {
-  display: flex;
-  flex-direction: column;
-  width: min-content;
+  width: 100%;
+  display: inline-table;
 }
 
 .styled-paginator {
@@ -63,6 +62,10 @@ td.mat-cell {
   margin-top: 4px;
   color: #5C7372;
   text-decoration: line-through;
+}
+
+.negative-amount {
+  white-space: nowrap;
 }
 
 .negative-amount::before {

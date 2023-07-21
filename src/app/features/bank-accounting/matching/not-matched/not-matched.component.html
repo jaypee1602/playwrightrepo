@@ -39,7 +39,7 @@
       (click)="onMatching(matchings)"
       [disabled]="!(paymentInstancesId?.length && transactionIds?.length) ||
       paymentInstancesAmount < transactionsAmount ||
-      (utilsService.isCategoryNegativeAmount(selectedPaymentInstances[0].infoUnit.category) ===
+      (utilsService.isCategoryNegativeAmount(selectedPaymentInstances[0].informationUnitCategory) ===
       selectedTransactions[0].amount > 0)">
       <span translate>views.matching.createMatching</span>
     </button>

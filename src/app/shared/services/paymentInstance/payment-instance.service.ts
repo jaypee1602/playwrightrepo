@@ -50,9 +50,21 @@ export class PaymentInstanceService {
     return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
   }
 
-  public getPaymentsInstanceGroupDates(): Observable<any> {
+  public getPaymentsInstanceGroupDates(refObjectId: number, status: string | string[]): Observable<any> {
+    let httpParams = new HttpParams();
+    if (refObjectId) {
+      httpParams = httpParams.append('refObjectId', refObjectId);
+    }
+    if (Array.isArray(status)) {
+      status.forEach((s) => {
+        httpParams = httpParams.append('status', s);
+      });
+    } else if (status) {
+      httpParams = httpParams.append('status', status);
+    }
+    const httpOptions = { params: httpParams };
     return this.http
-      .get(`${environment.api().paymentInstanceAPI}/distinct-due-dates`)
+      .get(`${environment.api().paymentInstanceAPI}/distinct-due-dates`, httpOptions)
       .pipe(
         map((data: { distinctDueDates: string[] }) => data.distinctDueDates.sort((a, b) => (a > b ? 1 : -1))),
       );

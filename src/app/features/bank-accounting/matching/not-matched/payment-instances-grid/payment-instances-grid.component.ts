@@ -73,7 +73,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
 
   public pageIndex: number;
 
-  public pageSizeOptions: number[] = [5, 10, 20, 50, 100];
+  public pageSizeOptions: number[] = [10, 20];
 
   public isLoading$: Observable<boolean> = null;
 

@@ -26,8 +26,8 @@
         (paginate)="onPaginate($event, group, i)"
         [selectedPayments]="selectedPaymentInstances"
         (displaySummary)="onDisplaySummary($event)"
-        (selectPaymentInstances)="onSelectPaymentInstances($event, i)"
-        (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event)"
+        (selectPaymentInstances)="onSelectPaymentInstances($event)"
+        (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event, i)"
         (payPaymentInstance)="onPayPaymentInstance($event)">
       </do-pay-info-unit-grid>
     </ng-container>
