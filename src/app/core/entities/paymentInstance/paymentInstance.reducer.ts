@@ -142,6 +142,20 @@ const reducer = createReducer(
   on(PaymentInstanceActions.DeletePaymentInstanceSuccess, (state, { paymentInstanceId }) =>
     adapter.removeMany(paymentInstanceId, { ...state, isLoading: false }),
   ),
+  on(PaymentInstanceActions.RevokeApprovalPaymentInstanceSuccess, (state, { paymentInstances, i }) => ({
+    ...state,
+    groups: {
+      ...state.groups,
+      pagination: state.groups.pagination.map((group, index) =>
+        index === i
+          ? {
+              ...group,
+              totalElements: group.totalElements - paymentInstances.length,
+            }
+          : group,
+      ),
+    },
+  })),
   on(
     PaymentInstanceActions.ApprovePaymentInstanceSuccess,
     PaymentInstanceActions.ValidatePaymentInstanceSuccess,

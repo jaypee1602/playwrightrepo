@@ -307,12 +307,13 @@ export class PaymentInstanceEffects {
   revokeApprovalPaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.RevokeApprovalPaymentInstance),
-      switchMap(({ paymentInstanceId }) =>
+      switchMap(({ paymentInstanceId, i }) =>
         this.paymentInstanceService.revokePaymentInstanceApproval(paymentInstanceId).pipe(
           map((paymentInstances) =>
             paymentInstanceAction.RevokeApprovalPaymentInstanceSuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
               paymentInstances,
+              i,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.RevokeApprovalPaymentInstanceFail({ error }))),
@@ -400,7 +401,7 @@ export class PaymentInstanceEffects {
     this.actions$.pipe(
       ofType(paymentInstanceAction.PaymentInstancesGroupDatesLoad),
       switchMap(({ refObjectId, status }) =>
-        this.paymentInstanceService.getPaymentsInstanceGroupDates().pipe(
+        this.paymentInstanceService.getPaymentsInstanceGroupDates(refObjectId, status).pipe(
           map((dates) =>
             paymentInstanceAction.PaymentInstancesGroupDatesSuccess({
               dates,

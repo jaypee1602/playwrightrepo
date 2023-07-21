@@ -18,7 +18,7 @@ import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
 import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
-import { tap } from 'rxjs/operators';
+import { take, tap } from 'rxjs/operators';
 import { Actions, ofType } from '@ngrx/effects';
 import { EntityActions } from '@app/core/entities';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
@@ -165,6 +165,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
       this.actions$
         .pipe(
           untilDestroyed(this),
+          take(1),
           ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
           map(({ infoUnit }) => infoUnit),
           tap((infoUnit) => {
