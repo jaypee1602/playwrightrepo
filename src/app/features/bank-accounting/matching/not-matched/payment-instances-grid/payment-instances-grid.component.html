@@ -2,7 +2,7 @@
 
 <table mat-table
        matSort
-       [ngStyle]="{'display': !(isLoading$ | async) ? 'block' : 'none'}"
+       [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
        [dataSource]="dataSource"
        class="styled-table table-row-pointer matching-payment"
        aria-label="Matchings list"
