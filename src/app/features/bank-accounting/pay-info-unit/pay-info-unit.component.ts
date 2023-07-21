@@ -125,15 +125,14 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
   }
 
-  onSelectPaymentInstances(paymentInstances: any[], tableIndex: number): void {
-    this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
-      (item) => item.$tableIndex !== tableIndex,
-    );
-    const paymentInstancesWithTableIndex = paymentInstances.map((item) => ({
-      ...item,
-      $tableIndex: tableIndex,
-    }));
-    this.selectedPaymentInstances.push(...paymentInstancesWithTableIndex);
+  onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
+    if (row.checked) {
+      this.selectedPaymentInstances.push(row.paymentInstance);
+    } else {
+      this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
+        (item) => item.id !== row.paymentInstance.id,
+      );
+    }
     if (this.selectedPaymentInstances.length) {
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
@@ -185,6 +184,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObject: RefObject): void {
+    this.paymentInstanceFacadeService.paymentsInstanceClear();
     this.selectedRefObject = refObject;
     this.paymentInstanceFacadeService.loadPaymentsGroupDates(this.selectedRefObject?.id, [
       PaymentStatus.paymentTo,
@@ -240,8 +240,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number): void {
-    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id]);
+  public onRevokePaymentInstanceApproval(id: number, i: number): void {
+    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id], i);
   }
 
   public onPayPaymentInstance(id: number): void {
