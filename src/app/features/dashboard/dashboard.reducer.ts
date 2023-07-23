@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { AccountAmountsCalculation } from '@app/core/models';
+import { AccountAmountsCalculation } from '@app/shared/models';
 import * as actions from './dashboard.actions';
 
 export interface DashboardState {

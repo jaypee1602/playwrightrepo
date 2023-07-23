@@ -1,4 +1,4 @@
-import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
+import { Transaction, generateMockTransactions, Paging } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TransactionsReducer, initialState } from './transactions.reducer';

@@ -10,12 +10,14 @@ import {
   InformationUnit,
   JournalEntrySourceType,
   PaymentInstance,
-} from '@app/core/models';
-import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
-import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
+} from '@app/shared/models';
+import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { map, take } from 'rxjs/operators';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import {
+  InfoUnitFacadeService,
+  JournalEntryFacadeService,
+  PaymentInstanceFacadeService,
+} from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';

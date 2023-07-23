@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { WIDGETS_LIST } from '@app/constants';
-import { UserSettings } from '@app/core/models';
+import { WIDGETS_LIST } from '@app/shared/constants';
+import { UserSettings } from '@app/shared/models';
 import { State } from '@app/core/store';
 import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
 import { getMyUserSettings } from '@app/core/store/my-user/my-user.selectors';

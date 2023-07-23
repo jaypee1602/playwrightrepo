@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { InformationUnitComment } from '@app/core/models';
+import { InformationUnitComment } from '@app/shared/models';
 import * as actions from './unifiedProcessView.actions';
 
 export interface UnifiedProcessViewState {

@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, switchMap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { BankAccountsApiService } from '@app/shared/services/api';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { getRefObjectById } from '@app/core/entities';
 import { TransactionsActions } from './transactions.actions';
 

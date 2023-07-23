@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { JournalEntry, Transaction, TransactionAssign } from '@app/core/models';
+import { JournalEntry, Transaction, TransactionAssign } from '@app/shared/models';
 import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

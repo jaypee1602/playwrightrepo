@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CashBook } from '@app/core/models';
+import { CashBook } from '@app/shared/models';
 
 @Component({
   selector: 'do-transaction-fields',

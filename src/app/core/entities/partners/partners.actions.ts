@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Partner } from '@app/core/models';
+import { Partner } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const PartnersLoad = createAction('[Partners API] Load Partners');

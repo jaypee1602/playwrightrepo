@@ -1,6 +1,6 @@
 import { FormArray, FormGroup } from '@angular/forms';
-import { FormService } from '@app/core/services';
-import { Partner } from '@app/core/models';
+import { FormService } from '@app/shared/services/local';
+import { Partner } from '@app/shared/models';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { combineLatest } from 'rxjs';
 import { Store } from '@ngrx/store';

@@ -1,7 +1,7 @@
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { generateMockUsers, User } from '@app/core/models';
+import { generateMockUsers, User } from '@app/shared/models';
 import { UsersGridComponent } from './users-grid.component';
 
 describe('UsersGridComponent', () => {

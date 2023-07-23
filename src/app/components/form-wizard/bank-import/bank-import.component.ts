@@ -1,6 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
-import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_BANK_IMPORTING } from '@app/constants/store.constants';
+import {
+  STORED_WIZARD_BANKS_AMOUNT,
+  STORED_WIZARD_BANK_IMPORTING,
+} from '@app/shared/constants/store.constants';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy } from '@ngneat/until-destroy';
 

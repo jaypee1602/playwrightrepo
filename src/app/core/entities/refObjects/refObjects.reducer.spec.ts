@@ -3,7 +3,7 @@ import {
   generateMockRefObject,
   generateMockRefObjects,
   RefObject,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { RefObjectsReducer, initialState } from './refObjects.reducer';
 import { loadBookingAccounts, loadBookingAccountsSuccess, RefObjActions } from './refObjects.actions';

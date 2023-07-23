@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService } from '@app/shared/services/local';
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import {
   Category,
@@ -10,7 +10,7 @@ import {
   BankAccount,
   CashBook,
   BankAccountType,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { FormGroup } from '@angular/forms';
 

@@ -4,14 +4,14 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable, of } from 'rxjs';
 import { MatDialogModule } from '@angular/material/dialog';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { ApiService, RefObjectsApiService } from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/local';
+import { ApiService, RefObjectsApiService } from '@app/shared/services/api';
 import {
   RefObject,
   generateMockRefObjects,
   generateMockRefObject,
   generateMockAccounts,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';

@@ -2,10 +2,9 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { RefObjectsApiService } from '@app/core/services';
+import { RefObjectsApiService, ApiService } from '@app/shared/services/api';
 import * as actions from './importMappings.actions';
 import { ImportContainersActions } from '../importContainers';
 

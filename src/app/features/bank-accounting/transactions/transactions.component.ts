@@ -18,11 +18,11 @@ import {
   TransactionStatus,
   BankAccount,
   Transaction,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';

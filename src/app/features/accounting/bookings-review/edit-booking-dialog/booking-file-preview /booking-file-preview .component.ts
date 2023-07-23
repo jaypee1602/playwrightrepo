@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { InformationUnit } from '@app/core/models';
-import { InfoUnitService } from '@app/core/services';
+import { InformationUnit } from '@app/shared/models';
+import { InfoUnitService } from '@app/shared/services/local';
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({

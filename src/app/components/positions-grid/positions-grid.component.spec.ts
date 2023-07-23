@@ -1,5 +1,5 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { Position } from '@app/core/models';
+import { Position } from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { PositionsGridComponent } from './positions-grid.component';

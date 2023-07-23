@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatchingDifferenceAction, MATCHING_DIFFERENCE_I18N_NAME } from '@app/constants';
-import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { MatchingDifferenceAction, MATCHING_DIFFERENCE_I18N_NAME } from '@app/shared/constants';
+import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 
 @Component({
   selector: 'do-matched-table',

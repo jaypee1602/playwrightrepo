@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CURRENCY_LIST } from '@app/constants';
-import { NodeTypeIds } from '@app/core/models';
+import { CURRENCY_LIST } from '@app/shared/constants';
+import { NodeTypeIds } from '@app/shared/models';
 
 @Component({
   selector: 'do-cash-book-fields',

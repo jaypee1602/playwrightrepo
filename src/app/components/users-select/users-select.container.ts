@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { UserService } from '@app/core/services/user.service';
-import { User } from '@app/core/models';
+import { UserService } from '@app/shared/services/local/user.service';
+import { User } from '@app/shared/models';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @Component({

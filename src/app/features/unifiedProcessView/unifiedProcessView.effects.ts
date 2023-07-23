@@ -2,10 +2,10 @@ import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, catchError } from 'rxjs/operators';
-import { InformationUnitsApiService } from '@app/core/services';
+import { InformationUnitsApiService } from '@app/shared/services/api';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import * as actions from './unifiedProcessView.actions';
 
 @Injectable()

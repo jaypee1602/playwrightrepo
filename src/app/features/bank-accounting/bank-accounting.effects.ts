@@ -1,17 +1,16 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
-import { ApiService, RefObjectService, StoreService, UtilsService } from '@app/core/services';
+import { RefObjectService, StoreService, UtilsService } from '@app/shared/services/local';
+import { ApiService, CashBookApiService, BankAccountsApiService } from '@app/shared/services/api';
 import { of } from 'rxjs';
 import { EntityActions, getRefObjectById } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
-import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
-import { TransactionStatus } from '@app/core/models';
-import { MAX_ELEMENTS_SIZE } from '@app/constants';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
+import { FinApiService } from '@app/shared/services/local/fin-api.service';
+import { TransactionStatus } from '@app/shared/models';
+import { MAX_ELEMENTS_SIZE } from '@app/shared/constants';
 import * as actions from './bank-accounting.actions';
 import { BankService } from '../settings/payments/services/bank/bank.service';
 

@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { InformationUnitComment } from '@app/core/models';
+import { InformationUnitComment } from '@app/shared/models';
 
 export const selectInformationUnit = createAction(
   '[UnifiedProcessView] select infoUnit',

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { BankAccount, CashBook, PaymentAccountObj } from '@app/core/models';
+import { BankAccount, CashBook, PaymentAccountObj } from '@app/shared/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { combineLatest, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';

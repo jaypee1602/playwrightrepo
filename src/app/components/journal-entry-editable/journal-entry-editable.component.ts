@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS } from '@app/shared/constants';
 import {
   Account,
   JournalEntry,
@@ -10,9 +10,9 @@ import {
   CostCenter,
   JournalEntryAccounting,
   InfoUnitStatusString,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { FormGroup } from '@angular/forms';
-import { FormService, InfoUnitService } from '@app/core/services';
+import { FormService, InfoUnitService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

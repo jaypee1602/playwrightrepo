@@ -1,14 +1,14 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { NavigationComponent } from '@app/components/navigation/navigation.component';
-import { routesList } from './constants';
-import { AuthGuard, InitGuard, TenantGuard } from './core/guards';
+import { AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
+import { routesList } from './shared/constants';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
 // import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
-import { InfoUnitStatusString } from './core/models';
+import { InfoUnitStatusString } from './shared/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
 import { OldDashboardComponent } from './features/dashboard/dashboard.component';
 

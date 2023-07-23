@@ -1,15 +1,14 @@
-import { LanguageService } from '@app/shared/services/language/language.service';
+import { LanguageService } from '@app/shared/services/local';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
-import { ApiService } from '@app/core/services';
-import { generateMockJournalEntries, generateMockJournalEntry } from '@app/core/models';
+import { ApiService, JournalEntriesApiService } from '@app/shared/services/api';
+import { generateMockJournalEntries, generateMockJournalEntry } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { JournalEntriesApiService } from '@app/core/services/api/journal-entries.api.service';
 import {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,

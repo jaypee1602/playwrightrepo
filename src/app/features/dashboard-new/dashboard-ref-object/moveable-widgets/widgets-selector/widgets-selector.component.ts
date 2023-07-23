@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { PartnerType } from '@app/core/models';
-import { WidgetName } from '@app/constants';
+import { PartnerType } from '@app/shared/models';
+import { WidgetName } from '@app/shared/constants';
 
 @Component({
   selector: 'do-widgets-selector',

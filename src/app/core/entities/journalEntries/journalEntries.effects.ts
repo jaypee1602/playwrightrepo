@@ -1,11 +1,10 @@
-import { LanguageService } from '@app/shared/services/language/language.service';
-import { UtilsService } from '@app/core/services/utils.service';
+import { LanguageService } from '@app/shared/services/local';
+import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { RefObjectsApiService } from '@app/core/services';
-import { JournalEntriesApiService } from '@app/core/services/api/journal-entries.api.service';
+import { RefObjectsApiService, JournalEntriesApiService } from '@app/shared/services/api';
 import { JournalEntriesActions } from './journalEntries.actions';
 import * as paymentInstanceAction from '../paymentInstance/paymentInstance.actions';
 

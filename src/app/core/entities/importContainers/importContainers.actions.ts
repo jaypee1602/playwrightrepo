@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { ImportContainer, ImportData } from '@app/core/models';
+import { ImportContainer, ImportData } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const ImportContainersLoad = createAction(

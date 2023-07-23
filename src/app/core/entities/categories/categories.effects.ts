@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, exhaustMap, map } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { UtilsService } from '@app/core/services/utils.service';
-import { Category } from '@app/core/models';
-import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
+import { UtilsService } from '@app/shared/services/local/utils.service';
+import { Category } from '@app/shared/models';
+import { InformationUnitsApiService } from '@app/shared/services/api';
 import { CategoriesActions } from './categories.actions';
 
 @Injectable()

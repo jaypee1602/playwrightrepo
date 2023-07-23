@@ -7,13 +7,13 @@ import {
   Category,
   FilterItemType,
   FilterType,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { FormControl, FormGroup } from '@angular/forms';
-import { FilterSelectNames, FilterNames, routesList } from '@app/constants';
+import { FilterSelectNames, FilterNames, routesList } from '@app/shared/constants';
 
 @Component({
   selector: 'do-documents-grid',

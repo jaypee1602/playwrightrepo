@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
-import { User } from '@app/core/models';
-import { FilterSelectNames } from '@app/constants';
+import { User } from '@app/shared/models';
+import { FilterSelectNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
 

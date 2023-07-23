@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { AccountService } from '@app/core/services';
+import { AccountService } from '@app/shared/services/local';
 import { Observable, of } from 'rxjs';
 
 @Pipe({

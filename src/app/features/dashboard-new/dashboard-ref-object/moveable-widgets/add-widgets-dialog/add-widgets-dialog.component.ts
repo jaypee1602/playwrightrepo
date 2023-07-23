@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { WidgetName } from '@app/constants';
+import { WidgetName } from '@app/shared/constants';
 import { WidgetDescriptor } from '@app/features/dashboard/@types/widget-descriptor.model';
 import { TranslateService } from '@ngx-translate/core';
 

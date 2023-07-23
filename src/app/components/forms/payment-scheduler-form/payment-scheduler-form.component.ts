@@ -6,8 +6,8 @@ import {
   JournalEntryAccounting,
   JournalEntrySourceType,
   PaymentInstance,
-} from '@app/core/models';
-import { UtilsService, FormService } from '@app/core/services';
+} from '@app/shared/models';
+import { UtilsService, FormService } from '@app/shared/services/local';
 import { FormGroup } from '@angular/forms';
 
 @Component({

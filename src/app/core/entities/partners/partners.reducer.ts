@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { Partner } from '@app/core/models';
+import { Partner } from '@app/shared/models';
 import { PartnersActions } from './partners.actions';
 
 export interface PartnersState extends EntityState<Partner> {

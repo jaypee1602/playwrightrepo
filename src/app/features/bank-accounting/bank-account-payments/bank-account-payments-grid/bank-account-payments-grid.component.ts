@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Payment } from '@app/core/models';
+import { Payment } from '@app/shared/models';
 
 interface FilterValues {
   paymentIds?: number[] | null;

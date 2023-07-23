@@ -14,7 +14,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
 
 import {
   Account,
@@ -27,9 +27,14 @@ import {
   PaymentInstance,
   TaxAccountGroupType,
   TaxAccountType,
-} from '@app/core/models';
+} from '@app/shared/models';
 
-import { AccountService, FormService, NotificationService, RefObjectService } from '@app/core/services';
+import {
+  AccountService,
+  FormService,
+  NotificationService,
+  RefObjectService,
+} from '@app/shared/services/local';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';

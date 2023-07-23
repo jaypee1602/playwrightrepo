@@ -1,6 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnit, InformationUnitsResponse } from '@app/core/models';
+import { InformationUnit, InformationUnitsResponse } from '@app/shared/models';
 
 export const InfoUnitsClearState = createAction('[InformationUnits API] Clear InfoUnits State');
 

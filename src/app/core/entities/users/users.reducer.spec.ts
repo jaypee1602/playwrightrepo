@@ -1,4 +1,4 @@
-import { User, generateMockUsers, generateMockUser, generateMockUsersRights } from '@app/core/models';
+import { User, generateMockUsers, generateMockUser, generateMockUsersRights } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UsersReducer, initialState } from './users.reducer';

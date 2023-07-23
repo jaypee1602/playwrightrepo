@@ -8,7 +8,7 @@ import {
   PaymentInstanceTypes,
   PaymentInstanceWithInfoUnit,
   RefObject,
-} from '@app/core/models';
+} from '@app/shared/models';
 import {
   CategoriesActions,
   CategoriesReducer,

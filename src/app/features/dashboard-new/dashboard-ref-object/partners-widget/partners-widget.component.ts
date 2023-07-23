@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AccountTotalsDescriptor, PartnerType } from '@app/core/models';
+import { AccountTotalsDescriptor, PartnerType } from '@app/shared/models';
 import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';

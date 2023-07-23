@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { UploadFileData } from '@app/core/models';
+import { UploadFileData } from '@app/shared/models';
 import { Observable } from 'rxjs';
 
 @Component({

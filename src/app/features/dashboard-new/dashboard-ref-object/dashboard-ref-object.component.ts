@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PartnerType } from '@app/core/models';
+import { PartnerType } from '@app/shared/models';
 
 @Component({
   selector: 'do-dashboard-ref-object',

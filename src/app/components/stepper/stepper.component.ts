@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, ElementRef, Input } from '@angular/core';
 import { CdkStepper } from '@angular/cdk/stepper';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { Directionality } from '@angular/cdk/bidi';
 import { ActivatedRoute, Router } from '@angular/router';
 

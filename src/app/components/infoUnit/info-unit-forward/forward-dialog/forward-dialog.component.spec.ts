@@ -5,7 +5,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { TranslateModule } from '@ngx-translate/core';
-import { UserService } from '@app/core/services';
+import { UserService } from '@app/shared/services/local';
 import { ForwardDialogComponent } from './forward-dialog.component';
 
 describe('ForwardDialogComponent', () => {

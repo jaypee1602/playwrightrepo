@@ -3,7 +3,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjActions } from '@app/core/entities/refObjects';
-import { PartnersApiService } from '@app/core/services';
+import { PartnersApiService } from '@app/shared/services/api';
 import { PartnersActions } from './partners.actions';
 
 @Injectable()

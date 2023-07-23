@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { InformationUnit } from '@app/core/models';
-import { InfoUnitService, NotificationService } from '@app/core/services';
+import { InformationUnit } from '@app/shared/models';
+import { InfoUnitService, NotificationService } from '@app/shared/services/local';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

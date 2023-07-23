@@ -1,6 +1,6 @@
 import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 import { getCostCenterNameExists } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

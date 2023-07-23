@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
-import { WizardStep } from '@app/constants/wizard.constants';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { getUsersRights } from '@app/core/entities';
 import { UsersState } from '@app/core/entities/users';
-import { NodeTypeIds, User, UserRights } from '@app/core/models';
+import { NodeTypeIds, User, UserRights } from '@app/shared/models';
 import { Actions } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import cloneDeep from 'lodash/cloneDeep';

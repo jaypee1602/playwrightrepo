@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { InformationUnit, Pageable } from '@app/core/models';
-import { InfoUnitService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { InformationUnit, Pageable } from '@app/shared/models';
+import { InfoUnitService } from '@app/shared/services/local';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { untilDestroyed } from '@ngneat/until-destroy';
 
 @Component({

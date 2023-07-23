@@ -9,7 +9,7 @@ import {
   getTransactionsAll,
   getTransactionsIsLoading,
 } from '@app/core/entities';
-import { Paging, Transaction } from '@app/core/models';
+import { Paging, Transaction } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

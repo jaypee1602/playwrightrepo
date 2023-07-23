@@ -3,7 +3,7 @@ import {
   generateMockInfoUnits,
   generateMockInfoUnit,
   InformationUnitsResponse,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { InfoUnitsReducer, initialState } from './infoUnits.reducer';
 import { InfoUnitsActions } from './infoUnits.actions';

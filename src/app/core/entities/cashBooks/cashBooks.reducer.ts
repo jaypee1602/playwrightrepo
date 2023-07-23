@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { CashBook } from '@app/core/models';
+import { CashBook } from '@app/shared/models';
 import { CashBooksActions } from './cashBooks.actions';
 
 export interface CashBooksState extends EntityState<CashBook> {

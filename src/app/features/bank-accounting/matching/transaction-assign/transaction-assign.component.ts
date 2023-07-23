@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { EntityActions, getTransactionAssignsAll } from '@app/core/entities';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService, RefObjectService } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {
@@ -9,9 +9,8 @@ import {
   SelectedRefObject,
 } from '@app/features/bank-accounting/matching/matching-mediator.service';
 import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
-import { TransactionAssign } from '@app/core/models';
+import { TransactionAssign } from '@app/shared/models';
 import { MatchingFacadeService } from '@app/features/bank-accounting/matching/matching-facade.service';
-import { RefObjectService } from '@app/core/services';
 
 @Component({
   selector: 'do-transaction-assign',

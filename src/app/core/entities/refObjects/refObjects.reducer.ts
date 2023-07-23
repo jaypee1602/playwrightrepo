@@ -8,8 +8,8 @@ import {
   RefObjectsAmountsCalculation,
   RefObjectEarningsCalculation,
   RefObjectAssetsCalculation,
-} from '@app/core/models';
-import { TAX_ACCOUNT_NUMBERS } from '@app/constants';
+} from '@app/shared/models';
+import { TAX_ACCOUNT_NUMBERS } from '@app/shared/constants';
 import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { RefObject, UserSettings } from '@app/core/models';
+import { RefObject, UserSettings } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { MatDialog } from '@angular/material/dialog';
@@ -10,11 +10,11 @@ import { ResizeEvent } from 'angular-resizable-element';
 import { polyfill } from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
-import { UtilsService, RefObjectService } from '@app/core/services';
+import { UtilsService, RefObjectService } from '@app/shared/services/local';
 import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
 import { getMyUserSettingsIsLoading, getMyUserSettings } from '@app/core/store/my-user/my-user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
-import { WIDGETS_LIST_OLD } from '@app/constants';
+import { WIDGETS_LIST_OLD } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { WidgetDescriptor } from './@types/widget-descriptor.model';
 import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dialog.component';

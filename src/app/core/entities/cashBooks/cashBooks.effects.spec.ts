@@ -11,10 +11,10 @@ import {
   UpsertCashBookSuccess,
   UpsertCashBookFail,
 } from '@app/core/entities/cashBooks';
-import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
+import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
+import { CashBookApiService } from '@app/shared/services/api';
 
 describe('CashBooksEffects', () => {
   let cashBookApiService: CashBookApiService;

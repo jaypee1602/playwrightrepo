@@ -28,7 +28,7 @@ import {
   PaymentInstance,
   RefObject,
   WorkflowStep,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
   FormService,
@@ -37,7 +37,8 @@ import {
   PartnerService,
   RefObjectService,
   UtilsService,
-} from '@app/core/services';
+  ConfirmDialogService,
+} from '@app/shared/services/local';
 import { PreAscertainedFormComponent } from '@app/features/unifiedProcessView/pre-ascertained-form/pre-ascertained-form.component';
 import Debounce from 'debounce-decorator';
 import { Store } from '@ngrx/store';
@@ -48,11 +49,10 @@ import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/par
 import { PartnersSelectContainer } from '@app/components/partners-select/partners-select.container';
 import { DetailsRegistrationDatesComponent } from '@app/components/forms/details-registration-dates/details-registration-dates.component';
 import { FormArray, FormGroup } from '@angular/forms';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { StepperComponent } from '@app/components/stepper/stepper.component';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { ActivatedRoute } from '@angular/router';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 
 @UntilDestroy()
 @Component({

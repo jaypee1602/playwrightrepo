@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { User, UserRights, UserSettings } from '@app/core/models';
+import { User, UserRights, UserSettings } from '@app/shared/models';
 import * as UserActions from './my-user.actions';
 
 export interface MyUserState {

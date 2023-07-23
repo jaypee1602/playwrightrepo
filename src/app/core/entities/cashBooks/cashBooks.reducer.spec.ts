@@ -1,4 +1,4 @@
-import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
+import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CashBooksReducer, initialState } from './cashBooks.reducer';

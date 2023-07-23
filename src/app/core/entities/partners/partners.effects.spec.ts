@@ -3,8 +3,8 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PartnersEffects } from '@app/core/entities/partners/partners.effects';
-import { PartnersApiService } from '@app/core/services';
-import { generateMockPartner, generateMockPartners } from '@app/core/models';
+import { PartnersApiService } from '@app/shared/services/api';
+import { generateMockPartner, generateMockPartners } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import {

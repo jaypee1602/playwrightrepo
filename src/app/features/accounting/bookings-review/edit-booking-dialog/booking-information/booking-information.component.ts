@@ -2,7 +2,7 @@ import { AfterViewInit, Component, Input } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';

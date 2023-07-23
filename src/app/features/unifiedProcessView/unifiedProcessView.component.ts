@@ -4,14 +4,14 @@ import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   AccountService,
   InfoUnitService,
   NotificationService,
   RefObjectService,
   JournalEntryService,
-} from '@app/core/services';
+  ConfirmDialogService,
+} from '@app/shared/services/local';
 import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
@@ -27,12 +27,11 @@ import {
   InfoUnitStatusString,
   PaymentInstance,
   InfoUnitStatusNumber,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { routesList } from '@app/constants';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { UploadService } from '@app/core/services/upload.service';
+import { routesList } from '@app/shared/constants';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { UploadService } from '@app/shared/services/local/upload.service';
 import { getIsLoadingComments } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 

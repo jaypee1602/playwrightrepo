@@ -1,4 +1,4 @@
-import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
+import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { reducer, initialState } from './unifiedProcessView.reducer';

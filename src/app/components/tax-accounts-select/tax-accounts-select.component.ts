@@ -2,8 +2,8 @@ import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } fr
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
-import { AccountService } from '@app/core/services';
-import { NodeTypeIds, TaxAccountGroupType } from '@app/core/models';
+import { AccountService } from '@app/shared/services/local';
+import { NodeTypeIds, TaxAccountGroupType } from '@app/shared/models';
 
 const selector = 'do-tax-accounts-select';
 

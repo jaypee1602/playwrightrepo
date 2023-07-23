@@ -1,7 +1,7 @@
 import { Component, Output, EventEmitter, Optional, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { User } from '@app/core/models';
-import { UserService } from '@app/core/services';
+import { User } from '@app/shared/models';
+import { UserService } from '@app/shared/services/local';
 import { Observable } from 'rxjs';
 
 @Component({

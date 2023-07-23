@@ -1,4 +1,4 @@
-import { BankAccount, generateMockPaymentAccounts } from '@app/core/models';
+import { BankAccount, generateMockPaymentAccounts } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PaymentsReducer, initialState } from './payments.reducer';

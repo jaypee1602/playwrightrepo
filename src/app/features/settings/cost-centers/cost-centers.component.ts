@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {
@@ -9,7 +9,7 @@ import {
   getCostCentersIsLoading,
 } from '@app/core/entities';
 import { combineLatest, Observable } from 'rxjs';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

@@ -1,4 +1,4 @@
-import { generateMockPartner, generateMockPartners } from '@app/core/models';
+import { generateMockPartner, generateMockPartners } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PartnersReducer, initialState } from './partners.reducer';

@@ -3,7 +3,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { By } from '@angular/platform-browser';
-import { generateMockUser, User } from '@app/core/models';
+import { generateMockUser, User } from '@app/shared/models';
 import { UsersSelectComponent } from './users-select.component';
 
 describe('UsersSelectComponent', () => {

@@ -1,4 +1,4 @@
-import { User, UserRights } from '@app/core/models';
+import { User, UserRights } from '@app/shared/models';
 import { EntityAdapter, EntityState, createEntityAdapter } from '@ngrx/entity';
 import { Action, createReducer, on } from '@ngrx/store';
 import { UsersActions } from './users.actions';

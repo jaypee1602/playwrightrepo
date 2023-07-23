@@ -1,6 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { RIGHTS_FOR_FILE_UPLOAD } from '@app/constants';
-import { UserRefObjPermissionsEnum, UserRole } from '@app/core/models';
+import { RIGHTS_FOR_FILE_UPLOAD } from '@app/shared/constants';
+import { UserRefObjPermissionsEnum, UserRole } from '@app/shared/models';
 import { MyUserState } from './my-user.reducer';
 
 export const selectMyUserState = createFeatureSelector<MyUserState>('myUser');

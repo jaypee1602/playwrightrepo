@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { RefObject } from '@app/core/models';
-import { RefObjectService, UtilsService } from '@app/core/services';
+import { RefObject } from '@app/shared/models';
+import { RefObjectService, UtilsService } from '@app/shared/services/local';
 import { State } from '@app/core/store';
 import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
 import * as actions from '@app/features/dashboard/dashboard.actions';

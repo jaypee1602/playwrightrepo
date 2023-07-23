@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { WidgetNameOld } from '@app/constants';
+import { WidgetNameOld } from '@app/shared/constants';
 import { WidgetDescriptor } from '../@types/widget-descriptor.model';
 
 declare interface WidgetDescriptorAugmented extends WidgetDescriptor {

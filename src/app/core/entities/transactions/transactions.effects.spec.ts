@@ -3,12 +3,12 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { TransactionsEffects } from '@app/core/entities/transactions/transactions.effects';
-import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
+import { Transaction, generateMockTransactions, Paging } from '@app/shared/models';
 import { Action, StoreModule } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { BankAccountsApiService } from '@app/shared/services/api';
 import * as fromStore from '@app/core/store';
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { TransactionsLoad, TransactionsLoadSuccess, TransactionsLoadFail } from './transactions.actions';
 
 describe('TransactionsEffects', () => {

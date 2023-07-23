@@ -2,7 +2,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, Input } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { AccountTotalsDescriptor, PartnerType } from '@app/core/models';
+import { AccountTotalsDescriptor, PartnerType } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '../dashboard.selectors';
 

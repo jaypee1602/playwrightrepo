@@ -18,7 +18,7 @@ import {
   JournalEntryStatus,
   PaymentInstance,
   PaymentInstanceTypes,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { MatPaginator } from '@angular/material/paginator';
 
 @Component({

@@ -12,7 +12,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { merge, Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import {
   InformationUnit,
   PartnerType,
@@ -21,11 +21,11 @@ import {
   FilterItemType,
   FilterType,
   Pageable,
-} from '@app/core/models';
-import { FilterSelectNames, FilterNames } from '@app/constants';
+} from '@app/shared/models';
+import { FilterSelectNames, FilterNames } from '@app/shared/constants';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { MatPaginator } from '@angular/material/paginator';
 import { tap } from 'rxjs/operators';
 

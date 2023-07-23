@@ -1,8 +1,8 @@
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { CashBook, generateMockCashBooks } from '@app/core/models';
+import { CashBook, generateMockCashBooks } from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 
 import { StoreModule } from '@ngrx/store';

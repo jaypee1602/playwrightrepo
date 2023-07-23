@@ -3,8 +3,8 @@ import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjActions } from '@app/core/entities/refObjects';
-import { BankAccount } from '@app/core/models';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { BankAccount } from '@app/shared/models';
+import { BankAccountsApiService } from '@app/shared/services/api';
 import { PaymentsActions } from './payments.actions';
 
 @Injectable()

@@ -1,6 +1,6 @@
 import { KeyValue } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { STRUCTURE_TOOLTIP_KEYS } from './structure.constants';
 
 export interface StructureWidgetData {

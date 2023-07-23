@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { User, UserRights, UserSettings } from '@app/core/models';
+import { User, UserRights, UserSettings } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const MyUserLoad = createAction('[My User API] Load My User');

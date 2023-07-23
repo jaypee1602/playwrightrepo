@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap, mergeMap, distinctUntilChanged } from 'rxjs/operators';
 import { EntityActions, getPaymentsAll, getRefObjectsAll } from '@app/core/entities/';
-import { TasksNotificationsService } from '@app/core/services';
+import { TasksNotificationsService } from '@app/shared/services/local';
 import { Store, select } from '@ngrx/store';
 import { State } from '@app/core/store';
 

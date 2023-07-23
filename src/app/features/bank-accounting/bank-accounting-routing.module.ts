@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
 import { TransactionsContainer } from './transactions/transactions.container';

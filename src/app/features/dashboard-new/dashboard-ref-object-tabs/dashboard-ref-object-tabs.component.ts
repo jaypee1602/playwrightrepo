@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/constants';
-import { RefObject } from '@app/core/models';
+import { routesList } from '@app/shared/constants';
+import { RefObject } from '@app/shared/models';
 import { map, Observable } from 'rxjs';
 import { untilDestroyed } from '@ngneat/until-destroy';
 

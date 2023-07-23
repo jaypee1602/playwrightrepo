@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { TransactionAssign } from '@app/core/models';
+import { TransactionAssign } from '@app/shared/models';
 import * as actions from './transactionAssigns.actions';
 
 export interface TransactionAssignsState extends EntityState<TransactionAssign> {

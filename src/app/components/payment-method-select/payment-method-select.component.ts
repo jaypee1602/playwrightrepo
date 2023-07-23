@@ -6,9 +6,9 @@ import {
   CashBook,
   BankAccount,
   PaymentAccountType,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
-import { OUTLINE } from '@app/constants';
+import { OUTLINE } from '@app/shared/constants';
 
 @Component({
   selector: 'do-payment-method-select',

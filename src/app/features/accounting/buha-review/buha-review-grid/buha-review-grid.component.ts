@@ -1,8 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/shared/models';
 import { MatTableDataSource } from '@angular/material/table';
-import { UtilsService } from '@app/core/services';
-import { routesList } from '@app/constants';
+import { UtilsService } from '@app/shared/services/local';
+import { routesList } from '@app/shared/constants';
 
 declare interface DateListItem {
   startDate: string;

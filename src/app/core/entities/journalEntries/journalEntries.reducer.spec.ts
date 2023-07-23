@@ -1,4 +1,4 @@
-import { generateMockJournalEntries, generateMockJournalEntry, JournalEntryStatus } from '@app/core/models';
+import { generateMockJournalEntries, generateMockJournalEntry, JournalEntryStatus } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { JournalEntriesReducer, initialState } from './journalEntries.reducer';

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
-import { WizardStep } from '@app/constants/wizard.constants';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
 
 @UntilDestroy()
 @Component({

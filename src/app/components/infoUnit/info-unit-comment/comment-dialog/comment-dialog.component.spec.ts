@@ -5,7 +5,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { of } from 'rxjs';
 
-import { UserService } from '@app/core/services/user.service';
+import { UserService } from '@app/shared/services/local/user.service';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { CommentDialogComponent } from './comment-dialog.component';

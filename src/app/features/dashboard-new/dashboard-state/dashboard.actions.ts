@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { AccountAmountsCalculation } from '@app/core/models';
-import { DashboardSidebarWidgetInfo } from '@app/core/models/dashboard.model';
+import { AccountAmountsCalculation } from '@app/shared/models';
+import { DashboardSidebarWidgetInfo } from '@app/shared/models/dashboard.model';
 import { createAction, props } from '@ngrx/store';
 
 export const BatchTotalAmountAccounts = createAction(

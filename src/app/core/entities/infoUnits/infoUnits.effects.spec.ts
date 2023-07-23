@@ -1,9 +1,10 @@
-import { ApiService, InformationUnitsApiService, NotificationService } from '@app/core/services';
+import { NotificationService } from '@app/shared/services/local';
+import { ApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { Observable, of } from 'rxjs';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
-import { InformationUnit, generateMockInfoUnit, InfoUnitStatusString } from '@app/core/models';
+import { InformationUnit, generateMockInfoUnit, InfoUnitStatusString } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { ActivatedRoute } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';

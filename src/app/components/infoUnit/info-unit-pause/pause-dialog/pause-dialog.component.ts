@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { User } from '@app/core/models';
-import { UserService } from '@app/core/services';
+import { User } from '@app/shared/models';
+import { UserService } from '@app/shared/services/local';
 import { Observable } from 'rxjs';
 
 @Component({

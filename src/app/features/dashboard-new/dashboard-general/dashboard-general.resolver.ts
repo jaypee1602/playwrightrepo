@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Resolve } from '@angular/router';
-import { RefObjectService, UtilsService } from '@app/core/services';
+import { RefObjectService, UtilsService } from '@app/shared/services/local';
 
 import { Observable, take } from 'rxjs';
 import { AMOUNT_WIN } from '../dashboard.constants';

@@ -2,11 +2,11 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 
 // optional import of scroll behaviour
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { RefObjectService } from '@app/core/services';
-import { NodeTypeIds, RefObject } from '@app/core/models';
+import { RefObjectService } from '@app/shared/services/local';
+import { NodeTypeIds, RefObject } from '@app/shared/models';
 import { TranslateService } from '@ngx-translate/core';
 import { TreeNode } from 'angular13-organization-chart/src/app/modules/org-chart/tree-node';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { Router } from '@angular/router';
 
 @UntilDestroy()

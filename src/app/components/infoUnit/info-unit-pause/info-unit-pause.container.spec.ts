@@ -3,7 +3,7 @@ import { MAT_SNACK_BAR_DATA, MatSnackBar } from '@angular/material/snack-bar';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { generateMockInfoUnit } from '@app/core/models';
+import { generateMockInfoUnit } from '@app/shared/models';
 import { InfoUnitPauseContainer } from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { HttpClientModule } from '@angular/common/http';

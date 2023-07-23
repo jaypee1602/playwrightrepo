@@ -4,7 +4,7 @@ import * as fromStore from '@app/core/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { generateMockUser, User } from '@app/core/models';
+import { generateMockUser, User } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { UpsertUserComponent } from './upsert-user.component';

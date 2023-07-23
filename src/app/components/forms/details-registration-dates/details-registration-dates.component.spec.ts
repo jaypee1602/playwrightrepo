@@ -1,5 +1,5 @@
 import { StoreModule } from '@ngrx/store';
-import { FormService } from '@app/core/services';
+import { FormService } from '@app/shared/services/local';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';

@@ -9,13 +9,17 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
-} from '@app/core/models';
+} from '@app/shared/models';
 
-import { AccountService, InfoUnitService, PartnerService, UtilsService } from '@app/core/services';
-import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import {
+  AccountService,
+  InfoUnitService,
+  PartnerService,
+  UtilsService,
+  ConfirmDialogService,
+} from '@app/shared/services/local';
+import { JournalEntryFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 // eslint-disable-next-line import/no-cycle
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy } from '@ngneat/until-destroy';
 // eslint-disable-next-line import/no-cycle
 import { PositionFormComponent } from './position-form/position-form.component';

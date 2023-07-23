@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { BankAccount } from '@app/core/models';
+import { BankAccount } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const PaymentsLoad = createAction('[Payments API] Load Payments');

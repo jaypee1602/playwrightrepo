@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { CashBookTransaction } from '@app/core/models';
+import { CashBookTransaction } from '@app/shared/models';
 
 @Component({
   selector: 'do-cashbook-transactions-grid',

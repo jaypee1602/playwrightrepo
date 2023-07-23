@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { BankAccount } from '@app/core/models';
+import { BankAccount } from '@app/shared/models';
 import { PaymentsActions } from './payments.actions';
 
 export interface PaymentsState extends EntityState<BankAccount> {

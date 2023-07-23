@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, Output, AfterContentChecked } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { takeWhile, filter } from 'rxjs/operators';
-import { PartnerService } from '@app/core/services';
-import { Partner, PartnerType } from '@app/core/models';
+import { PartnerService } from '@app/shared/services/local';
+import { Partner, PartnerType } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
 

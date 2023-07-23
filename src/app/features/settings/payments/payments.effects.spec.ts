@@ -1,5 +1,5 @@
 import { TranslateModule } from '@ngx-translate/core';
-import { ApiService } from '@app/core/services';
+import { ApiService } from '@app/shared/services/api';
 import { Observable, of } from 'rxjs';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TestBed } from '@angular/core/testing';

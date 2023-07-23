@@ -9,10 +9,10 @@ import {
   STORED_WIZARD_PROGRESS,
   STORED_WIZARD_REF_OBJECT,
   STORED_WIZARD_STEP,
-} from '@app/constants/store.constants';
-import { WizardStep } from '@app/constants/wizard.constants';
-import { RefObject } from '@app/core/models';
-import { StoreService } from '@app/core/services';
+} from '@app/shared/constants/store.constants';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
+import { RefObject } from '@app/shared/models';
+import { StoreService } from '@app/shared/services/local';
 import { FormWizardComponent } from './form-wizard.component'; // eslint-disable-line
 
 @Injectable({

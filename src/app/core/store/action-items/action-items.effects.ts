@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActionItemsApiService } from '@app/core/services/api/action-items.api.service';
+import { ActionItemsApiService } from '@app/shared/services/api';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { ActionItemsActions } from './action-items.actions';

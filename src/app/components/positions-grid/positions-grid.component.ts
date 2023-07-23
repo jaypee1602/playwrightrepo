@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { Position } from '@app/core/models';
+import { Position } from '@app/shared/models';
 
 @Component({
   selector: 'do-positions-grid',

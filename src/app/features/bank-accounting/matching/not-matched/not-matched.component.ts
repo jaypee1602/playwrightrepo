@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MatchingDifferenceAction } from '@app/shared/constants';
 import {
   Categories,
   InfoUnitStatusString,
@@ -9,10 +9,9 @@ import {
   PaymentInstance,
   RefObject,
   TransactionAugmented,
-} from '@app/core/models';
-import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+} from '@app/shared/models';
+import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 

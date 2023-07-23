@@ -7,9 +7,9 @@ import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
-import { WINDOW } from '@app/core/services/window.service';
-import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
+import { FinApiService } from '@app/shared/services/local/fin-api.service';
+import { WINDOW } from '@app/shared/services/local/window.service';
+import { CashBookApiService } from '@app/shared/services/api';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
   createTransaction,

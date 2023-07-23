@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { TransactionAssign, TransactionAssignCreate } from '@app/core/models';
+import { TransactionAssign, TransactionAssignCreate } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const LoadTransactionAssigns = createAction('[Transaction Assigns API] Load Transaction Assigns');

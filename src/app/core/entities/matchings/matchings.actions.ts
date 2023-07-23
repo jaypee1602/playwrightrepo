@@ -1,7 +1,7 @@
 import { createAction, props } from '@ngrx/store';
-import { Matching, Transaction } from '@app/core/models';
+import { Matching, Transaction } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MatchingDifferenceAction } from '@app/shared/constants';
 
 export const CreateMatching = createAction(
   '[Matching API] Create Matching',

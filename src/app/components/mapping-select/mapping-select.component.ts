@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ImportMapping } from '@app/core/models';
+import { ImportMapping } from '@app/shared/models';
 
 @Component({
   selector: 'do-mapping-select',

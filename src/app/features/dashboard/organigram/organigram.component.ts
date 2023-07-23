@@ -1,6 +1,6 @@
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { Component } from '@angular/core';
-import { RefObject, RefObjectsChart } from '@app/core/models';
+import { RefObject, RefObjectsChart } from '@app/shared/models';
 
 @Component({
   selector: 'do-organigram',

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import {
   Account,
   JournalEntry,
@@ -9,12 +9,12 @@ import {
   JournalEntryStatus,
   JournalEntrySourceType,
   JournalEntryAccounting,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
-import { DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS } from '@app/shared/constants';
 
 @Component({
   selector: 'do-schedule-grid',

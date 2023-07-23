@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CashBook } from '@app/core/models';
+import { CashBook } from '@app/shared/models';
 
 @Component({
   selector: 'do-create-cash-book-dialog',

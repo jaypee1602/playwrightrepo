@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { By } from '@angular/platform-browser';
 import { fakeAsync, tick } from '@angular/core/testing';
-import { BankAccount, generateMockPaymentAccount } from '@app/core/models';
+import { BankAccount, generateMockPaymentAccount } from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';

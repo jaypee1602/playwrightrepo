@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { TasksNotificationsService } from '@app/core/services';
-import { Task } from '@app/core/models';
+import { TasksNotificationsService } from '@app/shared/services/local';
+import { Task } from '@app/shared/models';
 import { Observable } from 'rxjs';
 
 @Component({

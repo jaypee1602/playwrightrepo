@@ -2,7 +2,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { TasksNotificationsService } from '@app/core/services';
+import { TasksNotificationsService } from '@app/shared/services/local';
 import { TasksNotificationsComponent } from './tasks-notifications.component';
 
 describe('TasksNotificationsComponent', () => {

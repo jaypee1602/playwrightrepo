@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 
 @Component({
   selector: 'do-cost-centers-select',

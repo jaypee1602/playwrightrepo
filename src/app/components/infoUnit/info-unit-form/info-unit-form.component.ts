@@ -11,7 +11,8 @@ import {
   UserService,
   RefObjectService,
   PartnerService,
-} from '@app/core/services';
+  ConfirmDialogService,
+} from '@app/shared/services/local';
 import {
   Account,
   Partner,
@@ -31,9 +32,8 @@ import {
   InfoUnitStatusNumber,
   InfoUnitStatusString,
   PaymentInstance,
-} from '@app/core/models';
+} from '@app/shared/models';
 import hash from 'hash-it';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable, Subscription } from 'rxjs';
 import { PartnersSelectContainer } from '../../partners-select/partners-select.container';

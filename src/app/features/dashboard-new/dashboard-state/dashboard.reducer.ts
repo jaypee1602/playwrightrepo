@@ -1,5 +1,5 @@
-import { AccountAmountsCalculation } from '@app/core/models';
-import { DashboardSidebarWidgetInfo } from '@app/core/models/dashboard.model';
+import { AccountAmountsCalculation } from '@app/shared/models';
+import { DashboardSidebarWidgetInfo } from '@app/shared/models/dashboard.model';
 import { Action, createReducer, on } from '@ngrx/store';
 import * as actions from './dashboard.actions';
 

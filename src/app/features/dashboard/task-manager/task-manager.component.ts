@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { InformationUnit, InfoUnitStatusNumber, InfoUnitStatusString } from '@app/core/models';
-import { routesList, TaskStatus } from '@app/constants';
+import { InformationUnit, InfoUnitStatusNumber, InfoUnitStatusString } from '@app/shared/models';
+import { routesList, TaskStatus } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
 @UntilDestroy()
 @Component({

@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { Observable, Subject } from 'rxjs';
 import { State } from '@app/core/store';
 import { getCategoriesAll } from '@app/core/entities';
-import { Category } from '@app/core/models';
+import { Category } from '@app/shared/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FloatLabelType } from '@angular/material/form-field';
 

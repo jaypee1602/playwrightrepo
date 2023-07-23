@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
-import { NotificationService, StoreService } from '@app/core/services';
+import { NotificationService, StoreService, ConfirmDialogService } from '@app/shared/services/local';
 import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
 import { isMyUserAdmin } from '@app/core/store/my-user';
 import {
@@ -12,11 +12,10 @@ import {
   getIsLoadingRefreshAllConnections,
   getIsLoadingRefreshConnection,
 } from '@app/features/settings/payments/payments.selectors';
-import { BankAccount } from '@app/core/models';
+import { BankAccount } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
-import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { BankFacadeService } from './services/bank/bank-facade.service';
 
 export interface PartialPaymentAccount {

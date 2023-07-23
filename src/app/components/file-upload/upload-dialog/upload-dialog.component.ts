@@ -8,8 +8,8 @@ import {
   CashBook,
   BankAccount,
   UploadFileData,
-} from '@app/core/models';
-import { UploadService } from '@app/core/services/upload.service';
+} from '@app/shared/models';
+import { UploadService } from '@app/shared/services/local/upload.service';
 import { Observable } from 'rxjs';
 import { UploadZoneComponent } from '../upload-zone/upload-zone.component';
 

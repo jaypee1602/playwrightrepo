@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { JournalEntrySourceType, PaymentInstance } from '@app/core/models';
-import { UtilsService } from '@app/core/services';
+import { JournalEntrySourceType, PaymentInstance } from '@app/shared/models';
+import { UtilsService } from '@app/shared/services/local';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 

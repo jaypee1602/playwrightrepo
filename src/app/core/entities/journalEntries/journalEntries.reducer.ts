@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { JournalEntry, JournalEntryExportContainer, Paging } from '@app/core/models';
+import { JournalEntry, JournalEntryExportContainer, Paging } from '@app/shared/models';
 import { JournalEntriesActions } from './journalEntries.actions';
 
 export interface JournalEntriesState extends EntityState<JournalEntry> {

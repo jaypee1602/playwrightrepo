@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
-import { NotificationService } from '@app/core/services/notification.service';
+import { NotificationService } from '@app/shared/services/local/notification.service';
 import { of } from 'rxjs';
 import { map, switchMap, mergeMap, catchError, tap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { ApiService } from '@app/core/services/api.service';
-import { InformationUnit, InfoUnitStatusString } from '@app/core/models';
-import { InformationUnitsApiService } from '@app/core/services';
+import { InformationUnit, InfoUnitStatusString } from '@app/shared/models';
+import { InformationUnitsApiService, ApiService } from '@app/shared/services/api';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 @Injectable()

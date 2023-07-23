@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { FloatLabelType } from '@angular/material/form-field';
-import { Category } from '@app/core/models';
-import { FilterSelectNames } from '@app/constants';
+import { Category } from '@app/shared/models';
+import { FilterSelectNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

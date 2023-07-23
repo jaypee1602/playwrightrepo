@@ -2,8 +2,8 @@ import { Component, Output, Inject, EventEmitter, ViewChild, ElementRef, Optiona
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import Debounce from 'debounce-decorator';
-import { UserService } from '@app/core/services/user.service';
-import { InformationUnitComment, User } from '@app/core/models';
+import { UserService } from '@app/shared/services/local/user.service';
+import { InformationUnitComment, User } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface DialogData {

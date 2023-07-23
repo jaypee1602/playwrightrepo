@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
-import { TaxAccountGroup, TaxAccountGroupType } from '@app/core/models';
-import { AccountService } from '@app/core/services';
-import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
+import { TaxAccountGroup, TaxAccountGroupType } from '@app/shared/models';
+import { BookingCalculationService, AccountService } from '@app/shared/services/local';
 import currency from 'currency.js';
 
 @Injectable({

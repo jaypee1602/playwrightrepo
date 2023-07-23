@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Paging, Transaction } from '@app/core/models';
+import { Paging, Transaction } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const TransactionsLoad = createAction(

@@ -57,8 +57,7 @@ import * as fromStore from '@app/core/store';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { provideMockStore } from '@ngrx/store/testing';
-import { ConfirmDialogService } from './services/confirm-dialog/confirm-dialog.service';
-import { LanguageService } from './services/language/language.service';
+import { ConfirmDialogService, LanguageService } from '@app/shared/services/local';
 import { PipesModule } from './pipes/pipes.module';
 import { DirectivesModule } from './directives/directives.module';
 import { ComponentsModule } from './components/components.module';

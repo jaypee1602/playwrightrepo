@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { MatExpansionPanel } from '@angular/material/expansion';
 
 @Component({

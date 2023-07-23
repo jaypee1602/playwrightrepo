@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Category } from '@app/core/models';
+import { Category } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const CategoriesLoad = createAction('[Categories API] Load Categories');

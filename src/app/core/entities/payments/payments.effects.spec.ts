@@ -3,10 +3,10 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
-import { generateMockPaymentAccounts, BankAccount } from '@app/core/models';
+import { generateMockPaymentAccounts, BankAccount } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
+import { BankAccountsApiService } from '@app/shared/services/api';
 import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
 
 describe('PaymentsEffects', () => {

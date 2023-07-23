@@ -18,7 +18,8 @@ import {
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
-import { AccountService, ApiService } from '@app/core/services';
+import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
+import { ApiService } from '@app/shared/services/api';
 import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
@@ -28,9 +29,8 @@ import {
   ImportContainer,
   ImportData,
   ImportMapping,
-} from '@app/core/models';
+} from '@app/shared/models';
 import isEqual from 'lodash/isEqual';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { CostCenterDialogComponent } from './cost-center-dialog/cost-center-dialog.component';
 import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-dialog.component';
 

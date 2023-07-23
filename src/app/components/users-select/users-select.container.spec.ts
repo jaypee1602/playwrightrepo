@@ -4,7 +4,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { StoreModule } from '@ngrx/store';
-import { UserService } from '@app/core/services/user.service';
+import { UserService } from '@app/shared/services/local/user.service';
 import * as fromStore from '@app/core/store';
 import { UsersSelectContainer } from './users-select.container';
 import { UsersSelectComponent } from './users-select.component';

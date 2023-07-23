@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { InformationUnit, WorkflowStep } from '@app/core/models';
+import { InformationUnit, WorkflowStep } from '@app/shared/models';
 
 @Component({
   selector: 'do-summary',

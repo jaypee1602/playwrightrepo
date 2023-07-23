@@ -4,7 +4,7 @@ import {
   PaymentInstance,
   PaymentInstanceResponse,
   PaymentsTableFilter,
-} from '@app/core/models/payment.model';
+} from '@app/shared/models/payment.model';
 
 export const PaymentInstancesGroupDatesLoad = createAction(
   '[PaymentInstance API] Load PaymentInstances group date',

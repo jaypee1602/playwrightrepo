@@ -1,8 +1,8 @@
 import { ErrorStateMatcher } from '@angular/material/core';
 import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
-import { Partner } from '@app/core/models';
-import { FilterSelectNames } from '@app/constants';
+import { Partner } from '@app/shared/models';
+import { FilterSelectNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSelect } from '@angular/material/select';
 import { MatFormFieldAppearance } from '@angular/material/form-field';

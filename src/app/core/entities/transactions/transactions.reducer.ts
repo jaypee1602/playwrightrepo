@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { Paging, Transaction } from '@app/core/models';
+import { Paging, Transaction } from '@app/shared/models';
 import { TransactionsActions } from './transactions.actions';
 
 export interface TransactionsState extends EntityState<Transaction> {

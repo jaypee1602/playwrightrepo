@@ -5,8 +5,8 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { select, Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getMyUser, MyUserRightsLoadSuccess } from '@app/core/store/my-user';
-import { User, UserRights } from '@app/core/models';
-import { UsersApiService } from '@app/core/services';
+import { User, UserRights } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
 import { UsersActions } from './users.actions';
 
 @Injectable()

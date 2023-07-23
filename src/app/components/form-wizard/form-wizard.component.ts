@@ -4,12 +4,13 @@ import { BankAccessComponent } from '@app/components/form-wizard/bank-access/ban
 import { CreateRefObjectComponent } from '@app/components/form-wizard/create-ref-object/create-ref-object.component';
 import { CreateUserComponent } from '@app/components/form-wizard/create-user/create-user.component';
 import { ProgressbarComponent } from '@app/components/progressbar/progressbar.component';
-import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/constants/store.constants';
-import { WizardStep } from '@app/constants/wizard.constants';
+import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/shared/constants/store.constants';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { EntityActions, getPaymentsAll, getRightsIsLoading } from '@app/core/entities';
 import { UsersActions, UsersState } from '@app/core/entities/users';
-import { RefObject } from '@app/core/models';
-import { RefObjectService, RefObjectsApiService, UserService } from '@app/core/services';
+import { RefObject } from '@app/shared/models';
+import { RefObjectService, UserService } from '@app/shared/services/local';
+import { RefObjectsApiService } from '@app/shared/services/api';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';

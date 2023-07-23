@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { routesList } from '@app/constants';
-import { User } from '@app/core/models';
+import { routesList } from '@app/shared/constants';
+import { User } from '@app/shared/models';
 
 @Component({
   selector: 'do-profile',

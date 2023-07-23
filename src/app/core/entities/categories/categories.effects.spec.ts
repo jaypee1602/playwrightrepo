@@ -4,10 +4,10 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail } from '@app/core/entities/categories';
-import { Category, generateMockCategories } from '@app/core/models';
+import { Category, generateMockCategories } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnitsApiService } from '@app/core/services/api/information-units.api.service';
+import { InformationUnitsApiService } from '@app/shared/services/api';
 import { CategoriesEffects } from './categories.effects';
 
 describe('CategoriesEffects', () => {

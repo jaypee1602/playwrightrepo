@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { CostCenter, CostCentersData } from '@app/core/models';
+import { CostCenter, CostCentersData } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const CostCentersLoad = createAction(

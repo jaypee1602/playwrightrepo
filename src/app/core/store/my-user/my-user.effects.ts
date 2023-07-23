@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, catchError, concatMap, switchMap } from 'rxjs/operators';
 import { of } from 'rxjs';
-import { UserRights, UserSettings } from '@app/core/models';
-import { UsersApiService } from '@app/core/services';
+import { UserRights, UserSettings } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
 import * as MyUserActions from './my-user.actions';
 
 @Injectable()

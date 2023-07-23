@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { InformationUnit, Matching, Transaction } from '@app/core/models';
-import { MATCHING_DIFFERENCE_I18N_NAME } from '@app/constants';
+import { InformationUnit, Matching, Transaction } from '@app/shared/models';
+import { MATCHING_DIFFERENCE_I18N_NAME } from '@app/shared/constants';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

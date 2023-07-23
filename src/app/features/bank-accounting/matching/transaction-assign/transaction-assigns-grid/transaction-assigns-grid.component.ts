@@ -7,7 +7,7 @@ import {
   PaymentAccountType,
   Transaction,
   TransactionAssign,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';

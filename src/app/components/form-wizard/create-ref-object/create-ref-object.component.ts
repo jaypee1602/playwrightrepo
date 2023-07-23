@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
-import { WizardStep } from '@app/constants/wizard.constants';
-import { NodeTypeIds } from '@app/core/models';
-import { RefObjectService } from '@app/core/services';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
+import { NodeTypeIds } from '@app/shared/models';
+import { RefObjectService } from '@app/shared/services/local';
 import { UntilDestroy } from '@ngneat/until-destroy';
 
 @UntilDestroy()

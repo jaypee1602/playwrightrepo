@@ -1,10 +1,10 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 
 import { By } from '@angular/platform-browser';
 import { fakeAsync, flush } from '@angular/core/testing';
-import { generateMockPartner } from '@app/core/models';
+import { generateMockPartner } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { PartnersSelectModule } from './partners-select.module';
 import { PartnersSelectComponent } from './partners-select.component';

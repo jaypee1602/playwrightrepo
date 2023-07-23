@@ -9,7 +9,7 @@ import {
   getFilteredTransaction,
   getTransactionAssignsAll,
 } from '@app/core/entities';
-import { Matching, TransactionAssign } from '@app/core/models';
+import { Matching, TransactionAssign } from '@app/shared/models';
 import { map, Observable } from 'rxjs';
 
 @Injectable({

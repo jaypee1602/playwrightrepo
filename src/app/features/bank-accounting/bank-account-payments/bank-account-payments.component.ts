@@ -1,4 +1,4 @@
-import { Payment, RefObject } from '@app/core/models';
+import { Payment, RefObject } from '@app/shared/models';
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

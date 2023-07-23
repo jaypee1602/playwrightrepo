@@ -1,6 +1,6 @@
 import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/partner-fields.container';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { Partner, PartnerType } from '@app/core/models';
+import { Partner, PartnerType } from '@app/shared/models';
 
 @Component({
   selector: 'do-upsert-partner',

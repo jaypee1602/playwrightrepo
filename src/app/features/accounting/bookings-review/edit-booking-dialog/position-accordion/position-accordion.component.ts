@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TAX_TYPES } from '@app/constants';
-import { JournalEntry } from '@app/core/models';
-import { AccountService, RefObjectService } from '@app/core/services';
+import { TAX_TYPES } from '@app/shared/constants';
+import { JournalEntry } from '@app/shared/models';
+import { AccountService, RefObjectService } from '@app/shared/services/local';
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({

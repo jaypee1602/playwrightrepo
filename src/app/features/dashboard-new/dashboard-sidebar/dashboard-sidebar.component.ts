@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { TaskStatus, routesList } from '@app/constants';
+import { TaskStatus, routesList } from '@app/shared/constants';
 
 import {
   DashboardSidebarWidgetInfo,
   SidebarCountedInformationUnits,
   SidebarUnpaidAmountsByBookingAccountType,
-} from '@app/core/models/dashboard.model';
+} from '@app/shared/models/dashboard.model';
 import { State } from '@app/core/store';
 import { getIsLoadingRefreshAllConnections } from '@app/features/settings/payments';
 import { BankFacadeService } from '@app/features/settings/payments/services/bank/bank-facade.service';

@@ -9,7 +9,7 @@ import {
   getComments,
   getIsBusy,
 } from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
-import { InformationUnit, InformationUnitComment } from '@app/core/models';
+import { InformationUnit, InformationUnitComment } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { CommentDialogComponent } from './comment-dialog/comment-dialog.component';
 

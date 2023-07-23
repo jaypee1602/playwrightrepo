@@ -3,7 +3,7 @@ import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '@app/features/da
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { AccountTotalsDescriptor } from '@app/core/models';
+import { AccountTotalsDescriptor } from '@app/shared/models';
 
 @UntilDestroy()
 @Component({

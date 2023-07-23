@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 import { CostCentersActions } from './costCenters.actions';
 
 export interface CostCentersState extends EntityState<CostCenter> {

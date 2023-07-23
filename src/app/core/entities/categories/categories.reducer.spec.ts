@@ -1,4 +1,4 @@
-import { Category, generateMockCategories } from '@app/core/models';
+import { Category, generateMockCategories } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { CategoriesReducer, initialState } from './categories.reducer';
 import { CategoriesActions } from './categories.actions';

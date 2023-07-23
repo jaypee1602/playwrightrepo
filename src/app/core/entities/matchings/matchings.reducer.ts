@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { Matching, Transaction } from '@app/core/models';
+import { Matching, Transaction } from '@app/shared/models';
 import * as actions from './matchings.actions';
 
 export interface MatchingsState extends EntityState<Matching> {

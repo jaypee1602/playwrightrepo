@@ -13,8 +13,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
-import { WINDOW } from '@app/core/services/window.service';
+import { FinApiService } from '@app/shared/services/local/fin-api.service';
+import { WINDOW } from '@app/shared/services/local/window.service';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 describe('PayInfoUnitComponent', () => {

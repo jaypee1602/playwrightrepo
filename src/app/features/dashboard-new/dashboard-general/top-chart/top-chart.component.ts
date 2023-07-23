@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
 import { Observable } from 'rxjs';
 

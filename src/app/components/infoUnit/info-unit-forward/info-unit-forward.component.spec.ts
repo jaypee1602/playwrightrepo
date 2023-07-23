@@ -7,7 +7,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { InfoUnitForwardContainer } from '@app/components/infoUnit/info-unit-forward/info-unit-forward.container';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
-import { generateMockInfoUnit } from '@app/core/models';
+import { generateMockInfoUnit } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
 
 describe('InfoUnitForwardContainer', () => {

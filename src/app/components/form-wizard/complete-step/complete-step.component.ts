@@ -3,7 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { UploadDialogComponent } from '@app/components/file-upload/upload-dialog/upload-dialog.component';
 import { FormWizardService } from '@app/components/form-wizard/form-wizard.service';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy } from '@ngneat/until-destroy';
 

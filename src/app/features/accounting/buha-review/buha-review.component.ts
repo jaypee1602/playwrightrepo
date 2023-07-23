@@ -3,8 +3,8 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { combineLatest } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import { UtilsService } from '@app/core/services';
-import { TotalsDescriptor, AccountTotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
+import { UtilsService } from '@app/shared/services/local';
+import { TotalsDescriptor, AccountTotalsDescriptor, AccountAmountsCalculation } from '@app/shared/models';
 import { Dictionary } from '@ngrx/entity';
 import { RRule } from 'rrule';
 

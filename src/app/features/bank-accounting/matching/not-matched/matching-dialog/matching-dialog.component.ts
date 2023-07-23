@@ -1,5 +1,5 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/constants';
+import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 
 @Component({
   selector: 'do-matching-dialog',

@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { CashBookTransaction, Payment, Transaction } from '@app/core/models';
+import { CashBookTransaction, Payment, Transaction } from '@app/shared/models';
 import * as actions from './bank-accounting.actions';
 
 export interface BankAccountingState {

@@ -1,7 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { PartnerService } from '@app/core/services';
+import { PartnerService } from '@app/shared/services/local';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { PartnersSelectComponent } from './partners-select.component';

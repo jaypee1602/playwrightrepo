@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { AccountAmountsCalculation } from '@app/core/models';
+import { AccountAmountsCalculation } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const BatchTotalAmountAccounts = createAction(

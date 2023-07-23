@@ -2,9 +2,8 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { BankAccountsApiService } from '@app/core/services/api/bank-accounts.api.service';
-import { MatchingApiService } from '@app/core/services';
-import { Matching } from '@app/core/models';
+import { BankAccountsApiService, MatchingApiService } from '@app/shared/services/api';
+import { Matching } from '@app/shared/models';
 import * as actions from './matchings.actions';
 
 @Injectable()

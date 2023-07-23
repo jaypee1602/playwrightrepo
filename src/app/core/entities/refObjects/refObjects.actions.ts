@@ -7,7 +7,7 @@ import {
   RefObjectsAmountsCalculation,
   RefObjectEarningsCalculation,
   RefObjectAssetsCalculation,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
 

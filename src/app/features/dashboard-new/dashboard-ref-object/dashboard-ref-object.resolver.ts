@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Resolve } from '@angular/router';
-import { RefObjectService, UtilsService } from '@app/core/services';
+import { RefObjectService, UtilsService } from '@app/shared/services/local';
 
 import { forkJoin, map, Observable, take } from 'rxjs';
 import { AMOUNTS } from '../dashboard.constants';

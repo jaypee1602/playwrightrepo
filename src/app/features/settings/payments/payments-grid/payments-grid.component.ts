@@ -3,9 +3,9 @@ import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Subject } from 'rxjs';
-import { FilterNames, FilterSelectNames } from '@app/constants';
+import { FilterNames, FilterSelectNames } from '@app/shared/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { BankAccount } from '@app/core/models';
+import { BankAccount } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

@@ -1,11 +1,11 @@
-import { FormService, UtilsService } from '@app/core/services';
+import { FormService, UtilsService } from '@app/shared/services/local';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { DATE_FORMATS, YEAR_RANGE } from '@app/constants';
+import { DATE_FORMATS, YEAR_RANGE } from '@app/shared/constants';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
-import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
+import { JournalEntryAccounting, InformationUnit } from '@app/shared/models';
 
 @Component({
   selector: 'do-details-registration-dates',

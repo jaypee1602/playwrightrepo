@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, tap, concatMapTo, concatMap, withLatestFrom, filter } from 'rxjs/operators';
 import { EntityActions, getRefObjectsAll } from '@app/core/entities/';
-import { NotificationService } from '@app/core/services';
+import { NotificationService } from '@app/shared/services/local';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

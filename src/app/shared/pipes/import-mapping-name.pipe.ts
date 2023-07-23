@@ -4,7 +4,7 @@ import { distinctUntilChanged, map } from 'rxjs/operators';
 import { getImportMappingsByRefObjectId } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { ImportMapping } from '@app/core/models';
+import { ImportMapping } from '@app/shared/models';
 
 @Pipe({
   name: 'importMappingName',

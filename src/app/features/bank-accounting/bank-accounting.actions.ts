@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction, Payment, Transaction, PaymentPositions } from '@app/core/models';
+import { CashBookTransaction, Payment, Transaction, PaymentPositions } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const createTransaction = createAction(

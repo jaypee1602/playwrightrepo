@@ -4,7 +4,7 @@ import {
   JournalEntrySourceType,
   PaymentInstance,
   PaymentInstanceTypes,
-} from '@app/core/models';
+} from '@app/shared/models';
 // eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 

@@ -1,4 +1,4 @@
-import { ActionItem } from '@app/core/models/actionItems.model';
+import { ActionItem } from '@app/shared/models/actionItems.model';
 import { Action, createReducer, on } from '@ngrx/store';
 import { ActionItemsActions } from './action-items.actions';
 

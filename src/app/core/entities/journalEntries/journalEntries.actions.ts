@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { JournalEntryExportContainer, JournalEntry, Paging } from '@app/core/models';
+import { JournalEntryExportContainer, JournalEntry, Paging } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const JournalEntriesLoad = createAction(

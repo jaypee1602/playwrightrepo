@@ -3,7 +3,7 @@ import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjActions } from '@app/core/entities/refObjects';
-import { CashBookApiService } from '@app/core/services/api/cash-book.api.service';
+import { CashBookApiService } from '@app/shared/services/api';
 import { CashBooksActions } from './cashBooks.actions';
 
 @Injectable()

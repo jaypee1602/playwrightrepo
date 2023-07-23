@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { ImportContainer, ImportData } from '@app/core/models';
+import { ImportContainer, ImportData } from '@app/shared/models';
 import { ImportContainersActions } from './importContainers.actions';
 
 export interface ImportContainersState extends EntityState<ImportContainer> {

@@ -1,11 +1,11 @@
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { Dictionary } from '@ngrx/entity';
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { filter } from 'rxjs/operators';
 import { loadGuvAccounts } from '@app/core/entities/refObjects/refObjects.actions';
-import { TotalsDescriptor } from '@app/core/models';
+import { TotalsDescriptor } from '@app/shared/models';
 import { getGuvAccountTotals } from '@app/core/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 

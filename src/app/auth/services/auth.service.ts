@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { AuthConfig, NullValidationHandler, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
 import { filter, take, takeUntil } from 'rxjs/operators';
-import { StoreService, TenantsService } from '@app/core/services';
-import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { StoreService, TenantsService } from '@app/shared/services/local';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthFacadeService } from './auth-facade.service';

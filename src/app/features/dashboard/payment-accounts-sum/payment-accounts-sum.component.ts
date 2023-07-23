@@ -1,11 +1,11 @@
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { Component } from '@angular/core';
 import { combineLatest } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getPaymentsAll } from '@app/core/entities';
-import { BankAccount } from '@app/core/models';
-import { routesList } from '@app/constants';
+import { BankAccount } from '@app/shared/models';
+import { routesList } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 interface PaymentAccountsSum {

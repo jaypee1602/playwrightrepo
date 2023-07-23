@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { map, catchError, mergeMap, concatMapTo, tap } from 'rxjs/operators';
-import { NotificationService, StoreService, UtilsService } from '@app/core/services';
+import { NotificationService, StoreService, UtilsService } from '@app/shared/services/local';
 import { EntityActions } from '@app/core/entities';
-import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import * as actions from './payments.actions';
 import { BankService } from './services/bank/bank.service';
 

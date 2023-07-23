@@ -2,13 +2,13 @@ import { Injectable } from '@angular/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/core/models';
+import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
 import { EntityActions } from '@app/core/entities';
-import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceApiService } from '@app/shared/services/api';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { RefObjectService } from '@app/core/services';
-import { routesList } from '@app/constants';
+import { RefObjectService } from '@app/shared/services/local';
+import { routesList } from '@app/shared/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
@@ -18,7 +18,7 @@ export class PaymentInstanceEffects {
   constructor(
     private actions$: Actions,
     private refObjectService: RefObjectService,
-    private paymentInstanceService: PaymentInstanceService,
+    private paymentInstanceService: PaymentInstanceApiService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private route: ActivatedRoute,
     private router: Router,
