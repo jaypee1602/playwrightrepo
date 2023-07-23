@@ -11,9 +11,17 @@ import {
   getSheduledJournalEntriesByInfoUnitId,
   getPaymentsForApproveAndValidateByInfoUnitId,
   getPaymentInstanceWithInfoUnit,
+  getPaymentInstancePagination,
+  getPaymentInstanceGroupPagination,
+  getPaymentInstanceGroupDates,
 } from '@app/core/entities';
 import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
-import { JournalEntry, PaymentInstance, PaymentInstanceWithInfoUnit } from '@app/core/models';
+import {
+  JournalEntry,
+  PaymentInstance,
+  PaymentInstanceWithInfoUnit,
+  PaymentsTableFilter,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -24,6 +32,18 @@ export class PaymentInstanceFacadeService {
 
   public isPaymentInstancesLoading(): Observable<boolean> {
     return this.store.select(getPaymentInstancesIsLoading);
+  }
+
+  public getPaymentInstancePagination() {
+    return this.store.select(getPaymentInstancePagination);
+  }
+
+  public getPaymentInstanceGroupPagination(index: number) {
+    return this.store.select(getPaymentInstanceGroupPagination(index));
+  }
+
+  public getPaymentInstanceGroupDates() {
+    return this.store.select(getPaymentInstanceGroupDates);
   }
 
   public getAllPaymentInstances(): Observable<PaymentInstance[]> {
@@ -69,12 +89,20 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoad());
   }
 
+  public paymentsInstanceClear(): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
+  }
+
   public loadPaymentInstancesByInfoUnitId(informationUnitId: number): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId({ informationUnitId }));
   }
 
   public loadPaymentInstancesByRefObjectId(refObjectId: number, status?: string | string[]): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadByRefObjectId({ refObjectId, status }));
+  }
+
+  public loadPaymentInstancesPaginationByRefObjectId(params: PaymentsTableFilter): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoadPagination({ params }));
   }
 
   public createRegularPaymentInstance(informationUnitId: number, journalEntries): void {
@@ -128,6 +156,14 @@ export class PaymentInstanceFacadeService {
     );
   }
 
+  public removePaymentInstances(paymentInstances: PaymentInstance[]): void {
+    this.store.dispatch(PaymentInstanceActions.RemovePaymentInstances({ paymentInstances }));
+  }
+
+  public addPaymentInstancesInList(params: PaymentsTableFilter, index: number): void {
+    this.store.dispatch(PaymentInstanceActions.AddPaymentInstancesInList({ params, index }));
+  }
+
   public validatePaymentInstance(paymentInstanceId: number[]): void {
     this.store.dispatch(PaymentInstanceActions.ValidatePaymentInstance({ paymentInstanceId }));
   }
@@ -140,12 +176,12 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.ApprovePaymentInstance({ paymentInstanceId }));
   }
 
-  public revokeApprovalPaymentInstance(paymentInstanceId: number[]): void {
-    this.store.dispatch(PaymentInstanceActions.RevokeApprovalPaymentInstance({ paymentInstanceId }));
+  public revokeApprovalPaymentInstance(paymentInstanceId: number[], i: number): void {
+    this.store.dispatch(PaymentInstanceActions.RevokeApprovalPaymentInstance({ paymentInstanceId, i }));
   }
 
-  public payPaymentInstance(paymentInstanceId: number): void {
-    this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId }));
+  public payPaymentInstance(paymentInstanceId: number, i: number): void {
+    this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId, i }));
   }
 
   public notPayPaymentInstance(paymentInstanceId: number): void {
@@ -154,5 +190,9 @@ export class PaymentInstanceFacadeService {
 
   public clearPaymentInstance(): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
+  }
+
+  public loadPaymentsGroupDates(refObjectId: number, status?: string | string[]): void {
+    this.store.dispatch(PaymentInstanceActions.PaymentInstancesGroupDatesLoad({ refObjectId, status }));
   }
 }

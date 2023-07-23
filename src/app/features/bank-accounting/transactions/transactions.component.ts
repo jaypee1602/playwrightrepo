@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -23,7 +23,6 @@ import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
@@ -35,7 +34,7 @@ import { SelectedRefObject } from '../matching/matching-mediator.service';
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent implements OnInit {
+export class TransactionsComponent {
   transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
@@ -89,7 +88,6 @@ export class TransactionsComponent implements OnInit {
     private route: ActivatedRoute,
     private dialogService: MatDialog,
     private utilsService: UtilsService,
-    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     this.store
       .select(getPaymentsAll)
@@ -120,10 +118,6 @@ export class TransactionsComponent implements OnInit {
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
-  }
-
-  ngOnInit(): void {
-    this.infoUnitFacadeService.loadInfoUnits();
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
