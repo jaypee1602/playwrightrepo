@@ -337,12 +337,13 @@ export class PaymentInstanceEffects {
   payPaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PayPaymentInstance),
-      switchMap(({ paymentInstanceId }) =>
+      switchMap(({ paymentInstanceId, i }) =>
         this.paymentInstanceService.payPaymentInstance(paymentInstanceId).pipe(
           map((paymentInstance) =>
             paymentInstanceAction.PayPaymentInstanceSuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
               paymentInstance,
+              i,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.PayPaymentInstanceFail({ error }))),

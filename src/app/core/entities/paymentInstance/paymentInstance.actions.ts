@@ -251,12 +251,12 @@ export const ApprovePaymentInstanceFail = createAction(
 
 export const PayPaymentInstance = createAction(
   '[PaymentInstance API] Pay PaymentInstance',
-  props<{ paymentInstanceId: number }>(),
+  props<{ paymentInstanceId: number; i: number }>(),
 );
 
 export const PayPaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Pay PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstance: PaymentInstance }>(),
+  props<{ successMessage?: string; paymentInstance: PaymentInstance; i: number }>(),
 );
 
 export const PayPaymentInstanceFail = createAction(
