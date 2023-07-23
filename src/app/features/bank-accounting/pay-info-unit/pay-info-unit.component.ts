@@ -244,7 +244,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id], i);
   }
 
-  public onPayPaymentInstance(id: number): void {
-    this.paymentInstanceFacadeService.payPaymentInstance(id);
+  public onPayPaymentInstance(id: number, i: number): void {
+    this.paymentInstanceFacadeService.payPaymentInstance(id, i);
   }
 }

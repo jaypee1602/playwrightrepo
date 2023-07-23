@@ -156,6 +156,21 @@ const reducer = createReducer(
       ),
     },
   })),
+
+  on(PaymentInstanceActions.PayPaymentInstanceSuccess, (state, { i }) => ({
+    ...state,
+    groups: {
+      ...state.groups,
+      pagination: state.groups.pagination.map((group, index) =>
+        index === i
+          ? {
+              ...group,
+              totalElements: group.totalElements - 1,
+            }
+          : group,
+      ),
+    },
+  })),
   on(
     PaymentInstanceActions.ApprovePaymentInstanceSuccess,
     PaymentInstanceActions.ValidatePaymentInstanceSuccess,

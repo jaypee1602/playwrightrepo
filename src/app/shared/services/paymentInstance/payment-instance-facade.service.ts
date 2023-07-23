@@ -180,8 +180,8 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.RevokeApprovalPaymentInstance({ paymentInstanceId, i }));
   }
 
-  public payPaymentInstance(paymentInstanceId: number): void {
-    this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId }));
+  public payPaymentInstance(paymentInstanceId: number, i: number): void {
+    this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId, i }));
   }
 
   public notPayPaymentInstance(paymentInstanceId: number): void {
