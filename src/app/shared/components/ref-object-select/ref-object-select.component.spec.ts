@@ -1,11 +1,11 @@
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { generateMockRefObjects, RefObject } from '@app/core/models';
+import { generateMockRefObjects, RefObject } from '@app/shared/models';
 import { RefObjectSelectModule } from './ref-object-select.module';
 import { RefObjectSelectComponent } from './ref-object-select.component';
 

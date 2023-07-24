@@ -1,0 +1,62 @@
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { CostCenter } from '@app/shared/models';
+
+@Component({
+  selector: 'do-cost-centers-select',
+  templateUrl: './cost-centers-select.component.html',
+})
+export class CostCentersSelectComponent implements OnChanges {
+  _formGroup: FormGroup;
+
+  _costCenters1: CostCenter[];
+
+  _costCenters2: CostCenter[];
+
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+    }
+  }
+
+  @Input() set costCenters1(costCenters1: CostCenter[]) {
+    this._costCenters1 = costCenters1;
+  }
+
+  @Input() set costCenters2(costCenters2: CostCenter[]) {
+    this._costCenters2 = costCenters2;
+  }
+
+  @Input() selectedCost1Id: number;
+
+  @Input() selectedCost2Id: number;
+
+  @Input() disabled: boolean;
+
+  @Output() cost1Change = new EventEmitter<CostCenter>();
+
+  @Output() cost2Change = new EventEmitter<CostCenter>();
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;
+    const currCost2 = changes.costCenters2 && changes.costCenters2.currentValue;
+    if (currCost1 && currCost1.length) {
+      const id = changes.selectedCost1Id ? changes.selectedCost1Id.currentValue : this.selectedCost1Id;
+      this.selectCost1(id);
+    }
+    if (currCost2 && currCost2.length) {
+      const id = changes.selectedCost2Id ? changes.selectedCost2Id.currentValue : this.selectedCost2Id;
+      this.selectCost2(id);
+    }
+  }
+
+  selectCost1(id: number): void {
+    const costCenter = this._costCenters1.find((cost) => cost.id === id);
+    this.cost1Change.emit(costCenter);
+  }
+
+  selectCost2(id: number): void {
+    const costCenter = this._costCenters2.find((cost) => cost.id === id);
+    this.cost2Change.emit(costCenter);
+  }
+}

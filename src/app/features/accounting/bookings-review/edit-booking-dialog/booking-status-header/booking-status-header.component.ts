@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
+import { EditBookingDialogData } from '@app/shared/models';
 
 @Component({
   selector: 'do-booking-status-header',

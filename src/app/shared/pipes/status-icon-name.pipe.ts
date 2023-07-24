@@ -1,8 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
-import { UtilsService, RefObjectService } from '@app/core/services';
-import { InfoUnitStatusString } from '@app/core/models';
+import { UtilsService, RefObjectService } from '@app/shared/services/local';
+import { InfoUnitStatusString } from '@app/shared/models';
 
 @Pipe({
   name: 'statusIconName',

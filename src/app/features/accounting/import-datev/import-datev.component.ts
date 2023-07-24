@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   EntityActions,
   getImportData,
@@ -14,11 +14,12 @@ import {
   getImportContainerIsCreating,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
-import { AccountService, ApiService } from '@app/core/services';
+import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
+import { GeneralApiService } from '@app/shared/services/api';
 import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
@@ -28,9 +29,8 @@ import {
   ImportContainer,
   ImportData,
   ImportMapping,
-} from '@app/core/models';
+} from '@app/shared/models';
 import isEqual from 'lodash/isEqual';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { CostCenterDialogComponent } from './cost-center-dialog/cost-center-dialog.component';
 import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-dialog.component';
 
@@ -100,7 +100,7 @@ export class ImportDatevComponent {
     private dialog: MatDialog,
     private store: Store<State>,
     private fb: FormBuilder,
-    private apiService: ApiService,
+    private apiService: GeneralApiService,
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
   ) {

@@ -1,7 +1,7 @@
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { generateMockPartners } from '@app/core/models';
+import { generateMockPartners } from '@app/shared/models';
 import { PartnersGridComponent } from './partners-grid.component';
 
 describe('PartnersGridComponent', () => {

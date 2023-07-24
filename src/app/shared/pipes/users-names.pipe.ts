@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { UserService } from '@app/core/services/user.service';
+import { UserService } from '@app/shared/services/local/user.service';
 
 @Pipe({
   name: 'usersNames',

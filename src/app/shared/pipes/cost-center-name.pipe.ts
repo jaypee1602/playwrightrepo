@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 
 @Pipe({
   name: 'costCenterName',

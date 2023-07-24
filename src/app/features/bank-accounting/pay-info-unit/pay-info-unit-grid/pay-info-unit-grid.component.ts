@@ -1,11 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
-import { PaymentStatus } from '@app/constants';
+import { Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import { PaymentStatus } from '@app/shared/constants';
 import { merge, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { MatPaginator } from '@angular/material/paginator';
@@ -16,7 +16,7 @@ import { MatPaginator } from '@angular/material/paginator';
   templateUrl: './pay-info-unit-grid.component.html',
   styleUrls: ['./pay-info-unit-grid.component.scss'],
 })
-export class PayInfoUnitGridComponent implements OnInit {
+export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
   public dataSource: MatTableDataSource<PaymentInstance>;
 
   public selection: SelectionModel<PaymentInstance>;

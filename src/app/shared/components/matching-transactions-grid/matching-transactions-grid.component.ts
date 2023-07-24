@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { PaymentAccountType, Transaction } from '@app/core/models';
+import { PaymentAccountType, Transaction } from '@app/shared/models';
 
 @Component({
   selector: 'do-matching-transactions-grid',

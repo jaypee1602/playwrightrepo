@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService } from '@app/shared/services/local';
 import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
 import {
@@ -11,10 +11,10 @@ import {
   UserRefObjPermissionsEnum,
   UserRights,
   UserRole,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { UsersActions, UsersState } from '@app/core/entities/users';
-import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
+import { UsersActions, UsersState } from '@app/store/entities/users';
+import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/store/entities';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, tap } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';

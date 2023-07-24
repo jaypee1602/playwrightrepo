@@ -7,8 +7,8 @@ import {
   JournalEntry,
   JournalEntrySourceType,
   Paging,
-} from '@app/core/models';
-import { FilterNames } from '@app/constants';
+} from '@app/shared/models';
+import { FilterNames } from '@app/shared/constants';
 import { MatSort } from '@angular/material/sort';
 
 interface FilterValue {

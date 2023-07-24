@@ -8,9 +8,9 @@ import {
   Account,
   PaymentAccountType,
   PaymentInstance,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Observable } from 'rxjs';
-import { AccountService, FormService, InfoUnitService } from '@app/core/services';
+import { AccountService, FormService, InfoUnitService } from '@app/shared/services/local';
 
 declare interface DialogData {
   infoUnit: InformationUnit;

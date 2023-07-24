@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { BankAccount } from '@app/core/models/paymentAccount.model';
+import { BankAccount } from '@app/shared/models/paymentAccount.model';
 
 @Component({
   selector: 'do-bank-account-cards',

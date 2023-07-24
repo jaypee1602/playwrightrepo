@@ -1,8 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TAX_TYPES } from '@app/constants';
-import { JournalEntry } from '@app/core/models';
-import { AccountService, RefObjectService } from '@app/core/services';
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
+import { TAX_TYPES } from '@app/shared/constants';
+import { EditBookingDialogData, JournalEntry } from '@app/shared/models';
+import { AccountService, RefObjectService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-position-accordion',

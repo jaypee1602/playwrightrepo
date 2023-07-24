@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { formatCurrency, getCurrencySymbol } from '@angular/common';
-import { LanguageService } from '@app/shared/services/language/language.service';
+import { LanguageService } from '@app/shared/services/local';
 
 @Pipe({
   name: 'localizedCurrency',

@@ -1,16 +1,16 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { Categories, Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
+import { Categories, Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { merge, Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { tap } from 'rxjs/operators';
 import { MatPaginator } from '@angular/material/paginator';
-import { getPaymentInstanceIsLoading } from '@app/core/entities';
+import { getPaymentInstanceIsLoading } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 
 @UntilDestroy()
 @Component({

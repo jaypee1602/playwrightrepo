@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AccountService } from '@app/core/services';
+import { AccountService } from '@app/shared/services/local';
 
 @Pipe({
   name: 'accountNumber',

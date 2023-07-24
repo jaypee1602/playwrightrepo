@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';

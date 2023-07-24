@@ -1,9 +1,9 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
+import { PartnerFieldsModule } from '@app/shared/components/forms/partner-fields/partner-fields.module';
 import { UpsertPartnerComponent } from '@app/features/settings/partners/upsert-partner/upsert-partner.component';
-import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';

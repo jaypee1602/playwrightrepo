@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
+import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { MatChipsModule } from '@angular/material/chips';

@@ -1,7 +1,7 @@
 import { Observable } from 'rxjs';
 import { ChangeDetectorRef, Component, ElementRef } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   JournalEntry,
   CostCenter,
@@ -9,18 +9,17 @@ import {
   JournalEntryStatus,
   NodeTypeIds,
   Paging,
-} from '@app/core/models';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { JournalEntryService } from '@app/core/services';
+} from '@app/shared/models';
+import { ConfirmDialogService, JournalEntryService } from '@app/shared/services/local';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getJournalEntryPaging,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
+import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

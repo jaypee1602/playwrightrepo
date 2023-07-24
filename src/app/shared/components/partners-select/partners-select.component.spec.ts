@@ -1,0 +1,69 @@
+import { SharedTestModule } from '@app/shared/shared.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { ConfirmDialogService } from '@app/shared/services/local';
+
+import { By } from '@angular/platform-browser';
+import { fakeAsync, flush } from '@angular/core/testing';
+import { generateMockPartner } from '@app/shared/models';
+import { TranslateModule } from '@ngx-translate/core';
+import { PartnersSelectModule } from './partners-select.module';
+import { PartnersSelectComponent } from './partners-select.component';
+
+describe('PartnersSelectComponent', () => {
+  const createComponent = createComponentFactory({
+    component: PartnersSelectComponent,
+    imports: [PartnersSelectModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    mocks: [ConfirmDialogService],
+    declareComponent: false,
+  });
+
+  let spectator: Spectator<PartnersSelectComponent>;
+
+  const partner = generateMockPartner();
+
+  beforeEach(() => {
+    spectator = createComponent({
+      detectChanges: false, // skip initial change detection
+      props: { initialized: true },
+    });
+  });
+
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with isLoading=true', () => {
+    spectator.setInput({
+      isLoading: true,
+    });
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should see select options', fakeAsync(() => {
+    jest.spyOn(spectator.component.selectPartner, 'emit');
+
+    spectator.setInput('partners', [partner]);
+
+    const { debugElement } = spectator.fixture;
+    spectator.detectChanges();
+    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    matSelect.click();
+    spectator.detectChanges();
+
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(matOptions.length).toEqual(1);
+
+    const optionToClick = matOptions[0].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    flush();
+    expect(spectator.component.selectPartner.emit).toHaveBeenCalledTimes(1);
+
+    expect(spectator.fixture).toMatchSnapshot();
+  }));
+});
