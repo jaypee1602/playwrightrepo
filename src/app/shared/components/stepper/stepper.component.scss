@@ -71,7 +71,7 @@
       background-color: #18ed77;
     }
     &.completed:not(.selected):before {
-      font-family: icons;
+      font-family: icons, sans-serif;
     }
 
     &.completed:after {

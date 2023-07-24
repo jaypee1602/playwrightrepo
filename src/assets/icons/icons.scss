@@ -8,7 +8,7 @@ url("./icons.svg?441e89e64206c71748e6f20bc8b51d95#icons") format("svg");
 }
 
 i[class^="mi-"]:before, i[class*=" mi-"]:before {
-    font-family: icons !important;
+    font-family: icons, sans-serif !important;
     font-style: normal;
     font-weight: normal !important;
     font-variant: normal;
