@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { User, UserRights, UserRole } from '@app/core/models';
+import { User, UserRights, UserRole } from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { UsersState } from '@app/core/entities/users';
-import { getUserRightsById } from '@app/core/entities';
+import { UsersState } from '@app/store/entities/users';
+import { getUserRightsById } from '@app/store/entities';
 
 @UntilDestroy()
 @Component({

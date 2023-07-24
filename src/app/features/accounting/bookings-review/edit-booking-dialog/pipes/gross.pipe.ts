@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { JournalEntry } from '@app/core/models';
+import { JournalEntry } from '@app/shared/models';
 
 @Pipe({
   name: 'gross',

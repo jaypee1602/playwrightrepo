@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { ImportDatevComponent } from '@app/features/accounting/import-datev/import-datev.component';
 import { InformationUnitResolver } from '@app/shared/resolvers/informationUnit.resolver';
 import { InfoUnitDeactivateGuard } from '@app/shared/guards/inofo-unit.deactivate.guard';

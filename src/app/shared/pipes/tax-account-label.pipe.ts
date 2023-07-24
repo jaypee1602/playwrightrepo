@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TAX_ACCOUNT_GROUP_ID_TO_LABEL } from '@app/constants';
+import { TAX_ACCOUNT_GROUP_ID_TO_LABEL } from '@app/shared/constants';
 
 @Pipe({
   name: 'taxAccountLabel',

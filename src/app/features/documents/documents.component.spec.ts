@@ -1,12 +1,12 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { DocumentsGridComponent } from '@app/features/documents/documents-grid/documents-grid.component';
-import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
-import { StatusSelectModule } from '@app/components/status-select/status-select.module';
+import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
+import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
+import { StatusSelectModule } from '@app/shared/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { ScheduleGridModule } from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { DocumentsComponent } from './documents.component';

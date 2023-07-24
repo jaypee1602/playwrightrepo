@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
-import { CardViewModule } from '@app/components/card-view/card-view.module';
-import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
+import { PartnerFieldsModule } from '@app/shared/components/forms/partner-fields/partner-fields.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { PartnersComponent } from './partners.component';

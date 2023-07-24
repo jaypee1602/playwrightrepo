@@ -12,9 +12,9 @@ import {
   Self,
   ViewChild,
 } from '@angular/core';
-import { Account, AccountsGroup } from '@app/core/models';
+import { Account, AccountsGroup } from '@app/shared/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
-import { AccountService } from '@app/core/services';
+import { AccountService } from '@app/shared/services/local';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';

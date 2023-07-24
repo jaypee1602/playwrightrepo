@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { NodeTypeIds, RefObject } from '@app/core/models';
+import { NodeTypeIds, RefObject } from '@app/shared/models';
 import { Subject } from 'rxjs';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
-import { StoreService, RefObjectService } from '@app/core/services';
+import { LocalStoreService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
+import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 
 @UntilDestroy()
 @Component({
@@ -63,7 +62,7 @@ export class RefObjectSelectContainer implements OnInit {
   }
 
   constructor(
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
     private fb: FormBuilder,
     public refObjectService: RefObjectService,
     public confirmDialogService: ConfirmDialogService,

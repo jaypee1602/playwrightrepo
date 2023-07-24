@@ -6,8 +6,8 @@ import {
   JournalEntry,
   JournalEntrySourceType,
   JournalEntryStatus,
-} from '@app/core/models';
-import { JournalEntryTag } from '@app/constants';
+} from '@app/shared/models';
+import { JournalEntryTag } from '@app/shared/constants';
 
 @Pipe({
   name: 'journalEntryTag',

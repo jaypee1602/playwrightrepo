@@ -1,21 +1,21 @@
-import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { FilterNames, FilterSelectNames, routesList } from '@app/constants';
+import { SelectionModel } from '@angular/cdk/collections';
 import {
+  PartnerType,
+  InformationUnit,
+  InfoUnitStatusNumber,
   Category,
   FilterItemType,
   FilterType,
-  InfoUnitStatusNumber,
   InfoUnitStatusString,
-  InformationUnit,
-  PartnerType,
-} from '@app/core/models';
-import { UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+} from '@app/shared/models';
 import { Subject } from 'rxjs';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { UtilsService } from '@app/shared/services/local';
+import { FormControl, FormGroup } from '@angular/forms';
+import { FilterSelectNames, FilterNames, routesList } from '@app/shared/constants';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
 @Component({
   selector: 'do-documents-grid',

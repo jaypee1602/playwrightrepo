@@ -17,12 +17,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
-- feat: zahlen page: payments pagination [DWA-957]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents  [DWA-804]
+
+## [3.18.0] - 2023-07-23
+- feat: pagination for matching  and zahlen pages [DWA-957, DWA-932]
 
 ## [3.17.1] - 2023-07-13
 ### Fixed

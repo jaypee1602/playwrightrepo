@@ -4,7 +4,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { MatchingTransactionsGridComponent } from './matching-transactions-grid.component';
 
 describe('MatchingTransactionsGridComponent', () => {

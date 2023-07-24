@@ -1,13 +1,13 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TransactionsModule } from '@app/features/bank-accounting/transactions/transactions.module';
-import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
+import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { MatDialogModule } from '@angular/material/dialog';
-import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.module';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
@@ -17,7 +17,6 @@ import { JournalEntriesGridModule } from '@app/features/accounting/journal-entri
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { TransactionAssignsGridComponent } from './transaction-assign/transaction-assigns-grid/transaction-assigns-grid.component';
-import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
 
 describe('MatchingComponent', () => {
@@ -26,7 +25,7 @@ describe('MatchingComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
+      declarations: [MatchingComponent, TransactionAssignsGridComponent],
       imports: [
         HttpClientModule,
         RouterModule.forRoot([]),

@@ -1,0 +1,112 @@
+<mat-nav-list class="sidenav-menu">
+  <a mat-list-item disableRipple routerLink="/{{routesList.dashboard}}" routerLinkActive="active">
+    <span class="icon-holder">
+      <i class="mi-bar-chart-alt"></i>
+    </span>
+    <span translate>navigation.dashboard</span>
+  </a>
+
+  <a mat-list-item disableRipple routerLink="/{{routesList.unifiedProcessView}}"
+     [queryParams]="{ page: 0, size: 10 }"
+     routerLinkActive="active" queryParamsHandling="merge">
+    <span class="icon-holder">
+      <i class="mi-clipboard-check"></i>
+    </span>
+    <span translate>navigation.upv</span>
+  </a>
+
+  <mat-accordion>
+    <mat-expansion-panel #panel1 (afterExpand)="afterExpand(panel1)">
+      <mat-expansion-panel-header>
+        <span class="icon-holder">
+          <i class="mi-book"></i>
+        </span>
+        <span translate>navigation.accounting</span>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/accounting/{{routesList.manualBooking}}" routerLinkActive="active">
+          <span translate>navigation.manualBooking</span>
+        </a>
+        <a mat-list-item routerLink="/accounting/{{routesList.susa}}" routerLinkActive="active">
+          <span translate>navigation.susa</span>
+        </a>
+        <a mat-list-item routerLink="/accounting/{{routesList.bookingsReview}}" routerLinkActive="active">
+          <span translate>navigation.bookingsReview</span>
+        </a>
+        <a mat-list-item routerLink="/accounting/{{routesList.journalEntriesExport}}" routerLinkActive="active">
+          <span translate>navigation.journalEntriesExport</span>
+        </a>
+        <a mat-list-item routerLink="/accounting/{{routesList.importDatev}}" routerLinkActive="active">
+          <span translate>navigation.importDatev</span>
+        </a>
+      </mat-nav-list>
+    </mat-expansion-panel>
+    <mat-expansion-panel #panel2 (afterExpand)="afterExpand(panel2)">
+      <mat-expansion-panel-header>
+        <span class="icon-holder">
+         <i class="mi-credit-card"></i>
+        </span>
+        <span translate>navigation.bankAccounting</span>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.transactions}}" routerLinkActive="active">
+          <span translate>navigation.transactions</span>
+        </a>
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.notMatched}}" routerLinkActive="active">
+          <span translate>navigation.matching</span>
+        </a>
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.payInfoUnit}}" routerLinkActive="active">
+          <span translate>navigation.payInfoUnit</span>
+        </a>
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.payments}}" routerLinkActive="active">
+          <span translate>navigation.payments</span>
+        </a>
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.cashBooks}}" routerLinkActive="active">
+          <span translate>navigation.cashBooks</span>
+        </a>
+      </mat-nav-list>
+    </mat-expansion-panel>
+    <a mat-list-item disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
+      <span class="icon-holder">
+        <i class="mi-document-empty"></i>
+      </span>
+      <span translate>navigation.archive</span>
+    </a>
+    <mat-expansion-panel #panel3 (afterExpand)="afterExpand(panel3)">
+      <mat-expansion-panel-header>
+        <span class="icon-holder">
+          <i class="mi-settings"></i>
+        </span>
+        <span translate>navigation.settings</span>
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/settings/{{routesList.refObjects}}" routerLinkActive="active">
+          <span translate>navigation.refObjects</span>
+        </a>
+        <a mat-list-item routerLink="/settings/{{routesList.users}}" routerLinkActive="active">
+          <span translate>navigation.users</span>
+        </a>
+        <a mat-list-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active" *ngIf="isUserAdmin">
+          <span translate>navigation.usersRights</span>
+        </a>
+        <a mat-list-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active">
+          <span translate>navigation.partners</span>
+        </a>
+        <a mat-list-item routerLink="/settings/{{routesList.costCenters}}" routerLinkActive="active">
+          <span translate>navigation.costCenters</span>
+        </a>
+      </mat-nav-list>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <hr class="thin-hr">
+
+  <do-tenant-select
+    class="tenant-select"
+    *ngIf="tenants?.length > 1"
+    [isExpansionPanelView]="true"
+    [tenants]="tenants"
+    [selectedTenant]="selectedTenant"
+    (selectTenant)="selectTenant.emit($event)">
+  </do-tenant-select>
+</mat-nav-list>

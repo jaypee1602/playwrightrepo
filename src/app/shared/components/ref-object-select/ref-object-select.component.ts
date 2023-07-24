@@ -3,8 +3,8 @@ import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { RefObject } from '@app/core/models';
-import { FilterSelectNames } from '@app/constants';
+import { RefObject } from '@app/shared/models';
+import { FilterSelectNames } from '@app/shared/constants';
 
 @UntilDestroy()
 @Component({

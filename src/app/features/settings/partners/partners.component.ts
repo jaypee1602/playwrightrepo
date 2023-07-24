@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { PartnerService } from '@app/core/services';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { Partner } from '@app/core/models';
+import { PartnerService, ConfirmDialogService } from '@app/shared/services/local';
+import { Partner } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

@@ -1,4 +1,4 @@
-import { RefObjectService } from '@app/core/services';
+import { RefObjectService } from '@app/shared/services/local';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({

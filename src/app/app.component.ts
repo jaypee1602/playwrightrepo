@@ -1,22 +1,26 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderService, NotificationService, TasksNotificationsService } from '@app/core/services';
-import { State } from '@app/core/store';
-import { LanguageService } from '@app/shared/services/language/language.service';
+import {
+  LoaderService,
+  TasksNotificationsService,
+  NotificationService,
+  LanguageService,
+} from '@app/shared/services/local';
+import { State } from '@app/store';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
-import { FormWizardService } from './components/form-wizard/form-wizard.service';
-import { PaymentsLoad } from './core/entities/payments';
+import { ActionItemsFacadeService } from '@app/shared/services/facade';
+import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
+import { PaymentsLoad } from '@app/store/entities/payments';
 import {
   ActionItem,
   ActionItemStatusType,
   ActionItemsEnum,
   BankImportStatusesForWS,
-} from './core/models/actionItems.model';
-import { ActionItemsService } from './core/services/action-items.service';
-import { RxStompService } from './core/services/socket/rx-stomp.service';
-import { selectActionItems } from './core/store/action-items/action-items.selectors';
-import { FinApiService } from './shared/services/fin-api/fin-api.service';
+} from './shared/models/actionItems.model';
+import { FinApiService } from './shared/services/local';
+import { selectActionItems } from './store/action-items/action-items.selectors';
+import { RxStompService } from './shared/services/socket/rx-stomp.service';
 
 @Component({
   selector: 'do-root',
@@ -31,7 +35,7 @@ export class AppComponent implements OnInit {
     private rxStompService: RxStompService,
     private tasksNotificationsService: TasksNotificationsService,
     private finApiService: FinApiService,
-    private actionItemsService: ActionItemsService,
+    private actionItemsService: ActionItemsFacadeService,
     private store: Store<State>,
     private notificationService: NotificationService,
     private formWizardService: FormWizardService,

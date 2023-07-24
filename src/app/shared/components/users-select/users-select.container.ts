@@ -1,0 +1,34 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { UserService } from '@app/shared/services/local/user.service';
+import { User } from '@app/shared/models';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
+
+@Component({
+  selector: 'do-users-select-container',
+  templateUrl: './users-select.container.html',
+})
+export class UsersSelectContainer {
+  users$: Observable<User[]>;
+
+  isLoading$: Observable<boolean>;
+
+  @Input() selectedUserIds: number[];
+
+  @Input() title: string;
+
+  @Input() multiple: boolean;
+
+  @Input() openChanges: Subject<string>;
+
+  @Input() isEmptyValue: boolean;
+
+  @Input() appearance: MatFormFieldAppearance;
+
+  @Output() selectUsers = new EventEmitter<User[] | User>();
+
+  constructor(private readonly userService: UserService) {
+    this.users$ = this.userService.user$;
+    this.isLoading$ = this.userService.isLoading$;
+  }
+}

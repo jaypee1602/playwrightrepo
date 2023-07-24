@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
+import { EditBookingDialogData } from '@app/shared/models';
 
 @Component({
   selector: 'do-history-information',

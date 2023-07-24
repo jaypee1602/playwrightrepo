@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { User } from '@app/core/models';
+import { User } from '@app/shared/models';
 
 @Pipe({
   name: 'userInitials',

@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TAX_ACCOUNT_NUMBERS } from '@app/constants';
-import { Position } from '@app/core/models';
-import { AccountService } from '@app/core/services';
+import { TAX_ACCOUNT_NUMBERS } from '@app/shared/constants';
+import { Position } from '@app/shared/models';
+import { AccountService } from '@app/shared/services/local';
 import { Observable, of } from 'rxjs';
 
 @Pipe({

@@ -3,7 +3,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/core/models';
+import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/shared/models';
 import { Subject, merge } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { startWith, tap } from 'rxjs/operators';

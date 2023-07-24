@@ -1,4 +1,4 @@
-import { LanguageService } from '@app/shared/services/language/language.service';
+import { LanguageService } from '@app/shared/services/local';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Component, Input } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';

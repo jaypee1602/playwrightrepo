@@ -1,6 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Pipe, PipeTransform } from '@angular/core';
-import { PARTNER_PANEL_NAMES } from '@app/constants';
+import { PARTNER_PANEL_NAMES } from '@app/shared/constants';
 
 @Pipe({
   name: 'partnerPanelName',
