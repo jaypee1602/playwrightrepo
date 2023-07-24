@@ -1,4 +1,10 @@
-import { PaymentAccountType, LineItem, Pageable } from '@app/shared/models/index';
+import {
+  PaymentAccountType,
+  LineItem,
+  Pageable,
+  JournalEntry,
+  PaymentInstance,
+} from '@app/shared/models/index';
 import { components } from './openapi';
 
 export type InformationUnitDTO = components['schemas']['InformationUnitDTO'];
@@ -24,6 +30,19 @@ export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
   preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
   regularPaymentInstanceId?: number;
+}
+
+interface EditBookingInformationUnit extends InformationUnit {
+  journalEntries?: JournalEntry[];
+}
+export interface EditBookingDialogData {
+  dateType: string;
+  refObjectId: number;
+  journalEntry: JournalEntry;
+  disableNextNavigation?: boolean;
+  disablePrevNavigation?: boolean;
+  paymentInstances: PaymentInstance[];
+  informationUnit: EditBookingInformationUnit;
 }
 
 export enum InfoUnitStatus {

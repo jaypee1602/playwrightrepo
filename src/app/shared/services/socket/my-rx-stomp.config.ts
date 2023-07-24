@@ -25,7 +25,7 @@ export const myRxStompConfig: RxStompConfig = {
   // Skip this key to stop logging to console
   debug: (msg: string): void => {
     if (isDevMode()) {
-      console.log(new Date(), msg);
+      // console.log(new Date(), msg);
     }
   },
 };

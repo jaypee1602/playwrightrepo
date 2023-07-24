@@ -41,7 +41,7 @@ export class TasksNotificationsService {
     if (needsAssign) {
       this.addTask({
         title: this.translateService.instant('tasksNotifications.assignRefObject.title'),
-        url: `/settings/${routesList.payments}`,
+        url: `/bank-accounting/${routesList.payments}`,
         text: this.translateService.instant('tasksNotifications.assignRefObject.text'),
       });
     } else {

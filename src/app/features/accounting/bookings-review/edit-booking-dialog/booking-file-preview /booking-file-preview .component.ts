@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { InformationUnit } from '@app/shared/models';
+import { EditBookingDialogData, InformationUnit } from '@app/shared/models';
 import { InfoUnitService } from '@app/shared/services/local';
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({
   selector: 'do-booking-file-preview',

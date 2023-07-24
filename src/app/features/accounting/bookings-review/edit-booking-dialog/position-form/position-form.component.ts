@@ -20,6 +20,7 @@ import {
   Account,
   Categories,
   CostCenter,
+  EditBookingDialogData,
   InformationUnit,
   JournalEntry,
   JournalEntrySourceType,
@@ -36,13 +37,9 @@ import {
   RefObjectService,
 } from '@app/shared/services/local';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
-// eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
-// eslint-disable-next-line import/no-cycle
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
-// eslint-disable-next-line import/no-cycle
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()

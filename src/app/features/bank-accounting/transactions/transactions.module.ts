@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
-import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TaxAccountsSelectModule } from '@app/shared/components/tax-accounts-select/tax-accounts-select.module';
 import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';

@@ -125,7 +125,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     sortDirection: string;
   }>();
 
-  @Output() onFilter = new EventEmitter<FilterValue>();
+  @Output() filterEmit = new EventEmitter<FilterValue>();
 
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
@@ -432,7 +432,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
       this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     }
     if (emit) {
-      this.onFilter.emit(this.filterValues);
+      this.filterEmit.emit(this.filterValues);
     }
   }
 

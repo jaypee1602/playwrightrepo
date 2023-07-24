@@ -58,10 +58,10 @@
         <a mat-list-item routerLink="/bank-accounting/{{routesList.payInfoUnit}}" routerLinkActive="active">
           <span translate>navigation.payInfoUnit</span>
         </a>
-        <a mat-list-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active">
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.payments}}" routerLinkActive="active">
           <span translate>navigation.payments</span>
         </a>
-        <a mat-list-item routerLink="/settings/{{routesList.cashBooks}}" routerLinkActive="active">
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.cashBooks}}" routerLinkActive="active">
           <span translate>navigation.cashBooks</span>
         </a>
       </mat-nav-list>
@@ -89,17 +89,11 @@
         <a mat-list-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active" *ngIf="isUserAdmin">
           <span translate>navigation.usersRights</span>
         </a>
-        <a mat-list-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active">
-          <span translate>navigation.payments</span>
-        </a>
         <a mat-list-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active">
           <span translate>navigation.partners</span>
         </a>
         <a mat-list-item routerLink="/settings/{{routesList.costCenters}}" routerLinkActive="active">
           <span translate>navigation.costCenters</span>
-        </a>
-        <a mat-list-item routerLink="/settings/{{routesList.cashBooks}}" routerLinkActive="active">
-          <span translate>navigation.cashBooks</span>
         </a>
       </mat-nav-list>
     </mat-expansion-panel>

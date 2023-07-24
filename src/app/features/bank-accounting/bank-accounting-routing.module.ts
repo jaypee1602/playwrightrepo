@@ -1,8 +1,10 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { CashBooksComponent } from '@app/features/bank-accounting/cash-books/cash-books.component';
+import { PaymentsComponent } from '@app/features/bank-accounting/payments/payments.component';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
-import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
+import { CashBookDetailsComponent } from './cash-books/cash-book-details/cash-book-details.component';
 import { TransactionsContainer } from './transactions/transactions.container';
 
 const routes: Routes = [
@@ -23,6 +25,15 @@ const routes: Routes = [
         component: PayInfoUnitComponent,
       },
       {
+        path: routesList.cashBooks,
+        component: CashBooksComponent,
+      },
+      {
+        path: routesList.payments,
+        component: PaymentsComponent,
+        canDeactivate: ['canDeactivatePayments'],
+      },
+      {
         path: routesList.cashBookDetails,
         component: CashBookDetailsComponent,
       },
@@ -33,5 +44,11 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
+  providers: [
+    {
+      provide: 'canDeactivatePayments',
+      useValue: (component: PaymentsComponent) => component.confirmRedirect(),
+    },
+  ],
 })
 export class BankAccountingRoutingModule {}

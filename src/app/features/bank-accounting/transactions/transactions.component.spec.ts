@@ -6,7 +6,7 @@ import { TransactionsGridComponent } from '@app/features/bank-accounting/transac
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.module';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';

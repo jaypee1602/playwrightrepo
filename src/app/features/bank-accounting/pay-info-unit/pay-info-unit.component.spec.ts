@@ -6,7 +6,7 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
-import { PaymentsModule } from '@app/features/settings/payments/payments.module';
+import { PaymentsModule } from '@app/features/bank-accounting/payments/payments.module';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';

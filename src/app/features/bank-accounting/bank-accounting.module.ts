@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CashBooksModule } from '@app/features/bank-accounting/cash-books/cash-books.module';
+import { PaymentsModule } from '@app/features/bank-accounting/payments/payments.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { BankAccountingRoutingModule } from './bank-accounting-routing.module';
 import { MatchingModule } from './matching/matching.module';
 import { PayInfoUnitModule } from './pay-info-unit/pay-info-unit.module';
-import { CashBookDetailsModule } from './cash-book-details/cash-book-details.module';
+import { CashBookDetailsModule } from './cash-books/cash-book-details/cash-book-details.module';
 
 @NgModule({
   declarations: [],
@@ -15,6 +17,8 @@ import { CashBookDetailsModule } from './cash-book-details/cash-book-details.mod
     MatchingModule,
     PayInfoUnitModule,
     CashBookDetailsModule,
+    CashBooksModule,
+    PaymentsModule,
   ],
 })
 export class BankAccountingModule {}

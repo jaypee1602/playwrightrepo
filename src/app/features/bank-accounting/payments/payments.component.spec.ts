@@ -2,7 +2,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
-import { PaymentsGridComponent } from '@app/features/settings/payments/payments-grid/payments-grid.component';
+import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';

@@ -12,7 +12,7 @@ import { NumberInputModule } from '../number-input/number-input.module';
 import { TaxAccountsSelectModule } from '../tax-accounts-select/tax-accounts-select.module';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
 import { BankImportComponent } from './bank-import/bank-import.component';
-import { CompleteStepomponent } from './complete-step/complete-step.component';
+import { CompleteStepComponent } from './complete-step/complete-step.component';
 import { CreateRefObjectComponent } from './create-ref-object/create-ref-object.component';
 import { CreateUserComponent } from './create-user/create-user.component';
 import { FormWizardComponent } from './form-wizard.component';
@@ -26,7 +26,7 @@ const COMPONENTS = [
   CreateUserComponent,
   BankAssignComponent,
   BankAccessComponent,
-  CompleteStepomponent,
+  CompleteStepComponent,
 ];
 
 @NgModule({

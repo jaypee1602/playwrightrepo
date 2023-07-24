@@ -13,7 +13,7 @@ import { UntilDestroy } from '@ngneat/until-destroy';
   templateUrl: './complete-step.component.html',
   styleUrls: ['./complete-step.component.scss'],
 })
-export class CompleteStepomponent {
+export class CompleteStepComponent {
   public readonly messageTypes = MessageTypes;
 
   public readonly routesList = routesList;

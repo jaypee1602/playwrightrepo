@@ -1,17 +1,14 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { TaxAccountGroup, TaxAccountGroupType } from '@app/shared/models';
-import { BookingCalculationService, AccountService } from '@app/shared/services/local';
+import { AccountService } from '@app/shared/services/local';
 import currency from 'currency.js';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PositionService {
-  constructor(
-    private accountService: AccountService,
-    private bookingCalculationService: BookingCalculationService,
-  ) {}
+  constructor(private accountService: AccountService) {}
 
   public formPositions: FormGroup;
 

@@ -330,7 +330,14 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   public setDefaultTaxValue(i: number) {
-    const value = this.isRefObjectTypePerson ? null : this.isIncomingInvoice ? 'I_0' : 'O_0';
+    let value;
+
+    if (this.isRefObjectTypePerson) {
+      value = null;
+    } else {
+      value = this.isIncomingInvoice ? 'I_0' : 'O_0';
+    }
+
     this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
   }
 

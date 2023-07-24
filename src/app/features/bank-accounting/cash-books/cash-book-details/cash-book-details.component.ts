@@ -14,7 +14,7 @@ import { DATE_FORMATS } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '@app/store/bank-accounting';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/cancel-transaction-dialog.component';
-import * as actions from '../../../store/bank-accounting/bank-accounting.actions';
+import * as actions from '../../../../store/bank-accounting/bank-accounting.actions';
 
 @UntilDestroy()
 @Component({

@@ -4,8 +4,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
-// eslint-disable-next-line import/no-cycle
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
+import { EditBookingDialogData } from '@app/shared/models';
 
 @Component({
   selector: 'do-booking-information',

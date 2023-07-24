@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import {
+  EditBookingDialogData,
   JournalEntry,
   JournalEntrySourceType,
   PaymentInstance,
   PaymentInstanceTypes,
 } from '@app/shared/models';
-// eslint-disable-next-line import/no-cycle
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
 
 @Component({
   selector: 'do-month-tabs',
