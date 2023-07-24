@@ -80,7 +80,7 @@ export class CreateUserComponent implements OnInit {
   }
 
   showRemove() {
-    return true || this.form.get('users').value.length > 1;
+    return this.form.get('users').value.length > 1;
   }
 
   onSelectUser(users: User[]) {

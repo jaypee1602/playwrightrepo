@@ -4,7 +4,6 @@ import { NavigationComponent } from '@app/shared/components/navigation/navigatio
 import { AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
 import { routesList } from './shared/constants';
 import { UnifiedProcessViewComponent } from './features/unified-process-view/unifiedProcessView.component';
-// import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';

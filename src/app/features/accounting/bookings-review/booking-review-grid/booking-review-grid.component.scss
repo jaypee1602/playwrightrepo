@@ -125,12 +125,19 @@ table {
       height: 10px;
     }
 
-    td {
+    th {
       width: 100%;
       max-width: 100%;
+      text-align: center;
+      line-height: 0.9;
+      font-weight: 400;
 
       &:nth-child(1) {
         max-width: 100%;
+      }
+
+      div {
+        display: inline-block;
       }
     }
 }
