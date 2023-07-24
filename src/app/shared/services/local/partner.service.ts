@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { UtilsService } from '@app/shared/services/local/utils.service';
-import { getPartnersAll, getPartnersIsLoading, getCreditorsAll, getDebtorsAll } from '@app/core/entities';
-import { PartnersActions } from '@app/core/entities/partners';
+import { getPartnersAll, getPartnersIsLoading, getCreditorsAll, getDebtorsAll } from '@app/store/entities';
+import { PartnersActions } from '@app/store/entities/partners';
 import { catchError, map } from 'rxjs/operators';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TypedAction } from '@ngrx/store/src/models';
-import { PartnersApiService, ApiService } from '@app/shared/services/api';
+import { PartnersApiService, GeneralApiService } from '@app/shared/services/api';
 import { Partner, PartnerType } from '../../models';
 
 @Injectable({
@@ -30,7 +30,7 @@ export class PartnerService {
   constructor(
     private utilsService: UtilsService,
     private store: Store<State>,
-    private apiService: ApiService,
+    private apiService: GeneralApiService,
     private partnersApiService: PartnersApiService,
   ) {
     this.isLoading$ = this.store.select(getPartnersIsLoading);

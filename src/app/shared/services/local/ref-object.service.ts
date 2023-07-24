@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { UtilsService, StoreService } from '@app/shared/services/local';
+import { State } from '@app/store';
+import { UtilsService, LocalStoreService } from '@app/shared/services/local';
 import { RefObjectsApiService } from '@app/shared/services/api';
 
 import {
@@ -17,16 +17,16 @@ import {
   getRefObjectErningsAmountsCalculationLoading,
   getRefObjectAssetsAmountsCalculation,
   getRefObjectAssetsAmountsCalculationLoading,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import {
   clearRefObjectAmountsCalculation,
   loadRefObjectAmountsCalculation,
   loadRefObjectAssetsAmountsCalculation,
   loadRefObjectErningsAmountsCalculation,
   RefObjActions,
-} from '@app/core/entities/refObjects';
+} from '@app/store/entities/refObjects';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
-import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
+import { RefObjectAmountTypes } from '@app/features/dashboard/dashboard.constants';
 import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
 import {
   NodeTypeIds,
@@ -54,7 +54,7 @@ export class RefObjectService {
     private utilsService: UtilsService,
     private store: Store<State>,
     private refObjectsApiService: RefObjectsApiService,
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
   ) {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     this.isLoadingRefObjAccounts$ = this.store.select(getRefObjectsAccountsLoading);

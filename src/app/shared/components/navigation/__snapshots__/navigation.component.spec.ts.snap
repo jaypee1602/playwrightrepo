@@ -1,0 +1,316 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NavigationComponent should match snapshot without params 1`] = `
+<do-navigation
+  __ngContext__={[Function Number]}
+  authFacadeService={[Function AuthFacadeService]}
+  breakpointObserver={[Function BreakpointObserver]}
+  confirmDialogService={[Function ConfirmDialogService]}
+  drawer={[Function ElementRef]}
+  formWizardService={[Function FormWizardService]}
+  isHandset$={[Function Observable]}
+  isMyUserAdmin="null"
+  isUserAdmin$={[Function Store]}
+  refObjectService={[Function RefObjectService]}
+  router={[Function Router]}
+  routesList={[Function Object]}
+  selectedTenant="null"
+  store={[Function Store]}
+  tenantList={[Function Array]}
+  tenantsService={[Function TenantsService]}
+  user$={[Function BehaviorSubject]}
+  userService={[Function UserService]}
+>
+  <div
+    class="wrap-container"
+  >
+    <mat-sidenav-container
+      class="sidenav-container"
+    >
+      <mat-sidenav
+        class="sidenav"
+        fixedinviewport=""
+        fixedtopgap="60"
+        position="end"
+        role="navigation"
+      >
+        <div
+          class="sidenav-upload"
+        >
+          <do-file-upload-container
+            class="file-upload file-upload-md"
+          >
+            <button
+              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
+              disableripple=""
+              mat-button=""
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <mat-icon
+                  aria-hidden="true"
+                  class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color"
+                  data-mat-icon-type="font"
+                  role="img"
+                >
+                  add
+                </mat-icon>
+                <span
+                  translate=""
+                >
+                  labels.uploadDocument
+                </span>
+              </span>
+              <span
+                class="mat-ripple mat-button-ripple"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+          </do-file-upload-container>
+        </div>
+        <do-sidenav-menu />
+        <do-profile-inline
+          class="profile-inline"
+        />
+      </mat-sidenav>
+      <mat-sidenav-content>
+        <header
+          class="header"
+        >
+          <mat-toolbar
+            class="mat-toolbar mat-primary mat-toolbar-single-row"
+            color="primary"
+          >
+            <div
+              class="logo"
+            >
+              <a
+                href="/dashboard"
+              >
+                <img
+                  alt="do24"
+                  src="../../../../assets/icons/logo.svg"
+                />
+              </a>
+            </div>
+            <div
+              class="menu-holder"
+            >
+              <div
+                class="menu"
+              >
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/dashboard"
+                  mat-button=""
+                  routerlinkactive="active"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.dashboard
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/upv?page=0&size=10"
+                  mat-button=""
+                  queryparamshandling="merge"
+                  routerlinkactive="active"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.upv
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+                <button
+                  aria-haspopup="menu"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.accounting
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
+                <button
+                  aria-haspopup="menu"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.bankAccounting
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/archive"
+                  mat-button=""
+                  routerlinkactive="active"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.archive
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+              </div>
+            </div>
+            <div
+              class="nav-right"
+            >
+              <do-file-upload-container
+                class="file-upload"
+              >
+                <button
+                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      labels.uploadDocument
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+              </do-file-upload-container>
+              <do-button
+                aria-haspopup="menu"
+                class="mat-menu-trigger"
+                type="settings"
+              >
+                <button
+                  aria-describedby="cdk-describedby-message-a-4-5"
+                  cdk-describedby-host="a-4"
+                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                  mat-icon-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <i
+                      class="mi-settings"
+                    />
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+              </do-button>
+              <mat-menu>
+              </mat-menu>
+              <do-profile
+                class="profile"
+              >
+                <div
+                  aria-haspopup="menu"
+                  class="mat-menu-trigger avatar"
+                  style="background: rgb(204, 102, 102); color: white;"
+                >
+                </div>
+                <mat-menu>
+                </mat-menu>
+              </do-profile>
+            </div>
+          </mat-toolbar>
+        </header>
+        <div
+          class="main-container"
+        >
+          <router-outlet />
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</do-navigation>
+`;

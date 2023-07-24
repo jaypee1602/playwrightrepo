@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { DateTypes, JournalEntry } from '@app/shared/models';
 
 import {
@@ -9,7 +9,7 @@ import {
   getFilteredJournalEntry,
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { Observable } from 'rxjs/internal/Observable';
 
 declare interface JournalEntryQueryDescriptor {

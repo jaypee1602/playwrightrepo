@@ -6,7 +6,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { InfoUnitSummaryService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 

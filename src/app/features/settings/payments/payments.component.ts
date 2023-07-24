@@ -1,22 +1,22 @@
 import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
-import { NotificationService, StoreService, ConfirmDialogService } from '@app/shared/services/local';
-import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
-import { isMyUserAdmin } from '@app/core/store/my-user';
+import { NotificationService, LocalStoreService, ConfirmDialogService } from '@app/shared/services/local';
+import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/store/entities';
+import { isMyUserAdmin } from '@app/store/my-user';
 import {
   getIsLoadingBankData,
   getIsLoadingRefreshAllConnections,
   getIsLoadingRefreshConnection,
-} from '@app/features/settings/payments/payments.selectors';
+} from '@app/store/banks/banks.selectors';
 import { BankAccount } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
-import { BankFacadeService } from './services/bank/bank-facade.service';
+import { BankFacadeService } from '@app/shared/services/facade';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -70,7 +70,7 @@ export class PaymentsComponent {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     private bankFacadeService: BankFacadeService,

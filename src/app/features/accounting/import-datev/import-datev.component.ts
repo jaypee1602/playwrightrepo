@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   EntityActions,
   getImportData,
@@ -14,12 +14,12 @@ import {
   getImportContainerIsCreating,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
 import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
-import { ApiService } from '@app/shared/services/api';
+import { GeneralApiService } from '@app/shared/services/api';
 import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
@@ -100,7 +100,7 @@ export class ImportDatevComponent {
     private dialog: MatDialog,
     private store: Store<State>,
     private fb: FormBuilder,
-    private apiService: ApiService,
+    private apiService: GeneralApiService,
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
   ) {

@@ -3,18 +3,18 @@ import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CashBook, CashBookTransaction } from '@app/shared/models';
-import { getCashBookById, getCashBooksAll } from '@app/core/entities';
-import { CashBooksActions } from '@app/core/entities/cashBooks';
+import { getCashBookById, getCashBooksAll } from '@app/store/entities';
+import { CashBooksActions } from '@app/store/entities/cashBooks';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '@app/store/bank-accounting';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/cancel-transaction-dialog.component';
-import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '../bank-accounting.selectors';
-import * as actions from '../bank-accounting.actions';
+import * as actions from '../../../store/bank-accounting/bank-accounting.actions';
 
 @UntilDestroy()
 @Component({

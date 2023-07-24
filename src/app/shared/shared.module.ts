@@ -1,5 +1,5 @@
 /* eslint-disable max-classes-per-file */
-import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
+import { getUsersAll, getUsersIsLoading } from '@app/store/entities';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { CommonModule, APP_BASE_HREF } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
@@ -53,7 +53,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 // deps for tests
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { provideMockStore } from '@ngrx/store/testing';

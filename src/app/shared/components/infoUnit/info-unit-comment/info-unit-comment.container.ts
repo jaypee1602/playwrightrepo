@@ -1,0 +1,56 @@
+import { Component, Input } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Store } from '@ngrx/store';
+import { State } from '@app/store';
+import { Observable } from 'rxjs';
+import * as actions from '@app/store/unified-process-view/unifiedProcessView.actions';
+import {
+  getIsCreatingComment,
+  getComments,
+  getIsBusy,
+} from '@app/store/unified-process-view/unifiedProcessView.selectors';
+import { InformationUnit, InformationUnitComment } from '@app/shared/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { CommentDialogComponent } from './comment-dialog/comment-dialog.component';
+
+@UntilDestroy()
+@Component({
+  selector: 'do-infoUnit-comment-container',
+  templateUrl: './info-unit-comment.container.html',
+  styleUrls: ['./info-unit-comment.container.scss'],
+})
+export class InfoUnitCommentContainer {
+  @Input() infoUnit: InformationUnit;
+
+  comments$: Observable<InformationUnitComment[]>;
+
+  constructor(private dialog: MatDialog, private readonly store: Store<State>) {
+    this.comments$ = this.store.select(getComments);
+  }
+
+  openDialog(): void {
+    const infoUnitId = this.infoUnit.id;
+    const dialogRef = this.dialog.open(CommentDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+      data: {
+        comments$: this.comments$,
+        isBusy$: this.store.select(getIsBusy),
+        isCreating$: this.store.select(getIsCreatingComment),
+      },
+    });
+
+    const subscriptionClick = dialogRef.componentInstance.saveClick
+      .pipe(untilDestroyed(this))
+      .subscribe((commentText) => {
+        this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
+      });
+    const subscriptionClose = dialogRef
+      .afterClosed()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        subscriptionClick.unsubscribe();
+        subscriptionClose.unsubscribe();
+      });
+  }
+}

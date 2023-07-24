@@ -6,7 +6,7 @@ import { CashBook, generateMockCashBooks } from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { CashBooksGridComponent } from './cash-books-grid.component';
 

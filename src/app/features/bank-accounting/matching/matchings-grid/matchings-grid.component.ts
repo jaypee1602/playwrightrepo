@@ -5,9 +5,13 @@ import { InformationUnit, Matching, Transaction } from '@app/shared/models';
 import { MATCHING_DIFFERENCE_I18N_NAME } from '@app/shared/constants';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable } from 'rxjs';
-import { EntityActions, getIsLoadingMatchingTransactions, getMatchingTransactions } from '@app/core/entities';
+import {
+  EntityActions,
+  getIsLoadingMatchingTransactions,
+  getMatchingTransactions,
+} from '@app/store/entities';
 
 @Component({
   selector: 'do-matchings-grid',

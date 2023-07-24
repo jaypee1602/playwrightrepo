@@ -15,12 +15,12 @@ import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
 import { Actions, ofType } from '@ngrx/effects';
-import { EntityActions } from '@app/core/entities';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { EntityActions } from '@app/store/entities';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';

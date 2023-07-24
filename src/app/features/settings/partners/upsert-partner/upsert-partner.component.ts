@@ -1,4 +1,4 @@
-import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/partner-fields.container';
+import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Partner, PartnerType } from '@app/shared/models';
 

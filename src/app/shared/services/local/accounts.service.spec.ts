@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { AccountService } from './accounts.service';
 
 describe('AccountService', () => {

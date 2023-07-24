@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   EntityActions,
   getFilteredMatching,
@@ -8,7 +8,7 @@ import {
   getMatchingsIsLoading,
   getFilteredTransaction,
   getTransactionAssignsAll,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { Matching, TransactionAssign } from '@app/shared/models';
 import { map, Observable } from 'rxjs';
 

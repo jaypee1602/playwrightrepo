@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 
-import { MonthSelectModule } from '@app/components/month-select/month-select.module';
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
-import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
-import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
+import { MonthSelectModule } from '@app/shared/components/month-select/month-select.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
+import { TaxAccountsSelectModule } from '@app/shared/components/tax-accounts-select/tax-accounts-select.module';
+import { CostCentersSelectModule } from '@app/shared/components/cost-center-select/cost-centers-select.module';
 
 import { SharedModule } from '@app/shared/shared.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';

@@ -3,8 +3,8 @@ import { CanActivate, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 import { map, take } from 'rxjs/operators';
-import { State } from '@app/core/store';
-import { isMyUserAdmin } from '@app/core/store/my-user';
+import { State } from '@app/store';
+import { isMyUserAdmin } from '@app/store/my-user';
 import { routesList } from '@app/shared/constants';
 
 @Injectable()

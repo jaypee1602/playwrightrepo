@@ -3,7 +3,7 @@ import { NodeTypeIds, RefObject } from '@app/shared/models';
 import { Subject } from 'rxjs';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
-import { StoreService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
+import { LocalStoreService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
@@ -62,7 +62,7 @@ export class RefObjectSelectContainer implements OnInit {
   }
 
   constructor(
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
     private fb: FormBuilder,
     public refObjectService: RefObjectService,
     public confirmDialogService: ConfirmDialogService,

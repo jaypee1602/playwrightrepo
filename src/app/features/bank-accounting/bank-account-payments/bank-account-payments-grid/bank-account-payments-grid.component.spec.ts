@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
+import { PositionsGridModule } from '@app/shared/components/positions-grid/positions-grid.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';

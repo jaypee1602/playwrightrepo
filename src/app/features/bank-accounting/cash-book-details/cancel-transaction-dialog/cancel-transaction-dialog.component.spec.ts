@@ -1,5 +1,5 @@
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
+import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslateModule } from '@ngx-translate/core';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog.component';

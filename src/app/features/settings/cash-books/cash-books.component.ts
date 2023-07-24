@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { CashBooksActions } from '@app/core/entities/cashBooks';
-import { getCashBooksAll, getCashBooksIsLoading } from '@app/core/entities';
+import { CashBooksActions } from '@app/store/entities/cashBooks';
+import { getCashBooksAll, getCashBooksIsLoading } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { CashBook, NodeTypeIds, RefObject } from '@app/shared/models';
 import { MatDialog } from '@angular/material/dialog';

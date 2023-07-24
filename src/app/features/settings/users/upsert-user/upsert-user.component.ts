@@ -3,9 +3,9 @@ import { User } from '@app/shared/models';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
-import { getUserEmailExists } from '@app/core/entities';
+import { getUserEmailExists } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

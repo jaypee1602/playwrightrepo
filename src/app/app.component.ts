@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { LoaderService, TasksNotificationsService, LanguageService } from '@app/shared/services/local';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
 import { ActionItemsFacadeService } from '@app/shared/services/facade';
 import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './shared/models/actionItems.model';
 import { FinApiService } from './shared/services/local';
-import { selectActionItems } from './core/store/action-items/action-items.selectors';
+import { selectActionItems } from './store/action-items/action-items.selectors';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
 
 @Component({

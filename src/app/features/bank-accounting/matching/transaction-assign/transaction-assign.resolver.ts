@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Resolve } from '@angular/router';
-import { EntityActions, getTransactionAssignsIsLoading } from '@app/core/entities';
-import { State } from '@app/core/store';
+import { EntityActions, getTransactionAssignsIsLoading } from '@app/store/entities';
+import { State } from '@app/store';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { take } from 'rxjs/operators';

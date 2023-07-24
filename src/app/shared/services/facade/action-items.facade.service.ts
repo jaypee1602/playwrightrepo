@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Store } from '@ngrx/store';
-import { ActionItemsLoad, ActionItemsTriggerBankLogin } from '../../../core/store/action-items';
+import { ActionItemsLoad, ActionItemsTriggerBankLogin } from '../../../store/action-items';
 
 @Injectable({
   providedIn: 'root',

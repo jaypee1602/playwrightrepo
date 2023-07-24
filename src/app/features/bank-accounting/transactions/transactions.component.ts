@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable, Subject } from 'rxjs';
 import {
   EntityActions,
@@ -8,7 +8,7 @@ import {
   getTransactionsIsLoading,
   getTransactionsAll,
   getPaymentsAll,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import {
   Paging,
   PaymentAccountObj,

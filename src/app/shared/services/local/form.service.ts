@@ -17,7 +17,7 @@ import {
   PaymentInstanceTypes,
 } from '@app/shared/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
-import { YEARS_LIST } from '@app/components/month-select/month-select.component';
+import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
 import { AccountService, BookingCalculationService } from '@app/shared/services/local';
 import { RefObjectService } from './ref-object.service';
 

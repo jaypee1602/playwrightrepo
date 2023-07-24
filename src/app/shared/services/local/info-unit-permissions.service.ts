@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { getMyUserRights } from '@app/core/store/my-user';
+import { getMyUserRights } from '@app/store/my-user';
 import { BehaviorSubject } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   RIGHTS_FOR_ASCERTAINMENT,
   RIGHTS_FOR_VALIDATE,

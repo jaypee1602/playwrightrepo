@@ -4,14 +4,14 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   getBookingAccounts,
   getRefObjectsAccountsLoading,
   getCommonAccounts,
   getCommonAccountsLoading,
   getTaxAccounts,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import {
   Account,
   TaxAccountPositionsDescriptor,

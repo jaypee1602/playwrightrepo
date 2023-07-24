@@ -1,8 +1,8 @@
 import { Directive, HostListener, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { NotificationService } from '@app/shared/services/local/notification.service';
-import { BankService } from '@app/features/settings/payments/services/bank/bank.service';
+import { BankApiService } from '@app/shared/services/api';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { take } from 'rxjs/operators';
 
@@ -54,12 +54,12 @@ export class ImportBankDirective implements OnInit, OnDestroy {
   }
 
   constructor(
-    private bankService: BankService,
+    private bankService: BankApiService,
     private route: ActivatedRoute,
     private router: Router,
     private notificationService: NotificationService,
     private finApiService: FinApiService,
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
   ) {}
 
   ngOnDestroy(): void {

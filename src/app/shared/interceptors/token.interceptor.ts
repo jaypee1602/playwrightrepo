@@ -11,10 +11,10 @@ import {
 import { tap, map, switchMap, filter, first } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { AuthService } from '@app/auth/services/auth.service';
 import { environment } from '../../../environments/environment';
-import * as fromAuth from '../../core/store/auth';
+import * as fromAuth from '../../store/auth';
 
 /**
  * This class implements an interceptor for API calls providing authorization. It
@@ -24,7 +24,7 @@ import * as fromAuth from '../../core/store/auth';
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
   constructor(
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
     private authService: AuthService,
     public store: Store<fromAuth.AuthState>,
   ) {}

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
-import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { SharedModule } from '@app/shared/shared.module';
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { PaymentsGridComponent } from './payments-grid/payments-grid.component';

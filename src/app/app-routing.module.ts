@@ -1,16 +1,15 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { NavigationComponent } from '@app/components/navigation/navigation.component';
+import { NavigationComponent } from '@app/shared/components/navigation/navigation.component';
 import { AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
 import { routesList } from './shared/constants';
-import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
+import { UnifiedProcessViewComponent } from './features/unified-process-view/unifiedProcessView.component';
 // import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
 import { InfoUnitStatusString } from './shared/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
-import { OldDashboardComponent } from './features/dashboard/dashboard.component';
 
 const routes: Routes = [
   {
@@ -23,15 +22,9 @@ const routes: Routes = [
         redirectTo: routesList.dashboard,
         pathMatch: 'full',
       },
-      // NOTE, THIS IS TEMPORARY, FOR REDESIGN
-      {
-        path: routesList.oldDashboard,
-        component: OldDashboardComponent,
-        canDeactivate: [InfoUnitDeactivateGuard],
-      },
       {
         path: routesList.dashboard,
-        loadChildren: async () => (await import('./features/dashboard-new/dashboard.module')).DashboardModule,
+        loadChildren: async () => (await import('./features/dashboard/dashboard.module')).DashboardModule,
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {

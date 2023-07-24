@@ -1,15 +1,15 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { TestBed } from '@angular/core/testing';
 import { UtilsService, RefObjectService } from '@app/shared/services/local';
-import { ApiService } from '@app/shared/services/api';
+import { GeneralApiService } from '@app/shared/services/api';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { HttpClientModule } from '@angular/common/http';
 
 describe('Service: RefObject', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
-      providers: [UtilsService, ApiService],
+      providers: [UtilsService, GeneralApiService],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,

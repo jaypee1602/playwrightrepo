@@ -3,14 +3,14 @@ import { Observable } from 'rxjs';
 import { Matching } from '@app/shared/models';
 import { map } from 'rxjs/operators';
 import { HttpClient } from '@angular/common/http';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MatchingApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
 
   createMatching(matchObj: any): Observable<Matching> {
     return this.http

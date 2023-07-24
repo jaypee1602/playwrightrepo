@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   getPaymentInstanceAll,
   getpaymentInstanceById,
@@ -14,8 +14,8 @@ import {
   getPaymentInstancePagination,
   getPaymentInstanceGroupPagination,
   getPaymentInstanceGroupDates,
-} from '@app/core/entities';
-import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
+} from '@app/store/entities';
+import { PaymentInstanceActions } from '@app/store/entities/paymentInstance';
 import {
   JournalEntry,
   PaymentInstance,

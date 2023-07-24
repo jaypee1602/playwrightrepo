@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TransactionFieldsComponent } from './transaction-fields.component';
 

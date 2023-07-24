@@ -4,7 +4,7 @@ export * from './fin-api.service';
 export * from './accounts.service';
 export * from './booking-calculation.service';
 export * from './form.service';
-export * from './store.service';
+export * from './local-store.service';
 export * from './utils.service';
 export * from './notification.service';
 export * from './info-unit.service';

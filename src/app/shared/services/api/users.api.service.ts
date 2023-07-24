@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { combineLatest, Observable } from 'rxjs';
 import { User, UserCreate, UserRights, UserSettings } from '@app/shared/models';
 import { map } from 'rxjs/operators';
@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class UsersApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
 
   getAllUsers(): Observable<User[]> {
     return this.http.get(environment.api().usersApi).pipe(map((data: { users: User[] }) => data.users));

@@ -1,14 +1,14 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { PaymentsGridComponent } from '@app/features/settings/payments/payments-grid/payments-grid.component';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';

@@ -2,7 +2,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TestBed } from '@angular/core/testing';
 
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { UtilsService, UserService } from '@app/shared/services/local';
 
 describe('UserService', () => {

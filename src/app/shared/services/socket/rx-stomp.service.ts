@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { AuthService } from '@app/auth/services/auth.service';
 import { RxStomp, RxStompConfig } from '@stomp/rx-stomp';
-import { StoreService } from '../local/store.service';
+import { LocalStoreService } from '../local/local-store.service';
 import { myRxStompConfig } from './my-rx-stomp.config';
 
 @Injectable({
@@ -10,7 +10,7 @@ import { myRxStompConfig } from './my-rx-stomp.config';
 export class RxStompService extends RxStomp {
   public token = null;
 
-  constructor(private storeService: StoreService, private authService: AuthService) {
+  constructor(private storeService: LocalStoreService, private authService: AuthService) {
     super();
     this.activateSocket();
   }

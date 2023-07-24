@@ -3,8 +3,8 @@ import { CanActivate } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 import { catchError, finalize, skipWhile, switchMap, take } from 'rxjs/operators';
-import { State } from '@app/core/store';
-import { getCommonAccounts } from '@app/core/entities';
+import { State } from '@app/store';
+import { getCommonAccounts } from '@app/store/entities';
 import { LoaderService } from '@app/shared/services/local';
 import { Account } from '@app/shared/models';
 

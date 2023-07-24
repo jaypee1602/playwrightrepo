@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { PaymentsModule } from '@app/features/settings/payments/payments.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';

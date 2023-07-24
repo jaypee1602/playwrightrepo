@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { PaymentMethodSelectContainer } from '@app/components/payment-method-select/payment-method-select.container';
+import { PaymentMethodSelectContainer } from '@app/shared/components/payment-method-select/payment-method-select.container';
 import { routesList } from '@app/shared/constants';
 import {
   BankAccount,

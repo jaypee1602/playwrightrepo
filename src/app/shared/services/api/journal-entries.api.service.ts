@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, zip } from 'rxjs';
 import { JournalEntry, Paging } from '@app/shared/models';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
@@ -10,7 +10,7 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class JournalEntriesApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
 
   getAllJournalEntries(): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     return this.http.get<{ journalEntries: JournalEntry[]; pageable?: Paging }>(

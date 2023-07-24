@@ -1,10 +1,10 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
+import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { TransactionsGridComponent } from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 import { RouterModule } from '@angular/router';

@@ -1,11 +1,11 @@
 import { Payment, RefObject } from '@app/shared/models';
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { getIsLoadingPayments, getPaymentsList } from '../bank-accounting.selectors';
-import * as actions from '../bank-accounting.actions';
+import { getIsLoadingPayments, getPaymentsList } from '@app/store/bank-accounting';
+import * as actions from '../../../store/bank-accounting/bank-accounting.actions';
 
 declare interface FilterValues {
   paymentIds?: number[] | null;

@@ -4,14 +4,14 @@ import {
   EntityActions,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { SummaryDialogComponent } from '@app/shared/components/summary-dialog/summary-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { PartnerService, RefObjectService } from '@app/shared/services/local';
 import { InformationUnitsApiService } from '@app/shared/services/api';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { map } from 'rxjs';
 
 @Injectable({

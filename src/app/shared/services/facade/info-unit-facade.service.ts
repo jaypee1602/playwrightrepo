@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import {
   EntityActions,
   getInfoUnitById,
@@ -12,10 +12,10 @@ import {
   getInfoUnitsIsLoading,
   getInfoUnitsPagination,
   getSelectedInfoUnit,
-} from '@app/core/entities';
+} from '@app/store/entities';
 import { Observable } from 'rxjs';
 import { InformationUnit, InformationUnitsResponse } from '@app/shared/models';
-import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/features/unifiedProcessView';
+import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/store/unified-process-view';
 import { InformationUnitsApiService } from '@app/shared/services/api';
 
 @Injectable({

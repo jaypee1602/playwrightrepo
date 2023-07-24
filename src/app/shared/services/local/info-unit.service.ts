@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { ApiService, InformationUnitsApiService } from '@app/shared/services/api';
+import { State } from '@app/store';
+import { GeneralApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { share } from 'rxjs/operators';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Observable, zip } from 'rxjs';
 import {
   Categories,
@@ -26,7 +26,7 @@ import { UtilsService } from './utils.service';
 export class InfoUnitService {
   constructor(
     private store: Store<State>,
-    private apiService: ApiService,
+    private apiService: GeneralApiService,
     private informationUnitsApiService: InformationUnitsApiService,
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,

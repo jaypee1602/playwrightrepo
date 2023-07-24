@@ -2,9 +2,13 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { InformationUnit, Transaction } from '@app/shared/models';
-import { EntityActions, getIsLoadingMatchingTransactions, getMatchingTransactions } from '@app/core/entities';
+import {
+  EntityActions,
+  getIsLoadingMatchingTransactions,
+  getMatchingTransactions,
+} from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 

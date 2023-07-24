@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import jwt_decode from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
-import { StoreService } from '@app/shared/services/local/store.service';
+import { LocalStoreService } from '@app/shared/services/local/local-store.service';
 import { TokenDecoded } from '@app/shared/models';
 import { Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
@@ -15,7 +15,7 @@ export class TenantsService {
 
   hasTenant$ = new BehaviorSubject(false);
 
-  constructor(private storeService: StoreService, private router: Router) {}
+  constructor(private storeService: LocalStoreService, private router: Router) {}
 
   setTenantData(token: string): Promise<void> {
     if (!token) {

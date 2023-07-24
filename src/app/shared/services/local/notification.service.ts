@@ -10,7 +10,7 @@ import {
 import { WidgetNotificationComponent } from '@app/shared/components/notifications/widget-notification/widget-notification.component';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { Observable } from 'rxjs';
-import { StoreService } from './store.service';
+import { LocalStoreService } from './local-store.service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +24,7 @@ export class NotificationService {
     public snackBar: MatSnackBar,
     private zone: NgZone,
     private translateService: TranslateService,
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
   ) {}
 
   open(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {

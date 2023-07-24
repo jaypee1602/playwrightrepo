@@ -1,7 +1,7 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { PaymentsGridComponent } from './payments-grid.component';
 

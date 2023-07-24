@@ -15,7 +15,7 @@ import {
 } from '@app/shared/models';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-import { RefObjectAmountTypes } from '@app/features/dashboard-new/dashboard.constants';
+import { RefObjectAmountTypes } from '@app/features/dashboard/dashboard.constants';
 import { environment } from '../../../../environments/environment';
 
 type DeleteResponse = { message: string; errors: string[] };

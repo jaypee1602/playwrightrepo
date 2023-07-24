@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
-import { CardViewModule } from '@app/components/card-view/card-view.module';
-import { NumberInputModule } from '@app/components/number-input/number-input.module';
-import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
+import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
+import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { CashBookDetailsComponent } from './cash-book-details.component';

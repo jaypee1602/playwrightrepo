@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { HttpClientModule } from '@angular/common/http';
-import { StoreService } from '@app/shared/services/local';
+import { LocalStoreService } from '@app/shared/services/local';
 import { MatchingApiService } from './matching.api.service';
 
 describe('MatchingApiService', () => {
@@ -10,7 +10,7 @@ describe('MatchingApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [HttpClientModule],
-      providers: [StoreService],
+      providers: [LocalStoreService],
     });
     service = TestBed.inject(MatchingApiService);
   });

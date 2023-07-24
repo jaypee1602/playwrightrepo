@@ -1,8 +1,8 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateMockUser, User } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
