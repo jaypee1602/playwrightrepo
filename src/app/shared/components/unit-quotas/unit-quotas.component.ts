@@ -74,37 +74,45 @@ export class UnitQuotasComponent {
     };
   }
 
-  private setQuotas(quotas) {
-    const obj = {};
-    // group into ngModel structure
+  private setQuotas(quotas: { [date: string]: number }) {
+    const obj: { [year: string]: QuotaItem } = {};
+    // Group quotas into ngModel structure
     Object.entries(quotas).forEach(([date, quota]) => {
       const [year, month] = date.split('-');
-      if (!obj[year]) obj[year] = {};
-      if (!obj[year].monthsQuota) obj[year].monthsQuota = {};
-      obj[year].year = +year;
-      if (date.includes(year)) {
-        obj[year].monthsQuota[month] = quota;
+      if (!obj[year]) {
+        obj[year] = {
+          year: +year,
+          monthsQuota: {},
+          yearQuota: null,
+        };
       }
+      obj[year].monthsQuota[month] = quota;
     });
-    // set yearQuota after grouping
+
+    // Set yearQuota after grouping
+    const updatedObj = {};
     Object.entries(obj).forEach(([year, quotaItem]) => {
-      const { monthsQuota } = quotaItem as QuotaItem;
-      const monthsLength = Object.keys(monthsQuota).length;
-      if (monthsLength === 12) {
-        const monthsValues = Object.values(monthsQuota);
+      const { monthsQuota } = quotaItem;
+      const monthsValues = Object.values(monthsQuota);
+      const allEqual = monthsValues.every((value) => value === monthsValues[0]);
+
+      if (monthsValues.length === 12) {
         const monthValue = monthsValues[0];
-        const allEqual = monthsValues.every((value) => value === monthValue);
-        obj[year].yearQuota = allEqual && (monthValue === 0 || monthValue === 100) ? monthValue : 'custom';
-      } else if (monthsLength < 12) {
-        obj[year].yearQuota = 'custom';
+        updatedObj[year] = {
+          ...quotaItem,
+          yearQuota: allEqual && (monthValue === 0 || monthValue === 100) ? monthValue : 'custom',
+        };
       } else {
-        obj[year].yearQuota = null;
+        updatedObj[year] = {
+          ...quotaItem,
+          yearQuota: 'custom',
+        };
       }
     });
 
-    this.items = { ...obj };
+    this.items = { ...updatedObj };
 
-    // set item for selected year if it was cleared by selection mat-option with null value
+    // Set item for the selected year if it was cleared by selecting mat-option with null value
     if (this.selectedYear && !this.items[this.selectedYear]) {
       this.setInitQuotas(this.selectedYear);
     }
