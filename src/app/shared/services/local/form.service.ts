@@ -275,7 +275,9 @@ export class FormService {
   createValueHashIgnoringNestedArrayOrder(value: number[] | unknown): number {
     let localVal = value;
     if (Array.isArray(value)) {
-      localVal = value.sort().map((val) => this.createValueHashIgnoringNestedArrayOrder(val));
+      localVal = value
+        .sort((a, b) => a.localeCompare(b))
+        .map((val) => this.createValueHashIgnoringNestedArrayOrder(val));
     } else if (typeof value === 'object') {
       localVal = this.utils.removeEmptyFieldsFromObject(value);
       localVal = Object.keys(localVal).reduce((acc, key) => {
