@@ -53,7 +53,7 @@
         <span translate>labels.status</span>
       </th>
       <td mat-cell *matCellDef="let element" [class.status-colum]="!element?.length">
-        <table class="booking-review_inner-table status-table" *ngIf="element?.length;">
+        <table class="booking-review_inner-table status-table" *ngIf="element?.length;" aria-label="Status">
           <tr *ngFor="let journalEntry of element; let i = index">
             <th>
               <div class="reviw-tag"
