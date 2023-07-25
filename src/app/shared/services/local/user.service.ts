@@ -114,7 +114,7 @@ export class UserService {
   }
 
   userRightsBank(userRights: UserRights[], permissionData) {
-    permissionData.forEach((permission) => {
+    permissionData.map((permission) =>
       userRights
         .filter((userRight) => userRight.userId === permission.userId)[0]
         .paymentAccountRights.filter((paymentAccountRight) =>
@@ -123,8 +123,8 @@ export class UserService {
         .map((item) => {
           item.permissions = [...USER_RIGHTS]; // eslint-disable-line no-param-reassign
           return item;
-        });
-    });
+        }),
+    );
     return userRights;
   }
 }
