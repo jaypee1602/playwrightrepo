@@ -112,7 +112,7 @@ export class ManualBookingFormComponent implements OnInit {
         takeWhile(() => id === this._refObjectId),
         untilDestroyed(this),
       )
-      .subscribe(async (accounts) => {
+      .subscribe((accounts) => {
         this.accounts = [...accounts];
       });
   }
