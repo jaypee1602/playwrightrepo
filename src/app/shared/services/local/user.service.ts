@@ -114,7 +114,7 @@ export class UserService {
   }
 
   userRightsBank(userRights: UserRights[], permissionData) {
-    permissionData.map((permission) => {
+    permissionData.forEach((permission) => {
       userRights
         .filter((userRight) => userRight.userId === permission.userId)[0]
         .paymentAccountRights.filter((paymentAccountRight) =>
