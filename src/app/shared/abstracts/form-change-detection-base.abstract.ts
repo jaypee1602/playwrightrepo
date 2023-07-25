@@ -62,7 +62,6 @@ export abstract class FormChangeDetectorBase<T> {
     this.isValid = this.checkValidity();
 
     this.value$.next(value);
-    this.afterChanges(value);
   }
 
   protected extractMergedValue(): Partial<T> {
@@ -93,11 +92,6 @@ export abstract class FormChangeDetectorBase<T> {
   protected storeFormHash(): void {
     this.valueHash = this.createValueHash(this.formGroup.getRawValue());
   }
-
-  // lifecycle method that could be redefined by class children.
-  // It fires after changes was stored, checked, and form validated
-  // It's a best place to fire onChange event if needed
-  protected afterChanges(value: unknown): void {}
 
   patchValue(value: { [key: string]: unknown }): void {
     this.formGroup.patchValue(value);

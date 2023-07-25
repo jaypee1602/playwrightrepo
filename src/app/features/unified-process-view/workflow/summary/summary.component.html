@@ -29,12 +29,6 @@
     </div>
 
     <div class="summary-group" *ngIf="!isImportantDocument">
-      <!-- <div class="summary-block">
-        <span class="summary-title">
-          <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
-        </span>
-        {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
-      </div> -->
       <div class="summary-block" *ngIf="isRefObjectTypePerson">
         <span class="summary-title">
           <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'mi-circle-remove'"></i>
@@ -67,8 +61,6 @@
 
     </div>
 
-
-    <!-- <hr class="hr"> -->
   </ng-container>
 
   <ng-container *ngIf="step === workflowStep.PAYMENT_APPROVED">

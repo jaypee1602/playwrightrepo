@@ -86,25 +86,7 @@
         [accounts]="accounts"
         (infoUnitWasShared)="handleInfoUnitWasShared()">
       </do-workflow>
-<!--      <do-loader *ngIf="selectedInfoUnit" [selectors]="infoUnitRequestsLoadings$">-->
-<!--        <do-info-unit-form-->
-<!--          class="form-responsive"-->
-<!--          [informationUnits]="-->
-<!--            selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]-->
-<!--          "-->
-<!--          [journalEntries]="journalEntries"-->
-<!--          [costCenters1]="costCenters1$ | async"-->
-<!--          [costCenters2]="costCenters2$ | async"-->
-<!--          [refObjectTypeWasChanged]="refObjectTypeWasChanged"-->
-<!--          (selectRefObject)="onSelectRefObject($event)"-->
-<!--          (isChanged)="handleInfoUnitChangedState($event)"-->
-<!--          (infoUnitWasShared)="handleInfoUnitWasShared()"-->
-<!--          [accounts]="accounts"-->
-<!--          [isLoading]="isLoadingAccounts$ | async"-->
-<!--          [isUpdating]="isInfoUnitUpdating$ | async"-->
-<!--        >-->
-<!--        </do-info-unit-form>-->
-<!--      </do-loader>-->
+
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
