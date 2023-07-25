@@ -92,7 +92,11 @@ export class NavigationComponent implements OnInit {
         withLatestFrom(this.isHandset$),
         filter(([a, b]) => b && a instanceof NavigationEnd),
       )
-      .subscribe(() => this.drawer?.close());
+      .subscribe(() => {
+        (async () => {
+          await this.drawer?.close();
+        })();
+      });
   }
 
   onLogout(): void {
