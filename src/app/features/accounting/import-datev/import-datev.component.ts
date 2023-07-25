@@ -269,9 +269,10 @@ export class ImportDatevComponent {
         untilDestroyed(this),
         distinctUntilChanged((a, b) => isEqual(a, b)),
       )
-      .subscribe(async (accounts) => {
-        const taxAccounts = await this.accountService.getTaxAccounts();
-        this.allAccounts = [...accounts, ...taxAccounts];
+      .subscribe((accounts) => {
+        this.accountService.getTaxAccounts().then((taxAccounts) => {
+          this.allAccounts = [...accounts, ...taxAccounts];
+        });
       });
   }
 
