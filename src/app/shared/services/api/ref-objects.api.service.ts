@@ -13,7 +13,6 @@ import {
   RefObject,
   RefObjectAssetsCalculation,
   RefObjectEarningsCalculation,
-  RefObjectsAmountsCalculation,
   TotalsDescriptor,
 } from '@app/shared/models';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
