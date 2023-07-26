@@ -403,7 +403,7 @@ export class UtilsService {
     }
   }
 
-  handleTeapotError(callbackData: any): void {
+  handleTeapotError(callbackData: { webFormUri; callbackUuid }): void {
     const { webFormUri, callbackUuid } = callbackData;
     const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');

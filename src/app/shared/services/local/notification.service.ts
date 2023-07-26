@@ -51,7 +51,7 @@ export class NotificationService {
     return this.widgetSnackBarRef.afterDismissed();
   }
 
-  openRequestNotification(): MatSnackBarRef<MatSnackBarConfig | any> {
+  openRequestNotification(): MatSnackBarRef<RequestNotificationComponent> {
     const option: Partial<MatSnackBarConfig> = {
       horizontalPosition: 'right',
       verticalPosition: 'bottom',

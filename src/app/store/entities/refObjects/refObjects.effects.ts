@@ -3,6 +3,11 @@ import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
+import {
+  RefObjectAssetsCalculation,
+  RefObjectEarningsCalculation,
+  RefObjectsAmountsCalculation
+} from '@app/shared/models';
 import { RefObjActions } from './refObjects.actions';
 
 @Injectable()
@@ -163,7 +168,7 @@ export class RefObjEffects {
       ofType(RefObjActions.loadRefObjectAmountsCalculation),
       mergeMap(({ refObjectId, startDate, endDate, refObjectAmountTypes }) =>
         this.refObjectsApiService
-          .getRefObjecstAmountsCalculation(endDate, startDate, refObjectAmountTypes, refObjectId)
+          .getRefObjectsAmountsCalculation(endDate, startDate, refObjectAmountTypes, refObjectId)
           .pipe(
             map((result) => {
               return result?.refObjectsAmountsCalculation
@@ -181,7 +186,9 @@ export class RefObjEffects {
       ofType(RefObjActions.loadRefObjectErningsAmountsCalculation),
       mergeMap(({ refObjectId, startDate, endDate }) =>
         this.refObjectsApiService.getRefObjectErningsAmountsCalculation(refObjectId, startDate, endDate).pipe(
-          map((result) => RefObjActions.loadRefObjectErningsAmountsCalculationSuccess(result)),
+          map((refObjectEarningsCalculation: RefObjectEarningsCalculation) =>
+            RefObjActions.loadRefObjectErningsAmountsCalculationSuccess({ refObjectEarningsCalculation }),
+          ),
           catchError((error) => of(RefObjActions.loadRefObjectErningsAmountsCalculationFail({ error }))),
         ),
       ),
@@ -193,7 +200,9 @@ export class RefObjEffects {
       ofType(RefObjActions.loadRefObjectAssetsAmountsCalculation),
       mergeMap(({ refObjectId, startDate, endDate }) =>
         this.refObjectsApiService.getRefObjectAssetsAmountsCalculation(refObjectId, startDate, endDate).pipe(
-          map((result) => RefObjActions.loadRefObjectAssetsAmountsCalculationSuccess(result)),
+          map((refObjectAssetsAmountsCalculation: RefObjectAssetsCalculation) =>
+            RefObjActions.loadRefObjectAssetsAmountsCalculationSuccess({ refObjectAssetsAmountsCalculation }),
+          ),
           catchError((error) => of(RefObjActions.loadRefObjectAssetsAmountsCalculationFail({ error }))),
         ),
       ),
