@@ -46,9 +46,17 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
-  @Output() public editBooking = new EventEmitter<any>();
+  @Output() public editBooking = new EventEmitter<{
+    informationUnits: InformationUnit[];
+    paymentInstances: PaymentInstance[];
+    journalEntry: JournalEntry;
+  }>();
 
-  @Output() public updateEditBookingDialog = new EventEmitter<any>();
+  @Output() public updateEditBookingDialog = new EventEmitter<{
+    journalEntries: JournalEntry[];
+    informationUnits: InformationUnit[];
+    allPaymentInstances: PaymentInstance[];
+  }>();
 
   public isReviewed: boolean;
 

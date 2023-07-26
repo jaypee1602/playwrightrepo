@@ -5,6 +5,7 @@ import {
   PaymentInstanceResponse,
   PaymentsTableFilter,
 } from '@app/shared/models/payment.model';
+import { JournalEntry } from '@app/shared/models';
 
 export const PaymentInstancesGroupDatesLoad = createAction(
   '[PaymentInstance API] Load PaymentInstances group date',
@@ -97,7 +98,10 @@ export const CreateScheduledPaymentInstanceFail = createAction(
 
 export const CreateRegularPaymentInstance = createAction(
   '[PaymentInstance API] Create Regular PaymentInstance',
-  props<{ informationUnitId: number; journalEntries: any }>(),
+  props<{
+    informationUnitId: number;
+    journalEntries: { journalEntriesToCreate: JournalEntry[]; journalEntriesToUpdate: JournalEntry[] };
+  }>(),
 );
 
 export const CreateRegularPaymentInstanceSuccess = createAction(
@@ -112,12 +116,12 @@ export const CreateRegularPaymentInstanceFail = createAction(
 
 export const UpdatePaymentInstance = createAction(
   '[PaymentInstance API] Update PaymentInstance',
-  props<{ paymentInstanceId: number; journalEntries: any; isbookingsReview?: boolean }>(),
+  props<{ paymentInstanceId: number; journalEntries: JournalEntry[]; isbookingsReview?: boolean }>(),
 );
 
 export const UpdateScheduledPaymentInstance = createAction(
   '[PaymentInstance API] Update Scheduled PaymentInstance',
-  props<{ journalEntries: any; journalEntriesToDelete: any }>(),
+  props<{ journalEntries: JournalEntry[]; journalEntriesToDelete: JournalEntry[] }>(),
 );
 
 export const UpdateScheduledPaymentInstanceSuccess = createAction(
@@ -196,7 +200,7 @@ export const ValidatePaymentInstance = createAction(
 
 export const ValidatePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Validate PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: any }>(),
+  props<{ successMessage?: string; paymentInstances: PaymentInstance[] }>(),
 );
 
 export const ValidatePaymentInstanceFail = createAction(
@@ -211,7 +215,7 @@ export const RevokeValidatePaymentInstance = createAction(
 
 export const RevokeValidatePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Revoke Validate PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: any }>(),
+  props<{ successMessage?: string; paymentInstances: PaymentInstance[] }>(),
 );
 
 export const RevokeValidatePaymentInstanceFail = createAction(
@@ -226,7 +230,7 @@ export const RevokeApprovalPaymentInstance = createAction(
 
 export const RevokeApprovalPaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Revoke Approval PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: any; i: number }>(),
+  props<{ successMessage?: string; paymentInstances: PaymentInstance[]; i: number }>(),
 );
 
 export const RevokeApprovalPaymentInstanceFail = createAction(
@@ -241,7 +245,7 @@ export const ApprovePaymentInstance = createAction(
 
 export const ApprovePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Approve PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: any }>(),
+  props<{ successMessage?: string; paymentInstances: PaymentInstance[] }>(),
 );
 
 export const ApprovePaymentInstanceFail = createAction(

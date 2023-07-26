@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { InformationUnit, JournalEntry, JournalEntrySourceType } from '@app/shared/models';
+import { InformationUnit, JournalEntryDTO, JournalEntrySourceType } from '@app/shared/models';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -58,7 +58,7 @@ export class InfoUnitSummaryService {
           .getRegularJournalEntriesByInfoUnitId(id)
           .pipe(map((journalEntries) => this.getUPVJournalEntries(journalEntries))),
         sheduledJournalEntries$: this.paymentInstanceFacadeService
-          .getSheduledJournalEntriesByInfoUnitId(id)
+          .getScheduledJournalEntriesByInfoUnitId(id)
           .pipe(
             map((sheduledJournalEntries) =>
               sheduledJournalEntries.map(({ journalEntries, executionDateTime }) => ({
@@ -82,7 +82,7 @@ export class InfoUnitSummaryService {
     }
   }
 
-  private getUPVJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
+  private getUPVJournalEntries(journalEntries: JournalEntryDTO[]): JournalEntryDTO[] {
     return journalEntries?.filter((journalEntry) => journalEntry?.sourceType === JournalEntrySourceType.UPV);
   }
 }

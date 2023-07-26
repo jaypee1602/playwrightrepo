@@ -1,10 +1,11 @@
 import { Action, createReducer, on } from '@ngrx/store';
+import { BankDTO } from '@app/shared/models';
 import * as actions from './banks.actions';
 
 export interface BanksState {
   isSearchingBanks: boolean;
   errorMessage: Error | string;
-  banks: any[];
+  banks: BankDTO[];
   isLoadingBankData: boolean;
   isLoadingRefreshConnection: boolean;
   isLoadingRefreshAllConnection: boolean;

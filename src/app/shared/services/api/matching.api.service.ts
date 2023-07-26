@@ -12,10 +12,10 @@ import { environment } from '../../../../environments/environment';
 export class MatchingApiService {
   constructor(private http: HttpClient, private storeService: LocalStoreService) {}
 
-  createMatching(matchObj: any): Observable<Matching> {
+  createMatching(matchObj: Matching): Observable<Matching> {
     return this.http
       .post(environment.api().matchingApi, matchObj)
-      .pipe(map((data: { matching: any }) => data.matching));
+      .pipe(map((data: { matching: Matching }) => data.matching));
   }
 
   updateMatching(matchingId: number, matchObj: Matching): Observable<Matching> {

@@ -100,12 +100,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   public getPaymentInstancesSortedByDueDate(): void {
     combineLatest([
-      this.paymentInstanceFacadeService.getpaymentInstancesSortedByDueDate(),
+      this.paymentInstanceFacadeService.getPaymentInstancesSortedByDueDate(),
       this.paymentInstanceFacadeService.getPaymentInstanceGroupDates(),
     ])
       .pipe(untilDestroyed(this))
       .subscribe(([paymentInstances, dates]) => {
         if (dates.length) {
+          console.warn(paymentInstances);
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
             paymentInstances: paymentInstances[date],

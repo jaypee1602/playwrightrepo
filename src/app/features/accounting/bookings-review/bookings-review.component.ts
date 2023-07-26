@@ -223,7 +223,7 @@ export class BookingsReviewComponent implements OnInit {
   private groupJournalEntries(filters: {
     refObjectId: number;
     dateType: DateTypes;
-    statuses: any;
+    statuses: { review: boolean; reviewed: boolean; exported: boolean };
     dateRange: { fromDate: Date; toDate: Date };
   }) {
     return this.journalEntryFacadeService.getFilteredJournalEntry(filters).pipe(
