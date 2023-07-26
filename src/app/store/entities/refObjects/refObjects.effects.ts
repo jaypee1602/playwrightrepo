@@ -3,11 +3,7 @@ import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
-import {
-  RefObjectAssetsCalculation,
-  RefObjectEarningsCalculation,
-  RefObjectsAmountsCalculation
-} from '@app/shared/models';
+import { RefObjectAssetsCalculation, RefObjectEarningsCalculation } from '@app/shared/models';
 import { RefObjActions } from './refObjects.actions';
 
 @Injectable()
