@@ -11,7 +11,7 @@ export interface JournalEntry extends JournalEntryDTO {
   isRecurring?: boolean;
   informationUnitId?: number;
   netAmount?: number;
-  lineItemValues: JournalEntryLineItems;
+  lineItemValues?: JournalEntryLineItems;
   taxType?: string;
   vatType?: string;
 }

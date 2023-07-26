@@ -94,9 +94,9 @@ export class JournalEntryFacadeService {
   public getFilteredJournalEntry(filters: {
     refObjectId: number;
     dateType: DateTypes;
-    statuses: any;
+    statuses: { review: boolean; reviewed: boolean; exported: boolean };
     dateRange: { fromDate: Date; toDate: Date };
-  }): Observable<any> {
+  }): Observable<unknown> {
     return this.store.select(getFilteredJournalEntry(filters));
   }
 }

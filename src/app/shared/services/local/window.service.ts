@@ -21,7 +21,7 @@ export class BrowserWindowRef extends WindowRef {
   }
 }
 
-export function windowFactory(browserWindowRef: BrowserWindowRef, platformId: unknown): any {
+export function windowFactory(browserWindowRef: BrowserWindowRef, platformId: unknown): Window | unknown {
   if (isPlatformBrowser(platformId)) {
     return browserWindowRef.nativeWindow;
   }

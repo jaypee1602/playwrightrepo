@@ -4,7 +4,7 @@ import { ActionItemsActions } from './action-items.actions';
 
 export interface ActionItemsState {
   isLoading: boolean;
-  actionItems: ActionItem[];
+  actionItems?: ActionItem[];
 }
 
 export const initialState: ActionItemsState = {

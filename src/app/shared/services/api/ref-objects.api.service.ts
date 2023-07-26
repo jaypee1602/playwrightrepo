@@ -11,6 +11,8 @@ import {
   ImportMapping,
   JournalEntryExportContainer,
   RefObject,
+  RefObjectAssetsCalculation,
+  RefObjectEarningsCalculation,
   TotalsDescriptor,
 } from '@app/shared/models';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
@@ -312,7 +314,7 @@ export class RefObjectsApiService {
       .pipe(map((data: { importData: ImportData }) => data.importData));
   }
 
-  public getRefObjecstAmountsCalculation(
+  public getRefObjectsAmountsCalculation(
     endDate: string,
     startDate: string,
     refObjectAmountTypes: RefObjectAmountTypes,
@@ -339,7 +341,7 @@ export class RefObjectsApiService {
     refObjectId: number,
     startDate: string,
     endDate: string,
-  ): Observable<any> {
+  ): Observable<RefObjectEarningsCalculation> {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -347,14 +349,17 @@ export class RefObjectsApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`, { params });
+    return this.http.get<RefObjectEarningsCalculation>(
+      `${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`,
+      { params },
+    );
   }
 
   public getRefObjectAssetsAmountsCalculation(
     refObjectId: number,
     startDate: string,
     endDate: string,
-  ): Observable<any> {
+  ): Observable<RefObjectAssetsCalculation> {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -362,6 +367,9 @@ export class RefObjectsApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/assets`, { params });
+    return this.http.get<RefObjectAssetsCalculation>(
+      `${environment.api().refObjectsApi}/${refObjectId}/amounts/assets`,
+      { params },
+    );
   }
 }

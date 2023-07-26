@@ -81,7 +81,7 @@ export class BanksEffects {
         this.bankApiService.refreshAllBanksConnections().pipe(
           map((response) => {
             Object.values(response?.updateSuccessfulResponsesMap).forEach(
-              (value: { message?: string; errors?: any[] }) => {
+              (value: { message?: string; errors?: Error[] }) => {
                 this.notificationService.open(value?.message);
               },
             );

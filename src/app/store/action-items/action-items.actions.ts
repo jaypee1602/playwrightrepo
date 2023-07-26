@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { createAction, props } from '@ngrx/store';
+import { ActionItem } from '@app/shared/models/actionItems.model';
 
 export const ActionItemsTriggerBankLogin = createAction(
   '[ActionItems API] Trigger Bank Login',
@@ -8,7 +9,7 @@ export const ActionItemsTriggerBankLogin = createAction(
 
 export const ActionItemsTriggerBankLoginSuccess = createAction(
   '[ActionItems API] Trigger Bank Login Success',
-  props<{ data: any }>(), // I don't know yet
+  props<{ data: ActionItem[] }>(),
 );
 
 export const ActionItemsTriggerBankLoginFail = createAction(
@@ -20,7 +21,7 @@ export const ActionItemsLoad = createAction('[ActionItems API] Action Items Load
 
 export const ActionItemsLoadSuccess = createAction(
   '[ActionItems API] Action Items Load Success',
-  props<{ actionItems: any }>(), // I don't know yet
+  props<{ actionItems: ActionItem[] }>(), // I don't know yet
 );
 
 export const ActionItemsLoadFail = createAction(

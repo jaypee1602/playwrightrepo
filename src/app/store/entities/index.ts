@@ -478,7 +478,7 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
 export const getRegularJournalEntriesByInfoUnitId = (id: number) =>
   createSelector(
     getpaymentInstanceByInfoUnitId(id, PaymentInstanceTypes.REGULAR),
-    (paymentInstace: any) => paymentInstace?.journalEntries,
+    (paymentInstace: PaymentInstance) => paymentInstace?.journalEntries,
   );
 
 export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>

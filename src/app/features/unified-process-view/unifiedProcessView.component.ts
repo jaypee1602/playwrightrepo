@@ -20,13 +20,13 @@ import {
 } from '@app/store/entities';
 import {
   InformationUnit,
-  JournalEntry,
   RefObject,
   CostCenter,
   Account,
   InfoUnitStatusString,
   PaymentInstance,
   InfoUnitStatusNumber,
+  JournalEntryDTO,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/shared/constants';
@@ -67,7 +67,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   refObjectTypeWasChanged = false;
 
-  journalEntries: JournalEntry[];
+  journalEntries: JournalEntryDTO[];
 
   scheduledJournalEntries: { journalEntries: any; executionDateTime: any }[];
 
@@ -195,7 +195,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       });
 
     this.paymentInstanceFacadeService
-      .getSheduledJournalEntriesByInfoUnitId(id)
+      .getScheduledJournalEntriesByInfoUnitId(id)
       .pipe(untilDestroyed(this))
       .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
       .subscribe((journalEntries = []) => {

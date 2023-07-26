@@ -41,7 +41,7 @@ export class TransactionsEffects {
               id: this.refObjectFacadeService.getLastStoredRefObjectId(),
             }),
           ),
-          switchMap(([, data]: any) =>
+          switchMap(([, data]) =>
             this.bankAccountsApiService
               .getTransactions(
                 bankAccountIds || data?.bankAccountIds,

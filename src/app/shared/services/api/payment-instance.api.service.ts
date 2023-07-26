@@ -50,7 +50,7 @@ export class PaymentInstanceApiService {
     return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
   }
 
-  public getPaymentsInstanceGroupDates(refObjectId: number, status: string | string[]): Observable<any> {
+  public getPaymentsInstanceGroupDates(refObjectId: number, status: string | string[]): Observable<string[]> {
     let httpParams = new HttpParams();
     if (refObjectId) {
       httpParams = httpParams.append('refObjectId', refObjectId);

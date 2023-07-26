@@ -17,7 +17,7 @@ import {
 } from '@app/store/entities';
 import { PaymentInstanceActions } from '@app/store/entities/paymentInstance';
 import {
-  JournalEntry,
+  JournalEntryDTO,
   PaymentInstance,
   PaymentInstanceWithInfoUnit,
   PaymentsTableFilter,
@@ -54,13 +54,13 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getPaymentInstanceWithInfoUnit);
   }
 
-  public getRegularJournalEntriesByInfoUnitId(informationUnitId: number): Observable<JournalEntry[]> {
+  public getRegularJournalEntriesByInfoUnitId(informationUnitId: number): Observable<JournalEntryDTO[]> {
     return this.store.select(getRegularJournalEntriesByInfoUnitId(informationUnitId));
   }
 
-  public getSheduledJournalEntriesByInfoUnitId(
+  public getScheduledJournalEntriesByInfoUnitId(
     informationUnitId: number,
-  ): Observable<{ journalEntries: any; executionDateTime: any }[]> {
+  ): Observable<{ journalEntries: JournalEntryDTO[]; executionDateTime: string }[]> {
     return this.store.select(getSheduledJournalEntriesByInfoUnitId(informationUnitId));
   }
 
@@ -70,7 +70,7 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getPaymentsForApproveAndValidateByInfoUnitId(informationUnitId));
   }
 
-  public getpaymentInstancesSortedByDueDate(): Observable<any> {
+  public getPaymentInstancesSortedByDueDate() {
     return this.store.select(getPaymentInstancesSortedByDueDate());
   }
 
