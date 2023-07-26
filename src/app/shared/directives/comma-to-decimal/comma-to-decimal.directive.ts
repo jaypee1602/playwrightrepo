@@ -60,22 +60,26 @@ export class CommaToDecimalDirective {
       return;
     }
 
-    // Ensure that it is a number (or negative number) and stop the keypress
-    if (this._allowNegativeNumbers) {
-      if (e.key === ' ' || (isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === ''))) {
+    const isNegativeAllowed = this._allowNegativeNumbers;
+    const isSpaceKey = (e.key === ' ');
+
+    if (isNegativeAllowed) {
+      if (isSpaceKey || (isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === ''))) {
         e.preventDefault();
       }
-    } else if (e.key === ' ' || isNaN(Number(e.key))) {
+    } else if (isSpaceKey || isNaN(Number(e.key))) {
       e.preventDefault();
     }
 
     this.countDecimal();
     this.isPressed = this.inputElement.value.includes('.');
+
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
       const { value } = this.inputElement;
+
       if (value && !this.isAllValueSelected()) {
         // inserting text with 'execCommand' doesn't work in Firefox
-        if (document.execCommand('insertText')) {
+        if (document.execCommand && document.execCommand('insertText')) {
           document.execCommand('insertText', false, '.');
         } else {
           if (!this.isPressed) {
