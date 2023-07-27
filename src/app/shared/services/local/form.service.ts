@@ -477,7 +477,7 @@ export class FormService {
     return 0; // 0 is a value for 'none'('keine') option
   }
 
-  setJournalEntry(entry: JournalEntry): unknown {
+  setJournalEntry(entry: JournalEntry): JournalEntry {
     const {
       id,
       currency,
@@ -513,8 +513,11 @@ export class FormService {
       id,
       currency,
       documentDate,
+      debitPositions: [],
+      creditPositions: [],
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       serviceDateStart,
+      sourceType: entry.sourceType,
       serviceDateEnd,
       costCenter1Id,
       costCenter2Id,
@@ -729,7 +732,7 @@ export class FormService {
     entry: JournalEntry,
     informationUnit: InformationUnit,
     paymentInstances: PaymentInstance[],
-  ): unknown {
+  ): JournalEntry {
     const sourceTypes = JournalEntrySourceType;
     const isReversed =
       informationUnit?.category === Categories.DEBIT_CONTRACT ||
@@ -788,7 +791,7 @@ export class FormService {
         (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
           .reduce((acc, val) => acc + val.amount, 0)
           .toFixed(2),
-    } as any;
+    } as JournalEntry;
 
     if (
       entry.sourceType === sourceTypes.MANUAL_BOOKING ||

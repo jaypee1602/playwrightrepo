@@ -6,7 +6,7 @@ import { Directive, Output, EventEmitter, HostBinding, HostListener } from '@ang
 export class DragAndDropDirective {
   @HostBinding('class.fileover') fileOver: boolean;
 
-  @Output() fileDropped = new EventEmitter<any>();
+  @Output() fileDropped = new EventEmitter<File>();
 
   @HostListener('dragover', ['$event']) onDragOver(evt) {
     evt.preventDefault();

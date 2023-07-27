@@ -8,7 +8,7 @@ import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/share
 import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { EntityActions, getPaymentsAll, getRightsIsLoading } from '@app/store/entities';
 import { UsersActions, UsersState } from '@app/store/entities/users';
-import { RefObject } from '@app/shared/models';
+import { BankAccount, RefObject } from '@app/shared/models';
 import { RefObjectService, UserService } from '@app/shared/services/local';
 import { RefObjectsApiService } from '@app/shared/services/api';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -138,7 +138,7 @@ export class FormWizardComponent implements OnInit {
 
   public formatPaymentsData(): void {
     const getWizardRefObjetId = this.formWizardService.getRefObjectId();
-    const payments: any = this.bankAssignComponent.getSelectedAccounts.map((account) => {
+    const payments: BankAccount[] = this.bankAssignComponent.getSelectedAccounts.map((account) => {
       return {
         aliasName: account.aliasName,
         refObjectId: getWizardRefObjetId,

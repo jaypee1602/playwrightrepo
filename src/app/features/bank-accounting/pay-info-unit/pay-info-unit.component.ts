@@ -40,7 +40,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  selectedPaymentInstances: any[] = [];
+  selectedPaymentInstances: PaymentInstance[] = [];
 
   isLoadingPaymentInstances$: Observable<boolean>;
 
@@ -105,8 +105,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     ])
       .pipe(untilDestroyed(this))
       .subscribe(([paymentInstances, dates]) => {
-        if (dates.length) {
-          console.warn(paymentInstances);
+        if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
             paymentInstances: paymentInstances[date],
@@ -115,15 +114,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
           }));
         }
       });
-  }
-
-  public refreshSelectedPayments() {
-    let allPaymentInstancesArr = [];
-    this.paymentInstancesArr.forEach((x) => (allPaymentInstancesArr = [...x.paymentInstances]));
-    this.selectedPaymentInstances = this.selectedPaymentInstances.filter((selectedPayment) =>
-      allPaymentInstancesArr.some((payment) => payment.id === selectedPayment.id),
-    );
-    this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
   }
 
   onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
@@ -202,7 +192,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       queryParams: {},
       queryParamsHandling: '',
     });
-    this.store.dispatch(actions.loadBankData({ id }));
   }
 
   clearSelections(): void {

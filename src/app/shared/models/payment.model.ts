@@ -1,4 +1,5 @@
 import { Pageable } from '@app/shared/models/paging.model';
+import { JournalEntry } from '@app/shared/models/journalEntry.model';
 import { components } from './openapi';
 
 export type Payment = components['schemas']['FinApiPaymentDTO'];
@@ -35,4 +36,13 @@ export interface PaymentsTableFilter {
 export enum PaymentInstanceTypes {
   SCHEDULED = 'SCHEDULED',
   REGULAR = 'REGULAR',
+}
+
+export interface ScheduledPayment {
+  $amount?: number;
+  $newDate?: string;
+  $newValue?: JournalEntry[];
+  $isChanged?: boolean;
+  executionDateTime?: string;
+  journalEntries?: JournalEntry[];
 }

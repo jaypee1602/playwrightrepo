@@ -6,6 +6,7 @@ import { State } from '@app/store';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
+import { BankAccount } from '@app/shared/models';
 
 @UntilDestroy()
 @Component({
@@ -22,11 +23,11 @@ export class BankAssignComponent implements OnInit {
 
   private paymentAccounts$ = this.store.select(getPaymentsAll);
 
-  public filteredPaymentAccounts = [];
+  public filteredPaymentAccounts: BankAccount[] = [];
 
   public saveBankAccounts = false;
 
-  get getSelectedAccounts(): any[] | null {
+  get getSelectedAccounts(): BankAccount[] | null {
     return this.accountsForm.get('bankAccounts').value;
   }
 
@@ -41,7 +42,7 @@ export class BankAssignComponent implements OnInit {
       bankAccounts: [null, Validators.required],
     });
 
-    this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts: any) => {
+    this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts: BankAccount[]) => {
       if (this.saveBankAccounts) {
         this.saveBankAccounts = false;
         this.assignBankAccounts.emit();

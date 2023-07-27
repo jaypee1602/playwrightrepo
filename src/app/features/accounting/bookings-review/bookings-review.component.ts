@@ -10,6 +10,7 @@ import {
   InformationUnit,
   JournalEntrySourceType,
   PaymentInstance,
+  StatusFilter,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { map, take } from 'rxjs/operators';
@@ -120,7 +121,7 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onFilterSatus(statuses: any, refObjectId: number): void {
+  public onFilterStatus(statuses: StatusFilter, refObjectId: number): void {
     const { dateType, dateRange } = this;
     this.filterStatus = statuses;
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });

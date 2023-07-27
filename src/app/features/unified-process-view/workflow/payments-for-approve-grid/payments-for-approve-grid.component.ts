@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { PaymentInstance } from '@app/shared/models';
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -21,8 +22,6 @@ export class PaymentsForApproveGridComponent {
   displayedColumns: string[];
 
   selection = new SelectionModel(true, []);
-
-  expandedElement: any | null;
 
   totalAmount = 0;
 
@@ -51,11 +50,11 @@ export class PaymentsForApproveGridComponent {
     return this._payments;
   }
 
-  @Output() selectPaymentsForValidate: EventEmitter<any[]> = new EventEmitter();
+  @Output() selectPaymentsForValidate: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
-  @Output() selectPaymentsForApprove: EventEmitter<any[]> = new EventEmitter();
+  @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
-  initTable(payments: any[]): void {
+  initTable(payments: PaymentInstance[]): void {
     this.dataSource = new MatTableDataSource(payments);
   }
 

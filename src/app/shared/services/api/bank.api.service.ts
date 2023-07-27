@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
+import { RefreshBankConnection } from '@app/shared/models';
 
 @Injectable({
   providedIn: 'root',
@@ -18,18 +19,14 @@ export class BankApiService {
       .pipe(map((data: { webFormUri: string }) => data.webFormUri));
   }
 
-  public getBankData(id: number | string): Observable<any> {
-    return this.http.get(`${environment.api().banksApi}/callback/${id}`);
-  }
-
-  public refreshBankConnections(id: number): Observable<any> {
-    return this.http.post(`${environment.api().banksApi}/connection/update/${id}`, {
+  public refreshBankConnections(id: number): Observable<RefreshBankConnection> {
+    return this.http.post<RefreshBankConnection>(`${environment.api().banksApi}/connection/update/${id}`, {
       callbackUrlBasePath: environment.api().baseUrl,
     });
   }
 
-  public refreshAllBanksConnections(): Observable<any> {
-    return this.http.post(`${environment.api().banksApi}/connection/update-all`, {
+  public refreshAllBanksConnections(): Observable<RefreshBankConnection> {
+    return this.http.post<RefreshBankConnection>(`${environment.api().banksApi}/connection/update-all`, {
       callbackUrlBasePath: environment.api().baseUrl,
     });
   }
