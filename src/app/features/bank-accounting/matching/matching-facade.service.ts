@@ -65,7 +65,6 @@ export class MatchingFacadeService {
   ): Observable<TransactionAssign[]> {
     const accountIds = bankAccountIds as number[];
     const bankAccountId = accountIds?.length === 1 ? bankAccountIds[0] : undefined;
-    console.warn('yes');
     return this.store.select(getFilteredTransaction, {
       month,
       refObjectId,

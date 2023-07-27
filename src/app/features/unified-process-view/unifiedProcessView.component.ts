@@ -69,7 +69,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   journalEntries: JournalEntryDTO[];
 
-  scheduledJournalEntries: { journalEntries: any; executionDateTime: any }[];
+  scheduledJournalEntries: { journalEntries: JournalEntryDTO[]; executionDateTime: string }[];
 
   paymentsForApproveAndValidate: PaymentInstance[];
 

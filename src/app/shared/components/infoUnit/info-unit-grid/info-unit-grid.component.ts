@@ -35,6 +35,8 @@ interface FilterValue {
   [FilterNames.refObjectId]?: number[];
   [FilterNames.userId]?: number[];
   [FilterNames.statusId]?: number[];
+  [FilterNames.toDate]?: number[];
+  [FilterNames.fromDate]?: number[];
 }
 
 @UntilDestroy()
@@ -86,7 +88,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   isShiftPressed = false;
 
-  filterValues: FilterValue = {
+  filterValues = {
     [FilterNames.category]: [],
     [FilterNames.partnerId]: [],
     [FilterNames.refObjectId]: [],

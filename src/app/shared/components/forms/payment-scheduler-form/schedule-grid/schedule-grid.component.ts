@@ -9,6 +9,8 @@ import {
   JournalEntryStatus,
   JournalEntrySourceType,
   JournalEntryAccounting,
+  PaymentInstance,
+  ScheduledPayment,
 } from '@app/shared/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -34,7 +36,7 @@ export class ScheduleGridComponent {
 
   readonly journalEntryStatus = JournalEntryStatus;
 
-  dataSource: MatTableDataSource<any>;
+  dataSource: MatTableDataSource<ScheduledPayment>;
 
   displayedColumns: string[];
 
@@ -42,11 +44,11 @@ export class ScheduleGridComponent {
 
   showDots = false;
 
-  nextSchedule: any;
+  nextSchedule: ScheduledPayment;
 
-  expandedElement: any | null;
+  expandedElement: string | null;
 
-  selection = new SelectionModel<any>(true, []);
+  selection = new SelectionModel<ScheduledPayment>(true, []);
 
   @Input() accounts: Account[];
 
@@ -78,7 +80,7 @@ export class ScheduleGridComponent {
 
   @Input() defaultCost2Id: number = null;
 
-  @Input() set scheduleItemsArray(scheduleItemsArray: any[]) {
+  @Input() set scheduleItemsArray(scheduleItemsArray: ScheduledPayment[]) {
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
@@ -97,7 +99,7 @@ export class ScheduleGridComponent {
           };
         } else {
           // Clear nextSchedule when switching between infoUnits
-          this.nextSchedule = {} as any;
+          this.nextSchedule = {} as ScheduledPayment;
         }
         return;
       }
@@ -122,21 +124,21 @@ export class ScheduleGridComponent {
     }
   }
 
-  @Output() updateScheduleItem: EventEmitter<any> = new EventEmitter();
+  @Output() updateScheduleItem: EventEmitter<ScheduledPayment> = new EventEmitter();
 
-  @Output() deleteScheduledPayments: EventEmitter<any[]> = new EventEmitter();
+  @Output() deleteScheduledPayments: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService) {}
 
-  handleEntryDateChange(schedule: any, event: { value: Date }): void {
+  handleEntryDateChange(schedule: ScheduledPayment, event: { value: Date }): void {
     // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
   }
 
-  save(schedule: any): void {
+  save(schedule: ScheduledPayment): void {
     const newSchedule = {
       executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
       journalEntries: schedule.$newValue ? schedule.$newValue : schedule.journalEntries,
@@ -146,8 +148,8 @@ export class ScheduleGridComponent {
     schedule.$isChanged = false;
   }
 
-  initTable(scheduledPayments: any[]): void {
-    this.dataSource = new MatTableDataSource<any>(scheduledPayments);
+  initTable(scheduledPayments: ScheduledPayment[]): void {
+    this.dataSource = new MatTableDataSource<ScheduledPayment>(scheduledPayments);
   }
 
   cleanUpJournalEntry(entry: JournalEntry): Partial<JournalEntry> | null {
@@ -185,7 +187,7 @@ export class ScheduleGridComponent {
     };
   }
 
-  private detectChanges(schedule: any) {
+  private detectChanges(schedule: ScheduledPayment) {
     const currJournalEntries = (schedule.journalEntries || []).map(this.cleanUpJournalEntry);
     const newJournalEntries = (schedule.$newValue || []).map(this.cleanUpJournalEntry);
     // eslint-disable-next-line no-param-reassign
@@ -200,7 +202,7 @@ export class ScheduleGridComponent {
     this.isScheduledPaymentChanged.emit(schedule.$isChanged);
   }
 
-  private populateScheduleAmount(schedule: any) {
+  private populateScheduleAmount(schedule: ScheduledPayment) {
     return {
       ...schedule,
       $amount: schedule.journalEntries.reduce((acc, entry) => {
@@ -210,7 +212,7 @@ export class ScheduleGridComponent {
     };
   }
 
-  journalEntryChangeHandler(newEntries: JournalEntry[], schedule: any): void {
+  journalEntryChangeHandler(newEntries: JournalEntry[], schedule: ScheduledPayment): void {
     if (newEntries) {
       // eslint-disable-next-line no-param-reassign
       schedule.$newValue = newEntries;
@@ -232,7 +234,7 @@ export class ScheduleGridComponent {
     this.selection.select(...this.dataSource.data);
   }
 
-  deleteEntries(entries: any[]): void {
+  deleteEntries(entries: PaymentInstance[]): void {
     this.deleteScheduledPayments.emit(entries);
     this.selection.clear();
   }

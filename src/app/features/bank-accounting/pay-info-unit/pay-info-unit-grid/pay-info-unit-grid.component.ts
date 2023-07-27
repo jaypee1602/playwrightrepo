@@ -67,7 +67,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     this.pageIndex = pagination?.currentPageNumber;
   }
 
-  @Input() selectedPayments: any[] = [];
+  @Input() selectedPayments: PaymentInstance[] = [];
 
   @Output() public selectPaymentInstances = new EventEmitter<{
     paymentInstance: PaymentInstance;
@@ -134,7 +134,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     return this.tableForm.get('paymentInstances') as FormArray;
   }
 
-  public toggle(row: PaymentInstance | any): void {
+  public toggle(row): void {
     if (row.status !== this.paymentStatusTypes.paymentIn) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.mapPaymentInstances(row));
@@ -148,7 +148,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     }
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.filter(
-      (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
+      (item: PaymentInstance) => (item.status as PaymentInstance) !== this.paymentStatusTypes.paymentIn,
     ).length;
     return numSelected === numRows;
   }
@@ -168,7 +168,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
       this.selection.clear();
     } else {
       const filteredData = this.dataSource.data.filter(
-        (item: PaymentInstance | any) => item.status !== this.paymentStatusTypes.paymentIn,
+        (item: PaymentInstance) => (item.status as PaymentInstance) !== this.paymentStatusTypes.paymentIn,
       );
       this.selection.select(...filteredData);
       this.selection.selected.forEach((item) => {

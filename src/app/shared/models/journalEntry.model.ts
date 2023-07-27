@@ -14,6 +14,12 @@ export interface JournalEntry extends JournalEntryDTO {
   lineItemValues?: JournalEntryLineItems;
   taxType?: string;
   vatType?: string;
+  netto?: number;
+  konto?: number;
+  gegenKonto?: number;
+  taxBookingAccountId?: string;
+  ust?: string;
+  betrag?: string | number;
 }
 
 export interface JournalEntryLineItems {
