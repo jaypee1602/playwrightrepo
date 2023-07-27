@@ -552,16 +552,16 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     };
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: any[]): void {
+  handlePaymentScheduleUpdate(scheduledPayments: PaymentInstance[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
     this.proceedAscertainedStep();
   }
 
-  selectPaymentsForApprove(scheduledPayments: any[]) {
+  selectPaymentsForApprove(scheduledPayments: PaymentInstance[]) {
     this.scheduledPaymentsApproveIds = scheduledPayments.map((item) => item.id);
   }
 
-  selectPaymentsForValidate(paymentInstance: any[]) {
+  selectPaymentsForValidate(paymentInstance: PaymentInstance[]) {
     this.paymentInstanceRevokeValidationIds = paymentInstance
       .filter((payment) => payment.validatedDate)
       .map((payment) => payment.id);

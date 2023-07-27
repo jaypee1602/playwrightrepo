@@ -1,34 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { map, catchError, mergeMap, concatMapTo, tap } from 'rxjs/operators';
+import { map, catchError, mergeMap, concatMapTo } from 'rxjs/operators';
 import { NotificationService, LocalStoreService, UtilsService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
-import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { BankApiService } from '@app/shared/services/api';
 import * as actions from './banks.actions';
 
 @Injectable()
 export class BanksEffects {
-  loadBankData$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.LoadBankData),
-      mergeMap(({ id }) =>
-        this.bankApiService.getBankData(id).pipe(
-          map(() => actions.LoadBankDataSuccess()),
-          catchError((errorData) =>
-            of(
-              actions.LoadBankDataFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
-              }),
-            ),
-          ),
-        ),
-      ),
-      tap(() => this.storeService.removePersisted(STORED_CALLBACK_UUID_KEY)),
-    ),
-  );
-
   loadPayments$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.LoadBankDataSuccess),

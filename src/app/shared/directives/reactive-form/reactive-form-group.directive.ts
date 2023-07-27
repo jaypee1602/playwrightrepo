@@ -6,7 +6,7 @@ export abstract class ReactiveControlContainer {
   abstract registerControl(name: string, control: AbstractControl): void;
 }
 
-const reactiveFormGroupDirectiveProvider: any = {
+const reactiveFormGroupDirectiveProvider = {
   provide: ReactiveControlContainer,
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   useExisting: forwardRef(() => ReactiveFormGroupDirective),
@@ -73,7 +73,7 @@ export class ReactiveFormGroupDirective extends ReactiveControlContainer impleme
     }
   }
 
-  public removeControl(formGroup: any, name: string): void {
+  public removeControl(formGroup: FormGroup, name: string): void {
     formGroup.removeControl(name);
   }
 

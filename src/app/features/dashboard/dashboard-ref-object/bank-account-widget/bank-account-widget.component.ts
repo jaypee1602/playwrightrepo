@@ -54,8 +54,10 @@ export class BankAccountWidgetComponent {
   public nextPage() {
     const displayedBanks = this.bankData.filter((item) => item.display);
     const lastDisplayedIndex = this.bankData.indexOf(displayedBanks[displayedBanks.length - 1]);
-    // eslint-disable-next-line no-param-reassign
-    this.bankData.forEach((item) => (item.display = false));
+    this.bankData = this.bankData.map((item) => ({
+      ...item,
+      display: false,
+    }));
     for (let i = 1; i <= 2; i += 1) {
       const nextIndex = lastDisplayedIndex + i;
       if (this.bankData[nextIndex]) {
@@ -67,8 +69,10 @@ export class BankAccountWidgetComponent {
   public previousPage() {
     const displayedBanks = this.bankData.filter((item) => item.display);
     const firstDisplayedIndex = this.bankData.indexOf(displayedBanks[0]);
-    // eslint-disable-next-line no-param-reassign
-    this.bankData.forEach((item) => (item.display = false));
+    this.bankData = this.bankData.map((item) => ({
+      ...item,
+      display: false,
+    }));
     for (let i = 1; i <= 2; i += 1) {
       const nextIndex = firstDisplayedIndex - i;
       if (this.bankData[nextIndex]) {

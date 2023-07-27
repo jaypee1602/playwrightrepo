@@ -4,17 +4,8 @@ import { ChartConfiguration, CoreChartOptions } from 'chart.js';
 import { _DeepPartialObject } from 'chart.js/types/utils';
 import { Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { AmountChartData } from '@app/shared/models';
 import { LINE_CHART_OPTION } from './chart-constants';
-
-export interface AmountChartData {
-  refObjectId: number;
-  totalAmount: number;
-  growthRate: number;
-  yearRatePeriod: {
-    months: number[];
-    amounts: number[];
-  };
-}
 
 @Component({
   selector: 'do-dashboard-chart-widget',

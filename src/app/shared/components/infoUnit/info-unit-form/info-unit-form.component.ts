@@ -652,7 +652,7 @@ export class InfoUnitFormComponent implements OnInit {
     return true;
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: any[]): void {
+  handlePaymentScheduleUpdate(scheduledPayments: PaymentInstance[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
     this.proceed();
   }

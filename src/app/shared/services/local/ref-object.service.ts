@@ -27,8 +27,8 @@ import {
 } from '@app/store/entities/refObjects';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { RefObjectAmountTypes } from '@app/features/dashboard/dashboard.constants';
-import { AmountChartData } from '@app/shared/components/dashboard-chart-widget/dashboard-chart-widget.component';
 import {
+  AmountChartData,
   NodeTypeIds,
   RefObject,
   RefObjectAssetsCalculation,

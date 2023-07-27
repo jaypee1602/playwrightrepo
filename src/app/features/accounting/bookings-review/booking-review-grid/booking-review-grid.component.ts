@@ -102,7 +102,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public toggle(row: JournalEntry): void {
     this.selection.toggle(row);
-    this.isReviewed = this.isJournalEntriesReviwed();
+    this.isReviewed = this.isJournalEntriesReviewed();
   }
 
   public isAllSelected(): boolean {
@@ -149,9 +149,9 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     }
   }
 
-  private isJournalEntriesReviwed(): boolean {
+  private isJournalEntriesReviewed(): boolean {
     return this.selection.selected
-      .reduce((acc, val: any) => [...acc, ...val], [])
+      .reduce((acc: JournalEntry[], val: JournalEntry) => acc.concat(val), [])
       .some((journalEntry) => journalEntry?.status === JournalEntryStatus.REVIEWED);
   }
 

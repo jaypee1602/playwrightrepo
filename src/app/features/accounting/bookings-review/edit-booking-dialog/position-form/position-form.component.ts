@@ -21,6 +21,7 @@ import {
   Categories,
   CostCenter,
   EditBookingDialogData,
+  FormPosition,
   InformationUnit,
   JournalEntry,
   JournalEntrySourceType,
@@ -83,7 +84,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   @ViewChild(BookingCalculationComponent) public bookingCalculationComponent: BookingCalculationComponent;
 
-  public positions: any[];
+  public positions: JournalEntry[];
 
   public isReversed: boolean;
 
@@ -209,8 +210,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const { positions } = this.form.value;
     if (this.form.valid) {
       const formValue = positions
-        .filter((position: any) => position?.documentDate)
-        .filter((position: any) => position.sourceType !== JournalEntrySourceType.MATCHING)
+        .filter((position: FormPosition) => position?.documentDate)
+        .filter((position: FormPosition) => position.sourceType !== JournalEntrySourceType.MATCHING)
         .map((position) =>
           this.formService.createJornalEntryFromPosition(
             position,
@@ -275,7 +276,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form?.controls?.positions?.patchValue(positions);
   }
 
-  private getPositions(journalEntries: JournalEntry[]): any[] {
+  private getPositions(journalEntries: JournalEntry[]) {
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries.map((journalEntry) =>

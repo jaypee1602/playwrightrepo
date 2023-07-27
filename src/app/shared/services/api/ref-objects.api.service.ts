@@ -349,10 +349,14 @@ export class RefObjectsApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get<RefObjectEarningsCalculation>(
-      `${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`,
-      { params },
-    );
+    return this.http
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/earnings`, { params })
+      .pipe(
+        map(
+          (data: { refObjectEarningsCalculation: RefObjectEarningsCalculation }) =>
+            data.refObjectEarningsCalculation,
+        ),
+      );
   }
 
   public getRefObjectAssetsAmountsCalculation(
@@ -367,9 +371,13 @@ export class RefObjectsApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get<RefObjectAssetsCalculation>(
-      `${environment.api().refObjectsApi}/${refObjectId}/amounts/assets`,
-      { params },
-    );
+    return this.http
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/amounts/assets`, { params })
+      .pipe(
+        map(
+          (data: { refObjectAssetsAmountsCalculation: RefObjectAssetsCalculation }) =>
+            data.refObjectAssetsAmountsCalculation,
+        ),
+      );
   }
 }

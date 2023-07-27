@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
+import { switchMap, map, catchError, tap } from 'rxjs/operators';
 import { RefObjectService, LocalStoreService, UtilsService } from '@app/shared/services/local';
 import {
   GeneralApiService,
@@ -12,7 +12,6 @@ import { of } from 'rxjs';
 import { EntityActions, getRefObjectById } from '@app/store/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/store';
-import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { TransactionStatus } from '@app/shared/models';
 import { MAX_ELEMENTS_SIZE } from '@app/shared/constants';
@@ -125,25 +124,6 @@ export class BankAccountingEffects {
     {
       dispatch: false,
     },
-  );
-
-  loadBankData$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.loadBankData),
-      mergeMap(({ id }) =>
-        this.bankService.getBankData(id).pipe(
-          map(() => actions.loadBankDataSuccess()),
-          catchError((errorData) =>
-            of(
-              actions.loadBankDataFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
-              }),
-            ),
-          ),
-        ),
-      ),
-      tap(() => this.storeService.removePersisted(STORED_CALLBACK_UUID_KEY)),
-    ),
   );
 
   getPayments$ = createEffect(() =>
