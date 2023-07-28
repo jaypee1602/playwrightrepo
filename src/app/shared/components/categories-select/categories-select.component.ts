@@ -33,8 +33,6 @@ export class CategoriesSelectComponent {
     if (categoryId) {
       const selectedCategory = this.getSelectedCategory(categoryId) as Category;
       this.getSubCategories(selectedCategory);
-    } else {
-      // this.setSubCategoryState('disable');
     }
   }
 

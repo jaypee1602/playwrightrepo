@@ -104,7 +104,7 @@ export class BankAccountingEffects {
             }
             return of(
               actions.createPaymentFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
+                error: errorData?.message ? errorData.message : errorData,
               }),
             );
           }),

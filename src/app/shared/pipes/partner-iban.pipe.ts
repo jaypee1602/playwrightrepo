@@ -15,7 +15,7 @@ export class PartnerIbanPipe implements PipeTransform {
     }
     return this.partnerService.partners$.pipe(
       map((partners) => {
-        const partner = partners && partners.find((item) => item.id === id);
+        const partner = partners?.find((item) => item.id === id);
         if (!partner) {
           return null;
         }

@@ -227,7 +227,7 @@ export class UsersRightsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((users) => {
         this.users = users;
-        if (users && users.length) {
+        if (users?.length) {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });

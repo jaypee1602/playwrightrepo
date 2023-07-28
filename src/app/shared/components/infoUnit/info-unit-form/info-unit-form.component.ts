@@ -792,7 +792,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   handleProcessingUsers(users: User[], infoUnit: InformationUnit): void {
-    if (users && users.length && infoUnit && infoUnit.processingUserIds) {
+    if (users?.length && infoUnit && infoUnit.processingUserIds) {
       this.processingUsers = users.filter((item) => infoUnit.processingUserIds.includes(item.id));
     }
   }

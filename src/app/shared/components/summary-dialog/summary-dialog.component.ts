@@ -71,9 +71,9 @@ export class SummaryDialogComponent implements AfterViewInit {
     this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(this.infoUnit?.category);
     this.isContract = this.infoUnitService.isCategoryContract(this.infoUnit?.category);
 
-    if (dialogData && dialogData.regularJournalEntries$) {
+    if (dialogData?.regularJournalEntries$) {
       dialogData.regularJournalEntries$.subscribe((journalEntries) => {
-        if (journalEntries && journalEntries.length) {
+        if (journalEntries?.length) {
           this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
           this.isReverseChargeTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(
             this.journalEntries[0]?.taxBookingAccountId,
@@ -84,7 +84,7 @@ export class SummaryDialogComponent implements AfterViewInit {
       this.journalEntries = [];
     }
 
-    if (dialogData && dialogData.sheduledJournalEntries$) {
+    if (dialogData?.sheduledJournalEntries$) {
       dialogData.sheduledJournalEntries$.subscribe((journalEntries: ScheduledPayment[]) => {
         this.mappedScheduledPayments = journalEntries.map((item) => {
           return {

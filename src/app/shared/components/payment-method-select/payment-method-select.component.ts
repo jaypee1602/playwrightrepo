@@ -73,7 +73,7 @@ export class PaymentMethodSelectComponent implements OnChanges {
       this.originalPaymentAccounts = payments;
     }
     this._paymentAccounts = this.originalPaymentAccounts;
-    if (this._selectedValue && this._selectedValue.id && this._paymentAccounts.length && this._formGroup) {
+    if (this._selectedValue?.id && this._paymentAccounts.length && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
 
@@ -98,7 +98,7 @@ export class PaymentMethodSelectComponent implements OnChanges {
 
   private setSelectedValue(value: PaymentAccountObj): void {
     this._selectedValue = value;
-    if (this._paymentAccounts && this._paymentAccounts.length && this._formGroup) {
+    if (this._paymentAccounts?.length && this._formGroup) {
       this.setPaymentMethod(value);
     }
   }

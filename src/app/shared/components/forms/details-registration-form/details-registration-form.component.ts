@@ -296,7 +296,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   public removePosition(position: FormGroup, index: number, positionsLength: number): void {
-    if (position.controls.id && position.controls.id.value) {
+    if (position.controls?.id?.value) {
       this.deleteJournalEntry.emit(position.controls.id.value);
     } else if (positionsLength > 1) {
       this.formPositions.removeAt(index);

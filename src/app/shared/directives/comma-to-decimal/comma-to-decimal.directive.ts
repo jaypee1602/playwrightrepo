@@ -79,7 +79,7 @@ export class CommaToDecimalDirective {
 
       if (value && !this.isAllValueSelected()) {
         // inserting text with 'execCommand' doesn't work in Firefox
-        if (document.execCommand && document.execCommand('insertText')) {
+        if (document?.execCommand('insertText')) {
           document.execCommand('insertText', false, '.');
         } else {
           if (!this.isPressed) {

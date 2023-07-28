@@ -49,7 +49,7 @@ export class InfoUnitPermissionsService {
         const refObjectRight = userRights.refObjectRights.find(
           (rights) => rights.refObjectId === refObjectId,
         );
-        if (refObjectRight && refObjectRight.permissions) {
+        if (refObjectRight?.permissions) {
           this.permissions$.next(refObjectRight.permissions);
           this.categoryPermissions$.next(
             refObjectRight.permissions.filter((permission: UserRefObjPermissionsEnum) =>
@@ -109,7 +109,7 @@ export class InfoUnitPermissionsService {
 
     const hasMainPermissions = this.hasPermissions(mainPermissionsArray);
 
-    if (this.categoryPermissions && this.categoryPermissions.length) {
+    if (this.categoryPermissions?.length) {
       if (this.category === Categories.INCOMING_INVOICE) {
         return this.hasPermissions(incomingPermissionsArray) && hasMainPermissions;
       }
