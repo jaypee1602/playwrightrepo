@@ -390,8 +390,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   public getCostCenters(refObjectId: number, isLoading?: boolean): void {
     if (refObjectId) {
       this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId, isLoading }));
-      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
-      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId(refObjectId));
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId(refObjectId));
     } else {
       this.costCenters1$ = of([]);
       this.costCenters2$ = of([]);

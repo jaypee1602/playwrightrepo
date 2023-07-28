@@ -273,13 +273,14 @@ export const getBalanceSheetItemsLoading = createSelector(
 export const getGuvAccountTotals = createSelector(getRefObjectsState, (state) => state.guvAccountTotals);
 export const getAccountTotals = createSelector(getRefObjectsState, (state) => state.accountTotals);
 export const getBalanceSheetTotals = createSelector(getRefObjectsState, (state) => state.accountCategories);
-export const getBalanceSheetTotalsByRefObjectId = createSelector(
-  getBalanceSheetTotals,
-  (accountCategories, id) => (accountCategories[id] ? accountCategories[id] : null),
-);
-export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals, (accountTotals, id) =>
-  accountTotals[id] ? accountTotals[id] : null,
-);
+export const getBalanceSheetTotalsByRefObjectId = (refObjectId) =>
+  createSelector(getBalanceSheetTotals, (accountCategories) =>
+    accountCategories[refObjectId] ? accountCategories[refObjectId] : null,
+  );
+export const getAccountTotalsByRefObjectId = (refObjectId) =>
+  createSelector(getAccountTotals, (accountTotals) => {
+    return accountTotals[refObjectId] ? accountTotals[refObjectId] : null;
+  });
 export const getGuvAccountTotalsByRefObjectId = createSelector(getGuvAccountTotals, (guvAccountTotals, id) =>
   guvAccountTotals[id] ? guvAccountTotals[id] : null,
 );
@@ -396,12 +397,14 @@ export const getCostCentersState = createSelector(getEntityState, (state: Entity
 
 export const getCostCentersIsLoading = createSelector(getCostCentersState, (state) => state.isLoading);
 export const getCostCentersAll = createSelector(getCostCentersState, CostCentersSelectors.selectAll);
-export const getCostCenters1byRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
-  costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && costCenter.isCostCenter1),
-);
-export const getCostCenters2byRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
-  costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1),
-);
+export const getCostCenters1byRefObjectId = (refObjectId) =>
+  createSelector(getCostCentersAll, (costCenters) =>
+    costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && costCenter.isCostCenter1),
+  );
+export const getCostCenters2byRefObjectId = (refObjectId) =>
+  createSelector(getCostCentersAll, (costCenters) =>
+    costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1),
+  );
 export const getCostCentersByRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
   costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId),
 );

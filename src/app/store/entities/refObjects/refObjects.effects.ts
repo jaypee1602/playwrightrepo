@@ -3,7 +3,7 @@ import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
-import { RefObjectAssetsCalculation } from '@app/shared/models';
+import { RefObjectAssetsCalculation, RefObjectsAmountsCalculation } from '@app/shared/models';
 import { RefObjActions } from './refObjects.actions';
 
 @Injectable()
@@ -167,9 +167,13 @@ export class RefObjEffects {
           .getRefObjectsAmountsCalculation(endDate, startDate, refObjectAmountTypes, refObjectId)
           .pipe(
             map((result) => {
-              return result.refObjectsAmountsCalculation
-                ? RefObjActions.LoadRefObjectsAmountsCalculationSuccess(result)
-                : RefObjActions.LoadRefObjectAmountsCalculationSuccess(result);
+              return result?.refObjectsAmountsCalculation
+                ? RefObjActions.LoadRefObjectsAmountsCalculationSuccess(
+                    result as { refObjectsAmountsCalculation: RefObjectsAmountsCalculation[] },
+                  )
+                : RefObjActions.LoadRefObjectAmountsCalculationSuccess(
+                    result as { refObjectAmountsCalculation: RefObjectsAmountsCalculation },
+                  );
             }),
             catchError((error) => of(RefObjActions.LoadRefObjecstAmountsCalculationFail({ error }))),
           ),

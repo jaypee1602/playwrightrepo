@@ -145,7 +145,7 @@ export class BuhaReviewComponent implements OnInit {
       this.subscribedToRefObject.push(refObjectId);
 
       this.store
-        .select(getBalanceSheetTotalsByRefObjectId, refObjectId)
+        .select(getBalanceSheetTotalsByRefObjectId(refObjectId))
         .pipe(untilDestroyed(this))
         .pipe(filter((x) => !!x))
         .subscribe((data) => {
@@ -157,7 +157,7 @@ export class BuhaReviewComponent implements OnInit {
         });
 
       this.store
-        .select(getAccountTotalsByRefObjectId, refObjectId)
+        .select(getAccountTotalsByRefObjectId(refObjectId))
         .pipe(untilDestroyed(this))
         .pipe(filter((x) => !!x))
         .subscribe((data: AccountAmountsCalculation) => {

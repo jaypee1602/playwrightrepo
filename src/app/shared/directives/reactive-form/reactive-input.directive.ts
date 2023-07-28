@@ -28,7 +28,7 @@ export class ReactiveInputDirective implements OnDestroy, OnInit {
     this.formGroup = value;
   }
 
-  @Input() public prefillValue?: { formGroup: FormGroup; value: any };
+  @Input() public prefillValue?: { formGroup: FormGroup; value: string };
 
   public ngOnInit(): void {
     if (this.prefillValue?.formGroup) {

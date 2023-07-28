@@ -106,8 +106,8 @@ export class ManualBookingComponent {
 
   getCostCenters(refObjectId: number): void {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
-    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
-    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId(refObjectId));
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId(refObjectId));
   }
 
   handleDeleteJournalEntry(entryId: number): void {
