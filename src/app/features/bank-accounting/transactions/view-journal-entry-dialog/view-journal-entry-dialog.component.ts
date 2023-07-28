@@ -26,7 +26,7 @@ export class ViewJournalEntryDialogComponent {
     if (transactionAssign) {
       const journalEntryId = transactionAssign.journalEntry?.id;
       this.store.dispatch(EntityActions.JournalEntriesActions.GetJournalEntryById({ id: journalEntryId }));
-      this.journalEntry$ = this.store.select(getJournalEntryById, journalEntryId);
+      this.journalEntry$ = this.store.select(getJournalEntryById(journalEntryId));
     }
   }
 }

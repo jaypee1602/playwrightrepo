@@ -65,7 +65,7 @@ export class UsersComponent {
 
   onDeleteUser(user: User): void {
     const { id, processingInformationUnitIds } = user;
-    if (processingInformationUnitIds && processingInformationUnitIds.length) {
+    if (processingInformationUnitIds?.length) {
       this.confirmDialogService
         .openWithLink('views.dialogues.deleteUserWithLink', {
           linkText: 'views.dialogues.deleteUserLinkText',

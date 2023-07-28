@@ -139,9 +139,9 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.filterAccountId && changes.filterAccountId.currentValue) {
+    if (changes?.filterAccountId?.currentValue) {
       const filterAccountId = changes.filterAccountId.currentValue;
-      if (this._accounts && this._accounts.length) {
+      if (this._accounts?.length) {
         this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
         this.filteredOptions = this.filteredOptions.filter((item) => item.id !== filterAccountId);
       }

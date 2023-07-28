@@ -95,12 +95,10 @@ export class CategoriesSelectComponent {
   }
 
   getSubCategories(selectedCategory: Category): void {
-    if (selectedCategory && selectedCategory.subCategories && selectedCategory.subCategories.length) {
+    if (selectedCategory?.subCategories?.length) {
       this.subCategories = selectedCategory.subCategories;
-      // this.setSubCategoryState('enable');
     } else {
       this.subCategories = [];
-      // this.setSubCategoryState('disable');
       if (this._formGroup) {
         this.onSelectSubCat(null);
         this._formGroup.controls.subCategory.patchValue(null);

@@ -78,7 +78,7 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
     ])
       .pipe(
         untilDestroyed(this),
-        switchMap(([name, id]) => this.store.select(getPartnersNameExists, { name, id })),
+        switchMap(([name, id]) => this.store.select(getPartnersNameExists({ name, id }))),
       )
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

@@ -292,17 +292,18 @@ export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsS
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsPagination = createSelector(getInfoUnitsState, (state) => state.pagination);
 export const getSelectedInfoUnit = createSelector(getInfoUnitsState, (state) => state.selectedInfoUnit);
-export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
-  infoUnits.filter((infoUnit) => {
-    if (range?.min && !range?.max) {
-      return InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min];
-    }
-    return (
-      InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min] &&
-      InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max]
-    );
-  }),
-);
+export const getInfoUnitsByStatusRange = (range) =>
+  createSelector(getInfoUnitsAll, (infoUnits) =>
+    infoUnits.filter((infoUnit) => {
+      if (range?.min && !range?.max) {
+        return InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min];
+      }
+      return (
+        InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min] &&
+        InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max]
+      );
+    }),
+  );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
 export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =>
@@ -329,14 +330,18 @@ export const getDebtorsAll = createSelector(getPartnersAll, (partners) =>
 
 export const getPartnersIsLoading = createSelector(getPartnersState, (state) => state.isLoading);
 
-export const getPartnersNameExists = createSelector(
-  getPartnersAll,
-  (partners, { name, id }) =>
-    !!partners.find(
-      (partner) =>
-        partner.company && name && partner.company.toLowerCase() === name.toLowerCase() && partner.id !== id,
-    ),
-);
+export const getPartnersNameExists = ({ name, id }) =>
+  createSelector(
+    getPartnersAll,
+    (partners) =>
+      !!partners.find(
+        (partner) =>
+          partner.company &&
+          name &&
+          partner.company.toLowerCase() === name.toLowerCase() &&
+          partner.id !== id,
+      ),
+  );
 
 // --- Users ---
 export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
@@ -350,11 +355,11 @@ export const getUserRightsById = createSelector(getUsersRights, (usersRights, id
 );
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
-export const getUserEmailExists = createSelector(
-  getUsersAll,
-  (users, { email, id }) =>
-    !!users.find((user) => user.email && email && user.email === email && user.id !== id),
-);
+export const getUserEmailExists = ({ email, id }) =>
+  createSelector(
+    getUsersAll,
+    (users) => !!users.find((user) => user.email && email && user.email === email && user.id !== id),
+  );
 
 // --- Payments ---
 export const getPaymentsState = createSelector(getEntityState, (state: EntityState) => state.payments);
@@ -408,13 +413,15 @@ export const getCostCenters2byRefObjectId = (refObjectId) =>
 export const getCostCentersByRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
   costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId),
 );
-export const getCostCenterNameExists = createSelector(
-  getCostCentersAll,
-  (costCenters, { name, id }) =>
-    !!costCenters.find(
-      (costCenter) => name && costCenter?.name.toLowerCase() === name.toLowerCase() && costCenter?.id !== id,
-    ),
-);
+export const getCostCenterNameExists = ({ name, id }) =>
+  createSelector(
+    getCostCentersAll,
+    (costCenters) =>
+      !!costCenters.find(
+        (costCenter) =>
+          name && costCenter?.name.toLowerCase() === name.toLowerCase() && costCenter?.id !== id,
+      ),
+  );
 
 // --- PaymentInstance ---
 
@@ -546,9 +553,10 @@ export const getJournalEntriesExportContainers = createSelector(
   getJournalEntriesState,
   (state) => state.exportContainers,
 );
-export const getJournalEntryById = createSelector(getJournalEntriesAll, (journalEntries, id) =>
-  journalEntries.find((journalEntry) => journalEntry.id === id),
-);
+export const getJournalEntryById = (journalEntryId) =>
+  createSelector(getJournalEntriesAll, (journalEntries) =>
+    journalEntries.find((journalEntry) => journalEntry.id === journalEntryId),
+  );
 export const getIsLoadingAssignedJournalEntry = createSelector(
   getJournalEntriesState,
   (state) => state.isLoadingAssignedJournalEntry,
@@ -619,11 +627,10 @@ export const getImportMappingsState = createSelector(
 
 export const getImportMappingsAll = createSelector(getImportMappingsState, ImportMappingsSelectors.selectAll);
 export const getImportMappingsIsLoading = createSelector(getImportMappingsState, (state) => state.isLoading);
-export const getImportMappingsByRefObjectId = createSelector(
-  getImportMappingsAll,
-  (importMappings, refObjectId) =>
+export const getImportMappingsByRefObjectId = (refObjectId) =>
+  createSelector(getImportMappingsAll, (importMappings) =>
     importMappings.filter((importMapping) => importMapping.refObjectId === refObjectId),
-);
+  );
 export const getImportMappingNameExists = createSelector(
   getImportMappingsAll,
   (importMappings, { name }) =>
@@ -646,11 +653,10 @@ export const getImportContainersIsLoading = createSelector(
   getImportContainersState,
   (state) => state.isLoading,
 );
-export const getImportContainersByRefObjectId = createSelector(
-  getImportContainersAll,
-  (importContainers, refObjectId) =>
+export const getImportContainersByRefObjectId = (refObjectId) =>
+  createSelector(getImportContainersAll, (importContainers) =>
     importContainers.filter((importMapping) => importMapping.refObjectId === refObjectId),
-);
+  );
 export const getImportData = createSelector(getImportContainersState, (state) => state.importData);
 export const getImportDataIsLoading = createSelector(
   getImportContainersState,
