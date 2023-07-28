@@ -44,7 +44,7 @@ export class UpsertUserComponent {
       this.formGroup.get('email').valueChanges,
       this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
-      .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists, { email, id })))
+      .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists({ email, id }))))
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         this.isEmailExist = result;

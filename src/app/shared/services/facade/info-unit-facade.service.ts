@@ -104,7 +104,7 @@ export class InfoUnitFacadeService {
   }
 
   public getInfoUnitsByStatusRange(min?: string, max?: string) {
-    return this.store.select(getInfoUnitsByStatusRange, { min, max });
+    return this.store.select(getInfoUnitsByStatusRange({ min, max }));
   }
 
   public getInfoUnitsPagination() {

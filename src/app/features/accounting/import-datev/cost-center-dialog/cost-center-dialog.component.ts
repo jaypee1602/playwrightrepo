@@ -29,7 +29,7 @@ export class CostCenterDialogComponent {
 
   checkIfNameExistOnTyping(): void {
     this.store
-      .select(getCostCenterNameExists, { name: this.costCenterName, id: null })
+      .select(getCostCenterNameExists({ name: this.costCenterName, id: null }))
       .pipe(first(), untilDestroyed(this))
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

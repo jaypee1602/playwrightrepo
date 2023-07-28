@@ -209,7 +209,7 @@ export class RefObjectsComponent implements OnInit {
 
   setRefObjects(refObjects: RefObject[]): void {
     this.refObjectsFormArray.controls = [];
-    if (!(refObjects && refObjects.length)) {
+    if (!refObjects?.length) {
       return;
     }
     this.formGroup.markAsPristine();
@@ -281,13 +281,13 @@ export class RefObjectsComponent implements OnInit {
   }
 
   getPermissions(refObjects: RefObject[]): void {
-    if (refObjects && refObjects.length && this.userRights) {
+    if (refObjects?.length && this.userRights) {
       this.store.dispatch(MyUserRightsLoad({ user: this.myUser }));
     }
   }
 
   deleteRefObjectFormItem(refObject: FormGroup, index: number): void {
-    if (refObject.controls.id && refObject.controls.id.value) {
+    if (refObject.controls?.id?.value) {
       this.onDeleteRefObject(refObject.value);
     } else {
       this.refObjectsFormArray.removeAt(index);
@@ -318,7 +318,7 @@ export class RefObjectsComponent implements OnInit {
 
     this.refObjects.forEach((refObject: RefObject) => {
       nodes.push(this.getNodes(refObject));
-      if (refObject.childrenIds && refObject.childrenIds.length) {
+      if (refObject?.childrenIds?.length) {
         links = [...links, ...this.getLinks(refObject)];
       }
     });

@@ -284,12 +284,12 @@ export class ImportDatevComponent {
 
   private getImportMappingsByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.ImportMappingsActions.ImportMappingsLoad({ refObjectId }));
-    this.importMappings$ = this.store.select(getImportMappingsByRefObjectId, refObjectId);
+    this.importMappings$ = this.store.select(getImportMappingsByRefObjectId(refObjectId));
   }
 
   private getImportContainersByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.ImportContainersActions.ImportContainersLoad({ refObjectId }));
-    this.importContainers$ = this.store.select(getImportContainersByRefObjectId, refObjectId);
+    this.importContainers$ = this.store.select(getImportContainersByRefObjectId(refObjectId));
   }
 
   onSelectMapping(mapping: ImportMapping): void {

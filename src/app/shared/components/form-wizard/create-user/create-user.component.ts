@@ -42,7 +42,7 @@ export class CreateUserComponent implements OnInit {
 
   ngOnInit() {
     this.store.select(getUsersRights).subscribe((usersRights: UserRights[]) => {
-      if (usersRights && usersRights.length) {
+      if (usersRights?.length) {
         this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
       }
     });
