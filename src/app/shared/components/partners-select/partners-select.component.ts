@@ -35,13 +35,10 @@ export class PartnersSelectComponent {
   @Input() set selectedId(selectedId: number | number[]) {
     this._selectedId = null;
 
-    // setTimeout(() => {
     if (selectedId) {
       this._selectedId = selectedId;
       this.select?.updateErrorState();
-      // this.onSelectPartner(this._selectedId);
     }
-    // });
   }
 
   @Input() set openChanges(openChanges: Subject<string>) {

@@ -19,7 +19,7 @@ export class UploadButtonComponent {
   @Output() changeFiles = new EventEmitter<File[]>();
 
   onSelectFiles(files: File[]): void {
-    if (files && files.length) {
+    if (files?.length) {
       this.files = [...files];
       this.changeFiles.emit(this.files);
     }

@@ -37,7 +37,7 @@ export class PartnerFieldsComponent {
   }
 
   setPreferredIban(formGroup: FormGroup): void {
-    if (formGroup && formGroup.controls.bankConnections) {
+    if (formGroup?.controls?.bankConnections) {
       this.formBankConnections.valueChanges.pipe(untilDestroyed(this)).subscribe((connections) => {
         if (!this.checkConnections(connections)) {
           this.formPreferredIban.patchValue(null);

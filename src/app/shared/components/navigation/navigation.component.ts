@@ -79,7 +79,7 @@ export class NavigationComponent implements OnInit {
   }
 
   closeTaskNotification(tasksNotificationsComponent: { isOpened: boolean }): void {
-    if (tasksNotificationsComponent && tasksNotificationsComponent.isOpened) {
+    if (tasksNotificationsComponent?.isOpened) {
       // eslint-disable-next-line no-param-reassign
       tasksNotificationsComponent.isOpened = false;
     }

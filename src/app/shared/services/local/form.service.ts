@@ -241,7 +241,7 @@ export class FormService {
 
     linesFormArray.controls = [];
 
-    if (!(journalEntries && journalEntries.length)) {
+    if (!journalEntries?.length) {
       linesFormArray.push(this.getPaymentPosition(sourceType));
       return;
     }
@@ -581,7 +581,7 @@ export class FormService {
 
   setPartnerBankConnections(partner: Partner, partnerForm: FormGroup): void {
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
-    if (!(partner && partner.bankConnections?.length && bankConnectionsForm)) {
+    if (!(partner?.bankConnections?.length && bankConnectionsForm)) {
       return;
     }
     bankConnectionsForm.controls = [];

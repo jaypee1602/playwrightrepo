@@ -71,7 +71,7 @@ export class CashBookDetailsComponent {
       .select(getCashBookById, id)
       .pipe(untilDestroyed(this))
       .subscribe((data) => {
-        this.currency = data && data.currency;
+        this.currency = data?.currency;
       });
     this.store.dispatch(actions.loadCashBookTransactions({ cashBookId: this.cashBookId }));
   }
@@ -101,7 +101,7 @@ export class CashBookDetailsComponent {
     this.store
       .select(getCashBookById, Number(cashBookId))
       .subscribe((data) => {
-        this.currency = data && data.currency;
+        this.currency = data.currency;
       })
       .unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({ cashBookId }));
