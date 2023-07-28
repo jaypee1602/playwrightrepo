@@ -91,9 +91,9 @@ export class UploadDialogComponent implements OnInit {
     this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
-        category: this.selectedCategory && this.selectedCategory.name,
+        category: this.selectedCategory?.name,
         subCategory: this.selectedSubCategoryName,
-        refObjectId: this.selectedRefObject && this.selectedRefObject.id,
+        refObjectId: this.selectedRefObject?.id,
         paid: this.paid,
         paymentAccountId: this.paymentAccountId,
         paymentAccountType: this.paymentAccountType,

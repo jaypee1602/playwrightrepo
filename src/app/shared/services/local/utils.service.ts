@@ -270,7 +270,7 @@ export class UtilsService {
 
   getPartnerName(id: number, partners: Partner[]): string {
     if (id) {
-      const partner = partners && partners.find((item) => item.id === id);
+      const partner = partners?.find((item) => item.id === id);
       return partner ? partner.company : null;
     }
     return null;
@@ -279,7 +279,7 @@ export class UtilsService {
   getUsersNames(ids: number[], users: User[]): string {
     const usersArr = ids.map((id) => {
       const user = users.find((item) => item.id === id);
-      return user && user.username;
+      return user?.username;
     });
     return usersArr.join(', ');
   }
@@ -287,7 +287,7 @@ export class UtilsService {
   getUsersEmails(ids: number[], users: User[]): string {
     const usersArr = ids.map((id) => {
       const user = users.find((item) => item.id === id);
-      return user && user.email;
+      return user?.email;
     });
     return usersArr.join(', ');
   }
@@ -382,8 +382,8 @@ export class UtilsService {
     if (!id) {
       return null;
     }
-    const refObject = refObjects && refObjects.find((item) => item.id === id);
-    return refObject && refObject.nodeType;
+    const refObject = refObjects?.find((item) => item.id === id);
+    return refObject?.nodeType;
   }
 
   getStatusType(status: InfoUnitStatusString): string {
@@ -414,7 +414,7 @@ export class UtilsService {
     return [...arr]
       .sort((a, b) => a.position - b.position)
       .map((item) => {
-        if (item.children && item.children.length) {
+        if (item?.children?.length) {
           this.sortCategoryAccounts(item.children);
         }
         return {

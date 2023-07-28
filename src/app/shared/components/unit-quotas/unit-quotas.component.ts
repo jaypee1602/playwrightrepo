@@ -123,7 +123,7 @@ export class UnitQuotasComponent {
       (item: QuotaItem) => item.yearQuota !== null && item.yearQuota !== undefined,
     );
     const quotas = {};
-    if (filteredQuotas && filteredQuotas.length) {
+    if (filteredQuotas?.length) {
       filteredQuotas.forEach((item: QuotaItem) => {
         Object.entries(item.monthsQuota).forEach(([key, value]) => {
           if (value !== null && value !== undefined) {

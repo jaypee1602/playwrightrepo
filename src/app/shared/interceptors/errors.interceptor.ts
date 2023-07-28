@@ -27,11 +27,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
           !HIDDEN_ERROR_MESSAGES.includes(err.error.message)
         ) {
           try {
-            this.notificationService.open(
-              (err.error && err.error.message) || err.message || err,
-              'Fail',
-              'snackbar-fail',
-            );
+            this.notificationService.open(err?.error?.message || err.message || err, 'Fail', 'snackbar-fail');
           } catch (e) {
             this.notificationService.open('views.notifications.error', 'Fail', 'snackbar-fail');
           }

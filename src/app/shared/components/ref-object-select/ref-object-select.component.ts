@@ -71,11 +71,7 @@ export class RefObjectSelectComponent implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (changes.refObjects) {
       const { currentValue, previousValue } = changes.refObjects;
-      if (
-        currentValue &&
-        currentValue.length &&
-        JSON.stringify(currentValue) !== JSON.stringify(previousValue)
-      ) {
+      if (currentValue?.length && JSON.stringify(currentValue) !== JSON.stringify(previousValue)) {
         const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
         if (id) {
           // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."

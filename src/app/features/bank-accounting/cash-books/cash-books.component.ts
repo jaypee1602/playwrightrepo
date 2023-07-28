@@ -41,7 +41,7 @@ export class CashBooksComponent implements OnInit {
   }
 
   onSelectRefObjectFilter(refObject: RefObject): void {
-    const search = (this.filterCashBooksValue && this.filterCashBooksValue.search) || '';
+    const search = this.filterCashBooksValue?.search || '';
     if (refObject) {
       this.filterCashBooksValue = { ...{ search, refObjectId: refObject.id } };
     } else {
@@ -62,7 +62,7 @@ export class CashBooksComponent implements OnInit {
   }
 
   applyFilter(search: string): void {
-    const refObjectId = (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) || '';
+    const refObjectId = this.filterCashBooksValue?.refObjectId || '';
     this.filterCashBooksValue = { ...{ search, refObjectId } };
   }
 }

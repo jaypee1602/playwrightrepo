@@ -19,7 +19,7 @@ export class SidenavMenuComponent {
   @Output() selectTenant = new EventEmitter<string>();
 
   afterExpand(panel: MatExpansionPanel): void {
-    if (panel && panel._body) {
+    if (panel?._body) {
       panel._body.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
