@@ -71,7 +71,7 @@ export class UpsertCostCenterComponent {
     ])
       .pipe(
         untilDestroyed(this),
-        switchMap(([name, id]) => this.store.select(getCostCenterNameExists, { name, id })),
+        switchMap(([name, id]) => this.store.select(getCostCenterNameExists({ name, id }))),
       )
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

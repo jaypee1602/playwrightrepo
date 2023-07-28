@@ -46,7 +46,7 @@ export class PaymentsGridComponent implements OnInit {
   };
 
   @Input() set payments(payments: BankAccount[]) {
-    if (payments && payments.length) {
+    if (payments?.length) {
       const newPayments = payments.map((a) => ({ ...a }));
       this.initTable(newPayments);
     }

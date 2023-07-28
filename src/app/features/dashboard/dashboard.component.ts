@@ -63,7 +63,7 @@ export class DashboardComponent implements OnInit {
   }
 
   batchTotalAmountAccounts(refObjects: RefObject[]): void {
-    if (refObjects && refObjects.length) {
+    if (refObjects?.length) {
       const refObjectIds = refObjects.map((item) => item.id);
       const startOfTheYear = this.utilsService.startOfYear();
       const startDate = this.utilsService.dateToISODate(startOfTheYear);

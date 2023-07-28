@@ -44,10 +44,10 @@ export class CategoriesTreeComponent {
   @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
-  set accountCategories(value: TotalsDescriptor[]) {
-    if (value && value.length) {
+  set accountCategories(totals: TotalsDescriptor[]) {
+    if (totals?.length) {
       counter = 0;
-      this.localAccountCategories = this.augmentTotalDescriptors(value);
+      this.localAccountCategories = this.augmentTotalDescriptors(totals);
       const mapped = this.mapTotalDescriptors(this.localAccountCategories);
       this.flatList = this.flattenTotalDescriptors(this.localAccountCategories);
       this.markTopNodesAsDisplayed();
@@ -130,10 +130,7 @@ export class CategoriesTreeComponent {
           isCollapsedOnInit: !this.openOnInit || this.expansionDepth < depth,
           templates,
         },
-        children:
-          total.children && total.children.length
-            ? this.mapTotalDescriptors(total.children, depth + 1)
-            : null,
+        children: total?.children?.length ? this.mapTotalDescriptors(total.children, depth + 1) : null,
       };
     });
   }
@@ -146,8 +143,7 @@ export class CategoriesTreeComponent {
         ...total,
         value: currentCount,
         displayName: total.categoryName + currentCount,
-        children:
-          total.children && total.children.length ? this.augmentTotalDescriptors(total.children) : null,
+        children: total?.children?.length ? this.augmentTotalDescriptors(total.children) : null,
       };
     });
   }
