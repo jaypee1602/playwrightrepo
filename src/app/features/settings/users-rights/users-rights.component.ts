@@ -237,14 +237,14 @@ export class UsersRightsComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         tap((usersRights: UserRights[]) => {
-          if (usersRights && usersRights.length) {
+          if (usersRights?.length) {
             this.lastUserWithAdminRole = this.getLastUserWithAdminRole(usersRights);
           }
         }),
         distinctUntilChanged(this.compareChanges),
       )
       .subscribe((usersRights: UserRights[]) => {
-        if (usersRights && usersRights.length) {
+        if (usersRights?.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
           this.resetPermissionsIsChanged();
@@ -348,7 +348,7 @@ export class UsersRightsComponent implements OnInit {
   onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.arePermissionsChanged = false;
 
-    if (paymentAccount && paymentAccount.id) {
+    if (paymentAccount?.id) {
       this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
       this.selectedPaymentAccountType = paymentAccount.accountType;

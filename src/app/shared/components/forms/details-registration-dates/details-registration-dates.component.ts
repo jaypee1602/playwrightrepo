@@ -178,8 +178,6 @@ export class DetailsRegistrationDatesComponent
       iu.accounting?.documentDate;
     const accounting = { ...iu.accounting, preliminaryVatReturnDate, dueDate };
     this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
-    // this.formAccounting.patchValue({ accounting });
-    // this.storeFormHash();
   }
   // --------------------------------- //
 

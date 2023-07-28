@@ -93,7 +93,7 @@ export class TransactionsComponent {
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe((bankAccounts) => {
-        if (bankAccounts && bankAccounts.length) {
+        if (bankAccounts?.length) {
           this.bankAccounts = [...bankAccounts];
           this.bankAccountIds = bankAccounts.map((item) => item.id);
           this.loadTransactions(this.bankAccountIds);

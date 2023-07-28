@@ -43,7 +43,6 @@ export class PreAscertainedFormComponent
   @Input() set paymentAccountObj(paymentAccountObj: PaymentAccountObj) {
     this._paymentAccountObj = paymentAccountObj;
     this.formGroup.patchValue(paymentAccountObj);
-    // this.storeFormHash();
   }
 
   get paymentAccountObj(): PaymentAccountObj {

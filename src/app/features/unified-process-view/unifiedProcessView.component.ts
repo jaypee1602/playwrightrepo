@@ -265,7 +265,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
-      // this.infoUnitFacadeService.loadSelectedInfoUnit(informationUnit.id);
       setTimeout(() => {
         this.selectedInfoUnit = informationUnit;
       });

@@ -57,8 +57,5 @@ export class ViewMatchingDialogComponent implements OnInit {
 
   getInfoUnits(): void {
     this.filteredInfoUnits = [];
-    // this.infoUnits.filter((el: InformationUnit) =>
-    //   informationUnitIds.some((item: number) => item === el.id),
-    // );
   }
 }

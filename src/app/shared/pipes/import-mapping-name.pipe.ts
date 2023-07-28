@@ -16,7 +16,7 @@ export class ImportMappingNamePipe implements PipeTransform {
     if (!id || !refObjectId) {
       return null;
     }
-    return this.store.select(getImportMappingsByRefObjectId, refObjectId).pipe(
+    return this.store.select(getImportMappingsByRefObjectId(refObjectId)).pipe(
       distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
       map((mappings: ImportMapping[]) => {
         const mapping = mappings.find((account) => account.id === id)?.name;
