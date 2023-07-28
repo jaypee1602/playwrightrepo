@@ -13,6 +13,7 @@ import {
   RefObject,
   RefObjectAssetsCalculation,
   RefObjectEarningsCalculation,
+  RefObjectsAmountsCalculation,
   TotalsDescriptor,
 } from '@app/shared/models';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
@@ -319,7 +320,10 @@ export class RefObjectsApiService {
     startDate: string,
     refObjectAmountTypes: RefObjectAmountTypes,
     refObjectId?,
-  ): Observable<any> {
+  ): Observable<{
+    refObjectsAmountsCalculation?: RefObjectsAmountsCalculation[];
+    refObjectAmountsCalculation?: RefObjectsAmountsCalculation;
+  }> {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -334,7 +338,10 @@ export class RefObjectsApiService {
         : (params = params.set('refObjectAmountTypes', refObjectAmountTypes));
     }
     const amountsByTypeUrl = refObjectId ? `${refObjectId}/amounts` : 'amounts';
-    return this.http.get(`${environment.api().refObjectsApi}/${amountsByTypeUrl}`, { params });
+    return this.http.get<{
+      refObjectsAmountsCalculation?: RefObjectsAmountsCalculation[];
+      refObjectAmountsCalculation?: RefObjectsAmountsCalculation;
+    }>(`${environment.api().refObjectsApi}/${amountsByTypeUrl}`, { params });
   }
 
   public getRefObjectErningsAmountsCalculation(
