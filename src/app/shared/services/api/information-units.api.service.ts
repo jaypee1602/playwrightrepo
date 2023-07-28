@@ -39,7 +39,7 @@ export class InformationUnitsApiService {
     partnerId?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
-    if (min && min.toString()) {
+    if (min?.toString()) {
       params = params.set('minStatus', min.toString());
     }
     if (max) {
@@ -136,7 +136,7 @@ export class InformationUnitsApiService {
   ): Observable<{ pageNumber?: number }> {
     let params = new HttpParams();
     params = params.set('size', 10);
-    if (min && min.toString()) {
+    if (min?.toString()) {
       params = params.set('minStatus', min.toString());
     }
     if (max) {

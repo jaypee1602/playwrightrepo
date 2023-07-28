@@ -144,7 +144,6 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   @Input() lazyMode = false;
 
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
-    // this.initTest(informationUnits || []);
     if (informationUnits) {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
@@ -285,10 +284,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   onInfoUnitSelect(infoUnit: InformationUnit): void {
-    if (
-      infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id) ||
-      this.selectedRowIndexes.length > 1
-    ) {
+    if (infoUnit.id !== this.selectedInformationUnit?.id || this.selectedRowIndexes.length > 1) {
       this.selectInfoUnit.emit(infoUnit);
     }
   }
@@ -418,7 +414,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   public emitInfoUnits(): void {
     const infoUnitsSelected = this.selection.selected;
-    const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
+    const infoUnitsFiltered = this.dataSource?.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     this.selectInfoUnits.emit(infoUnits);
   }

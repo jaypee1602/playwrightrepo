@@ -152,10 +152,9 @@ export class RefObjectsComponent implements OnInit {
   @Debounce(5)
   private getFormsDiff(value): void {
     const currFormRefObjects = value.refObjects || [];
-    const initFormRefObjects =
-      this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length
-        ? this.initForm$.getValue().refObjects
-        : [];
+    const initFormRefObjects = this.initForm$.getValue()?.refObjects?.length
+      ? this.initForm$.getValue().refObjects
+      : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
       const currRefObject = {

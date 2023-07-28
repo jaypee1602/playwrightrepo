@@ -72,7 +72,7 @@ export class InfoUnitService {
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
       (journalEntries &&
         ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
-          infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))
+          infoUnit.refObjectId !== journalEntries?.value[0]?.refObjectId))
     ) {
       const filteredJournalEntries = journalEntries.value
         .filter((item) => item.debitPositions[0]?.amount)

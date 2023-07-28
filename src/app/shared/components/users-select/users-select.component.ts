@@ -44,7 +44,7 @@ export class UsersSelectComponent {
   onSelectUsers(userIds: number[] | number): void {
     let users: User[] | User;
     if (this.multiple && Array.isArray(userIds)) {
-      users = userIds.map((id) => this.users && this.users.find((item) => item.id === id));
+      users = userIds.map((id) => this?.users.find((item) => item.id === id));
     } else {
       users = this.users.find((item) => item.id === userIds);
     }

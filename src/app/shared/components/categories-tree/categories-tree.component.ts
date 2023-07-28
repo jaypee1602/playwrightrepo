@@ -151,7 +151,7 @@ export class CategoriesTreeComponent {
   private flattenTotalDescriptors(totals: TotalsDescriptorAugmented[]): TotalsDescriptorAugmented[] {
     return totals.reduce((acc, total) => {
       acc.push(total);
-      if (total.children && total.children.length) {
+      if (total?.children?.length) {
         acc.push(...this.flattenTotalDescriptors(total.children));
       }
       return acc;

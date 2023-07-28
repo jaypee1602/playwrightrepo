@@ -74,7 +74,7 @@ export class BanksEffects {
             }
             return of(
               actions.RefreshAllBanksConnectionsFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
+                error: errorData?.message ? errorData.message : errorData,
               }),
             );
           }),

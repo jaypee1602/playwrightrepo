@@ -26,7 +26,7 @@ export class UploadZoneComponent {
 
   public async onSelectFiles(files: File[]): Promise<void> {
     const [images, documents] = this.getImagesAndDocuments(files, this.imageTypes);
-    if (files && files.length) {
+    if (files?.length) {
       this.files = this.compressImages ? [...(await this.compressImages(images)), ...documents] : files;
       this.changeFiles.emit(this.files);
     }

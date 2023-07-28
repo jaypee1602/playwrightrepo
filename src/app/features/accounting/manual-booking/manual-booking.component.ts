@@ -99,7 +99,7 @@ export class ManualBookingComponent {
       this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
       this.paging$ = this.store.select(getJournalEntryPaging);
     }
-    this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
+    this.isRefObjectTypePerson = refObject?.nodeType === NodeTypeIds.RefPerson;
     this.selectedRefObjectType = refObject.nodeType;
     this.changeRef.detectChanges();
   }
