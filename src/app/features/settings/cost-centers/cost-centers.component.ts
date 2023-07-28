@@ -44,8 +44,8 @@ export class CostCentersComponent {
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
     combineLatest([
-      this.store.select(getCostCenters1byRefObjectId, refObjectId),
-      this.store.select(getCostCenters2byRefObjectId, refObjectId),
+      this.store.select(getCostCenters1byRefObjectId(refObjectId)),
+      this.store.select(getCostCenters2byRefObjectId(refObjectId)),
     ])
       .pipe(untilDestroyed(this))
       .subscribe(([costCenters1, costCenters2]) => {

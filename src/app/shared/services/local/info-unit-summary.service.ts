@@ -50,9 +50,9 @@ export class InfoUnitSummaryService {
       data: {
         infoUnit,
         costCenters1$:
-          refObjectId && costCenter1Id ? this.store.select(getCostCenters1byRefObjectId, refObjectId) : null,
+          refObjectId && costCenter1Id ? this.store.select(getCostCenters1byRefObjectId(refObjectId)) : null,
         costCenters2$:
-          refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
+          refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId(refObjectId)) : null,
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
         regularJournalEntries$: this.paymentInstanceFacadeService
           .getRegularJournalEntriesByInfoUnitId(id)
