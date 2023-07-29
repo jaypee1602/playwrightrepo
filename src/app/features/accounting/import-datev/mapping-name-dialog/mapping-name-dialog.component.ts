@@ -20,7 +20,7 @@ export class MappingNameDialogComponent {
 
   checkIfNameExistOnTyping(): void {
     this.store
-      .select(getImportMappingNameExists, { name: this.mappingName })
+      .select(getImportMappingNameExists({ name: this.mappingName }))
       .pipe(untilDestroyed(this))
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

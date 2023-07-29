@@ -451,10 +451,7 @@ export class UsersRightsComponent implements OnInit {
         type === UsersRightsType.PaymentAccountType ? 'paymentAccountId' : 'refObjectId';
       userRight[type].forEach((rightsItemOfType) => {
         rightsItemOfType.permissions.forEach((permission) => {
-          if (
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]] &&
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission]
-          ) {
+          if (this.formattedUsersRights?.[type]?.[rightsItemOfType[rightIdentifier]]?.[permission]) {
             if (
               !this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission].find(
                 (user) => user.id === foundUser.id,

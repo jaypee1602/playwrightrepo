@@ -219,7 +219,7 @@ export const getBookingAccounts = createSelector(
   getRefObjectsAccountsLoading,
   getCommonAccountsLoading,
   (refObject: RefObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
-    const bookingAccounts = (refObject && refObject.bookingAccounts) || [];
+    const bookingAccounts = refObject?.bookingAccounts || [];
 
     return refObject && commonAccounts
       ? [...bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name))
@@ -350,9 +350,8 @@ export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAl
 export const getUsersIsLoading = createSelector(getUsersState, (state) => state.isLoading);
 
 export const getUsersRights = createSelector(getUsersState, (state) => state.usersRights);
-export const getUserRightsById = createSelector(getUsersRights, (usersRights, id) =>
-  usersRights.find((userRight) => userRight.userId === id),
-);
+export const getUserRightsById = (id) =>
+  createSelector(getUsersRights, (usersRights) => usersRights.find((userRight) => userRight.userId === id));
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
 export const getUserEmailExists = ({ email, id }) =>
@@ -392,9 +391,8 @@ export const getPaging = createSelector(getTransactionsState, (state) => state.p
 export const getCashBooksState = createSelector(getEntityState, (state: EntityState) => state.cashBooks);
 
 export const getCashBooksAll = createSelector(getCashBooksState, CashBooksSelectors.selectAll);
-export const getCashBookById = createSelector(getCashBooksAll, (cashBooks, id) =>
-  cashBooks.find((cashBook) => cashBook.id === id),
-);
+export const getCashBookById = (id) =>
+  createSelector(getCashBooksAll, (cashBooks) => cashBooks.find((cashBook) => cashBook.id === id));
 export const getCashBooksIsLoading = createSelector(getCashBooksState, (state) => state.isLoading);
 
 // --- CostCenters ---
@@ -631,13 +629,14 @@ export const getImportMappingsByRefObjectId = (refObjectId) =>
   createSelector(getImportMappingsAll, (importMappings) =>
     importMappings.filter((importMapping) => importMapping.refObjectId === refObjectId),
   );
-export const getImportMappingNameExists = createSelector(
-  getImportMappingsAll,
-  (importMappings, { name }) =>
-    !!importMappings.find(
-      (importMapping) => name && importMapping?.name?.toLowerCase() === name.toLowerCase(),
-    ),
-);
+export const getImportMappingNameExists = ({ name }) =>
+  createSelector(
+    getImportMappingsAll,
+    (importMappings) =>
+      !!importMappings.find(
+        (importMapping) => name && importMapping?.name?.toLowerCase() === name.toLowerCase(),
+      ),
+  );
 
 // --- ImportContainers ---
 export const getImportContainersState = createSelector(
@@ -726,14 +725,12 @@ export const getTransactionAssignsIsLoading = createSelector(
   transactionAssignsState,
   (state) => state.isLoading,
 );
-export const getFilteredTransaction = createSelector(
-  getTransactionAssignsAll,
-  (transactionAssign, filter) => {
+export const getFilteredTransaction = (filter) =>
+  createSelector(getTransactionAssignsAll, (transactionAssign) => {
     return transactionAssign.filter(
       (item) =>
         `${new Date(item.created).getFullYear()}-${new Date(item.created).getMonth() + 1}` === filter.month &&
         item.journalEntry.refObjectId === filter.refObjectId &&
         (filter.bankAccountId ? item.transaction.accountId === filter.bankAccountId : true),
     );
-  },
-);
+  });

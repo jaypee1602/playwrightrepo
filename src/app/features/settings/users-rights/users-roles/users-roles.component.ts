@@ -28,11 +28,11 @@ export class UsersRolesComponent {
     this.selectedUserId = user?.id;
     // On the users rights page there is request to get all users rights and we just get rights from store
     this.store
-      .select(getUserRightsById, this.selectedUserId)
+      .select(getUserRightsById(this.selectedUserId))
       .pipe(untilDestroyed(this))
-      .subscribe((userRights) => {
+      .subscribe((userRights: UserRights) => {
         if (userRights) {
-          this.userRoles = userRights?.roles;
+          this.userRoles = userRights?.roles as UserRole[];
           this.isAdmin = userRights?.roles?.some((role) => role === UserRole.ADMIN);
         }
       });

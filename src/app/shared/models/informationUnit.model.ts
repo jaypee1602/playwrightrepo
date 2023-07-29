@@ -35,6 +35,18 @@ export interface Accounting extends InformationUnitAccountingDTO {
 interface EditBookingInformationUnit extends InformationUnit {
   journalEntries?: JournalEntry[];
 }
+
+export interface LoadInfoUnitsParams {
+  page?: string;
+  size?: string;
+  sort?: string;
+  statusId?: string;
+  category?: string;
+  refObjectId?: string;
+  userId?: string;
+  partnerId?: string;
+}
+
 export interface EditBookingDialogData {
   dateType: string;
   refObjectId: number;
