@@ -262,8 +262,8 @@ export class RefObjectsComponent implements OnInit {
     this.refObjectService
       .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
-      .subscribe(
-        (refObjects) => {
+      .subscribe({
+        next: (refObjects) => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
           if (refObjects) {
@@ -271,12 +271,12 @@ export class RefObjectsComponent implements OnInit {
           }
           this.refObjectsForSave = [];
         },
-        () => {
+        error: () => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
           this.refObjectsForSave = [];
         },
-      );
+      });
   }
 
   getPermissions(refObjects: RefObject[]): void {
@@ -339,7 +339,7 @@ export class RefObjectsComponent implements OnInit {
   getNodes(refObject: RefObject): { id: string; label: string; type: string } {
     const { id, nodeType } = refObject;
     const label =
-      refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+      refObject.name || refObject.firstName + (refObject.lastName ? ` ${refObject.lastName}` : '');
     return { id: id.toString(), label, type: nodeType };
   }
 }

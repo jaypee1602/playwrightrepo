@@ -65,11 +65,13 @@ export class MatchingFacadeService {
   ): Observable<TransactionAssign[]> {
     const accountIds = bankAccountIds as number[];
     const bankAccountId = accountIds?.length === 1 ? bankAccountIds[0] : undefined;
-    return this.store.select(getFilteredTransaction, {
-      month,
-      refObjectId,
-      bankAccountId,
-    });
+    return this.store.select(
+      getFilteredTransaction({
+        month,
+        refObjectId,
+        bankAccountId,
+      }),
+    );
   }
 
   public getMatchingsByFilters({ month, accountId, refObjectId }): Observable<Matching[]> {

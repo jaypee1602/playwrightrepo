@@ -367,11 +367,12 @@ export class UtilsService {
 
   getCategory(category: string): string | null {
     // eslint-disable-next-line
-    return category
-      ? category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT
+    if (category) {
+      return category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT
         ? 'CONTRACTS'
-        : 'INVOICES'
-      : null;
+        : 'INVOICES';
+    }
+    return null;
   }
 
   public isCategoryNegativeAmount(category: string) {

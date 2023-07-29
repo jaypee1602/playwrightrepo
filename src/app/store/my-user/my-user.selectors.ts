@@ -35,7 +35,6 @@ export const canUpload = createSelector(
       )),
 );
 
-export const isMyUserAdmin = createSelector(
-  selectMyUserState,
-  (state) => state.userRights && state.userRights.roles.includes(UserRole.ADMIN),
+export const isMyUserAdmin = createSelector(selectMyUserState, (state) =>
+  state?.userRights?.roles.includes(UserRole.ADMIN),
 );

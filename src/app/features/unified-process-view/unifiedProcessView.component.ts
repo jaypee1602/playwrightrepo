@@ -27,6 +27,7 @@ import {
   PaymentInstance,
   InfoUnitStatusNumber,
   JournalEntryDTO,
+  LoadInfoUnitsParams,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/shared/constants';
@@ -151,27 +152,23 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
-  public loadInfoUnits(
-    page = this.route.snapshot.queryParams?.page,
-    size = this.route.snapshot.queryParams?.size,
-    sort = this.route.snapshot.queryParams?.sort,
-    statusId = this.route.snapshot.queryParams?.statusId,
-    category = this.route.snapshot.queryParams?.category,
-    refObjectId = this.route.snapshot.queryParams?.refObjectId,
-    userId = this.route.snapshot.queryParams?.userId,
-    partnerId = this.route.snapshot.queryParams?.partnerId,
-  ) {
+  public loadInfoUnits(params: LoadInfoUnitsParams = {}) {
+    const { page, size, sort, statusId, category, refObjectId, userId, partnerId } = params;
+
+    const pageParam = page || this.route.snapshot.queryParams?.page || '0';
+    const sizeParam = size || this.route.snapshot.queryParams?.size || '10';
+
     this.infoUnitFacadeService.loadInfoUnits(
       InfoUnitStatusString.UPLOADED,
       InfoUnitStatusString.SERVICE_VALIDATED,
-      page || '0',
-      size || '10',
-      sort,
-      statusId,
-      category,
-      refObjectId,
-      userId,
-      partnerId,
+      pageParam,
+      sizeParam,
+      sort || this.route.snapshot.queryParams?.sort,
+      statusId || this.route.snapshot.queryParams?.statusId,
+      category || this.route.snapshot.queryParams?.category,
+      refObjectId || this.route.snapshot.queryParams?.refObjectId,
+      userId || this.route.snapshot.queryParams?.userId,
+      partnerId || this.route.snapshot.queryParams?.partnerId,
     );
   }
 
