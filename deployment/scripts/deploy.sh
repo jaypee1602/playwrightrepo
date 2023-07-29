@@ -17,13 +17,16 @@ trap '_error "${LINENO}" "${BASH_COMMAND}"' ERR
 
 set -euo pipefail
 
-if [ "${DEBUG:=false}" == "true" ]
+if [ "${DEBUG:="false"}" == "true" ]
 then
     set -x
 fi
 
 : "${TIMEOUT:=5m0s}"
 : "${IMAGE_VERSION:="$(git describe --tags)"}"
+: "${RELEASE:="f"}"
+: "${CHART:="deployment/helm/"}"
+: "${NAMESPACE:="do24-core"}"
 
 if [ "${ACTION:="diff"}" == "deploy" ]
 then
@@ -43,7 +46,7 @@ fi
 
 context="$(kubectl config current-context)"
 
-helm "${helm_action_args[@]}" --namespace "do24-core" \
+helm "${helm_action_args[@]}" --namespace "${NAMESPACE}" \
     --values "deployment/helm/values-${context}.yaml" \
     --set image.version="${IMAGE_VERSION}" \
-    "f" deployment/helm/
+    "${RELEASE}" "${CHART}"
