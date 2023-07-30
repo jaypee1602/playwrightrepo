@@ -15,7 +15,6 @@ import {
   InfoUnitStatusString,
   Partner,
   JournalEntry,
-  Category,
 } from '@app/shared/models';
 import { PartnerService } from '@app/shared/services/local/partner.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
