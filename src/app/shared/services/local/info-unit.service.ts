@@ -14,6 +14,8 @@ import {
   PartnerType,
   InfoUnitStatusString,
   Partner,
+  JournalEntry,
+  Category,
 } from '@app/shared/models';
 import { PartnerService } from '@app/shared/services/local/partner.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
@@ -65,15 +67,10 @@ export class InfoUnitService {
     journalEntries,
     partner: Partner,
     status: InfoUnitStatusString,
-    isbookingsReview?: boolean,
+    isBookingsReview?: boolean,
     journalEntriesToDelete?,
   ) {
-    if (
-      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
-      (journalEntries &&
-        ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
-          infoUnit.refObjectId !== journalEntries?.value[0]?.refObjectId))
-    ) {
+    if (this.canHandleJournalEntries(status, journalEntries, infoUnit)) {
       const filteredJournalEntries = journalEntries.value
         .filter((item) => item.debitPositions[0]?.amount)
         .filter((item) => item.debitPositions[0]?.bookingAccountId)
@@ -83,12 +80,7 @@ export class InfoUnitService {
           return {
             ...item,
             refObjectId,
-            category: {
-              ...(this.isCategoryDirectionReversed(category)
-                ? item?.debitPositions[0]
-                : item?.creditPositions[0]),
-              bookingAccountId: partner?.bookingAccountId ?? null,
-            },
+            category: this.getCategory(category, item, partner),
           };
         });
 
@@ -104,12 +96,7 @@ export class InfoUnitService {
             return {
               ...item,
               refObjectId,
-              category: {
-                ...(this.isCategoryDirectionReversed(category)
-                  ? item.debitPositions[0]
-                  : item.creditPositions[0]),
-                bookingAccountId: partner?.bookingAccountId ?? null,
-              },
+              category: this.getCategory(category, item, partner),
             };
           });
       }
@@ -117,61 +104,78 @@ export class InfoUnitService {
       if (filteredJournalEntries.length) {
         const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry?.isRecurring);
         const regularJournalEntries = filteredJournalEntries.filter((entry) => !entry?.isRecurring);
-        if (scheduledJournalEntries.length) {
-          const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => {
-            const { executionDate, scheduledServiceDateEnd, scheduledServiceDateStart, ...rest } = val;
-            return {
-              informationUnitId: infoUnit?.id,
-              journalEntry: {
-                ...rest,
-              },
-              serviceDateEnd: this.utilsService.dateToISOString(scheduledServiceDateEnd, false),
-              serviceDateStart: this.utilsService.dateToISOString(scheduledServiceDateStart, false),
-              executionDate: this.utilsService.dateToISOString(executionDate, true),
-              period: val?.period,
-              recurrences: val?.recurrences,
-            };
-          });
-          const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
-          this.paymentInstanceFacadeService.createScheduledPaymentInstance(
-            infoUnit.id,
-            createScheduledJournalEntries,
-          );
-        }
+        this.actionForScheduledJournalEntries(scheduledJournalEntries, infoUnit);
+        this.actionForRegularJournalEntries(
+          regularJournalEntries,
+          infoUnit,
+          filteredRemovedJournalEntries,
+          isBookingsReview,
+        );
+      }
+    }
+  }
 
-        if (regularJournalEntries.length) {
-          let scheduledJournalEntriesToUpdate;
-          const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
-          const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
-          const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
-          const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
-          const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
+  actionForScheduledJournalEntries(scheduledJournalEntries, infoUnit) {
+    if (scheduledJournalEntries.length) {
+      const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => {
+        const { executionDate, scheduledServiceDateEnd, scheduledServiceDateStart, ...rest } = val;
+        return {
+          informationUnitId: infoUnit?.id,
+          journalEntry: {
+            ...rest,
+          },
+          serviceDateEnd: this.utilsService.dateToISOString(scheduledServiceDateEnd, false),
+          serviceDateStart: this.utilsService.dateToISOString(scheduledServiceDateStart, false),
+          executionDate: this.utilsService.dateToISOString(executionDate, true),
+          period: val?.period,
+          recurrences: val?.recurrences,
+        };
+      });
+      const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
+      this.paymentInstanceFacadeService.createScheduledPaymentInstance(
+        infoUnit.id,
+        createScheduledJournalEntries,
+      );
+    }
+  }
 
-          if (scheduledJournalEntriesIds) {
-            scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
-              scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
-            );
-          }
-          if (scheduledJournalEntriesToUpdate?.length) {
-            this.paymentInstanceFacadeService.updateScheduledPymentInstance(
-              scheduledJournalEntriesToUpdate,
-              filteredRemovedJournalEntries,
-            );
-          }
-          if (regularPaymentInstanceId) {
-            this.paymentInstanceFacadeService.updatePymentInstance(
-              regularPaymentInstanceId,
-              {
-                journalEntriesToCreate,
-                journalEntriesToUpdate,
-                journalEntriesToDelete: filteredRemovedJournalEntries,
-              },
-              isbookingsReview,
-            );
-          } else if (!scheduledJournalEntriesToUpdate?.length) {
-            this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
-          }
-        }
+  private actionForRegularJournalEntries(
+    regularJournalEntries,
+    infoUnit: InformationUnit,
+    filteredRemovedJournalEntries,
+    isBookingsReview,
+  ) {
+    if (regularJournalEntries.length) {
+      let scheduledJournalEntriesToUpdate;
+      const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
+      const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
+      const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
+      const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
+      const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
+
+      if (scheduledJournalEntriesIds) {
+        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
+          scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
+        );
+      }
+      if (scheduledJournalEntriesToUpdate?.length) {
+        this.paymentInstanceFacadeService.updateScheduledPymentInstance(
+          scheduledJournalEntriesToUpdate,
+          filteredRemovedJournalEntries,
+        );
+      }
+      if (regularPaymentInstanceId) {
+        this.paymentInstanceFacadeService.updatePymentInstance(
+          regularPaymentInstanceId,
+          {
+            journalEntriesToCreate,
+            journalEntriesToUpdate,
+            journalEntriesToDelete: filteredRemovedJournalEntries,
+          },
+          isBookingsReview,
+        );
+      } else if (!scheduledJournalEntriesToUpdate?.length) {
+        this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
       }
     }
   }
@@ -222,5 +226,21 @@ export class InfoUnitService {
 
   getFileDataStreamUrl(id: number): string {
     return this.apiService.getFileDataStreamUrl(id);
+  }
+
+  canHandleJournalEntries(status: InfoUnitStatusString, journalEntries, infoUnit: InformationUnit) {
+    return (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
+      (journalEntries &&
+        ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
+          infoUnit.refObjectId !== journalEntries?.value[0]?.refObjectId))
+    );
+  }
+
+  getCategory(category: string, item: JournalEntry, partner: Partner) {
+    return {
+      ...(this.isCategoryDirectionReversed(category) ? item?.debitPositions[0] : item?.creditPositions[0]),
+      bookingAccountId: partner?.bookingAccountId ?? null,
+    };
   }
 }
