@@ -1,19 +1,19 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 import {
-  PartnerType,
-  InformationUnit,
-  InfoUnitStatusNumber,
   Category,
   FilterItemType,
   FilterType,
   InfoUnitStatusString,
+  InfoUnitStatusNumber,
+  InformationUnit,
+  PartnerType,
 } from '@app/shared/models';
 import { Subject } from 'rxjs';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
-import { FormControl, FormGroup } from '@angular/forms';
 import { FilterSelectNames, FilterNames, routesList } from '@app/shared/constants';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
