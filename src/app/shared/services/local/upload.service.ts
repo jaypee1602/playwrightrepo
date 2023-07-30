@@ -65,7 +65,7 @@ export class UploadService {
                 this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                   InfoUnitStatusString.UPLOADED,
                   InfoUnitStatusString.SERVICE_VALIDATED,
-                  success.file.id,
+                  success.infoUnitId,
                 );
               }
             }
