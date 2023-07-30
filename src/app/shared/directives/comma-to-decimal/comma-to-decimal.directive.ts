@@ -44,30 +44,20 @@ export class CommaToDecimalDirective {
     this.inputElement = el.nativeElement;
   }
 
-  @HostListener('keypress', ['$event']) onKeyDown(e: KeyboardEvent): void {
-    if (
-      this.navigationKeys.indexOf(e.key) > -1 || // Allow: navigation keys: backspace, delete, arrows etc.
-      (e.key === 'a' && e.ctrlKey === true) || // Allow: Ctrl+A
-      (e.key === 'c' && e.ctrlKey === true) || // Allow: Ctrl+C
-      (e.key === 'v' && e.ctrlKey === true) || // Allow: Ctrl+V
-      (e.key === 'x' && e.ctrlKey === true) || // Allow: Ctrl+X
-      (e.key === 'a' && e.metaKey === true) || // Allow: Cmd+A (Mac)
-      (e.key === 'c' && e.metaKey === true) || // Allow: Cmd+C (Mac)
-      (e.key === 'v' && e.metaKey === true) || // Allow: Cmd+V (Mac)
-      (e.key === 'x' && e.metaKey === true) // Allow: Cmd+X (Mac)
-    ) {
-      // let it happen, don't do anything
+  @HostListener('keypress', ['$event'])
+  onKeyDown(e: KeyboardEvent): void {
+    if (this.isNavigationKey(e) || this.isCtrlOrMetaKeyCombination(e)) {
+      // Allow: navigation keys, Ctrl+A/C/V/X, Cmd+A/C/V/X (Mac)
       return;
     }
 
     const isNegativeAllowed = this._allowNegativeNumbers;
-    const isSpaceKey = e.key === ' ';
 
     if (isNegativeAllowed) {
-      if (isSpaceKey || (isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === ''))) {
+      if (this.isSpaceOrNan(e) && !(e.key === '-' && this.inputElement.value === '')) {
         e.preventDefault();
       }
-    } else if (isSpaceKey || isNaN(Number(e.key))) {
+    } else if (this.isSpaceOrNan(e)) {
       e.preventDefault();
     }
 
@@ -75,22 +65,7 @@ export class CommaToDecimalDirective {
     this.isPressed = this.inputElement.value.includes('.');
 
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
-      const { value } = this.inputElement;
-
-      if (value && !this.isAllValueSelected()) {
-        // inserting text with 'execCommand' doesn't work in Firefox
-        if (document?.execCommand('insertText')) {
-          document.execCommand('insertText', false, '.');
-        } else {
-          if (!this.isPressed) {
-            const { selectionStart } = this.inputElement;
-            const { selectionEnd } = this.inputElement;
-            this.inputElement.value = `${value.substr(0, selectionStart)}.${value.substr(selectionEnd)}`;
-            this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
-          }
-          this.isPressed = true;
-        }
-      }
+      this.inputInsertText();
     } else if (!this.decimal && this.inputElement.value === '0' && !isNaN(Number(e.key))) {
       this.inputElement.value = '';
     }
@@ -121,6 +96,38 @@ export class CommaToDecimalDirective {
     this.inputElement.focus();
     this.handleInputReplacing(textData, event);
     this.onKeyUp();
+  }
+
+  private isSpaceOrNan(e: KeyboardEvent) {
+    return e.key === ' ' || isNaN(Number(e.key));
+  }
+
+  private inputInsertText() {
+    const { value } = this.inputElement;
+
+    if (value && !this.isAllValueSelected()) {
+      // Inserting text with 'execCommand' doesn't work in Firefox
+      if (document?.execCommand('insertText')) {
+        document.execCommand('insertText', false, '.');
+      } else {
+        if (!this.isPressed) {
+          const { selectionStart } = this.inputElement;
+          const { selectionEnd } = this.inputElement;
+          this.inputElement.value = `${value.substr(0, selectionStart)}.${value.substr(selectionEnd)}`;
+          this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+        }
+        this.isPressed = true;
+      }
+    }
+  }
+
+  private isNavigationKey(e: KeyboardEvent): boolean {
+    const navigationKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
+    return navigationKeys.includes(e.key);
+  }
+
+  private isCtrlOrMetaKeyCombination(e: KeyboardEvent): boolean {
+    return (e.key === 'a' || e.key === 'c' || e.key === 'v' || e.key === 'x') && (e.ctrlKey || e.metaKey);
   }
 
   private countDecimal() {
