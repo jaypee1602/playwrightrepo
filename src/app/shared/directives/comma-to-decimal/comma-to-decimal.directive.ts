@@ -66,22 +66,7 @@ export class CommaToDecimalDirective {
     this.isPressed = this.inputElement.value.includes('.');
 
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
-      const { value } = this.inputElement;
-
-      if (value && !this.isAllValueSelected()) {
-        // Inserting text with 'execCommand' doesn't work in Firefox
-        if (document?.execCommand('insertText')) {
-          document.execCommand('insertText', false, '.');
-        } else {
-          if (!this.isPressed) {
-            const { selectionStart } = this.inputElement;
-            const { selectionEnd } = this.inputElement;
-            this.inputElement.value = `${value.substr(0, selectionStart)}.${value.substr(selectionEnd)}`;
-            this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
-          }
-          this.isPressed = true;
-        }
-      }
+      this.inputInsertText();
     } else if (!this.decimal && this.inputElement.value === '0' && !isNaN(Number(e.key))) {
       this.inputElement.value = '';
     }
@@ -112,6 +97,25 @@ export class CommaToDecimalDirective {
     this.inputElement.focus();
     this.handleInputReplacing(textData, event);
     this.onKeyUp();
+  }
+
+  private inputInsertText() {
+    const { value } = this.inputElement;
+
+    if (value && !this.isAllValueSelected()) {
+      // Inserting text with 'execCommand' doesn't work in Firefox
+      if (document?.execCommand('insertText')) {
+        document.execCommand('insertText', false, '.');
+      } else {
+        if (!this.isPressed) {
+          const { selectionStart } = this.inputElement;
+          const { selectionEnd } = this.inputElement;
+          this.inputElement.value = `${value.substr(0, selectionStart)}.${value.substr(selectionEnd)}`;
+          this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+        }
+        this.isPressed = true;
+      }
+    }
   }
 
   private isNavigationKey(e: KeyboardEvent): boolean {
