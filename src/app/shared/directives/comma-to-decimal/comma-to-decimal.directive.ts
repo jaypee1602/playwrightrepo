@@ -54,7 +54,7 @@ export class CommaToDecimalDirective {
     const isNegativeAllowed = this._allowNegativeNumbers;
 
     if (isNegativeAllowed) {
-      if (this.isSpaceOrNan(e) && !(e.key === '-' && this.inputElement.value === ''))) {
+      if (this.isSpaceOrNan(e) && !(e.key === '-' && this.inputElement.value === '')) {
         e.preventDefault();
       }
     } else if (this.isSpaceOrNan(e)) {
@@ -97,7 +97,6 @@ export class CommaToDecimalDirective {
     this.handleInputReplacing(textData, event);
     this.onKeyUp();
   }
-
 
   private isSpaceOrNan(e: KeyboardEvent) {
     return e.key === ' ' || isNaN(Number(e.key));
