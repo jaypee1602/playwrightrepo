@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { ActionItemsLoad, ActionItemsTriggerBankLogin } from '../../../store/action-items';
 

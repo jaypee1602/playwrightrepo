@@ -3,10 +3,9 @@ import { CanActivate } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 import { catchError, finalize, skipWhile, switchMap, take } from 'rxjs/operators';
-import { State } from '@app/store';
-import { getCommonAccounts } from '@app/store/entities';
+import { getCommonAccounts } from '@app/store/entities/refObjects';
 import { LoaderService } from '@app/shared/services/local';
-import { Account } from '@app/shared/models';
+import { Account, State } from '@app/shared/models';
 
 @Injectable()
 export class InitGuard implements CanActivate {

@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { GeneralApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
@@ -15,6 +14,7 @@ import {
   InfoUnitStatusString,
   Partner,
   JournalEntry,
+  State,
 } from '@app/shared/models';
 import { PartnerService } from '@app/shared/services/local/partner.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';

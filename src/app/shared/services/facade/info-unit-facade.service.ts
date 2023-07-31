@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { EntityActions } from '@app/store/entities';
 import { routesList } from '@app/shared/constants';
 import {
-  EntityActions,
   getInfoUnitById,
   getInfoUnitIsBumped,
   getInfoUnitIsUpdating,
@@ -14,9 +13,9 @@ import {
   getInfoUnitsIsLoading,
   getInfoUnitsPagination,
   getSelectedInfoUnit,
-} from '@app/store/entities';
+} from '@app/store/entities/infoUnits';
 import { Observable } from 'rxjs';
-import { InformationUnit, InformationUnitsResponse } from '@app/shared/models';
+import { InformationUnit, InformationUnitsResponse, State } from '@app/shared/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/store/unified-process-view';
 import { InformationUnitsApiService } from '@app/shared/services/api';
 

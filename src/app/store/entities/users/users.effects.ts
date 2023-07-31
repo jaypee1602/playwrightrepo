@@ -3,9 +3,8 @@ import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { select, Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { getMyUser, MyUserRightsLoadSuccess } from '@app/store/my-user';
-import { User, UserRights } from '@app/shared/models';
+import { State, User, UserRights } from '@app/shared/models';
 import { UsersApiService } from '@app/shared/services/api';
 import { UsersActions } from './users.actions';
 

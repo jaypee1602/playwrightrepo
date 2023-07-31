@@ -1,12 +1,11 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
-import { getPaymentsAll } from '@app/store/entities';
-import { State } from '@app/store';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { State, BankAccount } from '@app/shared/models';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { BankAccount } from '@app/shared/models';
 
 @UntilDestroy()
 @Component({

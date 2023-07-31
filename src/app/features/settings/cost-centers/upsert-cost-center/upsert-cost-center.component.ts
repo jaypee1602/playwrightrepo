@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CostCenter } from '@app/shared/models';
+import { CostCenter, State } from '@app/shared/models';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getCostCenterNameExists } from '@app/store/entities';
+import { getCostCenterNameExists } from '@app/store/entities/costCenters';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 
 @UntilDestroy()
 @Component({

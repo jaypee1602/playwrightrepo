@@ -3,8 +3,8 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
+import { State } from '@app/shared/models';
 import * as actions from './importMappings.actions';
 import { ImportContainersActions } from '../importContainers';
 

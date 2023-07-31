@@ -28,6 +28,7 @@ import {
   PaymentInstance,
   RefObject,
   WorkflowStep,
+  State,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
@@ -42,7 +43,6 @@ import {
 import { PreAscertainedFormComponent } from '@app/features/unified-process-view/pre-ascertained-form/pre-ascertained-form.component';
 import Debounce from 'debounce-decorator';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable, of } from 'rxjs';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';

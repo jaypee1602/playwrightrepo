@@ -13,8 +13,13 @@ import {
   UserRole,
 } from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { UsersActions, UsersState } from '@app/store/entities/users';
-import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/store/entities';
+import {
+  getRightsIsLoading,
+  getUsersAll,
+  getUsersRights,
+  UsersActions,
+  UsersState,
+} from '@app/store/entities/users';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, tap } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';

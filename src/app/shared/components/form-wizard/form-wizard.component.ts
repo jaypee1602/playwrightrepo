@@ -6,8 +6,9 @@ import { CreateUserComponent } from '@app/shared/components/form-wizard/create-u
 import { ProgressbarComponent } from '@app/shared/components/progressbar/progressbar.component';
 import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/shared/constants/store.constants';
 import { WizardStep, WizardStepperSteps } from '@app/shared/constants/wizard.constants';
-import { EntityActions, getPaymentsAll, getRightsIsLoading } from '@app/store/entities';
-import { UsersActions, UsersState } from '@app/store/entities/users';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { UsersActions, UsersState, getRightsIsLoading } from '@app/store/entities/users';
 import { BankAccount, RefObject } from '@app/shared/models';
 import { RefObjectService, UserService } from '@app/shared/services/local';
 import { RefObjectsApiService } from '@app/shared/services/api';

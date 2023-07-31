@@ -2,9 +2,8 @@ import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { InfoUnitService, NotificationService } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import * as UnifiedProcessViewActions from '@app/store/unified-process-view/unifiedProcessView.actions';
-import { InformationUnit } from '@app/shared/models';
+import { InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 

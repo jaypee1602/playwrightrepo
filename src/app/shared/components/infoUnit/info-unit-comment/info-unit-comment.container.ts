@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import * as actions from '@app/store/unified-process-view/unifiedProcessView.actions';
 import {
@@ -9,7 +8,7 @@ import {
   getComments,
   getIsBusy,
 } from '@app/store/unified-process-view/unifiedProcessView.selectors';
-import { InformationUnit, InformationUnitComment } from '@app/shared/models';
+import { InformationUnit, InformationUnitComment, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { CommentDialogComponent } from './comment-dialog/comment-dialog.component';
 

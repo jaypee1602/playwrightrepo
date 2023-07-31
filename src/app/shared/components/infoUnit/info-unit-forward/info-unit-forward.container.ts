@@ -1,10 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { InformationUnit } from '@app/shared/models';
+import { InformationUnit, State } from '@app/shared/models';
 import { InfoUnitService, NotificationService } from '@app/shared/services/local';
 import * as UnifiedProcessViewActions from '@app/store/unified-process-view/unifiedProcessView.actions';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ForwardDialogComponent } from './forward-dialog/forward-dialog.component';
 

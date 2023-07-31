@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { getInfoUnitsEntities } from '@app/store/entities';
+import { getInfoUnitsEntities } from '@app/store/entities/infoUnits';
 import { UnifiedProcessViewState } from './unifiedProcessView.reducer';
 
 export const getUnifiedProcessViewState =

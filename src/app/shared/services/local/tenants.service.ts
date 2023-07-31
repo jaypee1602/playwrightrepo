@@ -29,7 +29,7 @@ export class TenantsService {
 
     // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
-      if (tenantList && tenantList.length > 1) {
+      if (tenantList?.length > 1) {
         const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
           const isExist = tenantList.includes(tenantFromStore);
@@ -44,7 +44,7 @@ export class TenantsService {
           this.hasTenant$.next(false);
           rejectFn();
         }
-      } else if (tenantList && tenantList.length === 1) {
+      } else if (tenantList?.length === 1) {
         const tenant = tenantList[0];
         this.setTenant(tenant, false);
         this.hasTenant$.next(true);

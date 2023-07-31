@@ -1,14 +1,13 @@
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { LanguageService } from '@app/shared/services/local/index';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
-import { JournalEntryExportContainer } from '@app/shared/models';
+import { JournalEntryExportContainer, State } from '@app/shared/models';
 import { JournalEntriesActions } from '@app/store/entities/journalEntries/journalEntries.actions';
 import {
-  getJournalEntriesExportContainersIsLoading,
   getJournalEntriesExportContainers,
-} from '../../../store/entities';
+  getJournalEntriesExportContainersIsLoading,
+} from '@app/store/entities/journalEntries';
 
 @Injectable({
   providedIn: 'root',

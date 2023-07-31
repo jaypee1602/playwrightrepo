@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
-import { getPaymentsAll } from '@app/store/entities';
-import { BankAccount } from '@app/shared/models';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { BankAccount, State } from '@app/shared/models';
 import { UserService } from '@app/shared/services/local';
-import { State } from '@app/store';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 

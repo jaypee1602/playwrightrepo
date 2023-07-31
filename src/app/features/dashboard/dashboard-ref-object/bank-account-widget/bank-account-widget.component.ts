@@ -3,10 +3,9 @@ import { combineLatest, map, Observable } from 'rxjs';
 import { routesList, TaskStatus } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { getPaymentsAll } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
-import { BankAccount } from '@app/shared/models';
+import { State, BankAccount } from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 
 interface BankAccountPagination extends BankAccount {

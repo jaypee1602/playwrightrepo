@@ -4,7 +4,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormBuilder } from '@angular/forms';
-import { getCategoriesAll } from '@app/store/entities';
+import { getCategoriesAll } from '@app/store/entities/categories';
 import { CategoriesSelectContainer } from './categories-select.container';
 import { CategoriesSelectComponent } from './categories-select.component';
 
