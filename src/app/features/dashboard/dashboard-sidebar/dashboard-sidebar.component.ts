@@ -6,7 +6,7 @@ import {
   SidebarCountedInformationUnits,
   SidebarUnpaidAmountsByBookingAccountType,
 } from '@app/shared/models/dashboard.model';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { BankFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

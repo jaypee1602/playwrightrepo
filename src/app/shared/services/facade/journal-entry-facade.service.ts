@@ -1,16 +1,15 @@
 import { Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
-import { DateTypes, JournalEntry } from '@app/shared/models';
+import { DateTypes, JournalEntry, State } from '@app/shared/models';
 
+import { EntityActions } from '@app/store/entities';
+import { Observable } from 'rxjs/internal/Observable';
 import {
-  EntityActions,
-  getFilteredJournalEntry,
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
-} from '@app/store/entities';
-import { Observable } from 'rxjs/internal/Observable';
+  getFilteredJournalEntry,
+} from '@app/store/entities/journalEntries';
 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;

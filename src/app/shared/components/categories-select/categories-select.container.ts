@@ -1,9 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable, Subject } from 'rxjs';
-import { State } from '@app/store';
-import { getCategoriesAll } from '@app/store/entities';
-import { Category } from '@app/shared/models';
+import { State, Category } from '@app/shared/models';
+import { getCategoriesAll } from '@app/store/entities/categories';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FloatLabelType } from '@angular/material/form-field';
 

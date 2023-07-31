@@ -1,9 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
-import { getPaymentsAll } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
 
 @Pipe({
   name: 'bankAccountCurrency',

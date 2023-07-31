@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
-import { CostCenter } from '@app/shared/models';
+import { CostCenter, State } from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { EntityActions } from '@app/store/entities';
 import {
-  EntityActions,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getCostCentersIsLoading,
-} from '@app/store/entities';
+} from '@app/store/entities/costCenters';
 import { combineLatest, Observable } from 'rxjs';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

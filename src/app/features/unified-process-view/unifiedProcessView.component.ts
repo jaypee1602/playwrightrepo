@@ -2,7 +2,6 @@ import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   AccountService,
@@ -12,12 +11,12 @@ import {
   JournalEntryService,
   ConfirmDialogService,
 } from '@app/shared/services/local';
+import { EntityActions } from '@app/store/entities';
 import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-  EntityActions,
   getCostCentersIsLoading,
-} from '@app/store/entities';
+} from '@app/store/entities/costCenters';
 import {
   InformationUnit,
   RefObject,
@@ -28,6 +27,7 @@ import {
   InfoUnitStatusNumber,
   JournalEntryDTO,
   LoadInfoUnitsParams,
+  State,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/shared/constants';

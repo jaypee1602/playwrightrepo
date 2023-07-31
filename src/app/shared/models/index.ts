@@ -27,3 +27,4 @@ export * from './tableFilters.model';
 export * from './bank.model';
 export * from './filters.model';
 export * from './amounts.model';
+export * from './store.model';

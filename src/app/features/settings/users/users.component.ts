@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { UserService } from '@app/shared/services/local/user.service';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { getMyUserRightsIsLoading, isMyUserAdmin } from '@app/store/my-user';
 import { ActivatedRoute } from '@angular/router';
-import { User } from '@app/shared/models';
+import { User, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

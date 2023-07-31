@@ -1,11 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { combineLatest, Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
-import { getPaymentsAll } from '@app/store/entities';
-import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter } from '@app/shared/models';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';

@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { DashboardSidebarWidgetInfo } from '@app/shared/models/dashboard.model';
 import { RefObjectsApiService, DashboardApiService } from '@app/shared/services/api';
-import { State } from '@app/store';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
+import { State } from '@app/shared/models';
 import * as actions from './dashboard.actions';
 
 @Injectable()

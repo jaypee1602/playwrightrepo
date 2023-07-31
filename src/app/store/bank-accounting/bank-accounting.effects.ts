@@ -9,12 +9,12 @@ import {
   BankApiService,
 } from '@app/shared/services/api';
 import { of } from 'rxjs';
-import { EntityActions, getRefObjectById } from '@app/store/entities';
+import { EntityActions } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
-import { TransactionStatus } from '@app/shared/models';
+import { State, TransactionStatus } from '@app/shared/models';
 import { MAX_ELEMENTS_SIZE } from '@app/shared/constants';
+import { getRefObjectById } from '@app/store/entities/refObjects';
 import * as actions from './bank-accounting.actions';
 
 @Injectable()

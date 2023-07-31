@@ -1,8 +1,8 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { getImportMappingNameExists } from '@app/store/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
+import { getImportMappingNameExists } from '@app/store/entities/importMappings';
 
 @UntilDestroy()
 @Component({

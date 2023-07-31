@@ -4,10 +4,10 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import isEqual from 'lodash/isEqual';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
-import { JournalEntry, JournalEntrySourceType } from '@app/shared/models';
+import { JournalEntry, JournalEntrySourceType, State } from '@app/shared/models';
 
-import { EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading } from '@app/store/entities';
+import { EntityActions } from '@app/store/entities';
+import { getJournalEntriesAll, getJournalEntriesIsLoading } from '@app/store/entities/journalEntries';
 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;

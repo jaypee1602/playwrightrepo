@@ -1,11 +1,10 @@
 import { FormArray, FormGroup } from '@angular/forms';
 import { FormService } from '@app/shared/services/local';
-import { Partner } from '@app/shared/models';
+import { Partner, State } from '@app/shared/models';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { combineLatest } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
-import { getPartnersNameExists } from '@app/store/entities';
+import { getPartnersNameExists } from '@app/store/entities/partners';
 import { startWith, switchMap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';

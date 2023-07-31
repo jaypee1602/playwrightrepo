@@ -79,7 +79,7 @@ export const loadMatchingTransactionsFail = createAction(
 
 export const ClearMatchingsState = createAction('[Matching API] Clear Matching State');
 
-export const MatchingsActions = {
+export const MatchingActions = {
   LoadMatchings,
   LoadMatchingsSuccess,
   LoadMatchingsFail,

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
 import * as BankActions from '@app/store/banks';
 
 @Injectable({

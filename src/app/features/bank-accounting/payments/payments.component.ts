@@ -1,18 +1,18 @@
 import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, LocalStoreService, ConfirmDialogService } from '@app/shared/services/local';
-import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/store/entities';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll, getPaymentsIsLoading } from '@app/store/entities/payments';
 import { isMyUserAdmin } from '@app/store/my-user';
 import {
   getIsLoadingBankData,
   getIsLoadingRefreshAllConnections,
   getIsLoadingRefreshConnection,
 } from '@app/store/banks/banks.selectors';
-import { BankAccount } from '@app/shared/models';
+import { BankAccount, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';

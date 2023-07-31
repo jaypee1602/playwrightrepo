@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { UtilsService, LocalStoreService } from '@app/shared/services/local';
 import { RefObjectsApiService } from '@app/shared/services/api';
 
@@ -17,8 +16,6 @@ import {
   getRefObjectErningsAmountsCalculationLoading,
   getRefObjectAssetsAmountsCalculation,
   getRefObjectAssetsAmountsCalculationLoading,
-} from '@app/store/entities';
-import {
   clearRefObjectAmountsCalculation,
   loadRefObjectAmountsCalculation,
   loadRefObjectAssetsAmountsCalculation,
@@ -34,6 +31,7 @@ import {
   RefObjectAssetsCalculation,
   RefObjectEarningsCalculation,
   RefObjectsAmounts,
+  State,
 } from '../../models';
 
 @Injectable({

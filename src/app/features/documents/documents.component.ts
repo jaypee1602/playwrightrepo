@@ -3,12 +3,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { getCategoriesAll } from '@app/store/entities';
+import { getCategoriesAll } from '@app/store/entities/categories';
 import { InfoUnitSummaryService } from '@app/shared/services/local';
-import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/shared/models';
+import { ALL_CATEGORIES_NAME, Category, InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 

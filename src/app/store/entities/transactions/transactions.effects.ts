@@ -4,10 +4,10 @@ import { catchError, map, switchMap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { BankAccountsApiService } from '@app/shared/services/api';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 
 import { RefObjectService } from '@app/shared/services/local';
-import { getRefObjectById } from '@app/store/entities';
+import { getRefObjectById } from '@app/store/entities/refObjects';
+import { State } from '@app/shared/models';
 import { TransactionsActions } from './transactions.actions';
 
 @Injectable()

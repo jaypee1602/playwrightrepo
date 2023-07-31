@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { RefObject } from '@app/shared/models';
+import { RefObject, State } from '@app/shared/models';
 import { RefObjectService, UtilsService } from '@app/shared/services/local';
-import { State } from '@app/store';
 import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import * as actions from '@app/store/dashboard/dashboard.actions';
 import { UntilDestroy } from '@ngneat/until-destroy';
