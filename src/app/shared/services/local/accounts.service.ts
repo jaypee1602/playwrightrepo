@@ -4,14 +4,13 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import {
   getBookingAccounts,
   getRefObjectsAccountsLoading,
   getCommonAccounts,
   getCommonAccountsLoading,
   getTaxAccounts,
-} from '@app/store/entities';
+} from '@app/store/entities/refObjects';
 import {
   Account,
   TaxAccountPositionsDescriptor,
@@ -22,6 +21,7 @@ import {
   NodeTypeIds,
   TaxAccountType,
   TaxTypes,
+  State,
 } from '@app/shared/models';
 import {
   REF_OBJ_TO_ACCOUNT_GROUP_MAP,

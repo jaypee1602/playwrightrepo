@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
+import { State, User } from '@app/shared/models';
 import { Observable } from 'rxjs';
 import { UserService } from '@app/shared/services/local/user.service';
 import { isMyUserAdmin } from '@app/store/my-user';
@@ -9,7 +9,6 @@ import { RefObjectService, TenantsService, ConfirmDialogService } from '@app/sha
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { filter, map, withLatestFrom } from 'rxjs/operators';
-import { User } from '@app/shared/models';
 import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';

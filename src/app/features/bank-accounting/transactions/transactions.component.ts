@@ -1,14 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable, Subject } from 'rxjs';
-import {
-  EntityActions,
-  getPaging,
-  getTransactionsIsLoading,
-  getTransactionsAll,
-  getPaymentsAll,
-} from '@app/store/entities';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getPaging, getTransactionsIsLoading, getTransactionsAll } from '@app/store/entities/transactions';
 import {
   Paging,
   PaymentAccountObj,
@@ -18,6 +13,7 @@ import {
   TransactionStatus,
   BankAccount,
   Transaction,
+  State,
 } from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

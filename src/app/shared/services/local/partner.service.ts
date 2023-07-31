@@ -1,15 +1,19 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { UtilsService } from '@app/shared/services/local/utils.service';
-import { getPartnersAll, getPartnersIsLoading, getCreditorsAll, getDebtorsAll } from '@app/store/entities';
-import { PartnersActions } from '@app/store/entities/partners';
+import {
+  getPartnersAll,
+  getPartnersIsLoading,
+  getCreditorsAll,
+  getDebtorsAll,
+  PartnersActions,
+} from '@app/store/entities/partners';
 import { catchError, map } from 'rxjs/operators';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TypedAction } from '@ngrx/store/src/models';
 import { PartnersApiService, GeneralApiService } from '@app/shared/services/api';
-import { Partner, PartnerType } from '../../models';
+import { Partner, PartnerType, State } from '../../models';
 
 @Injectable({
   providedIn: 'root',

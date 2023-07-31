@@ -1,10 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
-import { getImportMappingsByRefObjectId } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
-import { ImportMapping } from '@app/shared/models';
+import { ImportMapping, State } from '@app/shared/models';
+import { getImportMappingsByRefObjectId } from '@app/store/entities/importMappings';
 
 @Pipe({
   name: 'importMappingName',

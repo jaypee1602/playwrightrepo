@@ -1,20 +1,23 @@
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { combineLatest } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { UtilsService } from '@app/shared/services/local';
-import { TotalsDescriptor, AccountTotalsDescriptor, AccountAmountsCalculation } from '@app/shared/models';
+import {
+  TotalsDescriptor,
+  AccountTotalsDescriptor,
+  AccountAmountsCalculation,
+  State,
+} from '@app/shared/models';
 import { Dictionary } from '@ngrx/entity';
 import { RRule } from 'rrule';
-
-import { RefObjActions } from '@app/store/entities/refObjects';
 import {
+  RefObjActions,
   getAccountsTotalsLoading,
   getBalanceSheetItemsLoading,
   getAccountTotalsByRefObjectId,
   getBalanceSheetTotalsByRefObjectId,
-} from '@app/store/entities';
+} from '@app/store/entities/refObjects';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()

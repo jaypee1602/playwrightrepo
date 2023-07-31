@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import {
   LoaderService,
   TasksNotificationsService,
-  NotificationService,
   LanguageService,
+  NotificationService,
 } from '@app/shared/services/local';
-import { State } from '@app/store';
+import { State } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';

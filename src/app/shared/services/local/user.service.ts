@@ -3,13 +3,11 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
 import { UtilsService } from '@app/shared/services/local/utils.service';
-import { State } from '@app/store';
+import { State, User, UserRights } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 
 import { RIGHTS_FOR_PRE_ASCERTAINMENT, USER_RIGHTS } from '@app/shared/constants';
-import { getUsersAll, getUsersIsLoading } from '@app/store/entities';
-import { UsersActions } from '@app/store/entities/users';
-import { User, UserRights } from '@app/shared/models';
+import { getUsersAll, getUsersIsLoading, UsersActions } from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({

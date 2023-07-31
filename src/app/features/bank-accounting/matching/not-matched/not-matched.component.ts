@@ -9,13 +9,13 @@ import {
   PaymentInstance,
   RefObject,
   TransactionAugmented,
+  State,
 } from '@app/shared/models';
 import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
-import { State } from '@app/store';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
 import { Actions, ofType } from '@ngrx/effects';

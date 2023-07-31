@@ -4,24 +4,14 @@ import * as unifiedProcessView from '@app/store/unified-process-view';
 import * as banks from '@app/store/banks';
 import * as bankAccounting from '@app/features/bank-accounting';
 import * as dashboard from '@app/store/dashboard';
-import { EntityState, EntityReducer, EntityEffects } from '@app/store/entities';
+import { EntityReducer, EntityEffects } from '@app/store/entities';
+import { State } from '@app/shared/models';
 import { environment } from '../../environments/environment';
 import * as auth from './auth';
 import * as app from './app';
 import * as myUser from './my-user';
 import * as tasksNotifications from './tasks-notifications';
 import * as actionItems from './action-items';
-
-export interface State {
-  entity: EntityState;
-  auth: auth.AuthState;
-  myUser: myUser.MyUserState;
-  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
-  banks: banks.BanksState;
-  bankAccounting: bankAccounting.BankAccountingState;
-  dashboard: dashboard.DashboardState;
-  actionItems: actionItems.ActionItemsState;
-}
 
 export const reducers: ActionReducerMap<State> = {
   entity: EntityReducer,

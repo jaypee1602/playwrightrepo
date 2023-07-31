@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import {
   getPaymentInstanceAll,
   getpaymentInstanceById,
@@ -14,13 +13,14 @@ import {
   getPaymentInstancePagination,
   getPaymentInstanceGroupPagination,
   getPaymentInstanceGroupDates,
-} from '@app/store/entities';
-import { PaymentInstanceActions } from '@app/store/entities/paymentInstance';
+  PaymentInstanceActions,
+} from '@app/store/entities/paymentInstance';
 import {
   JournalEntryDTO,
   PaymentInstance,
   PaymentInstanceWithInfoUnit,
   PaymentsTableFilter,
+  State,
 } from '@app/shared/models';
 import { Observable } from 'rxjs';
 

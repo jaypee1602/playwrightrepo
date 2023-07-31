@@ -1,10 +1,10 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { JournalEntry, Transaction, TransactionAssign } from '@app/shared/models';
-import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/store/entities';
+import { JournalEntry, Transaction, TransactionAssign, State } from '@app/shared/models';
+import { EntityActions } from '@app/store/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/store';
 import { Observable } from 'rxjs';
+import { getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/store/entities/journalEntries';
 
 @Component({
   selector: 'do-view-journal-entry-dialog',

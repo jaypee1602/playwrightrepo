@@ -3,8 +3,10 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap, mergeMap, distinctUntilChanged } from 'rxjs/operators';
 import { TasksNotificationsService } from '@app/shared/services/local';
 import { Store, select } from '@ngrx/store';
-import { State } from '@app/store';
-import { EntityActions, getPaymentsAll, getRefObjectsAll } from '@app/store/entities';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getRefObjectsAll } from '@app/store/entities/refObjects';
+import { State } from '@app/shared/models';
 
 @Injectable()
 export class TasksNotificationsEffects {

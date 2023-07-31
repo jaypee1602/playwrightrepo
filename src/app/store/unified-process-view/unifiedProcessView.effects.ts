@@ -1,10 +1,7 @@
-import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, switchMap, catchError } from 'rxjs/operators';
 import { InformationUnitsApiService } from '@app/shared/services/api';
-import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { State } from '@app/store';
 import { of } from 'rxjs';
 import * as actions from './unifiedProcessView.actions';
 
@@ -68,10 +65,5 @@ export class UnifiedProcessViewEffects {
     ),
   );
 
-  constructor(
-    private actions$: Actions,
-    private informationUnitsApiService: InformationUnitsApiService,
-    private store: Store<State>,
-    private infoUnitFacadeService: InfoUnitFacadeService,
-  ) {}
+  constructor(private actions$: Actions, private informationUnitsApiService: InformationUnitsApiService) {}
 }
