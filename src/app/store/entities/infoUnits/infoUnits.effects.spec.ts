@@ -57,41 +57,6 @@ describe('InfoUnitsEffects', () => {
     expect(effects).toBeTruthy();
   });
 
-  // TODO: uncomment when we would use celebration
-  // describe('infoUnitUpdate', () => {
-  //   it('should dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return true', waitForAsync( () => {
-  //     const action = InfoUnitUpdate({infoUnit});
-  //     const expectedAction = InfoUnitStatusBumped({infoUnit});
-  //
-  //     actions$ = of(action);
-  //
-  //     effects.isStatusHigherThanAllowedToUser = jest.fn(() => true);
-  //
-  //     const expected = cold('(a|)', {a: expectedAction});
-  //
-  //     effects.infoUnitUpdate$.subscribe(() => {
-  //       expect(effects.isStatusHigherThanAllowedToUser).toHaveBeenCalled();
-  //       expect(effects.infoUnitUpdate$).toBeObservable(expected);
-  //     });
-  //   }));
-  //
-  //   it('should not dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return false', waitForAsync( () => {
-  //     const action = InfoUnitUpdate({infoUnit});
-  //     const expectedAction = InfoUnitStatusBumped({infoUnit});
-  //
-  //     actions$ = of(action);
-  //
-  //     effects.isStatusHigherThanAllowedToUser = jest.fn(() => false);
-  //
-  //     const expected = cold('(a|)', {a: expectedAction});
-  //
-  //     effects.infoUnitUpdate$.subscribe(() => {
-  //       expect(effects.isStatusHigherThanAllowedToUser).not.toHaveBeenCalled();
-  //       expect(effects.infoUnitUpdate$).not.toBeObservable(expected);
-  //     });
-  //   }));
-  // });
-
   describe('infoUnitStatusBumped', () => {
     it('should call celebrate function', waitForAsync(() => {
       const action = InfoUnitStatusBumped({ infoUnit });
