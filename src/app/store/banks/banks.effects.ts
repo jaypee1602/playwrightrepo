@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { map, catchError, mergeMap, concatMapTo } from 'rxjs/operators';
+import { map, catchError, mergeMap, concatMap } from 'rxjs/operators';
 import { NotificationService, LocalStoreService, UtilsService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
 import { BankApiService } from '@app/shared/services/api';
@@ -12,7 +12,7 @@ export class BanksEffects {
   loadPayments$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.LoadBankDataSuccess),
-      concatMapTo([
+      concatMap(() => [
         EntityActions.PaymentsActions.PaymentsLoad(),
         EntityActions.RefObjActions.getAllSpecificAccounts(),
       ]),

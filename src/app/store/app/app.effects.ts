@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, tap, concatMapTo, concatMap, withLatestFrom, filter } from 'rxjs/operators';
+import { map, tap, concatMap, withLatestFrom, filter } from 'rxjs/operators';
 import { NotificationService } from '@app/shared/services/local';
 import { getRefObjectsAll, RefObjActions } from '@app/store/entities/refObjects';
 import { Store } from '@ngrx/store';
@@ -16,7 +16,7 @@ export class AppEffects {
   appLoadAfterAuthSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.authSuccess),
-      concatMapTo([
+      concatMap(() => [
         MyUserActions.MyUserLoad(),
         EntityActions.CategoriesActions.CategoriesLoad(),
         EntityActions.PaymentsActions.PaymentsLoad(),

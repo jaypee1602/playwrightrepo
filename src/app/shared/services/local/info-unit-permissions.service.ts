@@ -121,7 +121,7 @@ export class InfoUnitPermissionsService {
   }
 
   private hasPermissions(permissionsArray: string[]): boolean {
-    return this.permissions && this.permissions.some((permission) => permissionsArray.includes(permission));
+    return this?.permissions.some((permission) => permissionsArray.includes(permission));
   }
 
   private setUserRole(userRights: UserRights): void {

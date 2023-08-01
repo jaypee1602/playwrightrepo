@@ -263,15 +263,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
-    if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
-      // this.isShiftPressed = true;
-      // if (!this.isSelectedInfoUnitSend) {
-      //   this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
-      //   this.isSelectedInfoUnitSend = true;
-      // }
-      // this.onMultipleInfoUnitsSelect(infoUnit);
-      // this.selectedRowIndexes.push(infoUnit.id);
-    } else {
+    if (!(event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id))) {
       this.isSelectedInfoUnitSend = false;
       this.selectInfoUnit.emit(infoUnit);
       this.toggle(infoUnit);
