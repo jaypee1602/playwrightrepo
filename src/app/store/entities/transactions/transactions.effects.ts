@@ -37,9 +37,11 @@ export class TransactionsEffects {
       switchMap(({ bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate }) =>
         of({ bankAccountIds, page, size, sortProperty, sortDirection, status, fromDate }).pipe(
           withLatestFrom(
-            this.store.select(getRefObjectById, {
-              id: this.refObjectFacadeService.getLastStoredRefObjectId(),
-            }),
+            this.store.select(
+              getRefObjectById({
+                id: this.refObjectFacadeService.getLastStoredRefObjectId(),
+              }),
+            ),
           ),
           switchMap(([, data]) =>
             this.bankAccountsApiService

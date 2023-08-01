@@ -219,7 +219,7 @@ export class AccountService {
     if (!this.bookingAccounts[id]) {
       const subject: BehaviorSubject<Account[]> = new BehaviorSubject(null);
       this.store
-        .select(getBookingAccounts, { id })
+        .select(getBookingAccounts({ id }))
         .pipe(filter((x) => !!x))
         .subscribe((accounts) => {
           subject.next(accounts);

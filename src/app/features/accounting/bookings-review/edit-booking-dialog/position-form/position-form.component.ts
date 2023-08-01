@@ -151,6 +151,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    console.warn('journalEntries', journalEntries);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);
     this.currency = this.positions[0]?.currency;
@@ -291,11 +292,14 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {
     // eslint-disable-next-line no-nested-ternary
-    return paymentInstances.length
-      ? paymentInstances.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
-      : journalEntry
-      ? [journalEntry]
-      : [];
+    if (paymentInstances.length) {
+      return paymentInstances.reduce(
+        (acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries],
+        [],
+      );
+    } else {
+      return journalEntry ? [journalEntry] : [];
+    }
   }
 
   private onPositionsChanges(form: FormGroup): void {
