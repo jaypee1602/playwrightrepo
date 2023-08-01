@@ -174,17 +174,18 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     ];
   }
 
-  private groupJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
-    return journalEntries
-      .reduce((acc, journalEntry) => {
-        if (journalEntry.paymentInstanceId) {
-          (acc[journalEntry?.paymentInstanceId] = acc[journalEntry?.paymentInstanceId] || []).push(
-            journalEntry,
-          );
-          return [...acc];
-        }
-        return [journalEntry];
-      }, [])
-      .filter((paymentInstances) => paymentInstances);
+  private groupJournalEntries(journalEntries: JournalEntry[]): any {
+    const groupedEntries = journalEntries.reduce((acc, journalEntry) => {
+      if (journalEntry.paymentInstanceId) {
+        (acc[journalEntry?.paymentInstanceId] = acc[journalEntry?.paymentInstanceId] || []).push(
+          journalEntry,
+        );
+      } else {
+        acc.push(journalEntry);
+      }
+      return acc;
+    }, []);
+
+    return groupedEntries.filter((paymentInstances) => paymentInstances);
   }
 }
