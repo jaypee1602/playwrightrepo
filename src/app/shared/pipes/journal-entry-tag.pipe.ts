@@ -13,20 +13,23 @@ import { JournalEntryTag } from '@app/shared/constants';
   name: 'journalEntryTag',
 })
 export class JournalEntryTagPipe implements PipeTransform {
+  journalEntry: JournalEntry;
+
   transform(journalEntry: JournalEntry, infoUnits: InformationUnit[]): string {
+    this.journalEntry = journalEntry;
     if (!journalEntry) {
       return '';
     }
-    if (journalEntry.status === JournalEntryStatus.EXPORTED) {
+    if (this.isStatus(JournalEntryStatus.EXPORTED)) {
       return JournalEntryTag.exported;
     }
-    if (journalEntry.status === JournalEntryStatus.REVIEWED) {
+    if (this.isStatus(JournalEntryStatus.REVIEWED)) {
       return JournalEntryTag.reviewed;
     }
-    if (journalEntry.sourceType === JournalEntrySourceType.IMPORT) {
+    if (this.isSourceType(JournalEntrySourceType.IMPORT)) {
       return JournalEntryTag.imported;
     }
-    if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
+    if (this.isSourceType(JournalEntrySourceType.UPV)) {
       if (infoUnits && !infoUnits.length) {
         return null;
       }
@@ -47,5 +50,13 @@ export class JournalEntryTagPipe implements PipeTransform {
       return JournalEntryTag.manual;
     }
     return '';
+  }
+
+  private isStatus(status: string): boolean {
+    return this.journalEntry.status === status;
+  }
+
+  private isSourceType(sourceType: string): boolean {
+    return this.journalEntry.sourceType === sourceType;
   }
 }
