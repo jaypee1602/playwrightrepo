@@ -24,11 +24,11 @@ export const getInfoUnitsByStatusRange = (range) =>
   );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
-export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =>
-  infoUnits.find((infoUnit) => infoUnit.id === id),
-);
+export const getInfoUnitById = (id) =>
+  createSelector(getInfoUnitsAll, (infoUnits) => infoUnits.find((infoUnit) => infoUnit.id === id));
 
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, (state) => state.isBumped);
-export const getInfoUnitsByRefObject = createSelector(getInfoUnitsAll, (infoUnits, refObjectId) =>
-  infoUnits.filter((infoUnit) => infoUnit.refObjectId === refObjectId),
-);
+export const getInfoUnitsByRefObject = (refObjectId) =>
+  createSelector(getInfoUnitsAll, (infoUnits) =>
+    infoUnits.filter((infoUnit) => infoUnit.refObjectId === refObjectId),
+  );

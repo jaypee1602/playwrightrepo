@@ -37,16 +37,16 @@ export class InfoUnitService {
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
     const api$ = this.informationUnitsApiService.updateInfoUnit(infoUnit).pipe(share());
-    api$.subscribe(
-      (response) =>
+    api$.subscribe({
+      next: (response) =>
         this.store.dispatch(
           InfoUnitsActions.InfoUnitUpdateSuccess({
             infoUnit: response,
             successMessage: notify ? 'views.notifications.infoUnitSaveSuccess' : undefined,
           }),
         ),
-      (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
-    );
+      error: (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
+    });
     return api$;
   }
 

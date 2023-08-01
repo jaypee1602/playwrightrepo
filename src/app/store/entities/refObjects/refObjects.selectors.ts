@@ -19,22 +19,22 @@ export const getCommonAccountsLoading = createSelector(
   (state) => state.commonAccountsLoading,
 );
 export const getTaxAccounts = createSelector(getRefObjectsState, (state) => state.taxAccounts);
-export const getRefObjectById = createSelector(getRefObjectsAll, (refObjects, { id }) =>
-  refObjects.find((refObject) => refObject.id === id),
-);
-export const getBookingAccounts = createSelector(
-  (state, { id }) => getRefObjectById(state, { id }),
-  getCommonAccounts,
-  getRefObjectsAccountsLoading,
-  getCommonAccountsLoading,
-  (refObject: RefObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
-    const bookingAccounts = refObject?.bookingAccounts || [];
+export const getRefObjectById = ({ id }) =>
+  createSelector(getRefObjectsAll, (refObjects) => refObjects.find((refObject) => refObject.id === id));
+export const getBookingAccounts = ({ id }) =>
+  createSelector(
+    (state) => getRefObjectById({ id })(state),
+    getCommonAccounts,
+    getRefObjectsAccountsLoading,
+    getCommonAccountsLoading,
+    (refObject: RefObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
+      const bookingAccounts = refObject?.bookingAccounts || [];
 
-    return refObject && commonAccounts
-      ? [...bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name))
-      : [];
-  },
-);
+      return refObject && commonAccounts
+        ? [...bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name))
+        : [];
+    },
+  );
 
 export const getrefObjectsWinAmounts = createSelector(getRefObjectsState, (state) =>
   state?.refObjectsAmountsCalculation.map(

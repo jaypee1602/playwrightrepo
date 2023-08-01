@@ -23,9 +23,11 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess),
       switchMap(() =>
-        this.store.select(getRefObjectById, {
-          id: this.refObjectService.getLastStoredRefObjectId(),
-        }),
+        this.store.select(
+          getRefObjectById({
+            id: this.refObjectService.getLastStoredRefObjectId(),
+          }),
+        ),
       ),
       map(({ bankAccountIds }) =>
         EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
@@ -51,9 +53,11 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),
       switchMap(() =>
-        this.store.select(getRefObjectById, {
-          id: this.refObjectService.getLastStoredRefObjectId(),
-        }),
+        this.store.select(
+          getRefObjectById({
+            id: this.refObjectService.getLastStoredRefObjectId(),
+          }),
+        ),
       ),
       map(({ bankAccountIds }) =>
         EntityActions.TransactionsActions.TransactionsLoad({

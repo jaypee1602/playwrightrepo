@@ -111,7 +111,7 @@ export class InfoUnitFacadeService {
   }
 
   public getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
-    return this.store.select(getInfoUnitById, infoUnitId);
+    return this.store.select(getInfoUnitById(infoUnitId));
   }
 
   public getSelectedInfoUnit(): Observable<InformationUnit> {
@@ -139,6 +139,6 @@ export class InfoUnitFacadeService {
   }
 
   public getInfoUnitsByRefObject(refObjectId: number): Observable<InformationUnit[]> {
-    return this.store.select(getInfoUnitsByRefObject, refObjectId);
+    return this.store.select(getInfoUnitsByRefObject(refObjectId));
   }
 }

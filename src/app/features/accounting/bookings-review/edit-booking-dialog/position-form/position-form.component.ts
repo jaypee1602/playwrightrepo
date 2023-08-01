@@ -151,6 +151,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    console.warn('journalEntries', journalEntries);
     this.sourceTypes = JournalEntrySourceType;
     this.positions = this.getPositions(journalEntries);
     this.currency = this.positions[0]?.currency;

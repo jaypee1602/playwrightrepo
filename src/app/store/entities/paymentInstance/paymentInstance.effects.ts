@@ -175,15 +175,15 @@ export class PaymentInstanceEffects {
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdateScheduledPaymentInstance),
       switchMap(({ journalEntries, journalEntriesToDelete }) => {
-        return forkJoin(
-          ...journalEntries.map((entry) =>
-            this.paymentInstanceService.updatePaymentInstance(entry?.paymentInstanceId, {
-              journalEntriesToCreate: [],
-              journalEntriesToUpdate: [entry],
-              journalEntriesToDelete: [...journalEntriesToDelete],
-            }),
-          ),
-        ).pipe(
+        const observables = journalEntries.map((entry) =>
+          this.paymentInstanceService.updatePaymentInstance(entry?.paymentInstanceId, {
+            journalEntriesToCreate: [],
+            journalEntriesToUpdate: [entry],
+            journalEntriesToDelete: [...journalEntriesToDelete],
+          }),
+        );
+
+        return forkJoin(observables).pipe(
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({
               paymentInstances,

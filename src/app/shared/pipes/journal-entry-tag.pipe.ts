@@ -13,23 +13,20 @@ import { JournalEntryTag } from '@app/shared/constants';
   name: 'journalEntryTag',
 })
 export class JournalEntryTagPipe implements PipeTransform {
-  journalEntry: JournalEntry;
-
   transform(journalEntry: JournalEntry, infoUnits: InformationUnit[]): string {
-    this.journalEntry = journalEntry;
     if (!journalEntry) {
       return '';
     }
-    if (this.isStatus(JournalEntryStatus.EXPORTED)) {
+    if (journalEntry.status === JournalEntryStatus.EXPORTED) {
       return JournalEntryTag.exported;
     }
-    if (this.isStatus(JournalEntryStatus.REVIEWED)) {
+    if (journalEntry.status === JournalEntryStatus.REVIEWED) {
       return JournalEntryTag.reviewed;
     }
-    if (this.isSourceType(JournalEntrySourceType.IMPORT)) {
+    if (journalEntry.sourceType === JournalEntrySourceType.IMPORT) {
       return JournalEntryTag.imported;
     }
-    if (this.isSourceType(JournalEntrySourceType.UPV)) {
+    if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
       if (infoUnits && !infoUnits.length) {
         return null;
       }
@@ -40,10 +37,7 @@ export class JournalEntryTagPipe implements PipeTransform {
       if (infoUnit?.status === InfoUnitStatusString.PAYMENT_APPROVED) {
         return JournalEntryTag.approved;
       }
-      if (
-        InfoUnitStatusNumber[infoUnit?.status] > InfoUnitStatusNumber.PAID &&
-        InfoUnitStatusNumber[infoUnit?.status] < InfoUnitStatusNumber.REVIEWED
-      ) {
+      if (this.checkStatus(InfoUnitStatusNumber[infoUnit?.status])) {
         return JournalEntryTag.toBeReviewed;
       }
     } else {
@@ -52,11 +46,7 @@ export class JournalEntryTagPipe implements PipeTransform {
     return '';
   }
 
-  private isStatus(status: string): boolean {
-    return this.journalEntry.status === status;
-  }
-
-  private isSourceType(sourceType: string): boolean {
-    return this.journalEntry.sourceType === sourceType;
+  checkStatus(status): boolean {
+    return status > InfoUnitStatusNumber.PAID && status < InfoUnitStatusNumber.REVIEWED;
   }
 }
