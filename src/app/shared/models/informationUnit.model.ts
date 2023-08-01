@@ -15,10 +15,10 @@ export type StatusChanges = components['schemas']['InformationUnitStatusChangeDT
 
 export interface InformationUnit extends InformationUnitDTO {
   paymentAccountType?: PaymentAccountType;
-  lineItems?: LineItem[]; // TODO: remove this when lineItems type would be fixed (incorrect lineItemList)
+  lineItems?: LineItem[];
   accounting?: Accounting;
   position?: number;
-  documentTitle?: string; // TODO: remove this when this field would be added to the backend
+  documentTitle?: string;
   status?: InfoUnitStatusString;
 }
 export interface InformationUnitsResponse {
@@ -28,7 +28,7 @@ export interface InformationUnitsResponse {
 
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
-  preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
+  preliminaryVatReturnDate: unknown;
   regularPaymentInstanceId?: number;
 }
 

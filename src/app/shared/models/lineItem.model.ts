@@ -1,4 +1,3 @@
-// TODO: provide interface from generated openApi when lineItems type would be fixed (incorrect lineItemList)
 export interface LineItem {
   id: number;
   lineItemList: LineItemList[];

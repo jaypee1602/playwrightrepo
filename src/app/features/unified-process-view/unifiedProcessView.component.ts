@@ -349,7 +349,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
     this.confirmDialogService
-      // TODO: refactor to use the fully qualified set of NgRx actions and notification at app.effects
       .afterConfirm(
         'views.dialogues.deleteInfoUnits',
         () => this.infoUnitService.deleteInfoUnits(infoUnits),

@@ -98,18 +98,6 @@ export class InfoUnitsEffects {
     ),
   );
 
-  // TODO: uncomment when we would use celebration
-  // infoUnitUpdate$ = createEffect(() => this.actions$.pipe(
-  //   ofType(InfoUnitsActions.InfoUnitUpdate),
-  //   map(({ infoUnit }) => {
-  //     if (this.isStatusHigherThanAllowedToUser(infoUnit)) {
-  //       return InfoUnitsActions.InfoUnitStatusBumped({ infoUnit });
-  //     }
-  //   }),
-  //   filter(action => !!action)
-  //   )
-  // );
-
   infoUnitStatusBumped$ = createEffect(
     () =>
       this.actions$.pipe(
@@ -122,7 +110,6 @@ export class InfoUnitsEffects {
     { dispatch: false },
   );
 
-  // TODO: implement the current user rights check to ensure it could view the infoUnits with status > 200
   isStatusHigherThanAllowedToUser(infoUnit: InformationUnit): boolean {
     return infoUnit.status === InfoUnitStatusString.ASCERTAINED;
   }

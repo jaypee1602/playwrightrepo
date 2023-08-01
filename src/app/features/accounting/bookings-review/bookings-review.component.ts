@@ -179,8 +179,6 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
-      // TODO:: remove later
-      // this.journalEntryFacadeService.loadJournalEntries({});
     }
   }
 

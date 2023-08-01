@@ -6,7 +6,7 @@ export type JournalEntryDTO = components['schemas']['JournalEntryDTO'];
 export interface JournalEntry extends JournalEntryDTO {
   debitPositions: Position[];
   creditPositions: Position[];
-  preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
+  preliminaryVatReturnDate: unknown;
   sourceType: JournalEntrySourceType;
   isRecurring?: boolean;
   informationUnitId?: number;
