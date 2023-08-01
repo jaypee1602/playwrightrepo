@@ -292,14 +292,11 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {
     // eslint-disable-next-line no-nested-ternary
-    if (paymentInstances.length) {
-      return paymentInstances.reduce(
-        (acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries],
-        [],
-      );
-    } else {
-      return journalEntry ? [journalEntry] : [];
-    }
+    return paymentInstances.length
+      ? paymentInstances.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
+      : journalEntry
+      ? [journalEntry]
+      : [];
   }
 
   private onPositionsChanges(form: FormGroup): void {
