@@ -37,7 +37,6 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() isLoading = false;
 
-  // TODO: make own subscription to not drill down the property from parent components
   @Input() accounts: Account[] = [];
 
   @Input() selectedRefObjectId: number;
