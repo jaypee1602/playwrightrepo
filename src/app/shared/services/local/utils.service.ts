@@ -35,7 +35,7 @@ export class UtilsService {
     const target = {};
     keys.forEach((key) => {
       const current = source[key];
-      if (current || current === 0 || typeof current === 'boolean') {
+      if (this.exitSource(current)) {
         if (typeof current === 'object') {
           if (!Array.isArray(current)) {
             target[key] = this.removeEmptyFieldsFromObject(current);
@@ -53,6 +53,10 @@ export class UtilsService {
       }
     });
     return target;
+  }
+
+  private exitSource(current) {
+    return current || current === 0 || typeof current === 'boolean';
   }
 
   /**
