@@ -881,15 +881,16 @@ export class FormService {
 
     const creditPositions = this.initPositionObject(position.netto, creditBookingAccountId);
     const debitPositions = this.initPositionObject(position.netto, debitBookingAccountId);
-    const target = this.calculateTarget(isReversed, debitPositions, creditPositions);
-    const oppositeTarget = !this.calculateTarget(isReversed, debitPositions, creditPositions);
 
-    if (!isReverseChargeBooking) {
-      target[0].amount += ustNumber;
-      oppositeTarget[0].amount += ustDiff;
-    } else {
-      oppositeTarget[0].amount = target[0].amount + ustDiff;
-    }
+    this.correctAmountsUsingUst(
+      debitPositions,
+      creditPositions,
+      ustNumber,
+      sourceType,
+      isReverseChargeBooking,
+      ustDiff,
+      isReversed,
+    );
 
     if (taxBookingAccountId && !this.refObjectService.isRefObjectTypePerson(refObjectId)) {
       const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
