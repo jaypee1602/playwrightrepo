@@ -360,19 +360,8 @@ export class FormService {
       const ustFinal = this.calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber);
       const ustDiff = this.calculateUStDiff(taxQuotaIsExist, refObjectId, ustFinal, ustNumber);
 
-      const creditPositions = [
-        {
-          amount: netto ? +netto.toFixed(2) : null,
-          bookingAccountId: creditBookingAccountId,
-        },
-      ] as Position[];
-
-      const debitPositions = [
-        {
-          amount: netto ? +netto.toFixed(2) : null,
-          bookingAccountId: debitBookingAccountId,
-        },
-      ] as Position[];
+      const creditPositions = this.initPositionObject(netto, creditBookingAccountId);
+      const debitPositions = this.initPositionObject(netto, debitBookingAccountId);
 
       this.correctAmountsUsingUst(
         debitPositions,
@@ -445,6 +434,19 @@ export class FormService {
     return journalEntries;
   }
 
+  initPositionObject(netto, bookingAccountId): Position[] {
+    return [
+      {
+        amount: netto ? +netto.toFixed(2) : null,
+        bookingAccountId,
+      },
+    ];
+  }
+
+  calculateTarget(isReversed, debitPositions, creditPositions) {
+    return isReversed ? debitPositions : creditPositions;
+  }
+
   calculateUStNumber(ust, betrag, netto) {
     return ust ? +ust.toFixed(2) : typeof betrag === 'string' ? +betrag - netto : betrag - netto;
   }
@@ -468,8 +470,8 @@ export class FormService {
     ustDiff,
     isReversed,
   ) {
-    const target = isReversed ? debitPositions : creditPositions;
-    const oppositeTarget = !isReversed ? debitPositions : creditPositions;
+    const target = this.calculateTarget(isReversed, debitPositions, creditPositions);
+    const oppositeTarget = !this.calculateTarget(isReversed, debitPositions, creditPositions);
     if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
       if (!isReverseChargeBooking) {
         target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
@@ -877,21 +879,10 @@ export class FormService {
     const isReverseChargeBooking =
       this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
-    const creditPositions = [
-      {
-        amount: position.netto ? +position.netto.toFixed(2) : null,
-        bookingAccountId: creditBookingAccountId,
-      },
-    ] as Position[];
-    const debitPositions = [
-      {
-        amount: position.netto ? +position.netto.toFixed(2) : null,
-        bookingAccountId: debitBookingAccountId,
-      },
-    ] as Position[];
-
-    const target = isReversed ? debitPositions : creditPositions;
-    const oppositeTarget = !isReversed ? debitPositions : creditPositions;
+    const creditPositions = this.initPositionObject(position.netto, creditBookingAccountId);
+    const debitPositions = this.initPositionObject(position.netto, debitBookingAccountId);
+    const target = this.calculateTarget(isReversed, debitPositions, creditPositions);
+    const oppositeTarget = !this.calculateTarget(isReversed, debitPositions, creditPositions);
 
     if (!isReverseChargeBooking) {
       target[0].amount += ustNumber;
