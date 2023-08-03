@@ -12,6 +12,7 @@ import { routesList } from '@app/shared/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
+import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -155,6 +156,17 @@ export class PaymentInstanceEffects {
             );
           }),
         ),
+      ),
+    ),
+  );
+
+  updatePaymentsWithJournalEntry = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.UpdatePaymentInstanceSuccess),
+      map(({ paymentInstance }) =>
+        JournalEntriesActions.UpdateJournalEntriesSuccess({
+          journalEntries: paymentInstance.journalEntries,
+        }),
       ),
     ),
   );

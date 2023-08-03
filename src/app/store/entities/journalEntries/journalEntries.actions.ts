@@ -142,7 +142,7 @@ export const UpdateJournalEntries = createAction(
 
 export const UpdateJournalEntriesSuccess = createAction(
   '[Journal Entries API] Update Journal Entries Success',
-  props<{ journalEntries: JournalEntry[]; successMessage?: string }>(),
+  props<{ journalEntries: JournalEntry[] | any[]; successMessage?: string }>(),
 );
 
 export const UpdateJournalEntriesFail = createAction(
