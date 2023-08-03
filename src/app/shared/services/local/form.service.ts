@@ -377,17 +377,15 @@ export class FormService {
         },
       ] as Position[];
 
-      // we patching amount if there is some ust
-      const target = isReversed ? debitPositions : creditPositions;
-      const oppositeTarget = !isReversed ? debitPositions : creditPositions;
-      if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
-        if (!isReverseChargeBooking) {
-          target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
-          oppositeTarget[0].amount += ustDiff;
-        } else {
-          oppositeTarget[0].amount = target[0].amount + ustDiff;
-        }
-      }
+      this.correctAmountsUsingUst(
+        debitPositions,
+        creditPositions,
+        ustNumber,
+        sourceType,
+        isReverseChargeBooking,
+        ustDiff,
+        isReversed,
+      );
 
       if (taxBookingAccountId && !this.refObjectService.isRefObjectTypePerson(refObjectId)) {
         const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
@@ -396,20 +394,14 @@ export class FormService {
           category,
           this.refObjectService.getRefObjectType(refObjectId),
         );
-        if (positionsDescriptor) {
-          if (positionsDescriptor.creditAccountNumber) {
-            (isReversed ? debitPositions : creditPositions).push({
-              amount: ustNumber,
-              bookingAccountId: positionsDescriptor.creditAccountNumber,
-            } as Position);
-          }
-          if (positionsDescriptor.debitAccountNumber) {
-            (isReversed ? creditPositions : debitPositions).push({
-              amount: ustFinal,
-              bookingAccountId: positionsDescriptor.debitAccountNumber,
-            } as Position);
-          }
-        }
+        this.generatePositions(
+          positionsDescriptor,
+          isReversed,
+          creditPositions,
+          creditPositions,
+          ustNumber,
+          ustFinal,
+        );
 
         taxType = this.refObjectService.isRefObjectTypePerson(refObjectId)
           ? undefined
@@ -454,6 +446,44 @@ export class FormService {
     });
 
     return journalEntries;
+  }
+
+  correctAmountsUsingUst(
+    debitPositions,
+    creditPositions,
+    ustNumber,
+    sourceType,
+    isReverseChargeBooking,
+    ustDiff,
+    isReversed,
+  ) {
+    const target = isReversed ? debitPositions : creditPositions;
+    const oppositeTarget = !isReversed ? debitPositions : creditPositions;
+    if (sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
+      if (!isReverseChargeBooking) {
+        target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
+        oppositeTarget[0].amount += ustDiff;
+      } else {
+        oppositeTarget[0].amount = target[0].amount + ustDiff;
+      }
+    }
+  }
+
+  generatePositions(positionsDescriptor, isReversed, debitPositions, creditPositions, ustNumber, ustFinal) {
+    if (positionsDescriptor) {
+      if (positionsDescriptor.creditAccountNumber) {
+        (isReversed ? debitPositions : creditPositions).push({
+          amount: ustNumber,
+          bookingAccountId: positionsDescriptor.creditAccountNumber,
+        } as Position);
+      }
+      if (positionsDescriptor.debitAccountNumber) {
+        (isReversed ? creditPositions : debitPositions).push({
+          amount: ustFinal,
+          bookingAccountId: positionsDescriptor.debitAccountNumber,
+        } as Position);
+      }
+    }
   }
 
   private getTaxBookingAccountIndex(positions: Position[]): number {
