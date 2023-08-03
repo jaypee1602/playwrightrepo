@@ -380,14 +380,21 @@ export class FormService {
           category,
           this.refObjectService.getRefObjectType(refObjectId),
         );
-        this.generatePositions(
-          positionsDescriptor,
-          isReversed,
-          creditPositions,
-          creditPositions,
-          ustNumber,
-          ustFinal,
-        );
+
+        if (positionsDescriptor) {
+          if (positionsDescriptor.creditAccountNumber) {
+            (isReversed ? debitPositions : creditPositions).push({
+              amount: ustNumber,
+              bookingAccountId: positionsDescriptor.creditAccountNumber,
+            } as Position);
+          }
+          if (positionsDescriptor.debitAccountNumber) {
+            (isReversed ? creditPositions : debitPositions).push({
+              amount: ustFinal,
+              bookingAccountId: positionsDescriptor.debitAccountNumber,
+            } as Position);
+          }
+        }
 
         taxType = this.refObjectService.isRefObjectTypePerson(refObjectId)
           ? undefined
@@ -478,23 +485,6 @@ export class FormService {
         oppositeTarget[0].amount += ustDiff;
       } else {
         oppositeTarget[0].amount = target[0].amount + ustDiff;
-      }
-    }
-  }
-
-  generatePositions(positionsDescriptor, isReversed, debitPositions, creditPositions, ustNumber, ustFinal) {
-    if (positionsDescriptor) {
-      if (positionsDescriptor.creditAccountNumber) {
-        (isReversed ? debitPositions : creditPositions).push({
-          amount: ustNumber,
-          bookingAccountId: positionsDescriptor.creditAccountNumber,
-        } as Position);
-      }
-      if (positionsDescriptor.debitAccountNumber) {
-        (isReversed ? creditPositions : debitPositions).push({
-          amount: ustFinal,
-          bookingAccountId: positionsDescriptor.debitAccountNumber,
-        } as Position);
       }
     }
   }
@@ -899,14 +889,21 @@ export class FormService {
         infonUnit?.category,
         this.refObjectService.getRefObjectType(refObjectId),
       );
-      this.generatePositions(
-        positionsDescriptor,
-        isReversed,
-        creditPositions,
-        creditPositions,
-        ustNumber,
-        ustFinal,
-      );
+
+      if (positionsDescriptor) {
+        if (positionsDescriptor.creditAccountNumber) {
+          (isReversed ? debitPositions : creditPositions).push({
+            amount: ustNumber,
+            bookingAccountId: positionsDescriptor.creditAccountNumber,
+          } as Position);
+        }
+        if (positionsDescriptor.debitAccountNumber) {
+          (isReversed ? creditPositions : debitPositions).push({
+            amount: ustFinal,
+            bookingAccountId: positionsDescriptor.debitAccountNumber,
+          } as Position);
+        }
+      }
       taxType = taxBookingAccountId;
     }
     let journalEntry = {
