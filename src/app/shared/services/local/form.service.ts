@@ -943,8 +943,4 @@ export class FormService {
     }
     return journalEntry;
   }
-
-  test(a: number, b: number): number {
-    return a + b;
-  }
 }
