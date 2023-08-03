@@ -446,7 +446,7 @@ export class FormService {
   }
 
   calculateUStNumber(ust, betrag, netto) {
-    return ust ? +ust.toFixed(2) : betrag - netto;
+    return ust ? +ust.toFixed(2) : typeof betrag === 'string' ? +betrag - netto : betrag - netto;
   }
 
   calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber) {
@@ -870,13 +870,10 @@ export class FormService {
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
     // eslint-disable-next-line no-nested-ternary
-    const ustNumber = ust ? +ust.toFixed(2) : typeof betrag === 'string' ? +betrag - netto : betrag - netto;
+    const ustNumber = this.calculateUStNumber(ust, betrag, netto);
     const ustFinal =
       position?.vatType && taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;
-    const ustDiff =
-      taxQuotaIsExist && !this.refObjectService.isRefObjectTypePerson(refObjectId)
-        ? +(ustNumber - ustFinal).toFixed(2)
-        : ustFinal;
+    const ustDiff = this.calculateUStDiff(taxQuotaIsExist, refObjectId, ustFinal, ustNumber);
     const isReverseChargeBooking =
       this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
@@ -910,20 +907,14 @@ export class FormService {
         infonUnit?.category,
         this.refObjectService.getRefObjectType(refObjectId),
       );
-      if (positionsDescriptor) {
-        if (positionsDescriptor.creditAccountNumber) {
-          (isReversed ? debitPositions : creditPositions).push({
-            bookingAccountId: positionsDescriptor.creditAccountNumber,
-            amount: ustNumber,
-          } as Position);
-        }
-        if (positionsDescriptor.debitAccountNumber) {
-          (isReversed ? creditPositions : debitPositions).push({
-            bookingAccountId: positionsDescriptor.debitAccountNumber,
-            amount: ustFinal,
-          } as Position);
-        }
-      }
+      this.generatePositions(
+        positionsDescriptor,
+        isReversed,
+        creditPositions,
+        creditPositions,
+        ustNumber,
+        ustFinal,
+      );
       taxType = taxBookingAccountId;
     }
     let journalEntry = {
