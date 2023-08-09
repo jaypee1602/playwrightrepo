@@ -1,5 +1,11 @@
 import { combineReducers, Action } from '@ngrx/store';
 import { EntityState } from '@app/shared/models';
+import {
+  FinancialAssetsActions,
+  FinancialAssetsEffects,
+  FinancialAssetsReducer,
+} from '@app/store/entities/financialAssets';
+
 import { CategoriesActions, CategoriesReducer, CategoriesEffects } from './categories';
 import { RefObjActions, RefObjectsReducer, RefObjEffects } from './refObjects';
 import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsEffects } from './infoUnits';
@@ -31,6 +37,7 @@ import { PaymentInstanceEffects, PaymentInstanceActions, PaymentInstanceReducer 
 
 export function EntityReducer(state: EntityState, action: Action): EntityState {
   return combineReducers({
+    financial: FinancialAssetsReducer,
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer,
@@ -50,6 +57,7 @@ export function EntityReducer(state: EntityState, action: Action): EntityState {
 }
 
 export const EntityEffects = [
+  FinancialAssetsEffects,
   CategoriesEffects,
   RefObjEffects,
   InfoUnitsEffects,
@@ -68,6 +76,7 @@ export const EntityEffects = [
 ];
 
 export const EntityActions = {
+  FinancialAssetsActions,
   CategoriesActions,
   RefObjActions,
   InfoUnitsActions,

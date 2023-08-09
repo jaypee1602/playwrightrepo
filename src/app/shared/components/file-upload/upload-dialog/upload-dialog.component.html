@@ -20,6 +20,14 @@
     (selectRefObject)="onSelectRefObject($event)">
   </do-ref-object-select-container>
 
+  <do-financial-assets-select
+    *ngIf="(financialAssets$ | async)?.length"
+    [financialAssets]="financialAssets$ | async"
+    appearance="outline"
+    [isEmptyValue]="true"
+    (selectFinancialAsset)="onSelectFinancialAsset($event)">
+  </do-financial-assets-select>
+
   <div class="no-label-mt">
     <mat-checkbox
       color="primary"

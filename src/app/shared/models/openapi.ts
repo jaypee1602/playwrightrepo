@@ -779,6 +779,7 @@ export interface components {
       lineItems?: components["schemas"]["LineItemDTO"][];
       executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
       reviewed?: boolean;
+      financialAssetId?: number;
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -1156,6 +1157,7 @@ export interface components {
     /** @description Data to create an information unit */
     InformationUnitCreateDTO: {
       category?: string;
+      financialAssetId?: number;
       subCategory?: string;
       /** Format: int64 */
       refObjectId?: number;

@@ -777,6 +777,7 @@ export const es = {
     bookingNote2: 'Texto de contabilización 2',
     cost1: 'Cost center 1',
     cost2: 'Cost center 2',
+    cost: 'Cost center',
     period: 'Zahlungsweise',
     recurrences: 'Anzahl Wiederh.',
     status: {

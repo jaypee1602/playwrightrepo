@@ -783,6 +783,7 @@ export const de = {
     bookingNote2: 'Belegfeld 2',
     cost1: 'Kostenstelle 1',
     cost2: 'Kostenstelle 2',
+    cost: 'Kostenstelle',
     period: 'Zahlungsweise',
     recurrences: 'Anzahl Wiederh.',
     status: {

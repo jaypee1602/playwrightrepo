@@ -8,9 +8,11 @@ import {
   CashBook,
   BankAccount,
   UploadFileData,
+  FinancialAsset,
 } from '@app/shared/models';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { Observable } from 'rxjs';
+import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadZoneComponent } from '../upload-zone/upload-zone.component';
 
 @UntilDestroy()
@@ -32,6 +34,8 @@ export class UploadDialogComponent implements OnInit {
 
   public selectedCategory: Category;
 
+  public selectedFinancialAsset: FinancialAsset;
+
   public selectedRefObject: RefObject;
 
   public selectedSubCategoryName: string;
@@ -44,7 +48,13 @@ export class UploadDialogComponent implements OnInit {
 
   public uploadZone = (files: File[]) => this.uploadZoneComponent.onSelectFiles(files);
 
-  constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
+  public financialAssets$: Observable<FinancialAsset[]>;
+
+  constructor(
+    private uploadService: UploadService,
+    private financialAssetsApiService: FinancialAssetsApiService,
+    public dialogRef: MatDialogRef<UploadDialogComponent>,
+  ) {}
 
   public ngOnInit(): void {
     this.closeDialogListener();
@@ -54,6 +64,11 @@ export class UploadDialogComponent implements OnInit {
     this.selectedRefObject = refObject;
     if (!refObject) {
       this.clearPaymentIds();
+      this.clearFinancialAsset();
+    } else {
+      this.financialAssets$ = this.financialAssetsApiService.getFinancialAssetsByRefObject(
+        this.selectedRefObject.id,
+      );
     }
   }
 
@@ -92,6 +107,7 @@ export class UploadDialogComponent implements OnInit {
       files: this.files,
       infoUnitCreateDTO: {
         category: this.selectedCategory?.name,
+        financialAssetId: this.selectedFinancialAsset?.id,
         subCategory: this.selectedSubCategoryName,
         refObjectId: this.selectedRefObject?.id,
         paid: this.paid,
@@ -110,5 +126,13 @@ export class UploadDialogComponent implements OnInit {
   private clearPaymentIds(): void {
     this.paymentAccountId = null;
     this.paymentAccountType = null;
+  }
+
+  private clearFinancialAsset(): void {
+    this.financialAssets$ = null;
+  }
+
+  onSelectFinancialAsset(financialAsset: FinancialAsset) {
+    this.selectedFinancialAsset = financialAsset;
   }
 }
