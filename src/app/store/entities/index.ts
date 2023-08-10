@@ -37,7 +37,7 @@ import { PaymentInstanceEffects, PaymentInstanceActions, PaymentInstanceReducer 
 
 export function EntityReducer(state: EntityState, action: Action): EntityState {
   return combineReducers({
-    financial: FinancialAssetsReducer,
+    financialAssets: FinancialAssetsReducer,
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer,

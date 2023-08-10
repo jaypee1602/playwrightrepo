@@ -56,7 +56,7 @@ export const environment = {
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
       actionItemsApi: `${getApiUrl()}/actionItems`,
       dashboardApi: `${getApiUrl()}/dashboard`,
-      financialAssets: `${getApiUrl()}/financialAssets`,
+      financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
     };
   },

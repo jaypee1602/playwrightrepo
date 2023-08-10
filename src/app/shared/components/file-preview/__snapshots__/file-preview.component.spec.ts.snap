@@ -7,8 +7,11 @@ exports[`FilePreviewComponent should match snapshot with url param 1`] = `
   sanitizer={[Function DomSanitizerImpl]}
 >
   <object
+    aria-label="PDF document"
     class="file-object"
     data="testUrl.com"
-  />
+  >
+     PDF DOCUMENT
+  </object>
 </do-file-preview>
 `;

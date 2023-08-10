@@ -2,23 +2,59 @@ import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FinancialAsset } from '@app/shared/models';
 
-export const FinancialAssetsLoad = createAction(
-  '[Financial API] Load Financial Assets',
-  props<{ refObjectId: number }>(),
+export const FetchFinancialAssets = createAction(
+  '[FinancialAssets API] Fetch Financial Assets',
+  props<{ refObjectId?: number }>(),
 );
 
-export const FinancialAssetsLoadSuccess = createAction(
-  '[Financial API] Load Financial Assets Success',
+export const FetchFinancialAssetsSuccess = createAction(
+  '[FinancialAssets API] Fetch Financial Assets Success',
   props<{ financialAssets: FinancialAsset[] }>(),
 );
 
-export const FinancialAssetsLoadFail = createAction(
-  '[Financial API] Financial Assets Fail',
-  props<{ error: HttpErrorResponse }>(),
+export const FetchFinancialAssetsFail = createAction(
+  '[FinancialAssets API] Fetch Financial Assets Fail',
+  props<{ error?: HttpErrorResponse }>(),
+);
+
+export const CreateFinancialAsset = createAction(
+  '[FinancialAssets API] Create Financial Asset',
+  props<{ financialAsset: FinancialAsset; refObjectId: number }>(),
+);
+
+export const CreateFinancialAssetSuccess = createAction(
+  '[FinancialAssets API] Create Financial Asset Success',
+  props<{ financialAsset: FinancialAsset; successMessage: string }>(),
+);
+
+export const CreateFinancialAssetFail = createAction(
+  '[FinancialAssets API] Create Financial Asset Fail',
+  props<{ error?: HttpErrorResponse }>(),
+);
+
+export const UpdateFinancialAsset = createAction(
+  '[FinancialAssets API] Update Financial Asset',
+  props<{ financialAsset: FinancialAsset; refObjectId: number; financialAssetId: number }>(),
+);
+
+export const UpdateFinancialAssetSuccess = createAction(
+  '[FinancialAssets API] Update Financial Asset Success',
+  props<{ financialAsset: FinancialAsset; successMessage: string }>(),
+);
+
+export const UpdateFinancialAssetFail = createAction(
+  '[FinancialAssets API] Update Financial Asset Fail',
+  props<{ error?: HttpErrorResponse }>(),
 );
 
 export const FinancialAssetsActions = {
-  FinancialAssetsLoad,
-  FinancialAssetsLoadSuccess,
-  FinancialAssetsLoadFail,
+  FetchFinancialAssets,
+  FetchFinancialAssetsSuccess,
+  FetchFinancialAssetsFail,
+  CreateFinancialAsset,
+  CreateFinancialAssetSuccess,
+  CreateFinancialAssetFail,
+  UpdateFinancialAsset,
+  UpdateFinancialAssetSuccess,
+  UpdateFinancialAssetFail,
 };

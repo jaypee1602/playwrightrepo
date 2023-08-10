@@ -3,17 +3,35 @@ import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { FinancialAsset } from '@app/shared/models';
 import { FinancialAssetsActions } from './financial-assets.actions';
 
-export type FinancialAssetsState = EntityState<FinancialAsset>;
+export interface FinancialAssetsState extends EntityState<FinancialAsset> {
+  isLoading: boolean;
+}
 
 export const adapter: EntityAdapter<FinancialAsset> = createEntityAdapter<FinancialAsset>();
 
-export const initialState: FinancialAssetsState = adapter.getInitialState();
+export const initialState: FinancialAssetsState = adapter.getInitialState({
+  isLoading: false,
+});
 
 const reducer = createReducer(
   initialState,
-  on(FinancialAssetsActions.FinancialAssetsLoadSuccess, (state, { financialAssets }) =>
+  on(FinancialAssetsActions.FetchFinancialAssets, (state) => ({ ...state, isLoading: true })),
+  on(FinancialAssetsActions.FetchFinancialAssetsSuccess, (state, { financialAssets }) =>
     adapter.upsertMany(financialAssets, state),
   ),
+  on(FinancialAssetsActions.FetchFinancialAssetsFail, (state) => ({ ...state, isLoading: false })),
+
+  on(FinancialAssetsActions.CreateFinancialAsset, (state) => ({ ...state, isLoading: true })),
+  on(FinancialAssetsActions.CreateFinancialAssetSuccess, (state, { financialAsset }) =>
+    adapter.upsertOne(financialAsset, { ...state, isLoading: false }),
+  ),
+  on(FinancialAssetsActions.CreateFinancialAssetFail, (state) => ({ ...state, isLoading: false })),
+
+  on(FinancialAssetsActions.UpdateFinancialAsset, (state) => ({ ...state, isLoading: true })),
+  on(FinancialAssetsActions.UpdateFinancialAssetSuccess, (state, { financialAsset }) =>
+    adapter.upsertOne(financialAsset, { ...state, isLoading: false }),
+  ),
+  on(FinancialAssetsActions.UpdateFinancialAssetFail, (state) => ({ ...state, isLoading: false })),
 );
 
 export function FinancialAssetsReducer(state: FinancialAssetsState, action: Action): FinancialAssetsState {

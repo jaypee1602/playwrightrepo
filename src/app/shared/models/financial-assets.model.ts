@@ -31,3 +31,12 @@ export enum FinancialAssetTypeEnum {
 }
 
 export type FinancialAssetType = 'VEHICLE' | 'JEWELRY' | 'PRECIOUS_METAL' | 'ART' | 'OTHER' | 'YACHT';
+
+export enum FinancialAssetLanguageEnum {
+  VEHICLE = 'financialAssets.vehicle',
+  JEWELRY = 'financialAssets.jewelry',
+  PRECIOUS_METAL = 'financialAssets.preciousMetals',
+  ART = 'financialAssets.art',
+  OTHER = 'financialAssets.otherAsset',
+  YACHT = 'financialAssets.otherAsset',
+}

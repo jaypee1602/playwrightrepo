@@ -8,18 +8,55 @@ import { FinancialAssetsActions } from './financial-assets.actions';
 
 @Injectable()
 export class FinancialAssetsEffects {
-  loadFinancialAssets$ = createEffect(() =>
+  fetchFinancialAssets$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(FinancialAssetsActions.FinancialAssetsLoad),
+      ofType(FinancialAssetsActions.FetchFinancialAssets),
       switchMap(({ refObjectId }) =>
-        this.financialAssetsApiService.getFinancialAssetsByRefObject(refObjectId),
+        this.financialAssetsApiService.fetchFinancialAssets(refObjectId).pipe(
+          map((response: FinancialAsset[]) =>
+            FinancialAssetsActions.FetchFinancialAssetsSuccess({ financialAssets: response }),
+          ),
+          catchError((error) => of(FinancialAssetsActions.FetchFinancialAssetsFail({ error }))),
+        ),
       ),
-      map((financialAssets: FinancialAsset[]) => {
-        return FinancialAssetsActions.FinancialAssetsLoadSuccess({
-          financialAssets,
-        });
-      }),
-      catchError((error) => of(FinancialAssetsActions.FinancialAssetsLoadFail({ error }))),
+    ),
+  );
+
+  createFinancialAsset$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.CreateFinancialAsset),
+      switchMap(({ financialAsset, refObjectId }) =>
+        this.financialAssetsApiService.createFinancialAsset(financialAsset, refObjectId).pipe(
+          map((response: FinancialAsset) =>
+            FinancialAssetsActions.CreateFinancialAssetSuccess({
+              financialAsset: response,
+              successMessage: 'Financial asset created successfully',
+            }),
+          ),
+          catchError((error) => of(FinancialAssetsActions.CreateFinancialAssetFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  updateFinancialAsset$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.UpdateFinancialAsset),
+      switchMap(({ financialAsset, refObjectId, financialAssetId }) =>
+        this.financialAssetsApiService
+          .updateFinancialAsset(financialAsset, refObjectId, financialAssetId)
+          .pipe(
+            map((response: FinancialAsset) => {
+              return FinancialAssetsActions.UpdateFinancialAssetSuccess({
+                financialAsset: response,
+                successMessage: 'Financial asset updated successfully',
+              });
+            }),
+            catchError((error) => {
+              return of(FinancialAssetsActions.UpdateFinancialAssetFail({ error }));
+            }),
+          ),
+      ),
     ),
   );
 

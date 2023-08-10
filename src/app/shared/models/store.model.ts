@@ -34,7 +34,7 @@ export interface State {
 }
 
 export interface EntityState {
-  financial: FinancialAssetsState;
+  financialAssets: FinancialAssetsState;
   categories: CategoriesState;
   refObjects: RefObjectsState;
   infoUnits: InfoUnitsState;

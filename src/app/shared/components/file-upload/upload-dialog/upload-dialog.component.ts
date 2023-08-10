@@ -66,9 +66,7 @@ export class UploadDialogComponent implements OnInit {
       this.clearPaymentIds();
       this.clearFinancialAsset();
     } else {
-      this.financialAssets$ = this.financialAssetsApiService.getFinancialAssetsByRefObject(
-        this.selectedRefObject.id,
-      );
+      this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(this.selectedRefObject.id);
     }
   }
 

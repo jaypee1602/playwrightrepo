@@ -6,6 +6,11 @@ export const getEntityState = createFeatureSelector<EntityState>('entity');
 
 export const getFinancialAssetsState = createSelector(
   getEntityState,
-  (state: EntityState) => state.financial,
+  (state: EntityState) => state.financialAssets,
 );
 export const getFinancialAssets = createSelector(getFinancialAssetsState, FinancialAssetsSelectors.selectAll);
+
+export const selectFinancialAssetsLoadingState = createSelector(
+  getFinancialAssetsState,
+  (state) => state.isLoading,
+);

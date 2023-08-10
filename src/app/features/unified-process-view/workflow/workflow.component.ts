@@ -586,7 +586,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   handleFinancialAssets(refObjectId: number): void {
-    this.financialAssetsFacadeService.loadFinanceAssetsByRefObjectId(refObjectId);
+    this.financialAssetsFacadeService.fetchFinancialAssets(refObjectId);
   }
 
   setStatusCheckboxes(status: InfoUnitStatusString) {
