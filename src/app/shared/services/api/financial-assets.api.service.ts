@@ -38,4 +38,16 @@ export class FinancialAssetsApiService {
       .put(`${environment.api().financialAssetsApi}/${financialAssetId}`, financialAsset, { params })
       .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
   }
+
+  fetchSingleFinancialAsset(refObjectId: number, financialAssetId: number): Observable<FinancialAsset> {
+    let params = new HttpParams();
+    if (refObjectId) {
+      params = params.set('refObjectId', refObjectId.toString());
+      params = params.set('ttt', refObjectId.toString());
+    }
+
+    return this.http
+      .get(`${environment.api().financialAssetsApi}/${financialAssetId}`, { params })
+      .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
+  }
 }

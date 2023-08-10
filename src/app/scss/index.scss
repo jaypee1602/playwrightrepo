@@ -1244,6 +1244,17 @@ button.button-ml {
   background-repeat: no-repeat;
 }
 
+.icon-financial-asset::before {
+  content: '';
+  background-image: url('/assets/images/icons/finance-asset.svg');
+  display: inline-block;
+  width: 13px;
+  height: 14px;
+  background-size: 15px 15px;
+  background-repeat: no-repeat;
+  filter: invert(46%) sepia(11%) saturate(352%) hue-rotate(132deg) brightness(92%) contrast(87%);
+}
+
 // end summary
 
 // wizard form start

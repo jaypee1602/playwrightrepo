@@ -5,14 +5,14 @@
     *ngIf="financialAssets"
     [floatLabel]="floatLabel"
     [appearance]="appearance">
-    <mat-label *ngIf="appearance !== 'outline'">{{title ? title : 'Vermögenswert'}}</mat-label>
+    <mat-label *ngIf="appearance !== 'outline'">{{title ? title : ('financialAssets.financialAssetsName' | translate)}}</mat-label>
     <mat-select
       #select
       (selectionChange)="onSelectFinancialAsset($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
       formControlName="financialAssetId"
-      [placeholder]="appearance === 'outline' ? title ? title : 'Vermögenswert' : ''">
+      [placeholder]="appearance === 'outline' ? title ? title : ('financialAssets.financialAssetsName' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
@@ -34,13 +34,13 @@
     *ngIf="financialAssets"
     [floatLabel]="floatLabel"
     [appearance]="appearance">
-    <mat-label *ngIf="appearance !== 'outline'">{{title ? title : 'Vermögenswert'}}</mat-label>
+    <mat-label *ngIf="appearance !== 'outline'">{{title ? title : ('financialAssets.financialAssetsName' | translate)}}</mat-label>
     <mat-select
       #select
       (selectionChange)="onSelectFinancialAsset($event.value)"
       [(value)]="selectedIds"
       [multiple]="multiple"
-      [placeholder]="appearance === 'outline' ? title ? title : 'Vermögenswert' : ''">
+      [placeholder]="appearance === 'outline' ? title ? title : ('financialAssets.financialAssetsName' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
