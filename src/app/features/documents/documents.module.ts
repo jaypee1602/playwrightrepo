@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
-import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
-import { DocumentDialogModule } from '@app/components/document-dialog/document-dialog.module';
-import { StatusSelectModule } from '@app/components/status-select/status-select.module';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
+import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
+import { DocumentDialogModule } from '@app/shared/components/document-dialog/document-dialog.module';
+import { StatusSelectModule } from '@app/shared/components/status-select/status-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { SharedModule } from '@app/shared/shared.module';
-import { ScheduleGridModule } from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { DocumentsGridComponent } from './documents-grid/documents-grid.component';

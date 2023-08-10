@@ -1,9 +1,13 @@
+<mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+
 <table mat-table
        matSort
-  [dataSource]="dataSource"
-  class="styled-table table-row-pointer matching-payment"
-  aria-label="Matchings list"
-  multiTemplateDataRows>
+       [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
+       [dataSource]="dataSource"
+       class="styled-table table-row-pointer matching-payment"
+       aria-label="Matchings list"
+       matSortDisableClear
+       multiTemplateDataRows>
 
   <ng-container matColumnDef="select">
     <th mat-header-cell *matHeaderCellDef></th>
@@ -29,7 +33,7 @@
     <td mat-cell *matCellDef="let element"> {{element.purpose}} </td>
   </ng-container>
 
-  <ng-container matColumnDef="infoUnit.category">
+  <ng-container matColumnDef="category">
     <th mat-header-cell *matHeaderCellDef  mat-sort-header>
     <span translate>basicEntities.category</span></th>
     <td mat-cell *matCellDef="let element"> {{element.informationUnitCategory | categoryName}} </td>
@@ -89,3 +93,13 @@
     (click)="toggle(row)"
   ></tr>
 </table>
+
+<mat-paginator
+  [ngStyle]="{'display': !(isLoading$ | async) ? 'block' : 'none'}"
+  showFirstLastButtons
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [length]="length"
+  [pageSizeOptions]="pageSizeOptions"
+  class="mat-paginator-sticky styled-paginator">
+</mat-paginator>

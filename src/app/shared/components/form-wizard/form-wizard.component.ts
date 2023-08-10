@@ -1,0 +1,176 @@
+import { StepperSelectionEvent } from '@angular/cdk/stepper';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { BankAccessComponent } from '@app/shared/components/form-wizard/bank-access/bank-access.component';
+import { CreateRefObjectComponent } from '@app/shared/components/form-wizard/create-ref-object/create-ref-object.component';
+import { CreateUserComponent } from '@app/shared/components/form-wizard/create-user/create-user.component';
+import { ProgressbarComponent } from '@app/shared/components/progressbar/progressbar.component';
+import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/shared/constants/store.constants';
+import { WizardStep } from '@app/shared/constants/wizard.constants';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { UsersActions, UsersState, getRightsIsLoading } from '@app/store/entities/users';
+import { BankAccount, RefObject } from '@app/shared/models';
+import { RefObjectService, UserService } from '@app/shared/services/local';
+import { RefObjectsApiService } from '@app/shared/services/api';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { first } from 'rxjs/operators';
+import { BankAssignComponent } from './bank-assign/bank-assign.component';
+import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
+
+@UntilDestroy()
+@Component({
+  selector: 'do-form-wizard',
+  templateUrl: './form-wizard.component.html',
+  styleUrls: ['./form-wizard.component.scss'],
+})
+export class FormWizardComponent implements OnInit {
+  @ViewChild('stepper') stepper: ProgressbarComponent;
+
+  @ViewChild('createRefObjectComponent') createRefObjectComponent: CreateRefObjectComponent;
+
+  @ViewChild('bankAssignComponent') bankAssignComponent: BankAssignComponent;
+
+  @ViewChild('createUser') createUser: CreateUserComponent;
+
+  @ViewChild('bankAccessComponent') bankAccessComponent: BankAccessComponent;
+
+  public wizardStep = WizardStep;
+
+  public showActionButtonsOnBankImport = true;
+
+  private paymentAccounts$ = this.store.select(getPaymentsAll);
+
+  public paymentAccounts = [];
+
+  public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
+
+  constructor(
+    public formWizardService: FormWizardService, // eslint-disable-line
+    private refObjectService: RefObjectService,
+    private userService: UserService,
+    private store: Store<UsersState>,
+    private actions$: Actions,
+    private refObjectsApiService: RefObjectsApiService,
+  ) {
+    this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, true);
+    this.userService.user$.pipe(untilDestroyed(this)).subscribe((users) => {
+      this.userService.getUserRights();
+    });
+    this.actions$.pipe(ofType(UsersActions.BatchUsersRightsUpdateSuccess)).subscribe(() => {
+      if (this.stepper.selectedIndex === 4) {
+        this.formWizardService.setStep(this.wizardStep.end);
+      } else {
+        this.stepper.next();
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts) => {
+      this.paymentAccounts = paymentAccounts;
+      if (!this.formWizardService.getBanksSavedAmount()) {
+        this.formWizardService.updateWizardDataInStorage(
+          STORED_WIZARD_BANKS_AMOUNT,
+          this.paymentAccounts.length,
+        );
+      }
+    });
+  }
+
+  public closeFormWizard(removeState = true): void {
+    this.formWizardService.closeWizardComponent(removeState);
+  }
+
+  public onSaveRefObject() {
+    this.refObjectsApiService
+      .createRefObject(this.createRefObjectComponent.form.value)
+      .subscribe((refObject: RefObject) => {
+        this.refObjectService.load();
+        this.formWizardService.saveWizardRefObject(refObject);
+        this.userService.getUserRights();
+      });
+    this.stepper.next();
+  }
+
+  public onChangeProgress($event: StepperSelectionEvent) {
+    this.formWizardService.setProgress($event.selectedIndex);
+  }
+
+  public createUsersRights() {
+    if (this.createUser.selectedUserIds.length > 0 || this.createUser.form.value.users.length > 0) {
+      this.userService.updateBatch(this.createUser.form.value.users);
+      if (this.createUser.form.value.users.length === 0) {
+        this.giveAllPermissionsToRefObject();
+      }
+      this.listenCreatedUsers();
+    } else {
+      this.stepper.next();
+    }
+  }
+
+  public giveAllPermissionsToRefObject() {
+    this.store.dispatch(
+      UsersActions.BatchUsersRightsUpdate({
+        rightsForUsers: this.userService.userRightsRefObject(
+          this.createUser.originalUsersRights,
+          this.createUser.selectedUserIds,
+          this.formWizardService.getRefObjectId(),
+        ),
+      }),
+    );
+  }
+
+  public listenCreatedUsers() {
+    this.actions$.pipe(ofType(UsersActions.UpsertBatchUserSuccess), first()).subscribe((data) => {
+      this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...data.users];
+      this.createUser.selectedUserIds = [
+        ...this.createUser.selectedUserIds,
+        ...data.users.map((user) => user.id),
+      ];
+      this.actions$.pipe(ofType(UsersActions.BatchUsersRightsLoadSuccess)).subscribe(() => {
+        this.giveAllPermissionsToRefObject();
+      });
+      this.createUser.resetForm();
+    });
+  }
+
+  public formatPaymentsData(): void {
+    const getWizardRefObjetId = this.formWizardService.getRefObjectId();
+    const payments: BankAccount[] = this.bankAssignComponent.getSelectedAccounts.map((account) => {
+      return {
+        aliasName: account.aliasName,
+        refObjectId: getWizardRefObjetId,
+        customOverdraftLimit: account.customOverdraftLimit
+          ? +account.customOverdraftLimit.toFixed(2)
+          : account.customOverdraftLimit,
+        id: account.id,
+      };
+    });
+    this.bankAssignComponent.saveBankAccounts = true;
+    this.store.dispatch(EntityActions.PaymentsActions.BatchPaymentsUpdate({ payments }));
+  }
+
+  public isBanksAvailable(value: boolean): void {
+    if (value) {
+      this.stepper.next();
+    }
+  }
+
+  onBankAccessForUser() {
+    if (this.bankAccessComponent.userBankAccounts.length > 0) {
+      this.store.dispatch(
+        UsersActions.BatchUsersRightsUpdate({
+          rightsForUsers: this.userService.userRightsBank(
+            this.createUser.originalUsersRights,
+            this.bankAccessComponent.userBankAccounts,
+          ),
+        }),
+      );
+    } else {
+      this.formWizardService.setStep(this.wizardStep.end);
+    }
+  }
+}

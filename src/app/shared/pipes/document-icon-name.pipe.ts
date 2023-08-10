@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { ALL_CATEGORIES_NAME, Categories } from '@app/core/models';
+import { ALL_CATEGORIES_NAME, Categories } from '@app/shared/models';
 
 @Pipe({
   name: 'documentIconName',

@@ -1,8 +1,8 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { getImportMappingNameExists } from '@app/core/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { State } from '@app/shared/models';
+import { getImportMappingNameExists } from '@app/store/entities/importMappings';
 
 @UntilDestroy()
 @Component({
@@ -20,7 +20,7 @@ export class MappingNameDialogComponent {
 
   checkIfNameExistOnTyping(): void {
     this.store
-      .select(getImportMappingNameExists, { name: this.mappingName })
+      .select(getImportMappingNameExists({ name: this.mappingName }))
       .pipe(untilDestroyed(this))
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

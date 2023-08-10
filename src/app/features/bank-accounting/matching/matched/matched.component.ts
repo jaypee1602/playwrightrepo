@@ -1,13 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Actions, ofType } from '@ngrx/effects';
 import { map, tap } from 'rxjs/operators';
-import { Matching, PaymentInstance } from '@app/core/models';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { Matching, PaymentInstance } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { InfoUnitSummaryService, RefObjectService } from '@app/core/services';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
+import { InfoUnitSummaryService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 

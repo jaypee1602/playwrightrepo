@@ -1,11 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { User } from '@app/core/models';
+import { User, State } from '@app/shared/models';
 import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
-import { getUserEmailExists } from '@app/core/entities';
+import { getUserEmailExists } from '@app/store/entities/users';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -44,7 +43,7 @@ export class UpsertUserComponent {
       this.formGroup.get('email').valueChanges,
       this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
-      .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists, { email, id })))
+      .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists({ email, id }))))
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         this.isEmailExist = result;

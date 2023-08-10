@@ -1,21 +1,20 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { combineLatest, Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, InfoUnitSummaryService, StoreService } from '@app/core/services';
-import { getPaymentsAll } from '@app/core/entities';
-import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
+import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
+import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
-import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { environment } from 'src/environments/environment';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { PaymentStatus } from '@app/constants';
-import * as actions from '../bank-accounting.actions';
-import { getIsLoadingPaymentProcess } from '../bank-accounting.selectors';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { PaymentStatus } from '@app/shared/constants';
+import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
+import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
 
 @UntilDestroy()
 @Component({
@@ -40,13 +39,22 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  selectedPaymentInstances: any[] = [];
+  selectedPaymentInstances: PaymentInstance[] = [];
 
   isLoadingPaymentInstances$: Observable<boolean>;
 
   isLoadingPaymentProcess$: Observable<boolean>;
 
-  paymentInstancesArr: { date: string; paymentInstances: PaymentInstance[] }[] = [];
+  paymentInstancesArr: {
+    date: string;
+    sortProperty?: string;
+    sortDirection?: string;
+    paymentInstances: PaymentInstance[];
+  }[] = [];
+
+  sortPropertyArr: string[] = [];
+
+  sortDirectionArr: string[] = [];
 
   isBankImportedSuccess: boolean;
 
@@ -54,7 +62,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private storeService: StoreService,
+    private storeService: LocalStoreService,
     private infoUnitSummaryService: InfoUnitSummaryService,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
@@ -90,38 +98,31 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   public getPaymentInstancesSortedByDueDate(): void {
-    this.paymentInstanceFacadeService
-      .getpaymentInstancesSortedByDueDate()
+    combineLatest([
+      this.paymentInstanceFacadeService.getPaymentInstancesSortedByDueDate(),
+      this.paymentInstanceFacadeService.getPaymentInstanceGroupDates(),
+    ])
       .pipe(untilDestroyed(this))
-      .subscribe((paymentInstances) => {
-        if (paymentInstances) {
-          this.paymentInstancesArr = Object.keys(paymentInstances).map((date) => ({
+      .subscribe(([paymentInstances, dates]) => {
+        if (dates?.length) {
+          this.paymentInstancesArr = dates.map((date, index) => ({
             date,
             paymentInstances: paymentInstances[date],
+            sortDirection: this.sortDirectionArr[index],
+            sortProperty: this.sortPropertyArr[index],
           }));
-          this.refreshSelectedPayments();
         }
       });
   }
 
-  public refreshSelectedPayments() {
-    let allPaymentInstancesArr = [];
-    this.paymentInstancesArr.forEach((x) => (allPaymentInstancesArr = [...x.paymentInstances]));
-    this.selectedPaymentInstances = this.selectedPaymentInstances.filter((selectedPayment) =>
-      allPaymentInstancesArr.some((payment) => payment.id === selectedPayment.id),
-    );
-    this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
-  }
-
-  onSelectPaymentInstances(paymentInstances: any[], tableIndex: number): void {
-    this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
-      (item) => item.$tableIndex !== tableIndex,
-    );
-    const paymentInstancesWithTableIndex = paymentInstances.map((item) => ({
-      ...item,
-      $tableIndex: tableIndex,
-    }));
-    this.selectedPaymentInstances.push(...paymentInstancesWithTableIndex);
+  onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
+    if (row.checked) {
+      this.selectedPaymentInstances.push(row.paymentInstance);
+    } else {
+      this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
+        (item) => item.id !== row.paymentInstance.id,
+      );
+    }
     if (this.selectedPaymentInstances.length) {
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
@@ -146,9 +147,36 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     );
   }
 
+  getGroupPagination(index: number) {
+    return this.paymentInstanceFacadeService.getPaymentInstanceGroupPagination(index);
+  }
+
+  onPaginate(
+    { page, size, sortProperty, sortDirection }: PaymentsTableFilter,
+    group: { paymentInstances: PaymentInstance[]; date: string },
+    index: number,
+  ): void {
+    this.sortPropertyArr[index] = sortProperty;
+    this.sortDirectionArr[index] = sortDirection;
+    this.paymentInstanceFacadeService.removePaymentInstances(group.paymentInstances);
+    this.paymentInstanceFacadeService.addPaymentInstancesInList(
+      {
+        page,
+        size,
+        sortProperty,
+        sortDirection,
+        refObjectId: this.selectedRefObject?.id,
+        status: [PaymentStatus.paymentTo, PaymentStatus.paymentIn, PaymentStatus.paymentFailed],
+        dueDateMonth: group.date,
+      },
+      index,
+    );
+  }
+
   onSelectRefObject(refObject: RefObject): void {
+    this.paymentInstanceFacadeService.paymentsInstanceClear();
     this.selectedRefObject = refObject;
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(this.selectedRefObject?.id, [
+    this.paymentInstanceFacadeService.loadPaymentsGroupDates(this.selectedRefObject?.id, [
       PaymentStatus.paymentTo,
       PaymentStatus.paymentIn,
       PaymentStatus.paymentFailed,
@@ -163,7 +191,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       queryParams: {},
       queryParamsHandling: '',
     });
-    this.store.dispatch(actions.loadBankData({ id }));
   }
 
   clearSelections(): void {
@@ -202,11 +229,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number): void {
-    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id]);
+  public onRevokePaymentInstanceApproval(id: number, i: number): void {
+    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id], i);
   }
 
-  public onPayPaymentInstance(id: number): void {
-    this.paymentInstanceFacadeService.payPaymentInstance(id);
+  public onPayPaymentInstance(id: number, i: number): void {
+    this.paymentInstanceFacadeService.payPaymentInstance(id, i);
   }
 }

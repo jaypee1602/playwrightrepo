@@ -4,7 +4,7 @@ let baseUrl = '${BACKEND_BASE_URL}';
 let baseWSUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
-const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
+const apiVersion = '${BACKEND_API_VERSION}';
 const traceUrl = '';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 

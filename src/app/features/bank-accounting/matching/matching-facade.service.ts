@@ -1,16 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import {
-  EntityActions,
-  getFilteredMatching,
-  getMatchingsAll,
-  getMatchingsIsLoading,
-  getFilteredTransaction,
-  getTransactionAssignsAll,
-} from '@app/core/entities';
-import { Matching, TransactionAssign } from '@app/core/models';
+import { EntityActions } from '@app/store/entities';
+import { Matching, TransactionAssign, State } from '@app/shared/models';
 import { map, Observable } from 'rxjs';
+import { getFilteredTransaction, getTransactionAssignsAll } from '@app/store/entities/transactionAssigns';
+import { getFilteredMatching, getMatchingsAll, getMatchingsIsLoading } from '@app/store/entities/matchings';
 
 @Injectable({
   providedIn: 'root',
@@ -65,11 +59,13 @@ export class MatchingFacadeService {
   ): Observable<TransactionAssign[]> {
     const accountIds = bankAccountIds as number[];
     const bankAccountId = accountIds?.length === 1 ? bankAccountIds[0] : undefined;
-    return this.store.select(getFilteredTransaction, {
-      month,
-      refObjectId,
-      bankAccountId,
-    });
+    return this.store.select(
+      getFilteredTransaction({
+        month,
+        refObjectId,
+        bankAccountId,
+      }),
+    );
   }
 
   public getMatchingsByFilters({ month, accountId, refObjectId }): Observable<Matching[]> {

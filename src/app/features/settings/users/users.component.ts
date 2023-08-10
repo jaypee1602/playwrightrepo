@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { UserService } from '@app/core/services/user.service';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { getMyUserRightsIsLoading, isMyUserAdmin } from '@app/core/store/my-user';
+import { UserService } from '@app/shared/services/local/user.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
+import { getMyUserRightsIsLoading, isMyUserAdmin } from '@app/store/my-user';
 import { ActivatedRoute } from '@angular/router';
-import { User } from '@app/core/models';
+import { User, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -65,7 +64,7 @@ export class UsersComponent {
 
   onDeleteUser(user: User): void {
     const { id, processingInformationUnitIds } = user;
-    if (processingInformationUnitIds && processingInformationUnitIds.length) {
+    if (processingInformationUnitIds?.length) {
       this.confirmDialogService
         .openWithLink('views.dialogues.deleteUserWithLink', {
           linkText: 'views.dialogues.deleteUserLinkText',

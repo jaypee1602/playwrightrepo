@@ -1,10 +1,9 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
-import { getImportMappingsByRefObjectId } from '@app/core/entities';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { ImportMapping } from '@app/core/models';
+import { ImportMapping, State } from '@app/shared/models';
+import { getImportMappingsByRefObjectId } from '@app/store/entities/importMappings';
 
 @Pipe({
   name: 'importMappingName',
@@ -16,7 +15,7 @@ export class ImportMappingNamePipe implements PipeTransform {
     if (!id || !refObjectId) {
       return null;
     }
-    return this.store.select(getImportMappingsByRefObjectId, refObjectId).pipe(
+    return this.store.select(getImportMappingsByRefObjectId(refObjectId)).pipe(
       distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
       map((mappings: ImportMapping[]) => {
         const mapping = mappings.find((account) => account.id === id)?.name;

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { DateTypes } from '@app/core/models';
-import { DATE_TYPES, FilterNames } from '@app/constants';
+import { DateTypes } from '@app/shared/models';
+import { DATE_TYPES, FilterNames } from '@app/shared/constants';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 
 interface FilterValue {

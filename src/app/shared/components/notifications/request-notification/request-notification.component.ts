@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NotificationService } from '@app/core/services';
+import { NotificationService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-request-notification',

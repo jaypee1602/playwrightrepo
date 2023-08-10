@@ -1,90 +1,31 @@
-<div class="row full-height">
-  <div class="col-lg-12 column column-pt" *ngIf="userSettingsIsLoading$ | async">
-    <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-  </div>
-  <div class="col-sm-12 col-md-12 col-lg-12 column" *ngIf="!(userSettingsIsLoading$ | async)">
-    <div class="column-head">
-      <h4 translate>views.dashBoard.dashBoard</h4>
-      <teal-button
-        *ngIf="isEditMode && removedWidgets.length"
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        iconOnly="add"
-        (buttonClickHandler)="addWidget()">
-      </teal-button>
-      <teal-button
-        *ngIf="!isEditMode"
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        iconOnly="edit"
-        (buttonClickHandler)="isEditMode = !isEditMode">
-      </teal-button>
-      <teal-button
-        *ngIf="isEditMode"
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        iconOnly="save"
-        (buttonClickHandler)="saveLayout()">
-      </teal-button>
-    </div>
-    <div
-      class="row dropzone"
-      [ngClass]="{
-        row: true,
-        dropzone: true,
-        'animation-ends': animationEnds
-      }"
-      dndDropzone
-      [dndHorizontal]="layout.dndHorizontal"
-      [dndDisableIf]="!isEditMode"
-      dndEffectAllowed="copyMove"
-      (dndDrop)="onDrop($event)"
-    >
-      <div dndPlaceholderRef class="dnd-placeholder"></div>
+<div class="dashboard">
+    <div class="dashboard-actions">
+      <h1 class="dashboard-title">Dashboard</h1>
 
-      <div
-        *ngFor="let item of widgetsList; let i = index"
-        dndEffectAllowed="move"
-        [dndDraggable]="item"
-        [dndDisableDragIf]="!isEditMode"
-        (dndCopied)="onDragged(item)"
-        (dndLinked)="onDragged(item)"
-        (dndMoved)="onDragged(item)"
-        [ngClass]="{
-          'widget-wrapper': true,
-          'col-sm-12 col-md-9 col-lg-9': item.width === 3,
-          'col-sm-12 col-md-6 col-lg-6': item.width === 2,
-          'col-sm-12 col-md-3 col-lg-3': item.width === 1
-        }"
-        mwlResizable
-        [enableGhostResize]="false"
-        [validateResize]="makeValidateResize(item.type)"
-        [resizeSnapGrid]="{ left: 50, right: 50 }"
-        (resizeEnd)="onResizeEnd($event)"
-      >
-        <do-widgets-selector [type]="item.type">
-          <ng-container *ngIf="isEditMode">
-            <div
-              class="resize-handle-left resize-handle"
-              mwlResizeHandle
-              [resizeEdges]="{ left: true }"
-            ></div>
-            <div
-              class="resize-handle-right resize-handle"
-              mwlResizeHandle
-              [resizeEdges]="{ right: true }"
-            ></div>
-            <do-button
-              type="circle-remove"
-              class="remove-widget-button"
-              (click)="onRemoveWidget(item.type)"
-            ></do-button>
-          </ng-container>
-        </do-widgets-selector>
+      <div *ngIf="showWidgetsEditActions" class="action-buttons">
+        <button *ngIf="!isEditMode; else editModeActions" (click)="setWidgetsEditMode(true)">
+          <i class="mi-edit"></i>
+        </button>
+
+        <ng-template #editModeActions>
+          <button *ngIf="showRestoreWidgetsButton" class="add-widget" (click)="openRemovedWidges()">
+            <i class="mi-add"></i>
+          </button>
+          
+          <button (click)="saveWidgetsLayout()">
+            <i class="mi-save"></i>
+          </button>
+        </ng-template>
       </div>
     </div>
-  </div>
+
+    <do-dashboard-ref-object-tabs
+      [refObjects]="refObjects$ | async">
+    </do-dashboard-ref-object-tabs>
+    <div class="dashboard-wrapper">
+        <div class="dashboard-content">
+          <router-outlet></router-outlet>
+        </div>
+        <do-dashboard-sidebar></do-dashboard-sidebar>
+    </div>
 </div>

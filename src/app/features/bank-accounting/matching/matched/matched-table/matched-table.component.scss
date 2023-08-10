@@ -32,7 +32,6 @@
           text-align: center;
         }
       }
-
     }
 
     .payment-instance {
@@ -48,7 +47,7 @@
 
     .payment-instance_grid_rows {
       display: grid;
-      grid-template-columns: 15% 13% 17% 11% 14% 8% 14% 8%;;
+      grid-template-columns: 15% 13% 17% 11% 14% 8% 14% 8%;
       color: #022624;
       box-shadow: 0px 1px 2px #aeb9d5;
       font-size: 10px;
@@ -83,7 +82,7 @@
         }
 
         &:nth-child(8) {
-        justify-content: center;
+          justify-content: center;
         }
 
         span {
@@ -91,7 +90,6 @@
           overflow: hidden;
         }
       }
-
 
       .payment-instance_matching_type {
         justify-content: center;
@@ -104,11 +102,11 @@
         }
 
         p:nth-child(2) {
-          background-color: #BFD9D8;
+          background-color: #bfd9d8;
           border-radius: 16px;
           padding: 2px 3px;
           text-transform: uppercase;
-          color: #04403D;
+          color: #04403d;
           max-width: 80px;
           white-space: nowrap;
           overflow: hidden;
@@ -127,7 +125,7 @@
       border-bottom-left-radius: 8px;
     }
 
-    .payment-instance_connection  {
+    .payment-instance_connection {
       display: flex;
       align-items: center;
       background: #065955;
@@ -149,7 +147,6 @@
     display: grid;
     grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
     color: #657373;
-    margin-left: 33px;
     padding: 0;
     margin: 0 0 0 33px;
     height: 46px;
@@ -173,19 +170,8 @@
   text-overflow: ellipsis;
 }
 
-.transaction_grid_rows li {
-  overflow: hidden;
-  padding: 15px;
-  font-size: 10px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  display: flex;
-  align-items: center;
-  background-color: white;
-  cursor: pointer;
-}
-
 .transaction_grid_rows li:nth-child(5) {
+  color: #b30000;
   z-index: 2;
   font-weight: bolder;
   box-shadow: 2px 0.9px 2px #aeb9d5;
@@ -197,7 +183,7 @@
 
 .transaction_grid_rows li:nth-child(6)::after {
   background-color: #ffffff;
-  content: " ";
+  content: ' ';
   display: flow-root;
   width: 15.9%;
   height: 60px;
@@ -207,20 +193,23 @@
 }
 
 .transaction_grid_rows li {
-   span {
+  overflow: hidden;
+  padding: 15px;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  background-color: white;
+  cursor: pointer;
+  span {
     text-overflow: ellipsis;
     overflow: hidden;
-   }
+  }
 }
-
-
 
 .transaction_grid_rows li:nth-child(1) {
   font-weight: bolder;
-}
-
-.transaction_grid_rows li:nth-child(5) {
-  color: #B30000;
 }
 
 .transaction_grid_rows.first {
@@ -298,7 +287,7 @@
 }
 
 .transaction_connection::after {
-  content: "";
+  content: '';
   width: 31px;
   height: 2px;
   background: #065955;
@@ -330,7 +319,7 @@
 }
 
 .circle::before {
-  content: "";
+  content: '';
   position: absolute;
   width: 14px;
   height: 2px;
@@ -341,7 +330,7 @@
 }
 
 .circle::after {
-  content: "";
+  content: '';
   position: absolute;
   width: 14px;
   height: 2px;
@@ -364,14 +353,13 @@
   background-color: #065955;
 }
 
-
 .types-icons {
   justify-content: center;
   align-items: center;
   cursor: pointer;
 
   .mat-icon {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 100%;
     font-size: 16px;
     width: auto;
@@ -379,7 +367,7 @@
   }
 
   i {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 20px;
     font-size: 12px;
     max-width: 17px;
@@ -390,7 +378,7 @@
   }
 
   .regular-type {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 20px;
     font-size: 19px;
     width: 17px;
@@ -416,7 +404,7 @@
   }
 }
 
-.matched-table-ghost_list  {
+.matched-table-ghost_list {
   min-height: 46px;
   min-width: 100%;
   border-radius: 8px;
@@ -425,9 +413,9 @@
 
 @keyframes ghost-loading {
   0% {
-    background-color: #F0F2F2;
+    background-color: #f0f2f2;
   }
   100% {
-    background-color:#D2D9D9;
+    background-color: #d2d9d9;
   }
 }

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RefObject } from '@app/core/models';
+import { RefObject } from '@app/shared/models';
 import { BehaviorSubject, Subject } from 'rxjs';
 
 export interface SelectedRefObject extends RefObject {

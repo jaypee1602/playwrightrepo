@@ -10,12 +10,15 @@ import {
   InformationUnit,
   JournalEntrySourceType,
   PaymentInstance,
-} from '@app/core/models';
-import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
-import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
+  StatusFilter,
+} from '@app/shared/models';
+import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { map, take } from 'rxjs/operators';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import {
+  InfoUnitFacadeService,
+  JournalEntryFacadeService,
+  PaymentInstanceFacadeService,
+} from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
@@ -118,7 +121,7 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onFilterSatus(statuses: any, refObjectId: number): void {
+  public onFilterStatus(statuses: StatusFilter, refObjectId: number): void {
     const { dateType, dateRange } = this;
     this.filterStatus = statuses;
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
@@ -176,8 +179,6 @@ export class BookingsReviewComponent implements OnInit {
         dateType: this.dateType,
         paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
-      // TODO:: remove later
-      // this.journalEntryFacadeService.loadJournalEntries({});
     }
   }
 
@@ -221,7 +222,7 @@ export class BookingsReviewComponent implements OnInit {
   private groupJournalEntries(filters: {
     refObjectId: number;
     dateType: DateTypes;
-    statuses: any;
+    statuses: { review: boolean; reviewed: boolean; exported: boolean };
     dateRange: { fromDate: Date; toDate: Date };
   }) {
     return this.journalEntryFacadeService.getFilteredJournalEntry(filters).pipe(

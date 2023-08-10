@@ -1,7 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { NotificationService } from '@app/core/services';
+import { NotificationService } from '@app/shared/services/local';
 import { RequestNotificationComponent } from './request-notification.component';
 
 describe('RequestNotificationComponent', () => {

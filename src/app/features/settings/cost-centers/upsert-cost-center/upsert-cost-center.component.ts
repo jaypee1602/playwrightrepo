@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CostCenter } from '@app/core/models';
+import { CostCenter, State } from '@app/shared/models';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getCostCenterNameExists } from '@app/core/entities';
+import { getCostCenterNameExists } from '@app/store/entities/costCenters';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 
 @UntilDestroy()
 @Component({
@@ -71,7 +70,7 @@ export class UpsertCostCenterComponent {
     ])
       .pipe(
         untilDestroyed(this),
-        switchMap(([name, id]) => this.store.select(getCostCenterNameExists, { name, id })),
+        switchMap(([name, id]) => this.store.select(getCostCenterNameExists({ name, id }))),
       )
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

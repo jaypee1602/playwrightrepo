@@ -6,8 +6,8 @@ import {
   JournalEntry,
   JournalEntrySourceType,
   JournalEntryStatus,
-} from '@app/core/models';
-import { JournalEntryTag } from '@app/constants';
+} from '@app/shared/models';
+import { JournalEntryTag } from '@app/shared/constants';
 
 @Pipe({
   name: 'journalEntryTag',
@@ -37,15 +37,16 @@ export class JournalEntryTagPipe implements PipeTransform {
       if (infoUnit?.status === InfoUnitStatusString.PAYMENT_APPROVED) {
         return JournalEntryTag.approved;
       }
-      if (
-        InfoUnitStatusNumber[infoUnit?.status] > InfoUnitStatusNumber.PAID &&
-        InfoUnitStatusNumber[infoUnit?.status] < InfoUnitStatusNumber.REVIEWED
-      ) {
+      if (this.checkStatus(InfoUnitStatusNumber[infoUnit?.status])) {
         return JournalEntryTag.toBeReviewed;
       }
     } else {
       return JournalEntryTag.manual;
     }
     return '';
+  }
+
+  checkStatus(status): boolean {
+    return status > InfoUnitStatusNumber.PAID && status < InfoUnitStatusNumber.REVIEWED;
   }
 }

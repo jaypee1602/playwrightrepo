@@ -1,6 +1,11 @@
 import { Component, Output, EventEmitter, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AccountService, FormService, RefObjectService } from '@app/core/services';
+import {
+  AccountService,
+  FormService,
+  RefObjectService,
+  BookingCalculationService,
+} from '@app/shared/services/local';
 import {
   Account,
   NodeTypeIds,
@@ -8,10 +13,9 @@ import {
   TaxAccountGroupType,
   TransactionAssignCreate,
   TransactionAugmented,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

@@ -18,7 +18,7 @@ export enum FormState {
 }
 
 @Component({ template: '' })
-export abstract class ReactiveFormComponent<T = any> implements AfterViewInit {
+export abstract class ReactiveFormComponent<T = { form: FormGroup }> implements AfterViewInit {
   public form: FormGroup;
 
   protected formStateSubject = new Subject<FormState>();
@@ -37,7 +37,7 @@ export abstract class ReactiveFormComponent<T = any> implements AfterViewInit {
 
   public onFormCreated() {}
 
-  abstract onFormSubmit(event?: any): void;
+  abstract onFormSubmit(event?): void;
 
   public ngAfterViewInit() {
     this._onFormCreated();

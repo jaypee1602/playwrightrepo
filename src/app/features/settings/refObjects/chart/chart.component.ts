@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Subject } from 'rxjs';
-import { NodeTypeIds, RefObjectsChart } from '@app/core/models';
+import { NodeTypeIds, RefObjectsChart } from '@app/shared/models';
 
 @Component({
   selector: 'do-chart',

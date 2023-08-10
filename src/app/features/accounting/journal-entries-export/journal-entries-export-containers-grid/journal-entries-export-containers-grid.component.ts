@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { JournalEntryExportService } from '@app/core/services';
-import { JournalEntry, JournalEntryExportContainer, Account } from '@app/core/models';
+import { JournalEntryExportService } from '@app/shared/services/local';
+import { JournalEntry, JournalEntryExportContainer, Account } from '@app/shared/models';
 
 interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
   $name?: string;

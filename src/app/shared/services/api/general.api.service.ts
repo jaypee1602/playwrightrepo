@@ -1,0 +1,28 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, Subject } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+import { Account } from '@app/shared/models';
+import { LocalStoreService } from '@app/shared/services/local/local-store.service';
+import { environment } from '../../../../environments/environment';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class GeneralApiService {
+  closeCostCenterPopUp: Subject<boolean> = new Subject();
+
+  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+
+  getFileDataStreamUrl(id: string | number): string {
+    return `${environment.api().filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;
+  }
+
+  getCommonBookingAccounts(): Observable<{ accounts: Account[] }> {
+    return this.http
+      .get(`${environment.api().accountsApi}`)
+      .pipe(map((data: { accounts: Account[] }) => data));
+  }
+}

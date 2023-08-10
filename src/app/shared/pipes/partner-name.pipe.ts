@@ -1,7 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { PartnerService } from '@app/core/services';
+import { PartnerService } from '@app/shared/services/local';
 
 @Pipe({
   name: 'partnerName',
@@ -15,7 +15,7 @@ export class PartnerNamePipe implements PipeTransform {
     }
     return this.partnerService.partners$.pipe(
       map((partners) => {
-        const partner = partners && partners.find((item) => item.id === id);
+        const partner = partners?.find((item) => item.id === id);
         return partner ? partner.company : null;
       }),
     );

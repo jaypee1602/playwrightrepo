@@ -1,14 +1,9 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
-import {
-  EntityActions,
-  getPaging,
-  getTransactionsIsLoading,
-  getTransactionsAll,
-  getPaymentsAll,
-} from '@app/core/entities';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getPaging, getTransactionsIsLoading, getTransactionsAll } from '@app/store/entities/transactions';
 import {
   Paging,
   PaymentAccountObj,
@@ -18,12 +13,12 @@ import {
   TransactionStatus,
   BankAccount,
   Transaction,
-} from '@app/core/models';
+  State,
+} from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
-import { UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
+import { UtilsService } from '@app/shared/services/local';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
@@ -35,7 +30,7 @@ import { SelectedRefObject } from '../matching/matching-mediator.service';
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent implements OnInit {
+export class TransactionsComponent {
   transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
@@ -89,13 +84,12 @@ export class TransactionsComponent implements OnInit {
     private route: ActivatedRoute,
     private dialogService: MatDialog,
     private utilsService: UtilsService,
-    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe((bankAccounts) => {
-        if (bankAccounts && bankAccounts.length) {
+        if (bankAccounts?.length) {
           this.bankAccounts = [...bankAccounts];
           this.bankAccountIds = bankAccounts.map((item) => item.id);
           this.loadTransactions(this.bankAccountIds);
@@ -120,10 +114,6 @@ export class TransactionsComponent implements OnInit {
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
-  }
-
-  ngOnInit(): void {
-    this.infoUnitFacadeService.loadInfoUnits();
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {

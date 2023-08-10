@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { CostCenter } from '@app/core/models';
+import { CostCenter } from '@app/shared/models';
 
 @Pipe({
   name: 'costCenterName',
@@ -9,7 +9,7 @@ export class CostCenterNamePipe implements PipeTransform {
     if (!id && costCenters && !costCenters.length) {
       return null;
     }
-    const costCenter = costCenters && costCenters.find((item) => item.id === id);
-    return costCenter && costCenter.name;
+    const costCenter = costCenters?.find((item) => item.id === id);
+    return costCenter?.name;
   }
 }

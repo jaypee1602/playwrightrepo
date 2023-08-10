@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { UsersRolesComponent } from './users-roles.component';

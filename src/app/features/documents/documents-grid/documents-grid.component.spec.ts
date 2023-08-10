@@ -1,8 +1,8 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
-import { StatusSelectModule } from '@app/components/status-select/status-select.module';
+import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
+import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
+import { StatusSelectModule } from '@app/shared/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';

@@ -1,8 +1,8 @@
-import { PositionsGridComponent } from '@app/components/positions-grid/positions-grid.component';
+import { PositionsGridComponent } from '@app/shared/components/positions-grid/positions-grid.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { UserService } from '@app/core/services/user.service';
+import { UserService } from '@app/shared/services/local/user.service';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';

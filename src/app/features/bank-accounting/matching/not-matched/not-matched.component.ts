@@ -1,30 +1,28 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MatchingDifferenceAction } from '@app/shared/constants';
 import {
   Categories,
   InfoUnitStatusString,
   Matching,
+  Pageable,
   PaymentInstance,
-  PaymentInstanceWithInfoUnit,
   RefObject,
   TransactionAugmented,
-} from '@app/core/models';
-import { InfoUnitSummaryService, UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+  State,
+} from '@app/shared/models';
+import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { distinctUntilChanged, filter, map, Observable, skip } from 'rxjs';
+import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
-import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
-import { tap } from 'rxjs/operators';
+import { take, tap } from 'rxjs/operators';
 import { Actions, ofType } from '@ngrx/effects';
-import { EntityActions } from '@app/core/entities';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { EntityActions } from '@app/store/entities';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
-import { NotMatchedResolver } from '../not-matched.resolver';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 
 @UntilDestroy()
@@ -44,13 +42,25 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public matchings$: Observable<Matching[]>;
 
-  public selectedPaymentInstances: PaymentInstanceWithInfoUnit[];
+  public pagination$: Observable<Pageable>;
+
+  public selectedPaymentInstances: PaymentInstance[];
 
   public selectedTransactions: TransactionAugmented[];
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
-  public paymentInstances$: Observable<PaymentInstanceWithInfoUnit[]>;
+  public paymentInstances$: Observable<PaymentInstance[]>;
+
+  public refObjectId: number;
+
+  public page: number;
+
+  public size: number;
+
+  public sortProperty: string;
+
+  public sortDirection: string;
 
   readonly categories = Categories;
 
@@ -62,15 +72,37 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private notMatchedResolver: NotMatchedResolver,
     public utilsService: UtilsService,
+    private refObjectService: RefObjectService,
     private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
+    this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstancesWithInfoUnit();
+    this.pagination$ = this.paymentInstanceFacadeService.getPaymentInstancePagination();
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
+  }
+
+  onPaginate({
+    page,
+    size,
+    sortProperty,
+    sortDirection,
+  }: {
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }): void {
+    this.page = page;
+    this.size = size;
+    this.sortProperty = sortProperty;
+    this.sortDirection = sortDirection;
+    if (this.page !== undefined) {
+      this.loadPaidPaymentInstancesByRefObjectId(this.refObjectId, page, size, sortProperty, sortDirection);
+    }
   }
 
   public ngOnDestroy(): void {
@@ -82,18 +114,36 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public onChangeRefObject(): void {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
-        skip(1),
         distinctUntilChanged(),
         map((refObject: RefObject) => refObject?.id),
         filter((refObjectId: number) => !!refObjectId),
         untilDestroyed(this),
       )
-      .subscribe((refObjectId: number) =>
-        this.notMatchedResolver.loadPaidPaymentInstancesByRefObjectId(refObjectId),
-      );
+      .subscribe((refObjectId: number) => {
+        this.refObjectId = refObjectId;
+        this.loadPaidPaymentInstancesByRefObjectId(refObjectId);
+      });
   }
 
-  public onSelectPaymentInstances(paymentInstances: PaymentInstanceWithInfoUnit[]): void {
+  public loadPaidPaymentInstancesByRefObjectId(
+    refObjectId: number,
+    page?: number,
+    size?: number,
+    sortProperty?: string,
+    sortDirection?: string,
+  ): void {
+    const { PAID, PARTIALLY_MATCHED } = InfoUnitStatusString;
+    this.paymentInstanceFacadeService.loadPaymentInstancesPaginationByRefObjectId({
+      refObjectId,
+      status: [PAID, PARTIALLY_MATCHED],
+      page,
+      size,
+      sortProperty,
+      sortDirection,
+    });
+  }
+
+  public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
     this.selectedPaymentInstances = paymentInstances.filter((item) => item.id);
     this.paymentInstancesId = this.selectedPaymentInstances.map((item) => item.id);
     this.paymentInstancesAmount = this.selectedPaymentInstances.reduce(
@@ -114,6 +164,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
       this.actions$
         .pipe(
           untilDestroyed(this),
+          take(1),
           ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
           map(({ infoUnit }) => infoUnit),
           tap((infoUnit) => {

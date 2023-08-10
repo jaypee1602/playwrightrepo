@@ -1,65 +1,49 @@
 :host {
-  .resize-handle {
-    position: absolute;
-    width: 4px;
-    top: 0;
     height: 100%;
-    background-color: #aaa;
-    opacity: .2;
-    cursor: col-resize;
-    transition: opacity, width .2s ease-in;
-
-    &:hover {
-      transition: opacity, width .2s ease-in;
-      width: 9px;
-      opacity: .35;
-    }
-  }
-
-  .resize-handle-right {
-    right: -9px;
-    border-radius: 0 50% 50% 0;
-  }
-
-  .resize-handle-left {
-    left: -9px;
-    border-radius: 50% 0 0 50%;
-  }
-
-  .dropzone {
-    .widget-wrapper {
-      opacity: 1;
-      transition: opacity .5s ease-in;
-    }
-
-    .dnd-placeholder {
-      background: rgba(220, 220, 220, .5);
-      border-radius: 5%;
-      border: 1px dashed #888;
-      height: 300px;
-      display: block;
-      width: 10px;
-      opacity: .35;
-      padding: 0;
-      margin-left: -5px;
-      margin-right: -5px;
-    }
-
-    .dndDragging {
-      opacity: .4;
-      cursor: move;
-    }
-  }
-
-  .dropzone:not(.dndDropzoneDisabled):not(.dndDragover) {
-    do-widgets-selector:hover {
-      cursor: grab;
-    }
-  }
+    width: 100%;
 }
 
-.remove-widget-button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.dashboard {
+    padding: 18px 0;
+}
+
+.dashboard-title {
+    font-size: 24px;
+}
+
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.action-buttons {
+
+    & > button {
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        background-color: #04403D;
+        border-radius: 100%;
+        border: none;
+        color: #ffffff;
+
+        &:hover {
+            background-color: #022624;
+        }
+
+        &.add-widget {
+            margin-right: 8px;
+        }
+    }
+}
+
+.dashboard-wrapper {
+    display: flex;
+    height: 100%;
+}
+
+.dashboard-content {
+    margin-right: 16px;
+    width: 100%;
 }

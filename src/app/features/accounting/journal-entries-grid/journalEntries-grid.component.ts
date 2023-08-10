@@ -7,8 +7,8 @@ import {
   JournalEntry,
   JournalEntrySourceType,
   Paging,
-} from '@app/core/models';
-import { FilterNames } from '@app/constants';
+} from '@app/shared/models';
+import { FilterNames } from '@app/shared/constants';
 import { MatSort } from '@angular/material/sort';
 
 interface FilterValue {
@@ -114,12 +114,15 @@ export class JournalEntriesGridComponent {
     this.dataSource.sort = this.sort;
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
-      const date =
-        this.dateType === DateTypes.serviceDateEnd // eslint-disable-line no-nested-ternary
-          ? journalEntry[DateTypes.serviceDateEnd]
-            ? new Date(journalEntry[DateTypes.serviceDateEnd])
-            : new Date(journalEntry.serviceDateStart)
-          : new Date(journalEntry[this.dateType]);
+      let date;
+
+      if (this.dateType === DateTypes.serviceDateEnd) {
+        date = journalEntry[DateTypes.serviceDateEnd]
+          ? new Date(journalEntry[DateTypes.serviceDateEnd])
+          : new Date(journalEntry.serviceDateStart);
+      } else {
+        date = new Date(journalEntry[this.dateType]);
+      }
 
       return (
         (!filter.statusId || journalEntry.status === filter.statusId) &&

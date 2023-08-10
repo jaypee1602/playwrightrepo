@@ -1,15 +1,14 @@
 import { Component } from '@angular/core';
-import { CostCenter } from '@app/core/models';
+import { CostCenter, State } from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { EntityActions } from '@app/store/entities';
 import {
-  EntityActions,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getCostCentersIsLoading,
-} from '@app/core/entities';
+} from '@app/store/entities/costCenters';
 import { combineLatest, Observable } from 'rxjs';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -44,8 +43,8 @@ export class CostCentersComponent {
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
     combineLatest([
-      this.store.select(getCostCenters1byRefObjectId, refObjectId),
-      this.store.select(getCostCenters2byRefObjectId, refObjectId),
+      this.store.select(getCostCenters1byRefObjectId(refObjectId)),
+      this.store.select(getCostCenters2byRefObjectId(refObjectId)),
     ])
       .pipe(untilDestroyed(this))
       .subscribe(([costCenters1, costCenters2]) => {

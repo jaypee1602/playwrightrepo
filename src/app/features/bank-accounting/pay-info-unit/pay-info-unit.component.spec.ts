@@ -1,20 +1,20 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
-import { PaymentsModule } from '@app/features/settings/payments/payments.module';
+import { PaymentsModule } from '@app/features/bank-accounting/payments/payments.module';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
-import { WINDOW } from '@app/core/services/window.service';
+import { FinApiService } from '@app/shared/services/local/fin-api.service';
+import { WINDOW } from '@app/shared/services/local/window.service';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 describe('PayInfoUnitComponent', () => {

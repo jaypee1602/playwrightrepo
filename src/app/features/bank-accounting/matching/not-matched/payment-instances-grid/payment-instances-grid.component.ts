@@ -1,26 +1,15 @@
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import {
-  Categories,
-  PaymentInstance,
-  PaymentInstanceTypes,
-  PaymentInstanceWithInfoUnit,
-} from '@app/core/models';
-import { Subject } from 'rxjs';
+import { Categories, Pageable, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
+import { merge, Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
+import { tap } from 'rxjs/operators';
+import { MatPaginator } from '@angular/material/paginator';
+import { getPaymentInstanceIsLoading } from '@app/store/entities/paymentInstance';
+import { Store } from '@ngrx/store';
 
 @UntilDestroy()
 @Component({
@@ -28,12 +17,17 @@ import { UtilsService } from '@app/core/services';
   templateUrl: './payment-instances-grid.component.html',
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
-export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterViewInit {
-  @Input() public paymentInstances: PaymentInstanceWithInfoUnit[];
+export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
+  @Input() set paymentInstances(paymentsInstance: PaymentInstance[]) {
+    if (paymentsInstance) {
+      this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
+      this.reSelectTable(paymentsInstance);
+    }
+  }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
 
-  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstanceWithInfoUnit[]>();
+  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() displaySummary = new EventEmitter();
 
@@ -45,61 +39,83 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
     }
   }
 
+  @Input() set paging(paging: Pageable) {
+    if (paging) {
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
+    }
+  }
+
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }>();
+
   @ViewChild(MatSort) sort: MatSort;
+
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
   public displayedColumns: string[];
 
-  public dataSource: MatTableDataSource<PaymentInstanceWithInfoUnit>;
+  public dataSource: MatTableDataSource<PaymentInstance>;
 
-  public selection: SelectionModel<PaymentInstanceWithInfoUnit>;
+  public selection: SelectionModel<PaymentInstance>;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
   public positiveAmount: boolean;
 
+  public length: number;
+
+  public pageSize = 20;
+
+  public pageIndex: number;
+
+  public pageSizeOptions: number[] = [10, 20];
+
+  public isLoading$: Observable<boolean> = null;
+
   readonly categories = Categories;
 
-  constructor(private utilsService: UtilsService) {}
+  constructor(private utilsService: UtilsService, private store: Store<State>) {
+    this.isLoading$ = this.store.select(getPaymentInstanceIsLoading);
+  }
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
-    this.selection = new SelectionModel<PaymentInstanceWithInfoUnit>(true, []);
-  }
-
-  public ngOnChanges(changes: SimpleChanges): void {
-    if (changes?.paymentInstances) {
-      this.dataSource = new MatTableDataSource<any>(this.paymentInstances);
-
-      this.dataSource.sortingDataAccessor = (item, property) => {
-        switch (property) {
-          case this.displayedColumns[4]:
-            return item.infoUnit.category;
-          default:
-            return item[property];
-        }
-      };
-      this.reSelectTable(this.paymentInstances);
-      this.dataSource.sort = this.sort;
-    }
+    this.selection = new SelectionModel<PaymentInstance>(true, []);
   }
 
   ngAfterViewInit() {
-    this.dataSource.sort = this.sort;
+    merge(this.sort.sortChange, this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        tap(() => {
+          this.paginate.emit({
+            page: this.paginator.pageIndex,
+            size: this.paginator.pageSize,
+            sortProperty: this.sort.active,
+            sortDirection: this.sort.direction,
+          });
+        }),
+      )
+      .subscribe();
   }
 
-  public toggle(row: PaymentInstanceWithInfoUnit): void {
-    if (!this.isRowDisabled(row.infoUnit.category)) {
+  public toggle(row: PaymentInstance): void {
+    if (!this.isRowDisabled(row.informationUnitCategory)) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
       if (this.selection.selected.length !== 0) {
-        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.infoUnit.category);
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.informationUnitCategory);
       }
     }
   }
 
-  public reSelectTable(payments: PaymentInstanceWithInfoUnit[]) {
+  public reSelectTable(payments: PaymentInstance[]) {
     if (this.selection) {
       const itemsToAdd = payments.filter((item) => {
         const foundItem = this?.selection?.selected.find((selectedItem) => selectedItem.id === item.id);
@@ -118,16 +134,13 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges, AfterVi
   }
 
   private getDisplayedColumns(): string[] {
-    return [
-      'select',
-      'partnerCompany',
-      'purpose',
-      'dueDate',
-      'infoUnit.category',
-      'type',
-      'totalDueAmount',
-      'action',
-    ];
+    return ['select', 'partnerCompany', 'purpose', 'dueDate', 'category', 'type', 'totalDueAmount', 'action'];
+  }
+
+  public setPagination(length: number, pageIndex: number, pageSize: number): void {
+    this.length = length;
+    this.pageIndex = pageIndex;
+    this.pageSize = pageSize;
   }
 
   public onDisplaySummary(paymentInstance: PaymentInstance): void {

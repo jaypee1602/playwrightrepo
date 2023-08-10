@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { authSuccess, logout } from '@app/core/store/auth/auth.actions';
+import { authSuccess, logout } from '@app/store/auth/auth.actions';
 import { Actions, ofType } from '@ngrx/effects';
-import * as fromAuth from '../../core/store/auth';
-import * as AuthActions from '../../core/store/auth/auth.actions';
+import * as fromAuth from '../../store/auth';
+import * as AuthActions from '../../store/auth/auth.actions';
 
 @Injectable({
   providedIn: 'root',

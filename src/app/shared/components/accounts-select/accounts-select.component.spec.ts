@@ -6,7 +6,7 @@ import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angu
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { inject } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { Account } from '@app/core/models';
+import { Account } from '@app/shared/models';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { AccountsSelectComponent } from './accounts-select.component';

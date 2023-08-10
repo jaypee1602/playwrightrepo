@@ -3,9 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import * as fromStore from '@app/store';
 import { TranslateModule } from '@ngx-translate/core';
-import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { TealUIModule } from '@teal-ui';
 import { UsersRolesComponent } from './users-roles.component';
 
