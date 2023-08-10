@@ -1,6 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { StatusFilter } from '@app/shared/models';
 
 @UntilDestroy()
 @Component({
@@ -22,14 +23,14 @@ export class BookingsReviewFilterComponent implements OnInit {
 
   public setActiveFilter(filterName: 'review' | 'reviewed' | 'exported'): void {
     this.formFilter.controls[filterName].setValue(true);
-    this.onFilterSatatus(this.formFilter.value);
+    this.onFilterStatus(this.formFilter.value);
   }
 
   private onFiltersChanges(formFilter: FormGroup): void {
-    formFilter.valueChanges.pipe(untilDestroyed(this)).subscribe((values) => this.onFilterSatatus(values));
+    formFilter.valueChanges.pipe(untilDestroyed(this)).subscribe((values) => this.onFilterStatus(values));
   }
 
-  private onFilterSatatus(filters): void {
+  private onFilterStatus(filters: StatusFilter): void {
     this.filterStatus.emit(filters);
   }
 

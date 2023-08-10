@@ -1,14 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
-import {
-  EntityActions,
-  getPaging,
-  getTransactionsIsLoading,
-  getTransactionsAll,
-  getPaymentsAll,
-} from '@app/core/entities';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getPaging, getTransactionsIsLoading, getTransactionsAll } from '@app/store/entities/transactions';
 import {
   Paging,
   PaymentAccountObj,
@@ -18,11 +13,12 @@ import {
   TransactionStatus,
   BankAccount,
   Transaction,
-} from '@app/core/models';
+  State,
+} from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/shared/services/local';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
@@ -93,7 +89,7 @@ export class TransactionsComponent {
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe((bankAccounts) => {
-        if (bankAccounts && bankAccounts.length) {
+        if (bankAccounts?.length) {
           this.bankAccounts = [...bankAccounts];
           this.bankAccountIds = bankAccounts.map((item) => item.id);
           this.loadTransactions(this.bankAccountIds);

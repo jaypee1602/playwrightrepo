@@ -2,16 +2,14 @@ import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights } from '@app/core/models';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { UserService, RefObjectService } from '@app/core/services';
+import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights, State } from '@app/shared/models';
+import { UserService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
+import { getMyUserRights, MyUserRightsLoad } from '@app/store/my-user';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS } from '@app/shared/constants';
 import isEqual from 'lodash/isEqual';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -153,10 +151,9 @@ export class RefObjectsComponent implements OnInit {
   @Debounce(5)
   private getFormsDiff(value): void {
     const currFormRefObjects = value.refObjects || [];
-    const initFormRefObjects =
-      this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length
-        ? this.initForm$.getValue().refObjects
-        : [];
+    const initFormRefObjects = this.initForm$.getValue()?.refObjects?.length
+      ? this.initForm$.getValue().refObjects
+      : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
       const currRefObject = {
@@ -210,7 +207,7 @@ export class RefObjectsComponent implements OnInit {
 
   setRefObjects(refObjects: RefObject[]): void {
     this.refObjectsFormArray.controls = [];
-    if (!(refObjects && refObjects.length)) {
+    if (!refObjects?.length) {
       return;
     }
     this.formGroup.markAsPristine();
@@ -264,8 +261,8 @@ export class RefObjectsComponent implements OnInit {
     this.refObjectService
       .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
-      .subscribe(
-        (refObjects) => {
+      .subscribe({
+        next: (refObjects) => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
           if (refObjects) {
@@ -273,22 +270,22 @@ export class RefObjectsComponent implements OnInit {
           }
           this.refObjectsForSave = [];
         },
-        () => {
+        error: () => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
           this.refObjectsForSave = [];
         },
-      );
+      });
   }
 
   getPermissions(refObjects: RefObject[]): void {
-    if (refObjects && refObjects.length && this.userRights) {
+    if (refObjects?.length && this.userRights) {
       this.store.dispatch(MyUserRightsLoad({ user: this.myUser }));
     }
   }
 
   deleteRefObjectFormItem(refObject: FormGroup, index: number): void {
-    if (refObject.controls.id && refObject.controls.id.value) {
+    if (refObject.controls?.id?.value) {
       this.onDeleteRefObject(refObject.value);
     } else {
       this.refObjectsFormArray.removeAt(index);
@@ -319,7 +316,7 @@ export class RefObjectsComponent implements OnInit {
 
     this.refObjects.forEach((refObject: RefObject) => {
       nodes.push(this.getNodes(refObject));
-      if (refObject.childrenIds && refObject.childrenIds.length) {
+      if (refObject?.childrenIds?.length) {
         links = [...links, ...this.getLinks(refObject)];
       }
     });
@@ -341,7 +338,7 @@ export class RefObjectsComponent implements OnInit {
   getNodes(refObject: RefObject): { id: string; label: string; type: string } {
     const { id, nodeType } = refObject;
     const label =
-      refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+      refObject.name || refObject.firstName + (refObject.lastName ? ` ${refObject.lastName}` : '');
     return { id: id.toString(), label, type: nodeType };
   }
 }

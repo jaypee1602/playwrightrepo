@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { ImportMapping } from '@app/core/models';
+import { ImportMapping } from '@app/shared/models';
 import { MatSort } from '@angular/material/sort';
 
 @Component({

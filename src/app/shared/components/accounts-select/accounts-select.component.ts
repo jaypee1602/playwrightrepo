@@ -12,9 +12,9 @@ import {
   Self,
   ViewChild,
 } from '@angular/core';
-import { Account, AccountsGroup } from '@app/core/models';
+import { Account, AccountsGroup } from '@app/shared/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
-import { AccountService } from '@app/core/services';
+import { AccountService } from '@app/shared/services/local';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
@@ -139,9 +139,9 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes.filterAccountId && changes.filterAccountId.currentValue) {
+    if (changes?.filterAccountId?.currentValue) {
       const filterAccountId = changes.filterAccountId.currentValue;
-      if (this._accounts && this._accounts.length) {
+      if (this._accounts?.length) {
         this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
         this.filteredOptions = this.filteredOptions.filter((item) => item.id !== filterAccountId);
       }

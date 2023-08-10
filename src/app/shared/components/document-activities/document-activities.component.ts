@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { InformationUnit, InfoUnitStatusString, StatusChanges } from '@app/core/models';
+import { InformationUnit, InfoUnitStatusString, StatusChanges } from '@app/shared/models';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({

@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MatchingDifferenceAction } from '@app/shared/constants';
 import {
   Categories,
   InfoUnitStatusString,
@@ -9,19 +9,18 @@ import {
   PaymentInstance,
   RefObject,
   TransactionAugmented,
-} from '@app/core/models';
-import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/core/services';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+  State,
+} from '@app/shared/models';
+import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { distinctUntilChanged, filter, map, Observable } from 'rxjs';
 
-import { State } from '@app/core/store';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
 import { Actions, ofType } from '@ngrx/effects';
-import { EntityActions } from '@app/core/entities';
-import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { EntityActions } from '@app/store/entities';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';

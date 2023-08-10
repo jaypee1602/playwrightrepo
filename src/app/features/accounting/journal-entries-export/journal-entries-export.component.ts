@@ -7,14 +7,14 @@ import {
   RefObject,
   JournalEntryStatus,
   JournalEntrySourceType,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Component } from '@angular/core';
 import {
   UtilsService,
   JournalEntryExportService,
   AccountService,
   JournalEntryService,
-} from '@app/core/services';
+} from '@app/shared/services/local';
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

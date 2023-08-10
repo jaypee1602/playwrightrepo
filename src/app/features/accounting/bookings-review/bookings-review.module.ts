@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
+import { PositionsGridModule } from '@app/shared/components/positions-grid/positions-grid.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';

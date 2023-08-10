@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { MonthTabPanelModule } from '@app/components/month-tab-panel/month-tab-panel.module';
+import { MonthTabPanelModule } from '@app/shared/components/month-tab-panel/month-tab-panel.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TransactionAssignComponent } from '@app/features/bank-accounting/matching/transaction-assign/transaction-assign.component';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';

@@ -14,12 +14,14 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
 
 import {
   Account,
   Categories,
   CostCenter,
+  EditBookingDialogData,
+  FormPosition,
   InformationUnit,
   JournalEntry,
   JournalEntrySourceType,
@@ -27,17 +29,18 @@ import {
   PaymentInstance,
   TaxAccountGroupType,
   TaxAccountType,
-} from '@app/core/models';
+} from '@app/shared/models';
 
-import { AccountService, FormService, NotificationService, RefObjectService } from '@app/core/services';
+import {
+  AccountService,
+  FormService,
+  NotificationService,
+  RefObjectService,
+} from '@app/shared/services/local';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
-// eslint-disable-next-line import/no-cycle
 import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
-// eslint-disable-next-line import/no-cycle
-import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
-// eslint-disable-next-line import/no-cycle
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()
@@ -81,7 +84,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   @ViewChild(BookingCalculationComponent) public bookingCalculationComponent: BookingCalculationComponent;
 
-  public positions: any[];
+  public positions: JournalEntry[];
 
   public isReversed: boolean;
 
@@ -207,8 +210,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const { positions } = this.form.value;
     if (this.form.valid) {
       const formValue = positions
-        .filter((position: any) => position?.documentDate)
-        .filter((position: any) => position.sourceType !== JournalEntrySourceType.MATCHING)
+        .filter((position: FormPosition) => position?.documentDate)
+        .filter((position: FormPosition) => position.sourceType !== JournalEntrySourceType.MATCHING)
         .map((position) =>
           this.formService.createJornalEntryFromPosition(
             position,
@@ -273,7 +276,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form?.controls?.positions?.patchValue(positions);
   }
 
-  private getPositions(journalEntries: JournalEntry[]): any[] {
+  private getPositions(journalEntries: JournalEntry[]) {
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries.map((journalEntry) =>

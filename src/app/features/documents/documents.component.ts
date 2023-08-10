@@ -1,17 +1,15 @@
-import { routesList } from '@app/constants';
+import { routesList } from '@app/shared/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { getCategoriesAll } from '@app/core/entities';
-import { InfoUnitSummaryService } from '@app/core/services';
-import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/core/models';
+import { getCategoriesAll } from '@app/store/entities/categories';
+import { InfoUnitSummaryService } from '@app/shared/services/local';
+import { ALL_CATEGORIES_NAME, Category, InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService } from '@app/shared/services/info-unit/info-unit-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 
 declare interface CategoryAugmented extends Category {
   count?: string;

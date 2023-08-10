@@ -1,10 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
-import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
-import { BankAccount, CashBook, PaymentAccountObj, PaymentAccountType } from '@app/core/models';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getCashBooksAll } from '@app/store/entities/cashBooks';
+import { BankAccount, CashBook, PaymentAccountObj, PaymentAccountType, State } from '@app/shared/models';
 
 @Pipe({
   name: 'paymentAccountName',
@@ -33,7 +33,7 @@ export class PaymentAccountNamePipe implements PipeTransform {
   }
 
   handleAccount(paymentAccountObj: PaymentAccountObj, accounts: (BankAccount | CashBook)[]): string | null {
-    const account = accounts && accounts.find((item) => item.id === paymentAccountObj.id);
+    const account = accounts?.find((item) => item.id === paymentAccountObj.id);
     return account ? account.aliasName || account.name : null;
   }
 }

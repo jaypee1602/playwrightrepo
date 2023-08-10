@@ -4,38 +4,26 @@ import { Observable } from 'rxjs';
 
 import {
   Account,
+  EditBookingDialogData,
   InformationUnit,
   JournalEntry,
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
-} from '@app/core/models';
+} from '@app/shared/models';
 
-import { AccountService, InfoUnitService, PartnerService, UtilsService } from '@app/core/services';
-import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
-// eslint-disable-next-line import/no-cycle
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {
+  AccountService,
+  InfoUnitService,
+  PartnerService,
+  UtilsService,
+  ConfirmDialogService,
+} from '@app/shared/services/local';
+import { JournalEntryFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy } from '@ngneat/until-destroy';
-// eslint-disable-next-line import/no-cycle
 import { PositionFormComponent } from './position-form/position-form.component';
-// eslint-disable-next-line import/no-cycle
 import { BookingInformationComponent } from './booking-information/booking-information.component';
-// eslint-disable-next-line import/no-cycle
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
-
-interface EditBookingInformationUnit extends InformationUnit {
-  journalEntries?: JournalEntry[];
-}
-export interface EditBookingDialogData {
-  dateType: string;
-  refObjectId: number;
-  journalEntry: JournalEntry;
-  disableNextNavigation?: boolean;
-  disablePrevNavigation?: boolean;
-  paymentInstances: PaymentInstance[];
-  informationUnit: EditBookingInformationUnit;
-}
 
 @UntilDestroy()
 @Component({

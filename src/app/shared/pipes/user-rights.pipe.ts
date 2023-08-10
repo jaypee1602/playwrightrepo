@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { User, UserRights, UserRole } from '@app/core/models';
+import { User, UserRights, UserRole } from '@app/shared/models';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 

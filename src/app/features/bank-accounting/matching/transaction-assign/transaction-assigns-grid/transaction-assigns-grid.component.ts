@@ -7,12 +7,12 @@ import {
   PaymentAccountType,
   Transaction,
   TransactionAssign,
-} from '@app/core/models';
+  State,
+} from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { getIsLoadingAssignedJournalEntry } from '@app/core/entities';
-import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '../../../bank-accounting.selectors';
+import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '@app/store/bank-accounting';
+import { getIsLoadingAssignedJournalEntry } from '@app/store/entities/journalEntries';
 
 @Component({
   selector: 'do-transaction-assigns-grid',

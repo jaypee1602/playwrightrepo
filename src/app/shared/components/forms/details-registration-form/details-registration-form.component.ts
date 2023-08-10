@@ -1,0 +1,560 @@
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/forms';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
+import {
+  Account,
+  CostCenter,
+  JournalEntryAccounting,
+  JournalEntrySourceType,
+  TaxAccountGroup,
+  TaxAccountGroupType,
+  TaxAccountType,
+} from '@app/shared/models';
+import {
+  AccountService,
+  FormService,
+  RefObjectService,
+  UtilsService,
+  BookingCalculationService,
+} from '@app/shared/services/local';
+import { AccountsSelectComponent } from '@app/shared/components/accounts-select/accounts-select.component';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateService } from '@ngx-translate/core';
+import currency from 'currency.js';
+import { distinctUntilChanged } from 'rxjs/operators';
+
+@UntilDestroy()
+@Component({
+  selector: 'do-details-registration-form',
+  templateUrl: './details-registration-form.component.html',
+  styleUrls: ['./details-registration-form.component.scss'],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
+})
+export class DetailsRegistrationFormComponent implements OnChanges {
+  isDisabled = false;
+
+  taxAccountType = TaxAccountType;
+
+  summ = {
+    netto: 0,
+    ust: 0,
+  };
+
+  _defaultCost1Id: number;
+
+  _defaultCost2Id: number;
+
+  private _selectedRefObjectId: number = null;
+
+  taxQuotaApplicabilityArray: boolean[] = [];
+
+  taxQuotaPercentageArray: number[] = [];
+
+  isReverseChargeValuesArray: boolean[] = [];
+
+  refObjectType: string;
+
+  isRefObjectTypePerson: boolean;
+
+  isReverseChargeTaxGroupType: boolean;
+
+  taxAccountGroupType = TaxAccountGroupType;
+
+  taxGroupType: TaxAccountGroupType;
+
+  prevTaxGroupType: TaxAccountGroupType;
+
+  isIncomingInvoice: boolean;
+
+  isTaxTooltip = false;
+
+  quotaPerYearList = [
+    {
+      name: '0%',
+      value: 'VAT_0',
+    },
+    {
+      name: '100%',
+      value: 'VAT_100',
+    },
+    {
+      name: this.translateService.instant('labels.custom'),
+      value: 'QUOTA',
+    },
+  ];
+
+  @ViewChild(AccountsSelectComponent) public accountsSelectComponent: AccountsSelectComponent;
+
+  @Input() public isScheduledPaymentInstance: boolean;
+
+  @Input() public formGroup: FormGroup;
+
+  @Input() public costCenters1: CostCenter[] = [];
+
+  @Input() public accountFormName: 'gegenKonto' | 'konto' = 'konto';
+
+  @Input() public isApplicableForReverseCharge = false;
+
+  @Input() public costCenters2: CostCenter[] = [];
+
+  @Input() public isRegularPaymentInstanceApproved: boolean;
+
+  @Input() public accounts: Account[];
+
+  @Input() set selectedRefObjectId(selectedRefObjectId: number) {
+    this._selectedRefObjectId = selectedRefObjectId;
+    this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
+  }
+
+  @Input() set defaultCost1Id(defaultCost1Id: number) {
+    this._defaultCost1Id = defaultCost1Id;
+    if (defaultCost1Id && this.costCenters1.length) {
+      this.prefillValue('costCenter1Id', defaultCost1Id);
+    }
+  }
+
+  @Input() set defaultCost2Id(defaultCost2Id: number) {
+    this._defaultCost2Id = defaultCost2Id;
+    if (defaultCost2Id && this.costCenters2.length) {
+      this.prefillValue('costCenter2Id', defaultCost2Id);
+    }
+  }
+
+  @Input() public accountingData: JournalEntryAccounting;
+
+  @Input() public isLoading: boolean;
+
+  @Input() public sourceType: JournalEntrySourceType;
+
+  @Input() public noSummary: boolean;
+
+  @Input() set disabled(disabled: boolean) {
+    this.isDisabled = disabled;
+    if (this.formGroup) {
+      if (disabled) {
+        this.formGroup.disable();
+      } else {
+        this.formGroup.enable();
+      }
+    }
+  }
+
+  @Input() set selectedCategoryName(selectedCategoryName: string) {
+    this.isIncomingInvoice = this.accountService.isIncomingInvoice(selectedCategoryName);
+  }
+
+  @Output() public deleteJournalEntry = new EventEmitter<number>();
+
+  @Output() public totalAmountChange = new EventEmitter<number>();
+
+  @Output() public isReverseChargeTaxGroupTypeSelected = new EventEmitter<boolean>();
+
+  @Output() public focusOut = new EventEmitter<void>();
+
+  @Output() public savePaymentInstances = new EventEmitter<void>();
+
+  constructor(
+    private formService: FormService,
+    private refObjectService: RefObjectService,
+    private accountService: AccountService,
+    private bookingCalculationService: BookingCalculationService,
+    private translateService: TranslateService,
+    private utilsService: UtilsService,
+  ) {}
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const { formGroup } = changes;
+    if (formGroup?.currentValue) {
+      setTimeout(() => {
+        this.setFormGroupValidation();
+        this.onChangePositions();
+        this.prefillAccountingData(this.accountingData, formGroup?.currentValue.value.positions[0].id);
+        if (this.formPositions.at(0)) {
+          this.addPositionRecurringHandlers(this.formPositions.at(0));
+        }
+      }, 0);
+    }
+  }
+
+  public showBruttoSumUpError(positionControls): boolean {
+    if (!positionControls?.betrag?.touched) {
+      return false;
+    }
+
+    const result =
+      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+      currency(positionControls?.betrag?.value).value;
+
+    return result;
+  }
+
+  public checkNettoAndUstSum(positionControls) {
+    if (this.showBruttoSumUpError(positionControls)) {
+      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
+    } else {
+      this.setErrorsForNettoAndUstSumUp(positionControls, null);
+    }
+  }
+
+  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
+    positionControls?.ust?.setErrors(error);
+    positionControls?.taxBookingAccountId?.setErrors(error);
+    positionControls?.netto?.setErrors(error);
+    positionControls?.betrag?.setErrors(error);
+
+    positionControls?.netto?.markAsTouched();
+    positionControls?.ust?.markAsTouched();
+    positionControls?.taxBookingAccountId?.markAsTouched();
+    positionControls?.betrag?.markAsTouched();
+  }
+
+  private setFormGroupValidation(): void {
+    const positionsArray = this.formPositions.getRawValue();
+    positionsArray.forEach((item, i) => {
+      this.addPositionValidationHandlers(this.formPositions.at(i));
+      this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
+    });
+  }
+
+  private onChangePositions(): void {
+    this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.summ = this.formPositions.getRawValue().reduce(
+        (initSum, { netto, ust }) => {
+          const sum = {
+            netto: initSum.netto + netto,
+            ust: initSum.ust + ust,
+          };
+          this.totalAmountChange.emit(sum.netto + sum.ust);
+          return sum;
+        },
+        { netto: 0, ust: 0 },
+      );
+      this.formPositions.getRawValue().forEach(({ taxBookingAccountId }, i) => {
+        this.handleTaxChange(taxBookingAccountId, i);
+      });
+    });
+  }
+
+  public isRecurringCheckboxHandler(event: MatCheckboxChange, index: number): void {
+    setTimeout(() => {
+      if (!event.checked) {
+        this.formPositions.at(index).get('isRecurring').markAsUntouched();
+        this.formPositions.at(index).get('isRecurring').markAsPristine();
+      }
+    }, 0);
+  }
+
+  public isAdvancedToggleHandler(index: number): void {
+    setTimeout(() => {
+      this.formPositions.at(index).get('isAdvanced').markAsUntouched();
+      this.formPositions.at(index).get('isAdvanced').markAsPristine();
+    }, 0);
+  }
+
+  private prefillAccountingData(accounting: JournalEntryAccounting, id: number): void {
+    if (!id) {
+      const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
+      if (year) {
+        this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+        this.updateVatReturnDateForAllPositions();
+      }
+      if (month) {
+        this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+        this.updateVatReturnDateForAllPositions();
+      }
+    }
+
+    if (accounting?.serviceDateStart) {
+      this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
+    }
+    if (accounting?.serviceDateStart) {
+      this.prefillValue('serviceDateEnd', accounting?.serviceDateEnd, '', true);
+    }
+  }
+
+  private isReversedChargeTaxAmount(id: string) {
+    return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
+  }
+
+  get formPositions(): FormArray {
+    return this.formGroup.get('positions') as FormArray;
+  }
+
+  public setValue(key: string, value: unknown, index: number): void {
+    this.formPositions.at(index).patchValue({ [key]: value });
+  }
+
+  public removePosition(position: FormGroup, index: number, positionsLength: number): void {
+    if (position.controls?.id?.value) {
+      this.deleteJournalEntry.emit(position.controls.id.value);
+    } else if (positionsLength > 1) {
+      this.formPositions.removeAt(index);
+    } else {
+      this.accountsSelectComponent.resetValueAndAccountFilter();
+      position.reset();
+      this.prefillAccountingData(this.accountingData, null);
+    }
+
+    this.taxQuotaApplicabilityArray = this.taxQuotaApplicabilityArray.filter((item, i) => i !== index);
+    this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== index);
+  }
+
+  get position(): FormGroup {
+    const position = this.formService.getPaymentPosition(this.sourceType);
+    this.addPositionValidationHandlers(position);
+    this.addPositionTaxQuotaHandlers(position, this.formPositions.getRawValue().length);
+
+    return position;
+  }
+
+  public addPosition(): void {
+    const costCenter1Id = this._defaultCost1Id;
+    const costCenter2Id = this._defaultCost2Id;
+    this.formPositions.push(this.position);
+    const index = this.formPositions.length - 1;
+    this.addPositionRecurringHandlers(this.formPositions.at(index));
+    this.setDefaultTaxValue(index);
+    this.formPositions.at(index).patchValue({ ...this.accountingData, costCenter1Id, costCenter2Id });
+    this.createOnlyScheduledPaymentInstancesIfRegularApproved(index);
+  }
+
+  public setDefaultTaxValue(i: number) {
+    let value;
+
+    if (this.isRefObjectTypePerson) {
+      value = null;
+    } else {
+      value = this.isIncomingInvoice ? 'I_0' : 'O_0';
+    }
+
+    this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
+  }
+
+  public addPositionValidationHandlers(formGroup: AbstractControl): void {
+    // notifying conditional validator that the dependent field was changed
+    formGroup
+      .get('konto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('gegenKonto').updateValueAndValidity();
+      });
+    formGroup
+      .get('gegenKonto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('konto').updateValueAndValidity();
+      });
+  }
+
+  public addPositionTaxQuotaHandlers(formGroup: AbstractControl, i: number): void {
+    formGroup
+      .get('preliminaryVatReturnDate')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        this.handleVatReturnDateChange(value, i);
+      });
+  }
+
+  public addPositionRecurringHandlers(formGroup: AbstractControl): void {
+    formGroup
+      .get('isRecurring')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((isRecurring) => {
+        if (isRecurring) {
+          this.validateRecurringForm(formGroup, true);
+        } else {
+          this.validateRecurringForm(formGroup, false);
+        }
+      });
+  }
+
+  public handleVatReturnDateChange(value: { year: string; month: string }, i: number, manual = false): void {
+    const patchObj = this.checkTaxQuotaApplicabilityForPosition(value);
+    this.taxQuotaApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
+    this.taxQuotaPercentageArray[i] = patchObj.taxQuotaPercentage;
+  }
+
+  public handleTaxChange(value: string | number, i: number): void {
+    if (!value) {
+      this.setDefaultTaxValue(i);
+    }
+    this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
+    if (i === 0 && value) {
+      this.taxGroupType = this.isReverseChargeValuesArray[i]
+        ? TaxAccountGroupType.INCOMING
+        : TaxAccountGroupType.OUTGOING;
+      this.isReverseChargeTaxGroupType = this.isReverseChargeValuesArray[i];
+      this.isReverseChargeTaxGroupTypeSelected.emit(this.isReverseChargeTaxGroupType);
+    }
+  }
+
+  public changeNetto(netto: number, index: number): void {
+    if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
+      this.setValue('ust', 0, index);
+    }
+  }
+
+  public changeBetrag(betrag: number, index: number): void {
+    if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
+      this.setValue('ust', 0, index);
+      this.setValue('netto', betrag, index);
+    } else {
+      const betragToCurrency = currency(betrag).value;
+      const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
+      const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
+      const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
+      const ustValue = currency(betragToCurrency - netto).value;
+      this.setValue('ust', ustValue, index);
+      this.setValue('netto', netto, index);
+    }
+  }
+
+  public changeTaxRate(id: string | number, index: number): void {
+    const { value, taxAccountId } = this.getTaxRate(index, id);
+    const netto = this.formPositions.at(index).get('netto').value;
+    const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
+
+    if (
+      netto &&
+      this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)
+    ) {
+      this.setValue('ust', 0, index);
+      this.setValue('netto', betrag, index);
+    } else if (betrag) {
+      const calculatedNetto = currency(betrag / (1 + value)).value;
+      const ust = currency(betrag - calculatedNetto).value;
+      this.setValue('ust', ust, index);
+      this.setValue('netto', calculatedNetto, index);
+    }
+    this.handleTaxGroupType(taxAccountId, index);
+  }
+
+  public handleTaxGroupType(value: string | number, i: number): void {
+    if (i === 0 && value) {
+      const currTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(value)
+        ? TaxAccountGroupType.INCOMING
+        : TaxAccountGroupType.OUTGOING;
+      if (currTaxGroupType !== this.prevTaxGroupType) {
+        this.formPositions.controls.forEach((item, index) => {
+          this.setFieldsAfterTaxTypeChange(index);
+        });
+      }
+      this.prevTaxGroupType = currTaxGroupType;
+    }
+  }
+
+  public setFieldsAfterTaxTypeChange(index: number): void {
+    if (index > 0) {
+      this.setValue('taxBookingAccountId', null, index);
+      const netto = this.formPositions.at(index).get('netto').value;
+      if (netto) {
+        const betrag = (+netto).toFixed(2);
+        this.setValue('betrag', betrag, index);
+      } else {
+        this.setValue('betrag', null, index);
+      }
+      this.setValue('ust', null, index);
+    }
+  }
+
+  public prefillValue(name: string, value: string | number, subName?: string, force = false): void {
+    this.formPositions.controls.forEach((item) => {
+      const formGroup = item as FormArray;
+      const positionItem = subName ? formGroup?.controls[name]?.controls[subName] : formGroup?.controls[name];
+      if (!positionItem.value || force) {
+        positionItem.patchValue(value);
+      }
+    });
+  }
+
+  public onSavePaymentInstances(): void {
+    this.savePaymentInstances.emit();
+    this.formGroup.markAsUntouched();
+    this.formGroup.markAsPristine();
+  }
+
+  private createOnlyScheduledPaymentInstancesIfRegularApproved(index: number): void {
+    if (this.isRegularPaymentInstanceApproved) {
+      this.setValue('isRecurring', true, index);
+    }
+  }
+
+  private checkTaxQuotaApplicabilityForPosition(preliminaryVatReturnDate): {
+    isTaxQuotaAvailable: boolean;
+    taxQuotaPercentage: number;
+  } {
+    const base = {
+      isTaxQuotaAvailable: null,
+      taxQuotaPercentage: null,
+    };
+    if (this.isRefObjectTypePerson) {
+      return base;
+    }
+    base.taxQuotaPercentage = this.formService.getCurrentTaxQuotaByPreliminaryObject(
+      this._selectedRefObjectId,
+      preliminaryVatReturnDate,
+    );
+    base.isTaxQuotaAvailable = base.taxQuotaPercentage !== null;
+    return base;
+  }
+
+  private getTaxRate(
+    index: number,
+    id?: string | number,
+  ): { value: number; account: TaxAccountGroup; taxAccountId: number } {
+    const taxAccountId = id || this.formPositions.at(index)?.get('taxBookingAccountId').value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    return { value: account?.value, account, taxAccountId };
+  }
+
+  private updateVatReturnDateForAllPositions(): void {
+    this.formPositions.controls.forEach((item, index) => {
+      this.handleVatReturnDateChange(
+        this.formPositions.at(index).get(['preliminaryVatReturnDate']).value,
+        index,
+      );
+    });
+  }
+
+  private validateRecurringForm(formGroup: AbstractControl, setValidators: boolean) {
+    const recurringInputs = [
+      'period',
+      'recurrences',
+      'executionDate',
+      'scheduledServiceDateStart',
+      'scheduledServiceDateEnd',
+    ];
+    recurringInputs.forEach((input) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+      setValidators
+        ? formGroup.get(input).setValidators([Validators.required])
+        : formGroup.get(input).clearValidators();
+      formGroup.get(input).updateValueAndValidity();
+    });
+  }
+
+  public onServiceDateEndChange(date: Date, positionIndex: number): void {
+    if (this.isScheduledPaymentInstance) {
+      this.onChangeUstVaDates(date, positionIndex);
+    }
+  }
+
+  public onChangeUstVaDates(date: Date, positionIndex: number): void {
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      null,
+      this.formPositions.controls.at(positionIndex).get('preliminaryVatReturnDate'),
+    );
+  }
+}

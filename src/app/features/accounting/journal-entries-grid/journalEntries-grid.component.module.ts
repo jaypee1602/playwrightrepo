@@ -1,6 +1,6 @@
 import { SharedModule } from '@app/shared/shared.module';
 import { NgModule } from '@angular/core';
-import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
+import { PositionsGridModule } from '@app/shared/components/positions-grid/positions-grid.module';
 import { JournalEntriesGridComponent } from './journalEntries-grid.component';
 
 @NgModule({

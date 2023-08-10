@@ -7,10 +7,10 @@ import {
   JournalEntry,
   Account,
   PaymentAccountType,
-  PaymentInstance,
-} from '@app/core/models';
+  ScheduledPayment,
+} from '@app/shared/models';
 import { Observable } from 'rxjs';
-import { AccountService, FormService, InfoUnitService } from '@app/core/services';
+import { AccountService, FormService, InfoUnitService } from '@app/shared/services/local';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -18,7 +18,7 @@ declare interface DialogData {
   costCenters2$: Observable<CostCenter[]>;
   partner: Partner;
   regularJournalEntries$: Observable<JournalEntry[]>;
-  sheduledJournalEntries$: Observable<JournalEntry[]>;
+  sheduledJournalEntries$: Observable<ScheduledPayment[]>;
   accounts$: Observable<Account[]>;
   isRefObjectTypePerson: boolean;
 }
@@ -53,7 +53,7 @@ export class SummaryDialogComponent implements AfterViewInit {
   // attribute is set to false.
   disableAnimation = true;
 
-  mappedScheduledPayments: PaymentInstance[] = [];
+  mappedScheduledPayments: ScheduledPayment[] = [];
 
   paymentAccountType = PaymentAccountType;
 
@@ -71,9 +71,9 @@ export class SummaryDialogComponent implements AfterViewInit {
     this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(this.infoUnit?.category);
     this.isContract = this.infoUnitService.isCategoryContract(this.infoUnit?.category);
 
-    if (dialogData && dialogData.regularJournalEntries$) {
+    if (dialogData?.regularJournalEntries$) {
       dialogData.regularJournalEntries$.subscribe((journalEntries) => {
-        if (journalEntries && journalEntries.length) {
+        if (journalEntries?.length) {
           this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
           this.isReverseChargeTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(
             this.journalEntries[0]?.taxBookingAccountId,
@@ -84,16 +84,16 @@ export class SummaryDialogComponent implements AfterViewInit {
       this.journalEntries = [];
     }
 
-    if (dialogData && dialogData.sheduledJournalEntries$) {
-      dialogData.sheduledJournalEntries$.subscribe((journalEntries: any) => {
+    if (dialogData?.sheduledJournalEntries$) {
+      dialogData.sheduledJournalEntries$.subscribe((journalEntries: ScheduledPayment[]) => {
         this.mappedScheduledPayments = journalEntries.map((item) => {
           return {
             ...item,
-            $amount: item.journalEntries.reduce((acc, entry) => {
+            $amount: (item.journalEntries as JournalEntry[]).reduce((acc, entry) => {
               const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
               return current + acc;
             }, 0),
-            journalEntries: item.journalEntries.map((entry: JournalEntry) =>
+            journalEntries: (item.journalEntries as JournalEntry[]).map((entry: JournalEntry) =>
               this.formService.setJournalEntry(entry),
             ),
           };

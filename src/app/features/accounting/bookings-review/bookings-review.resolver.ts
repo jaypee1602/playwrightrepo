@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Resolve } from '@angular/router';
-import { PartnerService } from '@app/core/services';
-import { RefObjectService } from '@app/core/services/ref-object.service';
-import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
-import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { PartnerService } from '@app/shared/services/local';
+import { RefObjectService } from '@app/shared/services/local/ref-object.service';
+import { JournalEntryFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { forkJoin, Observable } from 'rxjs';
 import { map, take } from 'rxjs/operators';
 

@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService } from '@app/shared/services/local';
 import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
 import {
@@ -11,10 +11,15 @@ import {
   UserRefObjPermissionsEnum,
   UserRights,
   UserRole,
-} from '@app/core/models';
+} from '@app/shared/models';
 import { Store } from '@ngrx/store';
-import { UsersActions, UsersState } from '@app/core/entities/users';
-import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
+import {
+  getRightsIsLoading,
+  getUsersAll,
+  getUsersRights,
+  UsersActions,
+  UsersState,
+} from '@app/store/entities/users';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, tap } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';
@@ -227,7 +232,7 @@ export class UsersRightsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((users) => {
         this.users = users;
-        if (users && users.length) {
+        if (users?.length) {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });
@@ -237,14 +242,14 @@ export class UsersRightsComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         tap((usersRights: UserRights[]) => {
-          if (usersRights && usersRights.length) {
+          if (usersRights?.length) {
             this.lastUserWithAdminRole = this.getLastUserWithAdminRole(usersRights);
           }
         }),
         distinctUntilChanged(this.compareChanges),
       )
       .subscribe((usersRights: UserRights[]) => {
-        if (usersRights && usersRights.length) {
+        if (usersRights?.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
           this.resetPermissionsIsChanged();
@@ -348,7 +353,7 @@ export class UsersRightsComponent implements OnInit {
   onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.arePermissionsChanged = false;
 
-    if (paymentAccount && paymentAccount.id) {
+    if (paymentAccount?.id) {
       this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
       this.selectedPaymentAccountType = paymentAccount.accountType;
@@ -451,10 +456,7 @@ export class UsersRightsComponent implements OnInit {
         type === UsersRightsType.PaymentAccountType ? 'paymentAccountId' : 'refObjectId';
       userRight[type].forEach((rightsItemOfType) => {
         rightsItemOfType.permissions.forEach((permission) => {
-          if (
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]] &&
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission]
-          ) {
+          if (this.formattedUsersRights?.[type]?.[rightsItemOfType[rightIdentifier]]?.[permission]) {
             if (
               !this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission].find(
                 (user) => user.id === foundUser.id,

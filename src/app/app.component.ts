@@ -1,15 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderService, TasksNotificationsService } from '@app/core/services';
-import { State } from '@app/core/store';
-import { LanguageService } from '@app/shared/services/language/language.service';
+import { LoaderService, TasksNotificationsService, LanguageService } from '@app/shared/services/local';
+import { State } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
-import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './core/models/actionItems.model';
-import { ActionItemsService } from './core/services/action-items.service';
-import { FinApiService } from './shared/services/fin-api/fin-api.service';
-import { selectActionItems } from './core/store/action-items/action-items.selectors';
-import { RxStompService } from './core/services/socket/rx-stomp.service';
+import { ActionItemsFacadeService } from '@app/shared/services/facade';
+import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './shared/models/actionItems.model';
+import { FinApiService } from './shared/services/local';
+import { selectActionItems } from './store/action-items/action-items.selectors';
+import { RxStompService } from './shared/services/socket/rx-stomp.service';
 
 @Component({
   selector: 'do-root',
@@ -24,7 +23,7 @@ export class AppComponent implements OnInit {
     private rxStompService: RxStompService,
     private tasksNotificationsService: TasksNotificationsService,
     private finApiService: FinApiService,
-    private actionItemsService: ActionItemsService,
+    private actionItemsService: ActionItemsFacadeService,
     private store: Store<State>,
   ) {
     this.isLoading$ = this.loaderService.isLoading;

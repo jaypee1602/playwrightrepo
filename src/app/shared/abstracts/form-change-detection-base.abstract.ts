@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService } from '@app/shared/services/local';
 import { map } from 'rxjs/operators';
 import { FormGroup } from '@angular/forms';
 import { Subscription, BehaviorSubject } from 'rxjs';
@@ -94,10 +94,11 @@ export abstract class FormChangeDetectorBase<T> {
     this.valueHash = this.createValueHash(this.formGroup.getRawValue());
   }
 
-  // lifecycle method that could be redefined by class children.
-  // It fires after changes was stored, checked, and form validated
-  // It's a best place to fire onChange event if needed
-  protected afterChanges(value: unknown): void {}
+  protected afterChanges(value: unknown): void {
+    // lifecycle method that could be redefined by class children.
+    // It fires after changes was stored, checked, and form validated
+    // It's a best place to fire onChange event if needed
+  }
 
   patchValue(value: { [key: string]: unknown }): void {
     this.formGroup.patchValue(value);

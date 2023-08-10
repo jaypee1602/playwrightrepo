@@ -2,23 +2,17 @@ import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
+import { EntityActions } from '@app/store/entities';
+import { getCostCenters1byRefObjectId, getCostCenters2byRefObjectId } from '@app/store/entities/costCenters';
 import {
-  EntityActions,
-  getImportData,
-  getImportDataIsLoading,
   getImportMappingsByRefObjectId,
-  getImportContainersByRefObjectId,
   getImportMappingsIsLoading,
-  getImportContainersIsLoading,
-  getImportContainerIsCreating,
-  getCostCenters1byRefObjectId,
-  getCostCenters2byRefObjectId,
-} from '@app/core/entities';
+} from '@app/store/entities/importMappings';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
-import { AccountService, ApiService } from '@app/core/services';
+import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
+import { GeneralApiService } from '@app/shared/services/api';
 import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
@@ -28,9 +22,16 @@ import {
   ImportContainer,
   ImportData,
   ImportMapping,
-} from '@app/core/models';
+  State,
+} from '@app/shared/models';
 import isEqual from 'lodash/isEqual';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {
+  getImportContainerIsCreating,
+  getImportDataIsLoading,
+  getImportContainersIsLoading,
+  getImportData,
+  getImportContainersByRefObjectId,
+} from '@app/store/entities/importContainers';
 import { CostCenterDialogComponent } from './cost-center-dialog/cost-center-dialog.component';
 import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-dialog.component';
 
@@ -100,7 +101,7 @@ export class ImportDatevComponent {
     private dialog: MatDialog,
     private store: Store<State>,
     private fb: FormBuilder,
-    private apiService: ApiService,
+    private apiService: GeneralApiService,
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
   ) {
@@ -269,26 +270,27 @@ export class ImportDatevComponent {
         untilDestroyed(this),
         distinctUntilChanged((a, b) => isEqual(a, b)),
       )
-      .subscribe(async (accounts) => {
-        const taxAccounts = await this.accountService.getTaxAccounts();
-        this.allAccounts = [...accounts, ...taxAccounts];
+      .subscribe((accounts) => {
+        this.accountService.getTaxAccounts().then((taxAccounts) => {
+          this.allAccounts = [...accounts, ...taxAccounts];
+        });
       });
   }
 
   private getCostCentersByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
-    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
-    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId(refObjectId));
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId(refObjectId));
   }
 
   private getImportMappingsByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.ImportMappingsActions.ImportMappingsLoad({ refObjectId }));
-    this.importMappings$ = this.store.select(getImportMappingsByRefObjectId, refObjectId);
+    this.importMappings$ = this.store.select(getImportMappingsByRefObjectId(refObjectId));
   }
 
   private getImportContainersByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.ImportContainersActions.ImportContainersLoad({ refObjectId }));
-    this.importContainers$ = this.store.select(getImportContainersByRefObjectId, refObjectId);
+    this.importContainers$ = this.store.select(getImportContainersByRefObjectId(refObjectId));
   }
 
   onSelectMapping(mapping: ImportMapping): void {

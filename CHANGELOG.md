@@ -15,7 +15,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.18.0] - 2023-07-23
+### Added
 - feat: pagination for matching  and zahlen pages [DWA-957, DWA-932]
+
+### Refactor
+- refactor: front end file structure || sonarCloud eslint bugs/warnings [offsite]
 
 ## [3.17.1] - 2023-07-13
 ### Fixed

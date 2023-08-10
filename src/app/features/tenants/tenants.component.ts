@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { TenantsService } from '@app/core/services';
-import { routesList } from '@app/constants';
+import { TenantsService } from '@app/shared/services/local';
+import { routesList } from '@app/shared/constants';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 
 @UntilDestroy()
