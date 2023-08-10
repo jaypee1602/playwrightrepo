@@ -56,6 +56,8 @@ export class CategoriesSelectComponent {
 
   @Input() isHorizontalFields: boolean;
 
+  @Input() workflow: boolean;
+
   @Input() onlyCategory: boolean;
 
   @Input() floatLabel: FloatLabelType;

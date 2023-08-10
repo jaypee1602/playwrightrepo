@@ -1,0 +1,33 @@
+:host {
+  height: 100%;
+  width: 100%;
+}
+
+.financial-assets {
+  min-height: 100%;
+  width: 100%;
+  padding: 18px 0;
+  display: flex;
+  gap: 16px;
+}
+
+.financial-assets-content {
+  width: 100%;
+}
+
+.financial-assets-title {
+  font-size: 24px;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  margin-bottom: 32px;
+  color: #022624;
+}
+
+.financial-assets-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.apply-custom-grid-for-few-items {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 500px));
+}

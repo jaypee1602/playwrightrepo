@@ -57,6 +57,7 @@ export const environment = {
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
       actionItemsApi: `${getApiUrl()}/actionItems`,
       dashboardApi: `${getApiUrl()}/dashboard`,
+      financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
     };
   },

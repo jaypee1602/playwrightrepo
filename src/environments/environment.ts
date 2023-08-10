@@ -11,7 +11,7 @@ const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 
-const getApiUrl = () => {
+const getApiUrl = ()   => {
   return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
@@ -56,6 +56,7 @@ export const environment = {
       callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
       actionItemsApi: `${getApiUrl()}/actionItems`,
       dashboardApi: `${getApiUrl()}/dashboard`,
+      financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
     };
   },

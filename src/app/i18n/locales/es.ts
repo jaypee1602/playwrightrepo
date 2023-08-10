@@ -777,6 +777,7 @@ export const es = {
     bookingNote2: 'Texto de contabilización 2',
     cost1: 'Cost center 1',
     cost2: 'Cost center 2',
+    cost: 'Cost center',
     period: 'Zahlungsweise',
     recurrences: 'Anzahl Wiederh.',
     status: {
@@ -807,5 +808,20 @@ export const es = {
   actionItems: {
     bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
     bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+  },
+  financialAssets: {
+    financialAssetsName: 'Vermögenswerte',
+    myAssets: 'Meine Vermögenswerte',
+    sidebarTitle: 'Neuen Vermögenswert anlegen',
+    assetType: 'Vermögensart',
+    assignedTo: 'Zugeordnet zu',
+    assignTo: 'Zourden zu',
+    marketValueEur: 'Marktwert (EUR)',
+    type: 'Typ',
+    vehicle: 'Fahrzeug',
+    jewelry: 'Schmuck',
+    preciousMetals: 'Edelmetalle',
+    art: 'Kunst',
+    otherAsset: 'Sonstiger Vermögenswert',
   },
 };

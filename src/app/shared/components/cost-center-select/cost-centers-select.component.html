@@ -1,5 +1,6 @@
 <div class="row" *ngIf="_formGroup" libReactiveFormGroup [formGroup]="_formGroup">
-  <div class="col-sm-6">
+  <div class="col-sm-6"
+       *ngIf="!financialAsset">
     <mat-form-field class="full-width-field" appearance="outline">
       <mat-label translate>journalEntry.cost1</mat-label>
       <mat-select libReactiveInput (selectionChange)="selectCost1($event.value)" [(value)]="selectedCost1Id" formControlName="costCenter1Id"
@@ -14,9 +15,10 @@
     </mat-form-field>
   </div>
 
-  <div class="col-sm-6">
+  <div [ngClass]="{'col-sm-12': financialAsset, 'col-sm-6': !financialAsset}">
     <mat-form-field class="full-width-field" appearance="outline">
-      <mat-label translate>journalEntry.cost2</mat-label>
+      <mat-label translate *ngIf="financialAsset">journalEntry.cost</mat-label>
+      <mat-label translate *ngIf="!financialAsset">journalEntry.cost2</mat-label>
       <mat-select libReactiveInput (selectionChange)="selectCost2($event.value)"
         [(value)]="selectedCost2Id"
         formControlName="costCenter2Id"
