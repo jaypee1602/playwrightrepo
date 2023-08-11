@@ -64,14 +64,9 @@ export class FinancialAssetsSelectComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // console.warn('FinancialAssetsSelectComponent ngOnChanges', this.financialAssets);
     if (changes.financialAssets) {
       const { currentValue, previousValue } = changes.financialAssets;
-      if (
-        currentValue &&
-        currentValue.length &&
-        JSON.stringify(currentValue) !== JSON.stringify(previousValue)
-      ) {
+      if (currentValue?.length && JSON.stringify(currentValue) !== JSON.stringify(previousValue)) {
         const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
         if (id) {
           // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."

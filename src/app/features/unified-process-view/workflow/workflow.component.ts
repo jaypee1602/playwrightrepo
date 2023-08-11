@@ -257,7 +257,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.selectRefObject.emit(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
-    // console.warn('infoUnit', this.infoUnit);
     this.handleFinancialAssets(this.selectedRefObjectId);
   }
 
