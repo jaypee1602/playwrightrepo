@@ -10,6 +10,7 @@
             #preAscertainedForm
             (changes)="changeForm(preAscertainedForm.formGroup.dirty)"
             [infoUnit]="infoUnit"
+            [financialAssets]="financialAssets$ | async"
             [isImportantDocument]="isImportantDocument"
             [isRefObjectTypePerson]="isRefObjectTypePerson"
             [costCenters1]="costCenters1"
@@ -180,6 +181,7 @@
                 [costCenters2]="costCenters2"
                 [defaultCost1Id]="infoUnit?.costCenter1Id"
                 [defaultCost2Id]="infoUnit?.costCenter2Id"
+                [financialAssetId]="infoUnit?.financialAssetId"
                 (deleteJournalEntry)="onDeleteJournalEntry($event)"
                 [accounts]="accounts"
                 [selectedRefObjectId]="selectedRefObjectId"

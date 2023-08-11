@@ -29,6 +29,7 @@ import {
   RefObject,
   WorkflowStep,
   State,
+  FinancialAsset,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
@@ -53,6 +54,7 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { StepperComponent } from '@app/shared/components/stepper/stepper.component';
 import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { FinancialAssetsFacadeService } from '@app/shared/services/local/financial-assets-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -131,6 +133,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   urlStep: number;
 
+  public financialAssets$: Observable<FinancialAsset[]> =
+    this.financialAssetsFacadeService.getFinanceAssets();
+
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     [this._infoUnit] = infoUnits;
     this.manageFields(this._infoUnit);
@@ -185,6 +190,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private confirmDialogService: ConfirmDialogService,
     private route: ActivatedRoute,
+    private financialAssetsFacadeService: FinancialAssetsFacadeService,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.currentRouter = [routesList.unifiedProcessView];
@@ -251,6 +257,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.selectRefObject.emit(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.handleFinancialAssets(this.selectedRefObjectId);
   }
 
   public onChangeCategory(category: Category): void {
@@ -575,6 +582,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.hasAscertainmentRights = this.infoUnitPermissionsService.hasAscertainmentRights();
     this.hasValidateRights = this.infoUnitPermissionsService.hasValidateRights();
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.hasApprovePaymentsRights();
+  }
+
+  handleFinancialAssets(refObjectId: number): void {
+    this.financialAssetsFacadeService.fetchFinancialAssets(refObjectId);
   }
 
   setStatusCheckboxes(status: InfoUnitStatusString) {

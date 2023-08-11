@@ -1,0 +1,18 @@
+<div class="financial-assets">
+  <div class="financial-assets-content">
+    <h1 class="financial-assets-title" translate>financialAssets.myAssets</h1>
+
+    <div *ngIf="(financialAssets$ | async) as financialAssets"
+        class="financial-assets-cards" 
+        [ngClass]="{'apply-custom-grid-for-few-items': financialAssets.length <= 3}"
+      >
+      <do-financial-assets-card
+        *ngFor="let asset of financialAssets"
+        [financialAsset]="asset"
+        [isSelected]="activeFinancialAsset?.id === asset.id"
+        (selectAsset)="selectAsset($event)"></do-financial-assets-card>
+    </div>
+  </div>
+
+  <do-financial-assets-sidebar [activeFinancialAsset]="activeFinancialAsset" (clearSelectAsset)="selectAsset()"></do-financial-assets-sidebar>
+</div>

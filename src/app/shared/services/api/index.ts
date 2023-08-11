@@ -11,3 +11,4 @@ export * from './payment-instance.api.service';
 export * from './general.api.service';
 export * from './journal-entries.api.service';
 export * from './bank.api.service';
+export * from './financial-assets.api.service';

@@ -31,6 +31,8 @@ export class CostCentersSelectComponent implements OnChanges {
 
   @Input() selectedCost2Id: number;
 
+  @Input() financialAsset: number;
+
   @Input() disabled: boolean;
 
   @Output() cost1Change = new EventEmitter<CostCenter>();

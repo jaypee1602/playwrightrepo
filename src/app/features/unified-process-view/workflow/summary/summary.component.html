@@ -5,47 +5,44 @@
 
       <div class="summary-block">
         <span class="summary-title">
-          <i class="mi-document"></i>
-          <span translate>basicEntities.category</span>:&nbsp;
-        </span>
-        {{infoUnit?.category | categoryName}}
-      </div>
-
-      <div class="summary-block">
-        <span class="summary-title">
           <i [ngClass]="infoUnit?.refObjectId | refObjectType: true"></i>
           <span translate>basicEntities.referenceObject</span>:&nbsp;
         </span>
         {{infoUnit?.refObjectId | refObjectName}}
       </div>
 
-      <div class="summary-block">
-        <span class="summary-title">
-          <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
+        <div class="summary-block">
+          <span class="summary-title">
+            <i class="icon-financial-asset"></i>
+            <span translate>financialAssets.financialAssetsName</span>:&nbsp;
         </span>
-        {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+        {{infoUnit?.financialAssetId ? (infoUnit?.refObjectId | financialAssetName: infoUnit?.financialAssetId | async) : '-'}}
       </div>
 
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-document"></i>
+          <span translate>basicEntities.category</span>:&nbsp;
+        </span>
+        {{infoUnit?.category | categoryName}}
+      </div>
     </div>
 
     <div class="summary-group" *ngIf="!isImportantDocument">
-      <div class="summary-block" *ngIf="isRefObjectTypePerson">
-        <span class="summary-title">
-          <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'mi-circle-remove'"></i>
-        </span>
-        {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
-      </div>
-
-
-
-
-      <div class="summary-block" *ngIf="isImportantDocument">
+      <div class="summary-block">
         <span class="summary-title">
           <i class="mi-document"></i>
-          <span translate>infoUnit.documentTitle</span>:&nbsp;
+          <span translate>basicEntities.subCategory</span>:&nbsp;
         </span>
-        {{infoUnit?.documentTitle || '-'}}
+        {{infoUnit?.subCategory ? (infoUnit?.subCategory | categoryName) : '-'}}
       </div>
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-error'"></i>
+              </span>
+              {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+            </div>
 
       <ng-container *ngIf="step >= workflowStep.ASCERTAINED && step !== workflowStep.PAYMENT_APPROVED">
         <div class="summary-group" *ngIf="infoUnit?.partnerId">
@@ -61,6 +58,23 @@
 
     </div>
 
+    <div class="summary-group">
+
+      <div class="summary-block" *ngIf="isImportantDocument">
+        <span class="summary-title">
+          <i class="mi-document"></i>
+          <span translate>infoUnit.documentTitle</span>:&nbsp;
+        </span>
+        {{infoUnit?.documentTitle || '-'}}
+      </div>
+
+          <div class="summary-block"  *ngIf="isRefObjectTypePerson">
+            <span class="summary-title">
+              <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'mi-circle-error'"></i>
+            </span>
+            {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
+          </div>
+    </div>
   </ng-container>
 
   <ng-container *ngIf="step === workflowStep.PAYMENT_APPROVED">
