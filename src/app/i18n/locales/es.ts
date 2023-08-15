@@ -813,7 +813,7 @@ export const es = {
     financialAssetsName: 'Vermögenswerte',
     myAssets: 'Meine Vermögenswerte',
     sidebarTitle: 'Neuen Vermögenswert anlegen',
-    assetType: 'Vermögensart',
+    assetType: 'Vermögenstyp',
     assignedTo: 'Zugeordnet zu',
     assignTo: 'Zourden zu',
     marketValueEur: 'Marktwert (EUR)',
@@ -821,7 +821,7 @@ export const es = {
     vehicle: 'Fahrzeug',
     jewelry: 'Schmuck',
     preciousMetals: 'Edelmetalle',
-    art: 'Kunst',
+    artwork: 'Kunst',
     otherAsset: 'Sonstiger Vermögenswert',
   },
 };

@@ -5,7 +5,7 @@
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
     [appearance]="appearance">
-    <mat-label *ngIf="appearance !== 'outline'">{{title ? title : ('views.refObject.select' | translate)}}</mat-label>
+    <mat-label>{{title ? title : ('views.refObject.select' | translate)}}</mat-label>
     <mat-select
       #select
       (selectionChange)="onSelectRefObject($event.value)"
