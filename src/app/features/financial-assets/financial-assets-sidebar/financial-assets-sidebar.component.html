@@ -16,7 +16,7 @@
 
 
     <div class="asset-types">
-      <h3 class="asset-type-title" translate>financialAssets.assetType</h3>
+      <h3 class="asset-type-title">{{ 'financialAssets.assetType' | translate }}:</h3>
 
       <div class="asset-blocks-wrapper">
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.VEHICLE}"
@@ -35,10 +35,10 @@
           <img class="asset-img" src="assets/images/financial-assets/golf.svg" alt="precious metal">
           <p class="asset-name" translate>financialAssets.preciousMetals</p>
         </div>
-        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.ART}"
-          (click)="changeAssetType(financialAssetTypeEnum.ART)">
-          <img class="asset-img" src="assets/images/financial-assets/image.svg" alt="art">
-          <p class="asset-name" translate>financialAssets.art</p>
+        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.ARTWORK}"
+          (click)="changeAssetType(financialAssetTypeEnum.ARTWORK)">
+          <img class="asset-img" src="assets/images/financial-assets/image.svg" alt="artwork">
+          <p class="asset-name" translate>financialAssets.artwork</p>
         </div>
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.OTHER}"
           (click)="changeAssetType(financialAssetTypeEnum.OTHER)">
@@ -54,6 +54,7 @@
         </mat-form-field>
 
         <do-ref-object-select-container
+          floatLabel="auto"
           appearance="outline"
           [isEmptyValue]="false"
           title="{{'financialAssets.assignTo' | translate}} *"

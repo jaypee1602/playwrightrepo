@@ -25,16 +25,16 @@ export enum FinancialAssetTypeEnum {
   VEHICLE = 'VEHICLE',
   JEWELRY = 'JEWELRY',
   PRECIOUS_METAL = 'PRECIOUS_METAL',
-  ART = 'ART',
+  ARTWORK = 'ARTWORK',
   OTHER = 'OTHER',
 }
 
-export type FinancialAssetType = 'VEHICLE' | 'JEWELRY' | 'PRECIOUS_METAL' | 'ART' | 'OTHER';
+export type FinancialAssetType = 'VEHICLE' | 'JEWELRY' | 'PRECIOUS_METAL' | 'ARTWORK' | 'OTHER';
 
 export enum FinancialAssetLanguageEnum {
   VEHICLE = 'financialAssets.vehicle',
   JEWELRY = 'financialAssets.jewelry',
   PRECIOUS_METAL = 'financialAssets.preciousMetals',
-  ART = 'financialAssets.art',
+  ARTWORK = 'financialAssets.artwork',
   OTHER = 'financialAssets.otherAsset',
 }

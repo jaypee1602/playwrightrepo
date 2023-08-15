@@ -41,7 +41,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       refObjectId: [null, Validators.required],
       name: ['', Validators.required],
       type: [null, Validators.required],
-      marketValue: [null, Validators.required],
+      marketValue: [null],
       acquisitionValue: [null],
     });
   }
