@@ -24,9 +24,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents  [DWA-804]
+- fix: workflow: 3rd step - second position has limited tax options [DWA-1035]
 
 ## [3.18.0] - 2023-07-23
+### Added
 - feat: pagination for matching  and zahlen pages [DWA-957, DWA-932]
+
+### Refactor
+- refactor: front end file structure || sonarCloud eslint bugs/warnings [offsite]
 
 ## [3.17.1] - 2023-07-13
 ### Fixed
