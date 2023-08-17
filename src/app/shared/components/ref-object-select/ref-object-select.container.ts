@@ -30,6 +30,8 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Input() floatLabel: FloatLabelType;
 
+  @Input() forceFloatLabel: boolean;
+
   @Input() isEmptyValue: boolean;
 
   @Input() confirmationIsRequired = false;
