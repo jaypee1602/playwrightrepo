@@ -57,16 +57,23 @@ export class InfoUnitFacadeService {
     );
   }
 
-  public navigateToUPVPageWithIntoUnitId(min?: string, max?: string, infoUnitId?: number | string): void {
-    this.informationUnitsApiService.getPageByInfoUnitId(min, max, infoUnitId).subscribe((response) => {
-      this.router.navigate([routesList.unifiedProcessView], {
-        queryParams: {
-          page: response.pageNumber,
-          infoUnitId,
-        },
-        queryParamsHandling: 'merge',
+  public navigateToUPVPageWithIntoUnitId(
+    min?: string,
+    max?: string,
+    infoUnitId?: number | string,
+    pageSize?: number,
+  ): void {
+    this.informationUnitsApiService
+      .getPageByInfoUnitId(min, max, infoUnitId, pageSize)
+      .subscribe((response) => {
+        this.router.navigate([routesList.unifiedProcessView], {
+          queryParams: {
+            page: response.pageNumber,
+            infoUnitId,
+          },
+          queryParamsHandling: 'merge',
+        });
       });
-    });
   }
 
   public loadApiInfoUnits(

@@ -8,7 +8,7 @@ import { catchError, shareReplay, tap } from 'rxjs/operators';
 import { NgxImageCompressService } from 'ngx-image-compress';
 
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
 
@@ -23,6 +23,7 @@ export class UploadService {
     private router: Router,
     private imageCompress: NgxImageCompressService,
     private infoUnitFacadeService: InfoUnitFacadeService,
+    private route: ActivatedRoute,
   ) {}
 
   private uploadFile(data: UploadFileData): Observable<UploadFileData> {
@@ -66,6 +67,7 @@ export class UploadService {
                   InfoUnitStatusString.UPLOADED,
                   InfoUnitStatusString.SERVICE_VALIDATED,
                   success.infoUnitId,
+                  +this.route.snapshot.queryParams.pageSize,
                 );
               }
             }
