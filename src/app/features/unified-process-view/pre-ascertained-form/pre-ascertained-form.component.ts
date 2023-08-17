@@ -170,5 +170,7 @@ export class PreAscertainedFormComponent
     this.destroy();
   }
 
-  public onSelectFinancialAsset($event: FinancialAsset | FinancialAsset[]) {}
+  public onSelectFinancialAsset($event: FinancialAsset | FinancialAsset[]) {
+    this.formGroup.get('costCenter1Id').reset();
+  }
 }
