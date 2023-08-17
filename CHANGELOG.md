@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.18.1] - 2023-08-17
+### Fixed
+- fix: workflow: 3rd step - second position has limited tax options [DWA-1035]
+
 ## [3.18.0] - 2023-07-23
 ### Added
 - feat: pagination for matching  and zahlen pages [DWA-957, DWA-932]

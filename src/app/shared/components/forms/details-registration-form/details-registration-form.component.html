@@ -43,9 +43,8 @@
                   formControlName="taxBookingAccountId"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
-                  [taxGroupType]="isApplicableForReverseCharge && isIncomingInvoice?
-                    i > 0 ? taxAccountGroupType.INCOMING : taxAccountGroupType.ALL
-                    : taxAccountGroupType.OUTGOING"
+                  [taxGroupType]="isApplicableForReverseCharge && 
+                    isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
                   (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(position?.controls)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
