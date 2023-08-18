@@ -67,7 +67,7 @@ export class UploadService {
                   InfoUnitStatusString.UPLOADED,
                   InfoUnitStatusString.SERVICE_VALIDATED,
                   success.infoUnitId,
-                  +this.route.snapshot.queryParams.pageSize,
+                  +this.route.snapshot.queryParams.size,
                 );
               }
             }
