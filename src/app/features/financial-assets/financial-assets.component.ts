@@ -10,6 +10,8 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/local/financi
 export class FinancialAssetsComponent implements OnInit {
   public financialAssets$ = this.financialAssetsFacadeService.getFinanceAssets();
 
+  public isLoadingFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssetsLoadingState();
+
   public activeFinancialAsset: FinancialAsset;
 
   constructor(private financialAssetsFacadeService: FinancialAssetsFacadeService) {}

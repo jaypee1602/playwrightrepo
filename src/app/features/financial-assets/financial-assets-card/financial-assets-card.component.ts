@@ -8,6 +8,8 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./financial-assets-card.component.scss'],
 })
 export class FinancialAssetsCardComponent {
+  public readonly symbolsAmoutForTooltip = 22;
+
   @Input() public financialAsset: FinancialAsset = null;
 
   @Input() public isSelected = false;
