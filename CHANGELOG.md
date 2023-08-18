@@ -24,6 +24,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents  [DWA-804]
+
+### Security
+- chore: remove keycloak secret [remove-keycloak-secret]
+
+## [3.18.1] - 2023-08-17
+### Fixed
 - fix: workflow: 3rd step - second position has limited tax options [DWA-1035]
 
 ## [3.18.0] - 2023-07-23
