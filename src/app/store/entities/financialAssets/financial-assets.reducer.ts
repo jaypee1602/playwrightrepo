@@ -17,7 +17,7 @@ const reducer = createReducer(
   initialState,
   on(FinancialAssetsActions.FetchFinancialAssets, (state) => ({ ...state, isLoading: true })),
   on(FinancialAssetsActions.FetchFinancialAssetsSuccess, (state, { financialAssets }) =>
-    adapter.setAll(financialAssets, state),
+    adapter.setAll(financialAssets, { ...state, isLoading: false }),
   ),
   on(FinancialAssetsActions.FetchFinancialAssetsFail, (state) => ({ ...state, isLoading: false })),
 

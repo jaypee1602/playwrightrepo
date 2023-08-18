@@ -1,12 +1,15 @@
 <div *ngIf="financialAsset" class="financial-asset-card" [ngClass]="{'selected': isSelected}">
   <div class="asset-card-head">
-    <h2 class="asset-card-title">{{ financialAsset.name }}</h2>
+    <h2
+      class="asset-card-title"
+      [matTooltip]="financialAsset.name"
+      [matTooltipDisabled]="financialAsset.name?.length < symbolsAmoutForTooltip"
+      matTooltipPosition="above"
+    >
+      {{ financialAsset.name }}
+    </h2>
 
     <div class="actions">
-      <button mat-icon-button class="btn icon-only">
-        <i class="mi-delete"></i>
-      </button>
-
       <button mat-icon-button class="btn icon-only" (click)="onEditClick()">
         <i class="mi-edit"></i>
       </button>
