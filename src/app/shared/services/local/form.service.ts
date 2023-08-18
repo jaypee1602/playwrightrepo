@@ -201,6 +201,7 @@ export class FormService {
       costCenter2Id: [null],
       processingUserIds: [[]], // this field we should always include on saving (backend need)
       documentTitle: [null],
+      financialAssetId: [null],
     });
   }
 

@@ -17,8 +17,9 @@
 
   &.icon-only {
     border-radius: to-rem(30px);
-    min-width: to-rem(40px);
-    min-height: to-rem(40px);
+    width: to-rem(32px);
+    height: to-rem(32px);
+    line-height: to-rem(25px);
 
     mat-icon {
       font-size: 16px;

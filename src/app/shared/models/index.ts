@@ -28,3 +28,4 @@ export * from './bank.model';
 export * from './filters.model';
 export * from './amounts.model';
 export * from './store.model';
+export * from './financial-assets.model';

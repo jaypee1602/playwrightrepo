@@ -131,6 +131,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     }
   }
 
+  @Input() public financialAssetId: number;
+
   @Input() public accountingData: JournalEntryAccounting;
 
   @Input() public isLoading: boolean;

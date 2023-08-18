@@ -1,0 +1,44 @@
+import { Injectable } from '@angular/core';
+import { FinancialAsset, State } from '@app/shared/models';
+import {
+  CreateFinancialAsset,
+  FetchFinancialAssets,
+  UpdateFinancialAsset,
+} from '@app/store/entities/financialAssets';
+import {
+  getFinancialAssets,
+  selectFinancialAssetsLoadingState,
+} from '@app/store/entities/financialAssets/financial-assets.selectors';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class FinancialAssetsFacadeService {
+  constructor(private store: Store<State>) {}
+
+  public getFinanceAssets(): Observable<FinancialAsset[]> {
+    return this.store.select(getFinancialAssets);
+  }
+
+  public getFinanceAssetsLoadingState(): Observable<boolean> {
+    return this.store.select(selectFinancialAssetsLoadingState);
+  }
+
+  public fetchFinancialAssets(refObjectId?: number): void {
+    this.store.dispatch(FetchFinancialAssets({ refObjectId }));
+  }
+
+  public createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): void {
+    this.store.dispatch(CreateFinancialAsset({ financialAsset, refObjectId }));
+  }
+
+  public updateFinancialAsset(
+    financialAsset: FinancialAsset,
+    refObjectId: number,
+    financialAssetId: number,
+  ): void {
+    this.store.dispatch(UpdateFinancialAsset({ financialAsset, refObjectId, financialAssetId }));
+  }
+}
