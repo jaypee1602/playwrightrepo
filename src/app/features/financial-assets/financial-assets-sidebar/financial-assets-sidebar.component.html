@@ -1,0 +1,90 @@
+<div class="financial-assets-sidebar">
+  <div [formGroup]="financialAssetForm" class="assets-content">
+
+    <div class="asset-title">
+      <h2 *ngIf="!selectedAsset; else isAssetProvided" class="main-title" translate>financialAssets.sidebarTitle</h2>
+
+      <ng-template #isAssetProvided>
+
+        <h2 class="main-title">{{ selectedAsset.name }}</h2>
+
+      </ng-template>
+    </div>
+
+
+    <div class="asset-types">
+      <h3 class="asset-type-title">{{ 'financialAssets.assetType' | translate }}:</h3>
+
+      <div class="asset-blocks-wrapper">
+        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.VEHICLE}"
+          (click)="changeAssetType(financialAssetTypeEnum.VEHICLE)">
+          <img class="asset-img" src="assets/images/financial-assets/car.svg" alt="vehicle">
+          <p class="asset-name" translate>financialAssets.vehicle</p>
+        </div>
+        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.JEWELRY}"
+          (click)="changeAssetType(financialAssetTypeEnum.JEWELRY)">
+          <img class="asset-img" src="assets/images/financial-assets/jewelery.svg" alt="jewelery">
+          <p class="asset-name" translate>financialAssets.jewelry</p>
+        </div>
+        <div class="asset-type-block"
+          [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.PRECIOUS_METAL}"
+          (click)="changeAssetType(financialAssetTypeEnum.PRECIOUS_METAL)">
+          <img class="asset-img" src="assets/images/financial-assets/golf.svg" alt="precious metal">
+          <p class="asset-name" translate>financialAssets.preciousMetals</p>
+        </div>
+        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.ARTWORK}"
+          (click)="changeAssetType(financialAssetTypeEnum.ARTWORK)">
+          <img class="asset-img" src="assets/images/financial-assets/image.svg" alt="artwork">
+          <p class="asset-name" translate>financialAssets.artwork</p>
+        </div>
+        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.OTHER}"
+          (click)="changeAssetType(financialAssetTypeEnum.OTHER)">
+          <img class="asset-img" src="assets/images/financial-assets/currency.svg" alt="other assets">
+          <p class="asset-name" translate>financialAssets.otherAsset</p>
+        </div>
+      </div>
+
+      <div class="asset-inputs-wrapper">
+        <mat-form-field appearance="outline" class="full-width-field">
+          <mat-label><span translate>basicEntities.name</span></mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <do-ref-object-select-container
+          floatLabel="auto"
+          [forceFloatLabel]="true"
+          appearance="outline"
+          [isEmptyValue]="false"
+          title="{{'financialAssets.assignTo' | translate}} *"
+          [selectedId]="financialAssetForm.get('refObjectId').value"
+          (selectRefObject)="onSelectRefObject($event?.id)"
+        >
+        </do-ref-object-select-container>
+
+        <do-number-input formControlName="marketValue" class="full-width-field"
+          label="{{'financialAssets.marketValueEur' | translate}}" [decimal]="true">
+        </do-number-input>
+      </div>
+
+    </div>
+  </div>
+  <div class="action-buttons">
+    <button *ngIf="selectedAsset" class="btn btn--primary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
+      translate>
+      actions.cancel
+    </button>
+
+    <button *ngIf="!selectedAsset" class="btn btn--primary medium" [disabled]="!financialAssetForm.dirty"
+      (click)="resetForm()" translate>
+      actions.reset
+    </button>
+    <button
+      class="btn btn--primary medium"
+      [disabled]="!financialAssetForm?.dirty || financialAssetForm?.invalid"
+      (click)="onSave()" 
+      translate
+    >
+      actions.save
+    </button>
+  </div>
+</div>

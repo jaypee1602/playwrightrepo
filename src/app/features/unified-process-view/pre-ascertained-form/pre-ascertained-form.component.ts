@@ -10,6 +10,7 @@ import {
   BankAccount,
   CashBook,
   BankAccountType,
+  FinancialAsset,
 } from '@app/shared/models';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { FormGroup } from '@angular/forms';
@@ -33,6 +34,10 @@ export class PreAscertainedFormComponent
   private _isImportantDocument: boolean;
 
   refObjectIdFromAccount: number;
+
+  hasFinancialAssets = false;
+
+  @Input() financialAssets: FinancialAsset[];
 
   @Input() set infoUnit(infoUnit: InformationUnit) {
     this.manageFieldsStates(infoUnit?.status);
@@ -163,5 +168,9 @@ export class PreAscertainedFormComponent
 
   ngOnDestroy(): void {
     this.destroy();
+  }
+
+  public onSelectFinancialAsset($event: FinancialAsset | FinancialAsset[]) {
+    this.formGroup.get('costCenter1Id').reset();
   }
 }

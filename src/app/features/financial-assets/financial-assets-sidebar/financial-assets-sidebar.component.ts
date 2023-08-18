@@ -1,0 +1,85 @@
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FinancialAsset, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
+import { FinancialAssetsFacadeService } from '@app/shared/services/local/financial-assets-facade.service';
+
+@Component({
+  selector: 'do-financial-assets-sidebar',
+  templateUrl: './financial-assets-sidebar.component.html',
+  styleUrls: ['./financial-assets-sidebar.component.scss'],
+})
+export class FinancialAssetsSidebarComponent implements OnInit {
+  @Input() set activeFinancialAsset(asset: FinancialAsset) {
+    this.selectedAsset = asset;
+    this.selectedAssetType = asset?.type || null;
+    if (asset) {
+      this.financialAssetForm?.patchValue(asset);
+      this.cdr.detectChanges();
+    } else {
+      this.financialAssetForm?.reset();
+    }
+  }
+
+  @Output() private clearSelectAsset = new EventEmitter();
+
+  public financialAssetForm: FormGroup;
+
+  public readonly financialAssetTypeEnum = FinancialAssetTypeEnum;
+
+  public selectedAsset: FinancialAsset = null;
+
+  public selectedAssetType: FinancialAssetType = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit(): void {
+    this.financialAssetForm = this.fb.group({
+      refObjectId: [null, Validators.required],
+      name: ['', Validators.required],
+      type: [null, Validators.required],
+      marketValue: [null],
+      acquisitionValue: [null],
+    });
+  }
+
+  public cancelEdit(): void {
+    this.clearSelectAsset.emit();
+  }
+
+  public changeAssetType(type: FinancialAssetType) {
+    this.selectedAssetType = type;
+    this.financialAssetForm.get('type').setValue(type);
+    this.financialAssetForm.get('type').markAsDirty();
+  }
+
+  public onSelectRefObject(refObjectId: number): void {
+    this.financialAssetForm.get('refObjectId').setValue(refObjectId);
+    this.financialAssetForm.get('refObjectId').markAsDirty();
+  }
+
+  public resetForm(): void {
+    this.selectedAssetType = null;
+    this.financialAssetForm.reset();
+  }
+
+  public onSave(): void {
+    if (this.selectedAsset) {
+      this.financialAssetsFacadeService.updateFinancialAsset(
+        this.financialAssetForm.value,
+        this.financialAssetForm.get('refObjectId').value,
+        this.selectedAsset.id,
+      );
+      this.cancelEdit();
+    } else {
+      this.financialAssetsFacadeService.createFinancialAsset(
+        this.financialAssetForm.value,
+        this.financialAssetForm.get('refObjectId').value,
+      );
+      this.resetForm();
+    }
+  }
+}

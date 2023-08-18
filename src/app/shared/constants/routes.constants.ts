@@ -27,4 +27,5 @@ export const routesList = {
   notMatched: 'not-matched',
   matched: 'matched',
   transactionAssign: 'transaction-assign',
+  financialAssets: 'financial-assets',
 };

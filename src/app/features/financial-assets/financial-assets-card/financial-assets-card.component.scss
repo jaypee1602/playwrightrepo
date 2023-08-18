@@ -1,0 +1,70 @@
+.financial-asset-card {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  box-shadow: 0px 1px 2px 0px #AEB9D5;
+
+  &:hover {
+    background-color: #D8E5E5;
+    box-shadow: none;
+  }
+
+  &.selected {
+    background-color: #BFD9D8;
+    box-shadow: none;
+  }
+}
+
+.asset-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.asset-card-title {
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 20px;
+  line-height: 25px;
+  letter-spacing: 0.1px;
+  color: #04403D;
+  margin: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.asset-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.body-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-key {
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  color: #5C7372;
+}
+
+.item-value {
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  color: #022624;
+}

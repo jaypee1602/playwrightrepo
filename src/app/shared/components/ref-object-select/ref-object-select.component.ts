@@ -52,6 +52,8 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() floatLabel: FloatLabelType;
 
+  @Input() forceFloatLabel: boolean;
+
   @Input() multiple: boolean;
 
   @Input() title: string;

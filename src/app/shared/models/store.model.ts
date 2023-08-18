@@ -20,6 +20,7 @@ import { BanksState } from '@app/store/banks';
 import { BankAccountingState } from '@app/store/bank-accounting';
 import { ActionItemsState } from '@app/store/action-items';
 import { DashboardState } from '@app/store/dashboard';
+import { FinancialAssetsState } from '@app/store/entities/financialAssets';
 
 export interface State {
   entity: EntityState;
@@ -33,6 +34,7 @@ export interface State {
 }
 
 export interface EntityState {
+  financialAssets: FinancialAssetsState;
   categories: CategoriesState;
   refObjects: RefObjectsState;
   infoUnits: InfoUnitsState;
