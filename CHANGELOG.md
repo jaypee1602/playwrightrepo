@@ -17,16 +17,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
-- feat: as a user, i want to upload documents for my financial assets [DWA-970]
-- feat: introduce a page to manage my financial assets [DWA-968]
 
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents  [DWA-804]
+- fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
 
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
+
+## [3.19.0] - 2023-08-18
+### Added
+- feat: as a user, i want to upload documents for my financial assets [DWA-970]
+- feat: introduce a page to manage my financial assets [DWA-968]
 
 ## [3.18.1] - 2023-08-17
 ### Fixed
