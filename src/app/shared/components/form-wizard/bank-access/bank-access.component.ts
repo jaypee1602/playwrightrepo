@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import { BankAccount, State } from '@app/shared/models';
+import { BankAccount, State, User, UserRights, UserRole } from '@app/shared/models';
 import { UserService } from '@app/shared/services/local';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
+import { getUsersRights } from '@app/store/entities/users';
+import { combineLatest } from 'rxjs';
 
 interface UserBankAccount {
   userId: number;
@@ -17,7 +19,7 @@ interface UserBankAccount {
   templateUrl: './bank-access.component.html',
   styleUrls: ['./bank-access.component.scss'],
 })
-export class BankAccessComponent {
+export class BankAccessComponent implements OnInit {
   public userBankAccounts: UserBankAccount[] = [];
 
   public listedData: BankAccount[][] = [];
@@ -26,11 +28,28 @@ export class BankAccessComponent {
 
   public paymentAccounts$ = this.store.select(getPaymentsAll);
 
+  public filteredUsersList: User[] = [];
+
   constructor(
     public formWizardService: FormWizardService,
     public userService: UserService,
     private store: Store<State>,
   ) {}
+
+  ngOnInit(): void {
+    combineLatest([this.store.select(getUsersRights), this.userService.user$])
+      .pipe(untilDestroyed(this))
+      .subscribe(([usersRights, users]) => {
+        this.filteredUsersList = this.getFilteredUsersList(users, usersRights);
+      });
+  }
+
+  private getFilteredUsersList(users: User[] = [], userRights: UserRights[] = []): User[] {
+    return users.filter((user) => {
+      const getUserRights = userRights.find((right) => right.userId === user.id);
+      return !getUserRights?.roles.includes(UserRole.ADMIN);
+    });
+  }
 
   public removeSelectedValue(i: number, index: number) {
     this.listedData[i].splice(index, 1);

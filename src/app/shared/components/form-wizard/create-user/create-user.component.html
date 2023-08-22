@@ -13,6 +13,8 @@
             [selectedUserIds]="selectedUserIds"
             [multiple]="true"
             [isEmptyValue]="true"
+            [usersRights]="originalUsersRights"
+            [showWithoutAdminUsers]="true"
           >
           </do-users-select-container>
           <div class="wizard-selected-items" *ngIf="this.selectedUsers.length > 0">
