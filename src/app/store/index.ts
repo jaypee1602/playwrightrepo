@@ -10,7 +10,6 @@ import { environment } from '../../environments/environment';
 import * as auth from './auth';
 import * as app from './app';
 import * as myUser from './my-user';
-import * as tasksNotifications from './tasks-notifications';
 import * as actionItems from './action-items';
 
 export const reducers: ActionReducerMap<State> = {
@@ -39,6 +38,5 @@ export const effects = [
   banks.BanksEffects,
   bankAccounting.BankAccountingEffects,
   dashboard.DashboardEffects,
-  tasksNotifications.TasksNotificationsEffects,
   actionItems.ActionItemsEffects,
 ];
