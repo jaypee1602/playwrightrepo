@@ -67,7 +67,7 @@ export class TasksNotificationsService {
 
     if (actionitemStatusType === ActionItemStatusType.created) {
       this.addTask({
-        title: generateBankRenewalTitlte + Math.random(),
+        title: generateBankRenewalTitlte,
         text: this.translateService.instant('actionItems.bankRenewalDescription'),
         action: () => this.actionItemsService.triggerBankLogin(actionItem.id),
       });
