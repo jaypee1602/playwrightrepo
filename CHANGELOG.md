@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: editing of important documents  [DWA-804]
 - fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
 - fix: inconsistent action items between frontend and backend [DWA-984]
+- fix: financial assets: categories UI improvements [DWA-1061]
 
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]

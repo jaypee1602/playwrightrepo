@@ -69,12 +69,12 @@
     </div>
   </div>
   <div class="action-buttons">
-    <button *ngIf="selectedAsset" class="btn btn--primary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
+    <button *ngIf="selectedAsset" class="btn btn--secondary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
       translate>
       actions.cancel
     </button>
 
-    <button *ngIf="!selectedAsset" class="btn btn--primary medium" [disabled]="!financialAssetForm.dirty"
+    <button *ngIf="!selectedAsset" class="btn btn--secondary medium" [disabled]="!financialAssetForm.dirty"
       (click)="resetForm()" translate>
       actions.reset
     </button>
