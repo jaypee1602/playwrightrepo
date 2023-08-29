@@ -814,11 +814,11 @@ export const en = {
   },
   financialAssets: {
     financialAssetsName: 'Vermögenswerte',
-    myAssets: 'Meine Vermögenswerte',
+    myAssets: 'Vermögenswerte',
     sidebarTitle: 'Neuen Vermögenswert anlegen',
     assetType: 'Vermögenstyp',
     assignedTo: 'Zugeordnet zu',
-    assignTo: 'Zourden zu',
+    assignTo: 'Zourdnen zu',
     marketValueEur: 'Marktwert (EUR)',
     type: 'Typ',
     vehicle: 'Fahrzeug',
