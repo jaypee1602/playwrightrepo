@@ -818,7 +818,7 @@ export const en = {
     sidebarTitle: 'Neuen Vermögenswert anlegen',
     assetType: 'Vermögenstyp',
     assignedTo: 'Zugeordnet zu',
-    assignTo: 'Zourdnen zu',
+    assignTo: 'Zuordnen zu',
     marketValueEur: 'Marktwert (EUR)',
     type: 'Typ',
     vehicle: 'Fahrzeug',
