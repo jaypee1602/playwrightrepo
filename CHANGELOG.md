@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: performance issue with scheduled payments [DWA-869]
 - fix: editing of important documents [DWA-804]
 - fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
+- fix: financial assets: categories UI improvements [DWA-1061]
 
 ## [3.19.0] - 2023-08-18
 ### Added
