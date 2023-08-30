@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
-import { User } from '@app/shared/models';
+import { User, UserRights, UserRole } from '@app/shared/models';
 import { FilterSelectNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
@@ -29,6 +29,8 @@ export class UsersSelectComponent {
 
   @Input() appearance: MatFormFieldAppearance;
 
+  @Input() showWithoutAdminUsers = false;
+
   @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
@@ -39,7 +41,21 @@ export class UsersSelectComponent {
     }
   }
 
+  @Input() usersRights: UserRights[] = [];
+
   @Output() selectUsers = new EventEmitter<User[] | User>();
+
+  get filteredUsersList(): User[] {
+    if (this.showWithoutAdminUsers) {
+      const result = this.users.filter((user) => {
+        const userRights = this.usersRights.find((right) => right.userId === user.id);
+        return !userRights?.roles.includes(UserRole.ADMIN);
+      });
+      return result;
+    }
+
+    return this.users;
+  }
 
   onSelectUsers(userIds: number[] | number): void {
     let users: User[] | User;

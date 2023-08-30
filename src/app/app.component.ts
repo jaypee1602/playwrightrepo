@@ -1,14 +1,26 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderService, TasksNotificationsService, LanguageService } from '@app/shared/services/local';
 import { State } from '@app/shared/models';
+import { ActionItemsFacadeService } from '@app/shared/services/facade';
+import {
+  LanguageService,
+  LoaderService,
+  NotificationService,
+  TasksNotificationsService,
+} from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
-import { ActionItemsFacadeService } from '@app/shared/services/facade';
-import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './shared/models/actionItems.model';
+import { FormWizardService } from './shared/components/form-wizard/form-wizard.service';
+import {
+  ActionItem,
+  ActionItemStatusType,
+  ActionItemsEnum,
+  BankImportStatusesForWS,
+} from './shared/models/actionItems.model';
 import { FinApiService } from './shared/services/local';
-import { selectActionItems } from './store/action-items/action-items.selectors';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
+import { selectActionItems } from './store/action-items/action-items.selectors';
+import { PaymentsLoad } from './store/entities/payments';
 
 @Component({
   selector: 'do-root',
@@ -25,6 +37,8 @@ export class AppComponent implements OnInit {
     private finApiService: FinApiService,
     private actionItemsService: ActionItemsFacadeService,
     private store: Store<State>,
+    private notificationService: NotificationService,
+    private formWizardService: FormWizardService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
@@ -34,6 +48,7 @@ export class AppComponent implements OnInit {
     this.loadAndSetActionItems();
     this.setUpWSTopicActionItems();
     this.setUpWSQueueWebform();
+    this.setUpWSTopicBankImport();
   }
 
   private loadAndSetActionItems(): void {
@@ -68,6 +83,27 @@ export class AppComponent implements OnInit {
       try {
         const response: { webFormUrl: string } = JSON.parse(message.body);
         this.finApiService.redirectToWebForm(response.webFormUrl, true);
+      } catch {
+        throwError(() => "Response body isn't Json type");
+      }
+    });
+  }
+
+  setUpWSTopicBankImport(): void {
+    this.rxStompService.watch('/topic/bankImport').subscribe((message: Message) => {
+      try {
+        const response: { internalIds: number[]; status: BankImportStatusesForWS } = JSON.parse(message.body);
+
+        switch (response.status) {
+          case BankImportStatusesForWS.imported:
+          case BankImportStatusesForWS.synced:
+            this.store.dispatch(PaymentsLoad());
+            this.formWizardService.banksAreImporting$.next(false);
+            this.notificationService.closeBankRequestNotification(true);
+            break;
+          default:
+            break;
+        }
       } catch {
         throwError(() => "Response body isn't Json type");
       }

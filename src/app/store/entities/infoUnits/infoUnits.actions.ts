@@ -20,15 +20,6 @@ export const loadInfoUnits = createAction(
   }>(),
 );
 
-export const loadInfoUnitsLatestPage = createAction(
-  '[InformationUnits API] Load InfoUnits Latest Page',
-  props<{
-    min?: string;
-    max?: string;
-    infoUnitId?: string;
-  }>(),
-);
-
 export const loadInfoUnitsSuccess = createAction(
   '[InformationUnits API] Load InfoUnits Success',
   props<{ infoUnits: InformationUnitsResponse }>(),
@@ -91,7 +82,6 @@ export const loadSelectedInfoUnitFail = createAction(
 );
 
 export const InfoUnitsActions = {
-  loadInfoUnitsLatestPage,
   loadInfoUnits,
   loadInfoUnitsSuccess,
   loadInfoUnitsFail,

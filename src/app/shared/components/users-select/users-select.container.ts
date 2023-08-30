@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { UserService } from '@app/shared/services/local/user.service';
-import { User } from '@app/shared/models';
+import { User, UserRights } from '@app/shared/models';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @Component({
@@ -24,6 +24,10 @@ export class UsersSelectContainer {
   @Input() isEmptyValue: boolean;
 
   @Input() appearance: MatFormFieldAppearance;
+
+  @Input() usersRights: UserRights[];
+
+  @Input() showWithoutAdminUsers = false;
 
   @Output() selectUsers = new EventEmitter<User[] | User>();
 

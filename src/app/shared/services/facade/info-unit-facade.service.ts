@@ -16,12 +16,18 @@ import { Observable } from 'rxjs';
 import { InformationUnit, InformationUnitsResponse, State } from '@app/shared/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/store/unified-process-view';
 import { InformationUnitsApiService } from '@app/shared/services/api';
+import { Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InfoUnitFacadeService {
-  constructor(private store: Store<State>, private informationUnitsApiService: InformationUnitsApiService) {}
+  constructor(
+    private store: Store<State>,
+    private informationUnitsApiService: InformationUnitsApiService,
+    private router: Router,
+  ) {}
 
   public loadInfoUnits(
     min?: string,
@@ -51,8 +57,23 @@ export class InfoUnitFacadeService {
     );
   }
 
-  public loadInfoUnitsLatestPage(min?: string, max?: string, infoUnitId?: string): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitsLatestPage({ min, max, infoUnitId }));
+  public navigateToUPVPageWithIntoUnitId(
+    min?: string,
+    max?: string,
+    infoUnitId?: number | string,
+    pageSize?: number,
+  ): void {
+    this.informationUnitsApiService
+      .getPageByInfoUnitId(min, max, infoUnitId, pageSize)
+      .subscribe((response) => {
+        this.router.navigate([routesList.unifiedProcessView], {
+          queryParams: {
+            page: response.pageNumber,
+            infoUnitId,
+          },
+          queryParamsHandling: 'merge',
+        });
+      });
   }
 
   public loadApiInfoUnits(

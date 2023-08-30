@@ -7,6 +7,7 @@ export type InfoUnitCreate = components['schemas']['InformationUnitCreateDTO'];
 export interface UploadFileData {
   infoUnitCreateDTO?: InfoUnitCreate;
   file?: File;
+  infoUnitId?: number;
 }
 
 export interface AfterUploadData {

@@ -1,12 +1,13 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import {
-  PartnerType,
-  InformationUnit,
-  InfoUnitStatusNumber,
   Category,
   FilterItemType,
   FilterType,
+  InfoUnitStatusNumber,
+  InfoUnitStatusString,
+  InformationUnit,
+  PartnerType,
 } from '@app/shared/models';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
@@ -14,6 +15,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FilterSelectNames, FilterNames, routesList } from '@app/shared/constants';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
 @Component({
   selector: 'do-documents-grid',
@@ -73,7 +75,10 @@ export class DocumentsGridComponent implements OnInit {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private readonly utilsService: UtilsService) {}
+  constructor(
+    private readonly utilsService: UtilsService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {}
 
   ngOnInit(): void {
     this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
@@ -84,6 +89,14 @@ export class DocumentsGridComponent implements OnInit {
       this.filterValues.toDate = new Date(toDateValue);
       this.dataSource.filter = this.filterValues;
     });
+  }
+
+  public onInfoUnitEditClick(infoUnitId: number): void {
+    this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
+      InfoUnitStatusString.UPLOADED,
+      InfoUnitStatusString.SERVICE_VALIDATED,
+      infoUnitId,
+    );
   }
 
   initTable(infoUnits: InformationUnit[]): void {

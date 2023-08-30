@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.19.1] - 2023-08-30
+### Fixed
+- fix: bank should automatically appear after import is done [DWA-582]
+- fix: performance issue with scheduled payments [DWA-869]
+- fix: editing of important documents [DWA-804]
+- fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
+- fix: financial assets: categories UI improvements [DWA-1061]
+
 ## [3.19.0] - 2023-08-18
 ### Added
 - feat: as a user, i want to upload documents for my financial assets [DWA-970]
