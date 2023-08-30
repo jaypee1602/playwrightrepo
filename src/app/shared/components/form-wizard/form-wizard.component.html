@@ -34,7 +34,7 @@
           <do-bank-import
             [paymentAccounts]="paymentAccounts"
             (banksAreImporting)="showActionButtonsOnBankImport = !$event"
-            (isAvailableBanks)="isBanksAvailable($event)"
+            (bankImportIsDone)="onBankImportDone($event)"
           ></do-bank-import>
 
           <div *ngIf="showActionButtonsOnBankImport" class="buttons-wrapper">

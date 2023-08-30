@@ -5,13 +5,13 @@ import { CreateRefObjectComponent } from '@app/shared/components/form-wizard/cre
 import { CreateUserComponent } from '@app/shared/components/form-wizard/create-user/create-user.component';
 import { ProgressbarComponent } from '@app/shared/components/progressbar/progressbar.component';
 import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/shared/constants/store.constants';
-import { WizardStep } from '@app/shared/constants/wizard.constants';
+import { WizardStep, WizardStepperSteps } from '@app/shared/constants/wizard.constants';
+import { BankAccount, RefObject } from '@app/shared/models';
+import { RefObjectsApiService } from '@app/shared/services/api';
+import { RefObjectService, UserService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { UsersActions, UsersState, getRightsIsLoading } from '@app/store/entities/users';
-import { BankAccount, RefObject } from '@app/shared/models';
-import { RefObjectService, UserService } from '@app/shared/services/local';
-import { RefObjectsApiService } from '@app/shared/services/api';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
@@ -60,7 +60,7 @@ export class FormWizardComponent implements OnInit {
       this.userService.getUserRights();
     });
     this.actions$.pipe(ofType(UsersActions.BatchUsersRightsUpdateSuccess)).subscribe(() => {
-      if (this.stepper.selectedIndex === 4) {
+      if (this.stepper.selectedIndex === WizardStepperSteps.bankAccess) {
         this.formWizardService.setStep(this.wizardStep.end);
       } else {
         this.stepper.next();
@@ -153,8 +153,8 @@ export class FormWizardComponent implements OnInit {
     this.store.dispatch(EntityActions.PaymentsActions.BatchPaymentsUpdate({ payments }));
   }
 
-  public isBanksAvailable(value: boolean): void {
-    if (value) {
+  public onBankImportDone(value: boolean): void {
+    if (value && this.stepper.selectedIndex === WizardStepperSteps.importBanks) {
       this.stepper.next();
     }
   }

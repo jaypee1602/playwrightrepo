@@ -5,7 +5,7 @@ import {
   STORED_WIZARD_BANK_IMPORTING,
 } from '@app/shared/constants/store.constants';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 enum BankImportSteps {
   initial = 1,
@@ -21,9 +21,19 @@ enum BankImportSteps {
 export class BankImportComponent implements OnInit {
   @Output() banksAreImporting = new EventEmitter<boolean>();
 
-  @Output() isAvailableBanks = new EventEmitter<boolean>();
+  @Output() bankImportIsDone = new EventEmitter<boolean>();
 
-  @Input() paymentAccounts = [];
+  @Input() set paymentAccounts(paymentAccounts) {
+    if (
+      this.formWizardService.getBankImportingState() &&
+      +this.formWizardService.getBanksSavedAmount() !== paymentAccounts.length
+    ) {
+      this.currentPaymentAccounts = paymentAccounts;
+      this.formWizardService.banksAreImporting$.next(false);
+    }
+  }
+
+  private currentPaymentAccounts = [];
 
   public readonly bankImportSteps = BankImportSteps;
 
@@ -36,23 +46,30 @@ export class BankImportComponent implements OnInit {
   ngOnInit(): void {
     if (this.formWizardService.getBankImportingState()) {
       this.setBankImprtingStepState();
+    }
 
-      if (+this.formWizardService.getBanksSavedAmount() !== this.paymentAccounts.length) {
+    this.formWizardService.banksAreImporting$.pipe(untilDestroyed(this)).subscribe((importing: boolean) => {
+      if (this.bankImportStep === this.bankImportSteps.importing && !importing) {
         setTimeout(() => {
-          this.setBankImportingStateInStore(false);
-          this.isAvailableBanks.emit(true);
-          this.banksAreImporting.emit(false);
-          this.bankImportStep = BankImportSteps.initial;
-          this.formWizardService.updateWizardDataInStorage(
-            STORED_WIZARD_BANKS_AMOUNT,
-            this.paymentAccounts.length,
-          );
+          this.onBankImportIsFinished();
         }, 1000);
       }
-    }
+    });
+  }
+
+  private onBankImportIsFinished(): void {
+    this.setBankImportingStateInStore(false);
+    this.bankImportIsDone.emit(true);
+    this.banksAreImporting.emit(false);
+    this.bankImportStep = BankImportSteps.initial;
+    this.formWizardService.updateWizardDataInStorage(
+      STORED_WIZARD_BANKS_AMOUNT,
+      this.currentPaymentAccounts.length,
+    );
   }
 
   public onBankImport(): void {
+    this.formWizardService.banksAreImporting$.next(true);
     this.setBankImprtingStepState();
     this.setBankImportingStateInStore();
   }
@@ -63,7 +80,6 @@ export class BankImportComponent implements OnInit {
   }
 
   private setBankImportingStateInStore(state = true): void {
-    // სადღაც უნდა დაისეტოს ამისი ფოლსი....
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_BANK_IMPORTING, state);
   }
 }
