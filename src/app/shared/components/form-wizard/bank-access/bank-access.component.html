@@ -5,7 +5,7 @@
 
     <form>
       <ng-container>
-      <div class="form-wrap" *ngFor="let user of userService.user$ | async;let i = index">
+      <div class="form-wrap" *ngFor="let user of filteredUsersList; let i = index">
         <div class="user-container">
           <i class="mi-user"></i>
           <span>{{user.firstName}} {{user.lastName}}</span>
