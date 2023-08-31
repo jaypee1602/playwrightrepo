@@ -19,15 +19,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: implements pagination for payment page [DWA-935]
 
 ### Fixed
-- fix: bank should automatically appear after import is done [DWA-582]
-- fix: performance issue with scheduled payments [DWA-869]
-- fix: editing of important documents  [DWA-804]
-- fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
 - fix: inconsistent action items between frontend and backend [DWA-984]
-- fix: financial assets: categories UI improvements [DWA-1061]
+- fix: fix: workflow: step 3 can't be saved when 'Erweitere Ansicht' is switched [DWA-1010]
 
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
+
+## [3.19.1] - 2023-08-30
+### Fixed
+- fix: bank should automatically appear after import is done [DWA-582]
+- fix: performance issue with scheduled payments [DWA-869]
+- fix: editing of important documents [DWA-804]
+- fix: wizard: admin user should not appear in user- and bank rights selection [DWA-910]
+- fix: financial assets: categories UI improvements [DWA-1061]
 
 ## [3.19.0] - 2023-08-18
 ### Added
