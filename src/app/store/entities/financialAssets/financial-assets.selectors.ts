@@ -12,5 +12,5 @@ export const getFinancialAssets = createSelector(getFinancialAssetsState, Financ
 
 export const selectFinancialAssetsLoadingState = createSelector(
   getFinancialAssetsState,
-  (state) => state.isLoading,
+  (state) => state.isListingLoading,
 );

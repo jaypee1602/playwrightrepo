@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
+- feat: as a user, I want to archive financial assets [DWA-975]
 
 ### Fixed
 - fix: inconsistent action items between frontend and backend [DWA-984]

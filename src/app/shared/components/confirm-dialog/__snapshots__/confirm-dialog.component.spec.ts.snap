@@ -12,6 +12,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
+  textContent="undefined"
   title={[Function String]}
 >
   <h1
@@ -61,6 +62,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
+  textContent="undefined"
   title={[Function String]}
 >
   <h1
@@ -99,6 +101,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
   isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
+  textContent="undefined"
   title="undefined"
 >
   <h1

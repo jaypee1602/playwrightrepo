@@ -3,15 +3,17 @@
     <h1 class="financial-assets-title" translate>financialAssets.myAssets</h1>
 
     <ng-container *ngIf="!(isLoadingFinancialAssets$ | async); else loader">
-      <div *ngIf="(financialAssets$ | async) as financialAssets"
+      <div *ngIf="(financialAssets$ | async) as financialAssets;"
           class="financial-assets-cards" 
           [ngClass]="{'apply-custom-grid-for-few-items': financialAssets.length <= 3}"
         >
         <do-financial-assets-card
-          *ngFor="let asset of financialAssets"
+          *ngFor="let asset of financialAssets; trackBy: financialAssetTrackBy"
           [financialAsset]="asset"
           [isSelected]="activeFinancialAsset?.id === asset.id"
-          (selectAsset)="selectAsset($event)"></do-financial-assets-card>
+          (selectAsset)="selectAsset($event)"
+          (archiveAttempt)="archiveFinancialAsset($event)"
+        ></do-financial-assets-card>
       </div>
     </ng-container>
 
@@ -22,5 +24,9 @@
     </ng-template>
   </div>
 
-  <do-financial-assets-sidebar [activeFinancialAsset]="activeFinancialAsset" (clearSelectAsset)="selectAsset()"></do-financial-assets-sidebar>
+  <do-financial-assets-sidebar
+    [activeFinancialAsset]="getActiveFinancialAsset()"
+    (clearSelectAsset)="selectAsset()"
+    (archiveAttempt)="archiveFinancialAsset($event)"
+  ></do-financial-assets-sidebar>
 </div>

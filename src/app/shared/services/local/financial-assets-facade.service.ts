@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FinancialAsset, State } from '@app/shared/models';
 import {
+  ArchiveFinancialAsset,
   CreateFinancialAsset,
   FetchFinancialAssets,
   UpdateFinancialAsset,
@@ -32,6 +33,10 @@ export class FinancialAssetsFacadeService {
 
   public createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): void {
     this.store.dispatch(CreateFinancialAsset({ financialAsset, refObjectId }));
+  }
+
+  public archiveFinancialAsset(financialAssetId: number): void {
+    this.store.dispatch(ArchiveFinancialAsset({ financialAssetId }));
   }
 
   public updateFinancialAsset(

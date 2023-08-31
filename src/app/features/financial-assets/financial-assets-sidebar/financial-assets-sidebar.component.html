@@ -8,6 +8,14 @@
 
         <h2 class="main-title">{{ selectedAsset.name }}</h2>
 
+        <button
+          *ngIf="!selectedAsset.archived"
+          mat-icon-button
+          class="btn icon-only icon-button-custom"
+          (click)="archiveFinancialAsset()"
+        >
+          <i class="mi-archive"></i>
+        </button>
       </ng-template>
     </div>
 
