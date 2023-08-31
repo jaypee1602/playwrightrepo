@@ -10,6 +10,14 @@
     </h2>
 
     <div class="actions">
+      <button 
+        *ngIf="!financialAsset?.archived"
+        mat-icon-button class="btn icon-only"
+        (click)="archiveFinancialAsset()"
+      >
+        <i class="mi-archive"></i>
+      </button>
+
       <button mat-icon-button class="btn icon-only">
         <i class="mi-edit"></i>
       </button>

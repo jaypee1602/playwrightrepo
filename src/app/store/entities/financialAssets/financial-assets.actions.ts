@@ -47,6 +47,21 @@ export const UpdateFinancialAssetFail = createAction(
   props<{ error?: HttpErrorResponse }>(),
 );
 
+export const ArchiveFinancialAsset = createAction(
+  '[FinancialAssets API] Archive Financial Asset',
+  props<{ financialAssetId: number }>(),
+);
+
+export const ArchiveFinancialAssetSuccess = createAction(
+  '[FinancialAssets API] Archive Financial Asset Success',
+  props<{ financialAsset: FinancialAsset; successMessage: string }>(),
+);
+
+export const ArchiveFinancialAssetFail = createAction(
+  '[FinancialAssets API] Archive Financial Asset Fail',
+  props<{ error?: HttpErrorResponse }>(),
+);
+
 export const FinancialAssetsActions = {
   FetchFinancialAssets,
   FetchFinancialAssetsSuccess,
@@ -57,4 +72,7 @@ export const FinancialAssetsActions = {
   UpdateFinancialAsset,
   UpdateFinancialAssetSuccess,
   UpdateFinancialAssetFail,
+  ArchiveFinancialAsset,
+  ArchiveFinancialAssetSuccess,
+  ArchiveFinancialAssetFail,
 };

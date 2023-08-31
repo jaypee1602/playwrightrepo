@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FinancialAsset, FinancialAssetType, FinancialAssetLanguageEnum } from '@app/shared/models';
+import { FinancialAsset, FinancialAssetLanguageEnum, FinancialAssetType } from '@app/shared/models';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -16,10 +16,16 @@ export class FinancialAssetsCardComponent {
 
   @Output() private selectAsset = new EventEmitter<FinancialAsset>();
 
+  @Output() private archiveAttempt = new EventEmitter<number>();
+
   constructor(private translateService: TranslateService) {}
 
   public formatFinancialAssetName(type: FinancialAssetType): string {
     return this.translateService.instant(FinancialAssetLanguageEnum[type] || '') || '';
+  }
+
+  public archiveFinancialAsset(): void {
+    this.archiveAttempt.emit(this.financialAsset.id);
   }
 
   public onEditClick(): void {

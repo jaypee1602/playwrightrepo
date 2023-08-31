@@ -22,6 +22,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   @Output() private clearSelectAsset = new EventEmitter();
 
+  @Output() private archiveAttempt = new EventEmitter<number>();
+
   public financialAssetForm: FormGroup;
 
   public readonly financialAssetTypeEnum = FinancialAssetTypeEnum;
@@ -44,6 +46,10 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       marketValue: [null],
       acquisitionValue: [null],
     });
+  }
+
+  public archiveFinancialAsset(): void {
+    this.archiveAttempt.emit(this.selectedAsset.id);
   }
 
   public cancelEdit(): void {

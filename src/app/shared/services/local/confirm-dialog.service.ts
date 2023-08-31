@@ -20,6 +20,7 @@ export class ConfirmDialogService {
     confirmButtonLabel = this.confirmButtonLabel,
     cancelButtonLabel = this.cancelButtonLabel,
     customClass?: string,
+    textContent?: string,
     isLogoutMode?: boolean,
     customCancelButtonClass?: string,
   ): Observable<boolean> {
@@ -32,6 +33,7 @@ export class ConfirmDialogService {
         confirmButtonLabel: this.translateService.instant(confirmButtonLabel),
         cancelButtonLabel: this.translateService.instant(cancelButtonLabel),
         customCancelButtonClass,
+        textContent,
       },
     });
     return dialogRef.afterClosed();

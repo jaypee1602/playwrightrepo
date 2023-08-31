@@ -60,5 +60,24 @@ export class FinancialAssetsEffects {
     ),
   );
 
+  archiveFinancialAsset$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.ArchiveFinancialAsset),
+      switchMap(({ financialAssetId }) =>
+        this.financialAssetsApiService.archiveFinancialAsset(financialAssetId).pipe(
+          map((response: FinancialAsset) => {
+            return FinancialAssetsActions.ArchiveFinancialAssetSuccess({
+              financialAsset: response,
+              successMessage: 'Financial asset archived successfully',
+            });
+          }),
+          catchError((error) => {
+            return of(FinancialAssetsActions.ArchiveFinancialAssetFail({ error }));
+          }),
+        ),
+      ),
+    ),
+  );
+
   constructor(private actions$: Actions, private financialAssetsApiService: FinancialAssetsApiService) {}
 }

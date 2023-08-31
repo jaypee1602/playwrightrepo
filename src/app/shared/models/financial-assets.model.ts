@@ -9,6 +9,7 @@ export interface FinancialAsset {
   type: FinancialAssetType;
   marketValue: number;
   acquisitionValue?: number;
+  archived?: boolean;
 }
 
 export interface FinancialAssetResponse {

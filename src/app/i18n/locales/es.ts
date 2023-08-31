@@ -823,5 +823,11 @@ export const es = {
     preciousMetals: 'Edelmetalle',
     artwork: 'Kunst',
     otherAsset: 'Sonstiger Vermögenswert',
+    archiveConfirmTitle: 'Willst du den Vermögenswert wirklich archivieren?',
+    archiveConfirmTextContent: `
+      Die Informationen der Vermögenswerte werden auf
+      der Archiv Seite abgelegt und können weiterhin eingesehen werden.
+      \n Der Vermögenswert wird für die Buchhaltung und Verwaltung deaktiviert.`,
+    archive: 'Archivieren',
   },
 };
