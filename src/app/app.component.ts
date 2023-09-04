@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-<<<<<<< HEAD
 import { State } from '@app/shared/models';
 import { LanguageService, LoaderService, NotificationService } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
@@ -11,12 +10,6 @@ import { ActionItemsService } from './shared/services/local/action-items.service
 import { SocketService } from './shared/services/local/socket.service';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
 import { PaymentsLoad } from './store/entities/payments';
-=======
-import { LanguageService, LoaderService } from '@app/shared/services/local';
-import { Observable } from 'rxjs';
-import { ActionItemsService } from './shared/services/local/action-items.service';
-import { SocketService } from './shared/services/local/socket.service';
->>>>>>> DWA-986
 
 @Component({
   selector: 'do-root',
