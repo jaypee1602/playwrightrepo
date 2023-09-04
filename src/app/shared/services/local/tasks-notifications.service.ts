@@ -22,14 +22,14 @@ export class TasksNotificationsService {
   ) {}
 
   addTask(task: Task): void {
-    if (!this.tasks.find((item) => item.title === task.title)) {
+    if (!this.tasks.find((item) => (item.id ? item.id === task.id : item.title === task.title))) {
       this.tasks$.next([...this.tasks, task]);
     }
   }
 
-  removeTask(title: string): void {
+  removeTask(title: string, id?: number): void {
     this.tasks.forEach((item, index) => {
-      if (item.title === title) {
+      if (id ? id === item.id : item.title === title) {
         this.tasks.splice(index, 1);
       }
     });
@@ -62,17 +62,18 @@ export class TasksNotificationsService {
 
   checkActionItemsBankTrigger(actionItem: ActionItem, actionitemStatusType: ActionItemStatusType): void {
     const generateBankRenewalTitlte = this.translateService.instant('actionItems.bankRenewalTitle', {
-      bankAccountName: actionItem.bankConnectionName || '',
+      bankAccountName: actionItem.bankConnectionName || 'bank',
     });
 
     if (actionitemStatusType === ActionItemStatusType.created) {
       this.addTask({
         title: generateBankRenewalTitlte,
+        id: actionItem.id,
         text: this.translateService.instant('actionItems.bankRenewalDescription'),
         action: () => this.actionItemsService.triggerBankLogin(actionItem.id),
       });
     } else {
-      this.removeTask(generateBankRenewalTitlte);
+      this.removeTask(generateBankRenewalTitlte, actionItem.id);
     }
   }
 }

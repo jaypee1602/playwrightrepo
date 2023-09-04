@@ -39,6 +39,10 @@ export class ActionItemsService {
         this.tasksNotificationsService.checkRefObjectsFields(status, this.getActionItemAmount(actionItem));
         break;
 
+      case ActionItemsEnum.RENEW_BANK_LOGIN:
+        this.tasksNotificationsService.checkActionItemsBankTrigger(actionItem, status);
+        break;
+
       default:
         break;
     }
@@ -73,17 +77,10 @@ export class ActionItemsService {
 
   loadAndSetActionItems(): void {
     this.actionItemsFacadeService.selectActionItems().subscribe((actionItems: ActionItem[]) => {
-      if (actionItems.length) {
+      if (actionItems?.length) {
         actionItems.forEach((actionItem) => {
           this.addActionItem(actionItem);
           this.addNotificationMessage(actionItem);
-
-          if (actionItem.type === ActionItemsEnum.RENEW_BANK_LOGIN) {
-            this.tasksNotificationsService.checkActionItemsBankTrigger(
-              actionItem,
-              ActionItemStatusType.created,
-            );
-          }
         });
       }
     });
