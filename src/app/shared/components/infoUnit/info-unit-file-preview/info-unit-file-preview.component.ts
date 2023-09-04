@@ -2,8 +2,9 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { InformationUnit, Pageable } from '@app/shared/models';
 import { InfoUnitService } from '@app/shared/services/local';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-infounit-file-preview',
   templateUrl: './info-unit-file-preview.component.html',
