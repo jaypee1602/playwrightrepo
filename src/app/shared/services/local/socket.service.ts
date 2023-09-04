@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { ActionItem, ActionItemStatusType } from '@app/shared/models/actionItems.model';
+import { ActionItemStatusType } from '@app/shared/models/actionItems.model';
+import { ActionItemsWSResponse } from '@app/shared/models/socket.model';
 import { Message } from '@stomp/stompjs';
 import { throwError } from 'rxjs';
 import { RxStompService } from '../socket/rx-stomp.service';
@@ -30,18 +31,32 @@ export class SocketService {
   setUpWSTopicActionItems(): void {
     this.rxStompService.watch('/topic/actionItems').subscribe((message: Message) => {
       try {
-        const response: { actionItem: ActionItem; type: ActionItemStatusType } = JSON.parse(message.body);
-
-        if (response.type === ActionItemStatusType.created) {
-          this.actionItemsService.addActionItem(response.actionItem);
-          this.actionItemsService.addNotificationMessage(response.actionItem);
-        } else if (response.type === ActionItemStatusType.resolved) {
-          this.actionItemsService.deleteActionItem(response.actionItem);
-          this.actionItemsService.resolveNotificationMessage(response.actionItem);
-        }
+        const response: ActionItemsWSResponse = JSON.parse(message.body);
+        this.setActionItemStateWithSocketResponse(response);
       } catch {
         throwError(() => "Response body isn't Json type");
       }
     });
+  }
+
+  setUpWSQueueRenewBankLogin(): void {
+    this.rxStompService.watch('/queue/actionItems/renewBankLogin').subscribe((message: Message) => {
+      try {
+        const response: ActionItemsWSResponse = JSON.parse(message.body);
+        this.setActionItemStateWithSocketResponse(response);
+      } catch {
+        throwError(() => "Response body isn't Json type");
+      }
+    });
+  }
+
+  private setActionItemStateWithSocketResponse(response: ActionItemsWSResponse): void {
+    if (response.type === ActionItemStatusType.created) {
+      this.actionItemsService.addActionItem(response.actionItem);
+      this.actionItemsService.addNotificationMessage(response.actionItem);
+    } else if (response.type === ActionItemStatusType.resolved) {
+      this.actionItemsService.deleteActionItem(response.actionItem);
+      this.actionItemsService.resolveNotificationMessage(response.actionItem);
+    }
   }
 }
