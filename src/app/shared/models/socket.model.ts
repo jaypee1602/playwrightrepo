@@ -1,6 +1,7 @@
 import { ActionItem, ActionItemStatusType } from './actionItems.model';
 
 export interface ActionItemsWSResponse {
-  actionItem: ActionItem;
+  actionItem?: ActionItem;
+  actionItemId?: number;
   type: ActionItemStatusType;
 }
