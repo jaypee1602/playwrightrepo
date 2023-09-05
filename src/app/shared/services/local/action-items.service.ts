@@ -18,6 +18,10 @@ export class ActionItemsService {
     this.createActionItemsObject();
   }
 
+  public addActionItemsInList(actionItem: ActionItem): void {
+    this.actionItems.push(actionItem);
+  }
+
   private createActionItemsObject(): void {
     const actionItemsObject: Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }> =
       {} as any;

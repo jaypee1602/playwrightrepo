@@ -52,6 +52,7 @@ export class SocketService {
 
   private setActionItemStateWithSocketResponse(response: ActionItemsWSResponse): void {
     if (response.type === ActionItemStatusType.created) {
+      this.actionItemsService.addActionItemsInList(response.actionItem);
       this.actionItemsService.addActionItem(response.actionItem);
       this.actionItemsService.addNotificationMessage(response.actionItem);
     } else if (response.type === ActionItemStatusType.resolved) {
