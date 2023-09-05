@@ -9,6 +9,8 @@ import { TasksNotificationsService } from './tasks-notifications.service';
 export class ActionItemsService {
   public actionItemsForNotifications: Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }>;
 
+  private actionItems: ActionItem[] = [];
+
   constructor(
     private tasksNotificationsService: TasksNotificationsService,
     private actionItemsFacadeService: ActionItemsFacadeService,
@@ -52,7 +54,9 @@ export class ActionItemsService {
     this.processNotifications(actionItem, ActionItemStatusType.created);
   }
 
-  resolveNotificationMessage(actionItem: ActionItem) {
+  resolveNotificationMessage(actionItemId: number) {
+    const actionItem = this.getActionItemById(actionItemId);
+
     this.processNotifications(actionItem, ActionItemStatusType.resolved);
   }
 
@@ -60,8 +64,10 @@ export class ActionItemsService {
     return this.actionItemsForNotifications[actionItem.type]?.amount || 0;
   }
 
-  deleteActionItem(actionItem: ActionItem): void {
-    if (this.actionItemsForNotifications[actionItem.type][actionItem.id]) {
+  deleteActionItem(actionItemId: number): void {
+    const actionItem = this.getActionItemById(actionItemId);
+
+    if (actionItem && this.actionItemsForNotifications[actionItem.type][actionItem.id]) {
       delete this.actionItemsForNotifications[actionItem.type][actionItem.id];
       this.actionItemsForNotifications[actionItem.type].amount -= 1;
     }
@@ -78,6 +84,8 @@ export class ActionItemsService {
   loadAndSetActionItems(): void {
     this.actionItemsFacadeService.selectActionItems().subscribe((actionItems: ActionItem[]) => {
       if (actionItems?.length) {
+        this.actionItems = actionItems;
+
         actionItems.forEach((actionItem) => {
           this.addActionItem(actionItem);
           this.addNotificationMessage(actionItem);
@@ -85,5 +93,9 @@ export class ActionItemsService {
       }
     });
     this.actionItemsFacadeService.loadActionItems();
+  }
+
+  private getActionItemById(actionItemId: number): ActionItem {
+    return this.actionItems.find((item) => item.id === actionItemId);
   }
 }
