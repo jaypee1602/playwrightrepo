@@ -11,8 +11,8 @@ export class FinancialAssetsEffects {
   fetchFinancialAssets$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FinancialAssetsActions.FetchFinancialAssets),
-      switchMap(({ refObjectId }) =>
-        this.financialAssetsApiService.fetchFinancialAssets(refObjectId).pipe(
+      switchMap(({ refObjectId, archived }) =>
+        this.financialAssetsApiService.fetchFinancialAssets(refObjectId, archived).pipe(
           map((response: FinancialAsset[]) =>
             FinancialAssetsActions.FetchFinancialAssetsSuccess({ financialAssets: response }),
           ),

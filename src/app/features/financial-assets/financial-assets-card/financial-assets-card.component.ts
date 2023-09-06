@@ -29,6 +29,8 @@ export class FinancialAssetsCardComponent {
   }
 
   public onEditClick(): void {
-    this.selectAsset.emit(this.financialAsset);
+    if (!this.financialAsset.archived) {
+      this.selectAsset.emit(this.financialAsset);
+    }
   }
 }

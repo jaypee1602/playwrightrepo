@@ -37,10 +37,7 @@ const reducer = createReducer(
 
   on(FinancialAssetsActions.ArchiveFinancialAsset, (state) => ({ ...state, isActionLoading: true })),
   on(FinancialAssetsActions.ArchiveFinancialAssetSuccess, (state, { financialAsset }) =>
-    adapter.updateOne(
-      { id: financialAsset.id, changes: financialAsset },
-      { ...state, isActionLoading: false },
-    ),
+    adapter.removeOne(financialAsset.id, { ...state, isActionLoading: false }),
   ),
   on(FinancialAssetsActions.ArchiveFinancialAssetFail, (state) => ({ ...state, isActionLoading: false })),
 );
