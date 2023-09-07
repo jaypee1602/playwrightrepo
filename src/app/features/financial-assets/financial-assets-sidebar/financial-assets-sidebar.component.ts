@@ -18,6 +18,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       this.cdr.detectChanges();
     } else {
       this.financialAssetForm?.reset();
+      this.isMarketValueManuallyChanged = false;
     }
   }
 
