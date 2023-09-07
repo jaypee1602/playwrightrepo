@@ -820,6 +820,7 @@ export const en = {
     assignedTo: 'Zugeordnet zu',
     assignTo: 'Zuordnen zu',
     marketValueEur: 'Marktwert (EUR)',
+    purchasePriceEur: 'Kaufpreis (EUR)',
     type: 'Typ',
     vehicle: 'Fahrzeug',
     jewelry: 'Schmuck',

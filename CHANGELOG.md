@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: as a user, I want to archive financial assets [DWA-975]
 - feat: archive tab for financial assets [DWA-1067]
+- feat: entering the acquisition value in financial assets [DWA-1069]
 
 ### Fixed
 - fix: PDF document preview not displayed in Chrome/Arc Browser [DWA-1066]
