@@ -27,8 +27,8 @@ export class FinancialAssetsFacadeService {
     return this.store.select(selectFinancialAssetsLoadingState);
   }
 
-  public fetchFinancialAssets(refObjectId?: number): void {
-    this.store.dispatch(FetchFinancialAssets({ refObjectId }));
+  public fetchFinancialAssets(refObjectId?: number, archived?: boolean): void {
+    this.store.dispatch(FetchFinancialAssets({ refObjectId, archived }));
   }
 
   public createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): void {

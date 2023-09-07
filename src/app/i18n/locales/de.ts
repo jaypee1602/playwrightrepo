@@ -835,5 +835,8 @@ export const de = {
       abgelegt und können weiterhin eingesehen werden.
       \n Der Vermögenswert wird für die Buchhaltung und Verwaltung deaktiviert. `,
     archive: 'Archivieren',
+    archived: 'Archiviert',
+    active: 'Aktiv',
+    emptyAssetsMessage: 'Es gibt aktuell keine Einträge.',
   },
 };

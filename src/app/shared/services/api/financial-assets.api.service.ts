@@ -11,8 +11,13 @@ import { environment } from '../../../../environments/environment';
 export class FinancialAssetsApiService {
   constructor(private http: HttpClient) {}
 
-  fetchFinancialAssets(refObjectId: number): Observable<FinancialAsset[]> {
-    const params = refObjectId ? new HttpParams().set('refObjectId', refObjectId.toString()) : undefined;
+  fetchFinancialAssets(refObjectId?: number, archived = false): Observable<FinancialAsset[]> {
+    let params = new HttpParams();
+    params = params.set('archived', archived.toString());
+
+    if (refObjectId) {
+      params = params.set('refObjectId', refObjectId.toString());
+    }
 
     return this.http
       .get(`${environment.api().financialAssetsApi}`, { params })

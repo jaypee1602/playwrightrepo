@@ -1,11 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import { FinancialAssetsComponent } from './financial-assets.component';
 
 const routes: Routes = [
   {
-    path: '',
+    path: ':id',
     component: FinancialAssetsComponent,
+  },
+
+  {
+    path: '',
+    redirectTo: routesList.financialAssetsActive,
+    pathMatch: 'full',
   },
 ];
 
