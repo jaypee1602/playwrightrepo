@@ -3,8 +3,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { RefObject } from '@app/shared/models';
 import { map, Observable } from 'rxjs';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-dashboard-ref-object-tabs',
   templateUrl: './dashboard-ref-object-tabs.component.html',

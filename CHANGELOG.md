@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.20.0] - 2023-08-07
+
+### Fixed
+- fix: PDF document preview not displayed in Chrome/Arc Browser [DWA-1066]
+
 ## [3.19.1] - 2023-08-30
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]
