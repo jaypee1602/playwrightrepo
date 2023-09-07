@@ -25,6 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: PDF document preview not displayed in Chrome/Arc Browser [DWA-1066]
 - fix: inconsistent action items between frontend and backend [DWA-984]
 - fix: incorrect display and redirection of RENEW_BANK_LOGIN action item [DWA-986]
+- fix: workflow: step 3 can't be saved when 'Erweitere Ansicht' is switched [DWA-1010]
 
 
 ## [3.19.1] - 2023-08-30
