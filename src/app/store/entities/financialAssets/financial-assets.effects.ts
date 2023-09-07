@@ -11,8 +11,8 @@ export class FinancialAssetsEffects {
   fetchFinancialAssets$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FinancialAssetsActions.FetchFinancialAssets),
-      switchMap(({ refObjectId }) =>
-        this.financialAssetsApiService.fetchFinancialAssets(refObjectId).pipe(
+      switchMap(({ refObjectId, archived }) =>
+        this.financialAssetsApiService.fetchFinancialAssets(refObjectId, archived).pipe(
           map((response: FinancialAsset[]) =>
             FinancialAssetsActions.FetchFinancialAssetsSuccess({ financialAssets: response }),
           ),
@@ -56,6 +56,25 @@ export class FinancialAssetsEffects {
               return of(FinancialAssetsActions.UpdateFinancialAssetFail({ error }));
             }),
           ),
+      ),
+    ),
+  );
+
+  archiveFinancialAsset$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.ArchiveFinancialAsset),
+      switchMap(({ financialAssetId }) =>
+        this.financialAssetsApiService.archiveFinancialAsset(financialAssetId).pipe(
+          map((response: FinancialAsset) => {
+            return FinancialAssetsActions.ArchiveFinancialAssetSuccess({
+              financialAsset: response,
+              successMessage: 'Financial asset archived successfully',
+            });
+          }),
+          catchError((error) => {
+            return of(FinancialAssetsActions.ArchiveFinancialAssetFail({ error }));
+          }),
+        ),
       ),
     ),
   );

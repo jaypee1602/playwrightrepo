@@ -10,6 +10,7 @@ declare interface DialogData {
   isInfoMode?: boolean;
   isLogoutMode?: boolean;
   customCancelButtonClass?: string;
+  textContent?: string;
 }
 
 @Component({
@@ -33,6 +34,8 @@ export class ConfirmDialogComponent {
 
   routesList = routesList;
 
+  textContent: string;
+
   constructor(
     @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
     public dialogRef: MatDialogRef<ConfirmDialogComponent>,
@@ -41,6 +44,7 @@ export class ConfirmDialogComponent {
     this.linkObj = dialogData.linkObj;
     this.isInfoMode = dialogData.isInfoMode;
     this.isLogoutMode = dialogData.isLogoutMode;
+    this.textContent = dialogData.textContent;
     this.confirmButtonLabel = dialogData.confirmButtonLabel
       ? dialogData.confirmButtonLabel
       : this.confirmButtonLabel;
