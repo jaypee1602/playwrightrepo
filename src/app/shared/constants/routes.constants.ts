@@ -28,4 +28,6 @@ export const routesList = {
   matched: 'matched',
   transactionAssign: 'transaction-assign',
   financialAssets: 'financial-assets',
+  financialAssetsActive: 'active',
+  financialAssetsArchive: 'archive',
 };

@@ -14,13 +14,17 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.selectedAssetType = asset?.type || null;
     if (asset) {
       this.financialAssetForm?.patchValue(asset);
+      this.isMarketValueManuallyChanged = true;
       this.cdr.detectChanges();
     } else {
       this.financialAssetForm?.reset();
+      this.isMarketValueManuallyChanged = false;
     }
   }
 
   @Output() private clearSelectAsset = new EventEmitter();
+
+  @Output() private archiveAttempt = new EventEmitter<number>();
 
   public financialAssetForm: FormGroup;
 
@@ -29,6 +33,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   public selectedAsset: FinancialAsset = null;
 
   public selectedAssetType: FinancialAssetType = null;
+
+  private isMarketValueManuallyChanged = false;
 
   constructor(
     private fb: FormBuilder,
@@ -42,12 +48,36 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       name: ['', Validators.required],
       type: [null, Validators.required],
       marketValue: [null],
-      acquisitionValue: [null],
+      acquisitionValue: [null, Validators.required],
     });
+  }
+
+  public archiveFinancialAsset(): void {
+    this.archiveAttempt.emit(this.selectedAsset.id);
   }
 
   public cancelEdit(): void {
     this.clearSelectAsset.emit();
+  }
+
+  marketValueChange(event) {
+    const marketValueControl = this.financialAssetForm.get('marketValue');
+    const acquisitionValueControl = this.financialAssetForm.get('acquisitionValue');
+    const marketValue = event?.target?.value;
+
+    this.isMarketValueManuallyChanged = Boolean(marketValue);
+
+    if (!this.isMarketValueManuallyChanged && acquisitionValueControl.value) {
+      marketValueControl.setValue(acquisitionValueControl.value);
+    }
+  }
+
+  acquisitionValueInput(event) {
+    if (!this.isMarketValueManuallyChanged) {
+      const marketValueControl = this.financialAssetForm.get('marketValue');
+      const marketValue = event?.target?.value;
+      marketValueControl.setValue(marketValue);
+    }
   }
 
   public changeAssetType(type: FinancialAssetType) {

@@ -14,6 +14,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.20.0] - 2023-08-07
+
+### Added
+- feat: as a user, I want to archive financial assets [DWA-975]
+- feat: archive tab for financial assets [DWA-1067]
+- feat: entering the acquisition value in financial assets [DWA-1069]
+
+### Fixed
+- fix: PDF document preview not displayed in Chrome/Arc Browser [DWA-1066]
+- fix: inconsistent action items between frontend and backend [DWA-984]
+- fix: incorrect display and redirection of RENEW_BANK_LOGIN action item [DWA-986]
+- fix: workflow: step 3 can't be saved when 'Erweitere Ansicht' is switched [DWA-1010]
+
+
 ## [3.19.1] - 2023-08-30
 ### Fixed
 - fix: bank should automatically appear after import is done [DWA-582]

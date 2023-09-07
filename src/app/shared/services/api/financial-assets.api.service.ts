@@ -11,8 +11,13 @@ import { environment } from '../../../../environments/environment';
 export class FinancialAssetsApiService {
   constructor(private http: HttpClient) {}
 
-  fetchFinancialAssets(refObjectId: number): Observable<FinancialAsset[]> {
-    const params = refObjectId ? new HttpParams().set('refObjectId', refObjectId.toString()) : undefined;
+  fetchFinancialAssets(refObjectId?: number, archived = false): Observable<FinancialAsset[]> {
+    let params = new HttpParams();
+    params = params.set('archived', archived.toString());
+
+    if (refObjectId) {
+      params = params.set('refObjectId', refObjectId.toString());
+    }
 
     return this.http
       .get(`${environment.api().financialAssetsApi}`, { params })
@@ -43,11 +48,16 @@ export class FinancialAssetsApiService {
     let params = new HttpParams();
     if (refObjectId) {
       params = params.set('refObjectId', refObjectId.toString());
-      params = params.set('ttt', refObjectId.toString());
     }
 
     return this.http
       .get(`${environment.api().financialAssetsApi}/${financialAssetId}`, { params })
+      .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
+  }
+
+  archiveFinancialAsset(financialAssetId: number): Observable<FinancialAsset> {
+    return this.http
+      .delete(`${environment.api().financialAssetsApi}/${financialAssetId}`)
       .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
   }
 }

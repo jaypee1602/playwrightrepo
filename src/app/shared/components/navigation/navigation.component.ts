@@ -100,7 +100,7 @@ export class NavigationComponent implements OnInit {
 
   onLogout(): void {
     this.confirmDialogService
-      .open('views.dialogues.logOut', 'labels.logout', undefined, undefined, true, 'ghost')
+      .open('views.dialogues.logOut', 'labels.logout', undefined, undefined, undefined, true, 'ghost')
       .pipe(untilDestroyed(this))
       .subscribe((confirm) => {
         if (confirm) {

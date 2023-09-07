@@ -1,25 +1,20 @@
 import { Component, OnInit } from '@angular/core';
 import { State } from '@app/shared/models';
-import { ActionItemsFacadeService } from '@app/shared/services/facade';
 import {
   LanguageService,
   LoaderService,
-  NotificationService,
-  TasksNotificationsService,
+  NotificationService
 } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
 import { FormWizardService } from './shared/components/form-wizard/form-wizard.service';
 import {
-  ActionItem,
-  ActionItemStatusType,
-  ActionItemsEnum,
-  BankImportStatusesForWS,
+  BankImportStatusesForWS
 } from './shared/models/actionItems.model';
-import { FinApiService } from './shared/services/local';
+import { ActionItemsService } from './shared/services/local/action-items.service';
+import { SocketService } from './shared/services/local/socket.service';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
-import { selectActionItems } from './store/action-items/action-items.selectors';
 import { PaymentsLoad } from './store/entities/payments';
 
 @Component({
@@ -33,60 +28,22 @@ export class AppComponent implements OnInit {
     private loaderService: LoaderService,
     private languageService: LanguageService,
     private rxStompService: RxStompService,
-    private tasksNotificationsService: TasksNotificationsService,
-    private finApiService: FinApiService,
-    private actionItemsService: ActionItemsFacadeService,
     private store: Store<State>,
     private notificationService: NotificationService,
     private formWizardService: FormWizardService,
+    private actionItemsService: ActionItemsService,
+    private socketService: SocketService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
   }
 
   ngOnInit(): void {
-    this.loadAndSetActionItems();
-    this.setUpWSTopicActionItems();
-    this.setUpWSQueueWebform();
+    this.actionItemsService.loadAndSetActionItems();
+    this.socketService.setUpWSTopicActionItems();
+    this.socketService.setUpWSQueueWebform();
+    this.socketService.setUpWSQueueRenewBankLogin();
     this.setUpWSTopicBankImport();
-  }
-
-  private loadAndSetActionItems(): void {
-    this.store.select(selectActionItems).subscribe((actionItems: ActionItem[]) => {
-      actionItems.forEach((actionItem) => {
-        if (actionItem.type === ActionItemsEnum.RENEW_BANK_LOGIN) {
-          this.tasksNotificationsService.checkActionItemsBankTrigger(
-            actionItem,
-            ActionItemStatusType.created,
-          );
-        }
-      });
-    });
-    this.actionItemsService.loadActionItems();
-  }
-
-  setUpWSTopicActionItems(): void {
-    this.rxStompService.watch('/topic/actionItems').subscribe((message: Message) => {
-      try {
-        const response: { actionItem: ActionItem; type: ActionItemStatusType } = JSON.parse(message.body);
-        if (response.actionItem.type === ActionItemsEnum.RENEW_BANK_LOGIN) {
-          this.tasksNotificationsService.checkActionItemsBankTrigger(response.actionItem, response.type);
-        }
-      } catch {
-        throwError(() => "Response body isn't Json type");
-      }
-    });
-  }
-
-  setUpWSQueueWebform(): void {
-    this.rxStompService.watch('/queue/webForm').subscribe((message: Message) => {
-      try {
-        const response: { webFormUrl: string } = JSON.parse(message.body);
-        this.finApiService.redirectToWebForm(response.webFormUrl, true);
-      } catch {
-        throwError(() => "Response body isn't Json type");
-      }
-    });
   }
 
   setUpWSTopicBankImport(): void {

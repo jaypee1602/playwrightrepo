@@ -43,7 +43,7 @@
                   formControlName="taxBookingAccountId"
                   [label]="('journalEntry.vat' | translate) + '%'"
                   [refObjectType]="refObjectType"
-                  [taxGroupType]="isApplicableForReverseCharge && 
+                  [taxGroupType]="isApplicableForReverseCharge &&
                     isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
                   (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(position?.controls)"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
@@ -108,7 +108,7 @@
           formControlName="isAdvanced"
           color="primary"
           (toggleChange)="isAdvancedToggleHandler(i)"
-          [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+          [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
             <span translate>journalEntry.advanced</span>
           </mat-slide-toggle>
           <mat-checkbox
@@ -116,6 +116,7 @@
             disableRipple
             color="primary"
             formControlName="isRecurring"
+            [disabled]="isDisabled"
             (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()"
             (change)="isRecurringCheckboxHandler($event, i)">
             <span translate>labels.recurring</span>
@@ -129,6 +130,7 @@
             disableRipple
             color="primary"
             formControlName="isRecurring"
+            [disabled]="isDisabled"
             (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()"
             [disableRipple]="true"
             (change)="isRecurringCheckboxHandler($event, i)">
