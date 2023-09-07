@@ -68,9 +68,21 @@
         >
         </do-ref-object-select-container>
 
-        <do-number-input formControlName="marketValue" class="full-width-field"
-          label="{{'financialAssets.marketValueEur' | translate}}" [decimal]="true">
-        </do-number-input>
+        <do-number-input
+          formControlName="marketValue"
+          (change)="marketValueChange($event)"
+          class="full-width-field"
+          label="{{'financialAssets.marketValueEur' | translate}}"
+          [decimal]="true"
+        ></do-number-input>
+
+        <do-number-input
+          formControlName="acquisitionValue"
+          (input)="acquisitionValueInput($event)"
+          class="full-width-field"
+          label="{{'financialAssets.purchasePriceEur' | translate}}"
+          [decimal]="true"
+        ></do-number-input>
       </div>
 
     </div>
