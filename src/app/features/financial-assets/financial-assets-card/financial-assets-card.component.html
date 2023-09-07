@@ -38,6 +38,10 @@
       <span class="item-value">{{ financialAsset.refObjectName }}</span>
     </div>
     <div class="body-item">
+      <span class="item-key" translate>financialAssets.purchasePriceEur</span>
+      <span class="item-value">{{ financialAsset.acquisitionValue | localizedCurrency }}</span>
+    </div>
+    <div class="body-item">
       <span class="item-key" translate>financialAssets.marketValueEur</span>
       <span class="item-value">{{ financialAsset.marketValue | localizedCurrency }}</span>
     </div>

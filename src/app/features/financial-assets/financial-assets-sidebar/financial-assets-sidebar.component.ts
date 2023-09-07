@@ -14,6 +14,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.selectedAssetType = asset?.type || null;
     if (asset) {
       this.financialAssetForm?.patchValue(asset);
+      this.isMarketValueManuallyChanged = true;
       this.cdr.detectChanges();
     } else {
       this.financialAssetForm?.reset();
@@ -32,6 +33,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public selectedAssetType: FinancialAssetType = null;
 
+  private isMarketValueManuallyChanged = false;
+
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
@@ -44,7 +47,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       name: ['', Validators.required],
       type: [null, Validators.required],
       marketValue: [null],
-      acquisitionValue: [null],
+      acquisitionValue: [null, Validators.required],
     });
   }
 
@@ -54,6 +57,26 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public cancelEdit(): void {
     this.clearSelectAsset.emit();
+  }
+
+  marketValueChange(event) {
+    const marketValueControl = this.financialAssetForm.get('marketValue');
+    const acquisitionValueControl = this.financialAssetForm.get('acquisitionValue');
+    const marketValue = event?.target?.value;
+
+    this.isMarketValueManuallyChanged = Boolean(marketValue);
+
+    if (!this.isMarketValueManuallyChanged && acquisitionValueControl.value) {
+      marketValueControl.setValue(acquisitionValueControl.value);
+    }
+  }
+
+  acquisitionValueInput(event) {
+    if (!this.isMarketValueManuallyChanged) {
+      const marketValueControl = this.financialAssetForm.get('marketValue');
+      const marketValue = event?.target?.value;
+      marketValueControl.setValue(marketValue);
+    }
   }
 
   public changeAssetType(type: FinancialAssetType) {
