@@ -21,12 +21,12 @@ export class AppComponent implements OnInit {
   constructor(
     private loaderService: LoaderService,
     private languageService: LanguageService,
-    private actionItemsService: ActionItemsService,
-    private socketService: SocketService,
     private rxStompService: RxStompService,
     private store: Store<State>,
     private notificationService: NotificationService,
     private formWizardService: FormWizardService,
+    private actionItemsService: ActionItemsService,
+    private socketService: SocketService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
