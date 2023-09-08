@@ -21,6 +21,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
 
+### Fixed
+- fix: workflow: deletion of multiple positions is impossible [DWA-1036]
+
+## [3.20.2] - 2023-09-08
+### Fixed
+- fix: change deploy.sh file location [release-v3.20.2]
+
 ## [3.20.1] - 2023-09-08
 ### Internal
 - chore: deployment automation [release-v3.20.1]
