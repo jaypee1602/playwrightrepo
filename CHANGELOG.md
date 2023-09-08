@@ -14,7 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.20.0] - 2023-08-07
+## [3.20.1] - 2023-09-08
+### Internal
+- chore: deployment automation [release-v3.20.1]
+
+
+## [3.20.0] - 2023-09-07
 
 ### Added
 - feat: as a user, I want to archive financial assets [DWA-975]
