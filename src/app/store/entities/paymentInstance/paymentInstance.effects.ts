@@ -334,6 +334,21 @@ export class PaymentInstanceEffects {
     ),
   );
 
+  deletePaymentInstanceById$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.DeletePaymentInstance),
+      switchMap(({ paymentInstanceId }) => {
+        const deleteObservables = paymentInstanceId.map((id) =>
+          this.paymentInstanceService.deletePaymentInstancesById(id),
+        );
+        return forkJoin(deleteObservables).pipe(
+          map(() => paymentInstanceAction.DeletePaymentInstanceSuccess({ paymentInstanceId })),
+          catchError((error) => of(paymentInstanceAction.DeletePaymentInstanceFail({ error }))),
+        );
+      }),
+    ),
+  );
+
   payPaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PayPaymentInstance),

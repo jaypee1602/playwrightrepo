@@ -268,7 +268,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       setTimeout(() => {
         this.selectedInfoUnit = informationUnit;
       });
-      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
+
       this.addRouteParamsToUrl(informationUnit.id, informationUnit.status);
     }
   }
@@ -470,6 +470,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.selectedInfoUnit = selectedInfoUnit;
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
+        }
+        if (this.selectedInfoUnit?.id) {
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(this.selectedInfoUnit?.id);
         }
 
         this.handleInfoUnitSelection();
