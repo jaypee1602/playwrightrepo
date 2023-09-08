@@ -34,22 +34,33 @@ jobs:
           region: eu-central-1
       - name: Build and Push Docker
         id: docker_build
-        uses: docker/build-push-action@v3
+        uses: docker/build-push-action@v4
         with:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: "318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}"
+          tags: '318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}'
+  notify-publish:
+    runs-on: ubuntu-latest
+    name: 'Notify Slack about Publish'
+    needs:
+      - build
+    steps:
       - name: Slack Notification
         uses: rtCamp/action-slack-notify@v2
         env:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
           SLACK_USERNAME: Github Webhook
+          SLACK_CHANNEL: 'releases'
           SLACK_COLOR: ${{ job.status }}
-          SLACK_ICON: https://github.githubassets.com/images/modules/logos_page/Octocat.png
-          SLACK_TITLE: "New frontend has been released: :${{ github.event.release.tag_name }}"
-          SLACK_FOOTER: ""
-          SLACK_MESSAGE: "New frontend release available: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}"
+          SLACK_ICON: https://app.do24.eu/favicon-96.png
+          SLACK_TITLE: 'Release: new frontend is available'
+          SLACK_MESSAGE: |
+            New frontend available:
+              - Tag: ${{ github.event.release.tag_name }}
+              - Image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}
+            A deployment to Staging Environment has been triggered.
+          SLACK_FOOTER: ''
 
   notify_qa_integration:
     needs: build
@@ -75,3 +86,64 @@ jobs:
           git config user.email ${{ env.GIT_USER_EMAIL }}
           git commit -am "bot: release ${{ github.event.release.tag_name }} of ${{ github.event.repository.name }}"
           git push
+  deploy-stag:
+    runs-on: ubuntu-latest
+    needs:
+      - build
+    environment: staging
+    steps:
+      - name: Checkout Frontend Repo
+        uses: actions/checkout@v3
+        with:
+          path: web-frontend
+      - name: Checkout Infra Repo
+        uses: actions/checkout@v3
+        with:
+          repository: 'Digital-Office-24/k8s-deployment'
+          path: 'k8s-deployment'
+          submodules: false
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - name: 'Prepare kubectl & helm'
+        env:
+          HELM_PACKAGE: helm-v3.10.1-linux-amd64.tar.gz
+          HELM_PACKAGE_SHA256SUM: 'c12d2cd638f2d066fec123d0bd7f010f32c643afdf288d39a4610b1f9cb32af3'
+        run: |
+          mkdir -pv "${HOME}/.kube/" "${HOME}/.local/bin/"
+          install -m 0600 "k8s-deployment/infrastructure/dev/kubeconfig_stag" "${HOME}/.kube/config"
+          install -m 0755 "k8s-deployment/infrastructure/rke-auth-helper" "${HOME}/.local/bin/rke-auth-helper"
+          curl -s -L -o "${HOME}/.local/bin/kubectl" \
+            "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+          chmod -v u+x "${HOME}/.local/bin/kubectl"
+          curl -s -L -O "https://get.helm.sh/${HELM_PACKAGE}" &&
+          echo "${HELM_PACKAGE_SHA256SUM}  ${HELM_PACKAGE}" |sha256sum -c &&
+          gzip -cd "${HELM_PACKAGE}" |tar -xvf- linux-amd64/helm &&
+          mv -vi linux-amd64/helm "${HOME}/.local/bin/"
+      - name: 'Dump tooling versions'
+        run: |
+          kubectl version --client=true --output yaml &&
+          helm version --short
+      - name: 'Deploy'
+        env:
+          NAMESPACE: do24-core
+          RELEASE: f
+          DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
+          IMAGE_VERSION: ${{ github.event.release.tag_name }}
+          ACTION: deploy
+        run: cd web-frontend && ./deployment/scripts/deploy.sh
+  notify-deploy:
+    runs-on: ubuntu-latest
+    name: 'Notify Slack about Deployment'
+    needs:
+      - deploy-stag
+    steps:
+      - name: Slack Notification
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_USERNAME: Github Webhook
+          SLACK_CHANNEL: 'deployment-activity'
+          SLACK_COLOR: ${{ job.status }}
+          SLACK_ICON: https://app.do24.eu/favicon-96.png
+          SLACK_TITLE: 'Release: new frontend has been deployed'
+          SLACK_MESSAGE: A new Frontend is available at https://stag.do24.eu/.
+          SLACK_FOOTER: ''
