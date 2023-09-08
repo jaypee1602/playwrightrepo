@@ -151,7 +151,7 @@ export const RemovePaymentInstances = createAction(
 
 export const DeletePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Delete PaymentInstance Success',
-  props<{ paymentInstanceId: number[]; infoUnitId: number; deleteAll: boolean }>(),
+  props<{ paymentInstanceId: number[]; infoUnitId?: number; deleteAll?: boolean }>(),
 );
 
 export const DeletePaymentInstanceFail = createAction(
