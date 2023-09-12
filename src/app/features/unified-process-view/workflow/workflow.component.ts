@@ -54,7 +54,7 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { StepperComponent } from '@app/shared/components/stepper/stepper.component';
 import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { FinancialAssetsFacadeService } from '@app/shared/services/local/financial-assets-facade.service';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 
 @UntilDestroy()
 @Component({

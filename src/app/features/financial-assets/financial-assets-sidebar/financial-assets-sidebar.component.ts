@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FinancialAsset, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
-import { FinancialAssetsFacadeService } from '@app/shared/services/local/financial-assets-facade.service';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 
 @Component({
   selector: 'do-financial-assets-sidebar',
