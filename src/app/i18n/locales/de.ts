@@ -839,5 +839,10 @@ export const de = {
     archived: 'Archiviert',
     active: 'Aktiv',
     emptyAssetsMessage: 'Es gibt aktuell keine Einträge.',
+    totalValue: 'Gesamtwert',
+    totalPurchasePrice: 'Koufpeis (gesamt)',
+    totalMarketValue: 'Marketwert (gesamt)',
+    totalIncreaseInValue: 'Wertzuwachs (gesamt)',
+    moreInformation: 'Mehr Informationen',
   },
 };

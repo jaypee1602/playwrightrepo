@@ -3,7 +3,7 @@ import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAsset } from '@app/shared/models';
 import { ConfirmDialogService } from '@app/shared/services/local';
-import { FinancialAssetsFacadeService } from '@app/shared/services/local/financial-assets-facade.service';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';

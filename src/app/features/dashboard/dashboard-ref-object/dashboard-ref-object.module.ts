@@ -14,6 +14,7 @@ import { MoveableWidgetsComponent } from './moveable-widgets/moveable-widgets.co
 import { WidgetsSelectorComponent } from './moveable-widgets/widgets-selector/widgets-selector.component';
 import { PartnersWidgetComponent } from './partners-widget/partners-widget.component';
 import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-object-earn-widget.component';
+import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financial-assets-widget.component';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-objec
     MoveableWidgetsComponent,
     WidgetsSelectorComponent,
     AddWidgetsDialogComponent,
+    FinancialAssetsWidgetComponent,
   ],
   exports: [
     BalanceWidgetComponent,
@@ -34,6 +36,7 @@ import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-objec
     DashboardRefObjectComponent,
     RefObjectEarnWidgetComponent,
     AssetsStructureWidgeDataComponent,
+    FinancialAssetsWidgetComponent,
   ],
   imports: [SharedModule, CardViewModule, DashboardGeneralModule, DndModule, StructureWidgetModule],
 })

@@ -1,0 +1,26 @@
+<div class="partners-widget-wrapper">
+  <do-card-view [title]="'financialAssets.financialAssetsName' | translate" [newWidget]="true">
+    <div class="total-amount">
+      <h4 class="total-amount-title" translate>financialAssets.totalValue</h4>
+      
+      <p class="total-amount-value">{{ marketValue | localizedCurrency }}</p>
+    </div>
+    <ul class="widget-content">
+      <li class="li-item">
+        <span class="li-item-name" translate>financialAssets.totalMarketValue</span>
+        <span class="li-item-value">{{ marketValue | localizedCurrency }}</span>
+      </li>
+      <li class="li-item">
+        <span class="li-item-name" translate>financialAssets.totalPurchasePrice</span>
+        <span class="li-item-value">{{ acquisitionValue | localizedCurrency }}</span>
+      </li>
+      <li class="li-item">
+        <span class="li-item-name" translate>financialAssets.totalIncreaseInValue</span>
+        <span class="li-item-value">{{ increaseInValueValue | localizedCurrency }}</span>
+      </li>
+      <li class="li-item">
+        <button class="btn btn--secondary widget-custom-button" translate>financialAssets.moreInformation</button>
+      </li>
+    </ul>
+  </do-card-view>
+</div>
