@@ -17,12 +17,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
+- feat: dashboard: financial assets widget [DWA-1076]
 
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
 
 ### Fixed
 - fix: workflow: deletion of multiple positions is impossible [DWA-1036]
+- fix: financial assets: order of market and paid prices should be reversed [DWA-1082]
 
 ## [3.20.2] - 2023-09-08
 ### Fixed
