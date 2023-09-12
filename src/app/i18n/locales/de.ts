@@ -840,7 +840,7 @@ export const de = {
     active: 'Aktiv',
     emptyAssetsMessage: 'Es gibt aktuell keine Einträge.',
     totalValue: 'Gesamtwert',
-    purchasePrice: 'Koufpeis',
+    purchasePrice: 'Kaufpreis',
     totalMarketValue: 'Marketwert gesamt',
     increaseInValue: 'Wertzuwachs',
     moreInformation: 'Mehr Informationen',
