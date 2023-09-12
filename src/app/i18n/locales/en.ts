@@ -838,7 +838,7 @@ export const en = {
     emptyAssetsMessage: 'Es gibt aktuell keine Einträge.',
     totalValue: 'Gesamtwert',
     purchasePrice: 'Kaufpreis',
-    totalMarketValue: 'Marketwert gesamt',
+    totalMarketValue: 'Marktwert gesamt',
     increaseInValue: 'Wertzuwachs',
     moreInformation: 'Mehr Informationen',
     cost: 'Kosten',
