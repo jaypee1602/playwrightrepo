@@ -18,7 +18,9 @@ export class FinancialAssetsWidgetComponent implements OnInit {
 
   public acquisitionValue = 0;
 
-  public increaseInValueValue = 0;
+  public increaseInValue = 0;
+
+  public costValue = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -39,7 +41,7 @@ export class FinancialAssetsWidgetComponent implements OnInit {
     this.getFinancialAssets$.pipe(untilDestroyed(this)).subscribe((item) => {
       this.marketValue = this.financialAssetsService.calculateMarketValue(item);
       this.acquisitionValue = this.financialAssetsService.calculateAcquisitionValue(item);
-      this.increaseInValueValue = this.financialAssetsService.calculateIncreaseInValue(
+      this.increaseInValue = this.financialAssetsService.calculateIncreaseInValue(
         this.marketValue,
         this.acquisitionValue,
       );
