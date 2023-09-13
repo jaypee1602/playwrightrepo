@@ -33,11 +33,15 @@ export class JournalEntriesApiService {
     refObjectId: number,
     page?: number,
     size?: number,
+    date?: string,
+    dateType?: string,
   ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     let params = new HttpParams();
     params = params.append('refObjectId', `${refObjectId}`);
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     page && (params = params.append('page', `${page}`));
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    date && (params = params.append(`${dateType}Month`, `${date}`));
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     size && (params = params.append('size', `${size}`));
     let JournalEntriesUrl = environment.api().journalEntriesApi;
@@ -105,5 +109,96 @@ export class JournalEntriesApiService {
   createJournalEntries(infoUnitId: number, journalEntries: JournalEntry[]): Observable<JournalEntry[]> {
     const entries = journalEntries.map((entry) => this.createJournalEntryByInfoUnitId(infoUnitId, entry));
     return zip(...entries);
+  }
+
+  getDistinctServiceDateEnds(filters): Observable<string[]> {
+    let params = new HttpParams();
+    params = params.append('refObjectId', filters.refObjectId);
+
+    if (filters.statuses) {
+      params = params.set('statuses', filters.statuses.toString());
+    }
+    if (filters?.dateRange?.fromDate) {
+      params = params.append('fromServiceDateEnd', filters?.dateRange?.fromDate);
+    }
+    if (filters?.dateRange?.toDate) {
+      params = params.append('toServiceDateEnd', filters?.dateRange?.toDate);
+    }
+    return this.http
+      .get<{ distinctDocumentDates: string[] }>(
+        `${environment.api().journalEntriesApi}/distinct-service-date-ends`,
+        {
+          params,
+        },
+      )
+      .pipe(map(({ distinctDocumentDates }) => distinctDocumentDates));
+  }
+
+  getDistinctDocumentDates(filters): Observable<string[]> {
+    let params = new HttpParams();
+    params = params.append('refObjectId', filters.refObjectId);
+
+    if (filters.statuses) {
+      params = params.set('statuses', filters.statuses.toString());
+    }
+    if (filters?.dateRange?.fromDate) {
+      params = params.append('fromDocumentDates', filters?.dateRange?.fromDate);
+    }
+    if (filters?.dateRange?.toDate) {
+      params = params.append('toDocumentDates', filters?.dateRange?.toDate);
+    }
+    return this.http
+      .get<{ distinctDocumentDates: string[] }>(
+        `${environment.api().journalEntriesApi}/distinct-document-dates`,
+        {
+          params,
+        },
+      )
+      .pipe(map(({ distinctDocumentDates }) => distinctDocumentDates));
+  }
+
+  getDistinctBookingDates(filters): Observable<string[]> {
+    let params = new HttpParams();
+    params = params.append('refObjectId', filters.refObjectId);
+
+    if (filters.statuses) {
+      params = params.set('statuses', filters.statuses.toString());
+    }
+    if (filters?.dateRange?.fromDate) {
+      params = params.append('fromBookingDate', filters?.dateRange?.fromDate);
+    }
+    if (filters?.dateRange?.toDate) {
+      params = params.append('toBookingDate', filters?.dateRange?.toDate);
+    }
+    return this.http
+      .get<{ distinctBookingDates: string[] }>(
+        `${environment.api().journalEntriesApi}/distinct-booking-dates`,
+        {
+          params,
+        },
+      )
+      .pipe(map(({ distinctBookingDates }) => distinctBookingDates));
+  }
+
+  getDistinctPreliminaryVatDates(filters): Observable<string[]> {
+    let params = new HttpParams();
+    params = params.append('refObjectId', filters.refObjectId);
+    if (filters.statuses) {
+      params = params.set('statuses', filters.statuses.toString());
+    }
+    if (filters?.dateRange?.fromDate) {
+      params = params.append('fromPreliminaryVatReturnDate', filters?.dateRange?.fromDate);
+    }
+    if (filters?.dateRange?.toDate) {
+      params = params.append('toPreliminaryVatReturnDate', filters?.dateRange?.toDate);
+    }
+    return this.http
+      .get<{ distinctPreliminaryVatReturnDates: string[] }>(
+        `${environment.api().journalEntriesApi}/distinct-preliminary-vat-return-dates`,
+        {
+          params,
+        },
+      )
+      .pipe(map(({ distinctPreliminaryVatReturnDates }) => distinctPreliminaryVatReturnDates));
   }
 }

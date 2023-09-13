@@ -56,11 +56,11 @@ export class EditBookingDialogComponent implements OnInit {
 
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
-  @Output() public next = new EventEmitter<{ id: number; isNext: boolean }>();
+  @Output() public next = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
 
-  @Output() public prev = new EventEmitter<{ id: number; isNext: boolean }>();
+  @Output() public prev = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
 
-  @Output() public tabNavigate = new EventEmitter<{ id: number; tabSelect: boolean }>();
+  @Output() public tabNavigate = new EventEmitter<{ id: number; tabSelect: boolean; index: number }>();
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -163,16 +163,16 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onNext(id: number): void {
-    this.next.emit({ id, isNext: true });
+    this.next.emit({ id, isNext: true, index: this.editBookingDialogData.index });
   }
 
   public onPrev(id: number): void {
-    this.prev.emit({ id, isNext: false });
+    this.prev.emit({ id, isNext: false, index: this.editBookingDialogData.index });
   }
 
   public selectScheduledDateTab({ tabIndex, id }): void {
     this.selectedScheduledDateTab = tabIndex;
-    this.tabNavigate.emit({ id, tabSelect: true });
+    this.tabNavigate.emit({ id, tabSelect: true, index: this.editBookingDialogData.index });
   }
 
   private getBookingAccounts(refObjectId: number): Observable<Account[]> {
@@ -196,7 +196,7 @@ export class EditBookingDialogComponent implements OnInit {
       informationUnit,
       { value: journalEntries, isFormChanged: true },
       this.partner,
-      informationUnit.status,
+      informationUnit?.status,
       isbookingsReview,
       this.deletedJournalEntries,
     );

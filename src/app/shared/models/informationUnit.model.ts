@@ -1,7 +1,7 @@
 import {
   PaymentAccountType,
   LineItem,
-  Pageable,
+  Paging,
   JournalEntry,
   PaymentInstance,
 } from '@app/shared/models/index';
@@ -23,7 +23,7 @@ export interface InformationUnit extends InformationUnitDTO {
 }
 export interface InformationUnitsResponse {
   informationUnits?: InformationUnit[];
-  pageable?: Pageable;
+  pageable?: Paging;
 }
 
 export interface Accounting extends InformationUnitAccountingDTO {
@@ -49,6 +49,8 @@ export interface LoadInfoUnitsParams {
 
 export interface EditBookingDialogData {
   dateType: string;
+  date?: string;
+  index?: number;
   refObjectId: number;
   journalEntry: JournalEntry;
   disableNextNavigation?: boolean;

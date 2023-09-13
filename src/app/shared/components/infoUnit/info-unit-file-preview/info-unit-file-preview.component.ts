@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { InformationUnit, Pageable } from '@app/shared/models';
+import { InformationUnit, Paging } from '@app/shared/models';
 import { InfoUnitService } from '@app/shared/services/local';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { untilDestroyed } from '@ngneat/until-destroy';
@@ -40,7 +40,7 @@ export class InfoUnitFilePreviewComponent {
 
   @Output() previous = new EventEmitter();
 
-  paginationData: Pageable;
+  paginationData: Paging;
 
   isFirstElementSelected: boolean;
 
@@ -55,7 +55,7 @@ export class InfoUnitFilePreviewComponent {
     this.infoUnitFacadeService
       .getInfoUnitsPagination()
       .pipe(untilDestroyed(this))
-      .subscribe((pagination: Pageable) => {
+      .subscribe((pagination: Paging) => {
         this.paginationData = pagination;
       });
   }

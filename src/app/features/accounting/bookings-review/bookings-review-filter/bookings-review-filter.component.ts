@@ -31,7 +31,8 @@ export class BookingsReviewFilterComponent implements OnInit {
   }
 
   private onFilterStatus(filters: StatusFilter): void {
-    this.filterStatus.emit(filters);
+    const result = Object.keys(filters).filter((k) => filters[k]);
+    this.filterStatus.emit(result);
   }
 
   private createFormFilter(formBuilder: FormBuilder): FormGroup {

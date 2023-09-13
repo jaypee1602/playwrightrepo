@@ -1,4 +1,4 @@
-import { Pageable } from '@app/shared/models/paging.model';
+import { Paging } from '@app/shared/models/paging.model';
 import { JournalEntry } from '@app/shared/models/journalEntry.model';
 import { components } from './openapi';
 
@@ -20,7 +20,7 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
 }
 export interface PaymentInstanceResponse {
   paymentInstances?: PaymentInstance[];
-  pageable?: Pageable;
+  pageable?: Paging;
 }
 
 export interface PaymentsTableFilter {

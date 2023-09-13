@@ -20,7 +20,7 @@ import {
   Category,
   FilterItemType,
   FilterType,
-  Pageable,
+  Paging,
 } from '@app/shared/models';
 import { FilterSelectNames, FilterNames } from '@app/shared/constants';
 import { ActivatedRoute } from '@angular/router';
@@ -234,7 +234,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     this.infoUnitFacadeService
       .getInfoUnitsPagination()
       .pipe(untilDestroyed(this))
-      .subscribe((pagination: Pageable) => {
+      .subscribe((pagination: Paging) => {
         this.totalElements = pagination?.totalElements;
         this.pageIndex = pagination?.currentPageNumber;
         this.pageSize = pagination?.pageSize;

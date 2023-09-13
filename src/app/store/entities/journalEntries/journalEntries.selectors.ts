@@ -30,6 +30,16 @@ export const getIsLoadingAssignedJournalEntry = createSelector(
 );
 export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 
+export const getJournalEntryPagingByDate = (date) =>
+  createSelector(getJournalEntriesState, (state) => {
+    return state.groupedByDate.filter((item) => item.date === date)[0]?.pageable;
+  });
+
+export const getJournalEntryGroupedByDate = (date, dateType) =>
+  createSelector(getJournalEntriesAll, (journalEntries: JournalEntry[]) => {
+    return journalEntries.filter((journalEntry) => journalEntry[dateType] === date);
+  });
+
 export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
   createSelector(
     getJournalEntriesAll,
@@ -40,8 +50,6 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
       );
       if (isJournalEntries) {
         return journalEntries
-          .filter((journalEntrie) => journalEntrie?.refObjectId === refObjectId)
-          .filter((journalEntrie) => journalEntrie[dateType])
           .map((journalEntrie) => ({
             ...journalEntrie,
             paymentInstance: entities[journalEntrie.paymentInstanceId],
@@ -66,12 +74,6 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
                 (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
               : journalEntrie,
           )
-          .filter((journalEntrie) => {
-            const date = new Date(journalEntrie[dateType]);
-            return dateRange?.fromDate
-              ? date >= dateRange?.fromDate && date <= dateRange?.toDate
-              : journalEntrie;
-          })
           .reduce((groups, journalEntrie) => {
             const date = (journalEntrie[dateType] as string).slice(0, 7);
             if (!groups[date]) {

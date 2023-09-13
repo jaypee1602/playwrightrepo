@@ -2,9 +2,10 @@ import { LanguageService } from '@app/shared/services/local';
 import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
-import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
+import { catchError, map, mergeMap, switchMap, take } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, JournalEntriesApiService } from '@app/shared/services/api';
+import { JournalEntryFacadeService } from '@app/shared/services/facade';
 import { JournalEntriesActions } from './journalEntries.actions';
 import * as paymentInstanceAction from '../paymentInstance/paymentInstance.actions';
 
@@ -87,25 +88,41 @@ export class JournalEntriesEffects {
   loadJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoad),
-      mergeMap(({ infoUnitId, refObjectId, page, size }) => {
+      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup }) => {
         const getHandler = () => {
           if (infoUnitId) {
             return this.journalEntriesApiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
           }
           if (refObjectId) {
-            return this.journalEntriesApiService.getJournalEntriesByRefObjectId(refObjectId, page, size);
+            return this.journalEntriesApiService.getJournalEntriesByRefObjectId(
+              refObjectId,
+              page,
+              size,
+              date,
+              dateType,
+            );
           }
           return this.journalEntriesApiService.getAllJournalEntries();
         };
         return getHandler().pipe(
-          map(({ journalEntries, pageable }) =>
-            JournalEntriesActions.JournalEntriesLoadSuccess({
+          map(({ journalEntries, pageable }) => {
+            if (clearGroup) {
+              this.journalEntryFacadeService.removeJournalEntriesByGroupDate(date);
+              this.journalEntryFacadeService
+                .getJournalEntriesByDate(date, dateType)
+                .pipe(take(1))
+                .subscribe((journalEntriesByDate) => {
+                  this.journalEntryFacadeService.deleteJournalEntriesSuccess(
+                    journalEntriesByDate.map((journalEntry) => journalEntry.id),
+                  );
+                });
+            }
+            return JournalEntriesActions.JournalEntriesLoadSuccess({
               journalEntries,
               pageable,
-              infoUnitId,
-              refObjectId,
-            }),
-          ),
+              date,
+            });
+          }),
           catchError((error) => of(JournalEntriesActions.JournalEntriesLoadFail({ error }))),
         );
       }),
@@ -242,6 +259,7 @@ export class JournalEntriesEffects {
   constructor(
     private actions$: Actions,
     private journalEntriesApiService: JournalEntriesApiService,
+    private journalEntryFacadeService: JournalEntryFacadeService,
     private refObjectsApiService: RefObjectsApiService,
     private utilsService: UtilsService,
     private languageService: LanguageService,
