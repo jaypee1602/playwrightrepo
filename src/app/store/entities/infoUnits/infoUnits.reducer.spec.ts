@@ -56,7 +56,7 @@ describe('RefObject Reducer', () => {
       const state = InfoUnitsReducer(
         initialState,
         InfoUnitsActions.loadInfoUnitsSuccess({
-          infoUnits: { informationUnits: [infoUnit], Paging: null },
+          infoUnits: { informationUnits: [infoUnit], pageable: null },
         }),
       );
       expect(state).toEqual({
@@ -73,6 +73,7 @@ describe('RefObject Reducer', () => {
         entities: {},
         ids: [],
         isBumped: false,
+        pagination: null,
       });
     });
   });
@@ -101,6 +102,7 @@ describe('RefObject Reducer', () => {
         entities: {},
         ids: [],
         isBumped: true,
+        pagination: null,
       });
     });
   });
@@ -135,6 +137,7 @@ describe('RefObject Reducer', () => {
         selectedInfoUnit: updatedInfoUnit,
         ids: [...state.ids],
         isBumped: false,
+        pagination: null,
       });
     });
   });
