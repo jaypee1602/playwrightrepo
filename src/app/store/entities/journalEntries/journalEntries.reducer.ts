@@ -9,6 +9,7 @@ export interface JournalEntriesState extends EntityState<JournalEntry> {
   exportContainers: JournalEntryExportContainer[];
   isLoadingAssignedJournalEntry: boolean;
   pageable: Paging;
+  groupedByDate: { date: string; pageable: Paging }[];
 }
 export const adapter: EntityAdapter<JournalEntry> = createEntityAdapter<JournalEntry>();
 export const initialState: JournalEntriesState = adapter.getInitialState({
@@ -17,6 +18,7 @@ export const initialState: JournalEntriesState = adapter.getInitialState({
   exportContainers: null,
   isLoadingAssignedJournalEntry: false,
   pageable: null,
+  groupedByDate: [],
 });
 
 const reducer = createReducer(
@@ -28,8 +30,23 @@ const reducer = createReducer(
   on(JournalEntriesActions.CreateNewJournalEntriesSuccess, (state, { journalEntries }) =>
     adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
   ),
-  on(JournalEntriesActions.JournalEntriesLoadSuccess, (state, { journalEntries, pageable }) =>
-    adapter.setAll(journalEntries, { ...state, isLoading: false, pageable }),
+  on(JournalEntriesActions.RemoveJournalEntriesByGroupDate, (state, { date }) => ({
+    ...state,
+    groupedByDate: state.groupedByDate.filter((item) => item.date !== date),
+  })),
+  on(JournalEntriesActions.JournalEntriesLoadSuccess, (state, { journalEntries, pageable, date }) =>
+    adapter.addMany(journalEntries, {
+      ...state,
+      isLoading: false,
+      pageable,
+      groupedByDate: [
+        ...state.groupedByDate,
+        {
+          date,
+          pageable,
+        },
+      ],
+    }),
   ),
   on(JournalEntriesActions.JournalEntriesLoadFail, (state) => ({
     ...state,

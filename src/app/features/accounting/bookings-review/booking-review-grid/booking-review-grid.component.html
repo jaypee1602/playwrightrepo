@@ -311,14 +311,17 @@
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row
-      *matRowDef="let row; columns: displayedColumns;"
-      (click)="onEditBooking(row)">
+      *matRowDef="let row; columns: displayedColumns;let i = index;"
+      (click)="onEditBooking(row, i)">
     </tr>
   </table>
 
   <mat-paginator
     showFirstLastButtons
     [pageSizeOptions]="[10, 20, 50, 100]"
+    [pageIndex]="pagination?.currentPageNumber"
+    [pageSize]="pagination?.pageSize"
+    [length]="pagination?.totalElements"
     class="mat-paginator-sticky styled-paginator">
   </mat-paginator>
 

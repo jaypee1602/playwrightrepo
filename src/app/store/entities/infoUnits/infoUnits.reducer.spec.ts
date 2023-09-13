@@ -56,7 +56,7 @@ describe('RefObject Reducer', () => {
       const state = InfoUnitsReducer(
         initialState,
         InfoUnitsActions.loadInfoUnitsSuccess({
-          infoUnits: { informationUnits: [infoUnit], pageable: null },
+          infoUnits: { informationUnits: [infoUnit], Paging: null },
         }),
       );
       expect(state).toEqual({

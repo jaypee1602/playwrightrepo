@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { Categories, Pageable, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
+import { Categories, Paging, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
 import { merge, Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSort } from '@angular/material/sort';
@@ -39,7 +39,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     }
   }
 
-  @Input() set paging(paging: Pageable) {
+  @Input() set paging(paging: Paging) {
     if (paging) {
       this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
     }
