@@ -811,17 +811,27 @@ export const es = {
   },
   financialAssets: {
     financialAssetsName: 'Vermögenswerte',
-    myAssets: 'Meine Vermögenswerte',
+    myAssets: 'Vermögenswerte',
     sidebarTitle: 'Neuen Vermögenswert anlegen',
     assetType: 'Vermögenstyp',
     assignedTo: 'Zugeordnet zu',
-    assignTo: 'Zourden zu',
+    assignTo: 'Zuordnen zu',
     marketValueEur: 'Marktwert (EUR)',
+    purchasePriceEur: 'Kaufpreis (EUR)',
     type: 'Typ',
     vehicle: 'Fahrzeug',
     jewelry: 'Schmuck',
     preciousMetals: 'Edelmetalle',
     artwork: 'Kunst',
     otherAsset: 'Sonstiger Vermögenswert',
+    archiveConfirmTitle: 'Willst du den Vermögenswert wirklich archivieren?',
+    archiveConfirmTextContent: `
+      Die Informationen der Vermögenswerte werden auf
+      der Archiv Seite abgelegt und können weiterhin eingesehen werden.
+      \n Der Vermögenswert wird für die Buchhaltung und Verwaltung deaktiviert.`,
+    archive: 'Archivieren',
+    archived: 'Archiviert',
+    active: 'Aktiv',
+    emptyAssetsMessage: 'Es gibt aktuell keine Einträge.',
   },
 };

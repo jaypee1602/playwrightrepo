@@ -1,14 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { LoaderService, TasksNotificationsService, LanguageService } from '@app/shared/services/local';
 import { State } from '@app/shared/models';
+import { LanguageService, LoaderService, NotificationService } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
-import { ActionItemsFacadeService } from '@app/shared/services/facade';
-import { ActionItem, ActionItemStatusType, ActionItemsEnum } from './shared/models/actionItems.model';
-import { FinApiService } from './shared/services/local';
-import { selectActionItems } from './store/action-items/action-items.selectors';
+import { FormWizardService } from './shared/components/form-wizard/form-wizard.service';
+import { BankImportStatusesForWS } from './shared/models/actionItems.model';
+import { ActionItemsService } from './shared/services/local/action-items.service';
+import { SocketService } from './shared/services/local/socket.service';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
+import { PaymentsLoad } from './store/entities/payments';
 
 @Component({
   selector: 'do-root',
@@ -21,53 +22,39 @@ export class AppComponent implements OnInit {
     private loaderService: LoaderService,
     private languageService: LanguageService,
     private rxStompService: RxStompService,
-    private tasksNotificationsService: TasksNotificationsService,
-    private finApiService: FinApiService,
-    private actionItemsService: ActionItemsFacadeService,
     private store: Store<State>,
+    private notificationService: NotificationService,
+    private formWizardService: FormWizardService,
+    private actionItemsService: ActionItemsService,
+    private socketService: SocketService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
   }
 
   ngOnInit(): void {
-    this.loadAndSetActionItems();
-    this.setUpWSTopicActionItems();
-    this.setUpWSQueueWebform();
+    this.actionItemsService.loadAndSetActionItems();
+    this.socketService.setUpWSTopicActionItems();
+    this.socketService.setUpWSQueueWebform();
+    this.socketService.setUpWSQueueRenewBankLogin();
+    this.setUpWSTopicBankImport();
   }
 
-  private loadAndSetActionItems(): void {
-    this.store.select(selectActionItems).subscribe((actionItems: ActionItem[]) => {
-      actionItems.forEach((actionItem) => {
-        if (actionItem.type === ActionItemsEnum.RENEW_BANK_LOGIN) {
-          this.tasksNotificationsService.checkActionItemsBankTrigger(
-            actionItem,
-            ActionItemStatusType.created,
-          );
-        }
-      });
-    });
-    this.actionItemsService.loadActionItems();
-  }
-
-  setUpWSTopicActionItems(): void {
-    this.rxStompService.watch('/topic/actionItems').subscribe((message: Message) => {
+  setUpWSTopicBankImport(): void {
+    this.rxStompService.watch('/topic/bankImport').subscribe((message: Message) => {
       try {
-        const response: { actionItem: ActionItem; type: ActionItemStatusType } = JSON.parse(message.body);
-        if (response.actionItem.type === ActionItemsEnum.RENEW_BANK_LOGIN) {
-          this.tasksNotificationsService.checkActionItemsBankTrigger(response.actionItem, response.type);
-        }
-      } catch {
-        throwError(() => "Response body isn't Json type");
-      }
-    });
-  }
+        const response: { internalIds: number[]; status: BankImportStatusesForWS } = JSON.parse(message.body);
 
-  setUpWSQueueWebform(): void {
-    this.rxStompService.watch('/queue/webForm').subscribe((message: Message) => {
-      try {
-        const response: { webFormUrl: string } = JSON.parse(message.body);
-        this.finApiService.redirectToWebForm(response.webFormUrl, true);
+        switch (response.status) {
+          case BankImportStatusesForWS.imported:
+          case BankImportStatusesForWS.synced:
+            this.store.dispatch(PaymentsLoad());
+            this.formWizardService.banksAreImporting$.next(false);
+            this.notificationService.closeBankRequestNotification(true);
+            break;
+          default:
+            break;
+        }
       } catch {
         throwError(() => "Response body isn't Json type");
       }

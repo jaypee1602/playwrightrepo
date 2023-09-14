@@ -46,6 +46,8 @@ export class EditBookingDialogComponent implements OnInit {
 
   public sourceTypes: typeof JournalEntrySourceType;
 
+  public isLoadingJournalEntries$: Observable<boolean>;
+
   private deletedJournalEntries: JournalEntry[] = [];
 
   @ViewChild(MonthTabsComponent) public monthTabsComponent: MonthTabsComponent;
@@ -81,6 +83,7 @@ export class EditBookingDialogComponent implements OnInit {
     this.partner = this.getPartner(informationUnit?.partnerId);
     this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
+    this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
   }
 
   public editJornalEntries(): void {

@@ -35,8 +35,11 @@ export class JournalEntriesApiService {
     size?: number,
     date?: string,
     dateType?: string,
+    statuses?: string[],
   ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     let params = new HttpParams();
+    params = params.append('status', `${statuses.toString()}`);
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     params = params.append('refObjectId', `${refObjectId}`);
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     page && (params = params.append('page', `${page}`));

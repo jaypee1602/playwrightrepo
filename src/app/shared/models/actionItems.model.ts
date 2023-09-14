@@ -19,3 +19,8 @@ export enum ActionItemStatusType {
   created = 'CREATED',
   resolved = 'RESOLVED',
 }
+
+export enum BankImportStatusesForWS {
+  imported = 'IMPORTED',
+  synced = 'SYNCED',
+}

@@ -21,7 +21,7 @@ export class BookingsReviewFilterComponent implements OnInit {
     this.onFiltersChanges(this.formFilter);
   }
 
-  public setActiveFilter(filterName: 'review' | 'reviewed' | 'exported'): void {
+  public setActiveFilter(filterName: 'CREATED' | 'REVIEWED' | 'EXPORTED'): void {
     this.formFilter.controls[filterName].setValue(true);
     this.onFilterStatus(this.formFilter.value);
   }
@@ -37,9 +37,9 @@ export class BookingsReviewFilterComponent implements OnInit {
 
   private createFormFilter(formBuilder: FormBuilder): FormGroup {
     return formBuilder.group({
-      review: [true],
-      reviewed: [false],
-      exported: [false],
+      CREATED: [true],
+      REVIEWED: [false],
+      EXPORTED: [false],
     });
   }
 }

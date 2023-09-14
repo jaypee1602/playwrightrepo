@@ -133,9 +133,10 @@ export class InformationUnitsApiService {
     min?: string,
     max?: string,
     infoUnitId?: string | number,
-  ): Observable<InformationUnitsResponse> {
+    pageSize = 10,
+  ): Observable<{ pageNumber?: number }> {
     let params = new HttpParams();
-    params = params.set('size', 10);
+    params = params.set('size', pageSize);
     if (min?.toString()) {
       params = params.set('minStatus', min.toString());
     }
@@ -145,6 +146,6 @@ export class InformationUnitsApiService {
     if (infoUnitId) {
       params = params.set('infoUnitId', infoUnitId.toString());
     }
-    return this.http.get(`${environment.api().informationUnitsApi}/${infoUnitId}/page`, { params });
+    return this.http.get(`${environment.api().informationUnitsApi}/${infoUnitId}/page-number`, { params });
   }
 }

@@ -8,12 +8,19 @@
 
         <h2 class="main-title">{{ selectedAsset.name }}</h2>
 
+        <button
+          *ngIf="!selectedAsset.archived"
+          mat-icon-button
+          class="btn icon-only icon-button-custom"
+          (click)="archiveFinancialAsset()"
+        >
+          <i class="mi-archive"></i>
+        </button>
       </ng-template>
     </div>
 
-
     <div class="asset-types">
-      <h3 class="asset-type-title">{{ 'financialAssets.assetType' | translate }}:</h3>
+      <h3 class="asset-type-title">{{ 'financialAssets.assetType' | translate }}*:</h3>
 
       <div class="asset-blocks-wrapper">
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.VEHICLE}"
@@ -45,8 +52,8 @@
       </div>
 
       <div class="asset-inputs-wrapper">
-        <mat-form-field appearance="outline" class="full-width-field">
-          <mat-label><span translate>basicEntities.name</span></mat-label>
+        <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+          <mat-label><span translate>basicEntities.name</span>*</mat-label>
           <input matInput formControlName="name">
         </mat-form-field>
 
@@ -55,26 +62,38 @@
           [forceFloatLabel]="true"
           appearance="outline"
           [isEmptyValue]="false"
-          title="{{'financialAssets.assignTo' | translate}} *"
+          title="{{'financialAssets.assignTo' | translate}}*"
           [selectedId]="financialAssetForm.get('refObjectId').value"
           (selectRefObject)="onSelectRefObject($event?.id)"
         >
         </do-ref-object-select-container>
 
-        <do-number-input formControlName="marketValue" class="full-width-field"
-          label="{{'financialAssets.marketValueEur' | translate}}" [decimal]="true">
-        </do-number-input>
+        <do-number-input
+          formControlName="marketValue"
+          (change)="marketValueChange($event)"
+          class="full-width-field"
+          label="{{'financialAssets.marketValueEur' | translate}}"
+          [decimal]="true"
+        ></do-number-input>
+
+        <do-number-input
+          formControlName="acquisitionValue"
+          (input)="acquisitionValueInput($event)"
+          class="full-width-field"
+          label="{{'financialAssets.purchasePriceEur' | translate}}*"
+          [decimal]="true"
+        ></do-number-input>
       </div>
 
     </div>
   </div>
   <div class="action-buttons">
-    <button *ngIf="selectedAsset" class="btn btn--primary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
+    <button *ngIf="selectedAsset" class="btn btn--secondary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
       translate>
       actions.cancel
     </button>
 
-    <button *ngIf="!selectedAsset" class="btn btn--primary medium" [disabled]="!financialAssetForm.dirty"
+    <button *ngIf="!selectedAsset" class="btn btn--secondary medium" [disabled]="!financialAssetForm.dirty"
       (click)="resetForm()" translate>
       actions.reset
     </button>

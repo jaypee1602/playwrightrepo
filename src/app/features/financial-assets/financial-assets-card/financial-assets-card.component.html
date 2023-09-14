@@ -1,4 +1,9 @@
-<div *ngIf="financialAsset" class="financial-asset-card" [ngClass]="{'selected': isSelected}">
+<div *ngIf="financialAsset"
+  class="financial-asset-card"
+  [ngClass]="{'selected': isSelected, 'active-cards': !financialAsset.archived}"
+  (click)="onEditClick()"
+>
+  <div *ngIf="financialAsset.archived" class="asset-card-bg"></div>
   <div class="asset-card-head">
     <h2
       class="asset-card-title"
@@ -10,7 +15,15 @@
     </h2>
 
     <div class="actions">
-      <button mat-icon-button class="btn icon-only" (click)="onEditClick()">
+      <button 
+        *ngIf="!financialAsset?.archived"
+        mat-icon-button class="btn icon-only"
+        (click)="archiveFinancialAsset()"
+      >
+        <i class="mi-archive"></i>
+      </button>
+
+      <button *ngIf="!financialAsset.archived" mat-icon-button class="btn icon-only">
         <i class="mi-edit"></i>
       </button>
     </div>
@@ -23,6 +36,10 @@
     <div class="body-item">
       <span class="item-key" translate>financialAssets.assignedTo</span>
       <span class="item-value">{{ financialAsset.refObjectName }}</span>
+    </div>
+    <div class="body-item">
+      <span class="item-key" translate>financialAssets.purchasePriceEur</span>
+      <span class="item-value">{{ financialAsset.acquisitionValue | localizedCurrency }}</span>
     </div>
     <div class="body-item">
       <span class="item-key" translate>financialAssets.marketValueEur</span>

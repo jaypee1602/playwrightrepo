@@ -65,7 +65,7 @@ export class BookingsReviewComponent implements OnInit {
 
   public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
 
-  public filterStatus: string[] = ['review'];
+  public filterStatus: string[] = ['CREATED'];
 
   public groupedJournalEntries: {
     date: string;
@@ -148,8 +148,8 @@ export class BookingsReviewComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
-    this.bookingsReviewFilter.setActiveFilter('review');
-    this.bookingsReviewFilter.setActiveFilter('reviewed');
+    this.bookingsReviewFilter.setActiveFilter('CREATED');
+    this.bookingsReviewFilter.setActiveFilter('REVIEWED');
   }
 
   public onEditBooking(
@@ -262,9 +262,6 @@ export class BookingsReviewComponent implements OnInit {
             index: newIndex,
             paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
           };
-          if (tabSelect) {
-            // this.journalEntryFacadeService.loadJournalEntries({});
-          }
         }
       });
   }
@@ -291,6 +288,7 @@ export class BookingsReviewComponent implements OnInit {
     statuses: string[];
     dateRange: { fromDate: Date; toDate: Date };
   }) {
+    this.journalEntryFacadeService.clearGroupedJournalEntries();
     this.journalEntryFacadeService
       .getGroupedJournalEntriesDates(filters)
       .pipe(untilDestroyed(this))
@@ -300,6 +298,7 @@ export class BookingsReviewComponent implements OnInit {
           this.journalEntryFacadeService.loadJournalEntries({
             dateType: filters.dateType,
             refObjectId: filters.refObjectId,
+            statuses: this.filterStatus,
             date,
             page: 0,
             size: 10,

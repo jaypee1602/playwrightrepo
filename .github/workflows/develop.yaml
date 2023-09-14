@@ -99,14 +99,10 @@ jobs:
         env:
           NAMESPACE: do24-core
           RELEASE: f
-          VALUES_SUFFIX: dev
           DO24_K8S_TOKEN: ${{ secrets.DO24_K8S_TOKEN }}
-        run: |
-          helm upgrade --install --namespace "${NAMESPACE}" \
-            --atomic --debug --timeout 5m0s \
-            --values "web-frontend/deployment/helm/values-${VALUES_SUFFIX}.yaml" \
-            --set image.version="snapshot-${{ github.sha }}" \
-            "${RELEASE}" web-frontend/deployment/helm/
+          IMAGE_VERSION: 'snapshot-${{ github.sha }}'
+          ACTION: deploy
+        run: cd web-frontend && ./deployment/scripts/deploy.sh
   notify-deploy:
     runs-on: ubuntu-latest
     name: 'Notify Slack about Deployment'

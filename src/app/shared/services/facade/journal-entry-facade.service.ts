@@ -21,6 +21,7 @@ declare interface JournalEntryQueryDescriptor {
   size?: number;
   date?: string;
   dateType?: string;
+  statuses?: string[];
 }
 
 @Injectable({
@@ -109,6 +110,10 @@ export class JournalEntryFacadeService {
         }),
       );
     });
+  }
+
+  clearGroupedJournalEntries(): void {
+    this.store.dispatch(EntityActions.JournalEntriesActions.ClearGroupedJournalEntries());
   }
 
   public getFilteredJournalEntry(filters: {

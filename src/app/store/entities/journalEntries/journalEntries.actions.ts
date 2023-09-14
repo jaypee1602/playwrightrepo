@@ -12,8 +12,11 @@ export const JournalEntriesLoad = createAction(
     date?: string;
     dateType?: string;
     clearGroup?: boolean;
+    statuses?: string[];
   }>(),
 );
+
+export const ClearGroupedJournalEntries = createAction('[Journal Entries API] Clear Grouped Journal Entries');
 
 export const JournalEntriesLoadSuccess = createAction(
   '[Journal Entries API] Load JournalEntries Success',
@@ -192,6 +195,7 @@ export const JournalEntriesActions = {
   UpdateJournalEntrySuccess,
   UpdateJournalEntryFail,
   RemoveJournalEntriesByGroupDate,
+  ClearGroupedJournalEntries,
   DeleteJournalEntries,
   DeleteJournalEntriesSuccess,
   DeleteJournalEntriesFail,

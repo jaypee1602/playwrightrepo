@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { EntityActions } from '@app/store/entities';
 import { ConfirmDialogService, RefObjectService } from '@app/shared/services/local';
 import { Store } from '@ngrx/store';
@@ -12,6 +12,7 @@ import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
 import { MatchingFacadeService } from '@app/features/bank-accounting/matching/matching-facade.service';
 import { getTransactionAssignsAll } from '@app/store/entities/transactionAssigns';
 
+@UntilDestroy()
 @Component({
   selector: 'do-transaction-assign',
   templateUrl: './transaction-assign.component.html',

@@ -13,6 +13,7 @@ import {
 import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { RefObject } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local';
+import { BehaviorSubject } from 'rxjs';
 import { FormWizardComponent } from './form-wizard.component'; // eslint-disable-line
 
 @Injectable({
@@ -26,6 +27,8 @@ export class FormWizardService {
   public dialogRef: MatDialogRef<FormWizardComponent>;
 
   public currentStep: string;
+
+  public banksAreImporting$ = new BehaviorSubject<boolean>(this.getBankImportingState());
 
   constructor(private dialog: MatDialog, private storeService: LocalStoreService) {
     this.currentStep = this.getStep();
