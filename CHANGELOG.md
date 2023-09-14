@@ -20,6 +20,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: implements pagination for booking review page [DWA-953]
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
 
+### Removed
+- feat: remove permission by category [DWA-1085]
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
 
