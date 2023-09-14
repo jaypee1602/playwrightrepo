@@ -17,11 +17,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
-- feat: dashboard: financial assets widget [DWA-1076]
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
 
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
+
+## [3.21.0] - 2023-09-14
+### Added
+- feat: dashboard: financial assets widget [DWA-1076]
 
 ### Fixed
 - fix: workflow: deletion of multiple positions is impossible [DWA-1036]
