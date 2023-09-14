@@ -9,14 +9,13 @@
     </mat-form-field>
   </span>
   <span class="date-item">
-    <mat-form-field class="date-field styled-field date-range-start" appearance="outline">
+    <mat-form-field class="date-field styled-field" appearance="outline">
       <mat-date-range-input [rangePicker]="picker">
         <input
           matStartDate
           matInput
-          placeholder="{{ 'labels.from' | translate }}"
+          placeholder="{{ 'views.infoUnitGrid.date' | translate }}"
           formControlName="fromDate"
-          [maxLength]="7"
           (dateChange)="startDateChange($event)">
           <input
             matEndDate
@@ -28,30 +27,8 @@
       <mat-datepicker-toggle matSuffix [for]="picker">
         <i matDatepickerToggleIcon class="mi-calendar"></i>
       </mat-datepicker-toggle>
-    </mat-form-field>
-    <hr class="range-dates-divider">
-    <mat-form-field class="date-field styled-field date-range-end" appearance="outline">
-      <mat-date-range-input [rangePicker]="picker">
-        <input
-        matStartDate
-        matInput
-        formControlName="fromDate"
-        (dateChange)="startDateChange($event)">
-          <input
-            matEndDate
-            matInput
-            placeholder="{{ 'labels.to' | translate }}"
-            [min]="dateForm.controls.fromDate.value"
-            formControlName="toDate"
-            [maxLength]="7"
-            (dateChange)="endDateChange($event)">
-      </mat-date-range-input>
-      <mat-datepicker-toggle matSuffix [for]="picker">
-        <i matDatepickerToggleIcon class="mi-calendar"></i>
-      </mat-datepicker-toggle>
       <mat-date-range-picker #picker>
       </mat-date-range-picker>
     </mat-form-field>
-
   </span>
 </form>
