@@ -1,0 +1,47 @@
+:host {
+  width: 100%;
+}
+
+.title {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+
+  & > .arrow-left-icon {
+    color: #04403D;
+    font-size: 22px;
+    line-height: 24px;
+  }
+
+  & > h2 {
+    font-size: 20px;
+    line-height: 30px;
+    letter-spacing: 0.1;
+    color: #022624;
+    margin-bottom: 0;
+  }
+}
+
+.no-assets-title {
+  color: #04403D;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-top: 32px;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.financial-assets-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.apply-custom-grid-for-few-items {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 450px));
+}
