@@ -27,6 +27,9 @@ const reducer = createReducer(
     ...state,
     isLoading: true,
   })),
+  on(JournalEntriesActions.ClearGroupedJournalEntries, (state) =>
+    adapter.removeAll({ ...state, isLoading: false }),
+  ),
   on(JournalEntriesActions.CreateNewJournalEntriesSuccess, (state, { journalEntries }) =>
     adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
   ),
