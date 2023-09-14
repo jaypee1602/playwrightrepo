@@ -7,6 +7,7 @@ import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-re
 import { DasboardGeneralResolver } from './dashboard-general/dashboard-general.resolver';
 import { DasboardRefObjectResolver } from './dashboard-ref-object/dashboard-ref-object.resolver';
 import { DashboardRefObjectDeactivateGuard } from './dashboard-ref-object/dashboard-ref-object.deactivate.guard';
+import { FinancialAssetsWrapperComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component';
 
 const routes: Routes = [
   {
@@ -14,15 +15,19 @@ const routes: Routes = [
     component: DashboardComponent,
     children: [
       {
-        path: '',
-        component: DashboardGeneralComponent,
-        resolve: { data: DasboardGeneralResolver },
+        path: ':id/financial-assets',
+        component: FinancialAssetsWrapperComponent,
       },
       {
         path: ':id',
         component: DashboardRefObjectComponent,
         canDeactivate: [DashboardRefObjectDeactivateGuard],
         resolve: { data: DasboardRefObjectResolver },
+      },
+      {
+        path: '',
+        component: DashboardGeneralComponent,
+        resolve: { data: DasboardGeneralResolver },
       },
     ],
   },
