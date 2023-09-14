@@ -5,7 +5,7 @@ import {
   Categories,
   InfoUnitStatusString,
   Matching,
-  Pageable,
+  Paging,
   PaymentInstance,
   RefObject,
   TransactionAugmented,
@@ -42,7 +42,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public matchings$: Observable<Matching[]>;
 
-  public pagination$: Observable<Pageable>;
+  public pagination$: Observable<Paging>;
 
   public selectedPaymentInstances: PaymentInstance[];
 

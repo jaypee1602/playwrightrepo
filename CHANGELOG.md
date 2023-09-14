@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
+- feat: implements pagination for booking review page [DWA-953]
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
 
 ### Security

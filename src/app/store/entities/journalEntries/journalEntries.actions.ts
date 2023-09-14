@@ -4,12 +4,29 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 export const JournalEntriesLoad = createAction(
   '[Journal Entries API] Load JournalEntries',
-  props<{ infoUnitId?: number; refObjectId?: number; page?: number; size?: number }>(),
+  props<{
+    infoUnitId?: number;
+    refObjectId?: number;
+    page?: number;
+    size?: number;
+    date?: string;
+    dateType?: string;
+    clearGroup?: boolean;
+    statuses?: string[];
+  }>(),
 );
+
+export const ClearGroupedJournalEntries = createAction('[Journal Entries API] Clear Grouped Journal Entries');
 
 export const JournalEntriesLoadSuccess = createAction(
   '[Journal Entries API] Load JournalEntries Success',
-  props<{ journalEntries: JournalEntry[]; pageable?: Paging; infoUnitId?: number; refObjectId?: number }>(),
+  props<{
+    journalEntries: JournalEntry[];
+    pageable?: Paging;
+    infoUnitId?: number;
+    refObjectId?: number;
+    date?: string;
+  }>(),
 );
 
 export const JournalEntriesLoadFail = createAction(
@@ -30,6 +47,11 @@ export const UpdateJournalEntrySuccess = createAction(
 export const UpdateJournalEntryFail = createAction(
   '[Journal Entries API] Update Journal Entry Fail',
   props<{ error: HttpErrorResponse }>(),
+);
+
+export const RemoveJournalEntriesByGroupDate = createAction(
+  '[Journal Entries API] Update Journal Entries Group Pagination',
+  props<{ date: string }>(),
 );
 
 export const DeleteJournalEntries = createAction(
@@ -172,6 +194,8 @@ export const JournalEntriesActions = {
   UpdateJournalEntry,
   UpdateJournalEntrySuccess,
   UpdateJournalEntryFail,
+  RemoveJournalEntriesByGroupDate,
+  ClearGroupedJournalEntries,
   DeleteJournalEntries,
   DeleteJournalEntriesSuccess,
   DeleteJournalEntriesFail,

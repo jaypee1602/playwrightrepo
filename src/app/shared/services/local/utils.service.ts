@@ -193,6 +193,19 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date to Year and month with leading zero
+   * @param dateString - ISO date string
+   * return YYYY-MM leading with zero
+   */
+  dateYearMonthLeadingZero(dateString: Date): string {
+    const date = new Date(dateString);
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    const monthZero = month.toString().padStart(2, '0');
+    return dateString ? `${year}-${monthZero}` : null;
+  }
+
+  /**
    * Converts a date string formatted as YYYY-MM-DD to YYYY-MM
    * @param dateString - YYYY-MM-DD date string
    */

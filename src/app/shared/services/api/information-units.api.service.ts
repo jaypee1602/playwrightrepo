@@ -6,7 +6,7 @@ import {
   InformationUnit,
   InformationUnitComment,
   InformationUnitsResponse,
-  Pageable,
+  Paging,
 } from '@app/shared/models';
 import { map } from 'rxjs/operators';
 import { STATUSES_LIST } from '@app/shared/constants';
@@ -77,7 +77,7 @@ export class InformationUnitsApiService {
 
     return this.http
       .get(environment.api().informationUnitsApi, { params })
-      .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Pageable }) => data));
+      .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Paging }) => data));
   }
 
   getInformationUnitById(id: string | number): Observable<InformationUnit> {
