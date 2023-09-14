@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.21.0] - 2023-09-14
+### Fixed
+- fix: workflow: deletion of multiple positions is impossible [DWA-1036]
+
 ## [3.20.2] - 2023-09-08
 ### Fixed
 - fix: change deploy.sh file location [release-v3.20.2]
