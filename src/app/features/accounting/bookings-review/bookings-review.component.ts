@@ -105,6 +105,7 @@ export class BookingsReviewComponent implements OnInit {
       statuses: this.filterStatus,
       dateRange: this.dateRange,
     });
+    this.journalEntryFacadeService.clearGroupedJournalEntries();
     this.filterJournalEntries({
       refObjectId,
       dateType: this.dateType,
@@ -113,18 +114,17 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public selectDateType(dateType: DateTypes, refObjectId: number): void {
-    const statuses = this.filterStatus;
-    const { dateRange } = this;
+  public selectDateType(dateType: DateTypes): void {
     this.dateType = dateType;
-    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
   }
 
   public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
     this.dateRange = {
-      fromDate: this.utilsService.dateYearMonthLeadingZero(dateRange.fromDate),
-      toDate: this.utilsService.dateYearMonthLeadingZero(dateRange.toDate),
+      fromDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.fromDate),
+      toDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.toDate),
     };
+
+    this.journalEntryFacadeService.clearGroupedJournalEntries();
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
       dateType: this.dateType,
@@ -143,6 +143,7 @@ export class BookingsReviewComponent implements OnInit {
     const { dateType, dateRange } = this;
     this.filterStatus = statuses;
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
+    this.journalEntryFacadeService.clearGroupedJournalEntries();
     this.filterJournalEntries({ refObjectId, dateType, statuses, dateRange });
   }
 
@@ -288,7 +289,6 @@ export class BookingsReviewComponent implements OnInit {
     statuses: string[];
     dateRange: { fromDate: Date; toDate: Date };
   }) {
-    this.journalEntryFacadeService.clearGroupedJournalEntries();
     this.journalEntryFacadeService
       .getGroupedJournalEntriesDates(filters)
       .pipe(untilDestroyed(this))
