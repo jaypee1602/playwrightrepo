@@ -842,5 +842,6 @@ export const en = {
     increaseInValue: 'Wertzuwachs',
     moreInformation: 'Mehr Informationen',
     cost: 'Kosten',
+    currentMarketValue: 'Aktueller Marktwert',
   },
 };

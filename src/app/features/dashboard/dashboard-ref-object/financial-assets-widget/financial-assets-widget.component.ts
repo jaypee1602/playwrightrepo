@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -26,6 +27,7 @@ export class FinancialAssetsWidgetComponent implements OnInit {
     private route: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private financialAssetsService: FinancialAssetsService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -46,5 +48,9 @@ export class FinancialAssetsWidgetComponent implements OnInit {
         this.acquisitionValue,
       );
     });
+  }
+
+  public navigateToFinAssets(): void {
+    this.router.navigate([this.router.url, routesList.financialAssets]);
   }
 }

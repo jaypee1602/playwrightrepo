@@ -15,6 +15,9 @@ import { WidgetsSelectorComponent } from './moveable-widgets/widgets-selector/wi
 import { PartnersWidgetComponent } from './partners-widget/partners-widget.component';
 import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-object-earn-widget.component';
 import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financial-assets-widget.component';
+import { FinancialAssetsWrapperComponent } from './financial-assets-wrapper/financial-assets-wrapper.component';
+// eslint-disable-next-line max-len
+import { FinancialAssetsDashboardCardComponent } from './financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +31,8 @@ import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financ
     WidgetsSelectorComponent,
     AddWidgetsDialogComponent,
     FinancialAssetsWidgetComponent,
+    FinancialAssetsWrapperComponent,
+    FinancialAssetsDashboardCardComponent,
   ],
   exports: [
     BalanceWidgetComponent,
@@ -37,6 +42,8 @@ import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financ
     RefObjectEarnWidgetComponent,
     AssetsStructureWidgeDataComponent,
     FinancialAssetsWidgetComponent,
+    FinancialAssetsWrapperComponent,
+    FinancialAssetsDashboardCardComponent,
   ],
   imports: [SharedModule, CardViewModule, DashboardGeneralModule, DndModule, StructureWidgetModule],
 })
