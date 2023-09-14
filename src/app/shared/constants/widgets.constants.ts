@@ -19,6 +19,7 @@ export enum WidgetName {
   premilitaryVatReturn = 'premilitaryVatReturn',
   vendors = 'vendors',
   customers = 'customers',
+  financialAssets = 'financialAssets',
 }
 
 export const WIDGETS_LIST = [
@@ -27,6 +28,7 @@ export const WIDGETS_LIST = [
   { width: 1, type: WidgetName.bankAccountsOverview },
   { width: 1, type: WidgetName.whatHaveIEarned },
   { width: 1, type: WidgetName.assets },
+  { width: 1, type: WidgetName.financialAssets },
 ];
 
 export const WIDGETS_LIST_OLD = [
