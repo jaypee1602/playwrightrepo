@@ -3,6 +3,7 @@
   <do-assets-structure-widget *ngSwitchCase="widgetName.assets"></do-assets-structure-widget>
   <do-partners-widget *ngSwitchCase="widgetName.creditorsWidget" [partnerType]="partnerType.creditor"></do-partners-widget>
   <do-partners-widget *ngSwitchCase="widgetName.debtorsWidget" [partnerType]="partnerType.debtor"></do-partners-widget>
+  <do-financial-assets-widget *ngSwitchCase="widgetName.financialAssets"></do-financial-assets-widget>
   <do-bank-account-widget *ngSwitchCase="widgetName.bankAccountsOverview"></do-bank-account-widget>
   <div *ngSwitchDefault>Type is not supported</div>
   <ng-content></ng-content>
