@@ -34,8 +34,6 @@ interface FormattedUsersRights {
   };
 }
 
-declare type PermissionType = 'general' | 'incoming' | 'outgoing' | 'contract' | 'important';
-
 enum UsersRightsType {
   RefObjectType = 'refObjectRights',
   PaymentAccountType = 'paymentAccountRights',
@@ -79,35 +77,7 @@ export class UsersRightsComponent implements OnInit {
 
   lastUserWithAdminRole: UserRights;
 
-  selectedPermissionsType: PermissionType = 'general';
-
   usersRightsType: typeof UsersRightsType = UsersRightsType;
-
-  permissionTypesList = [
-    {
-      id: 'general',
-      name: this.translateService.instant('views.permissions.general'),
-    },
-
-    {
-      id: 'contract',
-      name: this.translateService.instant('views.permissions.contract'),
-    },
-
-    {
-      id: 'incoming',
-      name: this.translateService.instant('views.permissions.incomingInvoice'),
-    },
-
-    {
-      id: 'outgoing',
-      name: this.translateService.instant('views.permissions.outgoingInvoice'),
-    },
-    {
-      id: 'important',
-      name: this.translateService.instant('views.permissions.importantDocument'),
-    },
-  ];
 
   refObjectPermissionsList = [
     {
@@ -133,70 +103,6 @@ export class UsersRightsComponent implements OnInit {
     {
       id: UserRefObjPermissionsEnum.INFO_UNIT_EXPORT,
       name: this.translateService.instant('views.permissions.buHaReview'),
-    },
-  ];
-
-  incomingInvoicePermissionsList = [
-    {
-      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PRE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.preRecording'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.detailedEntry'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_VALIDATE,
-      name: this.translateService.instant('views.permissions.invoiceVerification'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT,
-      name: this.translateService.instant('views.permissions.share'),
-    },
-  ];
-
-  outgoingInvoicePermissionsList = [
-    {
-      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_PRE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.preRecording'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.detailedEntry'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_VALIDATE,
-      name: this.translateService.instant('views.permissions.invoiceVerification'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_APPROVE_PAYMENT,
-      name: this.translateService.instant('views.permissions.share'),
-    },
-  ];
-
-  contractPermissionsList = [
-    {
-      id: UserRefObjPermissionsEnum.CONTRACT_PRE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.preRecording'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.CONTRACT_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.detailedEntry'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.CONTRACT_VALIDATE,
-      name: this.translateService.instant('views.permissions.invoiceVerification'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT,
-      name: this.translateService.instant('views.permissions.share'),
-    },
-  ];
-
-  importantDocumentPermissionsList = [
-    {
-      id: UserRefObjPermissionsEnum.IMPORTANT_DOCUMENT_PRE_ASCERTAINMENT,
-      name: this.translateService.instant('views.permissions.preRecording'),
     },
   ];
 
@@ -268,10 +174,6 @@ export class UsersRightsComponent implements OnInit {
     };
   }
 
-  private resetPermissionType() {
-    this.selectedPermissionsType = 'general';
-  }
-
   onSave(): void {
     this.store.dispatch(
       UsersActions.BatchUsersRightsUpdate({
@@ -279,18 +181,6 @@ export class UsersRightsComponent implements OnInit {
       }),
     );
     this.resetPermissionsIsChanged();
-  }
-
-  getPermissionsArray(
-    type: PermissionType = this.selectedPermissionsType,
-  ): Array<{ id: UserRefObjPermissionsEnum; name: string }> {
-    return {
-      general: this.refObjectPermissionsList,
-      incoming: this.incomingInvoicePermissionsList,
-      outgoing: this.outgoingInvoicePermissionsList,
-      contract: this.contractPermissionsList,
-      important: this.importantDocumentPermissionsList,
-    }[type];
   }
 
   removePermission(
@@ -334,7 +224,6 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectRefObject(refObject: RefObject): void {
     this.showDropdowns = false;
-    this.resetPermissionType();
     this.arePermissionsChanged = false;
 
     // this guard prevents tag dropdowns from opening on refObject changes
