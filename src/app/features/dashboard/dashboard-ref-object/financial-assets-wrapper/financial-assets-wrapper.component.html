@@ -1,0 +1,22 @@
+<div>
+  <div class="title" (click)="returnBackToRefObjectInfo()">
+    <i class="mi-arrow-left arrow-left-icon"></i>
+    <h2 translate>financialAssets.financialAssetsName</h2>
+  </div>
+
+  <div *ngIf="(getFinancialAssets$ | async) as finAssets;"
+  >
+    <div *ngIf="finAssets.length; else noAssets"
+      class="content financial-assets-cards"
+      [ngClass]="{'apply-custom-grid-for-few-items': finAssets.length <= 3}"
+    >
+      <do-financial-assets-dashboard-card
+        *ngFor="let asset of finAssets"
+        [financialAsset]="asset"
+      ></do-financial-assets-dashboard-card>
+    </div>
+    <ng-template #noAssets> 
+      <h2 class="no-assets-title" translate>financialAssets.emptyAssetsMessage</h2>
+    </ng-template>
+  </div>
+</div>
