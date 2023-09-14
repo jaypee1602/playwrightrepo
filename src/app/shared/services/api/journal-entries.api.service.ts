@@ -128,13 +128,13 @@ export class JournalEntriesApiService {
       params = params.append('toServiceDateEnd', filters?.dateRange?.toDate);
     }
     return this.http
-      .get<{ distinctDocumentDates: string[] }>(
+      .get<{ distinctServiceDateEnds: string[] }>(
         `${environment.api().journalEntriesApi}/distinct-service-date-ends`,
         {
           params,
         },
       )
-      .pipe(map(({ distinctDocumentDates }) => distinctDocumentDates));
+      .pipe(map(({ distinctServiceDateEnds }) => distinctServiceDateEnds));
   }
 
   getDistinctDocumentDates(filters): Observable<string[]> {
