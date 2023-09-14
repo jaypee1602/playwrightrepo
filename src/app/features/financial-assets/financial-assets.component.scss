@@ -43,8 +43,20 @@
   grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
 }
 
+.apply-custom-grid-for-3-items {
+  grid-template-columns: repeat(auto-fit, minmax(340px, 450px));
+
+  @media (max-width: 1800px) {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  }
+}
+
 .apply-custom-grid-for-few-items {
   grid-template-columns: repeat(auto-fit, minmax(340px, 450px));
+  
+  @media (max-width: 1300px) {
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  }
 }
 
 .loader-wrapper {
