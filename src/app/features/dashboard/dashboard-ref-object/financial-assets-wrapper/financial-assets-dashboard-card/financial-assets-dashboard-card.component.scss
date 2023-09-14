@@ -18,7 +18,6 @@
   gap: 8px;
 }
 
-
 .img-wrapper {
   display: flex;
   align-items: center;
@@ -62,18 +61,20 @@
   align-items: center;
   justify-content: space-between;
   letter-spacing: 0.2;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
 
   .market-name {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 18px;
     color: #5C7372;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+
   }
 
   .market-value {
     font-size: 18px;
     line-height: 20px;
     color: #022624;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
   }
 }
 
@@ -91,8 +92,8 @@
     justify-content: space-between;
     letter-spacing: 0.2px;
 
-    .item-name {
-      font-size: 12px;
+  .item-name {
+      font-size: 14px;
       line-height: 18px;
       font-family: "EuclidSquareRegularWebS", sans-serif;
       color: #475959;
