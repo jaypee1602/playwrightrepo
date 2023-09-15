@@ -129,7 +129,7 @@ export class JournalEntriesApiService {
     }
     return this.http
       .get<{ distinctServiceDateEnds: string[] }>(
-        `${environment.api().journalEntriesApi}/distinct-service-date-ends`,
+        `${environment.api().journalEntriesApi}/distinct-service-date-starts`,
         {
           params,
         },
