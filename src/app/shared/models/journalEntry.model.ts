@@ -57,7 +57,7 @@ export enum JournalEntryStatus {
 }
 
 export enum DateTypes {
-  serviceDateEnd = 'serviceDateEnd',
+  serviceDateStart = 'serviceDateStart',
   preliminaryVatReturnDate = 'preliminaryVatReturnDate',
   bookingDate = 'bookingDate',
   documentDate = 'documentDate',
