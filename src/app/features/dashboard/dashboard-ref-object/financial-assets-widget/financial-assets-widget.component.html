@@ -19,7 +19,11 @@
         <span class="li-item-value">{{ increaseInValue | localizedCurrency }}</span>
       </li>
       <li class="li-item">
-        <button class="btn btn--secondary widget-custom-button" translate>financialAssets.moreInformation</button>
+        <button
+          class="btn btn--secondary widget-custom-button"
+          (click)="navigateToFinAssets()"
+          translate
+        >financialAssets.moreInformation</button>
       </li>
     </ul>
   </do-card-view>
