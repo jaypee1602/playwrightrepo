@@ -1,0 +1,113 @@
+
+.financial-asset-dashboard-card {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+
+  position: relative;
+  box-shadow: 0px 1px 2px 0px rgba(174, 185, 213, 0.5);
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.asset-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.img-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #D2D9D9;
+  border-radius: 100%;
+  overflow: hidden;
+}
+
+.asset-img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.titles {
+  letter-spacing: 0.2px;
+
+  & > h5 {
+    font-size: 12px;
+    line-height: 18px;
+    color: #5C7372;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+    margin-bottom: 0;
+  }
+
+  & > h3 {
+    font-size: 14px;
+    line-height: 16px;
+    color: #04403D;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
+    margin-bottom: 0;
+  }
+}
+
+
+.market {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.2;
+
+  .market-name {
+    font-size: 14px;
+    line-height: 18px;
+    color: #5C7372;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+
+  }
+
+  .market-value {
+    font-size: 18px;
+    line-height: 20px;
+    color: #022624;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
+  }
+}
+
+.asset-content {
+  background-color: #F7F9F9;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .content-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    letter-spacing: 0.2px;
+
+  .item-name {
+      font-size: 14px;
+      line-height: 18px;
+      font-family: "EuclidSquareRegularWebS", sans-serif;
+      color: #475959;
+    }
+
+    .item-value {
+      font-size: 14px;
+      line-height: 16px;
+      font-family: "EuclidSquareMediumWebS", sans-serif;
+      color: #022624;
+
+      &.color-danger {
+        color: #B20000;
+      }
+    }
+  }
+}

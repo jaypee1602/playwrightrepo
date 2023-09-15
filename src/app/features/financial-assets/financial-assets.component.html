@@ -15,7 +15,7 @@
 
         <div *ngIf="financialAssets.length; else noAssets"
             class="financial-assets-cards" 
-            [ngClass]="{'apply-custom-grid-for-few-items': financialAssets.length <= 3}"
+            [ngClass]="{'apply-custom-grid-for-3-items': financialAssets.length === 3, 'apply-custom-grid-for-few-items': financialAssets.length < 3}"
           >
           <do-financial-assets-card
             *ngFor="let asset of financialAssets; trackBy: financialAssetTrackBy"

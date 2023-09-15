@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.22.0] - 2023-09-15
+### Added
+- feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
+
+### Removed
+- feat: remove permission by category [DWA-1085]
+
 ## [3.21.0] - 2023-09-14
 ### Added
 - feat: dashboard: financial assets widget [DWA-1076]
