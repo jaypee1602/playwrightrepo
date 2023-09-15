@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
 
+### Removed
+- feat: remove permission by category [DWA-1085]
+
 ## [3.21.0] - 2023-09-14
 ### Added
 - feat: dashboard: financial assets widget [DWA-1076]
