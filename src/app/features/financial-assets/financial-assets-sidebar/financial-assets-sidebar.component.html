@@ -83,17 +83,49 @@
           label="{{'financialAssets.marketValueEur' | translate}}"
           [decimal]="true"
         ></do-number-input>
+
+        <!-- finAssetDocumentUpload start -->
+        <div class="documents-upload">
+          <h5 class="documents-title"><span translate>labels.documentPlural</span>:</h5>
+          <div class="document-actions">
+
+            <div *ngIf="documentsToUpload?.length" class="uploaded-documents">
+              <div *ngFor="let document of documentsToUpload" class="single-document">
+                <div class="document-info">
+                  <i class="mi-document document-icon"></i>
+                  <span class="document-name">{{ document.name }}</span>
+                </div>
+                <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+              </div>
+            </div>
+
+            <div class="upload-action">
+              <i class="mi-add upload-icon"></i> 
+              <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
+              <input
+                class="upload-input"
+                type="file"
+                #fileDropRef
+                id="fileUpload"
+                [multiple]="true"
+                accept=".pdf"
+                (change)="onSelectFiles($event.target.files)"/>
+            </div>
+          </div>
+        </div>
+        <!-- finAssetDocumentUpload end -->
+
       </div>
 
     </div>
   </div>
   <div class="action-buttons">
-    <button *ngIf="selectedAsset" class="btn btn--secondary medium" [disabled]="!selectedAsset" (click)="cancelEdit()"
+    <button *ngIf="selectedAsset" class="btn btn--secondary medium" [disabled]="!selectedAsset && !documentsToUpload?.length" (click)="cancelEdit()"
       translate>
       actions.cancel
     </button>
 
-    <button *ngIf="!selectedAsset" class="btn btn--secondary medium" [disabled]="!financialAssetForm.dirty"
+    <button *ngIf="!selectedAsset" class="btn btn--secondary medium" [disabled]="!financialAssetForm.dirty && !documentsToUpload?.length"
       (click)="resetForm()" translate>
       actions.reset
     </button>

@@ -2,7 +2,10 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } fro
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FinancialAsset, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { UploadService } from '@app/shared/services/local/upload.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-financial-assets-sidebar',
   templateUrl: './financial-assets-sidebar.component.html',
@@ -36,10 +39,13 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   private isMarketValueManuallyChanged = false;
 
+  public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
+
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private cdr: ChangeDetectorRef,
+    private uploadService: UploadService,
   ) {}
 
   ngOnInit(): void {
@@ -50,6 +56,21 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       marketValue: [null],
       acquisitionValue: [null, Validators.required],
     });
+
+    this.financialAssetsFacadeService
+      .getFinAssetAfterUpdate()
+      .pipe(untilDestroyed(this))
+      .subscribe((asset) => {
+        if (asset?.id) {
+          // get fin asset info after update
+
+          // this is supposed to uplaod files,
+          this.uploadService.uploadFiles({
+            files: this.documentsToUpload,
+            infoUnitCreateDTO: { financialAssetId: asset?.id, refObjectId: asset.refObjectId, } // one value missing here, to know if it's uploaded from fin assets page or not.
+          });
+        }
+      });
   }
 
   public archiveFinancialAsset(): void {
@@ -57,6 +78,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public cancelEdit(): void {
+    this.documentsToUpload = [];
     this.clearSelectAsset.emit();
   }
 
@@ -93,6 +115,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public resetForm(): void {
     this.selectedAssetType = null;
+    this.documentsToUpload = [];
     this.financialAssetForm.reset();
   }
 
@@ -110,6 +133,17 @@ export class FinancialAssetsSidebarComponent implements OnInit {
         this.financialAssetForm.get('refObjectId').value,
       );
       this.resetForm();
+    }
+  }
+
+  public removeLocalDocument(documentName: string): void {
+    this.documentsToUpload = this.documentsToUpload?.filter((document) => document.name !== documentName);
+  }
+
+  onSelectFiles(files: File[]): void {
+    if (files?.length) {
+      // locally selecting files
+      this.documentsToUpload = [...files];
     }
   }
 }

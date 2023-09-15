@@ -47,6 +47,8 @@
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+  height: calc(100vh - 92px - 36px);
+  overflow-y: auto;
 }
 
 .asset-type-title {
@@ -104,4 +106,88 @@
   align-items: center;
   gap: 8px;
   justify-content: flex-end;
+  padding-top: 15px;
+}
+
+.documents-upload {
+  margin-top: 12px;
+  margin-bottom: 20px;
+}
+
+.documents-title {
+  font-size: 14px;
+  line-height: 21px;
+  letter-spacing: 0.2px;
+  color: #022624;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  margin-bottom: 16px;
+}
+
+.uploaded-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.single-document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  border: 1px solid #D2D9D9;
+  border-radius: 4px;
+
+
+  & > .document-info {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    max-width: 90%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    & > .document-name {
+      font-size: 10px;
+      line-height: 15px;
+      color: #04403D;
+      font-family: "EuclidSquareMediumWebS", sans-serif;
+    }
+  }
+
+  & > .close-button {
+    cursor: pointer;
+  }
+}
+
+.document-actions {
+  padding: 7px 16px;
+}
+
+.upload-action {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  gap: 4px;
+
+  & > .upload-icon {
+    font-size: 13px;
+    line-height: 13px;
+    color: #04403D;
+  }
+
+  & > .upload-text {
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    margin-bottom: 0;
+  }
+}
+
+.upload-input {
+  display: none;
 }

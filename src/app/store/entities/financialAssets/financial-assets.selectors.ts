@@ -14,3 +14,8 @@ export const selectFinancialAssetsLoadingState = createSelector(
   getFinancialAssetsState,
   (state) => state.isListingLoading,
 );
+
+export const selectFinAssetAfterUpdate = createSelector(
+  getFinancialAssetsState,
+  (state) => state.lastUpdatedFinancialAsset,
+);
