@@ -563,6 +563,7 @@ export const en = {
       fromDate: 'From Date',
       toDate: 'To Date',
       serviceDateEnd: 'Service date',
+      serviceDateStart: 'Service date',
       serviceDate: 'Service date',
       preliminaryVatReturnDate: 'Preliminary vat return date',
       bookingDate: 'Booking date',
