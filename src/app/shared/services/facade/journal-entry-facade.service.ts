@@ -127,7 +127,7 @@ export class JournalEntryFacadeService {
 
   public getGroupedJournalEntriesDates(filters): Observable<string[]> {
     switch (filters.dateType) {
-      case DateTypes.serviceDateEnd: {
+      case DateTypes.serviceDateStart: {
         return this.journalEntryApiService.getDistinctServiceDateEnds(filters);
       }
       case DateTypes.preliminaryVatReturnDate: {
