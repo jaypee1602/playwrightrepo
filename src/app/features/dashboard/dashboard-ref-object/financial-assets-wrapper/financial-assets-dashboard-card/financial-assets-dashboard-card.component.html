@@ -1,0 +1,35 @@
+<div *ngIf="financialAsset" class="financial-asset-dashboard-card">
+  <div class="asset-header">
+    <div class="img-wrapper">
+      <img
+        class="asset-img"
+        src="assets/images/financial-assets/{{financialAsset.type}}.svg"
+        alt="formatFinancialAssetName(financialAsset.type)"
+      >
+    </div>
+    <div class="titles">
+      <h5>{{ formatFinancialAssetName(financialAsset.type) }}</h5>
+      <h3>{{ financialAsset.name }}</h3>
+    </div>
+  </div>
+
+  <div class="market">
+    <span class="market-name" translate>financialAssets.currentMarketValue</span>
+    <span class="market-value">{{ financialAsset.marketValue | localizedCurrency }}</span>
+  </div>
+
+  <div class="asset-content">
+    <div class="content-item">
+      <span class="item-name" translate>financialAssets.purchasePrice</span>
+      <span class="item-value">{{ financialAsset.acquisitionValue | localizedCurrency }}</span>
+    </div>
+    <div class="content-item">
+      <span class="item-name" translate>financialAssets.increaseInValue</span>
+      <span
+        class="item-value"
+        [ngClass]="{'color-danger': calculateIncreaseValue(financialAsset.marketValue, financialAsset.acquisitionValue) < 0}"
+        calculateIncreaseValue
+      >{{ calculateIncreaseValue(financialAsset.marketValue, financialAsset.acquisitionValue) | localizedCurrency }}</span>
+    </div>
+  </div>
+</div>
