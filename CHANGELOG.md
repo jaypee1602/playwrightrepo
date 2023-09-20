@@ -14,16 +14,22 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
 ## Unreleased -
 ### Added
 - feat: implements pagination for payment page [DWA-935]
 - feat: implements pagination for booking review page [DWA-953]
+- feat: Financial assets file upload [DWA-1074]
+- 
+### Security
+- chore: remove keycloak secret [remove-keycloak-secret]
+
+## [3.22.0] - 2023-09-15
+### Added
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]
 
 ### Removed
 - feat: remove permission by category [DWA-1085]
-### Security
-- chore: remove keycloak secret [remove-keycloak-secret]
 
 ## [3.21.0] - 2023-09-14
 ### Added

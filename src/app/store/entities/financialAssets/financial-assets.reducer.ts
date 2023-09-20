@@ -6,6 +6,7 @@ import { FinancialAssetsActions } from './financial-assets.actions';
 export interface FinancialAssetsState extends EntityState<FinancialAsset> {
   isListingLoading: boolean;
   isActionLoading: boolean;
+  lastUpdatedFinancialAsset: FinancialAsset;
 }
 
 export const adapter: EntityAdapter<FinancialAsset> = createEntityAdapter<FinancialAsset>();
@@ -13,6 +14,7 @@ export const adapter: EntityAdapter<FinancialAsset> = createEntityAdapter<Financ
 export const initialState: FinancialAssetsState = adapter.getInitialState({
   isListingLoading: false,
   isActionLoading: false,
+  lastUpdatedFinancialAsset: null,
 });
 
 const reducer = createReducer(
@@ -23,17 +25,41 @@ const reducer = createReducer(
   ),
   on(FinancialAssetsActions.FetchFinancialAssetsFail, (state) => ({ ...state, isListingLoading: false })),
 
-  on(FinancialAssetsActions.CreateFinancialAsset, (state) => ({ ...state, isActionLoading: true })),
+  on(FinancialAssetsActions.CreateFinancialAsset, (state) => ({
+    ...state,
+    isActionLoading: true,
+    lastUpdatedFinancialAsset: null,
+  })),
   on(FinancialAssetsActions.CreateFinancialAssetSuccess, (state, { financialAsset }) =>
-    adapter.upsertOne(financialAsset, { ...state, isActionLoading: false }),
+    adapter.upsertOne(financialAsset, {
+      ...state,
+      isActionLoading: false,
+      lastUpdatedFinancialAsset: financialAsset,
+    }),
   ),
-  on(FinancialAssetsActions.CreateFinancialAssetFail, (state) => ({ ...state, isActionLoading: false })),
+  on(FinancialAssetsActions.CreateFinancialAssetFail, (state) => ({
+    ...state,
+    isActionLoading: false,
+    lastUpdatedFinancialAsset: null,
+  })),
 
-  on(FinancialAssetsActions.UpdateFinancialAsset, (state) => ({ ...state, isActionLoading: true })),
+  on(FinancialAssetsActions.UpdateFinancialAsset, (state) => ({
+    ...state,
+    isActionLoading: true,
+    lastUpdatedFinancialAsset: null,
+  })),
   on(FinancialAssetsActions.UpdateFinancialAssetSuccess, (state, { financialAsset }) =>
-    adapter.upsertOne(financialAsset, { ...state, isActionLoading: false }),
+    adapter.upsertOne(financialAsset, {
+      ...state,
+      isActionLoading: false,
+      lastUpdatedFinancialAsset: financialAsset,
+    }),
   ),
-  on(FinancialAssetsActions.UpdateFinancialAssetFail, (state) => ({ ...state, isActionLoading: false })),
+  on(FinancialAssetsActions.UpdateFinancialAssetFail, (state) => ({
+    ...state,
+    isActionLoading: false,
+    lastUpdatedFinancialAsset: null,
+  })),
 
   on(FinancialAssetsActions.ArchiveFinancialAsset, (state) => ({ ...state, isActionLoading: true })),
   on(FinancialAssetsActions.ArchiveFinancialAssetSuccess, (state, { financialAsset }) =>
