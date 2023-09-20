@@ -55,6 +55,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   private isMarketValueManuallyChanged = false;
 
+  public uploading: boolean;
+
   public filesChanged = false;
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
@@ -99,7 +101,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
             fileState.pipe(untilDestroyed(this)).subscribe((file) => {
               if (index === uploadFilesObs.length - 1) {
                 this.notificationService.open('Financial asset created successfully');
-                this.financialAssetsFacadeService.fetchFinancialAssets();
+                this.financialAssetsFacadeService.fetchFinancialAssets(null, null, false);
                 this.resetForm();
               }
             });
@@ -161,6 +163,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public onSave(): void {
+    this.uploading = true;
     if (this.selectedAsset) {
       this.financialAssetsFacadeService.updateFinancialAsset(
         this.financialAssetForm.value,
