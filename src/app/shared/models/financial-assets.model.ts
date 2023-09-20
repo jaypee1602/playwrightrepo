@@ -10,6 +10,12 @@ export interface FinancialAsset {
   marketValue: number;
   acquisitionValue?: number;
   archived?: boolean;
+  attachedInformationUnits?: AttachedInformationUnit[];
+}
+
+export interface AttachedInformationUnit {
+  id?: number;
+  title?: string;
 }
 
 export interface FinancialAssetResponse {

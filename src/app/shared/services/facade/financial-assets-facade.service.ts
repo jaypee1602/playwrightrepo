@@ -8,6 +8,7 @@ import {
 } from '@app/store/entities/financialAssets';
 import {
   getFinancialAssets,
+  selectFinAssetAfterUpdate,
   selectFinancialAssetsLoadingState,
 } from '@app/store/entities/financialAssets/financial-assets.selectors';
 import { Store } from '@ngrx/store';
@@ -25,6 +26,10 @@ export class FinancialAssetsFacadeService {
 
   public getFinanceAssetsLoadingState(): Observable<boolean> {
     return this.store.select(selectFinancialAssetsLoadingState);
+  }
+
+  public getFinAssetAfterUpdate(): Observable<FinancialAsset> {
+    return this.store.select(selectFinAssetAfterUpdate);
   }
 
   public fetchFinancialAssets(refObjectId?: number, archived?: boolean): void {

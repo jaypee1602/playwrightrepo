@@ -823,6 +823,7 @@ export const en = {
     marketValueEur: 'Marktwert (EUR)',
     purchasePriceEur: 'Kaufpreis (EUR)',
     type: 'Typ',
+    addDocument: 'Dokument hinzufügen',
     vehicle: 'Fahrzeug',
     jewelry: 'Schmuck',
     preciousMetals: 'Edelmetalle',
