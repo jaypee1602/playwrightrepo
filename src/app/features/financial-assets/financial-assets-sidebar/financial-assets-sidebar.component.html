@@ -89,7 +89,7 @@
           <h5 class="documents-title"><span translate>labels.documentPlural</span>:</h5>
           <div class="document-actions">
 
-            <div *ngIf="documentsToUpload?.length" class="uploaded-documents">
+            <div *ngIf="documentsToUpload?.length || documentsUploaded?.length" class="uploaded-documents">
               <div *ngFor="let document of documentsToUpload" class="single-document">
                 <div class="document-info">
                   <i class="mi-document document-icon"></i>
@@ -97,10 +97,17 @@
                 </div>
                 <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
               </div>
+              <div *ngFor="let document of documentsUploaded" class="single-document">
+                <div class="document-info">
+                  <i class="mi-document document-icon"></i>
+                  <span class="document-name">{{ document.title }}</span>
+                </div>
+                <i class="mi-close close-button disabled" ></i>
+              </div>
             </div>
 
             <div class="upload-action">
-              <i class="mi-add upload-icon"></i> 
+              <i class="mi-add upload-icon"></i>
               <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
               <input
                 class="upload-input"
@@ -131,8 +138,8 @@
     </button>
     <button
       class="btn btn--primary medium"
-      [disabled]="!financialAssetForm?.dirty || financialAssetForm?.invalid"
-      (click)="onSave()" 
+      [disabled]="(!financialAssetForm?.dirty || financialAssetForm?.invalid) && !filesChanged"
+      (click)="onSave()"
       translate
     >
       actions.save

@@ -1,9 +1,15 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { FinancialAsset, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
+import {
+  AttachedInformationUnit,
+  FinancialAsset,
+  FinancialAssetType,
+  FinancialAssetTypeEnum,
+} from '@app/shared/models';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { NotificationService } from '@app/shared/services/local';
 
 @UntilDestroy()
 @Component({
@@ -16,11 +22,21 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
     if (asset) {
+      this.clearFiles();
       this.financialAssetForm?.patchValue(asset);
       this.isMarketValueManuallyChanged = true;
       this.cdr.detectChanges();
+      if (asset?.attachedInformationUnits?.length) {
+        asset.attachedInformationUnits.forEach((document) => {
+          this.documentsUploaded.push({
+            title: document.title,
+            id: document.id,
+          });
+        });
+      }
     } else {
       this.financialAssetForm?.reset();
+      this.resetForm();
       this.isMarketValueManuallyChanged = false;
     }
   }
@@ -39,13 +55,18 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   private isMarketValueManuallyChanged = false;
 
+  public filesChanged = false;
+
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
+
+  public documentsUploaded: AttachedInformationUnit[] = [];
 
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private cdr: ChangeDetectorRef,
     private uploadService: UploadService,
+    private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -62,12 +83,26 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((asset) => {
         if (asset?.id) {
-          // get fin asset info after update
-
-          // this is supposed to uplaod files,
-          this.uploadService.uploadFiles({
+          if (this.documentsToUpload.length === 0) {
+            this.resetForm();
+            this.notificationService.open('Financial asset created successfully');
+          }
+          const uploadFilesObs = this.uploadService.uploadFiles({
             files: this.documentsToUpload,
-            infoUnitCreateDTO: { financialAssetId: asset?.id, refObjectId: asset.refObjectId, } // one value missing here, to know if it's uploaded from fin assets page or not.
+            infoUnitCreateDTO: {
+              financialAssetId: asset?.id,
+              attachToFinancialAsset: true,
+              refObjectId: asset.refObjectId,
+            },
+          });
+          uploadFilesObs.forEach((fileState, index) => {
+            fileState.pipe(untilDestroyed(this)).subscribe((file) => {
+              if (index === uploadFilesObs.length - 1) {
+                this.notificationService.open('Financial asset created successfully');
+                this.financialAssetsFacadeService.fetchFinancialAssets();
+                this.resetForm();
+              }
+            });
           });
         }
       });
@@ -114,9 +149,15 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public resetForm(): void {
+    this.financialAssetForm?.reset();
     this.selectedAssetType = null;
+    this.selectedAsset = null;
+    this.clearFiles();
+  }
+
+  public clearFiles(): void {
     this.documentsToUpload = [];
-    this.financialAssetForm.reset();
+    this.documentsUploaded = [];
   }
 
   public onSave(): void {
@@ -126,13 +167,11 @@ export class FinancialAssetsSidebarComponent implements OnInit {
         this.financialAssetForm.get('refObjectId').value,
         this.selectedAsset.id,
       );
-      this.cancelEdit();
     } else {
       this.financialAssetsFacadeService.createFinancialAsset(
         this.financialAssetForm.value,
         this.financialAssetForm.get('refObjectId').value,
       );
-      this.resetForm();
     }
   }
 
@@ -142,6 +181,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   onSelectFiles(files: File[]): void {
     if (files?.length) {
+      this.filesChanged = true;
       // locally selecting files
       this.documentsToUpload = [...files];
     }

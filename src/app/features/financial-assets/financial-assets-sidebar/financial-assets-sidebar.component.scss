@@ -160,6 +160,9 @@
   & > .close-button {
     cursor: pointer;
   }
+  & > .close-button.disabled {
+    opacity: 0.3;
+  }
 }
 
 .document-actions {

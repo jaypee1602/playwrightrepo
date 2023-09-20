@@ -80,8 +80,6 @@ export class AppEffects {
           EntityActions.PaymentInstanceActions.UpdatePaymentInstanceSuccess,
           EntityActions.PaymentInstanceActions.UpdateScheduledPaymentInstanceSuccess,
           EntityActions.PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
-          EntityActions.FinancialAssetsActions.CreateFinancialAssetSuccess,
-          EntityActions.FinancialAssetsActions.UpdateFinancialAssetSuccess,
           EntityActions.FinancialAssetsActions.ArchiveFinancialAssetSuccess,
         ),
         map(({ successMessage }) => successMessage),
