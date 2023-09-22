@@ -1,15 +1,15 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { PaymentInstance } from '@app/shared/models/payment.model';
-import { Pageable } from '@app/shared/models';
+import { Paging } from '@app/shared/models';
 import { PaymentInstanceActions } from './paymentInstance.actions';
 
 export interface PaymentInstanceState extends EntityState<PaymentInstance> {
   isLoading: boolean;
-  pagination: Pageable;
+  pagination: Paging;
   groups: {
     dates: string[];
-    pagination: Pageable[];
+    pagination: Paging[];
     loading: boolean[];
   };
 }

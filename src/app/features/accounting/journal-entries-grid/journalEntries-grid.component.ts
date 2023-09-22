@@ -47,7 +47,7 @@ export class JournalEntriesGridComponent {
 
   @Input() hideControls = false;
 
-  @Input() dateType = DateTypes.serviceDateEnd;
+  @Input() dateType = DateTypes.serviceDateStart;
 
   @Input() refObjectId: number;
 
@@ -113,12 +113,12 @@ export class JournalEntriesGridComponent {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.sort = this.sort;
     this.dataSource.filterPredicate = (journalEntry, filter) => {
-      // if serviceDateEnd null use serviceDateStart
+      // if serviceDateStart null use serviceDateStart
       let date;
 
-      if (this.dateType === DateTypes.serviceDateEnd) {
-        date = journalEntry[DateTypes.serviceDateEnd]
-          ? new Date(journalEntry[DateTypes.serviceDateEnd])
+      if (this.dateType === DateTypes.serviceDateStart) {
+        date = journalEntry[DateTypes.serviceDateStart]
+          ? new Date(journalEntry[DateTypes.serviceDateStart])
           : new Date(journalEntry.serviceDateStart);
       } else {
         date = new Date(journalEntry[this.dateType]);

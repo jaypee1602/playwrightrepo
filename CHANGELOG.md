@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.23.0] - 2023-09-22
+### Added
+- feat: implements pagination for booking review page [DWA-953]
+
 ## [3.22.0] - 2023-09-15
 ### Added
 - feat: dashboard: i want a overview of all my financial assets of a unit [DWA-1077]

@@ -2,7 +2,7 @@
   <div class="column-head">
     <h4 translate>views.bookingReview.bookingReview</h4>
   </div>
-  <div class="column-body" *ngIf="!((isLoadingInfoUnits$ | async) && (isLoadingJournalEntries$ | async))">
+  <div class="column-body">
     <div class="filter d-flex">
         <do-ref-object-select-container
           #refObject
@@ -18,31 +18,24 @@
       <do-date-types
         [selectedDate]="paramDate"
         (filterChange)="selectDateRange($event, refObject?.selectedId)"
-        (dateTypeChange)="selectDateType($event, refObject?.selectedId)">
+        (dateTypeChange)="selectDateType($event)">
       </do-date-types>
       </div>
     </div>
 
-    <mat-spinner *ngIf="(isLoadingInfoUnits$ | async)
-      || (isLoadingJournalEntries$ | async)
-      || (isLoadingPaymentInstances$ | async) else bookingReview"
-      [diameter]="40" class="centered-spinner">
-    </mat-spinner>
-
-      <div class="journals-group"
-        *ngIf="(filteredJournalEntries$ | async)?.length && !(isLoadingPaymentInstances$ | async)
-               && !(isLoadingJournalEntries$ | async)">
+      <div class="journals-group" >
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
           <do-booking-review-grid
             [dateType]="dateType"
-            [isFirstRun]="i === 0 ? true: false"
-            [filteredJournalEntries]="filteredJournalEntries$ | async"
+            [isFirstRun]="i === 0"
             [isManulaBooking]="isManulaBooking"
+            [pagination]="getPagination(bookingReviewTableData.date) | async"
             [bookingReviewTableData]="bookingReviewTableData"
             [informationUnits]="infoUnits$ | async"
             [paymentInstances]="paymentInstances$ | async"
+            (paginate)="onPaginate($event, bookingReviewTableData.date)"
             (review)="onReview($event)"
-            (editBooking)="onEditBooking($event, refObject?.selectedId)"
+            (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
           </do-booking-review-grid>
         </div>
