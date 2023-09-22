@@ -5,7 +5,7 @@ export const DATE_TYPES = [
     id: DateTypes.preliminaryVatReturnDate,
     name: 'views.dateTypes.preliminaryVatReturnDate',
   },
-  { id: DateTypes.serviceDateEnd, name: 'views.dateTypes.serviceDate' },
+  { id: DateTypes.serviceDateStart, name: 'views.dateTypes.serviceDate' },
   { id: DateTypes.bookingDate, name: 'views.dateTypes.bookingDate' },
   { id: DateTypes.documentDate, name: 'views.dateTypes.documentDate' },
 ];

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { DateTypes, JournalEntry, State } from '@app/shared/models';
+import { DateTypes, JournalEntry, Paging, State } from '@app/shared/models';
 
 import { EntityActions } from '@app/store/entities';
 import { Observable } from 'rxjs/internal/Observable';
@@ -9,39 +9,51 @@ import {
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
   getFilteredJournalEntry,
+  getJournalEntryPagingByDate,
+  getJournalEntryGroupedByDate,
 } from '@app/store/entities/journalEntries';
+import { JournalEntriesApiService } from '@app/shared/services/api';
 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;
   refObjectId?: number;
   page?: number;
   size?: number;
+  date?: string;
+  dateType?: string;
+  statuses?: string[];
 }
 
 @Injectable({
   providedIn: 'root',
 })
 export class JournalEntryFacadeService {
-  constructor(private store: Store<State>) {}
+  constructor(private store: Store<State>, private journalEntryApiService: JournalEntriesApiService) {}
 
   public isJournalEntriesLoading(): Observable<boolean> {
     return this.store.select(getJournalEntriesIsLoading);
+  }
+
+  public getJournalEntryGroupedPagination(date): Observable<Paging> {
+    return this.store.select(getJournalEntryPagingByDate(date));
+  }
+
+  public getJournalEntriesByDate(date, dateType): Observable<JournalEntry[]> {
+    return this.store.select(getJournalEntryGroupedByDate(date, dateType));
   }
 
   public getAllJournalEntries(): Observable<JournalEntry[]> {
     return this.store.select(getJournalEntriesAll);
   }
 
-  public loadJournalEntriesByRefObjectId(refObjectId: number): void {
-    return this.loadJournalEntries({ refObjectId });
+  public loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor, clearGroup = false): void {
+    this.store.dispatch(
+      EntityActions.JournalEntriesActions.JournalEntriesLoad({ ...queryDescriptor, clearGroup }),
+    );
   }
 
-  public loadJournalEntriesByInfoUnitId(infoUnitId: number): void {
-    this.loadJournalEntries({ infoUnitId });
-  }
-
-  public loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor): void {
-    this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
+  public removeJournalEntriesByGroupDate(date: string): void {
+    this.store.dispatch(EntityActions.JournalEntriesActions.RemoveJournalEntriesByGroupDate({ date }));
   }
 
   public createJournalEntryByRefObjectId(journalEntry: JournalEntry, refObjectId: number): Promise<unknown> {
@@ -90,12 +102,46 @@ export class JournalEntryFacadeService {
     });
   }
 
+  deleteJournalEntriesSuccess(entryIds: number[]): Promise<boolean> {
+    return new Promise((resolve) => {
+      this.store.dispatch(
+        EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess({
+          entryIds,
+        }),
+      );
+    });
+  }
+
+  clearGroupedJournalEntries(): void {
+    this.store.dispatch(EntityActions.JournalEntriesActions.ClearGroupedJournalEntries());
+  }
+
   public getFilteredJournalEntry(filters: {
     refObjectId: number;
     dateType: DateTypes;
-    statuses: { review: boolean; reviewed: boolean; exported: boolean };
+    statuses: string[];
     dateRange: { fromDate: Date; toDate: Date };
   }): Observable<unknown> {
     return this.store.select(getFilteredJournalEntry(filters));
+  }
+
+  public getGroupedJournalEntriesDates(filters): Observable<string[]> {
+    switch (filters.dateType) {
+      case DateTypes.serviceDateStart: {
+        return this.journalEntryApiService.getDistinctServiceDateEnds(filters);
+      }
+      case DateTypes.preliminaryVatReturnDate: {
+        return this.journalEntryApiService.getDistinctPreliminaryVatDates(filters);
+      }
+      case DateTypes.bookingDate: {
+        return this.journalEntryApiService.getDistinctBookingDates(filters);
+      }
+      case DateTypes.documentDate: {
+        return this.journalEntryApiService.getDistinctDocumentDates(filters);
+      }
+      default: {
+        return this.journalEntryApiService.getDistinctPreliminaryVatDates(filters);
+      }
+    }
   }
 }

@@ -4,7 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Pageable, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import { Paging, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { PaymentStatus } from '@app/shared/constants';
 import { merge, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -61,7 +61,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     }
   }
 
-  @Input() set pagination(pagination: Pageable) {
+  @Input() set pagination(pagination: Paging) {
     this.length = pagination?.totalElements;
     this.pageSize = pagination?.pageSize;
     this.pageIndex = pagination?.currentPageNumber;

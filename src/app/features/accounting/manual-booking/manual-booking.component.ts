@@ -64,7 +64,7 @@ export class ManualBookingComponent {
     { name: JournalEntryStatus.EXPORTED },
   ];
 
-  dateType = DateTypes.serviceDateEnd;
+  dateType = DateTypes.serviceDateStart;
 
   constructor(
     private store: Store<State>,

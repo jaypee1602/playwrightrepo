@@ -8,7 +8,6 @@ import { JournalEntriesExportComponent } from './journal-entries-export/journal-
 import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
-import { BookingsReviewResolver } from './bookings-review/bookings-review.resolver';
 
 const routes: Routes = [
   {
@@ -28,7 +27,6 @@ const routes: Routes = [
         component: BookingsReviewComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
         resolve: {
-          bookings: BookingsReviewResolver,
           informationUnit: InformationUnitResolver,
         },
       },

@@ -565,6 +565,7 @@ export const de = {
       fromDate: 'From Date',
       toDate: 'To Date',
       serviceDateEnd: 'Leistungsdatum',
+      serviceDateStart: 'Leistungsdatum',
       serviceDate: 'Leistungsdatum',
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
