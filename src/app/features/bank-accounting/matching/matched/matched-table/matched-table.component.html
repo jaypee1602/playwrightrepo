@@ -105,9 +105,13 @@
             </div>
           </li>
 
+
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            {{(paymentInstance?.totalDueAmount | localizedCurrency: element?.currency)}}
+            <span [ngClass]="{ 'negative-amount': isNegativeAmount(paymentInstance?.informationUnitCategory)}">
+              {{(paymentInstance?.totalDueAmount | localizedCurrency: paymentInstance?.currency)}}
+            </span>
           </li>
+
 
           <li>
             <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">

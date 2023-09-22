@@ -419,3 +419,13 @@
     background-color: #d2d9d9;
   }
 }
+// DWA-973
+.negative-amount {
+  color: #b30000;
+  white-space: nowrap;
+}
+
+.negative-amount::before {
+  content: '-';
+  margin-right: -3px;
+}

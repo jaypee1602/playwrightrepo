@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatchingDifferenceAction, MATCHING_DIFFERENCE_I18N_NAME } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import { UtilsService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-matched-table',
@@ -24,6 +25,8 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
+  constructor(private utilsService: UtilsService) {}
+
   public ngOnInit(): void {
     this.bankAccountType = PaymentAccountType.BANK_ACCOUNT;
     this.paymentInstanceTypes = PaymentInstanceTypes;
@@ -38,4 +41,9 @@ export class MatchedTableComponent implements OnInit {
   public onDisplaySummary(paymentInstance: PaymentInstance): void {
     this.displaySummary.emit(paymentInstance);
   }
+
+  public isNegativeAmount(informationUnitCategory) {
+  return this.utilsService.isNegativeAmount(informationUnitCategory);
+}
+
 }
