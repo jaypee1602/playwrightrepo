@@ -842,5 +842,7 @@ export const es = {
     moreInformation: 'Mehr Informationen',
     cost: 'Kosten',
     currentMarketValue: 'Aktueller Marktwert',
+    fileOverSizeError: 'Fehler beim Hochladen von',
+    fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
   },
 };

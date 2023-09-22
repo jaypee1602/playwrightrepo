@@ -19,7 +19,10 @@ export const initialState: FinancialAssetsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(FinancialAssetsActions.FetchFinancialAssets, (state) => ({ ...state, isListingLoading: true })),
+  on(FinancialAssetsActions.FetchFinancialAssets, (state, { useLoading }) => ({
+    ...state,
+    isListingLoading: useLoading,
+  })),
   on(FinancialAssetsActions.FetchFinancialAssetsSuccess, (state, { financialAssets }) =>
     adapter.setAll(financialAssets, { ...state, isListingLoading: false }),
   ),

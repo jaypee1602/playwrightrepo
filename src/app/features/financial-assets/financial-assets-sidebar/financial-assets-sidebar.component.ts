@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } fro
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {
   AttachedInformationUnit,
+  Categories,
   FinancialAsset,
   FinancialAssetType,
   FinancialAssetTypeEnum,
@@ -10,6 +11,8 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financ
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { NotificationService } from '@app/shared/services/local';
+import { Actions, ofType } from '@ngrx/effects';
+import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 
 @UntilDestroy()
 @Component({
@@ -21,8 +24,11 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
-    if (asset) {
+    if (!this.uploading) {
       this.clearFiles();
+    }
+    if (asset) {
+      this.financialAssetForm.markAsPristine();
       this.financialAssetForm?.patchValue(asset);
       this.isMarketValueManuallyChanged = true;
       this.cdr.detectChanges();
@@ -55,7 +61,11 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   private isMarketValueManuallyChanged = false;
 
+  public uploading: boolean;
+
   public filesChanged = false;
+
+  public submitting = false;
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
 
@@ -66,6 +76,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private cdr: ChangeDetectorRef,
     private uploadService: UploadService,
+    private actions$: Actions,
     private notificationService: NotificationService,
   ) {}
 
@@ -77,33 +88,56 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       marketValue: [null],
       acquisitionValue: [null, Validators.required],
     });
+    this.listenToActions();
+    this.listenToActionSuccess();
+  }
 
+  listenToActionSuccess(): void {
     this.financialAssetsFacadeService
       .getFinAssetAfterUpdate()
       .pipe(untilDestroyed(this))
       .subscribe((asset) => {
         if (asset?.id) {
-          if (this.documentsToUpload.length === 0) {
-            this.resetForm();
-            this.notificationService.open('Financial asset created successfully');
-          }
           const uploadFilesObs = this.uploadService.uploadFiles({
-            files: this.documentsToUpload,
+            files: this.documentsToUpload.filter((file) => !this.isOverSize(file.size)),
             infoUnitCreateDTO: {
               financialAssetId: asset?.id,
               attachToFinancialAsset: true,
               refObjectId: asset.refObjectId,
+              category: Categories.IMPORTANT_DOCUMENT,
             },
           });
           uploadFilesObs.forEach((fileState, index) => {
             fileState.pipe(untilDestroyed(this)).subscribe((file) => {
               if (index === uploadFilesObs.length - 1) {
-                this.notificationService.open('Financial asset created successfully');
-                this.financialAssetsFacadeService.fetchFinancialAssets();
+                this.notificationService.open('Financial asset created successfully2');
+                this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
                 this.resetForm();
               }
             });
           });
+          if (this.documentsToUpload.length === 0) {
+            // this.resetForm();
+          }
+        }
+      });
+  }
+
+  public listenToActions(): void {
+    this.actions$.pipe(ofType(FinancialAssetsActions.CreateFinancialAssetFail)).subscribe(() => {
+      this.submitting = false;
+    });
+
+    this.actions$
+      .pipe(
+        ofType(
+          FinancialAssetsActions.CreateFinancialAssetSuccess,
+          FinancialAssetsActions.UpdateFinancialAssetSuccess,
+        ),
+      )
+      .subscribe(() => {
+        if (this.documentsToUpload.length === 0) {
+          this.notificationService.open('Financial asset created successfully1');
         }
       });
   }
@@ -152,15 +186,20 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.financialAssetForm?.reset();
     this.selectedAssetType = null;
     this.selectedAsset = null;
+    this.submitting = false;
+    this.uploading = false;
     this.clearFiles();
   }
 
   public clearFiles(): void {
+    this.filesChanged = false;
     this.documentsToUpload = [];
     this.documentsUploaded = [];
   }
 
   public onSave(): void {
+    this.uploading = true;
+    this.submitting = true;
     if (this.selectedAsset) {
       this.financialAssetsFacadeService.updateFinancialAsset(
         this.financialAssetForm.value,
@@ -179,11 +218,15 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.documentsToUpload = this.documentsToUpload?.filter((document) => document.name !== documentName);
   }
 
-  onSelectFiles(files: File[]): void {
+  public onSelectFiles(files: File[]): void {
     if (files?.length) {
+      this.financialAssetForm.markAsDirty();
       this.filesChanged = true;
-      // locally selecting files
-      this.documentsToUpload = [...files];
+      this.documentsToUpload = [...this.documentsToUpload, ...files];
     }
+  }
+
+  public isOverSize(size): boolean {
+    return size / 1024 ** 2 > 50;
   }
 }

@@ -92,10 +92,21 @@
             <div *ngIf="documentsToUpload?.length || documentsUploaded?.length" class="uploaded-documents">
               <div *ngFor="let document of documentsToUpload" class="single-document">
                 <div class="document-info">
-                  <i class="mi-document document-icon"></i>
-                  <span class="document-name">{{ document.name }}</span>
+                  <i *ngIf="!uploading && !isOverSize(document.size)" class="mi-document document-icon"></i>
+                  <i *ngIf="isOverSize(document.size)" class="mi-circle-warning document-icon"></i>
+                  <mat-spinner  *ngIf="uploading && !isOverSize(document.size)" [diameter]="15"></mat-spinner>
+                  <span class="document-name">
+                    <span *ngIf="isOverSize(document.size)" translate>financialAssets.fileOverSizeError</span>
+                     <span *ngIf="isOverSize(document.size)" >"</span>
+                         {{ document.name }}
+                     <span *ngIf="isOverSize(document.size)" >"</span>
+                  </span>
+
                 </div>
+
                 <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+                <span class="file-size-error-message"
+                     *ngIf="isOverSize(document.size)" translate>financialAssets.fileOverSizeMessage</span>
               </div>
               <div *ngFor="let document of documentsUploaded" class="single-document">
                 <div class="document-info">
@@ -104,6 +115,7 @@
                 </div>
                 <i class="mi-close close-button disabled" ></i>
               </div>
+
             </div>
 
             <div class="upload-action">
@@ -115,8 +127,9 @@
                 #fileDropRef
                 id="fileUpload"
                 [multiple]="true"
-                accept=".pdf"
-                (change)="onSelectFiles($event.target.files)"/>
+                [maxLength]="10"
+                accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+              (change)="onSelectFiles($event.target.files)"/>
             </div>
           </div>
         </div>
@@ -138,7 +151,7 @@
     </button>
     <button
       class="btn btn--primary medium"
-      [disabled]="(!financialAssetForm?.dirty || financialAssetForm?.invalid) && !filesChanged"
+      [disabled]="(!financialAssetForm?.dirty || financialAssetForm?.invalid) || submitting"
       (click)="onSave()"
       translate
     >
