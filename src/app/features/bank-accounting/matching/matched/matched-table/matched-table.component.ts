@@ -43,7 +43,6 @@ export class MatchedTableComponent implements OnInit {
   }
 
   public isNegativeAmount(informationUnitCategory) {
-  return this.utilsService.isNegativeAmount(informationUnitCategory);
-}
-
+    return this.utilsService.isNegativeAmount(informationUnitCategory);
+  }
 }

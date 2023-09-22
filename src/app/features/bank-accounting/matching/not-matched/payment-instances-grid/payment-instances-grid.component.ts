@@ -156,9 +156,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     return false;
   }
 
-
-public isNegativeAmount(informationUnitCategory) {
-  return this.utilsService.isNegativeAmount(informationUnitCategory);
-}
-
+  public isNegativeAmount(informationUnitCategory) {
+    return this.utilsService.isNegativeAmount(informationUnitCategory);
+  }
 }

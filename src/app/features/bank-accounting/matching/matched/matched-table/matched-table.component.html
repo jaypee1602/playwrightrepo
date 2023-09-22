@@ -202,7 +202,9 @@
               </span>
             </li>
           <li>
-            {{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}
+            <span [ngClass]="{'negative-transaction': transaction?.amount < 0}">
+              {{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}
+            </span>
           </li>
           <li>
             {{transaction?.created | localizedDate}}
