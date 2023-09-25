@@ -107,9 +107,10 @@ export class FinancialAssetsSidebarComponent implements OnInit {
               category: Categories.IMPORTANT_DOCUMENT,
             },
           });
+          const countOverSizeFiles = this.countOverSizedFiles();
           uploadFilesObs.forEach((fileState, index) => {
             fileState.pipe(untilDestroyed(this)).subscribe((file) => {
-              if (index === uploadFilesObs.length - 1) {
+              if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
                 this.notificationService.open('Financial asset created successfully2');
                 this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
                 this.resetForm();
@@ -198,8 +199,10 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public onSave(): void {
-    this.uploading = true;
     this.submitting = true;
+    if (this.documentsToUpload.length > this.countOverSizedFiles()) {
+      this.uploading = true;
+    }
     if (this.selectedAsset) {
       this.financialAssetsFacadeService.updateFinancialAsset(
         this.financialAssetForm.value,
@@ -227,6 +230,10 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public isOverSize(size): boolean {
-    return size / 1024 ** 2 > 50;
+    return size / 1024 ** 2 > 3;
+  }
+
+  public countOverSizedFiles(): number {
+    return this.documentsToUpload.filter((file) => this.isOverSize(file.size)).length;
   }
 }
