@@ -335,6 +335,7 @@ export class BookingsReviewComponent implements OnInit {
             this.journalEntryFacadeService.loadJournalEntries(
               {
                 refObjectId,
+                statuses: this.filterStatus,
                 date,
                 dateType: this.dateType,
                 page: pagination.currentPageNumber + 1,
@@ -364,6 +365,7 @@ export class BookingsReviewComponent implements OnInit {
             this.journalEntryFacadeService.loadJournalEntries(
               {
                 refObjectId,
+                statuses: this.filterStatus,
                 date,
                 dateType: this.dateType,
                 page: pagination.currentPageNumber - 1,
@@ -419,6 +421,7 @@ export class BookingsReviewComponent implements OnInit {
       {
         dateType: this.dateType,
         refObjectId: this.refObjectId,
+        statuses: this.filterStatus,
         date,
         page: params.page,
         size: params.size,
