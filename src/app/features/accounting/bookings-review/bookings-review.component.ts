@@ -9,11 +9,10 @@ import {
   DateTypes,
   InformationUnit,
   JournalEntrySourceType,
-  PaymentInstance,
   Paging,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
-import { map, shareReplay } from 'rxjs/operators';
+import { map, take } from 'rxjs/operators';
 import {
   InfoUnitFacadeService,
   JournalEntryFacadeService,
@@ -43,8 +42,6 @@ export class BookingsReviewComponent implements OnInit {
 
   public dateRange;
 
-  public isManulaBooking: boolean;
-
   public selectedJournalEntryId: number;
 
   public groupedYears: string[] = [];
@@ -58,10 +55,6 @@ export class BookingsReviewComponent implements OnInit {
   public infoUnits$: Observable<InformationUnit[]>;
 
   public isLoadingJournalEntries$: Observable<boolean>;
-
-  public isLoadingPaymentInstances$: Observable<boolean>;
-
-  public paymentInstances$: Observable<PaymentInstance[]>;
 
   public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
 
@@ -91,14 +84,11 @@ export class BookingsReviewComponent implements OnInit {
   public ngOnInit(): void {
     this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
     this.isLoadingInfoUnits$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances().pipe(shareReplay());
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
-    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
   }
 
   public onSelectRefObject(refObjectId: number): void {
     this.refObjectId = refObjectId;
-    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId);
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
       dateType: this.dateType,
@@ -153,39 +143,34 @@ export class BookingsReviewComponent implements OnInit {
     this.bookingsReviewFilter.setActiveFilter('REVIEWED');
   }
 
-  public onEditBooking(
-    { informationUnits, paymentInstances, journalEntry, index },
-    refObjectId: number,
-    date,
-  ): void {
-    this.isManulaBooking = !paymentInstances?.length;
+  public onEditBooking({ journalEntry, index }, refObjectId: number, date): void {
     this.selectedJournalEntryId = journalEntry?.id;
-    const informationUnit = informationUnits?.find((value) => value?.id === journalEntry?.informationUnitId);
-    this.journalEntryFacadeService.getJournalEntryGroupedPagination(date).subscribe((pagination) => {
-      this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
-        width: '95vw',
-        maxWidth: '95vw',
-        height: '95vh',
-        maxHeight: '95vh',
-        panelClass: [''],
-        data: {
-          refObjectId,
-          journalEntry,
-          informationUnit,
-          index,
-          date,
-          disableNextNavigation: this.isDisableNextNavigation(pagination, index),
-          disablePrevNavigation: this.isDisablePRevNavigation(pagination, index),
-          dateType: this.dateType,
-          paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances),
-        },
+    this.journalEntryFacadeService
+      .getJournalEntryGroupedPagination(date)
+      .pipe(take(1))
+      .subscribe((pagination) => {
+        this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
+          width: '95vw',
+          maxWidth: '95vw',
+          height: '95vh',
+          maxHeight: '95vh',
+          panelClass: [''],
+          data: {
+            refObjectId,
+            journalEntry,
+            index,
+            date,
+            disableNextNavigation: this.isDisableNextNavigation(pagination, index),
+            disablePrevNavigation: this.isDisablePRevNavigation(pagination, index),
+            dateType: this.dateType,
+          },
+        });
+        this.editBookingDialogRefCallbacks(refObjectId, date, pagination);
       });
-      this.editBookingDialogRefCallbacks(refObjectId, date, pagination);
-    });
   }
 
   public onUpdateEditBookingDialog(
-    { journalEntries, informationUnits, allPaymentInstances },
+    { journalEntries },
     refObjectId,
     disableNextNavigation?,
     disablePrevNavigation?,
@@ -193,20 +178,14 @@ export class BookingsReviewComponent implements OnInit {
     const journalEntry = Array.isArray(journalEntries)
       ? journalEntries?.find((value) => value?.id === this.selectedJournalEntryId)
       : journalEntries;
-    const informationUnit = informationUnits?.find((value) => value?.id === journalEntry?.informationUnitId);
-    const paymentInstances = allPaymentInstances?.filter(
-      (val) => val?.informationUnitId === informationUnit?.id,
-    );
     if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
       this.editBookingDialogRef.componentInstance.editBookingDialogData = {
         ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
         refObjectId,
         journalEntry,
-        informationUnit,
         disableNextNavigation,
         disablePrevNavigation,
         dateType: this.dateType,
-        paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
       };
     }
   }
@@ -221,8 +200,6 @@ export class BookingsReviewComponent implements OnInit {
   ): void {
     combineLatest([
       this.filteredJournalEntries$,
-      this.paymentInstances$,
-      this.infoUnits$,
       this.journalEntryFacadeService.getJournalEntryGroupedPagination(
         this.editBookingDialogRef.componentInstance.editBookingDialogData.date,
       ),
@@ -242,27 +219,30 @@ export class BookingsReviewComponent implements OnInit {
           journalEntry = isNext
             ? journalEntries[nextJournalEntryIndex]
             : journalEntries[prevJournalEntryIndex];
+          if (currentJournalEntryIndex === -1 && !isNext && journalEntry?.length) {
+            journalEntry = journalEntries[journalEntry.length - 1];
+          }
         }
-        const informationUnit = data[2]?.find((value) => value?.id === journalEntry?.informationUnitId);
-        const paymentInstances = data[1]?.filter((val) => val?.informationUnitId === informationUnit?.id);
-        const newIndex = tabSelect
-          ? currentJournalEntryIndex
-          : isNext
-          ? nextJournalEntryIndex
-          : prevJournalEntryIndex;
-        if (journalEntry) {
-          this.selectedJournalEntryId = journalEntry?.id;
-          this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-            ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
-            journalEntry,
-            informationUnit,
-            dateType: this.dateType,
-            refObjectId: journalEntry?.refObjectId,
-            disableNextNavigation: this.isDisableNextNavigation(data[3], newIndex),
-            disablePrevNavigation: this.isDisablePRevNavigation(data[3], newIndex),
-            index: newIndex,
-            paymentInstances: this.filterPaymentInstancesByDateType(paymentInstances) || [],
-          };
+        if (journalEntry && data[1]) {
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(journalEntry?.informationUnitId);
+          this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+          const newIndex = tabSelect
+            ? currentJournalEntryIndex
+            : isNext
+            ? nextJournalEntryIndex
+            : prevJournalEntryIndex;
+          if (journalEntry) {
+            this.selectedJournalEntryId = journalEntry?.id;
+            this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+              ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+              journalEntry,
+              dateType: this.dateType,
+              refObjectId: journalEntry?.refObjectId,
+              disableNextNavigation: this.isDisableNextNavigation(data[1], newIndex),
+              disablePrevNavigation: this.isDisablePRevNavigation(data[1], newIndex),
+              index: newIndex,
+            };
+          }
         }
       });
   }
@@ -339,6 +319,7 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: pagination.currentPageNumber + 1,
                 size: pagination.pageSize,
+                statuses: this.filterStatus,
               },
               true,
             );
@@ -368,6 +349,7 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: pagination.currentPageNumber - 1,
                 size: pagination.pageSize,
+                statuses: this.filterStatus,
               },
               true,
             );
@@ -399,17 +381,6 @@ export class BookingsReviewComponent implements OnInit {
       );
   }
 
-  private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
-    return paymentInstances
-      ?.map((paymentInstance) => ({
-        ...paymentInstance,
-        journalEntries: paymentInstance.journalEntries?.filter(
-          (journalEntry) => journalEntry?.[this.dateType],
-        ),
-      }))
-      ?.filter((paymentInstance) => paymentInstance?.journalEntries?.length);
-  }
-
   public getPagination(date: string) {
     return this.journalEntryFacadeService.getJournalEntryGroupedPagination(date);
   }
@@ -419,6 +390,7 @@ export class BookingsReviewComponent implements OnInit {
       {
         dateType: this.dateType,
         refObjectId: this.refObjectId,
+        statuses: this.filterStatus,
         date,
         page: params.page,
         size: params.size,
@@ -432,9 +404,20 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public isDisableNextNavigation(pagination: Paging, index: number) {
-    return (
-      Math.ceil(pagination.totalElements / pagination.pageSize) === pagination.currentPageNumber + 1 &&
-      index === pagination.numberOfElements - 1
-    );
+    const totalElements = pagination?.totalElements;
+    const pageSize = pagination?.pageSize;
+    const currentPageNumber = pagination?.currentPageNumber;
+    const numberOfElements = pagination?.numberOfElements;
+
+    if (
+      typeof totalElements === 'number' &&
+      typeof pageSize === 'number' &&
+      typeof currentPageNumber === 'number' &&
+      typeof numberOfElements === 'number'
+    ) {
+      return Math.ceil(totalElements / pageSize) === currentPageNumber + 1 && index === numberOfElements - 1;
+    }
+
+    return false;
   }
 }

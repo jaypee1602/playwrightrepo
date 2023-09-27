@@ -15,17 +15,22 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 
-## Unreleased -
+## Unreleased 
 ### Added
-- feat: implements pagination for payment page [DWA-935]
-- feat: implements pagination for booking review page [DWA-953]
 - feat: Financial assets file upload [DWA-1074]
-- 
+
 ### Security
 - chore: remove keycloak secret [remove-keycloak-secret]
 
 ### Fixed 
 - fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
+
+### Removed
+- removed: loading all infoUnits && paymentInstances [DWA-997]
+- 
+## [3.23.0] - 2023-09-22
+### Added
+- feat: implements pagination for booking review page [DWA-953]
 
 ## [3.22.0] - 2023-09-15
 ### Added

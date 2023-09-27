@@ -3,6 +3,7 @@
   [isEditJornalEntries]="isEditJornalEntries"
   [isEditBookingInformation]="bookingInformationComponent?.isEditBookingInformation"
   [isLoadingJournalEntries]="isLoadingJournalEntries$ | async"
+  [isLoadingPayments]="isLoadingPayments | async"
   (nextJournalEntry)="onNext($event)"
   (previousJournalEntry)="onPrev($event)">
 </do-booking-status-header>
