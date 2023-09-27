@@ -2,7 +2,7 @@
   <button mat-icon-button aria-label="previous"
     (click)="previousJournalEntry.emit(editBookingDialogData?.journalEntry?.id)"
     [disabled]="editBookingDialogData?.disablePrevNavigation
-    || (isEditJornalEntries || isEditBookingInformation)">
+    || (isEditJornalEntries || isEditBookingInformation) || isLoadingPayments">
     <mat-icon>chevron_left</mat-icon>
   </button>
   <h2 class="title">
@@ -19,7 +19,7 @@
   </h2>
   <button mat-icon-button aria-label="next"
     [disabled]="editBookingDialogData?.disableNextNavigation ||
-    (isEditJornalEntries || isEditBookingInformation)"
+    (isEditJornalEntries || isEditBookingInformation) || isLoadingPayments"
     (click)="nextJournalEntry.emit(editBookingDialogData?.journalEntry?.id)">
     <mat-icon>chevron_right</mat-icon>
   </button>

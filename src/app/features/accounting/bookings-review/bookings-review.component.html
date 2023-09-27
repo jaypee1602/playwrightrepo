@@ -28,11 +28,9 @@
           <do-booking-review-grid
             [dateType]="dateType"
             [isFirstRun]="i === 0"
-            [isManulaBooking]="isManulaBooking"
             [pagination]="getPagination(bookingReviewTableData.date) | async"
             [bookingReviewTableData]="bookingReviewTableData"
             [informationUnits]="infoUnits$ | async"
-            [paymentInstances]="paymentInstances$ | async"
             (paginate)="onPaginate($event, bookingReviewTableData.date)"
             (review)="onReview($event)"
             (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"
