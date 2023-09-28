@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { AfterViewInit, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
@@ -19,7 +19,7 @@ import { EditBookingDialogData } from '@app/shared/models';
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class BookingInformationComponent extends ReactiveFormComponent implements AfterViewInit {
+export class BookingInformationComponent extends ReactiveFormComponent implements AfterViewInit, OnChanges {
   public currencyList = CURRENCY_LIST;
 
   public isEditBookingInformation: boolean;
@@ -31,6 +31,13 @@ export class BookingInformationComponent extends ReactiveFormComponent implement
   // eslint-disable-next-line @typescript-eslint/no-useless-constructor
   constructor(formBuilder: FormBuilder) {
     super(formBuilder);
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes.editBookingDialogData && changes.editBookingDialogData.currentValue) {
+      this.isEditBookingInformation = false;
+      this.setBookingInformationFormValue(this.form);
+    }
   }
 
   public onFormSubmit(): void {}

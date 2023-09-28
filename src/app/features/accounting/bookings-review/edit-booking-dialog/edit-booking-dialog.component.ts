@@ -93,11 +93,11 @@ export class EditBookingDialogComponent implements OnInit {
       this.editBookingDialogData.paymentInstances = this.filterPaymentInstancesByDateType(paymentInstances);
     });
     this.infoUnitFacadeService.getSelectedInfoUnit().subscribe((informationUnit) => {
-      this.editBookingDialogData.informationUnit = informationUnit;
+      this.editBookingDialogData = { ...this.editBookingDialogData, informationUnit: { ...informationUnit } };
+      this.partner = this.getPartner(informationUnit?.partnerId);
     });
-    const { refObjectId, informationUnit } = this.editBookingDialogData;
+    const { refObjectId } = this.editBookingDialogData;
     this.accounts$ = this.getBookingAccounts(refObjectId);
-    this.partner = this.getPartner(informationUnit?.partnerId);
     this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
