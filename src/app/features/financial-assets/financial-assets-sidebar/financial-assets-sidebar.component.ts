@@ -230,8 +230,9 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     }
   }
 
-  public isOverSize(size): boolean {
-    return size / 1024 ** 2 > 3;
+  public isOverSize(size: number): boolean {
+    let sizeInMB = size / 1024 ** 2;
+    return sizeInMB > 50;
   }
 
   public countOverSizedFiles(): number {
