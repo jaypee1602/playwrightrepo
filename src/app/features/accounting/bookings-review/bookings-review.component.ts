@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Observable, combineLatest, tap } from 'rxjs';
+import { Observable, tap, zip } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -72,6 +72,8 @@ export class BookingsReviewComponent implements OnInit {
   };
 
   private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
+
+  private selectedPagination: Paging;
 
   constructor(
     private dialog: MatDialog,
@@ -149,6 +151,7 @@ export class BookingsReviewComponent implements OnInit {
       .getJournalEntryGroupedPagination(date)
       .pipe(take(1))
       .subscribe((pagination) => {
+        this.selectedPagination = pagination;
         this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
           width: '95vw',
           maxWidth: '95vw',
@@ -165,7 +168,7 @@ export class BookingsReviewComponent implements OnInit {
             dateType: this.dateType,
           },
         });
-        this.editBookingDialogRefCallbacks(refObjectId, date, pagination);
+        this.editBookingDialogRefCallbacks(refObjectId, date);
       });
   }
 
@@ -190,58 +193,53 @@ export class BookingsReviewComponent implements OnInit {
     }
   }
 
-  public navigateJournalEntry(
-    id: number,
-    isNext: boolean,
-    tabSelect: boolean,
-    params,
-    pagination: Paging,
-    index: number,
-  ): void {
-    combineLatest([
+  public navigateJournalEntry(id: number, isNext: boolean, tabSelect: boolean, params): void {
+    zip([
       this.filteredJournalEntries$,
       this.journalEntryFacadeService.getJournalEntryGroupedPagination(
         this.editBookingDialogRef.componentInstance.editBookingDialogData.date,
       ),
     ])
-      .pipe(untilDestroyed(this))
-      .subscribe((data) => {
-        const journalEntries = data[0]
+      .pipe(untilDestroyed(this.editBookingDialogRef.componentInstance))
+      .subscribe(([pJournalData, pPagination]) => {
+        this.selectedPagination = pPagination;
+        const journalEntries = pJournalData
           ?.filter((item) => item.date === params.date)
           .reduce((acc, val) => [...acc, ...val.journalEntries], []);
         const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
         const nextJournalEntryIndex = currentJournalEntryIndex + 1;
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
-        let journalEntry = journalEntries[index];
+        let newIndex;
+        let journalEntry;
         if (tabSelect) {
           journalEntry = journalEntries[currentJournalEntryIndex];
+          newIndex = currentJournalEntryIndex;
         } else {
           journalEntry = isNext
             ? journalEntries[nextJournalEntryIndex]
             : journalEntries[prevJournalEntryIndex];
-          if (currentJournalEntryIndex === -1 && !isNext && journalEntry?.length) {
-            journalEntry = journalEntries[journalEntry.length - 1];
+          newIndex = isNext ? nextJournalEntryIndex : prevJournalEntryIndex;
+          if (currentJournalEntryIndex === -1 && !isNext) {
+            journalEntry = journalEntries[this.selectedPagination.pageSize - 1];
+            newIndex = this.selectedPagination.pageSize - 1;
           }
         }
-        if (journalEntry && data[1]) {
+        if (journalEntry && pPagination) {
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(journalEntry?.informationUnitId);
           this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
-          const newIndex = tabSelect
-            ? currentJournalEntryIndex
-            : isNext
-            ? nextJournalEntryIndex
-            : prevJournalEntryIndex;
           if (journalEntry) {
             this.selectedJournalEntryId = journalEntry?.id;
-            this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-              ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
-              journalEntry,
-              dateType: this.dateType,
-              refObjectId: journalEntry?.refObjectId,
-              disableNextNavigation: this.isDisableNextNavigation(data[1], newIndex),
-              disablePrevNavigation: this.isDisablePRevNavigation(data[1], newIndex),
-              index: newIndex,
-            };
+            if (this.editBookingDialogRef.componentInstance) {
+              this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+                ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+                journalEntry,
+                dateType: this.dateType,
+                refObjectId: journalEntry?.refObjectId,
+                disableNextNavigation: this.isDisableNextNavigation(pPagination, newIndex),
+                disablePrevNavigation: this.isDisablePRevNavigation(pPagination, newIndex),
+                index: newIndex,
+              };
+            }
           }
         }
       });
@@ -302,7 +300,7 @@ export class BookingsReviewComponent implements OnInit {
       });
   }
 
-  private editBookingDialogRefCallbacks(refObjectId, date, pagination): void {
+  private editBookingDialogRefCallbacks(refObjectId, date): void {
     this.editBookingDialogRef.componentInstance.review
       .pipe(untilDestroyed(this))
       .subscribe((journalEntries: JournalEntry[]) => this.onReview(journalEntries));
@@ -311,14 +309,14 @@ export class BookingsReviewComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         tap(({ index }) => {
-          if (index === pagination.pageSize - 1) {
+          if (index === this.selectedPagination.pageSize - 1) {
             this.journalEntryFacadeService.loadJournalEntries(
               {
                 refObjectId,
                 date,
                 dateType: this.dateType,
-                page: pagination.currentPageNumber + 1,
-                size: pagination.pageSize,
+                page: this.selectedPagination.currentPageNumber + 1,
+                size: this.selectedPagination.pageSize,
                 statuses: this.filterStatus,
               },
               true,
@@ -327,14 +325,7 @@ export class BookingsReviewComponent implements OnInit {
         }),
       )
       .subscribe(({ id, isNext, index }) =>
-        this.navigateJournalEntry(
-          id,
-          isNext,
-          false,
-          { refObjectId, date, dateType: this.dateType },
-          pagination,
-          index === pagination.pageSize - 1 ? -1 : index,
-        ),
+        this.navigateJournalEntry(id, isNext, false, { refObjectId, date, dateType: this.dateType }),
       );
 
     this.editBookingDialogRef.componentInstance.prev
@@ -347,8 +338,8 @@ export class BookingsReviewComponent implements OnInit {
                 refObjectId,
                 date,
                 dateType: this.dateType,
-                page: pagination.currentPageNumber - 1,
-                size: pagination.pageSize,
+                page: this.selectedPagination.currentPageNumber - 1,
+                size: this.selectedPagination.pageSize,
                 statuses: this.filterStatus,
               },
               true,
@@ -357,27 +348,13 @@ export class BookingsReviewComponent implements OnInit {
         }),
       )
       .subscribe(({ id, isNext, index }) =>
-        this.navigateJournalEntry(
-          id,
-          isNext,
-          false,
-          { refObjectId, date, dateType: this.dateType },
-          pagination,
-          index === 0 ? pagination.pageSize - 1 : index,
-        ),
+        this.navigateJournalEntry(id, isNext, false, { refObjectId, date, dateType: this.dateType }),
       );
 
     this.editBookingDialogRef.componentInstance.tabNavigate
       .pipe(untilDestroyed(this))
       .subscribe(({ id, tabSelect, index }) =>
-        this.navigateJournalEntry(
-          id,
-          false,
-          tabSelect,
-          { refObjectId, date, dateType: this.dateType },
-          pagination,
-          index,
-        ),
+        this.navigateJournalEntry(id, false, tabSelect, { refObjectId, date, dateType: this.dateType }),
       );
   }
 
