@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.24.0] - 2023-09-29
+### Added
+- feat: Financial assets file upload [DWA-1074]
+- feat: UNRELEASED file
+
 ## [3.23.1] - 2023-09-27
 ### Added
 - fix: hotfix sent status during pagination

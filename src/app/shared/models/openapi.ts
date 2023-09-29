@@ -1166,6 +1166,7 @@ export interface components {
       /** @enum {string} */
       paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
       paid?: boolean;
+      attachToFinancialAsset?: boolean;
     };
     /** @description  A comment on an information unit when newly created. */
     InformationUnitCommentInDTO: {

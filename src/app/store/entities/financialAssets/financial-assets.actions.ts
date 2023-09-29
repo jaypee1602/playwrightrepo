@@ -4,7 +4,7 @@ import { FinancialAsset } from '@app/shared/models';
 
 export const FetchFinancialAssets = createAction(
   '[FinancialAssets API] Fetch Financial Assets',
-  props<{ refObjectId?: number; archived: boolean }>(),
+  props<{ refObjectId?: number; archived: boolean; useLoading: boolean }>(),
 );
 
 export const FetchFinancialAssetsSuccess = createAction(
