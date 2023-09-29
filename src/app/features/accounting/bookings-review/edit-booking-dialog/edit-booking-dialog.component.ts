@@ -91,6 +91,10 @@ export class EditBookingDialogComponent implements OnInit {
     this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
     this.paymentInstanceFacadeService.getAllPaymentInstances().subscribe((paymentInstances) => {
       this.editBookingDialogData.paymentInstances = this.filterPaymentInstancesByDateType(paymentInstances);
+      this.editBookingDialogData = {
+        ...this.editBookingDialogData,
+        paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
+      };
     });
     this.infoUnitFacadeService.getSelectedInfoUnit().subscribe((informationUnit) => {
       this.editBookingDialogData = { ...this.editBookingDialogData, informationUnit: { ...informationUnit } };

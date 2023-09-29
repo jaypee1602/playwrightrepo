@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { EntityState, JournalEntry, JournalEntryStatus } from '@app/shared/models';
+import { DateTypes, EntityState, JournalEntry, JournalEntryStatus } from '@app/shared/models';
 import { JournalEntriesSelectors } from '@app/store/entities/journalEntries/journalEntries.reducer';
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -36,7 +36,12 @@ export const getJournalEntryPagingByDate = (date) =>
 
 export const getJournalEntryGroupedByDate = (date, dateType) =>
   createSelector(getJournalEntriesAll, (journalEntries: JournalEntry[]) => {
-    return journalEntries.filter((journalEntry) => journalEntry[dateType] === date);
+    return journalEntries.filter((journalEntry) => {
+      if (dateType !== DateTypes.preliminaryVatReturnDate) {
+        return journalEntry[dateType].slice(0, 7) === date;
+      }
+      return journalEntry[dateType] === date;
+    });
   });
 
 export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
