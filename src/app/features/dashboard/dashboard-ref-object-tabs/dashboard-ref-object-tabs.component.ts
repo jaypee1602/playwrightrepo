@@ -2,8 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { RefObject } from '@app/shared/models';
-import { map, Observable } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Observable, map } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -38,9 +38,15 @@ export class DashboardRefObjectTabsComponent implements OnInit {
     // eslint-disable-next-line no-plusplus, no-param-reassign
     const index = --event.index;
     const refObject = this.refObjects[index];
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    refObject
-      ? this.router.navigate([routesList.dashboard, refObject?.id])
-      : this.router.navigate([routesList.dashboard]);
+    const isFinAssets = this.router.url.includes(this.routesList.financialAssets);
+    const refObjId = +this.route.firstChild.snapshot.paramMap.get('id');
+
+    if (isFinAssets && refObjId === refObject?.id) {
+      this.router.navigate([routesList.dashboard, refObject?.id, routesList.financialAssets]);
+    } else if (refObject) {
+      this.router.navigate([routesList.dashboard, refObject.id]);
+    } else {
+      this.router.navigate([routesList.dashboard]);
+    }
   }
 }

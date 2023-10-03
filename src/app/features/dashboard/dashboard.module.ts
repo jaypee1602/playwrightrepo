@@ -10,9 +10,18 @@ import { DashboardComponent } from './dashboard.component';
 import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar.component';
 import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/dashboard-ref-object-tabs.component';
 import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
+import { FinancialAssetsWrapperComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component';
+// eslint-disable-next-line max-len
+import { FinancialAssetsDashboardCardComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 
 @NgModule({
-  declarations: [DashboardComponent, DashboardSidebarComponent, DashboardRefObjectTabsComponent],
+  declarations: [
+    DashboardComponent,
+    DashboardSidebarComponent,
+    DashboardRefObjectTabsComponent,
+    FinancialAssetsWrapperComponent,
+    FinancialAssetsDashboardCardComponent,
+  ],
   imports: [
     SharedModule,
     MatTabsModule,
