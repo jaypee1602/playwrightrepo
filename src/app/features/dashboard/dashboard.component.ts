@@ -1,14 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Params, Router, RouterEvent } from '@angular/router';
 import { RefObject, State } from '@app/shared/models';
 import { RefObjectService, UtilsService } from '@app/shared/services/local';
-import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import * as actions from '@app/store/dashboard/dashboard.actions';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import * as MyUserActions from '@app/store/my-user/my-user.actions';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-
-// optional import of scroll behaviour
-import { Observable } from 'rxjs';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { Observable, filter, switchMap } from 'rxjs';
 import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
 
 @UntilDestroy()
@@ -40,6 +39,8 @@ export class DashboardComponent implements OnInit {
     private utilsService: UtilsService,
     private moveableWidgetsService: MoveableWidgetsService,
     private activatedRoute: ActivatedRoute,
+    private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private router: Router,
   ) {}
 
   public ngOnInit(): void {
@@ -47,6 +48,25 @@ export class DashboardComponent implements OnInit {
     this.refObjects = this.refObjectService.refObjects;
     this.batchTotalAmountAccounts(this.refObjects);
     this.store.dispatch(MyUserActions.MyUserSettingsLoad());
+    this.subscribeToRouteChanges();
+    this.fetchFinancialAssets(+this.activatedRoute.firstChild.snapshot.paramMap.get('id'));
+  }
+
+  private subscribeToRouteChanges() {
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        filter((event: RouterEvent) => event instanceof NavigationEnd),
+        switchMap(() => this.activatedRoute.firstChild.params),
+      )
+      .subscribe((params: Params) => {
+        const id = +params.id;
+        this.fetchFinancialAssets(id);
+      });
+  }
+
+  private fetchFinancialAssets(id?: number) {
+    this.financialAssetsFacadeService.fetchFinancialAssets(id);
   }
 
   public setWidgetsEditMode(value: boolean): void {
