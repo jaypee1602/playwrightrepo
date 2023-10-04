@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed 
 - fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
 - fix: dashboard: user should remain on FA details after page refresh [DWA-1088]
+- fix: permissions issue on user rights page [DWA-1103]
 
 ### Removed
 - removed: loading all infoUnits && paymentInstances [DWA-997]
