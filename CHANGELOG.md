@@ -14,19 +14,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-
-## Unreleased 
-### Security
-- chore: remove keycloak secret [remove-keycloak-secret]
-
-### Fixed 
-- fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
-- fix: dashboard: user should remain on FA details after page refresh [DWA-1088]
-- fix: permissions issue on user rights page [DWA-1103]
-
-### Removed
-- removed: loading all infoUnits && paymentInstances [DWA-997]
-
 ## [3.24.0] - 2023-09-29
 ### Added
 - feat: Financial assets file upload [DWA-1074]
