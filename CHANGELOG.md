@@ -19,6 +19,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: Financial assets file upload [DWA-1074]
 - feat: UNRELEASED file
 
+## [3.23.2] - 2023-10-06
+### Fixed
+- fix: permissions issue on user rights page [DWA-1103]
+- fix: dashboard: user should remain on FA details after page refresh [DWA-1088]
+
 ## [3.23.1] - 2023-09-27
 ### Added
 - fix: hotfix sent status during pagination

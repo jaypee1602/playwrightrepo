@@ -9,15 +9,12 @@ import { AssetsStructureWidgeDataComponent } from './assets-structure-widget/ass
 import { BalanceWidgetComponent } from './balance-widget/balance-widget.component';
 import { BankAccountWidgetComponent } from './bank-account-widget/bank-account-widget.component';
 import { DashboardRefObjectComponent } from './dashboard-ref-object.component';
+import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financial-assets-widget.component';
 import { AddWidgetsDialogComponent } from './moveable-widgets/add-widgets-dialog/add-widgets-dialog.component';
 import { MoveableWidgetsComponent } from './moveable-widgets/moveable-widgets.component';
 import { WidgetsSelectorComponent } from './moveable-widgets/widgets-selector/widgets-selector.component';
 import { PartnersWidgetComponent } from './partners-widget/partners-widget.component';
 import { RefObjectEarnWidgetComponent } from './ref-object-earn-widget/ref-object-earn-widget.component';
-import { FinancialAssetsWidgetComponent } from './financial-assets-widget/financial-assets-widget.component';
-import { FinancialAssetsWrapperComponent } from './financial-assets-wrapper/financial-assets-wrapper.component';
-// eslint-disable-next-line max-len
-import { FinancialAssetsDashboardCardComponent } from './financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 
 @NgModule({
   declarations: [
@@ -31,8 +28,6 @@ import { FinancialAssetsDashboardCardComponent } from './financial-assets-wrappe
     WidgetsSelectorComponent,
     AddWidgetsDialogComponent,
     FinancialAssetsWidgetComponent,
-    FinancialAssetsWrapperComponent,
-    FinancialAssetsDashboardCardComponent,
   ],
   exports: [
     BalanceWidgetComponent,
@@ -42,8 +37,6 @@ import { FinancialAssetsDashboardCardComponent } from './financial-assets-wrappe
     RefObjectEarnWidgetComponent,
     AssetsStructureWidgeDataComponent,
     FinancialAssetsWidgetComponent,
-    FinancialAssetsWrapperComponent,
-    FinancialAssetsDashboardCardComponent,
   ],
   imports: [SharedModule, CardViewModule, DashboardGeneralModule, DndModule, StructureWidgetModule],
 })
