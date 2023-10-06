@@ -4,7 +4,6 @@ import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { map } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -31,15 +30,6 @@ export class FinancialAssetsWidgetComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.route.params
-      .pipe(
-        untilDestroyed(this),
-        map((params) => params?.id),
-      )
-      .subscribe((value: string) => {
-        this.financialAssetsFacadeService.fetchFinancialAssets(+value);
-      });
-
     this.getFinancialAssets$.pipe(untilDestroyed(this)).subscribe((item) => {
       this.marketValue = this.financialAssetsService.calculateMarketValue(item);
       this.acquisitionValue = this.financialAssetsService.calculateAcquisitionValue(item);

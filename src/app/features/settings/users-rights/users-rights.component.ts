@@ -195,7 +195,7 @@ export class UsersRightsComponent implements OnInit {
     );
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     type === 'refObjectRights'
-      ? this.filterOriginalRefObjectRights(permissionId)
+      ? this.filterOriginalRefObjectRights(permissionId, selectedUser)
       : this.filterOriginalPaymentAccountRights(permissionId);
     this.detectChanges();
   }
@@ -278,7 +278,8 @@ export class UsersRightsComponent implements OnInit {
           (refObjectRight) => refObjectRight.refObjectId === this.selectedRefObjectId,
         );
         if (foundRefObjectRight) {
-          foundRefObjectRight.permissions = [...foundRefObjectRight.permissions, permissionId];
+          const uniqueArray = Array.from(new Set([...foundRefObjectRight.permissions, permissionId]));
+          foundRefObjectRight.permissions = uniqueArray;
         } else {
           foundOriginalUserRights.refObjectRights.push({
             refObjectId: this.selectedRefObjectId,
@@ -297,7 +298,8 @@ export class UsersRightsComponent implements OnInit {
             paymentAccountType === this.selectedPaymentAccountType,
         );
         if (foundPaymentAccountRight) {
-          foundPaymentAccountRight.permissions = [...foundPaymentAccountRight.permissions, permissionId];
+          const uniqueArray = Array.from(new Set([...foundPaymentAccountRight.permissions, permissionId]));
+          foundPaymentAccountRight.permissions = uniqueArray;
         } else {
           const paymentAccountRights = {
             paymentAccountId: this.selectedPaymentAccountId,
@@ -381,19 +383,22 @@ export class UsersRightsComponent implements OnInit {
     });
   }
 
-  private filterOriginalRefObjectRights(permissionId: UserRefObjPermissionsEnum): void {
-    this.originalUsersRights.forEach((userRights) => {
-      if (userRights.refObjectRights) {
-        const foundRefObjectRight = userRights.refObjectRights.find(
-          (refObjectRight) => refObjectRight.refObjectId === this.selectedRefObjectId,
+  private filterOriginalRefObjectRights(permissionId: UserRefObjPermissionsEnum, selectedUser: User): void {
+    const foundOriginalUserRights = this.originalUsersRights.find(
+      (originalUserRights) => originalUserRights.userId === selectedUser.id,
+    );
+
+    if (foundOriginalUserRights?.refObjectRights) {
+      const foundRefObjectRight = foundOriginalUserRights.refObjectRights.find(
+        (refObjectRight) => refObjectRight.refObjectId === this.selectedRefObjectId,
+      );
+
+      if (foundRefObjectRight) {
+        foundRefObjectRight.permissions = foundRefObjectRight.permissions.filter(
+          (permission) => permission !== permissionId,
         );
-        if (foundRefObjectRight) {
-          foundRefObjectRight.permissions = foundRefObjectRight.permissions.filter(
-            (permission) => permission !== permissionId,
-          );
-        }
       }
-    });
+    }
   }
 
   private resetPermissionsIsChanged() {
