@@ -10,6 +10,7 @@ import { ActionItemsService } from './shared/services/local/action-items.service
 import { SocketService } from './shared/services/local/socket.service';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
 import { PaymentsLoad } from './store/entities/payments';
+import {Apollo, gql} from "apollo-angular";
 
 @Component({
   selector: 'do-root',
@@ -27,12 +28,28 @@ export class AppComponent implements OnInit {
     private formWizardService: FormWizardService,
     private actionItemsService: ActionItemsService,
     private socketService: SocketService,
+    private apollo: Apollo
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();
   }
 
   ngOnInit(): void {
+    this.apollo
+      .watchQuery({
+        query: gql`
+          {
+            rates(currency: "USD") {
+              currency
+              rate
+            }
+          }
+        `,
+      })
+      .valueChanges.subscribe((result: any) => {
+        console.warn(result);
+    });
+
     this.actionItemsService.loadAndSetActionItems();
     this.socketService.setUpWSTopicActionItems();
     this.socketService.setUpWSQueueWebform();

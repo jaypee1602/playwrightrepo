@@ -27,6 +27,9 @@ import { TracingIDInterceptor } from './shared/interceptors/tracingid.intercepto
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unified-process-view/unifiedProcessView.module';
+import { ApolloModule, APOLLO_OPTIONS } from 'apollo-angular';
+import { HttpLink } from 'apollo-angular/http';
+import { InMemoryCache } from '@apollo/client/core';
 
 @NgModule({
   declarations: [AppComponent],
@@ -48,6 +51,7 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
     CompositePropagatorModule,
     JaegerHttpTracePropagatorModule,
     FormWizardModule,
+    ApolloModule,
   ],
   providers: [
     InitGuard,
@@ -67,6 +71,18 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: ManageHttpInterceptor, multi: true },
+    {
+      provide: APOLLO_OPTIONS,
+      useFactory(httpLink: HttpLink) {
+        return {
+          cache: new InMemoryCache(),
+          link: httpLink.create({
+            uri: 'https://48p1r2roz4.sse.codesandbox.io',
+          }),
+        };
+      },
+      deps: [HttpLink],
+    },
   ],
   bootstrap: [AppComponent],
 })
