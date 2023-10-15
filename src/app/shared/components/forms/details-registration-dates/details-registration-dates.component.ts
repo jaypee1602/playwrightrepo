@@ -6,6 +6,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { DATE_FORMATS, YEAR_RANGE } from '@app/shared/constants';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { JournalEntryAccounting, InformationUnit } from '@app/shared/models';
+import { CURRENCY_LIST } from '@app/shared/constants';
 
 @Component({
   selector: 'do-details-registration-dates',
@@ -32,7 +33,7 @@ export class DetailsRegistrationDatesComponent
 
   yearRange = YEAR_RANGE;
 
-  currencyList = [{ id: 1, name: 'EUR' }];
+  currencyList = [{ id: 1, name: CURRENCY_LIST[0].name }];
 
   private _isContract: boolean;
 

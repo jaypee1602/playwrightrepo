@@ -4,20 +4,20 @@
       <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
         <mat-label>{{'views.user.firstName' | translate}}*</mat-label>
         <input formControlName="firstName"
-               matInput placeholder="{{'views.user.firstName' | translate}}">
+               matInput [placeholder]="'views.user.firstName' | translate">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
         <mat-label>{{'views.user.lastName' | translate}}*</mat-label>
         <input formControlName="lastName"
-               matInput placeholder="{{'views.user.lastName' | translate}}">
+               matInput [placeholder]="'views.user.lastName' | translate">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
         <mat-label>{{'views.user.email' | translate}}*</mat-label>
-        <input formControlName="email" matInput placeholder="{{'views.user.email' | translate}}">
+        <input formControlName="email" matInput [placeholder]="'views.user.email' | translate">
       </mat-form-field>
     </div>
     <div class="col-sm-6" *ngIf="!formGroup.controls.id.value">

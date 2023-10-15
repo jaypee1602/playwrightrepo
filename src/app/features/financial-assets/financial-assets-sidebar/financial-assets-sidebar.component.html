@@ -20,33 +20,33 @@
     </div>
 
     <div class="asset-types">
-      <h3 class="asset-type-title">{{ 'financialAssets.assetType' | translate }}*:</h3>
+      <h3 class="asset-type-title" translate>financialAssets.assetType<span>:</span></h3>
 
       <div class="asset-blocks-wrapper">
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.VEHICLE}"
           (click)="changeAssetType(financialAssetTypeEnum.VEHICLE)">
-          <img class="asset-img" src="assets/images/financial-assets/VEHICLE.svg" alt="vehicle">
+          <img class="asset-img" src="assets/images/financial-assets/VEHICLE.svg" [attr.alt]="'financialAssets.vehicle' | translate">
           <p class="asset-name" translate>financialAssets.vehicle</p>
         </div>
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.JEWELRY}"
           (click)="changeAssetType(financialAssetTypeEnum.JEWELRY)">
-          <img class="asset-img" src="assets/images/financial-assets/JEWELRY.svg" alt="jewelery">
+          <img class="asset-img" src="assets/images/financial-assets/JEWELRY.svg" [attr.alt]="'financialAssets.jewelery' | translate">
           <p class="asset-name" translate>financialAssets.jewelry</p>
         </div>
         <div class="asset-type-block"
           [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.PRECIOUS_METAL}"
           (click)="changeAssetType(financialAssetTypeEnum.PRECIOUS_METAL)">
-          <img class="asset-img" src="assets/images/financial-assets/PRECIOUS_METAL.svg" alt="precious metal">
+          <img class="asset-img" src="assets/images/financial-assets/PRECIOUS_METAL.svg" [attr.alt]="'financialAssets.preciousMetal' | translate">
           <p class="asset-name" translate>financialAssets.preciousMetals</p>
         </div>
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.ARTWORK}"
           (click)="changeAssetType(financialAssetTypeEnum.ARTWORK)">
-          <img class="asset-img" src="assets/images/financial-assets/ARTWORK.svg" alt="artwork">
+          <img class="asset-img" src="assets/images/financial-assets/ARTWORK.svg" [attr.alt]="'financialAssets.artwork' | translate">
           <p class="asset-name" translate>financialAssets.artwork</p>
         </div>
         <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.OTHER}"
           (click)="changeAssetType(financialAssetTypeEnum.OTHER)">
-          <img class="asset-img" src="assets/images/financial-assets/OTHER.svg" alt="other assets">
+          <img class="asset-img" src="assets/images/financial-assets/OTHER.svg" [attr.alt]="'financialAssets.otherAsset' |  translate">
           <p class="asset-name" translate>financialAssets.otherAsset</p>
         </div>
       </div>

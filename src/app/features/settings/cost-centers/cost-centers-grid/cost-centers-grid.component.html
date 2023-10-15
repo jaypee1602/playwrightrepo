@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Cost centers list">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [attr.aria-label]="'settings.ariaLabels.ccList' | translate">
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">

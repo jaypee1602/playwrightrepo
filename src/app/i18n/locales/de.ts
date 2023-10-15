@@ -116,6 +116,13 @@ export const de = {
     documentTitle: 'Dokumenttitel',
     bruttoCalculationError:
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
+    ocrWarning: 'Warning! Entry Values was pre-filed by uploaded documents OCR',
+    ariaLabels: {
+      list: 'Information units list',
+    },
+  },
+  notifications: {
+    fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
   },
   labels: {
     none: 'keine',
@@ -128,6 +135,8 @@ export const de = {
     isEmptyValue: 'Keine Auswahl',
     filterBy: 'Filter by',
     or: 'or',
+    step: 'Schritt',
+    to: 'von',
     date: 'Datum',
     day: 'Day',
     summary: 'Zusammenfassung',
@@ -155,6 +164,7 @@ export const de = {
     recurring: 'Wiederkehrend',
     recurringBookings: 'Wiederkehrende Buchungen',
     payment: 'Zahlung',
+    total: 'Gesamt',
     bankAccount: 'Bankkonto',
     activities: 'Aktivitäten',
     created: 'Erstellt',
@@ -181,7 +191,8 @@ export const de = {
       richten dich innerhalb weniger Schritte gemeinsam ein.`,
     getStarted: 'Jetzt loslegen',
     continueLater: 'Später weitermachen',
-
+    importBank: 'Bank importieren',
+    assignBanks: 'Bankkonten zuordnen',
     createStructure: 'Struktur anlegen',
     step1: {
       title: 'Einheit anlegen',
@@ -239,6 +250,20 @@ export const de = {
       manageUsersAndRights: 'Nutzer und Rechte verwalten',
       ready: 'Fertig',
     },
+    alt: {
+      bankImport:
+        'Mann im Anzug mit einer Umhängetasche, einem Dokument und Kaffee in der Hand vor einer Tür. ',
+      first:
+        'Mann im Anzug steht mit gekreuzten Beinen. Links von ihm wird ein beispielhaftes Browser Fenster angezeigt.',
+    },
+  },
+  time: {
+    year: 'Jahr',
+    month: 'Monat',
+    monthly: 'Monatlich',
+    quarterly: 'Quartalsweise',
+    halfYearly: 'Halbjährlich',
+    yearly: 'Jährlich',
   },
   views: {
     permissions: {
@@ -340,6 +365,21 @@ export const de = {
           // eslint-disable-next-line max-len
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
+      chartWidget: {
+        difference: 'Im Vergleich zum Vormonat',
+      },
+      moveableWidgets: {
+        typeNS: 'Typ wird nicht unterstützt',
+      },
+    },
+    archive: {
+      filterPartners: 'Nach Partner filtern',
+      filterCategories: 'Nach Kategorie filtern',
+      filterRef: 'Nach Einheit filtern',
+      filterUsr: 'Nach Anwender filtern',
+      ariaLabels: {
+        docList: 'Dokumentenliste',
+      },
     },
     costCenter: {
       costCenter: 'Kostenstellen',
@@ -355,6 +395,7 @@ export const de = {
         title: 'Bankimport läuft... ',
         description: `Der Import deiner Bankverbindung befindet sich aktuell in Bearbeitung bei deiner Bank. Bis der Prozess
         abgeschlossen und deine Bankverbindung erfolgreich importiert ist, kann es einen Moment dauern.`,
+        error: 'Etwas stimmt nicht, Bank wurde nicht importiert',
       },
     },
     user: {
@@ -415,6 +456,11 @@ export const de = {
       containersTitle: 'Import Containers',
       alreadyExist: 'A mapping with that name already exists',
       mappingName: 'Mapping name',
+      ariaLabels: {
+        importContainersList: 'Importierter Buchungsstapel',
+        importMappingsList: 'Importierte Liste von Kontenzuordungen',
+        accList: 'Kontenliste',
+      },
     },
     transactions: {
       date: 'Verbuchungsdatum',
@@ -444,12 +490,25 @@ export const de = {
         subTitle: 'Bitte ordne der Transaktion ein passendes Buchhaltungskonto zu:',
         saveAction: 'Bankbuchhaltung für Transaktion erstellen',
       },
+      ariaLabels: {
+        txList: 'Transaktionsliste',
+      },
     },
     payInfoUnit: {
       numbers: 'Zahlen',
-      noPaymentAccounts: 'Please import bank to display payment accounts!',
+      noPaymentAccounts:
+        'Aktuell ist noch keine Bank hinterlegt. Um Ihre Rechnungen zu begleichen fügen Sie ein Bankkonto für den Workspace hinzu.',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
       bankAccountsList: 'Bankverbindungen',
+      selectAccToPay: 'Bitte wählen Sie ein Konto zur Zahlung der marktierten Belege aus.',
+      addPaymentAccount: 'Bankkonto für diesen Workspace hinzufügen',
+      addBank: 'Bankkonto hinzufügen',
+      revokeApproval: 'Zahlungsfreigabe rückgängig machen',
+      changePaymentStatusP: 'Zahlungsstatus ändern zu “bezahlt”',
+      ariaLabels: {
+        instancesList: 'Liste der Zahlungsvorgänge',
+        actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
+      },
     },
     payment: {
       type: 'Type',
@@ -462,10 +521,12 @@ export const de = {
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
       selectPaymentAccounts: 'Bankkonten',
-      importBank: 'Import Bank',
+      importBank: 'Bank importieren',
       pleaseImportBank: 'Please import bank to display payment accounts!',
       aliasName: 'Bezeichnung Bankkonto',
+      alias: 'Alias',
       pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
+      unloadMessage: 'Sie haben ungespeicherte Änderungen. Wollen Sie das Fenster wirklich schließen?',
     },
     matching: {
       receiptDate: 'Belegdatum',
@@ -496,6 +557,9 @@ export const de = {
       ReceiptDate: 'Beleg - datum',
       dateOfPayment: 'Zahlungs-datum',
       creationDate: 'Erstellungs - datum',
+      paymentInstance: {
+        changePaymentStatusNP: 'Zahlungsstatus ändern zu "nicht bezahlt"',
+      },
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Getätigte und offene Zahlungen',
@@ -509,6 +573,23 @@ export const de = {
       refObjectId: 'Bezug',
       status: 'Status',
     },
+    bankAccounting: {
+      overdraftLimit: 'Dispolimit',
+      cashBooks: {
+        cancellationTitle: 'Storno Text',
+        cancellation: 'Storno',
+      },
+      matching: {
+        outstanding: 'Offen',
+      },
+      paymentInstancesGrid: {
+        documentNumber: 'Beleg-Nr.',
+      },
+      ariaLabels: {
+        selectBankCard: 'Wählen Sie eine Bankkarte',
+        matchingsList: 'Liste der zugeordneten Umsätze',
+      },
+    },
     bookingReview: {
       bookingReview: 'Prüfung',
       journalEntryId: 'Buchungsnummer',
@@ -520,12 +601,18 @@ export const de = {
       totalAmount: 'Betrag',
       ust: 'USt%',
       preliminaryVatReturnDate: 'UStVA-Datum',
+      preliminaryVat: 'UStVA',
+      preTax: 'Vorsteuer',
+      difference: 'Differenz',
       account: 'Konto',
       accountName: 'Bezeichnung',
       contraAccount: 'Gegenkonto',
       invoiceNumber: 'Dokumentnummer',
       createdDate: 'Dokumentdatum',
-      costCenter: 'Kost1',
+      costCenter: 'Kostenstelle',
+      bookingNote: 'Buchungstext',
+      bookingType: 'Buchungstyp',
+      bookingStatus: 'Buchungsstatus',
       reviewed: 'Geprüft',
       notReviewed: 'Prüfung widerrufen',
       serviceDate: 'Leistungsdatum',
@@ -534,6 +621,58 @@ export const de = {
       reviewFilter: 'Zu prüfen',
       reviewedFilter: 'Geprüft',
       exportedFilter: 'Exportiert',
+      tags: {
+        toReview: 'zu überprüfen',
+        reviewed: 'überprüft',
+        exported: 'exportiert',
+      },
+      paymentType: {
+        regular: 'regulär',
+      },
+      editBookingDialog: {
+        generalInformation: 'Allgemeine Informationen',
+        bookingInformation: 'Buchungsinformationen',
+        changeInformationMsg: 'Informationen sind leicht änderbar.',
+        invoiceNum: 'Rechnungsnummer:',
+        totalAmountEditInfoSuccess:
+          'Die Buchungsinformationen können beliebig geändert werden, solange der Gesamtbetrag der Buchung gleich bleibt.',
+        totalAmountEditInfoWarning:
+          'Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein. Änderungen können nur gespeichert werden, solange der Gesamtbetrag gleich bleibt',
+        payedOn: 'Bezahlt am',
+        notPayed: 'Nicht bezahlt.',
+        historyTitle: 'Historie',
+        createdBy: 'Erstellt von: ',
+        editedBy: 'Geändert von: ',
+        onDate: 'am ',
+        addPosition: 'Position hinzufügen',
+      },
+      bookingStatusHeader: {
+        manualBooking: 'Manuelle Buchung',
+      },
+      tooltips: {
+        exportedNotChangeable: 'Die Buchung wurde exportiert und kann nicht mehr geändert werden',
+        typeRecurringBooking: 'Buchungstyp: Wiederkehrende Buchung',
+        typeOneTimeBooking: 'Buchungstyp: Einmalige Buchung',
+        typeManualBooking: 'Buchungstyp: Manuelle Buchung',
+      },
+      ariaLabels: {
+        checkbox: 'Checkbox',
+        status: 'Status',
+        type: 'Typ',
+        amount: 'Betrag',
+        taxType: 'Steuerart',
+        debitPosition: 'Soll-Position',
+        bookingAccount: 'Buchungskonto',
+        creditPosition: 'Haben-Position',
+        createdDate: 'Dokumentdatum',
+        startDate: 'Leistungsdatum',
+        costCenter: 'Kostenstelle',
+        next: 'weiter',
+      },
+    },
+    tenants: {
+      chooseWS: 'Bitte wähle einen Workspace aus',
+      noTenantsWarning: "You don't have any projects!",
     },
     cashBook: {
       balance: 'Balance',
@@ -545,6 +684,9 @@ export const de = {
       buhaReview: 'SuSa',
       accountsTotals: 'Accounts totals',
       balanceSheetItemsTotals: 'Balance sheet items totals',
+      ariaLabels: {
+        totalsBooking: 'Gesamtbeträge für Buchungskategorien',
+      },
     },
     positionsSides: {
       debit: 'Debit',
@@ -587,6 +729,9 @@ export const de = {
       addSchedule: 'Neu Wiederholung',
       approveForPayment: 'Zur Zahlung freigeben',
       approveForMatching: 'Zum Matching freigeben',
+      ariaLabels: {
+        bookingsList: 'Liste geplanter Buchungen',
+      },
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',
@@ -602,6 +747,16 @@ export const de = {
       pause: 'Pausieren',
       annotation: 'Anmerkung hinzufügen',
       comment: 'Kommentieren',
+      uploadDialogue: {
+        upload: 'Upload',
+        dragDrop: 'Drag & Drop oder',
+        selectDoc: 'Datei auswählen',
+        supportedFormats: 'Wir unterstützen PDF, JPEG, BMP, TIFF und PNG Formate.',
+        isLoading: 'wird geladen.',
+        success: ' wurde erfolgreich hochgeladen.',
+        sorry: 'Tut uns leid, beim Hochladen von',
+        error: 'ist ein Fehler unterlaufen',
+      },
       pauseDialog: {
         confirmButtonLabel: 'Pausieren',
         title: 'Bearbeitung pausieren',
@@ -611,6 +766,9 @@ export const de = {
         cancelButtonLabel: 'Abbrechen',
         confirmButtonLabel: 'Absenden',
         addComent: 'Kommentar hinzufügen',
+      },
+      costCenterDialog: {
+        selectOpt: 'Wählen Sie eine Option',
       },
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
@@ -639,16 +797,24 @@ export const de = {
       logOut: 'Sicher, das Du Dich melden möchtest?',
     },
     exportJournalEntry: {
-      readyForExport: 'Ready for Export',
+      exportReview: 'Export Übersicht',
+      readyForExport: 'Bereit für Export',
       exportedContainers: 'Current Exports',
-      title: 'Export Journal Entries',
+      title: 'Buchungsexport',
       exportedJournalEntries: 'Exported Journal Entries',
-      exportButtonLabel: 'Export Month',
+      exportButtonLabel: 'Monat exportieren',
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
+      reviewMonth: 'Prüfungsmonat',
+      journalEntriesExp: 'Exportierte Buchungen',
+      journalEntriesAvailable: 'Verfügbare Buchungen',
+      exportContainers: 'Exportierte Buchungsstapel',
       exportButtonTooltipText:
         'Steuerberater- und Mandanten Nummer aus Datev bitte bei den Stammdaten der Einheiten ausfüllen',
+      ariaLabels: {
+        bookingExportInfo: 'Buchungsexport Übersicht',
+      },
     },
     partner: {
       addIban: 'IBAN hinzufügen',
@@ -691,11 +857,19 @@ export const de = {
       category: 'Kategorie',
       refObject: 'Einheit',
       users: 'Nutzer',
+      filters: {
+        partner: 'Filtern nach Partner',
+        usr: 'Filtern nach Nutzer',
+      },
     },
     quotas: {
+      quota: 'Quote',
       title: 'Manage quotas for unit',
       label: 'quota, %',
       perYearLabel: 'Quota per year',
+      ariaLabels: {
+        quotaInfo: 'Quoten-Konfiguration',
+      },
     },
   },
   actions: {
@@ -804,17 +978,18 @@ export const de = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Bankkonten - Einheiten',
-      text: 'Bankkonten einer Einheit zuordnen',
+      title: 'Ordne die Bankkonten ihrer passenden Einheit zu.',
+      text: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
     },
     refObjectMissingFields: {
-      title: 'Stammdaten - Einheiten',
-      text: 'Steuerberater- und Mandanten Nummer aus Datev bitte ausfüllen',
+      title: 'Vervollständige die Stammdaten von {{refObjectName}}',
+      text: 'Die Steuerberater- und Mandantennummer aus DATEV fehlen.',
     },
-  },
-  actionItems: {
-    bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
-    bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+    bankRenewal: {
+      title: 'Aktualisiere den Bankzugang zu {{bankAccountName}}',
+      text: 'Das automatische Update der Bankverbindung ist fehlgeschlagen.',
+      yourBank: 'deiner Bank',
+    },
   },
   financialAssets: {
     financialAssetsName: 'Vermögenswerte',
@@ -850,5 +1025,36 @@ export const de = {
     currentMarketValue: 'Aktueller Marktwert',
     fileOverSizeError: 'Fehler beim Hochladen von',
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
+    createdSuccess2: 'Vermögenswert erfolgreich hinzugefügt und Dokument hochgeladen!',
+    createdSuccess1: 'Vermögenswert erfolgreich hinzugefügt!',
+  },
+  settings: {
+    ariaLabels: {
+      ccList: 'Liste der Kostenstellen',
+      selectOption: 'Wählen Sie eine Option',
+      partnersList: 'Liste der Partner',
+      usrList: 'Nutzerliste',
+    },
+  },
+  upv: {
+    unloadMessage:
+      'Sie haben nicht gespeicherte Änderungen im aktiven Dokument. Wollen Sie das Fenster wirklich schließen?',
+    ariaLabels: {
+      payApproveList: 'Zahlungen für die Genehmigungsliste',
+    },
+  },
+  sessions: {
+    expired: 'Deine Session ist abgelaufen...',
+    inactivity_message:
+      'Uns ist aufgefallen, dass du länger inaktiv warst. Um deine Daten zu schützen, haben wir dich aus Sicherheitsgründen ausgeloggt. Melde dich bitte wieder an, wenn du weiter machen möchtest.',
+    login: 'Anmelden',
+  },
+  positionsGrid: {
+    ariaLabels: {
+      accountsAmounts: 'Buchungsbetrag und Kontoliste',
+    },
+  },
+  typeAheadSelect: {
+    placeholder: 'Geben Sie mindestens 3 Zeichen ein, um die Liste zu sehen',
   },
 };

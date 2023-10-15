@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-
+import { routesList } from '@app/shared/constants';
 import { DashboardComponent } from './dashboard.component';
 import { DashboardGeneralComponent } from './dashboard-general/dashboard-general.component';
 import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-ref-object.component';
@@ -15,7 +15,7 @@ const routes: Routes = [
     component: DashboardComponent,
     children: [
       {
-        path: ':id/financial-assets',
+        path: `:id/${routesList.financialAssets}`,
         component: FinancialAssetsWrapperComponent,
       },
       {

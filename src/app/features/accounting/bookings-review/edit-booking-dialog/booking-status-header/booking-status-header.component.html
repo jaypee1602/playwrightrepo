@@ -10,14 +10,15 @@
       {{editBookingDialogData?.informationUnit?.fileData?.originalFileName}}
     </span>
     <ng-template #noInformationUnit>
-      <span class="title-text"> Manual booking</span>
+      <span class="title-text" translate>views.bookingReview.bookingStatusHeader.manualBooking
+      </span>
     </ng-template>
     <p [reviewTag]="editBookingDialogData?.journalEntry?.status"
       isFullSize="true"
       class="tag">
   </p>
   </h2>
-  <button mat-icon-button aria-label="next"
+  <button mat-icon-button [attr.aria-label]="'views.bookingReview.ariaLabels.next' | translate"
     [disabled]="editBookingDialogData?.disableNextNavigation ||
     (isEditJornalEntries || isEditBookingInformation)"
     (click)="nextJournalEntry.emit(editBookingDialogData?.journalEntry?.id)">

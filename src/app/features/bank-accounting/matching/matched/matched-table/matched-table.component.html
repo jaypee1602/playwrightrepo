@@ -48,7 +48,7 @@
             *ngIf="!isMatchingsLoading; else ghost_content">
             <div *ngIf="matching?.paymentInstances?.length">
               <p>
-                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">Offen: </span>
+                <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT" translate>views.bankAccounting.matching.outstanding<span>:</span></span>
                 <span *ngIf="matching?.differenceAction !== matchingDifferenceAction.PARTIAL_PAYMENT">
                   {{ matching?.correctedDifference | localizedCurrency}}
                 </span>

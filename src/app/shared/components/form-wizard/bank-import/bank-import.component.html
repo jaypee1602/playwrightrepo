@@ -11,8 +11,8 @@
                 <do-messages
                     [messageType]="messageTypes.Warning"
                     [withIcon]="true"
-                    title="{{ 'wizard.step2.warningTitle' | translate }}"
-                    description="{{ 'wizard.step2.warningDescription' | translate }}"
+                    [title]="'wizard.step2.warningTitle' | translate"
+                    [description]="'wizard.step2.warningDescription' | translate"
                 ></do-messages>
             </div>
 
@@ -27,7 +27,7 @@
         </ng-container>
         <ng-container *ngSwitchCase="bankImportSteps.importing">
 
-            <img class="importing-image" src="../../../../../assets/images/wizard/bank-importing-page.svg" alt="wizard initial">
+            <img class="importing-image" src="../../../../../assets/images/wizard/bank-importing-page.svg" [alt]="'wizard.alt.bankImport' | translate">
 
             <mat-spinner [diameter]="28"></mat-spinner>
 

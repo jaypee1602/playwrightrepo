@@ -29,7 +29,7 @@
           </div>
         </ng-container>
       </cdk-step>
-      <cdk-step [label]="'Bank importieren'">
+      <cdk-step [label]="'wizard.importBank' | translate">
         <ng-container>
           <do-bank-import
             [paymentAccounts]="paymentAccounts"
@@ -48,7 +48,7 @@
           </div>
         </ng-container>
       </cdk-step>
-      <cdk-step [label]="'Bankkonten zuordnen'">
+      <cdk-step [label]="'wizard.assignBanks' | translate">
         <ng-container>
           <do-bank-assign #bankAssignComponent (assignBankAccounts)="this.stepper.next()"></do-bank-assign>
 

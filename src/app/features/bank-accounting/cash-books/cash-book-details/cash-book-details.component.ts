@@ -13,6 +13,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '@app/store/bank-accounting';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/cancel-transaction-dialog.component';
 import * as actions from '../../../../store/bank-accounting/bank-accounting.actions';
+import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -45,6 +46,7 @@ export class CashBookDetailsComponent {
     private fb: FormBuilder,
     private store: Store<State>,
     private dialog: MatDialog,
+    private translateService: TranslateService,
   ) {
     this.formGroup = this.fb.group({
       bookingText: [null, Validators.required],
@@ -118,7 +120,9 @@ export class CashBookDetailsComponent {
         const cashBookTransaction = {
           valueDate,
           amount: -amount,
-          bookingText: `Storno: ${cancelText}`,
+          bookingText: `${this.translateService.instant(
+            'views.bankAccounting.cashBooks.cancellation',
+          )}: ${cancelText}`,
         };
         this.store.dispatch(actions.createTransaction({ cashBookTransaction, cashBookId }));
       });
