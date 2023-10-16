@@ -39,9 +39,24 @@ export class AppComponent implements OnInit {
       .watchQuery({
         query: gql`
           {
-            rates(currency: "USD") {
-              currency
-              rate
+            documents(searchInput: {
+            category: null
+            orderBy: ID
+            pageContext: {
+            cursor: null
+            pageOrder: Ascending
+            pageSize: 20
+            pageType: Next
+            }
+            status: null
+            }) {
+            edges {
+               node {
+               id
+               }
+             cursor
+            }
+            pageInfo {hasNextPage}
             }
           }
         `,
@@ -49,6 +64,8 @@ export class AppComponent implements OnInit {
       .valueChanges.subscribe((result: any) => {
         console.warn(result);
     });
+
+
 
     this.actionItemsService.loadAndSetActionItems();
     this.socketService.setUpWSTopicActionItems();
