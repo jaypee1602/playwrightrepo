@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { DashboardComponent } from './dashboard.component';
 import { DashboardGeneralComponent } from './dashboard-general/dashboard-general.component';
-import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-ref-object.component';
 import { DasboardGeneralResolver } from './dashboard-general/dashboard-general.resolver';
-import { DasboardRefObjectResolver } from './dashboard-ref-object/dashboard-ref-object.resolver';
+import { DashboardRefObjectComponent } from './dashboard-ref-object/dashboard-ref-object.component';
 import { DashboardRefObjectDeactivateGuard } from './dashboard-ref-object/dashboard-ref-object.deactivate.guard';
+import { DasboardRefObjectResolver } from './dashboard-ref-object/dashboard-ref-object.resolver';
 import { FinancialAssetsWrapperComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component';
+import { DashboardComponent } from './dashboard.component';
 
 const routes: Routes = [
   {

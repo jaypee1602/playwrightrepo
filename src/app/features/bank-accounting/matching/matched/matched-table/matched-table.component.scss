@@ -171,7 +171,6 @@
 }
 
 .transaction_grid_rows li:nth-child(5) {
-  color: #b30000;
   z-index: 2;
   font-weight: bolder;
   box-shadow: 2px 0.9px 2px #aeb9d5;
@@ -418,4 +417,19 @@
   100% {
     background-color: #d2d9d9;
   }
+}
+// DWA-973
+.negative-amount {
+  color: #b30000;
+  white-space: nowrap;
+}
+
+.negative-amount::before {
+  content: '-';
+  margin-right: -3px;
+}
+
+.negative-transaction {
+  color: #b30000;
+  white-space: nowrap;
 }

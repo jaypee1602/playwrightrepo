@@ -208,8 +208,8 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
       map(({ journalEntries }) =>
-        paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
-          refObjectId: journalEntries[0]?.refObjectId,
+        paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
+          informationUnitId: journalEntries[0]?.informationUnitId,
         }),
       ),
     ),

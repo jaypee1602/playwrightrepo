@@ -449,4 +449,12 @@ export class UtilsService {
     const isoString = new Date(date)?.toISOString();
     return isFullDate ? isoString.substring(0, 10) : isoString.substring(0, 7);
   }
+
+  // DWA-973
+  isNegativeAmount(informationUnitCategory) {
+    return (
+      informationUnitCategory === Categories.CREDIT_CONTRACT ||
+      informationUnitCategory === Categories.INCOMING_INVOICE
+    );
+  }
 }
