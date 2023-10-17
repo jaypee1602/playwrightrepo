@@ -7,7 +7,9 @@ import { es } from './locales/es';
 
 const languages = { en, de, es };
 export class CustomTranslateLoader implements TranslateLoader {
-  public getTranslation(lang: string): Observable<unknown> {
+  public getTranslation(): Observable<unknown> {
+    let lang = window.navigator.language;
+    lang = lang === 'de' || lang === 'es' ? lang : 'en';
     return new Observable((observer) => {
       observer.next(languages[lang]);
       observer.complete();
