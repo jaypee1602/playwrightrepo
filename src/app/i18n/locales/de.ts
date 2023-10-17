@@ -669,6 +669,7 @@ export const de = {
         startDate: 'Leistungsdatum',
         costCenter: 'Kostenstelle',
         next: 'weiter',
+        list: 'Buchungsübersichtsliste',
       },
     },
     tenants: {

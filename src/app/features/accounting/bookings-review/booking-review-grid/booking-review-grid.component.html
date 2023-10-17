@@ -7,7 +7,7 @@
     mat-table
     [dataSource]="dataSource"
     class="styled-table table-row-pointer"
-    aria-label="Booking Review List"
+    [attr.aria-label]="'views.bookingReview.ariaLabels.list' | translate"
   >
     <ng-container matColumnDef="select">
       <th mat-header-cell *matHeaderCellDef>
