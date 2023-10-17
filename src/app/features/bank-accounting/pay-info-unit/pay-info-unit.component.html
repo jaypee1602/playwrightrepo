@@ -58,7 +58,7 @@
         <mat-icon *ngIf="bank?.isBankImporting">
           <mat-spinner diameter="20"></mat-spinner>
         </mat-icon>
-          {{ views.payment.importBank | translate }}
+        <span translate>views.payment.importBank</span>
       </button>
     </div>
     <div class="bank_account-cards" *ngIf="bankAccountsByRefObject?.length">
@@ -79,7 +79,7 @@
         <mat-icon *ngIf="bank?.isBankImporting">
           <mat-spinner diameter="15"></mat-spinner>
         </mat-icon>
-          {{ views.payInfoUnit.addBank | translate }}
+        <span translate>views.payInfoUnit.addBank</span>
       </button>
       <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
          <do-payment-item

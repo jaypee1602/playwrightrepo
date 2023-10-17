@@ -637,7 +637,8 @@ export const de = {
         totalAmountEditInfoSuccess:
           'Die Buchungsinformationen können beliebig geändert werden, solange der Gesamtbetrag der Buchung gleich bleibt.',
         totalAmountEditInfoWarning:
-          'Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein. Änderungen können nur gespeichert werden, solange der Gesamtbetrag gleich bleibt',
+          'Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein. Änderungen können nur gespeichert werden, ' +
+          'solange der Gesamtbetrag gleich bleibt',
         payedOn: 'Bezahlt am',
         notPayed: 'Nicht bezahlt.',
         historyTitle: 'Historie',
@@ -1046,7 +1047,8 @@ export const de = {
   sessions: {
     expired: 'Deine Session ist abgelaufen...',
     inactivity_message:
-      'Uns ist aufgefallen, dass du länger inaktiv warst. Um deine Daten zu schützen, haben wir dich aus Sicherheitsgründen ausgeloggt. Melde dich bitte wieder an, wenn du weiter machen möchtest.',
+      'Uns ist aufgefallen, dass du länger inaktiv warst. Um deine Daten zu schützen, haben wir dich aus ' +
+      'Sicherheitsgründen ausgeloggt. Melde dich bitte wieder an, wenn du weiter machen möchtest.',
     login: 'Anmelden',
   },
   positionsGrid: {

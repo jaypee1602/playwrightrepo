@@ -33,9 +33,7 @@ export class CreateRefObjectComponent {
   setRefObjectIfExist() {
     if (this.formWizardService.getRefObjectId()) {
       const refObject = this.refObjectService.getRefObjectByID(this.formWizardService.getRefObjectId());
-      if (refObject) {
-        this.selectForm(refObject.nodeType);
-      }
+      this.selectForm(refObject.nodeType);
       this.form.patchValue(refObject);
     }
   }

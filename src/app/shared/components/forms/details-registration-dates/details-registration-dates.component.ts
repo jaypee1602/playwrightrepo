@@ -3,10 +3,9 @@ import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { DATE_FORMATS, YEAR_RANGE } from '@app/shared/constants';
+import { DATE_FORMATS, YEAR_RANGE, CURRENCY_LIST } from '@app/shared/constants';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { JournalEntryAccounting, InformationUnit } from '@app/shared/models';
-import { CURRENCY_LIST } from '@app/shared/constants';
 
 @Component({
   selector: 'do-details-registration-dates',

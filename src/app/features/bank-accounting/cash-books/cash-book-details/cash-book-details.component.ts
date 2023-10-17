@@ -11,9 +11,9 @@ import { getCashBookById, getCashBooksAll, CashBooksActions } from '@app/store/e
 import { DATE_FORMATS } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '@app/store/bank-accounting';
+import { TranslateService } from '@ngx-translate/core';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/cancel-transaction-dialog.component';
 import * as actions from '../../../../store/bank-accounting/bank-accounting.actions';
-import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
