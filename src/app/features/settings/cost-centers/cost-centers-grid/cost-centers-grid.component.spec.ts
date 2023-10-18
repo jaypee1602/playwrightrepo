@@ -2,6 +2,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
+import { TranslateModule } from '@ngx-translate/core';
 import { CostCentersGridComponent } from './cost-centers-grid.component';
 
 describe('CostCentersGridComponent', () => {
@@ -10,7 +11,7 @@ describe('CostCentersGridComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [MatTableModule, MatIconModule],
+      imports: [MatTableModule, MatIconModule, TranslateModule.forRoot()],
       declarations: [CostCentersGridComponent],
     }).compileComponents();
   }));

@@ -3,7 +3,7 @@
        matSortActive="{{this.sortProperty}}"
        matSortDirection="{{this.sortDirection}}"
        matSortDisableClear
-       aria-label="Information units list">
+      [attr.aria-label]="'infoUnit.ariaLabels.list' | translate">
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">
@@ -99,7 +99,7 @@
           <do-partners-select-container
             multiple=true
             class="filter-select hidden-select"
-            [title]="'Filter by partner'"
+            [title]="'views.infoUnitGrid.filters.partner' | translate"
             [isEmptyValue]="true"
             [partnerType]="partnerType.partner"
             [multiple]="true"
@@ -191,7 +191,7 @@
           </do-button>
           <do-users-select-container
             class="filter-select hidden-select"
-            [title]="'Filter by user'"
+            [title]="'views.infoUnitGrid.filters.usr' | translate"
             [selectedUserIds]="filterValues[filterNames.userId]"
             [multiple]="true"
             [openChanges]="openChanges"

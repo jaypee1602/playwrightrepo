@@ -1,12 +1,12 @@
 <div class="partners-widget-wrapper">
   <do-card-view [title]="title" [newWidget]="true">
     <div class="total-amount">
-      <h4 class="total-amount-title">{{ 'views.dashBoard.inTotal' | translate }}</h4>
+      <h4 class="total-amount-title" translate>views.dashBoard.inTotal</h4>
       <p class="total-amount-value">{{ getTotalAmountSum | localizedCurrency }}</p>
     </div>
     <div class="wiget-content">
       <div class="content-filter">
-        <h6 class="filter-title">{{ 'views.infoUnitGrid.partner' | translate }}</h6>
+        <h6 class="filter-title" translate>views.infoUnitGrid.partner</h6>
         <div class="filter-action" (click)="sortItems()">
           <i [class]="expanded ? 'mi-caret-up' : 'mi-caret-down'"></i>
           {{ 'labels.amount' | translate }}

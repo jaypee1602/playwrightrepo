@@ -37,18 +37,18 @@
   <div class="teal-side-title">
     <h5 class="bank-accounts-list-title" translate>views.payInfoUnit.bankAccountsList</h5>
     <p class="bank-accounts-list-sup-title"
-      *ngIf="bankAccountsByRefObject?.length">
-      Bitte wählen Sie ein Konto zur Zahlung der marktierten Belege aus.
+      *ngIf="bankAccountsByRefObject?.length" translate>
+      views.payInfoUnit.selectAccToPay
     </p>
     <p class="bank-accounts-list-sup-title"
-      *ngIf="!bankAccountsByRefObject?.length">
-      Aktuell ist noch keine Bank hinterlegt. Um Ihre Rechnungen zu begleichen fügen Sie ein Bankkonto für den Workspace hinzu.
+      *ngIf="!bankAccountsByRefObject?.length" translate>
+      views.payInfoUnit.noPaymentAccounts
     </p>
   </div>
   <div class="teal-side-body">
     <div class="bank-import" *ngIf="!bankAccountsByRefObject?.length">
       <i class="mi-credit-card"></i>
-      <p>Bankkonto für diesen Workspace hinzufügen</p>
+      <p translate>views.payInfoUnit.addPaymentAccount</p>
       <button
         importBank
         #bank="importBank"
@@ -58,7 +58,7 @@
         <mat-icon *ngIf="bank?.isBankImporting">
           <mat-spinner diameter="20"></mat-spinner>
         </mat-icon>
-        Bank importieren
+        <span translate>views.payment.importBank</span>
       </button>
     </div>
     <div class="bank_account-cards" *ngIf="bankAccountsByRefObject?.length">
@@ -79,7 +79,7 @@
         <mat-icon *ngIf="bank?.isBankImporting">
           <mat-spinner diameter="15"></mat-spinner>
         </mat-icon>
-        Bankkonto hinzufügen
+        <span translate>views.payInfoUnit.addBank</span>
       </button>
       <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
          <do-payment-item
@@ -92,7 +92,7 @@
   </div>
     <div class="total">
       <div class="total-title" *ngIf="totalAmount">
-        <p>Gesamt:</p>
+        <p translate>labels.total<span>:</span></p>
         <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency}}</p>
       </div>
 

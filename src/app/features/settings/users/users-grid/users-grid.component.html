@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Users list">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [attr.aria-label]="'settings.ariaLabels.usrList' | translate">
 
   <!-- FirstName Column -->
   <ng-container matColumnDef="firstName">

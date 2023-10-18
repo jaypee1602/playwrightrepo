@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Partners list">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [attr.aria-label]="'settings.ariaLabels.partnersList' | translate">
 
   <!-- Company Column -->
   <ng-container matColumnDef="company">

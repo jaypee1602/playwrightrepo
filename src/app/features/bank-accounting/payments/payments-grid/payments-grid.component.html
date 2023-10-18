@@ -143,7 +143,7 @@
       </th>
       <td mat-cell *matCellDef="let element; let rowIndex = index" [formGroupName]="rowIndex">
         <mat-form-field floatLabel="never">
-          <mat-label>Alias name</mat-label>
+          <mat-label>{{ 'views.payment.alias' | translate }}</mat-label>
           <input matInput placeholder="Alias name" formControlName="aliasName">
         </mat-form-field>
       </td>
