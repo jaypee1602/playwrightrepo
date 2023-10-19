@@ -7,6 +7,7 @@ export const InfoUnitsClearState = createAction('[InformationUnits API] Clear In
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
   props<{
+    isHiddenOnUpv?: boolean;
     min?: string;
     max?: string;
     page?: string;

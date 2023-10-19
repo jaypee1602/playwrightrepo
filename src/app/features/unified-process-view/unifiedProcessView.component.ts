@@ -163,6 +163,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     const sizeParam = size || this.route.snapshot.queryParams?.size || '10';
 
     this.infoUnitFacadeService.loadInfoUnits(
+      true,
       InfoUnitStatusString.UPLOADED,
       InfoUnitStatusString.SERVICE_VALIDATED,
       pageParam,
@@ -306,6 +307,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           InfoUnitStatusString.SERVICE_VALIDATED,
           +this.route.snapshot.queryParams.page + 1,
           this.route.snapshot.queryParams.size,
+          true,
         )
         .subscribe((data) => {
           const nextPageInfoUnit = data.informationUnits[0];
@@ -334,6 +336,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           InfoUnitStatusString.SERVICE_VALIDATED,
           +this.route.snapshot.queryParams.page - 1,
           this.route.snapshot.queryParams.size,
+          true,
         )
         .subscribe((data) => {
           const nextPageInfoUnit = data.informationUnits[data.informationUnits.length - 1];
@@ -485,9 +488,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .getInfoUnits()
       .pipe(
         map((infoUnits: InformationUnit[]) =>
-          infoUnits
-            .filter((iu) => !iu.hiddenOnUpv)
-            .sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused)),
+          infoUnits.sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused)),
         ),
       );
   }
