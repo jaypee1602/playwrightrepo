@@ -26,6 +26,7 @@ export class InfoUnitsEffects {
       mergeMap((infoUnitStatus) =>
         this.informationUnitsApiService
           .getInformationUnitsForStatusRange(
+            infoUnitStatus.isHiddenOnUpv,
             infoUnitStatus?.min,
             infoUnitStatus?.max,
             infoUnitStatus?.page,

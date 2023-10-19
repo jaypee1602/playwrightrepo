@@ -30,6 +30,7 @@ export class InfoUnitFacadeService {
   ) {}
 
   public loadInfoUnits(
+    isHiddenOnUpv?: boolean,
     min?: string,
     max?: string,
     page?: string,
@@ -43,6 +44,7 @@ export class InfoUnitFacadeService {
   ): void {
     this.store.dispatch(
       EntityActions.InfoUnitsActions.loadInfoUnits({
+        isHiddenOnUpv,
         min,
         max,
         page,
@@ -81,8 +83,15 @@ export class InfoUnitFacadeService {
     max?: string,
     page?: number,
     size?: number,
+    isHiddenOnUpv?: boolean,
   ): Observable<InformationUnitsResponse> {
-    return this.informationUnitsApiService.getInformationUnitsForStatusRange(min, max, page, size);
+    return this.informationUnitsApiService.getInformationUnitsForStatusRange(
+      isHiddenOnUpv,
+      min,
+      max,
+      page,
+      size,
+    );
   }
 
   public loadInfoUnitById(infoUnitId: number): void {
