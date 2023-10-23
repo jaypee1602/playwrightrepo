@@ -79,9 +79,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
     this.selection = new SelectionModel<JournalEntry>(true, []);
-    this.dataSource = new MatTableDataSource<JournalEntry>(
-      this.groupJournalEntries(this.bookingReviewTableData.journalEntries),
-    );
+    this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData.journalEntries);
   }
 
   public ngAfterViewInit() {
