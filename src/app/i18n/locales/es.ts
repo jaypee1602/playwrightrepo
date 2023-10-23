@@ -205,11 +205,11 @@ export const es = {
     },
     step3: {
       successTitle: `¿Cuál de las cuentas bancarias importadas pertenece a la unidad?`,
-      warningTitle: `Añada una cuenta bancaria retrocediendo un paso.`,
       description: `La asignación de sus cuentas bancarias hace que la administración
         y contabilidad de sus unidades sin problemas y con facilidad.`,
       successDescription: `Ya está. Su información bancaria ha sido completamente importada.`,
-      warningDescription: `Atención. No ha importado ninguna información bancaria.`,
+      warningDescription: `Atención. No ha importado ninguna información bancaria.
+      Retroceda un paso para importar su información bancaria`,
       selectLabel: 'Seleccionar cuenta bancaria',
     },
     step4: {
