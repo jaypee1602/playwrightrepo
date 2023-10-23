@@ -1,5 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { DateTypes, EntityState, JournalEntry, JournalEntryStatus } from '@app/shared/models';
+import { DateTypes, EntityState, JournalEntry } from '@app/shared/models';
 import { JournalEntriesSelectors } from '@app/store/entities/journalEntries/journalEntries.reducer';
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
