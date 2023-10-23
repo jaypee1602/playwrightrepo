@@ -17,7 +17,6 @@ import {
   JournalEntry,
   JournalEntryStatus,
   Paging,
-  PaymentInstance,
   PaymentInstanceTypes,
 } from '@app/shared/models';
 import { MatPaginator } from '@angular/material/paginator';
@@ -39,29 +38,21 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   @Input() public dateType: DateTypes;
 
-  @Input() public paymentInstances: PaymentInstance[];
-
   @Input() public informationUnits: InformationUnit[];
 
   @Input() public isFirstRun: boolean;
-
-  @Input() public isManulaBooking: boolean;
 
   @Input() public filteredJournalEntries: JournalEntry[];
 
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
   @Output() public editBooking = new EventEmitter<{
-    informationUnits: InformationUnit[];
-    paymentInstances: PaymentInstance[];
     journalEntry: JournalEntry;
     index: number;
   }>();
 
   @Output() public updateEditBookingDialog = new EventEmitter<{
     journalEntries: JournalEntry[];
-    informationUnits: InformationUnit[];
-    allPaymentInstances: PaymentInstance[];
   }>();
 
   @Output() paginate = new EventEmitter<{
@@ -108,15 +99,13 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    const { informationUnits, paymentInstances, filteredJournalEntries } = changes;
+    const { filteredJournalEntries } = changes;
     if (filteredJournalEntries?.currentValue) {
       this.onUpdateEditBookingDialog(
         filteredJournalEntries?.currentValue?.reduce(
           (acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries],
           [],
         ),
-        informationUnits?.currentValue || this.informationUnits,
-        paymentInstances?.currentValue || this.paymentInstances,
       );
     }
   }
@@ -150,22 +139,13 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public onEditBooking(row: JournalEntry | JournalEntry[], index: number): void {
     const journalEntry = Array.isArray(row) ? row[0] : row;
-    const paymentInstances = this.paymentInstances.filter(
-      ({ informationUnitId }) => informationUnitId === journalEntry?.informationUnitId,
-    );
-    this.editBooking.emit({ informationUnits: this.informationUnits, paymentInstances, journalEntry, index });
+    this.editBooking.emit({ journalEntry, index });
   }
 
-  public onUpdateEditBookingDialog(
-    journalEntries: JournalEntry[],
-    informationUnits: InformationUnit[],
-    allPaymentInstances: PaymentInstance[],
-  ): void {
-    if (journalEntries || informationUnits || allPaymentInstances) {
+  public onUpdateEditBookingDialog(journalEntries: JournalEntry[]): void {
+    if (journalEntries) {
       this.updateEditBookingDialog.emit({
         journalEntries,
-        informationUnits,
-        allPaymentInstances,
       });
     }
   }

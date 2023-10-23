@@ -1,7 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { EntityState, InfoUnitStatusNumber, JournalEntry, JournalEntryStatus } from '@app/shared/models';
+import { DateTypes, EntityState, JournalEntry, JournalEntryStatus } from '@app/shared/models';
 import { JournalEntriesSelectors } from '@app/store/entities/journalEntries/journalEntries.reducer';
-import { paymentInstanceState } from '@app/store/entities/paymentInstance';
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
 
@@ -37,53 +36,36 @@ export const getJournalEntryPagingByDate = (date) =>
 
 export const getJournalEntryGroupedByDate = (date, dateType) =>
   createSelector(getJournalEntriesAll, (journalEntries: JournalEntry[]) => {
-    return journalEntries.filter((journalEntry) => journalEntry[dateType] === date);
+    return journalEntries.filter((journalEntry) => {
+      if (dateType !== DateTypes.preliminaryVatReturnDate) {
+        return journalEntry[dateType].slice(0, 7) === date;
+      }
+      return journalEntry[dateType] === date;
+    });
   });
 
 export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
-  createSelector(
-    getJournalEntriesAll,
-    paymentInstanceState,
-    (journalEntries: JournalEntry[], { entities }) => {
-      const isJournalEntries = journalEntries.some(
-        (journalEntrie) => journalEntrie?.refObjectId === refObjectId,
-      );
-      if (isJournalEntries) {
-        return journalEntries
-          .map((journalEntrie) => ({
-            ...journalEntrie,
-            paymentInstance: entities[journalEntrie.paymentInstanceId],
-          }))
-          .sort((a, b) => {
-            const obj1 = new Date(b[dateType]).setHours(0, 0, 0, 0);
-            const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
-            return obj2 - obj1;
-          })
-          .filter((journalEntrie) =>
-            journalEntrie?.paymentInstance
-              ? InfoUnitStatusNumber[journalEntrie?.paymentInstance?.status] >=
-                InfoUnitStatusNumber.PAYMENT_APPROVED
-              : journalEntrie,
-          )
-          .filter((journalEntrie) =>
-            statuses.review || statuses.exported || statuses.reviewed
-              ? (journalEntrie.status === JournalEntryStatus.CREATED && statuses.review) ||
-                (journalEntrie.status === JournalEntryStatus.APPROVED && statuses.review) ||
-                (journalEntrie.status === JournalEntryStatus.PAID && statuses.review) ||
-                (journalEntrie.status === JournalEntryStatus.EXPORTED && statuses.exported) ||
-                (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
-              : journalEntrie,
-          )
-          .reduce((groups, journalEntrie) => {
-            const date = (journalEntrie[dateType] as string).slice(0, 7);
-            if (!groups[date]) {
-              // eslint-disable-next-line no-param-reassign
-              groups[date] = [];
-            }
-            groups[date].push(journalEntrie);
-            return groups;
-          }, {});
-      }
-      return [];
-    },
-  );
+  createSelector(getJournalEntriesAll, (journalEntries: JournalEntry[]) => {
+    const isJournalEntries = journalEntries.some(
+      (journalEntrie) => journalEntrie?.refObjectId === refObjectId,
+    );
+    if (isJournalEntries) {
+      return journalEntries
+        .sort((a, b) => {
+          const obj1 = new Date(b[dateType]).setHours(0, 0, 0, 0);
+          const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
+          return obj2 - obj1;
+        })
+        .reduce((groups, journalEntrie) => {
+          const date = (journalEntrie[dateType] as string).slice(0, 7);
+          if (!groups[date]) {
+            // eslint-disable-next-line no-param-reassign
+            groups[date] = [];
+          }
+          groups[date].push(journalEntrie);
+          console.warn(groups);
+          return groups;
+        }, {});
+    }
+    return [];
+  });
