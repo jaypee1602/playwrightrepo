@@ -207,7 +207,7 @@ export const de = {
     },
     step3: {
       successTitle: `Welches der importierten Bankkonten gehört zu der Einheit?`,
-      warningTitle: `Füge eine Bankverbindung hinzu!`,
+      warningTitle: `Füge eine Bankverbindung hinzu, indem du einen Schritt zurückgehst!`,
       description: `Die Zuordnung deiner Bankkonten macht die Verwaltung
         und Buchhaltung deiner Einheiten reibungslos und einfach.`,
       successDescription: `Fertig! Deine Bankinformationen wurden vollständig importiert.`,
