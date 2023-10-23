@@ -21,6 +21,7 @@
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader"></div>
       </div>
+      {{paymentInstance?.journalEntries | json}}
       <mat-accordion
         class="styled-accordion"
         *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];  let i = index">

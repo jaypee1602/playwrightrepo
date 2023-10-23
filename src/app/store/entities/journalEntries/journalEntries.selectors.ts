@@ -63,7 +63,6 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
             groups[date] = [];
           }
           groups[date].push(journalEntrie);
-          console.warn(groups);
           return groups;
         }, {});
     }

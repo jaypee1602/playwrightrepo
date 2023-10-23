@@ -225,6 +225,7 @@ export class BookingsReviewComponent implements OnInit {
           }
         }
         if (journalEntry && pPagination) {
+          this.editBookingDialogRef.componentInstance.editBookingDialogData.paymentInstances = [];
           if (journalEntry?.informationUnitId) {
             this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
               journalEntry?.informationUnitId,
@@ -322,7 +323,6 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber + 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );
@@ -346,7 +346,6 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber - 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );
