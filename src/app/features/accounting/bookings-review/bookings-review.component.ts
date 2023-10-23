@@ -225,8 +225,12 @@ export class BookingsReviewComponent implements OnInit {
           }
         }
         if (journalEntry && pPagination) {
-          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(journalEntry?.informationUnitId);
-          this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+          if (journalEntry?.informationUnitId) {
+            this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
+              journalEntry?.informationUnitId,
+            );
+            this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+          }
           if (journalEntry) {
             this.selectedJournalEntryId = journalEntry?.id;
             if (this.editBookingDialogRef.componentInstance) {
