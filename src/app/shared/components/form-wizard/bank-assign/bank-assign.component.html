@@ -1,47 +1,56 @@
 <div class="wrapper">
-    <div class="success">
-        <do-messages [messageType]="messageTypes.Success" [withIcon]="true"
-            [description]="'wizard.step3.successDescription' | translate"></do-messages>
-    </div>
+  <div class="success">
+    <do-messages
+      [messageType]="filteredPaymentAccounts?.length > 0 ? messageTypes.Success : messageTypes.Warning"
+      [withIcon]="true"
+      [description]="
+        (filteredPaymentAccounts?.length > 0
+          ? 'wizard.step3.successDescription'
+          : 'wizard.step3.warningDescription'
+        ) | translate
+      "
+    ></do-messages>
+  </div>
 
-    <div class="text-wrapper">
-        <h4 class="title" translate>wizard.step3.title</h4>
-        <p class="description" translate>wizard.step3.description</p>
-    </div>
+  <div class="text-wrapper">
+    <h4 class="title" translate>
+      {{ filteredPaymentAccounts?.length > 0 ? 'wizard.step3.successTitle' : 'wizard.step3.warningTitle' }}
+    </h4>
+    <p class="description" translate>wizard.step3.description</p>
+  </div>
 
-    <div [formGroup]="accountsForm" class="select-with-data">
-        <mat-form-field class="selector" [floatLabel]="true" appearance="outline">
-            <mat-label translate>wizard.step3.selectLabel</mat-label>
+  <div [formGroup]="accountsForm" class="select-with-data">
+    <mat-form-field class="selector" [floatLabel]="true" appearance="outline">
+      <mat-label translate>wizard.step3.selectLabel</mat-label>
 
-            <mat-select multiple formControlName="bankAccounts">
-                <mat-option
-                    *ngFor="let account of filteredPaymentAccounts"
-                    [value]="account"
-                    class="mat-option-custom wizard-data-select"
-                >
-                    <div class="wizard-data-list with-p-top">
-                        <p class="title">{{ account.name }}</p>
-                        <p class="description">{{ account.iban }}</p>
-                        <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
-                            {{ account.balance | localizedCurrency: account?.currency }}
-                        </p>
-                    </div>
-                </mat-option>
-            </mat-select>
-        </mat-form-field>
+      <mat-select multiple formControlName="bankAccounts">
+        <mat-option
+          *ngFor="let account of filteredPaymentAccounts"
+          [value]="account"
+          class="mat-option-custom wizard-data-select"
+        >
+          <div class="wizard-data-list with-p-top">
+            <p class="title">{{ account.name }}</p>
+            <p class="description">{{ account.iban }}</p>
+            <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
+              {{ account.balance | localizedCurrency : account?.currency }}
+            </p>
+          </div>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
 
-        <div *ngIf="getSelectedAccounts" class="wizard-selected-items">
-            <div *ngFor="let account of getSelectedAccounts" class="data-wrapper">
-                <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(account.id)"></i>
-                <div class="wizard-data-list">
-                    <p class="title">{{ account.name }}</p>
-                    <p class="description">{{ account.iban }}</p>
-                    <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
-                        {{ account.balance | localizedCurrency: account?.currency }}
-                    </p>
-                </div>
-            </div>
+    <div *ngIf="getSelectedAccounts" class="wizard-selected-items">
+      <div *ngFor="let account of getSelectedAccounts" class="data-wrapper">
+        <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(account.id)"></i>
+        <div class="wizard-data-list">
+          <p class="title">{{ account.name }}</p>
+          <p class="description">{{ account.iban }}</p>
+          <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
+            {{ account.balance | localizedCurrency : account?.currency }}
+          </p>
         </div>
+      </div>
     </div>
-
+  </div>
 </div>

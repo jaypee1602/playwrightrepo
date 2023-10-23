@@ -217,10 +217,12 @@ export const de = {
         In der Regel dauert das 10 Minuten, bis wir alle Bankinformationen bekommen.`,
     },
     step3: {
-      title: `Welches der importierten Bankkonten gehört zu der Einheit?`,
+      successTitle: `Welches der importierten Bankkonten gehört zu der Einheit?`,
+      warningTitle: `Füge eine Bankverbindung hinzu, indem du einen Schritt zurückgehst!`,
       description: `Die Zuordnung deiner Bankkonten macht die Verwaltung
         und Buchhaltung deiner Einheiten reibungslos und einfach.`,
       successDescription: `Fertig! Deine Bankinformationen wurden vollständig importiert.`,
+      warningDescription: `Achtung! Du hast keine Bankinformationen importiert.`,
       selectLabel: 'Bankkonto auswählen',
     },
     step4: {
