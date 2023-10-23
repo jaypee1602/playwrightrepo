@@ -56,15 +56,6 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
           const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
           return obj2 - obj1;
         })
-        .filter((journalEntrie) =>
-          statuses.review || statuses.exported || statuses.reviewed
-            ? (journalEntrie.status === JournalEntryStatus.CREATED && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.APPROVED && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.PAID && statuses.review) ||
-              (journalEntrie.status === JournalEntryStatus.EXPORTED && statuses.exported) ||
-              (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
-            : journalEntrie,
-        )
         .reduce((groups, journalEntrie) => {
           const date = (journalEntrie[dateType] as string).slice(0, 7);
           if (!groups[date]) {

@@ -24,6 +24,7 @@
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader"></div>
       </div>
+      {{paymentInstance?.journalEntries | json}}
       <mat-accordion
         class="styled-accordion"
         *ngFor="
