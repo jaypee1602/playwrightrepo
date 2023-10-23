@@ -6,4 +6,3 @@
 - removed: loading all infoUnits && paymentInstances [DWA-997]
 - fix: Move all hardcoded texts in i18n [DWA-1104]
 - fix: wizard: success message displayed without bank import [DWA-1138]
-
