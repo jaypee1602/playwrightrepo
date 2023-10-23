@@ -225,8 +225,13 @@ export class BookingsReviewComponent implements OnInit {
           }
         }
         if (journalEntry && pPagination) {
-          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(journalEntry?.informationUnitId);
-          this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+          this.editBookingDialogRef.componentInstance.editBookingDialogData.paymentInstances = [];
+          if (journalEntry?.informationUnitId) {
+            this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
+              journalEntry?.informationUnitId,
+            );
+            this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+          }
           if (journalEntry) {
             this.selectedJournalEntryId = journalEntry?.id;
             if (this.editBookingDialogRef.componentInstance) {
@@ -317,7 +322,6 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber + 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );
@@ -340,7 +344,6 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber - 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );

@@ -85,10 +85,12 @@ export class EditBookingDialogComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
-    this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
-      this.editBookingDialogData.journalEntry.informationUnitId,
-    );
-    this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
+    if (this.editBookingDialogData.journalEntry.informationUnitId) {
+      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
+        this.editBookingDialogData.journalEntry.informationUnitId,
+      );
+      this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
+    }
     this.paymentInstanceFacadeService.getAllPaymentInstances().subscribe((paymentInstances) => {
       this.editBookingDialogData.paymentInstances = this.filterPaymentInstancesByDateType(paymentInstances);
       this.editBookingDialogData = {
