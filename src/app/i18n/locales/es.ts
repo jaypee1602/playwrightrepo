@@ -116,6 +116,9 @@ export const es = {
     bruttoCalculationError:
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
+  notifications: {
+    fillRequired: 'Rellene los campos obligatorios *',
+  },
   labels: {
     none: 'keine',
     all: 'Alle',
@@ -239,6 +242,14 @@ export const es = {
       manageUsersAndRights: 'Nutzer und Rechte verwalten',
       ready: 'Fertig',
     },
+  },
+  time: {
+    year: 'año',
+    month: 'mes',
+    monthly: 'mensual ',
+    quarterly: 'trimestral',
+    halfYearly: 'semestral',
+    yearly: 'anual',
   },
   views: {
     permissions: {
@@ -800,17 +811,18 @@ export const es = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account',
+      title: 'Relaciona las cuentas bancarias con su unidad correspondiente.',
+      text: 'Facilita la contabilidad y la gestión de las unidades.',
     },
     refObjectMissingFields: {
-      title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers',
+      title: 'Complete los datos maestros de {{refObjectName}}',
+      text: 'Faltan el asesor fiscal y el número de cliente de DATEV.',
     },
-  },
-  actionItems: {
-    bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
-    bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+    bankRenewal: {
+      title: 'Actualizar la cuenta bancaria a {{bankAccountName}}',
+      text: 'La actualización automática de los datos bancarios ha fallado.',
+      yourBank: 'su banco',
+    },
   },
   financialAssets: {
     financialAssetsName: 'Vermögenswerte',
@@ -846,5 +858,33 @@ export const es = {
     currentMarketValue: 'Aktueller Marktwert',
     fileOverSizeError: 'Fehler beim Hochladen von',
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
+  },
+  settings: {
+    ariaLabels: {
+      ccList: 'Lista de centros de coste',
+      selectOption: 'Seleccione una opción',
+      partnersList: 'Lista de socios',
+      usrList: 'Lista de usuarios',
+    },
+  },
+  upv: {
+    unloadMessage: 'Tienes cambios sin guardar en el documento activo. ¿Realmente desea cerrar la ventana?',
+    ariaLabels: {
+      payApproveList: 'Pagos de la lista de aprobación',
+    },
+  },
+  sessions: {
+    expired: 'Su sesión ha expirado...',
+    inactivity_message: `Nos hemos dado cuenta de que has estado inactivo durante un tiempo. Para proteger sus datos,
+     hemos cerrado su sesión por razones de seguridad. Por favor, inicia sesión de nuevo si quieres continuar.`,
+    login: 'acceso',
+  },
+  positionsGrid: {
+    ariaLabels: {
+      accountsAmounts: 'Importe de la reserva y lista de cuentas',
+    },
+  },
+  typeAheadSelect: {
+    placeholder: 'Introduzca al menos 3 caracteres para ver la lista',
   },
 };

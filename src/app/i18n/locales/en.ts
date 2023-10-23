@@ -116,6 +116,9 @@ export const en = {
     bruttoCalculationError:
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
+  notifications: {
+    fillRequired: 'Fill in the required fields *',
+  },
   labels: {
     none: 'keine',
     all: 'Alle',
@@ -239,6 +242,14 @@ export const en = {
       manageUsersAndRights: 'Nutzer und Rechte verwalten',
       ready: 'Fertig',
     },
+  },
+  time: {
+    year: 'year',
+    month: 'month',
+    monthly: 'monthly',
+    quarterly: 'quarterly',
+    halfYearly: 'half yearly',
+    yearly: 'annual',
   },
   views: {
     permissions: {
@@ -803,17 +814,18 @@ export const en = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account',
+      title: 'Match the bank accounts to their matching unit.',
+      text: 'Facilitates accounting and management of units.',
     },
     refObjectMissingFields: {
-      title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers',
+      title: 'Complete the Import of {{refObjectName}}',
+      text: 'The tax advisor and client number from DATEV are missing.',
     },
-  },
-  actionItems: {
-    bankRenewalTitle: 'Ordne {{bankAccountName}} passenden Einheit zu.',
-    bankRenewalDescription: 'Erleichtert die Buchhaltung und Verwaltung der Einheiten.',
+    bankRenewal: {
+      title: 'Update the access to {{bankAccountName}}',
+      text: 'The automatic update of the bank details has failed.',
+      yourBank: 'your bank',
+    },
   },
   financialAssets: {
     financialAssetsName: 'Vermögenswerte',
@@ -849,5 +861,33 @@ export const en = {
     currentMarketValue: 'Aktueller Marktwert',
     fileOverSizeError: 'Fehler beim Hochladen von',
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
+  },
+  settings: {
+    ariaLabels: {
+      ccList: 'List of cost centers',
+      selectOption: 'Select an option',
+      partnersList: 'List of Partners',
+      usrList: 'User list',
+    },
+  },
+  upv: {
+    unloadMessage: 'You have unsaved changes in the active document. Do you really want to close the window?',
+    ariaLabels: {
+      payApproveList: 'Payments for the approval list',
+    },
+  },
+  sessions: {
+    expired: 'Your session has expired...',
+    inactivity_message: `We have noticed that you have been inactive for a while. To protect your data,
+     we have logged you out for security reasons. Please log in again if you want to continue.`,
+    login: 'Login',
+  },
+  positionsGrid: {
+    ariaLabels: {
+      accountsAmounts: 'Booking amount and account list',
+    },
+  },
+  typeAheadSelect: {
+    placeholder: 'Enter at least 3 characters to see the list',
   },
 };
