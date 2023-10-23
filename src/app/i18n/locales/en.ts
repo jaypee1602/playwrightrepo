@@ -204,11 +204,13 @@ export const en = {
         In der Regel dauert das 10 Minuten, bis wir alle Bankinformationen bekommen.`,
     },
     step3: {
-      title: `Welches der importierten Bankkonten gehört zu der Einheit?`,
-      description: `Die Zuordnung deiner Bankkonten macht die Verwaltung
-        und Buchhaltung deiner Einheiten reibungslos und einfach.`,
-      successDescription: `Fertig! Deine Bankinformationen wurden vollständig importiert.`,
-      selectLabel: 'Bankkonto auswählen',
+      successTitle: `Which of the imported bank accounts belongs to the entity?`,
+      warningTitle: `Add a bank account by going back one step!`,
+      description: `Allocation of your bank accounts makes the management
+        and accounting of your units smooth and easy.`,
+      successDescription: `Done! Your bank information has been imported completely.`,
+      warningDescription: `Attention! You have not imported any bank information.`,
+      selectLabel: 'Select bank account',
     },
     step4: {
       title: 'Nutzer anlegen',
