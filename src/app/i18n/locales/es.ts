@@ -357,10 +357,10 @@ export const es = {
       },
 
       structureWidgetTooltip: {
-        GROSS_PROFIT:
-          'El beneficio bruto indica el monto del rendimiento total menos el consumo de materiales o mercancías. Muestra qué parte del rendimiento total queda para cubrir los costos operativos más allá del consumo de materiales / mercancías.',
-        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-          'Costos incluidos: transporte, alimentación, equipamiento, vestimenta, higiene y salud, correo y telecomunicaciones, educación, viajes, deportes y ocio, mascotas',
+        GROSS_PROFIT: `El beneficio bruto indica el monto del rendimiento total menos el consumo de materiales o mercancías.
+Muestra qué parte del rendimiento total queda para cubrir los costos operativos más allá del consumo de materiales / mercancías.`,
+        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Costos incluidos: transporte, alimentación, equipamiento, vestimenta, higiene y salud, correo y telecomunicaciones,
+educación, viajes, deportes y ocio, mascotas`,
       },
       chartWidget: {
         difference: 'En comparación con el mes anterior',
@@ -480,9 +480,12 @@ export const es = {
     se entregan bienes de un estado de la UE a otro
     estado de la UE. Aquí se renuncia al impuesto sobre el volumen de negocios de importación
     en la aduana y en su lugar se debe realizar un impuesto sobre las adquisiciones.`,
-        RCTaxAccountGroupWarning: `Con el procedimiento de inversión del sujeto pasivo, el proveedor del servicio solo puede cobrar al cliente la tarifa neta
-    y el destinatario debe pagar el impuesto sobre el volumen de negocios a la oficina tributaria. En caso de deducción del impuesto previo,
-    el impuesto sobre el volumen de negocios se puede deducir de inmediato como impuesto previo. Nosotros liquidaremos eso directamente en la herramienta.`,
+        RCTaxAccountGroupWarning: `Con el procedimiento de inversión del sujeto pasivo,
+el proveedor del servicio solo puede cobrar al cliente la tarifa neta
+    y el destinatario debe pagar el impuesto sobre el volumen de negocios a la oficina tributaria.
+En caso de deducción del impuesto previo,
+    el impuesto sobre el volumen de negocios se puede deducir de inmediato como impuesto previo.
+Nosotros liquidaremos eso directamente en la herramienta.`,
         subTitle: 'Por favor, asigne una cuenta contable adecuada a la transacción:',
         saveAction: 'Crear contabilidad para la transacción',
       },
@@ -492,8 +495,8 @@ export const es = {
     },
     payInfoUnit: {
       numbers: 'Números',
-      noPaymentAccounts:
-        'Actualmente no hay ninguna cuenta bancaria almacenada. Para liquidar sus facturas, agregue una cuenta bancaria para el espacio de trabajo.',
+      noPaymentAccounts: `Actualmente no hay ninguna cuenta bancaria almacenada. Para liquidar sus facturas,
+agregue una cuenta bancaria para el espacio de trabajo.`,
       noInfoUnitsWithRequiredStatus: 'No hay unidades de información con el estado requerido',
       bankAccountsList: 'Cuentas bancarias',
       selectAccToPay: 'Por favor, seleccione una cuenta para pagar los documentos marcados.',
@@ -632,8 +635,8 @@ export const es = {
         invoiceNum: 'Número de factura:',
         totalAmountEditInfoSuccess:
           'La información de reserva se puede cambiar libremente siempre y cuando el importe total de la reserva sea el mismo.',
-        totalAmountEditInfoWarning:
-          'El nuevo importe no coincide con el importe original. Los cambios solo se pueden guardar si el importe total sigue siendo el mismo',
+        totalAmountEditInfoWarning: `El nuevo importe no coincide con el importe original.
+Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
         payedOn: 'Pagado el',
         notPayed: 'No pagado.',
         historyTitle: 'Historial',
