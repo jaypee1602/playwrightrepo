@@ -216,11 +216,12 @@ export const en = {
       Getting all bank information usually takes 10 minutes.`,
     },
     step3: {
-      successTitle: `Which of the imported bank accounts belongs to the unit?`,
-      warningTitle: `Add a bank connection by going back a step!`,
-      description: `Linking your bank accounts makes managing and accounting for your units smooth and easy.`,
-      successDescription: `Done! Your bank information has been fully imported.`,
-      warningDescription: `Attention! You have not imported any bank information.`,
+      successTitle: `Which bank account belongs to the entity?`,
+      description: `Allocation of your bank accounts makes the management
+        and accounting of your units smooth and easy.`,
+      successDescription: `Done! Your bank information has been imported completely.`,
+      warningDescription: `Attention. You have not imported any bank information. Go back one step
+      to import your bank`,
       selectLabel: 'Select bank account',
     },
     step4: {

@@ -216,11 +216,12 @@ export const es = {
     Obtener toda la información bancaria generalmente lleva 10 minutos.`,
     },
     step3: {
-      successTitle: `¿A qué unidad pertenece la cuenta bancaria importada?`,
-      warningTitle: `¡Agrega una conexión bancaria regresando un paso!`,
-      description: `Vincular tus cuentas bancarias hace que la gestión y la contabilidad de tus unidades sea sencilla y fácil.`,
-      successDescription: `¡Hecho! Tu información bancaria ha sido completamente importada.`,
-      warningDescription: `¡Atención! No has importado ninguna información bancaria.`,
+      successTitle: `¿Cuál de las cuentas bancarias importadas pertenece a la unidad?`,
+      description: `La asignación de sus cuentas bancarias hace que la administración
+        y contabilidad de sus unidades sin problemas y con facilidad.`,
+      successDescription: `Ya está. Su información bancaria ha sido completamente importada.`,
+      warningDescription: `Atención. No ha importado ninguna información bancaria.
+      Retroceda un paso para importar su información bancaria`,
       selectLabel: 'Seleccionar cuenta bancaria',
     },
     step4: {
