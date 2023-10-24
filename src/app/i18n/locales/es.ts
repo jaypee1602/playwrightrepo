@@ -360,8 +360,8 @@ export const es = {
       structureWidgetTooltip: {
         GROSS_PROFIT: `El beneficio bruto indica el monto del rendimiento total menos el consumo de materiales o mercancías.
 Muestra qué parte del rendimiento total queda para cubrir los costos operativos más allá del consumo de materiales / mercancías.`,
-        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Costos incluidos: transporte, alimentación, equipamiento, vestimenta, higiene y salud, correo y telecomunicaciones,
-educación, viajes, deportes y ocio, mascotas`,
+        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Costos incluidos: transporte, alimentación, equipamiento, vestimenta, higiene y salud,
+correo y telecomunicaciones, educación, viajes, deportes y ocio, mascotas`,
       },
       chartWidget: {
         difference: 'En comparación con el mes anterior',
