@@ -116,9 +116,9 @@ export const de = {
     documentTitle: 'Dokumenttitel',
     bruttoCalculationError:
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
-    ocrWarning: 'Warning! Entry Values was pre-filed by uploaded documents OCR',
+    ocrWarning: 'Warnung! Werte wurden durch hochgeladene Dokumente via OCR vorausgefüllt.',
     ariaLabels: {
-      list: 'Information units list',
+      list: 'Liste der Informationseinheiten',
     },
   },
   notifications: {
@@ -676,7 +676,7 @@ export const de = {
     },
     tenants: {
       chooseWS: 'Bitte wähle einen Workspace aus',
-      noTenantsWarning: "You don't have any projects!",
+      noTenantsWarning: 'Du hast keine Projekte!',
     },
     cashBook: {
       balance: 'Balance',
