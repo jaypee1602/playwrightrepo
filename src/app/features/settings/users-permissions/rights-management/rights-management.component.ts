@@ -173,6 +173,12 @@ export class RightsManagementComponent implements OnInit {
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
     const rightsForSelectedUnit = refObjRights?.find((item) => item.refObjectId === this.selectedRefObjectId);
+
+    if (!rightsForSelectedUnit) {
+      rightsForSelectedUnit['refObjectId'] = this.selectedRefObjectId;
+      rightsForSelectedUnit['permissions'] = [];
+    }
+
     return rightsForSelectedUnit?.permissions;
   }
 
@@ -194,8 +200,8 @@ export class RightsManagementComponent implements OnInit {
 
     const finalArray = Array.from(uniqueSet);
 
-    arr.splice(0, arr.length);
-    arr.push(...finalArray);
+    arr?.splice(0, arr.length);
+    arr?.push(...finalArray);
   }
 
   public selectUser(id: number = null) {
