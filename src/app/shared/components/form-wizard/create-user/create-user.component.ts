@@ -78,10 +78,6 @@ export class CreateUserComponent implements OnInit {
     this.selectedType = refObjectType;
   }
 
-  showRemove() {
-    return this.form.get('users').value.length > 1;
-  }
-
   onSelectUser(users: User[]) {
     this.selectedUsers = users;
     this.selectedUserIds = users.map((user) => user.id);

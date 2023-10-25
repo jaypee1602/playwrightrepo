@@ -31,7 +31,7 @@
           *ngFor="let usersGroup of form.get('users').controls; let i = index"
           [formGroup]="usersGroup"
         >
-          <i class="mi-close" (click)="removeUser(i)" *ngIf="showRemove()"></i>
+          <i class="mi-close" (click)="removeUser(i)"></i>
           <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
             <mat-label translate>basicEntities.name</mat-label>
             <input
