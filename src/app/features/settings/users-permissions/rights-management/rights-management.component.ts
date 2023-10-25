@@ -172,11 +172,15 @@ export class RightsManagementComponent implements OnInit {
     const refObjRights = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
-    const rightsForSelectedUnit = refObjRights?.find((item) => item.refObjectId === this.selectedRefObjectId);
+    let rightsForSelectedUnit = refObjRights?.find((item) => item.refObjectId === this.selectedRefObjectId);
 
     if (!rightsForSelectedUnit) {
-      rightsForSelectedUnit.refObjectId = this.selectedRefObjectId;
-      rightsForSelectedUnit.permissions = [];
+      rightsForSelectedUnit = {
+        refObjectId: this.selectedRefObjectId,
+        permissions: [],
+      };
+
+      refObjRights.push(rightsForSelectedUnit);
     }
 
     return rightsForSelectedUnit?.permissions;
