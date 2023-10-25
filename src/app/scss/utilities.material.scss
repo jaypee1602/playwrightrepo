@@ -380,6 +380,9 @@
 .dialog-danger {
   .mat-dialog-title {
     color: #E50000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
     &::before {
       content: "!";
@@ -393,7 +396,7 @@
       color: inherit;
       border: 2px solid;
       text-decoration: none;
-      margin-right: 12px;
+      // margin-right: 12px;
     }
   }
 }

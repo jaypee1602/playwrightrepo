@@ -171,10 +171,7 @@
                 <a mat-menu-item routerLink="{{routesList.financialAssets}}" routerLinkActive="active">
                   <span translate>financialAssets.financialAssetsName</span>
                 </a>
-                <a mat-menu-item routerLink="/settings/{{routesList.users}}" routerLinkActive="active">
-                  <span translate>navigation.users</span>
-                </a>
-                <a mat-menu-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active"
+                <a mat-menu-item routerLink="/settings/{{routesList.permissions}}" routerLinkActive="active"
                    *ngIf="isUserAdmin$ | async">
                   <span translate>navigation.usersRights</span>
                 </a>

@@ -1,0 +1,354 @@
+.users-roles-container {
+  padding: 16px;
+  background-color: white;
+  border-radius: 0px 8px 8px 8px;
+  box-shadow: 0px 4px 3px -3px rgb(174, 185, 213);
+}
+
+.heading-wrapper {
+  margin-bottom: 20px;
+}
+
+.user-roles-title {
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  color: #022624;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-bottom: 8px;
+}
+
+.user-roles-text {
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  color: #364040;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  margin-bottom: 0;
+}
+
+.ref-object-container {
+  max-width: 195px;
+  width: 100%;
+}
+
+do-ref-object-select-container::ng-deep {
+  .mat-form-field {
+    font-size: 14px;
+    line-height: 25px;
+
+    .mat-form-field-outline-start {
+      border-radius: 28px 0 0 28px;
+      min-width: 40px;
+    }
+
+    .mat-form-field-outline-end {
+      border-radius: 0 28px 28px 0;
+    }
+
+    .mat-form-field-flex {
+      padding: 0 1em 0 1em;
+    }
+
+    i {
+      color: #364040;
+      font-size: 16px;
+    }
+
+    .mat-date-range-input-separator {
+      visibility: hidden;
+    }
+
+    .mat-form-field-suffix {
+      top: 0;
+    }
+
+    .mat-date-range-input-start-wrapper {
+      input::placeholder {
+        color: #364040;
+      }
+    }
+  }
+}
+
+.users-info {
+  display: flex;
+  position: relative;
+}
+
+.users {
+  width: 34%;
+  padding: 32px;
+  border-right: 1px solid #B2BFBF;
+  max-height: calc(100vh - 360px);
+  overflow: auto;
+  padding-bottom: 0px;
+  position: relative;
+
+
+  &.disabled-border {
+    border-right-color: rgb(178, 191, 191, 0.7);
+  }
+
+  @media (max-width: 1170px) {
+    width: 40%;
+  }
+
+  @media (max-width: 920px) {
+    width: 45%;
+  }
+}
+
+.roles {
+  width: 66%;
+  padding: 32px;
+  padding-bottom: 0px;
+  max-height: calc(100vh - 360px);
+  overflow: auto;
+  position: relative;
+
+  @media (max-width: 1170px) {
+    width: 60%;
+  }
+
+  @media (max-width: 920px) {
+    width: 55%;
+  }
+}
+
+.access-rights {
+  margin-bottom: 64px;
+}
+
+.permisions-list {
+  margin-bottom: 64px;
+}
+
+.users-title {
+  color: #022624;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-bottom: 16px;
+}
+
+.users-text {
+  color: #364040;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  margin-bottom: 16px;
+}
+
+.users-list {
+  margin-bottom: 16px;
+}
+
+.item-info {
+  display: flex;
+  gap: 16px;
+  width: 90%;
+  @media (max-width: 1366px) {
+    max-width: 70%;
+  }
+}
+
+.user-initials {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &>.initials-text {
+    font-family: "EuclidSquareBoldWebS", sans-serif;
+    font-size: 11px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    color: white;
+  }
+}
+
+.user-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 90%;
+
+  &>p {
+    margin-bottom: 0;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.2px;
+    width: 100%;
+
+    &.user-name {
+      color: #022624;
+    }
+
+    &.user-email {
+      color: #5C7372;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+  }
+}
+
+.close-button {
+  display: none;
+}
+
+.user-item {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 8px;
+  width: 100%;
+
+
+  &:hover {
+    background-color: #F0F2F2;
+  }
+
+  &.selected {
+    background-color: #D2D9D9;
+
+    &>.item-actions {
+      display: flex;
+      justify-content: flex-end;
+
+      &>.close-button {
+        display: inline-block;
+      }
+    }
+  }
+}
+
+.custom-add-button {
+  border-color: #B2BFBF;
+  padding: 8px 16px;
+}
+
+.permissions-title {
+  color: #022624;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-bottom: 32px;
+}
+
+.permission-item {
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+
+  &:not(:last-child) {
+    border-bottom: 1px solid #B2BFBF;
+  }
+}
+
+.permission-item-texts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @media (max-width: 1170px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+.permission-item-title {
+  color: #022624;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-bottom: 0;
+}
+
+.permission-item-description {
+  color: #657373;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  margin-bottom: 0;
+}
+
+.permission-item-amount {
+  color: #1A7157;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  margin-bottom: 0;
+}
+
+.permissions-save-button {
+  margin-left: auto;
+}
+
+.sticky-button-wrapper {
+  background-color: white;
+  position: sticky;
+  bottom: 0;
+  padding-top: 10px;
+  z-index: 10;
+}
+
+.toggle-text {
+  display: flex;
+  width: 32px;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+}
+
+.no-banks-text {
+  color: #5C7372;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: 0.2px;
+
+  &>.no-banks-link {
+    cursor: pointer;
+    color: #5C7372;
+    font-family: "EuclidSquareRegularWebS", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    letter-spacing: 0.2px;
+    text-decoration: underline;
+  }
+}
+
+.disabled-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: white;
+  width: 100%;
+  height: 100%;
+  opacity: 0.7;
+  z-index: 99;
+}
