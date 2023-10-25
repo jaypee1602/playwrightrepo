@@ -119,7 +119,6 @@ export class RightsManagementComponent implements OnInit {
         this.translateService.instant('actions.remove'),
         undefined,
         'dialog-danger',
-        undefined,
       )
       .subscribe((value) => {
         if (value) {
@@ -230,7 +229,6 @@ export class RightsManagementComponent implements OnInit {
           this.translateService.instant('actions.remove'),
           undefined,
           'dialog-danger',
-          undefined,
         )
         .pipe(
           map((value) => {

@@ -53,7 +53,6 @@ export class UsersManagementComponent implements OnInit {
         this.translateService.instant('actions.remove'),
         undefined,
         'dialog-danger',
-        undefined,
       )
       .subscribe((value) => {
         if (value) {
