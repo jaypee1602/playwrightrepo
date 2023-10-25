@@ -19,10 +19,9 @@ export class ProfileComponent implements OnInit {
   selectedLanguage: { code: string; name: string };
 
   languages = [
-    { code: 'de', name: 'German' },
-    { code: 'en', name: 'English' },
+    { code: 'de', name: 'German', flagSrc: '../../../../../assets/flags/de.png' },
+    { code: 'en', name: 'English', flagSrc: '../../../../../assets/flags/en.png' },
   ];
-  //
 
   constructor(private storeService: LocalStoreService) {}
 
