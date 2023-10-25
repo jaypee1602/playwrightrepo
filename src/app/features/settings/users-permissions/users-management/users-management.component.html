@@ -13,7 +13,7 @@
 
   <!-- here goes ngIf, in case data doesn't exists -->
   <div *ngIf="(myUsers$ | async)?.length" class="user-rights-content">
-    <table mat-table [dataSource]="myUsers$ | async" class="mat-elevation-z8">
+    <table mat-table [dataSource]="myUsers$ | async" class="mat-elevation-z8" aria-label="Users List">
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef class="table-titles" translate>basicEntities.name</th>
         <td mat-cell *matCellDef="let element">
