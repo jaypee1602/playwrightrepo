@@ -117,6 +117,7 @@ export const es = {
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
   labels: {
+    languages: 'Idiomas',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
