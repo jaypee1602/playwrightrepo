@@ -1061,4 +1061,43 @@ export const de = {
   typeAheadSelect: {
     placeholder: 'Geben Sie mindestens 3 Zeichen ein, um die Liste zu sehen',
   },
+  userRights: {
+    userManagement: 'Nutzerverwaltung',
+    userManagementDescription: `
+      Erleichtere die Verwaltung deines Vermögens und arbeite mit deinen Partnern zusammen.
+      Füge alle Personen hinzu, die dich bei der Arbeit unterstützen und Aufgaben übernehmen.
+    `,
+    addUser: 'Nutzer hinzufügen',
+    addedOn: 'Hinzugfügt am',
+    usersAndRightsManagement: 'Nutzer und Rechteverwaltung',
+    rightsManagement: 'Rechteverwaltung',
+    rightsManagementDescription: `Definiere Einheiten spezifisch nach deinen individuellen Bedürfnissen, wer welche Rechte haben soll.`,
+    user: 'Nutzer',
+    addUserText: 'Füge alle Nutzer hinzu, die Rechte auf diese Einheit haben sollen.',
+    addNewUser: 'Neuen Nutzer hinzufügen',
+    firstName: 'Vorname',
+    lastName: 'Nachname',
+    emailAddress: 'Email-Adresse',
+    inheritUserRightsFrom: 'Nutzerrechte übernehmen von',
+    sendInvitation: 'Einladung senden',
+    archiveUserAlert: 'Willst du den Nutzer wirklich archivieren und alle Rechte entziehen?',
+    grantUserRights: 'Nutzer Rechte erteilen',
+    accessRights: 'Zugriffsrechte',
+    preRecording: 'Vorerfassung',
+    preRecordingDescription: '(Dokumente hochladen, Einheiten und Kategorien zuweisen)',
+    detailCapture: 'Detailerfassung',
+    detailCaptureDescription: '(Partner auswählen, Rechnungsdetails angeben)',
+    performanceTesting: 'Leistungsprüfung',
+    performanceTestingDescription: '(Verfizierung der Leistung)',
+    release: 'Freigabe',
+    releaseDescription: '(Freigabe des Dokuments zur Zahlung, Bankbuchhaltung oder Ablage)',
+    readPermissionsForBankAccounts: 'Leseberechtigungen für Bankkonten',
+    yes: 'Ja',
+    no: 'Nein',
+    noBanksText: 'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet.',
+    importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
+      oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
+    resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
+    confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+  },
 };

@@ -2,14 +2,13 @@
   {{ user | userInitials }}
 </div>
 <mat-menu #profile="matMenu" class="styled-mat-menu profile-mat-menu">
-  <a
+  <a 
     mat-menu-item
     disableRipple
     class="bordered-link profile-link"
-    routerLink="/settings/{{ routesList.users }}"
-    [queryParams]="{ id: user?.id }"
+    [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
   >
-    <span class="avatar avatar-md bordered">{{ user | userInitials }}</span>
+    <span class="avatar avatar-md bordered">{{user | userInitials}}</span>
     <span class="user-info">
       <span>{{ user?.firstName }} {{ user?.lastName }}</span>
       <span>{{ user?.email }}</span>
