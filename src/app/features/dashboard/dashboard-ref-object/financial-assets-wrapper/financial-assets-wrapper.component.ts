@@ -11,10 +11,12 @@ import { UntilDestroy } from '@ngneat/until-destroy';
   styleUrls: ['./financial-assets-wrapper.component.scss'],
 })
 export class FinancialAssetsWrapperComponent {
-  public getFinancialAssets$ = this.financialAssetFacadeSerivice.getFinanceAssets();
+  public getFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssets();
+
+  public isLoadingFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssetsLoadingState();
 
   constructor(
-    private financialAssetFacadeSerivice: FinancialAssetsFacadeService,
+    private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private router: Router,
     private route: ActivatedRoute,
   ) {}
