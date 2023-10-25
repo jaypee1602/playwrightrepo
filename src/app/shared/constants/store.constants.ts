@@ -10,3 +10,4 @@ export const STORED_WIZARD_EXPIRES = 'expires';
 export const STORED_WIZARD_BANK_IMPORTING = 'bank_importing';
 export const STORED_WIZARD_OPEN_STATE = 'wizard_open_state';
 export const STORED_WIZARD_BANKS_AMOUNT = 'banks_amount';
+export const STORED_LANGUAGE = 'language';

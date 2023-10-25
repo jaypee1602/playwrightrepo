@@ -1,21 +1,22 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { routesList } from '@app/shared/constants';
 import { User } from '@app/shared/models';
+import { LocalStoreService } from '@app/shared/services/local';
+import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 
 @Component({
   selector: 'do-profile',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
   routesList = routesList;
 
   @Input() user: User;
 
   @Output() logout = new EventEmitter();
 
-  // Variables for testing
-  selectedLanguage = { code: 'de', name: 'German' };
+  selectedLanguage: { code: string; name: string };
 
   languages = [
     { code: 'de', name: 'German' },
@@ -23,11 +24,24 @@ export class ProfileComponent {
   ];
   //
 
-  constructor(private cd: ChangeDetectorRef) {}
+  constructor(private storeService: LocalStoreService) {}
 
-  onLanguageSelect(language: any) {
+  ngOnInit() {
+    if (this.storeService.getPersisted(STORED_LANGUAGE)) {
+      this.selectedLanguage = this.languages.find(
+        (lang) => lang.code === this.storeService.getPersisted(STORED_LANGUAGE),
+      );
+    } else {
+      this.storeService.persist(STORED_LANGUAGE, this.languages[0].code);
+      // eslint-disable-next-line prefer-destructuring
+      this.selectedLanguage = this.languages[0];
+    }
+  }
+
+  onLanguageSelect(language: { code: string; name: string }) {
+    this.storeService.persist(STORED_LANGUAGE, language.code);
     this.selectedLanguage = language;
-    this.cd.detectChanges();
+    location.reload();
   }
 
   onLogout(): void {
