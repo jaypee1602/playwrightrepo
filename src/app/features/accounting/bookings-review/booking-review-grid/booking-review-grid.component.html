@@ -105,19 +105,19 @@
               matTooltip="Buchungstyp: Wiederkehrende Buchung."
               matTooltipPosition="below"
               matTooltipClass="below"
-              *ngIf="journalEntry?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+              *ngIf="journalEntry?.paymentInstanceType === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
                 matTooltip="Buchungstyp: Einmalige Buchung."
                 matTooltipPosition="below"
                 matTooltipClass="below"
-                *ngIf="journalEntry?.paymentInstance?.type === paymentInstanceTypes.REGULAR"><span>•</span>
+                *ngIf="journalEntry?.paymentInstanceType === paymentInstanceTypes.REGULAR"><span>•</span>
               </div>
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          <i *ngIf="element?.paymentInstance?.type !== 'REGULAR' && element?.paymentInstance?.type !== paymentInstanceTypes.SCHEDULED"
+          <i *ngIf="element?.paymentInstanceType !== 'REGULAR' && element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED"
             class="mi-edit-alt"
             matTooltip="Buchungstyp: Manuelle Buchung."
             matTooltipPosition="below"
