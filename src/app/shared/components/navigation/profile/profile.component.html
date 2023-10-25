@@ -9,12 +9,12 @@
     routerLink="/settings/{{ routesList.users }}"
     [queryParams]="{ id: user?.id }"
   >
-    <span class="avatar avatar-md bordered">{{ user | userInitials }}</span>
     <span class="user-info">
       <span>{{ user?.firstName }} {{ user?.lastName }}</span>
       <span>{{ user?.email }}</span>
     </span>
   </a>
+  <hr class="rounded divider" />
   <a
     mat-menu-item
     disableRipple
@@ -35,6 +35,7 @@
       </mat-option>
     </ng-container>
   </mat-menu>
+  <hr class="rounded divider" />
   <a mat-menu-item (click)="onLogout()" class="logout-link">
     <mat-icon color="primary">logout</mat-icon>
     <span translate>labels.logout</span>

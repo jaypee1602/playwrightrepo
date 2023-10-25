@@ -14,12 +14,14 @@ export class ProfileComponent {
 
   @Output() logout = new EventEmitter();
 
+  // Variables for testing
   selectedLanguage = { code: 'de', name: 'German' };
 
   languages = [
     { code: 'de', name: 'German' },
     { code: 'en', name: 'English' },
   ];
+  //
 
   constructor(private cd: ChangeDetectorRef) {}
 
