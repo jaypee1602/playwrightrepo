@@ -17,7 +17,7 @@ export class BookingReviewTagDirective implements OnChanges {
     },
     EXPORTED: {
       color: '#80A8FF',
-      label: this.translateService.instant('views.bookingReview.tags..exported'),
+      label: this.translateService.instant('views.bookingReview.tags.exported'),
     },
   };
 
