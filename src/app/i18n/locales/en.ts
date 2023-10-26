@@ -125,6 +125,7 @@ export const en = {
     fillRequired: 'Fill in the required fields *',
   },
   labels: {
+    languages: 'Languages',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',

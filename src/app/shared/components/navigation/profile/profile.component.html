@@ -2,25 +2,27 @@
   {{ user | userInitials }}
 </div>
 <mat-menu #profile="matMenu" class="styled-mat-menu profile-mat-menu">
-  <a 
+  <a
     mat-menu-item
     disableRipple
     class="bordered-link profile-link"
-    [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
+    routerLink="/settings/{{ routesList.users }}"
+    [queryParams]="{ id: user?.id }"
   >
-    <span class="avatar avatar-md bordered">{{user | userInitials}}</span>
     <span class="user-info">
       <span>{{ user?.firstName }} {{ user?.lastName }}</span>
       <span>{{ user?.email }}</span>
     </span>
   </a>
+  <hr class="rounded divider" />
   <a
     mat-menu-item
     disableRipple
     [matMenuTriggerFor]="languagesMenu"
     class="styled-mat-menu profile-mat-menu language-selector"
+    translate
   >
-    Languages <mat-icon color="primary">chevron_right</mat-icon>
+    labels.languages <mat-icon color="primary">chevron_right</mat-icon>
   </a>
   <mat-menu #languagesMenu="matMenu" class="lang-menu">
     <ng-container *ngFor="let language of languages">
@@ -29,11 +31,13 @@
         [ngClass]="{ 'selected-language': language.code === selectedLanguage.code }"
         (click)="onLanguageSelect(language)"
       >
-        <mat-icon>flag</mat-icon>
-        <span>{{ language.name }}</span>
+        <img class="lang-flag" [src]="language.flagSrc" alt="flag" />
+        <span [style.color]="'primary'">{{ language.name }}</span>
+        <mat-icon *ngIf="language.code === selectedLanguage.code">check</mat-icon>
       </mat-option>
     </ng-container>
   </mat-menu>
+  <hr class="rounded divider" />
   <a mat-menu-item (click)="onLogout()" class="logout-link">
     <mat-icon color="primary">logout</mat-icon>
     <span translate>labels.logout</span>

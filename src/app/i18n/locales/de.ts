@@ -125,6 +125,7 @@ export const de = {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
   },
   labels: {
+    languages: 'Sprachen',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
