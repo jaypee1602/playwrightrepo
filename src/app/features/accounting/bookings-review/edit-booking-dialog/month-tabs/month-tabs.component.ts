@@ -17,11 +17,13 @@ export class MonthTabsComponent {
 
   public selectedJournalEntry;
 
+  public selectedPaymentInstance: PaymentInstance;
+
   public selectedIndex: number;
 
   public showAllPositions: boolean;
 
-  public paymentInstances: PaymentInstance[];
+  public paymentInstances: PaymentInstance[] = [];
 
   public isPaymentInstancesScheduled: boolean;
 
@@ -35,6 +37,9 @@ export class MonthTabsComponent {
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
       this.paymentInstances?.every((position) => position?.type === this.paymentInstanceTypes.SCHEDULED);
     this.selectedJournalEntry = journalEntry;
+    this.selectedPaymentInstance = paymentInstances.find(
+      (item) => item.id === journalEntry.paymentInstanceId,
+    );
     this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
   }
 

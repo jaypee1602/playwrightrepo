@@ -27,6 +27,7 @@ export class InformationUnitsApiService {
   }
 
   getInformationUnitsForStatusRange(
+    isHiddenOnUpv: boolean,
     min?: string,
     max?: string,
     page?: string | number,
@@ -39,6 +40,9 @@ export class InformationUnitsApiService {
     partnerId?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
+    if (isHiddenOnUpv) {
+      params = params.set('isHiddenOnUpv', !isHiddenOnUpv);
+    }
     if (min?.toString()) {
       params = params.set('minStatus', min.toString());
     }
