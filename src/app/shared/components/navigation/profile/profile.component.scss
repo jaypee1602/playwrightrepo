@@ -1,19 +1,7 @@
 @import '../../../../scss/variables';
 
-
-.profile-link {
-  position: relative;
-  padding-left: 64px;
-
-  .avatar {
-    position: absolute;
-    left: 24px;
-  }
-}
-
 .user-info {
   color: $primary-color;
-  padding-left: 15px;
   font-size: 16px;
   line-height: 1.5;
   width: 100%;
@@ -31,4 +19,14 @@
 .logout-link .mat-icon {
   font-size: 20px;
   margin-right: 4px;
+}
+
+.divider {
+  margin: 8px 0;
+}
+
+.lang-menu {
+  &.mat-menu-content .mat-option  {
+    margin-bottom: 4px;
+  }
 }

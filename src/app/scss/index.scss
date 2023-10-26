@@ -789,6 +789,8 @@ button.button-ml {
     height: 52px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     padding: 0 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s linear;
     &:hover:not(.active),
     &.active:hover,
     &.active {
@@ -797,22 +799,17 @@ button.button-ml {
     &.active {
       font-family: 'EuclidSquareSemiboldWebS', sans-serif;
     }
-    &.bordered-link {
-      border-bottom: 1px solid $primary-color;
-    }
     &.profile-link {
-      padding-bottom: 10px;
-      height: 65px;
       display: flex;
       align-items: center;
       min-width: 235px;
       &:hover {
-        background: transparent;
+        background: #f0f2f2;
       }
     }
   }
 
-  // For Language Selector in profile.component.html
+  // Language Selector in profile.component.html
   &.mat-menu-trigger {
     display: flex;
     justify-content: space-between;
@@ -834,18 +831,31 @@ button.button-ml {
   }
 }
 
-// Menu content
+// Lang-Menu in profile.component.html
 .lang-menu.mat-menu-panel {
+  border-radius: 8px;
+  right: 18px !important;
+  top: 4px !important;
   .mat-menu-content:not(:empty) {
-    padding: 8px;
+    padding: 8px 8px 0 8px;
     .mat-option {
       background-color: #ffff;
       border-radius: 4px;
+      margin-bottom: 6px;
+      color: $primary-color;
+      .lang-flag {
+        margin-right: 13px;
+        margin-bottom: 2px;
+      }
       &:hover {
         background-color: rgba(0, 0, 0, 0.04);
       }
       &.selected-language {
         background-color: #d2d9d9;
+        .mat-icon {
+          margin: 0 0 2px 16px;
+          color: #6c9190;
+        }
       }
     }
   }
