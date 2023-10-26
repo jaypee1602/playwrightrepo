@@ -31,7 +31,7 @@
         [ngClass]="{ 'selected-language': language.code === selectedLanguage.code }"
         (click)="onLanguageSelect(language)"
       >
-        <img class="lang-flag" [src]="language.flagSrc" />
+        <img class="lang-flag" [src]="language.flagSrc" alt="flag" />
         <span [style.color]="'primary'">{{ language.name }}</span>
         <mat-icon *ngIf="language.code === selectedLanguage.code">check</mat-icon>
       </mat-option>
