@@ -52,8 +52,16 @@
     <button mat-stroked-button mat-dialog-close color="primary">
       {{'actions.cancel' | translate }}
     </button>
-    <button mat-raised-button color="primary" [disabled]="userForm.invalid || isEmailExist" (click)="save()">
-      {{'userRights.sendInvitation' | translate }}
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
+      (click)="save()"
+    >
+      <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
+        <mat-spinner diameter="18"></mat-spinner>
+      </mat-icon>
+      {{ (userInfo ? 'actions.saveChanges' : 'userRights.sendInvitation') | translate }}
     </button>
   </div>
 </div>

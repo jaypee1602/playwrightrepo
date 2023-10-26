@@ -7,7 +7,7 @@ import { State, User, UserRights } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 
 import { RIGHTS_FOR_PRE_ASCERTAINMENT, USER_RIGHTS } from '@app/shared/constants';
-import { getUsersAll, getUsersIsLoading, UsersActions } from '@app/store/entities/users';
+import { getUsersAll, getUsersIsLoading, UsersActions, userUpdateLoading } from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({
@@ -27,6 +27,8 @@ export class UserService {
   isLoading: boolean = null;
 
   isLoading$: Observable<boolean> = null;
+
+  isUserUpdateLoading$ = this.store.select(userUpdateLoading);
 
   constructor(private utilsService: UtilsService, private store: Store<State>) {
     this.load();
