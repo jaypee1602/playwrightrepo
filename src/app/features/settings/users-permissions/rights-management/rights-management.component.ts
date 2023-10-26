@@ -180,7 +180,7 @@ export class RightsManagementComponent implements OnInit {
         permissions: [],
       };
 
-      refObjRights.push(rightsForSelectedUnit);
+      refObjRights?.push(rightsForSelectedUnit);
     }
 
     return rightsForSelectedUnit?.permissions;
