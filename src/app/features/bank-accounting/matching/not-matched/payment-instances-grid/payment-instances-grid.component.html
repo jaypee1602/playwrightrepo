@@ -29,7 +29,9 @@
   </ng-container>
 
   <ng-container matColumnDef="purpose">
-    <th mat-header-cell *matHeaderCellDef  mat-sort-header translate>views.bankAccounting.paymentInstancesGrid.documentNumber</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      <span translate>views.bankAccounting.paymentInstancesGrid.documentNumber</span>
+    </th>
     <td mat-cell *matCellDef="let element"> {{element.purpose}} </td>
   </ng-container>
 
