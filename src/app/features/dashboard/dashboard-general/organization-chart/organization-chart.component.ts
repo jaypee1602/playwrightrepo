@@ -80,30 +80,28 @@ export class OrganizationChartComponent implements OnInit {
       ],
     });
     // console.warn(this.chart);
-    let test = [...this.refObjectService.refObjects];
+    const test = [...this.refObjectService.refObjects];
     console.warn(this.buildTree(test));
-
   }
 
-   buildTree(nodes: RefObject[]): RefObject[] {
+  buildTree(nodes: RefObject[]): RefObject[] {
     const tree: any[] = [];
 
-
     nodes.forEach((node) => {
-     node.parentIds.forEach((parentId) => {
-       if(this.findValueInTree(nodes, parentId)) {
-         this.findValueInTree(nodes, parentId).children.push({id: node.id});
-       } else {
-          tree.push({id: parentId, children: [{id: node.id}]});
-       }
-     });
-
+      node.parentIds.forEach((parentId) => {
+        if (this.findValueInTree(nodes, parentId)) {
+          this.findValueInTree(nodes, parentId).children.push({ id: node.id });
+        } else {
+          tree.push({ id: parentId, children: [{ id: node.id }] });
+        }
+      });
     });
 
     return tree;
   }
 
-   findValueInTree(array: any[], targetValue: number): any | undefined {
+  findValueInTree(array: any[], targetValue: number): any | undefined {
+    // eslint-disable-next-line no-restricted-syntax
     for (const item of array) {
       if (item.value === targetValue) {
         return item;
