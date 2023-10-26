@@ -124,8 +124,15 @@ export const de = {
   notifications: {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
   },
+  languages: {
+    german: 'Deutsch',
+    english: 'Englisch',
+    spanish: 'Spanisch',
+    french: 'Französich',
+    italian: 'Italienisch',
+  },
   labels: {
-    languages: 'Sprachen',
+    language: 'Sprache',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
