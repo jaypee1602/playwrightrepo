@@ -116,8 +116,15 @@ export const en = {
     bruttoCalculationError:
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
+  languages: {
+    german: 'German',
+    english: 'English',
+    spanish: 'Spanish',
+    french: 'French',
+    italian: 'Italian',
+  },
   labels: {
-    languages: 'Languages',
+    language: 'Language',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
