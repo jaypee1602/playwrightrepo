@@ -40,7 +40,9 @@ export class InformationUnitsApiService {
     partnerId?: string,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
-    params = params.set('isHiddenOnUpv', isHiddenOnUpv);
+    if (isHiddenOnUpv) {
+      params = params.set('isHiddenOnUpv', !isHiddenOnUpv);
+    }
     if (min?.toString()) {
       params = params.set('minStatus', min.toString());
     }
