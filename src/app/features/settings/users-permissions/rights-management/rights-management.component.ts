@@ -180,7 +180,7 @@ export class RightsManagementComponent implements OnInit {
     );
   }
 
-  private getCurrentRefObjectPermissions() {
+  private getCurrentRefObjectPermissions(): string[] {
     const refObjRights = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
@@ -198,15 +198,18 @@ export class RightsManagementComponent implements OnInit {
     return rightsForSelectedUnit?.permissions;
   }
 
-  private getCurrentPaymentAccountPermissions() {
-    const paymentAccountRights = this.originalUsersRights.find(
+  private getCurrentPaymentAccountPermissions(): PaymentAccountObjKeys[] {
+    const paymentAccountRights: PaymentAccountObjKeys[] = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.paymentAccountRights;
 
     return paymentAccountRights;
   }
 
-  private filterPaymentAccountsPermissionsArray(arr: any[], value: PaymentAccountObjKeys): void {
+  private filterPaymentAccountsPermissionsArray(
+    arr: PaymentAccountObjKeys[],
+    value: PaymentAccountObjKeys,
+  ): void {
     const existingIndex = arr?.findIndex((item) => item.paymentAccountId === value.paymentAccountId);
 
     if (existingIndex === -1) {
@@ -216,7 +219,7 @@ export class RightsManagementComponent implements OnInit {
     }
   }
 
-  private filterRefObjectsPermissionsArray(arr: any[], permission: UserRefObjPermissionsEnum) {
+  private filterRefObjectsPermissionsArray(arr: string[], permission: UserRefObjPermissionsEnum) {
     const uniqueSet = new Set(arr);
     if (uniqueSet.has(permission)) {
       uniqueSet.delete(permission);

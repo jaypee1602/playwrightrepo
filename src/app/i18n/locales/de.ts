@@ -859,7 +859,7 @@ export const de = {
     `,
     addUser: 'Nutzer hinzufügen',
     addedOn: 'Hinzugfügt am',
-    usersAndRightsManagement: 'Nutzer und Rechteverwaltung',
+    usersAndRightsManagement: 'Nutzer- und Rechteverwaltung',
     rightsManagement: 'Rechteverwaltung',
     rightsManagementDescription: `Definiere Einheiten spezifisch nach deinen individuellen Bedürfnissen, wer welche Rechte haben soll.`,
     user: 'Nutzer',
