@@ -12,7 +12,7 @@ export class InformationUnitResolver implements Resolve<boolean> {
 
   public resolve(route: ActivatedRouteSnapshot): Observable<boolean> {
     const infoUnitStatus = route.data?.infoUnitStatus;
-    this.infoUnitFacadeService.loadInfoUnits(infoUnitStatus?.min, infoUnitStatus?.max);
+    this.infoUnitFacadeService.loadInfoUnits(false, infoUnitStatus?.min, infoUnitStatus?.max);
     return this.infoUnitFacadeService.getInfoUnitsIsLoading().pipe(take(1));
   }
 }

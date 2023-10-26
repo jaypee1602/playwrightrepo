@@ -2,10 +2,10 @@ $header-height: 60px;
 
 .mat-toolbar {
   height: $header-height;
-  box-shadow: 0 1px 2px #AEB9D5;
+  box-shadow: 0 1px 2px #aeb9d5;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   background: #04403d;
-  color: #F0F2F2;
+  color: #f0f2f2;
   &.mat-primary {
     position: fixed;
     top: 0;
@@ -99,7 +99,7 @@ a.mat-button:hover {
 
   &:before,
   &:after {
-    content: "";
+    content: '';
     position: absolute;
     height: 1px;
     background-color: rgba(92, 115, 114, 0.5);
@@ -118,7 +118,7 @@ a.mat-button:hover {
   ::ng-deep .mat-list-base {
     padding-top: 0;
     .mat-list-item {
-      color: #F0F2F2;
+      color: #f0f2f2;
       border-radius: 8px;
       margin-bottom: 1px;
     }
@@ -159,6 +159,7 @@ a.mat-button:hover {
 
 .profile {
   margin-left: 12px;
+  display: flex;
 }
 
 // Large devices (desktops, less than 1400px)
@@ -227,5 +228,3 @@ do-button::ng-deep {
     font-size: 24px;
   }
 }
-
-

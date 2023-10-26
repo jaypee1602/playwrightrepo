@@ -34,7 +34,7 @@ export class BankAccountWidgetComponent {
     private store: Store<State>,
     private route: ActivatedRoute,
   ) {
-    this.infoUnitFacadeService.loadInfoUnits();
+    this.infoUnitFacadeService.loadInfoUnits(false);
     this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     combineLatest([this.route.params.pipe(map((params) => params?.id)), this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))

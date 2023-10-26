@@ -117,6 +117,7 @@ export const es = {
       'Die geänderten USt- und Nettobeträge müssen am Ende in Summe den Bruttowert ergeben.',
   },
   labels: {
+    languages: 'Idiomas',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
@@ -204,11 +205,13 @@ export const es = {
         In der Regel dauert das 10 Minuten, bis wir alle Bankinformationen bekommen.`,
     },
     step3: {
-      title: `Welches der importierten Bankkonten gehört zu der Einheit?`,
-      description: `Die Zuordnung deiner Bankkonten macht die Verwaltung
-        und Buchhaltung deiner Einheiten reibungslos und einfach.`,
-      successDescription: `Fertig! Deine Bankinformationen wurden vollständig importiert.`,
-      selectLabel: 'Bankkonto auswählen',
+      successTitle: `¿Cuál de las cuentas bancarias importadas pertenece a la unidad?`,
+      description: `La asignación de sus cuentas bancarias hace que la administración
+        y contabilidad de sus unidades sin problemas y con facilidad.`,
+      successDescription: `Ya está. Su información bancaria ha sido completamente importada.`,
+      warningDescription: `Atención. No ha importado ninguna información bancaria.
+      Retroceda un paso para importar su información bancaria`,
+      selectLabel: 'Seleccionar cuenta bancaria',
     },
     step4: {
       title: 'Nutzer anlegen',

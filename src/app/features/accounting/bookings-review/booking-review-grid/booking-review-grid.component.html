@@ -98,26 +98,28 @@
         <span translate>views.bookingReview.type</span>
       </th>
       <td mat-cell *matCellDef="let element" class="types-icons">
-        <table class="booking-review_inner-table" *ngIf="element?.length;" aria-label="Type">
-          <tr *ngFor="let journalEntry of element let i = index">
-            <th [hidden]="i !== 0">
+        <table class="booking-review_inner-table"
+               *ngIf="element?.paymentInstanceType === 'REGULAR' ||
+               element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED" aria-label="Type">
+          <tr>
+            <th>
              <mat-icon
               matTooltip="Buchungstyp: Wiederkehrende Buchung."
               matTooltipPosition="below"
               matTooltipClass="below"
-              *ngIf="journalEntry?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+              *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
                 matTooltip="Buchungstyp: Einmalige Buchung."
                 matTooltipPosition="below"
                 matTooltipClass="below"
-                *ngIf="journalEntry?.paymentInstance?.type === paymentInstanceTypes.REGULAR"><span>•</span>
+                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"><span>•</span>
               </div>
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          <i *ngIf="element?.paymentInstance?.type !== 'REGULAR' && element?.paymentInstance?.type !== paymentInstanceTypes.SCHEDULED"
+          <i *ngIf="element?.paymentInstanceType !== 'REGULAR' && element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED"
             class="mi-edit-alt"
             matTooltip="Buchungstyp: Manuelle Buchung."
             matTooltipPosition="below"

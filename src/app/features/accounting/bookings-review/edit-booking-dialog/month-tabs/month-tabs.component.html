@@ -1,5 +1,5 @@
 <mat-tab-group
-  *ngIf="dates && selectedJournalEntry?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED && dates?.length > 1"
+  *ngIf="dates && selectedPaymentInstance?.type === paymentInstanceTypes.SCHEDULED && dates?.length > 1"
   (selectedTabChange)="onTabChange($event?.index, paymentInstances)"
   [selectedIndex]="selectedIndex"
   animationDuration="0ms">

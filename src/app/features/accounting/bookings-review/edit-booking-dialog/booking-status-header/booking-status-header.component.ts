@@ -11,6 +11,8 @@ export class BookingStatusHeaderComponent {
 
   @Input() public isEditJornalEntries: boolean;
 
+  @Input() public isLoadingPayments: boolean;
+
   @Input() public isEditBookingInformation: boolean;
 
   @Input() public isLoadingJournalEntries: boolean;

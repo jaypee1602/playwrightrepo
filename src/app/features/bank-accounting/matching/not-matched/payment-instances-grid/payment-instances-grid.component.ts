@@ -157,9 +157,6 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
   }
 
   public isNegativeAmount(informationUnitCategory) {
-    return (
-      informationUnitCategory === Categories.CREDIT_CONTRACT ||
-      informationUnitCategory === Categories.INCOMING_INVOICE
-    );
+    return this.utilsService.isNegativeAmount(informationUnitCategory);
   }
 }
