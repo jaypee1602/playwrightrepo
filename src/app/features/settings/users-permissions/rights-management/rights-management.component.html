@@ -78,7 +78,7 @@
                 <mat-slide-toggle
                   color="primary"
                   [checked]="checkRefObjectPermission(refObjectPermisssion?.id)"
-                  (change)="refObjectPermissionChange(refObjectPermisssion?.id)"
+                  (change)="refObjectPermissionChange(refObjectPermisssion?.id, $event?.checked)"
                 >
                   <span class="toggle-text">
                     {{ (checkRefObjectPermission(refObjectPermisssion?.id) ? 'userRights.yes' : 'userRights.no') | translate }}

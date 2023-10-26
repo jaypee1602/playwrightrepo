@@ -149,9 +149,9 @@ export class RightsManagementComponent implements OnInit {
     });
   }
 
-  refObjectPermissionChange(permission: UserRefObjPermissionsEnum): void {
+  refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
     this.permissionsChangeState(true);
-    this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission);
+    this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission, checked);
   }
 
   paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
@@ -163,7 +163,12 @@ export class RightsManagementComponent implements OnInit {
     paymentAccountId: number,
     paymentAccountType: PaymentAccountType,
   ): void {
-    const paymentAccountValue: PaymentAccountObjKeys = { paymentAccountId, paymentAccountType };
+    const paymentAccountValue: PaymentAccountObjKeys = {
+      paymentAccountId,
+      paymentAccountType,
+      permissions: [UserPermissionsEnum.READ],
+    };
+
     this.filterPaymentAccountsPermissionsArray(
       this.getCurrentPaymentAccountPermissions(),
       paymentAccountValue,
@@ -219,18 +224,31 @@ export class RightsManagementComponent implements OnInit {
     }
   }
 
-  private filterRefObjectsPermissionsArray(arr: string[], permission: UserRefObjPermissionsEnum) {
+  private filterRefObjectsPermissionsArray(
+    arr: string[],
+    permission: UserRefObjPermissionsEnum,
+    checked: boolean,
+  ) {
     const uniqueSet = new Set(arr);
-    if (uniqueSet.has(permission)) {
-      uniqueSet.delete(permission);
-    } else {
-      uniqueSet.add(permission);
+    const elementIndex = this.refObjectPermissionsList.findIndex((item) => item.id === permission);
+
+    const processPermission = (value: string, check: boolean) => {
+      if (check) {
+        uniqueSet.add(value);
+      } else {
+        uniqueSet.delete(value);
+      }
+    };
+
+    for (
+      let i = elementIndex;
+      checked ? i >= 0 : i < this.refObjectPermissionsList.length;
+      checked ? (i -= 1) : (i += 1)
+    ) {
+      processPermission(this.refObjectPermissionsList[i].id, checked);
     }
 
-    const finalArray = Array.from(uniqueSet);
-
-    arr?.splice(0, arr.length);
-    arr?.push(...finalArray);
+    arr.splice(0, arr.length, ...Array.from(uniqueSet));
   }
 
   public selectUser(id: number = null) {
