@@ -12,7 +12,13 @@ import {
 } from '@app/shared/models';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import { UsersActions, UsersState, getUsersAll, getUsersRights } from '@app/store/entities/users';
+import {
+  UsersActions,
+  UsersState,
+  getRightsIsLoading,
+  getUsersAll,
+  getUsersRights,
+} from '@app/store/entities/users';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
@@ -41,13 +47,13 @@ export class RightsManagementComponent implements OnInit {
 
   public userPermissions = UserPermissionsEnum;
 
-  public arePermissionsChanged = false;
-
   private paymentAccounts$ = this.store.select(getPaymentsAll);
 
   public paymentAccounts = [];
 
   public routesList = routesList;
+
+  public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
 
   public refObjectPermissionsList = [
     {
@@ -74,6 +80,10 @@ export class RightsManagementComponent implements OnInit {
 
   get filterPaymentAccounts() {
     return this.paymentAccounts?.filter((account) => account?.refObjectId === this.selectedRefObjectId);
+  }
+
+  get permissionsNotChanged(): boolean {
+    return JSON.stringify(this.originalUsersRightsInitial) === JSON.stringify(this.originalUsersRights);
   }
 
   constructor(
@@ -134,13 +144,8 @@ export class RightsManagementComponent implements OnInit {
               this.getCurrentPaymentAccountPermissions()?.splice(indexOfPaymentAccount, 1);
             });
           }
-          this.permissionsChangeState(true);
         }
       });
-  }
-
-  private permissionsChangeState(state = true) {
-    this.arePermissionsChanged = state;
   }
 
   openGrantUserAccessComponent(): void {
@@ -149,13 +154,11 @@ export class RightsManagementComponent implements OnInit {
     });
   }
 
-  refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
-    this.permissionsChangeState(true);
+  public refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
     this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission, checked);
   }
 
-  paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
-    this.permissionsChangeState(true);
+  public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
     this.setPermissionToPaymentAccount(paymentAccountId, paymentAccountType);
   }
 
@@ -261,12 +264,10 @@ export class RightsManagementComponent implements OnInit {
 
   onSelectRefObject(refObject: RefObject): void {
     this.resetPermissions();
-    this.permissionsChangeState(false);
     this.selectedRefObjectId = refObject?.id || null;
   }
 
   public savePermissions(): void {
-    this.permissionsChangeState(false);
     this.store.dispatch(
       UsersActions.BatchUsersRightsUpdate({
         rightsForUsers: this.originalUsersRights,
@@ -275,7 +276,7 @@ export class RightsManagementComponent implements OnInit {
   }
 
   public confirmRedirect(): boolean | Observable<boolean> {
-    if (this.arePermissionsChanged) {
+    if (!this.permissionsNotChanged) {
       return this.confirmDialogService
         .open(
           this.translateService.instant('userRights.confirmRedirectText'),
