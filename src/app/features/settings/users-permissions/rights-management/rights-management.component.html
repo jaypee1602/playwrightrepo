@@ -39,9 +39,10 @@
               </div>
             </div>
             <div class="item-actions">
-              <button mat-icon-button class="btn icon-only close-button" (click)="removePermissionsForUser()">
+              <!-- comment for this scope, will need in future -->
+              <!-- <button mat-icon-button class="btn icon-only close-button" (click)="removePermissionsForUser()">
                 <i class="mi-close"></i>
-              </button>
+              </button> -->
 
               <button mat-icon-button class="btn icon-only">
                 <i class="mi-chevron-right"></i>
@@ -78,7 +79,7 @@
                 <mat-slide-toggle
                   color="primary"
                   [checked]="checkRefObjectPermission(refObjectPermisssion?.id)"
-                  (change)="refObjectPermissionChange(refObjectPermisssion?.id)"
+                  (change)="refObjectPermissionChange(refObjectPermisssion?.id, $event?.checked)"
                 >
                   <span class="toggle-text">
                     {{ (checkRefObjectPermission(refObjectPermisssion?.id) ? 'userRights.yes' : 'userRights.no') | translate }}
@@ -105,7 +106,7 @@
                 <div class="permission-item-switcher">
                   <mat-slide-toggle color="primary"
                     [checked]="checkPaymentAccountPermission(account.id)"
-                    (change)="paymentPermissionChange(account.id)">
+                    (change)="paymentPermissionChange(account.id, account.accountType)">
                     <span class="toggle-text">
                       {{ (checkPaymentAccountPermission(account.id) ? 'userRights.yes' : 'userRights.no') | translate }}
                     </span>

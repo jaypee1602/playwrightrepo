@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { routesList } from '@app/shared/constants';
 import {
+  PaymentAccountObjKeys,
+  PaymentAccountType,
   RefObject,
   User,
   UserPermissionsEnum,
@@ -125,10 +127,11 @@ export class RightsManagementComponent implements OnInit {
           this.getCurrentRefObjectPermissions()?.splice(0, this.getCurrentRefObjectPermissions().length);
           if (this.filterPaymentAccounts?.length) {
             this.filterPaymentAccounts.forEach((item) => {
-              this.getCurrentPaymentAccountPermissions(item.id)?.splice(
-                0,
-                this.getCurrentPaymentAccountPermissions(item.id).length,
+              const indexOfPaymentAccount = this.getCurrentPaymentAccountPermissions().findIndex(
+                (paymentAccount) => paymentAccount.paymentAccountId === item.id,
               );
+
+              this.getCurrentPaymentAccountPermissions()?.splice(indexOfPaymentAccount, 1);
             });
           }
           this.permissionsChangeState(true);
@@ -146,18 +149,30 @@ export class RightsManagementComponent implements OnInit {
     });
   }
 
-  refObjectPermissionChange(permission: UserRefObjPermissionsEnum): void {
+  refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
     this.permissionsChangeState(true);
-    this.toggleArray(this.getCurrentRefObjectPermissions(), permission);
+    this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission, checked);
   }
 
-  paymentPermissionChange(bankId: number): void {
+  paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
     this.permissionsChangeState(true);
-    this.setPermissionToPaymentAccount(bankId);
+    this.setPermissionToPaymentAccount(paymentAccountId, paymentAccountType);
   }
 
-  private setPermissionToPaymentAccount(bankId): void {
-    this.toggleArray(this.getCurrentPaymentAccountPermissions(bankId), UserPermissionsEnum.READ);
+  private setPermissionToPaymentAccount(
+    paymentAccountId: number,
+    paymentAccountType: PaymentAccountType,
+  ): void {
+    const paymentAccountValue: PaymentAccountObjKeys = {
+      paymentAccountId,
+      paymentAccountType,
+      permissions: [UserPermissionsEnum.READ],
+    };
+
+    this.filterPaymentAccountsPermissionsArray(
+      this.getCurrentPaymentAccountPermissions(),
+      paymentAccountValue,
+    );
   }
 
   checkRefObjectPermission(permission: UserRefObjPermissionsEnum): boolean {
@@ -165,10 +180,12 @@ export class RightsManagementComponent implements OnInit {
   }
 
   checkPaymentAccountPermission(paymentAccountId: number): boolean {
-    return this.getCurrentPaymentAccountPermissions(paymentAccountId)?.includes(UserPermissionsEnum.READ);
+    return this.getCurrentPaymentAccountPermissions()?.some(
+      (paymentAccount) => paymentAccount.paymentAccountId === paymentAccountId,
+    );
   }
 
-  private getCurrentRefObjectPermissions() {
+  private getCurrentRefObjectPermissions(): string[] {
     const refObjRights = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
@@ -186,26 +203,52 @@ export class RightsManagementComponent implements OnInit {
     return rightsForSelectedUnit?.permissions;
   }
 
-  private getCurrentPaymentAccountPermissions(paymentAccountId: number) {
-    const paymentAccountRights = this.originalUsersRights.find(
+  private getCurrentPaymentAccountPermissions(): PaymentAccountObjKeys[] {
+    const paymentAccountRights: PaymentAccountObjKeys[] = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.paymentAccountRights;
-    const paymentAccount = paymentAccountRights?.find((item) => item.paymentAccountId === paymentAccountId);
-    return paymentAccount?.permissions;
+
+    return paymentAccountRights;
   }
 
-  private toggleArray(arr: any[], permission: UserPermissionsEnum | UserRefObjPermissionsEnum) {
-    const uniqueSet = new Set(arr);
-    if (uniqueSet.has(permission)) {
-      uniqueSet.delete(permission);
+  private filterPaymentAccountsPermissionsArray(
+    arr: PaymentAccountObjKeys[],
+    value: PaymentAccountObjKeys,
+  ): void {
+    const existingIndex = arr?.findIndex((item) => item.paymentAccountId === value.paymentAccountId);
+
+    if (existingIndex === -1) {
+      arr?.push(value);
     } else {
-      uniqueSet.add(permission);
+      arr?.splice(existingIndex, 1);
+    }
+  }
+
+  private filterRefObjectsPermissionsArray(
+    arr: string[],
+    permission: UserRefObjPermissionsEnum,
+    checked: boolean,
+  ) {
+    const uniqueSet = new Set(arr);
+    const elementIndex = this.refObjectPermissionsList.findIndex((item) => item.id === permission);
+
+    const processPermission = (value: string, check: boolean) => {
+      if (check) {
+        uniqueSet.add(value);
+      } else {
+        uniqueSet.delete(value);
+      }
+    };
+
+    for (
+      let i = elementIndex;
+      checked ? i >= 0 : i < this.refObjectPermissionsList.length;
+      checked ? (i -= 1) : (i += 1)
+    ) {
+      processPermission(this.refObjectPermissionsList[i].id, checked);
     }
 
-    const finalArray = Array.from(uniqueSet);
-
-    arr?.splice(0, arr.length);
-    arr?.push(...finalArray);
+    arr.splice(0, arr.length, ...Array.from(uniqueSet));
   }
 
   public selectUser(id: number = null) {

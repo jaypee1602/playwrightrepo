@@ -124,8 +124,15 @@ export const de = {
   notifications: {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
   },
+  languages: {
+    german: 'Deutsch',
+    english: 'Englisch',
+    spanish: 'Spanisch',
+    french: 'Französich',
+    italian: 'Italienisch',
+  },
   labels: {
-    languages: 'Sprachen',
+    language: 'Sprache',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
@@ -1070,7 +1077,7 @@ export const de = {
     `,
     addUser: 'Nutzer hinzufügen',
     addedOn: 'Hinzugfügt am',
-    usersAndRightsManagement: 'Nutzer und Rechteverwaltung',
+    usersAndRightsManagement: 'Nutzer- und Rechteverwaltung',
     rightsManagement: 'Rechteverwaltung',
     rightsManagementDescription: `Definiere Einheiten spezifisch nach deinen individuellen Bedürfnissen, wer welche Rechte haben soll.`,
     user: 'Nutzer',
