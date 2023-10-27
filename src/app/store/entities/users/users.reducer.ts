@@ -7,12 +7,14 @@ export interface UsersState extends EntityState<User> {
   usersRights: UserRights[];
   isLoading: boolean;
   isRightsLoading: boolean;
+  isUserUpdateLoading: boolean;
 }
 export const adapter: EntityAdapter<User> = createEntityAdapter<User>();
 export const initialState: UsersState = adapter.getInitialState({
   usersRights: [],
   isLoading: false,
   isRightsLoading: false,
+  isUserUpdateLoading: false,
 });
 
 const reducer = createReducer(
@@ -50,9 +52,18 @@ const reducer = createReducer(
   })),
 
   on(UsersActions.UsersLoadFail, (state) => ({ ...state, isLoading: false })),
+
+  on(UsersActions.CreateUserWithRightsCloning, UsersActions.UpsertUser, (state) => ({
+    ...state,
+    isUserUpdateLoading: true,
+  })),
   on(UsersActions.UpsertUserSuccess, UsersActions.CreateUserWithRightsCloningSuccess, (state, { user }) =>
-    adapter.upsertOne(user, { ...state }),
+    adapter.upsertOne(user, { ...state, isUserUpdateLoading: false }),
   ),
+  on(UsersActions.CreateUserWithRightsCloningFail, UsersActions.UpsertUserFail, (state) => ({
+    ...state,
+    isUserUpdateLoading: false,
+  })),
   on(UsersActions.UpsertBatchUserSuccess, (state, { users }) => adapter.upsertMany(users, { ...state })),
   on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
   on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({

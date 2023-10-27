@@ -33,7 +33,7 @@ export class NewUserComponent {
     @Optional() @Inject(MAT_DIALOG_DATA) public userInfo: User,
     private fb: FormBuilder,
     private store: Store<State>,
-    private userService: UserService,
+    public userService: UserService,
   ) {
     this.userForm = this.fb.group({
       id: [''],
