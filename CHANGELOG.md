@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.23.3] - 2023-10-26
+## [3.24.0] - 2023-10-27
 ### Fixed
 - fix: fin asset: form file upload issues [DWA-1150]
 ### Added
