@@ -24,15 +24,18 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
+
     if (!this.uploading) {
       this.clearFiles();
     }
+
     if (asset) {
       this.financialAssetForm.markAsPristine();
       this.financialAssetForm?.patchValue(asset);
       this.isMarketValueManuallyChanged = true;
       this.cdr.detectChanges();
       if (asset?.attachedInformationUnits?.length) {
+        this.documentsUploaded = [];
         asset.attachedInformationUnits.forEach((document) => {
           this.documentsUploaded.push({
             title: document.title,
@@ -118,7 +121,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
             });
           });
           if (this.documentsToUpload.length === 0) {
-            // this.resetForm();
+            this.resetForm();
           }
         }
       });

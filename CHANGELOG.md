@@ -16,6 +16,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.23.3] - 2023-10-26
 ### Fixed
+- fix: fin asset: form file upload issues [DWA-1150]
+### Added
+- feat: Financial assets file upload [DWA-1074]
+
+## [3.23.3] - 2023-10-26
+### Fixed
 - fix: booking review: manual booking can't be opened [DWA-1146]
 - fix: manual booking: page load errors and issues with journal entries [DWA-1143]
 - fix: manual booking: new created bookings are not saved [DWA-1095]
