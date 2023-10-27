@@ -55,7 +55,7 @@
     <button
       mat-raised-button
       color="primary"
-      [disabled]="userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
+      [disabled]="!userForm.dirty || userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
       (click)="save()"
     >
       <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
