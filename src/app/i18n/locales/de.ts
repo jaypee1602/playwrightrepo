@@ -506,8 +506,7 @@ export const de = {
     },
     payInfoUnit: {
       numbers: 'Bezahlen',
-      noPaymentAccounts:
-      `Derzeit ist noch kein Bankkonto hinterlegt.
+      noPaymentAccounts: `Derzeit ist noch kein Bankkonto hinterlegt.
        Um Ihre Rechnungen zu begleichen, fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
       bankAccountsList: 'Bankverbindungen',
