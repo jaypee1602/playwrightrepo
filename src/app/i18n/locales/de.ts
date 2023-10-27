@@ -442,7 +442,7 @@ export const de = {
     },
     importDatev: {
       pageTitle: 'Import',
-      mappingsLabel: 'Mapping auswöhlen',
+      mappingsLabel: 'Mapping auswählen',
       nextBtn: 'Weiter',
       uploadBtn: 'Datei auswählen',
       descriptionLabel: 'Beschreibung',
