@@ -51,7 +51,7 @@ export class OrganizationChartComponent implements OnInit {
                  <div class="ref-icon ref-pad-%icon">
                  <i class="%icon"></i></div>
                   <div class="ref-object-info">
-                  <div class="do-chart-name">%name</div>
+                  <div class="do-chart-name">%id %name</div>
                   <div class="do-chart-description">%pos</div>
                   </div>
                   </div>`,
@@ -67,6 +67,9 @@ export class OrganizationChartComponent implements OnInit {
             color: 'white',
             tooltip: '',
           },
+          defaultPoint_events_click: ($event) => {
+            this.navigateToTab($event.currentTarget.id);
+          },
           defaultPoint_states: {
             hover: {
               outline: { width: 1, color: 'red' },
@@ -76,6 +79,43 @@ export class OrganizationChartComponent implements OnInit {
         },
       ],
     });
+    // console.warn(this.chart);
+    const test = [...this.refObjectService.refObjects];
+    console.warn(this.buildTree(test));
+  }
+
+  buildTree(nodes: RefObject[]): RefObject[] {
+    const tree: any[] = [];
+
+    nodes.forEach((node) => {
+      node.parentIds.forEach((parentId) => {
+        if (this.findValueInTree(nodes, parentId)) {
+          this.findValueInTree(nodes, parentId).children.push({ id: node.id });
+        } else {
+          tree.push({ id: parentId, children: [{ id: node.id }] });
+        }
+      });
+    });
+
+    return tree;
+  }
+
+  findValueInTree(array: any[], targetValue: number): any | undefined {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const item of array) {
+      if (item.value === targetValue) {
+        return item;
+      }
+
+      if (item.children) {
+        const result = this.findValueInTree(item.children, targetValue);
+        if (result) {
+          return result;
+        }
+      }
+    }
+
+    return undefined;
   }
 
   public getNodeName(refObj: RefObject) {
@@ -101,7 +141,7 @@ export class OrganizationChartComponent implements OnInit {
     }
   }
 
-  public navigateToTab(node: RefObject) {
-    this.router.navigate([`${routesList.dashboard}/${node.id}`]);
+  public navigateToTab(id: number) {
+    this.router.navigate([`${routesList.dashboard}/${id}`]);
   }
 }
