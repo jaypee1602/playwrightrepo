@@ -14,10 +14,25 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.24.0] - 2023-09-29
+## [3.24.0] - 2023-10-27
+### Fixed
+- fix: fin asset: form file upload issues [DWA-1150]
 ### Added
 - feat: Financial assets file upload [DWA-1074]
-- feat: UNRELEASED file
+
+## [3.23.3] - 2023-10-26
+### Fixed
+- fix: booking review: manual booking can't be opened [DWA-1146]
+- fix: manual booking: page load errors and issues with journal entries [DWA-1143]
+- fix: manual booking: new created bookings are not saved [DWA-1095]
+- tech: remove InfoUnit request from  booking review page [DWA-997]
+- fix: booking review: CORS crash on refresh [DWA-1139]
+- fix: manual booking: loading of bookings is slow [DWA-1094]
+- fix: workflow: incorrect document count in Meine Aufgaben sidebar [DWA-1131]
+- fix: wizard: user cannot proceed if he initially intends to add a new user but later decides not to [DWA-1137]
+- fix: booking review: journal entry type is not showing [DWA-1140]
+- fix: wizard: success message displayed without bank import [DWA-1138]
+- fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
 
 ## [3.23.2] - 2023-10-06
 ### Fixed
