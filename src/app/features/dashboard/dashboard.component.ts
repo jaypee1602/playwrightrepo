@@ -17,7 +17,6 @@ import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-  // refObjects ???
   private refObjects: RefObject[];
 
   public refObjects$: Observable<RefObject[]>;
