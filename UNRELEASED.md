@@ -11,3 +11,4 @@
 - fix: Language names should be translated [DWA-1116]
 - fix: typo in logout window [DWA-1109]
 - feat: 'Sie' instead of 'Du' adressing in the app [DWA-1148]
+- fix: Updated German translations with files provided by Dilan [DWA-1148]

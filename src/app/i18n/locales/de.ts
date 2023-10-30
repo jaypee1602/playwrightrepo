@@ -14,7 +14,7 @@ export const de = {
     12: 'Dezember',
   },
   paginator: {
-    itemsPerPageLabel: 'Positionen pro Seite',
+    itemsPerPageLabel: 'Dokumente pro Seite',
     nextPageLabel: 'Seite vor',
     previousPageLabel: 'Seite zurück',
     firstPageLabel: 'erste Seite',
@@ -505,9 +505,9 @@ export const de = {
       },
     },
     payInfoUnit: {
-      numbers: 'Bezahlen',
-      noPaymentAccounts: `Derzeit ist noch kein Bankkonto hinterlegt.
-       Um Ihre Rechnungen zu begleichen, fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
+      numbers: 'Überweisungen',
+      noPaymentAccounts: `Derzeit ist noch kein Bankkonto hinterlegt. Um Ihre Rechnungen zu begleichen,
+         fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
       bankAccountsList: 'Bankverbindungen',
       selectAccToPay: 'Bitte wählen Sie ein Konto zur Begleichung der marktierten Belege aus.',
@@ -812,7 +812,7 @@ export const de = {
       exportReview: 'Export Übersicht',
       readyForExport: 'Bereit für Export',
       exportedContainers: 'Aktuelle Exports',
-      title: 'Buchungsexport',
+      title: 'Export',
       exportedJournalEntries: 'Exportierte Buchungen',
       exportButtonLabel: 'Monat exportieren',
       dateLabel: 'Datum',
@@ -825,7 +825,7 @@ export const de = {
       exportButtonTooltipText:
         'Bitte tragen Sie die Steuerberater- und Mandantennummer aus Datev in den Stammdaten der Einheiten ein.',
       ariaLabels: {
-        bookingExportInfo: 'Buchungsexport Übersicht',
+        bookingExportInfo: 'Export Übersicht',
       },
     },
     partner: {
@@ -876,7 +876,7 @@ export const de = {
     },
     quotas: {
       quota: 'Quote',
-      title: 'Verwalten Sie die Quoten für die Einheit.',
+      title: 'Quoten der Einheit.',
       label: 'Quote, %',
       perYearLabel: 'Quote pro Jahr',
       ariaLabels: {
@@ -929,7 +929,7 @@ export const de = {
     vatYear: 'UstVA Jahr',
     vatsYear: 'UStVA Jahr',
     advanced: 'Erweiterte Ansicht',
-    amount: 'Netto-Betrag',
+    amount: 'Betrag',
     amountWithoutTaxes: 'Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
