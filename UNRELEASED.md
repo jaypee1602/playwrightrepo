@@ -9,4 +9,4 @@
 - design: redesigned user page (and permissions) [DWA-879]
 - fix: fin asset: form file upload issues [DWA-1150]
 - fix: Language names should be translated [DWA-1116]
-
+- fix: Updated German translations with files provided by Dilan [DWA-1148]
