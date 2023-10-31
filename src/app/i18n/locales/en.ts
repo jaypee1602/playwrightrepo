@@ -73,7 +73,7 @@ export const en = {
     matching: 'Bankbuchhaltung',
     cashBooks: 'Cash books',
     bankAccountPayments: 'Accounts payments',
-    payInfoUnit: 'Zahlen',
+    payInfoUnit: 'Pay',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
     refObjects: 'Units system',
@@ -498,7 +498,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
       },
     },
     payInfoUnit: {
-      numbers: 'Numbers',
+      title: 'Payments',
       noPaymentAccounts:
         'No bank account is currently stored. To settle your invoices, add a bank account for the workspace.',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
