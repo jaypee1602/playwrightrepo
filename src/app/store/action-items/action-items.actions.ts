@@ -9,7 +9,7 @@ export const ActionItemsTriggerBankLogin = createAction(
 
 export const ActionItemsTriggerBankLoginSuccess = createAction(
   '[ActionItems API] Trigger Bank Login Success',
-  props<{ data: ActionItem[] }>(),
+  props<{ webFormUri: string }>(),
 );
 
 export const ActionItemsTriggerBankLoginFail = createAction(
