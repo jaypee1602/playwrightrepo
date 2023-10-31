@@ -100,7 +100,7 @@
     <div class="total">
       <div class="total-title" *ngIf="totalAmount">
         <p translate>labels.total<span>:</span></p>
-        <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency }}</p>
+        <p>{{ totalAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
       <button
