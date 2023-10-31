@@ -14,4 +14,3 @@
 - fix: Updated German translations with files provided by Dilan [DWA-1148]
 - fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
 - fix: misplaced title on Überweisungen button on Zahlen page [DWA-1161]
-
