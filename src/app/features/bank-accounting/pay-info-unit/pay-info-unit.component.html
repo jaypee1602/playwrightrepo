@@ -100,7 +100,7 @@
     <div class="total">
       <div class="total-title" *ngIf="totalAmount">
         <p translate>labels.total<span>:</span></p>
-        <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency }}</p>
+        <p>{{ totalAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
       <button
@@ -120,7 +120,7 @@
         <mat-icon *ngIf="isLoadingPaymentProcess$ | async">
           <mat-spinner diameter="20"></mat-spinner>
         </mat-icon>
-        {{ 'navigation.payInfoUnit' | translate }}
+        {{ 'views.payInfoUnit.pay' | translate }}
       </button>
     </div>
   </ng-container>
