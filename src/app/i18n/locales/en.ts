@@ -535,6 +535,10 @@ export const en = {
       reviewFilter: 'Review',
       reviewedFilter: 'Reviewed',
       exportedFilter: 'Exported',
+      paymentType: {
+        regular: 'regular',
+        scheduled: 'scheduled',
+      },
     },
     cashBook: {
       balance: 'Balance',

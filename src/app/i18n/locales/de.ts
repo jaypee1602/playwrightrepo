@@ -632,6 +632,7 @@ export const de = {
       },
       paymentType: {
         regular: 'regulär',
+        scheduled: 'geplant',
       },
       editBookingDialog: {
         generalInformation: 'Allgemeine Informationen',
