@@ -1,4 +1,5 @@
 import { Directive, ElementRef, HostBinding, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 
 @Directive({
   selector: '[reviewTag]',
@@ -8,15 +9,15 @@ export class BookingReviewTagDirective implements OnChanges {
   statuses = {
     CREATED: {
       color: '#FFAC80',
-      label: 'zu reviewen',
+      label: this.translateService.instant('views.bookingReview.tags.toReview'),
     },
     REVIEWED: {
       color: '#8FCCB9',
-      label: 'reviewed',
+      label: this.translateService.instant('views.bookingReview.tags.reviewed'),
     },
     EXPORTED: {
       color: '#80A8FF',
-      label: 'exported',
+      label: this.translateService.instant('views.bookingReview.tags.exported'),
     },
   };
 
@@ -26,7 +27,7 @@ export class BookingReviewTagDirective implements OnChanges {
 
   @HostBinding('style.background') background;
 
-  constructor(private elementRef: ElementRef) {}
+  constructor(private elementRef: ElementRef, private translateService: TranslateService) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
     this.background = this.generateReviewTag(changes?.reviewTag?.currentValue)?.color;

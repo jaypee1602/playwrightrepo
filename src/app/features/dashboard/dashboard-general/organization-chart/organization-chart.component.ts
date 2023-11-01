@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-
+import * as JSC from 'jscharting';
 // optional import of scroll behaviour
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { RefObjectService } from '@app/shared/services/local';
 import { NodeTypeIds, RefObject } from '@app/shared/models';
 import { TranslateService } from '@ngx-translate/core';
-import { TreeNode } from 'angular13-organization-chart/src/app/modules/org-chart/tree-node';
 import { routesList } from '@app/shared/constants';
 import { Router } from '@angular/router';
+import { Chart } from 'jscharting';
 
 @UntilDestroy()
 @Component({
@@ -17,13 +17,9 @@ import { Router } from '@angular/router';
   encapsulation: ViewEncapsulation.None,
 })
 export class OrganizationChartComponent implements OnInit {
-  tree: TreeNode = {
-    css: 'display:none',
-    cssClass: 'remove-stroke-parent',
-    children: [],
-  };
-
   nodeTypeIds = NodeTypeIds;
+
+  chart: Chart;
 
   constructor(
     private refObjectService: RefObjectService,
@@ -38,31 +34,88 @@ export class OrganizationChartComponent implements OnInit {
   public createChartTree() {
     const refObjArr = [];
     this.refObjectService.refObjects.forEach((refObj: RefObject) => {
-      let parentIds;
-      refObj.parentIds.forEach((parentId) => {
-        const findParent = this.refObjectService.refObjects.find((item) => item.id === parentId);
-        parentIds = !findParent ? [1] : refObj.parentIds;
-      });
       refObjArr.push({
-        description: this.getNodeCategory(refObj.nodeType),
         name: this.getNodeName(refObj),
-        cssClass: 'node-block',
-        css: 'box-shadow: 1px 2px 4px 0px #0000001A !important;cursor:pointer',
-        icon: this.refObjectService.getRefObjectIcon(refObj.id),
-        parentIds,
-        id: refObj.id,
-        onClick: () => {
-          this.navigateToTab(refObj);
-        },
+        id: refObj.id.toString(),
+        parent: refObj.parentIds[0] !== 1 ? refObj.parentIds.map((x) => Number(x).toString()).toString() : '',
+        attributes: { pos: 'Sales Manager', icon: this.refObjectService.getRefObjectIcon(refObj.id) },
       });
     });
-    const arrayToTree = (arr, parent = 1) =>
-      arr
-        .filter((item) => item.parentIds[0] === parent)
-        .map((child) => ({ ...child, children: arrayToTree(arr, child.id) }));
-    this.tree.children = arrayToTree(refObjArr);
-    // eslint-disable-next-line no-param-reassign
-    this.tree.children.forEach((item) => ({ ...item, cssClass: 'remove-stroke node-block' }));
+    this.chart = new JSC.Chart('chartDiv', {
+      type: 'organizationalStraight',
+      series: [
+        {
+          defaultPoint: {
+            label: {
+              text: `<div class="shadow-node">
+                 <div class="ref-icon ref-pad-%icon">
+                 <i class="%icon"></i></div>
+                  <div class="ref-object-info">
+                  <div class="do-chart-name">%id %name</div>
+                  <div class="do-chart-description">%pos</div>
+                  </div>
+                  </div>`,
+              align: 'center',
+            },
+            connectorLine_color: '#B2BFBF',
+            annotation: {
+              padding: 0,
+              corners: ['round', 'round', 'round', 'round'],
+              margin: [15, 5, 10, 0],
+              asHTML: true,
+            },
+            color: 'white',
+            tooltip: '',
+          },
+          defaultPoint_events_click: ($event) => {
+            this.navigateToTab($event.currentTarget.id);
+          },
+          defaultPoint_states: {
+            hover: {
+              outline: { width: 1, color: 'red' },
+            },
+          },
+          points: [...refObjArr],
+        },
+      ],
+    });
+    // console.warn(this.chart);
+    const test = [...this.refObjectService.refObjects];
+    console.warn(this.buildTree(test));
+  }
+
+  buildTree(nodes: RefObject[]): RefObject[] {
+    const tree: any[] = [];
+
+    nodes.forEach((node) => {
+      node.parentIds.forEach((parentId) => {
+        if (this.findValueInTree(nodes, parentId)) {
+          this.findValueInTree(nodes, parentId).children.push({ id: node.id });
+        } else {
+          tree.push({ id: parentId, children: [{ id: node.id }] });
+        }
+      });
+    });
+
+    return tree;
+  }
+
+  findValueInTree(array: any[], targetValue: number): any | undefined {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const item of array) {
+      if (item.value === targetValue) {
+        return item;
+      }
+
+      if (item.children) {
+        const result = this.findValueInTree(item.children, targetValue);
+        if (result) {
+          return result;
+        }
+      }
+    }
+
+    return undefined;
   }
 
   public getNodeName(refObj: RefObject) {
@@ -88,7 +141,7 @@ export class OrganizationChartComponent implements OnInit {
     }
   }
 
-  public navigateToTab(node: RefObject) {
-    this.router.navigate([`${routesList.dashboard}/${node.id}`]);
+  public navigateToTab(id: number) {
+    this.router.navigate([`${routesList.dashboard}/${id}`]);
   }
 }

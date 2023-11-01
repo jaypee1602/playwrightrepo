@@ -8,6 +8,7 @@ export const getUsersState = createSelector(getEntityState, (state: EntityState)
 
 export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
 export const getUsersIsLoading = createSelector(getUsersState, (state) => state.isLoading);
+export const userUpdateLoading = createSelector(getUsersState, (state) => state.isUserUpdateLoading);
 
 export const getUsersRights = createSelector(getUsersState, (state) => state.usersRights);
 export const getUserRightsById = (id) =>
