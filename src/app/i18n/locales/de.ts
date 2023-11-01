@@ -73,7 +73,7 @@ export const de = {
     matching: 'Bankbuchhaltung',
     cashBooks: 'Kassenbücher',
     bankAccountPayments: 'Zahlungen',
-    payInfoUnit: 'Zahlen',
+    payInfoUnit: 'Überweisungen',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
     refObjects: 'Einheiten',
@@ -453,6 +453,8 @@ export const de = {
          fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
       bankAccountsList: 'Bankverbindungen',
+      pay: 'Zahlen',
+      addBank: 'Bankkonto hinzufügen',
     },
     payment: {
       type: 'Type',

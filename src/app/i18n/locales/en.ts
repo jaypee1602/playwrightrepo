@@ -72,7 +72,7 @@ export const en = {
     matching: 'Bankbuchhaltung',
     cashBooks: 'Cash books',
     bankAccountPayments: 'Accounts payments',
-    payInfoUnit: 'Pay',
+    payInfoUnit: 'Payments',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
     refObjects: 'Units system',
@@ -452,6 +452,8 @@ export const en = {
         'No bank account is currently stored. To settle your invoices, add a bank account for the workspace.',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
       bankAccountsList: 'Bankverbindungen',
+      pay: 'Pay',
+      addBank: 'add bank account',
     },
     payment: {
       type: 'Type',
