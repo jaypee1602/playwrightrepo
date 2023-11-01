@@ -6,9 +6,6 @@ import { DateTypesModule } from '@app/shared/components/date-types/date-types.mo
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { ManualBookingComponent } from './manual-booking.component';
 import { JournalEntriesGridModule } from '../journal-entries-grid/journalEntries-grid.component.module';
-import 'moment/locale/fr';
-import 'moment/locale/de';
-import 'moment/locale/es';
 
 @NgModule({
   declarations: [ManualBookingComponent],
