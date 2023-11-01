@@ -1,4 +1,3 @@
-
 export const de = {
   months: {
     1: 'Januar',
@@ -124,6 +123,8 @@ export const de = {
   },
   notifications: {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
+    addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
+    removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
   },
   labels: {
     none: 'keine',
@@ -1063,5 +1064,9 @@ export const de = {
   typeAheadSelect: {
     placeholder: 'Bitte geben Sie mindestens 3 Zeichen ein, um die Liste anzuzeigen',
   },
+  statuses: {
+    REVIEWED: 'ÜBERPRÜFT',
+    CREATED: 'ERSTELLT',
+    EXPORTED: 'EXPORTIERT',
+  },
 };
-

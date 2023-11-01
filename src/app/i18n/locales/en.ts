@@ -596,6 +596,8 @@ export const en = {
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',
+      addCCsuccess: 'Centro de costos agregado exitosamente',
+      removeCCsuccess: 'Centro de costos eliminado exitosamente',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
@@ -850,5 +852,10 @@ export const en = {
     currentMarketValue: 'Aktueller Marktwert',
     fileOverSizeError: 'Fehler beim Hochladen von',
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
+  },
+  statuses: {
+    REVIEWED: 'REVIEWED',
+    CREATED: 'CREATED',
+    EXPORTED: 'EXPORTED',
   },
 };
