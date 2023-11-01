@@ -123,6 +123,8 @@ export const de = {
   },
   notifications: {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
+    addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
+    removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
   },
   languages: {
     german: 'Deutsch',
@@ -1108,5 +1110,10 @@ export const de = {
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
     resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+  },
+  statuses: {
+    REVIEWED: 'ÜBERPRÜFT',
+    CREATED: 'ERSTELLT',
+    EXPORTED: 'EXPORTIERT',
   },
 };
