@@ -1,0 +1,67 @@
+<div class="new-user-container">
+  <div *ngIf="userInfo; else addNewUser" mat-dialog-title class="user-edit">
+    <div class="user-initials" [avatar]="userInfo.email">
+      <span class="initials-text">{{ userInfo | userInitials }}</span>
+    </div>
+
+    <h3 class="edit-user-name">{{ userInfo.firstName }} {{ userInfo.lastName}}</h3>
+  </div>
+  <ng-template #addNewUser>
+    <h3 mat-dialog-title class="add-user-title" translate>userRights.addNewUser</h3>
+
+  </ng-template>
+
+
+  <form *ngIf="userForm" [formGroup]="userForm" class="add-user-form">
+
+    <div class="user-name-wrapper">
+      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+        <mat-label><span translate>userRights.firstName</span>*</mat-label>
+        <input matInput formControlName="firstName">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+        <mat-label><span translate>userRights.lastName</span>*</mat-label>
+        <input matInput formControlName="lastName">
+      </mat-form-field>
+    </div>
+
+    <div>
+
+      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+        <mat-label><span translate>userRights.emailAddress</span>*</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+      <mat-error class="error-msg" *ngIf="isEmailExist">
+        <span translate class="custom-error">views.user.alreadyExist</span>
+      </mat-error>
+      <mat-error class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
+        <ng-container *ngIf="email.errors && email.value">
+          <span translate class="custom-error">views.user.invalidEmail</span>
+        </ng-container>
+      </mat-error>
+    </div>
+
+    <do-users-select-container appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
+      [selectedUserIds]="selectedUserId" (selectUsers)="selectUser($event?.id)">
+    </do-users-select-container>
+
+  </form>
+
+  <div mat-dialog-actions class="new-user-actions">
+    <button mat-stroked-button mat-dialog-close color="primary">
+      {{'actions.cancel' | translate }}
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="!userForm.dirty || userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
+      (click)="save()"
+    >
+      <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
+        <mat-spinner diameter="18"></mat-spinner>
+      </mat-icon>
+      {{ (userInfo ? 'actions.saveChanges' : 'userRights.sendInvitation') | translate }}
+    </button>
+  </div>
+</div>

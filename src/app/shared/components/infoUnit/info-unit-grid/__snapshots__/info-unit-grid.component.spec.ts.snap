@@ -42,7 +42,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
     class="scroll-units"
   >
     <table
-      aria-label="Information units list"
+      aria-label="infoUnit.ariaLabels.list"
       class="mat-table cdk-table mat-sort columns-padding"
       mat-table=""
       matsort=""
@@ -445,7 +445,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 class="mat-form-field-label mat-empty mat-form-field-empty"
                               >
                                 <mat-label>
-                                  Filter by partner
+                                  views.infoUnitGrid.filters.partner
                                 </mat-label>
                               </label>
                             </span>
@@ -954,7 +954,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               class="mat-form-field-label mat-empty mat-form-field-empty"
                             >
                               <mat-label>
-                                Filter by user
+                                views.infoUnitGrid.filters.usr
                               </mat-label>
                             </label>
                           </span>

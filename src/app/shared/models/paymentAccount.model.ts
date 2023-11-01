@@ -30,6 +30,12 @@ export interface PaymentAccountObj {
   id: number;
 }
 
+export interface PaymentAccountObjKeys {
+  paymentAccountId?: number;
+  paymentAccountType?: string;
+  permissions?: string[];
+}
+
 export function generateMockPaymentAccounts(): BankAccount[] {
   return [
     {

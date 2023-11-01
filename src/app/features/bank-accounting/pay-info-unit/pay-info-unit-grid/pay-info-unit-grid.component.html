@@ -5,7 +5,7 @@
          matSortActive="{{matSortActive}}"
          matSortDirection="{{SortDirection}}"
          matSortDisableClear
-         aria-label="Payment Instances list" class="styled-table table-row-pointer">
+         [attr.aria-label]="'views.payInfoUnit.ariaLabels.instancesList' | translate" class="styled-table table-row-pointer">
 
     <!-- Checkbox Column -->
     <ng-container matColumnDef="select">
@@ -121,19 +121,19 @@
         </button>
         <button mat-icon-button (click)="$event.stopPropagation()"
                 [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
-                [matMenuTriggerFor]="paymentInstancesMenu" aria-label="payment instances action menu">
+                [matMenuTriggerFor]="paymentInstancesMenu" [attr.aria-label]="'views.payInfoUnit.ariaLabels.actionMenu' | translate">
          <i class="mi-options-vertical"></i>
         </button>
         <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
           <button mat-menu-item
                   (click)="onRevokePaymentInstanceApproval(paymentInstance?.id)">
             <i class="mi-refresh"></i>
-            <span> Zahlungsfreigabe rückgängig machen</span>
+            <span translate> views.payInfoUnit.revokeApproval</span>
           </button>
           <button mat-menu-item
                   (click)="onPayPaymentInstance(paymentInstance?.id)">
             <i class="mi-credit-card"></i>
-            <span> Zahlungsstatus ändern zu “bezahlt”</span>
+            <span translate> views.payInfoUnit.changePaymentStatusP</span>
           </button>
         </mat-menu>
       </td>
@@ -158,4 +158,3 @@
   [pageSizeOptions]="pageSizeOptions"
   class="mat-paginator-sticky styled-paginator">
 </mat-paginator>
-

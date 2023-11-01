@@ -23,7 +23,7 @@
       </div>
     </div>
 
-      <div class="journals-group" >
+      <div class="journals-group" appLazyLoadScroll [threshold]="200" (loadLazy)="loadLazy()">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
           <do-booking-review-grid
             [dateType]="dateType"
