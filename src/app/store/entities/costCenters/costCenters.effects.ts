@@ -4,6 +4,7 @@ import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
 import * as actions from './costCenters.actions';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class CostCentersEffects {
@@ -28,7 +29,7 @@ export class CostCentersEffects {
             this.apiService.closeCostCenterPopUp.next(true);
             return actions.UpsertCostCenterSuccess({
               costCenter: data,
-              successMessage: 'Cost center added successfully',
+              successMessage: this.translate.instant('notifications.addCCsuccess'),
             });
           }),
           catchError((error) => of(actions.UpsertCostCenterFail({ error }))),
@@ -45,7 +46,7 @@ export class CostCentersEffects {
           map(() =>
             actions.DeleteCostCenterSuccess({
               costCenterId,
-              successMessage: 'Cost center removed successfully',
+              successMessage: this.translate.instant('notifications.removeCCsuccess'),
             }),
           ),
           catchError((error) => of(actions.DeleteCostCenterFail({ error }))),
@@ -58,5 +59,6 @@ export class CostCentersEffects {
     private actions$: Actions,
     private apiService: GeneralApiService,
     private refObjectsApiService: RefObjectsApiService,
+    private translate: TranslateService,
   ) {}
 }
