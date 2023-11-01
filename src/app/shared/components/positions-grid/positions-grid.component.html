@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows aria-label="Bookings amount and account list">
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows [attr.aria-label]="'positionsGrid.ariaLabels.accountsAmounts' | translate">
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">

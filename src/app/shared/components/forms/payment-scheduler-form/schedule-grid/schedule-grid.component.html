@@ -1,5 +1,5 @@
 <table *ngIf="this.viewMode !== 'next-schedule'"
-  aria-label="Scheduled bookings list"
+  [aria-label]="'views.scheduledPayments.ariaLabels.bookingsList' | translate"
   mat-table
   multiTemplateDataRows
   class="table-row-pointer scheduled-payments-table"

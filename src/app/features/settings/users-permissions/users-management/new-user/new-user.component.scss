@@ -1,0 +1,58 @@
+.add-user-title {
+  color: #022624;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 23px;
+  letter-spacing: 0.1px;
+}
+
+.user-edit {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.edit-user-name {
+  color: #022624;
+  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 0.1px;
+  margin-bottom: 0;
+}
+
+.user-name-wrapper {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.new-user-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.user-initials {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &>.initials-text {
+    font-family: "EuclidSquareBoldWebS", sans-serif;
+    font-size: 11px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    color: white;
+  }
+}
+
+.custom-error {
+  position: absolute;
+  width: 100%;
+  transform: translateY(-2em);
+}

@@ -66,7 +66,7 @@
 <ng-container *ngIf="tenantList?.length; else noTenants">
   <div class="form-block">
     <div class="title">
-      <h1>Bitte wähle einen Workspace aus:</h1>
+      <h1 translate>views.tenants.chooseWS<span>:</span></h1>
     </div>
     <do-tenant-select
       class="select-white"
@@ -90,7 +90,7 @@
 <ng-template #noTenants>
   <div class="form-block">
     <div class="title">
-      <h1>You don't have any projects!</h1>
+      <h1 translate>views.tenants.noTenantsWarning</h1>
     </div>
   </div>
 </ng-template>

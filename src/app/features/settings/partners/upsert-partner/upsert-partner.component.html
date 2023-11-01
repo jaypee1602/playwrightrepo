@@ -2,7 +2,7 @@
   [(ngModel)]="selectedPartnerType"
   [disabled]="isRadioDisabled"
   class="radio-group"
-  aria-label="Select an option"
+  [attr.aria-label]="'settings.ariaLabels.selectoption' | translate"
   color="primary">
   <mat-radio-button [value]="partnerType.creditor">
       <span translate>views.partner.creditor</span>

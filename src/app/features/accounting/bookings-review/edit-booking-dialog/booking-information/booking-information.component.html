@@ -1,6 +1,6 @@
 <div class="general-info">
   <div class="general-info_title">
-    <h5>Allgemeine Informationen</h5>
+    <h5 translate>views.bookingReview.editBookingDialog.generalInformation</h5>
     <button mat-raised-button
       disabled="true">
       <i class="mi-edit"></i>
@@ -37,9 +37,9 @@
 <div class="booking-info">
   <div class="booking-info_title">
     <div class="booking-info_title-label">
-      <h5>Buchungsinformationen</h5>
-        <div class="booking-info_title-badge">
-          Informationen sind leicht änderbar.
+      <h5 translate>views.bookingReview.editBookingDialog.bookingInformation</h5>
+        <div class="booking-info_title-badge" translate>
+          views.bookingReview.editBookingDialog.changeInformationMsg
         </div>
       </div>
       <button mat-raised-button
@@ -52,7 +52,7 @@
     <div class="info_content-left">
       <div class="info_content-category">
         <i class="mi-document"></i>
-        <p>Rechnungsnummer:</p>
+        <p translate>views.bookingReview.editBookingDialog.invoiceNum</p>
         <p>{{(editBookingDialogData?.informationUnit?.invoiceNumber) || '-'}}</p>
       </div>
       <div class="info_content-category">

@@ -24,12 +24,12 @@
     </div>
   </div>
 
-  <table class="quotas-table" *ngIf="items[selectedYear].yearQuota === 'custom'" aria-label="Quotas information">
+  <table class="quotas-table" *ngIf="items[selectedYear].yearQuota === 'custom'" [attr.aria-label]="'views.quotas.ariaLabels.quotaInfo' | translate">
     <thead>
       <tr>
-        <th id="year">year</th>
-        <th id="month">month</th>
-        <th id="quota">quota, %</th>
+        <th id="year" translate>time.year</th>
+        <th id="month" translate> time.month</th>
+        <th id="quota"><span translate>views.quotas.quota</span>, %</th>
       </tr>
     </thead>
     <tbody>
@@ -39,7 +39,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -54,7 +54,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -69,7 +69,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -84,7 +84,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -99,7 +99,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -114,7 +114,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -129,7 +129,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -144,7 +144,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -159,7 +159,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -174,7 +174,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -189,7 +189,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"
@@ -204,7 +204,7 @@
         <td>
           <do-number-input
             floatLabel="never"
-            label="{{'views.quotas.label' | translate}}"
+            [label]="'views.quotas.label' | translate"
             class="full-width-field"
             [decimal]="true"
             [maxValue]="100"

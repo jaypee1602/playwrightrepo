@@ -2,6 +2,18 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli).
 
+## Development setup
+
+There are multiple environment variables, that are used in the `src/environments/environment.ts` file, that need to change.
+Currently, it seems, that neither changing them in the .env file, nor in the run configuration of the IDE works.
+As such you will need to change the values in the `src/environments/environment.ts` file itself.
+
+When setting up the local dev ecosystem, using the `local-dev-deployment` repository, the following things need to be adapted:
+- `const baseUrl` needs to have the value `http://localhost:2368`
+- `keycloakBaseUrl` needs to have the value `http://localhost:28080/auth`
+- `keycloakClientId` needs to have the value `do24test`
+- `keycloakClientSecret` needs to have the value, that is written into the `.env` file of the `local-dev-deployment` repository, when the `init-deploy.sh` has been called
+
 ## Development server
 
 - Run `nvm use` for correct node version if you don't have nvm please install the [package](https://github.com/nvm-sh/nvm#installing-and-updating).

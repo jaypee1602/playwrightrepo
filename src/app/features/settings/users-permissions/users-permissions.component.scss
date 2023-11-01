@@ -1,0 +1,36 @@
+.user-rights-container {
+  padding-top: 20px;
+}
+
+
+.main-title {
+  color: #022624;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: 0.1px;
+  margin-bottom: 24px;
+}
+
+.nav-bar {
+  width: 100%;
+  padding-left: 0;
+  margin-bottom: 0;
+  li {
+    display: inline-block;
+    list-style: none;
+    background: #f0f2f2;
+    border-radius: 8px 8px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #657373;
+    padding: 16px;
+    margin-right: 8px;
+    cursor: pointer;
+  }
+  li.active {
+    background: #ffffff;
+    color: #04403d;
+  }
+}
