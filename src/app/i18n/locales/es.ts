@@ -636,6 +636,7 @@ agregue una cuenta bancaria para el espacio de trabajo.`,
       },
       paymentType: {
         regular: 'regular',
+        scheduled: 'programado',
       },
       editBookingDialog: {
         generalInformation: 'Información general',

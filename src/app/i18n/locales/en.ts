@@ -631,6 +631,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
       },
       paymentType: {
         regular: 'regular',
+        scheduled: 'scheduled',
       },
       editBookingDialog: {
         generalInformation: 'General information',
