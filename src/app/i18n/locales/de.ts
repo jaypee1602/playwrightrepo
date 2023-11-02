@@ -1109,7 +1109,7 @@ export const de = {
     noBanksText: 'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
-    resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
+    resetPermissionsText: 'Willst du dem Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
   },
   statuses: {
