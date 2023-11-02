@@ -23,7 +23,6 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import cloneDeep from 'lodash/cloneDeep';
 import { Observable, map } from 'rxjs';
 import { GrantUserAccessComponent } from './grant-user-access/grant-user-access.component';
 
@@ -121,7 +120,7 @@ export class RightsManagementComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((usersRights: UserRights[]) => {
         if (usersRights?.length) {
-          this.originalUsersRightsInitial = usersRights.map((right) => cloneDeep(right));
+          this.originalUsersRightsInitial = JSON.parse(JSON.stringify(usersRights));
           this.originalUsersRights = JSON.parse(JSON.stringify(this.originalUsersRightsInitial));
         }
       });
@@ -166,11 +165,20 @@ export class RightsManagementComponent implements OnInit {
   }
 
   public refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
-    this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission, checked);
+    this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(true), permission, checked);
 
     if (this.refObjectPermissionsAreEmpty) {
+      this.clearRefObjectsPermissionsArray();
       this.getCurrentPaymentAccountPermissions().length = 0;
     }
+  }
+
+  private clearRefObjectsPermissionsArray(): void {
+    const refObjRights = this.originalUsersRights.find(
+      (user) => user.userId === this.selectedUserId,
+    )?.refObjectRights;
+
+    refObjRights?.splice(0, refObjRights?.length);
   }
 
   public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
@@ -203,13 +211,13 @@ export class RightsManagementComponent implements OnInit {
     );
   }
 
-  private getCurrentRefObjectPermissions(): string[] {
+  private getCurrentRefObjectPermissions(createNewPermissionObj = false): string[] {
     const refObjRights = this.originalUsersRights.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
     let rightsForSelectedUnit = refObjRights?.find((item) => item.refObjectId === this.selectedRefObjectId);
 
-    if (!rightsForSelectedUnit) {
+    if (!rightsForSelectedUnit && createNewPermissionObj) {
       rightsForSelectedUnit = {
         refObjectId: this.selectedRefObjectId,
         permissions: [],
