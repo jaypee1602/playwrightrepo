@@ -9,6 +9,7 @@ import {
   UserPermissionsEnum,
   UserRefObjPermissionsEnum,
   UserRights,
+  UserRole,
 } from '@app/shared/models';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
@@ -86,6 +87,16 @@ export class RightsManagementComponent implements OnInit {
     return JSON.stringify(this.originalUsersRightsInitial) === JSON.stringify(this.originalUsersRights);
   }
 
+  get refObjectPermissionsAreEmpty(): boolean {
+    return !this.getCurrentRefObjectPermissions()?.length;
+  }
+
+  get isSelectedUserAdmin(): boolean {
+    return this.originalUsersRights
+      .find((right) => right.userId === this.selectedUserId)
+      ?.roles?.includes(UserRole.ADMIN);
+  }
+
   constructor(
     private store: Store<UsersState>,
     private dialog: MatDialog,
@@ -156,6 +167,10 @@ export class RightsManagementComponent implements OnInit {
 
   public refObjectPermissionChange(permission: UserRefObjPermissionsEnum, checked: boolean): void {
     this.filterRefObjectsPermissionsArray(this.getCurrentRefObjectPermissions(), permission, checked);
+
+    if (this.refObjectPermissionsAreEmpty) {
+      this.getCurrentPaymentAccountPermissions().length = 0;
+    }
   }
 
   public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {

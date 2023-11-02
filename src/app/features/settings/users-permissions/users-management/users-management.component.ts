@@ -50,7 +50,7 @@ export class UsersManagementComponent implements OnInit {
     this.confirmDialogService
       .open(
         this.translateService.instant('userRights.archiveUserAlert'),
-        this.translateService.instant('actions.remove'),
+        this.translateService.instant('financialAssets.archive'),
         undefined,
         'dialog-danger',
       )

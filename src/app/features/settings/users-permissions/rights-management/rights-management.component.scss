@@ -121,6 +121,14 @@ do-ref-object-select-container::ng-deep {
   margin-bottom: 64px;
 }
 
+
+.bank-permissions {
+  position: relative;
+  & > .disabled-bg {
+    z-index: 90;
+  }
+}
+
 .permisions-list {
   margin-bottom: 64px;
 }
@@ -310,7 +318,7 @@ do-ref-object-select-container::ng-deep {
   position: sticky;
   bottom: 0;
   padding-top: 10px;
-  z-index: 10;
+  z-index: 91;
 }
 
 .toggle-text {
