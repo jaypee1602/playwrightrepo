@@ -6,7 +6,8 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
-        (selectRefObject)="handleSelectRefObject($event)">
+        (selectRefObject)="handleSelectRefObject($event)"
+      >
       </do-ref-object-select-container>
     </div>
   </div>
@@ -19,13 +20,12 @@
       [selectedRefObjectType]="selectedRefObjectType"
       [journalEntry]="selectedJournalEntry"
       (upsertJournalEntry)="upsertJournalEntry($event)"
-      (resetForm)="onResetForm()">
+      (resetForm)="onResetForm()"
+    >
     </do-manual-booking-form>
 
     <div class="filter d-flex">
-      <do-date-types
-        (filterChange)="onFilter($event)"
-        (dateTypeChange)="onChangeDateType($event)">
+      <do-date-types (filterChange)="onFilter($event)" (dateTypeChange)="onChangeDateType($event)">
       </do-date-types>
 
       <div class="filter-select-holder">
@@ -36,7 +36,7 @@
               <span translate>labels.isEmptyValue</span>
             </mat-option>
             <mat-option *ngFor="let status of journalEntryStatuses" [value]="status.name">
-              {{status.name}}
+              {{ status.name | translateStatus }}
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -51,7 +51,8 @@
       (deleteJournalEntry)="handleDeleteJournalEntry($event)"
       [isLoading]="false"
       [paging]="paging$ | async"
-      (paginate)="onPaginate($event)">
+      (paginate)="onPaginate($event)"
+    >
     </do-journal-entries-grid>
   </ng-container>
 </div>

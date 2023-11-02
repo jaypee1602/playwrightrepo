@@ -630,8 +630,9 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
         reviewed: 'reviewed',
         exported: 'exported',
       },
-      paymentType: {
-        regular: 'regular',
+      paymentInstanceType: {
+        regular: 'single payment',
+        scheduled: 'recurring',
       },
       editBookingDialog: {
         generalInformation: 'General information',
@@ -745,6 +746,8 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',
+      addCCsuccess: 'Centro de costos agregado exitosamente',
+      removeCCsuccess: 'Centro de costos eliminado exitosamente',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
@@ -1097,5 +1100,10 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
     resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+  },
+  statuses: {
+    REVIEWED: 'REVIEWED',
+    CREATED: 'CREATED',
+    EXPORTED: 'EXPORTED',
   },
 };

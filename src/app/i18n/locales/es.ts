@@ -635,8 +635,9 @@ agregue una cuenta bancaria para el espacio de trabajo.`,
         reviewed: 'revisado',
         exported: 'exportado',
       },
-      paymentType: {
-        regular: 'regular',
+      paymentInstanceType: {
+        regular: 'único',
+        scheduled: 'periódico',
       },
       editBookingDialog: {
         generalInformation: 'Información general',
@@ -750,6 +751,8 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',
+      addCCsuccess: 'Cost center added successfully',
+      removeCCsuccess: 'Cost center removed successfully',
     },
     dialogues: {
       confirmButtonLabel: 'Confirmar',
@@ -1103,5 +1106,10 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
     resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+  },
+  statuses: {
+    REVIEWED: 'REVISADO',
+    CREATED: 'CREADO',
+    EXPORTED: 'EXPORTADO',
   },
 };

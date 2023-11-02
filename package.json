@@ -60,6 +60,7 @@
     "luxon": "^3.2.1",
     "mobile-drag-drop": "^3.0.0-rc.0",
     "net": "^1.0.2",
+    "moment": "^2.29.4",
     "ng2-charts": "^3.1.0",
     "ngx-drag-drop": "^14.0.0",
     "ngx-image-compress": "^13.1.14",

@@ -245,7 +245,9 @@
               <div class="info_content-category" *ngIf="paymentInstance">
                 <i class="mi-flag"></i>
                 <p translate>views.bookingReview.bookingType<span>:</span></p>
-                <p translate>views.bookingReview.paymentType.{{ paymentInstance?.type | lowercase }}</p>
+                <p translate>
+                  views.bookingReview.paymentInstanceType.{{ paymentInstance?.type | lowercase }}
+                </p>
               </div>
               <div class="info_content-category">
                 <i class="mi-archive"></i>
