@@ -11,9 +11,14 @@ export class ActionItemsApiService {
   constructor(private http: HttpClient) {}
 
   actionItemTriggerBankLogin(actionItemId: number) {
-    return this.http.post(`${environment.api().actionItemsApi}/trigger-bank-login/${actionItemId}`, {
-      callbackUrlBasePath: environment.api().baseUrl,
-    });
+    return this.http.post(
+      `${environment.api().actionItemsApi}/trigger-bank-login/${actionItemId}?redirectUrl=${
+        window.location.href
+      }`,
+      {
+        callbackUrlBasePath: environment.api().baseUrl,
+      },
+    );
   }
 
   getActionItems() {
