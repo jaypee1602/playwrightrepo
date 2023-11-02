@@ -521,6 +521,7 @@ export const de = {
         instancesList: 'Liste der Zahlungsvorgänge',
         actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
       },
+      pay: 'Zahlen',
     },
     payment: {
       type: 'Typ',
