@@ -62,7 +62,7 @@
       </div>
 
       <div class="roles">
-        <div *ngIf="!selectedUserId" class="disabled-bg"></div>
+        <div *ngIf="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin" class="disabled-bg"></div>
 
         <div class="access-rights">
 
@@ -78,6 +78,7 @@
               <div class="permission-item-switcher">
                 <mat-slide-toggle
                   color="primary"
+                  [disabled]="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin"
                   [checked]="checkRefObjectPermission(refObjectPermisssion?.id)"
                   (change)="refObjectPermissionChange(refObjectPermisssion?.id, $event?.checked)"
                 >
@@ -91,6 +92,8 @@
         </div>
 
         <div class="bank-permissions">
+          <div *ngIf="refObjectPermissionsAreEmpty" class="disabled-bg"></div>
+
           <h3 class="permissions-title" translate>userRights.readPermissionsForBankAccounts</h3>
 
           <div class="permisions-list">
@@ -105,6 +108,7 @@
 
                 <div class="permission-item-switcher">
                   <mat-slide-toggle color="primary"
+                    [disabled]="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin || refObjectPermissionsAreEmpty"
                     [checked]="checkPaymentAccountPermission(account.id)"
                     (change)="paymentPermissionChange(account.id, account.accountType)">
                     <span class="toggle-text">
@@ -136,9 +140,11 @@
             translate
             (click)="savePermissions()">
             <mat-icon *ngIf="(getRightsIsLoading$ | async)">
-              <mat-spinner diameter="18"></mat-spinner>
+              <mat-spinner diameter="20"></mat-spinner>
             </mat-icon>
             actions.save</button>
+
+            <pre>{{'Mushnik' + refObjectPermissionsAreEmpty}}</pre>
         </div>
 
       </div>
