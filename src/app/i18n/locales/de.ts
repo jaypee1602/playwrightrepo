@@ -630,9 +630,9 @@ export const de = {
         reviewed: 'überprüft',
         exported: 'exportiert',
       },
-      paymentType: {
-        regular: 'regulär',
-        scheduled: 'geplant',
+      paymentInstanceType: {
+        regular: 'einmalig',
+        scheduled: 'wiederkehrend',
       },
       editBookingDialog: {
         generalInformation: 'Allgemeine Informationen',
