@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
+- fix: workflow stepper issue for non admin user with limited permissions [DWA-1170]
 
 
 ## [3.24.0] - 2023-10-27
