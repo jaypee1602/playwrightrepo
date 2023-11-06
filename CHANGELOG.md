@@ -18,6 +18,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - design: redesigned user page (and permissions) [DWA-879]
 
+### Fixed
+- fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
+
+
 ## [3.24.0] - 2023-10-27
 ### Fixed
 - fix: fin asset: form file upload issues [DWA-1150]
