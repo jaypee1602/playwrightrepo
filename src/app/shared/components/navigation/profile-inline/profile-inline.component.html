@@ -1,4 +1,8 @@
-<a routerLink="/settings/{{routesList.users}}" [queryParams]="{id: user?.id}" class="user-info" title="{{user?.email}}">
+<a 
+  [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
+  class="user-info"
+  title="{{user?.email}}"
+>
   <span class="avatar">{{user | userInitials}}</span>
   <span>{{user?.email}}</span>
 </a>

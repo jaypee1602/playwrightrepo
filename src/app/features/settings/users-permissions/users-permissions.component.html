@@ -1,0 +1,18 @@
+<div class="user-rights-container">
+  <h1 class="main-title" translate>
+    userRights.usersAndRightsManagement
+  </h1>
+
+  <ul class="nav-bar">
+    <li [routerLink]="['/',routesList.settings, routesList.permissions, routesList.usersRights]"
+        routerLinkActive="active">
+      <span translate>userRights.userManagement</span>
+    </li>
+    <li [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
+        routerLinkActive="active">
+      <span translate="">userRights.rightsManagement</span>
+    </li>
+  </ul>
+
+  <router-outlet></router-outlet>
+</div>
