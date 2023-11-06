@@ -16,3 +16,4 @@
 - fix: misplaced title on Überweisungen button on Zahlen page [DWA-1161]
 - fix: scrollLazy load [DWA-1141]
 - fix: translation issues [DWA-1148]
+- fix: workflow stepper issue for non admin user with limited permissions [DWA-1170]
