@@ -10,7 +10,14 @@ export class BookingFilePreviewComponent {
   public filePreviewUrl: string;
 
   @Input() set editBookingDialogData(editBookingDialogData: EditBookingDialogData) {
-    this.filePreviewUrl = this.getFilePreviewUrl(editBookingDialogData?.informationUnit);
+    // this.filePreviewUrl = this.getFilePreviewUrl(editBookingDialogData?.informationUnit);
+    if (editBookingDialogData?.informationUnit?.fileData?.id) {
+      this.infoUnitService
+        .getFilePreviewUrl(editBookingDialogData?.informationUnit?.fileData?.id)
+        .subscribe((url) => {
+          this.filePreviewUrl = url.fileURL;
+        });
+    }
   }
 
   constructor(private infoUnitService: InfoUnitService) {}

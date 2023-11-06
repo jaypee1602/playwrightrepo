@@ -227,6 +227,13 @@ export class InfoUnitService {
     return this.apiService.getFileDataStreamUrl(id);
   }
 
+  getFilePreviewUrl(id: number): Observable<{
+    fileId: string;
+    fileURL: string;
+  }> {
+    return this.apiService.getFilePreviewUrl(id).pipe();
+  }
+
   canHandleJournalEntries(status: InfoUnitStatusString, journalEntries, infoUnit: InformationUnit) {
     return (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
