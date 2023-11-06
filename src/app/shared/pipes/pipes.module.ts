@@ -26,6 +26,11 @@ import { PartnerIbanPipe } from './partner-iban.pipe';
 import { DateTimePipe } from './date-time.pipe';
 import { VatAccountLabelPipe } from './vat-account-label.pipe';
 import { SumPipe } from './sum.pipe';
+import { TranslateStatusPipe } from './translate-status.pipe';
+
+import 'moment/locale/fr';
+import 'moment/locale/de';
+import 'moment/locale/es';
 
 @NgModule({
   declarations: [
@@ -56,6 +61,7 @@ import { SumPipe } from './sum.pipe';
     PartnerIbanPipe,
     DateTimePipe,
     SumPipe,
+    TranslateStatusPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -85,6 +91,7 @@ import { SumPipe } from './sum.pipe';
     PartnerIbanPipe,
     DateTimePipe,
     SumPipe,
+    TranslateStatusPipe,
   ],
 })
 export class PipesModule {}

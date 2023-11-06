@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.25.0] - 2023-11-06
 ### Added
 - design: redesigned user page (and permissions) [DWA-879]
+- feat: 'Sie' instead of 'Du' adressing in the app [DWA-1148]
 
 ### Fixed
 - fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
