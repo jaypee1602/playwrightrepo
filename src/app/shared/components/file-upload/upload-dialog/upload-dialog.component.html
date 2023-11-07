@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Dokument hochladen</h1>
+<h1 mat-dialog-title translate>labels.uploadDocument</h1>
 <div mat-dialog-content class="text-left">
 
   <do-upload-zone
@@ -28,12 +28,12 @@
     (selectFinancialAsset)="onSelectFinancialAsset($event)">
   </do-financial-assets-select>
 
-  <div class="no-label-mt">
+  <div class="no-label-mt" translate>
     <mat-checkbox
       color="primary"
       (change)="changePaid($event.checked)"
       [disabled]="!selectedRefObject">
-      bezahlt
+      {{ 'labels.Paid' | translate }}
     </mat-checkbox>
   </div>
 
@@ -50,14 +50,14 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    text="Abbrechen"
+    [text]="'views.dialogues.cancelButtonLabel' | translate"
     (buttonClickHandler)="dialogRef.close()">
   </teal-button>
   <teal-button
     type="button"
     size="medium"
     buttonClass="primary"
-    text="Upload"
+    [text]="'views.dialogues.uploadDialogue.upload' | translate"
     (buttonClickHandler)="uploadFiles()"
     [disabled]="!files || filesState?.length">
   </teal-button>

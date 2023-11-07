@@ -6,12 +6,12 @@
     [multiple]="multiple"
     [accept]="accept"
     (change)="onSelectFiles($event.target.files)"/>
-	<h4>Drag & Drop oder</h4>
-	<label for="fileDropRef" [ngClass]="{'outline': files?.length}">
+	<h4 translate>views.dialogues.uploadDialogue.dragDrop</h4>
+	<label for="fileDropRef" [ngClass]="{'outline': files?.length}" translate>
     <i class="mi-document-empty"></i>
-    Dateien auswählen
+    views.dialogues.uploadDialogue.selectDoc
   </label>
-  <p>Wir unterstützen PDF, JPEG, BMP, TIFF und PNG Formate.</p>
+  <p translate>views.dialogues.uploadDialogue.supportedFormats</p>
 </div>
 <div class="upload-files">
   <div class="file" *ngFor="let file of files; index as i">
@@ -25,12 +25,16 @@
     </ng-container>
     <p *ngIf="!filesState?.length">{{file.name}}</p>
     <ng-container *ngIf="filesState?.length">
-      <p *ngIf="(filesState[i] | async) as fileState"
+    <p *ngIf="(filesState[i] | async) as fileState"
         [ngClass]="fileState?.file?.originalFileName ? 'success' : 'danger'"
         [innerText]="fileState?.file?.originalFileName ?
-        file.name + ' wurde erfolgreich hochgeladen.' :
-        'Tut uns leid, beim Hochladen von ' + file.name + ' ist ein Fehler unterlaufen'"></p>
-      <p *ngIf="!(filesState[i] | async)">{{file.name}} wird geladen.</p>
+        (file.name + ' ' + ('views.dialogues.uploadDialogue.success' | translate)) :
+        (('views.dialogues.uploadDialogue.sorry' | translate) + ' ' + file.name + ' ' + ('views.dialogues.uploadDialogue.sorry' | translate))">
+    </p>
+    <p *ngIf="!(filesState[i] | async)">
+      {{file.name}}
+      <span translate>views.dialogues.uploadDialogue.isLoading</span>
+    </p>
     </ng-container>
   </div>
 </div>

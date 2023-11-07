@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - design: redesigned user page (and permissions) [DWA-879]
 - feat: 'Sie' instead of 'Du' adressing in the app [DWA-1148]
+- Move all hardcoded texts in i18n [DWA-1104]
 
 ### Fixed
 - fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]

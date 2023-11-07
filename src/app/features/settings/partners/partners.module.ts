@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { PartnerFieldsModule } from '@app/shared/components/forms/partner-fields/partner-fields.module';
 import { SharedModule } from '@app/shared/shared.module';
@@ -9,7 +10,7 @@ import { UpsertPartnerComponent } from './upsert-partner/upsert-partner.componen
 
 @NgModule({
   declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
-  imports: [SharedModule, CardViewModule, PartnerFieldsModule, TealUIModule],
+  imports: [SharedModule, CardViewModule, PartnerFieldsModule, TealUIModule, TranslateModule],
   exports: [PartnersComponent],
 })
 export class PartnersModule {}

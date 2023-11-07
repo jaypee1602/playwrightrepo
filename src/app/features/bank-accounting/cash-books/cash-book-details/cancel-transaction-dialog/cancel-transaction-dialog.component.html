@@ -1,6 +1,9 @@
 <h1 mat-dialog-title translate>actions.cancellation</h1>
 <div mat-dialog-content class="text-left">
-  <do-textarea-field title="Stornierung Text" (commentChange)="onCommentChange($event.target.value)"></do-textarea-field>
+  <do-textarea-field
+    [title]="'views.bankAccounting.cashBooks.cancellationTitle' | translate"
+    (commentChange)="onCommentChange($event.target.value)"
+  ></do-textarea-field>
 </div>
 <div mat-dialog-actions>
   <teal-button
@@ -8,7 +11,8 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'actions.cancel' | translate">
+    [text]="'actions.cancel' | translate"
+  >
   </teal-button>
   <teal-button
     class="save-btn"
@@ -16,8 +20,9 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'actions.save' | translate "
+    [text]="'actions.save' | translate"
     [disabled]="!cancelText.length"
-    (buttonClickHandler)="onSave()">
- </teal-button>
+    (buttonClickHandler)="onSave()"
+  >
+  </teal-button>
 </div>
