@@ -73,7 +73,7 @@ export const es = {
     matching: 'Bankbuchhaltung',
     cashBooks: 'Kassenbücher',
     bankAccountPayments: 'Accounts payments',
-    payInfoUnit: 'Zahlen',
+    payInfoUnit: 'pagar',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
     refObjects: 'Sistema de referencia',
@@ -493,14 +493,15 @@ export const es = {
       },
     },
     payInfoUnit: {
-      numbers: 'Números',
-      noPaymentAccounts:
-        'Actualmente no hay ninguna cuenta bancaria almacenada. Para liquidar sus facturas, agregue una cuenta bancaria para el espacio de trabajo.',
+      title: 'Transferencias',
+      noPaymentAccounts: `Actualmente no hay ninguna cuenta bancaria almacenada. Para liquidar sus facturas,
+agregue una cuenta bancaria para el espacio de trabajo.`,
       noInfoUnitsWithRequiredStatus: 'No hay unidades de información con el estado requerido',
       bankAccountsList: 'Cuentas bancarias',
       selectAccToPay: 'Por favor, seleccione una cuenta para pagar los documentos marcados.',
       addPaymentAccount: 'Agregar cuenta bancaria para este espacio de trabajo',
-      addBank: 'Agregar cuenta bancaria',
+      pay: 'Pagar',
+      addBank: 'agregar cuenta bancaria',
       revokeApproval: 'Revocar aprobación de pago',
       changePaymentStatusP: 'Cambiar estado de pago a "pagado"',
       ariaLabels: {

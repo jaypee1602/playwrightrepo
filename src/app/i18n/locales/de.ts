@@ -499,7 +499,7 @@ export const de = {
       },
     },
     payInfoUnit: {
-      numbers: 'Überweisungen',
+      title: 'Überweisungen',
       noPaymentAccounts: `Derzeit ist noch kein Bankkonto hinterlegt. Um Ihre Rechnungen zu begleichen,
          fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
@@ -513,6 +513,7 @@ export const de = {
         instancesList: 'Liste der Zahlungsvorgänge',
         actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
       },
+      pay: 'Zahlen',
     },
     payment: {
       type: 'Typ',

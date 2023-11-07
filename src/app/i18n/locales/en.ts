@@ -73,7 +73,7 @@ export const en = {
     matching: 'Bankbuchhaltung',
     cashBooks: 'Cash books',
     bankAccountPayments: 'Accounts payments',
-    payInfoUnit: 'Zahlen',
+    payInfoUnit: 'Payments',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
     refObjects: 'Units system',
@@ -491,7 +491,7 @@ export const en = {
       },
     },
     payInfoUnit: {
-      numbers: 'Numbers',
+      title: 'Payments',
       noPaymentAccounts:
         'No bank account is currently stored. To settle your invoices, add a bank account for the workspace.',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
@@ -505,6 +505,7 @@ export const en = {
         instancesList: 'List of payment transactions',
         actionMenu: 'Action menu for payment transactions',
       },
+      pay: 'Pay',
     },
     payment: {
       type: 'Type',
