@@ -357,10 +357,10 @@ export const en = {
       },
       structureWidgetTooltip: {
         EBIT: "EBIT refers to a company's profit without taking taxes and interest into account.",
-        GROSS_PROFIT:
-          'Gross profit indicates the amount of total output less material or goods consumption. It shows which part of total output remains to cover operating costs beyond material/goods consumption.',
-        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-          'Included costs: transportation, food, equipment, clothing, hygiene and health, mail and telecommunications, education, travel, sports and leisure, pets',
+        GROSS_PROFIT: `Gross profit indicates the amount of total output less material or goods consumption. 
+          It shows which part of total output remains to cover operating costs beyond material/goods consumption.`,
+        OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Included costs: transportation, food, equipment, clothing, hygiene and health,
+        mail and telecommunications, education, travel, sports and leisure, pets`,
       },
       chartWidget: {
         difference: 'Compared to previous month',
