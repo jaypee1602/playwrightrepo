@@ -344,6 +344,7 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber + 1,
                 size: this.selectedPagination.pageSize,
+                statuses: this.filterStatus,
               },
               true,
             );
@@ -366,6 +367,7 @@ export class BookingsReviewComponent implements OnInit {
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber - 1,
                 size: this.selectedPagination.pageSize,
+                statuses: this.filterStatus,
               },
               true,
             );
