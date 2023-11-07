@@ -6,7 +6,7 @@
     mat-menu-item
     disableRipple
     class="bordered-link profile-link"
-    routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
+    [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
   >
     <span class="user-info">
       <span>{{ user?.firstName }} {{ user?.lastName }}</span>
