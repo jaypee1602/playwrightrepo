@@ -13,7 +13,9 @@
   </div>
 
   <div class="text-wrapper">
-    <h4 class="title" translate>wizard.step3.successTitle</h4>
+    <h4 class="title" translate>
+      {{ filteredPaymentAccounts?.length > 0 ? 'wizard.step3.successTitle' : 'wizard.step3.warningTitle' }}
+    </h4>
     <p class="description" translate>wizard.step3.description</p>
   </div>
 

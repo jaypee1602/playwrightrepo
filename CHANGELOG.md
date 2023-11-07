@@ -14,6 +14,21 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.25.0] - 2023-11-06
+### Added
+- design: redesigned user page (and permissions) [DWA-879]
+- feat: 'Sie' instead of 'Du' adressing in the app [DWA-1148]
+- Move all hardcoded texts in i18n [DWA-1104]
+
+### Fixed
+- fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
+- fix: workflow stepper issue for non admin user with limited permissions [DWA-1170]
+- fix: misplaced title on Überweisungen button on Zahlen page [DWA-1161]
+
+### Dependency updates
+- update snyk
+
+
 ## [3.24.0] - 2023-10-27
 ### Fixed
 - fix: fin asset: form file upload issues [DWA-1150]

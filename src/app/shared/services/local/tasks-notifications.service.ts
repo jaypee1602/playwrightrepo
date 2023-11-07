@@ -48,10 +48,21 @@ export class TasksNotificationsService {
     }
   }
 
-  checkRefObjectsFields(actionitemStatusType: ActionItemStatusType, amount: number): void {
+  checkRefObjectsFields(
+    actionitemStatusType: ActionItemStatusType,
+    amount: number,
+    actionItem: ActionItem,
+  ): void {
+    const generateCheckRefObjTitle = this.translateService.instant(
+      'tasksNotifications.refObjectMissingFields.title',
+      {
+        refObjectName: actionItem.refObjectName || 'refObject',
+      },
+    );
+
     if (actionitemStatusType === ActionItemStatusType.created) {
       this.addTask({
-        title: this.translateService.instant('tasksNotifications.refObjectMissingFields.title'),
+        title: generateCheckRefObjTitle,
         url: `/settings/${routesList.refObjects}`,
         text: this.translateService.instant('tasksNotifications.refObjectMissingFields.text'),
       });
@@ -61,15 +72,17 @@ export class TasksNotificationsService {
   }
 
   checkActionItemsBankTrigger(actionItem: ActionItem, actionitemStatusType: ActionItemStatusType): void {
-    const generateBankRenewalTitlte = this.translateService.instant('actionItems.bankRenewalTitle', {
-      bankAccountName: actionItem.bankConnectionName || 'bank',
+    const generateBankRenewalTitlte = this.translateService.instant('tasksNotifications.bankRenewal.title', {
+      bankAccountName:
+        actionItem.bankConnectionName ||
+        this.translateService.instant('tasksNotifications.bankRenewal.yourBank'),
     });
 
     if (actionitemStatusType === ActionItemStatusType.created) {
       this.addTask({
         title: generateBankRenewalTitlte,
         id: actionItem.id,
-        text: this.translateService.instant('actionItems.bankRenewalDescription'),
+        text: this.translateService.instant('tasksNotifications.bankRenewal.text'),
         action: () => this.actionItemsService.triggerBankLogin(actionItem.id),
       });
     } else {

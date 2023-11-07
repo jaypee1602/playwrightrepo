@@ -1,0 +1,57 @@
+<div class="users-rights-container">
+  <div class="heading-wrapper">
+    <div>
+      <h2 class="user-rights-title" translate>userRights.userManagement</h2>
+      <p class="user-rights-text mb-0" translate>userRights.userManagementDescription</p>
+    </div>
+
+    <button class="btn btn--secondary custom-add-button" (click)="openAddUserComponent()" translate>
+      <i class="mi-user-add"></i>
+      userRights.addUser
+    </button>
+  </div>
+
+  <!-- here goes ngIf, in case data doesn't exists -->
+  <div *ngIf="(myUsers$ | async)?.length" class="user-rights-content">
+    <table mat-table [dataSource]="myUsers$ | async" class="mat-elevation-z8" aria-label="Users List">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef class="table-titles" translate>basicEntities.name</th>
+        <td mat-cell *matCellDef="let element">
+          <div class="user-info-wrapper">
+            <div class="user-initials" [avatar]="element.email">
+              <span class="initials-text">{{ element | userInitials }}</span>
+            </div>
+            <div class="user-texts">
+              <p *ngIf="element.firstName || element.lastName" class="user-name">{{ element.firstName }} {{ element.lastName }}</p>
+              <p class="user-email">{{ element.email }}</p>
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="addDate">
+        <th mat-header-cell *matHeaderCellDef class="table-titles" translate>userRights.addedOn</th>
+        <td mat-cell *matCellDef="let element" class="create-date"> {{ element.created | date: 'dd.MM.yyyy' }} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="table-titles text-align-end" translate>actions.action</th>
+        <td mat-cell *matCellDef="let element" class="text-align-end">
+          <div class="actions-wraper">
+            <button mat-icon-button class="btn icon-only" (click)="onSelectUserForEdit(element)">
+              <i class="mi-edit"></i>
+            </button>
+
+            <button mat-icon-button class="btn icon-only" (click)="archiveUser(element.id)">
+              <i class="mi-archive"></i>
+            </button>
+
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>
