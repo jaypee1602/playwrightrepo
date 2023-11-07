@@ -17,3 +17,5 @@
 - fix: scrollLazy load [DWA-1141]
 - fix: translation issues [DWA-1148]
 - fix: workflow stepper issue for non admin user with limited permissions [DWA-1170]
+- fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
+
