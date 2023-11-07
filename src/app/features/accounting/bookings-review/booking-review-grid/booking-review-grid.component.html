@@ -130,23 +130,31 @@
                [attr.aria-label]="'views.bookingReview.ariaLables.type' | translate" aria-label="Type">
           <tr>
             <th>
-             <mat-icon
-              matTooltip="Buchungstyp: Wiederkehrende Buchung."
-              matTooltipPosition="below"
-              matTooltipClass="below"
-              *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+              <mat-icon
+                [matTooltip]="'basicEntities.bookingTypes.recurring' | translate"
+                matTooltipPosition="below"
+                matTooltipClass="below"
+                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED"
+                >sync</mat-icon
+              >
               <div
                 class="regular-type"
                 [matTooltip]="'views.bookingReview.tooltips.typeOneTimeBooking' | translate"
                 matTooltipPosition="below"
                 matTooltipClass="below"
-                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"><span>•</span>
+                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"
+              >
+                <span>•</span>
               </div>
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          <i *ngIf="element?.paymentInstanceType !== 'REGULAR' && element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED"
+          <i
+            *ngIf="
+              element?.paymentInstanceType !== 'REGULAR' &&
+              element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED
+            "
             class="mi-edit-alt"
             [matTooltip]="'views.bookingReview.tooltips.typeManualBooking' | translate"
             matTooltipPosition="below"

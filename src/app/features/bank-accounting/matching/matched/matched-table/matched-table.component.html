@@ -141,6 +141,52 @@
             </span>
           </li>
 
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
+            <span [matTooltip]="paymentInstance?.purpose" matTooltipPosition="above" matTooltipClass="above">
+              {{ paymentInstance?.purpose || '-' }}</span
+            >
+          </li>
+
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
+            {{ paymentInstance?.dueDate | localizedDate }}
+          </li>
+
+          <li>
+            <span
+              matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltipPosition="above"
+              matTooltipClass="above"
+            >
+              {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}
+            </span>
+          </li>
+
+          <li class="types-icons" *ngIf="!isMatchingsLoading; else ghost_content">
+            <mat-icon
+              [matTooltip]="'basicEntities.bookingTypes.recurring' | translate"
+              matTooltipPosition="above"
+              matTooltipClass="above"
+              *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED"
+              >sync</mat-icon
+            >
+            <div
+              class="regular-type"
+              [matTooltip]="'basicEntities.bookingTypes.oneTime' | translate"
+              matTooltipPosition="above"
+              matTooltipClass="above"
+              *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"
+            >
+              <span>•</span>
+            </div>
+          </li>
+
+          <li *ngIf="!isMatchingsLoading; else ghost_content">
+            <span
+              [ngClass]="{ 'negative-amount': isNegativeAmount(paymentInstance?.informationUnitCategory) }"
+            >
+              {{ paymentInstance?.totalDueAmount | localizedCurrency : paymentInstance?.currency }}
+            </span>
+          </li>
 
           <li>
             <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
