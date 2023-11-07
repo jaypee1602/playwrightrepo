@@ -1,41 +1,54 @@
 <ng-container *ngIf="_infoUnit || isMultipleForm">
-
   <div class="users-list" *ngIf="!isMultipleForm && processingUsers.length">
     <span class="users-list-label"><span translate>infoUnit.processingUsers</span>:</span>
     <mat-chip-list>
-      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{user.email}}</mat-chip>
+      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{ user.email }}</mat-chip>
     </mat-chip-list>
   </div>
 
   <mat-expansion-panel
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
-    (closed)="preRegistrationPanelState = false">
+    (closed)="preRegistrationPanelState = false"
+  >
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.preRegistration</h5>
           </mat-panel-title>
-          <div class="summary" [ngClass]="{'show': !preRegistrationPanelState}">
+          <div class="summary" [ngClass]="{ show: !preRegistrationPanelState }">
             <div
               *ngIf="preRegistrationForm.value?.refObjectId"
               class="summary-item"
-              matTooltip="{{'basicEntities.referenceObject' | translate}}"
+              matTooltip="{{ 'basicEntities.referenceObject' | translate }}"
             >
-              <mat-icon>account_tree</mat-icon>{{preRegistrationForm.value?.refObjectId | refObjectName}}
+              <mat-icon>account_tree</mat-icon>{{ preRegistrationForm.value?.refObjectId | refObjectName }}
             </div>
-            <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{'journalEntry.cost1' | translate}}">
-              <mat-icon>monetization_on</mat-icon>{{cost1?.name}}
+            <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{ 'journalEntry.cost1' | translate }}">
+              <mat-icon>monetization_on</mat-icon>{{ cost1?.name }}
             </div>
-            <div *ngIf="cost2?.name" class="summary-item" matTooltip="{{'journalEntry.cost2' | translate}}">
-              <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
+            <div *ngIf="cost2?.name" class="summary-item" matTooltip="{{ 'journalEntry.cost2' | translate }}">
+              <mat-icon>monetization_on</mat-icon>{{ cost2?.name }}
             </div>
-            <div *ngIf="preRegistrationForm.value?.category" class="summary-item" matTooltip="{{'basicEntities.category' | translate}}">
-              <mat-icon>category</mat-icon>{{preRegistrationForm.value?.category | categoryName}}
+            <div
+              *ngIf="preRegistrationForm.value?.category"
+              class="summary-item"
+              matTooltip="{{ 'basicEntities.category' | translate }}"
+            >
+              <mat-icon>category</mat-icon>{{ preRegistrationForm.value?.category | categoryName }}
             </div>
-            <div *ngIf="!isImportantDocument"  class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
-              <mat-icon>money</mat-icon>{{preRegistrationForm.value?.paid ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
+            <div
+              *ngIf="!isImportantDocument"
+              class="summary-item"
+              matTooltip="{{ 'labels.Paid' | translate }}"
+            >
+              <mat-icon>money</mat-icon
+              >{{
+                preRegistrationForm.value?.paid
+                  ? ('labels.paidSummary' | translate)
+                  : ('labels.notPaid' | translate)
+              }}
             </div>
           </div>
         </div>
@@ -49,21 +62,25 @@
             buttonClass="primary"
             [text]="'actions.create' | translate"
             [disabled]="!preRegistrationForm.isValid || isUpdating"
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
           <teal-button
             #preRegistrationProceedBtn
-            *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED &&
-              preRegistrationForm.isChanged && preRegistrationForm.isValid"
+            *ngIf="
+              infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED &&
+              preRegistrationForm.isChanged &&
+              preRegistrationForm.isValid
+            "
             type="button"
             size="medium"
             buttonClass="primary"
             [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
         </div>
-
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
@@ -78,19 +95,21 @@
       (selectRefObject)="onSelectRefObject($event)"
       (categoryChange)="onChangeCategory($event)"
       (changes)="handleFormsChanges($event)"
-      (focusOut)="onFocusOutPreRegistration()">
+      (focusOut)="onFocusOutPreRegistration()"
+    >
     </do-pre-registration-form>
   </mat-expansion-panel>
 
   <mat-expansion-panel
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
-    (closed)="partnerPanelState = false">
+    (closed)="partnerPanelState = false"
+  >
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
-            <h5>{{preRegistrationForm.value?.category | partnerPanelName}}</h5>
+            <h5>{{ preRegistrationForm.value?.category | partnerPanelName }}</h5>
             <do-partners-select-container
               #partnerSelect
               class="partner-select"
@@ -98,45 +117,67 @@
               [disabled]="isPartnerDisabled"
               [selectedId]="selectedPartnerId"
               [isEmptyValue]="isImportantDocument"
-              [partnerType]="isDebtor(preRegistrationForm.value?.category) ? partnerType.debtor : partnerType.creditor"
-              (selectPartner)="setPartner($event)">
+              [partnerType]="
+                isDebtor(preRegistrationForm.value?.category) ? partnerType.debtor : partnerType.creditor
+              "
+              (selectPartner)="setPartner($event)"
+            >
             </do-partners-select-container>
             <div class="collapse-buttons">
               <button
                 mat-icon-button
                 [disabled]="!selectedPartnerId"
                 (click)="partnerPanelState = true"
-                matTooltip="{{'actions.toEdit' | translate}}">
+                matTooltip="{{ 'actions.toEdit' | translate }}"
+              >
                 <mat-icon>edit</mat-icon>
               </button>
               <button
                 *ngIf="preRegistrationForm.value?.category"
                 mat-icon-button
                 (click)="addNewPartner()"
-                matTooltip="{{'actions.addNew' | translate}}">
+                matTooltip="{{ 'actions.addNew' | translate }}"
+              >
                 <mat-icon>add</mat-icon>
               </button>
               <button
                 *ngIf="!preRegistrationForm.value?.category"
                 mat-icon-button
                 (click)="preRegistrationForm.validate()"
-                matTooltip="{{'actions.addNew' | translate}}">
+                matTooltip="{{ 'actions.addNew' | translate }}"
+              >
                 <mat-icon>add</mat-icon>
               </button>
             </div>
           </mat-panel-title>
-          <div class="summary" [ngClass]="{'show': !partnerPanelState}">
-            <div *ngIf="selectedPartner?.company" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
-              <mat-icon>apartment</mat-icon>{{selectedPartner?.company}}
+          <div class="summary" [ngClass]="{ show: !partnerPanelState }">
+            <div
+              *ngIf="selectedPartner?.company"
+              class="summary-item"
+              matTooltip="{{ 'views.partner.company' | translate }}"
+            >
+              <mat-icon>apartment</mat-icon>{{ selectedPartner?.company }}
             </div>
-            <div *ngIf="selectedPartner?.name" class="summary-item" matTooltip="{{'views.partner.name' | translate}}">
-              <mat-icon>person</mat-icon>{{selectedPartner?.name}}
+            <div
+              *ngIf="selectedPartner?.name"
+              class="summary-item"
+              matTooltip="{{ 'views.partner.name' | translate }}"
+            >
+              <mat-icon>person</mat-icon>{{ selectedPartner?.name }}
             </div>
-            <div *ngIf="selectedPartner?.phone1" class="summary-item" matTooltip="{{'views.partner.phone' | translate}}">
-              <mat-icon>phone</mat-icon>{{selectedPartner?.phone1}}
+            <div
+              *ngIf="selectedPartner?.phone1"
+              class="summary-item"
+              matTooltip="{{ 'views.partner.phone' | translate }}"
+            >
+              <mat-icon>phone</mat-icon>{{ selectedPartner?.phone1 }}
             </div>
-            <div *ngIf="selectedPartner?.email" class="summary-item" matTooltip="{{'views.partner.email' | translate}}">
-              <mat-icon>email</mat-icon>{{selectedPartner?.email}}
+            <div
+              *ngIf="selectedPartner?.email"
+              class="summary-item"
+              matTooltip="{{ 'views.partner.email' | translate }}"
+            >
+              <mat-icon>email</mat-icon>{{ selectedPartner?.email }}
             </div>
           </div>
         </div>
@@ -148,20 +189,23 @@
             buttonClass="primary"
             [text]="'actions.continue' | translate"
             [disabled]="!partnerFieldsContainer.isValid || isUpdating"
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
 
           <teal-button
             *ngIf="
-            infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
-            && (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId)
-            && partnerFieldsContainer.isValid"
+              infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
+              (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId) &&
+              partnerFieldsContainer.isValid
+            "
             type="button"
             size="medium"
             buttonClass="primary"
             [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
         </div>
       </div>
@@ -171,94 +215,112 @@
       [disabled]="isPartnerDisabled"
       [partner]="selectedPartner"
       (change)="handleFormsChanges()"
-      (isNameExistChange)="isPartnerNameExistChange($event)">
+      (isNameExistChange)="isPartnerNameExistChange($event)"
+    >
     </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm && !isImportantDocument &&
-      (infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER)"
+    *ngIf="
+      hasAscertainmentRights &&
+      !isMultipleForm &&
+      !isImportantDocument &&
+      infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
+    "
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
-    (closed)="detailsRegistrationPanelState = false">
+    (closed)="detailsRegistrationPanelState = false"
+  >
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
-          <div class="summary" [ngClass]="{'show': !detailsRegistrationPanelState}">
+          <div class="summary" [ngClass]="{ show: !detailsRegistrationPanelState }">
             <div
               *ngIf="accountingData?.documentDate"
               class="summary-item"
-              matTooltip="{{'journalEntry.documentDate' | translate}}"
+              matTooltip="{{ 'journalEntry.documentDate' | translate }}"
             >
-              <mat-icon>today</mat-icon>{{accountingData?.documentDate | localizedDate}}
+              <mat-icon>today</mat-icon>{{ accountingData?.documentDate | localizedDate }}
             </div>
             <div
               *ngIf="accountingData?.serviceDateStart"
               class="summary-item"
-              matTooltip="{{'journalEntry.serviceDateStart' | translate}}"
+              matTooltip="{{ 'journalEntry.serviceDateStart' | translate }}"
             >
-              <mat-icon>date_range</mat-icon>{{accountingData?.serviceDateStart | localizedDate}}
+              <mat-icon>date_range</mat-icon>{{ accountingData?.serviceDateStart | localizedDate }}
               <ng-container *ngIf="accountingData?.serviceDateEnd">
-                &mdash; {{accountingData?.serviceDateEnd | localizedDate}}
+                &mdash; {{ accountingData?.serviceDateEnd | localizedDate }}
               </ng-container>
             </div>
             <div
               *ngIf="(detailsRegistrationDates?.value$ | async)?.invoiceNumber"
               class="summary-item"
-              matTooltip="{{'journalEntry.invoiceNumber' | translate}}"
+              matTooltip="{{ 'journalEntry.invoiceNumber' | translate }}"
             >
-              <mat-icon>looks_one</mat-icon>{{(detailsRegistrationDates?.value$ | async)?.invoiceNumber}}
+              <mat-icon>looks_one</mat-icon>{{ (detailsRegistrationDates?.value$ | async)?.invoiceNumber }}
             </div>
             <div
               *ngIf="(detailsRegistrationDates?.value$ | async)?.contract?.contractNumber"
               class="summary-item"
-              matTooltip="{{'infoUnit.contractNumber' | translate}}"
+              matTooltip="{{ 'infoUnit.contractNumber' | translate }}"
             >
-              <mat-icon>looks_one</mat-icon>{{(detailsRegistrationDates?.value$ | async)?.contract?.contractNumber}}
+              <mat-icon>looks_one</mat-icon
+              >{{ (detailsRegistrationDates?.value$ | async)?.contract?.contractNumber }}
             </div>
-            <div *ngIf="!!formPositions.controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
+            <div
+              *ngIf="!!formPositions.controls[0].get('konto').value"
+              class="summary-item wide"
+              [matTooltip]="'infoUnit.positions' | translate"
+            >
               <mat-icon>format_list_numbered</mat-icon>
               <div [formGroup]="formGroup200" class="positions-holder">
-                <div formArrayName="positions" *ngFor="let position of formPositions.controls; let i = index;">
+                <div formArrayName="positions" *ngFor="let position of formPositions.controls; let i = index">
                   <div [formGroupName]="i" class="position-item">
                     <div *ngIf="position.controls.konto.value">
                       <span class="fake-label"><span translate>journalEntry.account</span></span>
-                      - {{position.controls.konto.value | accountName | async}} / {{position.controls.konto.value}}
+                      - {{ position.controls.konto.value | accountName | async }} /
+                      {{ position.controls.konto.value }}
                     </div>
                     <div *ngIf="position.controls.netto.value && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
                       <span class="no-wrap">
-                        {{position.controls.netto.value | localizedCurrency: accountingData?.currency}}
+                        {{ position.controls.netto.value | localizedCurrency : accountingData?.currency }}
                       </span>
                     </div>
                     <div *ngIf="position.controls.taxBookingAccountId.value">
                       <span class="fake-label"><span translate>journalEntry.vat</span>% - </span>
-                      {{position.controls.taxBookingAccountId.value | taxAccountLabel}}
+                      {{ position.controls.taxBookingAccountId.value | taxAccountLabel }}
                     </div>
                     <div *ngIf="!isReverseChargeTaxGroupType && position.controls.ust.value">
                       <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
-                      {{position.controls.ust.value | localizedCurrency: accountingData?.currency}}
+                      {{ position.controls.ust.value | localizedCurrency : accountingData?.currency }}
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">
                         <span>
-                          {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
-                            'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
-                        </span> - </span>
+                          {{
+                            (isRefObjectTypePerson || isReverseChargeTaxGroupType
+                              ? 'journalEntry.amountWithoutTaxes'
+                              : 'journalEntry.brutto'
+                            ) | translate
+                          }}
+                        </span>
+                        -
+                      </span>
                       <span class="no-wrap">
-                        {{position.controls.betrag.value | localizedCurrency: accountingData?.currency}}
+                        {{ position.controls.betrag.value | localizedCurrency : accountingData?.currency }}
                       </span>
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
-                      {{position.controls.costCenter1Id.value | costCenterName: costCenters1}}
+                      {{ position.controls.costCenter1Id.value | costCenterName : costCenters1 }}
                     </div>
                     <div *ngIf="position.controls.costCenter2Id.value">
                       <span class="fake-label"><span translate>journalEntry.cost2</span> - </span>
-                      {{position.controls.costCenter2Id.value | costCenterName: costCenters2}}
+                      {{ position.controls.costCenter2Id.value | costCenterName : costCenters2 }}
                     </div>
                   </div>
                 </div>
@@ -267,17 +329,14 @@
             <div
               *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length"
               class="summary-item"
-              matTooltip="{{'infoUnit.scheduledPayment' | translate}}"
+              matTooltip="{{ 'infoUnit.scheduledPayment' | translate }}"
             >
-              <do-schedule-grid
-                viewMode="next-schedule"
-                [scheduleItemsArray]="_infoUnit.scheduledPayments">
+              <do-schedule-grid viewMode="next-schedule" [scheduleItemsArray]="_infoUnit.scheduledPayments">
               </do-schedule-grid>
             </div>
           </div>
         </div>
         <div class="buttons-holder">
-
           <teal-button
             #detailsRegistrationProceedBtn
             *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED"
@@ -286,26 +345,30 @@
             buttonClass="primary"
             [text]="'actions.continue' | translate"
             [disabled]="
-              isDetailsPanelDisabled
-              || !formGroup200.valid
-              || !detailsRegistrationDates?.isValid
-              || !form200IsChanged
-              || isUpdating
+              isDetailsPanelDisabled ||
+              !formGroup200.valid ||
+              !detailsRegistrationDates?.isValid ||
+              !form200IsChanged ||
+              isUpdating
             "
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
 
           <teal-button
             #detailsRegistrationProceedBtn
-            *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINED
-              && ((detailsRegistrationDates?.isChanged && !!detailsRegistrationDates?.isValid)
-              || (form200IsChanged && formGroup200.valid))"
+            *ngIf="
+              infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINED &&
+              ((detailsRegistrationDates?.isChanged && !!detailsRegistrationDates?.isValid) ||
+                (form200IsChanged && formGroup200.valid))
+            "
             type="button"
             size="medium"
             buttonClass="primary"
             [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            (buttonClickHandler)="proceed()">
+            (buttonClickHandler)="proceed()"
+          >
           </teal-button>
         </div>
       </div>
@@ -318,7 +381,8 @@
       [infoUnit]="_infoUnit"
       [disabled]="isDetailsPanelDisabled"
       (changes)="handleDateChanges($event)"
-      (focusOut)="onFocusOutDetailsRegistration()">
+      (focusOut)="onFocusOutDetailsRegistration()"
+    >
     </do-details-registration-dates>
 
     <do-details-registration-form
@@ -341,12 +405,11 @@
       [selectedCategoryName]="selectedCategoryName"
       (totalAmountChange)="getTotalAmount($event)"
       (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
-      (focusOut)="onFocusOutDetailsRegistration()">
+      (focusOut)="onFocusOutDetailsRegistration()"
+    >
     </do-details-registration-form>
 
-    <h6 *ngIf="isFilledFromOCR">
-      Warning! Entry Values was pre-filed by uploaded documents OCR
-    </h6>
+    <h6 *ngIf="isFilledFromOCR">Warning! Entry Values was pre-filed by uploaded documents OCR</h6>
 
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
@@ -367,21 +430,34 @@
       [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
       [documentDate]="accountingData?.documentDate"
       [selectedCategoryName]="selectedCategoryName"
-      [scheduledArray]="_infoUnit.scheduledPayments">
+      [scheduledArray]="_infoUnit.scheduledPayments"
+    >
     </do-payment-scheduler-form>
 
     <div class="proceed-buttons" *ngIf="hasValidateRights">
-      <div class="status-changes" *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED">
+      <div
+        class="status-changes"
+        *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED"
+      >
         <ng-container *ngIf="statusChange300?.created">
-          <span translate>infoUnit.registrationCheckedBy</span>: <strong>
-            {{[statusChange300?.executingUserId] | usersNames}}
-          </strong> | {{statusChange300?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
-          <br>
+          <span translate>infoUnit.registrationCheckedBy</span>:
+          <strong>
+            {{ [statusChange300?.executingUserId] | usersNames }}
+          </strong>
+          | {{ statusChange300?.created | localizedDate : 'dd.MM.yyyy HH:mm' }}
+          <br />
         </ng-container>
-        <ng-container *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.SERVICE_VALIDATED && statusChange400?.created">
-          <span translate>infoUnit.performanceConfirmedBy</span>: <strong>
-            {{[statusChange400?.executingUserId] | usersNames}}
-          </strong> | {{statusChange400?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
+        <ng-container
+          *ngIf="
+            infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.SERVICE_VALIDATED &&
+            statusChange400?.created
+          "
+        >
+          <span translate>infoUnit.performanceConfirmedBy</span>:
+          <strong>
+            {{ [statusChange400?.executingUserId] | usersNames }}
+          </strong>
+          | {{ statusChange400?.created | localizedDate : 'dd.MM.yyyy HH:mm' }}
         </ng-container>
       </div>
       <teal-button
@@ -390,7 +466,8 @@
         size="medium"
         buttonClass="primary"
         [text]="'views.scheduledPayments.addSchedule' | translate"
-        (buttonClickHandler)="isInScheduledPaymentMode = true">
+        (buttonClickHandler)="isInScheduledPaymentMode = true"
+      >
       </teal-button>
 
       <teal-button
@@ -400,7 +477,8 @@
         buttonClass="primary"
         [text]="'infoUnit.registrationChecked' | translate"
         (buttonClickHandler)="proceed(infoUnitStatusString.ASCERTAINMENT_VALIDATED)"
-        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
+        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating"
+      >
       </teal-button>
       <teal-button
         *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.SERVICE_VALIDATED"
@@ -409,51 +487,69 @@
         buttonClass="primary"
         [text]="'infoUnit.performanceConfirmation' | translate"
         (buttonClickHandler)="proceed(infoUnitStatusString.SERVICE_VALIDATED)"
-        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
+        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating"
+      >
       </teal-button>
     </div>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasApprovePaymentsRights && !isMultipleForm &&
-      (infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER)"
-    [hideToggle]="true" class="panel-no-toggle">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
+    *ngIf="
+      hasApprovePaymentsRights &&
+      !isMultipleForm &&
+      infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
+    "
+    [hideToggle]="true"
+    class="panel-no-toggle"
+  >
+    <mat-expansion-panel-header
+      (keydown.enter)="$event.stopImmediatePropagation()"
+      collapsedHeight="48px"
+      expandedHeight="48px"
+    >
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5 translate>infoUnit.bankData</h5>
         <div class="panel-info">
           <ng-container *ngIf="!isImportantDocument">
             <div>
               <span>
-                {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
-              </span>: {{totalAmount | localizedCurrency: accountingData?.currency}}
+                {{
+                  (isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto')
+                    | translate
+                }} </span
+              >: {{ totalAmount | localizedCurrency : accountingData?.currency }}
             </div>
-            <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
+            <div *ngIf="isPaid">
+              <span translate>infoUnit.paymentAccount</span>:
+              {{ paymentAccountObj | paymentAccountName | async }}
+            </div>
           </ng-container>
-          </div>
+        </div>
 
-          <teal-button
-            *ngIf="!isImportantDocument"
-            type="button"
-            size="medium"
-            buttonClass="primary"
-            [text]="'actions.share' | translate"
-            (buttonClickHandler)="shareInfoUnit()"
-            [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
-          </teal-button>
+        <teal-button
+          *ngIf="!isImportantDocument"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'actions.share' | translate"
+          (buttonClickHandler)="shareInfoUnit()"
+          [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating"
+        >
+        </teal-button>
 
-          <teal-button
-            *ngIf="isImportantDocument"
-            type="button"
-            size="medium"
-            buttonClass="primary"
-            [text]="'actions.save' | translate"
-            (buttonClickHandler)="hideInfoUnit()"
-            [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.PRE_ASCERTAINED || isUpdating">
+        <teal-button
+          *ngIf="isImportantDocument"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'actions.save' | translate"
+          (buttonClickHandler)="hideInfoUnit()"
+          [disabled]="
+            infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.PRE_ASCERTAINED || isUpdating
+          "
+        >
         </teal-button>
       </mat-panel-title>
     </mat-expansion-panel-header>
   </mat-expansion-panel>
-
 </ng-container>
-

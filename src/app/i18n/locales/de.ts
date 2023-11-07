@@ -58,6 +58,10 @@ export const de = {
     bookings: 'Buchungen',
     booking: 'Buchung',
     position: 'Positionen',
+    bookingTypes: {
+      recurring: 'Buchungstyp: Wiederkehrende Buchung',
+      oneTime: 'Buchungstyp: Einmalige Buchung',
+    },
   },
   navigation: {
     upv: 'Workflow',
@@ -85,6 +89,7 @@ export const de = {
     importDatev: 'Import Datev',
   },
   infoUnit: {
+    positions: 'Positionen',
     forward: 'Weiterleiten',
     forwardTo: 'Weiterleiten an',
     contactNewClerk: 'Neuen Sachbearbeiter kontaktieren',
