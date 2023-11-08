@@ -20,8 +20,12 @@ export class InfoUnitFilePreviewComponent {
     if (informationUnit) {
       this.isLoading = false;
     }
-    this.previewFileUrl =
-      informationUnit.fileData && this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
+    if (informationUnit?.fileData?.id) {
+      this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
+        this.previewFileUrl = url.fileURL;
+      });
+    }
+
     this.infoUnitFacadeService
       .getInfoUnits()
       .pipe(untilDestroyed(this))

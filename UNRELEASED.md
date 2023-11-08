@@ -13,3 +13,4 @@
 - fix: translation issues [DWA-1148]
 - fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
 - fix: unit names are not enforced to be unique [WEB-248]
+- feat: download BIG files [DWA-1101]
