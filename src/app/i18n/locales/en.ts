@@ -538,6 +538,10 @@ export const en = {
       reviewFilter: 'Review',
       reviewedFilter: 'Reviewed',
       exportedFilter: 'Exported',
+      paymentInstanceType: {
+        regular: 'single payment',
+        scheduled: 'recurring',
+      },
     },
     cashBook: {
       balance: 'Balance',
@@ -599,6 +603,8 @@ export const en = {
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',
+      addCCsuccess: 'Centro de costos agregado exitosamente',
+      removeCCsuccess: 'Centro de costos eliminado exitosamente',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
@@ -892,5 +898,10 @@ export const en = {
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
     resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+  },
+  statuses: {
+    REVIEWED: 'REVIEWED',
+    CREATED: 'CREATED',
+    EXPORTED: 'EXPORTED',
   },
 };
