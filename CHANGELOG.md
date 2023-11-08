@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: RENEW_BANK_LOGIN action item redirect issue [DWA-1162]
 - fix: workflow stepper issue for non admin user with limited permissions [DWA-1170]
+- fix: misplaced title on Überweisungen button on Zahlen page [DWA-1161]
 
 ### Dependency updates
 - update snyk
