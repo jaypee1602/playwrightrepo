@@ -101,8 +101,11 @@ export class SummaryDialogComponent implements AfterViewInit {
       });
     }
 
-    this.previewFileUrl =
-      this.infoUnit?.fileData && this.infoUnitService.getFileDataStreamUrl(this.infoUnit.fileData.id);
+    if (this.infoUnit?.fileData?.id) {
+      this.infoUnitService.getFilePreviewUrl(this.infoUnit?.fileData?.id).subscribe((url) => {
+        this.previewFileUrl = url.fileURL;
+      });
+    }
   }
 
   ngAfterViewInit(): void {
