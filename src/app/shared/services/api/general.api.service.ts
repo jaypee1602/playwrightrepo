@@ -24,12 +24,10 @@ export class GeneralApiService {
     fileId: string;
     fileURL: string;
   }> {
-    return this.http
-      .get<{
-        fileId: string;
-        fileURL: string;
-      }>(`${environment.api().filesApi}/${id}/url`)
-      .pipe();
+    return this.http.get<{
+      fileId: string;
+      fileURL: string;
+    }>(`${environment.api().filesApi}/${id}/url`);
   }
 
   getCommonBookingAccounts(): Observable<{ accounts: Account[] }> {
