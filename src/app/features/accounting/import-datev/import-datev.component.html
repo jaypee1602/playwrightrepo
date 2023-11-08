@@ -52,7 +52,7 @@
         <div class="col-sm-12">
           <div [formGroup]="tablesForm" class="table-component">
             <table mat-table formArrayName="accounts" [dataSource]="accountsDataSource"
-                   class="columns-padding-md" [attr.aria-label]="'views.importDatev.ariaLabels.accList' | translate">
+                   class="columns-padding-md" aria-label="Accounts list">
               <ng-container matColumnDef="externalAccountNumber">
                 <th mat-header-cell id="externalAccountNumber" *matHeaderCellDef>
                   <span translate>views.importDatev.externalNumber</span>
@@ -80,7 +80,7 @@
                   <do-accounts-select
                     appearance="legacy"
                     floatLabel="never"
-                    [label]="'journalEntry.account' | translate"
+                    label="{{'journalEntry.account' | translate}}"
                     formControlName="bookingAccountId"
                     [formGroup]="accountsFormArray.at(rowIndex)"
                     [accounts]="allAccounts">

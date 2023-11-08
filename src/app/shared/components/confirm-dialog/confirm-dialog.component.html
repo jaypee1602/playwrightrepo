@@ -9,7 +9,7 @@
 <div *ngIf="textContent" mat-dialog-content class="dialog-content-text-custom">
   <p [innerText]="textContent"></p>
 </div>
-<div mat-dialog-actions class="justify-content-center">
+<div mat-dialog-actions [ngClass]="{'justify-content-center': textContent}">
   <teal-button
     *ngIf="!isInfoMode"
     type="button"

@@ -16,7 +16,7 @@
         formControlName="name"
         matInput
         oninput="this.value = this.value.replace(/[^A-Za-z0-9()+\-':\\,./?\s]/g, '')"
-        [placeholder]="'views.partner.name' | translate"
+        placeholder="{{ 'views.partner.name' | translate }}"
       />
     </mat-form-field>
 
@@ -26,7 +26,7 @@
         formControlName="phone1"
         matInput
         type="tel"
-       [placeholder]="'views.partner.phone1' | translate"
+        placeholder="{{ 'views.partner.phone1' | translate }}"
       />
     </mat-form-field>
 
@@ -36,7 +36,7 @@
         formControlName="phone2"
         matInput
         type="tel"
-       [placeholder]="'views.partner.phone2' | translate"
+        placeholder="{{ 'views.partner.phone2' | translate }}"
       />
     </mat-form-field>
 
@@ -46,7 +46,7 @@
         formControlName="email"
         matInput
         type="email"
-       [placeholder]="'views.partner.email' | translate"
+        placeholder="{{ 'views.partner.email' | translate }}"
       />
     </mat-form-field>
 
@@ -55,7 +55,7 @@
       <input
         formControlName="street"
         matInput
-       [placeholder]="'views.partner.street' | translate"
+        placeholder="{{ 'views.partner.street' | translate }}"
       />
     </mat-form-field>
 
@@ -64,7 +64,7 @@
       <input
         formControlName="zip"
         matInput
-       [placeholder]="'views.partner.zip' | translate"
+        placeholder="{{ 'views.partner.zip' | translate }}"
       />
     </mat-form-field>
 
@@ -73,7 +73,7 @@
       <input
         formControlName="city"
         matInput
-       [placeholder]="'views.partner.city' | translate"
+        placeholder="{{ 'views.partner.city' | translate }}"
       />
     </mat-form-field>
 
@@ -82,7 +82,7 @@
       <input
         formControlName="vatId"
         matInput
-       [placeholder]="'views.partner.vatId' | translate"
+        placeholder="{{ 'views.partner.vatId' | translate }}"
       />
     </mat-form-field>
 
@@ -91,7 +91,7 @@
       <input
         formControlName="vatId2"
         matInput
-       [placeholder]="'views.partner.vatId2' | translate"
+        placeholder="{{ 'views.partner.vatId2' | translate }}"
       />
     </mat-form-field>
 
@@ -100,7 +100,7 @@
       <input
         formControlName="taxNo"
         matInput
-       [placeholder]="'views.partner.taxNo' | translate"
+        placeholder="{{ 'views.partner.taxNo' | translate }}"
       />
     </mat-form-field>
 
@@ -109,7 +109,7 @@
       <input
         formControlName="notes"
         matInput
-       [placeholder]="'views.partner.notes' | translate"
+        placeholder="{{ 'views.partner.notes' | translate }}"
       />
     </mat-form-field>
   </div>

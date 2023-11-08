@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-import { routesList } from '@app/shared/constants';
+import { Routes, RouterModule } from '@angular/router';
 import { AdminGuard } from '@app/shared/guards';
-import { CostCentersComponent } from './cost-centers/cost-centers.component';
-import { PartnersComponent } from './partners/partners.component';
+import { routesList } from '@app/shared/constants';
 import { RefObjectsComponent } from './refObjects/refObjects.components';
+import { PartnersComponent } from './partners/partners.component';
+import { UsersRightsComponent } from './users-rights/users-rights.component';
+import { UsersComponent } from './users/users.component';
+import { CostCentersComponent } from './cost-centers/cost-centers.component';
 
 const routes: Routes = [
   {
@@ -24,10 +26,13 @@ const routes: Routes = [
         component: CostCentersComponent,
       },
       {
+        path: routesList.users,
+        component: UsersComponent,
+      },
+      {
         canActivate: [AdminGuard],
-        path: routesList.permissions,
-        loadChildren: () =>
-          import('./users-permissions/users-permissions.module').then((m) => m.UsersPermissionsModule),
+        path: routesList.usersRights,
+        component: UsersRightsComponent,
       },
     ],
   },

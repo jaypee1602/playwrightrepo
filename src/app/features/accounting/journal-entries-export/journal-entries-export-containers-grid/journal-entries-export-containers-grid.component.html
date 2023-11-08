@@ -1,18 +1,11 @@
-<table
-  mat-table
-  [dataSource]="dataSource"
-  matSort
-  multiTemplateDataRows
-  [attr.aria-label]="'views.exportJournalEntry.ariaLabels.bookingExportInfo' | translate"
->
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Bookings export information">
+
   <!-- Created Column -->
   <ng-container matColumnDef="createdColumn">
     <th mat-header-cell id="createdColumn" *matHeaderCellDef mat-sort-header>
       <span translate>views.exportJournalEntry.created</span>
     </th>
-    <td mat-cell *matCellDef="let container">
-      {{ container?.created | localizedDate : 'yyyy-MM-dd HH:MM' }}
-    </td>
+    <td mat-cell *matCellDef="let container"> {{container?.created | localizedDate: 'yyyy-MM-dd HH:MM'}} </td>
   </ng-container>
 
   <!-- Exported Date Column -->
@@ -20,7 +13,7 @@
     <th mat-header-cell id="dateExported" *matHeaderCellDef mat-sort-header>
       <span translate>views.exportJournalEntry.exportedMonth</span>
     </th>
-    <td mat-cell *matCellDef="let container">{{ container?.$name }}</td>
+    <td mat-cell *matCellDef="let container"> {{container?.$name}} </td>
   </ng-container>
 
   <!-- Download Column -->
@@ -38,21 +31,21 @@
     <th mat-header-cell id="expandColumn" *matHeaderCellDef translate>actions.expand</th>
     <td mat-cell *matCellDef="let entry">
       <button mat-icon-button (click)="expandedElement = expandedElement === entry ? null : entry">
-        <mat-icon>{{ expandedElement === entry ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
+        <mat-icon>{{expandedElement === entry ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</mat-icon>
       </button>
     </td>
   </ng-container>
 
-  <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
-  <ng-container matColumnDef="expandedDetail">
+
+   <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+   <ng-container matColumnDef="expandedDetail">
     <td mat-cell *matCellDef="let entry" [attr.colspan]="displayedColumns.length">
       <div class="expandable-detail" [@detailExpand]="entry === expandedElement ? 'expanded' : 'collapsed'">
         <div class="expandable-description">
           <do-journal-entries-grid
-            [hideControls]="true"
+            [hideControls]=true
             [journalEntries]="entry?.$populatedJournalEntries"
-            [isLoading]="false"
-          >
+            [isLoading]="false">
           </do-journal-entries-grid>
         </div>
       </div>
@@ -64,7 +57,7 @@
   <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="detail-row"></tr>
 </table>
 <div
-  *ngIf="(dataSource?.filter && !dataSource?.filteredData.length) || !dataSource?.data.length"
+  *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length"
   class="empty-table-msg"
   translate
 >

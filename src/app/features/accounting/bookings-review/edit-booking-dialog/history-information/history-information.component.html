@@ -1,8 +1,8 @@
-<p class="history-info_title" translate>views.bookingReview.editBookingDialog.historyTitle</p>
+<p class="history-info_title">Historie</p>
 <div
   class="history-info"
   *ngFor="let status of editBookingDialogData?.informationUnit?.statusChanges; let i = index">
-  <p> {{ i === 0 ? ('views.bookingReview.editBookingDialog.createdBy' | translate) : ('views.bookingReview.editBookingDialog.editedBy' | translate) }}
-    <span>{{ [status?.executingUserId] | usersNames }}, {{ 'views.bookingReview.editBookingDialog.onDate' | translate }}
+  <p> {{i === 0 ? 'Erstellt von: ' : 'Geändert von: '}}
+    <span>{{ [status?.executingUserId] | usersNames }}, am
     {{( status?.updated || status?.created) | localizedDate }}</span></p>
 </div>

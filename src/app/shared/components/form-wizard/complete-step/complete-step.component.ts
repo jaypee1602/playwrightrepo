@@ -45,6 +45,6 @@ export class CompleteStepComponent {
 
   public goToUserRightsPage(): void {
     this.formWizardService.closeWizardComponent();
-    this.router.navigate(['/', this.routesList.settings, this.routesList.permissions]);
+    this.router.navigate(['/', this.routesList.settings, this.routesList.usersRights]);
   }
 }

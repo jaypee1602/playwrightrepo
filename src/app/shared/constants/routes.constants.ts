@@ -16,8 +16,6 @@ export const routesList = {
   accounting: 'accounting',
   matching: 'matching',
   usersRights: 'users-rights',
-  usersRoles: 'users-roles',
-  permissions: 'permissions',
   users: 'users',
   payInfoUnit: 'pay-info-unit',
   susa: 'susa',

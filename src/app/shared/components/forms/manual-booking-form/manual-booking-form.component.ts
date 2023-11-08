@@ -6,12 +6,8 @@ import { JournalEntry, Account, CostCenter, NodeTypeIds, JournalEntrySourceType 
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
-import { FormService, UtilsService, AccountService, LocalStoreService } from '@app/shared/services/local';
+import { FormService, UtilsService, AccountService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
-
-const storeService = new LocalStoreService();
-const appLang = storeService.getPersisted(STORED_LANGUAGE);
 
 @UntilDestroy()
 @Component({
@@ -25,7 +21,6 @@ const appLang = storeService.getPersisted(STORED_LANGUAGE);
       deps: [MAT_DATE_LOCALE],
     },
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
-    { provide: MAT_DATE_LOCALE, useValue: appLang },
   ],
 })
 export class ManualBookingFormComponent implements OnInit {

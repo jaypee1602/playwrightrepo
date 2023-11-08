@@ -608,42 +608,32 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     }
     await Promise.resolve().then(() => this.stepper.reset());
     const steps = [...this.stepper.steps];
-    const shouldComplete = (stepIndex) => steps[stepIndex] && !steps[stepIndex].completed;
-
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
     ) {
-      for (let i = 0; i < 2; i += 1) {
-        if (shouldComplete(i)) {
-          steps[i].completed = true;
-        }
-      }
+      steps[0].completed = true;
+      steps[1].completed = true;
     } else if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED
     ) {
-      for (let i = 0; i < 3; i += 1) {
-        if (shouldComplete(i)) {
-          steps[i].completed = true;
-        }
-      }
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
     } else if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES
     ) {
-      for (let i = 0; i < 3; i += 1) {
-        if (shouldComplete(i)) {
-          steps[i].completed = true;
-        }
-      }
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
     } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES) {
-      for (let i = 0; i < 4; i += 1) {
-        if (shouldComplete(i)) {
-          steps[i].completed = true;
-        }
-      }
-    } else if (shouldComplete(0)) {
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+      steps[3].completed = true;
+    } else {
       steps[0].completed = true;
     }
 

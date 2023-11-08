@@ -4,7 +4,7 @@
     [dataSource]="dataSource"
     matSort
     multiTemplateDataRows
-    [attr.aria-label]="'views.archive.ariaLabels.docList' | translate"
+    aria-label="Documents list"
   >
     <!-- Status Column -->
     <ng-container matColumnDef="status">
@@ -141,7 +141,7 @@
           </do-button>
           <do-partners-select-container
             class="filter-select hidden-select"
-            [title]="'views.archive.filterPartners' | translate"
+            [title]="'Filter by partner'"
             [isEmptyValue]="true"
             [multiple]="true"
             [partnerType]="partnerType.partner"
@@ -178,7 +178,7 @@
           </do-button>
           <do-categories-select-container
             class="filter-select hidden-select"
-            [title]="'views.archive.filterCategories' | translate"
+            [title]="'Filter by category'"
             [onlyCategory]="true"
             [multiple]="true"
             [openChanges]="openChanges"
@@ -214,7 +214,7 @@
           </do-button>
           <do-ref-object-select-container
             class="filter-select hidden-select"
-            [title]="'views.archive.filterRef' | translate"
+            [title]="'Filter by refObject'"
             [isEmptyValue]="true"
             [multiple]="true"
             [openChanges]="openChanges"
@@ -252,7 +252,7 @@
           </do-button>
           <do-users-select-container
             class="filter-select hidden-select"
-            [title]="'views.archive.filterUsr' | translate"
+            [title]="'Filter by user'"
             [multiple]="true"
             [openChanges]="openChanges"
             (selectUsers)="handleFilter($event, filterNames.userId)"

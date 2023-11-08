@@ -1,0 +1,26 @@
+<div class="row centered-row">
+  <div class="col-lg-2">
+    <do-users-select-container
+      title="{{'views.permissions.usersLabel' | translate}}"
+      (selectUsers)="onSelectUser($event)">
+    </do-users-select-container>
+  </div>
+  <div class="col-lg-2">
+    <mat-slide-toggle
+      [(ngModel)]="isAdmin"
+      [disabled]="!selectedUserId || lastUserWithAdminRole?.userId === selectedUserId"
+      color="primary">
+      {{'views.permissions.userAdmin'| translate}}
+    </mat-slide-toggle>
+  </div>
+  <div class="col-lg-2">
+    <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'actions.save' | translate "
+        [disabled]="!selectedUserId || lastUserWithAdminRole?.userId === selectedUserId"
+        (buttonClickHandler)="onSaveUserRoles()">
+    </teal-button>
+  </div>
+</div>

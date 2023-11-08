@@ -3,12 +3,13 @@
   *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
   <hr>
 
-  <p class="total_amount-edit-info_sucess" *ngIf="!sidesDifference" translate>
-    views.booingReview.editBookingDialog.totalAmountEditInfoSuccess
+  <p class="total_amount-edit-info_sucess" *ngIf="!sidesDifference">
+    Die Buchungsinformationen können beliebig geändert werden, solange der Gesamtbetrag der Buchung gleich bleibt.
   </p>
 
-  <p class="total_amount-edit-info_warning" *ngIf="sidesDifference" translate>
-  views.bookingReview.editBookingDialog.totalAmountEditInfoWarning
+  <p class="total_amount-edit-info_warning" *ngIf="sidesDifference">
+    Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein.
+    Änderungen können nur gespeichert werden, solange der Gesamtbetrag gleich bleibt
   </p>
 
   <div class="row no-gutters total_amount-info">
@@ -30,7 +31,7 @@
       count_negative: sidesDifference,
       count_diff: sidesDifference
     }">
-      <p translate>views.bookingReview.difference<span>:</span></p>
+      <p>Differenz<span>:</span></p>
       <p>{{ sidesDifference | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
     </div>
   </div>

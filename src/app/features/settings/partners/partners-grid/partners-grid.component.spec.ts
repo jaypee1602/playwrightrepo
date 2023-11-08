@@ -1,4 +1,3 @@
-import { TranslateModule } from '@ngx-translate/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
@@ -8,7 +7,7 @@ import { PartnersGridComponent } from './partners-grid.component';
 describe('PartnersGridComponent', () => {
   const createComponent = createComponentFactory({
     component: PartnersGridComponent,
-    imports: [MatTableModule, MatIconModule, TranslateModule.forRoot()],
+    imports: [MatTableModule, MatIconModule],
   });
 
   let spectator: Spectator<PartnersGridComponent>;

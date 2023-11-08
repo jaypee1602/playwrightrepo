@@ -3,10 +3,6 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { DateTypes } from '@app/shared/models';
 import { DATE_TYPES, FilterNames } from '@app/shared/constants';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
-import { DateAdapter, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { LocalStoreService } from '@app/shared/services/local';
-import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
@@ -14,21 +10,10 @@ interface FilterValue {
   [FilterNames.toDate]: Date | string;
 }
 
-const storeService = new LocalStoreService();
-const appLang = storeService.getPersisted(STORED_LANGUAGE);
-
 @Component({
   selector: 'do-date-types',
   templateUrl: './date-types.component.html',
   styleUrls: ['./date-types.component.scss'],
-  providers: [
-    {
-      provide: DateAdapter,
-      useClass: MomentDateAdapter,
-      deps: [MAT_DATE_LOCALE],
-    },
-    { provide: MAT_DATE_LOCALE, useValue: appLang },
-  ],
 })
 export class DateTypesComponent {
   public dateForm = new FormGroup({
