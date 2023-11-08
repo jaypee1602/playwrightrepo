@@ -231,7 +231,7 @@ export class InfoUnitService {
     fileId: string;
     fileURL: string;
   }> {
-    return this.apiService.getFilePreviewUrl(id).pipe();
+    return this.apiService.getFilePreviewUrl(id);
   }
 
   canHandleJournalEntries(status: InfoUnitStatusString, journalEntries, infoUnit: InformationUnit) {
