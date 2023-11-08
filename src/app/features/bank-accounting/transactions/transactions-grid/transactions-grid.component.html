@@ -2,7 +2,7 @@
        matSort
        [dataSource]="dataSource"
        [ngClass]="{'table-row-pointer': _isSelection, 'styled-table': true,  'matching-payment': true, 'transaction-tbody': true}"
-       aria-label="Transactions list"
+       [attr.aria-label]="'views.transactions.ariaLabels.txList' | translate"
        matSortActive="valueDate"
        matSortDirection="desc"
        matSortDisableClear>

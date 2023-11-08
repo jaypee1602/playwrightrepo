@@ -1,5 +1,10 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Import Mappings list">
-
+<table
+  mat-table
+  [dataSource]="dataSource"
+  matSort
+  multiTemplateDataRows
+  [attr.aria-label]="'views.importDatev.ariaLabels.importMappingsList' | translate"
+>
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>

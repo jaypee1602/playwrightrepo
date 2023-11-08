@@ -1,5 +1,5 @@
 <table mat-table [dataSource]="dataSource" multiTemplateDataRows class="columns-padding"
-       aria-label="Totals for bookings categories">
+       [attr.aria-label]="'views.buhaReview.ariaLabels.totalsBooking' | translate">
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">

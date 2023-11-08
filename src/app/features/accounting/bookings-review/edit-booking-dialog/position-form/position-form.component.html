@@ -45,7 +45,7 @@
             [isDisabled]="isSourceTypeMatching(i)"
             [accounts]="accounts"
             [groupAccountsByRefObjectType]="refObjectType"
-            label="{{'journalEntry.account' | translate}}*"
+            [label]="'journalEntry.account' | translate"
             required>
           </do-accounts-select>
           <do-accounts-select
@@ -57,7 +57,7 @@
             [accounts]="accounts"
             [groupAccountsByRefObjectType]="refObjectType"
             [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
-            label="{{'journalEntry.account' | translate}}*"
+            [label]="'journalEntry.account' | translate"
             required>
           </do-accounts-select>
         </div>
@@ -71,7 +71,7 @@
                   formControlName="gegenKonto"
                   [accounts]="accounts"
                   [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
-                  label="{{'journalEntry.outgoingAccount' | translate}}*">
+                  [label]="'journalEntry.outgoingAccount' | translate">
                 </do-accounts-select>
               </div>
 
@@ -81,7 +81,7 @@
                   [hidden]="isSourceTypeMatching(i)"
                   libReactiveInput
                   class="full-width-field"
-                  label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
+                  [label]="(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate"
                   formControlName="betrag"
                   [decimal]="true"
                   (drop)="changeBetrag($event.target.value, i)"
@@ -109,7 +109,7 @@
                   [hidden]="isSourceTypeMatching(i)"
                   libReactiveInput
                   [decimal]="true"
-                  label="{{'journalEntry.ust2' | translate}}*"
+                  [label]="'journalEntry.ust2' | translate"
                   class="full-width-field no-wrap"
                   formControlName="ust"
                   [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO"
@@ -120,9 +120,9 @@
                 <do-number-input
                   libReactiveInput
                   class="full-width-field"
-                  label="{{(isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ?
+                  [label]="(isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ?
                     'journalEntry.amountWithoutTaxes' :
-                    'journalEntry.Net') | translate}}*"
+                    'journalEntry.Net') | translate"
                   formControlName="netto"
                   [decimal]="true"
                   required
@@ -235,7 +235,7 @@
           <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
             <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline">
-                  <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
+                  <mat-label translate>journalEntry.quotaSummary</mat-label>
                   <mat-select
                     libReactiveInput
                     formControlName="vatType"
@@ -259,7 +259,7 @@
               class="full-width-field"
               hideRequiredMarker
               [hidden]="true">
-              <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
+              <mat-label translate>journalEntry.documentDate</mat-label>
               <input
                 matInput
                 placeholder="tt.mm.jjjj"
@@ -303,10 +303,10 @@
                 libReactiveInput
                 formControlName="period"
                 [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                <mat-option value="MONTH">Monatlich</mat-option>
-                <mat-option value="QUARTER">Quartalsweise</mat-option>
-                <mat-option value="HALF_YEAR">Halbjährlich</mat-option>
-                <mat-option value="YEAR">Jährlich</mat-option>
+                <mat-option value="MONTH"><span translate>time.monthly</span></mat-option>
+                <mat-option value="QUARTER"><span translate>time.quarterly</span></mat-option>
+                <mat-option value="HALF_YEAR"><span translate>time.halfYearly</span></mat-option>
+                <mat-option value="YEAR"><span translate>time.yearly</span></mat-option>
               </mat-select>
             </mat-form-field>
           </div>
@@ -314,7 +314,7 @@
             <do-number-input
               libReactiveInput
               class="full-width-field"
-              label="{{'journalEntry.recurrences'  | translate}}*"
+              [label]="'journalEntry.recurrences'  | translate"
               [decimal]="true"
               formControlName="recurrences"
               [removedFormGroup]="form?.controls?.positions?.controls[i]">
@@ -376,7 +376,8 @@
   type="button"
   (click)="onAddPosition()"
   [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
-  <i class="mi-add"></i> Position hinzufügen
+  <i class="mi-add"></i>
+    {{'views.bookingReview.editBookingDialog.addPosition' | translate }}
 </button>
 
 <do-calculation-component

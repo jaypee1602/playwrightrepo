@@ -12,7 +12,7 @@
     <mat-radio-group
       [(ngModel)]="isCostCenter1"
       class="radio-group"
-      aria-label="Select an option"
+      [attr.aria-label]="'views.dialogues.costCenterDialog.selectOpt' | translate"
       color="primary">
       <mat-radio-button [value]="true"><span translate>views.costCenter.costCenter</span> 1</mat-radio-button>
       <mat-radio-button [value]="false"><span translate>views.costCenter.costCenter</span> 2</mat-radio-button>
@@ -36,7 +36,7 @@
       type="button"
       size="medium"
       buttonClass="primary"
-      [text]="'actions.create' | translate "
+      [text]="'actions.create' | translate"
       [disabled]="!costCenterName || isNameExist"
       (buttonClickHandler)="onSave()">
   </teal-button>

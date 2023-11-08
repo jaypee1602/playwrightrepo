@@ -114,7 +114,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
           uploadFilesObs.forEach((fileState, index) => {
             fileState.pipe(untilDestroyed(this)).subscribe((file) => {
               if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
-                this.notificationService.open('Financial asset created successfully2');
+                this.notificationService.open('financialAssets.createdSuccess2');
                 this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
                 this.resetForm();
               }
@@ -141,7 +141,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       )
       .subscribe(() => {
         if (this.documentsToUpload.length === 0) {
-          this.notificationService.open('Financial asset created successfully1');
+          this.notificationService.open('financialAssets.createdSuccess1');
         }
       });
   }
