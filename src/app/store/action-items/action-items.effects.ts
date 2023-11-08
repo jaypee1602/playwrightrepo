@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { ActionItemsApiService } from '@app/shared/services/api';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, map, of, switchMap, tap } from 'rxjs';
+import { catchError, map, of, switchMap } from 'rxjs';
+import { ActionItem } from '@app/shared/models/actionItems.model';
 import { ActionItemsActions } from './action-items.actions';
 
 @Injectable()
@@ -11,26 +12,13 @@ export class ActionItemsEffects {
       ofType(ActionItemsActions.ActionItemsTriggerBankLogin),
       switchMap(({ actionItemId }) =>
         this.actionItemsApiService.actionItemTriggerBankLogin(actionItemId).pipe(
-          map((response: { webFormUri: string }) =>
-            ActionItemsActions.ActionItemsTriggerBankLoginSuccess(response),
+          map((response: ActionItem[]) =>
+            ActionItemsActions.ActionItemsTriggerBankLoginSuccess({ data: response }),
           ),
           catchError((error) => of(ActionItemsActions.ActionItemsTriggerBankLoginFail({ error }))),
         ),
       ),
     ),
-  );
-
-  triggerBankLoginSuccess$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(ActionItemsActions.ActionItemsTriggerBankLoginSuccess),
-        tap(({ webFormUri }) => {
-          if (webFormUri) {
-            window.location.href = webFormUri;
-          }
-        }),
-      ),
-    { dispatch: false },
   );
 
   actionItemsLoad$ = createEffect(() =>

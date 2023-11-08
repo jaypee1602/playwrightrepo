@@ -318,11 +318,11 @@ export class BookingsReviewComponent implements OnInit {
             this.journalEntryFacadeService.loadJournalEntries(
               {
                 refObjectId,
+                statuses: this.filterStatus,
                 date,
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber + 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );
@@ -341,11 +341,11 @@ export class BookingsReviewComponent implements OnInit {
             this.journalEntryFacadeService.loadJournalEntries(
               {
                 refObjectId,
+                statuses: this.filterStatus,
                 date,
                 dateType: this.dateType,
                 page: this.selectedPagination.currentPageNumber - 1,
                 size: this.selectedPagination.pageSize,
-                statuses: this.filterStatus,
               },
               true,
             );

@@ -1,0 +1,125 @@
+<div class="column-head">
+  <h4 translate>views.user.userRightsManagement</h4>
+</div>
+<div class="column-body">
+  <div class="row">
+    <div class="col-lg-12">
+      <h5 translate>views.permissions.rolesTitle</h5>
+      <do-users-roles
+        [lastUserWithAdminRole]="lastUserWithAdminRole"
+        (saveUserRoles)="saveUserRoles($event)"></do-users-roles>
+    </div>
+    <div class="col-lg-12">
+      <h5 translate>views.permissions.permissionsTitle</h5>
+      <div class="row centered-row">
+        <div class="col-lg-3">
+          <do-ref-object-select-container
+            confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
+            (selectRefObject)="onSelectRefObject($event)"
+            [selectedId]="selectedRefObjectId"
+            [confirmationIsRequired]="arePermissionsChanged"
+            [autoSelectLastUsed]="true">
+          </do-ref-object-select-container>
+        </div>
+        <div class="col-lg-9 text-right">
+          <teal-button
+            *ngIf="selectedRefObjectId"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.save' | translate "
+            [disabled]="!arePermissionsChanged"
+            (buttonClickHandler)="onSave()">
+          </teal-button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div *ngIf="!(isRightsLoading$ | async)" class="grid-row flex">
+          <div class="th" *ngFor="let permission of refObjectPermissionsList">
+            <div class="permission-name">{{permission.name}}</div>
+            <mat-form-field class="permission-chip-list" appearance="fill">
+              <mat-chip-list #chipList>
+                <mat-chip
+                *ngFor="let user of formattedUsersRights?.refObjectRights?.[selectedRefObjectId]?.[permission.id]"
+                (removed)="removePermission(user, permission.id, selectedRefObjectId, usersRightsType.RefObjectType)">
+                  {{user?.email}}
+                  <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip>
+              <input
+                #refObjectInput
+                [formControl]="refObjectPermissionCtrl"
+                [matAutocomplete]="auto"
+                [matChipInputFor]="chipList"
+                [disableControl]="!selectedRefObjectId"
+                placeholder="+ {{'views.user.user' | translate}}">
+            </mat-chip-list>
+            <mat-autocomplete
+               #auto="matAutocomplete"
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.RefObjectType, refObjectInput)">
+              <mat-option
+                *ngFor="let user of users | userRights: originalUsersRights:
+                refObjectPermissionCtrl : formattedUsersRights?.refObjectRights?.[selectedRefObjectId]?.[permission.id]
+                | async"
+                [value]="user">
+                {{user?.email}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-3">
+          <do-payment-method-select-container
+            [displayCashBooks]="true"
+            (selectPaymentAccount)="onSelectPaymentAccount($event)"
+            [disabled]="!selectedRefObjectId">
+          </do-payment-method-select-container>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div *ngIf="!isPaymentAccRightsLoading" class="grid-row flex">
+          <div class="th" *ngFor="let permission of permissionsList">
+            <div class="permission-name">{{permission.name}}</div>
+
+            <mat-form-field class="permission-chip-list" appearance="fill">
+              <mat-chip-list #chipList>
+                <mat-chip *ngFor="let user of formattedUsersRights?.paymentAccountRights?.[selectedPaymentAccountId]?.[permission.id]"
+                (removed)="removePermission(user, permission.id, selectedPaymentAccountId, usersRightsType.PaymentAccountType)">
+                  {{user?.email}}
+                  <button matChipRemove>
+                    <mat-icon>cancel</mat-icon>
+                </button>
+              </mat-chip>
+              <input
+                #paymentAccountInput
+                [formControl]="paymentAccountPermissionCtrl"
+                [matAutocomplete]="auto"
+                [matChipInputFor]="chipList"
+                [disableControl]="!(selectedPaymentAccountId)"
+                placeholder="+ {{'views.user.user' | translate}}">
+            </mat-chip-list>
+            <mat-autocomplete
+               #auto="matAutocomplete"
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.PaymentAccountType, paymentAccountInput)">
+              <mat-option
+                *ngFor="let user of users | userRights: originalUsersRights:
+                paymentAccountPermissionCtrl : formattedUsersRights?.paymentAccountRights?.[selectedPaymentAccountId]?.[permission.id]
+                | async"
+                [value]="user">
+                {{user?.email}}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

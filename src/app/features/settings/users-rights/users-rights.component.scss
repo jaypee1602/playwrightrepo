@@ -1,0 +1,95 @@
+@import '../../../scss/variables.scss';
+
+:host {
+  ::ng-deep {
+    .mat-radio-label-content {
+      display: none;
+    }
+    .mat-radio-label {
+      margin-bottom: 0;
+    }
+    .tag-input {
+      width: 100%;
+    }
+    .tag-input input {
+      background-color: #fafafa;
+    }
+    .tag-input .ng2-tag-input--focused {
+      border-bottom: 2px solid $primary-color !important;
+    }
+    // used ng-trigger class for styling, because 'tag' is unknown selector
+    .tag-input div > div > .ng-trigger:focus {
+      background-color: $primary-color !important;
+    }
+    .tag-input div > div > .ng-trigger:active {
+      background-color: $primary-color !important;
+    }
+  }
+}
+
+.grid {
+  margin: 0 -12px;
+  display: flex;
+
+  .grid-row {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    &.flex {
+      .th {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  }
+
+  .th, .td {
+    padding: 12px;
+  }
+
+  .th {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .permission-name {
+    min-width: 150px;
+    max-width: 150px;
+    margin-right: 25px;
+  }
+
+  .td {
+    display: flex;
+    align-self: normal;
+    flex: 1;
+    &.double {
+      flex: 3;
+    }
+  }
+
+  .permission-chip-list {
+    width: 100%;
+  }
+}
+
+.loading-spinner {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-spinner {
+    position: static !important;
+  }
+}
+
+h5 {
+  margin-bottom: 15px;
+}

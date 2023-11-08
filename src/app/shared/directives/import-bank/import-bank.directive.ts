@@ -5,7 +5,6 @@ import { NotificationService } from '@app/shared/services/local/notification.ser
 import { BankApiService } from '@app/shared/services/api';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { take } from 'rxjs/operators';
-import { TranslateService } from '@ngx-translate/core';
 
 @Directive({
   selector: '[importBank]',
@@ -39,11 +38,7 @@ export class ImportBankDirective implements OnInit, OnDestroy {
   private onBankImport(): void {
     const isBankImported = this.route.snapshot.queryParams?.bankImport;
     if (isBankImported === 'fail') {
-      this.notificationService.open(
-        this.translateService.instant('views.bankImport.notification.error'),
-        'Fail',
-        'snackbar-fail',
-      );
+      this.notificationService.open('Something is wrong, bank is not imported', 'Fail', 'snackbar-fail');
       this.clearRouteParams();
     } else if (isBankImported === 'success') {
       this.storeService.persist('banksImporting', this.importedBanksAmount);
@@ -65,7 +60,6 @@ export class ImportBankDirective implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private finApiService: FinApiService,
     private storeService: LocalStoreService,
-    private translateService: TranslateService,
   ) {}
 
   ngOnDestroy(): void {

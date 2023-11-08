@@ -1,5 +1,8 @@
 <div class="dashboard-sidebar">
-    <h3 class="sidebar-title" translate>views.dashBoard.myTasks</h3>
+    <h3 class="sidebar-title">
+        {{ 'views.dashBoard.myTasks' | translate }}
+    </h3>
+
     <div class="tasks">
         <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.preAscertainment,
         page: 0, size: 10}"
@@ -7,7 +10,9 @@
             <div class="task-item-number">
                 <span>{{ countedInformationUnits?.preAscertainedCount }}</span>
             </div>
-            <span class="task-item-text" translate>views.dashBoard.preRegistration</span>
+            <span class="task-item-text">
+                {{ 'views.dashBoard.preRegistration' | translate }}
+            </span>
         </a>
         <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.ascertainment,
         page: 0, size: 10}"
@@ -15,7 +20,9 @@
             <div class="task-item-number">
                 <span>{{ countedInformationUnits?.ascertainedCount }}</span>
             </div>
-            <span class="task-item-text" translate>views.dashBoard.detailsRecording</span>
+            <span class="task-item-text">
+                {{ 'views.dashBoard.detailsRecording' | translate }}
+            </span>
         </a>
         <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.toBeApproved,
         page: 0, size: 10}"
@@ -23,35 +30,41 @@
             <div class="task-item-number">
                 <span>{{ countedInformationUnits?.toBeApprovedCount }}</span>
             </div>
-            <span class="task-item-text" translate>basicEntities.release</span>
+            <span class="task-item-text">
+                {{ 'basicEntities.release' | translate }}
+            </span>
         </a>
         <a [routerLink]="['/', routesList.bankAccounting, routesList.payInfoUnit]" class="tasks-item"
             [ngClass]="{'disabled': countedInformationUnits?.approvedCount === 0}">
             <div class="task-item-number">
                 <span>{{ countedInformationUnits?.approvedCount }}</span>
             </div>
-            <span class="task-item-text" translate>navigation.payInfoUnit</span>
+            <span class="task-item-text">
+                {{ 'navigation.payInfoUnit' | translate }}
+            </span>
         </a>
         <a [routerLink]="['/', routesList.bankAccounting, routesList.matching, routesList.notMatched]" class="tasks-item"
             [ngClass]="{'disabled': countedInformationUnits?.paidCount === 0}">
             <div class="task-item-number">
                 <span>{{ countedInformationUnits?.paidCount }}</span>
             </div>
-            <span class="task-item-text" translate>navigation.matching</span>
+            <span class="task-item-text">
+                {{ 'navigation.matching' | translate }}
+            </span>
         </a>
     </div>
     <hr>
     <div class="open-invoices">
-        <h3 class="sidebar-title" translate>views.dashBoard.openPositions</h3>
+        <h3 class="sidebar-title">{{ 'views.dashBoard.openPositions' | translate }}</h3>
         <div class="invoice-item">
-            <h4 class="invoice-item-title" translate>views.dashBoard.demands</h4>
+            <h4 class="invoice-item-title">{{ 'views.dashBoard.demands' | translate }}</h4>
             <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.debtorsTotalAmount | localizedCurrency }}</p>
             <p *ngIf="unpaidAmountsByBookingAccountType?.debtorsOverdueAmount" class="invoice-item-info">
                 {{ 'views.dashBoard.overdue' | translate }}: {{ unpaidAmountsByBookingAccountType?.debtorsOverdueAmount | localizedCurrency }}
             </p>
         </div>
         <div class="invoice-item">
-            <h4 class="invoice-item-title" translate>views.dashBoard.liabilities</h4>
+            <h4 class="invoice-item-title">{{ 'views.dashBoard.liabilities' | translate }}</h4>
             <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.creditorsTotalAmount | localizedCurrency }}</p>
             <p *ngIf="unpaidAmountsByBookingAccountType?.creditorsOverdueAmount" class="invoice-item-info">
                 {{ 'views.dashBoard.overdue' | translate }}: {{ unpaidAmountsByBookingAccountType?.creditorsOverdueAmount | localizedCurrency }}
@@ -60,9 +73,9 @@
     </div>
     <hr>
     <div class="banks-overview">
-        <h3 class="sidebar-title" translate>views.dashBoard.bankAccountSummary</h3>
+        <h3 class="sidebar-title">{{ 'views.dashBoard.bankAccountSummary' | translate }}</h3>
         <div class="overview-item">
-            <h4 class="overview-item-title" translate>views.dashBoard.totalBalance</h4>
+            <h4 class="overview-item-title">{{ 'views.dashBoard.totalBalance' | translate }}</h4>
             <p class="overview-item-amount">{{ bankAccountsBalanceSum | localizedCurrency }}</p>
             <button
                 class="btn btn--primary small"

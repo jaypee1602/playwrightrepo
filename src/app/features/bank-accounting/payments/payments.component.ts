@@ -17,7 +17,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { BankFacadeService } from '@app/shared/services/facade';
-import { TranslateService } from '@ngx-translate/core';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -75,7 +74,6 @@ export class PaymentsComponent {
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     private bankFacadeService: BankFacadeService,
-    private translateService: TranslateService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -115,7 +113,7 @@ export class PaymentsComponent {
       $event.preventDefault();
       // for legacy browsers that supports customized message
       // eslint-disable-next-line no-param-reassign
-      $event.returnValue = this.translateService.instant('views.payment.unloadMessage');
+      $event.returnValue = 'You have unsaved changes. Do you really want to close the window?';
     }
     return $event;
   }

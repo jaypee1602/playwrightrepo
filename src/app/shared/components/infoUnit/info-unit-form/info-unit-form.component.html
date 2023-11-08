@@ -343,7 +343,11 @@
       (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
       (focusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-form>
-    <h6 *ngIf="isFilledFromOCR" translate>infoUnit.ocrWarning</h6>
+
+    <h6 *ngIf="isFilledFromOCR">
+      Warning! Entry Values was pre-filed by uploaded documents OCR
+    </h6>
+
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"

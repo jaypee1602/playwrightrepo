@@ -13,7 +13,6 @@ export interface ActionItem {
   description: string;
   bankConnectionId: number;
   bankConnectionName?: string;
-  refObjectName?: string;
 }
 
 export enum ActionItemStatusType {

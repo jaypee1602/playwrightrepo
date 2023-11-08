@@ -42,11 +42,7 @@ export class ActionItemsService {
         break;
 
       case ActionItemsEnum.COMPLETE_REF_OBJECT_SETUP:
-        this.tasksNotificationsService.checkRefObjectsFields(
-          status,
-          this.getActionItemAmount(actionItem),
-          actionItem,
-        );
+        this.tasksNotificationsService.checkRefObjectsFields(status, this.getActionItemAmount(actionItem));
         break;
 
       case ActionItemsEnum.RENEW_BANK_LOGIN:

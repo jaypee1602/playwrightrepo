@@ -222,11 +222,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         );
       this.createEditJournalEntries.emit(formValue);
     } else {
-      this.notificationService.open(
-        this.translateService.instant('notifications.fillRequired'),
-        'Fails',
-        'snackbar-fail',
-      );
+      this.notificationService.open('fill required fields *', 'Fails', 'snackbar-fail');
     }
     this.form.markAsPristine();
   }

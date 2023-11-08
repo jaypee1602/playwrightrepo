@@ -1,4 +1,4 @@
-<mat-radio-group [attr.aria-label]="'views.bankAccounting.selectBankCard' | translate">
+<mat-radio-group aria-label="Select a bank card">
   <mat-radio-button
     color="primary"
     *ngFor="let bankAccount of bankAccounts"
@@ -12,7 +12,7 @@
           <h6>
             {{bankAccount?.balance === null ? 'n/a' : bankAccount?.balance | localizedCurrency: bankAccount?.currency}}
           </h6>
-          <p translate>views.bankAccounting.overdraftLimit<span>:</span> {{ bankAccount?.customOverdraftLimit || bankAccount?.overdraftLimit}}</p>
+          <p>Dispolimit: {{ bankAccount?.customOverdraftLimit || bankAccount?.overdraftLimit}}</p>
         </div>
       </div>
       <div class="bank_account-card-body">

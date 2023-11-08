@@ -7,7 +7,7 @@
           <input
             formControlName="name"
             matInput
-            [placeholder]="'basicEntities.name' | translate">
+            placeholder="{{'basicEntities.name' | translate}}*">
         </mat-form-field>
       </div>
       <div class="col-sm-6">
@@ -16,7 +16,7 @@
           <input
             formControlName="datevReference"
             matInput
-            [placeholder]="'views.costCenter.datevReference' | translate">
+            placeholder="{{'views.costCenter.datevReference' | translate}}">
         </mat-form-field>
       </div>
     </div>
@@ -25,7 +25,7 @@
     <mat-radio-group
       [(ngModel)]="isCostCenter1"
       class="radio-group"
-      [attr.aria-label]="'settings.ariaLabels.selectOption' | translate"
+      aria-label="Select an option"
       color="primary">
       <mat-radio-button [value]="true">
         <span translate>views.costCenter.costCenter</span> 1

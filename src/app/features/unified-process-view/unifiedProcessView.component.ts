@@ -35,7 +35,6 @@ import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { getIsLoadingComments } from '@app/store/unified-process-view';
 import * as actions from '@app/store/unified-process-view';
-import { TranslateService } from '@ngx-translate/core';
 
 interface CustomEvent {
   returnValue: string;
@@ -109,7 +108,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private uploadService: UploadService,
-    private translateService: TranslateService,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -119,7 +117,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       $event.preventDefault();
       // for legacy browsers that supports customized message
       // eslint-disable-next-line no-param-reassign
-      $event.returnValue = this.translateService.instant('upv.unloadMessage');
+      $event.returnValue =
+        'You have unsaved changes in active infoUnit. Do you really want to close the window?';
     }
     return $event;
   }

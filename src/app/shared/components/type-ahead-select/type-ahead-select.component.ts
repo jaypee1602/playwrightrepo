@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
 import Debounce from 'debounce-decorator';
 
 @Component({
@@ -31,7 +30,7 @@ export class GenericTypeAheadSelectComponent<T> {
 
   @Input() options: { name: string; isNumber: boolean }[];
 
-  @Input() placeholder = this.translateService.instant('typeAheadSelect.placeholder');
+  @Input() placeholder = 'Enter at least 3 characters to see the list';
 
   @Input() disabled: boolean;
 
@@ -67,7 +66,7 @@ export class GenericTypeAheadSelectComponent<T> {
 
   @Output() searchTextChange = new EventEmitter<string>();
 
-  constructor(private fb: FormBuilder, private translateService: TranslateService) {
+  constructor(private fb: FormBuilder) {
     this._formGroup = this.fb.group({
       [this.fieldName]: null,
     });

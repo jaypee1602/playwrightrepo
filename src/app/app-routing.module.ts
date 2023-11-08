@@ -9,7 +9,6 @@ import { TenantsComponent } from './features/tenants/tenants.component';
 import { InformationUnitResolver } from './shared/resolvers/informationUnit.resolver';
 import { InfoUnitStatusString } from './shared/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
-import { RightsManagementComponent } from './features/settings/users-permissions/rights-management/rights-management.component';
 
 const routes: Routes = [
   {
@@ -80,10 +79,6 @@ const routes: Routes = [
     {
       provide: 'canDeactivateUPV',
       useValue: (component: UnifiedProcessViewComponent) => component.confirmRedirect(),
-    },
-    {
-      provide: 'canDeactivateUsersPermissions',
-      useValue: (component: RightsManagementComponent) => component.confirmRedirect(),
     },
   ],
   exports: [RouterModule],

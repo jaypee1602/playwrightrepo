@@ -1,37 +1,48 @@
 <div class="wrapper">
-  <ng-container [ngSwitch]="bankImportStep">
-    <ng-container *ngSwitchCase="bankImportSteps.initial">
-      <div class="text-wrapper">
-        <h4 class="title" translate>wizard.step2.bankImportTitle</h4>
-        <p class="description" translate>wizard.step2.bankImportDescription</p>
-      </div>
+    <ng-container [ngSwitch]="bankImportStep">
+        <ng-container *ngSwitchCase="bankImportSteps.initial">
+            <div class="text-wrapper">
+                <h4 class="title" translate>wizard.step2.bankImportTitle</h4>
+                <p class="description" translate>wizard.step2.bankImportDescription</p>
 
-      <div class="warning">
-        <do-messages
-          [messageType]="messageTypes.Warning"
-          [withIcon]="true"
-          [title]="'wizard.step2.warningTitle' | translate"
-          [description]="'wizard.step2.warningDescription' | translate"
-        ></do-messages>
-      </div>
+            </div>
 
-      <button importBank class="btn btn--primary link-bank-button" (click)="onBankImport()" translate>
-        wizard.step2.linkBank
-      </button>
+            <div class="warning">
+                <do-messages
+                    [messageType]="messageTypes.Warning"
+                    [withIcon]="true"
+                    title="{{ 'wizard.step2.warningTitle' | translate }}"
+                    description="{{ 'wizard.step2.warningDescription' | translate }}"
+                ></do-messages>
+            </div>
+
+            <button
+                importBank
+                class="btn btn--primary link-bank-button"
+                (click)="onBankImport()"
+                translate
+            >
+                wizard.step2.linkBank
+            </button>
+        </ng-container>
+        <ng-container *ngSwitchCase="bankImportSteps.importing">
+
+            <img class="importing-image" src="../../../../../assets/images/wizard/bank-importing-page.svg" alt="wizard initial">
+
+            <mat-spinner [diameter]="28"></mat-spinner>
+
+            <div class="text-wrapper">
+
+                <h4 class="title" translate>
+                    wizard.step2.bankImportingMessage
+                </h4>
+                <p class="description" translate>
+                    wizard.step2.bankImportingInfo
+                </p>
+
+            </div>
+
+        </ng-container>
     </ng-container>
-    <ng-container *ngSwitchCase="bankImportSteps.importing">
-      <img
-        class="importing-image"
-        src="../../../../../assets/images/wizard/bank-importing-page.svg"
-        [alt]="'wizard.alt.bankImport' | translate"
-      />
 
-      <mat-spinner [diameter]="28"></mat-spinner>
-
-      <div class="text-wrapper">
-        <h4 class="title" translate>wizard.step2.bankImportingMessage</h4>
-        <p class="description" translate>wizard.step2.bankImportingInfo</p>
-      </div>
-    </ng-container>
-  </ng-container>
 </div>
