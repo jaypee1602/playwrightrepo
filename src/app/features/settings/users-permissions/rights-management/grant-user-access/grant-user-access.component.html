@@ -1,0 +1,33 @@
+<div class="grant-user-access">
+  <h3 mat-dialog-title class="user-access-title" translate>userRights.grantUserRights</h3>
+
+  <div class="user-access-content">
+
+    <div *ngFor="let user of users" class="access-item">
+      <div class="user-info-wrapper">
+        <div class="user-initials" [avatar]="user.email">
+          <span class="initials-text">{{ user | userInitials }}</span>
+        </div>
+        <div class="user-texts">
+          <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
+          <p class="user-email">{{ user.email }}</p>
+        </div>
+      </div>
+
+      <mat-checkbox color="primary"></mat-checkbox>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="user-access-actions">
+    <button
+      mat-stroked-button
+      mat-dialog-close
+      color="primary">
+      {{'actions.cancel' | translate }}
+    </button>
+    <button mat-raised-button
+      color="primary">
+      {{'actions.saveChanges' | translate }}
+    </button>
+  </div>
+</div>
