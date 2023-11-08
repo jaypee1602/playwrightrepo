@@ -8,7 +8,7 @@
         <ng-container>
           <do-users-select-container
             appearance="outline"
-            title="{{ 'wizard.step4.selectUsers' | translate }}"
+           [title]="'wizard.step4.selectUsers' | translate"
             (selectUsers)="onSelectUser($event)"
             [selectedUserIds]="selectedUserIds"
             [multiple]="true"
@@ -38,7 +38,7 @@
               matInput
               type="tel"
               formControlName="firstName"
-              placeholder="{{ 'basicEntities.name' | translate }}"
+             [placeholder]="'basicEntities.name' | translate"
             />
           </mat-form-field>
           <mat-form-field appearance="outline" class="full-width-field col-sm-6 field-padding">
@@ -47,7 +47,7 @@
               matInput
               type="tel"
               formControlName="lastName"
-              placeholder="{{ 'views.refObject.firstName' | translate }}"
+             [placeholder]="'views.refObject.firstName' | translate"
             />
           </mat-form-field>
           <mat-form-field appearance="outline" class="full-width-field col-sm-12 field-padding email-field">
@@ -56,7 +56,7 @@
               matInput
               type="tel"
               formControlName="email"
-              placeholder="{{ 'wizard.step4.email' | translate }}"
+             [placeholder]="'wizard.step4.email' | translate"
             />
           </mat-form-field>
           <div class="form-divider"></div>

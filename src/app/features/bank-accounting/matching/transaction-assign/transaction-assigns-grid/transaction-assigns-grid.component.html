@@ -1,5 +1,10 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Matchings list">
-
+<table
+  mat-table
+  [dataSource]="dataSource"
+  matSort
+  multiTemplateDataRows
+  [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"
+>
   <!-- Partner Column -->
   <ng-container matColumnDef="transaction.partner">
     <th mat-header-cell id="partner" *matHeaderCellDef mat-sort-header>

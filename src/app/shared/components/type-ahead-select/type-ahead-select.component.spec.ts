@@ -6,6 +6,7 @@ import { MatInputModule } from '@angular/material/input';
 import { ReactiveFormsModule, FormsModule, FormGroup, FormControl } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { createComponentFactory } from '@ngneat/spectator/jest';
+import { TranslateModule } from '@ngx-translate/core';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 
 describe('GenericTypeAheadSelectComponent', () => {
@@ -19,6 +20,7 @@ describe('GenericTypeAheadSelectComponent', () => {
       MatAutocompleteModule,
       MatInputModule,
       FormsModule,
+      TranslateModule.forRoot(),
     ],
   });
 

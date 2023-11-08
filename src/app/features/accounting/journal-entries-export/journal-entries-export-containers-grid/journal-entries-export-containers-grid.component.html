@@ -1,5 +1,10 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Bookings export information">
-
+<table
+  mat-table
+  [dataSource]="dataSource"
+  matSort
+  multiTemplateDataRows
+  [attr.aria-label]="'views.exportJournalEntry.ariaLabels.bookingExportInfo' | translate"
+>
   <!-- Created Column -->
   <ng-container matColumnDef="createdColumn">
     <th mat-header-cell id="createdColumn" *matHeaderCellDef mat-sort-header>

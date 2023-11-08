@@ -58,6 +58,10 @@ export const de = {
     bookings: 'Buchungen',
     booking: 'Buchung',
     position: 'Positionen',
+    bookingTypes: {
+      recurring: 'Buchungstyp: Wiederkehrende Buchung',
+      oneTime: 'Buchungstyp: Einmalige Buchung',
+    },
   },
   navigation: {
     upv: 'Workflow',
@@ -85,6 +89,7 @@ export const de = {
     importDatev: 'Import',
   },
   infoUnit: {
+    positions: 'Positionen',
     forward: 'Weiterleiten',
     forwardTo: 'Weiterleiten an',
     contactNewClerk: 'Neuen Sachbearbeiter kontaktieren',
@@ -126,7 +131,15 @@ export const de = {
     addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
   },
+  languages: {
+    german: 'Deutsch',
+    english: 'Englisch',
+    spanish: 'Spanisch',
+    french: 'Französich',
+    italian: 'Italienisch',
+  },
   labels: {
+    language: 'Sprache',
     none: 'keine',
     all: 'Alle',
     annotation: 'Anmerkung',
@@ -436,7 +449,7 @@ export const de = {
     },
     importDatev: {
       pageTitle: 'Import',
-      mappingsLabel: 'Mapping auswöhlen',
+      mappingsLabel: 'Mapping auswählen',
       nextBtn: 'Weiter',
       uploadBtn: 'Datei auswählen',
       descriptionLabel: 'Beschreibung',
@@ -504,8 +517,16 @@ export const de = {
          fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
       bankAccountsList: 'Bankverbindungen',
+      selectAccToPay: 'Bitte wählen Sie ein Konto zur Begleichung der marktierten Belege aus.',
+      addPaymentAccount: 'Bankkonto für diesen Workspace hinzufügen',
       pay: 'Zahlen',
       addBank: 'Bankkonto hinzufügen',
+      revokeApproval: 'Zahlungsfreigabe rückgängig machen',
+      changePaymentStatusP: 'Zahlungsstatus ändern zu “bezahlt”',
+      ariaLabels: {
+        instancesList: 'Liste der Zahlungsvorgänge',
+        actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
+      },
     },
     payment: {
       type: 'Typ',
@@ -1094,7 +1115,7 @@ export const de = {
     noBanksText: 'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
-    resetPermissionsText: 'Willst du den Nutzer wirklich alle Rechte entziehen?',
+    resetPermissionsText: 'Willst du dem Nutzer wirklich alle Rechte entziehen?',
     confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
   },
   statuses: {

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
 import { routesList } from '@app/shared/constants';
 import { DashboardGeneralComponent } from './dashboard-general/dashboard-general.component';
 import { DasboardGeneralResolver } from './dashboard-general/dashboard-general.resolver';
