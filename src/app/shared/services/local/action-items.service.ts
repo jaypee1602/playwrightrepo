@@ -19,7 +19,11 @@ export class ActionItemsService {
   }
 
   public addActionItemsInList(actionItem: ActionItem): void {
-    this.actionItems.push(actionItem);
+    this.actionItems = [...this.actionItems, actionItem];
+  }
+
+  public removeActionItemFromList(actionItemId: number) {
+    this.actionItems = this.actionItems.filter((item) => item.id !== actionItemId);
   }
 
   private createActionItemsObject(): void {
@@ -36,7 +40,7 @@ export class ActionItemsService {
   }
 
   private processNotifications(actionItem: ActionItem, status: ActionItemStatusType): void {
-    switch (actionItem.type) {
+    switch (actionItem.actionItemType) {
       case ActionItemsEnum.ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT:
         this.tasksNotificationsService.checkRefObjectsAssigning(status, this.getActionItemAmount(actionItem));
         break;
@@ -44,7 +48,7 @@ export class ActionItemsService {
       case ActionItemsEnum.COMPLETE_REF_OBJECT_SETUP:
         this.tasksNotificationsService.checkRefObjectsFields(
           status,
-          this.getActionItemAmount(actionItem),
+          this.getRefObjectActionitemsAmount(actionItem),
           actionItem,
         );
         break;
@@ -69,24 +73,32 @@ export class ActionItemsService {
   }
 
   getActionItemAmount(actionItem: ActionItem): number {
-    return this.actionItemsForNotifications[actionItem.type]?.amount || 0;
+    return this.actionItemsForNotifications[actionItem.actionItemType]?.amount || 0;
+  }
+
+  getRefObjectActionitemsAmount(actionItem: ActionItem): number {
+    const countRefObjects = this.actionItems.reduce((acc, item) => {
+      return acc + (item.refObjectId === actionItem.refObjectId ? 1 : 0);
+    }, 0);
+
+    return countRefObjects || 0;
   }
 
   deleteActionItem(actionItemId: number): void {
     const actionItem = this.getActionItemById(actionItemId);
 
-    if (actionItem && this.actionItemsForNotifications[actionItem.type][actionItem.id]) {
-      delete this.actionItemsForNotifications[actionItem.type][actionItem.id];
-      this.actionItemsForNotifications[actionItem.type].amount -= 1;
+    if (actionItem && this.actionItemsForNotifications[actionItem.actionItemType][actionItem.id]) {
+      delete this.actionItemsForNotifications[actionItem.actionItemType][actionItem.id];
+      this.actionItemsForNotifications[actionItem.actionItemType].amount -= 1;
     }
   }
 
   addActionItem(actionItem: ActionItem): void {
-    if (!this.actionItemsForNotifications[actionItem.type][actionItem.id]) {
-      this.actionItemsForNotifications[actionItem.type].amount += 1;
+    if (!this.actionItemsForNotifications[actionItem.actionItemType][actionItem.id]) {
+      this.actionItemsForNotifications[actionItem.actionItemType].amount += 1;
     }
 
-    this.actionItemsForNotifications[actionItem.type][actionItem.id] = actionItem;
+    this.actionItemsForNotifications[actionItem.actionItemType][actionItem.id] = actionItem;
   }
 
   loadAndSetActionItems(): void {
