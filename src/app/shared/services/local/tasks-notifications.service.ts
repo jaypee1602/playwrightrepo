@@ -50,7 +50,7 @@ export class TasksNotificationsService {
 
   checkRefObjectsFields(
     actionitemStatusType: ActionItemStatusType,
-    amount: number,
+    refObjectsCount: number,
     actionItem: ActionItem,
   ): void {
     const generateCheckRefObjTitle = this.translateService.instant(
@@ -63,11 +63,12 @@ export class TasksNotificationsService {
     if (actionitemStatusType === ActionItemStatusType.created) {
       this.addTask({
         title: generateCheckRefObjTitle,
+        id: actionItem.refObjectId,
         url: `/settings/${routesList.refObjects}`,
         text: this.translateService.instant('tasksNotifications.refObjectMissingFields.text'),
       });
-    } else if (actionitemStatusType === ActionItemStatusType.resolved && amount < 1) {
-      this.removeTask(this.translateService.instant('tasksNotifications.refObjectMissingFields.title'));
+    } else if (actionitemStatusType === ActionItemStatusType.resolved && refObjectsCount <= 1) {
+      this.removeTask(generateCheckRefObjTitle, actionItem.refObjectId);
     }
   }
 
