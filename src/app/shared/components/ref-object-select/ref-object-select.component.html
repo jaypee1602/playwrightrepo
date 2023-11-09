@@ -11,6 +11,7 @@
       (selectionChange)="onSelectRefObject($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
+      [disabled]="isDisabled"
       formControlName="refObjectId"
       [placeholder]="appearance === 'outline' ? title ? title : ('views.refObject.select' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
@@ -40,6 +41,7 @@
       (selectionChange)="onSelectRefObject($event.value)"
       [(value)]="selectedIds"
       [multiple]="multiple"
+      [disabled]="isDisabled"
       [placeholder]="appearance === 'outline' ? title ? title : ('views.refObject.select' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
         <span translate>labels.isEmptyValue</span>
