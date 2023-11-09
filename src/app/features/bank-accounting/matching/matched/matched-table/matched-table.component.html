@@ -1,70 +1,51 @@
 <div class="matched-table" *ngFor="let matching of matchings; let matchingIndex = index">
   <div class="payment-instance_wrapper">
-    <ul class="payment-instance_grid_header" [hidden]="matchingIndex !== 0">
-      <li
-        translate
-        matTooltip="{{ 'actions.action' | translate }}"
+    <ul class="payment-instance_grid_header"
+      [hidden]="matchingIndex !== 0">
+      <li translate
+        matTooltip="{{'actions.action' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         actions.action
       </li>
-      <li
-        translate
-        matTooltip="{{ 'basicEntities.partner' | translate }}"
+      <li translate
+        matTooltip="{{'basicEntities.partner' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         basicEntities.partner
       </li>
-      <li
-        translate
-        matTooltip="{{ 'views.matching.documentNumber' | translate }}"
+      <li translate
+        matTooltip="{{'views.matching.documentNumber' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         views.matching.documentNumber
       </li>
-      <li
-        translate
-        matTooltip="{{ 'views.matching.ReceiptDate' | translate }}"
+      <li translate
+        matTooltip="{{'views.matching.ReceiptDate' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         views.matching.ReceiptDate
       </li>
-      <li
-        translate
-        matTooltip="{{ 'labels.bankAccount' | translate }}"
+      <li translate
+        matTooltip="{{'labels.bankAccount' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         labels.bankAccount
       </li>
       <li></li>
-      <li
-        translate
-        matTooltip="{{ 'labels.amount' | translate }}"
+      <li translate
+        matTooltip="{{'labels.amount' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
-        labels.amount
-      </li>
+        matTooltipClass="above">labels.amount</li>
       <li></li>
     </ul>
-    <div
-      class="payment-instance"
+    <div class="payment-instance"
       [hidden]="matching?.paymentInstances?.[0] === undefined"
-      *ngFor="
-        let paymentInstance of matching?.paymentInstances;
-        let i = index;
-        let first = first;
-        let last = last
-      "
-    >
+      *ngFor="let paymentInstance of matching?.paymentInstances;  let i = index;  let first = first; let last = last">
       <div class="payment-instance_grid">
-        <ul [ngClass]="{ 'payment-instance_grid_rows': true, first, last }">
-          <li class="payment-instance_matching_type" *ngIf="!isMatchingsLoading; else ghost_content">
+        <ul [ngClass]="{'payment-instance_grid_rows': true, first, last}">
+          <li class="payment-instance_matching_type"
+            *ngIf="!isMatchingsLoading; else ghost_content">
             <div *ngIf="matching?.paymentInstances?.length">
               <p>
                 <span
@@ -73,26 +54,25 @@
                   >views.bankAccounting.matching.outstanding<span>:</span></span
                 >
                 <span *ngIf="matching?.differenceAction !== matchingDifferenceAction.PARTIAL_PAYMENT">
-                  {{ matching?.correctedDifference | localizedCurrency }}
+                  {{ matching?.correctedDifference | localizedCurrency}}
                 </span>
                 <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
-                  {{ matching?.paymentInstances | sum : 'currentlyUnmatchedAmount' | localizedCurrency }}
+                  {{matching?.paymentInstances | sum: 'currentlyUnmatchedAmount' | localizedCurrency}}
                 </span>
               </p>
               <p *ngIf="matching?.differenceAction">
-                {{ matchingDifferenceName[matching?.differenceAction] | translate }}
+                {{matchingDifferenceName[matching?.differenceAction] | translate}}
               </p>
             </div>
           </li>
 
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            <span
-              [matTooltip]="paymentInstance?.partnerCompany"
-              matTooltipPosition="above"
-              matTooltipClass="above"
-            >
-              {{ paymentInstance?.partnerCompany }}
-            </span>
+              <span
+                [matTooltip]="paymentInstance?.partnerCompany"
+                matTooltipPosition="above"
+                matTooltipClass="above">
+                {{paymentInstance?.partnerCompany}}
+              </span>
           </li>
 
           <li *ngIf="!isMatchingsLoading; else ghost_content">
@@ -101,36 +81,30 @@
             >
           </li>
 
-          <li *ngIf="!isMatchingsLoading; else ghost_content">
-            {{ paymentInstance?.dueDate | localizedDate }}
+          <li  *ngIf="!isMatchingsLoading; else ghost_content">
+            {{paymentInstance?.dueDate | localizedDate}}
           </li>
 
           <li>
-            <span
-              matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              <span matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
               matTooltipPosition="above"
-              matTooltipClass="above"
-            >
-              {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}
-            </span>
-          </li>
+              matTooltipClass="above">
+                {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}
+              </span>
+            </li>
 
           <li class="types-icons" *ngIf="!isMatchingsLoading; else ghost_content">
             <mat-icon
               matTooltip="Buchungstyp: Wiederkehrende Buchung"
               matTooltipPosition="above"
               matTooltipClass="above"
-              *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED"
-              >sync</mat-icon
-            >
-            <div
-              class="regular-type"
-              matTooltip="Buchungstyp: Einmalige Buchung"
-              matTooltipPosition="above"
-              matTooltipClass="above"
-              *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"
-            >
-              <span>•</span>
+              *ngIf="paymentInstance?.type === paymentInstanceTypes?.SCHEDULED">sync</mat-icon>
+              <div
+                class="regular-type"
+                matTooltip="Buchungstyp: Einmalige Buchung"
+                matTooltipPosition="above"
+                matTooltipClass="above"
+                *ngIf="paymentInstance?.type === paymentInstanceTypes?.REGULAR"><span>•</span>
             </div>
           </li>
 
@@ -203,60 +177,44 @@
   <div class="transaction_wrapper">
     <ul class="transaction_grid_header" [hidden]="matchingIndex !== 0">
       <li translate>basicEntities.name</li>
-      <li
-        translate
-        matTooltip="{{ 'views.transactions.purpose' | translate }}"
+      <li translate
+        matTooltip="{{'views.transactions.purpose' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         views.transactions.purpose
       </li>
-      <li
-        translate
-        matTooltip="{{ 'views.matching.dateOfPayment' | translate }}"
+      <li translate
+        matTooltip="{{'views.matching.dateOfPayment' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         views.matching.dateOfPayment
       </li>
-      <li
-        translate
-        matTooltip="{{ 'labels.bankAccount' | translate }}"
+      <li translate
+        matTooltip="{{'labels.bankAccount' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         labels.bankAccount
       </li>
-      <li
-        translate
-        matTooltip="{{ 'labels.amount' | translate }}"
+      <li translate
+        matTooltip="{{'labels.amount' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
+        matTooltipClass="above">
         labels.amount
       </li>
-      <li
-        translate
-        matTooltip="{{ 'views.matching.creationDate' | translate }}"
+      <li translate
+        matTooltip="{{'views.matching.creationDate' | translate}}"
         matTooltipPosition="above"
-        matTooltipClass="above"
-      >
-        views.matching.creationDate
+        matTooltipClass="above">views.matching.creationDate
       </li>
     </ul>
-    <div
-      class="transaction"
+    <div class="transaction"
       [hidden]="matching?.transactions?.[0] === undefined"
-      *ngFor="let transaction of matching?.transactions; let i = index; let last = last"
-    >
-      <div
-        [ngClass]="{
+      *ngFor="let transaction of matching?.transactions; let i = index; let last = last">
+      <div [ngClass]="{
           transaction_connection: true,
-          first: i === 0,
-          isLoading: isMatchingsLoading
-        }"
-        (click)="onDeleteMatching(matching?.id)"
-      >
+          first: i === 0 ,
+          isLoading: isMatchingsLoading }"
+          (click)="onDeleteMatching(matching?.id)">
         <div class="circle"></div>
         <div class="line" [style.visibility]="transaction?.id ? 'visible' : 'hidden'"></div>
       </div>
@@ -264,43 +222,41 @@
         <ul
           *ngIf="!isMatchingsLoading; else ghost_content_list"
           [ngClass]="{transaction_grid_rows: true, first: (i === 0 && transaction?.id) ,
-          last: (last || !matching?.transactions?.[i + 1]?.id)}"
-        >
+          last: (last || !matching?.transactions?.[i + 1]?.id)}" >
           <li>
-            <span
-              [matTooltip]="transaction?.counterpart?.name"
-              matTooltipPosition="above"
-              matTooltipClass="above"
-            >
-              {{ transaction?.counterpart?.name }}
-            </span>
+              <span
+                [matTooltip]="transaction?.counterpart?.name"
+                matTooltipPosition="above"
+                matTooltipClass="above">
+                  {{transaction?.counterpart?.name}}
+              </span>
+            </li>
+          <li>
+              <span
+                [matTooltip]="transaction?.purpose"
+                matTooltipPosition="above"
+                matTooltipClass="above">
+                {{transaction?.purpose}}
+              </span>
+            </li>
+          <li>
+            {{transaction?.valueDate | localizedDate}}
           </li>
           <li>
-            <span [matTooltip]="transaction?.purpose" matTooltipPosition="above" matTooltipClass="above">
-              {{ transaction?.purpose }}
-            </span>
-          </li>
-          <li>
-            {{ transaction?.valueDate | localizedDate }}
-          </li>
-          <li>
-            <span
-              matTooltip="{{
-                { id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async
-              }}"
-              matTooltipPosition="above"
-              matTooltipClass="above"
-            >
-              {{ { id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async }}
-            </span>
-          </li>
+              <span
+                matTooltip="{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+                matTooltipPosition="above"
+                matTooltipClass="above">
+                {{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}
+              </span>
+            </li>
           <li>
             <span [ngClass]="{'negative-transaction': transaction?.amount < 0}">
               {{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}
             </span>
           </li>
           <li>
-            {{ transaction?.created | localizedDate }}
+            {{transaction?.created | localizedDate}}
           </li>
         </ul>
       </div>

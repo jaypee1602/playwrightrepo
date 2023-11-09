@@ -1,11 +1,10 @@
 import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { CostCenter, State } from '@app/shared/models';
 import { getCostCenterNameExists } from '@app/store/entities/costCenters';
-import { first } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CostCenter, State } from '@app/shared/models';
-
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { first } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({

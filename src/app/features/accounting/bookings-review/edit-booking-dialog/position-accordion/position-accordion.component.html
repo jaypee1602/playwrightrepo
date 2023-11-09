@@ -1,18 +1,15 @@
-<ng-container *ngIf="showAllPosition; then allPositions; else positions"> </ng-container>
+
+<ng-container
+  *ngIf="showAllPosition then allPositions else positions">
+</ng-container>
 
 <ng-template #positions>
   <div
     class="table-container"
     role="table"
     aria-label="payment instances"
-    *ngFor="
-      let paymentInstance of editBookingDialogData?.paymentInstances.length
-        ? editBookingDialogData?.paymentInstances
-        : [0];
-      let i = index
-    "
-    [hidden]="i !== selectedScheduledDateTab"
-  >
+    *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ? editBookingDialogData?.paymentInstances : [0]; let i = index"
+    [hidden]="i !== selectedScheduledDateTab">
     <ng-container>
       <div class="flex-table header" role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
@@ -26,11 +23,7 @@
       </div>
       <mat-accordion
         class="styled-accordion"
-        *ngFor="
-          let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];
-          let i = index
-        "
-      >
+        *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];  let i = index">
         <mat-expansion-panel hideToggle #accordion>
           <mat-expansion-panel-header>
             <mat-panel-title>
@@ -38,40 +31,30 @@
                 <div class="flex-row full" role="cell">
                   <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
                 </div>
-                <div class="flex-row full strong" role="cell">
-                  {{ journalEntry | gross | localizedCurrency : journalEntry?.currency }}
-                </div>
+                <div class="flex-row full strong" role="cell">{{(journalEntry | gross | localizedCurrency: journalEntry?.currency)}}</div>
+                <div class="flex-row full" role="cell">{{(journalEntry?.taxType | taxAccountLabel) || '-'}}</div>
                 <div class="flex-row full" role="cell">
-                  {{ (journalEntry?.taxType | taxAccountLabel) || '-' }}
-                </div>
-                <div class="flex-row full" role="cell">
-                  {{ journalEntry?.debitPositions | noTaxAccount : { showNumber: true } | async }}
+                  {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
                 <div class="flex-row" role="cell">
-                  {{ journalEntry?.debitPositions | noTaxAccount : { showName: true } | async }}
+                  {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
 
-                <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
-                  {{ journalEntry?.creditPositions | noTaxAccount : { showNumber: true } | async }}
+                <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
+                  {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async }}
                 </div>
-                <div class="flex-row" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
-                  {{ journalEntry?.creditPositions | noTaxAccount : { showName: true } | async }}
+                <div class="flex-row" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
+                  {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async  }}
                 </div>
-                <div
-                  [ngStyle]="i !== 0 && { visibility: 'hidden' }"
+                <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
                   class="flex-row full review-btn_wrapper"
-                  role="cell"
-                >
+                  role="cell">
                   <button
                     mat-raised-button
                     color="primary"
-                    (click)="
-                      review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]);
-                      $event.stopPropagation()
-                    "
-                    [disabled]="journalEntry?.status === 'EXPORTED'"
-                  >
-                    {{ journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed' }}
+                    (click)="review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]); $event.stopPropagation()"
+                    [disabled]="journalEntry?.status === 'EXPORTED'">
+                    {{journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed'}}
                   </button>
                 </div>
               </div>
@@ -106,7 +89,8 @@
                 <p translate>views.bookingReview.serviceDate<span>:</span></p>
                 <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
               </div>
-              <div class="info_content-category" *ngIf="paymentInstance">
+              <div class="info_content-category"
+                *ngIf="paymentInstance">
                 <i class="mi-flag"></i>
                 <p translate>views.bookingReview.bookingType<span>:</span></p>
                 <p>{{ paymentInstance?.type | lowercase }}</p>
@@ -142,136 +126,117 @@
     class="table-container"
     role="table"
     aria-label="payment instances"
-    *ngFor="
-      let paymentInstance of editBookingDialogData?.paymentInstances.length
-        ? editBookingDialogData?.paymentInstances
-        : [0];
-      let i = index
-    "
-  >
-    <ng-container>
-      <div class="flex-table header" role="rowgroup">
-        <div class="flex-row first" role="columnheader"></div>
-        <div class="flex-row" role="columnheader" translate>views.bookingReview.totalAmount</div>
-        <div class="flex-row" role="columnheader" translate>views.bookingReview.ust</div>
-        <div class="flex-row" role="columnheader" translate>views.bookingReview.account</div>
-        <div class="flex-row" role="columnheader"></div>
-        <div class="flex-row" role="columnheader" translate>views.bookingReview.contraAccount</div>
-        <div class="flex-row" role="columnheader"></div>
-        <div class="flex-row" role="columnheader"></div>
-      </div>
-      <mat-accordion
-        class="styled-accordion"
-        *ngFor="
-          let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];
-          let i = index
-        "
-      >
-        <mat-expansion-panel hideToggle #accordion>
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <div class="flex-table" role="rowgroup">
-                <div class="flex-row full" role="cell">
-                  <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
-                </div>
-                <div class="flex-row full strong" role="cell">
-                  {{ journalEntry | gross | localizedCurrency : journalEntry?.currency }}
-                </div>
-                <div class="flex-row full" role="cell">
-                  {{ (journalEntry?.taxType | taxAccountLabel) || '-' }}
-                </div>
-                <div class="flex-row full" role="cell">
-                  {{ journalEntry?.debitPositions | noTaxAccount : { showNumber: true } | async }}
-                </div>
-                <div class="flex-row" role="cell">
-                  {{ journalEntry?.debitPositions | noTaxAccount : { showName: true } | async }}
-                </div>
+    *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ? editBookingDialogData?.paymentInstances : [0];  let i = index">
+      <ng-container>
+        <div class="flex-table header"role="rowgroup" >
+          <div class="flex-row first" role="columnheader"></div>
+          <div class="flex-row" role="columnheader">Betrag</div>
+          <div class="flex-row" role="columnheader">UST%</div>
+          <div class="flex-row" role="columnheader">Konto</div>
+          <div class="flex-row" role="columnheader"></div>
+          <div class="flex-row" role="columnheader">Gegenkonto</div>
+          <div class="flex-row" role="columnheader"></div>
+          <div class="flex-row" role="columnheader"></div>
+        </div>
+        <mat-accordion
+          class="styled-accordion"
+          *ngFor="let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];  let i = index">
+          <mat-expansion-panel hideToggle #accordion>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <div class="flex-table" role="rowgroup">
+                  <div class="flex-row full" role="cell">
+                    <i [class]="accordion._expanded ? 'mi-caret-down' : 'mi-caret-right'"></i>
+                  </div>
+                  <div class="flex-row full strong" role="cell">{{(journalEntry | gross | localizedCurrency: journalEntry?.currency)}}</div>
+                  <div class="flex-row full" role="cell">{{ (journalEntry?.taxType | taxAccountLabel) || '-'}}</div>
+                  <div class="flex-row full" role="cell">
+                    {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}
+                  </div>
+                  <div class="flex-row" role="cell">
+                    {{ journalEntry?.debitPositions | noTaxAccount: {showName: true}  | async  }}
+                  </div>
 
-                <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
-                  {{ journalEntry?.creditPositions | noTaxAccount : { showNumber: true } | async }}
+                  <div class="flex-row full" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
+                    {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async  }}
+                  </div>
+                  <div class="flex-row" role="cell" [ngStyle]="i !== 0 && {'visibility': 'hidden'}">
+                    {{ journalEntry?.creditPositions | noTaxAccount: {showName: true}  | async }}
+                  </div>
+                  <div [ngStyle]="i !== 0 && {'visibility': 'hidden'}"
+                    class="flex-row full review-btn_wrapper"
+                    role="cell">
+                    <button
+                      mat-raised-button
+                      color="primary"
+                      (click)="review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]); $event.stopPropagation()"
+                      [disabled]="journalEntry?.status === 'EXPORTED'">
+                      {{journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed'}}
+                    </button>
+                  </div>
                 </div>
-                <div class="flex-row" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
-                  {{ journalEntry?.creditPositions | noTaxAccount : { showName: true } | async }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="info_content">
+              <div class="info_content-left">
+                <div class="info_content-category">
+                  <i class="mi-calendar"></i>
+                  <p>UStVA:</p>
+                  <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
                 </div>
-                <div
-                  [ngStyle]="i !== 0 && { visibility: 'hidden' }"
-                  class="flex-row full review-btn_wrapper"
-                  role="cell"
-                >
-                  <button
-                    mat-raised-button
-                    color="primary"
-                    (click)="
-                      review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]);
-                      $event.stopPropagation()
-                    "
-                    [disabled]="journalEntry?.status === 'EXPORTED'"
-                  >
-                    {{ journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed' }}
-                  </button>
+                <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
+                  <i class="mi-percentage"></i>
+                  <p>Vorsteuer<span>:</span></p>
+                  <p class="text-capitalize ">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
+                </div>
+                <div class="info_content-category">
+                  <i class="mi-archive"></i>
+                  <p>Kost 1<span>:</span></p>
+                  <p>{{ (journalEntry?.costCenter1Id | costCenterName) || '-' }}</p>
+                </div>
+                <div class="info_content-category">
+                  <i class="mi-tag"></i>
+                  <p><span translate>journalEntry.bookingNote</span><span>:</span></p>
+                  <p>{{ journalEntry?.belegfeld1 || '-' }}</p>
                 </div>
               </div>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <div class="info_content">
-            <div class="info_content-left">
-              <div class="info_content-category">
-                <i class="mi-calendar"></i>
-                <p translate>views.bookingReview.preliminaryVat<span>:</span></p>
-                <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
-              </div>
-              <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
-                <i class="mi-percentage"></i>
-                <p translate>views.bookingReview.preTax<span>:</span></p>
-                <p class="text-capitalize">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
-              </div>
-              <div class="info_content-category">
-                <i class="mi-archive"></i>
-                <p translate>views.bookingReview.costCenter<span> 1:</span></p>
-                <p>{{ (journalEntry?.costCenter1Id | costCenterName) || '-' }}</p>
-              </div>
-              <div class="info_content-category">
-                <i class="mi-tag"></i>
-                <p><span translate>journalEntry.bookingNote</span><span>:</span></p>
-                <p>{{ journalEntry?.belegfeld1 || '-' }}</p>
+              <div class="info_content-right">
+                <div class="info_content-category">
+                  <i class="mi-calendar"></i>
+                  <p>Leistungsdatum<span>:</span></p>
+                  <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
+                </div>
+                <div class="info_content-category"
+                  *ngIf="paymentInstance">
+                  <i class="mi-flag"></i>
+                  <p>Buchungstyp<span>:</span></p>
+                  <p>{{ paymentInstance?.type | lowercase }}</p>
+                </div>
+                <div class="info_content-category">
+                  <i class="mi-archive"></i>
+                  <p>Kost2<span>:</span></p>
+                  <p>{{ (journalEntry?.costCenter2Id | costCenterName) || '-' }}</p>
+                </div>
+                <div class="info_content-category">
+                  <i class="mi-tag"></i>
+                  <p><span translate>journalEntry.bookingNote2</span><span>:</span></p>
+                  <p>{{ journalEntry?.belegfeld2 || '-' }}</p>
+                </div>
               </div>
             </div>
-            <div class="info_content-right">
-              <div class="info_content-category">
-                <i class="mi-calendar"></i>
-                <p translate>views.bookingReview.serviceDate<span>:</span></p>
-                <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
-              </div>
-              <div class="info_content-category" *ngIf="paymentInstance">
-                <i class="mi-flag"></i>
-                <p translate>views.bookingReview.bookingType<span>:</span></p>
-                <p translate>
-                  views.bookingReview.paymentInstanceType.{{ paymentInstance?.type | lowercase }}
-                </p>
-              </div>
-              <div class="info_content-category">
-                <i class="mi-archive"></i>
-                <p translate>views.bookingReview.costCenter<span> 2:</span></p>
-                <p>{{ (journalEntry?.costCenter2Id | costCenterName) || '-' }}</p>
-              </div>
-              <div class="info_content-category">
-                <i class="mi-tag"></i>
-                <p><span translate>journalEntry.bookingNote2</span><span>:</span></p>
-                <p>{{ journalEntry?.belegfeld2 || '-' }}</p>
-              </div>
-            </div>
-          </div>
-        </mat-expansion-panel>
-      </mat-accordion>
+          </mat-expansion-panel>
+        </mat-accordion>
 
-      <mat-panel-description *ngIf="paymentInstance">
-        <div class="tag" [reviewTag]="paymentInstance?.journalEntries[0].status" isFullSize="true"></div>
-        <p *ngIf="paymentInstance?.paid">
-          <span translate>views.bookingReview.editBookingDialog.payedOn</span>
-          {{ paymentInstance?.approvedDate | localizedDate }}
-        </p>
-        <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>
-      </mat-panel-description>
-    </ng-container>
-  </div>
+        <mat-panel-description *ngIf="paymentInstance">
+            <div class="tag"
+              [reviewTag]="paymentInstance?.journalEntries[0].status"
+              isFullSize="true">
+            </div>
+            <p *ngIf="paymentInstance?.paid">Bezahlt am {{ paymentInstance?.approvedDate | localizedDate }}</p>
+            <p *ngIf="!paymentInstance?.paid">Nicht bezahlt.</p>
+        </mat-panel-description>
+      </ng-container>
+    </div>
 </ng-template>
+
+

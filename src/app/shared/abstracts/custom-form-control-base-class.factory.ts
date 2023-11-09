@@ -5,7 +5,6 @@ import { Subject } from 'rxjs';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ErrorStateMatcher } from '@angular/material/core';
-import { FormControls } from '../constants/form-control.constants';
 
 export interface FormControlBaseClassFactoryArgument<T> {
   selector: string;
@@ -39,7 +38,7 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
 
     errorMatcher: ErrorStateMatcher = null;
 
-    protected controlTag: FormControls.input | FormControls.btn | FormControls.txt = FormControls.input;
+    protected controlTag: 'input' | 'button' | 'textarea' = 'input';
 
     set val(value) {
       this._value = valueTransformer ? valueTransformer(value) : value;

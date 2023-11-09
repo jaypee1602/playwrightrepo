@@ -1,8 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { EntityActions } from '@app/store/entities';
-import { routesList } from '@app/shared/constants';
 import {
   getInfoUnitById,
   getInfoUnitIsBumped,
@@ -18,6 +16,8 @@ import { Observable } from 'rxjs';
 import { InformationUnit, InformationUnitsResponse, State } from '@app/shared/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/store/unified-process-view';
 import { InformationUnitsApiService } from '@app/shared/services/api';
+import { Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 
 @Injectable({
   providedIn: 'root',

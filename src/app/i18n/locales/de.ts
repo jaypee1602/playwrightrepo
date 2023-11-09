@@ -519,6 +519,7 @@ export const de = {
       bankAccountsList: 'Bankverbindungen',
       selectAccToPay: 'Bitte wählen Sie ein Konto zur Begleichung der marktierten Belege aus.',
       addPaymentAccount: 'Bankkonto für diesen Workspace hinzufügen',
+      pay: 'Zahlen',
       addBank: 'Bankkonto hinzufügen',
       revokeApproval: 'Zahlungsfreigabe rückgängig machen',
       changePaymentStatusP: 'Zahlungsstatus ändern zu “bezahlt”',
@@ -526,7 +527,6 @@ export const de = {
         instancesList: 'Liste der Zahlungsvorgänge',
         actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
       },
-      pay: 'Zahlen',
     },
     payment: {
       type: 'Typ',
