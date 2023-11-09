@@ -20,6 +20,17 @@ export class GeneralApiService {
     return `${environment.api().filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;
   }
 
+  getFilePreviewUrl(id: string | number): Observable<{
+    fileId: string;
+    fileURL: string;
+  }> {
+    return this.http
+      .get<{
+        fileId: string;
+        fileURL: string;
+      }>(`${environment.api().filesApi}/${id}/url`);
+  }
+
   getCommonBookingAccounts(): Observable<{ accounts: Account[] }> {
     return this.http
       .get(`${environment.api().accountsApi}`)
