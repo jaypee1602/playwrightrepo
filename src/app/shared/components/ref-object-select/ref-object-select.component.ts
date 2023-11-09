@@ -18,6 +18,8 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() refObjects: RefObject[];
 
+  isDisabled: boolean;
+
   @Input() set disabled(value: boolean) {
     if (this.formGroup) {
       if (value) {
@@ -25,6 +27,8 @@ export class RefObjectSelectComponent implements OnChanges {
       } else {
         this.formGroup.controls.refObjectId.enable();
       }
+    } else {
+      this.isDisabled = value;
     }
   }
 
