@@ -14,10 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.26.1] - 2023-11-00
+## [3.26.1] - 2023-11-09
 ### Fixed
 - fix:: download BIG files [DWA-1101]
-
+- fix: user is not allowed to change the unit of a financial asset [WEB-329]
 
 ## [3.26.0] - 2023-11-08
 ### Added
