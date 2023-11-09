@@ -58,6 +58,7 @@ export class SocketService {
     } else if (response.type === ActionItemStatusType.resolved) {
       this.actionItemsService.deleteActionItem(response.actionItemId);
       this.actionItemsService.resolveNotificationMessage(response.actionItemId);
+      this.actionItemsService.removeActionItemFromList(response.actionItemId);
     }
   }
 }
