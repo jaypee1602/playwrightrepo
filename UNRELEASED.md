@@ -1,16 +1,10 @@
-## Unreleased
-
+## Unreleased 
 - feat: new organization chart [DWA-959]
 - chore: remove keycloak secret [remove-keycloak-secret]
-- fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
-- removed: loading all infoUnits && paymentInstances [DWA-997]
-- fix: wizard: success message displayed without bank import [DWA-1138]
-- fix: fin asset: form file upload issues [DWA-1150]
 - fix: Language names should be translated [DWA-1116]
 - fix: typo in logout window [DWA-1109]
-- fix: Updated German translations with files provided by Dilan [DWA-1148]
 - fix: scrollLazy load [DWA-1141]
-- fix: translation issues [DWA-1148]
 - fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
 - fix: unit names are not enforced to be unique [WEB-248]
 - feat: download BIG files [DWA-1101]
+- fix: user is not allowed to change the unit of a financial asset [WEB-329]

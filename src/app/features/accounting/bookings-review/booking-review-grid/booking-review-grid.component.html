@@ -3,28 +3,24 @@
     <span translate>views.dateTypes.{{ dateType }}</span>
     {{ bookingReviewTableData?.date | localizedDate : 'MMMM yyyy' }}
   </h5>
-  <table
-    mat-table
+  <table mat-table
     [dataSource]="dataSource"
     class="styled-table table-row-pointer"
-    [attr.aria-label]="'views.bookingReview.ariaLabels.list' | translate"
-  >
+    [attr.aria-label]="'views.bookingReview.ariaLabels.list' | translate">
+
     <ng-container matColumnDef="select">
       <th mat-header-cell *matHeaderCellDef>
-        <mat-checkbox
-          (change)="$event ? masterToggle() : null"
-          [checked]="selection.hasValue() && isAllSelected()"
-          [indeterminate]="selection.hasValue() && !isAllSelected()"
-          color="primary"
-        >
+        <mat-checkbox (change)="$event ? masterToggle() : null"
+        [checked]="selection.hasValue() && isAllSelected()"
+        [indeterminate]="selection.hasValue() && !isAllSelected()"
+        color="primary">
         </mat-checkbox>
       </th>
       <td mat-cell *matCellDef="let row" (click)="$event.stopPropagation(); toggle(row)">
         <table
           class="booking-review_inner-table"
           *ngIf="row?.length"
-          [atrr.aria-label]="'views.bookingReview.ariaLabels.checkbox' | translate"
-        >
+          [atrr.aria-label]="'views.bookingReview.ariaLabels.checkbox' | translate">
           <tr *ngFor="let journalEntry of row; let i = index">
             <th>
               <mat-checkbox
@@ -127,39 +123,30 @@
         <table class="booking-review_inner-table"
                *ngIf="element?.paymentInstanceType === 'REGULAR' ||
                element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED"
-               [attr.aria-label]="'views.bookingReview.ariaLables.type' | translate" aria-label="Type">
+               [attr.aria-label]="'views.bookingReview.ariaLables.type' | translate">
           <tr>
             <th>
-              <mat-icon
-                [matTooltip]="'basicEntities.bookingTypes.recurring' | translate"
-                matTooltipPosition="below"
-                matTooltipClass="below"
-                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED"
-                >sync</mat-icon
-              >
+             <mat-icon
+              [matTooltip]="'views.bookingReview.tooltips.typeRecurringBooking' | translate"
+              matTooltipPosition="below"
+              matTooltipClass="below"
+              *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
                 [matTooltip]="'views.bookingReview.tooltips.typeOneTimeBooking' | translate"
                 matTooltipPosition="below"
                 matTooltipClass="below"
-                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"
-              >
-                <span>•</span>
+                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"><span>•</span>
               </div>
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          <i
-            *ngIf="
-              element?.paymentInstanceType !== 'REGULAR' &&
-              element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED
-            "
+          <i *ngIf="element?.paymentInstanceType !== 'REGULAR' && element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED"
             class="mi-edit-alt"
             [matTooltip]="'views.bookingReview.tooltips.typeManualBooking' | translate"
             matTooltipPosition="below"
-            matTooltipClass="below"
-          >
+            matTooltipClass="below">
           </i>
         </ng-container>
       </td>
@@ -170,17 +157,14 @@
         <span translate>views.bookingReview.totalAmount</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.amount' | translate"
-        >
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.amount' | translate">
           <tr *ngFor="let journalEntry of element">
-            <th>{{ journalEntry | gross | localizedCurrency : element?.currency }}</th>
+            <th>{{(journalEntry | gross | localizedCurrency: element?.currency)}}</th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ element | gross | localizedCurrency : element?.currency }}
+          {{(element | gross | localizedCurrency: element?.currency)}}
         </ng-container>
       </td>
     </ng-container>
@@ -190,17 +174,14 @@
         <span translate>views.bookingReview.ust</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingREview.ariaLabels.taxType' | translate"
-        >
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingREview.ariaLabels.taxType' | translate">
           <tr *ngFor="let journalEntry of element">
-            <th>{{ (journalEntry?.taxType | taxAccountLabel) || '-' }}</th>
+            <th>{{(journalEntry?.taxType | taxAccountLabel) || '-'}}</th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.taxType | taxAccountLabel) || '-' }}
+         {{(element?.taxType | taxAccountLabel) || '-'}}
         </ng-container>
       </td>
     </ng-container>
@@ -210,18 +191,15 @@
         <span translate>views.bookingReview.account</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.debitPosition' | translate"
-        >
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.debitPosition' | translate">
           <tr *ngFor="let journalEntry of element">
-            <th>{{ journalEntry?.debitPositions | noTaxAccount : { showNumber: true } | async }}</th>
+            <th> {{ journalEntry?.debitPositions | noTaxAccount: {showNumber: true} | async }}</th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ element?.debitPositions | noTaxAccount : { showNumber: true } | async }}
-        </ng-container>
+           {{ element?.debitPositions | noTaxAccount: {showNumber: true} | async }}
+         </ng-container>
       </td>
     </ng-container>
 
@@ -230,52 +208,44 @@
         <span translate>views.bookingReview.accountName</span>
       </th>
 
-      <td
-        mat-cell
-        *matCellDef="let element"
-        matTooltipPosition="above"
-        matTooltipClass="above"
-        [matTooltip]="(element?.debitPositions?.[0]?.bookingAccountId | accountName | async)"
-      >
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.bookingAccount' | translate"
-        >
-          <tr *ngFor="let journalEntry of element">
-            <th
-              matTooltipPosition="above"
-              matTooltipClass="above"
-              [matTooltip]="journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async"
-            >
-              {{ (journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async) || '-' }}
-            </th>
-          </tr>
-        </table>
-        <ng-container *ngIf="!element?.length">
-          {{(element?.debitPositions?.[0]?.bookingAccountId | accountName | async) || '-'}}
-        </ng-container>
+      <td mat-cell *matCellDef="let element"
+          matTooltipPosition="above"
+          matTooltipClass="above"
+          [matTooltip]="(element?.debitPositions?.[0]?.bookingAccountId | accountName | async)">
+          <table class="booking-review_inner-table" *ngIf="element?.length;"
+                 [attr.aria-label]="'views.bookingReview.ariaLabels.bookingAccount' | translate">
+            <tr *ngFor="let journalEntry of element">
+              <th
+                matTooltipPosition="above"
+                matTooltipClass="above"
+                [matTooltip]="(journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async)">
+                {{(journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async) || '-'}}
+              </th>
+            </tr>
+          </table>
+          <ng-container *ngIf="!element?.length">
+            {{(element?.debitPositions?.[0]?.bookingAccountId | accountName | async) || '-'}}
+          </ng-container>
       </td>
     </ng-container>
+
 
     <ng-container matColumnDef="gegenKonto">
       <th mat-header-cell *matHeaderCellDef>
         <span translate>views.bookingReview.contraAccount</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.creditPosition' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.creditPosition' | translate"
         >
-          <tr *ngFor="let journalEntry of element; let i = index">
+          <tr *ngFor="let journalEntry of element let i = index">
             <th [hidden]="i !== 0">
-              {{ journalEntry?.creditPositions | noTaxAccount : { showNumber: true } | async }}
+              {{ journalEntry?.creditPositions | noTaxAccount: {showNumber: true} | async }}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ element?.creditPositions | noTaxAccount : { showNumber: true } | async }}
+          {{ element?.creditPositions | noTaxAccount: {showNumber: true} | async }}
         </ng-container>
       </td>
     </ng-container>
@@ -285,19 +255,17 @@
         <span translate>views.bookingReview.accountName</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.bookingAccount' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.bookingAccount' | translate"
         >
-          <tr *ngFor="let journalEntry of element; let i = index">
+          <tr *ngFor="let journalEntry of element let i = index">
             <th [hidden]="i !== 0">
               {{(journalEntry?.creditPositions?.[0]?.bookingAccountId | accountName | async) || '-'}}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.creditPositions[0]?.bookingAccountId | accountName | async) || '-' }}
+          {{(element?.creditPositions[0]?.bookingAccountId | accountName | async) || '-'}}
         </ng-container>
       </td>
     </ng-container>
@@ -307,19 +275,17 @@
         <span translate>views.bookingReview.invoiceNumber</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLables.purpose' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLables.purpose' | translate"
         >
-          <tr *ngFor="let journalEntry of element; let i = index">
+          <tr *ngFor="let journalEntry of element let i = index">
             <th [hidden]="i !== 0">
-              {{ element?.purpose || '-' }}
+              {{element?.purpose || '-'}}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ element?.purpose || '-' }}
+          {{element?.purpose || '-'}}
         </ng-container>
       </td>
     </ng-container>
@@ -329,19 +295,17 @@
         <span translate>views.bookingReview.createdDate</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLables.createdDate' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLables.createdDate' | translate"
         >
-          <tr *ngFor="let journalEntry of element; let i = index">
+          <tr *ngFor="let journalEntry of element let i = index">
             <th [hidden]="i !== 0">
-              {{ (element?.informationUnitCreated | localizedDate : 'MM.dd.yyy') || '-' }}
+              {{(element?.informationUnitCreated | localizedDate: 'MM.dd.yyy')  || '-'}}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.informationUnitCreated | localizedDate : 'MM.dd.yyy') || '-' }}
+          {{(element?.informationUnitCreated | localizedDate: 'MM.dd.yyy')  || '-'}}
         </ng-container>
       </td>
     </ng-container>
@@ -351,50 +315,46 @@
         <span translate>views.bookingReview.serviceDate</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.startDate' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.startDate' | translate"
         >
-          <tr *ngFor="let journalEntry of element; let i = index">
+          <tr *ngFor="let journalEntry of element let i = index">
             <th [hidden]="i !== 0">
-              {{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}
+              {{(journalEntry?.serviceDateStart | localizedDate) || '-'}}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.serviceDateStart | localizedDate) || '-' }}
+          {{(element?.serviceDateStart | localizedDate) || '-'}}
         </ng-container>
       </td>
     </ng-container>
+
 
     <ng-container matColumnDef="costCenter">
       <th mat-header-cell *matHeaderCellDef>
         <span translate>views.bookingReview.costCenter</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <table
-          class="booking-review_inner-table"
-          *ngIf="element?.length"
-          [attr.aria-label]="'views.bookingReview.ariaLabels.costCenter' | translate"
+        <table class="booking-review_inner-table" *ngIf="element?.length;"
+               [attr.aria-label]="'views.bookingReview.ariaLabels.costCenter' | translate"
         >
           <tr *ngFor="let journalEntry of element">
             <th>
-              {{ (element?.costCenter1Id | costCenterName) || '-' }}
+              {{(element?.costCenter1Id | costCenterName) || '-'}}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.costCenter1Id | costCenterName) || '-' }}
+          {{(element?.costCenter1Id | costCenterName) || '-'}}
         </ng-container>
       </td>
     </ng-container>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr
-      mat-row
-      *matRowDef="let row; columns: displayedColumns; let i = index"
-      (click)="onEditBooking(row, i)"
-    ></tr>
+    <tr mat-row
+      *matRowDef="let row; columns: displayedColumns;let i = index;"
+      (click)="onEditBooking(row, i)">
+    </tr>
   </table>
 
   <mat-paginator
@@ -403,8 +363,7 @@
     [pageIndex]="pagination?.currentPageNumber"
     [pageSize]="pagination?.pageSize"
     [length]="pagination?.totalElements"
-    class="mat-paginator-sticky styled-paginator"
-  >
+    class="mat-paginator-sticky styled-paginator">
   </mat-paginator>
 
   <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
@@ -416,10 +375,11 @@
     color="primary"
     class="review-btn"
     [disabled]="!selection.selected.length"
-    (click)="onReview(selection.selected)"
-  >
+    (click)="onReview(selection.selected)">
     <mat-icon>done</mat-icon>
-    <span *ngIf="!isReviewed" translate>views.bookingReview.reviewed</span>
-    <span *ngIf="isReviewed" translate>views.bookingReview.notReviewed</span>
+     <span *ngIf="!isReviewed" translate>views.bookingReview.reviewed</span>
+     <span *ngIf="isReviewed" translate>views.bookingReview.notReviewed</span>
   </button>
 </div>
+
+

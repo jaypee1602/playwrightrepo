@@ -2,7 +2,6 @@ import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CashBook } from '@app/shared/models';
-import { CURRENCY_LIST } from '@app/shared/constants/currency-list.constants';
 
 @Component({
   selector: 'do-create-cash-book-dialog',
@@ -19,7 +18,7 @@ export class UpsertCashBookDialogComponent {
     this.formGroup = this.fb.group({
       id: [null],
       name: [null, Validators.required],
-      currency: [CURRENCY_LIST[0].value, Validators.required],
+      currency: ['EUR', Validators.required],
       refObjectId: [null, Validators.required],
     });
 

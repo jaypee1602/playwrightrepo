@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.25.0] - 2023-11-06
+## [3.26.0] - 2023-11-08
 ### Added
 - design: redesigned user page (and permissions) [DWA-879]
 - feat: 'Sie' instead of 'Du' adressing in the app [DWA-1148]

@@ -24,6 +24,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
+
     if (!this.uploading) {
       this.clearFiles();
     }
