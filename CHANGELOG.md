@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.2] - 2023-11-09
+### Fixed
+- fix: broken string in language selection prevents translation to be shown [WEB-332]
+
+
 ## [3.26.1] - 2023-11-09
 ### Fixed
 - fix:: download BIG files [DWA-1101]
