@@ -9,3 +9,4 @@
 - feat: download BIG files [DWA-1101]
 - fix: user is not allowed to change the unit of a financial asset [WEB-329]
 - fix: removed action items only disappear from the notification area after page refresh [WEB-330]
+- fix: broken string in language selection prevents translation to be shown [WEB-332]
