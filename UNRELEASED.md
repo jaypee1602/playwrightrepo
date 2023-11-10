@@ -11,3 +11,4 @@
 - fix: removed action items only disappear from the notification area after page refresh [WEB-330]
 - fix: broken string in language selection prevents translation to be shown [WEB-332]
 - fix: workflow: incorrect button label for revenue contracts and outgoing invoices [WEB-7]
+- fix: wizard doesn't consider 'inUse' flag when assigning bank accounts [WEB-3]
