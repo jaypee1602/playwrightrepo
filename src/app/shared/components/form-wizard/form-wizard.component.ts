@@ -86,7 +86,7 @@ export class FormWizardComponent implements OnInit {
 
   public onSaveRefObject() {
     this.refObjectsApiService.createRefObject(this.createRefObjectComponent.form.value).subscribe({
-      next(refObject: RefObject) {
+      next: (refObject: RefObject) => {
         this.refObjectService.load();
         this.formWizardService.saveWizardRefObject(refObject);
         this.userService.getUserRights();
