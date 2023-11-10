@@ -46,7 +46,7 @@ export class BankAssignComponent implements OnInit {
         this.saveBankAccounts = false;
         this.assignBankAccounts.emit();
       } else if (paymentAccounts?.length) {
-        this.filteredPaymentAccounts = paymentAccounts;
+        this.filteredPaymentAccounts = paymentAccounts?.filter((item) => !item.inUse);
 
         this.accountsForm
           .get('bankAccounts')
