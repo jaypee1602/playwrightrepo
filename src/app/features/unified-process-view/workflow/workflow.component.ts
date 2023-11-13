@@ -151,7 +151,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   get isDocumentAutgoingOrDebitContract(): boolean {
     return (
       this.infoUnit?.category === Categories.OUTGOING_INVOICE ||
-      this.infoUnit?.category === Categories.CREDIT_CONTRACT
+      this.infoUnit?.category === Categories.DEBIT_CONTRACT
     );
   }
 
