@@ -39,6 +39,23 @@ export class FinancialAssetsEffects {
     ),
   );
 
+  deleteFinancialAssetImage$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.DeleteFinancialAssetImage),
+      switchMap(({ financialAssetId }) =>
+        this.financialAssetsApiService.deleteFinancialAssetImage(financialAssetId).pipe(
+          map((response: FinancialAsset) =>
+            FinancialAssetsActions.DeleteFinancialAssetImageSuccess({
+              financialAsset: response,
+              successMessage: 'Financial asset deleted successfully',
+            }),
+          ),
+          catchError((error) => of(FinancialAssetsActions.DeleteFinancialAssetImageFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   updateFinancialAsset$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FinancialAssetsActions.UpdateFinancialAsset),

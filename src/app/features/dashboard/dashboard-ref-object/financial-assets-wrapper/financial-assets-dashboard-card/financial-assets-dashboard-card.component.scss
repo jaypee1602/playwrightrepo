@@ -55,6 +55,29 @@
   }
 }
 
+.financial-avatar {
+  width: 100%;
+  height: 134px;
+  border-radius: 8px;
+  background-size: cover;
+}
+.avatar-placeholder {
+  width: 100%;
+  height: 134px;
+  border-radius: 8px;
+  border: 1px solid #AEB9D5;
+  text-align: center;
+  i {
+    color: #5C7372;
+    top: 50px;
+    position: relative;
+  }
+  p {
+    color: #5C7372;
+    font-size: 12px;
+    margin-top: 55px;
+  }
+}
 
 .market {
   display: flex;
