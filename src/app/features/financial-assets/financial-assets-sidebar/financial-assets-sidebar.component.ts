@@ -13,6 +13,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { NotificationService } from '@app/shared/services/local';
 import { Actions, ofType } from '@ngrx/effects';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
+import { FinancialAssetsApiService } from '@app/shared/services/api';
 
 @UntilDestroy()
 @Component({
@@ -21,6 +22,8 @@ import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
   styleUrls: ['./financial-assets-sidebar.component.scss'],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
+  profilePictureUrl: string | ArrayBuffer;
+
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
@@ -72,11 +75,14 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
 
+  public profilePicture: File;
+
   public documentsUploaded: AttachedInformationUnit[] = [];
 
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private financialAssetsApiService: FinancialAssetsApiService,
     private cdr: ChangeDetectorRef,
     private uploadService: UploadService,
     private actions$: Actions,
@@ -110,21 +116,39 @@ export class FinancialAssetsSidebarComponent implements OnInit {
               category: Categories.IMPORTANT_DOCUMENT,
             },
           });
-          const countOverSizeFiles = this.countOverSizedFiles();
-          uploadFilesObs.forEach((fileState, index) => {
-            fileState.pipe(untilDestroyed(this)).subscribe((file) => {
-              if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
-                this.notificationService.open('financialAssets.createdSuccess2');
-                this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
-                this.resetForm();
-              }
-            });
-          });
+
+          if (this.profilePicture) {
+            this.financialAssetsApiService
+              .uploadProfilePicture(this.profilePicture, asset?.id)
+              .subscribe((res) => {
+                this.uploadEachDocument(uploadFilesObs);
+                if (uploadFilesObs.length === 0) {
+                  this.notificationService.open('financialAssets.createdSuccess1');
+                  this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
+                }
+              });
+          } else {
+            this.uploadEachDocument(uploadFilesObs);
+          }
+
           if (this.documentsToUpload.length === 0) {
             this.resetForm();
           }
         }
       });
+  }
+
+  uploadEachDocument(uploadFilesObs): void {
+    const countOverSizeFiles = this.countOverSizedFiles();
+    uploadFilesObs.forEach((fileState, index) => {
+      fileState.pipe(untilDestroyed(this)).subscribe((file) => {
+        if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
+          this.notificationService.open('financialAssets.createdSuccess2');
+          this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
+          this.resetForm();
+        }
+      });
+    });
   }
 
   public listenToActions(): void {
@@ -199,6 +223,12 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     this.filesChanged = false;
     this.documentsToUpload = [];
     this.documentsUploaded = [];
+    this.clearProfilePicture();
+  }
+
+  public clearProfilePicture(): void {
+    this.profilePicture = undefined;
+    this.profilePictureUrl = undefined;
   }
 
   public onSave(): void {
@@ -232,6 +262,17 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     }
   }
 
+  public onSelectProfile(files: File[]): void {
+    this.financialAssetForm.markAsDirty();
+    // eslint-disable-next-line prefer-destructuring
+    this.profilePicture = files[0];
+    const reader = new FileReader();
+    reader.readAsDataURL(files[0]);
+    reader.onload = (_event) => {
+      this.profilePictureUrl = reader.result;
+    };
+  }
+
   public isOverSize(size: number): boolean {
     const sizeInMB = size / 1024 ** 2;
     return sizeInMB > 50;
@@ -239,5 +280,13 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public countOverSizedFiles(): number {
     return this.documentsToUpload.filter((file) => this.isOverSize(file.size)).length;
+  }
+
+  deleteImage() {
+    if (this.profilePicture) {
+      this.clearProfilePicture();
+    } else {
+      this.financialAssetsFacadeService.deleteProfilePicture(this.selectedAsset.id);
+    }
   }
 }

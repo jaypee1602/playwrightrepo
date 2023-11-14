@@ -1013,6 +1013,12 @@ export const de = {
     },
   },
   financialAssets: {
+    changePicture: 'Bild ändern',
+    clearPicture: 'Bild löschen',
+    suppoertedFormats: 'Wir unterstützen PDF, JPG, BMP, TIFF und PNG Formate',
+    uploadProfilePicture: 'Profilbild hochladen',
+    profilePicture: 'Profilbild',
+    imagePlaceHolder: 'Kein Profilbild',
     financialAssetsName: 'Vermögenswerte',
     myAssets: 'Vermögenswerte',
     sidebarTitle: 'Neuen Vermögenswert anlegen',
