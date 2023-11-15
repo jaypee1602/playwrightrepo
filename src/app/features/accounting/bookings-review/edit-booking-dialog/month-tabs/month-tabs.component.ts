@@ -40,7 +40,8 @@ export class MonthTabsComponent {
     this.selectedPaymentInstance = paymentInstances.find(
       (item) => item.id === journalEntry.paymentInstanceId,
     );
-    this.selectedIndex = this.dates.indexOf(journalEntry[dateType]);
+    this.selectedIndex =
+      this.dates.indexOf(journalEntry[dateType]) >= 0 ? this.dates.indexOf(journalEntry[dateType]) : 0;
   }
 
   @Output() public selectDateTab = new EventEmitter<{ tabIndex: number; id: number }>();
