@@ -12,4 +12,5 @@
 - fix: broken string in language selection prevents translation to be shown [WEB-332]
 - fix: workflow: incorrect button label for revenue contracts and outgoing invoices [WEB-7]
 - fix: wizard doesn't consider 'inUse' flag when assigning bank accounts [WEB-3]
-  fix: booking review: changes of USt year applies only after page refresh [WEB-34]
+- feat: profile picture for financial assets [WEB-245]
+- fix: booking review: changes of USt year applies only after page refresh [WEB-34]

@@ -3,6 +3,7 @@ import { FinancialAsset, State } from '@app/shared/models';
 import {
   ArchiveFinancialAsset,
   CreateFinancialAsset,
+  DeleteFinancialAssetImage,
   FetchFinancialAssets,
   UpdateFinancialAsset,
 } from '@app/store/entities/financialAssets';
@@ -38,6 +39,10 @@ export class FinancialAssetsFacadeService {
 
   public createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): void {
     this.store.dispatch(CreateFinancialAsset({ financialAsset, refObjectId }));
+  }
+
+  public deleteProfilePicture(financialAssetId: number): void {
+    this.store.dispatch(DeleteFinancialAssetImage({ financialAssetId }));
   }
 
   public archiveFinancialAsset(financialAssetId: number): void {
