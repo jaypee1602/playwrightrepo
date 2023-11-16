@@ -210,10 +210,12 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
-    positionControls?.ust?.setErrors(error);
-    positionControls?.taxBookingAccountId?.setErrors(error);
-    positionControls?.netto?.setErrors(error);
-    positionControls?.betrag?.setErrors(error);
+    if (error) {
+      positionControls?.ust?.setErrors(error);
+      positionControls?.taxBookingAccountId?.setErrors(error);
+      positionControls?.netto?.setErrors(error);
+      positionControls?.betrag?.setErrors(error);
+    }
 
     positionControls?.netto?.markAsTouched();
     positionControls?.ust?.markAsTouched();
