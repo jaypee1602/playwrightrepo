@@ -9,7 +9,7 @@ import { LocalStoreService } from './local-store.service';
 export class LanguageService {
   defaultLanguage = 'de';
 
-  constructor(private translate: TranslateService, private store: LocalStoreService) { }
+  constructor(private translate: TranslateService, private store: LocalStoreService) {}
 
   setCurrentLocale(): void {
     this.translate.setDefaultLang(this.defaultLanguage);
