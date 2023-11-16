@@ -21,7 +21,7 @@
 
       <do-profile-inline [user]="user$ | async" (logout)="onLogout()" class="profile-inline"></do-profile-inline>
     </mat-sidenav>
-    <mat-sidenav-content appLazyLoadScroll [threshold]="200" (loadLazy)="loadLazy()">
+    <mat-sidenav-content appLazyLoadScroll (loadLazy)="loadLazy()">
       <header class="header">
         <mat-toolbar color="primary">
           <div class="logo">

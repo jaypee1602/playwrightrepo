@@ -23,7 +23,7 @@
       </div>
     </div>
 
-      <div class="journals-group" appLazyLoadScroll [threshold]="200" (loadLazy)="loadLazy()">
+      <div class="journals-group" appLazyLoadScroll (loadLazy)="loadLazy()">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
           <do-booking-review-grid
             [dateType]="dateType"
@@ -36,6 +36,10 @@
             (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
           </do-booking-review-grid>
+        </div>
+
+        <div class="loader-wrapper" *ngIf="lazyLoader">
+          <mat-spinner [diameter]="40"></mat-spinner>
         </div>
       </div>
   </div>
