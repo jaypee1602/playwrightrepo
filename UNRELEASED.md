@@ -15,4 +15,5 @@
 - feat: profile picture for financial assets [WEB-245]
 - fix: booking review: changes of USt year applies only after page refresh [WEB-34]
 - fix: workflow: saving position with empty brutto [WEB-190]
+- fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
 - fix: fix: booking review: preview of document is not displayed  [WEB-8]
