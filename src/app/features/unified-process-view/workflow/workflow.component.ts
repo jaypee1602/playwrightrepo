@@ -148,6 +148,13 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     return this._infoUnit;
   }
 
+  get isDocumentAutgoingOrDebitContract(): boolean {
+    return (
+      this.infoUnit?.category === Categories.OUTGOING_INVOICE ||
+      this.infoUnit?.category === Categories.DEBIT_CONTRACT
+    );
+  }
+
   @Input() journalEntries: JournalEntry[];
 
   @Input() scheduledJournalEntries: JournalEntry[];

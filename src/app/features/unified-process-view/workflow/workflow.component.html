@@ -296,7 +296,10 @@
           size="medium"
           buttonClass="primary"
           [disabled]="(!paymentInstanceRevokeValidationIds?.length && !paymentInstanceForValidateIds?.length)"
-          [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
+          [text]="(
+            (infoUnit?.paid || isDocumentAutgoingOrDebitContract) ? 
+            'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment'
+            ) | translate"
           (buttonClickHandler)="proceedApprovingStep()">
         </teal-button>
       </div>
