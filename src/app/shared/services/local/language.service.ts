@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
+import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 import { TranslateService } from '@ngx-translate/core';
+import { LocalStoreService } from '.';
 
 @Injectable({
   providedIn: 'root',
@@ -7,7 +9,7 @@ import { TranslateService } from '@ngx-translate/core';
 export class LanguageService {
   defaultLanguage = 'de';
 
-  constructor(private translate: TranslateService) {}
+  constructor(private translate: TranslateService, private store: LocalStoreService) {}
 
   setCurrentLocale(): void {
     this.translate.setDefaultLang(this.defaultLanguage);
@@ -15,7 +17,7 @@ export class LanguageService {
   }
 
   getCurrentLocale(): string {
-    return this.translate.getDefaultLang();
+    return this.store.getPersisted(STORED_LANGUAGE);
   }
 
   getMonthByNumber(month: number): string {
