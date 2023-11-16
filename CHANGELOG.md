@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: workflow: incorrect button label for revenue contracts and outgoing invoices [WEB-7]
 - fix: wizard doesn't consider 'inUse' flag when assigning bank accounts [WEB-3]
+- fix: unit names are not enforced to be unique [WEB-248]
 
 
 ## [3.26.2] - 2023-11-09
