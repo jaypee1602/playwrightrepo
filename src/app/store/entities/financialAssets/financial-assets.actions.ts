@@ -28,7 +28,7 @@ export const DeleteFinancialAssetImage = createAction(
 );
 
 export const DeleteFinancialAssetImageSuccess = createAction(
-  '[FinancialAssets API] Delete Financial Asset Image',
+  '[FinancialAssets API] Delete Financial Asset Image Success',
   props<{ financialAsset: FinancialAsset; successMessage: string }>(),
 );
 
