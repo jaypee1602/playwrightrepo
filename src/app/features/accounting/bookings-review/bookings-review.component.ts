@@ -79,6 +79,10 @@ export class BookingsReviewComponent implements OnInit {
 
   private perScrollPage = 4;
 
+  public lazyLoader = false;
+
+  private countRequest: number;
+
   constructor(
     private dialog: MatDialog,
     private infoUnitFacadeService: InfoUnitFacadeService,
@@ -271,6 +275,14 @@ export class BookingsReviewComponent implements OnInit {
     dateRange: { fromDate: Date; toDate: Date };
   }) {
     return this.journalEntryFacadeService.getFilteredJournalEntry(filters).pipe(
+      tap(() => {
+        if (this.lazyLoader) {
+          this.countRequest -= 1;
+          if (this.countRequest === 0) {
+            this.lazyLoader = false;
+          }
+        }
+      }),
       map((groups) =>
         Object.keys(groups).map((date) => ({
           date,
@@ -295,13 +307,20 @@ export class BookingsReviewComponent implements OnInit {
       });
   }
 
-  private getGroupedJournalEntriesDates(filters: {
-    refObjectId: number;
-    dateType: DateTypes;
-    statuses: string[];
-    dateRange: { fromDate: Date; toDate: Date };
-  }) {
+  private getGroupedJournalEntriesDates(
+    filters: {
+      refObjectId: number;
+      dateType: DateTypes;
+      statuses: string[];
+      dateRange: { fromDate: Date; toDate: Date };
+    },
+    fromLazy = false,
+  ) {
     const loadedAmount = this.loadLazyCount * this.perScrollPage;
+    this.countRequest = this.groupedYears.slice(loadedAmount, loadedAmount + this.perScrollPage).length;
+    if (fromLazy && this.countRequest > 0) {
+      this.lazyLoader = true;
+    }
     this.groupedYears.slice(loadedAmount, loadedAmount + this.perScrollPage).forEach((date) => {
       this.journalEntryFacadeService.loadJournalEntries({
         dateType: filters.dateType,
@@ -429,12 +448,17 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public loadLazy() {
-    this.getGroupedJournalEntriesDates({
-      refObjectId: this.refObjectId,
-      dateType: this.dateType,
-      statuses: this.filterStatus,
-      dateRange: this.dateRange,
-    });
+    if (!this.lazyLoader) {
+      this.getGroupedJournalEntriesDates(
+        {
+          refObjectId: this.refObjectId,
+          dateType: this.dateType,
+          statuses: this.filterStatus,
+          dateRange: this.dateRange,
+        },
+        true,
+      );
+    }
   }
 
   private resetScroll() {
