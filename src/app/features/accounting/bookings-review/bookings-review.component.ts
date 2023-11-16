@@ -213,6 +213,9 @@ export class BookingsReviewComponent implements OnInit {
     ])
       .pipe(untilDestroyed(this.editBookingDialogRef.componentInstance))
       .subscribe(([pJournalData, pPagination]) => {
+        if (!tabSelect) {
+          this.infoUnitFacadeService.deleteInfoUnit();
+        }
         this.selectedPagination = pPagination;
         const journalEntries = pJournalData
           ?.filter((item) => item.date === params.date)
