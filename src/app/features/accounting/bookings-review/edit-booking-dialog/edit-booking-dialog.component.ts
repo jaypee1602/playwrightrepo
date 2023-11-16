@@ -24,7 +24,7 @@ import {
   JournalEntryFacadeService,
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -90,18 +90,32 @@ export class EditBookingDialogComponent implements OnInit {
         this.editBookingDialogData.journalEntry.informationUnitId,
       );
       this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
+
+      this.paymentInstanceFacadeService
+        .getAllPaymentInstances()
+        .pipe(untilDestroyed(this))
+        .subscribe((paymentInstances) => {
+          this.editBookingDialogData.paymentInstances =
+            this.filterPaymentInstancesByDateType(paymentInstances);
+          this.editBookingDialogData = {
+            ...this.editBookingDialogData,
+            paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
+          };
+        });
     }
-    this.paymentInstanceFacadeService.getAllPaymentInstances().subscribe((paymentInstances) => {
-      this.editBookingDialogData.paymentInstances = this.filterPaymentInstancesByDateType(paymentInstances);
-      this.editBookingDialogData = {
-        ...this.editBookingDialogData,
-        paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
-      };
-    });
-    this.infoUnitFacadeService.getSelectedInfoUnit().subscribe((informationUnit) => {
-      this.editBookingDialogData = { ...this.editBookingDialogData, informationUnit: { ...informationUnit } };
-      this.partner = this.getPartner(informationUnit?.partnerId);
-    });
+    this.infoUnitFacadeService
+      .getSelectedInfoUnit()
+      .pipe(untilDestroyed(this))
+      .subscribe((informationUnit) => {
+        this.editBookingDialogData = {
+          ...this.editBookingDialogData,
+          informationUnit: this.editBookingDialogData.journalEntry.informationUnitId
+            ? { ...informationUnit }
+            : {},
+        };
+        this.partner = this.getPartner(informationUnit?.partnerId);
+      });
+
     const { refObjectId } = this.editBookingDialogData;
     this.accounts$ = this.getBookingAccounts(refObjectId);
     this.sourceTypes = JournalEntrySourceType;
