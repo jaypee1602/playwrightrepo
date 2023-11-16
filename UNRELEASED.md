@@ -3,7 +3,7 @@
 - chore: remove keycloak secret [remove-keycloak-secret]
 - fix: Language names should be translated [DWA-1116]
 - fix: typo in logout window [DWA-1109]
-- fix: scrollLazy load [DWA-1141]
+- fix: scrollLazy load [WEB-317]
 - fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
 - fix: unit names are not enforced to be unique [WEB-248]
 - feat: download BIG files [DWA-1101]
