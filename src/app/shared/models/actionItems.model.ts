@@ -9,11 +9,12 @@ export interface ActionItem {
   uuid: string;
   created: string;
   updated: string;
-  type: ActionItemsEnum;
+  actionItemType: ActionItemsEnum;
   description: string;
   bankConnectionId: number;
   bankConnectionName?: string;
   refObjectName?: string;
+  refObjectId?: number;
 }
 
 export enum ActionItemStatusType {

@@ -85,14 +85,14 @@ export class FormWizardComponent implements OnInit {
   }
 
   public onSaveRefObject() {
-    this.refObjectsApiService
-      .createRefObject(this.createRefObjectComponent.form.value)
-      .subscribe((refObject: RefObject) => {
+    this.refObjectsApiService.createRefObject(this.createRefObjectComponent.form.value).subscribe({
+      next: (refObject: RefObject) => {
         this.refObjectService.load();
         this.formWizardService.saveWizardRefObject(refObject);
         this.userService.getUserRights();
-      });
-    this.stepper.next();
+        this.stepper.next();
+      },
+    });
   }
 
   public onChangeProgress($event: StepperSelectionEvent) {
