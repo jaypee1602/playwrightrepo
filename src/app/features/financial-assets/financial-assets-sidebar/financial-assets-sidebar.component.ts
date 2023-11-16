@@ -285,7 +285,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   deleteImage() {
     if (this.profilePicture) {
       this.clearProfilePicture();
-    } else {
+    } else if (this.selectedAsset?.id) {
       this.financialAssetsFacadeService.deleteProfilePicture(this.selectedAsset.id);
     }
   }
