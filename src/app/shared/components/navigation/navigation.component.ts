@@ -5,7 +5,12 @@ import { Observable } from 'rxjs';
 import { UserService } from '@app/shared/services/local/user.service';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { routesList } from '@app/shared/constants';
-import { RefObjectService, TenantsService, ConfirmDialogService } from '@app/shared/services/local';
+import {
+  RefObjectService,
+  TenantsService,
+  ConfirmDialogService,
+  JournalEntryService,
+} from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { filter, map, withLatestFrom } from 'rxjs/operators';
@@ -49,6 +54,7 @@ export class NavigationComponent implements OnInit {
     private authFacadeService: AuthFacadeService,
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
+    private journalEntryService: JournalEntryService,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -112,6 +118,12 @@ export class NavigationComponent implements OnInit {
   public openWizardComponent(): void {
     if (this.isMyUserAdmin) {
       this.formWizardService.openWizardComponent();
+    }
+  }
+
+  loadLazy() {
+    if (this.routesList.bookingsReview === this.router.url.split('/')?.[2]) {
+      this.journalEntryService.eventScroll.next(true);
     }
   }
 }

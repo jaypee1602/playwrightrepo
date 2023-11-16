@@ -19,7 +19,7 @@ import {
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { UtilsService } from '@app/shared/services/local';
+import { JournalEntryService, UtilsService } from '@app/shared/services/local';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -75,21 +75,30 @@ export class BookingsReviewComponent implements OnInit {
 
   private selectedPagination: Paging;
 
+  private loadLazyCount = 0;
+
+  private perScrollPage = 4;
+
   constructor(
     private dialog: MatDialog,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
+    private journalEntryService: JournalEntryService,
   ) {}
 
   public ngOnInit(): void {
     this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
     this.isLoadingInfoUnits$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
+    this.journalEntryService.eventScroll.pipe(untilDestroyed(this)).subscribe(() => {
+      this.loadLazy();
+    });
   }
 
   public onSelectRefObject(refObjectId: number): void {
+    this.resetScroll();
     this.refObjectId = refObjectId;
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
@@ -111,6 +120,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
+    this.resetScroll();
     this.dateRange = {
       fromDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.fromDate),
       toDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.toDate),
@@ -132,6 +142,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public onFilterStatus(statuses: string[], refObjectId: number): void {
+    this.resetScroll();
     const { dateType, dateRange } = this;
     this.filterStatus = statuses;
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
@@ -277,17 +288,28 @@ export class BookingsReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((years) => {
         this.groupedYears = years;
-        this.groupedYears.forEach((date) => {
-          this.journalEntryFacadeService.loadJournalEntries({
-            dateType: filters.dateType,
-            refObjectId: filters.refObjectId,
-            statuses: this.filterStatus,
-            date,
-            page: 0,
-            size: 10,
-          });
-        });
+        this.getGroupedJournalEntriesDates(filters);
       });
+  }
+
+  private getGroupedJournalEntriesDates(filters: {
+    refObjectId: number;
+    dateType: DateTypes;
+    statuses: string[];
+    dateRange: { fromDate: Date; toDate: Date };
+  }) {
+    const loadedAmount = this.loadLazyCount * this.perScrollPage;
+    this.groupedYears.slice(loadedAmount, loadedAmount + this.perScrollPage).forEach((date) => {
+      this.journalEntryFacadeService.loadJournalEntries({
+        dateType: filters.dateType,
+        refObjectId: filters.refObjectId,
+        statuses: this.filterStatus,
+        date,
+        page: 0,
+        size: 10,
+      });
+    });
+    this.loadLazyCount += 1;
   }
 
   private mapForReview(journalEntries: JournalEntry[]) {
@@ -401,5 +423,18 @@ export class BookingsReviewComponent implements OnInit {
     }
 
     return false;
+  }
+
+  public loadLazy() {
+    this.getGroupedJournalEntriesDates({
+      refObjectId: this.refObjectId,
+      dateType: this.dateType,
+      statuses: this.filterStatus,
+      dateRange: this.dateRange,
+    });
+  }
+
+  private resetScroll() {
+    this.loadLazyCount = 0;
   }
 }
