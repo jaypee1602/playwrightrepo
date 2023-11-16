@@ -14,4 +14,5 @@
 - fix: wizard doesn't consider 'inUse' flag when assigning bank accounts [WEB-3]
 - feat: profile picture for financial assets [WEB-245]
 - fix: booking review: changes of USt year applies only after page refresh [WEB-34]
+- fix: workflow: saving position with empty brutto [WEB-190]
 - fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
