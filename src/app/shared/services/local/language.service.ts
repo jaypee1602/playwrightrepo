@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 import { TranslateService } from '@ngx-translate/core';
-import { LocalStoreService } from '.';
+import { LocalStoreService } from './local-store.service';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +9,7 @@ import { LocalStoreService } from '.';
 export class LanguageService {
   defaultLanguage = 'de';
 
-  constructor(private translate: TranslateService, private store: LocalStoreService) {}
+  constructor(private translate: TranslateService, private store: LocalStoreService) { }
 
   setCurrentLocale(): void {
     this.translate.setDefaultLang(this.defaultLanguage);
