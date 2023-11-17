@@ -157,7 +157,7 @@
         </ul>
         <div *ngIf="!(profilePictureUrl || selectedAsset?.imageURL)">
           <h1 translate class="documents-title">financialAssets.profilePicture</h1>
-          <div class="upload-zone" dragAndDrop (fileDropped)="onSelectProfile($event)">
+          <div class="upload-zone" dragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event)">
             <input
               type="file"
               #fileDropRef
