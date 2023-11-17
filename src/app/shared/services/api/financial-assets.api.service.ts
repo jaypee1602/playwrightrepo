@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import { map, shareReplay } from 'rxjs/operators';
 import { FinancialAsset } from '@app/shared/models';
 import { environment } from '../../../../environments/environment';
 
@@ -22,6 +22,17 @@ export class FinancialAssetsApiService {
     return this.http
       .get(`${environment.api().financialAssetsApi}`, { params })
       .pipe(map((data: { financialAssets: FinancialAsset[] }) => data.financialAssets));
+  }
+
+  uploadProfilePicture(file: File, financialAssetId: number): Observable<any> {
+    const fd = new FormData();
+
+    fd.append('source', 'WEB_UPLOAD');
+    fd.append('image', file, file.name);
+
+    return this.http
+      .put(`${environment.api().financialAssetsApi}/${financialAssetId}/upload-image`, fd)
+      .pipe(shareReplay(1));
   }
 
   createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): Observable<FinancialAsset> {
@@ -58,6 +69,12 @@ export class FinancialAssetsApiService {
   archiveFinancialAsset(financialAssetId: number): Observable<FinancialAsset> {
     return this.http
       .delete(`${environment.api().financialAssetsApi}/${financialAssetId}`)
+      .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
+  }
+
+  deleteFinancialAssetImage(financialAssetId: number): Observable<FinancialAsset> {
+    return this.http
+      .delete(`${environment.api().financialAssetsApi}/${financialAssetId}/delete-image`)
       .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
   }
 }
