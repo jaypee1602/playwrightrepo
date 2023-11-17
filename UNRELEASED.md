@@ -17,3 +17,4 @@
 - fix: workflow: saving position with empty brutto [WEB-190]
 - fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
 - fix: fix: booking review: preview of document is not displayed  [WEB-8]
+- tech:  --output-hashing=all [WEB-349]
