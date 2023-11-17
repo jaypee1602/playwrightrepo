@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "3.26.2",
+  "version": "3.26.3",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -12,8 +12,8 @@
     "test:ci": "jest --updateSnapshot --runInBand --coverage",
     "test:update": "jest -u",
     "test:coverage": "jest --coverage",
-    "build:prod": "ng build --build-optimizer --configuration production",
-    "build:prod-stats": "ng build --build-optimizer --configuration production --stats-json",
+    "build:prod": "ng build --build-optimizer --output-hashing=all --configuration production",
+    "build:prod-stats": "ng build --build-optimizer --build-optimizer --configuration production --stats-json",
     "bundle-report": "webpack-bundle-analyzer dist/do24/stats.json",
     "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/develop/src/docs/openapi-doc.yaml?token=GHSAT0AAAAAABKZIL5FLTCPLIXCBN4MPU4SYSYGGOA --output src/app/shared/models/openapi.ts",
     "docs:json": "npx compodoc --config projects/teal-ui/.compodocrc.json --exportFormat json",

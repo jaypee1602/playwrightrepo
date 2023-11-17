@@ -14,6 +14,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.3] - 2023-11-16
+### Fixed
+- fix: workflow: incorrect button label for revenue contracts and outgoing invoices [WEB-7]
+- fix: wizard doesn't consider 'inUse' flag when assigning bank accounts [WEB-3]
+- fix: unit names are not enforced to be unique [WEB-248]
+- fix: removed action items only disappear from the notification area after page refresh [WEB-330]
+- fix: booking review: preview of document is not displayed [WEB-8]
+- fix: workflow: saving position with empty brutto [WEB-190]
+- fix: booking review: changes of USt year applies only after page refresh [WEB-34]
+- fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
+
+
 ## [3.26.2] - 2023-11-09
 ### Fixed
 - fix: broken string in language selection prevents translation to be shown [WEB-332]
