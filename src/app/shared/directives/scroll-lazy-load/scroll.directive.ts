@@ -4,7 +4,7 @@ import { Directive, ElementRef, EventEmitter, HostListener, Input, Output } from
   selector: '[appLazyLoadScroll]',
 })
 export class LazyLoadScrollDirective {
-  @Input() threshold = 200;
+  @Input() threshold = 0;
 
   @Output() loadLazy = new EventEmitter<void>();
 

@@ -102,6 +102,10 @@ export class InfoUnitFacadeService {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadSelectedInfoUnit({ infoUnitId }));
   }
 
+  public deleteInfoUnit(): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitUnSelect());
+  }
+
   public infoUnitClearState(): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitsClearState());
   }

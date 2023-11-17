@@ -1,5 +1,4 @@
 import { Component, Input } from '@angular/core';
-import { EditBookingDialogData } from '@app/shared/models';
 import { InfoUnitService } from '@app/shared/services/local';
 
 @Component({
@@ -9,13 +8,13 @@ import { InfoUnitService } from '@app/shared/services/local';
 export class BookingFilePreviewComponent {
   public filePreviewUrl: string;
 
-  @Input() set editBookingDialogData(editBookingDialogData: EditBookingDialogData) {
-    if (editBookingDialogData?.informationUnit?.fileData?.id) {
-      this.infoUnitService
-        .getFilePreviewUrl(editBookingDialogData?.informationUnit?.fileData?.id)
-        .subscribe((url) => {
-          this.filePreviewUrl = url.fileURL;
-        });
+  @Input() set fileDataId(id: number) {
+    if (id) {
+      this.infoUnitService.getFilePreviewUrl(id).subscribe((url) => {
+        this.filePreviewUrl = url.fileURL;
+      });
+    } else {
+      this.filePreviewUrl = null;
     }
   }
 
