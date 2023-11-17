@@ -1,6 +1,6 @@
 import { map, distinctUntilChanged } from 'rxjs/operators';
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
 import isEqual from 'lodash/isEqual';
 
 import { Store } from '@ngrx/store';
@@ -22,6 +22,8 @@ declare interface JournalEntryQueryDescriptor {
 // should be removed and use  JournalEntryServiceFacadeService
 export class JournalEntryService {
   isLoadingJournalEntries$: Observable<boolean>;
+
+  eventScroll: Subject<boolean> = new Subject();
 
   journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
 

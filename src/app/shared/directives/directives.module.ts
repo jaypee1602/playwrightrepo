@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MaxInputValueDirective } from '@app/shared/directives/max-input-value/max-input-value.directive';
+import { LazyLoadScrollDirective } from '@app/shared/directives/scroll-lazy-load/scroll.directive';
 import { ValidationErrorDirective } from './validation-error/validation-error.directive';
 import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
 import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.directive';
@@ -26,6 +27,7 @@ const DIRECTIVES_TO_EXPORT = [
   ReactiveInputDirective,
   BookingReviewTagDirective,
   TooltipDirective,
+  LazyLoadScrollDirective,
 ];
 
 @NgModule({

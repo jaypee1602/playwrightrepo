@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: saving position with empty brutto [WEB-190]
 - fix: booking review: changes of USt year applies only after page refresh [WEB-34]
 - fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
+- fix: scrollLazy load [WEB-317]
 
 ### Added
 - tech: Remove cache for every newly generated Angular build [WEB-349]
