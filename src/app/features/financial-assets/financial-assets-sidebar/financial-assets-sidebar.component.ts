@@ -10,10 +10,11 @@ import {
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { NotificationService } from '@app/shared/services/local';
+import { ConfirmDialogService, NotificationService } from '@app/shared/services/local';
 import { Actions, ofType } from '@ngrx/effects';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
+import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -87,6 +88,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private uploadService: UploadService,
     private actions$: Actions,
     private notificationService: NotificationService,
+    private confirmDialogService: ConfirmDialogService,
+    private translateService: TranslateService,
   ) {}
 
   ngOnInit(): void {
@@ -286,7 +289,18 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     if (this.profilePicture) {
       this.clearProfilePicture();
     } else if (this.selectedAsset?.id) {
-      this.financialAssetsFacadeService.deleteProfilePicture(this.selectedAsset.id);
+      this.confirmDialogService
+        .open(
+          this.translateService.instant('financialAssets.confirmDeletePicture'),
+          this.translateService.instant('views.dialogues.confirmButtonLabel'),
+          this.translateService.instant('views.dialogues.cancelButtonLabel'),
+          'dialog-danger',
+        )
+        .subscribe((value) => {
+          if (value) {
+            this.financialAssetsFacadeService.deleteProfilePicture(this.selectedAsset.id);
+          }
+        });
     }
   }
 }
