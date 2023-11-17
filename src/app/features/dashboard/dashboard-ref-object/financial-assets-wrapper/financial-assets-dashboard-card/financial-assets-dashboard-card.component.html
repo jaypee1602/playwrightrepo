@@ -13,6 +13,18 @@
     </div>
   </div>
 
+  <div
+    *ngIf="financialAsset.imageURL"
+    class="financial-avatar"
+    [style.background-image]="'url('+financialAsset.imageURL+')'">
+  </div>
+  <div
+    *ngIf="!financialAsset.imageURL"
+    class="avatar-placeholder">
+    <i class="mi-image"></i>
+    <p translate>financialAssets.imagePlaceHolder</p>
+  </div>
+
   <div class="market">
     <span class="market-name" translate>financialAssets.currentMarketValue</span>
     <span class="market-value">{{ financialAsset.marketValue | localizedCurrency }}</span>

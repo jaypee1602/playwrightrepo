@@ -15,7 +15,7 @@
     </h2>
 
     <div class="actions">
-      <button 
+      <button
         *ngIf="!financialAsset?.archived"
         mat-icon-button class="btn icon-only"
         (click)="archiveFinancialAsset()"
@@ -27,6 +27,16 @@
         <i class="mi-edit"></i>
       </button>
     </div>
+  </div>
+    <div
+      *ngIf="financialAsset.imageURL"
+      class="financial-avatar"
+      [style.background-image]="'url('+financialAsset.imageURL+')'">
+    </div>
+  <div
+    *ngIf="!financialAsset.imageURL" class="avatar-placeholder">
+    <i class="mi-image"></i>
+    <p translate>financialAssets.imagePlaceHolder</p>
   </div>
   <div class="asset-card-body">
     <div class="body-item">

@@ -22,6 +22,21 @@ export const CreateFinancialAsset = createAction(
   props<{ financialAsset: FinancialAsset; refObjectId: number }>(),
 );
 
+export const DeleteFinancialAssetImage = createAction(
+  '[FinancialAssets API] Delete Financial Asset Image',
+  props<{ financialAssetId: number }>(),
+);
+
+export const DeleteFinancialAssetImageSuccess = createAction(
+  '[FinancialAssets API] Delete Financial Asset Image Success',
+  props<{ financialAsset: FinancialAsset; successMessage: string }>(),
+);
+
+export const DeleteFinancialAssetImageFail = createAction(
+  '[FinancialAssets API] Delete Financial Asset Image Fail',
+  props<{ error?: HttpErrorResponse }>(),
+);
+
 export const CreateFinancialAssetSuccess = createAction(
   '[FinancialAssets API] Create Financial Asset Success',
   props<{ financialAsset: FinancialAsset; successMessage: string }>(),
@@ -63,6 +78,9 @@ export const ArchiveFinancialAssetFail = createAction(
 );
 
 export const FinancialAssetsActions = {
+  DeleteFinancialAssetImage,
+  DeleteFinancialAssetImageSuccess,
+  DeleteFinancialAssetImageFail,
   FetchFinancialAssets,
   FetchFinancialAssetsSuccess,
   FetchFinancialAssetsFail,

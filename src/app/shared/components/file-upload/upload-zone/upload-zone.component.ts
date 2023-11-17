@@ -20,6 +20,8 @@ export class UploadZoneComponent {
 
   @Input() public filesState: Observable<UploadFileData>[];
 
+  @Input() public importContent: boolean;
+
   @Input() public compressImages: (images: File[]) => Promise<File[]>;
 
   @Output() changeFiles = new EventEmitter<File[]>();

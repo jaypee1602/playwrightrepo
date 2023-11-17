@@ -25,6 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: changes of USt year applies only after page refresh [WEB-34]
 - fix: dashboard: incorrect tooltips on Vermögensstruktur widget [WEB-175]
 - fix: scrollLazy load [WEB-317]
+- feat: profile picture for financial assets [WEB-245]
 
 ### Added
 - tech: Remove cache for every newly generated Angular build [WEB-349]

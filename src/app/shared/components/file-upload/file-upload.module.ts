@@ -27,6 +27,6 @@ import { DragAndDropDirective } from './upload-dialog/directives/drag-and-drop.d
     UploadButtonModule,
     TealUIModule,
   ],
-  exports: [FileUploadContainer, FinancialAssetsSelectComponent],
+  exports: [FileUploadContainer, FinancialAssetsSelectComponent, UploadZoneComponent, DragAndDropDirective],
 })
 export class FileUploadModule {}

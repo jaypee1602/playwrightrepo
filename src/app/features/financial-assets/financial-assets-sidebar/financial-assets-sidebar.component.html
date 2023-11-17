@@ -136,6 +136,45 @@
         </div>
         <!-- finAssetDocumentUpload end -->
 
+       <div *ngIf="profilePictureUrl || selectedAsset?.imageURL"
+            [style.background-image]="'url('+(profilePictureUrl || selectedAsset?.imageURL)+')'"
+            class="profile-picture">
+       </div>
+        <ul  *ngIf="profilePictureUrl || selectedAsset?.imageURL" class="profile-actions">
+          <li>
+            <input
+              type="file"
+              #fileDropRef
+              id="fileDropRef2"
+              [multiple]="false"
+              accept="image/*"
+              (change)="onSelectProfile($event.target.files)"/>
+            <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
+          </li>
+          <li (click)="deleteImage()">
+            <i class="mi-delete"></i><span translate>financialAssets.clearPicture</span>
+          </li>
+        </ul>
+        <div *ngIf="!(profilePictureUrl || selectedAsset?.imageURL)">
+          <h1 translate class="documents-title">financialAssets.profilePicture</h1>
+          <div class="upload-zone" dragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event)">
+            <input
+              type="file"
+              #fileDropRef
+              id="fileDropRef"
+              [multiple]="false"
+              accept="image/*"
+              (change)="onSelectProfile($event.target.files)"/>
+          <div class="upload-profile-picture">
+            <i class="mi-image"></i>
+            <span translate>financialAssets.uploadProfilePicture</span>
+            <p translate>financialAssets.suppoertedFormats</p>
+          </div>
+          </div>
+        </div>
+
+
+
       </div>
 
     </div>
