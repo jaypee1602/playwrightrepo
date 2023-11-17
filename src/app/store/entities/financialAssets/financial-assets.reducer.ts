@@ -51,6 +51,13 @@ const reducer = createReducer(
     isActionLoading: true,
     lastUpdatedFinancialAsset: null,
   })),
+  on(FinancialAssetsActions.DeleteFinancialAssetImageSuccess, (state, { financialAsset }) =>
+    adapter.upsertOne(financialAsset, {
+      ...state,
+      isActionLoading: false,
+      lastUpdatedFinancialAsset: financialAsset,
+    }),
+  ),
   on(FinancialAssetsActions.UpdateFinancialAssetSuccess, (state, { financialAsset }) =>
     adapter.upsertOne(financialAsset, {
       ...state,
