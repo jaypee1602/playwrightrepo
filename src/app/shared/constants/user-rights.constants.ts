@@ -2,6 +2,13 @@ import { UserPermissionsEnum, UserRefObjPermissionsEnum } from '@app/shared/mode
 
 export const RIGHTS_FOR_FILE_UPLOAD = [UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT];
 
+export const REF_OBJECT_PERMISSIONS_LIST = [
+  UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
+  UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT,
+  UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE,
+  UserRefObjPermissionsEnum.INFO_UNIT_APPROVE_PAYMENT,
+];
+
 // Specific permissions for reference objects
 export const RIGHTS_FOR_PRE_ASCERTAINMENT = [
   UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
