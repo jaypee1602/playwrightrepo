@@ -64,6 +64,5 @@ export const environment = {
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };

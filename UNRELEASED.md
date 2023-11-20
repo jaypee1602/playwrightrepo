@@ -1,11 +1,7 @@
-## Unreleased
-
-- feat: new organization chart [DWA-959]
+## Unreleased 
 - chore: remove keycloak secret [remove-keycloak-secret]
-- fix: matching: negative amounts should be displayed as negative on 'Zugeordnete Umsätze' [DWA-973]
-- removed: loading all infoUnits && paymentInstances [DWA-997]
-- fix: Move all hardcoded texts in i18n [DWA-1104]
-- fix: wizard: success message displayed without bank import [DWA-1138]
-- design: redesigned user page (and permissions) [DWA-879]
-- fix: fin asset: form file upload issues [DWA-1150]
-- fix: scrollLazy load [DWA-1141]
+- fix: Language names should be translated [DWA-1116]
+- fix: typo in logout window [DWA-1109]
+- fix: broken string in language selection prevents translation to be shown [WEB-332]
+- fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
+- fix: renew bank login action item only appears after page refresh [WEB-354]

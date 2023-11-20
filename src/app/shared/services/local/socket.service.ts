@@ -40,7 +40,7 @@ export class SocketService {
   }
 
   setUpWSQueueRenewBankLogin(): void {
-    this.rxStompService.watch('/queue/actionItems/renewBankLogin').subscribe((message: Message) => {
+    this.rxStompService.watch('/user/queue/actionItems/renewBankLogin').subscribe((message: Message) => {
       try {
         const response: ActionItemsWSResponse = JSON.parse(message.body);
         this.setActionItemStateWithSocketResponse(response);

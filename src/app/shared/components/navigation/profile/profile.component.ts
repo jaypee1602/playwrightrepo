@@ -3,6 +3,7 @@ import { routesList } from '@app/shared/constants';
 import { User } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local';
 import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'do-profile',
@@ -19,11 +20,19 @@ export class ProfileComponent implements OnInit {
   selectedLanguage: { code: string; name: string };
 
   languages = [
-    { code: 'de', name: 'German', flagSrc: '../../../../../assets/flags/de.png' },
-    { code: 'en', name: 'English', flagSrc: '../../../../../assets/flags/en.png' },
+    {
+      code: 'de',
+      name: this.translate.instant('languages.german'),
+      flagSrc: '../../../../../assets/flags/de.png',
+    },
+    {
+      code: 'en',
+      name: this.translate.instant('languages.english'),
+      flagSrc: '../../../../../assets/flags/en.png',
+    },
   ];
 
-  constructor(private storeService: LocalStoreService) {}
+  constructor(private storeService: LocalStoreService, private translate: TranslateService) {}
 
   ngOnInit() {
     if (this.storeService.getPersisted(STORED_LANGUAGE)) {
