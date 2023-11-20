@@ -181,6 +181,7 @@ export class BookingsReviewComponent implements OnInit {
             disableNextNavigation: this.isDisableNextNavigation(pagination, index),
             disablePrevNavigation: this.isDisablePRevNavigation(pagination, index),
             dateType: this.dateType,
+            paymentInstances: [],
           },
         });
         this.editBookingDialogRefCallbacks(refObjectId, date);
