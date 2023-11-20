@@ -14,6 +14,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.4] - 2023-11-20
+fix: hotfix manual booking modal
+
 ## [3.26.3] - 2023-11-16
 ### Fixed
 - fix: workflow: incorrect button label for revenue contracts and outgoing invoices [WEB-7]
