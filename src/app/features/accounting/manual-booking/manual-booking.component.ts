@@ -2,15 +2,15 @@ import { Observable } from 'rxjs';
 import { ChangeDetectorRef, Component, ElementRef } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
-  JournalEntry,
   CostCenter,
   DateTypes,
+  JournalEntry,
   JournalEntryStatus,
   NodeTypeIds,
   Paging,
   State,
 } from '@app/shared/models';
-import { ConfirmDialogService, JournalEntryService } from '@app/shared/services/local';
+import { ConfirmDialogService, JournalEntryService, UtilsService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
 import { getCostCenters1byRefObjectId, getCostCenters2byRefObjectId } from '@app/store/entities/costCenters';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
@@ -18,6 +18,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getJournalEntryPaging } from '@app/store/entities/journalEntries';
+import { JournalEntryFacadeService } from '@app/shared/services/facade';
 
 @UntilDestroy()
 @Component({
@@ -66,16 +67,24 @@ export class ManualBookingComponent {
 
   dateType = DateTypes.serviceDateStart;
 
+  private page: number;
+
+  private size: number;
+
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private journalEntryService: JournalEntryService,
+    private journalEntryFacadeService: JournalEntryFacadeService,
     private el: ElementRef,
     private changeRef: ChangeDetectorRef,
+    private utilsService: UtilsService,
   ) {
     journalEntryService.isLoadingJournalEntries$.pipe(untilDestroyed(this)).subscribe((isLoading) => {
       this.isLoading = isLoading;
     });
+    this.journalEntries$ = this.journalEntryFacadeService.getAllJournalEntries();
+    this.paging$ = this.store.select(getJournalEntryPaging);
   }
 
   upsertJournalEntry(journalEntry: JournalEntry): void {
@@ -93,8 +102,6 @@ export class ManualBookingComponent {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
       this.loadJournalEntries(id);
-      this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
-      this.paging$ = this.store.select(getJournalEntryPaging);
     }
     this.isRefObjectTypePerson = refObject?.nodeType === NodeTypeIds.RefPerson;
     this.selectedRefObjectType = refObject.nodeType;
@@ -145,10 +152,13 @@ export class ManualBookingComponent {
   onFilter(filterValue): void {
     const { statusId } = this.filterValues;
     this.filterValues = { ...filterValue, statusId };
+    console.warn(filterValue);
+    this.loadJournalEntries(this.selectedRefObjectId);
   }
 
   onChangeStatus(statusId: string): void {
     this.filterValues = { ...this.filterValues, statusId };
+    this.loadJournalEntries(this.selectedRefObjectId);
   }
 
   onChangeDateType(dateType: DateTypes): void {
@@ -156,14 +166,21 @@ export class ManualBookingComponent {
   }
 
   onPaginate({ page, size }): void {
-    this.loadJournalEntries(this.selectedRefObjectId, page, size);
+    this.page = page;
+    this.size = size;
+    this.loadJournalEntries(this.selectedRefObjectId);
   }
 
-  loadJournalEntries(refObjectId: number, page?: number, size?: number) {
-    this.journalEntryService.loadJournalEntries({
+  loadJournalEntries(refObjectId: number, page = this.page, size = this.size) {
+    console.warn(this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.fromDate]));
+    this.journalEntryFacadeService.loadJournalEntriesPaginated({
       refObjectId,
       page: page || 0,
       size: size || 20,
+      statuses: this.filterValues[FilterNames.statusId] ? [this.filterValues[FilterNames.statusId]] : null,
+      dateType: this.dateType,
+      fromDate: this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.fromDate]),
+      toDate: this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.toDate]),
     });
   }
 }

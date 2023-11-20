@@ -152,6 +152,7 @@ export class JournalEntriesGridComponent {
   }
 
   setPagination(length: number, pageIndex: number, pageSize: number): void {
+    console.warn(length, pageIndex, pageSize);
     this.length = length;
     this.pageIndex = pageIndex;
     this.pageSize = pageSize;
