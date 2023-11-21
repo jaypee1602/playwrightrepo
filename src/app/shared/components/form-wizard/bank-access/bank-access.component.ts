@@ -30,6 +30,8 @@ export class BankAccessComponent implements OnInit {
 
   public filteredUsersList: User[] = [];
 
+  public usersAndBanks: Record<string, BankAccount[]> = {};
+
   constructor(
     public formWizardService: FormWizardService,
     public userService: UserService,
@@ -56,15 +58,23 @@ export class BankAccessComponent implements OnInit {
     this.listedData[i] = [...this.listedData[i]];
   }
 
-  onSelectPaymentAccount(bankAccount: BankAccount, id: number, i: number) {
-    if (bankAccount) {
-      const existingItem = this.userBankAccounts.find((item) => item.userId === id);
-      const newData = { userId: id, accountIds: [bankAccount.id] };
-      if (existingItem) {
-        existingItem.accountIds.push(bankAccount.id);
-      } else {
-        this.userBankAccounts.push(newData);
-      }
+  public removePaymentAccount(userId: number, accountId: number): void {
+    this.usersAndBanks[userId] = this.usersAndBanks[userId].filter(
+      (bankAccount) => bankAccount.id !== accountId,
+    );
+
+    this.checkAndRemoveBankAccount(userId);
+  }
+
+  public setPaymentAccountsToUser(bankAccounts: BankAccount[], userId: number): void {
+    this.usersAndBanks[userId] = bankAccounts;
+
+    this.checkAndRemoveBankAccount(userId);
+  }
+
+  private checkAndRemoveBankAccount(userId: number): void {
+    if (!this.usersAndBanks[userId]?.length) {
+      delete this.usersAndBanks[userId];
     }
   }
 }
