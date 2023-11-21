@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
-import { State, User, UserRights } from '@app/shared/models';
+import { BankAccount, State, User, UserPermissionsEnum, UserRights } from '@app/shared/models';
 import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Store } from '@ngrx/store';
 
-import { REF_OBJECT_PERMISSIONS_LIST, USER_RIGHTS } from '@app/shared/constants';
+import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
 import { UsersActions, getUsersAll, getUsersIsLoading, userUpdateLoading } from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
@@ -118,18 +118,26 @@ export class UserService {
     });
   }
 
-  userRightsBank(userRights: UserRights[], permissionData) {
-    permissionData.map((permission) =>
-      userRights
-        .filter((userRight) => userRight.userId === permission.userId)[0]
-        .paymentAccountRights.filter((paymentAccountRight) =>
-          permission.accountIds.includes(paymentAccountRight.paymentAccountId),
-        )
-        .map((item) => {
-          item.permissions = [...USER_RIGHTS]; // eslint-disable-line no-param-reassign
-          return item;
-        }),
-    );
-    return userRights;
+  userRightsBank(
+    userRights: UserRights[],
+    userIds: number[],
+    usersWithPermissions: Record<string, BankAccount[]>,
+  ): UserRights[] {
+    return userRights.map((userRight) => {
+      if (userIds.includes(userRight.userId)) {
+        const userPermissions = usersWithPermissions[userRight.userId];
+        if (userPermissions) {
+          // eslint-disable-next-line no-param-reassign
+          userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
+            return {
+              paymentAccountId: bankAccount.id,
+              paymentAccountType: bankAccount.accountType,
+              permissions: [UserPermissionsEnum.READ],
+            };
+          });
+        }
+      }
+      return userRight;
+    });
   }
 }

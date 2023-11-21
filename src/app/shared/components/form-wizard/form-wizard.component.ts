@@ -160,15 +160,20 @@ export class FormWizardComponent implements OnInit {
   }
 
   onBankAccessForUser() {
-    if (this.bankAccessComponent.userBankAccounts.length > 0) {
-      this.store.dispatch(
-        UsersActions.BatchUsersRightsUpdate({
-          rightsForUsers: this.userService.userRightsBank(
-            this.createUser.originalUsersRights,
-            this.bankAccessComponent.userBankAccounts,
-          ),
-        }),
+    const isSelectedPermissions = Boolean(Object.keys(this.bankAccessComponent.usersAndBanks).length);
+
+    if (isSelectedPermissions) {
+      const selectedUsers = Object.keys(this.bankAccessComponent.usersAndBanks).map((userId) =>
+        Number(userId),
       );
+
+      const rightsForUsers = this.userService.userRightsBank(
+        this.createUser.originalUsersRights,
+        selectedUsers,
+        this.bankAccessComponent.usersAndBanks,
+      );
+
+      this.store.dispatch(UsersActions.BatchUsersRightsUpdate({ rightsForUsers }));
     } else {
       this.formWizardService.setStep(this.wizardStep.end);
     }

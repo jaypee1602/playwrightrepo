@@ -7,3 +7,4 @@
 - fix: renew bank login action item only appears after page refresh [WEB-354]
 - fix: wizard: giving user permission to refObject [WEB-274]
 - fix: manula booking server side pagination [WEB-341]
+- fix: wizard: giving user read permission for bank is not saved [WEB-343]
