@@ -10,6 +10,7 @@ export const getJournalEntriesState = createSelector(
 );
 
 export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
+export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, (state) => state.isLoading);
 export const getJournalEntriesExportContainersIsLoading = createSelector(
   getJournalEntriesState,
@@ -27,7 +28,6 @@ export const getIsLoadingAssignedJournalEntry = createSelector(
   getJournalEntriesState,
   (state) => state.isLoadingAssignedJournalEntry,
 );
-export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 
 export const getJournalEntryPagingByDate = (date) =>
   createSelector(getJournalEntriesState, (state) => {

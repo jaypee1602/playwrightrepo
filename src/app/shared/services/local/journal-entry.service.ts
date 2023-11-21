@@ -39,10 +39,6 @@ export class JournalEntryService {
     return this.loadJournalEntries({ refObjectId });
   }
 
-  loadJournalEntriesByInfoUnitId(infoUnitId: number): void {
-    this.loadJournalEntries({ infoUnitId });
-  }
-
   loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor): void {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
   }
