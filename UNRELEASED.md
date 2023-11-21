@@ -6,3 +6,4 @@
 - fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
 - fix: renew bank login action item only appears after page refresh [WEB-354]
 - fix: wizard: giving user permission to refObject [WEB-274]
+- fix: manula booking server side pagination [WEB-341]

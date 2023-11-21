@@ -130,6 +130,26 @@ export class JournalEntriesEffects {
     ),
   );
 
+  JournalEntriesLoadPaginated$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.JournalEntriesLoadPaginated),
+      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses }) => {
+        return this.journalEntriesApiService
+          .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses)
+          .pipe(
+            map(({ journalEntries, pageable }) => {
+              return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
+                journalEntries,
+                pageable,
+                date,
+              });
+            }),
+            catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
+          );
+      }),
+    ),
+  );
+
   createJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.CreateNewJournalEntries),

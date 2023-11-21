@@ -52,6 +52,23 @@ export class JournalEntryFacadeService {
     );
   }
 
+  public loadJournalEntriesPaginated(
+    queryDescriptor: {
+      fromDate: string;
+      dateType: DateTypes;
+      size: number;
+      toDate: string;
+      refObjectId: number;
+      statuses: string[];
+      page: number;
+    },
+    clearGroup = false,
+  ): void {
+    this.store.dispatch(
+      EntityActions.JournalEntriesActions.JournalEntriesLoadPaginated({ ...queryDescriptor, clearGroup }),
+    );
+  }
+
   public removeJournalEntriesByGroupDate(date: string): void {
     this.store.dispatch(EntityActions.JournalEntriesActions.RemoveJournalEntriesByGroupDate({ date }));
   }
