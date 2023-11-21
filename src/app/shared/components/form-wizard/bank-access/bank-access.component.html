@@ -12,12 +12,11 @@
         </div>
         <mat-form-field class="selector full-width-field" hideRequiredMarker [floatLabel]="true" appearance="outline">
           <mat-label translate>wizard.step3.selectLabel</mat-label>
-          <mat-select multiple [(value)]="listedData[i]">
+          <mat-select multiple [(value)]="listedData[i]" (selectionChange)="setPaymentAccountsToUser($event?.value, user.id)">
             <mat-option
               *ngFor="let account of (paymentAccounts$ | async)"
               [value]="account"
               class="mat-option-custom wizard-data-select"
-              (onSelectionChange)="onSelectPaymentAccount(account, user.id, i)"
             >
               <div class="wizard-data-list with-p-top">
                 <p class="title">{{ account.name }}</p>
@@ -29,7 +28,7 @@
         </mat-form-field>
         <div *ngIf="listedData[i]" class="wizard-selected-items">
           <div *ngFor="let account of listedData[i];let index = index" class="data-wrapper">
-            <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(i, index)"></i>
+            <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(i, index); removePaymentAccount(user.id, account.id)"></i>
             <div class="wizard-data-list">
               <p class="title">{{ account.name }}</p>
               <p class="description">{{ account.iban }}</p>
