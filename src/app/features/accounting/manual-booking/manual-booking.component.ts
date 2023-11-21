@@ -152,7 +152,6 @@ export class ManualBookingComponent {
   onFilter(filterValue): void {
     const { statusId } = this.filterValues;
     this.filterValues = { ...filterValue, statusId };
-    console.warn(filterValue);
     this.loadJournalEntries(this.selectedRefObjectId);
   }
 
@@ -172,7 +171,6 @@ export class ManualBookingComponent {
   }
 
   loadJournalEntries(refObjectId: number, page = this.page, size = this.size) {
-    console.warn(this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.fromDate]));
     this.journalEntryFacadeService.loadJournalEntriesPaginated({
       refObjectId,
       page: page || 0,
