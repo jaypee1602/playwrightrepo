@@ -10,3 +10,4 @@
 - fix: manula booking server side pagination [WEB-341]
 - fix: wizard: giving user read permission for bank is not saved [WEB-343]
 - design: redesigned user page (and permissions): user dropdown update [WEB-250]
+- fix: wizard: shows 'bank import successful' message even without importing a bank [WEB-335]
