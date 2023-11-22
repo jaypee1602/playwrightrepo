@@ -27,6 +27,8 @@ export class UsersSelectContainer {
 
   @Input() usersRights: UserRights[];
 
+  @Input() exceptionUserIds: number[];
+
   @Input() showWithoutAdminUsers = false;
 
   @Output() selectUsers = new EventEmitter<User[] | User>();
