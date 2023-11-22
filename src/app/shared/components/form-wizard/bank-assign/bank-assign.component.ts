@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
 import { getPaymentsAll } from '@app/store/entities/payments';
@@ -14,6 +14,8 @@ import { Store } from '@ngrx/store';
   styleUrls: ['./bank-assign.component.scss'],
 })
 export class BankAssignComponent implements OnInit {
+  @Input() bankImportButtonIsTriggered = false;
+
   @Output() assignBankAccounts = new EventEmitter();
 
   public readonly messageTypes = MessageTypes;
@@ -28,6 +30,13 @@ export class BankAssignComponent implements OnInit {
 
   get getSelectedAccounts(): BankAccount[] | null {
     return this.accountsForm.get('bankAccounts').value;
+  }
+
+  get bankImportNotificationState(): boolean {
+    return (
+      this.bankImportButtonIsTriggered ||
+      (!this.bankImportButtonIsTriggered && this.filteredPaymentAccounts?.length === 0)
+    );
   }
 
   constructor(
