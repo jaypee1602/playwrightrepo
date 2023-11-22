@@ -9,3 +9,4 @@
 - fix: booking review: can't review manual booking [WEB-333]
 - fix: manula booking server side pagination [WEB-341]
 - fix: wizard: giving user read permission for bank is not saved [WEB-343]
+- design: redesigned user page (and permissions): user dropdown update [WEB-250]
