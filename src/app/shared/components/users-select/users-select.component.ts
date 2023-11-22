@@ -29,6 +29,8 @@ export class UsersSelectComponent {
 
   @Input() appearance: MatFormFieldAppearance;
 
+  @Input() exceptionUserIds: number[];
+
   @Input() showWithoutAdminUsers = false;
 
   @Input() set openChanges(openChanges: Subject<string>) {
@@ -46,15 +48,20 @@ export class UsersSelectComponent {
   @Output() selectUsers = new EventEmitter<User[] | User>();
 
   get filteredUsersList(): User[] {
+    const isExceptionUser = (user: User) => !this.exceptionUserIds?.includes(user.id);
+
     if (this.showWithoutAdminUsers) {
-      const result = this.users.filter((user) => {
+      return this.users.filter((user) => {
+        if (isExceptionUser(user)) {
+          return false;
+        }
+
         const userRights = this.usersRights.find((right) => right.userId === user.id);
         return !userRights?.roles.includes(UserRole.ADMIN);
       });
-      return result;
     }
 
-    return this.users;
+    return this.users.filter((user) => isExceptionUser(user));
   }
 
   onSelectUsers(userIds: number[] | number): void {

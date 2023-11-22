@@ -43,7 +43,7 @@
     </div>
 
     <do-users-select-container appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
-      [selectedUserIds]="selectedUserId" (selectUsers)="selectUser($event?.id)">
+      [selectedUserIds]="selectedUserId" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
     </do-users-select-container>
 
   </form>
