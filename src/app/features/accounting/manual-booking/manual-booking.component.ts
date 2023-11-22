@@ -89,7 +89,7 @@ export class ManualBookingComponent {
 
   upsertJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry?.id) {
-      this.journalEntryService.updateJournalEntries([journalEntry]);
+      this.journalEntryFacadeService.updateJournalEntries([journalEntry]);
     } else {
       this.journalEntryService.createJournalEntryByRefObjectId(journalEntry, this.selectedRefObjectId);
     }

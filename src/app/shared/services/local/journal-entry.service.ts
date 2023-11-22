@@ -89,14 +89,6 @@ export class JournalEntryService {
     });
   }
 
-  updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
-    return this.store.dispatch(
-      EntityActions.JournalEntriesActions.UpdateJournalEntries({
-        journalEntries,
-      }),
-    );
-  }
-
   deleteJournalEntries(entryIds: number[], notify = false): Promise<boolean> {
     return new Promise((resolve) => {
       this.store.dispatch(
