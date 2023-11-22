@@ -122,6 +122,13 @@ export class EditBookingDialogComponent implements OnInit {
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.isLoadingPayments = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
+    this.journalEntryFacadeService
+      .getJournalEntryById(this.editBookingDialogData.journalEntry.id)
+      .subscribe((journalEntry) => {
+        if (journalEntry) {
+          this.editBookingDialogData.journalEntry = journalEntry;
+        }
+      });
   }
 
   private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {

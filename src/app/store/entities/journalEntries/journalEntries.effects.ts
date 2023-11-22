@@ -210,12 +210,13 @@ export class JournalEntriesEffects {
   updateJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntries),
-      switchMap(({ journalEntries }) =>
+      switchMap(({ journalEntries, manualBooking }) =>
         this.journalEntriesApiService.updateJournalEntries(journalEntries).pipe(
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
               successMessage: 'Journal Entries updated Successfully',
+              manualBooking,
             }),
           ),
           catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),
@@ -227,11 +228,15 @@ export class JournalEntriesEffects {
   onUpdateJournalEntriesSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
-      map(({ journalEntries }) =>
-        paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
-          informationUnitId: journalEntries[0]?.informationUnitId,
-        }),
-      ),
+      mergeMap(({ journalEntries, manualBooking }) => {
+        if (!manualBooking) {
+          const action = paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
+            informationUnitId: journalEntries[0]?.informationUnitId,
+          });
+          return of(action);
+        }
+        return of();
+      }),
     ),
   );
 

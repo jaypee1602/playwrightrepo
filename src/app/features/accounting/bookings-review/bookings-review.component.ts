@@ -345,6 +345,7 @@ export class BookingsReviewComponent implements OnInit {
             : JournalEntryStatus.CREATED;
         return {
           id: journalEntry.id,
+          sourceType: journalEntry.sourceType,
           status,
         };
       });

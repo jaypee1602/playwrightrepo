@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { DateTypes, JournalEntry, Paging, State } from '@app/shared/models';
+import { DateTypes, JournalEntry, JournalEntrySourceType, Paging, State } from '@app/shared/models';
 
 import { EntityActions } from '@app/store/entities';
 import { Observable } from 'rxjs/internal/Observable';
@@ -11,6 +11,7 @@ import {
   getFilteredJournalEntry,
   getJournalEntryPagingByDate,
   getJournalEntryGroupedByDate,
+  getJournalEntryById,
 } from '@app/store/entities/journalEntries';
 import { JournalEntriesApiService } from '@app/shared/services/api';
 
@@ -36,6 +37,10 @@ export class JournalEntryFacadeService {
 
   public getJournalEntryGroupedPagination(date): Observable<Paging> {
     return this.store.select(getJournalEntryPagingByDate(date));
+  }
+
+  public getJournalEntryById(id: number): Observable<JournalEntry> {
+    return this.store.select(getJournalEntryById(id));
   }
 
   public getJournalEntriesByDate(date, dateType): Observable<JournalEntry[]> {
@@ -100,9 +105,11 @@ export class JournalEntryFacadeService {
   }
 
   updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
+    const manualBooking = journalEntries[0].sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     return this.store.dispatch(
       EntityActions.JournalEntriesActions.UpdateJournalEntries({
         journalEntries,
+        manualBooking,
       }),
     );
   }
