@@ -18,6 +18,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
+import { BankImportComponent } from './bank-import/bank-import.component';
 import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
 
 @UntilDestroy()
@@ -33,6 +34,8 @@ export class FormWizardComponent implements OnInit {
 
   @ViewChild('bankAssignComponent') bankAssignComponent: BankAssignComponent;
 
+  @ViewChild('bankImportComponent') bankImportComponent: BankImportComponent;
+
   @ViewChild('createUser') createUser: CreateUserComponent;
 
   @ViewChild('bankAccessComponent') bankAccessComponent: BankAccessComponent;
@@ -46,6 +49,10 @@ export class FormWizardComponent implements OnInit {
   public paymentAccounts = [];
 
   public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
+
+  get bankImportButtonIsTriggered(): boolean {
+    return this.bankImportComponent?.bankImportButtonIsTriggered;
+  }
 
   constructor(
     public formWizardService: FormWizardService, // eslint-disable-line

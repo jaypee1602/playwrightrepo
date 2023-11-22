@@ -32,6 +32,7 @@
       <cdk-step [label]="'wizard.importBank' | translate">
         <ng-container>
           <do-bank-import
+            #bankImportComponent
             [paymentAccounts]="paymentAccounts"
             (banksAreImporting)="showActionButtonsOnBankImport = !$event"
             (bankImportIsDone)="onBankImportDone($event)"
@@ -50,7 +51,11 @@
       </cdk-step>
       <cdk-step [label]="'wizard.assignBanks' | translate">
         <ng-container>
-          <do-bank-assign #bankAssignComponent (assignBankAccounts)="this.stepper.next()"></do-bank-assign>
+          <do-bank-assign
+            #bankAssignComponent
+            [bankImportButtonIsTriggered]="bankImportButtonIsTriggered"
+            (assignBankAccounts)="this.stepper.next()"
+          ></do-bank-assign>
 
           <div class="buttons-wrapper">
             <button type="button" class="btn btn--secondary" (click)="this.stepper.previous()" translate>

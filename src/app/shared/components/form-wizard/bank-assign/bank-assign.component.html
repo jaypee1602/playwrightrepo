@@ -1,6 +1,7 @@
 <div class="wrapper">
   <div class="success">
     <do-messages
+      *ngIf="bankImportNotificationState"
       [messageType]="filteredPaymentAccounts?.length > 0 ? messageTypes.Success : messageTypes.Warning"
       [withIcon]="true"
       [description]="
