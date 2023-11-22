@@ -51,7 +51,7 @@ export class UsersSelectComponent {
     const isExceptionUser = (user: User) => !this.exceptionUserIds?.includes(user.id);
 
     if (this.showWithoutAdminUsers) {
-      return this.users.filter((user) => {
+      return this.users?.filter((user) => {
         if (isExceptionUser(user)) {
           return false;
         }
@@ -61,7 +61,7 @@ export class UsersSelectComponent {
       });
     }
 
-    return this.users.filter((user) => isExceptionUser(user));
+    return this.users?.filter((user) => isExceptionUser(user));
   }
 
   onSelectUsers(userIds: number[] | number): void {
