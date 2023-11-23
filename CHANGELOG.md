@@ -17,6 +17,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.26.5] - 2023-11-23
 ### Fixed
 - fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
+- fix: booking review: can't review manual booking [WEB-333]
+- fix: error message appears after updating manual booking entry [WEB-10]
+
 
 ## [3.26.4] - 2023-11-20
 ### Fixed

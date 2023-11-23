@@ -18,6 +18,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getJournalEntryPaging } from '@app/store/entities/journalEntries';
+import { JournalEntryFacadeService } from '@app/shared/services/facade';
 
 @UntilDestroy()
 @Component({
@@ -70,6 +71,7 @@ export class ManualBookingComponent {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private journalEntryService: JournalEntryService,
+    private journalEntryFacadeService: JournalEntryFacadeService,
     private el: ElementRef,
     private changeRef: ChangeDetectorRef,
   ) {
@@ -80,7 +82,7 @@ export class ManualBookingComponent {
 
   upsertJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry?.id) {
-      this.journalEntryService.updateJournalEntries([journalEntry]);
+      this.journalEntryFacadeService.updateJournalEntries([journalEntry]);
     } else {
       this.journalEntryService.createJournalEntryByRefObjectId(journalEntry, this.selectedRefObjectId);
     }
