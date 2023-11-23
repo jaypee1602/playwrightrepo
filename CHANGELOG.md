@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.5] - 2023-11-23
+### Fixed
+- fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
+
 ## [3.26.4] - 2023-11-20
 ### Fixed
  - fix: hotfix manual booking modal
