@@ -2,6 +2,35 @@ import { createAction, props } from '@ngrx/store';
 import { JournalEntryExportContainer, JournalEntry, Paging } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
+export const JournalEntriesLoadPaginated = createAction(
+  '[Journal Entries API] Load Paginated JournalEntries',
+  props<{
+    infoUnitId?: number;
+    refObjectId?: number;
+    page?: number;
+    size?: number;
+    date?: string;
+    dateType?: string;
+    clearGroup?: boolean;
+    statuses?: string[];
+  }>(),
+);
+
+export const JournalEntriesLoadPaginatedSuccess = createAction(
+  '[Journal Entries API] Load JournalEntries Paginated Success',
+  props<{
+    journalEntries: JournalEntry[];
+    pageable?: Paging;
+    infoUnitId?: number;
+    refObjectId?: number;
+    date?: string;
+  }>(),
+);
+
+export const JournalEntriesLoadPaginatedFail = createAction(
+  '[Journal Entries API] Load JournalEntries Paginated Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 export const JournalEntriesLoad = createAction(
   '[Journal Entries API] Load JournalEntries',
   props<{
@@ -188,6 +217,9 @@ export const GetJournalEntryByIdFail = createAction(
 );
 
 export const JournalEntriesActions = {
+  JournalEntriesLoadPaginated,
+  JournalEntriesLoadPaginatedSuccess,
+  JournalEntriesLoadPaginatedFail,
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,
   JournalEntriesLoadFail,
