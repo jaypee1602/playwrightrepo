@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: wizard: giving user permission to refObject [WEB-274]
 - fix: wizard: giving user read permission for bank is not saved [WEB-343]
 - fix: redesigned user page (and permissions): user dropdown update [WEB-250]
+- fix: wizard: shows 'bank import successful' message even without importing a bank [WEB-335]
 
 
 ## [3.26.4] - 2023-11-20

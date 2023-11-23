@@ -41,6 +41,8 @@ export class BankImportComponent implements OnInit {
 
   public bankImportStep = BankImportSteps.initial;
 
+  public bankImportButtonIsTriggered = false;
+
   constructor(public formWizardService: FormWizardService) {}
 
   ngOnInit(): void {
@@ -69,6 +71,7 @@ export class BankImportComponent implements OnInit {
   }
 
   public onBankImport(): void {
+    this.bankImportButtonIsTriggered = true;
     this.formWizardService.banksAreImporting$.next(true);
     this.setBankImprtingStepState();
     this.setBankImportingStateInStore();
