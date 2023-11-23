@@ -22,6 +22,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: manual booking server side pagination [WEB-341]
 - fix: wizard: giving user permission to refObject [WEB-274]
 - fix: wizard: giving user read permission for bank is not saved [WEB-343]
+- fix: redesigned user page (and permissions): user dropdown update [WEB-250]
+
 
 ## [3.26.4] - 2023-11-20
 ### Fixed
