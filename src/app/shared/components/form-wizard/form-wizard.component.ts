@@ -18,6 +18,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { first } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
+import { BankImportComponent } from './bank-import/bank-import.component';
 import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
 
 @UntilDestroy()
@@ -33,6 +34,8 @@ export class FormWizardComponent implements OnInit {
 
   @ViewChild('bankAssignComponent') bankAssignComponent: BankAssignComponent;
 
+  @ViewChild('bankImportComponent') bankImportComponent: BankImportComponent;
+
   @ViewChild('createUser') createUser: CreateUserComponent;
 
   @ViewChild('bankAccessComponent') bankAccessComponent: BankAccessComponent;
@@ -46,6 +49,10 @@ export class FormWizardComponent implements OnInit {
   public paymentAccounts = [];
 
   public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
+
+  get bankImportButtonIsTriggered(): boolean {
+    return this.bankImportComponent?.bankImportButtonIsTriggered;
+  }
 
   constructor(
     public formWizardService: FormWizardService, // eslint-disable-line
@@ -160,15 +167,20 @@ export class FormWizardComponent implements OnInit {
   }
 
   onBankAccessForUser() {
-    if (this.bankAccessComponent.userBankAccounts.length > 0) {
-      this.store.dispatch(
-        UsersActions.BatchUsersRightsUpdate({
-          rightsForUsers: this.userService.userRightsBank(
-            this.createUser.originalUsersRights,
-            this.bankAccessComponent.userBankAccounts,
-          ),
-        }),
+    const isSelectedPermissions = Boolean(Object.keys(this.bankAccessComponent.usersAndBanks).length);
+
+    if (isSelectedPermissions) {
+      const selectedUsers = Object.keys(this.bankAccessComponent.usersAndBanks).map((userId) =>
+        Number(userId),
       );
+
+      const rightsForUsers = this.userService.userRightsBank(
+        this.createUser.originalUsersRights,
+        selectedUsers,
+        this.bankAccessComponent.usersAndBanks,
+      );
+
+      this.store.dispatch(UsersActions.BatchUsersRightsUpdate({ rightsForUsers }));
     } else {
       this.formWizardService.setStep(this.wizardStep.end);
     }

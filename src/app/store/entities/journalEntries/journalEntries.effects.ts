@@ -130,6 +130,26 @@ export class JournalEntriesEffects {
     ),
   );
 
+  JournalEntriesLoadPaginated$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.JournalEntriesLoadPaginated),
+      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses }) => {
+        return this.journalEntriesApiService
+          .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses)
+          .pipe(
+            map(({ journalEntries, pageable }) => {
+              return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
+                journalEntries,
+                pageable,
+                date,
+              });
+            }),
+            catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
+          );
+      }),
+    ),
+  );
+
   createJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.CreateNewJournalEntries),
@@ -190,12 +210,13 @@ export class JournalEntriesEffects {
   updateJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntries),
-      switchMap(({ journalEntries }) =>
+      switchMap(({ journalEntries, manualBooking }) =>
         this.journalEntriesApiService.updateJournalEntries(journalEntries).pipe(
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
               successMessage: 'Journal Entries updated Successfully',
+              manualBooking,
             }),
           ),
           catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),
@@ -207,11 +228,15 @@ export class JournalEntriesEffects {
   onUpdateJournalEntriesSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
-      map(({ journalEntries }) =>
-        paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
-          informationUnitId: journalEntries[0]?.informationUnitId,
-        }),
-      ),
+      mergeMap(({ journalEntries, manualBooking }) => {
+        if (!manualBooking) {
+          const action = paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
+            informationUnitId: journalEntries[0]?.informationUnitId,
+          });
+          return of(action);
+        }
+        return of();
+      }),
     ),
   );
 

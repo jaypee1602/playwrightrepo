@@ -51,6 +51,13 @@ const reducer = createReducer(
       ],
     }),
   ),
+  on(JournalEntriesActions.JournalEntriesLoadPaginatedSuccess, (state, { journalEntries, pageable }) =>
+    adapter.setAll(journalEntries, {
+      ...state,
+      isLoading: false,
+      pageable,
+    }),
+  ),
   on(JournalEntriesActions.JournalEntriesLoadFail, (state) => ({
     ...state,
     isLoading: false,

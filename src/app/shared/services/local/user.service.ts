@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
+import { BankAccount, State, User, UserPermissionsEnum, UserRights } from '@app/shared/models';
 import { UtilsService } from '@app/shared/services/local/utils.service';
-import { State, User, UserRights } from '@app/shared/models';
 import { Store } from '@ngrx/store';
 
-import { RIGHTS_FOR_PRE_ASCERTAINMENT, USER_RIGHTS } from '@app/shared/constants';
-import { getUsersAll, getUsersIsLoading, UsersActions, userUpdateLoading } from '@app/store/entities/users';
+import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
+import { UsersActions, getUsersAll, getUsersIsLoading, userUpdateLoading } from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({
@@ -101,10 +101,15 @@ export class UserService {
   userRightsRefObject(userRights: UserRights[], users: number[], refObjectId) {
     return userRights.map((userRight) => {
       if (users.includes(userRight.userId)) {
+        if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
+          // eslint-disable-next-line no-param-reassign
+          userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
+        }
+
         userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
           .map((refObjectRight) => {
             if (refObjectRight.refObjectId === refObjectId) {
-              refObjectRight.permissions = [...RIGHTS_FOR_PRE_ASCERTAINMENT]; // eslint-disable-line no-param-reassign
+              refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
             }
             return refObjectRight;
           });
@@ -113,18 +118,26 @@ export class UserService {
     });
   }
 
-  userRightsBank(userRights: UserRights[], permissionData) {
-    permissionData.map((permission) =>
-      userRights
-        .filter((userRight) => userRight.userId === permission.userId)[0]
-        .paymentAccountRights.filter((paymentAccountRight) =>
-          permission.accountIds.includes(paymentAccountRight.paymentAccountId),
-        )
-        .map((item) => {
-          item.permissions = [...USER_RIGHTS]; // eslint-disable-line no-param-reassign
-          return item;
-        }),
-    );
-    return userRights;
+  userRightsBank(
+    userRights: UserRights[],
+    userIds: number[],
+    usersWithPermissions: Record<string, BankAccount[]>,
+  ): UserRights[] {
+    return userRights.map((userRight) => {
+      if (userIds.includes(userRight.userId)) {
+        const userPermissions = usersWithPermissions[userRight.userId];
+        if (userPermissions) {
+          // eslint-disable-next-line no-param-reassign
+          userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
+            return {
+              paymentAccountId: bankAccount.id,
+              paymentAccountType: bankAccount.accountType,
+              permissions: [UserPermissionsEnum.READ],
+            };
+          });
+        }
+      }
+      return userRight;
+    });
   }
 }

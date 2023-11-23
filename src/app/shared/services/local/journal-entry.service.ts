@@ -39,10 +39,6 @@ export class JournalEntryService {
     return this.loadJournalEntries({ refObjectId });
   }
 
-  loadJournalEntriesByInfoUnitId(infoUnitId: number): void {
-    this.loadJournalEntries({ infoUnitId });
-  }
-
   loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor): void {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
   }
@@ -91,14 +87,6 @@ export class JournalEntryService {
         }),
       );
     });
-  }
-
-  updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
-    return this.store.dispatch(
-      EntityActions.JournalEntriesActions.UpdateJournalEntries({
-        journalEntries,
-      }),
-    );
   }
 
   deleteJournalEntries(entryIds: number[], notify = false): Promise<boolean> {

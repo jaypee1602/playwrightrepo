@@ -1089,14 +1089,16 @@ export const de = {
   userRights: {
     userManagement: 'Nutzerverwaltung',
     userManagementDescription: `
-      Erleichtere die Verwaltung deines Vermögens und arbeite mit deinen Partnern zusammen.
-      Füge alle Personen hinzu, die dich bei der Arbeit unterstützen und Aufgaben übernehmen.
+      Erleichteren Sie die Verwaltung Ihres Vermögens und arbeiten Sie mit Ihren Partnern zusammen.
+      Fügen Sie alle Personen hinzu, die Sie bei der Arbeit unterstützen und Aufgaben übernehmen.
     `,
     addUser: 'Nutzer hinzufügen',
     addedOn: 'Hinzugfügt am',
     usersAndRightsManagement: 'Nutzer- und Rechteverwaltung',
     rightsManagement: 'Rechteverwaltung',
-    rightsManagementDescription: `Definiere Einheiten spezifisch nach deinen individuellen Bedürfnissen, wer welche Rechte haben soll.`,
+    rightsManagementDescription: `
+      Definieren Sie Einheiten spezifisch und nach Ihren individuellen Bedürfnissen, wer welche Rechte haben soll.
+    `,
     user: 'Nutzer',
     addUserText: 'Füge alle Nutzer hinzu, die Rechte auf diese Einheit haben sollen.',
     addNewUser: 'Neuen Nutzer hinzufügen',

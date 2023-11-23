@@ -1,4 +1,3 @@
-
 <ng-container
   *ngIf="showAllPosition then allPositions else positions">
 </ng-container>
@@ -130,11 +129,11 @@
       <ng-container>
         <div class="flex-table header"role="rowgroup" >
           <div class="flex-row first" role="columnheader"></div>
-          <div class="flex-row" role="columnheader">Betrag</div>
-          <div class="flex-row" role="columnheader">UST%</div>
-          <div class="flex-row" role="columnheader">Konto</div>
+          <div class="flex-row" role="columnheader" translate>views.bookingReview.totalAmount</div>
+          <div class="flex-row" role="columnheader" translate>views.bookingReview.ust</div>
+          <div class="flex-row" role="columnheader" translate>views.bookingReview.account</div>
           <div class="flex-row" role="columnheader"></div>
-          <div class="flex-row" role="columnheader">Gegenkonto</div>
+          <div class="flex-row" role="columnheader" translate>views.bookingReview.contraAccount</div>
           <div class="flex-row" role="columnheader"></div>
           <div class="flex-row" role="columnheader"></div>
         </div>
@@ -232,11 +231,13 @@
               [reviewTag]="paymentInstance?.journalEntries[0].status"
               isFullSize="true">
             </div>
-            <p *ngIf="paymentInstance?.paid">Bezahlt am {{ paymentInstance?.approvedDate | localizedDate }}</p>
-            <p *ngIf="!paymentInstance?.paid">Nicht bezahlt.</p>
+            <p *ngIf="paymentInstance?.paid">
+              <span translate>views.bookingReview.editBookingDialog.payedOn</span>
+              {{ paymentInstance?.approvedDate | localizedDate }}
+            </p>
+            <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>    
         </mat-panel-description>
       </ng-container>
     </div>
 </ng-template>
-
 
