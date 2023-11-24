@@ -14,6 +14,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.5] - 2023-11-23
+### Fixed
+- fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
+- fix: booking review: can't review manual booking [WEB-333]
+- fix: error message appears after updating manual booking entry [WEB-10]
+- fix: manual booking server side pagination [WEB-341]
+- fix: wizard: giving user permission to refObject [WEB-274]
+- fix: wizard: giving user read permission for bank is not saved [WEB-343]
+- fix: redesigned user page (and permissions): user dropdown update [WEB-250]
+- fix: wizard: shows 'bank import successful' message even without importing a bank [WEB-335]
+- fix: renew bank login action item only appears after page refresh [WEB-354]
+
+
 ## [3.26.4] - 2023-11-20
 ### Fixed
  - fix: hotfix manual booking modal

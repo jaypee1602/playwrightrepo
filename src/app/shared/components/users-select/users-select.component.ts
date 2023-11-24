@@ -51,17 +51,13 @@ export class UsersSelectComponent {
     const isExceptionUser = (user: User) => !this.exceptionUserIds?.includes(user.id);
 
     if (this.showWithoutAdminUsers) {
-      return this.users?.filter((user) => {
-        if (isExceptionUser(user)) {
-          return false;
-        }
-
+      return (this.users || []).filter((user) => {
         const userRights = this.usersRights.find((right) => right.userId === user.id);
-        return !userRights?.roles.includes(UserRole.ADMIN);
+        return !userRights?.roles.includes(UserRole.ADMIN) || isExceptionUser(user);
       });
     }
 
-    return this.users?.filter((user) => isExceptionUser(user));
+    return (this.users || []).filter((user) => isExceptionUser(user));
   }
 
   onSelectUsers(userIds: number[] | number): void {
