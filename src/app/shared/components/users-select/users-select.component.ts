@@ -52,10 +52,6 @@ export class UsersSelectComponent {
 
     if (this.showWithoutAdminUsers) {
       return this.users?.filter((user) => {
-        if (isExceptionUser(user)) {
-          return false;
-        }
-
         const userRights = this.usersRights.find((right) => right.userId === user.id);
         return !userRights?.roles.includes(UserRole.ADMIN);
       });
