@@ -57,7 +57,7 @@ export class UsersSelectComponent {
       });
     }
 
-    return this.users?.filter((user) => isExceptionUser(user));
+    return (this.users || []).filter((user) => isExceptionUser(user));
   }
 
   onSelectUsers(userIds: number[] | number): void {

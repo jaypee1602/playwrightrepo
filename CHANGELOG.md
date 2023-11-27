@@ -14,6 +14,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.7] - 2023-11-24
+### Fixed
+- fix: wizard: user drop without admin user issue [WEB-250]
+
+## [3.26.6] - 2023-11-24
+### Fixed
+- fix: user select dropdown issue [WEB-250]
+
+
 ## [3.26.5] - 2023-11-23
 ### Fixed
 - fix(QA Failed): Move all hardcoded texts in i18n [WEB-240]
