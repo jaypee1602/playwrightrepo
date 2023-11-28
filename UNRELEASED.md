@@ -6,3 +6,4 @@
 - fix: wizard: user drop without admin user issue [WEB-250]
 - fix: navigation can exceed window and hide overflow elements [WEB-365]
 - Positionen can't be saved for document with autopopulated Konto [WEB-368]
+- fix: navigation can exceed window and hide overflow elements [WEB-119]
