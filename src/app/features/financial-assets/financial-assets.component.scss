@@ -40,27 +40,16 @@
 .financial-assets-cards {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 350px));
 }
 
 .apply-custom-grid-for-3-items {
-  grid-template-columns: repeat(auto-fit, minmax(340px, 450px));
-
-  @media (max-width: 1800px) {
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-  }
+  grid-template-columns: repeat(auto-fit, minmax(350px, 350px));
 }
 
 .apply-custom-grid-for-few-items {
-  grid-template-columns: repeat(auto-fit, minmax(340px, 450px));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 350px));
 
-  @media (max-width: 1300px) {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 340px));
-  }
-
-  @media (max-width: 840px) {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  }
 }
 
 .loader-wrapper {
