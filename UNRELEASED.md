@@ -7,3 +7,4 @@
 - fix: navigation can exceed window and hide overflow elements [WEB-365]
 - Positionen can't be saved for document with autopopulated Konto [WEB-368]
 - fix: navigation can exceed window and hide overflow elements [WEB-119]
+- feat: show due date instead of document date on matching page [WEB-373]
