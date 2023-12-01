@@ -90,7 +90,7 @@
                 [matTooltip]="paymentInstance?.partnerCompany"
                 matTooltipPosition="above"
                 matTooltipClass="above">
-                {{paymentInstance?.partnerCompany}}
+                {{ paymentInstance?.partnerCompany }}
               </span>
           </li>
 
@@ -101,34 +101,6 @@
           </li>
 
           <li  *ngIf="!isMatchingsLoading; else ghost_content">
-            {{paymentInstance?.dueDate | localizedDate}}
-          </li>
-
-          <li>
-              <span matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
-              matTooltipPosition="above"
-              matTooltipClass="above">
-                {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}
-              </span>
-            </li>
-
-          <li class="types-icons" *ngIf="!isMatchingsLoading; else ghost_content">
-            <span
-              matTooltip="Buchungstyp: Wiederkehrende Buchung"
-              matTooltipPosition="above"
-              matTooltipClass="above"
-            >
-              {{ paymentInstance?.partnerCompany }}
-            </span>
-          </li>
-
-          <li *ngIf="!isMatchingsLoading; else ghost_content">
-            <span [matTooltip]="paymentInstance?.purpose" matTooltipPosition="above" matTooltipClass="above">
-              {{ paymentInstance?.purpose || '-' }}</span
-            >
-          </li>
-
-          <li *ngIf="!isMatchingsLoading; else ghost_content">
             {{ paymentInstance?.dueDate | localizedDate }}
           </li>
 
