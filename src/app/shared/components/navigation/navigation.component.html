@@ -147,10 +147,15 @@
               class="btn medium btn--light wizard-button-margin"
               (click)="openWizardComponent()" translate
             >wizard.createStructure</button>
+            <button
+              *ngIf="(isUserAdmin$ | async)"
+              class="btn medium btn--light wizard-button-margin-rounded"
+              (click)="openWizardComponent()"
+            ><i class="icon-assets-structure"></i></button>
 
             <do-file-upload-container
               class="file-upload"
-              *ngIf="!(isHandset$ | async)"
+              [header]="true"
               [isButtonView]="true">
             </do-file-upload-container>
 

@@ -1295,6 +1295,18 @@ button.button-ml {
   filter: invert(46%) sepia(11%) saturate(352%) hue-rotate(132deg) brightness(92%) contrast(87%);
 }
 
+.icon-assets-structure::before {
+  content: '';
+  background-image: url('/assets/images/icons/assets-structure.svg');
+  display: inline-block;
+  width: 13px;
+  height: 14px;
+  background-size: 15px 15px;
+  background-repeat: no-repeat;
+  margin-top: 3px;
+  margin-left: -1px;
+}
+
 // end summary
 
 // wizard form start

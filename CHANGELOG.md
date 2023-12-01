@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.26.8] - 2023-11-24
+### Fixed
+- fix: responsiveness on financial assets (settings) page [WEB-119]
+- fix: navigation can exceed window and hide overflow elements [WEB-365]
+- feat: show due date instead of document date on matching page [WEB-373]
+- Positionen can't be saved for document with autopopulated Konto [WEB-368]
+
+
 ## [3.26.7] - 2023-11-24
 ### Fixed
 - fix: wizard: user drop without admin user issue [WEB-250]
