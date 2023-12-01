@@ -17,6 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.26.8] - 2023-11-24
 ### Fixed
 - fix: navigation can exceed window and hide overflow elements [WEB-119]
+- fix: navigation can exceed window and hide overflow elements [WEB-365]
+
 
 ## [3.26.7] - 2023-11-24
 ### Fixed
