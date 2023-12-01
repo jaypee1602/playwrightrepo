@@ -16,8 +16,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.26.8] - 2023-11-24
 ### Fixed
-- fix: navigation can exceed window and hide overflow elements [WEB-119]
+- fix: responsiveness on financial assets (settings) page [WEB-119]
 - fix: navigation can exceed window and hide overflow elements [WEB-365]
+- feat: show due date instead of document date on matching page [WEB-373]
 
 
 ## [3.26.7] - 2023-11-24
