@@ -43,8 +43,8 @@
 
   <ng-container matColumnDef="dueDate">
     <th mat-header-cell *matHeaderCellDef  mat-sort-header>
-      <span translate>views.matching.receiptDate</span></th>
-    <td mat-cell *matCellDef="let element"> {{element.dueDate | localizedDate}} </td>
+      <span translate>views.scheduledPayments.dueDateDay</span></th>
+    <td mat-cell *matCellDef="let element"> {{element.executionDate | localizedDate}} </td>
   </ng-container>
 
 

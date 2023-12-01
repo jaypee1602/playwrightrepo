@@ -741,7 +741,7 @@ export const de = {
       every: 'Jede',
       timeUnit: 'Turnus',
       createSchedule: 'Wiederholung erstellen',
-      dueDateDay: 'Fälligkeit',
+      dueDateDay: 'Fälligkeitsdatum',
       secondBookingDate: 'Erste Wiederholung',
       lastBookingDate: 'Letzte Wiederholung',
       firstExecutionDate: 'Erste Fälligkeit',
