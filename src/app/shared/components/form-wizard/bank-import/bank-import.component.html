@@ -22,7 +22,7 @@
                 (click)="onBankImport()"
                 translate
             >
-                wizard.step2.linkBank
+                views.importBank.importBank
             </button>
         </ng-container>
         <ng-container *ngSwitchCase="bankImportSteps.importing">
@@ -35,13 +35,37 @@
             <div class="text-wrapper">
 
                 <h4 class="title" translate>
-                    wizard.step2.bankImportingMessage
                 </h4>
                 <p class="description" translate>
                     wizard.step2.bankImportingInfo
                 </p>
 
             </div>
+
+        </ng-container>
+
+        <ng-container *ngSwitchCase="bankImportSteps.failed">
+
+            <img class="failed-import-image " src="../../../../../assets/images/wizard/failed-import.svg">
+
+            <div class="text-wrapper">
+
+                <h4 class="title" translate>wizard.step2.failedImportTitle</h4>
+
+                <p class="description failed">
+                    <span translate>wizard.step2.failedImportDescription</span>
+                    <a href="mailto: service@do24.eu" class="contact-support" translate>wizard.step2.supportTeam</a>
+                </p>
+
+            </div>
+            <button
+                importBank
+                class="btn btn--primary link-bank-button"
+                (click)="onBankImport()"
+                translate
+            >
+                views.importBank.importBank
+            </button>
 
         </ng-container>
     </ng-container>

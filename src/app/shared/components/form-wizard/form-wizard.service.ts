@@ -30,6 +30,8 @@ export class FormWizardService {
 
   public banksAreImporting$ = new BehaviorSubject<boolean>(this.getBankImportingState());
 
+  public bankImportFailed$ = new BehaviorSubject<boolean>(false);
+
   constructor(private dialog: MatDialog, private storeService: LocalStoreService) {
     this.currentStep = this.getStep();
   }

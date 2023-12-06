@@ -10,6 +10,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 enum BankImportSteps {
   initial = 1,
   importing,
+  failed,
 }
 
 @UntilDestroy()
@@ -50,6 +51,14 @@ export class BankImportComponent implements OnInit {
       this.setBankImprtingStepState();
     }
 
+    this.formWizardService.bankImportFailed$.pipe(untilDestroyed(this)).subscribe((importFailed: boolean) => {
+      if (this.bankImportStep === this.bankImportSteps.importing && importFailed) {
+        setTimeout(() => {
+          this.bankImportFailed();
+        }, 1000);
+      }
+    });
+
     this.formWizardService.banksAreImporting$.pipe(untilDestroyed(this)).subscribe((importing: boolean) => {
       if (this.bankImportStep === this.bankImportSteps.importing && !importing) {
         setTimeout(() => {
@@ -57,6 +66,12 @@ export class BankImportComponent implements OnInit {
         }, 1000);
       }
     });
+  }
+
+  private bankImportFailed(): void {
+    this.setBankImportingStateInStore(false);
+    this.banksAreImporting.emit(false);
+    this.bankImportStep = BankImportSteps.failed;
   }
 
   private onBankImportIsFinished(): void {
