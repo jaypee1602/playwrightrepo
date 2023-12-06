@@ -10,3 +10,4 @@
 - tech: remove infoUnits request from unit dashboard [WEB-384]
 - feat: handle feedback about failed bank import (in wizard) [WEB-381]
 - fix: workflow page is white if it needs a long time to load [WEB-385]
+- feat: change the order of the nav items on the nav bar [WEB-383]
