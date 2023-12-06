@@ -8,3 +8,4 @@
 - Broken UI elements on Matched page [WEB-374]
 - fix: Buchhaltung beginnen ab filter lost after switching tabs on Matching page [WEB-380]
 - tech: remove infoUnits request from unit dashboard [WEB-384]
+- feat: handle feedback about failed bank import (in wizard) [WEB-381]
