@@ -42,6 +42,54 @@
               </a>
 
               <button
+                mat-button disableRipple
+                [matMenuTriggerFor]="bankAccounting"
+                [class.active]="t2.menuOpen"
+                #t2="matMenuTrigger"
+                [class.active]="
+                bankLinkRef1.isActive ||
+                bankLinkRef2.isActive ||
+                bankLinkRef3.isActive">
+                <span translate>navigation.bankAccounting</span>
+              </button>
+              <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.transactions}}"
+                  routerLinkActive="active"
+                  #bankLinkRef1="routerLinkActive">
+                  <span translate>navigation.transactions</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.notMatched}}"
+                  routerLinkActive="active"
+                  #bankLinkRef2="routerLinkActive">
+                  <span translate>navigation.matching</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.payInfoUnit}}"
+                  routerLinkActive="active"
+                  #bankLinkRef3="routerLinkActive">
+                  <span translate>navigation.payInfoUnit</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.payments}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.payments</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.cashBooks}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.cashBooks</span>
+                </a>
+              </mat-menu>
+
+              <a mat-button disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
+                <span translate>navigation.archive</span>
+              </a>
+
+              <button
                 mat-button
                 disableRipple
                 [matMenuTriggerFor]="accounting"
@@ -90,54 +138,6 @@
                   <span translate>navigation.importDatev</span>
                 </a>
               </mat-menu>
-
-              <button
-                mat-button disableRipple
-                [matMenuTriggerFor]="bankAccounting"
-                [class.active]="t2.menuOpen"
-                #t2="matMenuTrigger"
-                [class.active]="
-                bankLinkRef1.isActive ||
-                bankLinkRef2.isActive ||
-                bankLinkRef3.isActive">
-                <span translate>navigation.bankAccounting</span>
-              </button>
-              <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.transactions}}"
-                  routerLinkActive="active"
-                  #bankLinkRef1="routerLinkActive">
-                  <span translate>navigation.transactions</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.notMatched}}"
-                  routerLinkActive="active"
-                  #bankLinkRef2="routerLinkActive">
-                  <span translate>navigation.matching</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payInfoUnit}}"
-                  routerLinkActive="active"
-                  #bankLinkRef3="routerLinkActive">
-                  <span translate>navigation.payInfoUnit</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payments}}"
-                  routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
-                  <span translate>navigation.payments</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.cashBooks}}"
-                  routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
-                  <span translate>navigation.cashBooks</span>
-                </a>
-              </mat-menu>
-
-              <a mat-button disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
-                <span translate>navigation.archive</span>
-              </a>
             </div>
           </div>
 
