@@ -1,11 +1,20 @@
 import { Injectable } from '@angular/core';
-import { ActionItemStatusType } from '@app/shared/models/actionItems.model';
+import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
+import { State } from '@app/shared/models';
+import {
+  ActionItemStatusType,
+  BankImportForWS,
+  BankImportStatusesForWS,
+} from '@app/shared/models/actionItems.model';
 import { ActionItemsWSResponse } from '@app/shared/models/socket.model';
+import { PaymentsLoad } from '@app/store/entities/payments';
+import { Store } from '@ngrx/store';
 import { Message } from '@stomp/stompjs';
 import { throwError } from 'rxjs';
 import { RxStompService } from '../socket/rx-stomp.service';
 import { ActionItemsService } from './action-items.service';
 import { FinApiService } from './fin-api.service';
+import { NotificationService } from './notification.service';
 
 @Injectable({
   providedIn: 'root',
@@ -15,6 +24,9 @@ export class SocketService {
     private rxStompService: RxStompService,
     private finApiService: FinApiService,
     private actionItemsService: ActionItemsService,
+    private store: Store<State>,
+    private notificationService: NotificationService,
+    private formWizardService: FormWizardService,
   ) {}
 
   setUpWSQueueWebform(): void {
@@ -44,6 +56,33 @@ export class SocketService {
       try {
         const response: ActionItemsWSResponse = JSON.parse(message.body);
         this.setActionItemStateWithSocketResponse(response);
+      } catch {
+        throwError(() => "Response body isn't Json type");
+      }
+    });
+  }
+
+  setUpWSTopicBankImport(): void {
+    this.rxStompService.watch('/topic/bankImport').subscribe((message: Message) => {
+      try {
+        const response: BankImportForWS = JSON.parse(message.body);
+
+        if (response.errorCode) {
+          this.formWizardService.bankImportFailed$.next(true);
+          this.notificationService.closeBankRequestNotification(true);
+          return;
+        }
+
+        switch (response.status) {
+          case BankImportStatusesForWS.imported:
+          case BankImportStatusesForWS.synced:
+            this.store.dispatch(PaymentsLoad());
+            this.formWizardService.banksAreImporting$.next(false);
+            this.notificationService.closeBankRequestNotification(true);
+            break;
+          default:
+            break;
+        }
       } catch {
         throwError(() => "Response body isn't Json type");
       }

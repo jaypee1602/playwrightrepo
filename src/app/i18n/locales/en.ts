@@ -227,6 +227,10 @@ export const en = {
       Time for a short coffee break.`,
       bankImportingInfo: `We are waiting for the data from our partner finAPI.
       Getting all bank information usually takes 10 minutes.`,
+      failedImportTitle: 'Es ist leider ein Fehler unterlaufen.',
+      failedImportDescription:
+        'Bitte versuchen Sie es noch einmal. Sollte der Fehler erneut auftreten kontaktieren Sie bitte unser',
+      supportTeam: 'Support Team.',
     },
     step3: {
       successTitle: `Which bank account belongs to the entity?`,
