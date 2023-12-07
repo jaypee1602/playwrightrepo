@@ -17,6 +17,7 @@ import { filter, map, withLatestFrom } from 'rxjs/operators';
 import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
+import { ActionItemsService } from '@app/shared/services/local/action-items.service';
 import { FormWizardService } from '../form-wizard/form-wizard.service';
 
 @UntilDestroy()
@@ -55,6 +56,7 @@ export class NavigationComponent implements OnInit {
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
+    private actionItemsService: ActionItemsService,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -65,6 +67,7 @@ export class NavigationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.actionItemsService.loadAndSetActionItems();
     this.closeSidenavOnNavigation();
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
