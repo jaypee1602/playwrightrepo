@@ -3,6 +3,7 @@ import { FormWizardService } from '@app/shared/components/form-wizard/form-wizar
 import {
   STORED_WIZARD_BANKS_AMOUNT,
   STORED_WIZARD_BANK_IMPORTING,
+  STORED_WIZARD_FAILED_BANK_IMPORT,
 } from '@app/shared/constants/store.constants';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -44,10 +45,16 @@ export class BankImportComponent implements OnInit {
 
   public bankImportButtonIsTriggered = false;
 
+  get bankImportFailedState(): boolean {
+    return this.formWizardService.getBankImportFailedState();
+  }
+
   constructor(public formWizardService: FormWizardService) {}
 
   ngOnInit(): void {
-    if (this.formWizardService.getBankImportingState()) {
+    if (this.bankImportFailedState) {
+      this.setFailedBankImportStepState();
+    } else if (this.formWizardService.getBankImportingState()) {
       this.setBankImprtingStepState();
     }
 
@@ -60,7 +67,11 @@ export class BankImportComponent implements OnInit {
     });
 
     this.formWizardService.banksAreImporting$.pipe(untilDestroyed(this)).subscribe((importing: boolean) => {
-      if (this.bankImportStep === this.bankImportSteps.importing && !importing) {
+      if (
+        this.bankImportStep === this.bankImportSteps.importing &&
+        !importing &&
+        !this.bankImportFailedState
+      ) {
         setTimeout(() => {
           this.onBankImportIsFinished();
         }, 1000);
@@ -70,8 +81,7 @@ export class BankImportComponent implements OnInit {
 
   private bankImportFailed(): void {
     this.setBankImportingStateInStore(false);
-    this.banksAreImporting.emit(false);
-    this.bankImportStep = BankImportSteps.failed;
+    this.setFailedBankImportStepState();
   }
 
   private onBankImportIsFinished(): void {
@@ -88,16 +98,26 @@ export class BankImportComponent implements OnInit {
   public onBankImport(): void {
     this.bankImportButtonIsTriggered = true;
     this.formWizardService.banksAreImporting$.next(true);
+    this.setFailedBankImportStateInStorage(false);
     this.setBankImprtingStepState();
     this.setBankImportingStateInStore();
   }
 
   private setBankImprtingStepState(): void {
-    this.banksAreImporting.emit(true);
     this.bankImportStep = this.bankImportSteps.importing;
+    this.banksAreImporting.emit(true);
+  }
+
+  private setFailedBankImportStepState(): void {
+    this.bankImportStep = this.bankImportSteps.failed;
+    this.banksAreImporting.emit(false);
   }
 
   private setBankImportingStateInStore(state = true): void {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_BANK_IMPORTING, state);
+  }
+
+  private setFailedBankImportStateInStorage(state = true): void {
+    this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, state);
   }
 }
