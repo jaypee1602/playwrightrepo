@@ -106,7 +106,9 @@ export class FormWizardService {
   }
 
   public getBankImportFailedState(): boolean {
-    return Boolean(JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_FAILED_BANK_IMPORT]);
+    return Boolean(
+      JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_FAILED_BANK_IMPORT],
+    );
   }
 
   public isSavedWizardDataInStorage(): boolean {
