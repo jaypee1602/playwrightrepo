@@ -6,7 +6,6 @@ import { Message } from '@stomp/stompjs';
 import { Observable, throwError } from 'rxjs';
 import { FormWizardService } from './shared/components/form-wizard/form-wizard.service';
 import { BankImportStatusesForWS } from './shared/models/actionItems.model';
-import { ActionItemsService } from './shared/services/local/action-items.service';
 import { SocketService } from './shared/services/local/socket.service';
 import { RxStompService } from './shared/services/socket/rx-stomp.service';
 import { PaymentsLoad } from './store/entities/payments';
@@ -25,7 +24,6 @@ export class AppComponent implements OnInit {
     private store: Store<State>,
     private notificationService: NotificationService,
     private formWizardService: FormWizardService,
-    private actionItemsService: ActionItemsService,
     private socketService: SocketService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
@@ -33,7 +31,6 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.actionItemsService.loadAndSetActionItems();
     this.socketService.setUpWSTopicActionItems();
     this.socketService.setUpWSQueueWebform();
     this.socketService.setUpWSQueueRenewBankLogin();
