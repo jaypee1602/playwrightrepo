@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
+import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
 import { State } from '@app/shared/models';
 import {
   ActionItemStatusType,
@@ -70,6 +71,10 @@ export class SocketService {
         if (response.errorCode) {
           this.formWizardService.bankImportFailed$.next(true);
           this.notificationService.closeBankRequestNotification(true);
+
+          if (this.formWizardService.isSavedWizardDataInStorage()) {
+            this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
+          }
           return;
         }
 
@@ -77,6 +82,7 @@ export class SocketService {
           case BankImportStatusesForWS.imported:
           case BankImportStatusesForWS.synced:
             this.store.dispatch(PaymentsLoad());
+            this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, false);
             this.formWizardService.banksAreImporting$.next(false);
             this.notificationService.closeBankRequestNotification(true);
             break;

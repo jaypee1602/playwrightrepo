@@ -5,6 +5,7 @@ import {
   STORED_WIZARD_BANK_IMPORTING,
   STORED_WIZARD_DATA,
   STORED_WIZARD_EXPIRES,
+  STORED_WIZARD_FAILED_BANK_IMPORT,
   STORED_WIZARD_OPEN_STATE,
   STORED_WIZARD_PROGRESS,
   STORED_WIZARD_REF_OBJECT,
@@ -102,6 +103,14 @@ export class FormWizardService {
     return (
       JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_BANK_IMPORTING] || null
     );
+  }
+
+  public getBankImportFailedState(): boolean {
+    return Boolean(JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_FAILED_BANK_IMPORT]);
+  }
+
+  public isSavedWizardDataInStorage(): boolean {
+    return Boolean(this.storeService.getPersisted(STORED_WIZARD_DATA));
   }
 
   public getWizardDataFromStore(): string {
