@@ -67,7 +67,11 @@ export class BankImportComponent implements OnInit {
     });
 
     this.formWizardService.banksAreImporting$.pipe(untilDestroyed(this)).subscribe((importing: boolean) => {
-      if (this.bankImportStep === this.bankImportSteps.importing && !importing && !this.bankImportFailedState) {
+      if (
+        this.bankImportStep === this.bankImportSteps.importing &&
+        !importing &&
+        !this.bankImportFailedState
+      ) {
         setTimeout(() => {
           this.onBankImportIsFinished();
         }, 1000);
@@ -107,7 +111,7 @@ export class BankImportComponent implements OnInit {
   private setFailedBankImportStepState(): void {
     this.bankImportStep = this.bankImportSteps.failed;
     this.banksAreImporting.emit(false);
-}
+  }
 
   private setBankImportingStateInStore(state = true): void {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_BANK_IMPORTING, state);
