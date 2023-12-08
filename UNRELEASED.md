@@ -11,3 +11,5 @@
 - feat: handle feedback about failed bank import (in wizard) [WEB-381]
 - fix: workflow page is white if it needs a long time to load [WEB-385]
 - feat: change the order of the nav items on the nav bar [WEB-383]
+- feat: show proper workspace names in the dropdown [WEB-367]
+- fix: fix: workspace select dropdown shows invalid data [WEB-350]
