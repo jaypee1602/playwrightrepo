@@ -75,15 +75,21 @@ export class NavigationComponent implements OnInit {
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
       this.isMyUserAdmin = isUserAdmin;
+      this.setWizardOpenState();
+      this.setWizardFailedBankImportState();
     });
+  }
 
+  private setWizardOpenState(): void {
     if (
       this.formWizardService.getWizardFormOpenState() ||
       (this.isMyUserAdmin && !this.refObjectService.refObjects.length)
     ) {
       this.openWizardComponent();
     }
+  }
 
+  private setWizardFailedBankImportState(): void {
     if (
       this.isMyUserAdmin &&
       this.formWizardService.isSavedWizardDataInStorage() &&
