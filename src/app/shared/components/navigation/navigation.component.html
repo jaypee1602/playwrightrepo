@@ -16,6 +16,7 @@
       <do-sidenav-menu
         [selectedTenant]="selectedTenant"
         [tenants]="tenantList"
+        (selectTenant)="onSelectTenant($event)"
         [isUserAdmin]="isUserAdmin$ | async">
       </do-sidenav-menu>
 
@@ -191,7 +192,7 @@
                 *ngIf="tenantList?.length > 1"
                 [isMenuView]="true"
                 [tenants]="tenantList"
-                [selectedTenant]="selectedTenant"
+                [selectedTenantKey]="selectedTenant"
                 (selectTenant)="onSelectTenant($event)">
               </do-tenant-select>
               <do-profile [user]="user$ | async" (logout)="onLogout()" class="profile"></do-profile>

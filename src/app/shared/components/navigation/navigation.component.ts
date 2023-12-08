@@ -18,6 +18,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { ActionItemsService } from '@app/shared/services/local/action-items.service';
+import { WorkspaceModel } from '@app/shared/models/workspace.model';
 import { FormWizardService } from '../form-wizard/form-wizard.service';
 
 @UntilDestroy()
@@ -35,7 +36,7 @@ export class NavigationComponent implements OnInit {
 
   selectedTenant: string;
 
-  tenantList: string[] = [];
+  tenantList: WorkspaceModel[] = [];
 
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
@@ -82,7 +83,7 @@ export class NavigationComponent implements OnInit {
     }
   }
 
-  onSelectTenant(tenant: string): void {
+  onSelectTenant(tenant: WorkspaceModel): void {
     this.tenantsService.setTenant(tenant);
   }
 
