@@ -106,7 +106,7 @@
     *ngIf="tenants?.length > 1"
     [isExpansionPanelView]="true"
     [tenants]="tenants"
-    [selectedTenant]="selectedTenant"
+    [selectedTenantKey]="selectedTenant"
     (selectTenant)="selectTenant.emit($event)">
   </do-tenant-select>
 </mat-nav-list>
