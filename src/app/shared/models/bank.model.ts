@@ -10,3 +10,8 @@ interface UpdateResponse {
 export interface RefreshBankConnection {
   updateSuccessfulResponsesMap: UpdateResponse[];
 }
+
+export enum BankImport {
+  success = 'success',
+  fail = 'fail',
+}
