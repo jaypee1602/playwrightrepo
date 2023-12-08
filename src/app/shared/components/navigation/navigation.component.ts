@@ -1,24 +1,25 @@
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State, User } from '@app/shared/models';
-import { Observable } from 'rxjs';
-import { UserService } from '@app/shared/services/local/user.service';
-import { isMyUserAdmin } from '@app/store/my-user';
+import { MatSidenav } from '@angular/material/sidenav';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { routesList } from '@app/shared/constants';
+import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
+import { BankImport, State, User } from '@app/shared/models';
+import { WorkspaceModel } from '@app/shared/models/workspace.model';
 import {
-  RefObjectService,
-  TenantsService,
   ConfirmDialogService,
   JournalEntryService,
+  RefObjectService,
+  TenantsService,
 } from '@app/shared/services/local';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { filter, map, withLatestFrom } from 'rxjs/operators';
-import { NavigationEnd, Router } from '@angular/router';
-import { MatSidenav } from '@angular/material/sidenav';
-import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { ActionItemsService } from '@app/shared/services/local/action-items.service';
-import { WorkspaceModel } from '@app/shared/models/workspace.model';
+import { UserService } from '@app/shared/services/local/user.service';
+import { isMyUserAdmin } from '@app/store/my-user';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { filter, map, withLatestFrom } from 'rxjs/operators';
 import { FormWizardService } from '../form-wizard/form-wizard.service';
 
 @UntilDestroy()
@@ -58,6 +59,7 @@ export class NavigationComponent implements OnInit {
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
     private actionItemsService: ActionItemsService,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -80,6 +82,14 @@ export class NavigationComponent implements OnInit {
       (this.isMyUserAdmin && !this.refObjectService.refObjects.length)
     ) {
       this.openWizardComponent();
+    }
+
+    if (
+      this.isMyUserAdmin &&
+      this.formWizardService.isSavedWizardDataInStorage() &&
+      this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.fail
+    ) {
+      this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
     }
   }
 
