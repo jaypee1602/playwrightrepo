@@ -383,7 +383,7 @@ export const de = {
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
       chartWidget: {
-        difference: 'Im Vergleich zum Vormonat',
+        difference: 'im Vergleich zum Vormonat',
       },
       moveableWidgets: {
         typeNS: 'Typ wird nicht unterstützt',
