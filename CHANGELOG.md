@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.27.0] - 2023-12-11
 ### Fixed
 - fix: workflow page is white if it needs a long time to load [WEB-385]
+- fix: broken UI elements on Matched page [WEB-374]
 
 
 ## [3.26.8] - 2023-11-24
