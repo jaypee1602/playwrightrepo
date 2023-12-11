@@ -15,6 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.27.0] - 2023-12-11
+### Added
+- feat: change the order of the nav items on the nav bar [WEB-383]
+
 ### Fixed
 - fix: workflow page is white if it needs a long time to load [WEB-385]
 - fix: broken UI elements on Matched page [WEB-374]
