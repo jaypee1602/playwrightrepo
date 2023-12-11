@@ -16,6 +16,7 @@
       <do-sidenav-menu
         [selectedTenant]="selectedTenant"
         [tenants]="tenantList"
+        (selectTenant)="onSelectTenant($event)"
         [isUserAdmin]="isUserAdmin$ | async">
       </do-sidenav-menu>
 
@@ -39,6 +40,54 @@
                  [queryParams]="{page: 0, size: 10}"
                  routerLinkActive="active" queryParamsHandling="merge">
                 <span translate>navigation.upv</span>
+              </a>
+
+              <button
+                mat-button disableRipple
+                [matMenuTriggerFor]="bankAccounting"
+                [class.active]="t2.menuOpen"
+                #t2="matMenuTrigger"
+                [class.active]="
+                bankLinkRef1.isActive ||
+                bankLinkRef2.isActive ||
+                bankLinkRef3.isActive">
+                <span translate>navigation.bankAccounting</span>
+              </button>
+              <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.transactions}}"
+                  routerLinkActive="active"
+                  #bankLinkRef1="routerLinkActive">
+                  <span translate>navigation.transactions</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.notMatched}}"
+                  routerLinkActive="active"
+                  #bankLinkRef2="routerLinkActive">
+                  <span translate>navigation.matching</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.payInfoUnit}}"
+                  routerLinkActive="active"
+                  #bankLinkRef3="routerLinkActive">
+                  <span translate>navigation.payInfoUnit</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.payments}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.payments</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.cashBooks}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.cashBooks</span>
+                </a>
+              </mat-menu>
+
+              <a mat-button disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
+                <span translate>navigation.archive</span>
               </a>
 
               <button
@@ -90,54 +139,6 @@
                   <span translate>navigation.importDatev</span>
                 </a>
               </mat-menu>
-
-              <button
-                mat-button disableRipple
-                [matMenuTriggerFor]="bankAccounting"
-                [class.active]="t2.menuOpen"
-                #t2="matMenuTrigger"
-                [class.active]="
-                bankLinkRef1.isActive ||
-                bankLinkRef2.isActive ||
-                bankLinkRef3.isActive">
-                <span translate>navigation.bankAccounting</span>
-              </button>
-              <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.transactions}}"
-                  routerLinkActive="active"
-                  #bankLinkRef1="routerLinkActive">
-                  <span translate>navigation.transactions</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.notMatched}}"
-                  routerLinkActive="active"
-                  #bankLinkRef2="routerLinkActive">
-                  <span translate>navigation.matching</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payInfoUnit}}"
-                  routerLinkActive="active"
-                  #bankLinkRef3="routerLinkActive">
-                  <span translate>navigation.payInfoUnit</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payments}}"
-                  routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
-                  <span translate>navigation.payments</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.cashBooks}}"
-                  routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
-                  <span translate>navigation.cashBooks</span>
-                </a>
-              </mat-menu>
-
-              <a mat-button disableRipple routerLink="/{{routesList.archive}}" routerLinkActive="active">
-                <span translate>navigation.archive</span>
-              </a>
             </div>
           </div>
 
@@ -191,7 +192,7 @@
                 *ngIf="tenantList?.length > 1"
                 [isMenuView]="true"
                 [tenants]="tenantList"
-                [selectedTenant]="selectedTenant"
+                [selectedTenantKey]="selectedTenant"
                 (selectTenant)="onSelectTenant($event)">
               </do-tenant-select>
               <do-profile [user]="user$ | async" (logout)="onLogout()" class="profile"></do-profile>

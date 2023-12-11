@@ -38,7 +38,12 @@
     color: #364040;
     margin-bottom: 0;
     text-align: center;
-    max-width: 350px;
+    max-width: 400px;
+
+    &.failed {
+        font-size: 14px;
+        line-height: 22px;
+    }
 }
 
 .warning {
@@ -55,4 +60,18 @@
 
 .importing-image {
     min-height: 144px;    
+}
+
+.failed-import-image {
+    max-width: 214px;
+    max-height: 119px;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.contact-support {
+    color: #065955;
+    text-decoration: underline;
 }

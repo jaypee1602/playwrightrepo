@@ -17,6 +17,7 @@ import {
 } from '@jufab/opentelemetry-angular-interceptor';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
+import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { FormWizardModule } from './shared/components/form-wizard/form-wizard.module';
@@ -54,6 +55,7 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
     AuthGuard,
     AdminGuard,
     TenantGuard,
+    LocalTenantGuard,
     WINDOW_PROVIDERS,
     { provide: HTTP_INTERCEPTORS, useClass: TracingIDInterceptor, multi: true },
     {

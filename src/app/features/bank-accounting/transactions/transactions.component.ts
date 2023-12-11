@@ -71,7 +71,7 @@ export class TransactionsComponent {
 
   @Input() hideRefObj = false;
 
-  @Input() isViewMode = true;
+  @Input() isViewMode = false;
 
   @Input() set selectedRefObject(selectedRefObject: RefObject) {
     this.onSelectRefObject(selectedRefObject);
