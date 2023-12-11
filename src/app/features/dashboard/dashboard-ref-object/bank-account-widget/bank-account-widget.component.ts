@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { combineLatest, map, Observable } from 'rxjs';
+import { combineLatest, map } from 'rxjs';
 import { routesList, TaskStatus } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { Store } from '@ngrx/store';
 import { State, BankAccount } from '@app/shared/models';
@@ -19,8 +18,6 @@ interface BankAccountPagination extends BankAccount {
   styleUrls: ['./bank-account-widget.component.scss'],
 })
 export class BankAccountWidgetComponent {
-  isLoading$: Observable<boolean>;
-
   routesList = routesList;
 
   taskStatus = TaskStatus;
@@ -29,13 +26,7 @@ export class BankAccountWidgetComponent {
 
   totalBalance: number;
 
-  constructor(
-    private infoUnitFacadeService: InfoUnitFacadeService,
-    private store: Store<State>,
-    private route: ActivatedRoute,
-  ) {
-    this.infoUnitFacadeService.loadInfoUnits(false);
-    this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
+  constructor(private store: Store<State>, private route: ActivatedRoute) {
     combineLatest([this.route.params.pipe(map((params) => params?.id)), this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([refId, payments]) => {

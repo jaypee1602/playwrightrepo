@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow page is white if it needs a long time to load [WEB-385]
 - fix: broken UI elements on Matched page [WEB-374]
 - fix: fix: workspace select dropdown shows invalid data [WEB-350]
+- tech: remove infoUnits request from unit dashboard [WEB-384]
 
 
 ## [3.26.8] - 2023-11-24
