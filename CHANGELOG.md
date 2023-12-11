@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.27.1] - 2023-12-11
+### Fixed
+- fix: broken texts after release v3.27.0
+
+
 ## [3.27.0] - 2023-12-11
 ### Added
 - feat: change the order of the nav items on the nav bar [WEB-383]

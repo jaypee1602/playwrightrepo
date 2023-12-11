@@ -260,7 +260,7 @@
           </div>
           <div class="step-body">
             <ng-containe *ngIf="paymentsForApproveAndValidate?.length">
-              <h3 class="h3-title h3-title-mb" translate>basicEntities.bookings</h3>
+              <h3 class="h3-title h3-title-mb">{{ 'basicEntities.bookings' | translate }}</h3>
               <do-payments-for-approve-grid
                 class="payments-grid"
                 [payments]="paymentsForApproveAndValidate"
