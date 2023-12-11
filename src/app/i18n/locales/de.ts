@@ -463,7 +463,7 @@ export const de = {
       externalDescription: 'Beschreibung',
       internalAccount: 'Buchungskonto',
       internalNumber: 'Buchungskontonummer',
-      externalCostName: 'Name des externen Kostenstelle',
+      externalCostName: 'Name der externen Kostenstelle',
       externalCostDescription: 'Beschreibung',
       internalCostCenter: 'Kostenstelle',
       accountsTitle: 'Buchungskonten',
@@ -472,7 +472,8 @@ export const de = {
       mappingsTitle: 'Mappings importieren',
       containersTitle: 'Container importieren',
       alreadyExist: 'Ein Mapping mit diesem Namen existiert bereits',
-      mappingName: 'Mapping Name',
+      mappingName: 'Name',
+      importDate: 'Datum',
       ariaLabels: {
         importContainersList: 'Importierter Buchungsstapel',
         importMappingsList: 'Importierte Liste von Kontenzuordungen',
