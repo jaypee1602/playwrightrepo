@@ -4,8 +4,8 @@ import { BehaviorSubject } from 'rxjs';
 import { LocalStoreService } from '@app/shared/services/local/local-store.service';
 import { TokenDecoded } from '@app/shared/models';
 import { Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
 import { STORED_TENANT_KEY } from '@app/shared/constants/store.constants';
+import { WorkspaceModel } from '@app/shared/models/workspace.model';
 
 @Injectable({
   providedIn: 'root',
@@ -23,8 +23,8 @@ export class TenantsService {
     }
 
     const decoded: TokenDecoded = jwt_decode(token);
-    const { workspace_permissions = [] } = decoded; // eslint-disable-line
-    const tenantList = Object.keys(workspace_permissions);
+
+    const tenantList = (decoded.workspace_permissions.workspaces as unknown as WorkspaceModel[]) || [];
     this.tenantList$.next(tenantList);
 
     // eslint-disable-next-line consistent-return
@@ -32,7 +32,7 @@ export class TenantsService {
       if (tenantList?.length > 1) {
         const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
-          const isExist = tenantList.includes(tenantFromStore);
+          const isExist = tenantList.find((x) => x.dnsName === tenantFromStore);
           if (isExist) {
             this.hasTenant$.next(true);
             resolveFn();
@@ -45,8 +45,7 @@ export class TenantsService {
           rejectFn();
         }
       } else if (tenantList?.length === 1) {
-        const tenant = tenantList[0];
-        this.setTenant(tenant, false);
+        this.setTenant(tenantList[0], false);
         this.hasTenant$.next(true);
         resolveFn();
       } else {
@@ -57,8 +56,8 @@ export class TenantsService {
     });
   }
 
-  setTenant(tenant: string, reload = true): void {
-    this.storeService.persist(STORED_TENANT_KEY, tenant);
+  setTenant(tenant: WorkspaceModel, reload = true): void {
+    this.storeService.persist(STORED_TENANT_KEY, tenant.dnsName);
     if (reload) {
       location.reload();
     }
@@ -66,9 +65,7 @@ export class TenantsService {
 
   setTenantAndNavigate(tenant: string): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant);
-    this.router.navigate([routesList.dashboard]).then(() => {
-      location.reload();
-    });
+    location.reload();
   }
 
   getTenant(): string {

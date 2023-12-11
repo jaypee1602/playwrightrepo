@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { routesList } from '@app/shared/constants';
 import { MatExpansionPanel } from '@angular/material/expansion';
+import { WorkspaceModel } from '@app/shared/models/workspace.model';
 
 @Component({
   selector: 'do-sidenav-menu',
@@ -12,11 +13,11 @@ export class SidenavMenuComponent {
 
   @Input() isUserAdmin: boolean;
 
-  @Input() tenants: string[];
+  @Input() tenants: WorkspaceModel[];
 
   @Input() selectedTenant: string;
 
-  @Output() selectTenant = new EventEmitter<string>();
+  @Output() selectTenant = new EventEmitter<WorkspaceModel>();
 
   afterExpand(panel: MatExpansionPanel): void {
     if (panel?._body) {

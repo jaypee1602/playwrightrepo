@@ -6,12 +6,14 @@ import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { routesList } from '@app/shared/constants';
 import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
 import { BankImport, State, User } from '@app/shared/models';
+import { WorkspaceModel } from '@app/shared/models/workspace.model';
 import {
   ConfirmDialogService,
   JournalEntryService,
   RefObjectService,
   TenantsService,
 } from '@app/shared/services/local';
+import { ActionItemsService } from '@app/shared/services/local/action-items.service';
 import { UserService } from '@app/shared/services/local/user.service';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -35,7 +37,7 @@ export class NavigationComponent implements OnInit {
 
   selectedTenant: string;
 
-  tenantList: string[] = [];
+  tenantList: WorkspaceModel[] = [];
 
   isHandset$: Observable<boolean> = this.breakpointObserver
     .observe(Breakpoints.Handset)
@@ -57,6 +59,7 @@ export class NavigationComponent implements OnInit {
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
     private activatedRoute: ActivatedRoute,
+    private actionItemsService: ActionItemsService,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -67,6 +70,7 @@ export class NavigationComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.actionItemsService.loadAndSetActionItems();
     this.closeSidenavOnNavigation();
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
@@ -95,7 +99,7 @@ export class NavigationComponent implements OnInit {
     }
   }
 
-  onSelectTenant(tenant: string): void {
+  onSelectTenant(tenant: WorkspaceModel): void {
     this.tenantsService.setTenant(tenant);
   }
 
