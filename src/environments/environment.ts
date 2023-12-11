@@ -12,7 +12,8 @@ const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 
 const getApiUrl = ()   => {
-  return env.API_URL || baseUrl + '/' + apiVersion;
+  const namespaceId = localStorage.getItem('tenant');
+  return env.API_URL || baseUrl + '-' + namespaceId + '.proxy/' + apiVersion;
 };
 
 const getWSUrl = () => {

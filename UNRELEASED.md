@@ -13,3 +13,4 @@
 - feat: change the order of the nav items on the nav bar [WEB-383]
 - feat: show proper workspace names in the dropdown [WEB-367]
 - fix: fix: workspace select dropdown shows invalid data [WEB-350]
+- fix: broken texts after release v3.27.0

@@ -58,8 +58,8 @@ export class NavigationComponent implements OnInit {
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
-    private actionItemsService: ActionItemsService,
     private activatedRoute: ActivatedRoute,
+    private actionItemsService: ActionItemsService,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
