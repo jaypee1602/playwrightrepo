@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: broken UI elements on Matched page [WEB-374]
 - fix: fix: workspace select dropdown shows invalid data [WEB-350]
 - tech: remove infoUnits request from unit dashboard [WEB-384]
+- fix: Buchhaltung beginnen ab filter lost after switching tabs on Matching page [WEB-380]
 
 
 ## [3.26.8] - 2023-11-24
