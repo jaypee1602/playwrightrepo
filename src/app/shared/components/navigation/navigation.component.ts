@@ -1,22 +1,23 @@
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State, User } from '@app/shared/models';
-import { Observable } from 'rxjs';
-import { UserService } from '@app/shared/services/local/user.service';
-import { isMyUserAdmin } from '@app/store/my-user';
+import { MatSidenav } from '@angular/material/sidenav';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { routesList } from '@app/shared/constants';
+import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
+import { BankImport, State, User } from '@app/shared/models';
 import {
-  RefObjectService,
-  TenantsService,
   ConfirmDialogService,
   JournalEntryService,
+  RefObjectService,
+  TenantsService,
 } from '@app/shared/services/local';
+import { UserService } from '@app/shared/services/local/user.service';
+import { isMyUserAdmin } from '@app/store/my-user';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 import { filter, map, withLatestFrom } from 'rxjs/operators';
-import { NavigationEnd, Router } from '@angular/router';
-import { MatSidenav } from '@angular/material/sidenav';
-import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { FormWizardService } from '../form-wizard/form-wizard.service';
 
 @UntilDestroy()
@@ -55,6 +56,7 @@ export class NavigationComponent implements OnInit {
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -69,13 +71,27 @@ export class NavigationComponent implements OnInit {
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
       this.isMyUserAdmin = isUserAdmin;
+      this.setWizardOpenState();
+      this.setWizardFailedBankImportState();
     });
+  }
 
+  private setWizardOpenState(): void {
     if (
       this.formWizardService.getWizardFormOpenState() ||
       (this.isMyUserAdmin && !this.refObjectService.refObjects.length)
     ) {
       this.openWizardComponent();
+    }
+  }
+
+  private setWizardFailedBankImportState(): void {
+    if (
+      this.isMyUserAdmin &&
+      this.formWizardService.isSavedWizardDataInStorage() &&
+      this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.fail
+    ) {
+      this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
     }
   }
 

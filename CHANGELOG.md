@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.27.0] - 2023-12-11
 ### Added
 - feat: change the order of the nav items on the nav bar [WEB-383]
+- feat: handle feedback about failed bank import (in wizard) [WEB-381]
 
 ### Fixed
 - fix: workflow page is white if it needs a long time to load [WEB-385]

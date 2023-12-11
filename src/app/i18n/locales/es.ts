@@ -227,6 +227,10 @@ export const es = {
       Tiempo para un pequeño descanso para café.`,
       bankImportingInfo: `Estamos esperando los datos de nuestro socio finAPI.
     Obtener toda la información bancaria generalmente lleva 10 minutos.`,
+      failedImportTitle: 'Es ist leider ein Fehler unterlaufen.',
+      failedImportDescription:
+        'Bitte versuchen Sie es noch einmal. Sollte der Fehler erneut auftreten kontaktieren Sie bitte unser',
+      supportTeam: 'Support Team.',
     },
     step3: {
       successTitle: `¿Cuál de las cuentas bancarias importadas pertenece a la unidad?`,
