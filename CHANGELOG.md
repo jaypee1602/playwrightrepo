@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.27.0] - 2023-12-11
+### Fixed
+- fix: workflow page is white if it needs a long time to load [WEB-385]
+
+
 ## [3.26.8] - 2023-11-24
 ### Fixed
 - fix: responsiveness on financial assets (settings) page [WEB-119]
