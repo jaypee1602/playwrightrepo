@@ -44,6 +44,7 @@ export const de = {
     refObject: 'Bezug',
     referenceObject: 'Einheit',
     name: 'Name',
+    fileName: 'Dateiname',
     cashbooks: 'Kassenbücher',
     cashbook: 'Kassenbuch',
     transactions: 'Transaktionen',
