@@ -52,10 +52,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     'status',
     'previewColumn',
     'created',
+    'fileData.originalFileName',
     'partnerId',
     'category',
     'refObjectId',
-    'userIds',
   ];
 
   @ViewChild('scrollMe') private myScrollContainer: ElementRef;
