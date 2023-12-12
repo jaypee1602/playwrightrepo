@@ -44,6 +44,7 @@ export const de = {
     refObject: 'Bezug',
     referenceObject: 'Einheit',
     name: 'Name',
+    userName: 'Name',
     cashbooks: 'Kassenbücher',
     cashbook: 'Kassenbuch',
     transactions: 'Transaktionen',
@@ -1091,10 +1092,10 @@ export const de = {
     userManagement: 'Nutzerverwaltung',
     userManagementDescription: `
       Erleichteren Sie die Verwaltung Ihres Vermögens und arbeiten Sie mit Ihren Partnern zusammen.
-      Fügen Sie alle Personen hinzu, die Sie bei der Arbeit unterstützen und Aufgaben übernehmen.
+      Fügen Sie alle Personen hinzu, die Sie bei der Arbeit unterstützen und Aufgaben üMEbernehmen.
     `,
     addUser: 'Nutzer hinzufügen',
-    addedOn: 'Hinzugfügt am',
+    addedOn: 'Hinzugefügt am',
     usersAndRightsManagement: 'Nutzer- und Rechteverwaltung',
     rightsManagement: 'Rechteverwaltung',
     rightsManagementDescription: `
@@ -1105,10 +1106,10 @@ export const de = {
     addNewUser: 'Neuen Nutzer hinzufügen',
     firstName: 'Vorname',
     lastName: 'Nachname',
-    emailAddress: 'Email-Adresse',
+    emailAddress: 'E-Mail-Adresse',
     inheritUserRightsFrom: 'Nutzerrechte übernehmen von',
     sendInvitation: 'Einladung senden',
-    archiveUserAlert: 'Willst du den Nutzer wirklich archivieren und alle Rechte entziehen?',
+    archiveUserAlert: 'Wollen Sie den Nutzer wirklich archivieren und alle Rechte entziehen?',
     grantUserRights: 'Nutzer Rechte erteilen',
     accessRights: 'Zugriffsrechte',
     preRecording: 'Vorerfassung',
@@ -1122,11 +1123,13 @@ export const de = {
     readPermissionsForBankAccounts: 'Leseberechtigungen für Bankkonten',
     yes: 'Ja',
     no: 'Nein',
-    noBanksText: 'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet.',
+    noBanksText:
+      // eslint-disable-next-line max-len
+      'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
-    resetPermissionsText: 'Willst du dem Nutzer wirklich alle Rechte entziehen?',
-    confirmRedirectText: 'Willst du fortfahren und die Änderungen verwerfen?',
+    resetPermissionsText: 'Wollen Sie dem Nutzer wirklich alle Rechte entziehen?',
+    confirmRedirectText: 'Wollen Sie fortfahren und die Änderungen verwerfen?',
   },
   statuses: {
     REVIEWED: 'ÜBERPRÜFT',
