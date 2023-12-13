@@ -13,6 +13,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
   searchString=""
   searchTextChange={[Function EventEmitter_]}
   selectedItemChange={[Function EventEmitter_]}
+  translateService={[Function TranslateService]}
 >
   <div>
     <mat-form-field
@@ -66,9 +67,9 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               aria-required="false"
               autocomplete="off"
               class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control type-ahead-input ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
-              data-placeholder="Enter at least 3 characters to see the list"
+              data-placeholder="typeAheadSelect.placeholder"
               matinput=""
-              placeholder="Enter at least 3 characters to see the list"
+              placeholder="typeAheadSelect.placeholder"
               role="combobox"
               type="text"
             />
@@ -142,6 +143,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
   searchString=""
   searchTextChange={[Function EventEmitter_]}
   selectedItemChange={[Function EventEmitter_]}
+  translateService={[Function TranslateService]}
 >
   <div>
     <mat-form-field

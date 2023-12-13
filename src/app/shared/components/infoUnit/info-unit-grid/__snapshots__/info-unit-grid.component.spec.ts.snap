@@ -42,7 +42,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
     class="scroll-units"
   >
     <table
-      aria-label="Information units list"
+      aria-label="infoUnit.ariaLabels.list"
       class="mat-table cdk-table mat-sort columns-padding"
       mat-table=""
       matsort=""
@@ -254,7 +254,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 <span
                   translate=""
                 >
-                  views.infoUnitGrid.date
+                  basicEntities.fileName
                 </span>
               </div>
               <div
@@ -282,6 +282,19 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 </div>
               </div>
             </div>
+          </th>
+          <th
+            class="mat-header-cell cdk-header-cell cdk-column-fileData-originalFileName mat-column-fileData-originalFileName mat-table-sticky mat-table-sticky-border-elem-top"
+            id="originalFileName"
+            mat-header-cell=""
+            role="columnheader"
+            style="top: 0px; z-index: 100;"
+          >
+            <span
+              translate=""
+            >
+              actions.info
+            </span>
           </th>
           <th
             class="mat-header-cell cdk-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky mat-table-sticky-border-elem-top"
@@ -445,7 +458,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 class="mat-form-field-label mat-empty mat-form-field-empty"
                               >
                                 <mat-label>
-                                  Filter by partner
+                                  views.infoUnitGrid.filters.partner
                                 </mat-label>
                               </label>
                             </span>
@@ -833,156 +846,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   </div>
                 </do-ref-object-select>
               </do-ref-object-select-container>
-            </div>
-          </th>
-          <th
-            class="mat-header-cell cdk-header-cell cdk-column-userIds mat-column-userIds mat-table-sticky mat-table-sticky-border-elem-top"
-            id="userIds"
-            mat-header-cell=""
-            role="columnheader"
-            style="top: 0px; z-index: 100;"
-          >
-            <div
-              class="filter-head"
-            >
-              <div
-                class="sort-text"
-              >
-                <span
-                  translate=""
-                >
-                  views.infoUnitGrid.users
-                </span>
-              </div>
-              <do-button
-                type="filter-alt"
-              >
-                <button
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
-                  mat-icon-button=""
-                >
-                  <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-filter-alt"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
-                  />
-                  <span
-                    class="mat-button-focus-overlay"
-                  />
-                </button>
-              </do-button>
-              <do-users-select-container
-                class="filter-select hidden-select"
-              >
-                <do-users-select>
-                  <mat-form-field
-                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled _mat-animation-noopable"
-                  >
-                    <div
-                      class="mat-form-field-wrapper"
-                    >
-                      <div
-                        class="mat-form-field-flex"
-                      >
-                        <div
-                          class="mat-form-field-infix"
-                        >
-                          <mat-select
-                            aria-autocomplete="none"
-                            aria-disabled="true"
-                            aria-expanded="false"
-                            aria-haspopup="true"
-                            aria-invalid="false"
-                            aria-required="false"
-                            class="mat-select mat-select-disabled mat-select-empty mat-select-multiple"
-                            role="combobox"
-                            tabindex="-1"
-                          >
-                            <div
-                              cdk-overlay-origin=""
-                              class="mat-select-trigger"
-                            >
-                              <div
-                                class="mat-select-value"
-                              >
-                                <span
-                                  class="mat-select-placeholder mat-select-min-line"
-                                >
-                                </span>
-                              </div>
-                              <div
-                                class="mat-select-arrow-wrapper"
-                              >
-                                <div
-                                  class="mat-select-arrow"
-                                />
-                              </div>
-                            </div>
-                          </mat-select>
-                          <mat-spinner
-                            class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
-                            mode="indeterminate"
-                            role="progressbar"
-                            style="width: 25px; height: 25px;"
-                            tabindex="-1"
-                          >
-                            <svg
-                              aria-hidden="true"
-                              focusable="false"
-                              preserveAspectRatio="xMidYMid meet"
-                              style="width: 25px; height: 25px;"
-                              viewBox="0 0 17.5 17.5"
-                            >
-                              <circle
-                                cx="50%"
-                                cy="50%"
-                                r="7.5"
-                                style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%; transform-origin: 50% 50%;"
-                              />
-                            </svg>
-                          </mat-spinner>
-                          <span
-                            class="mat-form-field-label-wrapper"
-                          >
-                            <label
-                              class="mat-form-field-label mat-empty mat-form-field-empty"
-                            >
-                              <mat-label>
-                                Filter by user
-                              </mat-label>
-                            </label>
-                          </span>
-                        </div>
-                      </div>
-                      <div
-                        class="mat-form-field-underline"
-                      >
-                        <span
-                          class="mat-form-field-ripple"
-                        />
-                      </div>
-                      <div
-                        class="mat-form-field-subscript-wrapper"
-                      >
-                        <div
-                          class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                        >
-                          <div
-                            class="mat-form-field-hint-spacer"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </mat-form-field>
-                </do-users-select>
-              </do-users-select-container>
             </div>
           </th>
         </tr>
