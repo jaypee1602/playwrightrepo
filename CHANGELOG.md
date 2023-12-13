@@ -14,6 +14,21 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.27.0] - 2023-12-11
+### Added
+- feat: change the order of the nav items on the nav bar [WEB-383]
+- feat: handle feedback about failed bank import (in wizard) [WEB-381]
+- feat: show proper workspace names in the dropdown [WEB-367]
+- feat: enable selection of UStVA year +2 years [WEB-143]
+
+### Fixed
+- fix: workflow page is white if it needs a long time to load [WEB-385]
+- fix: broken UI elements on Matched page [WEB-374]
+- fix: fix: workspace select dropdown shows invalid data [WEB-350]
+- tech: remove infoUnits request from unit dashboard [WEB-384]
+- fix: Buchhaltung beginnen ab filter lost after switching tabs on Matching page [WEB-380]
+
+
 ## [3.26.8] - 2023-11-24
 ### Fixed
 - fix: responsiveness on financial assets (settings) page [WEB-119]

@@ -58,8 +58,8 @@ export class NavigationComponent implements OnInit {
     private formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
     private journalEntryService: JournalEntryService,
-    private actionItemsService: ActionItemsService,
     private activatedRoute: ActivatedRoute,
+    private actionItemsService: ActionItemsService,
   ) {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
@@ -75,15 +75,21 @@ export class NavigationComponent implements OnInit {
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
       this.isMyUserAdmin = isUserAdmin;
+      this.setWizardOpenState();
+      this.setWizardFailedBankImportState();
     });
+  }
 
+  private setWizardOpenState(): void {
     if (
       this.formWizardService.getWizardFormOpenState() ||
       (this.isMyUserAdmin && !this.refObjectService.refObjects.length)
     ) {
       this.openWizardComponent();
     }
+  }
 
+  private setWizardFailedBankImportState(): void {
     if (
       this.isMyUserAdmin &&
       this.formWizardService.isSavedWizardDataInStorage() &&
