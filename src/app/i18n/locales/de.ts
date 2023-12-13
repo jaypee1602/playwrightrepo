@@ -202,13 +202,13 @@ export const de = {
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
-    initialPageDescription: `Vermögensverwaltung, Finanzen und Buchhaltung können kompliziert sein,
-      vor allem, wenn man nicht alles an einem Ort hat. Wir können das und
-      richten Sie innerhalb weniger Schritte gemeinsam ein.`,
+    initialPageDescription: `Vermögensverwaltung, Finanzen und Buchhaltung können
+kompliziert sein, vor allem, wenn man nicht alles an einem Ort hat. Wir können das und
+richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     getStarted: 'Jetzt loslegen',
     continueLater: 'Später weitermachen',
     importBank: 'Bank importieren',
-    assignBanks: 'Bankkonten zuordnen',
+    assignBanks: 'Bankkonto zuordnen',
     createStructure: 'Struktur anlegen',
     step1: {
       title: 'Einheit anlegen',
@@ -252,7 +252,7 @@ export const de = {
     },
     step5: {
       title: 'Rechte vergeben',
-      header: 'Wer darf welche Bankkonten sehen?',
+      header: 'Wer darf Bankkonten sehen?',
       description: `Um sicherzustellen, dass jeder nur die Informationen sieht, die für ihn relevant sind,
       passen Sie die Zugriffsrechte für Bankkonten nach Ihren individuellen Bedürfnissen an.`,
       save: 'Später',
@@ -434,6 +434,7 @@ export const de = {
       enterprise: 'Unternehmen',
       person: 'Person',
       estate: 'Immobilie',
+      companyName: 'Name',
       unableToDeleteBooked: 'Die Einheit kann nicht gelöscht werden.',
       firstName: 'Vorname',
       lastName: 'Nachname',
