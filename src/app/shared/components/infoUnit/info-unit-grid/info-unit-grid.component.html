@@ -82,6 +82,17 @@
     <td mat-cell *matCellDef="let element">{{element?.created | localizedDate}}</td>
   </ng-container>
 
+  <!-- File Name Column -->
+  <ng-container matColumnDef="fileData.originalFileName">
+    <th mat-header-cell id="originalFileName" *matHeaderCellDef>
+      <span translate>basicEntities.fileName</span>
+    </th>
+    <td mat-cell *matCellDef="let infoUnit">
+      {{ infoUnit?.fileData.originalFileName }}
+    </td>
+  </ng-container>
+
+
   <!-- Partner Column -->
   <ng-container matColumnDef="partnerId">
     <th mat-header-cell id="partnerId" *matHeaderCellDef>
@@ -173,34 +184,6 @@
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{element?.refObjectId | refObjectName}}</td>
-  </ng-container>
-
-  <!-- Users Column -->
-  <ng-container matColumnDef="userIds">
-    <th mat-header-cell id="userIds" *matHeaderCellDef>
-      <div class="filter-head">
-        <div class="sort-text">
-          <span translate>views.infoUnitGrid.users</span>
-        </div>
-        <ng-container *ngIf="!noTableFilter">
-          <do-button
-            [class.filtering]="filterValues[filterNames.userId].length"
-            [color]="filterValues[filterNames.userId].length ? 'primary' : null"
-            type="filter-alt"
-            (click)="openSelect(filterSelectNames.user)">
-          </do-button>
-          <do-users-select-container
-            class="filter-select hidden-select"
-            [title]="'views.infoUnitGrid.filters.usr' | translate"
-            [selectedUserIds]="filterValues[filterNames.userId]"
-            [multiple]="true"
-            [openChanges]="openChanges"
-            (selectUsers)="handleFilter($event, filterNames.userId, true)">
-          </do-users-select-container>
-        </ng-container>
-      </div>
-    </th>
-    <td mat-cell *matCellDef="let element">{{element?.processingUserIds | usersNames}}</td>
   </ng-container>
 
   <!-- Amount Column -->
