@@ -1,10 +1,5 @@
-<table
-  mat-table
-  [dataSource]="dataSource"
-  matSort
-  multiTemplateDataRows
-  [attr.aria-label]="'views.importDatev.ariaLabels.importMappingsList' | translate"
->
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows
+  [attr.aria-label]="'views.importDatev.ariaLabels.importMappingsList' | translate">
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
@@ -36,9 +31,7 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let mapping; columns: displayedColumns" class="table-row"></tr>
 </table>
-<div
-  class="empty-table-msg"
-  *ngIf="(dataSource?.filter && !dataSource?.filteredData.length) || !dataSource?.data.length"
->
+<div class="empty-table-msg"
+  *ngIf="(dataSource?.filter && !dataSource?.filteredData.length) || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
 </div>

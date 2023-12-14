@@ -1,18 +1,12 @@
 <ng-container *ngIf="showAllPosition; then allPositions; else positions"> </ng-container>
 
 <ng-template #positions>
-  <div
-    class="table-container"
-    role="table"
-    aria-label="payment instances"
-    *ngFor="
+  <div class="table-container" role="table" aria-label="payment instances" *ngFor="
       let paymentInstance of editBookingDialogData?.paymentInstances.length
         ? editBookingDialogData?.paymentInstances
         : [0];
       let i = index
-    "
-    [hidden]="i !== selectedScheduledDateTab"
-  >
+    " [hidden]="i !== selectedScheduledDateTab">
     <ng-container>
       <div class="flex-table header" role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
@@ -24,13 +18,10 @@
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader"></div>
       </div>
-      <mat-accordion
-        class="styled-accordion"
-        *ngFor="
+      <mat-accordion class="styled-accordion" *ngFor="
           let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];
           let i = index
-        "
-      >
+        ">
         <mat-expansion-panel hideToggle #accordion>
           <mat-expansion-panel-header>
             <mat-panel-title>
@@ -57,20 +48,12 @@
                 <div class="flex-row" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
                   {{ journalEntry?.creditPositions | noTaxAccount : { showName: true } | async }}
                 </div>
-                <div
-                  [ngStyle]="i !== 0 && { visibility: 'hidden' }"
-                  class="flex-row full review-btn_wrapper"
-                  role="cell"
-                >
-                  <button
-                    mat-raised-button
-                    color="primary"
-                    (click)="
+                <div [ngStyle]="i !== 0 && { visibility: 'hidden' }" class="flex-row full review-btn_wrapper"
+                  role="cell">
+                  <button mat-raised-button color="primary" (click)="
                       review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]);
                       $event.stopPropagation()
-                    "
-                    [disabled]="journalEntry?.status === 'EXPORTED'"
-                  >
+                    " [disabled]="journalEntry?.status === 'EXPORTED'">
                     {{ journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed' }}
                   </button>
                 </div>
@@ -138,17 +121,12 @@
 </ng-template>
 
 <ng-template #allPositions>
-  <div
-    class="table-container"
-    role="table"
-    aria-label="payment instances"
-    *ngFor="
+  <div class="table-container" role="table" aria-label="payment instances" *ngFor="
       let paymentInstance of editBookingDialogData?.paymentInstances.length
         ? editBookingDialogData?.paymentInstances
         : [0];
       let i = index
-    "
-  >
+    ">
     <ng-container>
       <div class="flex-table header" role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
@@ -160,13 +138,10 @@
         <div class="flex-row" role="columnheader"></div>
         <div class="flex-row" role="columnheader"></div>
       </div>
-      <mat-accordion
-        class="styled-accordion"
-        *ngFor="
+      <mat-accordion class="styled-accordion" *ngFor="
           let journalEntry of paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry];
           let i = index
-        "
-      >
+        ">
         <mat-expansion-panel hideToggle #accordion>
           <mat-expansion-panel-header>
             <mat-panel-title>
@@ -193,25 +168,17 @@
                 <div class="flex-row" role="cell" [ngStyle]="i !== 0 && { visibility: 'hidden' }">
                   {{ journalEntry?.creditPositions | noTaxAccount : { showName: true } | async }}
                 </div>
-                <div
-                  [ngStyle]="i !== 0 && { visibility: 'hidden' }"
-                  class="flex-row full review-btn_wrapper"
-                  role="cell"
-                >
-                  <button
-                    mat-raised-button
-                    color="primary"
-                    (click)="
+                <div [ngStyle]="i !== 0 && { visibility: 'hidden' }" class="flex-row full review-btn_wrapper"
+                  role="cell">
+                  <button mat-raised-button color="primary" (click)="
                       review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]);
                       $event.stopPropagation()
-                    "
-                    [disabled]="journalEntry?.status === 'EXPORTED'"
-                  >
+                    " [disabled]="journalEntry?.status === 'EXPORTED'">
                     <span translate>
                       {{
-                        journalEntry?.status === 'CREATED'
-                          ? 'views.bookingReview.review'
-                          : 'views.bookingReview.reviewed'
+                      journalEntry?.status === 'CREATED'
+                      ? 'views.bookingReview.review'
+                      : 'views.bookingReview.reviewed'
                       }}
                     </span>
                   </button>

@@ -10,22 +10,15 @@
       <div class="col-sm-6">
         <mat-form-field appearance="outline" class="full-width-field">
           <mat-label translate>views.costCenter.datevReference</mat-label>
-          <input
-            formControlName="datevReference"
-            matInput
-            [placeholder]="'views.costCenter.datevReference' | translate"
-          />
+          <input formControlName="datevReference" matInput
+            [placeholder]="'views.costCenter.datevReference' | translate" />
         </mat-form-field>
       </div>
     </div>
   </div>
   <div class="col-sm-12 no-label-mt" *ngIf="!formGroup.controls.id.value">
-    <mat-radio-group
-      [(ngModel)]="isCostCenter1"
-      class="radio-group"
-      [attr.aria-label]="'settings.ariaLabels.selectOption' | translate"
-      color="primary"
-    >
+    <mat-radio-group [(ngModel)]="isCostCenter1" class="radio-group"
+      [attr.aria-label]="'settings.ariaLabels.selectOption' | translate" color="primary">
       <mat-radio-button [value]="true">
         <span translate>views.costCenter.costCenter</span> 1
       </mat-radio-button>
@@ -41,34 +34,16 @@
 </div>
 
 <div class="form-buttons">
-  <teal-button
-    *ngIf="!formGroup.controls.id.value"
-    class="add-partner"
-    type="button"
-    size="medium"
-    buttonClass="primary"
-    [text]="'actions.createAlias' | translate"
-    [disabled]="!formGroup.valid || isNameExist"
-    (buttonClickHandler)="onUpsertCostCenter()"
-  >
+  <teal-button *ngIf="!formGroup.controls.id.value" class="add-partner" type="button" size="medium"
+    buttonClass="primary" [text]="'actions.createAlias' | translate" [disabled]="!formGroup.valid || isNameExist"
+    (buttonClickHandler)="onUpsertCostCenter()">
   </teal-button>
   <ng-container *ngIf="formGroup.controls.id.value">
-    <teal-button
-      type="button"
-      size="medium"
-      buttonClass="secondary"
-      [text]="'actions.cancel' | translate"
-      (buttonClickHandler)="onResetForm()"
-    >
+    <teal-button type="button" size="medium" buttonClass="secondary" [text]="'actions.cancel' | translate"
+      (buttonClickHandler)="onResetForm()">
     </teal-button>
-    <teal-button
-      type="button"
-      size="medium"
-      buttonClass="primary"
-      [text]="'actions.save' | translate"
-      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist"
-      (buttonClickHandler)="onUpsertCostCenter()"
-    >
+    <teal-button type="button" size="medium" buttonClass="primary" [text]="'actions.save' | translate"
+      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist" (buttonClickHandler)="onUpsertCostCenter()">
     </teal-button>
   </ng-container>
 </div>

@@ -17,12 +17,8 @@
       </mat-form-field>
     </div>
     <div [ngClass]="{ 'col-sm-4': isHorizontalFields }" *ngIf="!isEditMode">
-      <do-ref-object-select-container
-        appearance="outline"
-        [title]="('basicEntities.referenceObject' | translate) + '*'"
-        [filterRefObjectType]="nodeTypeIds.RefEstate"
-        [formGroup]="formGroup"
-      >
+      <do-ref-object-select-container appearance="outline" [title]="('basicEntities.referenceObject' | translate) + '*'"
+        [filterRefObjectType]="nodeTypeIds.RefEstate" [formGroup]="formGroup">
       </do-ref-object-select-container>
     </div>
   </div>
