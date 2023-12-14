@@ -1005,7 +1005,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     rcTooltipText:
       'Das Reverse-Charge-Verfahren ist eine besondere Regelung in der Umsatzsteuer. Gemäß dieser Sonderregelung ist' +
       ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer für die Umsatzsteuer verantwortlich.',
-    taxAmounPercentage: 'Vorsteuerquoten werden angewedent',
+    taxAmounPercentage: 'Vorsteuerquoten werden angewendet',
   },
   tasksNotifications: {
     assignRefObject: {
