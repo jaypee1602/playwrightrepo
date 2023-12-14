@@ -104,7 +104,7 @@ export const de = {
     preRegistration: 'Vorerfassung',
     processingUsers: 'Benutzer werden verarbeitet.',
     detailsRecording: 'Detailerfassung',
-    scheduledPayment: 'Wiederkehrende Buchung',
+    scheduledPayment: 'Scheduled payment',
     bankData: 'Bankstatus',
     registrationChecked: 'Erfassung geprüft',
     registrationCheckedBy: 'Erfassung geprüft von',
