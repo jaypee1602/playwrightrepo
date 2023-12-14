@@ -42,7 +42,7 @@
     <div class="teal-side-title">
       <h5 class="bank-accounts-list-title" translate>views.payInfoUnit.bankAccountsList</h5>
       <p class="bank-accounts-list-sup-title" *ngIf="bankAccountsByRefObject?.length" translate>
-        views.payInfoUnit.selectAccToPay
+        views.payInfoUnit.paymentSource
       </p>
       <p class="bank-accounts-list-sup-title" *ngIf="!bankAccountsByRefObject?.length" translate>
         views.payInfoUnit.noPaymentAccounts
@@ -87,6 +87,11 @@
           </mat-icon>
           <span translate>views.payInfoUnit.addBank</span>
         </button>
+
+
+        <div class="divider"></div>
+        <do-partner-card></do-partner-card>
+
         <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
           <do-payment-item
             class="d-block"

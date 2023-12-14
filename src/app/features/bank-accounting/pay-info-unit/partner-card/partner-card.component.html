@@ -1,0 +1,17 @@
+<div class="reception-card">
+<p class="desc">Empfänger:</p>
+<h1 class="name">Müller GmbH</h1>
+  <div class="iban-info">
+    <p *ngIf="!IBAN">Keine IBAN hinterlegt. <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="IBAN">IBAN: {{IBAN}}. <i class="mi-edit" (click)="openDialog()"></i></p>
+    <do-messages
+      *ngIf="!IBAN"
+      [messageType]="messageType"
+      [withIcon]="true"
+      description="{{ 'views.payInfoUnit.informationAboutIban' | translate }}"
+    ></do-messages>
+  </div>
+
+
+
+</div>

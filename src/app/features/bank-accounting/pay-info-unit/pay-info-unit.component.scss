@@ -37,7 +37,7 @@ teal-side-sheet::ng-deep {
 
 .teal-side-body {
   display: flex;
-  justify-content: space-between;
+  //justify-content: space-between;
   flex-direction: column;
   flex: 1;
   overflow: hidden;
@@ -59,6 +59,7 @@ teal-side-sheet::ng-deep {
 .bank_account-cards {
   overflow: auto;
   min-height: 170px;
+  max-height: 265px;
 }
 
 .payments-list {
@@ -102,6 +103,7 @@ teal-side-sheet::ng-deep {
   flex-direction: column;
   display: flex;
   overflow: hidden;
+  margin-top: 10px;
 }
 
 .primary-btn_spinner {
