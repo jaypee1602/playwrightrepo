@@ -1,4 +1,8 @@
-<div class="row full-height">
+<div *ngIf="infoUnitLoadingState$ | async" class="custom-center-spinner">
+  <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+</div>
+
+<div *ngIf="!(infoUnitLoadingState$ | async)" class="row full-height">
   <div class="col-sm-12 column" *ngIf="!selectedInfoUnit && !(isLoading$ | async)">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">

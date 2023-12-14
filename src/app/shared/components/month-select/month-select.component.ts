@@ -4,6 +4,8 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 export const YEARS_LIST = [
+  { value: `${new Date().getFullYear() + 2}` },
+  { value: `${new Date().getFullYear() + 1}` },
   { value: `${new Date().getFullYear()}` },
   { value: `${new Date().getFullYear() - 1}` },
   { value: `${new Date().getFullYear() - 2}` },

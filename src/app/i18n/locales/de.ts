@@ -234,6 +234,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         Zeit für eine kurze Kaffeepause.`,
       bankImportingInfo: `Wir warten auf die Daten von unserem Partner finAPI.
         In der Regel dauert das 10 Minuten, bis wir alle Bankinformationen erhalten.`,
+      failedImportTitle: 'Es ist leider ein Fehler unterlaufen.',
+      failedImportDescription:
+        'Bitte versuchen Sie es noch einmal. Sollte der Fehler erneut auftreten kontaktieren Sie bitte unser',
+      supportTeam: 'Support Team.',
     },
     step3: {
       successTitle: `Welches der importierten Bankkonten gehört zu der Einheit?`,

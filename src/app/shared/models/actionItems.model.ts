@@ -26,3 +26,10 @@ export enum BankImportStatusesForWS {
   imported = 'IMPORTED',
   synced = 'SYNCED',
 }
+
+export interface BankImportForWS {
+  internalIds?: number[];
+  status?: BankImportStatusesForWS;
+  errorCode?: string;
+  errorMessage?: string;
+}

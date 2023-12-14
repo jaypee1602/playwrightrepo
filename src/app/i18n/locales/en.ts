@@ -223,11 +223,16 @@ especially when everything is not in one place. We can handle this and set every
       bankImportTitle: 'Which bank would you like to import?',
       bankImportDescription: 'We will forward you to our partner finAPI.',
       warningTitle: 'Attention!',
-      warningDescription: `Press the blue 'Retrieve More Accounts' button to add accounts such as investment
-portfolios, loans, credit cards, and instant access savings accounts.`,
-      bankImportingMessage: `Your bank data import is in progress… Time for a quick coffee break.`,
-      bankImportingInfo: `We are awaiting data from our partner finAPI.
-It usually takes about 10 minutes to receive all the bank information.`,
+      warningDescription: `Press the blue "Get more accounts" button to add accounts like securities accounts,
+      loans, credit cards and overnight money accounts.`,
+      bankImportingMessage: `Importing your bank data is running...
+      Time for a short coffee break.`,
+      bankImportingInfo: `We are waiting for the data from our partner finAPI.
+      Getting all bank information usually takes 10 minutes.`,
+      failedImportTitle: 'Es ist leider ein Fehler unterlaufen.',
+      failedImportDescription:
+        'Bitte versuchen Sie es noch einmal. Sollte der Fehler erneut auftreten kontaktieren Sie bitte unser',
+      supportTeam: 'Support Team.',
     },
     step3: {
       successTitle: `Which of the imported bank accounts belongs to the unit?`,
