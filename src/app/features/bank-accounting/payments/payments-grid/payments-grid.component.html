@@ -85,7 +85,9 @@
       </th>
       <td mat-cell *matCellDef="let element"
         [ngClass]="{ 'text-danger': element?.balance < 0, 'text-success': element?.balance > 0 }">
-        {{ element?.balance === null ? 'n/a' : (element?.balance | localizedCurrency : element?.currency) }}
+        <span translate>{{
+          element?.balance === null ? 'labels.na' : (element?.balance | localizedCurrency : element?.currency)
+          }}</span>
       </td>
     </ng-container>
 

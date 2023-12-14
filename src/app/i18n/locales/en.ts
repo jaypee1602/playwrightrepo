@@ -141,6 +141,7 @@ export const en = {
     italian: 'Italian',
   },
   labels: {
+    na: 'n/a',
     language: 'Languages',
     none: 'None',
     all: 'All',
