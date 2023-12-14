@@ -228,7 +228,11 @@ podemos hacerlo y ponerlo todo junto en unos pocos pasos.`,
 préstamos, tarjetas de crédito y cuentas de dinero a la vista.`,
       bankImportingMessage: `La importación de sus datos bancarios está en marcha... Hora de una breve pausa para el café.`,
       bankImportingInfo: `Estamos esperando los datos de nuestro socio finAPI.
-Normalmente se tardan 10 minutos hasta que recibimos toda la información bancaria.`,
+    Obtener toda la información bancaria generalmente lleva 10 minutos.`,
+      failedImportTitle: 'Lamentablemente, se ha producido un error.',
+      failedImportDescription:
+        'Inténtelo de nuevo. Si se vuelve a producir el error, póngase en contacto con nuestro equipo de asistencia.',
+      supportTeam: 'Support Team.',
     },
     step3: {
       successTitle: `¿Cuál de las cuentas bancarias importadas pertenece a la unidad?`,
