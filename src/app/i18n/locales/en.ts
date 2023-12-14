@@ -51,6 +51,7 @@ export const en = {
     cashbooks: 'Cash books',
     cashbook: 'Cash book',
     transactions: 'Transactions',
+    fileName: 'Filename',
     release: 'Approval',
     users: 'Users',
     category: 'Category',

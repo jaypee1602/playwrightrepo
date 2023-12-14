@@ -52,6 +52,7 @@ export const es = {
     cashbook: 'Libro de caja',
     transactions: 'Transacciones',
     release: 'Publicación',
+    fileName: 'Nombre del archivo',
     users: 'Usuarios',
     category: 'Categoría',
     subCategory: 'Subcategoría',

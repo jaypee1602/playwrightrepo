@@ -48,6 +48,7 @@ export const de = {
     cbName: 'Name',
     bankName: 'Name',
     userName: 'Name',
+    fileName: 'Dateiname',
     cashbooks: 'Kassenbücher',
     cashbook: 'Kassenbuch',
     transactions: 'Transaktionen',

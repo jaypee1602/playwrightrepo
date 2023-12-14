@@ -6,6 +6,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
   __ngContext__={[Function Number]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
+  header="false"
   isButtonIcon="false"
   isButtonView="false"
 >
