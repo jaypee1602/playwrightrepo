@@ -1,5 +1,5 @@
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { BankAccessComponent } from '@app/shared/components/form-wizard/bank-access/bank-access.component';
 import { CreateRefObjectComponent } from '@app/shared/components/form-wizard/create-ref-object/create-ref-object.component';
 import { CreateUserComponent } from '@app/shared/components/form-wizard/create-user/create-user.component';
@@ -61,21 +61,24 @@ export class FormWizardComponent implements OnInit {
     private store: Store<UsersState>,
     private actions$: Actions,
     private refObjectsApiService: RefObjectsApiService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, true);
     this.userService.user$.pipe(untilDestroyed(this)).subscribe((users) => {
       this.userService.getUserRights();
     });
     this.actions$.pipe(ofType(UsersActions.BatchUsersRightsUpdateSuccess)).subscribe(() => {
-      if (this.stepper.selectedIndex === WizardStepperSteps.bankAccess) {
+      if (this.stepper?.selectedIndex === WizardStepperSteps.bankAccess) {
         this.formWizardService.setStep(this.wizardStep.end);
       } else {
-        this.stepper.next();
+        this.stepper?.next();
       }
     });
   }
 
   ngOnInit(): void {
+    this.cdr.detectChanges();
+
     this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts) => {
       this.paymentAccounts = paymentAccounts;
       if (!this.formWizardService.getBanksSavedAmount()) {
@@ -97,7 +100,7 @@ export class FormWizardComponent implements OnInit {
         this.refObjectService.load();
         this.formWizardService.saveWizardRefObject(refObject);
         this.userService.getUserRights();
-        this.stepper.next();
+        this.stepper?.next();
       },
     });
   }
@@ -114,7 +117,7 @@ export class FormWizardComponent implements OnInit {
       }
       this.listenCreatedUsers();
     } else {
-      this.stepper.next();
+      this.stepper?.next();
     }
   }
 
@@ -161,23 +164,47 @@ export class FormWizardComponent implements OnInit {
   }
 
   public onBankImportDone(value: boolean): void {
-    if (value && this.stepper.selectedIndex === WizardStepperSteps.importBanks) {
-      this.stepper.next();
+    if (value && this.stepper?.selectedIndex === WizardStepperSteps.importBanks) {
+      this.stepper?.next();
     }
+  }
+
+  private mergeObjects(obj, obj2): Record<string | number, BankAccount[]> {
+    const result: Record<string | number, BankAccount[]> = { ...obj };
+
+    Object.keys(obj2).forEach((key) => {
+      if (result[key]) {
+        result[key] = [...result[key], ...obj2[key]];
+      } else {
+        result[key] = obj2[key];
+      }
+    });
+
+    return result;
   }
 
   onBankAccessForUser() {
     const isSelectedPermissions = Boolean(Object.keys(this.bankAccessComponent.usersAndBanks).length);
+    const hasPreviousPermissions = Boolean(
+      Object.keys(this.bankAccessComponent.savePreviousUsersAndBanks).length,
+    );
 
-    if (isSelectedPermissions) {
+    if (isSelectedPermissions || hasPreviousPermissions) {
       const selectedUsers = Object.keys(this.bankAccessComponent.usersAndBanks).map((userId) =>
         Number(userId),
       );
 
+      const previousPermissions = Object.keys(this.bankAccessComponent.savePreviousUsersAndBanks).map(
+        (userId) => Number(userId),
+      );
+
       const rightsForUsers = this.userService.userRightsBank(
-        this.createUser.originalUsersRights,
-        selectedUsers,
-        this.bankAccessComponent.usersAndBanks,
+        this.createUser?.originalUsersRights,
+        [...selectedUsers, ...previousPermissions],
+        this.mergeObjects(
+          this.bankAccessComponent.usersAndBanks,
+          this.bankAccessComponent.savePreviousUsersAndBanks,
+        ),
       );
 
       this.store.dispatch(UsersActions.BatchUsersRightsUpdate({ rightsForUsers }));
