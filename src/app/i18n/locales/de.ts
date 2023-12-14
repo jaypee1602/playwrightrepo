@@ -77,7 +77,7 @@ export const de = {
     susa: 'SuSa',
     bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export',
-    transactions: 'Transaktionen',
+    transactions: 'Transaktion',
     matching: 'Bankbuchhaltung',
     cashBooks: 'Kassenbücher',
     bankAccountPayments: 'Zahlungen',
