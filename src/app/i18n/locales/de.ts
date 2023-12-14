@@ -144,6 +144,7 @@ export const de = {
     italian: 'Italienisch',
   },
   labels: {
+    na: 'n.v.',
     language: 'Sprache',
     none: 'Keine',
     all: 'Alle',

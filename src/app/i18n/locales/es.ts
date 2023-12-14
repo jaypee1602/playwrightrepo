@@ -142,6 +142,7 @@ export const es = {
     italian: 'Italiano',
   },
   labels: {
+    na: 'n/a',
     language: 'Idiomas',
     none: 'Ninguno',
     all: 'Todos',
