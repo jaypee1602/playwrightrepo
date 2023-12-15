@@ -73,13 +73,7 @@ export class BankAccessComponent implements OnInit {
           const filteredAccountsElement = this.filteredPaymentAccounts.find(
             (paymentAccount) => paymentRight.paymentAccountId === paymentAccount.id,
           );
-          if (filteredAccountsElement) {
-            this.listedData[index] = [...this.listedData[index], filteredAccountsElement];
-            if (!this.usersAndBanks[user.id]) {
-              this.usersAndBanks[user.id] = [];
-            }
-            this.usersAndBanks[user.id].push(filteredAccountsElement);
-          } else {
+          if (!filteredAccountsElement) {
             const generalAccountsElement = this.paymentAccounts.find(
               (paymentAccount) => paymentRight.paymentAccountId === paymentAccount.id,
             );
@@ -117,19 +111,9 @@ export class BankAccessComponent implements OnInit {
     this.usersAndBanks[userId] = this.usersAndBanks[userId]?.filter(
       (bankAccount) => bankAccount.id !== accountId,
     );
-
-    this.checkAndRemoveBankAccount(userId);
   }
 
   public setPaymentAccountsToUser(bankAccounts: BankAccount[], userId: number): void {
     this.usersAndBanks[userId] = bankAccounts;
-
-    this.checkAndRemoveBankAccount(userId);
-  }
-
-  private checkAndRemoveBankAccount(userId: number): void {
-    if (!this.usersAndBanks[userId]?.length) {
-      delete this.usersAndBanks[userId];
-    }
   }
 }
