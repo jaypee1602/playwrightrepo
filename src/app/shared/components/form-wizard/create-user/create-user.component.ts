@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
@@ -33,6 +33,7 @@ export class CreateUserComponent implements OnInit {
     private store: Store<UsersState>,
     private actions$: Actions,
     private fb: FormBuilder,
+    private cdr: ChangeDetectorRef,
   ) {
     this.form = fb.group({
       users: fb.array([]),
@@ -40,6 +41,8 @@ export class CreateUserComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.cdr.detectChanges();
+
     this.store.select(getUsersRights).subscribe((usersRights: UserRights[]) => {
       if (usersRights?.length) {
         this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
