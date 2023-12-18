@@ -4,7 +4,7 @@
   <div class="iban-info">
     <p *ngIf="!partner?.bankConnections.length">
       <span translate>views.payInfoUnit.partnerIbanCards.noIban</span> <i class="mi-edit" (click)="openDialog()"></i></p>
-    <p *ngIf="partner?.bankConnections.length">IBAN: {{IBAN}}. <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="partner?.bankConnections.length">IBAN: {{partner?.bankConnections[0]?.iban}}. <i class="mi-edit" (click)="openDialog()"></i></p>
     <do-messages
       *ngIf="!partner?.bankConnections.length"
       [messageType]="messageType"
