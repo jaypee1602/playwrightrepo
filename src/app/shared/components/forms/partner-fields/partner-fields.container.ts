@@ -32,6 +32,8 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
     }
   }
 
+  @Input() onlyIban: boolean;
+
   @Output() isNameExistChange = new EventEmitter<boolean>();
 
   @Output() changes = new EventEmitter<Partner>();

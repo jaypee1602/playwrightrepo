@@ -1,0 +1,29 @@
+import { Component, Inject, ViewChild } from '@angular/core';
+import { Partner } from '@app/shared/models';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { PartnerService } from '@app/shared/services/local';
+import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+
+@Component({
+  selector: 'do-partner-iban-modal',
+  templateUrl: './partner-iban-modal.component.html',
+  styleUrls: ['./partner-iban-modal.component.scss'],
+})
+export class PartnerIbanModalComponent {
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+
+  constructor(
+    private partnerService: PartnerService,
+    @Inject(MAT_DIALOG_DATA)
+    public dialogData: {
+      selectedPartner: Partner;
+    },
+  ) {}
+
+  onUpsertPartner(): void {
+    this.partnerService.upsertPartner({
+      ...this.partnerFieldsContainer.value,
+      type: this.dialogData.selectedPartner.type,
+    });
+  }
+}

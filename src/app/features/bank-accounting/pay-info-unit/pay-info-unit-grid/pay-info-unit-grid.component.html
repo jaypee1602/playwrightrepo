@@ -20,7 +20,8 @@
         <mat-checkbox (click)="$event.stopPropagation()"
                       (change)="$event ? toggle(paymentInstance) : null"
                       [checked]="selection.isSelected(paymentInstance)"
-                      [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                      [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn ||
+                       (selectedPayments.length > 0 && selectedPayments[0]?.partner?.id !== paymentInstance?.partnerId)"
                       color="primary">
         </mat-checkbox>
       </td>
@@ -74,7 +75,15 @@
       <th mat-header-cell id="partnerCompany" *matHeaderCellDef mat-sort-header>
         <span translate>basicEntities.partner</span>
       </th>
-      <td mat-cell *matCellDef="let paymentInstance">{{paymentInstance?.partnerCompany}}</td>
+      <td mat-cell *matCellDef="let paymentInstance" class="partner-column">
+       <p>{{paymentInstance?.partner?.company}}</p>
+        <p *ngIf="paymentInstance?.partner?.bankConnections?.length">
+          {{paymentInstance?.partner?.bankConnections[0]?.iban}}
+        </p>
+        <p *ngIf="!paymentInstance?.partner?.bankConnections?.length" translate>
+          views.payInfoUnit.partnerIbanCards.noIban
+        </p>
+      </td>
     </ng-container>
 
     <!-- Purpose Column -->
@@ -96,7 +105,8 @@
       <th mat-header-cell id="isScheduled" *matHeaderCellDef class="header-align-right"></th>
       <td mat-cell *matCellDef="let paymentInstance" class="text-right">
         <mat-icon *ngIf="paymentInstance?.type === paymentInstanceTypes.SCHEDULED"
-                  [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}">sync</mat-icon>
+                  [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn ||
+                       (selectedPayments.length > 0 && selectedPayments[0]?.partner?.id !== paymentInstance?.partnerId)}">sync</mat-icon>
       </td>
     </ng-container>
 
@@ -120,7 +130,8 @@
           <i class="mi-circle-information"></i>
         </button>
         <button mat-icon-button (click)="$event.stopPropagation()"
-                [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn ||
+                       (selectedPayments.length > 0 && selectedPayments[0]?.partner?.id !== paymentInstance?.partnerId)"
                 [matMenuTriggerFor]="paymentInstancesMenu" [attr.aria-label]="'views.payInfoUnit.ariaLabels.actionMenu' | translate">
          <i class="mi-options-vertical"></i>
         </button>
@@ -142,7 +153,8 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
     <tr mat-row *matRowDef="let paymentInstance; columns: displayedColumns"
         class="table-row"
-        [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}"
+        [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn ||
+                       (selectedPayments.length > 0 && selectedPayments[0]?.partner?.id !== paymentInstance?.partnerId)}"
         (click)="toggle(paymentInstance)"
         [class.selected]="selection.isSelected(paymentInstance)"></tr>
   </table>
