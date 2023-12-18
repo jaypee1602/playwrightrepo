@@ -12,8 +12,6 @@ import { PartnersActions } from '@app/store/entities/partners';
   styleUrls: ['./partner-card.component.scss'],
 })
 export class PartnerCardComponent implements OnInit {
-  IBAN = 'DE12345678901234567890';
-
   messageType = MessageTypes.Warning;
 
   private dialogRef: MatDialogRef<PartnerIbanModalComponent>;
