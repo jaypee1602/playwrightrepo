@@ -122,8 +122,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
-            paymentInstances: paymentInstances[date]?.map((item, key) => {
-              const partner = this.partnerService.getPartnerByID(item.partnerId || key);
+            paymentInstances: paymentInstances[date]?.map((item) => {
+              const partner = this.partnerService.getPartnerByID(item.partnerId);
               return { ...item, partner };
             }),
             sortDirection: this.sortDirectionArr[index],
