@@ -529,6 +529,12 @@ agregue una cuenta bancaria para el espacio de trabajo.`,
         instancesList: 'Lista de transacciones de pago',
         actionMenu: 'Menú de acciones para transacciones de pago',
       },
+      partnerIbanCards: {
+        depositIban: 'Depositar IBAN',
+        accountInformation: 'Información de la cuenta:',
+        noIban: 'No hay IBAN almacenado.',
+        receipt: 'Destinataria.',
+      },
     },
     payment: {
       type: 'Tipo',

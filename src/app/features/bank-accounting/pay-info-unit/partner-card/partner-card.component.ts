@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
-import { UpsertCashBookDialogComponent } from '@app/features/bank-accounting/cash-books/upsert-cash-book-dialog/upsert-cash-book-dialog.component';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PartnerIbanModalComponent } from '@app/features/bank-accounting/pay-info-unit/partner-iban-modal/partner-iban-modal.component';
+import { Partner } from '@app/shared/models';
+import { Actions, ofType } from '@ngrx/effects';
+import { PartnersActions } from '@app/store/entities/partners';
 
 @Component({
   selector: 'do-partner-card',
@@ -15,21 +16,25 @@ export class PartnerCardComponent implements OnInit {
 
   messageType = MessageTypes.Warning;
 
-  protected readonly undefined = undefined;
-
   private dialogRef: MatDialogRef<PartnerIbanModalComponent>;
 
-  constructor(private dialog: MatDialog) {}
+  @Input() partner: Partner;
+
+  constructor(private dialog: MatDialog, private actions$: Actions) {}
 
   ngOnInit(): void {
-    this.openDialog();
+    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
+      this.dialogRef.close();
+    });
   }
 
   openDialog() {
     this.dialogRef = this.dialog.open(PartnerIbanModalComponent, {
       width: '500px',
       panelClass: 'dialog-centered',
-      data: [],
+      data: {
+        selectedPartner: this.partner,
+      },
     });
   }
 }

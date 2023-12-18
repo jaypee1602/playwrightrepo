@@ -524,6 +524,12 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
         instancesList: 'List of payment transactions',
         actionMenu: 'Action menu for payment transactions',
       },
+      partnerIbanCards: {
+        depositIban: 'Deposit IBAN',
+        accountInformation: 'Account Information:',
+        noIban: 'No IBAN stored.',
+        receipt: 'Recipient.',
+      },
     },
     payment: {
       type: 'Type',

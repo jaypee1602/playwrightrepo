@@ -536,6 +536,8 @@ export const de = {
       partnerIbanCards: {
         depositIban: 'IBAN hinterlegen',
         accountInformation: 'Kontoinformationen:',
+        noIban: 'Keine IBAN hinterlegt.',
+        receipt: 'Empfänger.',
       },
     },
     payment: {

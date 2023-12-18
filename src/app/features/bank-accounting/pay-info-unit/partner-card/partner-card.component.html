@@ -1,11 +1,12 @@
 <div class="reception-card">
-<p class="desc">Empfänger:</p>
-<h1 class="name">Müller GmbH</h1>
+<p class="desc" translate>views.payInfoUnit.partnerIbanCards.receipt</p>
+<h1 class="name">{{partner.company}}</h1>
   <div class="iban-info">
-    <p *ngIf="!IBAN">Keine IBAN hinterlegt. <i class="mi-edit" (click)="openDialog()"></i></p>
-    <p *ngIf="IBAN">IBAN: {{IBAN}}. <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="!partner?.bankConnections.length">
+      <span translate>views.payInfoUnit.partnerIbanCards.noIban</span> <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="partner?.bankConnections.length">IBAN: {{IBAN}}. <i class="mi-edit" (click)="openDialog()"></i></p>
     <do-messages
-      *ngIf="!IBAN"
+      *ngIf="!partner?.bankConnections.length"
       [messageType]="messageType"
       [withIcon]="true"
       description="{{ 'views.payInfoUnit.informationAboutIban' | translate }}"

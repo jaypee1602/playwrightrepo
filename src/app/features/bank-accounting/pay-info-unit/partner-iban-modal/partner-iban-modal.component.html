@@ -12,6 +12,7 @@
 </div>
 <do-partner-fields-container
   #partnerFieldsContainer
+  [partner]="dialogData.selectedPartner"
   [onlyIban]="true"
   (isNameExistChange)="false">
 </do-partner-fields-container>
@@ -28,6 +29,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
+    (click)="onUpsertPartner()"
     [text]="'actions.save' | translate ">
   </teal-button>
 </div>

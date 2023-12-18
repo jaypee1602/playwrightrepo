@@ -90,7 +90,7 @@
 
 
         <div class="divider"></div>
-        <do-partner-card></do-partner-card>
+        <do-partner-card *ngIf="selectedPartner" [partner]="selectedPartner"></do-partner-card>
 
         <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
           <do-payment-item

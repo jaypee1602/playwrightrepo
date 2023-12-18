@@ -590,6 +590,7 @@ export interface components {
       currentlyUnmatchedAmount?: number;
       matching?: components["schemas"]["Matching"];
       partnerCompany?: string;
+      partnerId?: number;
       currency?: string;
       purpose?: string;
       /** Format: date */
