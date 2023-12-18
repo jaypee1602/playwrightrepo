@@ -142,7 +142,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       );
     }
     if (this.selectedPaymentInstances.length) {
-      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId || 1);
+      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId);
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
       this.selectedPartner = undefined;
