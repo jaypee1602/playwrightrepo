@@ -21,7 +21,7 @@ export const UpsertPartner = createAction(
 
 export const UpsertPartnerSuccess = createAction(
   '[Partners API] Create/Update Partner Successfully',
-  props<{ partner: Partner }>(),
+  props<{ partner: Partner; successMessage?: string }>(),
 );
 
 export const UpsertPartnerFail = createAction(
