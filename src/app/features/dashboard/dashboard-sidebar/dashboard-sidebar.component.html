@@ -65,6 +65,7 @@
             <h4 class="overview-item-title" translate>views.dashBoard.totalBalance</h4>
             <p class="overview-item-amount">{{ bankAccountsBalanceSum | localizedCurrency }}</p>
             <button
+                *ngIf="isUserAdmin$ | async"
                 class="btn btn--primary small"
                 [disabled]="isRefreshAllConnectionsLoading$ | async"
                 (click)="refreshAllBanksConnections()"

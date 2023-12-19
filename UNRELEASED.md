@@ -8,3 +8,4 @@
 - feat: update translations [WEB-366]
 - fix: user doesn't get granted bank permissions in wizard [WEB-390]
 - feat: add partner IBAN info on payment page [WEB-386]
+- fix: non-owner users can import banks [WEB-388]
