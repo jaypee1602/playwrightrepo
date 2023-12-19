@@ -23,6 +23,7 @@ import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { environment } from 'src/environments/environment';
+import { isMyUserAdmin } from '@app/store/my-user';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { PaymentStatus } from '@app/shared/constants';
 import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
@@ -72,6 +73,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   selectedPartner: Partner;
 
+  public isUserAdmin$: Observable<boolean>;
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
@@ -84,6 +87,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   ) {}
 
   public ngOnInit(): void {
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
+
     this.onLoadingBankData();
     this.getBankAccounts();
     this.getPaymentInstancesSortedByDueDate();

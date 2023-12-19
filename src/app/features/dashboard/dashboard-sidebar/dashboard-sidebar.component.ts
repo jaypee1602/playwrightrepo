@@ -10,6 +10,7 @@ import { State } from '@app/shared/models';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { BankFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { isMyUserAdmin } from '@app/store/my-user';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { FetchDashboardSidebarInfo, selectDashboardSidebarInfo } from '@app/store/dashboard';
@@ -36,9 +37,13 @@ export class DashboardSidebarComponent implements OnInit {
 
   public bankAccountsBalanceSum = 0;
 
+  public isUserAdmin$: Observable<boolean>;
+
   constructor(private store: Store<State>, private bankFacadeService: BankFacadeService) {}
 
   ngOnInit(): void {
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
+
     this.getDashboardSidebarInfo();
   }
 
