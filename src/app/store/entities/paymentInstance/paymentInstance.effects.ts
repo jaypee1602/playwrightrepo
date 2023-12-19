@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -23,6 +24,7 @@ export class PaymentInstanceEffects {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private route: ActivatedRoute,
     private router: Router,
+    private translate: TranslateService,
   ) {}
 
   loadPaymentInstancesPagination$ = createEffect(() =>
@@ -149,7 +151,7 @@ export class PaymentInstanceEffects {
               map((paymentInstance: PaymentInstance) =>
                 paymentInstanceAction.UpdatePaymentInstanceSuccess({
                   paymentInstance,
-                  successMessage: 'Payment Instances Updated Successfully',
+                  successMessage: this.translate.instant('views.notifications.paymentInstances.updated'),
                 }),
               ),
               catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
@@ -187,7 +189,7 @@ export class PaymentInstanceEffects {
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({
               paymentInstances,
-              successMessage: 'Scheduled Payment Instances Updated Successfully',
+              successMessage: this.translate.instant('views.notifications.paymentInstances.updatedScheduled'),
             }),
           ),
           catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
@@ -230,7 +232,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.deletePaymentInstanceJournalEntry(paymentInstanceId, JournalEntryId).pipe(
           map((data: { paymentInstance?: PaymentInstance }) =>
             paymentInstanceAction.DeletePaymentInstanceJournalEntrySuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstance: data?.paymentInstance || null,
               paymentInstanceId,
               infoUnitId,
@@ -272,7 +274,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.validatePaymentInstance(paymentInstanceId).pipe(
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.ValidatePaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstances,
             }),
           ),
@@ -289,7 +291,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.revokePaymentInstanceValidation(paymentInstanceId).pipe(
           map((paymentInstances) =>
             paymentInstanceAction.RevokeValidatePaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstances,
             }),
           ),
@@ -306,7 +308,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.approvePaymentInstance(paymentInstanceId).pipe(
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.ApprovePaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstances,
             }),
           ),
@@ -323,7 +325,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.revokePaymentInstanceApproval(paymentInstanceId).pipe(
           map((paymentInstances) =>
             paymentInstanceAction.RevokeApprovalPaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstances,
               i,
             }),
@@ -356,7 +358,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.payPaymentInstance(paymentInstanceId).pipe(
           map((paymentInstance) =>
             paymentInstanceAction.PayPaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstance,
               i,
             }),
@@ -374,7 +376,7 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService.notPayPaymentInstance(paymentInstanceId).pipe(
           map((paymentInstance) =>
             paymentInstanceAction.NotPayPaymentInstanceSuccess({
-              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstance,
             }),
           ),

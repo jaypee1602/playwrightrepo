@@ -20,6 +20,7 @@ import { PartnerService } from '@app/shared/services/local/partner.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
 import { JournalEntryService } from './journal-entry.service';
 import { UtilsService } from './utils.service';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -33,6 +34,7 @@ export class InfoUnitService {
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
+    private translate: TranslateService,
   ) {}
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
@@ -42,7 +44,9 @@ export class InfoUnitService {
         this.store.dispatch(
           InfoUnitsActions.InfoUnitUpdateSuccess({
             infoUnit: response,
-            successMessage: notify ? 'views.notifications.infoUnitSaveSuccess' : undefined,
+            successMessage: notify
+              ? this.translate.instant('views.notifications.infoUnitSaveSuccess')
+              : undefined,
           }),
         ),
       error: (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
@@ -153,8 +157,8 @@ export class InfoUnitService {
       const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
 
       if (scheduledJournalEntriesIds) {
-        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
-          scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
+        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter(
+          (entry) => scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
         );
       }
       if (scheduledJournalEntriesToUpdate?.length) {

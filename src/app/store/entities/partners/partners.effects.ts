@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -37,7 +38,7 @@ export class PartnersEffects {
           map(() =>
             PartnersActions.DeletePartnerSuccess({
               id,
-              successMessage: 'Partner removed successfully',
+              successMessage: this.translate.instant('views.notifications.partners.deleted'),
             }),
           ),
           catchError((error) => of(PartnersActions.DeletePartnerFail({ error }))),
@@ -53,5 +54,9 @@ export class PartnersEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private partnersApiService: PartnersApiService) {}
+  constructor(
+    private actions$: Actions,
+    private partnersApiService: PartnersApiService,
+    private translate: TranslateService,
+  ) {}
 }

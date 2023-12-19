@@ -175,6 +175,7 @@ export const de = {
     uploadDocument: 'Dokument hochladen',
     logout: 'Abmelden',
     workspace: 'Workspace',
+    inbox: 'Inbox',
     purpose: 'Verwendungszweck',
     recurring: 'Wiederkehrend',
     recurringBookings: 'Wiederkehrende Buchungen',
@@ -326,6 +327,7 @@ export const de = {
       income: 'Einnahmen',
       dashBoard: 'Dashboard',
       addWidgets: 'Widgets hinzufügen',
+      removeWidget: 'Widget entfernen',
       bankBalance: 'Bank-Salden',
       guv: 'Was haben Sie verdient?',
       openPositions: 'Offene Rechnungen',
@@ -762,8 +764,27 @@ export const de = {
       infoUnitSaveSuccess: 'Dokument wurde erfolgreich gespeichert',
       infoUnitDeleteSuccess: 'Dokument wurde erfolgreich gelöscht',
       infoUnitStatusBumped: 'Herzlichen Glückwunsch, Sie haben Ihre Arbeit an dem Dokument beendet.',
+      journalEntryCreateSuccess: 'Buchung erfolgreich erstellt',
+      journalEntryUpdateSuccess: 'Buchung erfolgreich aktualisiert',
       journalEntryDeleteSuccess: 'Buchung erfolgreich entfernt',
       journalEntryDeleteFail: 'Buchung konnte nicht entfernt werden',
+      refObjectDeleteSuccess: 'Einheit erfolgreich entfernt',
+      financialAssets: {
+        created: 'Vermögenswert erfolgreich erstellt',
+        deleted: 'Vermögenswert erfolgreich entfernt',
+        updated: 'Vermögenswert erfolgreich aktualisiert',
+        archived: 'Vermögenswert erfolgreich archiviert',
+      },
+      partners: {
+        deleted: 'Partner erfolgreich entfernt',
+      },
+      paymentInstances: {
+        updated: 'Payment Instances Updated Successfully',
+        updatedScheduled: 'Scheduled Payment Instances Updated Successfully',
+      },
+      user: {
+        removed: 'Nutzer erfolgreich entfernt',
+      },
       error: 'Ein Fehler ist aufgetreten',
     },
     dialogues: {

@@ -127,6 +127,8 @@ export const es = {
     },
   },
   notifications: {
+    addCCsuccess: 'Centro de costos agregado exitosamente',
+    removeCCsuccess: 'Centro de costos eliminado exitosamente',
     fillRequired: 'Rellene los campos obligatorios *',
   },
   languages: {
@@ -173,6 +175,7 @@ export const es = {
     uploadDocument: 'Upload document',
     logout: 'Logout',
     workspace: 'Workspace',
+    inbox: 'Inbox',
     purpose: 'Purpose',
     recurring: 'Recurring',
     recurringBookings: 'Recurring bookings',
@@ -185,7 +188,7 @@ export const es = {
     matched: 'Matched',
     slogan: 'Together, anytime, anywhere.',
     bookingAccount: 'Booking account',
-    paymentTo: 'OFFEN',
+    paymentTo: 'ABIERTO',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
@@ -322,6 +325,7 @@ export const es = {
       income: 'Ingresos',
       dashBoard: 'Tablero',
       addWidgets: 'Añadir widgets',
+      removeWidget: 'Eliminar widget',
       bankBalance: 'Saldos bancarios',
       guv: '¿Qué gané?',
       openPositions: 'Facturas abiertas',
@@ -759,9 +763,24 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
       infoUnitStatusBumped: 'Congratulations, you have ended your job with Info Unit',
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
+      refObjectDeleteSuccess: 'Reference Object removed successfully',
+      financialAssets: {
+        created: 'Financial asset created successfully',
+        deleted: 'Financial asset deleted successfully',
+        updated: 'Financial asset updated successfully',
+        archived: 'Financial asset archived successfully',
+      },
+      partners: {
+        deleted: 'Partner removed successfully',
+      },
+      paymentInstances: {
+        updated: 'Payment Instances Updated Successfully',
+        updatedScheduled: 'Scheduled Payment Instances Updated Successfully',
+      },
+      user: {
+        removed: 'User removed successfully',
+      },
       error: 'An error occurred',
-      addCCsuccess: 'Cost center added successfully',
-      removeCCsuccess: 'Cost center removed successfully',
     },
     dialogues: {
       confirmButtonLabel: 'Confirmar',
