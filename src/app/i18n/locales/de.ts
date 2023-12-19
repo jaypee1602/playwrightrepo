@@ -852,6 +852,7 @@ export const de = {
     partner: {
       addIban: 'IBAN hinzufügen',
       preferredIban: 'Bevorzugte Bankverbindung',
+      preferredMeansOfPayment: 'Bevorzugtes Zahlungsmittel:',
       notes: 'Bemerkung',
       taxNo: 'Steuernummer',
       vatId2: 'USt-ID 2',
@@ -941,6 +942,7 @@ export const de = {
     saveChanges: 'Änderungen speichern',
     close: 'Schließen',
     saveSelected: 'Auswahl speichern',
+    transfer: 'Überweisen',
   },
   journalEntry: {
     year: 'Jahr',
