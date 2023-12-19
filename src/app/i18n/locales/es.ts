@@ -770,6 +770,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
       error: 'An error occurred',
       addCCsuccess: 'Cost center added successfully',
       removeCCsuccess: 'Cost center removed successfully',
+      updatePartner: 'La información ha sido actualizada exitosamente.',
     },
     dialogues: {
       confirmButtonLabel: 'Confirmar',

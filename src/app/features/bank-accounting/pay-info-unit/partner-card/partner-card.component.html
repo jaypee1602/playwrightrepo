@@ -2,9 +2,10 @@
 <p class="desc" translate>views.payInfoUnit.partnerIbanCards.receipt</p>
 <h1 class="name">{{partner.company}}</h1>
   <div class="iban-info">
-    <p *ngIf="!partner?.bankConnections.length">
+    <p *ngIf="!getSelectedPartner(partner).bankConnections?.length">
       <span translate>views.payInfoUnit.partnerIbanCards.noIban</span> <i class="mi-edit" (click)="openDialog()"></i></p>
-    <p *ngIf="partner?.bankConnections.length">IBAN: {{partner?.bankConnections[0]?.iban}}. <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="getSelectedPartner(partner).bankConnections?.length">IBAN: {{getPreferredIban(partner)}}.
+      <i class="mi-edit" (click)="openDialog()"></i></p>
     <do-messages
       *ngIf="!partner?.bankConnections.length"
       [messageType]="messageType"

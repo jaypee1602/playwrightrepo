@@ -73,6 +73,7 @@ export class AppEffects {
           InfoUnitsActions.InfoUnitUpdateSuccess,
           EntityActions.UsersActions.DeleteUserSuccess,
           EntityActions.PartnersActions.DeletePartnerSuccess,
+          EntityActions.PartnersActions.UpsertPartnerSuccess,
           EntityActions.RefObjActions.DeleteRefObjectSuccess,
           EntityActions.CostCentersActions.UpsertCostCenterSuccess,
           EntityActions.JournalEntriesActions.UpdateJournalEntriesSuccess,

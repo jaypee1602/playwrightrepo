@@ -537,7 +537,7 @@ export const de = {
         depositIban: 'IBAN hinterlegen',
         accountInformation: 'Kontoinformationen:',
         noIban: 'Keine IBAN hinterlegt.',
-        receipt: 'Empfänger.',
+        receipt: 'Empfänger:',
       },
     },
     payment: {
@@ -773,6 +773,7 @@ export const de = {
       journalEntryDeleteSuccess: 'Buchung erfolgreich entfernt',
       journalEntryDeleteFail: 'Buchung konnte nicht entfernt werden',
       error: 'Ein Fehler ist aufgetreten',
+      updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',

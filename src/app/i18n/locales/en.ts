@@ -765,6 +765,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
       error: 'An error occurred',
       addCCsuccess: 'Centro de costos agregado exitosamente',
       removeCCsuccess: 'Centro de costos eliminado exitosamente',
+      updatePartner: 'The information has been successfully updated',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
