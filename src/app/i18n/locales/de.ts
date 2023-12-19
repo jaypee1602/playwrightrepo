@@ -545,7 +545,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         depositIban: 'IBAN hinterlegen',
         accountInformation: 'Kontoinformationen:',
         noIban: 'Keine IBAN hinterlegt.',
-        receipt: 'Empfänger.',
+        receipt: 'Empfänger:',
       },
     },
     payment: {
@@ -785,6 +785,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       error: 'Es ist leider ein Fehler unterlaufen.',
       addCCsuccess: 'Cost centre added successfully',
       removeCCsuccess: 'Cost centre removed successfully',
+      updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
+
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
