@@ -52,19 +52,19 @@ teal-side-sheet::ng-deep {
   &-sup-title {
     color: #657373;
     font-size: 14px;
-    margin-bottom: 29px;
+    margin-bottom: 10px;
   }
 }
 
 .bank_account-cards {
   overflow: auto;
   min-height: 170px;
-  max-height: 265px;
+  max-height: 220px;
 }
 
 .payments-list {
   border-top: 1px solid #D2D9D9;
-  margin-top: 16px;
+  margin-top: 0;
   overflow-y: auto;
   padding-top: 8px;
   flex: 1;
