@@ -786,7 +786,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       addCCsuccess: 'Cost centre added successfully',
       removeCCsuccess: 'Cost centre removed successfully',
       updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
-
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
