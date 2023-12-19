@@ -122,8 +122,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
-            paymentInstances: paymentInstances[date]?.map((item, key) => {
-              const partner = this.partnerService.getPartnerByID(item.partnerId || 3);
+            paymentInstances: paymentInstances[date]?.map((item) => {
+              const partner = this.partnerService.getPartnerByID(item.partnerId);
               return { ...item, partner };
             }),
             sortDirection: this.sortDirectionArr[index],
@@ -142,7 +142,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       );
     }
     if (this.selectedPaymentInstances.length) {
-      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId || 3);
+      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId);
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
       this.selectedPartner = undefined;
