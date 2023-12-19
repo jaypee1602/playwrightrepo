@@ -52,10 +52,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     'status',
     'previewColumn',
     'created',
+    'fileData.originalFileName',
     'partnerId',
     'category',
     'refObjectId',
-    'userIds',
   ];
 
   @ViewChild('scrollMe') private myScrollContainer: ElementRef;
@@ -174,15 +174,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   @Input() set amountName(amountName: string) {
     this._amountName = amountName;
     if (amountName) {
-      this.displayedColumns = [
-        'status',
-        'created',
-        'partnerId',
-        'category',
-        'refObjectId',
-        'userIds',
-        'amount',
-      ];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'amount'];
     }
   }
 
@@ -200,7 +192,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId'];
     }
   }
 

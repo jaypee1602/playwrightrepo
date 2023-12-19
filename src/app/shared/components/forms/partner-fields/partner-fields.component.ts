@@ -14,6 +14,8 @@ export class PartnerFieldsComponent {
 
   @Input() isNameExist: boolean;
 
+  @Input() onlyIban = true;
+
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
     this.setPreferredIban(formGroup);

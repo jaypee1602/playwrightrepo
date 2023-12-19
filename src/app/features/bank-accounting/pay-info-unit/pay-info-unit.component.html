@@ -42,7 +42,7 @@
     <div class="teal-side-title">
       <h5 class="bank-accounts-list-title" translate>views.payInfoUnit.bankAccountsList</h5>
       <p class="bank-accounts-list-sup-title" *ngIf="bankAccountsByRefObject?.length" translate>
-        views.payInfoUnit.selectAccToPay
+        views.payInfoUnit.paymentSource
       </p>
       <p class="bank-accounts-list-sup-title" *ngIf="!bankAccountsByRefObject?.length" translate>
         views.payInfoUnit.noPaymentAccounts
@@ -53,6 +53,7 @@
         <i class="mi-credit-card"></i>
         <p translate>views.payInfoUnit.addPaymentAccount</p>
         <button
+          *ngIf="isUserAdmin$ | async"
           importBank
           #bank="importBank"
           mat-raised-button
@@ -87,7 +88,13 @@
           </mat-icon>
           <span translate>views.payInfoUnit.addBank</span>
         </button>
+
+
+        <div class="divider"></div>
+        <do-partner-card *ngIf="selectedPartner" [partner]="selectedPartner"></do-partner-card>
+
         <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
+          <h1><spam translate>labels.purpose</spam>:</h1>
           <do-payment-item
             class="d-block"
             *ngFor="let paymentItem of selectedPaymentInstances"
@@ -99,7 +106,7 @@
     </div>
     <div class="total">
       <div class="total-title" *ngIf="totalAmount">
-        <p translate>labels.total<span>:</span></p>
+        <p translate>journalEntry.total<span>:</span></p>
         <p>{{ totalAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
@@ -120,7 +127,7 @@
         <mat-icon *ngIf="isLoadingPaymentProcess$ | async">
           <mat-spinner diameter="20"></mat-spinner>
         </mat-icon>
-        {{ 'views.payInfoUnit.pay' | translate }}
+        {{ 'actions.transfer' | translate }}
       </button>
     </div>
   </ng-container>

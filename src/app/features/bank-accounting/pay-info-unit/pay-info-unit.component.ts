@@ -2,15 +2,28 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { combineLatest, Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  InfoUnitSummaryService,
+  LocalStoreService,
+  PartnerService,
+} from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter, State } from '@app/shared/models';
+import {
+  RefObject,
+  BankAccount,
+  PaymentInstance,
+  PaymentsTableFilter,
+  State,
+  Partner,
+} from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { environment } from 'src/environments/environment';
+import { isMyUserAdmin } from '@app/store/my-user';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { PaymentStatus } from '@app/shared/constants';
 import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
@@ -58,6 +71,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
+  selectedPartner: Partner;
+
+  public isUserAdmin$: Observable<boolean>;
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
@@ -66,9 +83,12 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private partnerService: PartnerService,
   ) {}
 
   public ngOnInit(): void {
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
+
     this.onLoadingBankData();
     this.getBankAccounts();
     this.getPaymentInstancesSortedByDueDate();
@@ -107,7 +127,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
-            paymentInstances: paymentInstances[date],
+            paymentInstances: paymentInstances[date]?.map((item) => {
+              const partner = this.partnerService.getPartnerByID(item.partnerId);
+              return { ...item, partner };
+            }),
             sortDirection: this.sortDirectionArr[index],
             sortProperty: this.sortPropertyArr[index],
           }));
@@ -124,8 +147,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       );
     }
     if (this.selectedPaymentInstances.length) {
+      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId);
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
+      this.selectedPartner = undefined;
       this.totalAmount = null;
     }
   }

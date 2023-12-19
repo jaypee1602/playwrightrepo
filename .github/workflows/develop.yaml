@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     name: 'Build and Publish'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Use Node.js 16
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 16.10.0
       - name: Install Dependencies
@@ -31,7 +31,7 @@ jobs:
           region: eu-central-1
       - name: Build and Push Docker
         id: docker_build
-        uses: docker/build-push-action@v4
+        uses: docker/build-push-action@v5
         with:
           context: .
           platforms: linux/amd64,linux/arm64
@@ -66,11 +66,11 @@ jobs:
     environment: development
     steps:
       - name: Checkout Frontend Repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           path: web-frontend
       - name: Checkout Infra Repo
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           repository: 'Digital-Office-24/k8s-deployment'
           path: 'k8s-deployment'
