@@ -17,6 +17,7 @@ export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
 export interface PaymentInstance extends PaymentInstanceOenApi {
   informationUnitCategory?: string;
   informationUnitId?: number;
+  partner?: components['schemas']['PartnerDTO'];
 }
 export interface PaymentInstanceResponse {
   paymentInstances?: PaymentInstance[];
