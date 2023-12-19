@@ -528,7 +528,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
         depositIban: 'Deposit IBAN',
         accountInformation: 'Account Information:',
         noIban: 'No IBAN stored.',
-        receipt: 'Recipient.',
+        receipt: 'Recipient:',
       },
     },
     payment: {

@@ -533,7 +533,7 @@ agregue una cuenta bancaria para el espacio de trabajo.`,
         depositIban: 'Depositar IBAN',
         accountInformation: 'Información de la cuenta:',
         noIban: 'No hay IBAN almacenado.',
-        receipt: 'Destinataria.',
+        receipt: 'Destinataria:',
       },
     },
     payment: {
