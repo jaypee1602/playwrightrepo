@@ -1,11 +1,26 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { Observable, of } from 'rxjs';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ComponentsModule } from '../components.module';
 import { ButtonComponent } from './button.component';
+
+class FakeLoader implements TranslateLoader {
+  getTranslation(lang: string): Observable<any> {
+    return of({ KEY: 'Fake translation' });
+  }
+}
 
 describe('ButtonComponent', () => {
   const createComponent = createComponentFactory({
     component: ButtonComponent,
-    imports: [ComponentsModule],
+    imports: [
+      ComponentsModule,
+      HttpClientTestingModule,
+      TranslateModule.forRoot({
+        loader: { provide: TranslateLoader, useClass: FakeLoader },
+      }),
+    ],
     declareComponent: false,
   });
 
