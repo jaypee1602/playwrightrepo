@@ -11,4 +11,5 @@
 - feat: add partner IBAN info on payment page [WEB-386]
 - fix: non-owner users can import banks [WEB-388]
   fix: translations of system messages, tooltips etc. [WEB-203]
+- feat: view JE for coming years on susa page [WEB-169]
 
