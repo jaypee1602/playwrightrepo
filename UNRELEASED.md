@@ -1,4 +1,5 @@
-## Unreleased 
+## Unreleased
+
 - chore: remove keycloak secret [remove-keycloak-secret]
 - fix: Language names should be translated [DWA-1116]
 - fix: typo in logout window [DWA-1109]
@@ -9,3 +10,5 @@
 - fix: user doesn't get granted bank permissions in wizard [WEB-390]
 - feat: add partner IBAN info on payment page [WEB-386]
 - fix: non-owner users can import banks [WEB-388]
+  fix: translations of system messages, tooltips etc. [WEB-203]
+

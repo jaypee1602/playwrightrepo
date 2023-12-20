@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { GeneralApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { share } from 'rxjs/operators';
@@ -33,6 +34,7 @@ export class InfoUnitService {
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
+    private translate: TranslateService,
   ) {}
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
@@ -42,7 +44,9 @@ export class InfoUnitService {
         this.store.dispatch(
           InfoUnitsActions.InfoUnitUpdateSuccess({
             infoUnit: response,
-            successMessage: notify ? 'views.notifications.infoUnitSaveSuccess' : undefined,
+            successMessage: notify
+              ? this.translate.instant('views.notifications.infoUnitSaveSuccess')
+              : undefined,
           }),
         ),
       error: (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),

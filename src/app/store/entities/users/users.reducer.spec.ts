@@ -113,7 +113,7 @@ describe('Users Reducer', () => {
     it('should remove user from state', () => {
       const action = UsersActions.DeleteUserSuccess({
         id,
-        successMessage: 'User removed successfully',
+        successMessage: 'views.notifications.user.removed',
       });
 
       const state = UsersReducer(initialState, UsersActions.UpsertUserSuccess({ user }));

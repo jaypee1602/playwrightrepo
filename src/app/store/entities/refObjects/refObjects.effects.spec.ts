@@ -148,7 +148,7 @@ describe('RefObjEffects', () => {
       const action = DeleteRefObject({ id });
       const outcome = DeleteRefObjectSuccess({
         id,
-        successMessage: 'Reference Object removed successfully',
+        successMessage: 'views.notifications.refObjectDeleteSuccess',
       });
 
       actions$ = hot('-a', { a: action });
