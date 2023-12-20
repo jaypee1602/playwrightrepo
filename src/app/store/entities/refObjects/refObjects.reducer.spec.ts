@@ -125,7 +125,7 @@ describe('RefObject Reducer', () => {
     it('should remove refObject from state', () => {
       const action = RefObjActions.DeleteRefObjectSuccess({
         id,
-        successMessage: 'Reference Object removed successfully',
+        successMessage: 'views.notifications.refObjectDeleteSuccess',
       });
 
       const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({ refObject }));
