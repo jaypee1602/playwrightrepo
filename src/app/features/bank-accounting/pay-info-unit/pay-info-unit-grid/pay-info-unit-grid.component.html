@@ -32,7 +32,7 @@
       <th mat-header-cell id="dueDate" *matHeaderCellDef mat-sort-header>
         <span translate>journalEntry.dueDate</span>
       </th>
-      <td mat-cell *matCellDef="let paymentInstance">
+      <td mat-cell *matCellDef="let paymentInstance" class="font-column">
         {{(paymentInstance?.type === paymentInstanceTypes.SCHEDULED ?
         paymentInstance?.executionDate : paymentInstance?.dueDate) | localizedDate : 'dd.MM.yyyy'}}
       </td>
@@ -77,10 +77,10 @@
       </th>
       <td mat-cell *matCellDef="let paymentInstance" class="partner-column">
        <p class="partner-name">{{paymentInstance?.partner?.company}}</p>
-        <p class="partner-iban" *ngIf="paymentInstance?.partner?.bankConnections?.length">
-          {{paymentInstance?.partner?.bankConnections[0]?.iban}}
+        <p class="partner-iban" *ngIf="getSelectedPartner(paymentInstance?.partner).bankConnections?.length">
+          {{getPreferredIban(paymentInstance.partner)}}
         </p>
-        <p  class="no-iban" *ngIf="!paymentInstance?.partner?.bankConnections?.length" translate>
+        <p  class="no-iban" *ngIf="!getSelectedPartner(paymentInstance?.partner).bankConnections?.length" translate>
           views.payInfoUnit.partnerIbanCards.noIban
         </p>
       </td>
@@ -115,7 +115,7 @@
       <th mat-header-cell id="amount" *matHeaderCellDef mat-sort-header class="header-align-right">
         <span translate>journalEntry.brutto</span>
       </th>
-      <td mat-cell *matCellDef="let paymentInstance" class="text-right">
+      <td mat-cell *matCellDef="let paymentInstance" class="text-right font-column">
         {{paymentInstance?.totalAmount | localizedCurrency: paymentInstance?.currency}}
       </td>
     </ng-container>

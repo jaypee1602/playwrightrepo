@@ -4,11 +4,12 @@ import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Paging, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import { Paging, Partner, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { PaymentStatus } from '@app/shared/constants';
 import { merge, Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { MatPaginator } from '@angular/material/paginator';
+import { PartnerService } from '@app/shared/services/local';
 
 @UntilDestroy()
 @Component({
@@ -91,7 +92,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(private formBuilder: FormBuilder, private partnerService: PartnerService) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
 
@@ -226,5 +227,13 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     return formBuilder.group({
       paymentInstances: this.formBuilder.array([]),
     });
+  }
+
+  getPreferredIban(partner: Partner) {
+    return this.partnerService.getPreferredIban(partner.id);
+  }
+
+  getSelectedPartner(partner: Partner) {
+    return this.partnerService.getPartnerByID(partner.id);
   }
 }
