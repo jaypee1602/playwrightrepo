@@ -91,7 +91,10 @@ describe('PartnersEffects', () => {
     it('should return an UpsertPartnerSuccess action, with the partner, on success', () => {
       const partner = generateMockPartner();
       const action = UpsertPartner({ partner });
-      const outcome = UpsertPartnerSuccess({ partner });
+      const outcome = UpsertPartnerSuccess({
+        partner,
+        successMessage: 'views.notifications.updatePartnerSuccess',
+      });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: partner });

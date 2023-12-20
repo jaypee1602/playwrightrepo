@@ -120,4 +120,10 @@ export class PartnerService {
       )
       .toPromise();
   }
+
+  getPreferredIban(id: number) {
+    return this.partners
+      .find((partner) => partner.id === id)
+      ?.bankConnections.find((bankConnection) => bankConnection.preferred)?.iban;
+  }
 }

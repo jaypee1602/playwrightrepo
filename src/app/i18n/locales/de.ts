@@ -547,7 +547,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         depositIban: 'IBAN hinterlegen',
         accountInformation: 'Kontoinformationen:',
         noIban: 'Keine IBAN hinterlegt.',
-        receipt: 'Empfänger.',
+        receipt: 'Empfänger:',
       },
     },
     payment: {
@@ -803,7 +803,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       user: {
         removed: 'Nutzer erfolgreich entfernt',
       },
-      error: 'Ein Fehler ist aufgetreten',
+      error: 'Es ist leider ein Fehler unterlaufen.',
+      updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',

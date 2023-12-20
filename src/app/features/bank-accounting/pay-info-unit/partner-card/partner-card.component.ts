@@ -5,6 +5,7 @@ import { PartnerIbanModalComponent } from '@app/features/bank-accounting/pay-inf
 import { Partner } from '@app/shared/models';
 import { Actions, ofType } from '@ngrx/effects';
 import { PartnersActions } from '@app/store/entities/partners';
+import { PartnerService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-partner-card',
@@ -18,7 +19,7 @@ export class PartnerCardComponent implements OnInit {
 
   @Input() partner: Partner;
 
-  constructor(private dialog: MatDialog, private actions$: Actions) {}
+  constructor(private dialog: MatDialog, private actions$: Actions, private partnerService: PartnerService) {}
 
   ngOnInit(): void {
     this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
@@ -34,5 +35,13 @@ export class PartnerCardComponent implements OnInit {
         selectedPartner: this.partner,
       },
     });
+  }
+
+  getPreferredIban(partner: Partner) {
+    return this.partnerService.getPreferredIban(partner.id);
+  }
+
+  getSelectedPartner(partner: Partner) {
+    return this.partnerService.getPartnerByID(partner.id);
   }
 }

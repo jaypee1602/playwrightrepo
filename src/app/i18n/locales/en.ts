@@ -535,7 +535,7 @@ finances, and accounting straight away.`,
         depositIban: 'Deposit IBAN',
         accountInformation: 'Account Information:',
         noIban: 'No IBAN stored.',
-        receipt: 'Recipient.',
+        receipt: 'Recipient:',
       },
     },
     payment: {
@@ -790,7 +790,8 @@ finances, and accounting straight away.`,
       user: {
         removed: 'User removed successfully',
       },
-      error: 'An error occurred',
+      error: 'Unfortunately, an error has occurred.',
+      updatePartnerSuccess: 'The information has been successfully updated',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
