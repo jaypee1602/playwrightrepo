@@ -137,8 +137,9 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   public toggle(row): void {
     if (
-      row.status !== this.paymentStatusTypes.paymentIn &&
-      this.selectedPayments[0]?.partner?.id === row?.partnerId
+      !this.selectedPayments[0] ||
+      (row.status !== this.paymentStatusTypes.paymentIn &&
+        this.selectedPayments[0]?.partner?.id === row?.partner.id)
     ) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.mapPaymentInstances(row));
