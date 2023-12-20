@@ -2,7 +2,7 @@
   <div class="payment-title">
     <p>
       <mat-icon *ngIf="paymentItem?.scheduledPaymentId">sync</mat-icon>
-      {{paymentItem?.partnerCompany}}
+      {{paymentItem?.partner?.company}}
     </p>
     <p>{{paymentItem?.totalAmount | localizedCurrency: paymentItem?.currency}}</p>
   </div>
