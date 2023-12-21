@@ -98,9 +98,9 @@ export class UserService {
     return user ? user.username : null;
   }
 
-  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId) {
-    return userRights.map((userRight) => {
-      if (users.includes(userRight.userId)) {
+  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId, removedUserIds: number[]) {
+    return userRights?.map((userRight) => {
+      if (users?.includes(userRight.userId)) {
         if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
           // eslint-disable-next-line no-param-reassign
           userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
@@ -113,6 +113,9 @@ export class UserService {
             }
             return refObjectRight;
           });
+      } else if (removedUserIds?.includes(userRight.userId)) {
+        // eslint-disable-next-line no-param-reassign
+        userRight.refObjectRights = [];
       }
       return userRight;
     });
@@ -135,6 +138,9 @@ export class UserService {
               permissions: [UserPermissionsEnum.READ],
             };
           });
+        } else {
+          // eslint-disable-next-line no-param-reassign
+          userRight.paymentAccountRights = [];
         }
       }
       return userRight;

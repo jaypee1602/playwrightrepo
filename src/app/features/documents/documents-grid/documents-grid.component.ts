@@ -28,10 +28,10 @@ export class DocumentsGridComponent implements OnInit {
   displayedColumns = [
     'status',
     'created',
+    'fileData.originalFileName',
     'partnerId',
     'category',
     'refObjectId',
-    'userIds',
     'infoColumn',
     'editColumn',
   ];

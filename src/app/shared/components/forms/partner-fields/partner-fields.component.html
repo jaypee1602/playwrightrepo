@@ -1,5 +1,5 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup" class="grid-sm">
-  <div class="row">
+  <div class="row" [hidden]="onlyIban">
     <mat-form-field appearance="outline" class="full-width-field col-sm-6" hideRequiredMarker>
       <mat-label translate>views.partner.company</mat-label>
       <input
@@ -166,6 +166,7 @@
       </div>
 
       <div class="row" *ngIf="checkConnections(_formGroup.controls.bankConnections.value)">
+        <h2 class="label-payments"   [hidden]="!onlyIban" translate>views.partner.preferredMeansOfPayment</h2>
         <mat-form-field class="full-width-field col-sm-12" appearance="outline">
           <mat-label translate>views.partner.preferredIban</mat-label>
           <mat-select
@@ -180,6 +181,7 @@
           </mat-select>
         </mat-form-field>
       </div>
+      <div class="divider" [hidden]="!onlyIban"></div>
       <teal-button
         class="btn-add-iban"
         type="button"
@@ -189,9 +191,10 @@
         [text]="'views.partner.addIban' | translate"
         (buttonClickHandler)="addIbanFormItem()">
       </teal-button>
+      <div class="divider" [hidden]="!onlyIban"></div>
     </div>
 
-    <div class="col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value">
+    <div class="col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value"  [hidden]="onlyIban">
       <span translate class="fake-label">views.partner.bookingAccountId</span>:&nbsp;
       {{ _formGroup.controls.bookingAccountId.value | accountNumber | async }}
     </div>

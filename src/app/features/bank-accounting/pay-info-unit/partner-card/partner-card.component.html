@@ -1,0 +1,18 @@
+<div class="reception-card">
+<h1 class="name">{{partner.company}}</h1>
+  <div class="iban-info">
+    <p *ngIf="!getSelectedPartner(partner).bankConnections?.length">
+      <span translate>views.payInfoUnit.partnerIbanCards.noIban</span> <i class="mi-edit" (click)="openDialog()"></i></p>
+    <p *ngIf="getSelectedPartner(partner).bankConnections?.length"  class="iban-text">IBAN: {{getPreferredIban(partner)}}.
+      <i class="mi-edit" (click)="openDialog()"></i></p>
+    <do-messages
+      *ngIf="!partner?.bankConnections.length"
+      [messageType]="messageType"
+      [withIcon]="true"
+      description="{{ 'views.payInfoUnit.informationAboutIban' | translate }}"
+    ></do-messages>
+  </div>
+
+
+
+</div>
