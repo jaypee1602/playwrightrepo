@@ -98,7 +98,7 @@ export class UserService {
     return user ? user.username : null;
   }
 
-  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId) {
+  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId, removedUserIds: number[]) {
     return userRights?.map((userRight) => {
       if (users?.includes(userRight.userId)) {
         if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
@@ -113,6 +113,9 @@ export class UserService {
             }
             return refObjectRight;
           });
+      } else if (removedUserIds?.includes(userRight.userId)) {
+        // eslint-disable-next-line no-param-reassign
+        userRight.refObjectRights = [];
       }
       return userRight;
     });
