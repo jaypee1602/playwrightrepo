@@ -19,6 +19,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: add file name to documents table [WEB-394]
 - feat: add partner IBAN info on payment page [WEB-386]
 
+### Fixed
+- fix: add abortRedirectUrl to finApi web forms [web-398]
+
 
 ## [3.27.1] - 2023-12-11
 ### Fixed
