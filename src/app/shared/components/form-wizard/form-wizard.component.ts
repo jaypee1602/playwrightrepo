@@ -6,7 +6,7 @@ import { CreateUserComponent } from '@app/shared/components/form-wizard/create-u
 import { ProgressbarComponent } from '@app/shared/components/progressbar/progressbar.component';
 import { STORED_WIZARD_BANKS_AMOUNT, STORED_WIZARD_OPEN_STATE } from '@app/shared/constants/store.constants';
 import { WizardStep, WizardStepperSteps } from '@app/shared/constants/wizard.constants';
-import { BankAccount, RefObject } from '@app/shared/models';
+import { BankAccount, RefObject, User } from '@app/shared/models';
 import { RefObjectsApiService } from '@app/shared/services/api';
 import { RefObjectService, UserService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
@@ -115,20 +115,16 @@ export class FormWizardComponent implements OnInit {
   }
 
   public createUsersRights() {
-    if (this.createUser?.selectedUserIds?.length > 0 || this.createUser?.form.value.users.length > 0) {
-      this.userService.updateBatch(this.createUser.form.value.users);
-      if (this.createUser.form.value.users.length === 0) {
-        this.userService.getUserRights();
-        this.actions$
-          .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsLoadSuccess), take(1))
-          .subscribe(() => {
-            this.giveAllPermissionsToRefObject();
-          });
-      }
-      this.listenCreatedUsers();
-    } else {
-      this.stepper?.next();
-    }
+    this.userService.updateBatch(this.createUser?.form?.value?.users || []);
+
+    this.listenCreatedUsers();
+    this.userService.getUserRights();
+
+    this.actions$
+      .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsLoadSuccess), take(1))
+      .subscribe(() => {
+        this.giveAllPermissionsToRefObject();
+      });
   }
 
   public giveAllPermissionsToRefObject() {
@@ -138,20 +134,39 @@ export class FormWizardComponent implements OnInit {
           this.createUser?.originalUsersRights,
           this.createUser?.selectedUserIds,
           this.formWizardService.getRefObjectId(),
+          this.createUser?.removedUserIds,
         ),
       }),
     );
+  }
+
+  private getUniqueItemsForSelectedUsers(selectedUsers: User[]): User[] {
+    const uniqueUserIds = new Set<number>();
+    return selectedUsers.filter((user) => {
+      if (!uniqueUserIds.has(user.id)) {
+        uniqueUserIds.add(user.id);
+        return true;
+      }
+      return false;
+    });
+  }
+
+  private getUniqueItemsForSelectedUsersIds(selectedUserIds: number[]): number[] {
+    return Array.from(new Set(selectedUserIds));
   }
 
   public listenCreatedUsers() {
     this.actions$
       .pipe(untilDestroyed(this), ofType(UsersActions.UpsertBatchUserSuccess), first())
       .subscribe((data) => {
-        this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...data.users];
-        this.createUser.selectedUserIds = [
+        this.createUser.selectedUsers = this.getUniqueItemsForSelectedUsers([
+          ...this.createUser.selectedUsers,
+          ...data.users,
+        ]);
+        this.createUser.selectedUserIds = this.getUniqueItemsForSelectedUsersIds([
           ...this.createUser.selectedUserIds,
           ...data.users.map((user) => user.id),
-        ];
+        ]);
         this.actions$
           .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsLoadSuccess))
           .subscribe(() => {

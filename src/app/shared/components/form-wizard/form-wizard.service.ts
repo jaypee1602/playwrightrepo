@@ -9,6 +9,7 @@ import {
   STORED_WIZARD_OPEN_STATE,
   STORED_WIZARD_PROGRESS,
   STORED_WIZARD_REF_OBJECT,
+  STORED_WIZARD_SELECTED_USER_IDS,
   STORED_WIZARD_STEP,
 } from '@app/shared/constants/store.constants';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
@@ -82,7 +83,7 @@ export class FormWizardService {
     }
   }
 
-  public updateWizardDataInStorage(valueToUpdate: string, value: number | string | boolean): void {
+  public updateWizardDataInStorage(valueToUpdate: string, value: number | string | boolean | number[]): void {
     const wizardData = JSON.parse(this.getWizardDataFromStore());
     wizardData[valueToUpdate] = value;
     this.setWizardDataFromStore(wizardData);
@@ -97,6 +98,11 @@ export class FormWizardService {
   getWizardRefObjectId(): number {
     const wizardData = JSON.parse(this.getWizardDataFromStore());
     return wizardData[STORED_WIZARD_REF_OBJECT];
+  }
+
+  public getWizardSelectedUserIds(): number[] {
+    const wizardData = JSON.parse(this.getWizardDataFromStore());
+    return wizardData[STORED_WIZARD_SELECTED_USER_IDS];
   }
 
   public getBankImportingState(): boolean | null {
