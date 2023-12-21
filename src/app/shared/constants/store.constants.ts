@@ -11,4 +11,5 @@ export const STORED_WIZARD_BANK_IMPORTING = 'bank_importing';
 export const STORED_WIZARD_OPEN_STATE = 'wizard_open_state';
 export const STORED_WIZARD_FAILED_BANK_IMPORT = 'failed_bank_import';
 export const STORED_WIZARD_BANKS_AMOUNT = 'banks_amount';
+export const STORED_WIZARD_SELECTED_USER_IDS = 'wizard_selected_user_ids';
 export const STORED_LANGUAGE = 'language';
