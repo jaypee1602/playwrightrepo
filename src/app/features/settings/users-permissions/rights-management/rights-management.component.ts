@@ -178,7 +178,9 @@ export class RightsManagementComponent implements OnInit {
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
 
-    refObjRights?.splice(0, refObjRights?.length);
+    const indexOfEmptyPermissions = refObjRights.findIndex((item) => !item.permissions?.length);
+
+    refObjRights?.splice(indexOfEmptyPermissions, 1);
   }
 
   public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {

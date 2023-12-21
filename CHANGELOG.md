@@ -19,10 +19,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: add file name to documents table [WEB-394]
 - feat: add partner IBAN info on payment page [WEB-386]
 - feat: view JE for coming years on susa page [WEB-169]
+- feat: wizard: filter users (selected on step4) on step 5 [WEB-393]
+- feat: wizard: filter bank accounts (selected on step 3) on step 5 [WEB-392]
 
 ### Fixed
 - fix: add abortRedirectUrl to finApi web forms [web-398]
 - fix: non-owner users can import banks [WEB-388]
+- fix: user doesn't get granted bank permissions in wizard [WEB-390]
 
 
 ## [3.27.1] - 2023-12-11
