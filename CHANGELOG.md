@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: add file name to documents table [WEB-394]
 - feat: add partner IBAN info on payment page [WEB-386]
+- feat: view JE for coming years on susa page [WEB-169]
 
 ### Fixed
 - fix: add abortRedirectUrl to finApi web forms [web-398]
