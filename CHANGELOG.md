@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: add abortRedirectUrl to finApi web forms [web-398]
+- fix: non-owner users can import banks [WEB-388]
 
 
 ## [3.27.1] - 2023-12-11
