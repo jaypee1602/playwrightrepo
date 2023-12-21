@@ -91,7 +91,9 @@
 
 
         <div class="divider"></div>
-        <do-partner-card *ngIf="selectedPartner" [partner]="selectedPartner"></do-partner-card>
+        <p class="desc" translate>views.payInfoUnit.partnerIbanCards.receipt</p>
+        <do-partner-card  *ngFor="let partner of selectedPartner"
+                         [partner]="partner"></do-partner-card>
 
         <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
           <h1><spam translate>labels.purpose</spam>:</h1>

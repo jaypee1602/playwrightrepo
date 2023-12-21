@@ -71,7 +71,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
-  selectedPartner: Partner;
+  selectedPartner: Partner[] = [];
 
   public isUserAdmin$: Observable<boolean>;
 
@@ -141,16 +141,19 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
+      const selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partner.id);
+      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
+        this.selectedPartner.push(selectedPartner);
+      }
     } else {
+      this.selectedPartner = this.selectedPartner.filter((obj) => obj.id !== row.paymentInstance.partner.id);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
     }
     if (this.selectedPaymentInstances.length) {
-      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId);
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
-      this.selectedPartner = undefined;
       this.totalAmount = null;
     }
   }

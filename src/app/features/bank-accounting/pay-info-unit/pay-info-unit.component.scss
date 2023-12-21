@@ -63,7 +63,6 @@ teal-side-sheet::ng-deep {
 }
 
 .payments-list {
-  border-top: 1px solid #D2D9D9;
   margin-top: 0;
   overflow-y: auto;
   padding-top: 8px;
@@ -120,8 +119,7 @@ teal-side-sheet::ng-deep {
 
 .bank-import-with-bank-card {
   flex-direction: column;
-  display: flex;
-  overflow: hidden;
+  overflow: auto;
   margin-top: 10px;
 
   button {
@@ -140,5 +138,11 @@ teal-side-sheet::ng-deep {
   &::ng-deep circle  {
     stroke: white;
   }
+}
+
+.desc {
+  color: #657373;
+  font-size: 14px;
+  font-weight: 400;
 }
 
