@@ -11,6 +11,7 @@
     height: 100%;
     width: 100%;
     padding: 8px;
+    border-radius: 8px !important;
 
     &.success {
       background-color: #CFEBE3;
@@ -18,7 +19,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      
+
 
       .succes-icon {
         color: #065955;

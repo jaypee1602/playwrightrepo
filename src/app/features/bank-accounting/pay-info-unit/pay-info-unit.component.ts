@@ -2,9 +2,21 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { combineLatest, Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  InfoUnitSummaryService,
+  LocalStoreService,
+  PartnerService,
+} from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import { RefObject, BankAccount, PaymentInstance, PaymentsTableFilter, State } from '@app/shared/models';
+import {
+  RefObject,
+  BankAccount,
+  PaymentInstance,
+  PaymentsTableFilter,
+  State,
+  Partner,
+} from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
@@ -58,6 +70,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
+  selectedPartner: Partner[] = [];
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
@@ -66,6 +80,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private partnerService: PartnerService,
   ) {}
 
   public ngOnInit(): void {
@@ -107,7 +122,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
-            paymentInstances: paymentInstances[date],
+            paymentInstances: paymentInstances[date]?.map((item) => {
+              const partner = this.partnerService.getPartnerByID(item.partnerId);
+              return { ...item, partner };
+            }),
             sortDirection: this.sortDirectionArr[index],
             sortProperty: this.sortPropertyArr[index],
           }));
@@ -118,7 +136,12 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
+      const selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partner.id);
+      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
+        this.selectedPartner.push(selectedPartner);
+      }
     } else {
+      this.selectedPartner = this.selectedPartner.filter((obj) => obj.id !== row.paymentInstance.partner.id);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
@@ -235,5 +258,14 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   public onPayPaymentInstance(id: number, i: number): void {
     this.paymentInstanceFacadeService.payPaymentInstance(id, i);
+  }
+
+  allPartnerHasIBAN() {
+    if (this.selectedPartner.length) {
+      return this.selectedPartner.every((partner: Partner) =>
+        this.partnerService.getPreferredIban(partner.id),
+      );
+    }
+    return false;
   }
 }
