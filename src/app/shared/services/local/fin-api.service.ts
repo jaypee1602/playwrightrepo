@@ -10,8 +10,9 @@ export class FinApiService {
   public redirectToWebForm(webFormUri: string, withParams?: boolean): void {
     const currentUrl = this.global.location.href;
     const redirectUrl = withParams
-      ? `${webFormUri}?redirectUrl=${currentUrl}?bankImport=success&errorRedirectUrl=${currentUrl}?bankImport=fail`
-      : `${webFormUri}?redirectUrl=${currentUrl}&errorRedirectUrl=${currentUrl}`;
+      ? `${webFormUri}?redirectUrl=${currentUrl}?
+      bankImport=success&errorRedirectUrl=${currentUrl}?bankImport=fail&abortRedirectUrl=${currentUrl}?bankImport=fail`
+      : `${webFormUri}?redirectUrl=${currentUrl}&errorRedirectUrl=${currentUrl}&abortRedirectUrl=${currentUrl}`;
     this.global.open(redirectUrl, '_self');
   }
 }
