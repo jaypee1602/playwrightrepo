@@ -122,7 +122,7 @@
             selectedBankAccount?.balance &&
             totalAmount &&
             selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalAmount
-          ) || isLoadingBankData
+          ) || isLoadingBankData || !allPartnerHasIBAN()
         "
         (click)="pay()"
       >

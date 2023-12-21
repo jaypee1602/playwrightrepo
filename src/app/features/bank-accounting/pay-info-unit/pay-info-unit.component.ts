@@ -264,4 +264,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   public onPayPaymentInstance(id: number, i: number): void {
     this.paymentInstanceFacadeService.payPaymentInstance(id, i);
   }
+
+  allPartnerHasIBAN() {
+    if (this.selectedPartner.length) {
+      return this.selectedPartner.every((partner: Partner) =>
+        this.partnerService.getPreferredIban(partner.id),
+      );
+    }
+    return false;
+  }
 }

@@ -1,13 +1,14 @@
 .reception-card {
   margin: 5px 0;
   border-bottom: 1px solid #D2D9D9;
-  padding-bottom: 15px;
+  padding-bottom: 11px;
   margin-top: 11px;
 
   .name {
-    font-weight: 500;
+    font-weight: 600;
     font-size: 12px;
     color: #022624;
+    margin-bottom: 4px;
   }
   .iban-info p:first-child {
     font-size: 12px;
@@ -15,7 +16,7 @@
     font-weight: normal;
   }
   .iban-text {
-    color: #364040 !important;
+    color: #657373 !important;
   }
   .mi-edit {
     color: #065955;
