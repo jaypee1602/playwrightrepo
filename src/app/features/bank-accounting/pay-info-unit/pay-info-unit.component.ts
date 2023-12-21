@@ -70,7 +70,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
-  selectedPartner: Partner;
+  selectedPartner: Partner[] = [];
 
   constructor(
     private store: Store<State>,
@@ -122,8 +122,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (dates?.length) {
           this.paymentInstancesArr = dates.map((date, index) => ({
             date,
-            paymentInstances: paymentInstances[date]?.map((item) => {
-              const partner = this.partnerService.getPartnerByID(item.partnerId);
+            paymentInstances: paymentInstances[date]?.map((item, key) => {
+              const partner = this.partnerService.getPartnerByID(item.partnerId || key + 1);
               return { ...item, partner };
             }),
             sortDirection: this.sortDirectionArr[index],
@@ -136,16 +136,19 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
+      const selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partner.id);
+      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
+        this.selectedPartner.push(selectedPartner);
+      }
     } else {
+      this.selectedPartner = this.selectedPartner.filter((obj) => obj.id !== row.paymentInstance.partner.id);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
     }
     if (this.selectedPaymentInstances.length) {
-      this.selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partnerId);
       this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
-      this.selectedPartner = undefined;
       this.totalAmount = null;
     }
   }
