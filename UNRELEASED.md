@@ -12,4 +12,5 @@
 - fix: non-owner users can import banks [WEB-388]
   fix: translations of system messages, tooltips etc. [WEB-203]
 - feat: view JE for coming years on susa page [WEB-169]
+- fix: add abortRedirectUrl to finApi web forms [web-398]
 
