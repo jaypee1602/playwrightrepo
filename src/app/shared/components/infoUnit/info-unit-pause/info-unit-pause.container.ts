@@ -5,6 +5,7 @@ import { Store } from '@ngrx/store';
 import * as UnifiedProcessViewActions from '@app/store/unified-process-view/unifiedProcessView.actions';
 import { InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateService } from '@ngx-translate/core';
 import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 
 @UntilDestroy()
@@ -30,6 +31,7 @@ export class InfoUnitPauseContainer {
     private store: Store<State>,
     private infoUnitService: InfoUnitService,
     private notificationService: NotificationService,
+    private translate: TranslateService,
   ) {}
 
   openDialog(): void {
@@ -40,7 +42,12 @@ export class InfoUnitPauseContainer {
         .pipe(untilDestroyed(this))
         .subscribe(
           () => {},
-          (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
+          (error) =>
+            this.notificationService.open(
+              error.message || error,
+              this.translate.instant('notifications.fail'),
+              'snackbar-fail',
+            ),
         );
       return;
     }
@@ -66,7 +73,12 @@ export class InfoUnitPauseContainer {
             dialogRef.componentInstance.saveClick.unsubscribe();
             return dialogRef.close();
           },
-          (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
+          (error) =>
+            this.notificationService.open(
+              error.message || error,
+              this.translate.instant('notifications.fail'),
+              'snackbar-fail',
+            ),
         );
     });
   }

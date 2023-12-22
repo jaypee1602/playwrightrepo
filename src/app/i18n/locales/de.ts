@@ -135,6 +135,8 @@ export const de = {
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
     addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
+    fail: 'Fehlgeschlagen',
+    success: 'Erledigt',
   },
   languages: {
     german: 'Deutsch',

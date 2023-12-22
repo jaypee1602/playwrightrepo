@@ -135,6 +135,8 @@ export const en = {
     addCCsuccess: 'Cost center added successfully',
     removeCCsuccess: 'Cost center removed successfully',
     fillRequired: 'Fill in the required fields *',
+    fail: 'Fail',
+    success: 'Success',
   },
   languages: {
     german: 'German',

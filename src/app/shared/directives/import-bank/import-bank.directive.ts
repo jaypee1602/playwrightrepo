@@ -40,8 +40,8 @@ export class ImportBankDirective implements OnInit, OnDestroy {
     const isBankImported = this.route.snapshot.queryParams?.bankImport;
     if (isBankImported === 'fail') {
       this.notificationService.open(
-        this.translateService.instant('views.importBank.notification.error'),
-        'Fail',
+        this.translateService.instant('views.bankImport.notification.error'),
+        this.translateService.instant('notifications.fail'),
         'snackbar-fail',
       );
       this.clearRouteParams();

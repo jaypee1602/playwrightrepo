@@ -18,7 +18,7 @@ export class ButtonComponent {
     mail: this.translate.instant('labels.inbox'),
     message: this.translate.instant('views.dialogues.comment'),
     settings: this.translate.instant('navigation.settings'),
-    'circle-remove': this.translate.instant('views.dashboard.removeWidget'),
+    'circle-remove': this.translate.instant('views.dashBoard.removeWidget'),
   };
 
   @Input() type: string;

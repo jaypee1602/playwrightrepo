@@ -135,6 +135,8 @@ export const es = {
     addCCsuccess: 'Centro de costos agregado exitosamente',
     removeCCsuccess: 'Centro de costos eliminado exitosamente',
     fillRequired: 'Rellene los campos obligatorios *',
+    fail: 'Suspenso',
+    success: 'Éxito',
   },
   languages: {
     german: 'Alemán',
