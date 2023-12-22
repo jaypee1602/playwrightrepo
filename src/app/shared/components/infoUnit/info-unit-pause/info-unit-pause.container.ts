@@ -5,8 +5,8 @@ import { Store } from '@ngrx/store';
 import * as UnifiedProcessViewActions from '@app/store/unified-process-view/unifiedProcessView.actions';
 import { InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 import { TranslateService } from '@ngx-translate/core';
+import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 
 @UntilDestroy()
 @Component({
