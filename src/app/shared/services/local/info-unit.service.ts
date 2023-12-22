@@ -6,6 +6,7 @@ import { GeneralApiService, InformationUnitsApiService } from '@app/shared/servi
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Observable, zip } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import {
   Categories,
   JournalEntryStatus,
