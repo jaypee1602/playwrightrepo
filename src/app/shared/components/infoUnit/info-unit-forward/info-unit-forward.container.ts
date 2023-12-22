@@ -6,6 +6,7 @@ import * as UnifiedProcessViewActions from '@app/store/unified-process-view/unif
 import { Store } from '@ngrx/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ForwardDialogComponent } from './forward-dialog/forward-dialog.component';
+import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -21,6 +22,7 @@ export class InfoUnitForwardContainer {
     private dialog: MatDialog,
     private infoUnitService: InfoUnitService,
     private notificationService: NotificationService,
+    private translate: TranslateService,
   ) {}
 
   openDialog(): void {
@@ -55,7 +57,12 @@ export class InfoUnitForwardContainer {
               dialogRef.componentInstance.saveClick.unsubscribe();
               return dialogRef.close();
             },
-            (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
+            (error) =>
+              this.notificationService.open(
+                error.message || error,
+                this.translate.instant('notifications.fail'),
+                'snackbar-fail',
+              ),
           );
       });
   }
