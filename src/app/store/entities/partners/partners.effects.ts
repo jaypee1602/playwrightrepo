@@ -5,6 +5,7 @@ import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjActions } from '@app/store/entities/refObjects';
 import { PartnersApiService } from '@app/shared/services/api';
+import { TranslateService } from '@ngx-translate/core';
 import { PartnersActions } from './partners.actions';
 
 @Injectable()
@@ -23,7 +24,12 @@ export class PartnersEffects {
       ofType(PartnersActions.UpsertPartner),
       switchMap(({ partner }) =>
         this.partnersApiService.upsertPartner(partner).pipe(
-          map((updatedPartner) => PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner })),
+          map((updatedPartner) =>
+            PartnersActions.UpsertPartnerSuccess({
+              partner: updatedPartner,
+              successMessage: this.translate.instant('views.notifications.updatePartnerSuccess'),
+            }),
+          ),
           catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
         ),
       ),

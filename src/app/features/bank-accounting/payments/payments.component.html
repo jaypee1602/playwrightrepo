@@ -16,7 +16,7 @@
         </teal-button>
 
         <button
-          class=""
+          *ngIf="isUserAdmin$ | async"
           mat-raised-button
           color="primary"
           [disabled]="isRefreshAllConnectionsLoading$ | async"
@@ -28,6 +28,7 @@
         </button>
 
         <button
+          *ngIf="isUserAdmin$ | async"
           importBank
           [importedBanksAmount]="payments.length"
           #bank="importBank"

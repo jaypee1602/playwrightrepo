@@ -21,7 +21,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   >
     test text
   </h1><div
-    class="mat-dialog-actions"
+    class="mat-dialog-actions justify-content-center"
     mat-dialog-actions=""
   >
     <teal-button
@@ -71,7 +71,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   >
     test text
   </h1><div
-    class="mat-dialog-actions"
+    class="mat-dialog-actions justify-content-center"
     mat-dialog-actions=""
   >
     <teal-button
@@ -109,7 +109,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     mat-dialog-title=""
   >
   </h1><div
-    class="mat-dialog-actions"
+    class="mat-dialog-actions justify-content-center"
     mat-dialog-actions=""
   >
     <teal-button

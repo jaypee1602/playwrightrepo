@@ -44,6 +44,7 @@ export const de = {
     refObject: 'Bezug',
     referenceObject: 'Einheit',
     name: 'Name',
+    fileName: 'Dateiname',
     cashbooks: 'Kassenbücher',
     cashbook: 'Kassenbuch',
     transactions: 'Transaktionen',
@@ -524,7 +525,9 @@ export const de = {
       noPaymentAccounts: `Derzeit ist noch kein Bankkonto hinterlegt. Um Ihre Rechnungen zu begleichen,
          fügen Sie bitte ein Bankkonto für den Workspace hinzu.`,
       noInfoUnitsWithRequiredStatus: 'Es sind keine Belege mit diesem Status vorhanden.',
-      bankAccountsList: 'Bankverbindungen',
+      bankAccountsList: 'Überweisung tätigen',
+      paymentSource: 'Zahlungsquelle:',
+      informationAboutIban: 'Es fehlen Informationen zur IBAN und zum Kontoinhaber.',
       selectAccToPay: 'Bitte wählen Sie ein Konto zur Begleichung der marktierten Belege aus.',
       addPaymentAccount: 'Bankkonto für diesen Workspace hinzufügen',
       pay: 'Zahlen',
@@ -534,6 +537,12 @@ export const de = {
       ariaLabels: {
         instancesList: 'Liste der Zahlungsvorgänge',
         actionMenu: 'Aktionsmenü für Zahlungsvorgänge',
+      },
+      partnerIbanCards: {
+        depositIban: 'IBAN hinterlegen',
+        accountInformation: 'Kontoinformationen:',
+        noIban: 'Keine IBAN hinterlegt.',
+        receipt: 'Empfänger:',
       },
     },
     payment: {
@@ -788,6 +797,7 @@ export const de = {
         removed: 'Nutzer erfolgreich entfernt',
       },
       error: 'Ein Fehler ist aufgetreten',
+      updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
@@ -867,6 +877,7 @@ export const de = {
     partner: {
       addIban: 'IBAN hinzufügen',
       preferredIban: 'Bevorzugte Bankverbindung',
+      preferredMeansOfPayment: 'Bevorzugtes Zahlungsmittel:',
       notes: 'Bemerkung',
       taxNo: 'Steuernummer',
       vatId2: 'USt-ID 2',
@@ -956,6 +967,7 @@ export const de = {
     saveChanges: 'Änderungen speichern',
     close: 'Schließen',
     saveSelected: 'Auswahl speichern',
+    transfer: 'Überweisen',
   },
   journalEntry: {
     year: 'Jahr',

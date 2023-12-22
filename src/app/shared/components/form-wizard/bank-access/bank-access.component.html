@@ -14,7 +14,7 @@
           <mat-label translate>wizard.step3.selectLabel</mat-label>
           <mat-select multiple [(value)]="listedData[i]" (selectionChange)="setPaymentAccountsToUser($event?.value, user.id)">
             <mat-option
-              *ngFor="let account of (paymentAccounts$ | async)"
+              *ngFor="let account of filteredPaymentAccounts"
               [value]="account"
               class="mat-option-custom wizard-data-select"
             >
@@ -26,14 +26,14 @@
             </mat-option>
           </mat-select>
         </mat-form-field>
-        <div *ngIf="listedData[i]" class="wizard-selected-items">
+        <div *ngIf="listedData[i]?.length" class="wizard-selected-items">
           <div *ngFor="let account of listedData[i];let index = index" class="data-wrapper">
-            <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(i, index); removePaymentAccount(user.id, account.id)"></i>
+            <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(i, index); removePaymentAccount(user.id, account?.id)"></i>
             <div class="wizard-data-list">
-              <p class="title">{{ account.name }}</p>
-              <p class="description">{{ account.iban }}</p>
-              <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
-                {{ account.balance | localizedCurrency: account?.currency }}
+              <p class="title">{{ account?.name }}</p>
+              <p class="description">{{ account?.iban }}</p>
+              <p class="amount" [ngClass]="[account?.balance < 0 ? 'red' : 'green']">
+                {{ account?.balance | localizedCurrency: account?.currency }}
               </p>
             </div>
           </div>
