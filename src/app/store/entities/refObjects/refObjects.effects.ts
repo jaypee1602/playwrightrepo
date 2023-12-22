@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
 import { RefObjectAssetsCalculation, RefObjectsAmountsCalculation } from '@app/shared/models';
 import { RefObjActions } from './refObjects.actions';
-import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class RefObjEffects {

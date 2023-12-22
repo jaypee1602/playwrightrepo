@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { GeneralApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { share } from 'rxjs/operators';
@@ -20,7 +21,6 @@ import { PartnerService } from '@app/shared/services/local/partner.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
 import { JournalEntryService } from './journal-entry.service';
 import { UtilsService } from './utils.service';
-import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -157,8 +157,8 @@ export class InfoUnitService {
       const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
 
       if (scheduledJournalEntriesIds) {
-        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter(
-          (entry) => scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
+        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
+          scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
         );
       }
       if (scheduledJournalEntriesToUpdate?.length) {

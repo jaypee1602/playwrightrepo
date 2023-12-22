@@ -293,7 +293,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             <span
               translate=""
             >
-              actions.info
+              basicEntities.fileName
             </span>
           </th>
           <th
