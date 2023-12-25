@@ -13,4 +13,5 @@
   fix: translations of system messages, tooltips etc. [WEB-203]
 - feat: view JE for coming years on susa page [WEB-169]
 - fix: add abortRedirectUrl to finApi web forms [web-398]
-
+- redesign: action items [WEB-357]
+- feat: bank update wizard [WEB-356]
