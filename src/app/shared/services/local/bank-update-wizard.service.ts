@@ -21,7 +21,7 @@ import { LocalStoreService } from './local-store.service';
 export class BankUpdateWizardService {
   public dialogRef: MatDialogRef<BankWizardComponent>;
 
-  public isBankUpdateProcessing$ = new BehaviorSubject<boolean>(false); // procesingis logikebi unda davamato...
+  public isBankUpdateProcessing$ = new BehaviorSubject<boolean>(false);
 
   private isBankUpdateWizardOpen = false;
 
