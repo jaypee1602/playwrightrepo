@@ -1,0 +1,55 @@
+<div class="bank-wizard">
+  <img
+    class="heading-image"
+    src="/assets/images/bank-wizard/heading-image.svg"
+    alt="{{ 'bankUpdateWizard.mainTitle' | translate }}">
+
+  <div class="bank-wizard-spinner" *ngIf="isBankUpdateProcessing$ | async">
+    <mat-spinner [diameter]="28"></mat-spinner>
+  </div>
+
+  <h2 class="bank-wizard-title" translate>bankUpdateWizard.mainTitle</h2>
+
+  <p class="bank-wizard-description" translate>
+    bankUpdateWizard.description
+  </p>
+
+  <div class="info-box success">
+    <i class="info-icon success mi-circle-information"></i>
+
+    <div class="texts">
+      <h4 class="title success" translate>bankUpdateWizard.bankAuth</h4>
+      <p class="description success" translate>bankUpdateWizard.bankAuthDescription</p>
+    </div>
+  </div>
+
+  <div class="info-box warning">
+    <i class="info-icon warning mi-warning"></i>
+
+    <div class="texts">
+      <h4 class="title warning" translate>bankUpdateWizard.warning</h4>
+      <p class="description warning" translate>bankUpdateWizard.warningDescription</p>
+    </div>
+  </div>
+
+  <div class="buttons-wrapper">
+    <button
+      type="button"
+      class="btn btn--secondary"
+      translate
+      [disabled]="isBankUpdateProcessing$ | async"
+      (click)="closeModal()">
+      actions.back
+    </button>
+
+    <button
+      type="button"
+      class="btn btn--primary submit-button"
+      [disabled]="isBankUpdateProcessing$ | async"
+      (click)="renewBankAccount()"
+    >
+      <mat-spinner *ngIf="isBankUpdateProcessing$ | async" diameter="18"></mat-spinner>
+      {{ 'views.dialogues.register' | translate }}
+    </button>
+  </div>
+</div>

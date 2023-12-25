@@ -811,6 +811,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
       cancelButtonLabel: 'Abbrechen',
+      register: 'Anmelden',
       pause: 'Pausieren',
       annotation: 'Anmerkung hinzufügen',
       comment: 'Kommentieren',
@@ -1048,15 +1049,21 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
   tasksNotifications: {
     assignRefObject: {
       title: 'Weisen Sie den Bankkonten die entsprechenden Einheiten zu.',
+      // Ordne die Bankkonten ihrer passenden Einheit zu. new title
       text: 'Vereinfacht die Buchhaltung und Verwaltung der Einheiten.',
+      // Erleichtert die Buchhaltung und Verwaltung der Einheiten. new text
     },
     refObjectMissingFields: {
       title: 'Bitte vervollständigen Sie die Stammdaten von {{refObjectName}}',
+      // Vervollständigen Sie die Stammdaten von Muster GmbH. new title
       text: 'Die Steuerberater- und Mandantennummer aus DATEV fehlen.',
+      // Die Steuerberater- und Mandantennummer aus DATEV fehlen. new text
     },
     bankRenewal: {
       title: 'Bitte aktualisieren Sie den Bankzugang zu {{bankAccountName}}',
+      // title: 'Aktualisieren Sie den Bankzugang zur Commerzbank. {{bankAccountName}}', new
       text: 'Die automatische Aktualisierung der Bankverbindung ist fehlgeschlagen.',
+      // text: 'Das automatische Update der Bankverbindung ist fehlgeschlagen.', new
       yourBank: 'Ihrer Bank',
     },
   },
@@ -1181,5 +1188,16 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     REVIEWED: 'ÜBERPRÜFT',
     CREATED: 'ERSTELLT',
     EXPORTED: 'EXPORTIERT',
+  },
+  bankUpdateWizard: {
+    mainTitle: 'Achtung!',
+    description: `Die Verbindung zur Commerzbank konnte nicht aktualisiert werden. 
+      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    bankAuth: 'Bank Authentifizierung',
+    bankAuthDescription:
+      'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
+    warning: 'Warnung',
+    warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
+      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
 };

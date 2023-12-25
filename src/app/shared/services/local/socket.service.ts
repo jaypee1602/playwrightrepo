@@ -31,7 +31,7 @@ export class SocketService {
   ) {}
 
   setUpWSQueueWebform(): void {
-    this.rxStompService.watch('/queue/webForm').subscribe((message: Message) => {
+    this.rxStompService.watch('user/queue/webForm').subscribe((message: Message) => {
       try {
         const response: { webFormUrl: string } = JSON.parse(message.body);
         this.finApiService.redirectToWebForm(response.webFormUrl, true);
