@@ -757,6 +757,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
     dialogues: {
       confirmButtonLabel: 'Confirm',
       cancelButtonLabel: 'Cancel',
+      register: 'Anmelden',
       pause: 'Pause',
       annotation: 'Add annotation',
       comment: 'Comment',
@@ -1117,5 +1118,16 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
     REVIEWED: 'REVIEWED',
     CREATED: 'CREATED',
     EXPORTED: 'EXPORTED',
+  },
+  bankUpdateWizard: {
+    mainTitle: 'Achtung!',
+    description: `Die Verbindung zur Commerzbank konnte nicht aktualisiert werden. 
+      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    bankAuth: 'Bank Authentifizierung',
+    bankAuthDescription:
+      'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
+    warning: 'Warnung',
+    warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
+      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
 };

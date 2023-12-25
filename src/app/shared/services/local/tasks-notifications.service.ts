@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { routesList } from '@app/shared/constants';
 import { Task } from '@app/shared/models';
-import { ActionItemsFacadeService } from '@app/shared/services/facade/action-items.facade.service';
 import { TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { ActionItem, ActionItemStatusType } from '../../models/actionItems.model';
+import { BankUpdateWizardService } from './bank-update-wizard.service';
 
 @Injectable({
   providedIn: 'root',
@@ -16,9 +16,13 @@ export class TasksNotificationsService {
     return this.tasks$.getValue();
   }
 
+  get warningTasks(): boolean {
+    return this.tasks?.some((task) => task.warning);
+  }
+
   constructor(
     private translateService: TranslateService,
-    private actionItemsService: ActionItemsFacadeService,
+    private bankUpdateWizardService: BankUpdateWizardService,
   ) {}
 
   addTask(task: Task): void {
@@ -42,6 +46,8 @@ export class TasksNotificationsService {
         title: this.translateService.instant('tasksNotifications.assignRefObject.title'),
         url: `/bank-accounting/${routesList.payments}`,
         text: this.translateService.instant('tasksNotifications.assignRefObject.text'),
+        iconName: 'mi-credit-card',
+        warning: false,
       });
     } else if (actionitemStatusType === ActionItemStatusType.resolved && amount < 1) {
       this.removeTask(this.translateService.instant('tasksNotifications.assignRefObject.title'));
@@ -65,7 +71,9 @@ export class TasksNotificationsService {
         title: generateCheckRefObjTitle,
         id: actionItem.refObjectId,
         url: `/settings/${routesList.refObjects}`,
+        iconName: 'mi-edit',
         text: this.translateService.instant('tasksNotifications.refObjectMissingFields.text'),
+        warning: false,
       });
     } else if (actionitemStatusType === ActionItemStatusType.resolved && refObjectsCount <= 1) {
       this.removeTask(generateCheckRefObjTitle, actionItem.refObjectId);
@@ -84,10 +92,13 @@ export class TasksNotificationsService {
         title: generateBankRenewalTitlte,
         id: actionItem.id,
         text: this.translateService.instant('tasksNotifications.bankRenewal.text'),
-        action: () => this.actionItemsService.triggerBankLogin(actionItem.id),
+        iconName: 'mi-refresh',
+        warning: true,
+        action: () => this.bankUpdateWizardService.openBankUpdateWizard(actionItem),
       });
     } else {
       this.removeTask(generateBankRenewalTitlte, actionItem.id);
+      this.bankUpdateWizardService.closeBankUpdateWizard();
     }
   }
 }
