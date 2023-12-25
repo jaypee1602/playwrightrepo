@@ -16,7 +16,7 @@ import {
   PaymentInstance,
   PaymentInstanceTypes,
 } from '@app/shared/models';
-import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
+// import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
 import { AccountService, BookingCalculationService } from '@app/shared/services/local';
 import { RefObjectService } from './ref-object.service';
@@ -105,30 +105,33 @@ export class FormService {
   }
 
   private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
-    let taxBookingAccountId;
-    if (vatAmount) {
-      const percent = (vatAmount / amountExVat).toFixed(2);
-      if (percent === '0.19') {
-        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
-          StandardTaxAccountNumbersForOCR['19%'],
-        );
-      } else if (percent === '0.07') {
-        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
-          StandardTaxAccountNumbersForOCR['7%'],
-        );
-      } else {
-        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
-          StandardTaxAccountNumbersForOCR.custom,
-        );
-      }
-    }
+    // code below is outdated. it will be fixed regarding to this one https://do24.atlassian.net/browse/WEB-371
+    // let taxBookingAccountId;
+    // if (vatAmount) {
+    //   const percent = (vatAmount / amountExVat).toFixed(2);
+    //   if (percent === '0.19') {
+    //     taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+    //       StandardTaxAccountNumbersForOCR['19%'],
+    //     );
+    //   } else if (percent === '0.07') {
+    //     taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+    //       StandardTaxAccountNumbersForOCR['7%'],
+    //     );
+    //   } else {
+    //     taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+    //       StandardTaxAccountNumbersForOCR.custom,
+    //     );
+    //   }
+    // }
 
     return {
       betrag: amount / 100,
-      netto: amountExVat / 100,
+      netto: amount / 100,
+      // netto: amountExVat / 100, this is temporary, we'll see if needed after backend implementation
       bookingNote: title,
-      ust: vatAmount ? vatAmount / 100 : null,
-      taxBookingAccountId,
+      // ust: vatAmount ? vatAmount / 100 : null, this is temporary, we'll see if needed after backend implementation
+      ust: null,
+      taxBookingAccountId: null,
     };
   }
 

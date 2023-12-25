@@ -3,6 +3,8 @@
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
   __ngContext__={[Function Number]}
+  actionItemsService={[Function ActionItemsService]}
+  activatedRoute={[Function ActivatedRoute]}
   authFacadeService={[Function AuthFacadeService]}
   breakpointObserver={[Function BreakpointObserver]}
   confirmDialogService={[Function ConfirmDialogService]}
@@ -11,6 +13,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   isHandset$={[Function Observable]}
   isMyUserAdmin="undefined"
   isUserAdmin$={[Function Store]}
+  journalEntryService={[Function JournalEntryService]}
   refObjectService={[Function RefObjectService]}
   router={[Function Router]}
   routesList={[Function Object]}
@@ -77,7 +80,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           class="profile-inline"
         />
       </mat-sidenav>
-      <mat-sidenav-content>
+      <mat-sidenav-content
+        applazyloadscroll=""
+      >
         <header
           class="header"
         >
@@ -166,31 +171,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     <span
                       translate=""
                     >
-                      navigation.accounting
-                    </span>
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
-                  />
-                  <span
-                    class="mat-button-focus-overlay"
-                  />
-                </button>
-                <mat-menu>
-                </mat-menu>
-                <button
-                  aria-haspopup="menu"
-                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
-                  disableripple=""
-                  mat-button=""
-                >
-                  <span
-                    class="mat-button-wrapper"
-                  >
-                    <span
-                      translate=""
-                    >
                       navigation.bankAccounting
                     </span>
                   </span>
@@ -229,6 +209,31 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     class="mat-button-focus-overlay"
                   />
                 </a>
+                <button
+                  aria-haspopup="menu"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.accounting
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
               </div>
             </div>
             <div
@@ -250,6 +255,26 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     >
                       labels.uploadDocument
                     </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <button
+                  class="mat-focus-indicator open-upload-dialog-btn open-upload-dialog-btn-rounded mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <i
+                      class="mi-document"
+                    />
                   </span>
                   <span
                     class="mat-ripple mat-button-ripple"

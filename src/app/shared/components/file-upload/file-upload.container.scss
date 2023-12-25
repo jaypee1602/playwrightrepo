@@ -39,3 +39,26 @@
 .dropzone span {
   color: #022624;
 }
+
+
+.open-upload-dialog-btn-rounded {
+  display: none;
+  min-width: 38px;
+  padding: 0;
+}
+
+@media (max-width: 1399.98px) {
+  .open-upload-dialog-btn-rounded {
+    display:  block !important;
+  }
+  .open-upload-dialog-btn {
+    display:  none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .open-upload-dialog-btn-rounded {
+    display:  none !important;
+  }
+
+}

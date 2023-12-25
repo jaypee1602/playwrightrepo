@@ -78,7 +78,14 @@ a.mat-button:hover {
 }
 
 .wizard-button-margin {
-  margin-right: 20px;
+  margin-right: 16px;
+}
+
+.wizard-button-margin-rounded {
+  margin-right: 16px;
+  padding: 0 !important;
+  min-width: 38px;
+  display: none;
 }
 
 .file-upload {
@@ -180,6 +187,13 @@ a.mat-button:hover {
     ::ng-deep .mat-icon-button {
       margin: 0;
     }
+    .wizard-button-margin {
+      display: none;
+    }
+
+    .wizard-button-margin-rounded {
+      display: inline-block;
+    }
   }
 }
 
@@ -226,5 +240,10 @@ a.mat-button:hover {
 do-button::ng-deep {
   button {
     font-size: 24px;
+  }
+}
+@media (max-width: 599.98px) {
+  .wizard-button-margin-rounded {
+    display: none !important;
   }
 }

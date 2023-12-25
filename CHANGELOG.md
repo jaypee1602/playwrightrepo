@@ -14,6 +14,47 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.28.0] - 2023-12-31
+### Added
+- feat: add file name to documents table [WEB-394]
+- feat: add partner IBAN info on payment page [WEB-386]
+- feat: view JE for coming years on susa page [WEB-169]
+- feat: wizard: filter users (selected on step4) on step 5 [WEB-393]
+- feat: wizard: filter bank accounts (selected on step 3) on step 5 [WEB-392]
+
+### Fixed
+- fix: add abortRedirectUrl to finApi web forms [web-398]
+- fix: non-owner users can import banks [WEB-388]
+- fix: user doesn't get granted bank permissions in wizard [WEB-390]
+
+
+## [3.27.1] - 2023-12-11
+### Fixed
+- fix: broken texts after release v3.27.0
+
+## [3.27.0] - 2023-12-11
+### Added
+- feat: change the order of the nav items on the nav bar [WEB-383]
+- feat: handle feedback about failed bank import (in wizard) [WEB-381]
+- feat: show proper workspace names in the dropdown [WEB-367]
+- feat: enable selection of UStVA year +2 years [WEB-143]
+
+### Fixed
+- fix: workflow page is white if it needs a long time to load [WEB-385]
+- fix: broken UI elements on Matched page [WEB-374]
+- fix: fix: workspace select dropdown shows invalid data [WEB-350]
+- tech: remove infoUnits request from unit dashboard [WEB-384]
+- fix: Buchhaltung beginnen ab filter lost after switching tabs on Matching page [WEB-380]
+
+
+## [3.26.8] - 2023-11-24
+### Fixed
+- fix: responsiveness on financial assets (settings) page [WEB-119]
+- fix: navigation can exceed window and hide overflow elements [WEB-365]
+- feat: show due date instead of document date on matching page [WEB-373]
+- Positionen can't be saved for document with autopopulated Konto [WEB-368]
+
+
 ## [3.26.7] - 2023-11-24
 ### Fixed
 - fix: wizard: user drop without admin user issue [WEB-250]

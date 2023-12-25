@@ -7,6 +7,7 @@ import { PartnersApiService } from '@app/shared/services/api';
 import { generateMockPartner, generateMockPartners } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
 import {
   PartnersLoad,
   PartnersLoadSuccess,
@@ -40,6 +41,7 @@ describe('PartnersEffects', () => {
         },
         provideMockActions(() => actions$),
       ],
+      imports: [TranslateModule.forRoot()],
     });
 
     partnersApiService = TestBed.inject(PartnersApiService);
@@ -77,7 +79,10 @@ describe('PartnersEffects', () => {
     it('should return an UpsertPartnerSuccess action, with the partner, on success', () => {
       const partner = generateMockPartner();
       const action = UpsertPartner({ partner });
-      const outcome = UpsertPartnerSuccess({ partner });
+      const outcome = UpsertPartnerSuccess({
+        partner,
+        successMessage: 'views.notifications.updatePartnerSuccess',
+      });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: partner });

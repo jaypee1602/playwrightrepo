@@ -5,9 +5,11 @@ import {
   STORED_WIZARD_BANK_IMPORTING,
   STORED_WIZARD_DATA,
   STORED_WIZARD_EXPIRES,
+  STORED_WIZARD_FAILED_BANK_IMPORT,
   STORED_WIZARD_OPEN_STATE,
   STORED_WIZARD_PROGRESS,
   STORED_WIZARD_REF_OBJECT,
+  STORED_WIZARD_SELECTED_USER_IDS,
   STORED_WIZARD_STEP,
 } from '@app/shared/constants/store.constants';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
@@ -29,6 +31,8 @@ export class FormWizardService {
   public currentStep: string;
 
   public banksAreImporting$ = new BehaviorSubject<boolean>(this.getBankImportingState());
+
+  public bankImportFailed$ = new BehaviorSubject<boolean>(false);
 
   constructor(private dialog: MatDialog, private storeService: LocalStoreService) {
     this.currentStep = this.getStep();
@@ -79,7 +83,7 @@ export class FormWizardService {
     }
   }
 
-  public updateWizardDataInStorage(valueToUpdate: string, value: number | string | boolean): void {
+  public updateWizardDataInStorage(valueToUpdate: string, value: number | string | boolean | number[]): void {
     const wizardData = JSON.parse(this.getWizardDataFromStore());
     wizardData[valueToUpdate] = value;
     this.setWizardDataFromStore(wizardData);
@@ -96,10 +100,25 @@ export class FormWizardService {
     return wizardData[STORED_WIZARD_REF_OBJECT];
   }
 
+  public getWizardSelectedUserIds(): number[] {
+    const wizardData = JSON.parse(this.getWizardDataFromStore());
+    return wizardData[STORED_WIZARD_SELECTED_USER_IDS];
+  }
+
   public getBankImportingState(): boolean | null {
     return (
       JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_BANK_IMPORTING] || null
     );
+  }
+
+  public getBankImportFailedState(): boolean {
+    return Boolean(
+      JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_FAILED_BANK_IMPORT],
+    );
+  }
+
+  public isSavedWizardDataInStorage(): boolean {
+    return Boolean(this.storeService.getPersisted(STORED_WIZARD_DATA));
   }
 
   public getWizardDataFromStore(): string {

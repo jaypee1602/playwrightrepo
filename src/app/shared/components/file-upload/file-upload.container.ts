@@ -20,6 +20,8 @@ export class FileUploadContainer {
 
   @Input() public isButtonIcon = false;
 
+  @Input() public header = false;
+
   @Input() public disabled: boolean;
 
   constructor(private dialogService: MatDialog) {}
