@@ -1151,7 +1151,7 @@ export const de = {
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Commerzbank konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur {{bankName}} konnte nicht aktualisiert werden. 
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:

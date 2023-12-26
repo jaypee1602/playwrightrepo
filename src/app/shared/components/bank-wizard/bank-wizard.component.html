@@ -10,8 +10,10 @@
 
   <h2 class="bank-wizard-title" translate>bankUpdateWizard.mainTitle</h2>
 
-  <p class="bank-wizard-description" translate>
-    bankUpdateWizard.description
+  <p 
+    class="bank-wizard-description"
+    translate="bankUpdateWizard.description" 
+    [translateParams]="{ bankName: selectedActionItemName }">
   </p>
 
   <div class="info-box success">
