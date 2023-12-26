@@ -6,7 +6,7 @@
     <p *ngIf="getSelectedPartner(partner).bankConnections?.length"  class="iban-text">IBAN: {{getPreferredIban(partner)}}.
       <i class="mi-edit" (click)="openDialog()"></i></p>
     <do-messages
-      *ngIf="!partner?.bankConnections.length"
+      *ngIf="!getSelectedPartner(partner).bankConnections?.length"
       [messageType]="messageType"
       [withIcon]="true"
       description="{{ 'views.payInfoUnit.informationAboutIban' | translate }}"
