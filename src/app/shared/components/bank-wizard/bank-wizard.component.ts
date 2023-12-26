@@ -1,9 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ActionItem } from '@app/shared/models/actionItems.model';
 import { BankUpdateWizardService } from '@app/shared/services/local/bank-update-wizard.service';
-import { SharedModule } from '@app/shared/shared.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -11,10 +12,14 @@ import { UntilDestroy } from '@ngneat/until-destroy';
   templateUrl: './bank-wizard.component.html',
   styleUrls: ['./bank-wizard.component.scss'],
   standalone: true,
-  imports: [SharedModule],
+  imports: [CommonModule, TranslateModule],
 })
 export class BankWizardComponent {
   public isBankUpdateProcessing$ = this.bankUpdateWizardService.isBankUpdateProcessing$;
+
+  get selectedActionItemName(): string {
+    return this.bankUpdateWizardService.getSelectedActionItem()?.bankConnectionName || '';
+  }
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: ActionItem,

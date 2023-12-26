@@ -33,6 +33,10 @@ export class BankUpdateWizardService {
     private store: Store<State>,
   ) {}
 
+  public getSelectedActionItem(): ActionItem {
+    return this.selectedActionItem;
+  }
+
   public triggerBankLogin(): void {
     this.store.dispatch(ActionItemsTriggerBankLogin({ actionItemId: this.selectedActionItem.id }));
   }
