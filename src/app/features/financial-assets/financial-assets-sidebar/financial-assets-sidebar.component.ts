@@ -15,6 +15,8 @@ import { Actions, ofType } from '@ngrx/effects';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { TranslateService } from '@ngx-translate/core';
+import { ImageCroppedEvent, LoadedImage } from 'ngx-image-cropper';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @UntilDestroy()
 @Component({
@@ -24,6 +26,10 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
   profilePictureUrl: string | ArrayBuffer;
+
+  imageChangedEvent: any = '';
+
+  croppedImage: any = '';
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
@@ -90,6 +96,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private sanitizer: DomSanitizer,
   ) {}
 
   ngOnInit(): void {
@@ -102,6 +109,27 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     });
     this.listenToActions();
     this.listenToActionSuccess();
+  }
+
+  fileChangeEvent(event: any): void {
+    this.imageChangedEvent = event;
+  }
+
+  imageCropped(event: ImageCroppedEvent) {
+    this.croppedImage = this.sanitizer.bypassSecurityTrustUrl(event.objectUrl);
+    // event.blob can be used to upload the cropped image
+  }
+
+  imageLoaded(image: LoadedImage) {
+    // show cropper
+  }
+
+  cropperReady() {
+    // cropper ready
+  }
+
+  loadImageFailed() {
+    // show message
   }
 
   listenToActionSuccess(): void {
