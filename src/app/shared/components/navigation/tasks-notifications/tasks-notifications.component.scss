@@ -55,7 +55,6 @@
   right: 0;
   z-index: 1001;
   max-height: 532px;
-  // min-width: 350px;
   min-width: 523px;
   max-width: 523px;
   width: 100%;
@@ -105,22 +104,15 @@ mat-nav-list {
   line-height: 20px;
   letter-spacing: 0.2px;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
-}
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 410px;
 
-.task-title {
   &.warning {
     color: #663114;
   }
 }
-
-.task-description {
-  white-space: initial;
-
-  &.warning {
-    color: #F37600;
-  }
-}
-
 .task-description {
   margin-bottom: 4px;
   color: #657373;
@@ -128,6 +120,15 @@ mat-nav-list {
   line-height: 20px;
   letter-spacing: 0.2px;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
+  white-space: initial;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-width: 410px;
+
+  &.warning {
+    color: #F37600;
+  }
 }
 
 .mat-list-base .mat-list-item {

@@ -79,6 +79,10 @@ export class BankUpdateWizardService {
   }
 
   resolveBankUpdateWizardActionItem(): void {
+    this.isBankUpdateProcessing$.next(false);
+    this.isBankUpdateWizardOpen = false;
+    this.selectedActionItem = null;
+
     this.localStorageService.removePersisted(STORED_BANK_UPDATE_WIZARD_DATA);
   }
 
