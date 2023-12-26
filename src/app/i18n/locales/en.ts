@@ -798,6 +798,7 @@ finances, and accounting straight away.`,
     dialogues: {
       confirmButtonLabel: 'Confirm',
       cancelButtonLabel: 'Cancel',
+      register: 'Anmelden',
       pause: 'Pause',
       annotation: 'Add annotation',
       comment: 'Comment',
@@ -1162,5 +1163,16 @@ finances, and accounting straight away.`,
     REVIEWED: 'CHECKED',
     CREATED: 'CREATED',
     EXPORTED: 'EXPORTED',
+  },
+  bankUpdateWizard: {
+    mainTitle: 'Achtung!',
+    description: `Die Verbindung zur {{bankName}} konnte nicht aktualisiert werden. 
+      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    bankAuth: 'Bank Authentifizierung',
+    bankAuthDescription:
+      'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
+    warning: 'Warnung',
+    warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
+      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
 };

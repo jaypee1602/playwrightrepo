@@ -8,4 +8,5 @@
 - feat: update translations [WEB-366]
   fix: translations of system messages, tooltips etc. [WEB-203]
 - fix: adding an iban on the payments page still shows an error [WEB-453]
-
+- redesign: action items [WEB-357]
+- feat: bank update wizard [WEB-356]

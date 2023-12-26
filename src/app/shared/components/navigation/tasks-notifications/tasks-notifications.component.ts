@@ -17,8 +17,16 @@ export class TasksNotificationsComponent {
 
   @Output() toggle = new EventEmitter();
 
+  get warningTasks(): boolean {
+    return this.tasksNotificationsService.warningTasks;
+  }
+
   constructor(private tasksNotificationsService: TasksNotificationsService) {
     this.tasks$ = this.tasksNotificationsService.tasks$;
+  }
+
+  public calculateTasksAmount(tasksAmount: number): number | string {
+    return tasksAmount < 9 ? tasksAmount : '9+';
   }
 
   public taskAction(task: Task): void {

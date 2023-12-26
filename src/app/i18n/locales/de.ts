@@ -811,6 +811,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
       cancelButtonLabel: 'Abbrechen',
+      register: 'Anmelden',
       pause: 'Pausieren',
       annotation: 'Anmerkung hinzufügen',
       comment: 'Kommentieren',
@@ -1181,5 +1182,16 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     REVIEWED: 'ÜBERPRÜFT',
     CREATED: 'ERSTELLT',
     EXPORTED: 'EXPORTIERT',
+  },
+  bankUpdateWizard: {
+    mainTitle: 'Achtung!',
+    description: `Die Verbindung zur {{bankName}} konnte nicht aktualisiert werden. 
+      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    bankAuth: 'Bank Authentifizierung',
+    bankAuthDescription:
+      'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
+    warning: 'Warnung',
+    warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
+      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
 };
