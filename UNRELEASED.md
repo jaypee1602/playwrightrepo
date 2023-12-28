@@ -10,3 +10,4 @@
 - fix: adding an iban on the payments page still shows an error [WEB-453]
 - redesign: action items [WEB-357]
 - feat: bank update wizard [WEB-356]
+- fix: user can't edit contracts in review [WEB-389]
