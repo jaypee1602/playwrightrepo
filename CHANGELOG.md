@@ -14,7 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.28.0] - 2023-12-31
+## [3.28.1] - 2023-12-26
+### Fixed
+- remove "GI" string from susa page
+
+## [3.28.0] - 2023-12-21
 ### Added
 - feat: add file name to documents table [WEB-394]
 - feat: add partner IBAN info on payment page [WEB-386]
