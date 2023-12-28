@@ -7,8 +7,8 @@
     class="table-container"
     role="table"
     aria-label="payment instances"
-    *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ? editBookingDialogData?.paymentInstances : [0]; let i = index"
-    [hidden]="i !== selectedScheduledDateTab">
+    *ngFor="let paymentInstance of editBookingDialogData?.paymentInstances.length ?
+    getSelectedDatePayments(editBookingDialogData?.paymentInstances) : [0]; let i = index">
     <ng-container>
       <div class="flex-table header" role="rowgroup">
         <div class="flex-row first" role="columnheader"></div>
@@ -235,7 +235,7 @@
               <span translate>views.bookingReview.editBookingDialog.payedOn</span>
               {{ paymentInstance?.approvedDate | localizedDate }}
             </p>
-            <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>    
+            <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>
         </mat-panel-description>
       </ng-container>
     </div>

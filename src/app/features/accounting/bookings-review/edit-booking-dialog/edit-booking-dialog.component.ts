@@ -46,7 +46,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public accounts$: Observable<Account[]>;
 
-  public selectedScheduledDateTab: number;
+  public selectedDate: string;
 
   public sourceTypes: typeof JournalEntrySourceType;
 
@@ -67,8 +67,6 @@ export class EditBookingDialogComponent implements OnInit {
   @Output() public next = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
 
   @Output() public prev = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
-
-  @Output() public tabNavigate = new EventEmitter<{ id: number; tabSelect: boolean; index: number }>();
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -149,6 +147,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onSave(): void {
     const { informationUnit, journalEntry, paymentInstances } = this.editBookingDialogData;
+    this.selectedDate = undefined;
     if (this.isEditJornalEntries) {
       this.handlePositions();
       this.isEditJornalEntries = false;
@@ -229,9 +228,8 @@ export class EditBookingDialogComponent implements OnInit {
     this.prev.emit({ id, isNext: false, index: this.editBookingDialogData.index });
   }
 
-  public selectScheduledDateTab({ tabIndex, id }): void {
-    this.selectedScheduledDateTab = tabIndex;
-    this.tabNavigate.emit({ id, tabSelect: true, index: this.editBookingDialogData.index });
+  public selectScheduledDateTab({ date }): void {
+    this.selectedDate = date;
   }
 
   private getBookingAccounts(refObjectId: number): Observable<Account[]> {

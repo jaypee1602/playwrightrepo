@@ -20,6 +20,8 @@ import {
 } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { JournalEntryService, UtilsService } from '@app/shared/services/local';
+import { Actions, ofType } from '@ngrx/effects';
+import * as actions from '@app/store/entities/paymentInstance/paymentInstance.actions';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -90,6 +92,7 @@ export class BookingsReviewComponent implements OnInit {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
     private journalEntryService: JournalEntryService,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
@@ -98,6 +101,9 @@ export class BookingsReviewComponent implements OnInit {
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.journalEntryService.eventScroll.pipe(untilDestroyed(this)).subscribe(() => {
       this.loadLazy();
+    });
+    this.actions$.pipe(ofType(actions.UpdateScheduledPaymentInstanceSuccess)).subscribe(() => {
+      this.onSelectRefObject(this.refObjectId);
     });
   }
 
@@ -209,7 +215,7 @@ export class BookingsReviewComponent implements OnInit {
     }
   }
 
-  public navigateJournalEntry(id: number, isNext: boolean, tabSelect: boolean, params): void {
+  public navigateJournalEntry(id: number, isNext: boolean, params): void {
     zip([
       this.filteredJournalEntries$,
       this.journalEntryFacadeService.getJournalEntryGroupedPagination(
@@ -218,9 +224,7 @@ export class BookingsReviewComponent implements OnInit {
     ])
       .pipe(untilDestroyed(this.editBookingDialogRef.componentInstance))
       .subscribe(([pJournalData, pPagination]) => {
-        if (!tabSelect) {
-          this.infoUnitFacadeService.deleteInfoUnit();
-        }
+        this.infoUnitFacadeService.deleteInfoUnit();
         this.selectedPagination = pPagination;
         const journalEntries = pJournalData
           ?.filter((item) => item.date === params.date)
@@ -230,18 +234,11 @@ export class BookingsReviewComponent implements OnInit {
         const prevJournalEntryIndex = currentJournalEntryIndex - 1;
         let newIndex;
         let journalEntry;
-        if (tabSelect) {
-          journalEntry = journalEntries[currentJournalEntryIndex];
-          newIndex = currentJournalEntryIndex;
-        } else {
-          journalEntry = isNext
-            ? journalEntries[nextJournalEntryIndex]
-            : journalEntries[prevJournalEntryIndex];
-          newIndex = isNext ? nextJournalEntryIndex : prevJournalEntryIndex;
-          if (currentJournalEntryIndex === -1 && !isNext) {
-            journalEntry = journalEntries[this.selectedPagination.pageSize - 1];
-            newIndex = this.selectedPagination.pageSize - 1;
-          }
+        journalEntry = isNext ? journalEntries[nextJournalEntryIndex] : journalEntries[prevJournalEntryIndex];
+        newIndex = isNext ? nextJournalEntryIndex : prevJournalEntryIndex;
+        if (currentJournalEntryIndex === -1 && !isNext) {
+          journalEntry = journalEntries[this.selectedPagination.pageSize - 1];
+          newIndex = this.selectedPagination.pageSize - 1;
         }
         if (journalEntry && pPagination) {
           this.editBookingDialogRef.componentInstance.editBookingDialogData.paymentInstances = [];
@@ -376,7 +373,7 @@ export class BookingsReviewComponent implements OnInit {
         }),
       )
       .subscribe(({ id, isNext, index }) =>
-        this.navigateJournalEntry(id, isNext, false, { refObjectId, date, dateType: this.dateType }),
+        this.navigateJournalEntry(id, isNext, { refObjectId, date, dateType: this.dateType }),
       );
 
     this.editBookingDialogRef.componentInstance.prev
@@ -399,13 +396,7 @@ export class BookingsReviewComponent implements OnInit {
         }),
       )
       .subscribe(({ id, isNext, index }) =>
-        this.navigateJournalEntry(id, isNext, false, { refObjectId, date, dateType: this.dateType }),
-      );
-
-    this.editBookingDialogRef.componentInstance.tabNavigate
-      .pipe(untilDestroyed(this))
-      .subscribe(({ id, tabSelect, index }) =>
-        this.navigateJournalEntry(id, false, tabSelect, { refObjectId, date, dateType: this.dateType }),
+        this.navigateJournalEntry(id, isNext, { refObjectId, date, dateType: this.dateType }),
       );
   }
 
