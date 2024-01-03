@@ -135,11 +135,8 @@
           </div>
         </div>
         <!-- finAssetDocumentUpload end -->
+        <img *ngIf="profilePictureUrl || selectedAsset?.imageURL" [src]="profilePictureUrl || selectedAsset?.imageURL" class="cropped-image"/>
 
-       <div *ngIf="profilePictureUrl || selectedAsset?.imageURL"
-            [style.background-image]="'url('+(profilePictureUrl || selectedAsset?.imageURL)+')'"
-            class="profile-picture">
-       </div>
         <ul  *ngIf="profilePictureUrl || selectedAsset?.imageURL" class="profile-actions">
           <li>
             <input
@@ -148,7 +145,7 @@
               id="fileDropRef2"
               [multiple]="false"
               accept="image/*"
-              (change)="onSelectProfile($event.target.files)"/>
+              (change)="onSelectProfile($event.target.files, $event)"/>
             <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
           </li>
           <li (click)="deleteImage()">
@@ -164,7 +161,7 @@
               id="fileDropRef"
               [multiple]="false"
               accept="image/*"
-              (change)="onSelectProfile($event.target.files)"/>
+              (change)="onSelectProfile($event.target.files, $event);"/>
           <div class="upload-profile-picture">
             <i class="mi-image"></i>
             <span translate>financialAssets.uploadProfilePicture</span>
@@ -172,13 +169,11 @@
           </div>
           </div>
         </div>
-
-
-
       </div>
 
     </div>
   </div>
+
   <div class="action-buttons">
     <button *ngIf="selectedAsset" class="btn btn--secondary medium" [disabled]="!selectedAsset && !documentsToUpload?.length" (click)="cancelEdit()"
       translate>
