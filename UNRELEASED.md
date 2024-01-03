@@ -11,3 +11,4 @@
 - redesign: action items [WEB-357]
 - feat: bank update wizard [WEB-356]
 - fix: user can't edit contracts in review [WEB-389]
+- feat: change widget title from "Vermögensstruktur" to "Bilanz" [WEB-461]

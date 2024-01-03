@@ -351,7 +351,7 @@ finanzas y contabilidad inmediatamente.`,
       balance: 'Saldo',
       resultAfterTaxes: 'Resultado después de impuestos',
       ownAssets: 'Activos propios',
-      assetStructure: 'Estructura patrimonial',
+      balanceSheet: 'Balance Sheet',
       today: 'Hoy',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Ingresos',
