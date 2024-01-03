@@ -27,7 +27,7 @@ export class TasksNotificationsService {
 
   addTask(task: Task): void {
     if (!this.tasks.find((item) => (item.id ? item.id === task.id : item.title === task.title))) {
-      this.tasks$.next([...this.tasks, task]);
+      this.tasks$.next(task.warning ? [task, ...this.tasks] : [...this.tasks, task]);
     }
   }
 

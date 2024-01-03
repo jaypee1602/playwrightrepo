@@ -1185,7 +1185,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur {{bankName}} konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
