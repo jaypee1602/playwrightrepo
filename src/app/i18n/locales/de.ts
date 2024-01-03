@@ -347,7 +347,7 @@ export const de = {
       balance: 'Saldo',
       resultAfterTaxes: 'Ergebnis nach Steuern',
       ownAssets: 'Eigenes Vermögen',
-      assetStructure: 'Vermögensstruktur',
+      balanceSheet: 'Bilanz',
       today: 'Heute',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Erträge',

@@ -341,7 +341,7 @@ export const en = {
       balance: 'Balance',
       resultAfterTaxes: 'Result after taxes',
       ownAssets: 'Own assets',
-      assetStructure: 'Asset structure',
+      balanceSheet: 'Balance Sheet',
       today: 'Today',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Income',
