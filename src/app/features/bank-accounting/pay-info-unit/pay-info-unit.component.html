@@ -91,7 +91,7 @@
 
 
         <div class="divider"></div>
-        <p class="desc" translate>views.payInfoUnit.partnerIbanCards.receipt</p>
+        <p class="desc" translate *ngIf="selectedPartner.length">views.payInfoUnit.partnerIbanCards.receipt</p>
         <do-partner-card  *ngFor="let partner of selectedPartner"
                          [partner]="partner"></do-partner-card>
 

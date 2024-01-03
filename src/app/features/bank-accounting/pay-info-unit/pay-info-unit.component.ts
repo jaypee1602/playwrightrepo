@@ -202,6 +202,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObject: RefObject): void {
+    this.selectedPartner = [];
     this.paymentInstanceFacadeService.paymentsInstanceClear();
     this.selectedRefObject = refObject;
     this.paymentInstanceFacadeService.loadPaymentsGroupDates(this.selectedRefObject?.id, [

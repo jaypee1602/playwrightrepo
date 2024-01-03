@@ -980,6 +980,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     close: 'Schließen',
     saveSelected: 'Auswahl speichern',
     transfer: 'Überweisen',
+    crop: 'Ernte',
   },
   journalEntry: {
     year: 'Jahr',

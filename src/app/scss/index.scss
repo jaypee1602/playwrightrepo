@@ -1297,14 +1297,15 @@ button.button-ml {
 
 .icon-assets-structure::before {
   content: '';
-  background-image: url('/assets/images/icons/assets-structure.svg');
+  mask: url('/assets/images/icons/assets-structure.svg');
   display: inline-block;
-  width: 13px;
+  width: 15px;
   height: 14px;
   background-size: 15px 15px;
   background-repeat: no-repeat;
   margin-top: 3px;
   margin-left: -1px;
+  background-color: #FFFFFF;
 }
 
 // end summary

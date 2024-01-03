@@ -966,6 +966,7 @@ finances, and accounting straight away.`,
     close: 'Close',
     saveSelected: 'Save selected',
     transfer: 'Transfer',
+    crop: 'Crop',
   },
   journalEntry: {
     year: 'Year',
