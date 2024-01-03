@@ -15,8 +15,10 @@ import { Actions, ofType } from '@ngrx/effects';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { TranslateService } from '@ngx-translate/core';
-import { ImageCroppedEvent, LoadedImage } from 'ngx-image-cropper';
-import { DomSanitizer } from '@angular/platform-browser';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+// eslint-disable-next-line max-len
+import { FinancialAssetsImageCropperComponent } from '@app/features/financial-assets/financial-assets-image-cropper/financial-assets-image-cropper.component';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @UntilDestroy()
 @Component({
@@ -25,11 +27,11 @@ import { DomSanitizer } from '@angular/platform-browser';
   styleUrls: ['./financial-assets-sidebar.component.scss'],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
-  profilePictureUrl: string | ArrayBuffer;
+  profilePictureUrl: SafeUrl;
 
-  imageChangedEvent: any = '';
+  public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
 
-  croppedImage: any = '';
+  private profilePictureName: string;
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
@@ -82,7 +84,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
 
-  public profilePicture: File;
+  public profilePicture: File | Blob;
 
   public documentsUploaded: AttachedInformationUnit[] = [];
 
@@ -96,6 +98,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private dialog: MatDialog,
     private sanitizer: DomSanitizer,
   ) {}
 
@@ -109,27 +112,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     });
     this.listenToActions();
     this.listenToActionSuccess();
-  }
-
-  fileChangeEvent(event: any): void {
-    this.imageChangedEvent = event;
-  }
-
-  imageCropped(event: ImageCroppedEvent) {
-    this.croppedImage = this.sanitizer.bypassSecurityTrustUrl(event.objectUrl);
-    // event.blob can be used to upload the cropped image
-  }
-
-  imageLoaded(image: LoadedImage) {
-    // show cropper
-  }
-
-  cropperReady() {
-    // cropper ready
-  }
-
-  loadImageFailed() {
-    // show message
   }
 
   listenToActionSuccess(): void {
@@ -150,7 +132,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
           if (this.profilePicture) {
             this.financialAssetsApiService
-              .uploadProfilePicture(this.profilePicture, asset?.id)
+              .uploadProfilePicture(this.profilePicture, asset?.id, this.profilePictureName)
               .subscribe((res) => {
                 this.uploadEachDocument(uploadFilesObs);
                 if (uploadFilesObs.length === 0) {
@@ -293,15 +275,33 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     }
   }
 
-  public onSelectProfile(files: File[]): void {
+  public onSelectProfile(files: File[], event): void {
     this.financialAssetForm.markAsDirty();
-    // eslint-disable-next-line prefer-destructuring
-    this.profilePicture = files[0];
+    this.profilePictureName = files[0].name;
     const reader = new FileReader();
     reader.readAsDataURL(files[0]);
     reader.onload = (_event) => {
-      this.profilePictureUrl = reader.result;
+      this.openCropperDialog(event, reader.result);
     };
+  }
+
+  openCropperDialog(
+    globalEvent: GlobalEventHandlers = undefined,
+    imageUrl: string | ArrayBuffer = undefined,
+  ) {
+    this.dialogRef = this.dialog.open(FinancialAssetsImageCropperComponent, {
+      width: '500px',
+      data: {
+        profilePictureUrl: imageUrl,
+        selectedAsset: this.selectedAsset,
+        imageChangedEvent: globalEvent,
+      },
+    });
+    this.dialogRef.componentInstance.crop.pipe(untilDestroyed(this)).subscribe(({ event }) => {
+      this.profilePictureUrl = this.sanitizer.bypassSecurityTrustUrl(event.objectUrl);
+      this.profilePicture = event.blob;
+      this.dialogRef.close();
+    });
   }
 
   public isOverSize(size: number): boolean {

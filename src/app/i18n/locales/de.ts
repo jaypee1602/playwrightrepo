@@ -945,6 +945,7 @@ export const de = {
     close: 'Schließen',
     saveSelected: 'Auswahl speichern',
     transfer: 'Überweisen',
+    crop: 'Ernte',
   },
   journalEntry: {
     year: 'Jahr',

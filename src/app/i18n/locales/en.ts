@@ -936,6 +936,7 @@ mail and telecommunications, education, travel, sports and leisure, pets`,
     close: 'Close',
     saveSelected: 'Save selected',
     transfer: 'Transfer',
+    crop: 'Crop',
   },
   journalEntry: {
     year: 'Year',

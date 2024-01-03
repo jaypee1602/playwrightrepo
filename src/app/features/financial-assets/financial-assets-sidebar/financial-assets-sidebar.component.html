@@ -135,20 +135,8 @@
           </div>
         </div>
         <!-- finAssetDocumentUpload end -->
+        <img *ngIf="profilePictureUrl || selectedAsset?.imageURL" [src]="profilePictureUrl || selectedAsset?.imageURL" class="cropped-image"/>
 
-        <image-cropper *ngIf="profilePictureUrl || selectedAsset?.imageURL"
-                [imageChangedEvent]="imageChangedEvent"
-                [maintainAspectRatio]="true"
-                [aspectRatio]="5 / 3"
-                format="png"
-                (imageCropped)="imageCropped($event)"
-                (imageLoaded)="imageLoaded($event)"
-                (cropperReady)="cropperReady()"
-                (loadImageFailed)="loadImageFailed()"
-        ></image-cropper>
-
-
-        <img [src]="croppedImage" class="cropped-image"/>
         <ul  *ngIf="profilePictureUrl || selectedAsset?.imageURL" class="profile-actions">
           <li>
             <input
@@ -157,7 +145,7 @@
               id="fileDropRef2"
               [multiple]="false"
               accept="image/*"
-              (change)="onSelectProfile($event.target.files)"/>
+              (change)="onSelectProfile($event.target.files, $event)"/>
             <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
           </li>
           <li (click)="deleteImage()">
@@ -173,7 +161,7 @@
               id="fileDropRef"
               [multiple]="false"
               accept="image/*"
-              (change)="onSelectProfile($event.target.files);fileChangeEvent($event)"/>
+              (change)="onSelectProfile($event.target.files, $event);"/>
           <div class="upload-profile-picture">
             <i class="mi-image"></i>
             <span translate>financialAssets.uploadProfilePicture</span>
