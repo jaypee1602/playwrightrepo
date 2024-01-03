@@ -88,6 +88,12 @@ a.mat-button:hover {
   display: none;
 }
 
+.wizard-button-margin-rounded:hover {
+  i::before {
+    background-color: #04403d;
+  }
+}
+
 .file-upload {
   margin-right: 12px;
 }

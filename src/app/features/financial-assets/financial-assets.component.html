@@ -14,7 +14,7 @@
       <ng-container *ngIf="(financialAssets$ | async) as financialAssets;">
 
         <div *ngIf="financialAssets.length; else noAssets"
-            class="financial-assets-cards" 
+            class="financial-assets-cards"
             [ngClass]="{'apply-custom-grid-for-3-items': financialAssets.length === 3, 'apply-custom-grid-for-few-items': financialAssets.length < 3}"
           >
           <do-financial-assets-card
