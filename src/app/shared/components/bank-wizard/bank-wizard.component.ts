@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActionItem } from '@app/shared/models/actionItems.model';
-import { BankUpdateWizardService } from '@app/shared/services/local/bank-update-wizard.service';
+import { BankUpdateWizardService } from '@app/shared/services/local';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -12,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './bank-wizard.component.html',
   styleUrls: ['./bank-wizard.component.scss'],
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslateModule, MatProgressSpinnerModule],
 })
 export class BankWizardComponent {
   public isBankUpdateProcessing$ = this.bankUpdateWizardService.isBankUpdateProcessing$;
