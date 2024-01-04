@@ -18,6 +18,9 @@ import {
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
 import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
+import { ApolloModule, APOLLO_OPTIONS } from 'apollo-angular';
+import { HttpLink } from 'apollo-angular/http';
+import { InMemoryCache } from '@apollo/client/core';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { FormWizardModule } from './shared/components/form-wizard/form-wizard.module';
@@ -49,6 +52,7 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
     CompositePropagatorModule,
     JaegerHttpTracePropagatorModule,
     FormWizardModule,
+    ApolloModule,
   ],
   providers: [
     InitGuard,
@@ -69,6 +73,18 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: ManageHttpInterceptor, multi: true },
+    {
+      provide: APOLLO_OPTIONS,
+      useFactory(httpLink: HttpLink) {
+        return {
+          cache: new InMemoryCache(),
+          link: httpLink.create({
+            uri: environment.api().graphqlApi,
+          }),
+        };
+      },
+      deps: [HttpLink],
+    },
   ],
   bootstrap: [AppComponent],
 })

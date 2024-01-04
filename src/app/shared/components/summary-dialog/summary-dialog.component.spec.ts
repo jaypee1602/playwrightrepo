@@ -4,6 +4,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { SummaryDialogComponent } from './summary-dialog.component';
 
 describe('SummaryDialogComponent', () => {
@@ -13,7 +14,12 @@ describe('SummaryDialogComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [SummaryDialogComponent],
-      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), ScheduleGridModule],
+      imports: [
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+        ScheduleGridModule,
+        ApolloTestingModule,
+      ],
       providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
     }).compileComponents();
   }));
