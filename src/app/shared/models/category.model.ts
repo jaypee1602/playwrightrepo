@@ -12,6 +12,15 @@ export enum Categories {
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
+export enum CategoriesCount {
+  INCOMING_INVOICE = 'incomingInvoices',
+  OUTGOING_INVOICE = 'outgoingInvoices',
+  CREDIT_CONTRACT = 'creditContracts',
+  DEBIT_CONTRACT = 'debitContracts',
+  IMPORTANT_DOCUMENT = 'importantDocuments',
+  ALL_CATEGORIES = 'total',
+}
+
 export const ALL_CATEGORIES_NAME = 'ALL_CATEGORIES';
 
 export function generateMockCategories(): Category[] {
