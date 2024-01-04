@@ -347,7 +347,7 @@ finances, and accounting straight away.`,
       balance: 'Balance',
       resultAfterTaxes: 'Earnings after taxes',
       ownAssets: 'Personal Assets',
-      assetStructure: 'Asset structure',
+      balanceSheet: 'Balance Sheet',
       today: 'Today',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Revenues',
