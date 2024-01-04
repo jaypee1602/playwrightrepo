@@ -322,7 +322,7 @@ export const en = {
       dashBoard: 'Dashboard',
       addWidgets: 'Add widgets',
       bankBalance: 'Bank balances',
-      guv: 'What did I earn?',
+      guv: 'Operating Profit',
       openPositions: 'Open invoices',
       demands: 'Demands',
       liabilities: 'Liabilities',

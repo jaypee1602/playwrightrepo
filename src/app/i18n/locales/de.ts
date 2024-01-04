@@ -328,7 +328,7 @@ export const de = {
       dashBoard: 'Dashboard',
       addWidgets: 'Widgets hinzufügen',
       bankBalance: 'Bank-Salden',
-      guv: 'Was haben Sie verdient?',
+      guv: 'Operatives Ergebnis',
       openPositions: 'Offene Rechnungen',
       demands: 'Forderungen',
       liabilities: 'Verbindlichkeiten',
