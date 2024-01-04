@@ -13,3 +13,4 @@
 - fix: user can't edit contracts in review [WEB-389]
 - feat: feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
 - feat: change widget title from "Vermögensstruktur" to "Bilanz" [WEB-461]
+- fix: workflow: typing 'äöü' for Firmenname is not possible [WEB-399]
