@@ -16,3 +16,4 @@
 - feat: rename "Was haben Sie verdient?" widget [WEB-463]
 - fix: workflow: typing 'äöü' for Firmenname is not possible [WEB-399]
 - fix: transaction assign entry is displayed with creation date instead of payment date [WEB-412]
+- feat: use graphql for document counts on archive page [WEB-462]
