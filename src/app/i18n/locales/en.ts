@@ -186,9 +186,9 @@ export const en = {
     matched: 'Matched',
     slogan: 'Together, anytime, anywhere.',
     bookingAccount: 'Booking account',
-    paymentTo: 'OFFEN',
-    paymentFailed: 'GESCHEITERT',
-    paymentIn: 'IN BEARBEITUNG',
+    paymentTo: 'OPEN',
+    paymentFailed: 'FAILED',
+    paymentIn: 'IN PROGRESS',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
       und der Zahlungsvorgang abgebrochen. Probiere es
       erneut oder Zahle den Beleg anderweitig und markiere
