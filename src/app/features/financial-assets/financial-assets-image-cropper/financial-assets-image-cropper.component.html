@@ -1,23 +1,24 @@
 <image-cropper *ngIf="data.profilePictureUrl || data.selectedAsset?.imageURL"
                [imageChangedEvent]="data.imageChangedEvent"
                [maintainAspectRatio]="true"
-               [aspectRatio]="5 / 3"
+               [resizeToWidth]="320"
+               [aspectRatio]="6 / 2.5"
                format="png"
                (imageCropped)="imageCropped($event)"
 ></image-cropper>
 
 <mat-dialog-actions align="end">
 
-
-    <button mat-raised-button
-            color="primary"
-    (click)="onCrop()">
-        {{'actions.crop' | translate }}
-    </button>
     <button
             mat-stroked-button
             mat-dialog-close
             color="primary">
         {{'actions.close' | translate }}
+    </button>
+
+    <button mat-raised-button
+            color="primary"
+    (click)="onCrop()">
+        {{'actions.save' | translate }}
     </button>
 </mat-dialog-actions>
