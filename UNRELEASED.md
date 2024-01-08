@@ -12,3 +12,4 @@
 - feat: bank update wizard [WEB-356]
 - fix: user can't edit contracts in review [WEB-389]
 - feat: feat: fin asset: as a user I would like to crop/adjust the profile picture  [WEB-450]
+- feat: fin asset: compress profile picture when cropping [WEB-465]
