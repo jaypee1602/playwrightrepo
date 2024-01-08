@@ -16,3 +16,5 @@
 - feat: rename "Was haben Sie verdient?" widget [WEB-463]
 - fix: workflow: typing 'äöü' for Firmenname is not possible [WEB-399]
 - fix: transaction assign entry is displayed with creation date instead of payment date [WEB-412]
+- feat: fin asset: compress profile picture when cropping [WEB-465]
+- fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]

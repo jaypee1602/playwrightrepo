@@ -32,7 +32,7 @@ export class PartnerCardComponent implements OnInit {
       width: '500px',
       panelClass: 'dialog-centered',
       data: {
-        selectedPartner: this.partner,
+        selectedPartner: this.partnerService.getPartnerByID(this.partner.id),
       },
     });
   }
