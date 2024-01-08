@@ -13,9 +13,7 @@
           *ngFor="let category of categories"
           [ngClass]="{
             disabled:
-              category.name === allCatName
-                ? !informationUnits.length
-                : !category.count,
+              category.count,
             selected: category.name === selectedCategory?.name
           }"
           (click)="selectCategory(category)"
@@ -46,9 +44,9 @@
             </ng-container>
             <ng-template #allCatItem>
               <small>{{
-                informationUnits.length === 1
+                documentCounts?.total === 1
                   ? '1 ' + ('labels.document' | translate)
-                  : informationUnits.length +
+                  : documentCounts?.total +
                     ' ' +
                     ('labels.documentPlural' | translate)
               }}</small>

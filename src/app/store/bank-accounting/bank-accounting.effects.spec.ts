@@ -10,6 +10,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { WINDOW } from '@app/shared/services/local/window.service';
 import { CashBookApiService, BankApiService } from '@app/shared/services/api';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
   createTransaction,
@@ -53,6 +54,7 @@ describe('BankAccountingEffects', () => {
           metaReducers: fromStore.metaReducers,
         }),
         HttpClientTestingModule,
+        ApolloTestingModule,
         TranslateModule.forRoot(),
       ],
     });
