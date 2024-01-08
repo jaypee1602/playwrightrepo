@@ -31,7 +31,7 @@
       <span translate>views.transactions.dateOfPayment</span>
     </th>
     <td mat-cell *matCellDef="let transactionAssign">
-      {{ transactionAssign?.created | localizedDate }}
+      {{ transactionAssign?.transaction?.valueDate | localizedDate }}
     </td>
   </ng-container>
 
