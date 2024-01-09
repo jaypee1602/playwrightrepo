@@ -5,7 +5,6 @@
       <input
         formControlName="company"
         matInput
-        oninput="this.value = this.value.replace(/[^A-Za-z0-9()+\-':\\,./?\süöäÜÖÄ]/g, '')"
         placeholder="{{ 'views.partner.company' | translate }}*"
       />
     </mat-form-field>
@@ -15,7 +14,6 @@
       <input
         formControlName="name"
         matInput
-        oninput="this.value = this.value.replace(/[^A-Za-z0-9()+\-':\\,./?\süöäÜÖÄ]/g, '')"
         [placeholder]="'views.partner.name' | translate"
       />
     </mat-form-field>
