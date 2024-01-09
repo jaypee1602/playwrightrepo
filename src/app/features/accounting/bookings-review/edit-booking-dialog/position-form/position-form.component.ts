@@ -147,7 +147,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     if (informationUnit?.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
       this.isReversed =
-        informationUnit.category === Categories.DEBIT_CONTRACT ||
+        informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);

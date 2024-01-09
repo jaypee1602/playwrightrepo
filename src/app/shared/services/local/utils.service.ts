@@ -333,36 +333,34 @@ export class UtilsService {
       const I18N_KEYS = {
         [Categories.INCOMING_INVOICE]: 'categoriesLabels.INCOMING_INVOICE',
         [Categories.OUTGOING_INVOICE]: 'categoriesLabels.OUTGOING_INVOICE',
-        [Categories.CREDIT_CONTRACT]: 'categoriesLabels.CREDIT_CONTRACT',
-        [Categories.DEBIT_CONTRACT]: 'categoriesLabels.DEBIT_CONTRACT',
+        [Categories.COST_CONTRACT]: 'categoriesLabels.COST_CONTRACT',
+        [Categories.REVENUE_CONTRACT]: 'categoriesLabels.REVENUE_CONTRACT',
         [Categories.IMPORTANT_DOCUMENT]: 'categoriesLabels.IMPORTANT_DOCUMENT',
       };
 
       return {
         ...category,
         label: this.translateService.instant(I18N_KEYS[category.name]),
-        subCategories:
-          category.name === Categories.CREDIT_CONTRACT || category.name === Categories.DEBIT_CONTRACT
-            ? this.mapSubCategories(category.subCategories)
-            : category.subCategories,
+        subCategories: category.subCategories?.length
+          ? this.mapSubCategories(category.subCategories)
+          : category.subCategories,
       };
     });
   }
 
   mapSubCategories(subCategories: Category[]): Category[] {
     return subCategories.map((subCategory) => {
-      const I18N_KEYS = {
-        LEASE_CONTRACT: 'categoriesLabels.LEASE_CONTRACT',
-        SERVICE_CONTRACT: 'categoriesLabels.SERVICE_CONTRACT',
-        PURCHASE_CONTRACT: 'categoriesLabels.PURCHASE_CONTRACT',
-        WORK_CONTRACT: 'categoriesLabels.WORK_CONTRACT',
-        LEASING_CONTRACT: 'categoriesLabels.LEASING_CONTRACT',
-        LOAN_CONTRACT: 'categoriesLabels.LOAN_CONTRACT',
-        OTHER_CONTRACT: 'categoriesLabels.OTHER_CONTRACT',
-      };
+      const generateSubCategoryLabel = (categoryName) => `categoriesLabels.${categoryName}`;
+      const subLabelKey = generateSubCategoryLabel(`${subCategory.name}_SUB`);
+
       return {
         ...subCategory,
-        label: this.translateService.instant(I18N_KEYS[subCategory.name] ?? ''),
+        subLabel:
+          subLabelKey !== this.translateService.instant(subLabelKey)
+            ? this.translateService.instant(subLabelKey)
+            : null,
+
+        label: this.translateService.instant(generateSubCategoryLabel(subCategory.name)),
       };
     });
   }
@@ -385,7 +383,7 @@ export class UtilsService {
   getCategory(category: string): string | null {
     // eslint-disable-next-line
     if (category) {
-      return category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT
+      return category === Categories.REVENUE_CONTRACT || category === Categories.COST_CONTRACT
         ? 'CONTRACTS'
         : 'INVOICES';
     }
@@ -393,7 +391,7 @@ export class UtilsService {
   }
 
   public isCategoryNegativeAmount(category: string) {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+    return category === Categories.COST_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 
   getRefObjectType(id: number, refObjects: RefObject[]): NodeTypeIds | null {
@@ -453,7 +451,7 @@ export class UtilsService {
   // DWA-973
   isNegativeAmount(informationUnitCategory) {
     return (
-      informationUnitCategory === Categories.CREDIT_CONTRACT ||
+      informationUnitCategory === Categories.COST_CONTRACT ||
       informationUnitCategory === Categories.INCOMING_INVOICE
     );
   }
