@@ -197,8 +197,8 @@ export const en = {
     slogan: 'Together, anytime, anywhere.',
     bookingAccount: 'Ledger Account',
     paymentTo: 'OPEN',
-    paymentFailed: 'GESCHEITERT',
-    paymentIn: 'IN BEARBEITUNG',
+    paymentFailed: 'FAILED',
+    paymentIn: 'IN PROGRESS',
     paymentFailedTooltip: `Die Transaktion wurde von Deiner Bank abgewiesen
       und der Zahlungsvorgang abgebrochen. Probiere es
       erneut oder Zahle den Beleg anderweitig und markiere
@@ -1167,7 +1167,7 @@ finances, and accounting straight away.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
