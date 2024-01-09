@@ -2,6 +2,7 @@ export interface Category {
   name?: string;
   subCategories?: Category[];
   label?: string; // this field added for displaying name on different languages
+  subLabel?: string;
 }
 
 export enum Categories {
@@ -29,16 +30,19 @@ export function generateMockCategories(): Category[] {
       label: 'categoriesLabels.INCOMING_INVOICE',
       name: 'INCOMING_INVOICE',
       subCategories: [],
+      subLabel: '',
     },
     {
       label: 'categoriesLabels.OUTGOING_INVOICE',
       name: 'OUTGOING_INVOICE',
       subCategories: [],
+      subLabel: '',
     },
     {
       label: 'categoriesLabels.IMPORTANT_DOCUMENT',
       name: 'IMPORTANT_DOCUMENT',
       subCategories: [],
+      subLabel: '',
     },
     {
       label: 'categoriesLabels.COST_CONTRACT',
@@ -48,16 +52,19 @@ export function generateMockCategories(): Category[] {
           label: 'categoriesLabels.LEASE_CONTRACT',
           name: 'LEASE_CONTRACT',
           subCategories: [],
+          subLabel: '',
         },
         {
           label: 'categoriesLabels.SERVICE_CONTRACT',
           name: 'SERVICE_CONTRACT',
           subCategories: [],
+          subLabel: '',
         },
         {
           label: 'categoriesLabels.PURCHASE_CONTRACT',
           name: 'PURCHASE_CONTRACT',
           subCategories: [],
+          subLabel: '',
         },
       ],
     },
