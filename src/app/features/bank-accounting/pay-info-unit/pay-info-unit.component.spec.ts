@@ -15,6 +15,7 @@ import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { WINDOW } from '@app/shared/services/local/window.service';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 describe('PayInfoUnitComponent', () => {
@@ -38,6 +39,7 @@ describe('PayInfoUnitComponent', () => {
         TranslateModule.forRoot(),
         RefObjectSelectModule,
         TealUIModule,
+        ApolloTestingModule,
       ],
       providers: [
         { provide: APP_BASE_HREF, useValue: '/' },

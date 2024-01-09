@@ -12,6 +12,7 @@ import { UsersSelectModule } from '@app/shared/components/users-select/users-sel
 import { StatusSelectModule } from '@app/shared/components/status-select/status-select.module';
 import { RouterModule } from '@angular/router';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('InfoUnitGridComponent', () => {
   const createComponent = createComponentFactory({
@@ -26,6 +27,7 @@ describe('InfoUnitGridComponent', () => {
       UsersSelectModule,
       StatusSelectModule,
       MatDialogModule,
+      ApolloTestingModule,
       StoreModule.forRoot(fromStore.reducers, {
         metaReducers: fromStore.metaReducers,
       }),
