@@ -358,7 +358,7 @@ export class UtilsService {
         subLabel:
           subLabelKey !== this.translateService.instant(subLabelKey)
             ? this.translateService.instant(subLabelKey)
-            : null,
+            : '',
 
         label: this.translateService.instant(generateSubCategoryLabel(subCategory.name)),
       };
