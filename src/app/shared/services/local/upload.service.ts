@@ -93,7 +93,7 @@ export class UploadService {
     ) as Promise<File[]>;
   }
 
-  private compressImage(imageDataURL: string, { name: fileName, type }): Promise<File> {
+  public compressImage(imageDataURL: string, { name: fileName, type }): Promise<File> {
     return this.imageCompress.compressFile(imageDataURL, -1, 50, 50).then((base64) =>
       fetch(base64)
         .then((img) => img.blob())

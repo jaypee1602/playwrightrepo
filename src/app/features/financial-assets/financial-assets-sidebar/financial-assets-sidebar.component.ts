@@ -121,7 +121,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       .subscribe((asset) => {
         if (asset?.id) {
           const uploadFilesObs = this.uploadService.uploadFiles({
-            files: this.documentsToUpload.filter((file) => !this.isOverSize(file.size)),
+            files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
             infoUnitCreateDTO: {
               financialAssetId: asset?.id,
               attachToFinancialAsset: true,
@@ -276,10 +276,25 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   }
 
   public onSelectProfile(files: File[], event): void {
+    const originFile = files[0];
     this.financialAssetForm.markAsDirty();
-    this.profilePictureName = files[0].name;
+    this.profilePictureName = originFile.name;
     const reader = new FileReader();
-    reader.readAsDataURL(files[0]);
+    reader.readAsDataURL(originFile);
+    reader.onload = (_event) => {
+      if (this.isFileSizeOver(originFile.size, 5)) {
+        this.uploadService.compressImage(_event.target.result as string, files[0]).then((compressedFile) => {
+          this.cropCompressedImage(compressedFile, event);
+        });
+      } else {
+        this.cropCompressedImage(originFile, event);
+      }
+    };
+  }
+
+  cropCompressedImage(compressedFile: File, event) {
+    const reader = new FileReader();
+    reader.readAsDataURL(compressedFile);
     reader.onload = (_event) => {
       this.openCropperDialog(event, reader.result);
     };
@@ -304,13 +319,13 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     });
   }
 
-  public isOverSize(size: number): boolean {
-    const sizeInMB = size / 1024 ** 2;
-    return sizeInMB > 50;
+  public isFileSizeOver(fileSize: number, overSizeInMB: number): boolean {
+    const fileSizeInMB = fileSize / 1024 ** 2;
+    return fileSizeInMB > overSizeInMB;
   }
 
   public countOverSizedFiles(): number {
-    return this.documentsToUpload.filter((file) => this.isOverSize(file.size)).length;
+    return this.documentsToUpload.filter((file) => this.isFileSizeOver(file.size, 50)).length;
   }
 
   deleteImage() {
