@@ -13,6 +13,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { DetailsRegistrationDatesModule } from '@app/shared/components/forms/details-registration-dates/details-registration-dates.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { ScheduleGridModule } from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { InfoUnitFormComponent } from './info-unit-form.component';
 
@@ -35,6 +36,7 @@ describe('InfoUnitFormComponent', () => {
       DetailsRegistrationDatesModule,
       ScheduleGridModule,
       TealUIModule,
+      ApolloTestingModule,
     ],
     providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
   });

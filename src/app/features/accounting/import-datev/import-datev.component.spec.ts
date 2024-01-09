@@ -5,6 +5,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { ImportDatevModule } from './import-datev.module';
 import { ImportDatevComponent } from './import-datev.component';
 
@@ -14,6 +15,7 @@ describe('ImportDatevComponent', () => {
     imports: [
       ImportDatevModule,
       MatDialogModule,
+      ApolloTestingModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {

@@ -1,15 +1,23 @@
 import { routesList } from '@app/shared/constants';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { getCategoriesAll } from '@app/store/entities/categories';
 import { InfoUnitSummaryService } from '@app/shared/services/local';
-import { ALL_CATEGORIES_NAME, Category, InformationUnit, State } from '@app/shared/models';
+import {
+  ALL_CATEGORIES_NAME,
+  CategoriesCount,
+  Category,
+  DocumentCounts,
+  InformationUnit,
+  State,
+} from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { GeneralApiService } from '@app/shared/services/api';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -21,7 +29,7 @@ declare interface CategoryAugmented extends Category {
   templateUrl: './documents.component.html',
   styleUrls: ['./documents.component.scss'],
 })
-export class DocumentsComponent {
+export class DocumentsComponent implements OnInit {
   categories: CategoryAugmented[] = [];
 
   informationUnits: InformationUnit[] = [];
@@ -34,6 +42,8 @@ export class DocumentsComponent {
 
   allCatName = ALL_CATEGORIES_NAME;
 
+  documentCounts: DocumentCounts;
+
   constructor(
     private router: Router,
     private dialog: MatDialog,
@@ -43,21 +53,8 @@ export class DocumentsComponent {
     private infoUnitFacadeService: InfoUnitFacadeService,
     private infoUnitSummaryService: InfoUnitSummaryService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private generalApiService: GeneralApiService,
   ) {
-    store
-      .select(getCategoriesAll)
-      .pipe(untilDestroyed(this))
-      .subscribe((categories) => {
-        if (categories.length) {
-          this.categories = [...categories];
-          const allCategoriesItem: Partial<Category> = {
-            name: this.allCatName,
-            label: this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME'),
-          };
-          this.categories.unshift(allCategoriesItem);
-        }
-      });
-
     this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.infoUnitFacadeService
       .getInfoUnits()
@@ -67,7 +64,6 @@ export class DocumentsComponent {
         if (this.selectedCategory) {
           this.selectCategory(this.selectedCategory, false);
         }
-        this.getInfoUnitsCount(infoUnits);
       });
 
     this.route.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -84,24 +80,36 @@ export class DocumentsComponent {
     });
   }
 
-  getInfoUnitsCount(infoUnits: InformationUnit[]): void | CategoryAugmented {
-    if (infoUnits.length) {
-      const categories = infoUnits.map((item) => item.category).filter((item) => !!item);
-      const counts = {};
-      for (let i = 0; i < categories.length; i += 1) {
-        counts[categories[i]] = 1 + (counts[categories[i]] || 0);
-      }
-      this.categories = this.categories.map((item: CategoryAugmented) => ({
-        ...item,
-        count: counts[item.name],
-      }));
-    } else {
-      this.categories = this.categories.map((item: CategoryAugmented) => {
-        const newItem = { ...item };
-        delete newItem.count;
-        return newItem;
+  ngOnInit() {
+    this.store
+      .select(getCategoriesAll)
+      .pipe(untilDestroyed(this))
+      .subscribe((categories) => {
+        if (categories.length) {
+          this.categories = [...categories];
+          const allCategoriesItem: Partial<Category> = {
+            name: this.allCatName,
+            label: this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME'),
+          };
+          this.categories.unshift(allCategoriesItem);
+          this.getDocumentCounts();
+        }
       });
-    }
+  }
+
+  getDocumentCounts(): void {
+    this.generalApiService.getDocumentCounts().valueChanges.subscribe((res) => {
+      this.documentCounts = res.data.documentCounts;
+      this.getInfoUnitsCount();
+    });
+  }
+
+  getInfoUnitsCount(): void | CategoryAugmented {
+    this.categories = this.categories.map((item: CategoryAugmented) => ({
+      ...item,
+      count: this.documentCounts[CategoriesCount[item.name]],
+      test: CategoriesCount[item.name],
+    }));
   }
 
   selectCategory(category?: Category, setUrl = true): void {
