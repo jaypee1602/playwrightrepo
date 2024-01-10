@@ -9,6 +9,7 @@ import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field
 import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { generateMockInfoUnit } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('InfoUnitForwardContainer', () => {
   const createComponent = createComponentFactory({
@@ -16,6 +17,7 @@ describe('InfoUnitForwardContainer', () => {
     imports: [
       TextareaFieldModule,
       UsersSelectModule,
+      ApolloTestingModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {

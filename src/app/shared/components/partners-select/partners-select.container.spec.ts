@@ -4,6 +4,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { PartnerService } from '@app/shared/services/local';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { PartnersSelectComponent } from './partners-select.component';
 import { PartnersSelectContainer } from './partners-select.container';
 
@@ -16,6 +17,7 @@ describe('PartnersSelectContainer', () => {
       declarations: [PartnersSelectContainer, PartnersSelectComponent],
       imports: [
         BrowserAnimationsModule,
+        ApolloTestingModule,
         SharedTestModule.forRoot(),
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,

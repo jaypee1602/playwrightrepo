@@ -9,6 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { DocumentsComponent } from './documents.component';
 
 describe('DocumentsComponent', () => {
@@ -25,6 +26,7 @@ describe('DocumentsComponent', () => {
         PartnersSelectModule,
         UsersSelectModule,
         StatusSelectModule,
+        ApolloTestingModule,
         TranslateModule.forRoot(),
         ScheduleGridModule,
         TealUIModule,

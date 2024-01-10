@@ -14,6 +14,7 @@ import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 
 describe('UnifiedProcessViewComponent', () => {
@@ -38,6 +39,7 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitCommentModule,
         InfoUnitPauseModule,
         FileUploadModule,
+        ApolloTestingModule,
       ],
       providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
     }).compileComponents();

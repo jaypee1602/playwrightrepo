@@ -22,6 +22,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Added
 - feat: update translations [WEB-366]
+- feat: use graphql for document counts on archive page [WEB-462]
+
 
 ## [3.28.1] - 2023-12-26
 ### Fixed
