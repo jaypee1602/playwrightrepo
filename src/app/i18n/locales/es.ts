@@ -806,6 +806,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     dialogues: {
       confirmButtonLabel: 'Confirmar',
       cancelButtonLabel: 'Cancelar',
+      register: 'Anmelden',
       pause: 'Pausar',
       annotation: 'Añadir anotación',
       comment: 'Comentar',
@@ -1171,5 +1172,16 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     REVIEWED: 'VERIFICADO',
     CREATED: 'CREADO',
     EXPORTED: 'EXPORTADO',
+  },
+  bankUpdateWizard: {
+    mainTitle: 'Achtung!',
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
+      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    bankAuth: 'Bank Authentifizierung',
+    bankAuthDescription:
+      'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',
+    warning: 'Warnung',
+    warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
+      kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
 };

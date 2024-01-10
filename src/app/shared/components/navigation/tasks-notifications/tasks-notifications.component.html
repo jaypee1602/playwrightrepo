@@ -1,7 +1,18 @@
 <ng-container *ngIf="(tasks$ | async).length">
   <div class="button-holder">
-    <button mat-icon-button [ngClass]="{'opened': isOpened}" (click)="isOpened = !isOpened; toggle.emit()">
-      <i class="mi-notification"></i>
+    <button
+      mat-icon-button
+      class="custom-bell-icon"
+      [ngClass]="{'opened': isOpened, 'warning': warningTasks}"
+      (click)="isOpened = !isOpened; toggle.emit()"
+      matBadge="15"
+      matBadgeColor="warn"
+    >
+      <i  class="mi-notification"></i>
+
+      <div *ngIf="(tasks$ | async)?.length as tasksAmount" class="custom-badge">
+        {{ calculateTasksAmount(tasksAmount) }}
+      </div>
     </button>
     <span *ngIf="showNotificationBadge" class="tasks-badge"></span>
   </div>
@@ -9,17 +20,33 @@
   <div *ngIf="isOpened" class="tasks-container">
     <mat-nav-list *ngFor="let task of (tasks$ | async)">
       <a *ngIf="task.url; else action" mat-list-item routerLink="{{task.url}}" (click)="isOpened = !isOpened">
-        <span class="task-content">
-          <span mat-line class="task-title">{{task.title}}</span>
-          <span mat-line>{{task.text}}</span>
-        </span>
+        <div class="task-content">
+          <i *ngIf="task.iconName" class="task-icon {{task.iconName}}" [ngClass]="{'warning': task.warning}"></i>
+
+          <div class="task-texts">
+            <span class="task-title" [ngClass]="{'warning': task.warning}">
+              {{ task.title }}
+            </span>
+            <span class="task-description" [ngClass]="{'warning': task.warning}">
+              {{ task.text }}
+            </span>
+          </div>
+        </div>
       </a>
       <ng-template #action>
         <a mat-list-item>
-          <span class="task-content" (click)="taskAction(task);">
-            <span mat-line class="task-title">{{task.title}}</span>
-            <span mat-line>{{task.text}}</span>
-          </span>
+          <div class="task-content" (click)="taskAction(task)">
+            <i *ngIf="task.iconName" class="task-icon {{task.iconName}}" [ngClass]="{'warning': task.warning}"></i>
+  
+            <div class="task-texts">
+              <span class="task-title" [ngClass]="{'warning': task.warning}">
+                {{ task.title }}
+              </span>
+              <span class="task-description" [ngClass]="{'warning': task.warning}">
+                {{ task.text }}
+              </span>
+            </div>
+          </div>
         </a>
       </ng-template>
     </mat-nav-list>
