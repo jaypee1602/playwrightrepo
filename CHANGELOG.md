@@ -16,7 +16,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.29.0] - 2024-01-10
 - feat: rename "Was haben Sie verdient?" widget [WEB-463]
--   fix: translations of system messages, tooltips etc. [WEB-203]
+- fix: translations of system messages, tooltips etc. [WEB-203]
+
+### Added
+- feat: update translations [WEB-366]
 
 ## [3.28.1] - 2023-12-26
 ### Fixed
