@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TAX_TYPES } from '@app/shared/constants';
-import { EditBookingDialogData, JournalEntry } from '@app/shared/models';
+import { EditBookingDialogData, JournalEntry, PaymentInstance } from '@app/shared/models';
 import { AccountService, RefObjectService } from '@app/shared/services/local';
 
 @Component({
@@ -11,7 +11,7 @@ import { AccountService, RefObjectService } from '@app/shared/services/local';
 export class PositionAccordionComponent implements OnInit {
   @Input() public showAllPosition: boolean;
 
-  @Input() public selectedScheduledDateTab: number;
+  @Input() public selectedScheduledDateTab: string;
 
   @Input() public editBookingDialogData: EditBookingDialogData;
 
@@ -36,5 +36,11 @@ export class PositionAccordionComponent implements OnInit {
 
   public getVatTypeLabelById(id: string): string {
     return TAX_TYPES.find((item) => item.id === id)?.label || '-';
+  }
+
+  getSelectedDatePayments(paymentInstances: PaymentInstance[] | undefined) {
+    return paymentInstances?.filter((item) => {
+      return item.journalEntries[0].preliminaryVatReturnDate === this.selectedScheduledDateTab;
+    });
   }
 }

@@ -21,8 +21,6 @@ export class MonthTabsComponent {
 
   public selectedIndex: number;
 
-  public showAllPositions: boolean;
-
   public paymentInstances: PaymentInstance[] = [];
 
   public isPaymentInstancesScheduled: boolean;
@@ -44,11 +42,10 @@ export class MonthTabsComponent {
       this.dates.indexOf(journalEntry[dateType]) >= 0 ? this.dates.indexOf(journalEntry[dateType]) : 0;
   }
 
-  @Output() public selectDateTab = new EventEmitter<{ tabIndex: number; id: number }>();
+  @Output() public selectDateTab = new EventEmitter<{ date: string }>();
 
   public onTabChange(tabIndex: number, paymentInstances: PaymentInstance[]): void {
-    const selectedJournalEntryId = this.getPaymentInstancesjournalEntries(paymentInstances)[tabIndex]?.id;
-    this.selectDateTab.emit({ tabIndex, id: selectedJournalEntryId });
+    this.selectDateTab.emit({ date: this.dates[tabIndex] });
   }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
