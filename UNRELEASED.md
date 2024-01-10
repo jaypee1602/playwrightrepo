@@ -20,4 +20,5 @@
 - feat: use graphql for document counts on archive page [WEB-462]
 - feat: fin asset: compress profile picture when cropping [WEB-465]
 - fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
+- fix: workflow: reverse charge calculation in background (logic) [WEB-466]
 - feat: addition of document subcategories [WEB-445]
