@@ -14,6 +14,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.29.0] - 2024-01-10
+- feat: rename "Was haben Sie verdient?" widget [WEB-463]
+
 ## [3.28.1] - 2023-12-26
 ### Fixed
 - remove "GI" string from susa page
