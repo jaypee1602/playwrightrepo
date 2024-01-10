@@ -99,7 +99,7 @@ describe('Partners Reducer', () => {
     it('should remove partner from state', () => {
       const action = PartnersActions.DeletePartnerSuccess({
         id,
-        successMessage: 'Partner removed successfully',
+        successMessage: 'views.notifications.partners.deleted',
       });
 
       const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({ partner }));

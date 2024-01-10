@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -30,7 +31,7 @@ export class FinancialAssetsEffects {
           map((response: FinancialAsset) =>
             FinancialAssetsActions.CreateFinancialAssetSuccess({
               financialAsset: response,
-              successMessage: 'Financial asset created successfully',
+              successMessage: this.translate.instant('views.notifications.financialAssets.created'),
             }),
           ),
           catchError((error) => of(FinancialAssetsActions.CreateFinancialAssetFail({ error }))),
@@ -47,7 +48,7 @@ export class FinancialAssetsEffects {
           map((response: FinancialAsset) =>
             FinancialAssetsActions.DeleteFinancialAssetImageSuccess({
               financialAsset: response,
-              successMessage: 'Financial asset deleted successfully',
+              successMessage: this.translate.instant('views.notifications.financialAssets.deleted'),
             }),
           ),
           catchError((error) => of(FinancialAssetsActions.DeleteFinancialAssetImageFail({ error }))),
@@ -66,7 +67,7 @@ export class FinancialAssetsEffects {
             map((response: FinancialAsset) => {
               return FinancialAssetsActions.UpdateFinancialAssetSuccess({
                 financialAsset: response,
-                successMessage: 'Financial asset updated successfully',
+                successMessage: this.translate.instant('views.notifications.financialAssets.updated'),
               });
             }),
             catchError((error) => {
@@ -85,7 +86,7 @@ export class FinancialAssetsEffects {
           map((response: FinancialAsset) => {
             return FinancialAssetsActions.ArchiveFinancialAssetSuccess({
               financialAsset: response,
-              successMessage: 'Financial asset archived successfully',
+              successMessage: this.translate.instant('views.notifications.financialAssets.archived'),
             });
           }),
           catchError((error) => {
@@ -96,5 +97,9 @@ export class FinancialAssetsEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private financialAssetsApiService: FinancialAssetsApiService) {}
+  constructor(
+    private actions$: Actions,
+    private financialAssetsApiService: FinancialAssetsApiService,
+    private translate: TranslateService,
+  ) {}
 }

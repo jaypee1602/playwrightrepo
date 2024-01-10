@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { TranslateService } from '@ngx-translate/core';
 import { RefObjectsApiService, GeneralApiService } from '@app/shared/services/api';
 import { RefObjectAssetsCalculation, RefObjectsAmountsCalculation } from '@app/shared/models';
 import { RefObjActions } from './refObjects.actions';
@@ -34,7 +35,7 @@ export class RefObjEffects {
           map(() =>
             RefObjActions.DeleteRefObjectSuccess({
               id,
-              successMessage: 'Reference Object removed successfully',
+              successMessage: this.translate.instant('views.notifications.refObjectDeleteSuccess'),
             }),
           ),
           catchError((error) => of(RefObjActions.DeleteRefObjectFail({ error }))),
@@ -213,5 +214,6 @@ export class RefObjEffects {
     private actions$: Actions,
     private apiService: GeneralApiService,
     private refObjectsApiService: RefObjectsApiService,
+    private translate: TranslateService,
   ) {}
 }
