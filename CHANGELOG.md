@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: editing VAT percentage and VAT return date for scheduled payment instances [WEB-455]
 - fix: adding an iban on the payments page still shows an error [WEB-453]
 - fix: action item: show the bank update wizard at the top [WEB-458]
+- fix: transaction assign entry is displayed with creation date instead of payment date [WEB-412]
 
 
 ### Added
