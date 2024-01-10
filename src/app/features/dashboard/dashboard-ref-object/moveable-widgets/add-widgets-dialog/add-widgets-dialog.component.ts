@@ -38,7 +38,7 @@ export class AddWidgetsDialogComponent {
       selected: false,
     },
     [WidgetName.assets]: {
-      name: this.translateService.instant('views.dashBoard.assetStructure'),
+      name: this.translateService.instant('views.dashBoard.balanceSheet'),
       selected: false,
     },
     [WidgetName.financialAssets]: {

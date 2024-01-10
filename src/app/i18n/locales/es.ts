@@ -351,7 +351,7 @@ finanzas y contabilidad inmediatamente.`,
       balance: 'Saldo',
       resultAfterTaxes: 'Resultado después de impuestos',
       ownAssets: 'Activos propios',
-      assetStructure: 'Estructura patrimonial',
+      balanceSheet: 'Balance Sheet',
       today: 'Hoy',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Ingresos',
@@ -1175,7 +1175,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:

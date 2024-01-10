@@ -356,7 +356,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       balance: 'Saldo',
       resultAfterTaxes: 'Ergebnis nach Steuern',
       ownAssets: 'Eigenes Vermögen',
-      assetStructure: 'Vermögensstruktur',
+      balanceSheet: 'Bilanz',
       today: 'Heute',
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Erträge',

@@ -20,13 +20,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: editing VAT percentage and VAT return date for scheduled payment instances [WEB-455]
 - fix: adding an iban on the payments page still shows an error [WEB-453]
 - fix: action item: show the bank update wizard at the top [WEB-458]
-- 
+
 
 ### Added
 - feat: update translations [WEB-366]
 - feat: use graphql for document counts on archive page [WEB-462]
 - redesign: action items [WEB-357]
 - feat: bank update wizard [WEB-356]
+- feat: change widget title from "Vermögensstruktur" to "Bilanz" [WEB-461]
 
 
 ## [3.28.1] - 2023-12-26

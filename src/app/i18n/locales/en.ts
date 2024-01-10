@@ -345,6 +345,7 @@ finances, and accounting straight away.`,
       inTotal: 'Total',
       updated: 'Updated',
       balance: 'Balance',
+      balanceSheet: 'Balance Sheet',
       resultAfterTaxes: 'Earnings after taxes',
       ownAssets: 'Personal Assets',
       assetStructure: 'Asset structure',
@@ -1168,7 +1169,7 @@ finances, and accounting straight away.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
