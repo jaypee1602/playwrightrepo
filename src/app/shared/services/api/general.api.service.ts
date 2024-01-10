@@ -4,8 +4,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { Account } from '@app/shared/models';
+import { Account, DocumentCounts } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local/local-store.service';
+import { Apollo, QueryRef } from 'apollo-angular';
+import { DOCUMENT_COUNTS } from '@app/shared/grapql';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
@@ -14,10 +16,20 @@ import { environment } from '../../../../environments/environment';
 export class GeneralApiService {
   closeCostCenterPopUp: Subject<boolean> = new Subject();
 
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(private http: HttpClient, private storeService: LocalStoreService, private apollo: Apollo) {}
 
   getFileDataStreamUrl(id: string | number): string {
     return `${environment.api().filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;
+  }
+
+  getDocumentCounts(): QueryRef<{
+    documentCounts: DocumentCounts;
+  }> {
+    return this.apollo.watchQuery<{
+      documentCounts: DocumentCounts;
+    }>({
+      query: DOCUMENT_COUNTS,
+    });
   }
 
   getFilePreviewUrl(id: string | number): Observable<{

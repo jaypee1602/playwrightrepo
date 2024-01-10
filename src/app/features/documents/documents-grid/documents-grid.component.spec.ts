@@ -7,6 +7,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { DocumentsGridComponent } from './documents-grid.component';
 
 describe('DocumentsGridComponent', () => {
@@ -22,6 +23,7 @@ describe('DocumentsGridComponent', () => {
         TranslateModule.forRoot(),
         CategoriesSelectModule,
         PartnersSelectModule,
+        ApolloTestingModule,
         UsersSelectModule,
         StatusSelectModule,
         TealUIModule,

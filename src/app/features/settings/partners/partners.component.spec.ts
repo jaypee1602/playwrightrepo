@@ -7,6 +7,7 @@ import { CardViewModule } from '@app/shared/components/card-view/card-view.modul
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { PartnersGridComponent } from './partners-grid/partners-grid.component';
 import { PartnersComponent } from './partners.component';
 
@@ -22,6 +23,7 @@ describe('PartnersComponent', () => {
         SharedTestModule.forRoot(),
         TranslateModule.forRoot(),
         PartnerFieldsModule,
+        ApolloTestingModule,
         CardViewModule,
         TealUIModule,
       ],

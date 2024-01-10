@@ -1,13 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { UsersEffects } from '@app/store/entities/users/users.effects';
 import { UsersApiService } from '@app/shared/services/api';
 import { User, generateMockUsers, generateMockUser } from '@app/shared/models';
 import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { HttpErrorResponse } from '@angular/common/http';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import {
   UsersLoad,
   UsersLoadSuccess,
@@ -19,6 +21,12 @@ import {
   DeleteUserSuccess,
   DeleteUserFail,
 } from './users.actions';
+
+class FakeLoader implements TranslateLoader {
+  getTranslation(lang: string): Observable<any> {
+    return of({ KEY: 'Fake translation' });
+  }
+}
 
 describe('UsersEffects', () => {
   let usersApiService: UsersApiService;
@@ -44,6 +52,10 @@ describe('UsersEffects', () => {
       imports: [
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,
+        }),
+        HttpClientTestingModule,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: FakeLoader },
         }),
       ],
     });
@@ -113,7 +125,7 @@ describe('UsersEffects', () => {
       const action = DeleteUser({ id });
       const outcome = DeleteUserSuccess({
         id,
-        successMessage: 'User removed successfully',
+        successMessage: 'views.notifications.user.removed',
       });
 
       actions$ = hot('-a', { a: action });

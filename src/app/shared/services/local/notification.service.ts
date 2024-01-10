@@ -27,7 +27,12 @@ export class NotificationService {
     private storeService: LocalStoreService,
   ) {}
 
-  open(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {
+  open(
+    message: string,
+    action = this.translateService.instant('notifications.success'),
+    panelClass = 'snackbar-success',
+    duration = 3000,
+  ): void {
     this.zone.run(() => {
       this.snackBar.open(this.translateService.instant(message), action, {
         duration,
@@ -68,7 +73,12 @@ export class NotificationService {
     this.snackBar.dismiss();
   }
 
-  celebrate(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {
+  celebrate(
+    message: string,
+    action = this.translateService.instant('notifications.success'),
+    panelClass = 'snackbar-success',
+    duration = 3000,
+  ): void {
     this.open(this.translateService.instant(message), action, panelClass, duration);
   }
 }

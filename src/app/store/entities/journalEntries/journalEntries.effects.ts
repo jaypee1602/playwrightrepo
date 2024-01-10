@@ -1,6 +1,7 @@
 import { LanguageService } from '@app/shared/services/local';
 import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, take } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -215,7 +216,7 @@ export class JournalEntriesEffects {
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
-              successMessage: 'Journal Entries updated Successfully',
+              successMessage: this.translate.instant('views.notifications.journalEntryUpdateSuccess'),
               manualBooking,
             }),
           ),
@@ -251,7 +252,9 @@ export class JournalEntriesEffects {
             }
             return JournalEntriesActions.DeleteJournalEntriesSuccess({
               entryIds,
-              successMessage: notify ? 'views.notifications.journalEntryDeleteSuccess' : undefined,
+              successMessage: notify
+                ? this.translate.instant('views.notifications.journalEntryDeleteSuccess')
+                : undefined,
             });
           }),
           catchError((error) => {
@@ -261,7 +264,9 @@ export class JournalEntriesEffects {
             return of(
               JournalEntriesActions.DeleteJournalEntriesFail({
                 error: error?.error ? error.error.message : error,
-                errorMessage: notify ? 'views.notifications.journalEntryDeleteFail' : undefined,
+                errorMessage: notify
+                  ? this.translate.instant('views.notifications.journalEntryDeleteFail')
+                  : undefined,
               }),
             );
           }),
@@ -289,5 +294,6 @@ export class JournalEntriesEffects {
     private refObjectsApiService: RefObjectsApiService,
     private utilsService: UtilsService,
     private languageService: LanguageService,
+    private translate: TranslateService,
   ) {}
 }

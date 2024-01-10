@@ -16,6 +16,14 @@ const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
+const getGraphqlUrl = () => {
+  const namespaceId = localStorage.getItem('tenant');
+  if (baseUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
+    baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
+  }
+  return env.API_URL || baseUrl + '/' + apiVersion;
+};
+
 const getWSUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
   if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
@@ -59,6 +67,7 @@ export const environment = {
       dashboardApi: `${getApiUrl()}/dashboard`,
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
+      graphqlApi: `${getGraphqlUrl()}/graphql`,
     };
   },
   keycloak: {

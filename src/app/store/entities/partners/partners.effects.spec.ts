@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { PartnersEffects } from '@app/store/entities/partners/partners.effects';
 import { PartnersApiService } from '@app/shared/services/api';
 import { generateMockPartner, generateMockPartners } from '@app/shared/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TranslateModule } from '@ngx-translate/core';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import {
   PartnersLoad,
   PartnersLoadSuccess,
@@ -19,6 +20,12 @@ import {
   DeletePartnerSuccess,
   DeletePartnerFail,
 } from './partners.actions';
+
+class FakeLoader implements TranslateLoader {
+  getTranslation(lang: string): Observable<any> {
+    return of({ KEY: 'Fake translation' });
+  }
+}
 
 describe('PartnersEffects', () => {
   let partnersApiService: PartnersApiService;
@@ -41,7 +48,12 @@ describe('PartnersEffects', () => {
         },
         provideMockActions(() => actions$),
       ],
-      imports: [TranslateModule.forRoot()],
+      imports: [
+        HttpClientTestingModule,
+        TranslateModule.forRoot({
+          loader: { provide: TranslateLoader, useClass: FakeLoader },
+        }),
+      ],
     });
 
     partnersApiService = TestBed.inject(PartnersApiService);
@@ -112,7 +124,7 @@ describe('PartnersEffects', () => {
       const action = DeletePartner({ id });
       const outcome = DeletePartnerSuccess({
         id,
-        successMessage: 'Partner removed successfully',
+        successMessage: 'views.notifications.partners.deleted',
       });
 
       actions$ = hot('-a', { a: action });

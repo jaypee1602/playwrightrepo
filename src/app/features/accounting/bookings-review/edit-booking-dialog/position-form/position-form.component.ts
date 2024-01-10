@@ -224,7 +224,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     } else {
       this.notificationService.open(
         this.translateService.instant('notifications.fillRequired'),
-        'Fails',
+        this.translateService.instant('notifications.fail'),
         'snackbar-fail',
       );
     }

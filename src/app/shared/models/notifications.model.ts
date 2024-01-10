@@ -3,5 +3,7 @@ export interface Task {
   id?: number; // only title isn't enought for unique value
   text: string;
   url?: string;
+  iconName?: string;
+  warning?: boolean;
   action?: () => void;
 }
