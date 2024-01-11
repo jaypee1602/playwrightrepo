@@ -204,19 +204,19 @@ export class InfoUnitService {
   }
 
   isDebtor(category: string): boolean {
-    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryContract(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+    return category === Categories.COST_CONTRACT || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryApplicableForReverseCharge(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+    return category === Categories.COST_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 
   isCategoryDirectionReversed(category: string): boolean {
-    return category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
+    return category === Categories.REVENUE_CONTRACT || category === Categories.OUTGOING_INVOICE;
   }
 
   isCategoryImportantDocument(category: string): boolean {

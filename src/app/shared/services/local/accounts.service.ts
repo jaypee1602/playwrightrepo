@@ -257,7 +257,7 @@ export class AccountService {
     if (!category) {
       return true;
     }
-    return category === Categories.INCOMING_INVOICE || category === Categories.CREDIT_CONTRACT;
+    return category === Categories.INCOMING_INVOICE || category === Categories.COST_CONTRACT;
   }
 
   private mergeAccountsToDictionary(accounts: Account[] = []) {
