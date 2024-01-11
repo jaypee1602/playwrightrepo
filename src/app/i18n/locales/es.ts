@@ -36,7 +36,7 @@ export const es = {
     LEASING_CONTRACT: 'Leasingvertrag',
     LOAN_CONTRACT: 'Darlehensvertrag',
     IMPORTANT_DOCUMENT: 'Important Document',
-    OTHER_CONTRACT: 'Sonstiger Vertrag',
+    OTHER_CONTRACT: 'Sonstige',
     ALL_CATEGORIES_NAME: 'Todos los documentos',
     PROPERTY_INSURANCE: 'Sachversicherung',
     PROPERTY_INSURANCE_SUB: '(Hausrat/Haftpflicht/Wohn/Grund und Boden)',
