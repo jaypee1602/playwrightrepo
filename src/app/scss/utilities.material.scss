@@ -211,14 +211,15 @@
     border-radius: 4px;
 
     &.sub-label-height {
-      height: 4em;
+      height: 5em;
 
       .category-labels-wrapper {
         display: flex;
         flex-direction: column;
+        gap: 4px;
 
         .category-label {
-          line-height: 2em;
+          line-height: 16px;
           letter-spacing: 0.2px;
         }
 
