@@ -336,7 +336,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
     // eslint-disable-next-line no-param-reassign
-    journalEntries.value.map((item) => (item.isRecurring = true));
+    journalEntries.value.forEach((item) => (item.isRecurring = true));
     this.infoUnitService.handleJournalEntries(
       {
         ...this.infoUnit,
