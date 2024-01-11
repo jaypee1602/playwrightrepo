@@ -22,3 +22,4 @@
 - fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
 - fix: workflow: reverse charge calculation in background (logic) [WEB-466]
 - feat: addition of document subcategories [WEB-445]
+- fix: remove button spinner for bank wizard [WEB-357]
