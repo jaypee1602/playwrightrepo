@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: addition of document subcategories [WEB-445]
 
+### Fixed
+- fix: remove button spinner for bank wizard [WEB-357]
+
 
 ## [3.29.0] - 2024-01-10
 - feat: rename "Was haben Sie verdient?" widget [WEB-463]
