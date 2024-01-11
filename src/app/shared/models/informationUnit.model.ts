@@ -37,7 +37,6 @@ export interface DocumentCounts {
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
   preliminaryVatReturnDate: unknown;
-  regularPaymentInstanceId?: number;
 }
 
 interface EditBookingInformationUnit extends InformationUnit {

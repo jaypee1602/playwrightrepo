@@ -712,9 +712,6 @@ export interface components {
       };
       /** Format: date */
       dueDate?: string;
-      /** Format: int64 */
-      regularPaymentInstanceId?: number;
-      scheduledPaymentInstanceIds?: number[];
       totalAmount?: number;
       totalDueAmount?: number;
       currentlyMatchedAmount?: number;

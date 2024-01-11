@@ -8,6 +8,7 @@ import { JournalEntry, JournalEntrySourceType, State } from '@app/shared/models'
 
 import { EntityActions } from '@app/store/entities';
 import { getJournalEntriesAll, getJournalEntriesIsLoading } from '@app/store/entities/journalEntries';
+import { FormService } from '@app/shared/services/local/form.service';
 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;
@@ -27,7 +28,7 @@ export class JournalEntryService {
 
   journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
 
-  constructor(private store: Store<State>) {
+  constructor(private store: Store<State>, private formService: FormService) {
     this.isLoadingJournalEntries$ = this.store.select(getJournalEntriesIsLoading);
 
     this.store.select(getJournalEntriesAll).subscribe((journalEntries) => {

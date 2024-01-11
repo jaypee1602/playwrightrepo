@@ -9,19 +9,13 @@ import {
   getRegularJournalEntriesByInfoUnitId,
   getSheduledJournalEntriesByInfoUnitId,
   getPaymentsForApproveAndValidateByInfoUnitId,
-  getPaymentInstanceWithInfoUnit,
   getPaymentInstancePagination,
   getPaymentInstanceGroupPagination,
   getPaymentInstanceGroupDates,
   PaymentInstanceActions,
+  getPaymentInstanceWithJournalEntryId,
 } from '@app/store/entities/paymentInstance';
-import {
-  JournalEntryDTO,
-  PaymentInstance,
-  PaymentInstanceWithInfoUnit,
-  PaymentsTableFilter,
-  State,
-} from '@app/shared/models';
+import { JournalEntryDTO, PaymentInstance, PaymentsTableFilter, State } from '@app/shared/models';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -50,8 +44,8 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getPaymentInstanceAll);
   }
 
-  public getAllPaymentInstancesWithInfoUnit(): Observable<PaymentInstanceWithInfoUnit[]> {
-    return this.store.select(getPaymentInstanceWithInfoUnit);
+  public getPaymentInstanceWithJournalEntryId(id: number): Observable<PaymentInstance> {
+    return this.store.select(getPaymentInstanceWithJournalEntryId(id));
   }
 
   public getRegularJournalEntriesByInfoUnitId(informationUnitId: number): Observable<JournalEntryDTO[]> {
@@ -152,7 +146,7 @@ export class PaymentInstanceFacadeService {
     deleteAll: boolean,
   ): void {
     this.store.dispatch(
-      PaymentInstanceActions.DeletePaymentInstance({ paymentInstanceId, infoUnitId, deleteAll }),
+      PaymentInstanceActions.DeleteScheduledPaymentInstances({ paymentInstanceId, infoUnitId, deleteAll }),
     );
   }
 

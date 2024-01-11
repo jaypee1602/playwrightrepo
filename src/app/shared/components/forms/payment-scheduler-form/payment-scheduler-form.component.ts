@@ -118,6 +118,8 @@ export class PaymentSchedulerFormComponent {
 
   @Output() deleteScheduledPayments = new EventEmitter<number[]>();
 
+  @Output() updateScheduledPaymentInstances = new EventEmitter<FormGroup>();
+
   constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV);
   }

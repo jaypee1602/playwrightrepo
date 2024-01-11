@@ -14,6 +14,31 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.30.0] - 2024-01-11
+### Added
+- feat: addition of document subcategories [WEB-445]
+
+### Fixed
+- fix: remove button spinner for bank wizard [WEB-357]
+
+
+## [3.29.0] - 2024-01-10
+- feat: rename "Was haben Sie verdient?" widget [WEB-463]
+- fix: translations of system messages, tooltips etc. [WEB-203]
+- fix: booking review: editing VAT percentage and VAT return date for scheduled payment instances [WEB-455]
+- fix: adding an iban on the payments page still shows an error [WEB-453]
+- fix: action item: show the bank update wizard at the top [WEB-458]
+- fix: transaction assign entry is displayed with creation date instead of payment date [WEB-412]
+
+
+### Added
+- feat: update translations [WEB-366]
+- feat: use graphql for document counts on archive page [WEB-462]
+- redesign: action items [WEB-357]
+- feat: bank update wizard [WEB-356]
+- feat: change widget title from "Vermögensstruktur" to "Bilanz" [WEB-461]
+
+
 ## [3.28.1] - 2023-12-26
 ### Fixed
 - remove "GI" string from susa page
