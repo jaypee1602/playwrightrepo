@@ -13,8 +13,9 @@
   [defaultCost2Id]="defaultCost2Id"
   [costCenters1]="costCenters1"
   [costCenters2]="costCenters2"
+  [selectedCategoryName]="selectedCategoryName"
   (deleteJournalEntry)="onDeleteJournalEntry($event)"
-  (savePaymentInstances)="onSaveScheduledPaymentInstances(infoUnitStatusString.ASCERTAINED)">
+  (savePaymentInstances)="this.updateScheduledPaymentInstances.emit(entryFormGroup)">
   [selectedCategoryName]="selectedCategoryName"
   [isLoading]="!accounts">
 </do-details-registration-form>

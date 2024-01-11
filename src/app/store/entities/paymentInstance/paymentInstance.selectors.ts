@@ -30,17 +30,12 @@ export const getPaymentInstanceGroupDates = createSelector(
   (state) => state.groups.dates,
 );
 
-export const getPaymentInstanceWithInfoUnit = createSelector(
-  getPaymentInstanceAll,
-  getInfoUnitsAll,
-  (payments: PaymentInstanceWithInfoUnit[], info) => {
-    return payments.map((payment: PaymentInstanceWithInfoUnit) => {
-      const item: PaymentInstanceWithInfoUnit = { ...payment };
-      item.infoUnit = info.filter((x) => x.id === payment.informationUnitId).shift();
-      return item;
-    });
-  },
-);
+export const getPaymentInstanceWithJournalEntryId = (id: number) =>
+  createSelector(getPaymentInstanceAll, getInfoUnitsAll, (payments: PaymentInstance[], journalEntryId) => {
+    return payments.find((payment: PaymentInstanceWithInfoUnit) =>
+      payment.journalEntries.find((journalEntry) => journalEntry.id === id),
+    );
+  });
 
 export const getPaymentInstancesIsLoading = createSelector(paymentInstanceState, (state) => state.isLoading);
 

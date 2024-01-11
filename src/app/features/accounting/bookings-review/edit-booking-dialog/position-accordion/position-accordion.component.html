@@ -235,17 +235,14 @@
         </mat-expansion-panel>
       </mat-accordion>
 
-        <mat-panel-description *ngIf="paymentInstance">
-            <div class="tag"
-              [reviewTag]="paymentInstance?.journalEntries[0].status"
-              isFullSize="true">
-            </div>
-            <p *ngIf="paymentInstance?.paid">
-              <span translate>views.bookingReview.editBookingDialog.payedOn</span>
-              {{ paymentInstance?.approvedDate | localizedDate }}
-            </p>
-            <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>
-        </mat-panel-description>
-      </ng-container>
-    </div>
+      <mat-panel-description *ngIf="paymentInstance">
+        <div class="tag" [reviewTag]="paymentInstance?.journalEntries[0].status" isFullSize="true"></div>
+        <p *ngIf="paymentInstance?.paid">
+          <span translate>views.bookingReview.editBookingDialog.payedOn</span>
+          {{ paymentInstance?.approvedDate | localizedDate }}
+        </p>
+        <p *ngIf="!paymentInstance?.paid" translate>views.bookingReview.editBookingDialog.notPayed</p>
+      </mat-panel-description>
+    </ng-container>
+  </div>
 </ng-template>

@@ -9,6 +9,7 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
   isPaused="false"
   notificationService={[Function NotificationService]}
   store={[Function Store]}
+  translate={[Function TranslateService]}
 >
   <do-button
     type="pause"
@@ -45,6 +46,7 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
   store={[Function Store]}
+  translate={[Function TranslateService]}
 >
   <do-button
     type="pause"

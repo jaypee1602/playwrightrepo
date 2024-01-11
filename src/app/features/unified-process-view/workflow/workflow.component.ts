@@ -312,7 +312,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.formGroup200.markAsPristine();
     this.formGroup200.markAsUntouched();
     const accountingData = this.getAccountingData();
-    const journalEntries = this.getJournalEntries();
+    const journalEntries = this.getJournalEntries(this.formGroup200);
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
     this.infoUnitService.handleJournalEntries(
@@ -323,6 +323,29 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       journalEntries,
       partner,
       status,
+      false,
+    );
+  }
+
+  updateScheduledPaymentInstances(formGroup: FormGroup, stepStatus?: InfoUnitStatusString): void {
+    this.stepper.canChangeStep = true;
+    this.formGroup200.markAsPristine();
+    this.formGroup200.markAsUntouched();
+    const accountingData = this.getAccountingData();
+    const journalEntries = this.getJournalEntries(formGroup);
+    const partner = this.selectedPartner;
+    const status = this.getStatusFromCheckboxes(stepStatus);
+    // eslint-disable-next-line no-param-reassign
+    journalEntries.value.map((item) => (item.isRecurring = true));
+    this.infoUnitService.handleJournalEntries(
+      {
+        ...this.infoUnit,
+        ...accountingData,
+      },
+      journalEntries,
+      partner,
+      status,
+      true,
     );
   }
 
@@ -475,7 +498,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       dueDate: this.formatDate(dueDate),
       serviceDateStart: this.formatDate(serviceDateStart),
       serviceDateEnd: this.formatDate(serviceDateEnd),
-      regularPaymentInstanceId: this.infoUnit.accounting?.regularPaymentInstanceId,
     };
     if (contract) {
       contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
@@ -495,11 +517,16 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   onDeleteJournalEntry(entryId: number): void {
-    this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
-      this.infoUnit?.accounting?.regularPaymentInstanceId,
-      entryId,
-      this.infoUnit.id,
-    );
+    this.paymentInstanceFacadeService
+      .getPaymentInstanceWithJournalEntryId(entryId)
+      .pipe(untilDestroyed(this))
+      .subscribe((paymentInstance) => {
+        this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
+          paymentInstance.id,
+          entryId,
+          this.infoUnit.id,
+        );
+      });
   }
 
   onDeleteScheduledPaymentInstance(pymentInstanceId: number[]) {
@@ -528,15 +555,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     });
   }
 
-  getJournalEntries(): { value: JournalEntry[]; isFormChanged: boolean } {
+  getJournalEntries(formGroup: FormGroup): { value: JournalEntry[]; isFormChanged: boolean } {
     const accountingData = {
       ...this.detailsRegistrationDates?.value,
       accounting: this.detailsRegistrationDates?.value.accounting,
     };
 
-    if (!this.formGroup200.invalid) {
+    if (!formGroup.invalid) {
       return this.getJournalEntriesFormData({
-        ...this.formGroup200.value,
+        ...formGroup.value,
         ...accountingData,
       });
     }
@@ -564,11 +591,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       ),
       isFormChanged: this.formGroup200.touched,
     };
-  }
-
-  handlePaymentScheduleUpdate(scheduledPayments: PaymentInstance[]): void {
-    this.scheduledPaymentsForUpdate = scheduledPayments;
-    this.proceedAscertainedStep();
   }
 
   selectPaymentsForApprove(scheduledPayments: PaymentInstance[]) {
