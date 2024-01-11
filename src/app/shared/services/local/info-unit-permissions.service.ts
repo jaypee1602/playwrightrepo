@@ -112,7 +112,7 @@ export class InfoUnitPermissionsService {
       if (this.category === Categories.INCOMING_INVOICE) {
         return this.hasPermissions(incomingPermissionsArray) && hasMainPermissions;
       }
-      if (this.category === Categories.DEBIT_CONTRACT || this.category === Categories.CREDIT_CONTRACT) {
+      if (this.category === Categories.REVENUE_CONTRACT || this.category === Categories.COST_CONTRACT) {
         return this.hasPermissions(contractPermissionsArray) && hasMainPermissions;
       }
       return hasMainPermissions;

@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.30.0] - 2024-01-11
+### Added
+- feat: addition of document subcategories [WEB-445]
+
+
 ## [3.29.0] - 2024-01-10
 - feat: rename "Was haben Sie verdient?" widget [WEB-463]
 - fix: translations of system messages, tooltips etc. [WEB-203]
