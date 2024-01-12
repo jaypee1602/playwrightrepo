@@ -18,6 +18,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 fix: CORS error for graphql routes on dev/staging [WEB-474]
 
+
+### Added 
+feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
+
 ## [3.30.0] - 2024-01-11
 ### Added
 - feat: addition of document subcategories [WEB-445]

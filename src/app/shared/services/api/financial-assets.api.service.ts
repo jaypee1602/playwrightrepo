@@ -24,11 +24,11 @@ export class FinancialAssetsApiService {
       .pipe(map((data: { financialAssets: FinancialAsset[] }) => data.financialAssets));
   }
 
-  uploadProfilePicture(file: File, financialAssetId: number): Observable<any> {
+  uploadProfilePicture(file: File | Blob, financialAssetId: number, name: string) {
     const fd = new FormData();
 
     fd.append('source', 'WEB_UPLOAD');
-    fd.append('image', file, file.name);
+    fd.append('image', file, name);
 
     return this.http
       .put(`${environment.api().financialAssetsApi}/${financialAssetId}/upload-image`, fd)
