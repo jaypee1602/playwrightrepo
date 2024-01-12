@@ -106,7 +106,7 @@ export class PaymentsForApproveGridComponent {
     return {
       ...schedule,
       $amount: schedule.journalEntries.reduce((acc, entry) => {
-        const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
+        const current = entry.lineItemValues.gross;
         return current + acc;
       }, 0),
     };

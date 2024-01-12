@@ -237,10 +237,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   private onChangePositions(): void {
     this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.summ = this.formPositions.getRawValue().reduce(
-        (initSum, { netto, ust }) => {
+        (initSum, { netto, ust, taxBookingAccountId }) => {
           const sum = {
             netto: initSum.netto + netto,
-            ust: initSum.ust + ust,
+            ust: initSum.ust + (this.isReversedChargeTaxAmount(taxBookingAccountId) ? 0 : ust),
           };
           this.totalAmountChange.emit(sum.netto + sum.ust);
           return sum;
