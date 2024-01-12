@@ -21,7 +21,7 @@ const getGraphqlUrl = () => {
   if (baseUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
-  return env.API_URL || baseUrl + '/' + apiVersion;
+  return env.API_URL || baseUrl;
 };
 
 const getWSUrl = () => {
