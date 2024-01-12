@@ -78,6 +78,7 @@ export class FormService {
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
       taxType: ['I_0'],
+      paymentInstanceId: [null],
     };
   }
 
@@ -343,6 +344,7 @@ export class FormService {
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
         vatType,
+        paymentInstanceId,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -437,6 +439,7 @@ export class FormService {
         scheduledServiceDateEnd: this.formatDate(scheduledServiceDateEnd),
         lineItemValues: lineItems,
         taxType,
+        paymentInstanceId,
       } as JournalEntry);
     });
 
@@ -543,7 +546,6 @@ export class FormService {
     } else if (creditTaxAccountIndex > -1) {
       target = creditPositions[creditTaxAccountIndex];
     }
-
     return {
       id,
       currency,
@@ -571,6 +573,7 @@ export class FormService {
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
+      paymentInstanceId: entry.paymentInstanceId,
     };
   }
 

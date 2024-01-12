@@ -16,11 +16,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.31.0] - 2024-01-11
 ### Fixed
-fix: CORS error for graphql routes on dev/staging [WEB-474]
-fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
+- fix: CORS error for graphql routes on dev/staging [WEB-474]
+- fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
 
 ### Added 
-feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
+- feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
+- tech: remove account.regularPaymentInstanceId from InfoUnit object && fix Scheduled payments actions [WEB-471]
 
 ## [3.30.0] - 2024-01-11
 ### Added
