@@ -147,7 +147,6 @@
               </teal-button>
 
               <do-payment-scheduler-form
-                (paymentScheduled)="handlePaymentScheduleUpdate($event)"
                 (isScheduledPaymentChanged)="isChanged.emit($event)"
                 (deleteScheduledPayments)="onDeleteScheduledPaymentInstance($event)"
                 [accountFormName]="accountFormName"
@@ -165,7 +164,7 @@
                 [documentDate]="accountingData?.documentDate"
                 [selectedCategoryName]="selectedCategoryName"
                 [scheduledArray]="scheduledJournalEntries"
-                (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
+                (updateScheduledPaymentInstances)="updateScheduledPaymentInstances($event, InfoUnitStatusString.ASCERTAINED)">
               </do-payment-scheduler-form>
 
               <hr class="hr">
@@ -297,7 +296,7 @@
           buttonClass="primary"
           [disabled]="(!paymentInstanceRevokeValidationIds?.length && !paymentInstanceForValidateIds?.length)"
           [text]="(
-            (infoUnit?.paid || isDocumentAutgoingOrDebitContract) ? 
+            (infoUnit?.paid || isDocumentAutgoingOrDebitContract) ?
             'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment'
             ) | translate"
           (buttonClickHandler)="proceedApprovingStep()">

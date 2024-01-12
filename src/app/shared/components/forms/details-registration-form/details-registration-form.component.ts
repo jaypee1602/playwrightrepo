@@ -193,11 +193,16 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     if (!positionControls?.betrag?.touched) {
       return false;
     }
-
-    const result =
-      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
-      currency(positionControls?.betrag?.value).value;
-
+    let result;
+    if (!this.isReversedChargeTaxAmount(positionControls?.taxBookingAccountId?.value)) {
+      result =
+        currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+        currency(positionControls?.betrag?.value).value;
+    } else {
+      result =
+        currency(positionControls?.netto?.value || 0).value !==
+        currency(positionControls?.betrag?.value).value;
+    }
     return result;
   }
 
@@ -210,12 +215,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
-    if (error) {
-      positionControls?.ust?.setErrors(error);
-      positionControls?.taxBookingAccountId?.setErrors(error);
-      positionControls?.netto?.setErrors(error);
-      positionControls?.betrag?.setErrors(error);
-    }
+    positionControls?.ust?.setErrors(error);
+    positionControls?.taxBookingAccountId?.setErrors(error);
+    positionControls?.netto?.setErrors(error);
+    positionControls?.betrag?.setErrors(error);
 
     positionControls?.netto?.markAsTouched();
     positionControls?.ust?.markAsTouched();
@@ -234,10 +237,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   private onChangePositions(): void {
     this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.summ = this.formPositions.getRawValue().reduce(
-        (initSum, { netto, ust }) => {
+        (initSum, { netto, ust, taxBookingAccountId }) => {
           const sum = {
             netto: initSum.netto + netto,
-            ust: initSum.ust + ust,
+            ust: initSum.ust + (this.isReversedChargeTaxAmount(taxBookingAccountId) ? 0 : ust),
           };
           this.totalAmountChange.emit(sum.netto + sum.ust);
           return sum;
@@ -405,19 +408,24 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public changeNetto(netto: number, index: number): void {
     if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
-      this.setValue('ust', 0, index);
+      const nettoToCurrency = currency(netto).value;
+      const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
+      const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
+      const ustValue = currency(nettoToCurrency * taxRateValue).value;
+      this.setValue('ust', ustValue, index);
     }
   }
 
   public changeBetrag(betrag: number, index: number): void {
+    const betragToCurrency = currency(betrag).value;
+    const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
+    const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
+    const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
     if (this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)) {
-      this.setValue('ust', 0, index);
-      this.setValue('netto', betrag, index);
+      const ustValue = currency(betragToCurrency * taxRateValue).value;
+      this.setValue('ust', ustValue, index);
+      this.setValue('netto', +betrag, index);
     } else {
-      const betragToCurrency = currency(betrag).value;
-      const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
-      const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;
-      const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
       const ustValue = currency(betragToCurrency - netto).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', netto, index);
@@ -428,17 +436,18 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
-
+    const calculatedNetto = currency(betrag / (1 + value)).value;
+    const taxRateValue = currency(this.getTaxRate(index, id)?.value).value;
     if (
       netto &&
       this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)
     ) {
-      this.setValue('ust', 0, index);
+      const ustValue = currency(betrag * taxRateValue).value;
+      this.setValue('ust', ustValue, index);
       this.setValue('netto', betrag, index);
     } else if (betrag) {
-      const calculatedNetto = currency(betrag / (1 + value)).value;
-      const ust = currency(betrag - calculatedNetto).value;
-      this.setValue('ust', ust, index);
+      const ustValue = currency(betrag - calculatedNetto).value;
+      this.setValue('ust', ustValue, index);
       this.setValue('netto', calculatedNetto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);

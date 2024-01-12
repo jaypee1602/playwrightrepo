@@ -15,6 +15,10 @@ import { Actions, ofType } from '@ngrx/effects';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { TranslateService } from '@ngx-translate/core';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+// eslint-disable-next-line max-len
+import { FinancialAssetsImageCropperComponent } from '@app/features/financial-assets/financial-assets-image-cropper/financial-assets-image-cropper.component';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 
 @UntilDestroy()
 @Component({
@@ -23,7 +27,11 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./financial-assets-sidebar.component.scss'],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
-  profilePictureUrl: string | ArrayBuffer;
+  profilePictureUrl: SafeUrl;
+
+  public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
+
+  private profilePictureName: string;
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;
@@ -76,7 +84,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
 
-  public profilePicture: File;
+  public profilePicture: File | Blob;
 
   public documentsUploaded: AttachedInformationUnit[] = [];
 
@@ -90,6 +98,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private dialog: MatDialog,
+    private sanitizer: DomSanitizer,
   ) {}
 
   ngOnInit(): void {
@@ -111,7 +121,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       .subscribe((asset) => {
         if (asset?.id) {
           const uploadFilesObs = this.uploadService.uploadFiles({
-            files: this.documentsToUpload.filter((file) => !this.isOverSize(file.size)),
+            files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
             infoUnitCreateDTO: {
               financialAssetId: asset?.id,
               attachToFinancialAsset: true,
@@ -122,7 +132,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
           if (this.profilePicture) {
             this.financialAssetsApiService
-              .uploadProfilePicture(this.profilePicture, asset?.id)
+              .uploadProfilePicture(this.profilePicture, asset?.id, this.profilePictureName)
               .subscribe((res) => {
                 this.uploadEachDocument(uploadFilesObs);
                 if (uploadFilesObs.length === 0) {
@@ -265,24 +275,57 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     }
   }
 
-  public onSelectProfile(files: File[]): void {
+  public onSelectProfile(files: File[], event): void {
+    const originFile = files[0];
     this.financialAssetForm.markAsDirty();
-    // eslint-disable-next-line prefer-destructuring
-    this.profilePicture = files[0];
+    this.profilePictureName = originFile.name;
     const reader = new FileReader();
-    reader.readAsDataURL(files[0]);
+    reader.readAsDataURL(originFile);
     reader.onload = (_event) => {
-      this.profilePictureUrl = reader.result;
+      if (this.isFileSizeOver(originFile.size, 5)) {
+        this.uploadService.compressImage(_event.target.result as string, files[0]).then((compressedFile) => {
+          this.cropCompressedImage(compressedFile, event);
+        });
+      } else {
+        this.cropCompressedImage(originFile, event);
+      }
     };
   }
 
-  public isOverSize(size: number): boolean {
-    const sizeInMB = size / 1024 ** 2;
-    return sizeInMB > 50;
+  cropCompressedImage(compressedFile: File, event) {
+    const reader = new FileReader();
+    reader.readAsDataURL(compressedFile);
+    reader.onload = (_event) => {
+      this.openCropperDialog(event, reader.result);
+    };
+  }
+
+  openCropperDialog(
+    globalEvent: GlobalEventHandlers = undefined,
+    imageUrl: string | ArrayBuffer = undefined,
+  ) {
+    this.dialogRef = this.dialog.open(FinancialAssetsImageCropperComponent, {
+      width: '500px',
+      data: {
+        profilePictureUrl: imageUrl,
+        selectedAsset: this.selectedAsset,
+        imageChangedEvent: globalEvent,
+      },
+    });
+    this.dialogRef.componentInstance.crop.pipe(untilDestroyed(this)).subscribe(({ event }) => {
+      this.profilePictureUrl = this.sanitizer.bypassSecurityTrustUrl(event.objectUrl);
+      this.profilePicture = event.blob;
+      this.dialogRef.close();
+    });
+  }
+
+  public isFileSizeOver(fileSize: number, overSizeInMB: number): boolean {
+    const fileSizeInMB = fileSize / 1024 ** 2;
+    return fileSizeInMB > overSizeInMB;
   }
 
   public countOverSizedFiles(): number {
-    return this.documentsToUpload.filter((file) => this.isOverSize(file.size)).length;
+    return this.documentsToUpload.filter((file) => this.isFileSizeOver(file.size, 50)).length;
   }
 
   deleteImage() {

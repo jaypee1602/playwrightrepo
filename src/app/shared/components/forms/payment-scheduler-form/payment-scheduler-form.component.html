@@ -20,6 +20,7 @@
     [documentDate]="_documentDate"
     [selectedCategoryName]="selectedCategoryName"
     (isScheduledPaymentChanged)="isScheduledPaymentChanged.emit($event)"
+    (updateScheduledPaymentInstances)="updateScheduledPaymentInstances.emit($event)"
     (deleteScheduledPayments)="onDeleteScheduledPayments($event)">
   </do-schedule-grid>
 </ng-container>
