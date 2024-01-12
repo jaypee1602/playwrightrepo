@@ -53,11 +53,11 @@
                 <do-number-input
                   [decimal]="true"
                   label="{{'journalEntry.ust2' | translate}}*"
+                  [hidden]="isReversedChargeTaxAmount(this.formPositions.at(i).get('taxBookingAccountId').value)"
                   class="full-width-field no-wrap"
                   (input)="checkNettoAndUstSum(position?.controls)"
                   formControlName="ust"
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled
-                  || isReverseChargeValuesArray[i]
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.IO
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O0
                   || !formPositions.at(i).get('taxBookingAccountId').value">
