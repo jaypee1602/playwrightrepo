@@ -63,7 +63,7 @@
       <span [ngClass]="{ 'negative-amount': isNegativeAmount(element.informationUnitCategory)}">
         {{ element.currentlyUnmatchedAmount | localizedCurrency : element?.currency }}
       </span>
-      <span class="total-value" *ngIf="element.totalDueAmount !== element.totalAmount">
+      <span class="total-value" *ngIf="element.totalDueAmount !== element.currentlyUnmatchedAmount">
         {{ element.totalDueAmount | localizedCurrency : element?.currency }}</span>
     </td>
   </ng-container>
