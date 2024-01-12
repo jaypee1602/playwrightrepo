@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: CORS error for graphql routes on dev/staging [WEB-474]
 - fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
 - fix: workflow: reverse charge calculation in background (logic) [WEB-466]
+- fix: workflow: typing 'äöü' for Firmenname is not possible [WEB-399]
 
 ### Added 
 - feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
