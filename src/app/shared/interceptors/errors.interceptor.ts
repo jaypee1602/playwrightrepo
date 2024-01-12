@@ -11,10 +11,11 @@ import { catchError } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { NotificationService } from '@app/shared/services/local';
 import { HIDDEN_ERROR_MESSAGES } from '@app/shared/constants';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
-  constructor(private notificationService: NotificationService) {}
+  constructor(private notificationService: NotificationService, private translate: TranslateService) {}
 
   intercept<T>(req: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     return next.handle(req).pipe(
@@ -27,9 +28,17 @@ export class ErrorsInterceptor implements HttpInterceptor {
           !HIDDEN_ERROR_MESSAGES.includes(err.error.message)
         ) {
           try {
-            this.notificationService.open(err?.error?.message || err.message || err, 'Fail', 'snackbar-fail');
+            this.notificationService.open(
+              err?.error?.message || err.message || err,
+              this.translate.instant('notifications.fail'),
+              'snackbar-fail',
+            );
           } catch (e) {
-            this.notificationService.open('views.notifications.error', 'Fail', 'snackbar-fail');
+            this.notificationService.open(
+              'views.notifications.error',
+              this.translate.instant('notifications.fail'),
+              'snackbar-fail',
+            );
           }
         }
         throw err;

@@ -13,8 +13,8 @@ export class DocumentIconNamePipe implements PipeTransform {
         return 'note_add';
       case Categories.OUTGOING_INVOICE:
         return 'menu_book';
-      case Categories.DEBIT_CONTRACT:
-      case Categories.CREDIT_CONTRACT:
+      case Categories.REVENUE_CONTRACT:
+      case Categories.COST_CONTRACT:
         return 'storage';
       case Categories.IMPORTANT_DOCUMENT:
         return 'feed';

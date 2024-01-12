@@ -210,6 +210,28 @@
   .mat-option {
     border-radius: 4px;
 
+    &.sub-label-height {
+      height: 5em;
+
+      .category-labels-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .category-label {
+          line-height: 16px;
+          letter-spacing: 0.2px;
+        }
+
+        .category-sub-label {
+          color: #657373;
+          font-size: 14px;
+          line-height: 16px;
+          letter-spacing: 0.2px;
+        }
+      }
+    }
+
     &.mat-active {
       color: #04403d;
       background: #f0f2f2;

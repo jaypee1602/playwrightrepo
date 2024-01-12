@@ -32,7 +32,6 @@ const routes: Routes = [
         path: routesList.archive,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
-        resolve: { data: InformationUnitResolver },
       },
       {
         path: `${routesList.archive}/:category`,

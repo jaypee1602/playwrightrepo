@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
@@ -105,7 +106,7 @@ export class UsersEffects {
           map(() =>
             UsersActions.DeleteUserSuccess({
               id,
-              successMessage: 'User removed successfully',
+              successMessage: this.translate.instant('views.notifications.user.removed'),
             }),
           ),
           catchError((error) => of(UsersActions.DeleteUserFail({ error }))),
@@ -134,5 +135,6 @@ export class UsersEffects {
     private actions$: Actions,
     private store: Store<State>,
     private usersApiService: UsersApiService,
+    private translate: TranslateService,
   ) {}
 }

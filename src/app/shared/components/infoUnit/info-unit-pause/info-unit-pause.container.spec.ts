@@ -8,6 +8,7 @@ import { InfoUnitPauseContainer } from '@app/shared/components/infoUnit/info-uni
 import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
 import { HttpClientModule } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('InfoUnitPauseContainer', () => {
   const createComponent = createComponentFactory({
@@ -15,6 +16,7 @@ describe('InfoUnitPauseContainer', () => {
     imports: [
       HttpClientModule,
       TextareaFieldModule,
+      ApolloTestingModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {

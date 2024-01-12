@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { ActionItem, ActionItemStatusType, ActionItemsEnum } from '@app/shared/models/actionItems.model';
 import { ActionItemsFacadeService } from '../facade/action-items.facade.service';
 import { TasksNotificationsService } from './tasks-notifications.service';
+import { BankUpdateWizardService } from './bank-update-wizard.service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +15,7 @@ export class ActionItemsService {
   constructor(
     private tasksNotificationsService: TasksNotificationsService,
     private actionItemsFacadeService: ActionItemsFacadeService,
+    private bankUpdateWizardService: BankUpdateWizardService,
   ) {
     this.createActionItemsObject();
   }
@@ -106,6 +108,7 @@ export class ActionItemsService {
       if (actionItems?.length) {
         this.actionItems = actionItems;
 
+        this.bankUpdateWizardService.handleExisintActionItem(actionItems);
         actionItems.forEach((actionItem) => {
           this.addActionItem(actionItem);
           this.addNotificationMessage(actionItem);

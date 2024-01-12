@@ -770,7 +770,7 @@ export class FormService {
   ): JournalEntry {
     const sourceTypes = JournalEntrySourceType;
     const isReversed =
-      informationUnit?.category === Categories.DEBIT_CONTRACT ||
+      informationUnit?.category === Categories.REVENUE_CONTRACT ||
       informationUnit?.category === Categories.OUTGOING_INVOICE;
     const {
       preliminaryVatReturnDate,
@@ -853,7 +853,7 @@ export class FormService {
     const { konto, gegenKonto, sourceType, taxBookingAccountId, ust, netto, betrag, ...newPostion } =
       position;
     const isReversed =
-      infonUnit?.category === Categories.DEBIT_CONTRACT ||
+      infonUnit?.category === Categories.REVENUE_CONTRACT ||
       infonUnit?.category === Categories.OUTGOING_INVOICE;
     const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
     const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;

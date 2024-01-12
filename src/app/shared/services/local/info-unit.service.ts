@@ -5,6 +5,7 @@ import { GeneralApiService, InformationUnitsApiService } from '@app/shared/servi
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Observable, zip } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import {
   Categories,
   JournalEntryStatus,
@@ -33,6 +34,7 @@ export class InfoUnitService {
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
+    private translate: TranslateService,
   ) {}
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
@@ -42,7 +44,9 @@ export class InfoUnitService {
         this.store.dispatch(
           InfoUnitsActions.InfoUnitUpdateSuccess({
             infoUnit: response,
-            successMessage: notify ? 'views.notifications.infoUnitSaveSuccess' : undefined,
+            successMessage: notify
+              ? this.translate.instant('views.notifications.infoUnitSaveSuccess')
+              : undefined,
           }),
         ),
       error: (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
@@ -200,19 +204,19 @@ export class InfoUnitService {
   }
 
   isDebtor(category: string): boolean {
-    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryContract(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+    return category === Categories.COST_CONTRACT || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryApplicableForReverseCharge(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+    return category === Categories.COST_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 
   isCategoryDirectionReversed(category: string): boolean {
-    return category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
+    return category === Categories.REVENUE_CONTRACT || category === Categories.OUTGOING_INVOICE;
   }
 
   isCategoryImportantDocument(category: string): boolean {
