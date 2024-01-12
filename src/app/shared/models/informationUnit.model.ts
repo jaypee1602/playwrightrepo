@@ -26,10 +26,17 @@ export interface InformationUnitsResponse {
   pageable?: Paging;
 }
 
+export interface DocumentCounts {
+  total?: number;
+  incomingInvoices?: number;
+  outgoingInvoices?: number;
+  importantDocuments?: number;
+  debitContracts?: number;
+  creditContracts?: number;
+}
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
   preliminaryVatReturnDate: unknown;
-  regularPaymentInstanceId?: number;
 }
 
 interface EditBookingInformationUnit extends InformationUnit {

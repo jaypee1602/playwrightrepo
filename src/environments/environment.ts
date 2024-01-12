@@ -16,6 +16,11 @@ const getApiUrl = ()   => {
   return env.API_URL || baseUrl + '/b-'+namespaceId + '.proxy/' + apiVersion;
 };
 
+const getGraphqlUrl = ()   => {
+  const namespaceId = localStorage.getItem('tenant');
+  return env.API_URL || baseUrl + '/b-'+namespaceId + '.proxy';
+};
+
 const getWSUrl = () => {
   return env.API_URL || `${wsBaseName}${baseTLD}/ws`;
 };
@@ -59,6 +64,7 @@ export const environment = {
       dashboardApi: `${getApiUrl()}/dashboard`,
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
+      graphqlApi: `${getGraphqlUrl()}/graphql`,
     };
   },
   // Don't push changes to this variables

@@ -134,11 +134,28 @@ export class InfoUnitService {
           recurrences: val?.recurrences,
         };
       });
-      const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
-      this.paymentInstanceFacadeService.createScheduledPaymentInstance(
-        infoUnit.id,
-        createScheduledJournalEntries,
+      const scheduledJournalEntriesToCreate = scheduledJournalEntriesData.filter(
+        (entry) => !entry.journalEntry.id,
       );
+      const scheduledJournalEntriesToUpdate = scheduledJournalEntriesData.filter(
+        (entry) => !!entry.journalEntry.id,
+      );
+      if (scheduledJournalEntriesToCreate.length) {
+        const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
+        this.paymentInstanceFacadeService.createScheduledPaymentInstance(
+          infoUnit.id,
+          createScheduledJournalEntries,
+        );
+      }
+      if (scheduledJournalEntriesToUpdate.length) {
+        this.paymentInstanceFacadeService.updatePymentInstance(
+          scheduledJournalEntriesToUpdate[0].journalEntry.paymentInstanceId,
+          {
+            journalEntriesToCreate: [],
+            journalEntriesToUpdate: [scheduledJournalEntriesToUpdate[0].journalEntry],
+          },
+        );
+      }
     }
   }
 
@@ -149,24 +166,10 @@ export class InfoUnitService {
     isBookingsReview,
   ) {
     if (regularJournalEntries.length) {
-      let scheduledJournalEntriesToUpdate;
       const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
       const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
-      const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
-      const scheduledJournalEntriesIds = infoUnit.accounting?.scheduledPaymentInstanceIds;
+      const regularPaymentInstanceId = regularJournalEntries[0]?.paymentInstanceId;
       const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-      if (scheduledJournalEntriesIds) {
-        scheduledJournalEntriesToUpdate = journalEntriesToUpdate?.filter((entry) =>
-          scheduledJournalEntriesIds?.includes(entry?.paymentInstanceId),
-        );
-      }
-      if (scheduledJournalEntriesToUpdate?.length) {
-        this.paymentInstanceFacadeService.updateScheduledPymentInstance(
-          scheduledJournalEntriesToUpdate,
-          filteredRemovedJournalEntries,
-        );
-      }
       if (regularPaymentInstanceId) {
         this.paymentInstanceFacadeService.updatePymentInstance(
           regularPaymentInstanceId,
@@ -177,7 +180,7 @@ export class InfoUnitService {
           },
           isBookingsReview,
         );
-      } else if (!scheduledJournalEntriesToUpdate?.length) {
+      } else {
         this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
       }
     }
@@ -204,19 +207,19 @@ export class InfoUnitService {
   }
 
   isDebtor(category: string): boolean {
-    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryContract(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+    return category === Categories.COST_CONTRACT || category === Categories.REVENUE_CONTRACT;
   }
 
   isCategoryApplicableForReverseCharge(category: string): boolean {
-    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+    return category === Categories.COST_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 
   isCategoryDirectionReversed(category: string): boolean {
-    return category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
+    return category === Categories.REVENUE_CONTRACT || category === Categories.OUTGOING_INVOICE;
   }
 
   isCategoryImportantDocument(category: string): boolean {

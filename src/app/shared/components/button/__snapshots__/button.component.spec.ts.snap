@@ -5,6 +5,7 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
   __ngContext__={[Function Number]}
   color={[Function String]}
   tooltips={[Function Object]}
+  translate={[Function TranslateService]}
 >
   <button
     class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable mat-accent"
@@ -34,6 +35,7 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
   color={[Function String]}
   disabled={[Function Boolean]}
   tooltips={[Function Object]}
+  translate={[Function TranslateService]}
 >
   <button
     class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable mat-button-disabled"
@@ -63,6 +65,7 @@ exports[`ButtonComponent should match snapshot with known type 1`] = `
   __ngContext__={[Function Number]}
   color={[Function String]}
   tooltips={[Function Object]}
+  translate={[Function TranslateService]}
   type={[Function String]}
 >
   <button

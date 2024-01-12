@@ -37,7 +37,7 @@
       translate
       [disabled]="isBankUpdateProcessing$ | async"
       (click)="closeModal()">
-      actions.back
+      actions.cancel
     </button>
 
     <button
@@ -46,7 +46,6 @@
       [disabled]="isBankUpdateProcessing$ | async"
       (click)="renewBankAccount()"
     >
-      <mat-spinner *ngIf="isBankUpdateProcessing$ | async" diameter="18"></mat-spinner>
       {{ 'views.dialogues.register' | translate }}
     </button>
   </div>

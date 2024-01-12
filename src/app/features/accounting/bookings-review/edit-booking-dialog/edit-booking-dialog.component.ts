@@ -196,11 +196,16 @@ export class EditBookingDialogComponent implements OnInit {
 
   public deletePymentInstanceJournalEntry(entryId: number): void {
     const { informationUnit } = this.editBookingDialogData;
-    this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
-      informationUnit?.accounting?.regularPaymentInstanceId,
-      entryId,
-      informationUnit.id,
-    );
+    this.paymentInstanceFacadeService
+      .getPaymentInstanceWithJournalEntryId(entryId)
+      .pipe(untilDestroyed(this))
+      .subscribe((paymentInstance) => {
+        this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
+          paymentInstance.id,
+          entryId,
+          informationUnit.id,
+        );
+      });
   }
 
   public deletePymentInstance(paymentInstanceId: number): void {

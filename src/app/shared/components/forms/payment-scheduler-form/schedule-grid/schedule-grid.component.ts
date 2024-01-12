@@ -17,6 +17,7 @@ import isEqual from 'lodash/isEqual';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/shared/constants';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-schedule-grid',
@@ -49,6 +50,8 @@ export class ScheduleGridComponent {
   expandedElement: string | null;
 
   selection = new SelectionModel<ScheduledPayment>(true, []);
+
+  journalEntryToUpsert: Partial<JournalEntry>[];
 
   @Input() accounts: Account[];
 
@@ -130,6 +133,8 @@ export class ScheduleGridComponent {
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
+  @Output() updateScheduledPaymentInstances: EventEmitter<FormGroup> = new EventEmitter<FormGroup>();
+
   constructor(private utilsService: UtilsService) {}
 
   handleEntryDateChange(schedule: ScheduledPayment, event: { value: Date }): void {
@@ -190,6 +195,8 @@ export class ScheduleGridComponent {
   private detectChanges(schedule: ScheduledPayment) {
     const currJournalEntries = (schedule.journalEntries || []).map(this.cleanUpJournalEntry);
     const newJournalEntries = (schedule.$newValue || []).map(this.cleanUpJournalEntry);
+    // eslint-disable-next-line prefer-destructuring
+    this.journalEntryToUpsert = newJournalEntries;
     // eslint-disable-next-line no-param-reassign
     schedule.$isChanged = !isEqual(currJournalEntries, newJournalEntries);
 
