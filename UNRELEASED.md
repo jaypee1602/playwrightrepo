@@ -14,3 +14,5 @@
 - fix: workflow: reverse charge calculation in background (logic) [WEB-466]
 - feat: addition of document subcategories [WEB-445]
 - tech: remove account.regularPaymentInstanceId from InfoUnit object && fix Scheduled payments actions [WEB-471]
+- fix: payment: status tag displays technical label [WEB-457] <= got lost during merge - fixed again
+
