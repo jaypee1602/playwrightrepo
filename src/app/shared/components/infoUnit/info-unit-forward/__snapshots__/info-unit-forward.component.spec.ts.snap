@@ -8,6 +8,7 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
   store={[Function Store]}
+  translate={[Function TranslateService]}
 >
   <do-button
     type="send"
@@ -44,6 +45,7 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
   store={[Function Store]}
+  translate={[Function TranslateService]}
 >
   <do-button
     type="send"

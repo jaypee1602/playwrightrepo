@@ -19,6 +19,7 @@ import {
 // import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
 import { AccountService, BookingCalculationService } from '@app/shared/services/local';
+import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
 import { RefObjectService } from './ref-object.service';
 
 @Injectable({
@@ -78,6 +79,7 @@ export class FormService {
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
       taxType: ['I_0'],
+      paymentInstanceId: [null],
     };
   }
 
@@ -343,6 +345,7 @@ export class FormService {
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
         vatType,
+        paymentInstanceId,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -364,6 +367,10 @@ export class FormService {
 
       const creditPositions = this.initPositionObject(netto, creditBookingAccountId);
       const debitPositions = this.initPositionObject(netto, debitBookingAccountId);
+
+      const isReversedCharged = REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some(
+        (tax) => tax.id === taxBookingAccountId,
+      );
 
       this.correctAmountsUsingUst(
         debitPositions,
@@ -407,7 +414,7 @@ export class FormService {
         lineItems = {
           net: netto?.toFixed(2),
           taxAmount: ust?.toFixed(2),
-          gross: (netto + ust)?.toFixed(2),
+          gross: isReversedCharged ? netto : (netto + ust)?.toFixed(2),
         };
       }
 
@@ -437,6 +444,7 @@ export class FormService {
         scheduledServiceDateEnd: this.formatDate(scheduledServiceDateEnd),
         lineItemValues: lineItems,
         taxType,
+        paymentInstanceId,
       } as JournalEntry);
     });
 
@@ -543,7 +551,6 @@ export class FormService {
     } else if (creditTaxAccountIndex > -1) {
       target = creditPositions[creditTaxAccountIndex];
     }
-
     return {
       id,
       currency,
@@ -571,6 +578,7 @@ export class FormService {
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
+      paymentInstanceId: entry.paymentInstanceId,
     };
   }
 
