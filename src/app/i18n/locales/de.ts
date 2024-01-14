@@ -227,7 +227,7 @@ export const de = {
     matched: 'Zugeordnet',
     slogan: 'Zusammen, zu jeder Zeit, egal wo.',
     bookingAccount: 'Buchhaltungskonto',
-    paymentTw: 'OFFEN',
+    paymentTo: 'OFFEN',
     paymentFailed: 'GESCHEITERT',
     paymentIn: 'IN BEARBEITUNG',
     paymentFailedTooltip: `Die Transaktion wurde von Ihrer Bank abgelehnt
@@ -1219,7 +1219,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden. 
+    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
