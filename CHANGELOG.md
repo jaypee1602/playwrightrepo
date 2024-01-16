@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.31.0] - 2024-01-116
+### Fixed
+- fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
+
 ## [3.31.0] - 2024-01-12
 ### Fixed
 - fix: CORS error for graphql routes on dev/staging [WEB-474]
