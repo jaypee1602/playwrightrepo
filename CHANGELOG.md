@@ -14,6 +14,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.31.0] - 2024-01-12
+### Fixed
+- fix: CORS error for graphql routes on dev/staging [WEB-474]
+- fix: payment page: IBAN not displayed when editing it without refresh [WEB-467]
+- fix: workflow: reverse charge calculation in background (logic) [WEB-466]
+- fix: workflow: typing 'äöü' for Firmenname is not possible [WEB-399]
+- fix: payment: status tag displays technical label [WEB-457]
+
+
+### Added 
+- feat: fin asset: as a user I would like to crop/adjust the profile picture [WEB-450]
+- tech: remove account.regularPaymentInstanceId from InfoUnit object && fix Scheduled payments actions [WEB-471]
+
 ## [3.30.0] - 2024-01-11
 ### Added
 - feat: addition of document subcategories [WEB-445]
