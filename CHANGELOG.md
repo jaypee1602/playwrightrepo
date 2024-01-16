@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
 - fix: Image cropper: conver transparent background in to white [WEB-450]
+- fix: translation key for payment label [WEB-457]
 
 ## [3.31.0] - 2024-01-12
 ### Fixed
