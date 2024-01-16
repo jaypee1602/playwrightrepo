@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
 - fix: Image cropper: conver transparent background in to white [WEB-450]
 - fix: translation key for payment label [WEB-457]
+- fix:  fix: prevent browsers from caching content indefinitely #1582  [WEB-361-white_screen_and_caching]
 
 ## [3.31.0] - 2024-01-12
 ### Fixed
