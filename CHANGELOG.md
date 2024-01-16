@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.31.0] - 2024-01-116
 ### Fixed
 - fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
+- fix: Image cropper: conver transparent background in to white [WEB-450]
 
 ## [3.31.0] - 2024-01-12
 ### Fixed
