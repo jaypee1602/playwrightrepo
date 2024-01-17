@@ -11,6 +11,7 @@ import {
   JournalEntryAccounting,
   PaymentInstance,
   ScheduledPayment,
+  InfoUnitStatusString,
 } from '@app/shared/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -36,6 +37,8 @@ export class ScheduleGridComponent {
   readonly journalEntrySourceType = JournalEntrySourceType;
 
   readonly journalEntryStatus = JournalEntryStatus;
+
+  readonly InfoUnitStatusString = InfoUnitStatusString;
 
   dataSource: MatTableDataSource<ScheduledPayment>;
 
@@ -229,7 +232,9 @@ export class ScheduleGridComponent {
 
   isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
+    const numRows = this.dataSource.data.filter(
+      (row) => row.paymentInstanceStatus === InfoUnitStatusString.CREATED,
+    ).length;
     return numSelected === numRows;
   }
 
@@ -238,7 +243,10 @@ export class ScheduleGridComponent {
       this.selection.clear();
       return;
     }
-    this.selection.select(...this.dataSource.data);
+    const dataToSelect = this.dataSource.data.filter(
+      (row) => row.paymentInstanceStatus === InfoUnitStatusString.CREATED,
+    );
+    this.selection.select(...dataToSelect);
   }
 
   deleteEntries(entries: PaymentInstance[]): void {

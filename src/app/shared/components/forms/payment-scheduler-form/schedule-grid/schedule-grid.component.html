@@ -21,7 +21,7 @@
                     (change)="$event ? selection.toggle(row) : null"
                     [checked]="selection.isSelected(row)"
                     color="primary"
-                    [disabled]="disabled">
+                    [disabled]="disabled || row.paymentInstanceStatus === InfoUnitStatusString.PAYMENT_APPROVED">
       </mat-checkbox>
     </td>
   </ng-container>
