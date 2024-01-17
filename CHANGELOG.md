@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.31.0] - 2024-01-116
+### Fixed
+- fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
+- fix: Image cropper: conver transparent background in to white [WEB-450]
+- fix: translation key for payment label [WEB-457]
+- fix:  fix: prevent browsers from caching content indefinitely #1582  [WEB-361-white_screen_and_caching]
+- fix: Removes SSL redirect service
+
 ## [3.31.0] - 2024-01-12
 ### Fixed
 - fix: CORS error for graphql routes on dev/staging [WEB-474]
