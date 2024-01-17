@@ -50,6 +50,8 @@ export class FormWizardComponent implements OnInit {
 
   public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
 
+  private users: User[] = [];
+
   get bankImportButtonIsTriggered(): boolean {
     return this.bankImportComponent?.bankImportButtonIsTriggered;
   }
@@ -65,14 +67,35 @@ export class FormWizardComponent implements OnInit {
   ) {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, true);
     this.userService.user$.pipe(untilDestroyed(this)).subscribe((users) => {
-      this.userService.getUserRights();
+      if (this.createUser && this.users?.length) {
+        const filteredUserIds = users
+          .map((user) => user.id)
+          .filter((id: number) => !this.users.some((user) => user.id === id));
+
+        const filteredUsers = users.filter(
+          (user) => !this.users.some((existingUser) => existingUser.id === user.id),
+        );
+
+        this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...filteredUsers];
+        this.createUser.selectedUserIds = [...this.createUser.selectedUserIds, ...filteredUserIds];
+        this.createUser.setSelectedUsersInStorage();
+
+        this.userService.getUserRightsWithIds(filteredUserIds);
+      }
+
+      this.users = users;
     });
+
     this.actions$
       .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsUpdateSuccess))
       .subscribe(() => {
         if (this.stepper?.selectedIndex === WizardStepperSteps.bankAccess) {
           this.formWizardService.setStep(this.wizardStep.end);
         } else {
+          if (this.createUser) {
+            this.createUser.removedUserIds = [];
+            this.createUser.resetForm();
+          }
           this.stepper?.next();
         }
       });
@@ -115,16 +138,37 @@ export class FormWizardComponent implements OnInit {
   }
 
   public createUsersRights() {
-    this.userService.updateBatch(this.createUser?.form?.value?.users || []);
+    if (this.createUser?.form?.value?.users?.length) {
+      this.userService.updateBatch(this.createUser?.form?.value?.users || []);
 
-    this.listenCreatedUsers();
-    this.userService.getUserRights();
+      this.actions$
+        .pipe(untilDestroyed(this), ofType(UsersActions.FetchUsersRightsWithIdsSuccess), take(1))
+        .subscribe(() => {
+          this.giveAllPermissionsToRefObject();
+        });
+    } else if (this.createUser?.selectedUserIds?.length || this.createUser?.removedUserIds?.length) {
+      this.listenCreatedUsers();
+      if (this.createUser) {
+        this.userService.getUserRightsWithIds(
+          this.getUniqueItemsForSelectedUsersIds([
+            ...this.createUser.selectedUserIds,
+            ...this.createUser.removedUserIds,
+          ]),
+        );
+      }
 
-    this.actions$
-      .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsLoadSuccess), take(1))
-      .subscribe(() => {
-        this.giveAllPermissionsToRefObject();
-      });
+      this.actions$
+        .pipe(
+          untilDestroyed(this),
+          ofType(UsersActions.BatchUsersRightsLoadSuccess, UsersActions.FetchUsersRightsWithIdsSuccess),
+          take(1),
+        )
+        .subscribe(() => {
+          this.giveAllPermissionsToRefObject();
+        });
+    } else {
+      this.stepper.next();
+    }
   }
 
   public giveAllPermissionsToRefObject() {
@@ -167,6 +211,8 @@ export class FormWizardComponent implements OnInit {
           ...this.createUser.selectedUserIds,
           ...data.users.map((user) => user.id),
         ]);
+        this.createUser.setSelectedUsersInStorage();
+
         this.actions$
           .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsLoadSuccess))
           .subscribe(() => {

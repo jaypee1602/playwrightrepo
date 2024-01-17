@@ -23,7 +23,7 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, map } from 'rxjs';
+import { Observable, Subject, map, takeUntil } from 'rxjs';
 import { GrantUserAccessComponent } from './grant-user-access/grant-user-access.component';
 
 @UntilDestroy()
@@ -54,6 +54,8 @@ export class RightsManagementComponent implements OnInit {
   public routesList = routesList;
 
   public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
+
+  private usersSubscription$ = new Subject<boolean>();
 
   public refObjectPermissionsList = [
     {
@@ -106,12 +108,14 @@ export class RightsManagementComponent implements OnInit {
   ngOnInit(): void {
     this.store
       .select(getUsersAll)
-      .pipe(untilDestroyed(this))
+      .pipe(untilDestroyed(this), takeUntil(this.usersSubscription$))
       .subscribe((users) => {
         this.users = users;
         this.selectedUserId = this.users?.[0]?.id;
         if (users?.length) {
           this.dispatchBatchUsersRightsLoad(this.users);
+          this.usersSubscription$.next(true);
+          this.usersSubscription$.unsubscribe();
         }
       });
 
@@ -174,7 +178,7 @@ export class RightsManagementComponent implements OnInit {
   }
 
   private clearRefObjectsPermissionsArray(): void {
-    const refObjRights = this.originalUsersRights.find(
+    const refObjRights = this.originalUsersRights?.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
 
