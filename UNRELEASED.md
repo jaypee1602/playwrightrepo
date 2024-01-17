@@ -9,4 +9,6 @@
 - feat: fin asset: compress profile picture when cropping [WEB-465]
 - feat: addition of document subcategories [WEB-445]
 - fix: payment: status tag displays technical label [WEB-457] <= got lost during merge - fixed again
+- fix: fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
+
 
