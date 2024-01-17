@@ -76,6 +76,10 @@ export class UserService {
     this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
   }
 
+  getUserRightsWithIds(usersIds: number[]): void {
+    this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
+  }
+
   getUsersEmails(userIds: number[]): string {
     return this.users ? this.utilsService.getUsersEmails(userIds, this.users) : '';
   }
@@ -115,7 +119,8 @@ export class UserService {
           });
       } else if (removedUserIds?.includes(userRight.userId)) {
         // eslint-disable-next-line no-param-reassign
-        userRight.refObjectRights = [];
+        userRight.refObjectRights =
+          userRight.refObjectRights?.filter((right) => right.refObjectId !== refObjectId) || [];
       }
       return userRight;
     });

@@ -102,7 +102,7 @@ export class CreateUserComponent implements OnInit {
     this.selectedType = refObjectType;
   }
 
-  private setSelectedUsersInStorage(): void {
+  public setSelectedUsersInStorage(): void {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_SELECTED_USER_IDS, this.selectedUserIds);
   }
 
