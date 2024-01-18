@@ -46,4 +46,5 @@ export interface ScheduledPayment {
   $isChanged?: boolean;
   executionDateTime?: string;
   journalEntries?: JournalEntry[];
+  totalDueAmount?: number;
 }
