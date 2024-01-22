@@ -37,6 +37,34 @@ const reducer = createReducer(
       isRightsLoading: false,
     }),
   ),
+  on(UsersActions.FetchUsersRightsWithIds, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+
+  on(UsersActions.FetchUsersRightsWithIdsSuccess, (state, { rightsForUsers }) => {
+    const existingRights = JSON.parse(JSON.stringify(state.usersRights));
+    rightsForUsers.forEach((secondItem) => {
+      const existingIndex = existingRights.findIndex((firstItem) => firstItem.userId === secondItem.userId);
+
+      if (existingIndex !== -1) {
+        existingRights[existingIndex] = secondItem;
+      } else {
+        existingRights.push(secondItem);
+      }
+    });
+    return {
+      ...state,
+      usersRights: existingRights,
+      isRightsLoading: false,
+    };
+  }),
+
+  on(UsersActions.FetchUsersRightsWithIdsFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
+
   on(UsersActions.BatchUsersRightsLoadFail, (state) => ({
     ...state,
     isRightsLoading: false,

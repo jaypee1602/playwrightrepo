@@ -29,6 +29,15 @@ export class UsersEffects {
     ),
   );
 
+  loadUsersRightsWithIds$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.FetchUsersRightsWithIds),
+      switchMap((payload) => this.usersApiService.getUsersRightsWithIds(payload.usersIds)),
+      map((rightsForUsers) => UsersActions.FetchUsersRightsWithIdsSuccess({ rightsForUsers })),
+      catchError((error) => of(UsersActions.FetchUsersRightsWithIdsFail({ error }))),
+    ),
+  );
+
   updateUsersRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsUpdate),

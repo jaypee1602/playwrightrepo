@@ -11,6 +11,21 @@ export const UsersLoadFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const FetchUsersRightsWithIds = createAction(
+  '[Users API] Load Users Rights With Ids',
+  props<{ usersIds: number[] }>(),
+);
+
+export const FetchUsersRightsWithIdsSuccess = createAction(
+  '[Users API] Load Users Rights With Ids Success',
+  props<{ rightsForUsers: UserRights[] }>(),
+);
+
+export const FetchUsersRightsWithIdsFail = createAction(
+  '[Users API] Load Users Rights With Ids Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const BatchUsersRightsLoad = createAction('[Users API] Load Users Rights', props<{ users: User[] }>());
 
 export const BatchUsersRightsLoadSuccess = createAction(
@@ -106,6 +121,9 @@ export const UsersActions = {
   UsersLoad,
   UsersLoadSuccess,
   UsersLoadFail,
+  FetchUsersRightsWithIds,
+  FetchUsersRightsWithIdsSuccess,
+  FetchUsersRightsWithIdsFail,
   BatchUsersRightsLoad,
   BatchUsersRightsLoadSuccess,
   BatchUsersRightsLoadFail,

@@ -10,5 +10,7 @@
 - feat: addition of document subcategories [WEB-445]
 - fix: payment: status tag displays technical label [WEB-457] <= got lost during merge - fixed again
 - fix: fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
-
-
+- fix: booking review: PI in scheduled payments are hidden [WEB-476]
+- fix: performance: changing permissions (frontend) [WEB-475]
+- fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
+- fix: booking review: editing the VAT leads to logout [WEB-477]
