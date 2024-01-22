@@ -13,3 +13,4 @@
 - fix: booking review: PI in scheduled payments are hidden [WEB-476]
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
+- fix: booking review: editing the VAT leads to logout [WEB-477]
