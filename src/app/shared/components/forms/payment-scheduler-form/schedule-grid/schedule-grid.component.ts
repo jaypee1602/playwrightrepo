@@ -233,7 +233,7 @@ export class ScheduleGridComponent {
   isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.filter(
-      (row) => row.paymentInstanceStatus === InfoUnitStatusString.CREATED,
+      (row) => row.paymentInstanceStatus !== InfoUnitStatusString.PAYMENT_APPROVED,
     ).length;
     return numSelected === numRows;
   }
