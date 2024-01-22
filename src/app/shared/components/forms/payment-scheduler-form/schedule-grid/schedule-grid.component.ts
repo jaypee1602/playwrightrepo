@@ -244,7 +244,7 @@ export class ScheduleGridComponent {
       return;
     }
     const dataToSelect = this.dataSource.data.filter(
-      (row) => row.paymentInstanceStatus !== InfoUnitStatusString.CREATED,
+      (row) => row.paymentInstanceStatus !== InfoUnitStatusString.PAYMENT_APPROVED,
     );
     this.selection.select(...dataToSelect);
   }
