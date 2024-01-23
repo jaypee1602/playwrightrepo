@@ -14,7 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.31.0] - 2024-01-116
+## [3.31.2] - 2024-01-23
+### Fixed 
+- fix: booking review: PI in scheduled payments are hidden [WEB-476]
+- fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
+
+
+
+## [3.31.1] - 2024-01-16
 ### Fixed
 - fix: dashboard: fin assets are not displayed correctly on the sub page [WEB-486]
 - fix: Image cropper: conver transparent background in to white [WEB-450]

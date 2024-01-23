@@ -105,10 +105,12 @@ export class PaymentsForApproveGridComponent {
   private populateScheduleAmount(schedule) {
     return {
       ...schedule,
-      $amount: schedule.journalEntries.reduce((acc, entry) => {
-        const current = entry.lineItemValues.gross;
-        return current + acc;
-      }, 0),
+      $amount: schedule.journalEntries
+        .filter((item) => item.lineItemValues)
+        .reduce((acc, entry) => {
+          const current = entry?.lineItemValues?.gross;
+          return current + acc;
+        }, 0),
     };
   }
 
