@@ -212,10 +212,7 @@ export class ScheduleGridComponent {
   private populateScheduleAmount(schedule: ScheduledPayment) {
     return {
       ...schedule,
-      $amount: schedule.journalEntries.reduce((acc, entry) => {
-        const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
-        return current + acc;
-      }, 0),
+      $amount: schedule.journalEntries.find((item) => item.lineItemValues).lineItemValues.gross,
     };
   }
 
