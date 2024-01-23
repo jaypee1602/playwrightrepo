@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthFacadeService } from './auth-facade.service';
 import {
+  INVALID_IN_STATE,
   LOGOUT,
   SESSION_ERROR,
   SESSION_TERMINATED,
@@ -58,6 +59,15 @@ export class AuthService {
           this.oauthService.refreshToken();
         }
       });
+
+      this.oauthService.events
+        .pipe(
+          filter((event) => [INVALID_IN_STATE].includes(event.type)),
+          take(1),
+        )
+        .subscribe(() => {
+          location.reload();
+        });
     });
   }
 
