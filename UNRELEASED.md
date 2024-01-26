@@ -15,3 +15,4 @@
 - fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
 - fix: booking review: editing the VAT leads to logout [WEB-477]
 - fix: replace remote CSS resources with local ones [WEB-397]
+- fix: important documents: disappears after refreshing page [WEB-415-1]
