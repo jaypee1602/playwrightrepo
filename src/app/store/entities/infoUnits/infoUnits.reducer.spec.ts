@@ -12,6 +12,7 @@ describe('RefObject Reducer', () => {
   const infoUnits: InformationUnitsResponse = {
     informationUnits: generateMockInfoUnits(),
     pageable: null,
+    git,
   };
   const infoUnit: InformationUnit = generateMockInfoUnit();
   const updatedInfoUnit: InformationUnit = {
@@ -111,6 +112,7 @@ describe('RefObject Reducer', () => {
     it('should update infoUnit in state', () => {
       const action = InfoUnitsActions.InfoUnitUpdateSuccess({
         infoUnit: updatedInfoUnit,
+        removeSelected: false,
       });
 
       const state = InfoUnitsReducer(
