@@ -37,13 +37,14 @@ export class InfoUnitService {
     private translate: TranslateService,
   ) {}
 
-  save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
+  save(infoUnit: InformationUnit, notify = false, removeSelected = false): Observable<InformationUnit> {
     const api$ = this.informationUnitsApiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe({
       next: (response) =>
         this.store.dispatch(
           InfoUnitsActions.InfoUnitUpdateSuccess({
             infoUnit: response,
+            removeSelected,
             successMessage: notify
               ? this.translate.instant('views.notifications.infoUnitSaveSuccess')
               : undefined,

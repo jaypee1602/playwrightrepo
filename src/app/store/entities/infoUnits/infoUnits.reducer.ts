@@ -46,15 +46,19 @@ const reducer = createReducer(
     ...state,
     isInfoUnitUpdating: true,
   })),
-  on(
-    InfoUnitsActions.InfoUnitUpdateSuccess,
-    InfoUnitsActions.loadInfoUnitByIdSuccess,
-    (state, { infoUnit }) =>
-      adapter.upsertOne(infoUnit, {
-        ...state,
-        isInfoUnitUpdating: false,
-        selectedInfoUnit: infoUnit,
-      }),
+  on(InfoUnitsActions.loadInfoUnitByIdSuccess, (state, { infoUnit }) =>
+    adapter.upsertOne(infoUnit, {
+      ...state,
+      isInfoUnitUpdating: false,
+      selectedInfoUnit: infoUnit,
+    }),
+  ),
+  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit, removeSelected }) =>
+    adapter.upsertOne(infoUnit, {
+      ...state,
+      isInfoUnitUpdating: false,
+      selectedInfoUnit: removeSelected ? null : infoUnit,
+    }),
   ),
   on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
     adapter.updateOne(infoUnit, {
