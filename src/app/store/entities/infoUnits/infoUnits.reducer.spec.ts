@@ -111,6 +111,7 @@ describe('RefObject Reducer', () => {
     it('should update infoUnit in state', () => {
       const action = InfoUnitsActions.InfoUnitUpdateSuccess({
         infoUnit: updatedInfoUnit,
+        removeSelected: false,
       });
 
       const state = InfoUnitsReducer(
