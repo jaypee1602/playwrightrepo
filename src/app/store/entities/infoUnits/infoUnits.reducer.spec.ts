@@ -12,7 +12,6 @@ describe('RefObject Reducer', () => {
   const infoUnits: InformationUnitsResponse = {
     informationUnits: generateMockInfoUnits(),
     pageable: null,
-    git,
   };
   const infoUnit: InformationUnit = generateMockInfoUnit();
   const updatedInfoUnit: InformationUnit = {
