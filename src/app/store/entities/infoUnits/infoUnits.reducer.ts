@@ -53,13 +53,19 @@ const reducer = createReducer(
       selectedInfoUnit: infoUnit,
     }),
   ),
-  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit, removeSelected }) =>
-    adapter.upsertOne(infoUnit, {
+  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit, hideUPVUpdate }) => {
+    if (hideUPVUpdate) {
+      return adapter.upsertOne(infoUnit, {
+        ...state,
+        isInfoUnitUpdating: false,
+      });
+    }
+    return adapter.upsertOne(infoUnit, {
       ...state,
       isInfoUnitUpdating: false,
-      selectedInfoUnit: removeSelected ? null : infoUnit,
-    }),
-  ),
+      selectedInfoUnit: infoUnit,
+    });
+  }),
   on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
     adapter.updateOne(infoUnit, {
       ...state,

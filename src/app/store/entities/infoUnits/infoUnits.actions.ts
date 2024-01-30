@@ -39,7 +39,7 @@ export const InfoUnitUpdate = createAction('[InformationUnits API] Update InfoUn
 
 export const InfoUnitUpdateSuccess = createAction(
   '[InformationUnits API] Update InfoUnit Success',
-  props<{ infoUnit: InformationUnit; removeSelected: boolean; successMessage?: string }>(),
+  props<{ infoUnit: InformationUnit; hideUPVUpdate: boolean; successMessage?: string }>(),
 );
 
 export const InfoUnitUpdateFail = createAction(
