@@ -293,11 +293,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         hiddenOnUpv: true,
       },
       true,
-      this.informationUnits.length === 1,
+      true,
     );
     if (availableInfoUnits.length) {
       this.selectSingleInfoUnit(availableInfoUnits[0]);
+      this.infoUnitFacadeService.updateSelectedInfoUnit(availableInfoUnits[0]);
     } else {
+      this.infoUnitWasChanged = false;
       this.deselectInfoUnit();
       this.infoUnitFacadeService.deleteInfoUnit();
     }
