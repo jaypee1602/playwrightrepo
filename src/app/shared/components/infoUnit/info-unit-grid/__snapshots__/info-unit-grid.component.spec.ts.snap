@@ -2,7 +2,6 @@
 
 exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
-  __ngContext__={[Function Number]}
   _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -16,13 +15,13 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   isSelectionChecking="false"
   isShiftPressed="false"
   lazyMode="false"
-  myScrollContainer={[Function ElementRef]}
+  myScrollContainer={[Function _ElementRef]}
   openChanges={[Function Subject]}
   pageIndex="undefined"
   pageSize="undefined"
   pageSizeOptions={[Function Array]}
   paginate={[Function EventEmitter_]}
-  paginator={[Function MatPaginator]}
+  paginator={[Function _MatPaginator]}
   partnerType={[Function Object]}
   previewMode={[Function EventEmitter_]}
   route={[Function ActivatedRoute]}
@@ -31,7 +30,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   selectMultipleInfoUnits={[Function EventEmitter_]}
   selectedRowIndexes={[Function Array]}
   selection={[Function SelectionModel]}
-  sort={[Function MatSort]}
+  sort={[Function _MatSort]}
   sortDirection=""
   sortProperty=""
   totalElements="undefined"
@@ -43,23 +42,24 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   >
     <table
       aria-label="infoUnit.ariaLabels.list"
-      class="mat-table cdk-table mat-sort columns-padding"
+      class="mat-mdc-table mdc-data-table__table cdk-table mat-sort columns-padding"
       mat-table=""
       matsort=""
       matsortdisableclear=""
       multitemplatedatarows=""
+      ngskiphydration=""
       role="table"
     >
       <thead
         role="rowgroup"
       >
         <tr
-          class="mat-header-row cdk-header-row"
+          class="mat-mdc-header-row mdc-data-table__header-row cdk-header-row"
           mat-header-row=""
           role="row"
         >
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-status mat-column-status mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-status mat-column-status mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="status"
             mat-header-cell=""
             role="columnheader"
@@ -91,22 +91,22 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   </div>
                   <div
                     class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                    style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                    style="transform: translateY(25%); opacity: 0;"
                   >
                     <div
                       class="mat-sort-header-stem"
                     />
                     <div
                       class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                      style="transform:translateY(0px);0:transform;"
+                      style="transform: translateY(0px);"
                     >
                       <div
                         class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                        style="transform:rotate(-45deg);0:transform;"
+                        style="transform: rotate(-45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                        style="transform:rotate(45deg);0:transform;"
+                        style="transform: rotate(45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-middle"
@@ -119,22 +119,23 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 type="filter-alt"
               >
                 <button
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
+                  class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base"
                   mat-icon-button=""
+                  mat-ripple-loader-centered=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-filter-alt"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
+                    class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+                  />
+                  <i
+                    class="mi-filter-alt"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-button>
@@ -142,77 +143,86 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 class="filter-select hidden-select"
               >
                 <mat-form-field
-                  class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
+                  class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-mdc-form-field-has-icon-suffix mat-form-field-no-animations mat-form-field-appearance-fill mat-primary"
                 >
                   <div
-                    class="mat-form-field-wrapper"
+                    class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label"
                   >
                     <div
-                      class="mat-form-field-flex"
+                      class="mat-mdc-form-field-focus-overlay"
+                    />
+                    <div
+                      class="mat-mdc-form-field-flex"
                     >
                       <div
-                        class="mat-form-field-infix"
+                        class="mat-mdc-form-field-infix"
                       >
                         <mat-select
                           aria-autocomplete="none"
                           aria-disabled="false"
                           aria-expanded="false"
-                          aria-haspopup="true"
+                          aria-haspopup="listbox"
                           aria-invalid="false"
                           aria-required="false"
-                          class="mat-select mat-select-empty mat-select-multiple"
+                          class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
+                          ngskiphydration=""
                           panelclass="status-select"
                           role="combobox"
                           tabindex="0"
                         >
                           <div
                             cdk-overlay-origin=""
-                            class="mat-select-trigger"
+                            class="mat-mdc-select-trigger"
                           >
                             <div
-                              class="mat-select-value"
+                              class="mat-mdc-select-value"
                             >
                               <span
-                                class="mat-select-placeholder mat-select-min-line"
+                                class="mat-mdc-select-placeholder mat-mdc-select-min-line"
                               >
                               </span>
                             </div>
                             <div
-                              class="mat-select-arrow-wrapper"
+                              class="mat-mdc-select-arrow-wrapper"
                             >
                               <div
-                                class="mat-select-arrow"
-                              />
+                                class="mat-mdc-select-arrow"
+                              >
+                                <svg
+                                  aria-hidden="true"
+                                  focusable="false"
+                                  height="24px"
+                                  viewBox="0 0 24 24"
+                                  width="24px"
+                                >
+                                  <path
+                                    d="M7 10l5 5 5-5z"
+                                  />
+                                </svg>
+                              </div>
                             </div>
                           </div>
                         </mat-select>
-                        <span
-                          class="mat-form-field-label-wrapper"
-                        >
-                        </span>
                       </div>
                       <div
-                        class="mat-form-field-suffix"
+                        class="mat-mdc-form-field-icon-suffix"
                       />
                     </div>
                     <div
-                      class="mat-form-field-underline"
-                    >
-                      <span
-                        class="mat-form-field-ripple"
-                      />
-                    </div>
+                      class="mdc-line-ripple mdc-line-ripple--deactivating"
+                      matformfieldlineripple=""
+                    />
+                  </div>
+                  <div
+                    class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+                  >
                     <div
-                      class="mat-form-field-subscript-wrapper"
+                      class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                      style="opacity: 1; transform: translateY(0%);"
                     >
                       <div
-                        class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                        style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                      >
-                        <div
-                          class="mat-form-field-hint-spacer"
-                        />
-                      </div>
+                        class="mat-mdc-form-field-hint-spacer"
+                      />
                     </div>
                   </div>
                 </mat-form-field>
@@ -220,7 +230,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </div>
           </th>
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-previewColumn mat-column-previewColumn mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-previewColumn mat-column-previewColumn mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="previewColumn"
             mat-header-cell=""
             role="columnheader"
@@ -234,7 +244,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           </th>
           <th
             aria-sort="none"
-            class="mat-sort-header mat-header-cell cdk-header-cell cdk-column-created mat-column-created mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-sort-header mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-created mat-column-created mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="created"
             mat-header-cell=""
             mat-sort-header=""
@@ -259,22 +269,22 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </div>
               <div
                 class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                style="transform: translateY(25%); opacity: 0;"
               >
                 <div
                   class="mat-sort-header-stem"
                 />
                 <div
                   class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                  style="transform:translateY(0px);0:transform;"
+                  style="transform: translateY(0px);"
                 >
                   <div
                     class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                    style="transform:rotate(-45deg);0:transform;"
+                    style="transform: rotate(-45deg);"
                   />
                   <div
                     class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                    style="transform:rotate(45deg);0:transform;"
+                    style="transform: rotate(45deg);"
                   />
                   <div
                     class="mat-sort-header-pointer-middle"
@@ -284,7 +294,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </div>
           </th>
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-fileData-originalFileName mat-column-fileData-originalFileName mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-fileData-originalFileName mat-column-fileData-originalFileName mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="originalFileName"
             mat-header-cell=""
             role="columnheader"
@@ -297,7 +307,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </span>
           </th>
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-partnerId mat-column-partnerId mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="partnerId"
             mat-header-cell=""
             role="columnheader"
@@ -329,22 +339,22 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   </div>
                   <div
                     class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                    style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                    style="transform: translateY(25%); opacity: 0;"
                   >
                     <div
                       class="mat-sort-header-stem"
                     />
                     <div
                       class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                      style="transform:translateY(0px);0:transform;"
+                      style="transform: translateY(0px);"
                     >
                       <div
                         class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                        style="transform:rotate(-45deg);0:transform;"
+                        style="transform: rotate(-45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                        style="transform:rotate(45deg);0:transform;"
+                        style="transform: rotate(45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-middle"
@@ -357,22 +367,23 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 type="filter-alt"
               >
                 <button
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
+                  class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base"
                   mat-icon-button=""
+                  mat-ripple-loader-centered=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-filter-alt"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
+                    class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+                  />
+                  <i
+                    class="mi-filter-alt"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-button>
@@ -385,103 +396,180 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     class="panel-select"
                   >
                     <mat-form-field
-                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
+                      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                       floatlabel="never"
                     >
                       <div
-                        class="mat-form-field-wrapper"
+                        class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled"
                       >
                         <div
-                          class="mat-form-field-flex"
+                          class="mat-mdc-form-field-focus-overlay"
+                        />
+                        <div
+                          class="mat-mdc-form-field-flex"
                         >
                           <div
-                            class="mat-form-field-infix"
+                            class="mat-mdc-form-field-infix"
                           >
+                            <label
+                              class="mdc-floating-label mat-mdc-floating-label"
+                              matformfieldfloatinglabel=""
+                            >
+                              <mat-label>
+                                views.infoUnitGrid.filters.partner
+                              </mat-label>
+                            </label>
                             <mat-select
                               aria-autocomplete="none"
                               aria-disabled="false"
                               aria-expanded="false"
-                              aria-haspopup="true"
+                              aria-haspopup="listbox"
                               aria-invalid="false"
                               aria-required="false"
-                              class="mat-select mat-select-empty mat-select-multiple"
+                              class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
+                              ngskiphydration=""
                               role="combobox"
                               tabindex="0"
                             >
                               <div
                                 cdk-overlay-origin=""
-                                class="mat-select-trigger"
+                                class="mat-mdc-select-trigger"
                               >
                                 <div
-                                  class="mat-select-value"
+                                  class="mat-mdc-select-value"
                                 >
                                   <span
-                                    class="mat-select-placeholder mat-select-min-line"
+                                    class="mat-mdc-select-placeholder mat-mdc-select-min-line"
                                   >
                                   </span>
                                 </div>
                                 <div
-                                  class="mat-select-arrow-wrapper"
+                                  class="mat-mdc-select-arrow-wrapper"
                                 >
                                   <div
-                                    class="mat-select-arrow"
-                                  />
+                                    class="mat-mdc-select-arrow"
+                                  >
+                                    <svg
+                                      aria-hidden="true"
+                                      focusable="false"
+                                      height="24px"
+                                      viewBox="0 0 24 24"
+                                      width="24px"
+                                    >
+                                      <path
+                                        d="M7 10l5 5 5-5z"
+                                      />
+                                    </svg>
+                                  </div>
                                 </div>
                               </div>
                             </mat-select>
                             <mat-spinner
-                              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
+                              aria-valuemax="100"
+                              aria-valuemin="0"
+                              class="mat-mdc-progress-spinner mdc-circular-progress spinner mat-primary _mat-animation-noopable mdc-circular-progress--indeterminate"
                               mode="indeterminate"
                               role="progressbar"
-                              style="width: 25px; height: 25px;"
+                              style="width: 25px; height: 25px; --mdc-circular-progress-size: 25px; --mdc-circular-progress-active-indicator-width: 25px;"
                               tabindex="-1"
                             >
-                              <svg
+                              <div
                                 aria-hidden="true"
-                                focusable="false"
-                                preserveAspectRatio="xMidYMid meet"
-                                style="width: 25px; height: 25px;"
-                                viewBox="0 0 17.5 17.5"
+                                class="mdc-circular-progress__determinate-container"
                               >
-                                <circle
-                                  cx="50%"
-                                  cy="50%"
-                                  r="7.5"
-                                  style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%; transform-origin: 50% 50%;"
-                                />
-                              </svg>
+                                <svg
+                                  class="mdc-circular-progress__determinate-circle-graphic"
+                                  focusable="false"
+                                  viewBox="0 0 17.5 17.5"
+                                  xmlns="http://www.w3.org/2000/svg"
+                                >
+                                  <circle
+                                    class="mdc-circular-progress__determinate-circle"
+                                    cx="50%"
+                                    cy="50%"
+                                    r="7.5"
+                                    style="stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
+                                  />
+                                </svg>
+                              </div>
+                              <div
+                                aria-hidden="true"
+                                class="mdc-circular-progress__indeterminate-container"
+                              >
+                                <div
+                                  class="mdc-circular-progress__spinner-layer"
+                                >
+                                  <div
+                                    class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-left"
+                                  >
+                                    <svg
+                                      class="mdc-circular-progress__indeterminate-circle-graphic"
+                                      focusable="false"
+                                      viewBox="0 0 17.5 17.5"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="50%"
+                                        cy="50%"
+                                        r="7.5"
+                                        style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                                      />
+                                    </svg>
+                                  </div>
+                                  <div
+                                    class="mdc-circular-progress__gap-patch"
+                                  >
+                                    <svg
+                                      class="mdc-circular-progress__indeterminate-circle-graphic"
+                                      focusable="false"
+                                      viewBox="0 0 17.5 17.5"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="50%"
+                                        cy="50%"
+                                        r="7.5"
+                                        style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                                      />
+                                    </svg>
+                                  </div>
+                                  <div
+                                    class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-right"
+                                  >
+                                    <svg
+                                      class="mdc-circular-progress__indeterminate-circle-graphic"
+                                      focusable="false"
+                                      viewBox="0 0 17.5 17.5"
+                                      xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                      <circle
+                                        cx="50%"
+                                        cy="50%"
+                                        r="7.5"
+                                        style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                                      />
+                                    </svg>
+                                  </div>
+                                </div>
+                              </div>
                             </mat-spinner>
-                            <span
-                              class="mat-form-field-label-wrapper"
-                            >
-                              <label
-                                class="mat-form-field-label mat-empty mat-form-field-empty"
-                              >
-                                <mat-label>
-                                  views.infoUnitGrid.filters.partner
-                                </mat-label>
-                              </label>
-                            </span>
                           </div>
                         </div>
                         <div
-                          class="mat-form-field-underline"
-                        >
-                          <span
-                            class="mat-form-field-ripple"
-                          />
-                        </div>
+                          class="mdc-line-ripple mdc-line-ripple--deactivating"
+                          matformfieldlineripple=""
+                        />
+                      </div>
+                      <div
+                        class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+                      >
                         <div
-                          class="mat-form-field-subscript-wrapper"
+                          class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                          style="opacity: 1; transform: translateY(0%);"
                         >
                           <div
-                            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                          >
-                            <div
-                              class="mat-form-field-hint-spacer"
-                            />
-                          </div>
+                            class="mat-mdc-form-field-hint-spacer"
+                          />
                         </div>
                       </div>
                     </mat-form-field>
@@ -491,7 +579,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </div>
           </th>
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-category mat-column-category mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-category mat-column-category mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="category"
             mat-header-cell=""
             role="columnheader"
@@ -523,22 +611,22 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   </div>
                   <div
                     class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                    style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                    style="transform: translateY(25%); opacity: 0;"
                   >
                     <div
                       class="mat-sort-header-stem"
                     />
                     <div
                       class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                      style="transform:translateY(0px);0:transform;"
+                      style="transform: translateY(0px);"
                     >
                       <div
                         class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                        style="transform:rotate(-45deg);0:transform;"
+                        style="transform: rotate(-45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                        style="transform:rotate(45deg);0:transform;"
+                        style="transform: rotate(45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-middle"
@@ -551,22 +639,23 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 type="filter-alt"
               >
                 <button
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
+                  class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base"
                   mat-icon-button=""
+                  mat-ripple-loader-centered=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-filter-alt"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
+                    class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+                  />
+                  <i
+                    class="mi-filter-alt"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-button>
@@ -577,99 +666,99 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="ng-untouched ng-pristine ng-valid"
                 >
                   <mat-form-field
-                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
+                    class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
                   >
                     <div
-                      class="mat-form-field-wrapper"
+                      class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"
                     >
                       <div
-                        class="mat-form-field-flex"
+                        class="mat-mdc-form-field-flex"
                       >
                         <div
-                          class="mat-form-field-outline"
+                          class="mdc-notched-outline mdc-notched-outline--upgraded"
+                          matformfieldnotchedoutline=""
                         >
                           <div
-                            class="mat-form-field-outline-start"
+                            class="mdc-notched-outline__leading"
                           />
                           <div
-                            class="mat-form-field-outline-gap"
-                          />
-                          <div
-                            class="mat-form-field-outline-end"
-                          />
-                        </div>
-                        <div
-                          class="mat-form-field-outline mat-form-field-outline-thick"
-                        >
-                          <div
-                            class="mat-form-field-outline-start"
-                          />
-                          <div
-                            class="mat-form-field-outline-gap"
-                          />
-                          <div
-                            class="mat-form-field-outline-end"
-                          />
-                        </div>
-                        <div
-                          class="mat-form-field-infix"
-                        >
-                          <mat-select
-                            aria-autocomplete="none"
-                            aria-disabled="false"
-                            aria-expanded="false"
-                            aria-haspopup="true"
-                            aria-invalid="false"
-                            aria-required="false"
-                            class="mat-select mat-select-empty mat-select-multiple"
-                            role="combobox"
-                            tabindex="0"
-                          >
-                            <div
-                              cdk-overlay-origin=""
-                              class="mat-select-trigger"
-                            >
-                              <div
-                                class="mat-select-value"
-                              >
-                                <span
-                                  class="mat-select-placeholder mat-select-min-line"
-                                >
-                                </span>
-                              </div>
-                              <div
-                                class="mat-select-arrow-wrapper"
-                              >
-                                <div
-                                  class="mat-select-arrow"
-                                />
-                              </div>
-                            </div>
-                          </mat-select>
-                          <span
-                            class="mat-form-field-label-wrapper"
+                            class="mdc-notched-outline__notch"
                           >
                             <label
-                              class="mat-form-field-label mat-empty mat-form-field-empty"
+                              class="mdc-floating-label mat-mdc-floating-label"
+                              matformfieldfloatinglabel=""
+                              style="transition-duration: 0s;"
                             >
                               <mat-label>
                                 Filter by category
                               </mat-label>
                             </label>
-                          </span>
-                        </div>
-                      </div>
-                      <div
-                        class="mat-form-field-subscript-wrapper"
-                      >
-                        <div
-                          class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                        >
+                          </div>
                           <div
-                            class="mat-form-field-hint-spacer"
+                            class="mdc-notched-outline__trailing"
                           />
                         </div>
+                        <div
+                          class="mat-mdc-form-field-infix"
+                        >
+                          <mat-select
+                            aria-autocomplete="none"
+                            aria-disabled="false"
+                            aria-expanded="false"
+                            aria-haspopup="listbox"
+                            aria-invalid="false"
+                            aria-required="false"
+                            class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
+                            ngskiphydration=""
+                            role="combobox"
+                            tabindex="0"
+                          >
+                            <div
+                              cdk-overlay-origin=""
+                              class="mat-mdc-select-trigger"
+                            >
+                              <div
+                                class="mat-mdc-select-value"
+                              >
+                                <span
+                                  class="mat-mdc-select-placeholder mat-mdc-select-min-line"
+                                >
+                                </span>
+                              </div>
+                              <div
+                                class="mat-mdc-select-arrow-wrapper"
+                              >
+                                <div
+                                  class="mat-mdc-select-arrow"
+                                >
+                                  <svg
+                                    aria-hidden="true"
+                                    focusable="false"
+                                    height="24px"
+                                    viewBox="0 0 24 24"
+                                    width="24px"
+                                  >
+                                    <path
+                                      d="M7 10l5 5 5-5z"
+                                    />
+                                  </svg>
+                                </div>
+                              </div>
+                            </div>
+                          </mat-select>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+                    >
+                      <div
+                        class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                        style="opacity: 1; transform: translateY(0%);"
+                      >
+                        <div
+                          class="mat-mdc-form-field-hint-spacer"
+                        />
                       </div>
                     </div>
                   </mat-form-field>
@@ -678,7 +767,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </div>
           </th>
           <th
-            class="mat-header-cell cdk-header-cell cdk-column-refObjectId mat-column-refObjectId mat-table-sticky mat-table-sticky-border-elem-top"
+            class="mat-mdc-header-cell mdc-data-table__header-cell cdk-header-cell cdk-column-refObjectId mat-column-refObjectId mat-mdc-table-sticky mat-mdc-table-sticky-border-elem-top"
             id="refObjectId"
             mat-header-cell=""
             role="columnheader"
@@ -710,22 +799,22 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   </div>
                   <div
                     class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition"
-                    style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                    style="transform: translateY(25%); opacity: 0;"
                   >
                     <div
                       class="mat-sort-header-stem"
                     />
                     <div
                       class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
-                      style="transform:translateY(0px);0:transform;"
+                      style="transform: translateY(0px);"
                     >
                       <div
                         class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
-                        style="transform:rotate(-45deg);0:transform;"
+                        style="transform: rotate(-45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
-                        style="transform:rotate(45deg);0:transform;"
+                        style="transform: rotate(45deg);"
                       />
                       <div
                         class="mat-sort-header-pointer-middle"
@@ -738,22 +827,23 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 type="filter-alt"
               >
                 <button
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
+                  class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base"
                   mat-icon-button=""
+                  mat-ripple-loader-centered=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-filter-alt"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
+                    class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+                  />
+                  <i
+                    class="mi-filter-alt"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-button>
@@ -765,81 +855,91 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   <div>
                     <mat-form-field
-                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
+                      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                       hiderequiredmarker=""
                     >
                       <div
-                        class="mat-form-field-wrapper"
+                        class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled"
                       >
                         <div
-                          class="mat-form-field-flex"
+                          class="mat-mdc-form-field-focus-overlay"
+                        />
+                        <div
+                          class="mat-mdc-form-field-flex"
                         >
                           <div
-                            class="mat-form-field-infix"
+                            class="mat-mdc-form-field-infix"
                           >
+                            <label
+                              class="mdc-floating-label mat-mdc-floating-label"
+                              matformfieldfloatinglabel=""
+                            >
+                              <mat-label>
+                                Filter by refObject
+                              </mat-label>
+                            </label>
                             <mat-select
                               aria-autocomplete="none"
                               aria-disabled="false"
                               aria-expanded="false"
-                              aria-haspopup="true"
+                              aria-haspopup="listbox"
                               aria-invalid="false"
                               aria-required="false"
-                              class="mat-select mat-select-empty mat-select-multiple"
+                              class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
+                              ngskiphydration=""
                               role="combobox"
                               tabindex="0"
                             >
                               <div
                                 cdk-overlay-origin=""
-                                class="mat-select-trigger"
+                                class="mat-mdc-select-trigger"
                               >
                                 <div
-                                  class="mat-select-value"
+                                  class="mat-mdc-select-value"
                                 >
                                   <span
-                                    class="mat-select-placeholder mat-select-min-line"
+                                    class="mat-mdc-select-placeholder mat-mdc-select-min-line"
                                   >
                                   </span>
                                 </div>
                                 <div
-                                  class="mat-select-arrow-wrapper"
+                                  class="mat-mdc-select-arrow-wrapper"
                                 >
                                   <div
-                                    class="mat-select-arrow"
-                                  />
+                                    class="mat-mdc-select-arrow"
+                                  >
+                                    <svg
+                                      aria-hidden="true"
+                                      focusable="false"
+                                      height="24px"
+                                      viewBox="0 0 24 24"
+                                      width="24px"
+                                    >
+                                      <path
+                                        d="M7 10l5 5 5-5z"
+                                      />
+                                    </svg>
+                                  </div>
                                 </div>
                               </div>
                             </mat-select>
-                            <span
-                              class="mat-form-field-label-wrapper"
-                            >
-                              <label
-                                class="mat-form-field-label mat-empty mat-form-field-empty"
-                              >
-                                <mat-label>
-                                  Filter by refObject
-                                </mat-label>
-                              </label>
-                            </span>
                           </div>
                         </div>
                         <div
-                          class="mat-form-field-underline"
-                        >
-                          <span
-                            class="mat-form-field-ripple"
-                          />
-                        </div>
+                          class="mdc-line-ripple mdc-line-ripple--deactivating"
+                          matformfieldlineripple=""
+                        />
+                      </div>
+                      <div
+                        class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+                      >
                         <div
-                          class="mat-form-field-subscript-wrapper"
+                          class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                          style="opacity: 1; transform: translateY(0%);"
                         >
                           <div
-                            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                          >
-                            <div
-                              class="mat-form-field-hint-spacer"
-                            />
-                          </div>
+                            class="mat-mdc-form-field-hint-spacer"
+                          />
                         </div>
                       </div>
                     </mat-form-field>
@@ -851,226 +951,257 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </tr>
       </thead>
       <tbody
+        class="mdc-data-table__content"
         role="rowgroup"
       >
       </tbody>
       <tfoot
-        class="mat-table-sticky"
+        class="mat-mdc-table-sticky"
         role="rowgroup"
         style="display: none; bottom: 0px; z-index: 10;"
       >
       </tfoot>
     </table>
     <mat-paginator
-      class="mat-paginator"
+      class="mat-mdc-paginator"
       role="group"
       showfirstlastbuttons=""
     >
       <div
-        class="mat-paginator-outer-container"
+        class="mat-mdc-paginator-outer-container"
       >
         <div
-          class="mat-paginator-container"
+          class="mat-mdc-paginator-container"
         >
           <div
-            class="mat-paginator-page-size"
+            class="mat-mdc-paginator-page-size"
           >
             <div
-              class="mat-paginator-page-size-label"
+              class="mat-mdc-paginator-page-size-label"
             >
                Items per page: 
             </div>
             <mat-form-field
-              class="mat-form-field mat-paginator-page-size-select mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
+              class="mat-mdc-form-field mat-mdc-paginator-page-size-select mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary"
             >
               <div
-                class="mat-form-field-wrapper"
+                class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--no-label"
               >
                 <div
-                  class="mat-form-field-flex"
+                  class="mat-mdc-form-field-flex"
                 >
                   <div
-                    class="mat-form-field-infix"
+                    class="mdc-notched-outline mdc-notched-outline--no-label"
+                    matformfieldnotchedoutline=""
+                  >
+                    <div
+                      class="mdc-notched-outline__leading"
+                    />
+                    <div
+                      class="mdc-notched-outline__notch"
+                    >
+                    </div>
+                    <div
+                      class="mdc-notched-outline__trailing"
+                    />
+                  </div>
+                  <div
+                    class="mat-mdc-form-field-infix"
                   >
                     <mat-select
                       aria-autocomplete="none"
                       aria-disabled="false"
                       aria-expanded="false"
-                      aria-haspopup="true"
+                      aria-haspopup="listbox"
                       aria-invalid="false"
-                      aria-label="Items per page:"
                       aria-required="false"
-                      class="mat-select mat-select-empty"
+                      class="mat-mdc-select mat-mdc-select-empty"
+                      hidesingleselectionindicator=""
+                      ngskiphydration=""
                       role="combobox"
                       tabindex="0"
                     >
                       <div
                         cdk-overlay-origin=""
-                        class="mat-select-trigger"
+                        class="mat-mdc-select-trigger"
                       >
                         <div
-                          class="mat-select-value"
+                          class="mat-mdc-select-value"
                         >
                           <span
-                            class="mat-select-placeholder mat-select-min-line"
+                            class="mat-mdc-select-placeholder mat-mdc-select-min-line"
                           >
                           </span>
                         </div>
                         <div
-                          class="mat-select-arrow-wrapper"
+                          class="mat-mdc-select-arrow-wrapper"
                         >
                           <div
-                            class="mat-select-arrow"
-                          />
+                            class="mat-mdc-select-arrow"
+                          >
+                            <svg
+                              aria-hidden="true"
+                              focusable="false"
+                              height="24px"
+                              viewBox="0 0 24 24"
+                              width="24px"
+                            >
+                              <path
+                                d="M7 10l5 5 5-5z"
+                              />
+                            </svg>
+                          </div>
                         </div>
                       </div>
                     </mat-select>
-                    <span
-                      class="mat-form-field-label-wrapper"
-                    >
-                    </span>
                   </div>
                 </div>
+              </div>
+              <div
+                class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+              >
                 <div
-                  class="mat-form-field-underline"
-                >
-                  <span
-                    class="mat-form-field-ripple"
-                  />
-                </div>
-                <div
-                  class="mat-form-field-subscript-wrapper"
+                  class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                  style="opacity: 1; transform: translateY(0%);"
                 >
                   <div
-                    class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                    style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                  >
-                    <div
-                      class="mat-form-field-hint-spacer"
-                    />
-                  </div>
+                    class="mat-mdc-form-field-hint-spacer"
+                  />
                 </div>
               </div>
             </mat-form-field>
           </div>
           <div
-            class="mat-paginator-range-actions"
+            class="mat-mdc-paginator-range-actions"
           >
             <div
-              class="mat-paginator-range-label"
+              aria-live="polite"
+              class="mat-mdc-paginator-range-label"
             >
                0 of 0 
             </div>
             <button
               aria-label="First page"
-              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-first mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-first mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
               disabled="true"
               mat-icon-button=""
+              mat-ripple-loader-centered=""
+              mat-ripple-loader-class-name="mat-mdc-button-ripple"
+              mat-ripple-loader-disabled=""
+              mat-ripple-loader-uninitialized=""
               type="button"
             >
               <span
-                class="mat-button-wrapper"
+                class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+              />
+              <svg
+                aria-hidden="true"
+                class="mat-mdc-paginator-icon"
+                focusable="false"
+                viewBox="0 0 24 24"
               >
-                <svg
-                  class="mat-paginator-icon"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"
-                  />
-                </svg>
-              </span>
+                <path
+                  d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6 6 6zM6 6h2v12H6z"
+                />
+              </svg>
               <span
-                class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                matripple=""
+                class="mat-mdc-focus-indicator"
               />
               <span
-                class="mat-button-focus-overlay"
+                class="mat-mdc-button-touch-target"
               />
             </button>
             <button
               aria-label="Previous page"
-              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-previous mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-previous mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
               disabled="true"
               mat-icon-button=""
+              mat-ripple-loader-centered=""
+              mat-ripple-loader-class-name="mat-mdc-button-ripple"
+              mat-ripple-loader-disabled=""
+              mat-ripple-loader-uninitialized=""
               type="button"
             >
               <span
-                class="mat-button-wrapper"
+                class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+              />
+              <svg
+                aria-hidden="true"
+                class="mat-mdc-paginator-icon"
+                focusable="false"
+                viewBox="0 0 24 24"
               >
-                <svg
-                  class="mat-paginator-icon"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"
-                  />
-                </svg>
-              </span>
+                <path
+                  d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"
+                />
+              </svg>
               <span
-                class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                matripple=""
+                class="mat-mdc-focus-indicator"
               />
               <span
-                class="mat-button-focus-overlay"
+                class="mat-mdc-button-touch-target"
               />
             </button>
             <button
               aria-label="Next page"
-              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-next mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-next mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
               disabled="true"
               mat-icon-button=""
+              mat-ripple-loader-centered=""
+              mat-ripple-loader-class-name="mat-mdc-button-ripple"
+              mat-ripple-loader-disabled=""
+              mat-ripple-loader-uninitialized=""
               type="button"
             >
               <span
-                class="mat-button-wrapper"
+                class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+              />
+              <svg
+                aria-hidden="true"
+                class="mat-mdc-paginator-icon"
+                focusable="false"
+                viewBox="0 0 24 24"
               >
-                <svg
-                  class="mat-paginator-icon"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
-                  />
-                </svg>
-              </span>
+                <path
+                  d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+                />
+              </svg>
               <span
-                class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                matripple=""
+                class="mat-mdc-focus-indicator"
               />
               <span
-                class="mat-button-focus-overlay"
+                class="mat-mdc-button-touch-target"
               />
             </button>
             <button
               aria-label="Last page"
-              class="mat-focus-indicator mat-tooltip-trigger mat-paginator-navigation-last mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
+              class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-last mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
               disabled="true"
               mat-icon-button=""
+              mat-ripple-loader-centered=""
+              mat-ripple-loader-class-name="mat-mdc-button-ripple"
+              mat-ripple-loader-disabled=""
+              mat-ripple-loader-uninitialized=""
               type="button"
             >
               <span
-                class="mat-button-wrapper"
+                class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+              />
+              <svg
+                aria-hidden="true"
+                class="mat-mdc-paginator-icon"
+                focusable="false"
+                viewBox="0 0 24 24"
               >
-                <svg
-                  class="mat-paginator-icon"
-                  focusable="false"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"
-                  />
-                </svg>
-              </span>
+                <path
+                  d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z"
+                />
+              </svg>
               <span
-                class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                matripple=""
+                class="mat-mdc-focus-indicator"
               />
               <span
-                class="mat-button-focus-overlay"
+                class="mat-mdc-button-touch-target"
               />
             </button>
           </div>

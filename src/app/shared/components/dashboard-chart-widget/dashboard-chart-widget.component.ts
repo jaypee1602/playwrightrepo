@@ -33,7 +33,10 @@ export class DashboardChartWidgetComponent implements OnInit, OnChanges {
 
   readonly currentYear = this.utilsService.currentYearAsNumber();
 
-  constructor(private utilsService: UtilsService, private router: Router) {}
+  constructor(
+    private utilsService: UtilsService,
+    private router: Router,
+  ) {}
 
   public ngOnInit(): void {
     this.lineChartOptions = LINE_CHART_OPTION;

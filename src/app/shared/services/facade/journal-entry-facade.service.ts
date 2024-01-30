@@ -29,7 +29,10 @@ declare interface JournalEntryQueryDescriptor {
   providedIn: 'root',
 })
 export class JournalEntryFacadeService {
-  constructor(private store: Store<State>, private journalEntryApiService: JournalEntriesApiService) {}
+  constructor(
+    private store: Store<State>,
+    private journalEntryApiService: JournalEntriesApiService,
+  ) {}
 
   public isJournalEntriesLoading(): Observable<boolean> {
     return this.store.select(getJournalEntriesIsLoading);

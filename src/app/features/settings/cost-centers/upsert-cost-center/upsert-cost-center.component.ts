@@ -34,7 +34,10 @@ export class UpsertCostCenterComponent {
 
   @Output() resetForm = new EventEmitter();
 
-  constructor(private fb: FormBuilder, private store: Store<State>) {
+  constructor(
+    private fb: FormBuilder,
+    private store: Store<State>,
+  ) {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],

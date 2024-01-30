@@ -13,7 +13,10 @@ export class ConfirmDialogService {
 
   private cancelButtonLabel = 'views.dialogues.cancelButtonLabel';
 
-  constructor(private dialog: MatDialog, private translateService: TranslateService) {}
+  constructor(
+    private dialog: MatDialog,
+    private translateService: TranslateService,
+  ) {}
 
   open(
     title: string,

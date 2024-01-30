@@ -40,5 +40,8 @@ export class CashBooksEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private cashBookApiService: CashBookApiService) {}
+  constructor(
+    private actions$: Actions,
+    private cashBookApiService: CashBookApiService,
+  ) {}
 }

@@ -50,7 +50,10 @@ export class PaymentMethodSelectContainer {
 
   @ViewChild(PaymentMethodSelectComponent) public paymentMethodSelectComponent: PaymentMethodSelectComponent;
 
-  constructor(private fb: FormBuilder, private store: Store<State>) {
+  constructor(
+    private fb: FormBuilder,
+    private store: Store<State>,
+  ) {
     this.getBankAccounts();
     this._formGroup = this.fb.group({
       paymentAccount: [''],

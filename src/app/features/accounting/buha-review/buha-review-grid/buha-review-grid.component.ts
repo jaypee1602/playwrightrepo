@@ -53,7 +53,7 @@ export class BuhaReviewGridComponent {
           ({
             ...item,
             key: item.startDate + item.endDate,
-          } as DateListItem),
+          }) as DateListItem,
       );
       const keysList = mappedList.map((item) => item.key);
 

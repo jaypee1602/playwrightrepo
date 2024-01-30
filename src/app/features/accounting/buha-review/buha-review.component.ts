@@ -58,7 +58,10 @@ export class BuhaReviewComponent implements OnInit {
 
   subscribedToRefObject: number[] = [];
 
-  constructor(private store: Store<State>, private utilsService: UtilsService) {
+  constructor(
+    private store: Store<State>,
+    private utilsService: UtilsService,
+  ) {
     this.calculateDatesRange();
   }
 

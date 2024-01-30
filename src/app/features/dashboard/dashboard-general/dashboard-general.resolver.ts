@@ -9,7 +9,10 @@ import { AMOUNT_WIN } from '../dashboard.constants';
   providedIn: 'root',
 })
 export class DasboardGeneralResolver implements Resolve<boolean> {
-  constructor(private refObjectFacadeService: RefObjectService, private utilsService: UtilsService) {}
+  constructor(
+    private refObjectFacadeService: RefObjectService,
+    private utilsService: UtilsService,
+  ) {}
 
   public resolve(): Observable<boolean> {
     const endDate = this.utilsService.dateToStringOfYearAndMonthAndDay(this.utilsService.today());

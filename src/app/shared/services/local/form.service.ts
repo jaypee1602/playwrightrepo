@@ -50,8 +50,8 @@ export class FormService {
         isManualBooking
           ? Validators.required
           : isUPV
-          ? this.utils.getConditionalRequiredValidator('konto')
-          : null,
+            ? this.utils.getConditionalRequiredValidator('konto')
+            : null,
       ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
       taxBookingAccountId: [null],

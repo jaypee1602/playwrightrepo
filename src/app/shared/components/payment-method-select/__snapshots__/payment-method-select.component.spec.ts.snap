@@ -2,7 +2,6 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -16,7 +15,6 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -30,84 +28,94 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     class="ng-untouched ng-pristine ng-valid"
   >
     <mat-form-field
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
     >
       <div
-        class="mat-form-field-wrapper"
+        class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled"
       >
         <div
-          class="mat-form-field-flex"
+          class="mat-mdc-form-field-focus-overlay"
+        />
+        <div
+          class="mat-mdc-form-field-flex"
         >
           <div
-            class="mat-form-field-infix"
+            class="mat-mdc-form-field-infix"
           >
+            <label
+              class="mdc-floating-label mat-mdc-floating-label"
+              matformfieldfloatinglabel=""
+            >
+              <mat-label
+                translate=""
+              >
+                views.payment.selectPaymentAccounts
+              </mat-label>
+            </label>
             <mat-select
               aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
-              aria-haspopup="true"
+              aria-haspopup="listbox"
               aria-invalid="false"
               aria-required="false"
-              class="mat-select mat-tooltip-trigger mat-select-empty ng-untouched ng-pristine ng-valid"
+              class="mat-mdc-select mat-mdc-tooltip-trigger mat-mdc-select-empty ng-untouched ng-pristine ng-valid"
               formcontrolname="paymentAccount"
               mattooltipposition="above"
+              ngskiphydration=""
               role="combobox"
               tabindex="0"
             >
               <div
                 cdk-overlay-origin=""
-                class="mat-select-trigger"
+                class="mat-mdc-select-trigger"
               >
                 <div
-                  class="mat-select-value"
+                  class="mat-mdc-select-value"
                 >
                   <span
-                    class="mat-select-placeholder mat-select-min-line"
+                    class="mat-mdc-select-placeholder mat-mdc-select-min-line"
                   >
                   </span>
                 </div>
                 <div
-                  class="mat-select-arrow-wrapper"
+                  class="mat-mdc-select-arrow-wrapper"
                 >
                   <div
-                    class="mat-select-arrow"
-                  />
+                    class="mat-mdc-select-arrow"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      focusable="false"
+                      height="24px"
+                      viewBox="0 0 24 24"
+                      width="24px"
+                    >
+                      <path
+                        d="M7 10l5 5 5-5z"
+                      />
+                    </svg>
+                  </div>
                 </div>
               </div>
             </mat-select>
-            <span
-              class="mat-form-field-label-wrapper"
-            >
-              <label
-                class="mat-form-field-label mat-empty mat-form-field-empty"
-              >
-                <mat-label
-                  translate=""
-                >
-                  views.payment.selectPaymentAccounts
-                </mat-label>
-              </label>
-            </span>
           </div>
         </div>
         <div
-          class="mat-form-field-underline"
-        >
-          <span
-            class="mat-form-field-ripple"
-          />
-        </div>
+          class="mdc-line-ripple mdc-line-ripple--deactivating"
+          matformfieldlineripple=""
+        />
+      </div>
+      <div
+        class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+      >
         <div
-          class="mat-form-field-subscript-wrapper"
+          class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+          style="opacity: 1; transform: translateY(0%);"
         >
           <div
-            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-          >
-            <div
-              class="mat-form-field-hint-spacer"
-            />
-          </div>
+            class="mat-mdc-form-field-hint-spacer"
+          />
         </div>
       </div>
     </mat-form-field>
@@ -117,7 +125,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function Number]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}

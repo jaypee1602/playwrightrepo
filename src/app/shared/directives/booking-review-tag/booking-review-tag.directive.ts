@@ -27,7 +27,10 @@ export class BookingReviewTagDirective implements OnChanges {
 
   @HostBinding('style.background') background;
 
-  constructor(private elementRef: ElementRef, private translateService: TranslateService) {}
+  constructor(
+    private elementRef: ElementRef,
+    private translateService: TranslateService,
+  ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
     this.background = this.generateReviewTag(changes?.reviewTag?.currentValue)?.color;

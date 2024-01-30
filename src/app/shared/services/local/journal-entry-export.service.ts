@@ -17,7 +17,10 @@ export class JournalEntryExportService {
 
   isLoading$: Observable<boolean> = null;
 
-  constructor(private languageService: LanguageService, private store: Store<State>) {
+  constructor(
+    private languageService: LanguageService,
+    private store: Store<State>,
+  ) {
     this.isLoading$ = this.store.select(getJournalEntriesExportContainersIsLoading);
     this.store
       .select(getJournalEntriesExportContainers)

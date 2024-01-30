@@ -20,7 +20,10 @@ export class CostCenterDialogComponent {
 
   @Output() createCostCenter = new EventEmitter<Partial<CostCenter>>();
 
-  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public refObjectId: number, private store: Store<State>) {}
+  constructor(
+    @Optional() @Inject(MAT_DIALOG_DATA) public refObjectId: number,
+    private store: Store<State>,
+  ) {}
 
   onSave(): void {
     this.createCostCenter.emit({ isCostCenter1: this.isCostCenter1, name: this.costCenterName });

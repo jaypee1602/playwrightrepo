@@ -15,7 +15,10 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class ErrorsInterceptor implements HttpInterceptor {
-  constructor(private notificationService: NotificationService, private translate: TranslateService) {}
+  constructor(
+    private notificationService: NotificationService,
+    private translate: TranslateService,
+  ) {}
 
   intercept<T>(req: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     return next.handle(req).pipe(

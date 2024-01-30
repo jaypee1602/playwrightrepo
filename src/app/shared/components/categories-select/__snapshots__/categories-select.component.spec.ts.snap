@@ -2,13 +2,12 @@
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=false 1`] = `
 <do-categories-select
-  __ngContext__={[Function Number]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
   isHorizontalFields="false"
-  select={[Function MatSelect]}
+  select={[Function _MatSelect]}
   selectCategory={[Function EventEmitter_]}
   selectSubCategory={[Function EventEmitter_]}
   subCategories={[Function Array]}
@@ -19,105 +18,105 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
     <div>
       <mat-form-field
         appearance="outline"
-        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-valid _mat-animation-noopable mat-form-field-should-float ng-dirty"
+        class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
         hiderequiredmarker=""
       >
         <div
-          class="mat-form-field-wrapper"
+          class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"
         >
           <div
-            class="mat-form-field-flex"
+            class="mat-mdc-form-field-flex"
           >
             <div
-              class="mat-form-field-outline"
+              class="mdc-notched-outline mdc-notched-outline--upgraded mdc-notched-outline--notched"
+              matformfieldnotchedoutline=""
             >
               <div
-                class="mat-form-field-outline-start"
+                class="mdc-notched-outline__leading"
               />
               <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-outline mat-form-field-outline-thick"
-            >
-              <div
-                class="mat-form-field-outline-start"
-              />
-              <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-infix"
-            >
-              <mat-select
-                aria-autocomplete="none"
-                aria-disabled="false"
-                aria-expanded="false"
-                aria-haspopup="true"
-                aria-invalid="false"
-                aria-required="false"
-                class="mat-select ng-untouched ng-valid ng-dirty"
-                formcontrolname="category"
-                role="combobox"
-                tabindex="0"
-              >
-                <div
-                  cdk-overlay-origin=""
-                  class="mat-select-trigger"
-                >
-                  <div
-                    class="mat-select-value"
-                  >
-                    <span
-                      class="mat-select-value-text"
-                    >
-                      <span
-                        class="mat-select-min-line"
-                      >
-                      </span>
-                    </span>
-                  </div>
-                  <div
-                    class="mat-select-arrow-wrapper"
-                  >
-                    <div
-                      class="mat-select-arrow"
-                    />
-                  </div>
-                </div>
-              </mat-select>
-              <span
-                class="mat-form-field-label-wrapper"
+                class="mdc-notched-outline__notch"
               >
                 <label
-                  class="mat-form-field-label"
+                  class="mdc-floating-label mat-mdc-floating-label mdc-floating-label--float-above"
+                  matformfieldfloatinglabel=""
+                  style="transition-duration: 0s;"
                 >
                   <mat-label>
                     views.categorySelect.categoryLabel
                   </mat-label>
                 </label>
-              </span>
-            </div>
-          </div>
-          <div
-            class="mat-form-field-subscript-wrapper"
-          >
-            <div
-              class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-            >
+              </div>
               <div
-                class="mat-form-field-hint-spacer"
+                class="mdc-notched-outline__trailing"
               />
             </div>
+            <div
+              class="mat-mdc-form-field-infix"
+            >
+              <mat-select
+                aria-autocomplete="none"
+                aria-disabled="false"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-invalid="false"
+                aria-required="false"
+                class="mat-mdc-select ng-untouched ng-valid ng-dirty"
+                formcontrolname="category"
+                ngskiphydration=""
+                role="combobox"
+                tabindex="0"
+              >
+                <div
+                  cdk-overlay-origin=""
+                  class="mat-mdc-select-trigger"
+                >
+                  <div
+                    class="mat-mdc-select-value"
+                  >
+                    <span
+                      class="mat-mdc-select-value-text"
+                    >
+                      <span
+                        class="mat-mdc-select-min-line"
+                      >
+                      </span>
+                    </span>
+                  </div>
+                  <div
+                    class="mat-mdc-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-mdc-select-arrow"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        height="24px"
+                        viewBox="0 0 24 24"
+                        width="24px"
+                      >
+                        <path
+                          d="M7 10l5 5 5-5z"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </mat-select>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+        >
+          <div
+            class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+            style="opacity: 1; transform: translateY(0%);"
+          >
+            <div
+              class="mat-mdc-form-field-hint-spacer"
+            />
           </div>
         </div>
       </mat-form-field>
@@ -128,13 +127,12 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=true 1`] = `
 <do-categories-select
-  __ngContext__={[Function Number]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
   isHorizontalFields={[Function Boolean]}
-  select={[Function MatSelect]}
+  select={[Function _MatSelect]}
   selectCategory={[Function EventEmitter_]}
   selectSubCategory={[Function EventEmitter_]}
   subCategories={[Function Array]}
@@ -147,105 +145,105 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
     >
       <mat-form-field
         appearance="outline"
-        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-valid _mat-animation-noopable mat-form-field-should-float ng-dirty"
+        class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
         hiderequiredmarker=""
       >
         <div
-          class="mat-form-field-wrapper"
+          class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"
         >
           <div
-            class="mat-form-field-flex"
+            class="mat-mdc-form-field-flex"
           >
             <div
-              class="mat-form-field-outline"
+              class="mdc-notched-outline mdc-notched-outline--upgraded mdc-notched-outline--notched"
+              matformfieldnotchedoutline=""
             >
               <div
-                class="mat-form-field-outline-start"
+                class="mdc-notched-outline__leading"
               />
               <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-outline mat-form-field-outline-thick"
-            >
-              <div
-                class="mat-form-field-outline-start"
-              />
-              <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-infix"
-            >
-              <mat-select
-                aria-autocomplete="none"
-                aria-disabled="false"
-                aria-expanded="false"
-                aria-haspopup="true"
-                aria-invalid="false"
-                aria-required="false"
-                class="mat-select ng-untouched ng-valid ng-dirty"
-                formcontrolname="category"
-                role="combobox"
-                tabindex="0"
-              >
-                <div
-                  cdk-overlay-origin=""
-                  class="mat-select-trigger"
-                >
-                  <div
-                    class="mat-select-value"
-                  >
-                    <span
-                      class="mat-select-value-text"
-                    >
-                      <span
-                        class="mat-select-min-line"
-                      >
-                      </span>
-                    </span>
-                  </div>
-                  <div
-                    class="mat-select-arrow-wrapper"
-                  >
-                    <div
-                      class="mat-select-arrow"
-                    />
-                  </div>
-                </div>
-              </mat-select>
-              <span
-                class="mat-form-field-label-wrapper"
+                class="mdc-notched-outline__notch"
               >
                 <label
-                  class="mat-form-field-label"
+                  class="mdc-floating-label mat-mdc-floating-label mdc-floating-label--float-above"
+                  matformfieldfloatinglabel=""
+                  style="transition-duration: 0s;"
                 >
                   <mat-label>
                     views.categorySelect.categoryLabel
                   </mat-label>
                 </label>
-              </span>
-            </div>
-          </div>
-          <div
-            class="mat-form-field-subscript-wrapper"
-          >
-            <div
-              class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-            >
+              </div>
               <div
-                class="mat-form-field-hint-spacer"
+                class="mdc-notched-outline__trailing"
               />
             </div>
+            <div
+              class="mat-mdc-form-field-infix"
+            >
+              <mat-select
+                aria-autocomplete="none"
+                aria-disabled="false"
+                aria-expanded="false"
+                aria-haspopup="listbox"
+                aria-invalid="false"
+                aria-required="false"
+                class="mat-mdc-select ng-untouched ng-valid ng-dirty"
+                formcontrolname="category"
+                ngskiphydration=""
+                role="combobox"
+                tabindex="0"
+              >
+                <div
+                  cdk-overlay-origin=""
+                  class="mat-mdc-select-trigger"
+                >
+                  <div
+                    class="mat-mdc-select-value"
+                  >
+                    <span
+                      class="mat-mdc-select-value-text"
+                    >
+                      <span
+                        class="mat-mdc-select-min-line"
+                      >
+                      </span>
+                    </span>
+                  </div>
+                  <div
+                    class="mat-mdc-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-mdc-select-arrow"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        height="24px"
+                        viewBox="0 0 24 24"
+                        width="24px"
+                      >
+                        <path
+                          d="M7 10l5 5 5-5z"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </mat-select>
+            </div>
+          </div>
+        </div>
+        <div
+          class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+        >
+          <div
+            class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+            style="opacity: 1; transform: translateY(0%);"
+          >
+            <div
+              class="mat-mdc-form-field-hint-spacer"
+            />
           </div>
         </div>
       </mat-form-field>

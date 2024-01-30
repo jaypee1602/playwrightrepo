@@ -28,7 +28,10 @@ export class CostCentersComponent {
 
   selectedRefObjectId: number;
 
-  constructor(private store: Store<State>, private confirmDialogService: ConfirmDialogService) {}
+  constructor(
+    private store: Store<State>,
+    private confirmDialogService: ConfirmDialogService,
+  ) {}
 
   handleSelectRefObject(refObjectId: number): void {
     this.onResetForm();

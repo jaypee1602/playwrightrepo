@@ -2,21 +2,20 @@
 
 exports[`CardViewComponent should match snapshot with title 1`] = `
 <do-card-view
-  __ngContext__={[Function Number]}
   newWidget="false"
   title={[Function String]}
 >
   <mat-card
-    class="mat-card mat-focus-indicator _mat-animation-noopable"
+    class="mat-mdc-card mdc-card"
   >
     <mat-card-header
-      class="mat-card-header"
+      class="mat-mdc-card-header"
     >
       <div
-        class="mat-card-header-text"
+        class="mat-mdc-card-header-text"
       >
         <mat-card-title
-          class="mat-card-title"
+          class="mat-mdc-card-title"
         >
           <div
             class="title-text"
@@ -27,7 +26,7 @@ exports[`CardViewComponent should match snapshot with title 1`] = `
       </div>
     </mat-card-header>
     <mat-card-content
-      class="mat-card-content overflow"
+      class="mat-mdc-card-content overflow"
     />
   </mat-card>
 </do-card-view>
@@ -35,20 +34,19 @@ exports[`CardViewComponent should match snapshot with title 1`] = `
 
 exports[`CardViewComponent should match snapshot without params 1`] = `
 <do-card-view
-  __ngContext__={[Function Number]}
   newWidget="false"
 >
   <mat-card
-    class="mat-card mat-focus-indicator _mat-animation-noopable"
+    class="mat-mdc-card mdc-card"
   >
     <mat-card-header
-      class="mat-card-header"
+      class="mat-mdc-card-header"
     >
       <div
-        class="mat-card-header-text"
+        class="mat-mdc-card-header-text"
       >
         <mat-card-title
-          class="mat-card-title"
+          class="mat-mdc-card-title"
         >
           <div
             class="title-text"
@@ -58,7 +56,7 @@ exports[`CardViewComponent should match snapshot without params 1`] = `
       </div>
     </mat-card-header>
     <mat-card-content
-      class="mat-card-content overflow"
+      class="mat-mdc-card-content overflow"
     />
   </mat-card>
 </do-card-view>
