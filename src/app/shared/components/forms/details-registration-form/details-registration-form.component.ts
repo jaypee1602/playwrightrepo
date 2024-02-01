@@ -164,6 +164,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   @Input() set scheduledJournalEntries(scheduledPayments: ScheduledPayment[]) {
+    this.scheduledPaymentsGrossAmount = 0;
+    this.scheduledPaymentsNetAmount = 0;
+    this.scheduledPaymentsTaxAmount = 0;
+
     scheduledPayments?.forEach((schedulePayemnt) => {
       schedulePayemnt?.journalEntries?.forEach((journalEntry) => {
         this.scheduledPaymentsGrossAmount += journalEntry.lineItemValues.gross;
