@@ -16,3 +16,4 @@
 - fix: booking review: editing the VAT leads to logout [WEB-477]
 - fix: replace remote CSS resources with local ones [WEB-397]
 - fix: important documents: disappears after refreshing page [WEB-415-1]
+- fix: workflow: step 3 total amount summary does not count in scheduled PI amounts [WEB-490]
