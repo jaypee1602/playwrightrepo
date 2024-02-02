@@ -15,7 +15,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
     class="panel-select"
   >
     <mat-form-field
-      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
+      class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
       floatlabel="never"
     >
       <div
@@ -223,7 +223,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
     class="panel-select"
   >
     <mat-form-field
-      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary mat-focused"
+      class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary mat-focused"
       floatlabel="never"
     >
       <div

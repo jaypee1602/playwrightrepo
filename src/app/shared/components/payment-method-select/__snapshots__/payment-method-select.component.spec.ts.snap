@@ -28,7 +28,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     class="ng-untouched ng-pristine ng-valid"
   >
     <mat-form-field
-      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
+      class="mat-mdc-form-field styled-field filter mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled"

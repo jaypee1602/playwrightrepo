@@ -18,7 +18,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
     <div>
       <mat-form-field
         appearance="outline"
-        class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
+        class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
         hiderequiredmarker=""
       >
         <div
@@ -145,7 +145,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
     >
       <mat-form-field
         appearance="outline"
-        class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
+        class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-primary ng-untouched ng-valid ng-dirty"
         hiderequiredmarker=""
       >
         <div

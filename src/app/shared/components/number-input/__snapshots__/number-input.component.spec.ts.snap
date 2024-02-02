@@ -25,7 +25,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   stateChanges={[Function Subject]}
 >
   <mat-form-field
-    class="mat-mdc-form-field mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
+    class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
   >
     <div
       class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"

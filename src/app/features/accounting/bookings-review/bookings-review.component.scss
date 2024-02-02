@@ -1,3 +1,11 @@
+:host {
+  .filter {
+    .aligned {
+      margin-top: 10px;
+    }
+  }
+}
+
 .loader-wrapper {
   display: block;
   width: 40px;
@@ -39,7 +47,7 @@ do-ref-object-select-container::ng-deep {
     }
 
     .mat-form-field-flex {
-      padding: 0 1em 0 1em ;
+      padding: 0 1em 0 1em;
     }
 
     i {

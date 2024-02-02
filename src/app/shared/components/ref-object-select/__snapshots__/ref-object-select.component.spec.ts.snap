@@ -24,7 +24,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
     class="ng-valid ng-touched ng-dirty"
   >
     <mat-form-field
-      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary ng-valid mat-focused ng-touched ng-dirty"
+      class="mat-mdc-form-field styled-field filled-select full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary ng-valid mat-focused ng-touched ng-dirty"
       hiderequiredmarker=""
     >
       <div

@@ -7,7 +7,7 @@ exports[`TextareaFieldComponent should match snapshot without params 1`] = `
 >
   <mat-form-field
     appearance="outline"
-    class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
+    class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
   >
     <div
       class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"

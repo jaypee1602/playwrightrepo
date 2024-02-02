@@ -30,7 +30,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     >
       <do-users-select>
         <mat-form-field
-          class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-disabled mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
+          class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-disabled mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
         >
           <div
             class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--disabled"
@@ -228,7 +228,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
       <do-textarea-field>
         <mat-form-field
           appearance="outline"
-          class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
+          class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
         >
           <div
             class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"

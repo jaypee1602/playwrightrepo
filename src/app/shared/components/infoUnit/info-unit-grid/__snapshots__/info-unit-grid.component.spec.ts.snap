@@ -42,7 +42,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   >
     <table
       aria-label="infoUnit.ariaLabels.list"
-      class="mat-mdc-table mdc-data-table__table cdk-table mat-sort columns-padding"
+      class="mat-mdc-table mdc-data-table__table cdk-table mat-sort styled-table"
       mat-table=""
       matsort=""
       matsortdisableclear=""
@@ -143,7 +143,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 class="filter-select hidden-select"
               >
                 <mat-form-field
-                  class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-mdc-form-field-has-icon-suffix mat-form-field-no-animations mat-form-field-appearance-fill mat-primary"
+                  class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-mdc-form-field-has-icon-suffix mat-form-field-no-animations mat-form-field-appearance-fill mat-primary"
                 >
                   <div
                     class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label"
@@ -396,7 +396,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     class="panel-select"
                   >
                     <mat-form-field
-                      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
+                      class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                       floatlabel="never"
                     >
                       <div
@@ -666,7 +666,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="ng-untouched ng-pristine ng-valid"
                 >
                   <mat-form-field
-                    class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
+                    class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
                   >
                     <div
                       class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"
@@ -855,7 +855,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   <div>
                     <mat-form-field
-                      class="mat-mdc-form-field full-width-field mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
+                      class="mat-mdc-form-field styled-field filter mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                       hiderequiredmarker=""
                     >
                       <div
