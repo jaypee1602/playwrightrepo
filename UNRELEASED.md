@@ -18,3 +18,4 @@
 - fix: important documents: disappears after refreshing page [WEB-415-1]
 - fix: workflow: step 3 total amount summary does not count in scheduled PI amounts [WEB-490]
 - fix: fix: workflow: currency format in step 3 [WEB-504]
+- feat: show "important document title" in archive page [WEB-505]
