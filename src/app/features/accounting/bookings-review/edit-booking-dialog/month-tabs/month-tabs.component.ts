@@ -51,7 +51,13 @@ export class MonthTabsComponent {
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
     return this.getPaymentInstancesjournalEntries(paymentInstances)
       ?.map((journalEntry: JournalEntry) => journalEntry[dateType])
-      .filter((date: string) => date);
+      .filter((date: string) => date)
+      .sort((a, b) => {
+        const dateA = new Date(a).getTime();
+        const dateB = new Date(b).getTime();
+
+        return dateA - dateB;
+      });
   }
 
   private getPaymentInstancesjournalEntries(paymentInstances: PaymentInstance[]): JournalEntry[] {
