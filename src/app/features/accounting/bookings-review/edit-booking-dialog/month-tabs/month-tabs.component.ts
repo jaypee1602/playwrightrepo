@@ -30,7 +30,6 @@ export class MonthTabsComponent {
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
     const { paymentInstances, dateType, journalEntry } = data;
     this.paymentInstances = paymentInstances;
-
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
     this.isPaymentInstancesScheduled =
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
