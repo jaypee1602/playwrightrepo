@@ -31,7 +31,6 @@ export class MonthTabsComponent {
     const { paymentInstances, dateType, journalEntry } = data;
     this.paymentInstances = paymentInstances;
 
-    console.log('1111111 opalaa?', this.getPaymentInstancesDates(paymentInstances, dateType))
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
     this.isPaymentInstancesScheduled =
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
