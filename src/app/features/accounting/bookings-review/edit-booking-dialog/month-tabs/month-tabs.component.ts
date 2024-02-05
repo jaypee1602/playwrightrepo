@@ -30,6 +30,8 @@ export class MonthTabsComponent {
   @Input() set editBookingDialogData(data: EditBookingDialogData) {
     const { paymentInstances, dateType, journalEntry } = data;
     this.paymentInstances = paymentInstances;
+
+    console.log('1111111 opalaa?', this.getPaymentInstancesDates(paymentInstances, dateType))
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
     this.isPaymentInstancesScheduled =
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
@@ -51,7 +53,13 @@ export class MonthTabsComponent {
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
     return this.getPaymentInstancesjournalEntries(paymentInstances)
       ?.map((journalEntry: JournalEntry) => journalEntry[dateType])
-      .filter((date: string) => date);
+      .filter((date: string) => date)
+      .sort((a, b) => {
+        const dateA = new Date(a).getTime();
+        const dateB = new Date(b).getTime();
+
+        return dateA - dateB;
+      });
   }
 
   private getPaymentInstancesjournalEntries(paymentInstances: PaymentInstance[]): JournalEntry[] {
