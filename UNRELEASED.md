@@ -21,3 +21,4 @@
 - feat: show "important document title" in archive page [WEB-505]
 - Fix: Booking-review: month tabs sorting issue [WEB-522]
 - tech: frontend sends expired JWT to the backend [WEB-521]
+- feat: dashboard: wealth widget [WEB-491]

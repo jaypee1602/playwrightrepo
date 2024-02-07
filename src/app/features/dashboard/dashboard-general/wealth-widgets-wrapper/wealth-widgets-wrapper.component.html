@@ -1,0 +1,6 @@
+<div class="wealth-widgets-wrapper">
+  <do-wealth-widget 
+    *ngFor="let wealthWidget of (wealthWidgets$ | async)"
+    [widgetData]="wealthWidget"
+  ></do-wealth-widget>
+</div>
