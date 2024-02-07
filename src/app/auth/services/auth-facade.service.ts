@@ -10,12 +10,20 @@ import * as AuthActions from '../../store/auth/auth.actions';
   providedIn: 'root',
 })
 export class AuthFacadeService {
-  constructor(private actions$: Actions, private store: Store<fromAuth.AuthState>) {}
+  constructor(
+    private actions$: Actions,
+    private store: Store<fromAuth.AuthState>,
+  ) {}
 
   public logout$ = this.actions$.pipe(ofType(AuthActions.logout));
 
   public logoutUser(): void {
     this.store.dispatch(logout());
+  }
+
+  isTokenExpired(token) {
+    const expiry = JSON.parse(atob(token.split('.')[1])).exp;
+    return Math.floor(new Date().getTime() / 1000) >= expiry;
   }
 
   public authorizationUser(token: string): void {

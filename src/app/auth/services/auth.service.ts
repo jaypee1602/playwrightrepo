@@ -50,6 +50,12 @@ export class AuthService {
 
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then((isLoggedIn) => {
+        const token = this.oauthService.getAccessToken();
+        const isExpired = this.authFacadeService.isTokenExpired(token);
+        if (isExpired) {
+          this.endSession();
+          resolveFn();
+        }
         if (isLoggedIn) {
           this.handleLoggedIn();
           resolveFn();
