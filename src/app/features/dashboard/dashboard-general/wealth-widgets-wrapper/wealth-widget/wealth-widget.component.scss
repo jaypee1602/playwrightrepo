@@ -1,0 +1,115 @@
+.wealth-widget {
+  padding: 16px;
+  background-color: #FFFFFF;
+  box-shadow: 0px 1px 2px 0px #AEB9D5;
+  border-radius: 16px;
+
+  p {
+    margin-bottom: 0;
+  }
+
+  .wealth-widget-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #D2D9D9;
+    
+    .wealth-widget-unit-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 100%;
+      background-color: #D8E5E5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.dark-bg {
+        background-color: #72735C;
+      }
+    }
+
+    .wealth-widget-unit-name {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 16px;
+      letter-spacing: 0.2px;
+      color: #022624;
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .wealth-widget-total-assets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #D2D9D9;
+
+
+    .wealth-widget-total-assets-name {
+      color: #5C7372;
+      font-size: 12px;
+      line-height: 18px;
+      letter-spacing: 0.2px;
+    }
+
+    .wealth-widget-total-assets-value {
+      color: #022624;
+      font-size: 16px;
+      line-height: 16px;
+      letter-spacing: 0.2px;
+      font-weight: 600;
+      width: 100%;
+      text-align: center;
+    }
+  }
+
+  .wealth-widget-body {
+    padding: 16px 16px 0;
+
+    .wealth-widget-assets {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #D2D9D9;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .wealth-widget-assets-wrapper {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+
+      .wealth-widget-assets-item-name {
+        font-size: 12px;
+        line-height: 18px;
+        letter-spacing: 0.2px;
+        color: #5C7372;
+      }
+
+      .wealth-widget-assets-item-value {
+        font-size: 14px;
+        line-height: 16px;
+        letter-spacing: 0.2px;
+        font-weight: 500;
+        color: #022624;
+      }
+    }
+  }
+
+  .handle-long-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .negative-value {
+    color: #B20000 !important;
+  }
+}
