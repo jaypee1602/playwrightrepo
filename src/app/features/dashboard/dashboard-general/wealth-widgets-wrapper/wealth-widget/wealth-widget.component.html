@@ -1,7 +1,6 @@
 <div class="wealth-widget">
   <div class="wealth-widget-unit">
-    <div [ngSwitch]="widgetData.unit.type" class="wealth-widget-unit-icon"
-      [ngClass]="{'dark-bg': widgetData.unit.type === wealthWidgetUnitTypes.ENTERPRISE }">
+    <div [ngSwitch]="widgetData.unit.type" class="wealth-widget-unit-icon">
       <img *ngSwitchCase="wealthWidgetUnitTypes.ENTERPRISE" src="assets/images/widgets/company-icon.svg"
         [alt]="widgetData.unit.type">
       <img *ngSwitchCase="wealthWidgetUnitTypes.REAL_ESTATE" src="assets/images/widgets/real-estate-icon.svg"
