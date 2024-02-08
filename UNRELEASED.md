@@ -22,3 +22,4 @@
 - Fix: Booking-review: month tabs sorting issue [WEB-522]
 - tech: frontend sends expired JWT to the backend [WEB-521]
 - feat: dashboard: wealth widget [WEB-491]
+- fix: graphql url after delete workspace from localStorage [WEB-525]
