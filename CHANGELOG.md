@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.32.0] - 2024-02-09
 ### Added 
 - feat: dashboard: wealth widget [WEB-491]
+- feat: show "important document title" in archive page [WEB-505]
 
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
