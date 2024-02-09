@@ -14,6 +14,23 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.32.0] - 2024-02-09
+### Added 
+- feat: dashboard: wealth widget [WEB-491]
+- feat: show "important document title" in archive page [WEB-505]
+- tech: frontend sends expired JWT to the backend [WEB-521]
+
+### Fixed
+- fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
+- fix: white screen after login, needs page reload [WEB-361]
+- fix: booking review: editing the VAT leads to logout [WEB-477]
+- fix: important documents: disappears after refreshing page [WEB-415-1]
+- fix: workflow: currency format in step 3 [WEB-504]
+- fix: workflow: step 3 total amount summary does not count in scheduled PI amounts [WEB-490]
+- fix: Booking-review: month tabs sorting issue [WEB-522]
+- fix: replace remote CSS resources with local ones [WEB-397]
+
+
 ## [3.31.2] - 2024-01-23
 ### Fixed 
 - fix: booking review: PI in scheduled payments are hidden [WEB-476]

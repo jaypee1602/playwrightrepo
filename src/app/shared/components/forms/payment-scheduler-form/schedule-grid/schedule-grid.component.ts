@@ -87,7 +87,6 @@ export class ScheduleGridComponent {
   @Input() defaultCost2Id: number = null;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: ScheduledPayment[]) {
-    console.warn(scheduleItemsArray);
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
