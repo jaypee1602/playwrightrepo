@@ -9,6 +9,7 @@ import {
   CostCenter,
   JournalEntryAccounting,
   JournalEntrySourceType,
+  ScheduledPayment,
   TaxAccountGroup,
   TaxAccountGroupType,
   TaxAccountType,
@@ -93,6 +94,12 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     },
   ];
 
+  public scheduledPaymentsGrossAmount = 0;
+
+  public scheduledPaymentsNetAmount = 0;
+
+  public scheduledPaymentsTaxAmount = 0;
+
   @ViewChild(AccountsSelectComponent) public accountsSelectComponent: AccountsSelectComponent;
 
   @Input() public isScheduledPaymentInstance: boolean;
@@ -154,6 +161,20 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   @Input() set selectedCategoryName(selectedCategoryName: string) {
     this.isIncomingInvoice = this.accountService.isIncomingInvoice(selectedCategoryName);
+  }
+
+  @Input() set scheduledJournalEntries(scheduledPayments: ScheduledPayment[]) {
+    this.scheduledPaymentsGrossAmount = 0;
+    this.scheduledPaymentsNetAmount = 0;
+    this.scheduledPaymentsTaxAmount = 0;
+
+    scheduledPayments?.forEach((schedulePayemnt) => {
+      schedulePayemnt?.journalEntries?.forEach((journalEntry) => {
+        this.scheduledPaymentsGrossAmount += journalEntry.lineItemValues.gross;
+        this.scheduledPaymentsNetAmount += journalEntry.lineItemValues.net;
+        this.scheduledPaymentsTaxAmount += journalEntry.lineItemValues.taxAmount;
+      });
+    });
   }
 
   @Output() public deleteJournalEntry = new EventEmitter<number>();

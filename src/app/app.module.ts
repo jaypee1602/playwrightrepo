@@ -77,7 +77,9 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
       provide: APOLLO_OPTIONS,
       useFactory(httpLink: HttpLink) {
         return {
-          cache: new InMemoryCache(),
+          cache: new InMemoryCache({
+            addTypename: false,
+          }),
           link: httpLink.create({
             uri: environment.api().graphqlApi,
           }),

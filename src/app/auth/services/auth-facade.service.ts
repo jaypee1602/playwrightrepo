@@ -18,6 +18,11 @@ export class AuthFacadeService {
     this.store.dispatch(logout());
   }
 
+  isTokenExpired(token) {
+    const expiry = JSON.parse(atob(token.split('.')[1])).exp;
+    return Math.floor(new Date().getTime() / 1000) >= expiry;
+  }
+
   public authorizationUser(token: string): void {
     this.store.dispatch(authSuccess({ token }));
   }

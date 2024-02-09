@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { AuthFacadeService } from './auth-facade.service';
 import {
+  INVALID_IN_STATE,
   LOGOUT,
   SESSION_ERROR,
   SESSION_TERMINATED,
@@ -50,6 +51,12 @@ export class AuthService {
 
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then((isLoggedIn) => {
+        const token = this.oauthService.getAccessToken();
+        const isExpired = this.authFacadeService.isTokenExpired(token);
+        if (isExpired) {
+          this.endSession();
+          resolveFn();
+        }
         if (isLoggedIn) {
           this.handleLoggedIn();
           resolveFn();
@@ -58,6 +65,15 @@ export class AuthService {
           this.oauthService.refreshToken();
         }
       });
+
+      this.oauthService.events
+        .pipe(
+          filter((event) => [INVALID_IN_STATE].includes(event.type)),
+          take(1),
+        )
+        .subscribe(() => {
+          location.reload();
+        });
     });
   }
 

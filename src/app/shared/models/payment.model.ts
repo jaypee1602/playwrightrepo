@@ -47,4 +47,5 @@ export interface ScheduledPayment {
   executionDateTime?: string;
   journalEntries?: JournalEntry[];
   totalDueAmount?: number;
+  paymentInstanceStatus?: string;
 }

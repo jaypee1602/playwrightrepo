@@ -1211,4 +1211,10 @@ finances, and accounting straight away.`,
     warningDescription: `Wenn die Bankverbindung nicht aktualisiert wird,
       kommt es zum Informationsverlust und zu Datenlücken, die nachträglich nicht behoben werden können.`,
   },
+  wealthWidget: {
+    totalAssets: 'Gesamtvermögen',
+    bankAccounts: 'Bankkonten',
+    financialAssets: 'Vermögenswerte',
+    loan: 'Darlehen',
+  },
 };

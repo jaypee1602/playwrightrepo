@@ -421,10 +421,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   public hideInfoUnit(): void {
     this.infoUnitWasShared.emit();
-    this.infoUnitService.save({
-      id: this.infoUnit?.id,
-      hiddenOnUpv: true,
-    });
   }
 
   private getDataIfImportantDocumentCategory(): Partial<InformationUnit> {
