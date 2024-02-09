@@ -21,13 +21,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
 - fix: white screen after login, needs page reload [WEB-361]
+- fix: booking review: editing the VAT leads to logout [WEB-477]
+- fix: important documents: disappears after refreshing page [WEB-415-1]
+- fix: workflow: currency format in step 3 [WEB-504]
+
 
 ## [3.31.2] - 2024-01-23
 ### Fixed 
 - fix: booking review: PI in scheduled payments are hidden [WEB-476]
 - fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
-- fix: booking review: editing the VAT leads to logout [WEB-477]
-- fix: important documents: disappears after refreshing page [WEB-415-1]
+
 
 
 ## [3.31.1] - 2024-01-16
