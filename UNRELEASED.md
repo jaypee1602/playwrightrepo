@@ -13,3 +13,4 @@
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
 - fix: graphql url after delete workspace from localStorage [WEB-525]
+- feat: dashboard: wealth widget navigation on click [WEB-491-1]
