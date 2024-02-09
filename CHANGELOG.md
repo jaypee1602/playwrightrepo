@@ -16,7 +16,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.32.0] - 2024-02-09
 ### Added 
-- fix: fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
+- feat: dashboard: wealth widget [WEB-491]
+
+### Fixed
+- fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
 
 
 ## [3.31.2] - 2024-01-23
