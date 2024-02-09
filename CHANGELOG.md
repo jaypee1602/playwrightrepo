@@ -28,6 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: currency format in step 3 [WEB-504]
 - fix: workflow: step 3 total amount summary does not count in scheduled PI amounts [WEB-490]
 - fix: Booking-review: month tabs sorting issue [WEB-522]
+- fix: replace remote CSS resources with local ones [WEB-397]
 
 
 ## [3.31.2] - 2024-01-23
