@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: PI in scheduled payments are hidden [WEB-476]
 - fix: workflow: after matching a scheduled payment position, the matched amount is added to the workflow document [WEB-441]
 - fix: booking review: editing the VAT leads to logout [WEB-477]
+- fix: important documents: disappears after refreshing page [WEB-415-1]
 
 
 ## [3.31.1] - 2024-01-16
