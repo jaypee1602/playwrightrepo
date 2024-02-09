@@ -20,7 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
-
+- fix: white screen after login, needs page reload [WEB-361]
 
 ## [3.31.2] - 2024-01-23
 ### Fixed 
