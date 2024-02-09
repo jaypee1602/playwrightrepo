@@ -1,4 +1,4 @@
-<div class="wealth-widget">
+<div class="wealth-widget" (click)="navigateToTab()">
   <div class="wealth-widget-unit">
     <div [ngSwitch]="widgetData.unit.type" class="wealth-widget-unit-icon">
       <img *ngSwitchCase="wealthWidgetUnitTypes.ENTERPRISE" src="assets/images/widgets/company-icon.svg"
