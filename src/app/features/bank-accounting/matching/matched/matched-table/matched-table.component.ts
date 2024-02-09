@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { MatchingDifferenceAction, MATCHING_DIFFERENCE_I18N_NAME } from '@app/shared/constants';
+import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
-import { UtilsService } from '@app/shared/services/local';
+import { PartnerService, UtilsService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-matched-table',
@@ -25,13 +25,24 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
-  constructor(private utilsService: UtilsService) {}
+  constructor(private utilsService: UtilsService, private partnerService: PartnerService) {}
 
   public ngOnInit(): void {
     this.bankAccountType = PaymentAccountType.BANK_ACCOUNT;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.matchingDifferenceName = MATCHING_DIFFERENCE_I18N_NAME;
     this.matchingDifferenceAction = MatchingDifferenceAction;
+  }
+
+  public getPartnerNameById(partnerId: number): string {
+    const partner = this.partnerService.getPartnerByID(partnerId);
+    return partner?.company || '';
+  }
+
+  public getDueDateByPayementInstanceType(paymentInstance: PaymentInstance): string {
+    return paymentInstance.type === PaymentInstanceTypes.REGULAR
+      ? paymentInstance.dueDate
+      : paymentInstance.executionDate;
   }
 
   public onDeleteMatching(id: number) {
