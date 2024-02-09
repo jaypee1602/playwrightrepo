@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added 
 - feat: dashboard: wealth widget [WEB-491]
 - feat: show "important document title" in archive page [WEB-505]
+- tech: frontend sends expired JWT to the backend [WEB-521]
 
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
