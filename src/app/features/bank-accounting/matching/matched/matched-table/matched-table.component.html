@@ -90,7 +90,7 @@
                 [matTooltip]="paymentInstance?.partnerCompany"
                 matTooltipPosition="above"
                 matTooltipClass="above">
-                {{ paymentInstance?.partnerCompany }}
+                {{ getPartnerNameById(paymentInstance.partnerId) }}
               </span>
           </li>
 
@@ -101,7 +101,7 @@
           </li>
 
           <li  *ngIf="!isMatchingsLoading; else ghost_content">
-            {{ paymentInstance?.executionDate | localizedDate }}
+            {{ getDueDateByPayementInstanceType(paymentInstance) | localizedDate }}
           </li>
 
           <li>
