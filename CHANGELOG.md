@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.32.0] - 2024-02-09
+### Added 
+- fix: fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
+
+
 ## [3.31.2] - 2024-01-23
 ### Fixed 
 - fix: booking review: PI in scheduled payments are hidden [WEB-476]
