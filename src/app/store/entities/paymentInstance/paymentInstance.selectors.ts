@@ -80,6 +80,7 @@ export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
         executionDateTime: paymentInstace?.executionDate,
         paymentInstanceStatus: paymentInstace?.status,
         totalDueAmount: paymentInstace?.totalDueAmount,
+        paymentInstanceStatus: paymentInstace?.status,
       })),
   );
 
