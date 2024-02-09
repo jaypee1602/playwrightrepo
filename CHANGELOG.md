@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: important documents: disappears after refreshing page [WEB-415-1]
 - fix: workflow: currency format in step 3 [WEB-504]
 - fix: workflow: step 3 total amount summary does not count in scheduled PI amounts [WEB-490]
+- fix: Booking-review: month tabs sorting issue [WEB-522]
 
 
 ## [3.31.2] - 2024-01-23
