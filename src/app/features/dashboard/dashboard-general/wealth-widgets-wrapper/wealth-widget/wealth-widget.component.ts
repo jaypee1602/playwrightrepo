@@ -1,4 +1,6 @@
 import { Component, Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import { WealthWidget, WealthWidgetUnitTypes } from '@app/shared/models/wealth-widget.model';
 
 @Component({
@@ -16,7 +18,15 @@ export class WealthWidgetComponent {
     return bankAccountValue + financialAssetMarketValue + loanValue || 0;
   }
 
+  constructor(private router: Router) {}
+
   public disableTooltip(value: number | string, amount = 10): boolean {
     return value?.toString()?.length < amount;
+  }
+
+  public navigateToTab() {
+    if (this.widgetData.unit.id) {
+      this.router.navigate([routesList.dashboard, this.widgetData.unit.id]);
+    }
   }
 }
