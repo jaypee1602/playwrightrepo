@@ -137,9 +137,9 @@ export class InfoUnitService {
       const scheduledJournalEntriesToCreate = scheduledJournalEntriesData.filter(
         (entry) => !entry.journalEntry.id,
       );
-      const scheduledJournalEntriesToUpdate = scheduledJournalEntriesData.filter(
-        (entry) => !!entry.journalEntry.id,
-      );
+      const scheduledJournalEntriesToUpdate = scheduledJournalEntriesData
+        .filter((entry) => !!entry.journalEntry.id)
+        .map((item) => item.journalEntry);
       if (scheduledJournalEntriesToCreate.length) {
         const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
         this.paymentInstanceFacadeService.createScheduledPaymentInstance(
@@ -148,13 +148,7 @@ export class InfoUnitService {
         );
       }
       if (scheduledJournalEntriesToUpdate.length) {
-        this.paymentInstanceFacadeService.updatePymentInstance(
-          scheduledJournalEntriesToUpdate[0].journalEntry.paymentInstanceId,
-          {
-            journalEntriesToCreate: [],
-            journalEntriesToUpdate: [scheduledJournalEntriesToUpdate[0].journalEntry],
-          },
-        );
+        this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate, []);
       }
     }
   }

@@ -207,7 +207,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onFormSubmit(): void {
-    const { positions } = this.form.value;
+    const { positions } = this.form.getRawValue();
     if (this.form.valid) {
       const formValue = positions
         .filter((position: FormPosition) => position?.documentDate)
