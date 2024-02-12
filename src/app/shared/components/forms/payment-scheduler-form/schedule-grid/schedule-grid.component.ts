@@ -229,9 +229,7 @@ export class ScheduleGridComponent {
 
   isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.filter(
-      (row) => row.paymentInstanceStatus !== InfoUnitStatusString.PAYMENT_APPROVED,
-    ).length;
+    const numRows = this.dataSource.data.filter((row) => this.canDelete(row.paymentInstanceStatus)).length;
     return numSelected === numRows;
   }
 
@@ -240,14 +238,20 @@ export class ScheduleGridComponent {
       this.selection.clear();
       return;
     }
-    const dataToSelect = this.dataSource.data.filter(
-      (row) => row.paymentInstanceStatus === InfoUnitStatusString.CREATED,
-    );
+    const dataToSelect = this.dataSource.data.filter((row) => this.canDelete(row.paymentInstanceStatus));
     this.selection.select(...dataToSelect);
   }
 
   deleteEntries(entries: PaymentInstance[]): void {
     this.deleteScheduledPayments.emit(entries);
     this.selection.clear();
+  }
+
+  canDelete(status: string): boolean {
+    return !(
+      status === InfoUnitStatusString.PAYMENT_APPROVED ||
+      status === InfoUnitStatusString.PAID ||
+      status === InfoUnitStatusString.PARTIALLY_MATCHED
+    );
   }
 }
