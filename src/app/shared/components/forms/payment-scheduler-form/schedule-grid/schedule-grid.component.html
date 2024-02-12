@@ -21,7 +21,7 @@
                     (change)="$event ? selection.toggle(row) : null"
                     [checked]="selection.isSelected(row)"
                     color="primary"
-                    [disabled]="disabled || row.paymentInstanceStatus === InfoUnitStatusString.PAYMENT_APPROVED">
+                    [disabled]="disabled || !canDelete(row.paymentInstanceStatus)">
       </mat-checkbox>
     </td>
   </ng-container>
@@ -130,7 +130,7 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row
       *matRowDef="let entry; columns: displayedColumns;"
-      (click)="entry.paymentInstanceStatus !== InfoUnitStatusString.PAYMENT_APPROVED ?
+      (click)="canDelete(entry.paymentInstanceStatus) ?
       selection.toggle(entry) : null"
       [class.selected]="selection.isSelected(entry)"></tr>
   <ng-container *ngIf="viewMode !== 'simple'">
