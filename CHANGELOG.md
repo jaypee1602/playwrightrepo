@@ -17,11 +17,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.31.2] - 2024-02-12
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]
+- fix: matching: PI table: partner and document number infos are missing [WEB-448]
 
 ## [3.32.1] - 2024-02-09
 ### Added
 - fix: dashboard: wealth widget [WEB-491]
-- fix: matching: PI table: partner and document number infos are missing [WEB-448]
 
 
 ## [3.32.0] - 2024-02-09
