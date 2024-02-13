@@ -5,6 +5,7 @@ import {
   CostCenter,
   DateTypes,
   JournalEntry,
+  JournalEntrySourceType,
   JournalEntryStatus,
   NodeTypeIds,
   Paging,
@@ -171,6 +172,7 @@ export class ManualBookingComponent {
   }
 
   loadJournalEntries(refObjectId: number, page = this.page, size = this.size) {
+    const sourceType = JournalEntrySourceType.MANUAL_BOOKING;
     this.journalEntryFacadeService.loadJournalEntriesPaginated({
       refObjectId,
       page: page || 0,
@@ -179,6 +181,7 @@ export class ManualBookingComponent {
       dateType: this.dateType,
       fromDate: this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.fromDate]),
       toDate: this.utilsService.dateYearMonthLeadingZero(this.filterValues[FilterNames.toDate]),
+      sourceType,
     });
   }
 }

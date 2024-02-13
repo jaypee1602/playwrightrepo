@@ -66,6 +66,7 @@ export class JournalEntryFacadeService {
       refObjectId: number;
       statuses: string[];
       page: number;
+      sourceType: string;
     },
     clearGroup = false,
   ): void {
