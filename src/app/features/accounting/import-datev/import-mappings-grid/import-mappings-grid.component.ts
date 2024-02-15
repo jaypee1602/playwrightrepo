@@ -6,6 +6,7 @@ import { MatSort } from '@angular/material/sort';
 @Component({
   selector: 'do-import-mappings-grid',
   templateUrl: './import-mappings-grid.component.html',
+  styleUrls: ['./import-mappings-grid.component.scss'],
 })
 export class ImportMappingsGridComponent {
   dataSource: MatTableDataSource<ImportMapping>;

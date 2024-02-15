@@ -19,7 +19,14 @@ export const ImportContainersLoadFail = createAction(
 
 export const CreateImportContainer = createAction(
   '[JournalEntryImportContainers API] Create Import Container',
-  props<{ refObjectId: number; importMappingId: number; s3FileId: number }>(),
+  props<{
+    refObjectId: number;
+    importMappingId: number;
+    s3FileId: number;
+    serviceDateStart: string;
+    serviceDateEnd: string;
+    name: string;
+  }>(),
 );
 
 export const CreateImportContainerSuccess = createAction(
