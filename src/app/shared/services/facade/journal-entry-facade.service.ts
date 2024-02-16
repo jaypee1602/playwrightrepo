@@ -105,11 +105,16 @@ export class JournalEntryFacadeService {
   }
 
   updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
-    const manualBooking = journalEntries[0].sourceType === JournalEntrySourceType.MANUAL_BOOKING;
+    const dontFetchPaymentInstances = [
+      JournalEntrySourceType.MANUAL_BOOKING,
+      JournalEntrySourceType.TX_ASSIGN,
+      JournalEntrySourceType.IMPORT,
+    ].includes(journalEntries[0]?.sourceType);
+
     return this.store.dispatch(
       EntityActions.JournalEntriesActions.UpdateJournalEntries({
         journalEntries,
-        manualBooking,
+        dontFetchPaymentInstances,
       }),
     );
   }
