@@ -2,7 +2,7 @@ import { Component, EventEmitter, Inject, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { DATE_FORMATS_YEAR_FIRST } from '@app/shared/constants';
 import { State } from '@app/shared/models';
@@ -39,6 +39,7 @@ export class FileImportDialogComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) private refObjectIdData: { refObjectId: number },
     private store: Store<State>,
+    private dialogRef: MatDialogRef<FileImportDialogComponent>,
     private fb: FormBuilder,
   ) {}
 
@@ -58,6 +59,10 @@ export class FileImportDialogComponent implements OnInit {
         file: this.files[0],
       }),
     );
+  }
+
+  public closeModal(): void {
+    this.dialogRef?.close();
   }
 
   private initMappingInputForm(): void {
