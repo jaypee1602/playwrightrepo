@@ -161,7 +161,6 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
-    // ეს
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
     this.bookingsReviewFilter.setActiveFilter('CREATED');
     this.bookingsReviewFilter.setActiveFilter('REVIEWED');
