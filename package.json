@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "3.32.1",
+  "version": "3.32.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -71,8 +71,6 @@
     "o-ngx-tree": "^8.0.1",
     "rrule": "^2.7.2",
     "rxjs": "~7.8.1",
-    "sock-client": "^0.0.0",
-    "stompjs": "^2.3.3",
     "tslib": "^2.5.3",
     "uuid": "^3.4.0",
     "zone.js": "^0.12.0"
