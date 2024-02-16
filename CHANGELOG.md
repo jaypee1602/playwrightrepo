@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.32.1] - 2024-02-09
+### Added
+- fix: dashboard: wealth widget [WEB-491]
+
 ## [3.32.0] - 2024-02-09
 ### Added 
 - feat: dashboard: wealth widget [WEB-491]

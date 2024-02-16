@@ -6,11 +6,12 @@ import { MatTableDataSource } from '@angular/material/table';
 @Component({
   selector: 'do-import-containers-grid',
   templateUrl: './import-containers-grid.component.html',
+  styleUrls: ['./import-containers-grid.component.scss'],
 })
 export class ImportContainersGridComponent {
   dataSource: MatTableDataSource<ImportContainer>;
 
-  displayedColumns = ['name', 'created', 'importMappingId', 'downloadColumn', 'deleteColumn'];
+  displayedColumns = ['name', 'importMappingId', 'serviceDates', 'created', 'actions'];
 
   @Input() set containers(importContainers: ImportContainer[]) {
     if (importContainers) {

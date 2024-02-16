@@ -1,19 +1,7 @@
 import { Component } from '@angular/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { MatDialog } from '@angular/material/dialog';
-import { Store } from '@ngrx/store';
-import { EntityActions } from '@app/store/entities';
-import { getCostCenters1byRefObjectId, getCostCenters2byRefObjectId } from '@app/store/entities/costCenters';
-import {
-  getImportMappingsByRefObjectId,
-  getImportMappingsIsLoading,
-} from '@app/store/entities/importMappings';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableDataSource } from '@angular/material/table';
-import { Observable } from 'rxjs';
-import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
-import { GeneralApiService } from '@app/shared/services/api';
-import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
   AccountMapping,
@@ -24,15 +12,28 @@ import {
   ImportMapping,
   State,
 } from '@app/shared/models';
-import isEqual from 'lodash/isEqual';
+import { GeneralApiService } from '@app/shared/services/api';
+import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
+import { EntityActions } from '@app/store/entities';
+import { getCostCenters1byRefObjectId, getCostCenters2byRefObjectId } from '@app/store/entities/costCenters';
 import {
   getImportContainerIsCreating,
-  getImportDataIsLoading,
+  getImportContainersByRefObjectId,
   getImportContainersIsLoading,
   getImportData,
-  getImportContainersByRefObjectId,
+  getImportDataIsLoading,
 } from '@app/store/entities/importContainers';
+import {
+  getImportMappingsByRefObjectId,
+  getImportMappingsIsLoading,
+} from '@app/store/entities/importMappings';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import isEqual from 'lodash/isEqual';
+import { Observable } from 'rxjs';
+import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import { CostCenterDialogComponent } from './cost-center-dialog/cost-center-dialog.component';
+import { FileImportDialogComponent } from './file-import-dialog/file-import-dialog.component';
 import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-dialog.component';
 
 @UntilDestroy()
@@ -97,6 +98,12 @@ export class ImportDatevComponent {
     'costCenterId',
   ];
 
+  private fileImportDialogComponentRef: MatDialogRef<FileImportDialogComponent>;
+
+  private serviceDates: { serviceDateStart: string; serviceDateEnd: string };
+
+  private containerName: string;
+
   constructor(
     private dialog: MatDialog,
     private store: Store<State>,
@@ -110,6 +117,8 @@ export class ImportDatevComponent {
     this.importMappingsIsLoading$ = this.store.select(getImportMappingsIsLoading);
     this.importContainersIsLoading$ = this.store.select(getImportContainersIsLoading);
     this.importDataIsCreating$ = this.store.select(getImportContainerIsCreating);
+
+    this.watchImportData();
   }
 
   get accountsFormArray(): FormArray {
@@ -130,27 +139,6 @@ export class ImportDatevComponent {
       costCenters1: this.fb.array([]),
       costCenters2: this.fb.array([]),
     });
-  }
-
-  process(): void {
-    this.store.dispatch(
-      EntityActions.ImportContainersActions.ImportDataLoad({
-        refObjectId: this.selectedRefObjectId,
-        file: this.files[0],
-      }),
-    );
-    this.store
-      .select(getImportData)
-      .pipe(untilDestroyed(this))
-      .subscribe((importData) => {
-        if (importData) {
-          this.importData = { ...importData };
-          this.setImportedAccountsAndCosts(this.importData);
-          if (this.selectedMapping) {
-            this.setMapping(this.selectedMapping);
-          }
-        }
-      });
   }
 
   private setImportedAccountsAndCosts(importData: ImportData) {
@@ -319,6 +307,8 @@ export class ImportDatevComponent {
           refObjectId: this.selectedRefObjectId,
           importMappingId: this.selectedMapping.id,
           s3FileId: this.importData.s3FileId,
+          name: this.containerName,
+          ...this.serviceDates,
         }),
       );
     } else {
@@ -347,9 +337,53 @@ export class ImportDatevComponent {
           refObjectId,
           importMapping,
           s3FileId,
+          name: this.containerName,
+          ...this.serviceDates,
         }),
       );
     });
+  }
+
+  private setServiceDates(): void {
+    this.fileImportDialogComponentRef.componentInstance.mapperInfo
+      .pipe(untilDestroyed(this))
+      .subscribe((mapperInfo: { serviceDateStart: string; serviceDateEnd: string; name: string }) => {
+        this.serviceDates = {
+          serviceDateStart: mapperInfo.serviceDateStart,
+          serviceDateEnd: mapperInfo.serviceDateEnd,
+        };
+        this.containerName = mapperInfo.name;
+      });
+  }
+
+  public openFileImportDialog(): void {
+    this.fileImportDialogComponentRef = this.dialog.open(FileImportDialogComponent, {
+      width: '580px',
+      data: {
+        refObjectId: this.selectedRefObjectId,
+      },
+    });
+    this.setServiceDates();
+  }
+
+  public closeFileImportDialog(): void {
+    this.fileImportDialogComponentRef?.close();
+  }
+
+  private watchImportData(): void {
+    this.store
+      .select(getImportData)
+      .pipe(untilDestroyed(this))
+      .subscribe((importData) => {
+        if (importData) {
+          this.closeFileImportDialog();
+          this.importData = { ...importData };
+          this.setImportedAccountsAndCosts(this.importData);
+          if (this.selectedMapping) {
+            this.setMapping(this.selectedMapping);
+          }
+        }
+      });
   }
 
   createCostCenter(): void {
