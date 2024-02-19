@@ -1,6 +1,7 @@
 :host {
   width: 100%;
-  height: 100%;
+  height: auto;
+  display: inline-block;
 }
 
 .wrapper {
@@ -48,6 +49,7 @@
       line-height: 18px;
       letter-spacing: 0.2px;
       margin-bottom: 4px;
+      text-align: left;
     }
 
     .description {
@@ -56,6 +58,7 @@
       line-height: 20px;
       letter-spacing: 0.2px;
       margin-bottom: 0;
+      text-align: left;
     }
   }
 

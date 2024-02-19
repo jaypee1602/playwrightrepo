@@ -202,8 +202,17 @@ export class RefObjectsApiService {
       .pipe(map((data: { accounts: Account[] }) => data));
   }
 
-  getAllCostCenters(refObjectId: number): Observable<CostCentersData> {
-    return this.http.get<CostCentersData>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`);
+  getAllCostCenters(
+    refObjectId: number,
+    showFinancialAssetsCostCenters = false,
+  ): Observable<CostCentersData> {
+    let params = new HttpParams();
+    if (showFinancialAssetsCostCenters) {
+      params = params.set('showFinancialAssetsCostCenters', showFinancialAssetsCostCenters);
+    }
+    return this.http.get<CostCentersData>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`, {
+      params,
+    });
   }
 
   upsertCostCenter(refObjectId: number, costCenter: CostCenter): Observable<CostCenter> {

@@ -4,6 +4,8 @@ export interface CostCenter {
   refObjectId?: number;
   isCostCenter1?: boolean;
   datevReference?: string;
+  archived: boolean;
+  belongsToFinancialAsset: boolean;
 }
 
 export interface CostCentersData {
