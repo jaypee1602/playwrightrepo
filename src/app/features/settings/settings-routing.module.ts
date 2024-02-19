@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { AdminGuard } from '@app/shared/guards';
-import { CostCentersComponent } from './cost-centers/cost-centers.component';
 import { PartnersComponent } from './partners/partners.component';
 import { RefObjectsComponent } from './refObjects/refObjects.components';
 
@@ -21,7 +20,7 @@ const routes: Routes = [
       },
       {
         path: routesList.costCenters,
-        component: CostCentersComponent,
+        loadChildren: () => import('./cost-centers/cost-centers.module').then((m) => m.CostCentersModule),
       },
       {
         canActivate: [AdminGuard],

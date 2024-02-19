@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 export const CostCentersLoad = createAction(
   '[CostCenters API] Load Cost Centers',
-  props<{ refObjectId: number; isLoading?: boolean }>(),
+  props<{ refObjectId: number; isLoading?: boolean; showFinancialAssetsCostCenters?: boolean }>(),
 );
 
 export const CostCentersLoadSuccess = createAction(

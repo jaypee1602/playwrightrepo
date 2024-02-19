@@ -5,3 +5,22 @@
 .form-buttons {
   margin-top: 21px;
 }
+
+h1 {
+  color: #022624;
+  font-size: 18px;
+  text-align: left;
+}
+
+.actions-wrapper {
+  text-align: center;
+  margin-top: 20px;
+
+  button:first-child {
+    margin-right: 10px;
+  }
+
+  & > * {
+    display: inline-block;
+  }
+}

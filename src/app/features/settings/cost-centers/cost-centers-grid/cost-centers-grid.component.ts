@@ -17,7 +17,7 @@ export class CostCentersGridComponent {
 
   @Input() set costCenters(costCenters: CostCenter[]) {
     if (costCenters) {
-      this.displayedColumns = ['name', 'editColumn', 'deleteColumn'];
+      this.displayedColumns = ['name', 'datevReference', 'actionColumn'];
       this.initTable(costCenters);
     }
   }
