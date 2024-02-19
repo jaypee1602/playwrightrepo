@@ -115,7 +115,7 @@ export class DocumentsComponent implements OnInit {
   selectCategory(category?: Category, setUrl = true): void {
     this.selectedCategory = category;
     if (setUrl) {
-      this.router.navigate([routesList.archive, category.name.toLowerCase()]);
+      this.router.navigate([routesList.documents, category.name.toLowerCase()]);
     }
     this.filteredInfoUnits =
       category.name === this.allCatName
