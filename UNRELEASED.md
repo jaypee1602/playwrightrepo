@@ -17,3 +17,4 @@
 -  fix:(WEB-346) manual booking: workflow document is displayed #1617 [WEB-346]
 - feat: import: enter and import Leistungszeitraum [WEB-517]
 - fix: error after reviewing journal entry of transaction assign [WEB-530]
+- feat: rename 'Archive' to 'Dokumente' [WEB-538]
