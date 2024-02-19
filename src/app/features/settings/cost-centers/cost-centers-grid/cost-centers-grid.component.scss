@@ -1,4 +1,12 @@
 :host {
   display: flex;
   flex-direction: column;
+
+  .action-column {
+    width: 105px;
+    text-align: right;
+  }
+  .archived {
+    color: #996D00;
+  }
 }

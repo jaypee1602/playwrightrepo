@@ -1,0 +1,27 @@
+<div>
+    <h5><span translate>views.costCenter.costCenter</span> 1</h5>
+    <button class="btn btn--primary custom-add-button"
+            (click)="openAddForm()"
+            translate>
+        <i class="mi-add"></i>
+        costCenters.addCostCenter1
+    </button>
+</div>
+<do-cost-centers-grid
+        [costCenters]="costCenters1"
+        (selectForEdit)="onEditCostCenter($event)"
+        (deleteCostCenter)="onDeleteCostCenter($event)">
+</do-cost-centers-grid>
+
+<h5 translate class="financial-title">financialAssets.financialAssetsName</h5>
+<do-messages
+  [messageType]="MessageTypes.Success"
+  [withIcon]="true"
+  [title]="'costCenters.notification1Title' | translate"
+  [description]="'costCenters.notification1Text' | translate "
+></do-messages>
+<do-cost-centers-grid
+  [costCenters]="financialAssets"
+  (selectForEdit)="onEditCostCenter($event, true)"
+  (deleteCostCenter)="onDeleteCostCenter($event)">
+</do-cost-centers-grid>
