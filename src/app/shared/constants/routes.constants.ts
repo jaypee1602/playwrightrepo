@@ -32,4 +32,7 @@ export const routesList = {
   financialAssets: 'financial-assets',
   financialAssetsActive: 'active',
   financialAssetsArchive: 'archive',
+  costCenter1: 'cost-center-1',
+  costCenter2: 'cost-center-2',
+  costCenterFinancial: 'cost-center-financial',
 };

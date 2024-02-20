@@ -18,3 +18,4 @@
 - feat: import: enter and import Leistungszeitraum [WEB-517]
 - fix: error after reviewing journal entry of transaction assign [WEB-530]
 - feat: rename 'Archive' to 'Dokumente' [WEB-538]
+- feat: redesign & display financial assets on the cost centers page [WEB-376]
