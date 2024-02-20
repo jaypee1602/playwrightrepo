@@ -29,12 +29,12 @@ const routes: Routes = [
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
-        path: routesList.archive,
+        path: routesList.documents,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
-        path: `${routesList.archive}/:category`,
+        path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
         resolve: { data: InformationUnitResolver },
