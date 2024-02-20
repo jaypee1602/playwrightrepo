@@ -33,7 +33,7 @@ $header-height: 60px;
 }
 
 .main-container {
-  padding: 36px 24px;
+  padding: 18px 20px;
   z-index: 1;
   position: relative;
   height: calc(100% - #{$header-height});
@@ -45,7 +45,7 @@ $header-height: 60px;
 }
 
 .menu {
-  .mat-button {
+  .mat-mdc-button {
     margin: 0 12px;
     padding: 0;
     font-size: 16px;
@@ -58,12 +58,11 @@ $header-height: 60px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     &.active {
       background: transparent;
-      border-bottom-color: white;
     }
   }
 }
 
-a.mat-button:hover {
+a.mat-mdc-button:hover {
   text-decoration: none;
   color: #fff;
 }
@@ -178,7 +177,7 @@ a.mat-button:hover {
     }
   }
 
-  .menu .mat-button {
+  .menu .mat-mdc-button {
     margin: 0 10px;
     font-size: 15px;
   }
@@ -203,7 +202,7 @@ a.mat-button:hover {
     margin-right: 10px;
   }
 
-  .menu .mat-button {
+  .menu .mat-md-button {
     font-size: 14px;
     margin: 0 6px;
   }

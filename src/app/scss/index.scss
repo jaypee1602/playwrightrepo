@@ -5,6 +5,12 @@
 @import '../scss/custom-fonts.scss';
 @import '../scss/variables.scss';
 
+:root {
+  --mat-datepicker-calendar-text-font: "EuclidSquareRegularWebS", sans-serif;
+  --mat-datepicker-calendar-text-size: 13px;
+  --mat-table-header-headline-size: 12px;
+}
+
 html,
 body {
   height: 100%;
@@ -21,10 +27,6 @@ body {
 
 button:focus {
   outline: none;
-}
-
-h1 {
-  margin-bottom: 28px !important;
 }
 
 .full-width-field {
@@ -1046,6 +1048,7 @@ button.button-ml {
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
+    font-size: 12px;
 
     .mat-mdc-paginator-range-actions {
       .mat-mdc-paginator-range-label {
@@ -1081,7 +1084,7 @@ button.button-ml {
         }
       }
       .mat-mdc-paginator-page-size-label {
-        font-size: 14px;
+        font-size: 12px;
         color: #0000008a;
       }
     }
@@ -1449,7 +1452,10 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 18px;
+  font-size: 14px;
+}
+.mat-mdc-icon-button svg {
+  --mdc-icon-button-icon-size: 1.5em;
 }
 
 .mat-mdc-icon-button {
@@ -1464,10 +1470,6 @@ button.button-ml {
   .menu-holder {
     .menu {
       .mdc-button.mat-mdc-button {
-        padding: 0 12px 0 12px !important;
-        .mdc-button__label {
-          font-size: 16px;
-        }
         &.active {
           .mdc-button__label {
             border-bottom: 2px solid;
