@@ -1766,14 +1766,16 @@ mat-form-field.styled-field {
       }
     }
   }
-  .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-    font-size: 14px;
-    background: #fafafa;
-    height: 43px;
-    border-radius: 33px;
-    padding: 5px 13px 0 19px !important;
-    transition: 0.3s ease;
-    --mdc-outlined-text-field-container-shape: 30px;
+  &.corner-rounded {
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+      font-size: 14px;
+      background: #fafafa;
+      height: 43px;
+      border-radius: 33px;
+      padding: 5px 13px 0 19px !important;
+      transition: 0.3s ease;
+      --mdc-outlined-text-field-container-shape: 30px;
+    }
   }
   &.filter {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
