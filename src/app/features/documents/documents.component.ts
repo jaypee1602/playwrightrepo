@@ -146,7 +146,7 @@ export class DocumentsComponent implements OnInit {
     const getCategoryNameFromUrl = this.route.snapshot?.paramMap?.get('category')?.toUpperCase();
     const getCategoryName = Categories[getCategoryNameFromUrl];
 
-    if (getCategoryName || getCategoryNameFromUrl.toUpperCase() === this.allCatName) {
+    if (getCategoryName || getCategoryNameFromUrl?.toUpperCase() === this.allCatName) {
       const infoUnitStatus = this.route.snapshot.data?.infoUnitStatus;
       const getPageSize = this.route.snapshot?.queryParamMap?.get('pageSize') || '10';
       const getPageNumber = this.route.snapshot?.queryParamMap?.get('currentPageNumber') || '0';
