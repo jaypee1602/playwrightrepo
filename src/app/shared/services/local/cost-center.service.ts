@@ -13,8 +13,10 @@ export class CostCenterService {
 
   selectedCostCenter: CostCenter;
 
-  constructor(private store: Store<State>,
-              private confirmDialogService: ConfirmDialogService) {}
+  constructor(
+    private store: Store<State>,
+    private confirmDialogService: ConfirmDialogService,
+  ) {}
 
   onUpsertCostCenter(costCenter: CostCenter): void {
     this.store.dispatch(
