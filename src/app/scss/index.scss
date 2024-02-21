@@ -7,6 +7,9 @@
 
 :root {
   --mdc-checkbox-state-layer-size: 16px;
+  --mat-datepicker-calendar-text-font: 'EuclidSquareRegularWebS', sans-serif;
+  --mat-datepicker-calendar-text-size: 13px;
+  --mat-table-header-headline-size: 12px;
 }
 
 html,
@@ -25,10 +28,6 @@ body {
 
 button:focus {
   outline: none;
-}
-
-h1 {
-  margin-bottom: 28px !important;
 }
 
 .full-width-field {
@@ -924,12 +923,20 @@ button.button-ml {
 }
 // End mat-menu
 // mat-table
-
+.styled-table tr.mat-mdc-header-row:last-child th.mat-mdc-header-cell {
+  top: -4px !important;
+}
 .styled-table {
+  .th.mat-mdc-header-cell {
+    top: -4px;
+  }
   &.mat-mdc-table {
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     background-color: transparent;
 
+    thead {
+      background: white;
+    }
     tbody {
       background-color: white;
       box-shadow: 0 1px 2px #aeb9d5;
@@ -965,6 +972,7 @@ button.button-ml {
   }
 
   tr.mat-mdc-header-row {
+    --mat-table-header-headline-font: 'EuclidSquareRegularWebS';
     height: 48px;
     th.mat-sort-header {
       &.mat-mdc-header-cell {
@@ -1050,6 +1058,7 @@ button.button-ml {
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
+    font-size: 12px;
 
     .mat-mdc-paginator-range-actions {
       .mat-mdc-paginator-range-label {
@@ -1085,7 +1094,7 @@ button.button-ml {
         }
       }
       .mat-mdc-paginator-page-size-label {
-        font-size: 14px;
+        font-size: 12px;
         color: #0000008a;
       }
     }
@@ -1524,7 +1533,10 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 18px;
+  font-size: 14px;
+}
+.mat-mdc-icon-button svg {
+  --mdc-icon-button-icon-size: 1.5em;
 }
 
 .mat-mdc-icon-button {
@@ -1539,10 +1551,6 @@ button.button-ml {
   .menu-holder {
     .menu {
       .mdc-button.mat-mdc-button {
-        padding: 0 12px 0 12px !important;
-        .mdc-button__label {
-          font-size: 16px;
-        }
         &.active {
           .mdc-button__label {
             border-bottom: 2px solid;
@@ -1632,6 +1640,8 @@ button.button-ml {
 
 mat-form-field.styled-field {
   &.mat-mdc-form-field {
+    --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
+
     &.full-width {
       width: 100%;
     }
@@ -1828,6 +1838,15 @@ mat-form-field.styled-field {
         }
       }
     }
+  }
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    font-size: 14px;
+    background: #fafafa;
+    height: 43px;
+    border-radius: 33px;
+    padding: 5px 13px 0 19px !important;
+    transition: 0.3s ease;
+    --mdc-outlined-text-field-container-shape: 30px;
   }
   &.filter {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
