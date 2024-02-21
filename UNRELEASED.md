@@ -19,3 +19,4 @@
 - fix: error after reviewing journal entry of transaction assign [WEB-530]
 - feat: rename 'Archive' to 'Dokumente' [WEB-538]
 - feat: redesign & display financial assets on the cost centers page [WEB-376]
+- perf: implement pagination for archive page [WEB-258]
