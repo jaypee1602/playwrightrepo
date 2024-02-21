@@ -66,6 +66,9 @@
     color: #04403d;
     padding: 0;
     transition: box-shadow 0.3s ease;
+    &.mat-mdc-text-field-wrapper {
+      padding: 0 !important;
+    }
 
     &:hover {
       background-color: transparent;
@@ -104,7 +107,7 @@
         color: #657373;
         font-size: 16px !important;
         margin-bottom: 0;
-        margin-top: 6px;
+        margin-top: 8px;
         &.mdc-floating-label--float-above {
           color: #065955;
         }
@@ -122,6 +125,7 @@
           font-size: 20px;
           position: absolute;
           left: 14px;
+          top: 8px;
           line-height: 0;
           transition: opacity 0.3s linear; /* Smooth transition for icon change */
           opacity: 1; /* Default opacity */
@@ -607,6 +611,8 @@
       display: flex;
       align-items: center;
       margin-top: 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
 
       &::before {
         content: '!';
