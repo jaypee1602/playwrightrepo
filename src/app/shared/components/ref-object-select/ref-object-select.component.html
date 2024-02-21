@@ -1,6 +1,6 @@
 <div [formGroup]="formGroup" *ngIf="!filter">
   <mat-form-field
-    class="styled-field filled-select full-width corner-rounded"
+    class="styled-field filled-select full-width"
     hideRequiredMarker
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
@@ -27,10 +27,10 @@
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
   </mat-form-field>
 </div>
-
+<div [formGroup]="formGroup" *ngIf="filter">
 <div *ngIf="filter">
   <mat-form-field
-    class="styled-field filter"
+    class="styled-field filter full-width"
     hideRequiredMarker
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
@@ -42,6 +42,7 @@
       [(value)]="selectedIds"
       [multiple]="multiple"
       [disabled]="isDisabled"
+      formControlName="refObjectId"
       [placeholder]="appearance === 'outline' ? title ? title : ('views.refObject.select' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
         <span translate>labels.isEmptyValue</span>
@@ -55,4 +56,5 @@
     </mat-select>
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
   </mat-form-field>
+</div>
 </div>
