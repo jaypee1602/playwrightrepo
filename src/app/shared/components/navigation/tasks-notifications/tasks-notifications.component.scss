@@ -47,6 +47,7 @@
 
 .button-holder {
   position: relative;
+  padding: 0 0 9px 0;
 }
 
 .tasks-badge {
@@ -57,6 +58,46 @@
   position: absolute;
   top: 4px;
   right: 4px;
+}
+
+.custom-bell-icon {
+  color: #ffffff;
+  border-radius: 100%;
+  min-width: 32px;
+  min-height: 32px;
+  padding-bottom: 2px;
+  position: relative;
+
+  &.warning {
+    color: #f37500;
+    background-color: #f2d9cb;
+
+    .custom-badge {
+      background-color: #f37500;
+      color: white;
+    }
+  }
+}
+
+.custom-badge {
+  background-color: white;
+  position: absolute;
+  top: 32%;
+  right: 31%;
+  font-size: 11px;
+  border-radius: 10px;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
 }
 
 // Medium devices (small tablet, less than 960px)

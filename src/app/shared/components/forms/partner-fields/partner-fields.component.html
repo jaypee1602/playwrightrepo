@@ -24,7 +24,7 @@
         formControlName="phone1"
         matInput
         type="tel"
-       [placeholder]="'views.partner.phone1' | translate"
+        [placeholder]="'views.partner.phone1' | translate"
       />
     </mat-form-field>
 
@@ -34,7 +34,7 @@
         formControlName="phone2"
         matInput
         type="tel"
-       [placeholder]="'views.partner.phone2' | translate"
+        [placeholder]="'views.partner.phone2' | translate"
       />
     </mat-form-field>
 
@@ -44,7 +44,7 @@
         formControlName="email"
         matInput
         type="email"
-       [placeholder]="'views.partner.email' | translate"
+        [placeholder]="'views.partner.email' | translate"
       />
     </mat-form-field>
 
@@ -126,7 +126,7 @@
         <div [formGroupName]="i" class="col-sm-12 iban-col">
           <div class="row iban-fields">
             <div class="col-sm-6">
-              <mat-form-field  appearance="outline"  class="full-width-field">
+              <mat-form-field appearance="outline" class="styled-field full-width-field">
                 <mat-label translate>views.partner.iban</mat-label>
                 <input
                   formControlName="iban"
@@ -170,7 +170,7 @@
             [value]="_formGroup.controls.preferredIban.value"
             formControlName="preferredIban">
             <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)"
-                        [value]="connection.iban">
+              [value]="connection.iban">
               {{ connection.aliasName }}
               <ng-container *ngIf="connection.aliasName">/</ng-container>
               {{ connection.iban }}
