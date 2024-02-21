@@ -1,23 +1,24 @@
-import { routesList } from '@app/shared/constants';
-import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { getCategoriesAll } from '@app/store/entities/categories';
-import { InfoUnitSummaryService } from '@app/shared/services/local';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import {
   ALL_CATEGORIES_NAME,
+  Categories,
   CategoriesCount,
   Category,
   DocumentCounts,
   InformationUnit,
   State,
 } from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { GeneralApiService } from '@app/shared/services/api';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { InfoUnitSummaryService } from '@app/shared/services/local';
+import { getCategoriesAll } from '@app/store/entities/categories';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable, filter } from 'rxjs';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -33,8 +34,6 @@ export class DocumentsComponent implements OnInit {
   categories: CategoryAugmented[] = [];
 
   informationUnits: InformationUnit[] = [];
-
-  filteredInfoUnits: InformationUnit[];
 
   isLoading$: Observable<boolean>;
 
@@ -95,6 +94,8 @@ export class DocumentsComponent implements OnInit {
           this.getDocumentCounts();
         }
       });
+
+    this.getInfoUnits();
   }
 
   getDocumentCounts(): void {
@@ -115,12 +116,11 @@ export class DocumentsComponent implements OnInit {
   selectCategory(category?: Category, setUrl = true): void {
     this.selectedCategory = category;
     if (setUrl) {
-      this.router.navigate([routesList.documents, category.name.toLowerCase()]);
+      this.router.navigate([routesList.documents, category.name.toLowerCase()], {
+        queryParams: this.route.snapshot.queryParams,
+        queryParamsHandling: 'merge',
+      });
     }
-    this.filteredInfoUnits =
-      category.name === this.allCatName
-        ? this.informationUnits
-        : this.informationUnits.filter((item) => item.category === category.name);
   }
 
   onDisplaySummary(infoUnit: InformationUnit): void {
@@ -128,5 +128,52 @@ export class DocumentsComponent implements OnInit {
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnit.id);
     }
     this.infoUnitSummaryService.openSummaryDialog(infoUnit);
+  }
+
+  public onPaginate({ currentPageNumber, pageSize }: { currentPageNumber: number; pageSize: number }) {
+    const params = { ...this.route.snapshot.queryParams };
+    params.currentPageNumber = currentPageNumber;
+    params.pageSize = pageSize;
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  private fetchInfoUnitsWithCategoryName(): void {
+    const getCategoryNameFromUrl = this.route.snapshot?.paramMap?.get('category')?.toUpperCase();
+    const getCategoryName = Categories[getCategoryNameFromUrl];
+
+    if (getCategoryName || getCategoryNameFromUrl.toUpperCase() === this.allCatName) {
+      const infoUnitStatus = this.route.snapshot.data?.infoUnitStatus;
+      const getPageSize = this.route.snapshot?.queryParamMap?.get('pageSize') || '10';
+      const getPageNumber = this.route.snapshot?.queryParamMap?.get('currentPageNumber') || '0';
+      this.infoUnitFacadeService.loadInfoUnits(
+        false,
+        infoUnitStatus?.min,
+        infoUnitStatus?.max,
+        getPageNumber,
+        getPageSize,
+        '',
+        '',
+        getCategoryName,
+      );
+    } else {
+      this.selectedCategory = null;
+    }
+  }
+
+  private getInfoUnits(): void {
+    this.fetchInfoUnitsWithCategoryName();
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        filter((event) => event instanceof NavigationEnd),
+      )
+      .subscribe(() => {
+        this.fetchInfoUnitsWithCategoryName();
+      });
   }
 }
