@@ -279,6 +279,13 @@
       class="table-row"
     ></tr>
   </table>
+  <mat-paginator 
+    [pageSizeOptions]="pageSizeOptions"
+    [pageIndex]="currentPageNumber"
+    [pageSize]="pageSize"
+    [length]="totalElements"
+    showFirstLastButtons>
+  </mat-paginator>
   <div
     class="empty-table-msg"
     *ngIf="dataSource?.filter && !dataSource?.filteredData.length"
