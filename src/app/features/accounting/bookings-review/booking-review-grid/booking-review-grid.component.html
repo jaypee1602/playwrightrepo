@@ -3,6 +3,7 @@
     <span translate>views.dateTypes.{{ dateType }}</span>
     {{ bookingReviewTableData?.date | localizedDate : 'MMMM yyyy' }}
   </h5>
+  <div class="table-component">
   <table
     mat-table
     [dataSource]="dataSource"
@@ -375,7 +376,7 @@
     class="mat-paginator-sticky styled-paginator"
   >
   </mat-paginator>
-
+  </div>
   <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
     <span translate>labels.noRecords</span>
   </div>

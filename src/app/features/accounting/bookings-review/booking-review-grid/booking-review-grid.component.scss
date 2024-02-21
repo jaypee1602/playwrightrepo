@@ -56,7 +56,6 @@
 }
 
 table {
-  margin-top: 4px;
 
   th {
 
@@ -118,8 +117,9 @@ table {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-top: 20px;
+    top: 4px;
     margin-bottom: 20px;
+    position: relative;
 
     tr {
       height: 10px;
