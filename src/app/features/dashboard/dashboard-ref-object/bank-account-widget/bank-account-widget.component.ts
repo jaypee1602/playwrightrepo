@@ -26,7 +26,10 @@ export class BankAccountWidgetComponent {
 
   totalBalance: number;
 
-  constructor(private store: Store<State>, private route: ActivatedRoute) {
+  constructor(
+    private store: Store<State>,
+    private route: ActivatedRoute,
+  ) {
     combineLatest([this.route.params.pipe(map((params) => params?.id)), this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([refId, payments]) => {

@@ -7,11 +7,6 @@ import { TenantsComponent } from './tenants.component';
 
 @NgModule({
   declarations: [TenantsComponent],
-  imports: [
-    SharedModule,
-    RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
-    TenantSelectModule,
-    TealUIModule,
-  ],
+  imports: [SharedModule, RouterModule.forRoot([]), TenantSelectModule, TealUIModule],
 })
 export class TenantsModule {}

@@ -2,14 +2,13 @@
 
 exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
 <do-infoUnit-pause-container
-  __ngContext__={[Function Number]}
   _infoUnit={[Function Object]}
-  dialog={[Function MatDialog]}
+  dialog={[Function _MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   isPaused="false"
   notificationService={[Function NotificationService]}
-  store={[Function Store]}
-  translate={[Function TranslateService]}
+  store={[Function _Store]}
+  translate={[Function _TranslateService]}
 >
   <do-button
     type="pause"
@@ -17,22 +16,23 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
     <button
       aria-describedby="cdk-describedby-message-a-7-8"
       cdk-describedby-host="a-7"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+      class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base"
       mat-icon-button=""
+      mat-ripple-loader-centered=""
+      mat-ripple-loader-class-name="mat-mdc-button-ripple"
+      mat-ripple-loader-uninitialized=""
     >
       <span
-        class="mat-button-wrapper"
-      >
-        <i
-          class="mi-pause"
-        />
-      </span>
-      <span
-        class="mat-ripple mat-button-ripple mat-button-ripple-round"
-        matripple=""
+        class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+      />
+      <i
+        class="mi-pause"
       />
       <span
-        class="mat-button-focus-overlay"
+        class="mat-mdc-focus-indicator"
+      />
+      <span
+        class="mat-mdc-button-touch-target"
       />
     </button>
   </do-button>
@@ -41,12 +41,11 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
 
 exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
 <do-infoUnit-pause-container
-  __ngContext__={[Function Number]}
-  dialog={[Function MatDialog]}
+  dialog={[Function _MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
-  store={[Function Store]}
-  translate={[Function TranslateService]}
+  store={[Function _Store]}
+  translate={[Function _TranslateService]}
 >
   <do-button
     type="pause"
@@ -54,22 +53,23 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
     <button
       aria-describedby="cdk-describedby-message-a-4-5"
       cdk-describedby-host="a-4"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+      class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base"
       mat-icon-button=""
+      mat-ripple-loader-centered=""
+      mat-ripple-loader-class-name="mat-mdc-button-ripple"
+      mat-ripple-loader-uninitialized=""
     >
       <span
-        class="mat-button-wrapper"
-      >
-        <i
-          class="mi-pause"
-        />
-      </span>
-      <span
-        class="mat-ripple mat-button-ripple mat-button-ripple-round"
-        matripple=""
+        class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+      />
+      <i
+        class="mi-pause"
       />
       <span
-        class="mat-button-focus-overlay"
+        class="mat-mdc-focus-indicator"
+      />
+      <span
+        class="mat-mdc-button-touch-target"
       />
     </button>
   </do-button>

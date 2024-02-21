@@ -53,5 +53,8 @@ export class PaymentsEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private bankAccountsApiService: BankAccountsApiService) {}
+  constructor(
+    private actions$: Actions,
+    private bankAccountsApiService: BankAccountsApiService,
+  ) {}
 }

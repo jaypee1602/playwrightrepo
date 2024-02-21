@@ -19,7 +19,11 @@ export class PartnerCardComponent implements OnInit {
 
   @Input() partner: Partner;
 
-  constructor(private dialog: MatDialog, private actions$: Actions, private partnerService: PartnerService) {}
+  constructor(
+    private dialog: MatDialog,
+    private actions$: Actions,
+    private partnerService: PartnerService,
+  ) {}
 
   ngOnInit(): void {
     this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {

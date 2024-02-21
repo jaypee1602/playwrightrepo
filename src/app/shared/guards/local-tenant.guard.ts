@@ -5,7 +5,10 @@ import { routesList } from '@app/shared/constants';
 
 @Injectable()
 export class LocalTenantGuard implements CanActivate {
-  constructor(private tenantsService: TenantsService, private router: Router) {}
+  constructor(
+    private tenantsService: TenantsService,
+    private router: Router,
+  ) {}
 
   canActivate(): boolean {
     if (this.tenantsService.getTenant()) {
