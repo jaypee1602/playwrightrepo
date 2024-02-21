@@ -28,14 +28,14 @@ const routes: Routes = [
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
-        path: `${routesList.archive}/:category`,
+        path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
       },
       {
-        path: routesList.archive,
+        path: routesList.documents,
         pathMatch: 'full',
-        redirectTo: `${routesList.archive}/initial`,
+        redirectTo: `${routesList.documents}/initial`,
       },
       {
         path: routesList.unifiedProcessView,
