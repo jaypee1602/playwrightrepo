@@ -309,6 +309,7 @@ do-year-slider {
     0 2px 1px -1px rgba(0, 0, 0, 0.2),
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
 }
 
 .bottom-button {
@@ -929,6 +930,7 @@ button.button-ml {
 .styled-table {
   .th.mat-mdc-header-cell {
     top: -4px;
+    color: #0000008a;
   }
   &.mat-mdc-table {
     font-family: 'EuclidSquareRegularWebS', sans-serif;
@@ -939,7 +941,7 @@ button.button-ml {
     }
     tbody {
       background-color: white;
-      box-shadow: 0 1px 2px #aeb9d5;
+      //box-shadow: 0 1px 2px #aeb9d5;
     }
 
     .negative-amount {
@@ -997,7 +999,7 @@ button.button-ml {
   }
 
   .mat-mdc-header-cell {
-    color: #022624;
+    color: #0000008a;
   }
 
   td.mat-mdc-cell:not(:first-of-type):not(:last-of-type),
@@ -1051,10 +1053,7 @@ button.button-ml {
 
 .styled-paginator {
   &.mat-mdc-paginator {
-    border-radius: 0 0 13px 13px;
-    border-bottom: 1px solid #d6d6d6;
-    border-right: 1px solid #d6d6d6;
-    border-left: 1px solid #d6d6d6;
+    border-radius: 0 0 8px 8px;
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
