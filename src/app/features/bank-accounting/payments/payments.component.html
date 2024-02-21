@@ -27,19 +27,22 @@
           {{ 'actions.refresh' | translate }}
         </button>
 
-        <button
+        <teal-button
           *ngIf="isUserAdmin$ | async"
           importBank
           [importedBanksAmount]="payments.length"
           #bank="importBank"
-          mat-raised-button
           color="primary"
-          [disabled]="bank?.isBankImporting">
+          [disabled]="bank?.isBankImporting"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'views.importBank.importBank' | translate"
+        >
           <mat-icon *ngIf="bank?.isBankImporting">
             <mat-spinner diameter="20"></mat-spinner>
           </mat-icon>
-          {{ 'views.importBank.importBank' | translate }}
-        </button>
+        </teal-button>
       </div>
       <div class="column-body has-table">
         <div *ngFor="let group of groupedBookingAccounts">

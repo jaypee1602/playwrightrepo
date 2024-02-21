@@ -34,7 +34,10 @@ export class FormWizardService {
 
   public bankImportFailed$ = new BehaviorSubject<boolean>(false);
 
-  constructor(private dialog: MatDialog, private storeService: LocalStoreService) {
+  constructor(
+    private dialog: MatDialog,
+    private storeService: LocalStoreService,
+  ) {
     this.currentStep = this.getStep();
   }
 

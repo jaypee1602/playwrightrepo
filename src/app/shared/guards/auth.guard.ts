@@ -5,7 +5,10 @@ import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private authFacadeService: AuthFacadeService, private authService: AuthService) {}
+  constructor(
+    private authFacadeService: AuthFacadeService,
+    private authService: AuthService,
+  ) {}
 
   public canActivate(): boolean {
     const hasIdToken = this.authService.hasValidIdToken();

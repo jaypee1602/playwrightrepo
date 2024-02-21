@@ -15,7 +15,10 @@ export class TenantsService {
 
   hasTenant$ = new BehaviorSubject(false);
 
-  constructor(private storeService: LocalStoreService, private router: Router) {}
+  constructor(
+    private storeService: LocalStoreService,
+    private router: Router,
+  ) {}
 
   setTenantData(token: string): Promise<void> {
     if (!token) {

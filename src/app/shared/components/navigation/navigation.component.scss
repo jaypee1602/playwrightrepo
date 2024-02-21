@@ -33,7 +33,7 @@ $header-height: 60px;
 }
 
 .main-container {
-  padding: 0 20px;
+  padding: 18px 20px;
   z-index: 1;
   position: relative;
   height: calc(100% - #{$header-height});
@@ -45,7 +45,7 @@ $header-height: 60px;
 }
 
 .menu {
-  .mat-button {
+  .mat-mdc-button {
     margin: 0 12px;
     padding: 0;
     font-size: 16px;
@@ -58,12 +58,11 @@ $header-height: 60px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     &.active {
       background: transparent;
-      border-bottom-color: white;
     }
   }
 }
 
-a.mat-button:hover {
+a.mat-mdc-button:hover {
   text-decoration: none;
   color: #fff;
 }
@@ -71,7 +70,7 @@ a.mat-button:hover {
 .nav-right {
   align-items: center;
   display: flex;
-  ::ng-deep .mat-icon-button {
+  ::ng-deep .mat-mdc-icon-button {
     margin: 0 4px;
     line-height: 1;
   }
@@ -86,12 +85,6 @@ a.mat-button:hover {
   padding: 0 !important;
   min-width: 38px;
   display: none;
-}
-
-.wizard-button-margin-rounded:hover {
-  i::before {
-    background-color: #04403d;
-  }
 }
 
 .file-upload {
@@ -184,13 +177,13 @@ a.mat-button:hover {
     }
   }
 
-  .menu .mat-button {
+  .menu .mat-mdc-button {
     margin: 0 10px;
     font-size: 15px;
   }
 
   .nav-right {
-    ::ng-deep .mat-icon-button {
+    ::ng-deep .mat-mdc-icon-button {
       margin: 0;
     }
     .wizard-button-margin {
@@ -209,7 +202,7 @@ a.mat-button:hover {
     margin-right: 10px;
   }
 
-  .menu .mat-button {
+  .menu .mat-md-button {
     font-size: 14px;
     margin: 0 6px;
   }

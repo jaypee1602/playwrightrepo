@@ -39,7 +39,10 @@ export class DashboardSidebarComponent implements OnInit {
 
   public isUserAdmin$: Observable<boolean>;
 
-  constructor(private store: Store<State>, private bankFacadeService: BankFacadeService) {}
+  constructor(
+    private store: Store<State>,
+    private bankFacadeService: BankFacadeService,
+  ) {}
 
   ngOnInit(): void {
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);

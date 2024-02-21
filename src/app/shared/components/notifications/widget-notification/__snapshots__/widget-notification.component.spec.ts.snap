@@ -2,7 +2,6 @@
 
 exports[`NotificationComponent should match snapshot with action name 1`] = `
 <do-notification
-  __ngContext__={[Function Number]}
   action={[Function String]}
   data={[Function Object]}
   duration="NaN"
@@ -37,22 +36,23 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
       type="close"
     >
       <button
-        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-none _mat-animation-noopable mat-mdc-button-base"
         mat-icon-button=""
+        mat-ripple-loader-centered=""
+        mat-ripple-loader-class-name="mat-mdc-button-ripple"
+        mat-ripple-loader-uninitialized=""
       >
         <span
-          class="mat-button-wrapper"
-        >
-          <i
-            class="mi-close"
-          />
-        </span>
-        <span
-          class="mat-ripple mat-button-ripple mat-button-ripple-round"
-          matripple=""
+          class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+        />
+        <i
+          class="mi-close"
         />
         <span
-          class="mat-button-focus-overlay"
+          class="mat-mdc-focus-indicator"
+        />
+        <span
+          class="mat-mdc-button-touch-target"
         />
       </button>
     </do-button>
@@ -60,7 +60,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="mat-progress-bar bottom-progress mat-accent _mat-animation-noopable"
+    class="mat-mdc-progress-bar mdc-linear-progress bottom-progress mat-accent _mat-animation-noopable"
     color="accent"
     mode="determinate"
     role="progressbar"
@@ -68,43 +68,31 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
   >
     <div
       aria-hidden="true"
+      class="mdc-linear-progress__buffer"
     >
-      <svg
-        class="mat-progress-bar-background mat-progress-bar-element"
-        focusable="false"
-        height="4"
-        width="100%"
-      >
-        <defs>
-          <pattern
-            height="4"
-            patternUnits="userSpaceOnUse"
-            width="8"
-            x="4"
-            y="0"
-          >
-            <circle
-              cx="2"
-              cy="2"
-              r="2"
-            />
-          </pattern>
-        </defs>
-        <rect
-          fill="url('/#mat-progress-bar-1')"
-          height="100%"
-          width="100%"
-        />
-      </svg>
       <div
-        class="mat-progress-bar-buffer mat-progress-bar-element"
+        class="mdc-linear-progress__buffer-bar"
+        style="flex-basis: 100%;"
       />
       <div
-        class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
-        style="transform: scale3d(0, 1, 1);"
+        class="mdc-linear-progress__buffer-dots"
       />
-      <div
-        class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
+    </div>
+    <div
+      aria-hidden="true"
+      class="mdc-linear-progress__bar mdc-linear-progress__primary-bar"
+      style="transform: scaleX(0);"
+    >
+      <span
+        class="mdc-linear-progress__bar-inner"
+      />
+    </div>
+    <div
+      aria-hidden="true"
+      class="mdc-linear-progress__bar mdc-linear-progress__secondary-bar"
+    >
+      <span
+        class="mdc-linear-progress__bar-inner"
       />
     </div>
   </mat-progress-bar>
@@ -113,7 +101,6 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
 
 exports[`NotificationComponent should match snapshot without params 1`] = `
 <do-notification
-  __ngContext__="0"
   action="undefined"
   data={[Function Object]}
   duration="NaN"
@@ -147,22 +134,23 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
       type="close"
     >
       <button
-        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-none _mat-animation-noopable mat-mdc-button-base"
         mat-icon-button=""
+        mat-ripple-loader-centered=""
+        mat-ripple-loader-class-name="mat-mdc-button-ripple"
+        mat-ripple-loader-uninitialized=""
       >
         <span
-          class="mat-button-wrapper"
-        >
-          <i
-            class="mi-close"
-          />
-        </span>
-        <span
-          class="mat-ripple mat-button-ripple mat-button-ripple-round"
-          matripple=""
+          class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+        />
+        <i
+          class="mi-close"
         />
         <span
-          class="mat-button-focus-overlay"
+          class="mat-mdc-focus-indicator"
+        />
+        <span
+          class="mat-mdc-button-touch-target"
         />
       </button>
     </do-button>
@@ -170,7 +158,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="mat-progress-bar bottom-progress mat-accent _mat-animation-noopable"
+    class="mat-mdc-progress-bar mdc-linear-progress bottom-progress mat-accent _mat-animation-noopable"
     color="accent"
     mode="determinate"
     role="progressbar"
@@ -178,43 +166,31 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
   >
     <div
       aria-hidden="true"
+      class="mdc-linear-progress__buffer"
     >
-      <svg
-        class="mat-progress-bar-background mat-progress-bar-element"
-        focusable="false"
-        height="4"
-        width="100%"
-      >
-        <defs>
-          <pattern
-            height="4"
-            patternUnits="userSpaceOnUse"
-            width="8"
-            x="4"
-            y="0"
-          >
-            <circle
-              cx="2"
-              cy="2"
-              r="2"
-            />
-          </pattern>
-        </defs>
-        <rect
-          fill="url('/#mat-progress-bar-0')"
-          height="100%"
-          width="100%"
-        />
-      </svg>
       <div
-        class="mat-progress-bar-buffer mat-progress-bar-element"
+        class="mdc-linear-progress__buffer-bar"
+        style="flex-basis: 100%;"
       />
       <div
-        class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
-        style="transform: scale3d(0, 1, 1);"
+        class="mdc-linear-progress__buffer-dots"
       />
-      <div
-        class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
+    </div>
+    <div
+      aria-hidden="true"
+      class="mdc-linear-progress__bar mdc-linear-progress__primary-bar"
+      style="transform: scaleX(0);"
+    >
+      <span
+        class="mdc-linear-progress__bar-inner"
+      />
+    </div>
+    <div
+      aria-hidden="true"
+      class="mdc-linear-progress__bar mdc-linear-progress__secondary-bar"
+    >
+      <span
+        class="mdc-linear-progress__bar-inner"
       />
     </div>
   </mat-progress-bar>

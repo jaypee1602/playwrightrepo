@@ -30,7 +30,10 @@ export class CashBooksComponent implements OnInit {
     refObjectId: '',
   };
 
-  constructor(private store: Store<State>, private dialog: MatDialog) {}
+  constructor(
+    private store: Store<State>,
+    private dialog: MatDialog,
+  ) {}
 
   ngOnInit(): void {
     this.store.dispatch(CashBooksActions.CashBooksLoad());

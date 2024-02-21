@@ -90,7 +90,10 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Output() updateScheduledPaymentInstances = new EventEmitter<FormGroup>();
 
-  constructor(private formService: FormService, private infoUnitService: InfoUnitService) {
+  constructor(
+    private formService: FormService,
+    private infoUnitService: InfoUnitService,
+  ) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV);
   }
 

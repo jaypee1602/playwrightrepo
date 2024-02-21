@@ -9,7 +9,10 @@ import { AMOUNTS } from '../dashboard.constants';
   providedIn: 'root',
 })
 export class DasboardRefObjectResolver implements Resolve<boolean> {
-  constructor(private utilsService: UtilsService, private refObjectFacadeService: RefObjectService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private refObjectFacadeService: RefObjectService,
+  ) {}
 
   public resolve(route: ActivatedRouteSnapshot): Observable<boolean> {
     this.clearRefObjectAmountsCalculation();

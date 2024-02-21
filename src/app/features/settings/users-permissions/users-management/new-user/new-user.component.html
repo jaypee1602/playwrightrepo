@@ -8,27 +8,23 @@
   </div>
   <ng-template #addNewUser>
     <h3 mat-dialog-title class="add-user-title" translate>userRights.addNewUser</h3>
-
   </ng-template>
 
-
   <form *ngIf="userForm" [formGroup]="userForm" class="add-user-form">
-
     <div class="user-name-wrapper">
-      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+      <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.firstName</span>*</mat-label>
         <input matInput formControlName="firstName">
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+      <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.lastName</span>*</mat-label>
         <input matInput formControlName="lastName">
       </mat-form-field>
     </div>
 
     <div>
-
-      <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+      <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.emailAddress</span>*</mat-label>
         <input matInput formControlName="email">
       </mat-form-field>
