@@ -922,12 +922,20 @@ button.button-ml {
 }
 // End mat-menu
 // mat-table
-
+.styled-table tr.mat-mdc-header-row:last-child th.mat-mdc-header-cell {
+  top: -4px !important;
+}
 .styled-table {
+  .th.mat-mdc-header-cell {
+    top: -4px;
+  }
   &.mat-mdc-table {
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     background-color: transparent;
 
+    thead {
+      background: white;
+    }
     tbody {
       background-color: white;
       box-shadow: 0 1px 2px #aeb9d5;
@@ -963,6 +971,7 @@ button.button-ml {
   }
 
   tr.mat-mdc-header-row {
+    --mat-table-header-headline-font: 'EuclidSquareRegularWebS';
     height: 48px;
     th.mat-sort-header {
       &.mat-mdc-header-cell {
@@ -1559,6 +1568,8 @@ button.button-ml {
 
 mat-form-field.styled-field {
   &.mat-mdc-form-field {
+    --mat-select-trigger-text-font: "EuclidSquareRegularWebS", sans-serif;
+
     &.full-width {
       width: 100%;
     }
@@ -1754,6 +1765,15 @@ mat-form-field.styled-field {
         }
       }
     }
+  }
+  .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+    font-size: 14px;
+    background: #fafafa;
+    height: 43px;
+    border-radius: 33px;
+    padding: 5px 13px 0 19px !important;
+    transition: 0.3s ease;
+    --mdc-outlined-text-field-container-shape: 30px;
   }
   &.filter {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
