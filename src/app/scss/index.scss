@@ -146,14 +146,6 @@ do-year-slider {
   font-size: 10px;
 }
 
-.snackbar-success .mat-simple-snackbar-action {
-  color: #31cc31;
-}
-
-.snackbar-fail .mat-simple-snackbar-action {
-  color: #f44336;
-}
-
 .mat-progress-spinner.spinner {
   position: absolute;
   right: 20px;
@@ -404,7 +396,7 @@ button.button-ml {
   flex-direction: column;
 }
 
-.action-snackbar.mat-snack-bar-container {
+.action-snackbar.mat-mdc-snack-bar-container {
   overflow: hidden;
   padding-bottom: 10px;
 }
