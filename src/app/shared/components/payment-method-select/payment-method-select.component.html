@@ -1,18 +1,20 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <mat-form-field class="styled-field filter" [appearance]="appearance">
-    <mat-label *ngIf="appearance !== outline"  translate>views.payment.selectPaymentAccounts</mat-label>
-    <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
-                [matTooltip]="_disabled ? null : tooltip"
-                formControlName="paymentAccount"
-                [placeholder]="appearance === outline ? ('views.payment.selectPaymentAccounts' | translate) : ''">
+  <mat-form-field class="styled-field filled-select" [appearance]="appearance">
+    <mat-label *ngIf="appearance !== outline" translate>views.payment.selectPaymentAccounts</mat-label>
+    <mat-select
+      (selectionChange)="selectPaymentMethod($event.value)"
+      matTooltipPosition="above"
+      [matTooltip]="_disabled ? null : tooltip"
+      formControlName="paymentAccount"
+      [placeholder]="appearance === outline ? ('views.payment.selectPaymentAccounts' | translate) : ''">
       <mat-option [value]="null">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
       <mat-option *ngFor="let account of _paymentAccounts" [value]="account"
-                  [disabled]="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED">
+        [disabled]="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED">
         <span>{{account.aliasName || account.name}}</span>
         <mat-icon *ngIf="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED"
-                  matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
+          matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
           help
         </mat-icon>
       </mat-option>
