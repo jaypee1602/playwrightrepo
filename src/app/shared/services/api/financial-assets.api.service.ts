@@ -1,8 +1,8 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { FinancialAsset, FinancialAssetsBatchIds } from '@app/shared/models';
+import { Observable, zip } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
-import { FinancialAsset } from '@app/shared/models';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
@@ -53,6 +53,14 @@ export class FinancialAssetsApiService {
     return this.http
       .put(`${environment.api().financialAssetsApi}/${financialAssetId}`, financialAsset, { params })
       .pipe(map((data: { financialAsset: FinancialAsset }) => data.financialAsset));
+  }
+
+  fetchBatchFinancialAssets(batchIds: FinancialAssetsBatchIds[]): Observable<FinancialAsset[]> {
+    const assets = batchIds.map(({ refObjectId, financialAssetId }) =>
+      this.fetchSingleFinancialAsset(refObjectId, financialAssetId),
+    );
+
+    return zip(...assets);
   }
 
   fetchSingleFinancialAsset(refObjectId: number, financialAssetId: number): Observable<FinancialAsset> {

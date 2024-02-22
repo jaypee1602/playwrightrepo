@@ -1,7 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
-      <h4 translate>labels.archive</h4>
+      <h4 translate>labels.documentPlural</h4>
     </div>
     <div
       class="column-body no-hidden no-flex"
@@ -61,15 +61,17 @@
       class="centered-spinner"
     ></mat-spinner>
 
-    <ng-container *ngIf="filteredInfoUnits?.length">
+    <ng-container *ngIf="informationUnits?.length">
       <div class="column-head">
         <h4>{{ selectedCategory?.label }}</h4>
       </div>
       <div class="column-body no-hidden has-table">
         <do-documents-grid
-          *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
-          [informationUnits]="filteredInfoUnits"
-          (displaySummary)="onDisplaySummary($event)">
+          *ngIf="!(isLoading$ | async) && informationUnits.length"
+          [informationUnits]="informationUnits"
+          [financialAssets]="financialAssets"
+          (displaySummary)="onDisplaySummary($event)"
+          (paginate)="onPaginate($event)">
         </do-documents-grid>
       </div>
     </ng-container>

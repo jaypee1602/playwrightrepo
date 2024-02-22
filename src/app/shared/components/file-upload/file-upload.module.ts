@@ -1,24 +1,18 @@
 import { NgModule } from '@angular/core';
 import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
 import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
-import { SharedModule } from '@app/shared/shared.module';
-import { UploadButtonModule } from '@app/shared/components/upload-button/upload-button.module';
-import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { FinancialAssetsSelectComponent } from '@app/shared/components/financial-assets-select/financial-assets-select.component';
-import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
+import { UploadButtonModule } from '@app/shared/components/upload-button/upload-button.module';
+import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
+import { FinancialAssetsSelectModule } from '../financial-assets-select/financial-assets-select.module';
 import { FileUploadContainer } from './file-upload.container';
-import { UploadZoneComponent } from './upload-zone/upload-zone.component';
 import { DragAndDropDirective } from './upload-dialog/directives/drag-and-drop.directive';
+import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
+import { UploadZoneComponent } from './upload-zone/upload-zone.component';
 
 @NgModule({
-  declarations: [
-    FileUploadContainer,
-    UploadDialogComponent,
-    UploadZoneComponent,
-    DragAndDropDirective,
-    FinancialAssetsSelectComponent,
-  ],
+  declarations: [FileUploadContainer, UploadDialogComponent, UploadZoneComponent, DragAndDropDirective],
   imports: [
     SharedModule,
     CategoriesSelectModule,
@@ -26,7 +20,8 @@ import { DragAndDropDirective } from './upload-dialog/directives/drag-and-drop.d
     PaymentMethodSelectModule,
     UploadButtonModule,
     TealUIModule,
+    FinancialAssetsSelectModule,
   ],
-  exports: [FileUploadContainer, FinancialAssetsSelectComponent, UploadZoneComponent, DragAndDropDirective],
+  exports: [FileUploadContainer, UploadZoneComponent, DragAndDropDirective],
 })
 export class FileUploadModule {}

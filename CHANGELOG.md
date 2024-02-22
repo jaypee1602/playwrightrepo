@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.33.0] - 2024-02-22
+### Added
+- feat: documents: introduce column and filter for financial assets [WEB-539]
+- perf: implement pagination for archive page [WEB-258]
+- feat: rename 'Archive' to 'Dokumente' [WEB-538]
+
+
 ## [3.31.2] - 2024-02-12
 ### Fixed
 - fix: frontend doesn't handle bulk delete payment instances results [WEB-481]

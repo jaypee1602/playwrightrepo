@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
-import { UntilDestroy } from '@ngneat/until-destroy';
 import { FilterSelectNames } from '@app/shared/constants';
 import { FinancialAsset } from '@app/shared/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -32,6 +33,16 @@ export class FinancialAssetsSelectComponent implements OnChanges {
     if (selectedId) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
       setTimeout(() => this.onSelectFinancialAsset(this._selectedId), 10);
+    }
+  }
+
+  @Input() set openChanges(openChanges: Subject<string>) {
+    if (openChanges) {
+      openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
+        if (name === this.filterSelectNames.financialAsset) {
+          this.select.open();
+        }
+      });
     }
   }
 
