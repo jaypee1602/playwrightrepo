@@ -28,8 +28,8 @@
     }
 
     .mat-expansion-panel .mat-expansion-panel-header:hover:not([aria-disabled=true]),
-    .mat-list-item.active,
-    .mat-list-item:hover {
+    .mat-mdc-list-item.active,
+    .mat-mdc-list-item:hover {
       background-color: rgba(92, 115, 114, 0.5);
     }
 
@@ -47,7 +47,7 @@
       padding: 1px 0 0;
     }
 
-    .mat-list-base .mat-list-item .mat-list-item-content {
+    .mat-mdc-list-base .mat-mdc-list-item .mdc-list-item__content {
       padding-left: 48px;
     }
 
@@ -56,7 +56,7 @@
     }
   }
 
-  .mat-list-base .mat-list-item {
+  .mat-mdc-list-base .mat-mdc-list-item {
     font-size: 14px
   }
 }
