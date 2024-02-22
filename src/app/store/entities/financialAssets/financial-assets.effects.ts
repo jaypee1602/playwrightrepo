@@ -23,6 +23,20 @@ export class FinancialAssetsEffects {
     ),
   );
 
+  fetchBatchFinancialAssets$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(FinancialAssetsActions.FetchBatchFinancialAssets),
+      switchMap(({ batchIds }) =>
+        this.financialAssetsApiService.fetchBatchFinancialAssets(batchIds).pipe(
+          map((response: FinancialAsset[]) =>
+            FinancialAssetsActions.FetchBatchFinancialAssetsSuccess({ financialAssets: response }),
+          ),
+          catchError((error) => of(FinancialAssetsActions.FetchBatchFinancialAssetsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   createFinancialAsset$ = createEffect(() =>
     this.actions$.pipe(
       ofType(FinancialAssetsActions.CreateFinancialAsset),

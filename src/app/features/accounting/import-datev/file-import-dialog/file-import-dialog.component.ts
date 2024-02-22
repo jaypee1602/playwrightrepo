@@ -4,7 +4,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
-import { DATE_FORMATS_YEAR_FIRST } from '@app/shared/constants';
+import { DATE_FORMATS } from '@app/shared/constants';
 import { State } from '@app/shared/models';
 import { SharedModule } from '@app/shared/shared.module';
 import { EntityActions } from '@app/store/entities';
@@ -22,7 +22,7 @@ import { Store } from '@ngrx/store';
       useClass: MomentDateAdapter,
       deps: [MAT_DATE_LOCALE],
     },
-    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS_YEAR_FIRST },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
 export class FileImportDialogComponent implements OnInit {

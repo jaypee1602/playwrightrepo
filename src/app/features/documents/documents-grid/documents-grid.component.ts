@@ -37,6 +37,7 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
     'partnerId',
     'category',
     'refObjectId',
+    'financialAssetId',
     'infoColumn',
     'editColumn',
   ];
@@ -63,6 +64,7 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
     [FilterNames.toDate]: null,
     [FilterNames.userId]: [],
     [FilterNames.statusId]: [],
+    [FilterNames.financialAssetId]: [],
   };
 
   dateForm = new FormGroup({
@@ -83,6 +85,8 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
       this.initTable(informationUnits);
     }
   }
+
+  @Input() financialAssets = [];
 
   @Output() displaySummary = new EventEmitter();
 
@@ -167,7 +171,9 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
       !!filter.userId &&
       (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
       !!filter.statusId &&
-      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
+      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)) &&
+      !!filter.financialAssetId &&
+      (!filter.financialAssetId.length || filter.financialAssetId.includes(infoUnit.financialAssetId));
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
   }

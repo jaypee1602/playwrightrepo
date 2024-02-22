@@ -20,3 +20,4 @@
 - feat: rename 'Archive' to 'Dokumente' [WEB-538]
 - feat: redesign & display financial assets on the cost centers page [WEB-376]
 - perf: implement pagination for archive page [WEB-258]
+- feat: documents: introduce column and filter for financial assets [WEB-539]
