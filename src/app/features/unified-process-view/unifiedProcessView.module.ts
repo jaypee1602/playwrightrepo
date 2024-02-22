@@ -1,29 +1,30 @@
-import { NgModule } from '@angular/core';
-import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
-import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
-import { InfoUnitFormModule } from '@app/shared/components/infoUnit/info-unit-form/info-unit-form.module';
-import { InfoUnitCommentModule } from '@app/shared/components/infoUnit/info-unit-comment/info-unit-comment.module';
-import { InfoUnitForwardModule } from '@app/shared/components/infoUnit/info-unit-forward/info-unit-forward.module';
-import { InfoUnitPauseModule } from '@app/shared/components/infoUnit/info-unit-pause/info-unit-pause.module';
-import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
-import { SharedModule } from '@app/shared/shared.module';
-import { StepperModule } from '@app/shared/components/stepper/stepper.module';
 import { CdkStepperModule } from '@angular/cdk/stepper';
-import { CostCentersSelectModule } from '@app/shared/components/cost-center-select/cost-centers-select.module';
+import { NgModule } from '@angular/core';
 import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
-import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
-import { TealUIModule } from '@teal-ui';
-import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
-import { PartnerFieldsModule } from '@app/shared/components/forms/partner-fields/partner-fields.module';
+import { CostCentersSelectModule } from '@app/shared/components/cost-center-select/cost-centers-select.module';
+import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
+import { FinancialAssetsSelectModule } from '@app/shared/components/financial-assets-select/financial-assets-select.module';
 import { DetailsRegistrationDatesModule } from '@app/shared/components/forms/details-registration-dates/details-registration-dates.module';
 import { DetailsRegistrationFormModule } from '@app/shared/components/forms/details-registration-form/details-registration-form.module';
+import { PartnerFieldsModule } from '@app/shared/components/forms/partner-fields/partner-fields.module';
 import { PaymentSchedulerFormModule } from '@app/shared/components/forms/payment-scheduler-form/payment-scheduler-form.module';
+import { InfoUnitCommentModule } from '@app/shared/components/infoUnit/info-unit-comment/info-unit-comment.module';
+import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
+import { InfoUnitFormModule } from '@app/shared/components/infoUnit/info-unit-form/info-unit-form.module';
+import { InfoUnitForwardModule } from '@app/shared/components/infoUnit/info-unit-forward/info-unit-forward.module';
+import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { InfoUnitPauseModule } from '@app/shared/components/infoUnit/info-unit-pause/info-unit-pause.module';
+import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
+import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { StepperModule } from '@app/shared/components/stepper/stepper.module';
+import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { PreAscertainedFormComponent } from './pre-ascertained-form/pre-ascertained-form.component';
-import { WorkflowComponent } from './workflow/workflow.component';
-import { SummaryComponent } from './workflow/summary/summary.component';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve-grid/payments-for-approve-grid.component';
+import { SummaryComponent } from './workflow/summary/summary.component';
+import { WorkflowComponent } from './workflow/workflow.component';
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve
     DetailsRegistrationFormModule,
     TealUIModule,
     PaymentSchedulerFormModule,
+    FinancialAssetsSelectModule,
   ],
 })
 export class UnifiedProcessViewModule {}

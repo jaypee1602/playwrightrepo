@@ -1,6 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FinancialAsset } from '@app/shared/models';
+import { FinancialAsset, FinancialAssetsBatchIds } from '@app/shared/models';
 
 export const FetchFinancialAssets = createAction(
   '[FinancialAssets API] Fetch Financial Assets',
@@ -14,6 +14,21 @@ export const FetchFinancialAssetsSuccess = createAction(
 
 export const FetchFinancialAssetsFail = createAction(
   '[FinancialAssets API] Fetch Financial Assets Fail',
+  props<{ error?: HttpErrorResponse }>(),
+);
+
+export const FetchBatchFinancialAssets = createAction(
+  '[FinancialAssets API] Fetch Batch Financial Assets',
+  props<{ batchIds: FinancialAssetsBatchIds[] }>(),
+);
+
+export const FetchBatchFinancialAssetsSuccess = createAction(
+  '[FinancialAssets API] Fetch Batch Financial Assets Success',
+  props<{ financialAssets: FinancialAsset[] }>(),
+);
+
+export const FetchBatchFinancialAssetsFail = createAction(
+  '[FinancialAssets API] Fetch Batch Financial Assets Fail',
   props<{ error?: HttpErrorResponse }>(),
 );
 
@@ -84,6 +99,9 @@ export const FinancialAssetsActions = {
   FetchFinancialAssets,
   FetchFinancialAssetsSuccess,
   FetchFinancialAssetsFail,
+  FetchBatchFinancialAssets,
+  FetchBatchFinancialAssetsSuccess,
+  FetchBatchFinancialAssetsFail,
   CreateFinancialAsset,
   CreateFinancialAssetSuccess,
   CreateFinancialAssetFail,
