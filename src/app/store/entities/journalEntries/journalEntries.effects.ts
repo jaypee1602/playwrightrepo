@@ -134,20 +134,22 @@ export class JournalEntriesEffects {
   JournalEntriesLoadPaginated$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoadPaginated),
-      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses }) => {
-        return this.journalEntriesApiService
-          .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses)
-          .pipe(
-            map(({ journalEntries, pageable }) => {
-              return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
-                journalEntries,
-                pageable,
-                date,
-              });
-            }),
-            catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
-          );
-      }),
+      mergeMap(
+        ({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses, sourceType }) => {
+          return this.journalEntriesApiService
+            .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses, sourceType)
+            .pipe(
+              map(({ journalEntries, pageable }) => {
+                return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
+                  journalEntries,
+                  pageable,
+                  date,
+                });
+              }),
+              catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
+            );
+        },
+      ),
     ),
   );
 

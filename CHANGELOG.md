@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: error after reviewing journal entry of transaction assign [WEB-530]
+- fix:(WEB-346) manual booking: workflow document is displayed #1617 [WEB-346]
 
 
 ## [3.31.2] - 2024-02-12

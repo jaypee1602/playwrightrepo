@@ -13,6 +13,7 @@ export const JournalEntriesLoadPaginated = createAction(
     dateType?: string;
     clearGroup?: boolean;
     statuses?: string[];
+    sourceType?: string;
   }>(),
 );
 
