@@ -1266,45 +1266,7 @@ button.button-ml {
     margin-bottom: 30px;
   }
 }
-.options-wrapper,
-.options {
-  justify-content: flex-start !important;
-  .mat-mdc-slide-toggle {
-    --mdc-switch-unselected-handle-color: #fafafa !important;
-    --mdc-switch-unselected-hover-handle-color: #fafafa;
-    --mdc-switch-unselected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-handle-color: #04403d !important;
-    --mdc-switch-selected-focus-state-layer-color: transparent;
-    --mdc-switch-selected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-pressed-state-layer-color: transparent;
-    --mdc-switch-selected-focus-handle-color: transparent;
-    --mdc-switch-selected-hover-handle-color: transparent;
-    --mdc-switch-selected-pressed-handle-color: #04403d !important;
-    --mdc-switch-selected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-pressed-state-layer-color: transparent;
-    --mdc-switch-selected-focus-handle-color: #04403d;
-    --mdc-switch-selected-hover-handle-color: #04403d;
-    --mdc-switch-selected-pressed-handle-color: #04403d;
-    --mdc-switch-selected-focus-track-color: #779896;
-    --mdc-switch-selected-hover-track-color: #779896;
-    --mdc-switch-selected-hover-track-color: #779896;
-    --mdc-switch-selected-pressed-track-color: #779896;
-    --mdc-switch-selected-track-color: #779896;
-    --mdc-switch-selected-icon-color: transparent;
-    --mdc-switch-unselected-icon-color: transparent;
-    --mdc-switch-unselected-focus-handle-color: #fafafa;
-    --mdc-switch-unselected-focus-state-layer-color: transparent;
-    --mdc-switch-unselected-pressed-handle-color: #fafafa;
-    --mdc-switch-unselected-pressed-state-layer-color: transparent;
-    .mdc-label {
-      padding-top: 6px;
-      display: contents;
-      span {
-        margin-left: 10px;
-      }
-    }
-  }
-}
+
 // Removes the grey circle on hover
 .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
   display: none;
