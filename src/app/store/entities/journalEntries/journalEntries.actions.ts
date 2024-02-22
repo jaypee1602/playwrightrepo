@@ -188,12 +188,16 @@ export const SaveExportContainerCsvFail = createAction(
 
 export const UpdateJournalEntries = createAction(
   '[Journal Entries API] Update Journal Entries',
-  props<{ journalEntries: Partial<JournalEntry>[]; manualBooking?: boolean }>(),
+  props<{ journalEntries: Partial<JournalEntry>[]; dontFetchPaymentInstances?: boolean }>(),
 );
 
 export const UpdateJournalEntriesSuccess = createAction(
   '[Journal Entries API] Update Journal Entries Success',
-  props<{ journalEntries: JournalEntry[] | any[]; successMessage?: string; manualBooking?: boolean }>(),
+  props<{
+    journalEntries: JournalEntry[] | any[];
+    successMessage?: string;
+    dontFetchPaymentInstances?: boolean;
+  }>(),
 );
 
 export const UpdateJournalEntriesFail = createAction(

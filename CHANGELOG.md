@@ -20,6 +20,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - perf: implement pagination for archive page [WEB-258]
 - feat: rename 'Archive' to 'Dokumente' [WEB-538]
 
+### Fixed
+- fix: error after reviewing journal entry of transaction assign [WEB-530]
+
 
 ## [3.31.2] - 2024-02-12
 ### Fixed
