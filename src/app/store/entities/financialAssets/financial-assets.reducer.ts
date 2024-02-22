@@ -28,6 +28,17 @@ const reducer = createReducer(
   ),
   on(FinancialAssetsActions.FetchFinancialAssetsFail, (state) => ({ ...state, isListingLoading: false })),
 
+  on(FinancialAssetsActions.FetchBatchFinancialAssets, (state) => ({
+    ...state,
+    isListingLoading: true,
+  })),
+  on(FinancialAssetsActions.FetchBatchFinancialAssetsSuccess, (state, { financialAssets }) =>
+    adapter.setAll(financialAssets, { ...state, isListingLoading: false }),
+  ),
+  on(FinancialAssetsActions.FetchBatchFinancialAssetsFail, (state) => ({
+    ...state,
+    isListingLoading: false,
+  })),
   on(FinancialAssetsActions.CreateFinancialAsset, (state) => ({
     ...state,
     isActionLoading: true,

@@ -69,6 +69,7 @@
         <do-documents-grid
           *ngIf="!(isLoading$ | async) && informationUnits.length"
           [informationUnits]="informationUnits"
+          [financialAssets]="financialAssets"
           (displaySummary)="onDisplaySummary($event)"
           (paginate)="onPaginate($event)">
         </do-documents-grid>

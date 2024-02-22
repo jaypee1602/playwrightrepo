@@ -225,7 +225,7 @@
           </do-button>
           <do-ref-object-select-container
             class="filter-select hidden-select"
-            [title]="'views.archive.filterRef' | translate"
+            [title]="'views.archive.filterRef' | translate"
             [isEmptyValue]="true"
             [multiple]="true"
             [openChanges]="openChanges"
@@ -241,6 +241,45 @@
       </td>
     </ng-container>
 
+    <!-- Financial Asset Name Column -->
+    <ng-container matColumnDef="financialAssetId">
+      <th mat-header-cell id="financialAssetId" *matHeaderCellDef>
+        <div class="filter-head">
+          <div mat-sort-header class="sort-text">
+            <span translate>financialAssets.finAsset</span>
+          </div>
+          <do-button
+            [class.filtering]="
+              filterValues[filterNames.financialAssetId].length
+            "
+            [color]="
+              filterValues[filterNames.financialAssetId].length
+                ? 'primary'
+                : null
+            "
+            type="filter-alt"
+            (click)="openSelect(filterSelectNames.financialAsset)"
+          >
+          </do-button>
+          <do-financial-assets-select
+            class="filter-select hidden-select"
+            *ngIf="financialAssets?.length"
+            [financialAssets]="financialAssets"
+            [title]="'views.archive.filterRef' | translate"
+            [isEmptyValue]="true"
+            [openChanges]="openChanges"
+            [multiple]="true"
+            (selectFinancialAsset)="
+              handleFilter($event, filterNames.financialAssetId)
+            "
+          >
+          </do-financial-assets-select>
+        </div>
+      </th>
+      <td mat-cell *matCellDef="let infoUnit">
+        {{ infoUnit.financialAssetName }}
+      </td>
+    </ng-container>
 
     <!-- Info Column -->
     <ng-container matColumnDef="infoColumn">
