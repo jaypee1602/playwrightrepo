@@ -8,7 +8,7 @@
 
 // mat-form-field
 
-.mat-form-field {
+.mat-mdc-form-field {
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
 }
 
@@ -19,20 +19,20 @@
   }
 }
 
-.mat-form-field.styled-field {
+.mat-mdc-form-field.styled-field {
   font-size: 14px;
   line-height: 25px;
 
-  .mat-form-field-outline-start {
+  .mat-mdc-form-field-outline-start {
     border-radius: 28px 0 0 28px;
     min-width: 40px;
   }
 
-  .mat-form-field-outline-end {
+  .mat-mdc-form-field-outline-end {
     border-radius: 0 28px 28px 0;
   }
 
-  .mat-form-field-flex {
+  .mat-mdc-form-field-flex {
     padding: 0 1em 0 1em;
   }
 
@@ -41,11 +41,11 @@
     font-size: 16px;
   }
 
-  .mat-date-range-input-separator {
+  .mat-mdc-date-range-input-separator {
     visibility: hidden;
   }
 
-  .mat-form-field-suffix {
+  .mat-mdc-form-field-suffix {
     top: 0;
   }
 
@@ -200,20 +200,20 @@
 }
 
 .outline-rounded-mat-form-field {
-  .mat-form-field.mat-form-field-appearance-outline {
+  .mat-mdc-form-field.mat-form-field-appearance-outline {
     font-size: 14px;
     line-height: 25px;
 
-    .mat-form-field-outline-start {
+    .mat-mdc-form-field-outline-start {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
     }
 
-    .mat-form-field-outline-end {
+    .mat-mdc-form-field-outline-end {
       border-radius: 0 28px 28px 0;
     }
 
-    .mat-form-field-flex {
+    .mat-mdc-form-field-flex {
       padding: 0 1em 0 1em;
     }
 
@@ -226,7 +226,7 @@
       visibility: hidden;
     }
 
-    .mat-form-field-suffix {
+    .mat-mdc-form-field-suffix {
       top: 0;
     }
 
@@ -236,7 +236,7 @@
       }
     }
 
-    .mat-form-field-infix {
+    .mat-mdc-form-field-infix {
       padding: 0.3em 0 0.6em;
 
       mat-select {
@@ -266,6 +266,10 @@
         height: 16px;
       }
     }
+
+   .mdc-label {
+    margin-left: 10px;
+   }
   }
 
   // Override to default border
@@ -360,29 +364,29 @@
 // End mat-checkbox
 
 // mat-select
-.mat-form-field-type-mat-select {
-  .mat-select-value {
+.mat-mdc-form-field-type-mat-select {
+  .mat-mdc-select-value {
     color: #04403d;
   }
 
-  &.mat-form-field-appearance-legacy {
-    .mat-form-field-underline {
+  &.mat-mdc-form-field-appearance-legacy {
+    .mat-mdc-form-field-underline {
       background-color: #04403d;
     }
 
-    .mat-form-field-label {
+    .mat-mdc-form-field-label {
       color: #065955;
     }
   }
 
-  &.mat-form-field-hide-placeholder {
-    .mat-form-field-label {
+  &.mat-mdc-form-field-hide-placeholder {
+    .mat-mdc-form-field-label {
       color: #657373;
     }
   }
 
-  .mat-form-field-ripple,
-  &.mat-form-field.mat-focused .mat-form-field-ripple {
+  .mat-mdc-form-field-ripple,
+  &.mat-mdc-form-field.mat-focused .mat-mdc-form-field-ripple {
     background-color: #065955;
   }
 
@@ -476,20 +480,20 @@
 // End mat-radio-button
 
 // mat-input
-.mat-form-field-appearance-outline.mat-form-field-disabled {
-  .mat-form-field-outline {
+.mat-form-field-appearance-outline.mat-mdc-form-field-disabled {
+  .mat-mdc-form-field-outline {
     background-color: #f0f2f2;
     color: #96a6a6;
     border-radius: 4px;
   }
 
-  .mat-form-field-flex .mat-form-field-outline {
+  .mat-mdc-form-field-flex .mat-mdc-form-field-outline {
     color: transparent;
   }
 }
 
-.mat-form-field-appearance-outline.mat-form-field-disabled.mat-form-field-should-float {
-  .mat-form-field-outline {
+.mat-form-field-appearance-outline.mat-mdc-form-field-disabled.mat-mdc-form-field-should-float {
+  .mat-mdc-form-field-outline {
     background-color: transparent;
     color: #96a6a6;
     border-radius: 4px;
@@ -497,36 +501,36 @@
 }
 
 .mat-form-field-appearance-outline {
-  .mat-form-field-flex .mat-form-field-outline {
+  .mat-mdc-form-field-flex .mat-mdc-form-field-outline {
     color: #04403d;
   }
 }
 
-.mat-form-field-appearance-outline.mat-focused {
-  .mat-input-element {
+.mat-form-field-appearance-outline.mat-mdc-focused {
+  .mat-mdc-input-element {
     color: #022624;
   }
 }
 
-.mat-form-field.mat-form-field-appearance-outline .mat-form-field-infix {
+.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-infix {
   padding: 0.3em 0 0.4em;
   border-top-width: 0.75em;
 }
 
-.mat-form-field.mat-form-field-appearance-outline .mat-form-field-wrapper {
+.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
   margin: 1em 0 0;
 }
 
-.mat-form-field-appearance-outline .mat-form-field-label-wrapper {
+.mat-form-field-appearance-outline .mat-mdc-form-field-label-wrapper {
   top: -1.4em;
 }
 
-.mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float
-  .mat-form-field-label {
+.mat-form-field-appearance-outline.mat-mdc-form-field-can-float.mat-mdc-form-field-should-float
+  .mat-mdc-form-field-label {
   transform: translateY(-1.1em) scale(0.75) !important;
 }
 
-.mat-form-field.mat-form-field-appearance-outline .mat-form-field-suffix .mat-icon-button.mat-button-base {
+.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-suffix .mat-mdc-icon-button.mat-mdc-button-base {
   width: 2em;
   height: 2em;
   font-size: 12px;
@@ -535,17 +539,17 @@
   right: -5px;
 }
 
-.mat-form-field.mat-form-field-appearance-outline .mat-select-arrow-wrapper {
+.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-select-arrow-wrapper {
   transform: translateY(-10%);
 }
 // End mat-input
 
 // mat-chips
-.mat-form-field.mat-form-field-type-mat-chip-list {
-  .mat-form-field-flex {
+.mat-mdc-form-field.mat-mdc-form-field-type-mat-chip-list {
+  .mat-mdc-form-field-flex {
     background-color: transparent;
   }
-  .mat-form-field-infix {
+  .mat-mdc-form-field-infix {
     width: 100%;
   }
 }
@@ -758,17 +762,17 @@
   button[disabled] {
     color: #00000042 !important;
   }
-  .mat-menu-content:not(:empty) {
+  .mat-mdc-menu-content:not(:empty) {
     border-radius: 8px;
 
-    .mat-menu-item {
+    .mat-mdc-menu-item {
       color: #022624;
       font-size: 14px;
       font-family: 'EuclidSquareRegularWebS', sans-serif;
     }
   }
 
-  &.mat-menu-panel {
+  &.mat-mdc-menu-panel {
     max-width: 500px;
   }
 }

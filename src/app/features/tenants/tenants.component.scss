@@ -10,7 +10,7 @@
   font-size: 14px;
 
   ::ng-deep {
-    .mat-form-field {
+    .mat-mdc-form-field {
       width: 100%;
     }
   }
@@ -90,51 +90,51 @@
 }
 
 .select-white ::ng-deep {
-  .mat-form-field-appearance-outline .mat-form-field-flex .mat-form-field-outline {
+  .mat-mdc-form-field-appearance-outline .mat-mdc-form-field-flex .mat-mdc-form-field-outline {
     color: #fff;
   }
 
-  .mat-form-field-type-mat-select {
+  .mat-mdc-form-field-type-mat-select {
     .mat-select-value {
       color: #fff;
     }
 
-    &.mat-form-field-appearance-legacy {
-      .mat-form-field-underline {
+    &.mat-mdc-form-field-appearance-legacy {
+      .mat-mdc-form-field-underline {
         background-color: #fff;
       }
 
-      .mat-form-field-label {
+      .mat-mdc-form-field-label {
         color: #fff;
       }
     }
 
-    &.mat-form-field-hide-placeholder {
-      .mat-form-field-label {
+    &.mat-mdc-form-field-hide-placeholder {
+      .mat-mdc-form-field-label {
         color: #fff;
       }
     }
 
-    .mat-form-field-ripple,
-    &.mat-form-field.mat-focused .mat-form-field-ripple {
+    .mat-mdc-form-field-ripple,
+    &.mat-mdc-form-field.mat-focused .mat-mdc-form-field-ripple {
       background-color: #fff;
     }
 
-    .mat-select-arrow {
+    .mat-mdc-select-arrow {
       &:before {
         color: #fff;
       }
     }
   }
 
-  .mat-form-field:not(.mat-form-field-disabled) .mat-form-field-infix:hover {
+  .mat-mdc-form-field:not(.mat-mdc-form-field-disabled) .mat-mdc-form-field-infix:hover {
     .mat-select-value,
     .mat-input-element {
       color: #fff;
     }
   }
 
-  .mat-form-field-label {
+  .mat-mdc-form-field-label {
     color: #fff;
   }
 }

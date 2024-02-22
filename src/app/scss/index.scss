@@ -177,7 +177,7 @@ do-year-slider {
       }
     }
   }
-  .mat-checkbox-layout {
+  .mat-mdc-checkbox-layout {
     margin-bottom: 0;
   }
   .column-width {
@@ -216,7 +216,7 @@ do-year-slider {
     margin-bottom: 12px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
   }
-  tr.mat-header-row {
+  tr.mat-mdc-header-row {
     height: 50px;
   }
 }
@@ -380,11 +380,11 @@ button.button-ml {
 
 .no-wrap {
   white-space: nowrap;
-  .mat-form-field-label-wrapper,
-  .mat-form-field-label {
+  .mat-mdc-form-field-label-wrapper,
+  .mat-mdc-form-field-label {
     overflow: visible;
   }
-  .mat-form-field-label {
+  .mat-mdc-form-field-label {
     text-overflow: clip;
   }
 }
@@ -457,7 +457,7 @@ button.button-ml {
     width: 18px !important;
     height: 18px !important;
   }
-  .mat-form-field-infix {
+  .mat-mdc-form-field-infix {
     width: 100%;
   }
 }
@@ -552,9 +552,9 @@ button.button-ml {
   margin-bottom: -1px; // fixed additional border
 
   ::ng-deep {
-    td.mat-cell:first-of-type,
-    td.mat-footer-cell:first-of-type,
-    th.mat-header-cell:first-of-type {
+    td.mat-mdc-cell:first-of-type,
+    td.mat-mdc-footer-cell:first-of-type,
+    th.mat-mdc-header-cell:first-of-type {
       padding-left: 0;
     }
   }
@@ -569,7 +569,7 @@ button.button-ml {
   th.mat-column-debit {
     padding-left: 24px;
   }
-  > thead .mat-header-row .mat-header-cell {
+  > thead .mat-mdc-header-row .mat-mdc-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
   .mat-column-preliminaryVatReturnDate {
@@ -701,17 +701,17 @@ button.button-ml {
 }
 
 .columns-padding {
-  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
-  td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
+  td.mat-mdc-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
+  td.mat-mdc-footer-cell:not(:first-of-type),
+  th.mat-mdc-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 4px;
   }
 }
 
 .columns-padding-md {
-  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
-  td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
+  td.mat-mdc-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
+  td.mat-mdc-footer-cell:not(:first-of-type),
+  th.mat-mdc-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 8px;
   }
 }
@@ -724,7 +724,7 @@ button.button-ml {
   display: flex;
   align-items: center;
   margin: 8px 0 12px;
-  .mat-checkbox {
+  .mat-mdc-checkbox {
     margin-right: 20px;
   }
   .mat-checkbox-layout {
@@ -947,8 +947,8 @@ button.button-ml {
   }
 
   .mat-row,
-  .mat-header-row,
-  .mat-footer-row,
+  .mat-mdc-header-row,
+  .mat-mdc-footer-row,
   th.mat-mdc-header-cell,
   td.mat-mdc-cell,
   td.mat-mdc-footer-cell {
@@ -1266,7 +1266,7 @@ button.button-ml {
     margin-bottom: 30px;
   }
 }
-.options-wrapper {
+.options-wrapper, .options {
   justify-content: flex-start !important;
   .mat-mdc-slide-toggle {
     --mdc-switch-unselected-handle-color: #fafafa !important;
@@ -1295,6 +1295,13 @@ button.button-ml {
     --mdc-switch-unselected-focus-state-layer-color: transparent;
     --mdc-switch-unselected-pressed-handle-color: #fafafa;
     --mdc-switch-unselected-pressed-state-layer-color: transparent;
+    .mdc-label {
+      padding-top: 6px;
+      display: contents;
+      span {
+        margin-left: 10px;
+      }
+    }
   }
 }
 // Removes the grey circle on hover
@@ -1884,7 +1891,7 @@ mat-form-field.styled-field {
   }
 }
 
-.mat-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+.mat-mdc-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   text-decoration: none;
 }
 
