@@ -257,11 +257,17 @@ export class RefObjectsApiService {
     refObjectId: number,
     importMappingId: number,
     s3FileId: number,
+    serviceDateStart: string,
+    serviceDateEnd: string,
+    name: string,
   ): Observable<ImportContainer> {
     return this.http
       .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers`, {
         importMappingId,
         s3FileId,
+        serviceDateStart,
+        serviceDateEnd,
+        name,
       })
       .pipe(map((data: { importContainer: ImportContainer }) => data.importContainer));
   }

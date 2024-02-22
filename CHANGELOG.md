@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: documents: introduce column and filter for financial assets [WEB-539]
 - perf: implement pagination for archive page [WEB-258]
 - feat: rename 'Archive' to 'Dokumente' [WEB-538]
+- feat: import: enter and import Leistungszeitraum [WEB-517]
 
 ### Fixed
 - fix: error after reviewing journal entry of transaction assign [WEB-530]

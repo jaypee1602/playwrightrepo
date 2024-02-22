@@ -1,0 +1,46 @@
+.file-import-wrapper {
+
+  .file-import-title {
+    font-size: 18px;
+    line-height: 23px;
+    font-weight: 500;
+    letter-spacing: 0.1px;
+    margin-bottom: 32px;
+    color: #022624;
+  }
+
+  .file-import-upload-zone {
+    margin-bottom: 32px;
+  }
+
+  .file-import-form {
+    margin-top: 32px;
+  }
+
+  .file-import-form-fields {
+    margin-bottom: 20px;
+  }
+
+  .file-import-form-field-label {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 21px;
+    font-weight: 500;
+    color: #022624;
+  }
+
+  .file-import-service-dates {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .file-import-actions{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+  }
+}

@@ -5,7 +5,9 @@
     accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
     (changeFiles)="onSelectFiles($event)"
     [filesState]="filesState"
-    [compressImages]="compressImages">
+    [compressImages]="compressImages"
+  >
+    {{ 'views.dialogues.uploadDialogue.supportedFormats' | translate }}
   </do-upload-zone>
 
   <do-categories-select-container
