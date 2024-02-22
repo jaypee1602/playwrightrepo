@@ -35,11 +35,20 @@ export class ImportContainersEffects {
   createImportContainer$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.CreateImportContainer),
-      switchMap(({ refObjectId, importMappingId, s3FileId }) =>
-        this.refObjectsApiService.createImportContainer(refObjectId, importMappingId, s3FileId).pipe(
-          map((importContainer) => actions.CreateImportContainerSuccess({ importContainer })),
-          catchError((error) => of(actions.CreateImportContainerFail({ error }))),
-        ),
+      switchMap(({ refObjectId, importMappingId, s3FileId, serviceDateStart, serviceDateEnd, name }) =>
+        this.refObjectsApiService
+          .createImportContainer(
+            refObjectId,
+            importMappingId,
+            s3FileId,
+            serviceDateStart,
+            serviceDateEnd,
+            name,
+          )
+          .pipe(
+            map((importContainer) => actions.CreateImportContainerSuccess({ importContainer })),
+            catchError((error) => of(actions.CreateImportContainerFail({ error }))),
+          ),
       ),
     ),
   );

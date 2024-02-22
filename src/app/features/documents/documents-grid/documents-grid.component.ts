@@ -1,5 +1,11 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { MatPaginator } from '@angular/material/paginator';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute } from '@angular/router';
+import { FilterNames, FilterSelectNames, routesList } from '@app/shared/constants';
 import {
   Category,
   FilterItemType,
@@ -7,22 +13,21 @@ import {
   InfoUnitStatusNumber,
   InfoUnitStatusString,
   InformationUnit,
+  Paging,
   PartnerType,
 } from '@app/shared/models';
-import { Subject } from 'rxjs';
-import { MatSort } from '@angular/material/sort';
-import { MatTableDataSource } from '@angular/material/table';
-import { UtilsService } from '@app/shared/services/local';
-import { FormControl, FormGroup } from '@angular/forms';
-import { FilterSelectNames, FilterNames, routesList } from '@app/shared/constants';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
+import { UtilsService } from '@app/shared/services/local';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, merge, tap } from 'rxjs';
 
+@UntilDestroy()
 @Component({
   selector: 'do-documents-grid',
   templateUrl: './documents-grid.component.html',
   styleUrls: ['./documents-grid.component.scss'],
 })
-export class DocumentsGridComponent implements OnInit {
+export class DocumentsGridComponent implements OnInit, AfterViewInit {
   dataSource;
 
   displayedColumns = [
@@ -32,6 +37,7 @@ export class DocumentsGridComponent implements OnInit {
     'partnerId',
     'category',
     'refObjectId',
+    'financialAssetId',
     'infoColumn',
     'editColumn',
   ];
@@ -58,6 +64,7 @@ export class DocumentsGridComponent implements OnInit {
     [FilterNames.toDate]: null,
     [FilterNames.userId]: [],
     [FilterNames.statusId]: [],
+    [FilterNames.financialAssetId]: [],
   };
 
   dateForm = new FormGroup({
@@ -65,20 +72,41 @@ export class DocumentsGridComponent implements OnInit {
     toDate: new FormControl(),
   });
 
+  public pageSizeOptions: number[] = [10, 20];
+
+  public currentPageNumber: number;
+
+  public pageSize = 10;
+
+  public totalElements: number;
+
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
       this.initTable(informationUnits);
     }
   }
 
+  @Input() financialAssets = [];
+
   @Output() displaySummary = new EventEmitter();
+
+  @Output() paginate = new EventEmitter<{
+    pageSize: number;
+    currentPageNumber: number;
+  }>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+
   constructor(
+    private readonly route: ActivatedRoute,
     private readonly utilsService: UtilsService,
     private infoUnitFacadeService: InfoUnitFacadeService,
-  ) {}
+  ) {
+    this.initInitialPaginationData();
+    this.watchPaginationChange();
+  }
 
   ngOnInit(): void {
     this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
@@ -89,6 +117,36 @@ export class DocumentsGridComponent implements OnInit {
       this.filterValues.toDate = new Date(toDateValue);
       this.dataSource.filter = this.filterValues;
     });
+  }
+
+  ngAfterViewInit() {
+    merge(this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        tap(() => {
+          this.paginate.emit({
+            currentPageNumber: this.paginator.pageIndex,
+            pageSize: this.paginator.pageSize,
+          });
+        }),
+      )
+      .subscribe();
+  }
+
+  private initInitialPaginationData(): void {
+    this.currentPageNumber = this.route.snapshot.queryParams.page;
+    this.pageSize = this.route.snapshot.queryParams.size;
+  }
+
+  private watchPaginationChange(): void {
+    this.infoUnitFacadeService
+      .getInfoUnitsPagination()
+      .pipe(untilDestroyed(this))
+      .subscribe((pagination: Paging) => {
+        this.totalElements = pagination?.totalElements;
+        this.currentPageNumber = pagination?.currentPageNumber;
+        this.pageSize = pagination?.pageSize;
+      });
   }
 
   public onInfoUnitEditClick(infoUnitId: number): void {
@@ -113,7 +171,9 @@ export class DocumentsGridComponent implements OnInit {
       !!filter.userId &&
       (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
       !!filter.statusId &&
-      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
+      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)) &&
+      !!filter.financialAssetId &&
+      (!filter.financialAssetId.length || filter.financialAssetId.includes(infoUnit.financialAssetId));
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
   }

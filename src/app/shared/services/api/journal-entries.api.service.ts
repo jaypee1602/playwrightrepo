@@ -36,10 +36,14 @@ export class JournalEntriesApiService {
     date?: string,
     dateType?: string,
     statuses?: string[],
+    sourceType?: string,
   ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     let params = new HttpParams();
     if (statuses?.length > 0) {
       params = params.append('status', `${statuses.toString()}`);
+    }
+    if (sourceType) {
+      params = params.append('sourceType', sourceType);
     }
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     params = params.append('refObjectId', `${refObjectId}`);
@@ -59,10 +63,9 @@ export class JournalEntriesApiService {
 
   updateJournalEntry(journalEntry: Partial<JournalEntry>): Observable<JournalEntry> {
     return this.http
-      .put<{ journalEntry: JournalEntry }>(
-        `${environment.api().journalEntriesApi}/${journalEntry.id}`,
-        journalEntry,
-      )
+      .put<{
+        journalEntry: JournalEntry;
+      }>(`${environment.api().journalEntriesApi}/${journalEntry.id}`, journalEntry)
       .pipe(map((data: { journalEntry: JournalEntry }) => data.journalEntry));
   }
 
