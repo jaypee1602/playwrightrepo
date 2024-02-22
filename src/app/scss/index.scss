@@ -166,17 +166,15 @@ do-year-slider {
   .mat-column-editColumn {
     text-align: center;
 
-    .mat-mdc-icon-button {
-      width: 30px;
-      height: 30px;
-      line-height: 0;
-    }
-
-    .mat-mdc-icon {
-      font-size: 19px;
-      line-height: 1;
-      width: 19px;
-      height: 19px;
+    .mat-mdc-icon-button.mat-mdc-button-base {
+      --mdc-icon-button-state-layer-size: 32px;
+      padding: 4px;
+      .mat-icon {
+        font-size: 19px;
+        width: 19px;
+        height: 19px;
+        padding-top: 2px;
+      }
     }
   }
   .mat-checkbox-layout {
@@ -1598,7 +1596,7 @@ button.button-ml {
             .mdc-tab.mat-mdc-tab {
               width: max-content;
               max-width: fit-content;
-              background: #fafafa;
+              background: transparent;
               .mdc-tab-indicator {
                 background: transparent;
               }
@@ -1607,13 +1605,13 @@ button.button-ml {
                   .mdc-tab__text-label {
                     color: #022624;
                     font-size: 16px;
-                    font-family: 'EuclidSquareMediumWebS';
+                    font-family: 'EuclidSquareRegularWebS', sans-serif;
                   }
                 }
               }
               &:hover {
                 .mdc-tab-indicator {
-                  background: transparent;
+                  background: #fafafa;
                 }
               }
             }
@@ -1632,6 +1630,8 @@ button.button-ml {
 mat-form-field.styled-field {
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
+    line-height: 1.125;
 
     &.full-width {
       width: 100%;
