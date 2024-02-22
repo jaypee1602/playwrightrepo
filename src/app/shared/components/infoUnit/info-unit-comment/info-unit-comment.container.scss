@@ -24,6 +24,8 @@
 
 do-button::ng-deep {
   button {
-    font-size: 20px;
+    i {
+      font-size: 20px;
+    }
   }
 }

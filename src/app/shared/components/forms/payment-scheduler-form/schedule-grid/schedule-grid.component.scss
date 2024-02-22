@@ -2,7 +2,7 @@
   width: 100%;
   display: block;
 
-  ::ng-deep .mat-ripple-element {
+  ::ng-deep .mat-mdc-ripple-element {
     display: none !important;
   }
 
@@ -28,7 +28,7 @@
       border-bottom: 1px dotted #ccc;
     }
 
-    .mat-header-row {
+    .mat-mdc-header-row {
       display: none;
       height: 0;
     }
@@ -42,7 +42,7 @@
     text-align: center;
   }
 
-  td.mat-column-expandedDetail {
+  td.mat-mdc-column-expandedDetail {
     padding: 0;
   }
 }
