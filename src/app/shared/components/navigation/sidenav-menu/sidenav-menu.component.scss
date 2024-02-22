@@ -7,6 +7,10 @@
   }
 
   ::ng-deep {
+    .mdc-list-item__primary-text {
+      --mdc-list-list-item-label-text-color: #F0F2F2;
+    }
+
     .mat-accordion .mat-expansion-panel {
       border-radius: 8px;
     }

@@ -25,6 +25,10 @@
 .column-body {
   display: flex;
   flex-direction: column;
+
+  div {
+    overflow: hidden;
+  }
 }
 
 .journals-group {
@@ -33,16 +37,25 @@
 }
 
 do-ref-object-select-container::ng-deep {
+  .mat-mdc-form-field-flex {
+    margin-top: 5px;
+  }
+  .mdc-notched-outline {
+    height: 40px;
+  }
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    margin: 0;
+  }
   .mat-mdc-form-field {
     font-size: 14px;
     line-height: 25px;
 
-    .mat-mdc-form-field-outline-start {
+    .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
     }
 
-    .mat-mdc-form-field-outline-end {
+    .mdc-notched-outline__trailing {
       border-radius: 0 28px 28px 0;
     }
 

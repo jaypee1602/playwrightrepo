@@ -23,12 +23,12 @@
   font-size: 14px;
   line-height: 25px;
 
-  .mat-mdc-form-field-outline-start {
+  .mdc-notched-outline__leading {
     border-radius: 28px 0 0 28px;
-    min-width: 40px;
+    //min-width: 40px;
   }
 
-  .mat-mdc-form-field-outline-end {
+  .mdc-notched-outline__trailing {
     border-radius: 0 28px 28px 0;
   }
 
@@ -199,17 +199,28 @@
   }
 }
 
-.outline-rounded-mat-form-field {
+.outline-rounded-mat-mdc-form-field {
+  .mat-mdc-form-field-flex {
+    margin-top: 5px;
+  }
+  .mdc-notched-outline {
+  height: 40px;
+  }
+
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    margin: 0;
+  }
   .mat-mdc-form-field.mat-form-field-appearance-outline {
     font-size: 14px;
     line-height: 25px;
 
-    .mat-mdc-form-field-outline-start {
+    .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
+      heigh: 20px;
     }
 
-    .mat-mdc-form-field-outline-end {
+    .mdc-notched-outline__trailing  {
       border-radius: 0 28px 28px 0;
     }
 

@@ -466,10 +466,13 @@ button.button-ml {
   display: flex;
   align-items: center;
   padding-right: 10px;
-  .mat-mdc-icon-button {
+  .mat-mdc-icon-button.mat-mdc-button-base {
     width: 30px;
     height: 30px;
-    line-height: 30px;
+    i {
+      top: -4px;
+      position: relative;
+    }
   }
   .mat-icon {
     font-size: 20px;
@@ -1858,35 +1861,6 @@ mat-form-field.styled-field {
       padding: 5px 13px 0 19px !important;
       transition: 0.3s ease;
       --mdc-outlined-text-field-container-shape: 30px;
-    }
-  }
-  &.filter {
-    .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-      font-size: 14px;
-      background: #fafafa;
-      height: 20px;
-      border-radius: 33px;
-      padding: 1px 13px 0 19px !important;
-      transition: 0.3s ease;
-      --mdc-outlined-text-field-container-shape: 30px;
-
-      .mat-mdc-form-field-flex {
-        height: 100%;
-        .mat-mdc-floating-label {
-          font-size: 14px;
-          top: 21px;
-        }
-        .mat-mdc-floating-label.mdc-floating-label--float-above {
-          top: 28px;
-        }
-
-        .mat-mdc-form-field-infix {
-          padding-top: 10px;
-          .mat-mdc-select {
-            font-size: 14px;
-          }
-        }
-      }
     }
   }
 }

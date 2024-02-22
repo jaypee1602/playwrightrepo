@@ -7,12 +7,12 @@
       <div class="col">
         <do-ref-object-select-container
           appearance="outline"
-          filter="true"
+          class="outline-rounded-mat-mdc-form-field"
           [autoSelectLastUsed]="true"
           (selectRefObject)="onSelectRefObject($event)">
         </do-ref-object-select-container>
         <do-payment-method-select-container
-          class="inline-select select-margin outline-rounded-mat-form-field"
+          class="inline-select select-margin outline-rounded-mat-mdc-form-field"
           appearance="outline"
           [limitByRefObject]="matchingMediatorService?.selectedRefObject?.id"
           (selectPaymentAccount)="onSelectPaymentAccount($event)">
