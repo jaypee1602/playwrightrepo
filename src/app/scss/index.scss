@@ -590,7 +590,7 @@ button.button-ml {
   max-height: 42px;
   left: 3px;
   position: relative;
-  &.mat-select-panel .mat-option {
+  &.mat-mdc-select-panel .mat-mdc-option {
     padding: 0 8px;
     height: 42px;
     user-select: none;
@@ -598,7 +598,7 @@ button.button-ml {
   .mat-selected {
     background-color: rgba(63, 81, 181, 0.1) !important;
   }
-  .mat-option.mat-active {
+  .mat-mdc-option.mat-active {
     background: transparent;
   }
   .mat-pseudo-checkbox {
@@ -1266,7 +1266,8 @@ button.button-ml {
     margin-bottom: 30px;
   }
 }
-.options-wrapper, .options {
+.options-wrapper,
+.options {
   justify-content: flex-start !important;
   .mat-mdc-slide-toggle {
     --mdc-switch-unselected-handle-color: #fafafa !important;
@@ -1637,8 +1638,6 @@ button.button-ml {
 mat-form-field.styled-field {
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
-    font-weight: 400;
-    line-height: 1.125;
 
     &.full-width {
       width: 100%;
