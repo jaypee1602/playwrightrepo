@@ -8,11 +8,14 @@ import {
   CategoriesCount,
   Category,
   DocumentCounts,
+  FinancialAsset,
+  FinancialAssetsBatchIds,
   InformationUnit,
   State,
 } from '@app/shared/models';
 import { GeneralApiService } from '@app/shared/services/api';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { InfoUnitSummaryService } from '@app/shared/services/local';
 import { getCategoriesAll } from '@app/store/entities/categories';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -43,6 +46,8 @@ export class DocumentsComponent implements OnInit {
 
   documentCounts: DocumentCounts;
 
+  public financialAssets: FinancialAsset[] = [];
+
   constructor(
     private router: Router,
     private dialog: MatDialog,
@@ -53,6 +58,7 @@ export class DocumentsComponent implements OnInit {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private generalApiService: GeneralApiService,
+    private financialAssetFacadeService: FinancialAssetsFacadeService,
   ) {
     this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
     this.infoUnitFacadeService
@@ -60,10 +66,15 @@ export class DocumentsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         this.informationUnits = infoUnits;
+
+        this.fetchBatchFinancialAssets();
+
         if (this.selectedCategory) {
           this.selectCategory(this.selectedCategory, false);
         }
       });
+
+    this.watchFinancialAssets();
 
     this.route.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
       const categoryName = params.get('category');
@@ -103,6 +114,37 @@ export class DocumentsComponent implements OnInit {
       this.documentCounts = res.data.documentCounts;
       this.getInfoUnitsCount();
     });
+  }
+
+  private getFinancialAssetNameForInfoUnit(): void {
+    this.informationUnits = this.informationUnits.map((infoUnit) => {
+      return {
+        ...infoUnit,
+        financialAssetName:
+          this.financialAssets.find((financialAsset) => financialAsset?.id === infoUnit?.financialAssetId)
+            ?.name || '-',
+      };
+    });
+  }
+
+  private watchFinancialAssets(): void {
+    this.financialAssetFacadeService.getFinanceAssets().subscribe((financialAssets) => {
+      this.financialAssets = financialAssets;
+
+      this.getFinancialAssetNameForInfoUnit();
+    });
+  }
+
+  private fetchBatchFinancialAssets(): void {
+    if (this.informationUnits?.length) {
+      this.financialAssetFacadeService.fetchBatchFinancialAssets(this.getIdsForFetchBatchFinancialAssets());
+    }
+  }
+
+  private getIdsForFetchBatchFinancialAssets(): FinancialAssetsBatchIds[] {
+    return this.informationUnits
+      .map(({ refObjectId, financialAssetId }) => ({ refObjectId, financialAssetId }))
+      .filter((batchId) => batchId?.financialAssetId);
   }
 
   getInfoUnitsCount(): void | CategoryAugmented {
