@@ -13,7 +13,7 @@ import {
   State,
 } from '@app/shared/models';
 import { GeneralApiService } from '@app/shared/services/api';
-import { AccountService, ConfirmDialogService } from '@app/shared/services/local';
+import { AccountService, ConfirmDialogService, UtilsService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
 import { getCostCenters1byRefObjectId, getCostCenters2byRefObjectId } from '@app/store/entities/costCenters';
 import {
@@ -111,6 +111,7 @@ export class ImportDatevComponent {
     private apiService: GeneralApiService,
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
+    private utilsService: UtilsService,
   ) {
     this.tablesForm = this.getBlankTableForms();
     this.importDataIsLoading$ = this.store.select(getImportDataIsLoading);
@@ -349,8 +350,8 @@ export class ImportDatevComponent {
       .pipe(untilDestroyed(this))
       .subscribe((mapperInfo: { serviceDateStart: string; serviceDateEnd: string; name: string }) => {
         this.serviceDates = {
-          serviceDateStart: mapperInfo.serviceDateStart,
-          serviceDateEnd: mapperInfo.serviceDateEnd,
+          serviceDateStart: this.utilsService.ensureDateIsInString(mapperInfo.serviceDateStart),
+          serviceDateEnd: this.utilsService.ensureDateIsInString(mapperInfo.serviceDateEnd),
         };
         this.containerName = mapperInfo.name;
       });
