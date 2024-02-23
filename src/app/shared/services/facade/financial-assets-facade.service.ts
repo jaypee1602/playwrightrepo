@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
-import { FinancialAsset, State } from '@app/shared/models';
+import { FinancialAsset, FinancialAssetsBatchIds, State } from '@app/shared/models';
 import {
   ArchiveFinancialAsset,
   CreateFinancialAsset,
   DeleteFinancialAssetImage,
+  FetchBatchFinancialAssets,
   FetchFinancialAssets,
   UpdateFinancialAsset,
 } from '@app/store/entities/financialAssets';
@@ -35,6 +36,10 @@ export class FinancialAssetsFacadeService {
 
   public fetchFinancialAssets(refObjectId?: number, archived?: boolean, useLoading = true): void {
     this.store.dispatch(FetchFinancialAssets({ refObjectId, archived, useLoading }));
+  }
+
+  public fetchBatchFinancialAssets(batchIds: FinancialAssetsBatchIds[]): void {
+    this.store.dispatch(FetchBatchFinancialAssets({ batchIds }));
   }
 
   public createFinancialAsset(financialAsset: FinancialAsset, refObjectId: number): void {

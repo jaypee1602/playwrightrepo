@@ -4,6 +4,7 @@ export enum FilterSelectNames {
   refObject = 'refObject',
   user = 'user',
   status = 'status',
+  financialAsset = 'financialAsset',
 }
 
 export enum FilterNames {
@@ -14,4 +15,5 @@ export enum FilterNames {
   toDate = 'toDate',
   userId = 'userId',
   statusId = 'statusId',
+  financialAssetId = 'financialAssetId',
 }

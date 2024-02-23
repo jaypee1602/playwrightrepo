@@ -46,3 +46,8 @@ export enum FinancialAssetLanguageEnum {
   ARTWORK = 'financialAssets.artwork',
   OTHER = 'financialAssets.otherAsset',
 }
+
+export interface FinancialAssetsBatchIds {
+  refObjectId: number;
+  financialAssetId: number;
+}
