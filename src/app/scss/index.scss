@@ -146,14 +146,6 @@ do-year-slider {
   font-size: 10px;
 }
 
-.snackbar-success .mat-simple-snackbar-action {
-  color: #31cc31;
-}
-
-.snackbar-fail .mat-simple-snackbar-action {
-  color: #f44336;
-}
-
 .mat-progress-spinner.spinner {
   position: absolute;
   right: 20px;
@@ -174,20 +166,18 @@ do-year-slider {
   .mat-column-editColumn {
     text-align: center;
 
-    .mat-mdc-icon-button {
-      width: 30px;
-      height: 30px;
-      line-height: 0;
-    }
-
-    .mat-mdc-icon {
-      font-size: 19px;
-      line-height: 1;
-      width: 19px;
-      height: 19px;
+    .mat-mdc-icon-button.mat-mdc-button-base {
+      --mdc-icon-button-state-layer-size: 32px;
+      padding: 4px;
+      .mat-icon {
+        font-size: 19px;
+        width: 19px;
+        height: 19px;
+        padding-top: 2px;
+      }
     }
   }
-  .mat-checkbox-layout {
+  .mat-mdc-checkbox-layout {
     margin-bottom: 0;
   }
   .column-width {
@@ -226,7 +216,7 @@ do-year-slider {
     margin-bottom: 12px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
   }
-  tr.mat-header-row {
+  tr.mat-mdc-header-row {
     height: 50px;
   }
 }
@@ -390,11 +380,11 @@ button.button-ml {
 
 .no-wrap {
   white-space: nowrap;
-  .mat-form-field-label-wrapper,
-  .mat-form-field-label {
+  .mat-mdc-form-field-label-wrapper,
+  .mat-mdc-form-field-label {
     overflow: visible;
   }
-  .mat-form-field-label {
+  .mat-mdc-form-field-label {
     text-overflow: clip;
   }
 }
@@ -404,7 +394,7 @@ button.button-ml {
   flex-direction: column;
 }
 
-.action-snackbar.mat-snack-bar-container {
+.action-snackbar.mat-mdc-snack-bar-container {
   overflow: hidden;
   padding-bottom: 10px;
 }
@@ -467,7 +457,7 @@ button.button-ml {
     width: 18px !important;
     height: 18px !important;
   }
-  .mat-form-field-infix {
+  .mat-mdc-form-field-infix {
     width: 100%;
   }
 }
@@ -476,10 +466,13 @@ button.button-ml {
   display: flex;
   align-items: center;
   padding-right: 10px;
-  .mat-mdc-icon-button {
+  .mat-mdc-icon-button.mat-mdc-button-base {
     width: 30px;
     height: 30px;
-    line-height: 30px;
+    i {
+      top: -4px;
+      position: relative;
+    }
   }
   .mat-icon {
     font-size: 20px;
@@ -562,9 +555,9 @@ button.button-ml {
   margin-bottom: -1px; // fixed additional border
 
   ::ng-deep {
-    td.mat-cell:first-of-type,
-    td.mat-footer-cell:first-of-type,
-    th.mat-header-cell:first-of-type {
+    td.mat-mdc-cell:first-of-type,
+    td.mat-mdc-footer-cell:first-of-type,
+    th.mat-mdc-header-cell:first-of-type {
       padding-left: 0;
     }
   }
@@ -579,7 +572,7 @@ button.button-ml {
   th.mat-column-debit {
     padding-left: 24px;
   }
-  > thead .mat-header-row .mat-header-cell {
+  > thead .mat-mdc-header-row .mat-mdc-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
   .mat-column-preliminaryVatReturnDate {
@@ -600,7 +593,7 @@ button.button-ml {
   max-height: 42px;
   left: 3px;
   position: relative;
-  &.mat-select-panel .mat-option {
+  &.mat-mdc-select-panel .mat-mdc-option {
     padding: 0 8px;
     height: 42px;
     user-select: none;
@@ -608,7 +601,7 @@ button.button-ml {
   .mat-selected {
     background-color: rgba(63, 81, 181, 0.1) !important;
   }
-  .mat-option.mat-active {
+  .mat-mdc-option.mat-active {
     background: transparent;
   }
   .mat-pseudo-checkbox {
@@ -711,17 +704,17 @@ button.button-ml {
 }
 
 .columns-padding {
-  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
-  td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
+  td.mat-mdc-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
+  td.mat-mdc-footer-cell:not(:first-of-type),
+  th.mat-mdc-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 4px;
   }
 }
 
 .columns-padding-md {
-  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
-  td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
+  td.mat-mdc-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
+  td.mat-mdc-footer-cell:not(:first-of-type),
+  th.mat-mdc-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 8px;
   }
 }
@@ -734,7 +727,7 @@ button.button-ml {
   display: flex;
   align-items: center;
   margin: 8px 0 12px;
-  .mat-checkbox {
+  .mat-mdc-checkbox {
     margin-right: 20px;
   }
   .mat-checkbox-layout {
@@ -957,8 +950,8 @@ button.button-ml {
   }
 
   .mat-row,
-  .mat-header-row,
-  .mat-footer-row,
+  .mat-mdc-header-row,
+  .mat-mdc-footer-row,
   th.mat-mdc-header-cell,
   td.mat-mdc-cell,
   td.mat-mdc-footer-cell {
@@ -1276,37 +1269,7 @@ button.button-ml {
     margin-bottom: 30px;
   }
 }
-.options-wrapper {
-  justify-content: flex-start !important;
-  .mat-mdc-slide-toggle {
-    --mdc-switch-unselected-handle-color: #fafafa !important;
-    --mdc-switch-unselected-hover-handle-color: #fafafa;
-    --mdc-switch-unselected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-handle-color: #04403d !important;
-    --mdc-switch-selected-focus-state-layer-color: transparent;
-    --mdc-switch-selected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-pressed-state-layer-color: transparent;
-    --mdc-switch-selected-focus-handle-color: transparent;
-    --mdc-switch-selected-hover-handle-color: transparent;
-    --mdc-switch-selected-pressed-handle-color: #04403d !important;
-    --mdc-switch-selected-hover-state-layer-color: transparent;
-    --mdc-switch-selected-pressed-state-layer-color: transparent;
-    --mdc-switch-selected-focus-handle-color: #04403d;
-    --mdc-switch-selected-hover-handle-color: #04403d;
-    --mdc-switch-selected-pressed-handle-color: #04403d;
-    --mdc-switch-selected-focus-track-color: #779896;
-    --mdc-switch-selected-hover-track-color: #779896;
-    --mdc-switch-selected-hover-track-color: #779896;
-    --mdc-switch-selected-pressed-track-color: #779896;
-    --mdc-switch-selected-track-color: #779896;
-    --mdc-switch-selected-icon-color: transparent;
-    --mdc-switch-unselected-icon-color: transparent;
-    --mdc-switch-unselected-focus-handle-color: #fafafa;
-    --mdc-switch-unselected-focus-state-layer-color: transparent;
-    --mdc-switch-unselected-pressed-handle-color: #fafafa;
-    --mdc-switch-unselected-pressed-state-layer-color: transparent;
-  }
-}
+
 // Removes the grey circle on hover
 .mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before {
   display: none;
@@ -1629,7 +1592,7 @@ button.button-ml {
             .mdc-tab.mat-mdc-tab {
               width: max-content;
               max-width: fit-content;
-              background: #fafafa;
+              background: transparent;
               .mdc-tab-indicator {
                 background: transparent;
               }
@@ -1638,13 +1601,13 @@ button.button-ml {
                   .mdc-tab__text-label {
                     color: #022624;
                     font-size: 16px;
-                    font-family: 'EuclidSquareMediumWebS';
+                    font-family: 'EuclidSquareRegularWebS', sans-serif;
                   }
                 }
               }
               &:hover {
                 .mdc-tab-indicator {
-                  background: transparent;
+                  background: #fafafa;
                 }
               }
             }
@@ -1884,38 +1847,9 @@ mat-form-field.styled-field {
       --mdc-outlined-text-field-container-shape: 30px;
     }
   }
-  &.filter {
-    .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-      font-size: 14px;
-      background: #fafafa;
-      height: 20px;
-      border-radius: 33px;
-      padding: 1px 13px 0 19px !important;
-      transition: 0.3s ease;
-      --mdc-outlined-text-field-container-shape: 30px;
-
-      .mat-mdc-form-field-flex {
-        height: 100%;
-        .mat-mdc-floating-label {
-          font-size: 14px;
-          top: 21px;
-        }
-        .mat-mdc-floating-label.mdc-floating-label--float-above {
-          top: 28px;
-        }
-
-        .mat-mdc-form-field-infix {
-          padding-top: 10px;
-          .mat-mdc-select {
-            font-size: 14px;
-          }
-        }
-      }
-    }
-  }
 }
 
-.mat-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
+.mat-mdc-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   text-decoration: none;
 }
 

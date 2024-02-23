@@ -32,3 +32,9 @@
 .row-mb {
   margin-bottom: 36px;
 }
+
+.column-body {
+  .row {
+    overflow: hidden;
+  }
+}
