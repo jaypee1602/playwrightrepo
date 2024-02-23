@@ -204,7 +204,7 @@
     margin-top: 5px;
   }
   .mdc-notched-outline {
-  height: 40px;
+    height: 40px;
   }
 
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
@@ -220,7 +220,7 @@
       heigh: 20px;
     }
 
-    .mdc-notched-outline__trailing  {
+    .mdc-notched-outline__trailing {
       border-radius: 0 28px 28px 0;
     }
 
@@ -696,30 +696,30 @@
 // mat-button
 
 .mat-mdc-raised-button.mat-mdc-button-base,
-.mat-mdc-button.mat-mdc-button-base {
+.mat-mdc-button.mat-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   box-shadow: none !important;
 }
 
-.mat-mdc-raised-button:disabled {
-  background: transparent !important;
+.mdc-button.mdc-button--raised.mat-mdc-raised-button.mat-unthemed:disabled {
+  background-color: transparent !important;
 }
 
-.mat-mdc-raised-button.mat-primary.mat-mdc-button:disabled {
+.mdc-button.mdc-button--raised.mat-mdc-raised-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button-base {
+.mat-mdc-outlined-button.mat-mdc-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   border: 1px solid #022624 !important;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button:disabled {
+.mdc-button.mdc-button--outlined.mat-mdc-outlined-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
   border: none !important;
@@ -728,6 +728,18 @@
 .mat-mdc-button.mat-mdc-button-base.mat-secondary {
   background-color: #ecfdfc;
   color: #04403d;
+}
+
+.mat-mdc-button-base.mat-unthemed,
+.mdc-button.mdc-button--raised.mat-mdc-raised-button,
+.mdc-button.mdc-button--outlined.mat-mdc-outlined-button {
+  letter-spacing: normal !important;
+  -moz-osx-font-smoothing: auto !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+.mdc-icon-button.mat-mdc-icon-button.mat-unthemed.mat-mdc-button-base {
+  font-size: inherit;
 }
 
 // End mat-button
