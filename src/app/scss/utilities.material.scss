@@ -569,6 +569,7 @@
 // End mat-chips
 
 // mat-dialog
+
 .mat-mdc-dialog-container {
   min-width: 364px;
   border-radius: 16px !important;
@@ -581,15 +582,20 @@
     padding: 24px;
   }
 
-  .mat-mdc-dialog-title {
+  .mdc-dialog__title {
     color: #022624;
-    line-height: 18px;
+    line-height: 23px;
     text-align: start;
-    font-size: 14px;
+    font-size: 18px;
+    padding: 0 !important;
+    margin: 0 0 20px !important;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
+    &::before {
+      height: 0;
+    }
   }
 
-  h1.mat-mdc-dialog-title {
+  h1.mdc-dialog__title {
     font-size: 18px;
   }
 
