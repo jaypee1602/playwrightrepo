@@ -855,7 +855,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   <div>
                     <mat-form-field
-                      class="mat-mdc-form-field styled-field filter mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
+                      class="mat-mdc-form-field styled-field filter full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                       hiderequiredmarker=""
                     >
                       <div
@@ -963,7 +963,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
       </tfoot>
     </table>
     <mat-paginator
-      class="mat-mdc-paginator"
+      class="mat-mdc-paginator styled-paginator"
       role="group"
       showfirstlastbuttons=""
     >
