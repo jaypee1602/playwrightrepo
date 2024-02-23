@@ -577,6 +577,10 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
   overflow: hidden !important;
 
+  .mdc-dialog__surface {
+    padding: 24px;
+  }
+
   .mat-mdc-dialog-title {
     color: #022624;
     line-height: 18px;
@@ -728,18 +732,6 @@
 .mat-mdc-button.mat-mdc-button-base.mat-secondary {
   background-color: #ecfdfc;
   color: #04403d;
-}
-
-.mat-mdc-button-base.mat-unthemed,
-.mdc-button.mdc-button--raised.mat-mdc-raised-button,
-.mdc-button.mdc-button--outlined.mat-mdc-outlined-button {
-  letter-spacing: normal !important;
-  -moz-osx-font-smoothing: auto !important;
-  -webkit-font-smoothing: antialiased !important;
-}
-
-.mdc-icon-button.mat-mdc-icon-button.mat-unthemed.mat-mdc-button-base {
-  font-size: inherit;
 }
 
 // End mat-button
