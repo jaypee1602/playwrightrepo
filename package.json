@@ -9,7 +9,7 @@
     "e2e": "ng e2e",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:ci": "jest --runInBand --coverage",
+    "test:ci": "jest --updateSnapshot --runInBand --coverage",
     "test:update": "jest -u",
     "test:coverage": "jest --coverage",
     "build:prod": "ng build --build-optimizer --output-hashing=all --configuration production",
