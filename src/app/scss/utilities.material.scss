@@ -694,6 +694,11 @@
 // End mat-dialog
 
 // mat-button
+.mat-mdc-raised-button:not(:disabled) {
+  background-color: transparent !important;
+  --mat-mdc-button-persistent-ripple-color: none;
+  --mdc-protected-button-container-color: none;
+}
 
 .mat-mdc-raised-button.mat-mdc-button-base,
 .mat-mdc-button.mat-mdc-button-base {
@@ -711,6 +716,10 @@
   background: #f0f2f2 !important;
   color: #96a6a6;
 }
+.mat-mdc-raised-button.mat-primary.mdc-button:disabled {
+  background: #f0f2f2 !important;
+  color: #96a6a6;
+}
 
 .mat-mdc-stroked-button.mat-mdc-button-base {
   border-radius: 1.875rem;
@@ -719,7 +728,12 @@
   border: 1px solid #022624 !important;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button:disabled {
+.mat-mdc-outlined-button.mdc-button {
+  border-radius: 30px;
+  border: 1px solid #022624 !important;
+}
+
+.mat-mdc-outlined-button.mdc-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
   border: none !important;
