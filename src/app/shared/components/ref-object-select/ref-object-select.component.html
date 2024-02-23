@@ -1,6 +1,6 @@
 <div [formGroup]="formGroup" *ngIf="!filter">
   <mat-form-field
-    class="styled-field filled-select full-width corner-rounded"
+    class="styled-field filled-select full-width"
     hideRequiredMarker
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
@@ -30,7 +30,7 @@
 
 <div *ngIf="filter">
   <mat-form-field
-    class="styled-field filter"
+    class="styled-field filter full-width"
     hideRequiredMarker
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
