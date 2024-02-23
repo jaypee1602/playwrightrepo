@@ -14,12 +14,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased
-
-### Fixed
-
-- use execution date instead of due date for scheduled payments on payments page [WEB-405]
-
 ## [3.33.0] - 2024-02-22
 ### Added
 - feat: documents: introduce column and filter for financial assets [WEB-539]
