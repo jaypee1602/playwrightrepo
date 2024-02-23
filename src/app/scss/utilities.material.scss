@@ -1098,8 +1098,10 @@ do-upv {
   }
 }
 
-.mat-drawer-container {
-  display: inline !important;
+.mat-drawer {
+  &.mat-drawer-end {
+    --mat-sidenav-container-shape: 8px;
+  }
 }
 
 .bank-import-with-bank-card {

@@ -22,11 +22,12 @@ h5 {
 }
 
 teal-side-sheet::ng-deep {
+  height: 100%;
   mat-drawer-content {
     padding-right: 17.26px;
   }
   mat-drawer-container {
-    height: calc(100vh - 60px);
+    height: 100%;
   }
 
   .mat-drawer-inner-container {
