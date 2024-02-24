@@ -1047,6 +1047,7 @@ button.button-ml {
 .styled-paginator {
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
+    padding-bottom: 8px;
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
@@ -1518,7 +1519,7 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 14px;
+  font-size: 12px;
 }
 .mat-mdc-icon-button svg {
   --mdc-icon-button-icon-size: 1.5em;
