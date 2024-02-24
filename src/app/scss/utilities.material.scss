@@ -204,7 +204,7 @@
     margin-top: 5px;
   }
   .mdc-notched-outline {
-  height: 40px;
+    height: 40px;
   }
 
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
@@ -220,7 +220,7 @@
       heigh: 20px;
     }
 
-    .mdc-notched-outline__trailing  {
+    .mdc-notched-outline__trailing {
       border-radius: 0 28px 28px 0;
     }
 
@@ -577,6 +577,10 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
   overflow: hidden !important;
 
+  .mdc-dialog__surface {
+    padding: 24px;
+  }
+
   .mat-mdc-dialog-title {
     color: #022624;
     line-height: 18px;
@@ -694,6 +698,10 @@
 // End mat-dialog
 
 // mat-button
+.mat-mdc-button {
+  --mat-mdc-button-persistent-ripple-color: none !important;
+}
+
 .mat-mdc-raised-button:not(:disabled) {
   background-color: transparent !important;
   --mat-mdc-button-persistent-ripple-color: none;
@@ -701,27 +709,28 @@
 }
 
 .mat-mdc-raised-button.mat-mdc-button-base,
-.mat-mdc-button.mat-mdc-button-base {
+.mat-mdc-button.mat-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   box-shadow: none !important;
 }
 
-.mat-mdc-raised-button:disabled {
-  background: transparent !important;
+.mdc-button.mdc-button--raised.mat-mdc-raised-button.mat-unthemed:disabled {
+  background-color: transparent !important;
 }
 
-.mat-mdc-raised-button.mat-primary.mat-mdc-button:disabled {
+.mdc-button.mdc-button--raised.mat-mdc-raised-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
 }
+
 .mat-mdc-raised-button.mat-primary.mdc-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button-base {
+.mat-mdc-outlined-button.mat-mdc-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
@@ -1106,4 +1115,10 @@ do-upv {
     padding: 0 0 0 8px !important;
     font-size: 14px !important;
   }
+}
+
+.table-component {
+    .mat-mdc-icon-button.mat-mdc-button-base {
+      --mdc-icon-button-state-layer-size: 30px;
+    }
 }
