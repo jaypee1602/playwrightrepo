@@ -469,9 +469,11 @@ button.button-ml {
   .mat-mdc-icon-button.mat-mdc-button-base {
     width: 30px;
     height: 30px;
+    position: relative;
     i {
-      top: -4px;
-      position: relative;
+      right: 30%;
+      top: 20%;
+      position: absolute;
     }
   }
   .mat-icon {
