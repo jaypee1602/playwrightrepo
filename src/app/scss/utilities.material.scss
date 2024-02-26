@@ -580,6 +580,12 @@
 
   .mdc-dialog__surface {
     padding: 24px;
+    .mdc-dialog__content {
+      padding: 0 0 20px 1px;
+    }
+    .mat-mdc-dialog-actions {
+      padding: 0 24px 0 24px;
+    }
   }
 
   .mdc-dialog__title {
