@@ -707,6 +707,28 @@
 .cdk-overlay-dark-backdrop {
   background: rgb(0 0 0 / 25%);
 }
+
+.in-dialog {
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
+      margin: 0 0 0 30px !important;
+      width: 92%;
+    }
+  }
+}
+
+.mat-mdc-autocomplete-panel {
+  .mat-mdc-optgroup {
+    .mat-mdc-optgroup-label {
+      font-size: 17px;
+      font-family: 'EuclidSquareMediumWebS', sans-serif;
+    }
+    .mat-mdc-option {
+      font-size: 14px;
+    }
+  }
+}
+
 // End mat-dialog
 
 // mat-button
