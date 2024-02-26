@@ -759,6 +759,10 @@
   color: #04403d;
 }
 
+.mat-mdc-icon-button.mat-mdc-button-base {
+  padding: 0 !important;
+}
+
 // End mat-button
 
 //mat-snack-bar
@@ -1120,12 +1124,6 @@ do-upv {
     margin-bottom: 0;
     padding: 0 0 0 8px !important;
     font-size: 14px !important;
-  }
-}
-
-.table-component {
-  .mat-mdc-icon-button.mat-mdc-button-base {
-    --mdc-icon-button-state-layer-size: 30px;
   }
 }
 
