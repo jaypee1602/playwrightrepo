@@ -35,7 +35,13 @@
   padding: 3px;
   overflow-y: auto;
 }
-
+::ng-deep {
+  .filter-select-holder{
+    mat-form-field.styled-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-flex .mat-mdc-icon-button.mat-mdc-button-base {
+    margin-top: -8px;
+   }
+  }
+}
 do-ref-object-select-container::ng-deep {
   .mat-mdc-form-field-flex {
     margin-top: 5px;
