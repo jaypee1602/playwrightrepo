@@ -192,6 +192,10 @@
       .mat-pseudo-checkbox::after {
         color: white;
       }
+
+      .mat-pseudo-checkbox-minimal::after {
+        display: none;
+      }
     }
   }
 }
@@ -214,7 +218,6 @@
     .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
-      heigh: 20px;
     }
 
     .mdc-notched-outline__trailing {
@@ -577,6 +580,12 @@
 
   .mdc-dialog__surface {
     padding: 24px;
+    .mdc-dialog__content {
+      padding: 0 0 20px 1px;
+    }
+    .mat-mdc-dialog-actions {
+      padding: 0 24px 0 24px;
+    }
   }
 
   .mdc-dialog__title {
@@ -754,6 +763,10 @@
 .mat-mdc-button.mat-mdc-button-base.mat-secondary {
   background-color: #ecfdfc;
   color: #04403d;
+}
+
+.mat-mdc-icon-button.mat-mdc-button-base {
+  padding: 0 !important;
 }
 
 // End mat-button
@@ -1118,12 +1131,6 @@ do-upv {
     padding: 0 0 0 8px !important;
     font-size: 14px !important;
   }
-}
-
-.table-component {
-    .mat-mdc-icon-button.mat-mdc-button-base {
-      --mdc-icon-button-state-layer-size: 30px;
-    }
 }
 
 .mat-drawer {
