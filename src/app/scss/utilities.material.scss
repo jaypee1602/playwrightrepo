@@ -150,18 +150,15 @@
 .cdk-overlay-pane {
   width: fit-content;
   &:not(.mat-mdc-select-panel-above) div.mat-mdc-select-panel {
-    position: absolute;
     font-size: 14px;
-    top: -24px;
-    border-top-left-radius: 8px !important;
-    border-top-right-radius: 8px !important;
+    border-radius: 8px !important;
   }
   div.mat-mdc-select-panel {
     min-width: fit-content;
     background: white;
     margin-top: 4px;
     padding: 8px !important;
-    border-radius: 8px;
+    border-radius: 8px !important;
     box-shadow: 4px 10px 30px #00000040;
     display: flex;
     flex-direction: column;
@@ -195,6 +192,10 @@
       .mat-pseudo-checkbox::after {
         color: white;
       }
+
+      .mat-pseudo-checkbox-minimal::after {
+        display: none;
+      }
     }
   }
 }
@@ -204,7 +205,7 @@
     margin-top: 5px;
   }
   .mdc-notched-outline {
-  height: 40px;
+    height: 40px;
   }
 
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
@@ -217,10 +218,9 @@
     .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
-      heigh: 20px;
     }
 
-    .mdc-notched-outline__trailing  {
+    .mdc-notched-outline__trailing {
       border-radius: 0 28px 28px 0;
     }
 
@@ -569,6 +569,7 @@
 // End mat-chips
 
 // mat-dialog
+
 .mat-mdc-dialog-container {
   min-width: 364px;
   border-radius: 16px !important;
@@ -577,15 +578,30 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
   overflow: hidden !important;
 
-  .mat-mdc-dialog-title {
-    color: #022624;
-    line-height: 18px;
-    text-align: start;
-    font-size: 14px;
-    font-family: 'EuclidSquareMediumWebS', sans-serif !important;
+  .mdc-dialog__surface {
+    padding: 24px;
+    .mdc-dialog__content {
+      padding: 0 0 20px 1px;
+    }
+    .mat-mdc-dialog-actions {
+      padding: 0 24px 0 24px;
+    }
   }
 
-  h1.mat-mdc-dialog-title {
+  .mdc-dialog__title {
+    color: #022624;
+    line-height: 23px;
+    text-align: start;
+    font-size: 18px;
+    padding: 0 !important;
+    margin: 0 0 20px !important;
+    font-family: 'EuclidSquareMediumWebS', sans-serif !important;
+    &::before {
+      height: 0;
+    }
+  }
+
+  h1.mdc-dialog__title {
     font-size: 18px;
   }
 
@@ -694,32 +710,51 @@
 // End mat-dialog
 
 // mat-button
+.mat-mdc-button {
+  --mat-mdc-button-persistent-ripple-color: none !important;
+}
+
+.mat-mdc-raised-button:not(:disabled) {
+  background-color: transparent !important;
+  --mat-mdc-button-persistent-ripple-color: none;
+  --mdc-protected-button-container-color: none;
+}
 
 .mat-mdc-raised-button.mat-mdc-button-base,
-.mat-mdc-button.mat-mdc-button-base {
+.mat-mdc-button.mat-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   box-shadow: none !important;
 }
 
-.mat-mdc-raised-button:disabled {
-  background: transparent !important;
+.mdc-button.mdc-button--raised.mat-mdc-raised-button.mat-unthemed:disabled {
+  background-color: transparent !important;
 }
 
-.mat-mdc-raised-button.mat-primary.mat-mdc-button:disabled {
+.mdc-button.mdc-button--raised.mat-mdc-raised-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button-base {
+.mat-mdc-raised-button.mat-primary.mdc-button:disabled {
+  background: #f0f2f2 !important;
+  color: #96a6a6;
+}
+
+.mat-mdc-outlined-button.mat-mdc-button-base {
   border-radius: 1.875rem;
   font-size: 0.875rem;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   border: 1px solid #022624 !important;
 }
 
-.mat-mdc-stroked-button.mat-mdc-button:disabled {
+.mat-mdc-outlined-button.mdc-button {
+  border-radius: 30px;
+  border: 1px solid #022624 !important;
+}
+
+.mat-mdc-outlined-button.mdc-button:disabled {
   background: #f0f2f2 !important;
   color: #96a6a6;
   border: none !important;
@@ -728,6 +763,10 @@
 .mat-mdc-button.mat-mdc-button-base.mat-secondary {
   background-color: #ecfdfc;
   color: #04403d;
+}
+
+.mat-mdc-icon-button.mat-mdc-button-base {
+  padding: 0 !important;
 }
 
 // End mat-button
@@ -1090,6 +1129,18 @@ do-upv {
   label {
     margin-bottom: 0;
     padding: 0 0 0 8px !important;
+    font-size: 14px !important;
+  }
+}
+
+.mat-drawer {
+  &.mat-drawer-end {
+    --mat-sidenav-container-shape: 8px;
+  }
+}
+
+.bank-import-with-bank-card {
+  .mat-mdc-button.mdc-button_label {
     font-size: 14px !important;
   }
 }
