@@ -192,6 +192,10 @@
       .mat-pseudo-checkbox::after {
         color: white;
       }
+
+      .mat-pseudo-checkbox-minimal::after {
+        display: none;
+      }
     }
   }
 }
@@ -214,7 +218,7 @@
     .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
-      heigh: 20px;
+      height: 20px;
     }
 
     .mdc-notched-outline__trailing {
@@ -1121,9 +1125,9 @@ do-upv {
 }
 
 .table-component {
-    .mat-mdc-icon-button.mat-mdc-button-base {
-      --mdc-icon-button-state-layer-size: 30px;
-    }
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    --mdc-icon-button-state-layer-size: 30px;
+  }
 }
 
 .mat-drawer {
