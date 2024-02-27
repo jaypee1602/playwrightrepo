@@ -1,4 +1,12 @@
 .sidenav-menu {
+  ::ng-deep {
+    .mdc-list-item:hover .mdc-list-item__primary-text {
+      color: inherit;
+    }
+    .mat-mdc-list-base .mat-mdc-list-item .mdc-list-item__content {
+      padding-left: 33px !important;
+    }
+  }
   flex: 1;
 
   .mat-accordion {
