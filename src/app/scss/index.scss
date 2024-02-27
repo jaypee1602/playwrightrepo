@@ -272,6 +272,15 @@ do-year-slider {
     bottom: 0;
     right: 0;
   }
+  .mdc-text-field--outlined {
+    height: 42px !important;
+    .mat-mdc-form-field-flex {
+      padding: 0 8px !important;
+    }
+    .mat-mdc-form-field-infix {
+      padding: 0 0 14px 0 !important;
+    }
+  }
 }
 
 .filter-label {
@@ -568,7 +577,8 @@ button.button-ml {
 
 .journal-entries-table {
   white-space: break-spaces;
-  .mdc-data-table__cell, .mdc-data-table__header-cell {
+  .mdc-data-table__cell,
+  .mdc-data-table__header-cell {
     padding: 0;
   }
   td.mat-column-credit,
@@ -1063,6 +1073,7 @@ button.button-ml {
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
     padding-bottom: 8px;
+    border-top: 1px solid #ededed;
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
@@ -1511,7 +1522,7 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 12px;
+  font-size: 14px;
 }
 .mat-mdc-icon-button svg {
   --mdc-icon-button-icon-size: 1.5em;
@@ -1686,9 +1697,9 @@ mat-form-field.styled-field {
       background: transparent;
     }
     &.mdc-text-field--outlined {
-      height: 33px;
+      height: 42px;
       .mat-mdc-form-field-infix {
-        padding: 0 0 24px 0;
+        padding: 0 0 14px 0;
         display: flex;
         align-items: center;
         .mat-mdc-select {
