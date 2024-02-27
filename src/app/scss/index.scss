@@ -496,7 +496,8 @@ button.button-ml {
   height: 0;
   min-width: 0 !important;
   position: relative;
-  top: 12px;
+  top: -40px;
+  left: -25px;
   pointer-events: none;
 }
 
@@ -1884,4 +1885,9 @@ mat-form-field.styled-field {
       }
     }
   }
+}
+
+// overlay panel
+.cdk-overlay-pane {
+  min-width: 60px;
 }
