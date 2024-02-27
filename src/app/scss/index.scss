@@ -568,7 +568,8 @@ button.button-ml {
 
 .journal-entries-table {
   white-space: break-spaces;
-  .mdc-data-table__cell, .mdc-data-table__header-cell {
+  .mdc-data-table__cell,
+  .mdc-data-table__header-cell {
     padding: 0;
   }
   td.mat-column-credit,
@@ -1059,6 +1060,7 @@ button.button-ml {
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
     padding-bottom: 8px;
+    border-top: 1px solid #ededed;
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
