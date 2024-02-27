@@ -27,13 +27,19 @@
   flex-direction: column;
 
   div {
-    overflow: hidden;
+    //overflow: hidden;
   }
 }
 
 .journals-group {
   padding: 3px;
   overflow-y: auto;
+  overflow-x: auto !important;
+
+  > div {
+    width: max-content;
+    min-width: 100%;
+  }
 }
 ::ng-deep {
   .filter-select-holder{
