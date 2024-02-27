@@ -47,6 +47,10 @@
   .task-icon {
     font-size: 24px;
     color: #04403d;
+
+    &.warning {
+      color: #F37600;
+    }
   }
   .task-texts {
     display: flex;
@@ -64,6 +68,10 @@
       white-space: nowrap;
       overflow: hidden;
       max-width: 410px;
+
+      &.warning {
+        color: #663114;
+      }
     }
     .task-description {
       margin-bottom: 4px;
@@ -77,6 +85,10 @@
       white-space: nowrap;
       overflow: hidden;
       max-width: 410px;
+
+      &.warning {
+        color: #F37600;
+      }
     }
   }
 }
@@ -116,6 +128,7 @@
   min-height: 32px;
   padding-bottom: 2px;
   position: relative;
+  --mdc-icon-button-state-layer-size: 40px;
 
   &.warning {
     color: #f37500;
@@ -131,7 +144,7 @@
 .custom-badge {
   background-color: white;
   position: absolute;
-  top: 32%;
+  top: 20%;
   right: 23%;
   font-size: 11px;
   border-radius: 10px;

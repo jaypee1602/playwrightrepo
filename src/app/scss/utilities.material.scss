@@ -602,7 +602,7 @@
   }
 
   h1.mdc-dialog__title {
-    font-size: 18px;
+    font-size: 14px;
   }
 
   .mat-mdc-dialog-content {
@@ -737,7 +737,6 @@
 }
 
 .mat-mdc-raised-button:not(:disabled) {
-  background-color: transparent !important;
   --mat-mdc-button-persistent-ripple-color: none;
   --mdc-protected-button-container-color: none;
 }
@@ -789,6 +788,12 @@
 
 .mat-mdc-icon-button.mat-mdc-button-base {
   padding: 0 !important;
+}
+
+.actions-wraper {
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    font-size: 16px !important;
+  }
 }
 
 // End mat-button

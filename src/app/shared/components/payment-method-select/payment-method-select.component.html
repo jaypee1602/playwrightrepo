@@ -1,5 +1,5 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <mat-form-field class="styled-field filled-select" [appearance]="appearance">
+  <mat-form-field class="styled-field filled-select full-width-field" [appearance]="appearance">
     <mat-label *ngIf="appearance !== outline" translate>views.payment.selectPaymentAccounts</mat-label>
     <mat-select
       (selectionChange)="selectPaymentMethod($event.value)"
