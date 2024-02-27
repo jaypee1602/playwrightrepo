@@ -469,9 +469,11 @@ button.button-ml {
   .mat-mdc-icon-button.mat-mdc-button-base {
     width: 30px;
     height: 30px;
+    position: relative;
     i {
-      top: -4px;
-      position: relative;
+      right: 30%;
+      top: 20%;
+      position: absolute;
     }
   }
   .mat-icon {
@@ -564,6 +566,10 @@ button.button-ml {
 }
 
 .journal-entries-table {
+  white-space: break-spaces;
+  .mdc-data-table__cell, .mdc-data-table__header-cell {
+    padding: 0;
+  }
   td.mat-column-credit,
   td.mat-column-debit {
     vertical-align: top;
@@ -574,6 +580,10 @@ button.button-ml {
   }
   > thead .mat-mdc-header-row .mat-mdc-header-cell {
     color: rgba(0, 0, 0, 0.87);
+    padding-left: 10px;
+  }
+  > tbody > tr > td:first-child {
+    padding-left: 10px;
   }
   .mat-column-preliminaryVatReturnDate {
     width: 122px;
@@ -998,13 +1008,13 @@ button.button-ml {
   td.mat-mdc-cell:not(:first-of-type):not(:last-of-type),
   td.mat-mdc-footer-cell:not(:first-of-type):not(:last-of-type),
   th.mat-mdc-header-cell:not(:first-of-type):not(:last-of-type) {
-    padding: 0 10px;
+    padding: 0 4px;
   }
 
   th.mat-mdc-header-cell:first-of-type,
   td.mat-mdc-cell:first-of-type,
   td.mat-mdc-footer-cell:first-of-type {
-    padding: 0 10px 0 20px;
+    padding: 0 0 0 24px;
   }
 
   th.mat-mdc-header-cell:last-of-type,
@@ -1047,6 +1057,7 @@ button.button-ml {
 .styled-paginator {
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
+    padding-bottom: 8px;
   }
   .mat-mdc-paginator-container {
     padding: 0 20px;
@@ -1518,7 +1529,7 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 14px;
+  font-size: 12px;
 }
 .mat-mdc-icon-button svg {
   --mdc-icon-button-icon-size: 1.5em;
