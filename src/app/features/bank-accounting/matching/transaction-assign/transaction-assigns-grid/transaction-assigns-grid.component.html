@@ -1,5 +1,4 @@
 <table
-  class="styled-table"
   mat-table
   [dataSource]="dataSource"
   matSort
@@ -84,7 +83,7 @@
       <span translate>labels.amount</span>
     </th>
     <td mat-cell *matCellDef="let transactionAssign"
-        [ngClass]="{'negative-color': transactionAssign?.transaction?.amount < 0}">
+      [ngClass]="{'negative-color': transactionAssign?.transaction?.amount < 0}">
       {{transactionAssign?.transaction?.amount | localizedCurrency: transactionAssign?.journalEntry?.currency}}
     </td>
   </ng-container>
@@ -103,8 +102,8 @@
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let transactionAssign; columns: displayedColumns"
-      class="table-row"
-      [ngClass]="{'disabled-row': isExported(transactionAssign.journalEntry.status)}"></tr>
+    class="table-row"
+    [ngClass]="{'disabled-row': isExported(transactionAssign.journalEntry.status)}"></tr>
 </table>
 <div
   class="empty-table-msg"
