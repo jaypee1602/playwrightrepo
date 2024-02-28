@@ -982,7 +982,6 @@ button.button-ml {
   td.mat-mdc-footer-cell {
     border-bottom-color: #b2bfbf;
     .mdc-icon-button {
-
     }
   }
 
@@ -1032,7 +1031,12 @@ button.button-ml {
   th.mat-mdc-header-cell:first-of-type,
   td.mat-mdc-cell:first-of-type,
   td.mat-mdc-footer-cell:first-of-type {
-    padding: 0 0 0 24px;
+    padding: 0 10px 0 24px;
+    .mdc-checkbox {
+      width: 16px !important;
+      height: 16px !important;
+      flex: 0 0 16px !important;
+    }
   }
 
   th.mat-mdc-header-cell:last-of-type,
