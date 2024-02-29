@@ -1083,14 +1083,16 @@ button.button-ml {
 
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
-    padding-bottom: 8px;
     border-top: 1px solid #ededed;
   }
   .mat-mdc-paginator-container {
-    padding: 0 20px;
+    padding: 8px 20px;
     font-size: 12px;
 
     .mat-mdc-paginator-range-actions {
+      .mat-mdc-icon-button {
+        margin-top: 1px;
+      }
       .mat-mdc-paginator-range-label {
         font-size: 14px;
         color: #0000008a;
@@ -1099,10 +1101,11 @@ button.button-ml {
 
     .mat-mdc-paginator-page-size {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       margin-right: 8px;
       flex: 1;
       .mat-mdc-form-field.mat-mdc-paginator-page-size-select {
+        margin-bottom: 8px;
         .mdc-text-field.mat-mdc-text-field-wrapper {
           .mat-mdc-form-field-flex {
             padding: 0 3px;
@@ -1257,7 +1260,6 @@ button.button-ml {
     font-size: 12px;
     color: #212626;
     border-bottom-width: 0;
-    font-weight: 600;
   }
 
   .mat-column-editColumn,
@@ -1916,4 +1918,7 @@ mat-form-field.styled-field {
 // overlay panel
 .cdk-overlay-pane {
   min-width: 60px;
+}
+.mat-mdc-row, .mdc-data-table__content {
+  -moz-osx-font-smoothing: auto !important;
 }
