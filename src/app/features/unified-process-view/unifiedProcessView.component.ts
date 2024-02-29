@@ -171,7 +171,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       page: pageParam,
       size: sizeParam,
       sort: sort || this.route.snapshot.queryParams?.sort,
-      status: status || this.route.snapshot.queryParams?.status.split(','),
+      status: status || this.route.snapshot.queryParams?.status?.split(','),
       category: category || this.route.snapshot.queryParams?.category,
       refObjectId: refObjectId || this.route.snapshot.queryParams?.refObjectId,
       userId: userId || this.route.snapshot.queryParams?.userId,
