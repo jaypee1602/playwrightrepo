@@ -28,7 +28,10 @@ export class JournalEntryService {
 
   journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
 
-  constructor(private store: Store<State>, private formService: FormService) {
+  constructor(
+    private store: Store<State>,
+    private formService: FormService,
+  ) {
     this.isLoadingJournalEntries$ = this.store.select(getJournalEntriesIsLoading);
 
     this.store.select(getJournalEntriesAll).subscribe((journalEntries) => {

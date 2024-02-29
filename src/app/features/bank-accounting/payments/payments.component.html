@@ -10,9 +10,10 @@
           type="button"
           size="medium"
           buttonClass="primary"
-          [text]="'actions.save' | translate "
+          [text]="'actions.save' | translate"
           [disabled]="(isLoading$ | async) || !paymentsForSave?.length"
-          (buttonClickHandler)="saveBankAccounts()">
+          (buttonClickHandler)="saveBankAccounts()"
+        >
         </teal-button>
 
         <button
@@ -20,37 +21,43 @@
           mat-raised-button
           color="primary"
           [disabled]="isRefreshAllConnectionsLoading$ | async"
-          (click)="refreshAllBanksConnections()">
+          (click)="refreshAllBanksConnections()"
+        >
           <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
             <mat-spinner diameter="20"></mat-spinner>
           </mat-icon>
           {{ 'actions.refresh' | translate }}
         </button>
 
-        <button
+        <teal-button
+          class="ml-3"
           *ngIf="isUserAdmin$ | async"
           importBank
           [importedBanksAmount]="payments.length"
           #bank="importBank"
-          mat-raised-button
           color="primary"
-          [disabled]="bank?.isBankImporting">
+          [disabled]="bank?.isBankImporting"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'views.importBank.importBank' | translate"
+        >
           <mat-icon *ngIf="bank?.isBankImporting">
             <mat-spinner diameter="20"></mat-spinner>
           </mat-icon>
-          {{ 'views.importBank.importBank' | translate }}
-        </button>
+        </teal-button>
       </div>
       <div class="column-body has-table">
         <div *ngFor="let group of groupedBookingAccounts">
-          <h5 class="table-heading">{{group?.bankName}}</h5>
+          <h5 class="table-heading">{{ group?.bankName }}</h5>
           <ng-container *ngIf="!(isLoading$ | async) && payments.length">
             <do-payments-grid
               class="table-component mb-5"
               [payments]="group?.payments"
               [isEditable]="true"
               [isType]="true"
-              (paymentChange)="onPaymentChange($event)">
+              (paymentChange)="onPaymentChange($event)"
+            >
             </do-payments-grid>
           </ng-container>
         </div>

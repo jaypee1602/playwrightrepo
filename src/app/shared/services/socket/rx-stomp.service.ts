@@ -10,7 +10,10 @@ import { myRxStompConfig } from './my-rx-stomp.config';
 export class RxStompService extends RxStomp {
   public token = null;
 
-  constructor(private storeService: LocalStoreService, private authService: AuthService) {
+  constructor(
+    private storeService: LocalStoreService,
+    private authService: AuthService,
+  ) {
     super();
     this.activateSocket();
   }

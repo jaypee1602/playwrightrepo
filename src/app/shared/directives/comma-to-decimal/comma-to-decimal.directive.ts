@@ -40,7 +40,10 @@ export class CommaToDecimalDirective {
     this.replaceRegExp = allowNegativeNumbers ? /(?!^-)[^0-9]/g : /[^0-9]/g;
   }
 
-  constructor(public el: ElementRef, private ngControl: NgControl) {
+  constructor(
+    public el: ElementRef,
+    private ngControl: NgControl,
+  ) {
     this.inputElement = el.nativeElement;
   }
 

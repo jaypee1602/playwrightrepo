@@ -38,7 +38,10 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
 
   @Output() changes = new EventEmitter<Partner>();
 
-  constructor(private store: Store<State>, public formService: FormService) {
+  constructor(
+    private store: Store<State>,
+    public formService: FormService,
+  ) {
     super(formService);
     this.checkNameExistOnTyping();
   }

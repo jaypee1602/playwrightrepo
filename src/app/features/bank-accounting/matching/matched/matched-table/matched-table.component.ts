@@ -25,7 +25,10 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
-  constructor(private utilsService: UtilsService, private partnerService: PartnerService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private partnerService: PartnerService,
+  ) {}
 
   public ngOnInit(): void {
     this.bankAccountType = PaymentAccountType.BANK_ACCOUNT;

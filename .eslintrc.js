@@ -46,6 +46,7 @@ module.exports = {
         'no-unused-vars': 'off',
         '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }],
         'no-console': ['warn', { allow: ['error'] }],
+        '@typescript-eslint/no-explicit-any': 'warn',
       },
     },
   ],

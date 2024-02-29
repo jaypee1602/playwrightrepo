@@ -2,14 +2,14 @@
 // `ng build --configuration production` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { DiagLogLevel } from '@opentelemetry/api';
+// import { DiagLogLevel } from '@opentelemetry/api';
 
 // Don't push changes to this variables
-const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
+let baseUrl = 'http://localhost:2368';
 const traceUrl = 'http://localhost:4318/v1/traces';
-const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
-const baseTLD = '${BACKEND_BASE_TLD}';
-const wsBaseName = '${BACKEND_WS_BASE_NAME}';
+const apiVersion = 'api/v1' || 'api/v1';
+const baseTLD = 'localhost:2368';
+const wsBaseName = 'ws://';
 
 const getApiUrl = ()   => {
   const namespaceId = localStorage.getItem('tenant');
@@ -27,19 +27,19 @@ const getWSUrl = () => {
 
 export const environment = {
   production: false,
-  openTelemetryConfig: {
-    commonConfig: {
-      console: true,
-      production: false,
-      serviceName: 'web-frontend',
-      logBody: true,
-      probabilitySampler: '1',
-      logLevel: DiagLogLevel.ALL
-    },
-    otelcolConfig: {
-      url: traceUrl,
-    },
-  },
+  // openTelemetryConfig: {
+  //   commonConfig: {
+  //     console: true,
+  //     production: false,
+  //     serviceName: 'web-frontend',
+  //     logBody: true,
+  //     probabilitySampler: '1',
+  //     logLevel: DiagLogLevel.ALL
+  //   },
+  //   otelcolConfig: {
+  //     url: traceUrl,
+  //   },
+  // },
   api() {
     return {
       baseUrl,
@@ -69,9 +69,9 @@ export const environment = {
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
-    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
+    keycloakBaseUrl: 'http://localhost:28080/auth',
+    keycloakClientId: 'do24test',
+    keycloakClientSecret: 'e6f49379-2e28-4db4-a148-15532f0a1172',
   },
 };
 

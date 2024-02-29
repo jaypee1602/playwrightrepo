@@ -10,7 +10,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class PartnersApiService {
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+  ) {}
 
   getPartners(): Observable<Partner[]> {
     return this.http

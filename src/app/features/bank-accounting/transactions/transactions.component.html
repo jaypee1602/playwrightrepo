@@ -16,7 +16,6 @@
       </do-ref-object-select-container>
     </div>
   </div>
-  <div class="">
     <do-transactions-grid
       class="table-component"
       [hidden]="(isLoading$ | async)"
@@ -33,7 +32,6 @@
       (viewJournalEntry)="openViewJournalEntryDialog($event)"
       (assign)="openAssignDialog($event)">
     </do-transactions-grid>
-  </div>
   <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 </ng-container>
 <div *ngIf="!bankAccountIds.length && !(isLoading$ | async)">

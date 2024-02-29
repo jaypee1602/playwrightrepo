@@ -1,9 +1,7 @@
-
-:host ::ng-deep .mat-card-content {
+:host ::ng-deep .mat-mdc-card-content {
   max-height: 330px;
-  height: 270px;
+  height: 290px;
   overflow-y: auto;
-  padding-right: 5px;
 }
 .partners-widget-wrapper {
   width: 100%;
@@ -19,10 +17,10 @@
 
 .total-amount-title {
   font-size: 14px;
-  color: #5C7372;
+  color: #5c7372;
   font-weight: 400;
   margin-bottom: 0;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .total-amount-value {
@@ -30,7 +28,7 @@
   font-weight: 500;
   color: #022624;
   margin-bottom: 0;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
 }
 
 .content-filter {
@@ -40,12 +38,13 @@
   margin-bottom: 16px;
   letter-spacing: 0.2px;
   user-select: none;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
-.filter-title, .filter-action {
+.filter-title,
+.filter-action {
   font-size: 12px;
-  color: #5C7372;
+  color: #5c7372;
   margin-bottom: 0;
   font-weight: 400;
 }
@@ -58,7 +57,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-
 }
 
 .li-item {
@@ -71,15 +69,16 @@
   }
 }
 
-.li-item-name, .li-item-value {
+.li-item-name,
+.li-item-value {
   margin-bottom: 0;
   color: #022624;
   font-size: 14px;
   letter-spacing: 0.2;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .li-item-value {
   font-weight: 500;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
 }

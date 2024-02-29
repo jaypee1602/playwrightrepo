@@ -51,11 +51,11 @@ describe('PartnersSelectComponent', () => {
 
     const { debugElement } = spectator.fixture;
     spectator.detectChanges();
-    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    const matSelect = debugElement.query(By.css('.mat-mdc-select-trigger')).nativeElement;
     matSelect.click();
     spectator.detectChanges();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mdc-list-item__primary-text'));
     expect(matOptions.length).toEqual(1);
 
     const optionToClick = matOptions[0].nativeElement;

@@ -17,7 +17,7 @@ export class TooltipComponent {
 
   public visible = false;
 
-  public position: TooltipPosition = TooltipPosition.DEFAULT;
+  public position: TooltipPosition = TooltipPosition.ABOVE;
 
   public onClose = () => ({});
 }

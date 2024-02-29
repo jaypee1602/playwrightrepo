@@ -2,7 +2,9 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-
+  .col {
+    display: flex;
+  }
   .nav-bar {
     width: 100%;
     padding-left: 0;
@@ -29,4 +31,10 @@
 
 .row-mb {
   margin-bottom: 36px;
+}
+
+.column-body {
+  .row {
+    overflow: hidden;
+  }
 }

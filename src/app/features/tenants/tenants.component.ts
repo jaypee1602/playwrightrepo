@@ -18,7 +18,10 @@ export class TenantsComponent {
 
   public routesList = routesList;
 
-  constructor(private tenantsService: TenantsService, private authFacadeService: AuthFacadeService) {
+  constructor(
+    private tenantsService: TenantsService,
+    private authFacadeService: AuthFacadeService,
+  ) {
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
     });
