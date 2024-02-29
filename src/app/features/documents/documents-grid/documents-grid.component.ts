@@ -108,7 +108,10 @@ export class DocumentsGridComponent implements AfterViewInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
-  constructor(private readonly route: ActivatedRoute, private infoUnitFacadeService: InfoUnitFacadeService) {
+  constructor(
+    private readonly route: ActivatedRoute,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {
     this.initInitialPaginationData();
     this.watchPaginationChange();
 
