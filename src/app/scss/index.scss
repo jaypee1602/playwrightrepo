@@ -1257,7 +1257,6 @@ button.button-ml {
     font-size: 12px;
     color: #212626;
     border-bottom-width: 0;
-    font-weight: 600;
   }
 
   .mat-column-editColumn,
@@ -1893,4 +1892,7 @@ mat-form-field.styled-field {
 // overlay panel
 .cdk-overlay-pane {
   min-width: 60px;
+}
+.mat-mdc-row, .mdc-data-table__content {
+  -moz-osx-font-smoothing: auto !important;
 }
