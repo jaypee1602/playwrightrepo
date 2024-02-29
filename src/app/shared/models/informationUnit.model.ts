@@ -293,3 +293,8 @@ export function generateMockInfoUnit(): InformationUnit {
     processingUserIds: [],
   };
 }
+
+export enum InfoUnitParamsExceptions {
+  status = 'status',
+  isHiddenOnUpv = 'isHiddenOnUpv',
+}

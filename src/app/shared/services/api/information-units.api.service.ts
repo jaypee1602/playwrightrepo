@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {
   Category,
+  InfoUnitParamsExceptions,
   InformationUnit,
   InformationUnitComment,
   InformationUnitsResponse,
@@ -33,8 +34,15 @@ export class InformationUnitsApiService {
     let params = new HttpParams();
 
     Object.entries(loadInfoUnitsParams).forEach(([key, value]) => {
-      if (key === 'isHiddenOnUpv') {
+      if (key === InfoUnitParamsExceptions.isHiddenOnUpv && value) {
         params = params.set(key, !value);
+      } else if (key === InfoUnitParamsExceptions.status && value?.toString()) {
+        const pStatusString = [];
+        const arrayStatus = value;
+        arrayStatus.forEach((item) => {
+          pStatusString.push(this.statuses.find((x) => x.id === item).params);
+        });
+        params = params.set(key, pStatusString.toString());
       } else if (value?.toString()) {
         params = params.set(key, value.toString());
       }
