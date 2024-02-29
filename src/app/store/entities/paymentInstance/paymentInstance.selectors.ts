@@ -101,15 +101,16 @@ export const getPaymentInstancesSortedByDueDate = () =>
       .filter((paymentInstance) => paymentInstance?.approvedDate)
       .filter((paymentInstance) => !paymentInstance?.paid)
       .sort((a, b) => {
-        const dateA = new Date(a.dueDate);
-        const dateB = new Date(b.dueDate);
+        const dateA = new Date(a.executionDate || a.dueDate);
+        const dateB = new Date(b.executionDate || b.dueDate);
         if (isNaN(dateA.getTime()) || isNaN(dateB.getTime())) {
           return 0;
         }
         return dateA.getTime() - dateB.getTime();
       })
       .reduce((groups, paymentInstance) => {
-        const date = paymentInstance.dueDate.slice(0, 7);
+        const dueDate = paymentInstance.executionDate || paymentInstance.dueDate;
+        const date = dueDate.slice(0, 7);
         if (!groups[date]) {
           // eslint-disable-next-line no-param-reassign
           groups[date] = [];
