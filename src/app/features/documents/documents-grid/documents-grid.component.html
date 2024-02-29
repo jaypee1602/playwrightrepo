@@ -4,6 +4,8 @@
     [dataSource]="dataSource"
     matSort
     multiTemplateDataRows
+    matSortActive="{{this.sortProperty}}"
+    matSortDirection="{{this.sortDirection}}"
     [attr.aria-label]="'views.archive.ariaLabels.docList' | translate"
   >
     <!-- Status Column -->
@@ -14,11 +16,9 @@
             <span translate>labels.status</span>
           </div>
           <do-button
-            [class.filtering]="
-              filterValues[filterNames.statusId].length
-            "
+            [class.filtering]="infoUnitsFilterValues?.status?.length"
             [color]="
-              filterValues[filterNames.statusId].length
+              infoUnitsFilterValues?.status?.length
                 ? 'primary'
                 : null
             "
@@ -28,8 +28,10 @@
           </do-button>
           <do-status-select
             class="filter-select hidden-select"
+            [multiple]="false"
             [openChanges]="openChanges"
-            (selectStatuses)="handleFilter($event, filterNames.statusId)"
+            [selectedStatusIds]="infoUnitsFilterValues?.status"
+            (selectStatuses)="onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.status)"
           >
           </do-status-select>
         </div>
@@ -54,64 +56,6 @@
           <div mat-sort-header class="sort-text">
             <span translate>labels.date</span>
           </div>
-          <form class="hidden" [formGroup]="dateForm">
-            <mat-form-field>
-              <input
-                matInput
-                [matDatepicker]="fromDate"
-                placeholder="From Date"
-                formControlName="fromDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="fromDate"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #fromDate></mat-datepicker>
-            </mat-form-field>
-            <mat-form-field>
-              <input
-                matInput
-                [matDatepicker]="toDate"
-                placeholder="To Date"
-                formControlName="toDate"
-              />
-              <mat-datepicker-toggle
-                matSuffix
-                [for]="toDate"
-              ></mat-datepicker-toggle>
-              <mat-datepicker #toDate></mat-datepicker>
-            </mat-form-field>
-          </form>
-          <do-button
-            [class.filtering]="filterValues[filterNames.fromDate]"
-            [color]="
-              filterValues[filterNames.fromDate] ? 'primary' : null
-            "
-            type="calendar"
-            (click)="fromDate.open()"
-          >
-          </do-button>
-          <span class="dates-divider">-</span>
-          <do-button
-            [class.filtering]="filterValues[filterNames.toDate]"
-            [color]="
-              filterValues[filterNames.toDate] ? 'primary' : null
-            "
-            color="none"
-            type="calendar"
-            (click)="toDate.open()"
-          >
-          </do-button>
-          <do-button
-            *ngIf="
-              filterValues[filterNames.fromDate] ||
-              filterValues[filterNames.toDate]
-            "
-            color="none"
-            type="close"
-            (click)="clearDateFilter()"
-          >
-          </do-button>
         </div>
       </th>
       <td mat-cell *matCellDef="let element">
@@ -138,10 +82,10 @@
           </div>
           <do-button
             [class.filtering]="
-              filterValues[filterNames.partnerId].length
+              infoUnitsFilterValues?.partnerId?.length
             "
             [color]="
-              filterValues[filterNames.partnerId].length
+              infoUnitsFilterValues?.partnerId?.length
                 ? 'primary'
                 : null
             "
@@ -156,7 +100,8 @@
             [multiple]="true"
             [partnerType]="partnerType.partner"
             [openChanges]="openChanges"
-            (selectPartner)="handleFilter($event, filterNames.partnerId)"
+            [selectedId]="infoUnitsFilterValues?.partnerId"
+            (selectPartner)="onFilterChange($event, filterNames.partnerId)"
           >
           </do-partners-select-container>
         </div>
@@ -173,28 +118,6 @@
           <div mat-sort-header class="sort-text">
             <span translate>basicEntities.category</span>
           </div>
-          <do-button
-            [class.filtering]="
-              filterValues[filterNames.category].length
-            "
-            [color]="
-              filterValues[filterNames.category].length
-                ? 'primary'
-                : null
-            "
-            type="filter-alt"
-            (click)="openSelect(filterSelectNames.category)"
-          >
-          </do-button>
-          <do-categories-select-container
-            class="filter-select hidden-select"
-            [title]="'views.archive.filterCategories' | translate"
-            [onlyCategory]="true"
-            [multiple]="true"
-            [openChanges]="openChanges"
-            (selectCategory)="handleFilter($event, filterNames.category)"
-          >
-          </do-categories-select-container>
         </div>
       </th>
       <td mat-cell *matCellDef="let element">
@@ -210,11 +133,9 @@
             <span translate>basicEntities.referenceObject</span>
           </div>
           <do-button
-            [class.filtering]="
-              filterValues[filterNames.refObjectId].length
-            "
+            [class.filtering]="infoUnitsFilterValues?.refObjectId?.length"
             [color]="
-              filterValues[filterNames.refObjectId].length
+                infoUnitsFilterValues?.refObjectId?.length
                 ? 'primary'
                 : null
             "
@@ -228,10 +149,10 @@
             [isEmptyValue]="true"
             [multiple]="true"
             [openChanges]="openChanges"
-            (selectRefObject)="
-              handleFilter($event, filterNames.refObjectId)
-            "
-          >
+            [filter]="true"
+            [selectedIds]="infoUnitsFilterValues?.refObjectId"
+            (selectRefObject)="onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.refObjectId)"
+            >
           </do-ref-object-select-container>
         </div>
       </th>
@@ -248,11 +169,9 @@
             <span translate>financialAssets.finAsset</span>
           </div>
           <do-button
-            [class.filtering]="
-              filterValues[filterNames.financialAssetId].length
-            "
+            [class.filtering]="infoUnitsFilterValues?.financialAssetId?.length"
             [color]="
-              filterValues[filterNames.financialAssetId].length
+                infoUnitsFilterValues?.financialAssetId?.length
                 ? 'primary'
                 : null
             "
@@ -268,10 +187,10 @@
             [isEmptyValue]="true"
             [openChanges]="openChanges"
             [multiple]="true"
-            (selectFinancialAsset)="
-              handleFilter($event, filterNames.financialAssetId)
-            "
-          >
+            [filter]="true"
+            [selectedIds]="infoUnitsFilterValues?.financialAssetId"
+            (selectFinancialAsset)="onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.financialAssetId)"
+            >
           </do-financial-assets-select>
         </div>
       </th>
@@ -318,6 +237,13 @@
       class="table-row"
     ></tr>
   </table>
+  
+  <div
+    class="empty-table-msg"
+    *ngIf="!dataSource?.filteredData.length"
+  >
+    <span translate>labels.noRecords</span>
+  </div>
   <mat-paginator 
     [pageSizeOptions]="pageSizeOptions"
     [pageIndex]="currentPageNumber"
@@ -325,10 +251,4 @@
     [length]="totalElements"
     showFirstLastButtons>
   </mat-paginator>
-  <div
-    class="empty-table-msg"
-    *ngIf="dataSource?.filter && !dataSource?.filteredData.length"
-  >
-    <span translate>labels.noRecords</span>
-  </div>
 </div>
