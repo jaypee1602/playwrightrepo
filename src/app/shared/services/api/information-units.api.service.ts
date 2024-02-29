@@ -33,13 +33,13 @@ export class InformationUnitsApiService {
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
 
-    Object.entries(loadInfoUnitsParams).forEach(([key, value]) => {
+    Object.entries(loadInfoUnitsParams)?.forEach(([key, value]) => {
       if (key === InfoUnitParamsExceptions.isHiddenOnUpv && value) {
         params = params.set(key, !value);
       } else if (key === InfoUnitParamsExceptions.status && value?.toString()) {
         const pStatusString = [];
         const arrayStatus = value;
-        arrayStatus.forEach((item) => {
+        arrayStatus?.forEach((item) => {
           pStatusString.push(this.statuses.find((x) => x.id === item).params);
         });
         params = params.set(key, pStatusString.toString());
