@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -7,17 +7,14 @@ import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute } from '@angular/router';
 import { FilterNames, FilterSelectNames, routesList } from '@app/shared/constants';
 import {
-  Category,
-  FilterItemType,
-  FilterType,
   InfoUnitStatusNumber,
   InfoUnitStatusString,
   InformationUnit,
+  LoadInfoUnitsParams,
   Paging,
   PartnerType,
 } from '@app/shared/models';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subject, merge, tap } from 'rxjs';
 
@@ -27,7 +24,7 @@ import { Subject, merge, tap } from 'rxjs';
   templateUrl: './documents-grid.component.html',
   styleUrls: ['./documents-grid.component.scss'],
 })
-export class DocumentsGridComponent implements OnInit, AfterViewInit {
+export class DocumentsGridComponent implements AfterViewInit {
   dataSource;
 
   displayedColumns = [
@@ -63,7 +60,7 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
     [FilterNames.fromDate]: null,
     [FilterNames.toDate]: null,
     [FilterNames.userId]: [],
-    [FilterNames.statusId]: [],
+    [FilterNames.status]: [],
     [FilterNames.financialAssetId]: [],
   };
 
@@ -80,6 +77,10 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
 
   public totalElements: number;
 
+  sortProperty;
+
+  sortDirection;
+
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
       this.initTable(informationUnits);
@@ -88,12 +89,20 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
 
   @Input() financialAssets = [];
 
+  @Input() infoUnitsFilterValues: LoadInfoUnitsParams = {};
+
   @Output() displaySummary = new EventEmitter();
 
   @Output() paginate = new EventEmitter<{
     pageSize: number;
     currentPageNumber: number;
+    sortProperty: string;
+    sortDirection: string;
   }>();
+
+  @Output() financialAssetSelect = new EventEmitter<number[]>();
+
+  @Output() filterChange = new EventEmitter<LoadInfoUnitsParams>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -101,32 +110,25 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly utilsService: UtilsService,
     private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     this.initInitialPaginationData();
     this.watchPaginationChange();
-  }
 
-  ngOnInit(): void {
-    this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
-      this.filterValues.fromDate = new Date(fromDateValue);
-      this.dataSource.filter = this.filterValues;
-    });
-    this.dateForm.get([FilterNames.toDate]).valueChanges.subscribe((toDateValue) => {
-      this.filterValues.toDate = new Date(toDateValue);
-      this.dataSource.filter = this.filterValues;
-    });
+    this.sortProperty = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[0] : '';
+    this.sortDirection = route.snapshot.queryParams.sort ? route.snapshot.queryParams.sort.split(',')[1] : '';
   }
 
   ngAfterViewInit() {
-    merge(this.paginator.page)
+    merge(this.sort.sortChange, this.paginator.page)
       .pipe(
         untilDestroyed(this),
         tap(() => {
           this.paginate.emit({
             currentPageNumber: this.paginator.pageIndex,
             pageSize: this.paginator.pageSize,
+            sortProperty: this.sort.active,
+            sortDirection: this.sort.direction,
           });
         }),
       )
@@ -159,38 +161,6 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
 
   initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
-    this.dataSource.filterPredicate = (infoUnit, filter) =>
-      !!filter.refObjectId &&
-      (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
-      !!filter.category &&
-      (!filter.category.length || filter.category.includes(infoUnit.category)) &&
-      (!filter.fromDate || new Date(infoUnit.created) >= filter.fromDate) &&
-      (!filter.toDate || new Date(infoUnit.created) <= filter.toDate) &&
-      !!filter.partnerId &&
-      (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
-      !!filter.userId &&
-      (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
-      !!filter.statusId &&
-      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)) &&
-      !!filter.financialAssetId &&
-      (!filter.financialAssetId.length || filter.financialAssetId.includes(infoUnit.financialAssetId));
-    this.dataSource.sort = this.sort;
-    this.dataSource.filter = this.filterValues;
-  }
-
-  handleFilter(filters: FilterType, filterName: string): void {
-    let filterValue = [...filters];
-    if (filterName === FilterNames.category) {
-      filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
-    }
-    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
-    this.dataSource.filter = this.filterValues;
-    if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
-      if (!isLength) {
-        this.dataSource.filter = '';
-      }
-    }
   }
 
   openSelect(name: string): void {
@@ -199,12 +169,17 @@ export class DocumentsGridComponent implements OnInit, AfterViewInit {
 
   clearDateFilter(): void {
     this.dateForm.reset();
-    this.filterValues.fromDate = null;
-    this.filterValues.toDate = null;
-    this.dataSource.filter = this.filterValues;
   }
 
   onDisplaySummary(infoUnit: InformationUnit): void {
     this.displaySummary.emit(infoUnit);
+  }
+
+  onFilterChange(value, key: FilterNames): void {
+    this.filterChange.emit({ [key]: value });
+  }
+
+  public returnIdsArrayFromObjectArrays(arr: { id?: string | number }[]) {
+    return arr?.map((item) => item.id);
   }
 }

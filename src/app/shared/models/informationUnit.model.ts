@@ -44,14 +44,18 @@ interface EditBookingInformationUnit extends InformationUnit {
 }
 
 export interface LoadInfoUnitsParams {
-  page?: string;
-  size?: string;
+  isHiddenOnUpv?: boolean;
+  minStatus?: InfoUnitStatusString;
+  maxStatus?: InfoUnitStatusString;
+  page?: string | number;
+  size?: string | number;
   sort?: string;
-  statusId?: string;
-  category?: string;
-  refObjectId?: string;
+  status?: InfoUnitStatusString[];
+  category?: string[];
+  refObjectId?: number[];
   userId?: string;
-  partnerId?: string;
+  partnerId?: number[];
+  financialAssetId?: number | number[];
 }
 
 export interface EditBookingDialogData {

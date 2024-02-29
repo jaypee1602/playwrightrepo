@@ -22,3 +22,5 @@
 - perf: implement pagination for archive page [WEB-258]
 - feat: documents: introduce column and filter for financial assets [WEB-539]
 - fix: use execution date instead of due date for scheduled payments on payments page [WEB-405]
+- fix: documents: pagination issue [WEB-550]
+

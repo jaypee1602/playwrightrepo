@@ -1,24 +1,12 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnit, InformationUnitsResponse } from '@app/shared/models';
+import { InformationUnit, InformationUnitsResponse, LoadInfoUnitsParams } from '@app/shared/models';
 
 export const InfoUnitsClearState = createAction('[InformationUnits API] Clear InfoUnits State');
 
 export const loadInfoUnits = createAction(
   '[InformationUnits API] Load InfoUnits',
-  props<{
-    isHiddenOnUpv?: boolean;
-    min?: string;
-    max?: string;
-    page?: string;
-    size?: string;
-    sort?: string;
-    statusId?: string;
-    category?: string;
-    refObjectId?: string;
-    userId?: string;
-    partnerId?: string;
-  }>(),
+  props<LoadInfoUnitsParams>(),
 );
 
 export const loadInfoUnitsSuccess = createAction(
