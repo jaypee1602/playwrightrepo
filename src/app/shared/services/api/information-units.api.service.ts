@@ -6,6 +6,7 @@ import {
   InformationUnit,
   InformationUnitComment,
   InformationUnitsResponse,
+  LoadInfoUnitsParams,
   Paging,
 } from '@app/shared/models';
 import { map } from 'rxjs/operators';
@@ -27,57 +28,17 @@ export class InformationUnitsApiService {
   }
 
   getInformationUnitsForStatusRange(
-    isHiddenOnUpv: boolean,
-    min?: string,
-    max?: string,
-    page?: string | number,
-    size?: string | number,
-    sort?: string,
-    statusId?: string,
-    category?: string,
-    refObjectId?: string,
-    userId?: string,
-    partnerId?: string,
+    loadInfoUnitsParams: LoadInfoUnitsParams,
   ): Observable<InformationUnitsResponse> {
     let params = new HttpParams();
-    if (isHiddenOnUpv) {
-      params = params.set('isHiddenOnUpv', !isHiddenOnUpv);
-    }
-    if (min?.toString()) {
-      params = params.set('minStatus', min.toString());
-    }
-    if (max) {
-      params = params.set('maxStatus', max.toString());
-    }
-    if (page) {
-      params = params.set('page', page.toString());
-    }
-    if (size) {
-      params = params.set('size', size.toString());
-    }
-    if (sort) {
-      params = params.set('sort', sort.toString());
-    }
-    if (statusId) {
-      const pStatusString = [];
-      const arrayStatus = statusId.split(',');
-      arrayStatus.forEach((item) => {
-        pStatusString.push(this.statuses.find((x) => x.id === item).params);
-      });
-      params = params.set('status', pStatusString.toString());
-    }
-    if (category) {
-      params = params.set('category', category.toString());
-    }
-    if (refObjectId) {
-      params = params.set('refObjectId', refObjectId.toString());
-    }
-    if (userId) {
-      params = params.set('userId', userId.toString());
-    }
-    if (partnerId) {
-      params = params.set('partnerId', partnerId.toString());
-    }
+
+    Object.entries(loadInfoUnitsParams).forEach(([key, value]) => {
+      if (key === 'isHiddenOnUpv') {
+        params = params.set(key, !value);
+      } else if (value?.toString()) {
+        params = params.set(key, value.toString());
+      }
+    });
 
     return this.http
       .get(environment.api().informationUnitsApi, { params })

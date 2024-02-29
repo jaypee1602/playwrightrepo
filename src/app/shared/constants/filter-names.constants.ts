@@ -15,5 +15,6 @@ export enum FilterNames {
   toDate = 'toDate',
   userId = 'userId',
   statusId = 'statusId',
+  status = 'status',
   financialAssetId = 'financialAssetId',
 }

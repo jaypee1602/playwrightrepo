@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
-import { NotificationService } from '@app/shared/services/local/notification.service';
-import { of } from 'rxjs';
-import { map, switchMap, mergeMap, catchError, tap } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { InformationUnit, InfoUnitStatusString } from '@app/shared/models';
-import { InformationUnitsApiService, GeneralApiService } from '@app/shared/services/api';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { InfoUnitStatusString, InformationUnit } from '@app/shared/models';
+import { InformationUnitsApiService } from '@app/shared/services/api';
+import { NotificationService } from '@app/shared/services/local/notification.service';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { of } from 'rxjs';
+import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 @Injectable()
@@ -14,7 +14,6 @@ export class InfoUnitsEffects {
   constructor(
     private notificationService: NotificationService,
     private actions$: Actions,
-    private apiService: GeneralApiService,
     private informationUnitsApiService: InformationUnitsApiService,
     private route: ActivatedRoute,
     private router: Router,
@@ -23,25 +22,11 @@ export class InfoUnitsEffects {
   loadInformationUnits$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnits),
-      mergeMap((infoUnitStatus) =>
-        this.informationUnitsApiService
-          .getInformationUnitsForStatusRange(
-            infoUnitStatus.isHiddenOnUpv,
-            infoUnitStatus?.min,
-            infoUnitStatus?.max,
-            infoUnitStatus?.page,
-            infoUnitStatus?.size,
-            infoUnitStatus?.sort,
-            infoUnitStatus?.statusId,
-            infoUnitStatus?.category,
-            infoUnitStatus?.refObjectId,
-            infoUnitStatus?.userId,
-            infoUnitStatus?.partnerId,
-          )
-          .pipe(
-            map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
-            catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
-          ),
+      mergeMap(({ type, ...infoUnitStatus }) =>
+        this.informationUnitsApiService.getInformationUnitsForStatusRange({ ...infoUnitStatus }).pipe(
+          map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
+          catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
+        ),
       ),
     ),
   );

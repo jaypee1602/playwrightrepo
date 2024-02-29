@@ -159,24 +159,24 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public loadInfoUnits(params: LoadInfoUnitsParams = {}) {
-    const { page, size, sort, statusId, category, refObjectId, userId, partnerId } = params;
+    const { page, size, sort, status, category, refObjectId, userId, partnerId } = params;
 
     const pageParam = page || this.route.snapshot.queryParams?.page || '0';
     const sizeParam = size || this.route.snapshot.queryParams?.size || '10';
 
-    this.infoUnitFacadeService.loadInfoUnits(
-      true,
-      InfoUnitStatusString.UPLOADED,
-      InfoUnitStatusString.SERVICE_VALIDATED,
-      pageParam,
-      sizeParam,
-      sort || this.route.snapshot.queryParams?.sort,
-      statusId || this.route.snapshot.queryParams?.statusId,
-      category || this.route.snapshot.queryParams?.category,
-      refObjectId || this.route.snapshot.queryParams?.refObjectId,
-      userId || this.route.snapshot.queryParams?.userId,
-      partnerId || this.route.snapshot.queryParams?.partnerId,
-    );
+    this.infoUnitFacadeService.loadInfoUnits({
+      isHiddenOnUpv: true,
+      minStatus: InfoUnitStatusString.UPLOADED,
+      maxStatus: InfoUnitStatusString.SERVICE_VALIDATED,
+      page: pageParam,
+      size: sizeParam,
+      sort: sort || this.route.snapshot.queryParams?.sort,
+      status: status || this.route.snapshot.queryParams?.status,
+      category: category || this.route.snapshot.queryParams?.category,
+      refObjectId: refObjectId || this.route.snapshot.queryParams?.refObjectId,
+      userId: userId || this.route.snapshot.queryParams?.userId,
+      partnerId: partnerId || this.route.snapshot.queryParams?.partnerId,
+    });
   }
 
   public listener() {
@@ -561,8 +561,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   public onFilter(filters) {
     const params = { ...this.route.snapshot.queryParams };
     params.page = 0;
-    if (filters.statusId) {
-      params.statusId = filters.statusId.join(',');
+    if (filters.status) {
+      params.status = filters.status.join(',');
     }
     if (filters.category) {
       params.category = filters.category.join(',');
