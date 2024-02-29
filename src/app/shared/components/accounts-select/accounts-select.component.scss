@@ -1,4 +1,4 @@
-$border-color: rgba(120, 120, 120, .2);
+$border-color: rgba(120, 120, 120, 0.2);
 
 ::ng-deep {
   .mdc-list-item__primary-text {
@@ -62,13 +62,12 @@ $border-color: rgba(120, 120, 120, .2);
   }
 }
 
-
 // Media queries
 // Large devices (desktops, less than 1600px)
 @media (max-width: 1599.98px) {
   ::ng-deep .account-panel.mat-autocomplete-panel {
     max-width: 480px;
-    .mat-option {
+    .mat-mdc-option {
       height: 44px;
       line-height: 44px;
       font-size: 14px;

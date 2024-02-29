@@ -27,25 +27,31 @@
   flex-direction: column;
 
   div {
-    overflow: hidden;
+    //overflow: hidden;
   }
 }
 
 .journals-group {
   padding: 3px;
   overflow-y: auto;
+  overflow-x: auto !important;
+
+  > div {
+    width: max-content;
+    min-width: 100%;
+  }
 }
 ::ng-deep {
-  .filter-select-holder{
-    mat-form-field.styled-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-flex .mat-mdc-icon-button.mat-mdc-button-base {
-    margin-top: -8px;
-   }
+  .filter-select-holder {
+    mat-form-field.styled-field
+      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+      .mat-mdc-form-field-flex
+      .mat-mdc-icon-button.mat-mdc-button-base {
+      margin-top: -2px;
+    }
   }
 }
 do-ref-object-select-container::ng-deep {
-  .mat-mdc-form-field-flex {
-    margin-top: 5px;
-  }
   .mdc-notched-outline {
     height: 40px;
   }

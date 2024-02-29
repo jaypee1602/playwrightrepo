@@ -37,7 +37,7 @@
         <a mat-list-item>
           <div class="task-content" (click)="taskAction(task)">
             <i *ngIf="task.iconName" class="task-icon {{task.iconName}}" [ngClass]="{'warning': task.warning}"></i>
-  
+
             <div class="task-texts">
               <span class="task-title" [ngClass]="{'warning': task.warning}">
                 {{ task.title }}

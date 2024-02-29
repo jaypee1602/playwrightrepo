@@ -272,6 +272,15 @@ do-year-slider {
     bottom: 0;
     right: 0;
   }
+  .mdc-text-field--outlined {
+    height: 42px !important;
+    .mat-mdc-form-field-flex {
+      padding: 0 8px !important;
+    }
+    .mat-mdc-form-field-infix {
+      padding: 0 0 14px 0 !important;
+    }
+  }
 }
 
 .filter-label {
@@ -294,12 +303,16 @@ do-year-slider {
 }
 
 .table-component {
-  overflow-y: auto;
+  overflow: clip;
   box-shadow:
     0 2px 1px -1px rgba(0, 0, 0, 0.2),
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
   border-radius: 8px;
+  table {
+    margin-left: 1px;
+    width: calc(100% - 2px);
+  }
 }
 
 .bottom-button {
@@ -496,7 +509,8 @@ button.button-ml {
   height: 0;
   min-width: 0 !important;
   position: relative;
-  top: 12px;
+  top: -40px;
+  left: -25px;
   pointer-events: none;
 }
 
@@ -567,7 +581,8 @@ button.button-ml {
 
 .journal-entries-table {
   white-space: break-spaces;
-  .mdc-data-table__cell, .mdc-data-table__header-cell {
+  .mdc-data-table__cell,
+  .mdc-data-table__header-cell {
     padding: 0;
   }
   td.mat-column-credit,
@@ -966,6 +981,8 @@ button.button-ml {
   td.mat-mdc-cell,
   td.mat-mdc-footer-cell {
     border-bottom-color: #b2bfbf;
+    .mdc-icon-button {
+    }
   }
 
   tr.mat-mdc-header-row:last-child,
@@ -1014,7 +1031,12 @@ button.button-ml {
   th.mat-mdc-header-cell:first-of-type,
   td.mat-mdc-cell:first-of-type,
   td.mat-mdc-footer-cell:first-of-type {
-    padding: 0 0 0 24px;
+    padding: 0 10px 0 24px;
+    .mdc-checkbox {
+      width: 16px !important;
+      height: 16px !important;
+      flex: 0 0 16px !important;
+    }
   }
 
   th.mat-mdc-header-cell:last-of-type,
@@ -1055,15 +1077,22 @@ button.button-ml {
 }
 
 .styled-paginator {
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    margin: 0;
+  }
+
   &.mat-mdc-paginator {
     border-radius: 0 0 8px 8px;
-    padding-bottom: 8px;
+    border-top: 1px solid #ededed;
   }
   .mat-mdc-paginator-container {
-    padding: 0 20px;
+    padding: 8px 20px;
     font-size: 12px;
 
     .mat-mdc-paginator-range-actions {
+      .mat-mdc-icon-button {
+        margin-top: 1px;
+      }
       .mat-mdc-paginator-range-label {
         font-size: 14px;
         color: #0000008a;
@@ -1072,10 +1101,11 @@ button.button-ml {
 
     .mat-mdc-paginator-page-size {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       margin-right: 8px;
       flex: 1;
       .mat-mdc-form-field.mat-mdc-paginator-page-size-select {
+        margin-bottom: 8px;
         .mdc-text-field.mat-mdc-text-field-wrapper {
           .mat-mdc-form-field-flex {
             padding: 0 3px;
@@ -1350,7 +1380,6 @@ button.button-ml {
 }
 
 .summary-block {
-  display: inline-flex;
   white-space: nowrap;
 
   &.full-width {
@@ -1529,7 +1558,7 @@ button.button-ml {
 // Icon Button
 
 .mat-mdc-icon-button.mat-mdc-button-base {
-  font-size: 12px;
+  font-size: 14px;
 }
 .mat-mdc-icon-button svg {
   --mdc-icon-button-icon-size: 1.5em;
@@ -1641,7 +1670,7 @@ mat-form-field.styled-field {
     &.full-width {
       width: 100%;
     }
-    &.mat-focused:not(.filter) {
+    &.mat-focused {
       .mat-mdc-text-field-wrapper {
         &.mdc-text-field--outlined {
           .mdc-notched-outline__leading,
@@ -1884,4 +1913,12 @@ mat-form-field.styled-field {
       }
     }
   }
+}
+
+// overlay panel
+.cdk-overlay-pane {
+  min-width: 60px;
+}
+.mat-mdc-row, .mdc-data-table__content {
+  -moz-osx-font-smoothing: auto !important;
 }

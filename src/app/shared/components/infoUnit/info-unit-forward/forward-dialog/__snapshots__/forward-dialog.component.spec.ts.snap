@@ -27,6 +27,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
   >
     <do-users-select-container
       appearance="outline"
+      class="in-dialog"
     >
       <do-users-select>
         <mat-form-field

@@ -1,3 +1,7 @@
+.table-component {
+  width: max-content;
+  min-width: 100%;
+}
 
 .booking-review-grid_wrap {
   display: flex;
@@ -6,7 +10,7 @@
 
 .types-icons {
   .mat-icon {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 100%;
     font-size: 16px;
     width: auto;
@@ -14,7 +18,7 @@
   }
 
   i {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 20px;
     font-size: 12px;
     max-width: 17px;
@@ -25,7 +29,7 @@
   }
 
   .regular-type {
-    background-color: #C5E8E7;
+    background-color: #c5e8e7;
     border-radius: 20px;
     font-size: 19px;
     width: 17px;
@@ -56,9 +60,7 @@
 }
 
 table {
-
   th {
-
     &:nth-child(1) {
       width: 45px;
     }
@@ -70,9 +72,7 @@ table {
     &:nth-child(3) {
       width: 45px;
     }
-
   }
-
 
   td {
     white-space: pre;
@@ -89,8 +89,8 @@ table {
     }
   }
 
-  .mat-row:nth-child(odd){
-    background-color: #F7F9F9;
+  .mat-row:nth-child(odd) {
+    background-color: #f7f9f9;
   }
 }
 
@@ -114,32 +114,32 @@ table {
 }
 
 .booking-review_inner-table {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    top: 4px;
-    margin-bottom: 20px;
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  top: 4px;
+  margin-bottom: 20px;
+  position: relative;
 
-    tr {
-      height: 10px;
-    }
+  tr {
+    height: 10px;
+  }
 
-    th {
-      width: 100%;
+  th {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    line-height: 0.9;
+    font-weight: 400;
+
+    &:nth-child(1) {
       max-width: 100%;
-      text-align: center;
-      line-height: 0.9;
-      font-weight: 400;
-
-      &:nth-child(1) {
-        max-width: 100%;
-      }
-
-      div {
-        display: inline-block;
-      }
     }
+
+    div {
+      display: inline-block;
+    }
+  }
 }
 
 .status-table {

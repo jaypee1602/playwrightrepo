@@ -8,8 +8,11 @@
 
 ::ng-deep {
   .filter {
-    mat-form-field.styled-field .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-flex .mat-mdc-icon-button.mat-mdc-button-base {
-      margin-top: -8px;
+    mat-form-field.styled-field
+      .mat-mdc-text-field-wrapper.mdc-text-field--outlined
+      .mat-mdc-form-field-flex
+      .mat-mdc-icon-button.mat-mdc-button-base {
+      margin-top: -2px;
     }
   }
 }
