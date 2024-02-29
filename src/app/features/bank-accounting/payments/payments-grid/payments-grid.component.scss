@@ -3,6 +3,29 @@
   ::ng-deep .overdraft-field .mat-mdc-form-field {
     width: auto;
   }
+
+
+  ::ng-deep  {
+    .mat-mdc-table {
+      table-layout: fixed;
+    }
+    .mat-mdc-form-field-infix {
+      min-height: 20px;
+      padding-top: 10px !important;
+      .mat-mdc-floating-label {
+        font-size: 12px !important;
+      }
+    }
+    .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+      top: 5px;
+    }
+     .mat-mdc-text-field-wrapper.mdc-text-field.mdc-text-field--filled.mdc-text-field--no-label .mat-mdc-form-field-infix {
+      margin-top: -10px;
+       input {
+         font-size: 12px;
+       }
+    }
+  }
 }
 
 .mat-column-editAliasName,

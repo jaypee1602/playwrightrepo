@@ -23,6 +23,10 @@
   font-size: 14px;
   line-height: 25px;
 
+  .mat-mdc-form-field-bottom-align {
+    height: 1px;
+  }
+
   .mdc-notched-outline__leading {
     border-radius: 28px 0 0 28px;
     //min-width: 40px;
@@ -388,6 +392,7 @@
   &.mat-mdc-form-field-appearance-legacy {
     .mat-mdc-form-field-underline {
       background-color: #04403d;
+      height: 1px;
     }
 
     .mat-mdc-form-field-label {
