@@ -33,7 +33,7 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() allowNegativeNumbers: boolean;
 
-  @Input() floatLabel: FloatLabelType;
+  @Input() floatLabel = true;
 
   @Input() appearance: MatFormFieldAppearance = 'outline';
 

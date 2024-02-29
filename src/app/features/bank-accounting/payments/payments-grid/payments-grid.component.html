@@ -72,7 +72,7 @@
           {{ element?.customOverdraftLimit + element?.balance | localizedCurrency : element?.currency }}
         </ng-container>
         <do-number-input *ngIf="_isEditable" appearance="legacy" class="overdraft-field"
-          label="{{ 'views.payment.overdraftLimit' | translate }}" floatLabel="never" [decimal]="true"
+          label="{{ 'views.payment.overdraftLimit' | translate }}" [floatLabel]="false" [decimal]="true"
           formControlName="customOverdraftLimit">
         </do-number-input>
       </td>
@@ -120,7 +120,7 @@
           </ng-container>
           <ng-container *ngIf="!element?.inUse">
             <do-ref-object-select-container class="inline-select" [formGroup]="paymentsFormArray.at(rowIndex)"
-              [floatLabel]="'never'">
+              [floatLabel]="false">
             </do-ref-object-select-container>
           </ng-container>
         </ng-container>
@@ -133,9 +133,8 @@
         <span translate>views.payment.aliasName</span>
       </th>
       <td mat-cell *matCellDef="let element; let rowIndex = index" [formGroupName]="rowIndex">
-        <mat-form-field floatLabel="never">
-          <mat-label>{{ 'views.payment.alias' | translate }}</mat-label>
-          <input matInput placeholder="Alias name" formControlName="aliasName" />
+        <mat-form-field class="styled-field">
+          <input matInput placeholder="{{ 'views.payment.alias' | translate }}" formControlName="aliasName" />
         </mat-form-field>
       </td>
     </ng-container>
