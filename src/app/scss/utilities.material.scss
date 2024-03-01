@@ -596,8 +596,17 @@
 
   .mdc-dialog__surface {
     padding: 24px;
+    .mdc-dialog__title {
+      i {
+      margin-right: 12px;
+      font-size: 20px;
+    }
+    }
     .mdc-dialog__content {
-      padding: 0 0 20px 1px;
+      padding: 20px 0 24px 1px;
+      .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+        margin-bottom: 16px;
+      }
     }
     .mat-mdc-dialog-actions {
       padding: 0;
@@ -686,7 +695,7 @@
     text-align: start;
     font-size: 18px;
     padding: 0 !important;
-    margin: 0 0 20px !important;
+    margin: 0 0 8px !important;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
     &::before {
       height: 0;
@@ -694,7 +703,8 @@
   }
 
   h1.mdc-dialog__title {
-    font-size: 14px;
+    font-size: 18px;
+    gap: 0;
   }
 
   .mat-mdc-dialog-content {
@@ -803,7 +813,7 @@
 .in-dialog {
   .mat-mdc-form-field {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-      margin: 0 0 0 30px !important;
+      margin: 0 0 18px 30px !important;
       width: 92%;
     }
   }
