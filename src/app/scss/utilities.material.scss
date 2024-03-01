@@ -112,6 +112,7 @@
         font-size: 16px !important;
         margin-bottom: 0;
         margin-top: 8px;
+        top: 24px !important;
         &.mdc-floating-label--float-above {
           color: #065955;
         }
@@ -1257,6 +1258,7 @@ do-upv {
   --mdc-switch-unselected-focus-state-layer-color: transparent !important;
   --mdc-switch-unselected-pressed-handle-color: #fafafa !important;
   --mdc-switch-unselected-pressed-state-layer-color: transparent !important;
+  --mdc-switch-unselected-track-color: #9e9e9e !important;
   label {
     margin-bottom: 0;
     padding: 0 0 0 8px !important;
