@@ -273,7 +273,6 @@ do-year-slider {
     right: 0;
   }
   .mdc-text-field--outlined {
-    height: 42px !important;
     .mat-mdc-form-field-flex {
       padding: 0 8px !important;
     }
@@ -1641,6 +1640,15 @@ button.button-ml {
 // Form Fields
 
 mat-form-field.styled-field {
+  &.filter {
+    .mat-mdc-text-field-wrapper {
+     max-height: 42px !important;
+    .mat-mdc-form-field-flex {
+      height: 42px !important;
+    }
+
+    }
+  }
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
 
