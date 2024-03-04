@@ -110,6 +110,9 @@
     border-color: transparent;
     background-color: white;
     color: $tial-850;
+    .icon-assets-structure::before {
+      background-image: url(/assets/images/icons/assets-structure-dark.svg) !important;
+    }
   }
 }
 
