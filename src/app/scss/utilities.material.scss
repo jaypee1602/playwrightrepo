@@ -205,6 +205,9 @@
         align-self: center;
         background-color: #f0f2f2;
       }
+      &.wizard-data-select {
+        min-height: 80px !important;
+      }
 
       .mat-pseudo-checkbox::after {
         color: white;
@@ -464,6 +467,9 @@
     color: #022624;
     background: #d2d9d9;
   }
+  &.wizard-data-select {
+    height: 140px !important;
+  }
 }
 
 .mdc-list-item__primary-text {
@@ -543,6 +549,12 @@
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-infix {
   padding: 0.3em 0 0.4em;
   border-top-width: 0.75em;
+}
+
+.select-with-data {
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    margin: 1em 0 1.5em;
+}
 }
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
@@ -1273,8 +1285,12 @@ do-upv {
 }
 
 .bank-import-with-bank-card {
-  .mat-mdc-button.mdc-button_label {
-    font-size: 14px !important;
+  .mat-mdc-button {
+    --mat-mdc-button-persistent-ripple-color: #05403D !important;
+    border-radius: 20px;
+    .mdc-button_label {
+      font-size: 14px !important;
+    }
   }
 }
 
