@@ -238,9 +238,6 @@
       class="table-row"
     ></tr>
   </table>
-  <mat-paginator
-    class="styled-paginator"
-
   <div
     class="empty-table-msg"
     *ngIf="!dataSource?.filteredData.length"
@@ -248,6 +245,7 @@
     <span translate>labels.noRecords</span>
   </div>
   <mat-paginator
+    class="styled-paginator"
     [pageSizeOptions]="pageSizeOptions"
     [pageIndex]="currentPageNumber"
     [pageSize]="pageSize"
