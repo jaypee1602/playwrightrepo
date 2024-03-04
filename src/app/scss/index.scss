@@ -273,7 +273,6 @@ do-year-slider {
     right: 0;
   }
   .mdc-text-field--outlined {
-    height: 42px !important;
     .mat-mdc-form-field-flex {
       padding: 0 8px !important;
     }
@@ -420,6 +419,7 @@ button.button-ml {
   [class*='col-']:not(.no-padding) {
     padding-left: 8px;
     padding-right: 8px;
+    padding-bottom: 1.3em;
   }
   [class*='col-'].padding-left {
     padding-left: 16px;
@@ -972,6 +972,7 @@ button.button-ml {
     color: $text-color;
     font-size: 12px;
     line-height: 1;
+    font-family: EuclidSquareRegularWebS, sans-serif;
   }
 
   .mat-row,
@@ -1664,6 +1665,15 @@ button.button-ml {
 // Form Fields
 
 mat-form-field.styled-field {
+  &.filter {
+    .mat-mdc-text-field-wrapper {
+     max-height: 42px !important;
+    .mat-mdc-form-field-flex {
+      height: 42px !important;
+    }
+
+    }
+  }
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
 
@@ -1909,7 +1919,7 @@ mat-form-field.styled-field {
         display: none !important;
       }
       .mat-mdc-card-content {
-        padding: 23px 16px 0 16px !important;
+        padding: 18px 16px !important;
       }
     }
   }

@@ -238,14 +238,14 @@
       class="table-row"
     ></tr>
   </table>
-  
   <div
     class="empty-table-msg"
     *ngIf="!dataSource?.filteredData.length"
   >
     <span translate>labels.noRecords</span>
   </div>
-  <mat-paginator 
+  <mat-paginator
+    class="styled-paginator"
     [pageSizeOptions]="pageSizeOptions"
     [pageIndex]="currentPageNumber"
     [pageSize]="pageSize"
