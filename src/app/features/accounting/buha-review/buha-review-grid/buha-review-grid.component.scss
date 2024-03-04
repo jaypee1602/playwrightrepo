@@ -10,6 +10,15 @@
     .table-date {
       width: 100%;
     }
+    .mat-mdc-cell {
+      border-bottom-width: 1px;
+      border-bottom-style: solid;
+      border-bottom-color: #0000001f;
+      font-size: 12px;
+    }
+    .mat-mdc-header-row {
+      --mat-table-header-headline-color: #022624;
+    }
   }
 
   &.columns-width {
