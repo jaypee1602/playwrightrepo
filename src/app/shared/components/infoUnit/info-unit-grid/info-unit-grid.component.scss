@@ -12,3 +12,11 @@
   overflow: auto;
   min-width: 100%;
 }
+:host {
+  ::ng-deep {
+    .styled-table .mat-mdc-header-cell {
+      font-family: Roboto, sans-serif;
+      -moz-osx-font-smoothing: auto !important;
+    }
+  }
+}
