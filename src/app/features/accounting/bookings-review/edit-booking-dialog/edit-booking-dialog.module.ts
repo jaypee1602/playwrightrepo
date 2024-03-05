@@ -12,7 +12,7 @@ import { MonthTabsComponent } from './month-tabs/month-tabs.component';
 
 import { BookingDateHeaderComponent } from './booking-date-header/booking-date-header.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
-import { BookingFilePreviewComponent } from './booking-file-preview /booking-file-preview .component';
+import { BookingFilePreviewComponent } from './booking-file-preview/booking-file-preview.component';
 import { BookingStatusHeaderComponent } from './booking-status-header/booking-status-header.component';
 import { BookingCalculationComponent } from './booking-calculation/booking-calculation.component';
 
