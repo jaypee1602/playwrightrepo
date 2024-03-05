@@ -1747,6 +1747,7 @@ mat-form-field.styled-field {
         color: #065955;
       }
     }
+
   }
   .mat-mdc-text-field-wrapper {
     &.mdc-text-field {
@@ -1757,7 +1758,7 @@ mat-form-field.styled-field {
       padding: 0 !important;
       .mat-mdc-form-field-infix {
         padding-top: 16px;
-        padding-bottom: 8px;
+        padding-bottom: 0;
         padding-left: 0;
         display: flex;
         align-items: flex-end;
@@ -1888,6 +1889,7 @@ mat-form-field.styled-field {
         }
       }
       .mat-mdc-select-arrow-wrapper {
+        padding-bottom: 8px;
         position: relative;
         .mat-mdc-select-arrow svg {
           display: none;
@@ -1921,6 +1923,14 @@ mat-form-field.styled-field {
       padding: 5px 13px 0 19px !important;
       transition: 0.3s ease;
       --mdc-outlined-text-field-container-shape: 30px;
+    }
+  }
+}
+
+.mat-mdc-cell {
+  .mat-form-field-appearance-fill {
+    .mat-mdc-select-arrow-wrapper {
+      padding-bottom: 8px;
     }
   }
 }
