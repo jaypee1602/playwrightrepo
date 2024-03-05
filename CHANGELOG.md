@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: matching: sorting 'Betrag' on Belege side leads to an error [WEB-478]
 - fix: documents: pagination issue [WEB-550]
+- fix: use execution date instead of due date for scheduled payments on payments page [WEB-405]
 
 
 ## [3.33.0] - 2024-02-22
