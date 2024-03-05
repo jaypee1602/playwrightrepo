@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.33.1] - 2024-03-05
 ### Fixed
 - fix: matching: sorting 'Betrag' on Belege side leads to an error [WEB-478]
+- fix: documents: pagination issue [WEB-550]
 
 
 ## [3.33.0] - 2024-02-22
