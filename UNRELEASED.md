@@ -12,3 +12,4 @@
 - fix: use execution date instead of due date for scheduled payments on payments page [WEB-405]
 - fix: documents: pagination issue [WEB-550]
 - fix: matching: sorting 'Betrag' on Belege side leads to an error [WEB-478]
+- feat: fix UI issues according to new material version [WEB-543]
