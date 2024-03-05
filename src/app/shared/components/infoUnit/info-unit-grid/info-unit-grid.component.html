@@ -39,8 +39,8 @@
         </div>
         <ng-container *ngIf="!noTableFilter">
           <do-button
-            [class.filtering]="filterValues[filterNames.statusId].length"
-            [color]="filterValues[filterNames.statusId].length ? 'primary' : null"
+            [class.filtering]="filterValues[filterNames.status].length"
+            [color]="filterValues[filterNames.status].length ? 'primary' : null"
             type="filter-alt"
             (click)="openSelect(filterSelectNames.status)">
           </do-button>
@@ -48,8 +48,8 @@
             class="filter-select hidden-select"
             [workflow]="workflow"
             [openChanges]="openChanges"
-            [selectedStatusIds]="filterValues[filterNames.statusId]"
-            (selectStatuses)="handleFilter($event, filterNames.statusId, true)">
+            [selectedStatusIds]="filterValues[filterNames.status]"
+            (selectStatuses)="handleFilter($event, filterNames.status, true)">
           </do-status-select>
         </ng-container>
       </div>
