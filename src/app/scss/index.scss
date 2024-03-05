@@ -429,7 +429,7 @@ button.button-ml {
   [class*='col-']:not(.no-padding) {
     padding-left: 8px;
     padding-right: 8px;
-    padding-bottom: 1.3em;
+    padding-bottom: 10px;
   }
   [class*='col-'].padding-left {
     padding-left: 16px;
@@ -1332,6 +1332,12 @@ button.button-ml {
   border-top-color: #b2bfbf;
 }
 
+.step-body {
+  .hr-t {
+    margin: 28px 0 18px;
+  }
+}
+
 .h3-title {
   font-size: 16px;
   color: #04403d;
@@ -1409,6 +1415,10 @@ button.button-ml {
 
     i {
       padding-right: 6px;
+    }
+
+    .icon-company::before {
+      margin-bottom: 4px;
     }
   }
 
