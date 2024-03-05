@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.33.1] - 2024-03-05
+### Fixed
+- fix: matching: sorting 'Betrag' on Belege side leads to an error [WEB-478]
+
+
 ## [3.33.0] - 2024-02-22
 ### Added
 - feat: documents: introduce column and filter for financial assets [WEB-539]
