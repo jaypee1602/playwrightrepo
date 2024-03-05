@@ -1566,6 +1566,12 @@ button.button-ml {
   --mat-icon-button-hover-state-layer-opacity: 0 !important;
 }
 
+.mat-mdc-icon-button:not(.mat-unthemed) {
+  .mat-mdc-button-ripple {
+    background: #c1dfdf57;
+  }
+}
+
 // Icon Button End
 
 // mat-toolbar
