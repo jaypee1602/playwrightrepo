@@ -174,3 +174,11 @@
     font-size: 12px;
   }
 }
+
+.option {
+  padding-left: 3px;
+  padding-bottom: 8px;
+  .mdc-label {
+    padding-bottom: 4px !important;
+  }
+}

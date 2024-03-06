@@ -120,7 +120,7 @@
           </ng-container>
           <ng-container *ngIf="!element?.inUse">
             <do-ref-object-select-container class="inline-select" [formGroup]="paymentsFormArray.at(rowIndex)"
-              [floatLabel]="false">
+              [floatLabel]="true" [forceFloatLabel]="true">
             </do-ref-object-select-container>
           </ng-container>
         </ng-container>

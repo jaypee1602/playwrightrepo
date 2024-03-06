@@ -109,9 +109,9 @@
       }
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
-        font-size: 16px !important;
+        font-size: 18px !important;
         margin-bottom: 0;
-        margin-top: 8px;
+        margin-top: 13px;
         top: 24px !important;
         &.mdc-floating-label--float-above {
           color: #065955;
@@ -152,6 +152,27 @@
   }
 }
 
+.mat-mdc-cell {
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-floating-label.mdc-floating-label {
+      font-size: 13px !important;
+      margin-bottom: 0;
+      margin-top: 0;
+      padding-bottom: 4px;
+  }
+  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-bottom: 0;
+  }
+  &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
+    padding-bottom: 0 !important;
+  }
+}
+
+.booking-review_inner-table {
+  .mat-mdc-tooltip-trigger {
+    display: flex !important;
+  }
+}
+
 .cdk-overlay-pane {
   min-width: fit-content !important;
   max-width: 280px;
@@ -160,7 +181,7 @@
     border-radius: 8px !important;
   }
 
-  div.mat-mdc-select-panel, {
+  div.mat-mdc-select-panel {
     width: fit-content !important;
     background: white;
     margin-top: 4px;
@@ -392,6 +413,12 @@
   }
 }
 // End mat-checkbox
+
+.option {
+  .mdc-label {
+    padding-bottom: 4px !important;
+  }
+}
 
 // mat-select
 .mat-mdc-form-field-type-mat-select {
@@ -1271,6 +1298,7 @@ do-upv {
   --mdc-switch-unselected-pressed-handle-color: #fafafa !important;
   --mdc-switch-unselected-pressed-state-layer-color: transparent !important;
   --mdc-switch-unselected-track-color: #9e9e9e !important;
+  --mdc-switch-disabled-unselected-icon-color: #b6b6b6 !important;
   label {
     margin-bottom: 0;
     padding: 0 0 0 8px !important;
