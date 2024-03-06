@@ -107,11 +107,14 @@
           }
         }
       }
+      .mat-mdc-input-element {
+          font-size: 16px;
+        }
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
-        font-size: 18px !important;
+        font-size: 16px !important;
         margin-bottom: 0;
-        margin-top: 13px;
+        margin-top: 8px;
         top: 24px !important;
         &.mdc-floating-label--float-above {
           color: #065955;
@@ -160,7 +163,7 @@
       padding-bottom: 4px;
   }
   .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
-    padding-bottom: 0;
+    padding-bottom: 0 !important;
   }
   &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     padding-bottom: 0 !important;
@@ -237,6 +240,14 @@
 
       .mat-pseudo-checkbox-minimal::after {
         display: none;
+      }
+    }
+  }
+  .mat-mdc-menu-content {
+    .mat-mdc-menu-item {
+      .mat-mdc-menu-item-text {
+        --mat-menu-item-label-text-font: 'EuclidSquareRegularWebS', sans-serif;
+        font-weight: 400;
       }
     }
   }
@@ -651,6 +662,7 @@
     }
     .mat-mdc-dialog-actions {
       padding: 0;
+      margin-top: 25px;
     }
 
     do-transaction-assign-dialog {
@@ -736,7 +748,7 @@
     text-align: start;
     font-size: 18px;
     padding: 0 !important;
-    margin: 0 0 8px !important;
+    margin: 0 0 20px !important;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
     &::before {
       height: 0;
