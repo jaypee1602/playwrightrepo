@@ -512,9 +512,10 @@ button.button-ml {
     height: 30px;
     position: relative;
     i {
-      right: 30%;
+      right: 28%;
       top: 20%;
       position: absolute;
+      z-index: 2;
     }
   }
   .mat-icon {
@@ -548,8 +549,8 @@ button.button-ml {
 
 .opened.mat-primary .mat-button-ripple,
 .filtering .mat-primary .mat-button-ripple {
-  opacity: 0.1;
-  background-color: rgb(63, 81, 181);
+  background-color: #BFD9D8;
+  border-radius: 50%;
 }
 
 .filter-select-holder {
@@ -1586,7 +1587,8 @@ button.button-ml {
 
 .mat-mdc-icon-button:not(.mat-unthemed) {
   .mat-mdc-button-ripple {
-    background: #c1dfdf57;
+    background: #BFD9D8;
+    z-index: 1;
   }
 }
 
