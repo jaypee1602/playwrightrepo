@@ -109,7 +109,7 @@
       }
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
-        font-size: 16px !important;
+        font-size: 18px !important;
         margin-bottom: 0;
         margin-top: 13px;
         top: 24px !important;
@@ -149,6 +149,27 @@
   .mat-mdc-form-field-subscript-wrapper {
     height: 8px;
     margin-bottom: -1px;
+  }
+}
+
+.mat-mdc-cell {
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-floating-label.mdc-floating-label {
+      font-size: 13px !important;
+      margin-bottom: 0;
+      margin-top: 0;
+      padding-bottom: 4px;
+  }
+  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-bottom: 0;
+  }
+  &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
+    padding-bottom: 0 !important;
+  }
+}
+
+.booking-review_inner-table {
+  .mat-mdc-tooltip-trigger {
+    display: flex !important;
   }
 }
 
