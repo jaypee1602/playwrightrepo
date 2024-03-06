@@ -326,6 +326,9 @@ do-year-slider {
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
   border-radius: 8px;
+  &.sums {
+    border-radius: 0 8px 8px 0;
+  }
   table {
     margin-left: 1px;
     width: calc(100% - 2px);
@@ -513,7 +516,7 @@ button.button-ml {
     position: relative;
     i {
       right: 28%;
-      top: 20%;
+      top: 23%;
       position: absolute;
       z-index: 2;
     }
