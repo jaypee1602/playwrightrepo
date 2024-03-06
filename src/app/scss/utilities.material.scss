@@ -169,7 +169,8 @@
 
 .booking-review_inner-table {
   .mat-mdc-tooltip-trigger {
-    display: flex !important;
+    display: inline-block;
+    text-align: center;
   }
 }
 
