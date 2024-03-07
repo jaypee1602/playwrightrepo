@@ -61,19 +61,19 @@
       class="centered-spinner"
     ></mat-spinner>
 
-    <ng-container *ngIf="informationUnits?.length">
-      <div class="column-head">
-        <h4>{{ selectedCategory?.label }}</h4>
-      </div>
-      <div class="column-body no-hidden has-table">
-        <do-documents-grid
-          *ngIf="!(isLoading$ | async) && informationUnits.length"
-          [informationUnits]="informationUnits"
-          [financialAssets]="financialAssets"
-          (displaySummary)="onDisplaySummary($event)"
-          (paginate)="onPaginate($event)">
-        </do-documents-grid>
-      </div>
-    </ng-container>
+    <div class="column-head">
+      <h4>{{ selectedCategory?.label }}</h4>
+    </div>
+    <div class="column-body no-hidden has-table">
+      <do-documents-grid
+        *ngIf="!(isLoading$ | async) && categoryIsValid"
+        [informationUnits]="informationUnits"
+        [financialAssets]="financialAssets"
+        [infoUnitsFilterValues]="infoUnitsFilterValues"
+        (displaySummary)="onDisplaySummary($event)"
+        (paginate)="onPaginate($event)"
+        (filterChange)="onFilterSelect($event)">
+      </do-documents-grid>
+    </div>
   </div>
 </div>
