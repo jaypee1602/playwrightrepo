@@ -32,6 +32,7 @@
           .tree-internal {
             width: max-content;
             min-width: 100%;
+            border-radius: 0 0 0 8px;
             .nested-node {
               display: flex;
               width: max-content;
