@@ -76,8 +76,10 @@ export class NavigationComponent implements OnInit {
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
       console.log('11111111, opening wizard', isUserAdmin);
       this.isMyUserAdmin = isUserAdmin;
-      this.setWizardOpenState();
-      this.setWizardFailedBankImportState();
+      if (this.isMyUserAdmin) {
+        this.setWizardOpenState();
+        this.setWizardFailedBankImportState();
+      }
     });
   }
 
