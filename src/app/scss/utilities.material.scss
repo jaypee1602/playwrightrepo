@@ -72,6 +72,9 @@
     transition: box-shadow 0.3s ease;
     &.mat-mdc-text-field-wrapper {
       padding: 0 !important;
+      &:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+        padding-top: 28px;
+      }
     }
 
     &:hover {
@@ -98,7 +101,6 @@
       padding-right: 24px;
       display: flex;
       .mat-mdc-select {
-        margin-top: 2px;
         .mat-mdc-select-value-text {
           .mat-mdc-select-min-line {
             font-size: 16px;
@@ -114,10 +116,13 @@
         color: #657373;
         font-size: 16px !important;
         margin-bottom: 0;
-        margin-top: 8px;
+        margin-top: 12px;
         top: 24px !important;
         &.mdc-floating-label--float-above {
           color: #065955;
+        }
+        &:not(.mdc-floating-label--float-above) {
+          margin-top: 14px;
         }
       }
       .mat-mdc-select-arrow-wrapper {
@@ -622,6 +627,11 @@
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-select-arrow-wrapper {
   transform: translateY(-10%);
+}
+
+.mat-form-field-appearance-fill {
+  .mat-mdc-select-arrow-wrapper {
+  }
 }
 // End mat-input
 
@@ -1437,5 +1447,13 @@ do-upv {
 
   .negative-color {
     color: #b20000 !important;
+  }
+}
+
+.instances-item {
+  .mat-mdc-cell {
+    &.mat-column-purpose {
+      padding-bottom: 14px !important;
+    }
   }
 }
