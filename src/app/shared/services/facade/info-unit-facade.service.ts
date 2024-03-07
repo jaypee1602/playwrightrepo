@@ -13,7 +13,13 @@ import {
   getSelectedInfoUnit,
 } from '@app/store/entities/infoUnits';
 import { Observable } from 'rxjs';
-import { InformationUnit, InformationUnitsResponse, State } from '@app/shared/models';
+import {
+  InfoUnitStatusString,
+  InformationUnit,
+  InformationUnitsResponse,
+  LoadInfoUnitsParams,
+  State,
+} from '@app/shared/models';
 import { getSelectedInformationUnit, getSelectedInformationUnitId } from '@app/store/unified-process-view';
 import { InformationUnitsApiService } from '@app/shared/services/api';
 import { Router } from '@angular/router';
@@ -29,32 +35,10 @@ export class InfoUnitFacadeService {
     private router: Router,
   ) {}
 
-  public loadInfoUnits(
-    isHiddenOnUpv?: boolean,
-    min?: string,
-    max?: string,
-    page?: string,
-    size?: string,
-    sort?: string,
-    statusId?: string,
-    category?: string,
-    refObjectId?: string,
-    userId?: string,
-    partnerId?: string,
-  ): void {
+  public loadInfoUnits(loadInfoUnitsParams: LoadInfoUnitsParams): void {
     this.store.dispatch(
       EntityActions.InfoUnitsActions.loadInfoUnits({
-        isHiddenOnUpv,
-        min,
-        max,
-        page,
-        size,
-        sort,
-        statusId,
-        category,
-        refObjectId,
-        userId,
-        partnerId,
+        ...loadInfoUnitsParams,
       }),
     );
   }
@@ -79,19 +63,19 @@ export class InfoUnitFacadeService {
   }
 
   public loadApiInfoUnits(
-    min?: string,
-    max?: string,
+    minStatus?: InfoUnitStatusString,
+    maxStatus?: InfoUnitStatusString,
     page?: number,
     size?: number,
     isHiddenOnUpv?: boolean,
   ): Observable<InformationUnitsResponse> {
-    return this.informationUnitsApiService.getInformationUnitsForStatusRange(
+    return this.informationUnitsApiService.getInformationUnitsForStatusRange({
       isHiddenOnUpv,
-      min,
-      max,
+      minStatus,
+      maxStatus,
       page,
       size,
-    );
+    });
   }
 
   public loadInfoUnitById(infoUnitId: number): void {

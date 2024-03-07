@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Resolve } from '@angular/router';
+import { Resolve } from '@angular/router';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
@@ -10,9 +10,7 @@ import { take } from 'rxjs/operators';
 export class InformationUnitResolver implements Resolve<boolean> {
   constructor(private infoUnitFacadeService: InfoUnitFacadeService) {}
 
-  public resolve(route: ActivatedRouteSnapshot): Observable<boolean> {
-    const infoUnitStatus = route.data?.infoUnitStatus;
-    this.infoUnitFacadeService.loadInfoUnits(false, infoUnitStatus?.min, infoUnitStatus?.max);
+  public resolve(): Observable<boolean> {
     return this.infoUnitFacadeService.getInfoUnitsIsLoading().pipe(take(1));
   }
 }
