@@ -84,6 +84,7 @@ export class SocketService {
             this.store.dispatch(PaymentsLoad());
             this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, false);
             this.formWizardService.banksAreImporting$.next(false);
+            console.log('111111 socket - bank imported or banks synced', response.status);
             this.notificationService.closeBankRequestNotification(true);
             break;
           default:
