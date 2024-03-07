@@ -781,6 +781,11 @@ do-confirm-dialog {
     gap: 0;
   }
 
+  h4.mdc-dialog__title {
+    line-height: 18px;
+    font-size: 14px;
+  }
+
   .mat-mdc-dialog-content {
     font-size: 14px;
     line-height: 18px;
