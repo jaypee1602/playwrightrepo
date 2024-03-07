@@ -1,4 +1,4 @@
-<h1 mat-dialog-title *ngIf="!linkObj?.linkText">{{title}}</h1>
+<h4 mat-dialog-title *ngIf="!linkObj?.linkText">{{title}}</h4>
 <h1 mat-dialog-title *ngIf="linkObj?.linkText">{{title}}
   <a routerLink="/{{routesList.unifiedProcessView}}" class="link" target="_blank" [queryParams]="{userId: linkObj?.linkParam,
   page: 0, size: 10}">
