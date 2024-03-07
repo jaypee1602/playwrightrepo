@@ -19,7 +19,9 @@
   <do-ref-object-select-container
     appearance="outline"
     [isEmptyValue]="true"
-    (selectRefObject)="onSelectRefObject($event)">
+    (selectRefObject)="onSelectRefObject($event)"
+    [forceFloatLabel]="true"
+    floatLabel="auto">
   </do-ref-object-select-container>
 
   <do-financial-assets-select

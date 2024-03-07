@@ -326,6 +326,9 @@ do-year-slider {
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
   border-radius: 8px;
+  &.sums {
+    border-radius: 0 8px 8px 0;
+  }
   table {
     margin-left: 1px;
     width: calc(100% - 2px);
@@ -513,7 +516,7 @@ button.button-ml {
     position: relative;
     i {
       right: 28%;
-      top: 20%;
+      top: 22%;
       position: absolute;
       z-index: 2;
     }
@@ -627,7 +630,7 @@ button.button-ml {
     padding-left: 10px;
   }
   > tbody > tr > td:first-child {
-    padding-left: 10px;
+    padding-left: 24px;
   }
   .mat-column-preliminaryVatReturnDate {
     width: 122px;
@@ -880,6 +883,9 @@ button.button-ml {
       display: flex;
       margin-bottom: 6px;
       transition: background-color 0.2s linear;
+      &:last-of-type {
+        margin-bottom: 0;
+      }
       &:hover:not(.active),
       &.active:hover,
       &.active {
@@ -1417,12 +1423,14 @@ button.button-ml {
 
 .summary-block {
   white-space: nowrap;
+  display: flex;
 
   &.full-width {
     width: max-content;
   }
 
   .summary-title {
+    display: flex;
     color: #657373;
     white-space: nowrap;
     align-self: start;
@@ -1433,12 +1441,12 @@ button.button-ml {
     }
 
     i {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding-right: 6px;
     }
 
-    .icon-company::before {
-      margin-bottom: 4px;
-    }
   }
 
   .icon-person {
@@ -1608,14 +1616,16 @@ button.button-ml {
   --mat-icon-button-hover-state-layer-opacity: 0 !important;
 }
 
-.mat-mdc-icon-button:not(.mat-unthemed) {
-  .mat-mdc-button-ripple {
-    background: #BFD9D8;
-    z-index: 1;
-  }
-  .mat-mdc-button-persistent-ripple {
-    background: #BFD9D8;
-    z-index: 1;
+.filtering {
+  .mat-mdc-icon-button:not(.mat-unthemed) {
+    .mat-mdc-button-ripple {
+      background: #BFD9D8;
+      z-index: 1;
+    }
+    .mat-mdc-button-persistent-ripple {
+      background: #BFD9D8;
+      z-index: 1;
+    }
   }
 }
 
