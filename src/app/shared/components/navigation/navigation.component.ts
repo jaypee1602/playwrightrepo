@@ -74,6 +74,7 @@ export class NavigationComponent implements OnInit {
     this.closeSidenavOnNavigation();
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
+      console.log('11111111, opening wizard', isUserAdmin);
       this.isMyUserAdmin = isUserAdmin;
       this.setWizardOpenState();
       this.setWizardFailedBankImportState();
@@ -95,6 +96,7 @@ export class NavigationComponent implements OnInit {
       this.formWizardService.isSavedWizardDataInStorage() &&
       this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.fail
     ) {
+      console.log('111111 failed import?');
       this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
     }
   }
