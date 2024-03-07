@@ -629,10 +629,6 @@
   transform: translateY(-10%);
 }
 
-.mat-form-field-appearance-fill {
-  .mat-mdc-select-arrow-wrapper {
-  }
-}
 // End mat-input
 
 // mat-chips
@@ -648,13 +644,6 @@
 
 // mat-dialog
 
-do-confirm-dialog {
-  .mdc-dialog__container {
-    .mdc-dialog__surface {
-
-    }
-  }
-}
 .mat-mdc-dialog-container {
   min-width: 364px;
   border-radius: 16px !important;
