@@ -32,6 +32,7 @@
           [formGroup]="usersGroup"
         >
           <i class="mi-close" (click)="removeUser(i)"></i>
+          <div class="user-name-wrapper">
           <mat-form-field appearance="outline" class="styled-field full-width col-sm-6 field-padding">
             <mat-label translate>basicEntities.name</mat-label>
             <input
@@ -50,6 +51,7 @@
              [placeholder]="'views.refObject.firstName' | translate"
             />
           </mat-form-field>
+          </div>
           <mat-form-field appearance="outline" class="styled-field full-width col-sm-12 field-padding email-field">
             <mat-label translate>wizard.step4.email</mat-label>
             <input

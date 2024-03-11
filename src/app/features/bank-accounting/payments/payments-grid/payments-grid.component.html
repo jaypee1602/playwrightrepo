@@ -1,4 +1,4 @@
-<div [formGroup]="tableForm">
+<div [formGroup]="tableForm" class="wrapper-div">
   <table mat-table formArrayName="payments" [dataSource]="dataSource" matSort
     [ngClass]="{ 'table-row-pointer': _isSelection }" class="columns-padding"
     [attr.aria-label]="'views.payment.paymentAccountsList' | translate">
