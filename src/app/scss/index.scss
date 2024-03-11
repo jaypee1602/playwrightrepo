@@ -70,7 +70,8 @@ button:focus {
 .column-head {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
+  padding: 8px 3px;
 
   &.column-head-mb {
     margin-bottom: 48px;
@@ -88,15 +89,28 @@ button:focus {
   }
 }
 
+do-payment {
+  .column-head {
+    margin-bottom: 10px;
+  }
+}
+
 do-buha-review,
 do-journal-entries-export {
   .column-head {
-    margin-bottom: 1px;
+    margin-bottom: -6px;
+    padding: 12px 3px 0 3px;
   }
   .column-body {
     .column-head {
       margin-bottom: 28px;
     }
+  }
+}
+
+do-bookings-review {
+  .column-head {
+    padding: 8px 3px 28px 3px;
   }
 }
 
@@ -120,7 +134,7 @@ do-year-slider {
 
 .pay-info-unit {
   .column-head-md {
-    padding: 20px 3px 0;
+    padding: 20px 3px;
     min-height: 50px;
     &.column-head {
       margin-bottom: 0;
@@ -142,8 +156,14 @@ do-year-slider {
   }
 }
 
+do-documents {
+  .column-body {
+    padding: 8px 3px 3px 3px;
+  }
+}
+
 .column-body-mb {
-  margin-bottom: 5px;
+  margin-bottom: 18px;
 }
 
 .buttons-icon {
@@ -339,6 +359,17 @@ do-year-slider {
         .mat-mdc-row {
           --mat-table-row-item-container-height: 48px;
           max-height: 48px;
+        }
+      }
+    }
+  }
+  &.payments-grid {
+    .mat-mdc-table {
+      .mdc-data-table__content {
+        .mat-mdc-row {
+          .mdc-data-table__cell {
+            font-size: 12px;
+          }
         }
       }
     }
@@ -550,9 +581,10 @@ button.button-ml {
   margin-left: 10px;
 }
 
-.opened.mat-primary .mat-button-ripple,
-.filtering .mat-primary .mat-button-ripple {
-  background-color: #BFD9D8;
+.opened.mat-primary .mat-mdc-button-ripple,
+.filtering .mat-mdc-icon-button.mat-primary .mat-mdc-focus-indicator {
+  opacity: 0.1;
+  background-color: rgb(63, 81, 181);
   border-radius: 50%;
 }
 
@@ -1723,6 +1755,25 @@ button.button-ml {
 }
 
 // Form Fields
+.asset-inputs-wrapper {
+  .styled-field {
+    .mat-mdc-text-field-wrapper {
+      &.mdc-text-field--outlined {
+        height: 40px;
+        .mat-mdc-form-field-flex {
+          .mdc-notched-outline__notch {
+            label {
+              top: 19px;
+            }
+          }
+        }
+        .mat-mdc-form-field-infix {
+          padding: 0px 0 15px;
+        }
+      }
+    }
+  }
+}
 
 mat-form-field.styled-field {
   &.filter {
@@ -1855,6 +1906,11 @@ mat-form-field.styled-field {
           height: max-content;
           padding: 5px;
         }
+        .mdc-notched-outline {
+          .mdc-notched-outline__leading {
+            width: 6px !important;
+          }
+        }
         .mdc-notched-outline__notch {
           max-width: calc(100% - 18px) !important;
           width: 66%;
@@ -1868,9 +1924,10 @@ mat-form-field.styled-field {
           .mat-mdc-floating-label {
             &.mdc-floating-label--float-above {
               top: 25px;
-              left: 5px;
+              left: 3px;
             }
           }
+
         }
 
         .mdc-notched-outline__leading,

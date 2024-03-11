@@ -64,7 +64,7 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
   max-height: 60px;
   min-width: 180px;
-  margin-bottom: 19px;
+  margin-bottom: 14px;
   .mdc-text-field--filled:not(.mdc-text-field--disabled) {
     background-color: #ffffff00;
     color: #04403d;
@@ -73,7 +73,7 @@
     &.mat-mdc-text-field-wrapper {
       padding: 0 !important;
       &:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
-        padding-top: 28px;
+        padding-top: 25px;
       }
     }
 
@@ -117,12 +117,12 @@
         font-size: 16px !important;
         margin-bottom: 0;
         margin-top: 12px;
-        top: 24px !important;
+        top: 18px !important;
         &.mdc-floating-label--float-above {
           color: #065955;
         }
         &:not(.mdc-floating-label--float-above) {
-          margin-top: 14px;
+          margin-top: 16px;
         }
       }
       .mat-mdc-select-arrow-wrapper {
@@ -161,14 +161,19 @@
 }
 
 .mat-mdc-cell {
+
   .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-floating-label.mdc-floating-label {
       font-size: 13px !important;
       margin-bottom: 0;
       margin-top: 0;
-      padding-bottom: 4px;
+      padding-bottom: 0;
+  }
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-select .mat-mdc-select-value-text .mat-mdc-select-min-line {
+    font-size: 12px;
   }
   .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
     padding-bottom: 0 !important;
+    padding-top: 6px !important;
   }
   &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     padding-bottom: 0 !important;
@@ -259,14 +264,18 @@
 }
 
 .outline-rounded-mat-mdc-form-field {
-  .mat-mdc-form-field-flex {
-  }
   .mdc-notched-outline {
-    height: 40px;
+    height: 100%;
   }
 
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
     margin: 0;
+    height: 44px;
+    .mat-mdc-form-field-flex {
+      .mat-mdc-form-field-infix {
+        padding: 0 0 21px !important;
+      }
+    }
   }
   .mat-mdc-form-field.mat-form-field-appearance-outline {
     font-size: 14px;

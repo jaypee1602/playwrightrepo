@@ -1,4 +1,7 @@
 :host {
+  .wrapper-div {
+    overflow-x: auto;
+  }
   display: block;
   ::ng-deep .overdraft-field .mat-mdc-form-field {
     width: auto;
@@ -7,7 +10,7 @@
 
   ::ng-deep  {
     .mat-mdc-table {
-      table-layout: fixed;
+      table-layout: inherit;
     }
     .mat-mdc-form-field-infix {
       min-height: 20px;
