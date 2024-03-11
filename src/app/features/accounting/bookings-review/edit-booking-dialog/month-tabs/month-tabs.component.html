@@ -1,4 +1,5 @@
 <mat-tab-group
+  class="styled-tabs"
   *ngIf="dates && selectedPaymentInstance?.type === paymentInstanceTypes.SCHEDULED && dates?.length > 1"
   (selectedTabChange)="onTabChange($event?.index, paymentInstances)"
   [selectedIndex]="selectedIndex"

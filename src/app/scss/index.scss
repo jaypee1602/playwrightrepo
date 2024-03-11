@@ -205,6 +205,14 @@ do-year-slider {
   .mat-column-expandedDetail {
     border: none;
   }
+  .mat-column-customOverdraftLimit {
+    &.mat-mdc-header-cell {
+      width: 194px !important;
+    }
+    &.mat-mdc-cell {
+      padding: 0 28px 0 5px !important;
+    }
+  }
 }
 
 .expandable-detail {
@@ -318,9 +326,22 @@ do-year-slider {
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
   border-radius: 8px;
+  &.sums {
+    border-radius: 0 8px 8px 0;
+  }
   table {
     margin-left: 1px;
     width: calc(100% - 2px);
+  }
+  &.sums {
+    .mat-mdc-table {
+      tbody {
+        .mat-mdc-row {
+          --mat-table-row-item-container-height: 48px;
+          max-height: 48px;
+        }
+      }
+    }
   }
 }
 
@@ -429,7 +450,7 @@ button.button-ml {
   [class*='col-']:not(.no-padding) {
     padding-left: 8px;
     padding-right: 8px;
-    padding-bottom: 1.3em;
+    padding-bottom: 10px;
   }
   [class*='col-'].padding-left {
     padding-left: 16px;
@@ -494,9 +515,10 @@ button.button-ml {
     height: 30px;
     position: relative;
     i {
-      right: 30%;
-      top: 20%;
+      right: 28%;
+      top: 22%;
       position: absolute;
+      z-index: 2;
     }
   }
   .mat-icon {
@@ -609,7 +631,7 @@ button.button-ml {
     padding-left: 10px;
   }
   > tbody > tr > td:first-child {
-    padding-left: 10px;
+    padding-left: 24px;
   }
   .mat-column-preliminaryVatReturnDate {
     width: 122px;
@@ -862,6 +884,9 @@ button.button-ml {
       display: flex;
       margin-bottom: 6px;
       transition: background-color 0.2s linear;
+      &:last-of-type {
+        margin-bottom: 0;
+      }
       &:hover:not(.active),
       &.active:hover,
       &.active {
@@ -1333,6 +1358,12 @@ button.button-ml {
   border-top-color: #b2bfbf;
 }
 
+.step-body {
+  .hr-t {
+    margin: 28px 0 18px;
+  }
+}
+
 .h3-title {
   font-size: 16px;
   color: #04403d;
@@ -1393,12 +1424,14 @@ button.button-ml {
 
 .summary-block {
   white-space: nowrap;
+  display: flex;
 
   &.full-width {
     width: max-content;
   }
 
   .summary-title {
+    display: flex;
     color: #657373;
     white-space: nowrap;
     align-self: start;
@@ -1409,8 +1442,12 @@ button.button-ml {
     }
 
     i {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding-right: 6px;
     }
+
   }
 
   .icon-person {
@@ -1555,6 +1592,19 @@ button.button-ml {
 
 .mat-mdc-icon-button {
   --mat-icon-button-hover-state-layer-opacity: 0 !important;
+}
+
+.filtering {
+  .mat-mdc-icon-button:not(.mat-unthemed) {
+    .mat-mdc-button-ripple {
+      background: #BFD9D8;
+      z-index: 1;
+    }
+    .mat-mdc-button-persistent-ripple {
+      background: #BFD9D8;
+      z-index: 1;
+    }
+  }
 }
 
 // Icon Button End
@@ -1709,6 +1759,7 @@ mat-form-field.styled-field {
         color: #065955;
       }
     }
+
   }
   .mat-mdc-text-field-wrapper {
     &.mdc-text-field {
@@ -1725,6 +1776,9 @@ mat-form-field.styled-field {
         align-items: flex-end;
         font-size: 14px;
         font-family: 'EuclidSquareRegularWebS', sans-serif;
+      }
+      .mat-mdc-select-arrow-wrapper {
+        padding-bottom: 8px;
       }
     }
     .mat-mdc-form-field-focus-overlay {
@@ -1850,6 +1904,7 @@ mat-form-field.styled-field {
         }
       }
       .mat-mdc-select-arrow-wrapper {
+        padding-bottom: 12px;
         position: relative;
         .mat-mdc-select-arrow svg {
           display: none;

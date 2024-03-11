@@ -1,4 +1,4 @@
-<div [formGroup]="tableForm">
+<div [formGroup]="tableForm" class="wrapper-div">
   <table mat-table formArrayName="payments" [dataSource]="dataSource" matSort
     [ngClass]="{ 'table-row-pointer': _isSelection }" class="columns-padding"
     [attr.aria-label]="'views.payment.paymentAccountsList' | translate">
@@ -120,7 +120,7 @@
           </ng-container>
           <ng-container *ngIf="!element?.inUse">
             <do-ref-object-select-container class="inline-select" [formGroup]="paymentsFormArray.at(rowIndex)"
-              [floatLabel]="false">
+              [floatLabel]="true" [forceFloatLabel]="true">
             </do-ref-object-select-container>
           </ng-container>
         </ng-container>

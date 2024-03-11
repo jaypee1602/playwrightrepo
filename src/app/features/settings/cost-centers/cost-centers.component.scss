@@ -6,6 +6,9 @@
   ::ng-deep .mat-card-header .mat-card-title {
     margin-bottom: 0;
   }
+  .col-sm-3 {
+    max-width: fit-content !important;
+  }
 }
 
 h5 {
