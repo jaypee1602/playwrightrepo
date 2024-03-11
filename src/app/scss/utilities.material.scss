@@ -161,17 +161,19 @@
 }
 
 .mat-mdc-cell {
+
   .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-floating-label.mdc-floating-label {
       font-size: 13px !important;
       margin-bottom: 0;
       margin-top: 0;
-      padding-bottom: 4px;
+      padding-bottom: 0;
   }
   .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-select .mat-mdc-select-value-text .mat-mdc-select-min-line {
     font-size: 12px;
   }
   .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
     padding-bottom: 0 !important;
+    padding-top: 6px !important;
   }
   &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     padding-bottom: 0 !important;
