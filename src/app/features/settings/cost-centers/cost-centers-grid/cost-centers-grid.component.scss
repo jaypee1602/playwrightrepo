@@ -6,7 +6,26 @@
     width: 105px;
     text-align: right;
   }
+  td.action-column {
+    gap: 19px;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    padding: 15px;
+    i {
+      font-size: 14px;
+      cursor: pointer;
+    }
+  }
   .archived {
     color: #996D00;
+  }
+  ::ng-deep  {
+    .mat-mdc-icon-button.mat-mdc-button-base {
+      --mdc-icon-button-state-layer-size: 40px;
+    }
+    .mat-mdc-table {
+      white-space: inherit;
+    }
   }
 }
