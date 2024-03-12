@@ -26,14 +26,8 @@
       <span translate>actions.action</span>
     </th>
     <td mat-cell *matCellDef="let user" class="action-column paddingRight">
-<!--      <button mat-icon-button (click)="onSelectCostCenter(user)">-->
-<!--        <i class="mi-edit"></i>-->
-<!--      </button>-->
       <i class="mi-edit" (click)="onSelectCostCenter(user)"></i>
       <i class="mi-delete" (click)="onDeleteCostCenter(user)"></i>
-<!--      <button mat-icon-button (click)="onDeleteCostCenter(user)">-->
-<!--        <i class="mi-delete"></i>-->
-<!--      </button>-->
     </td>
   </ng-container>
 
