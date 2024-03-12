@@ -29,7 +29,6 @@
 
   .mdc-notched-outline__leading {
     border-radius: 28px 0 0 28px;
-    //min-width: 40px;
   }
 
   .mdc-notched-outline__trailing {
@@ -206,7 +205,6 @@
     flex-direction: column;
     min-width: 100%;
     .mat-mdc-option {
-      min-height: 36px;
       font-size: 16px;
       min-height: 42px;
       height: fit-content;
@@ -383,10 +381,15 @@
 
   // set colors for disabled state
   &.mat-mdc-checkbox-disabled {
+    .mdc-checkbox {
+      .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
+        border: 3px solid #96a6a6 !important;
+        background-color: #96a6a6 !important;
+      }
+    }
     .mdc-checkbox__background {
       border: 1px solid #96a6a6 !important;
     }
-
     label {
       color: #96a6a6 !important;
     }
@@ -404,15 +407,6 @@
   .mdc-checkbox {
     .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
       border: 3px solid transparent !important;
-    }
-  }
-
-  &.mat-mdc-checkbox-disabled {
-    .mdc-checkbox {
-      .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
-        border: 3px solid #96a6a6 !important;
-        background-color: #96a6a6 !important;
-      }
     }
   }
 }
