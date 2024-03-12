@@ -1644,8 +1644,25 @@ button.button-ml {
   --mdc-icon-button-icon-size: 1.5em;
 }
 
-.mat-mdc-icon-button {
-  --mat-icon-button-hover-state-layer-opacity: 0 !important;
+.actions-wraper {
+  .mat-mdc-icon-button {
+  .mat-mdc-focus-indicator {
+    background-color: transparent;
+    border-radius: 20px;
+    z-index: 0;
+    opacity: 0.1;
+    height: 80%;
+    width: 80%;
+    top: 3px !important;
+    left: 3px !important;
+    transition: background-color 0.3s ease;
+  }
+  &:hover {
+    .mat-mdc-focus-indicator {
+      background-color: #1c9797;
+    }
+  }
+}
 }
 
 .filtering {
