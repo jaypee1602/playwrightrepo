@@ -1772,25 +1772,7 @@ button.button-ml {
 }
 
 // Form Fields
-.asset-inputs-wrapper {
-  .styled-field {
-    .mat-mdc-text-field-wrapper {
-      &.mdc-text-field--outlined {
-        height: 40px;
-        .mat-mdc-form-field-flex {
-          .mdc-notched-outline__notch {
-            label {
-              top: 19px;
-            }
-          }
-        }
-        .mat-mdc-form-field-infix {
-          padding: 0px 0 15px;
-        }
-      }
-    }
-  }
-}
+
 
 mat-form-field.styled-field {
   &.filter {
@@ -1844,7 +1826,7 @@ mat-form-field.styled-field {
     }
     .mat-mdc-floating-label.mdc-floating-label {
       color: #364040;
-      font-size: 14px !important;
+      font-size: 13px !important;
       &.mdc-floating-label--float-above {
         color: #065955;
       }
@@ -2016,7 +1998,7 @@ mat-form-field.styled-field {
           content: '\e313';
           font-size: 20px;
           position: absolute;
-          top: 13px;
+          top: 12px;
           left: -8px;
           line-height: 0;
           transition: opacity 0.3s linear; /* Smooth transition for icon change */
@@ -2034,6 +2016,28 @@ mat-form-field.styled-field {
       padding: 5px 13px 0 19px !important;
       transition: 0.3s ease;
       --mdc-outlined-text-field-container-shape: 30px;
+    }
+  }
+}
+.asset-inputs-wrapper {
+  .styled-field {
+    .mat-mdc-text-field-wrapper {
+      &.mdc-text-field--outlined {
+        height: 40px;
+        .mat-mdc-form-field-flex {
+          .mdc-notched-outline__notch {
+            label {
+              top: 19px;
+            }
+          }
+        }
+        .mat-mdc-form-field-infix {
+          padding: 0px 0 15px;
+          .mat-mdc-select-arrow::before {
+            top: 13px;
+          }
+        }
+      }
     }
   }
 }

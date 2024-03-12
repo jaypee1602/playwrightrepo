@@ -21,7 +21,8 @@
     [isEmptyValue]="true"
     (selectRefObject)="onSelectRefObject($event)"
     [forceFloatLabel]="true"
-    floatLabel="auto">
+    floatLabel="auto"
+  >
   </do-ref-object-select-container>
 
   <do-financial-assets-select
@@ -46,6 +47,8 @@
     appearance="outline"
     [displayCashBooks]="true"
     (selectPaymentAccount)="onSelectPaymentAccount($event)"
+    [forceFloatLabel]="true"
+    floatLabel="auto"
     [limitByRefObject]="selectedRefObject?.id">
   </do-payment-method-select-container>
 </div>
