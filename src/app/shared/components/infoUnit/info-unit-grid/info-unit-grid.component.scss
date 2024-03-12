@@ -13,6 +13,9 @@
   min-width: 100%;
 }
 :host {
+  .wrapper-div {
+    width: fit-content;
+  }
   ::ng-deep {
     .styled-table .mat-mdc-header-cell {
       font-family: Roboto, sans-serif;
