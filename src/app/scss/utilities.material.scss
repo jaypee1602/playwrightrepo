@@ -263,6 +263,8 @@
   }
 }
 
+
+
 .outline-rounded-mat-mdc-form-field {
   .mdc-notched-outline {
     height: 100%;
@@ -318,6 +320,16 @@
 
       mat-select {
         font-family: 'EuclidSquareRegularWebS', sans-serif;
+      }
+    }
+  }
+}
+
+.filter {
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+    .mat-mdc-form-field-flex {
+      .mat-mdc-form-field-infix {
+        padding: 0 0 14px !important;
       }
     }
   }
@@ -634,8 +646,10 @@
   right: -5px;
 }
 
-.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-select-arrow-wrapper {
-  transform: translateY(-10%);
+.asset-inputs-wrapper {
+  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-select-arrow-wrapper {
+    transform: translateY(-10%);
+  }
 }
 
 // End mat-input
@@ -667,6 +681,8 @@
   }
   .mdc-dialog__surface {
     padding: 24px;
+    overflow-y: clip !important;
+    min-width: 100% !important;
     .mdc-dialog__title {
       i {
       margin-right: 12px;
