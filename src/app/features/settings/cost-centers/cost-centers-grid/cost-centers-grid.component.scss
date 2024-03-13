@@ -1,6 +1,11 @@
 :host {
   display: flex;
   flex-direction: column;
+  ::ng-deep {
+    .mat-mdc-table .mat-mdc-header-cell {
+      border-bottom: solid #B2BFBF 1px !important;
+    }
+  }
 
   .action-column {
     width: 105px;

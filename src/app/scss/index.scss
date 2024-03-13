@@ -277,7 +277,7 @@ do-documents {
 }
 
 .table-row.selected,
-.table-row:hover:not(.disabled) {
+.mat-mdc-table:not(.not-selectable) .table-row:hover:not(.disabled) {
   background: #f0f2f2;
 }
 
