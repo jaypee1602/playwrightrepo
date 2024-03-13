@@ -24,7 +24,7 @@
         <table
           class="booking-review_inner-table"
           *ngIf="row?.length"
-          [atrr.aria-label]="'views.bookingReview.ariaLabels.checkbox' | translate">
+          [attr.aria-label]="'views.bookingReview.ariaLabels.checkbox' | translate">
           <tr *ngFor="let journalEntry of row; let i = index">
             <th>
               <mat-checkbox
