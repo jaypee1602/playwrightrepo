@@ -67,6 +67,12 @@ button:focus {
   height: 100%;
 }
 
+do-transactions-container {
+  .column {
+    height: unset;
+  }
+}
+
 .column-head {
   display: flex;
   align-items: flex-start;
@@ -1863,7 +1869,7 @@ mat-form-field.styled-field {
     &.mdc-text-field--outlined {
       height: 33px;
       .mat-mdc-form-field-infix {
-        padding: 0 0 24px 0;
+        padding: 0 0 24px 3px;
         display: flex;
         align-items: center;
         .mat-mdc-select {
@@ -1911,7 +1917,7 @@ mat-form-field.styled-field {
         }
         .mdc-notched-outline {
           .mdc-notched-outline__leading {
-            width: 6px !important;
+            width: 8px !important;
           }
         }
         .mdc-notched-outline__notch {
