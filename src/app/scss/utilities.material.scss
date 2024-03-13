@@ -168,7 +168,7 @@
       padding-bottom: 0;
   }
   .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) .mat-mdc-form-field-infix .mat-mdc-select .mat-mdc-select-value-text .mat-mdc-select-min-line {
-    font-size: 12px;
+    font-size: 13px;
   }
   .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
     padding-bottom: 0 !important;
@@ -176,6 +176,15 @@
   }
   &.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
     padding-bottom: 0 !important;
+  }
+
+  /* Payment-Instance-Grid*/
+  &.mat-column-action {
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+  &.mat-column-totalDueAmount {
+    text-align: inherit !important;
   }
 }
 
@@ -617,7 +626,7 @@
 }
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-  margin: 1em 0 0;
+  margin: 1em 0 8px;
 }
 
 .mat-form-field-appearance-outline .mat-mdc-form-field-label-wrapper {
