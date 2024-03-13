@@ -1,20 +1,14 @@
-import { Injectable } from '@angular/core';
-import { Resolve } from '@angular/router';
-import { EntityActions } from '@app/store/entities';
-import { State } from '@app/shared/models';
-import { Store } from '@ngrx/store';
+import { ActivatedRouteSnapshot, ResolveFn, RouterStateSnapshot } from '@angular/router';
 import { Observable } from 'rxjs';
 import { take } from 'rxjs/operators';
-import { getTransactionAssignsIsLoading } from '@app/store/entities/transactionAssigns';
+import { TransactionFacadeService } from '@app/shared/services/facade/transaction-facade.service';
+import { inject } from '@angular/core';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class TransactionAssignResolver implements Resolve<boolean> {
-  constructor(private store: Store<State>) {}
-
-  public resolve(): Observable<boolean> {
-    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
-    return this.store.select(getTransactionAssignsIsLoading).pipe(take(1));
-  }
-}
+export const TransactionAssignResolver: ResolveFn<boolean> = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+  transactionFacadeService = inject(TransactionFacadeService),
+): Observable<boolean> => {
+  transactionFacadeService.loadTransactionAssigns();
+  return transactionFacadeService.isTransactionAssignsLoading().pipe(take(1));
+};
