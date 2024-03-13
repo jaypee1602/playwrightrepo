@@ -15,6 +15,8 @@ export class CostCentersGridComponent {
 
   selectedRowIndex = -1;
 
+  @Input() isFinancial = false;
+
   @Input() set costCenters(costCenters: CostCenter[]) {
     if (costCenters) {
       this.displayedColumns = ['name', 'datevReference', 'actionColumn'];
