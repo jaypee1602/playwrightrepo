@@ -178,13 +178,16 @@
     padding-bottom: 0 !important;
   }
 
-  /* Payment-Instance-Grid*/
-  &.mat-column-action {
-    width: 100% !important;
-    justify-content: flex-end !important;
-  }
+
   &.mat-column-totalDueAmount {
     text-align: inherit !important;
+  }
+}
+
+do-payment-instances-grid {
+  .mat-mdc-cell.mat-column-action {
+    width: 100% !important;
+    justify-content: flex-end !important;
   }
 }
 
@@ -925,7 +928,7 @@
       font-family: 'EuclidSquareMediumWebS', sans-serif;
     }
     .mat-mdc-option {
-      font-size: 14px;
+      font-size: 16px;
     }
   }
 }
@@ -1357,6 +1360,7 @@ do-upv {
   --mdc-switch-unselected-pressed-handle-color: #fafafa !important;
   --mdc-switch-unselected-pressed-state-layer-color: transparent !important;
   --mdc-switch-unselected-track-color: #9e9e9e !important;
+  --mdc-switch-unselected-hover-track-color: #9e9e9e !important;
   --mdc-switch-disabled-unselected-icon-color: #b6b6b6 !important;
   --mdc-switch-disabled-selected-icon-color: transparent !important;
   label {
