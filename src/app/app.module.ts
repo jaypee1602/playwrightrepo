@@ -9,12 +9,6 @@ import { AdminGuard, AuthGuard, InitGuard, TenantGuard } from '@app/shared/guard
 import { ErrorsInterceptor } from '@app/shared/interceptors/errors.interceptor';
 import { DocumentsModule } from '@app/features/documents/documents.module';
 import { TenantsModule } from '@app/features/tenants/tenants.module';
-// import {
-//   CompositePropagatorModule,
-//   JaegerHttpTracePropagatorModule,
-//   OpenTelemetryInterceptorModule,
-//   OtelColExporterModule,
-// } from '@jufab/opentelemetry-angular-interceptor';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
 import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
@@ -47,10 +41,6 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
     AuthConfigModule,
     OAuthModule.forRoot(),
     MatProgressSpinnerModule,
-    // OpenTelemetryInterceptorModule.forRoot(environment.openTelemetryConfig),
-    // OtelColExporterModule,
-    // CompositePropagatorModule,
-    // JaegerHttpTracePropagatorModule,
     FormWizardModule,
     ApolloModule,
   ],
