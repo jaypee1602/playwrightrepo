@@ -369,7 +369,7 @@ do-documents {
       .mdc-data-table__content {
         .mat-mdc-row {
           .mdc-data-table__cell {
-            font-size: 12px;
+            font-size: 13px;
           }
         }
       }
@@ -925,7 +925,9 @@ button.button-ml {
         background: #f0f2f2;
       }
       &.active {
-        font-family: 'EuclidSquareSemiboldWebS', sans-serif;
+        .mat-mdc-menu-item-text {
+          font-family: 'EuclidSquareSemiboldWebS', sans-serif;
+        }
       }
       &.profile-link {
         display: flex;
@@ -1392,7 +1394,8 @@ button.button-ml {
 
 .step-body {
   .hr-t {
-    margin: 28px 0 18px;
+    margin: 18px 0 18px;
+    border-top: 1px solid #b2bfbf;
   }
 }
 
@@ -1748,6 +1751,32 @@ button.button-ml {
     }
   }
 }
+
+.matched-wrapper {
+  .styled-tabs {
+    &.mat-mdc-tab-group {
+      .mat-mdc-tab-header {
+        .mat-mdc-tab-label-container {
+          .mat-mdc-tab-list {
+            .mat-mdc-tab-labels {
+              .mdc-tab.mat-mdc-tab {
+                height: 33px;
+                &.mdc-tab--active {
+                  .mdc-tab__content {
+                    .mdc-tab__text-label {
+                      font-size: 14px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
 
 // Form Fields
 
