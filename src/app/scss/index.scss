@@ -1028,7 +1028,6 @@ button.button-ml {
     }
     tbody {
       background-color: white;
-      //box-shadow: 0 1px 2px #aeb9d5;
     }
 
     .negative-amount {
@@ -1051,8 +1050,6 @@ button.button-ml {
   td.mat-mdc-cell,
   td.mat-mdc-footer-cell {
     border-bottom-color: #b2bfbf;
-    .mdc-icon-button {
-    }
   }
 
   tr.mat-mdc-header-row:last-child,
@@ -1215,28 +1212,6 @@ button.button-ml {
 
   &.mat-paginator-sticky:before {
     background-color: #b2bfbf;
-  }
-}
-
-.styled-table.matching-payment {
-  width: calc(100% - 2px);
-  tbody {
-    border-radius: 9px 9px 0 0;
-    box-shadow: 0 1px 2px #aeb9d5;
-    background-color: transparent;
-    tr:first-child td {
-      border-top: 1px solid #e1e5f0;
-    }
-  }
-
-  tr.mat-mdc-row:first-child {
-    td.mat-mdc-cell:first-child {
-      border-radius: 9px 0 0 0;
-    }
-
-    td.mat-mdc-cell:last-child {
-      border-radius: 0 9px 0 0;
-    }
   }
 }
 
