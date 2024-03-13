@@ -62,6 +62,7 @@ export class BankImportComponent implements OnInit {
       if (this.bankImportStep === this.bankImportSteps.importing && importFailed) {
         setTimeout(() => {
           this.bankImportFailed();
+          console.log('111111 bankImportFailed$ ', this.bankImportStep, importFailed);
         }, 1000);
       }
     });
@@ -73,6 +74,7 @@ export class BankImportComponent implements OnInit {
         !this.bankImportFailedState
       ) {
         setTimeout(() => {
+          console.log('11111 banksAreImporting$', this.bankImportStep, importing, this.bankImportFailedState);
           this.onBankImportIsFinished();
         }, 1000);
       }
@@ -100,20 +102,24 @@ export class BankImportComponent implements OnInit {
     this.formWizardService.banksAreImporting$.next(true);
     this.setFailedBankImportStateInStorage(false);
     this.setBankImprtingStepState();
+    console.log('111111 onBankImport');
     this.setBankImportingStateInStore();
   }
 
   private setBankImprtingStepState(): void {
+    console.log('111111 setBankImprtingStepState ', this.bankImportStep);
     this.bankImportStep = this.bankImportSteps.importing;
     this.banksAreImporting.emit(true);
   }
 
   private setFailedBankImportStepState(): void {
+    console.log('111111 setFailedBankImportStepState ', this.bankImportStep);
     this.bankImportStep = this.bankImportSteps.failed;
     this.banksAreImporting.emit(false);
   }
 
   private setBankImportingStateInStore(state = true): void {
+    console.log('11111 setBankImportingStateInStore', state);
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_BANK_IMPORTING, state);
   }
 

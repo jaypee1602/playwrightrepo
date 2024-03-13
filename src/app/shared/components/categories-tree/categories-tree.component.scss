@@ -5,7 +5,7 @@
 /* Style for the icon itself */
 .mat-icon {
   display: inline-block;
-  font: normal normal normal 24px/1 'Material Icons';
+  font-family: normal normal normal 24px/1 'Material Icons';
   vertical-align: middle;
 }
 
@@ -32,6 +32,7 @@
           .tree-internal {
             width: max-content;
             min-width: 100%;
+            border-radius: 0 0 0 8px;
             .nested-node {
               display: flex;
               width: max-content;
