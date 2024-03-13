@@ -12,4 +12,3 @@
 - feat: fix UI issues according to new material version [WEB-543]
 - fix: wizard: issue after importing banks [WEB-556]
 - code reliability: fixed Bugs for code with Rating below B
-- fix: sonarCloud issues
