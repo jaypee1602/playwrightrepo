@@ -1,138 +1,136 @@
-:host {
-  .tree-wrapper:not(.compact) {
-    ::ng-deep .tree-container {
-      tree-internal {
-        width: 100%;
-        li {
-          line-height: 46px;
-          box-shadow: inset 0 1px #eee;
-        }
-        ul {
-          box-shadow: inset 0 1px #eee;
-          padding: 0 0 0 15px;
-          min-width: fit-content;
-        }
-        .tree {
-          &.rootless {
-          padding: 0;
-          margin: 0;
-          }
-          .node-value:hover:after {
-            width: 0;
-          }
-          .node-value:after {
-            width: 0;
-          }
-        }
-      }
-      .value-container {
-        font-size: 13px;
-        min-height: 48px;
-        max-height: 48px;
-        display: block;
-        width: max-content;
-        padding-right: 7px;
+.tree-invisible {
+  display: none;
+}
 
-        .folding {
-          width: 18px;
-          padding: 0;
-          &.node-leaf:before{
-            content: '';
-          }
-          &:before {
-            font-size: 0.9em;
-          }
-        }
-      }
-    }
+/* Style for the icon itself */
+.mat-icon {
+  display: inline-block;
+  font-family: normal normal normal 24px/1 'Material Icons', sans-serif;
+  vertical-align: middle;
+}
 
+::ng-deep {
+  .categories-tree {
     padding-top: 55px;
-    background-color: white;
-    width: 100%;
+    background: #ffffff;
   }
-  .tree-wrapper-scroller {
-    width: 100%;
-    overflow-x: auto !important;
+}
+
+:host {
+  .node-value::-webkit-scrollbar {
+    display: none;
   }
+  .tree-wrapper {
+    .tree-wrapper-scroller {
+      .tree-container {
+        max-width: max-content;
+        min-width: 100%;
+        overflow: auto;
+        list-style-type: none;
+        margin-right: -6px;
+        ::ng-deep {
+          .tree-internal {
+            width: max-content;
+            min-width: 100%;
+            border-radius: 0 0 0 8px;
+            .nested-node {
+              display: flex;
+              width: max-content;
+              .tree-invisible {
+                display: none;
+              }
+              .mat-tree-node {
+                margin-left: 8px;
+                min-width: 100%;
+                box-sizing: border-box;
+                width: max-content;
+                padding-left: 16px;
+              }
 
-  .tree-wrapper.compact {
-    background-color: white;
-    width: 100%;
+              &.mat-nested-tree-node {
+                white-space: nowrap;
+                width: max-content;
+                min-width: 100%;
 
-    ::ng-deep .tree-container {
-      tree-internal {
-        width: 100%;
-        li {
-          width: 100%;
-        }
-        ul {
-          padding: 0 0 0 20px;
-          width: 100%;
-        }
-        .tree {
-          width: 100%;
-          &.rootless {
-           padding: 0;
-           margin: 0;
-          }
-          .node-value:hover:after {
-            width: 0;
-          }
-          .node-value:after {
-            width: 0;
-          }
-        }
-      }
-      .value-container {
-        font-family: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New", monospace;
-        font-size: 12px;
-        position: relative;
-        width: 100%;
+                li {
+                  min-width: 100%;
+                  box-sizing: border-box;
+                  width: max-content;
+                  padding-left: 16px;
+                  border-top: 1px solid #d6e9e1;
+                }
+              }
+              .tree-node {
+                .value-container {
+                  font-size: 13px;
+                  color: #275250;
+                  display: flex;
+                  min-height: 47px;
+                  width: max-content;
+                  min-width: 100%;
+                  box-sizing: border-box;
+                  align-items: center;
+                  .do-tree-btn {
+                    background: #ffffff;
+                    border: none;
+                    .mat-icon {
+                      color: #757575;
+                    }
+                  }
 
-        .node-value {
-          width:  calc(100% - 20px);
-        }
-        .node-template {
-          display: flex;
-        }
-        table.mini {
-          min-width:  100%;
-          width:  100%;
+                  .node-value {
+                    max-width: 100%;
+                    &.scrolled {
+                      font-size: 18px;
+                      font-weight: bold;
+                      text-decoration: underline;
+                      text-decoration-color: red;
+                    }
+                    .node-name {
+                      padding-right: 20px;
+                      transition:
+                        font-size 0.3s,
+                        font-weight 0.3s,
+                        text-decoration-color 0.3s;
+                    }
+                  }
+                }
+              }
+            }
+            .mat-tree-node.leaf-node {
+              min-width: 100%;
+              box-sizing: border-box;
+              width: max-content;
 
-          .value-cell {
-            width: 90%;
-            line-break: anywhere;
-            min-width: 150px;
-          }
-          .number-cell {
-            font-size: 14px;
-            width: 10%;
-            text-align: right;
-          }
-        }
+              li.tree-node {
+                min-width: 100%;
+                box-sizing: border-box;
+                width: max-content;
+                padding-left: 16px;
+                border-top: 1px solid #d6e9e1;
+                .value-container {
+                  font-size: 13px;
+                  color: #275250;
+                  display: flex;
+                  min-height: 47px;
+                  width: max-content;
+                  min-width: 100%;
+                  box-sizing: border-box;
+                  align-items: center;
 
-        .folding.node-expanded + .node-value, .folding.node-collapsed + .node-value  {
-          width:  calc(100% - 38px);
-        }
-        .folding {
-          width: 0;
-          padding: 0;
-
-          &.node-leaf:before{
-            content: '';
-          }
-          &.node-expanded, &.node-collapsed {
-            margin-right: 18px;
-          }
-          &:before {
-            position: absolute;
-            top: 8px;
-            left: 2px;
-            font-size: 0.9em;
+                  .node-value {
+                    max-width: 100%;
+                    padding-left: 36px;
+                    .node-name {
+                      padding-right: 20px;
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
     }
   }
 }
-

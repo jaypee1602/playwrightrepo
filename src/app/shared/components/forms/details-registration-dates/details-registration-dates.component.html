@@ -1,20 +1,20 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
   <div class="row">
     <div class="col-sm-5" *ngIf="formGroup.controls.invoiceNumber">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>journalEntry.invoiceNumber</mat-label>
         <input matInput formControlName="invoiceNumber">
       </mat-form-field>
     </div>
     <div class="col-sm-5" formGroupName="contract" *ngIf="formContract">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.contractNumber</mat-label>
         <input matInput formControlName="contractNumber">
       </mat-form-field>
     </div>
 
     <div class="col-sm-2" formGroupName="accounting">
-      <mat-form-field class="full-width-field" hideRequiredMarker appearance="outline">
+      <mat-form-field class="styled-field full-width" hideRequiredMarker appearance="outline">
         <mat-label><span translate>journalEntry.currency</span>*</mat-label>
         <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
           <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
@@ -25,7 +25,7 @@
     </div>
 
     <div class="col-sm-5" formGroupName="accounting">
-      <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+      <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
         <mat-label>
           {{(formContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}*
         </mat-label>
@@ -46,7 +46,7 @@
 
   <div *ngIf="!isScheduledPaymentInstance" class="row" formGroupName="accounting">
     <div class="col-sm-4">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>
           <span translate>journalEntry.dueDate</span>*</mat-label>
         <input
@@ -69,7 +69,7 @@
 
   <div class="row" *ngIf="formContract">
     <div class="col-sm-4" formGroupName="contract">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.latestTerminationDate</mat-label>
         <input
           matInput
@@ -83,8 +83,8 @@
         </mat-datepicker>
       </mat-form-field>
     </div>
-    <div class="col-sm-4" formGroupName="contract" >
-      <mat-form-field appearance="outline" class="full-width-field">
+    <div class="col-sm-4" formGroupName="contract">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.resubmissionDate</mat-label>
         <input
           matInput
@@ -98,7 +98,7 @@
       </mat-form-field>
     </div>
     <div class="col-sm-4">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.notes</mat-label>
         <input matInput formControlName="notes">
       </mat-form-field>
@@ -112,7 +112,7 @@
         </span>
     </div>
     <div class="col-sm-4">
-      <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+      <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
         <mat-label>
           <span translate>journalEntry.serviceDateStart</span>*
         </mat-label>
@@ -129,7 +129,7 @@
       </mat-form-field>
     </div>
     <div class="col-sm-4">
-      <mat-form-field appearance="outline" class="full-width-field">
+      <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>journalEntry.serviceDateEnd</mat-label>
         <input
           matInput

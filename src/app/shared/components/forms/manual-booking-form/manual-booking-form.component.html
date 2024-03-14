@@ -5,7 +5,7 @@
         <div class="col-sm-7">
           <div class="row">
             <div formGroupName="accounting" class="col-sm-1">
-              <mat-form-field class="full-width-field" appearance="outline">
+              <mat-form-field class="styled-field full-width" appearance="outline">
                 <mat-label translate>journalEntry.currency</mat-label>
                 <mat-select formControlName="currency">
                   <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
@@ -15,8 +15,8 @@
               </mat-form-field>
             </div>
             <div class="col-sm-2">
-              <div formGroupName="accounting" class="stretch-right-15">
-                <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+              <div formGroupName="accounting">
+                <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
                   <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
                   <input matInput [matDatepicker]="documentDatePicker" placeholder="tt.mm.jjjj"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
@@ -38,8 +38,8 @@
                   <span class="fake-label" translate>journalEntry.serviceDates</span>
                 </div>
                 <div class="col-sm-4">
-                  <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
-                    <mat-label>{{'journalEntry.serviceDateStart' | translate}}*</mat-label>
+                  <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+                    <mat-label>{{ 'journalEntry.serviceDateStart' | translate }}*</mat-label>
                     <input
                       matInput
                       [matDatepicker]="serviceDateStartPicker"
@@ -52,7 +52,7 @@
                   </mat-form-field>
                 </div>
                 <div class="col-sm-4">
-                  <mat-form-field appearance="outline" class="full-width-field">
+                  <mat-form-field appearance="outline" class="styled-field full-width">
                     <mat-label><span translate>journalEntry.serviceDateEnd</span></mat-label>
                     <input
                       matInput
@@ -61,7 +61,9 @@
                       [min]="bookingFormGroup.controls.serviceDateStart.value"
                       placeholder="tt.mm.jjjj"
                       formControlName="serviceDateEnd">
-                    <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
+                    <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker">
+                      <i matDatepickerToggleIcon class="mi-calendar"></i>
+                    </mat-datepicker-toggle>
                     <mat-datepicker #serviceDateEndPicker></mat-datepicker>
                   </mat-form-field>
                 </div>
@@ -99,7 +101,7 @@
               <div class="row">
                 <div class="col-sm-4">
                   <do-number-input
-                    class="full-width-field"
+                    class="styled-field full-width"
                     formControlName="netto"
                     [decimal]="true"
                     [label]="('journalEntry.amountWithoutTaxes' | translate) + '*'">
@@ -123,13 +125,13 @@
               </do-cost-centers-select>
             </div>
             <div class="col-sm-3">
-              <mat-form-field class="full-width-field" appearance="outline">
+              <mat-form-field class="styled-field full-width" appearance="outline">
                 <mat-label translate>journalEntry.bookingNote</mat-label>
                 <input matInput formControlName="bookingNote">
               </mat-form-field>
             </div>
             <div class="col-sm-3">
-              <mat-form-field class="full-width-field" appearance="outline">
+              <mat-form-field class="styled-field full-width" appearance="outline">
                 <mat-label translate>journalEntry.bookingNote2</mat-label>
                 <input matInput formControlName="belegfeld2">
               </mat-form-field>

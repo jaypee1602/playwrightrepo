@@ -8,7 +8,10 @@ import { InfoUnitStatusString } from '@app/shared/models';
   name: 'statusIconName',
 })
 export class StatusIconNamePipe implements PipeTransform {
-  constructor(private utilsService: UtilsService, private refObjectService: RefObjectService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private refObjectService: RefObjectService,
+  ) {}
 
   transform(refObjectId: number, category: string, status: InfoUnitStatusString): Observable<string> {
     return this.refObjectService.refObjects$.pipe(

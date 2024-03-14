@@ -10,7 +10,10 @@ import * as AuthActions from '../../store/auth/auth.actions';
   providedIn: 'root',
 })
 export class AuthFacadeService {
-  constructor(private actions$: Actions, private store: Store<fromAuth.AuthState>) {}
+  constructor(
+    private actions$: Actions,
+    private store: Store<fromAuth.AuthState>,
+  ) {}
 
   public logout$ = this.actions$.pipe(ofType(AuthActions.logout));
 

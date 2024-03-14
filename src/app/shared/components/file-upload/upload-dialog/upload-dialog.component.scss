@@ -17,3 +17,12 @@
 .mat-dialog-content {
   border: none;
 }
+::ng-deep {
+  .no-label-mt {
+    .mat-mdc-checkbox .mdc-form-field > label {
+      margin-left: 5px;
+      top: -2px;
+      position: relative;
+    }
+  }
+}

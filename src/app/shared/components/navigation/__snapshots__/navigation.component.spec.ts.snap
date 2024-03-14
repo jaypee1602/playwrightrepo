@@ -2,23 +2,22 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  __ngContext__={[Function Number]}
   actionItemsService={[Function ActionItemsService]}
   activatedRoute={[Function ActivatedRoute]}
   authFacadeService={[Function AuthFacadeService]}
-  breakpointObserver={[Function BreakpointObserver]}
+  breakpointObserver={[Function _BreakpointObserver]}
   confirmDialogService={[Function ConfirmDialogService]}
-  drawer={[Function ElementRef]}
+  drawer={[Function _ElementRef]}
   formWizardService={[Function FormWizardService]}
   isHandset$={[Function Observable]}
   isMyUserAdmin="undefined"
-  isUserAdmin$={[Function Store]}
+  isUserAdmin$={[Function _Store]}
   journalEntryService={[Function JournalEntryService]}
   refObjectService={[Function RefObjectService]}
-  router={[Function Router]}
+  router={[Function _Router]}
   routesList={[Function Object]}
   selectedTenant="null"
-  store={[Function Store]}
+  store={[Function _Store]}
   tenantList={[Function Array]}
   tenantsService={[Function TenantsService]}
   user$={[Function BehaviorSubject]}
@@ -44,21 +43,27 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="file-upload file-upload-md"
           >
             <button
-              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
+              class="open-upload-dialog-btn mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
               disableripple=""
               mat-button=""
+              mat-ripple-loader-class-name="mat-mdc-button-ripple"
+              mat-ripple-loader-disabled=""
+              mat-ripple-loader-uninitialized=""
             >
               <span
-                class="mat-button-wrapper"
+                class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+              />
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color"
+                data-mat-icon-type="font"
+                role="img"
               >
-                <mat-icon
-                  aria-hidden="true"
-                  class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color"
-                  data-mat-icon-type="font"
-                  role="img"
-                >
-                  add
-                </mat-icon>
+                add
+              </mat-icon>
+              <span
+                class="mdc-button__label"
+              >
                 <span
                   translate=""
                 >
@@ -66,11 +71,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </span>
               </span>
               <span
-                class="mat-ripple mat-button-ripple"
-                matripple=""
+                class="mat-mdc-focus-indicator"
               />
               <span
-                class="mat-button-focus-overlay"
+                class="mat-mdc-button-touch-target"
               />
             </button>
           </do-file-upload-container>
@@ -110,14 +114,20 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               >
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   href="/dashboard"
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                   routerlinkactive="active"
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
@@ -126,24 +136,28 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </a>
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   href="/upv?page=0&size=10"
                   mat-button=""
-                  queryparamshandling="merge"
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                   routerlinkactive="active"
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
@@ -152,21 +166,27 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </a>
                 <button
+                  aria-expanded="false"
                   aria-haspopup="menu"
-                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  class="mat-mdc-menu-trigger mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
@@ -175,48 +195,61 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
-                <mat-menu>
+                <mat-menu
+                  ngskiphydration=""
+                >
                 </mat-menu>
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
-                  href="/archive"
+                  href="/documents"
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                   routerlinkactive="active"
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
                     >
-                      navigation.archive
+                      navigation.documents
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </a>
                 <button
+                  aria-expanded="false"
                   aria-haspopup="menu"
-                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  class="mat-mdc-menu-trigger mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
@@ -225,14 +258,15 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
-                <mat-menu>
+                <mat-menu
+                  ngskiphydration=""
+                >
                 </mat-menu>
               </div>
             </div>
@@ -243,12 +277,18 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="file-upload"
               >
                 <button
-                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base"
+                  class="open-upload-dialog-btn mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <span
                       translate=""
@@ -257,73 +297,84 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     </span>
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
                 <button
-                  class="mat-focus-indicator open-upload-dialog-btn open-upload-dialog-btn-rounded mat-button mat-button-base"
+                  class="open-upload-dialog-btn open-upload-dialog-btn-rounded mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
                   >
                     <i
                       class="mi-document"
                     />
                   </span>
                   <span
-                    class="mat-ripple mat-button-ripple"
-                    matripple=""
+                    class="mat-mdc-focus-indicator"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-file-upload-container>
               <do-button
+                aria-expanded="false"
                 aria-haspopup="menu"
-                class="mat-menu-trigger"
+                class="mat-mdc-menu-trigger"
                 type="settings"
               >
                 <button
                   aria-describedby="cdk-describedby-message-a-4-5"
                   cdk-describedby-host="a-4"
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                  class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-unthemed mat-mdc-button-base"
                   mat-icon-button=""
+                  mat-ripple-loader-centered=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-uninitialized=""
                 >
                   <span
-                    class="mat-button-wrapper"
-                  >
-                    <i
-                      class="mi-settings"
-                    />
-                  </span>
-                  <span
-                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                    matripple=""
+                    class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+                  />
+                  <i
+                    class="mi-settings"
                   />
                   <span
-                    class="mat-button-focus-overlay"
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
                   />
                 </button>
               </do-button>
-              <mat-menu>
+              <mat-menu
+                ngskiphydration=""
+              >
               </mat-menu>
               <do-profile
                 class="profile"
               >
                 <div
+                  aria-expanded="false"
                   aria-haspopup="menu"
-                  class="mat-menu-trigger avatar"
+                  class="mat-mdc-menu-trigger avatar"
                   style="background: rgb(204, 102, 102); color: white;"
                 >
                 </div>
-                <mat-menu>
+                <mat-menu
+                  ngskiphydration=""
+                >
                 </mat-menu>
               </do-profile>
             </div>

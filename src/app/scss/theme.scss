@@ -37,6 +37,11 @@ $mat-app-primary: (
 $theme-primary: mat.define-palette($mat-app-primary, 800);
 $theme-accent: mat.define-palette(mat.$orange-palette);
 
-$theme: mat.define-light-theme($theme-primary, $theme-accent);
+$theme: mat.define-light-theme((
+  color: (
+    primary: $theme-primary,
+    accent: $theme-accent,
+  ),
+));
 
 @include mat.all-component-themes($theme);

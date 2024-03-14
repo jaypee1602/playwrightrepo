@@ -10,7 +10,10 @@ import { RefObjectService } from '@app/shared/services/local';
   name: 'refObjectNameByBankAccountId',
 })
 export class RefObjectNameByBankAccountIdPipe implements PipeTransform {
-  constructor(private store: Store<State>, private refObjectService: RefObjectService) {}
+  constructor(
+    private store: Store<State>,
+    private refObjectService: RefObjectService,
+  ) {}
 
   transform(id: number): Observable<string> {
     if (!id) {

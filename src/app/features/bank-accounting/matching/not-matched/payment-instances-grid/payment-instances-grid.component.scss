@@ -1,14 +1,9 @@
-:host {
-  width: 100%;
-  display: inline-table;
-}
-
 .styled-paginator {
   margin-left: 1px;
 }
 
 .mat-icon {
-  background-color: #C5E8E7;
+  background-color: #c5e8e7;
   border-radius: 100%;
   font-size: 16px;
   width: auto;
@@ -16,24 +11,24 @@
 }
 
 .action-column {
+  display: flex;
   min-width: 110px;
   width: 110px;
 }
 
-.mat-header-row  {
+.mat-mdc-header-row {
   background: white;
 }
 
-td.mat-cell,
-td.mat-footer-cell,
-th.mat-header-cell {
+td.mat-mdc-cell,
+td.mat-mdc-footer-cell,
+th.mat-mdc-header-cell {
   padding-left: 20px;
   padding-right: 20px;
   top: -3px !important;
 }
 
-th.mat-header-cell {
-
+th.mat-mdc-header-cell {
   &:nth-child(7) {
     ::ng-deep .mat-sort-header-container {
       justify-content: end !important;
@@ -45,7 +40,10 @@ th.mat-header-cell {
   }
 }
 
-td.mat-cell {
+td.mat-mdc-cell {
+  .mat-mdc-icon-button.mat-mdc-button-base {
+    --mdc-icon-button-state-layer-size: 40px !important;
+  }
   &:nth-child(7) {
     text-align: right;
   }
@@ -60,7 +58,7 @@ td.mat-cell {
 .total-value {
   display: block;
   margin-top: 4px;
-  color: #5C7372;
+  color: #5c7372;
   text-decoration: line-through;
 }
 
@@ -72,5 +70,3 @@ td.mat-cell {
   content: '-';
   margin-right: -3px;
 }
-
-

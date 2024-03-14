@@ -74,6 +74,7 @@ export const es = {
   },
   basicEntities: {
     refObject: 'Referencia',
+    alias: 'DATEV-Alias',
     referenceObject: 'Unidad',
     name: 'Nombre',
     ccName: 'Nombre de la unidad',
@@ -1235,5 +1236,21 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     bankAccounts: 'Bankkonten',
     financialAssets: 'Vermögenswerte',
     loan: 'Darlehen',
+  },
+  costCenters: {
+    addCostCenter1: 'Create cost center 1',
+    addCostCenter2: 'Create cost center 2',
+    newCostCenter: 'Create new cost center',
+    unallocated: 'Unallocated',
+    notification1Title: 'We use cost centers 1 in the background to record assets.',
+    notification1Text:
+      'You can maintain the DATEV alias here. Further information about the assets can be found and managed in the ' +
+      'Settings on the assets page.',
+    notification2Title: 'The asset has already been archived.',
+    notification2Text:
+      'From an accounting perspective, assets can still be exported and closed. ' +
+      'Please make sure that the DATEV aliases match if there are duplicates.',
+    notification3Title: 'Please note that any changes made will overwrite the current DATEV alias.',
+    notification3Text: 'The new DATEV alias will be transmitted to DATEV during the next export.',
   },
 };

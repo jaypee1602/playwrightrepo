@@ -9,7 +9,10 @@ import { routesList } from '@app/shared/constants';
 
 @Injectable()
 export class AdminGuard implements CanActivate {
-  constructor(private store: Store<State>, private router: Router) {}
+  constructor(
+    private store: Store<State>,
+    private router: Router,
+  ) {}
 
   canActivate(): Observable<boolean> {
     return this.store.pipe(

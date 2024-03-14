@@ -73,6 +73,7 @@ export const de = {
   },
   basicEntities: {
     refObject: 'Bezug',
+    alias: 'DATEV-Alias',
     referenceObject: 'Einheit',
     name: 'Name',
     ccName: 'Name',
@@ -1246,5 +1247,23 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     bankAccounts: 'Bankkonten',
     financialAssets: 'Vermögenswerte',
     loan: 'Darlehen',
+  },
+  costCenters: {
+    addCostCenter1: 'Kostenstelle 1 erstellen',
+    addCostCenter2: 'Kostenstelle 2 erstellen',
+    newCostCenter: 'Neue Kostenstelle erstellen',
+    unallocated: 'Nicht zugewiesen',
+    notification1Title:
+      'Für die Verbuchung von Vermögenswerten verwenden wir im Hintergrund Kostenstellen 1.',
+    notification1Text:
+      'Sie können hier den DATEV-Alias pflegen. Weitere Informationen zu den Vermögenswerten finden und verwalten Sie in den ' +
+      'Einstellungen auf der Vermögenswerteseite.',
+    notification2Title: 'Der Vermögenswert wurde bereits archiviert.',
+    notification2Text:
+      'Buchhalterisch können Vermögenswerte nach wie vor exportiert und abgeschlossen werden. ' +
+      'Bitte stellen Sie sicher, dass bei vorhandenen Duplikaten die DATEV-Aliasse übereinstimmen.',
+    notification3Title:
+      'Bitte beachten Sie, dass vorgenommene Änderungen den aktuellen DATEV-Alias überschreiben werden.',
+    notification3Text: 'Der neue DATEV-Alias wird beim nächsten Export an DATEV übermittelt.',
   },
 };

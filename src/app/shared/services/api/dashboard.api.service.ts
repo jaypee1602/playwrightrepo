@@ -11,7 +11,10 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root',
 })
 export class DashboardApiService {
-  constructor(private http: HttpClient, private apollo: Apollo) {}
+  constructor(
+    private http: HttpClient,
+    private apollo: Apollo,
+  ) {}
 
   getDashboardSidebarData() {
     return this.http

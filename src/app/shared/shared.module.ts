@@ -115,7 +115,7 @@ export class SharedModule {
 @NgModule({
   imports: [
     ...MODULES_TO_EXPORT,
-    RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
+    RouterModule.forRoot([]),
     TranslateModule.forRoot(),
     StoreModule.forRoot(fromStore.reducers, {
       metaReducers: fromStore.metaReducers,

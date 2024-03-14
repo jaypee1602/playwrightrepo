@@ -10,7 +10,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class JournalEntriesApiService {
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+  ) {}
 
   getAllJournalEntries(): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     return this.http.get<{ journalEntries: JournalEntry[]; pageable?: Paging }>(

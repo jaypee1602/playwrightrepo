@@ -17,5 +17,8 @@ export class AuthEffects {
     { dispatch: false },
   );
 
-  constructor(private actions$: Actions, private authService: AuthService) {}
+  constructor(
+    private actions$: Actions,
+    private authService: AuthService,
+  ) {}
 }

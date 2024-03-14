@@ -10,7 +10,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class MatchingApiService {
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+  ) {}
 
   createMatching(matchObj: Matching): Observable<Matching> {
     return this.http

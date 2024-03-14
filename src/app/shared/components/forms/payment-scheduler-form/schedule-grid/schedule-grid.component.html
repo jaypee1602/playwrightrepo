@@ -10,10 +10,10 @@
   <ng-container matColumnDef="select">
     <th mat-header-cell id="selectAll" *matHeaderCellDef>
       <mat-checkbox (change)="$event ? masterToggle() : null"
-                    [checked]="selection.hasValue() && isAllSelected()"
-                    [indeterminate]="selection.hasValue() && !isAllSelected()"
-                    color="primary"
-                    [disabled]="disabled">
+        [checked]="selection.hasValue() && isAllSelected()"
+        [indeterminate]="selection.hasValue() && !isAllSelected()"
+        color="primary"
+        [disabled]="disabled">
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let row">
@@ -31,7 +31,7 @@
     <th mat-header-cell id="editColumn" *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let entry">
       <button mat-icon-button disableRipple
-              (click)="expandedElement = expandedElement === entry ? null : entry; $event.stopPropagation()">
+        (click)="expandedElement = expandedElement === entry ? null : entry; $event.stopPropagation()">
         <mat-icon>{{expandedElement === entry ? 'arrow_drop_down' : 'arrow_right'}}</mat-icon>
       </button>
     </td>
@@ -76,15 +76,15 @@
     </td>
   </ng-container>
 
-   <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
-   <ng-container matColumnDef="expandedDetail">
+  <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+  <ng-container matColumnDef="expandedDetail">
     <td mat-cell *matCellDef="let entry" [attr.colspan]="displayedColumns.length">
       <div class="expandable-detail" [@detailExpand]="entry === expandedElement ? 'expanded' : 'collapsed'">
         <div class="expandable-description">
 
           <div class="row centered-row">
             <div class="col-sm-8">
-              <mat-form-field appearance="outline">
+              <mat-form-field appearance="outline" class="styled-field full-width">
                 <mat-label translate>journalEntry.executionDate</mat-label>
                 <input
                   matInput

@@ -12,15 +12,15 @@
   }
 
   .before-label {
-    padding-right: .5em;
+    padding-right: 0.5em;
   }
 }
 
 .control-buttons {
   display: flex;
   justify-content: center;
-  padding: 20px 0 5px;
-  .mat-raised-button {
+  padding: 20px 0;
+  .mat-mdc-raised-button {
     margin: 0 8px;
   }
 }
@@ -37,4 +37,3 @@
   width: 98px;
   text-align: center;
 }
-

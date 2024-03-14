@@ -2,7 +2,6 @@
 
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
-  __ngContext__={[Function Number]}
   commentText=""
   myUser$={[Function BehaviorSubject]}
   processingUserIds={[Function Array]}
@@ -11,7 +10,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
   userService={[Function UserService]}
 >
   <h1
-    class="mat-dialog-title"
+    class="mat-mdc-dialog-title mdc-dialog__title"
     mat-dialog-title=""
   >
     <i
@@ -23,129 +22,197 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
       infoUnit.forward
     </span>
   </h1><div
-    class="mat-dialog-content text-left"
+    class="mat-mdc-dialog-content mdc-dialog__content text-left"
     mat-dialog-content=""
   >
     <do-users-select-container
       appearance="outline"
+      class="in-dialog"
     >
       <do-users-select>
         <mat-form-field
-          class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled _mat-animation-noopable"
+          class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-select mat-form-field-disabled mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary"
         >
           <div
-            class="mat-form-field-wrapper"
+            class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined mdc-text-field--disabled"
           >
             <div
-              class="mat-form-field-flex"
+              class="mat-mdc-form-field-flex"
             >
               <div
-                class="mat-form-field-outline"
+                class="mdc-notched-outline mdc-notched-outline--upgraded"
+                matformfieldnotchedoutline=""
               >
                 <div
-                  class="mat-form-field-outline-start"
+                  class="mdc-notched-outline__leading"
                 />
                 <div
-                  class="mat-form-field-outline-gap"
-                />
-                <div
-                  class="mat-form-field-outline-end"
-                />
-              </div>
-              <div
-                class="mat-form-field-outline mat-form-field-outline-thick"
-              >
-                <div
-                  class="mat-form-field-outline-start"
-                />
-                <div
-                  class="mat-form-field-outline-gap"
-                />
-                <div
-                  class="mat-form-field-outline-end"
-                />
-              </div>
-              <div
-                class="mat-form-field-infix"
-              >
-                <mat-select
-                  aria-autocomplete="none"
-                  aria-disabled="true"
-                  aria-expanded="false"
-                  aria-haspopup="true"
-                  aria-invalid="false"
-                  aria-required="false"
-                  class="mat-select mat-select-disabled mat-select-empty mat-select-multiple"
-                  role="combobox"
-                  tabindex="-1"
-                >
-                  <div
-                    cdk-overlay-origin=""
-                    class="mat-select-trigger"
-                  >
-                    <div
-                      class="mat-select-value"
-                    >
-                      <span
-                        class="mat-select-placeholder mat-select-min-line"
-                      >
-                      </span>
-                    </div>
-                    <div
-                      class="mat-select-arrow-wrapper"
-                    >
-                      <div
-                        class="mat-select-arrow"
-                      />
-                    </div>
-                  </div>
-                </mat-select>
-                <mat-spinner
-                  class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
-                  mode="indeterminate"
-                  role="progressbar"
-                  style="width: 25px; height: 25px;"
-                  tabindex="-1"
-                >
-                  <svg
-                    aria-hidden="true"
-                    focusable="false"
-                    preserveAspectRatio="xMidYMid meet"
-                    style="width: 25px; height: 25px;"
-                    viewBox="0 0 17.5 17.5"
-                  >
-                    <circle
-                      cx="50%"
-                      cy="50%"
-                      r="7.5"
-                      style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%; transform-origin: 50% 50%;"
-                    />
-                  </svg>
-                </mat-spinner>
-                <span
-                  class="mat-form-field-label-wrapper"
+                  class="mdc-notched-outline__notch"
                 >
                   <label
-                    class="mat-form-field-label mat-empty mat-form-field-empty"
+                    class="mdc-floating-label mat-mdc-floating-label"
+                    matformfieldfloatinglabel=""
+                    style="transition-duration: 0s;"
                   >
                     <mat-label>
                       views.user.user
                     </mat-label>
                   </label>
-                </span>
-              </div>
-            </div>
-            <div
-              class="mat-form-field-subscript-wrapper"
-            >
-              <div
-                class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-              >
+                </div>
                 <div
-                  class="mat-form-field-hint-spacer"
+                  class="mdc-notched-outline__trailing"
                 />
               </div>
+              <div
+                class="mat-mdc-form-field-infix"
+              >
+                <mat-select
+                  aria-autocomplete="none"
+                  aria-disabled="true"
+                  aria-expanded="false"
+                  aria-haspopup="listbox"
+                  aria-invalid="false"
+                  aria-required="false"
+                  class="mat-mdc-select mat-mdc-select-disabled mat-mdc-select-empty mat-mdc-select-multiple"
+                  ngskiphydration=""
+                  role="combobox"
+                  tabindex="-1"
+                >
+                  <div
+                    cdk-overlay-origin=""
+                    class="mat-mdc-select-trigger"
+                  >
+                    <div
+                      class="mat-mdc-select-value"
+                    >
+                      <span
+                        class="mat-mdc-select-placeholder mat-mdc-select-min-line"
+                      >
+                      </span>
+                    </div>
+                    <div
+                      class="mat-mdc-select-arrow-wrapper"
+                    >
+                      <div
+                        class="mat-mdc-select-arrow"
+                      >
+                        <svg
+                          aria-hidden="true"
+                          focusable="false"
+                          height="24px"
+                          viewBox="0 0 24 24"
+                          width="24px"
+                        >
+                          <path
+                            d="M7 10l5 5 5-5z"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </mat-select>
+                <mat-spinner
+                  aria-valuemax="100"
+                  aria-valuemin="0"
+                  class="mat-mdc-progress-spinner mdc-circular-progress spinner mat-primary _mat-animation-noopable mdc-circular-progress--indeterminate"
+                  mode="indeterminate"
+                  role="progressbar"
+                  style="width: 25px; height: 25px; --mdc-circular-progress-size: 25px; --mdc-circular-progress-active-indicator-width: 25px;"
+                  tabindex="-1"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="mdc-circular-progress__determinate-container"
+                  >
+                    <svg
+                      class="mdc-circular-progress__determinate-circle-graphic"
+                      focusable="false"
+                      viewBox="0 0 17.5 17.5"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <circle
+                        class="mdc-circular-progress__determinate-circle"
+                        cx="50%"
+                        cy="50%"
+                        r="7.5"
+                        style="stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
+                      />
+                    </svg>
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    class="mdc-circular-progress__indeterminate-container"
+                  >
+                    <div
+                      class="mdc-circular-progress__spinner-layer"
+                    >
+                      <div
+                        class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-left"
+                      >
+                        <svg
+                          class="mdc-circular-progress__indeterminate-circle-graphic"
+                          focusable="false"
+                          viewBox="0 0 17.5 17.5"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="50%"
+                            cy="50%"
+                            r="7.5"
+                            style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        class="mdc-circular-progress__gap-patch"
+                      >
+                        <svg
+                          class="mdc-circular-progress__indeterminate-circle-graphic"
+                          focusable="false"
+                          viewBox="0 0 17.5 17.5"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="50%"
+                            cy="50%"
+                            r="7.5"
+                            style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                          />
+                        </svg>
+                      </div>
+                      <div
+                        class="mdc-circular-progress__circle-clipper mdc-circular-progress__circle-right"
+                      >
+                        <svg
+                          class="mdc-circular-progress__indeterminate-circle-graphic"
+                          focusable="false"
+                          viewBox="0 0 17.5 17.5"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle
+                            cx="50%"
+                            cy="50%"
+                            r="7.5"
+                            style="stroke-dasharray: 47.12388980384689px; stroke-dashoffset: 23.561944901923447px; stroke-width: 10%;"
+                          />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </mat-spinner>
+              </div>
+            </div>
+          </div>
+          <div
+            class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+          >
+            <div
+              class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+              style="opacity: 1; transform: translateY(0%);"
+            >
+              <div
+                class="mat-mdc-form-field-hint-spacer"
+              />
             </div>
           </div>
         </mat-form-field>
@@ -162,42 +229,40 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
       <do-textarea-field>
         <mat-form-field
           appearance="outline"
-          class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+          class="mat-mdc-form-field styled-field full-width mat-mdc-form-field-type-mat-input mat-form-field-no-animations mat-form-field-appearance-outline mat-form-field-hide-placeholder mat-primary ng-untouched ng-pristine ng-valid"
         >
           <div
-            class="mat-form-field-wrapper"
+            class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--outlined"
           >
             <div
-              class="mat-form-field-flex"
+              class="mat-mdc-form-field-flex"
             >
               <div
-                class="mat-form-field-outline"
+                class="mdc-notched-outline mdc-notched-outline--upgraded"
+                matformfieldnotchedoutline=""
               >
                 <div
-                  class="mat-form-field-outline-start"
+                  class="mdc-notched-outline__leading"
                 />
                 <div
-                  class="mat-form-field-outline-gap"
-                />
+                  class="mdc-notched-outline__notch"
+                >
+                  <label
+                    class="mdc-floating-label mat-mdc-floating-label"
+                    matformfieldfloatinglabel=""
+                    style="transition-duration: 0s;"
+                  >
+                    <mat-label>
+                      views.dialogues.annotation
+                    </mat-label>
+                  </label>
+                </div>
                 <div
-                  class="mat-form-field-outline-end"
+                  class="mdc-notched-outline__trailing"
                 />
               </div>
               <div
-                class="mat-form-field-outline mat-form-field-outline-thick"
-              >
-                <div
-                  class="mat-form-field-outline-start"
-                />
-                <div
-                  class="mat-form-field-outline-gap"
-                />
-                <div
-                  class="mat-form-field-outline-end"
-                />
-              </div>
-              <div
-                class="mat-form-field-infix"
+                class="mat-mdc-form-field-infix"
               >
                 <textarea
                   aria-invalid="false"
@@ -205,42 +270,31 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                   cdkautosizemaxrows="5"
                   cdkautosizeminrows="1"
                   cdktextareaautosize=""
-                  class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+                  class="mat-mdc-input-element cdk-textarea-autosize ng-untouched ng-pristine ng-valid mat-mdc-form-field-textarea-control mat-mdc-form-field-input-control mdc-text-field__input cdk-text-field-autofill-monitored"
                   matinput=""
                   rows="1"
                 >
                 </textarea>
-                <span
-                  class="mat-form-field-label-wrapper"
-                >
-                  <label
-                    class="mat-form-field-label mat-empty mat-form-field-empty"
-                  >
-                    <mat-label>
-                      views.dialogues.annotation
-                    </mat-label>
-                  </label>
-                </span>
               </div>
             </div>
+          </div>
+          <div
+            class="mat-mdc-form-field-subscript-wrapper mat-mdc-form-field-bottom-align"
+          >
             <div
-              class="mat-form-field-subscript-wrapper"
+              class="mat-mdc-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+              style="opacity: 1; transform: translateY(0%);"
             >
               <div
-                class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-                style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-              >
-                <div
-                  class="mat-form-field-hint-spacer"
-                />
-              </div>
+                class="mat-mdc-form-field-hint-spacer"
+              />
             </div>
           </div>
         </mat-form-field>
       </do-textarea-field>
     </div>
   </div><div
-    class="mat-dialog-actions"
+    class="mat-mdc-dialog-actions mdc-dialog__actions"
     mat-dialog-actions=""
   >
     <teal-button
