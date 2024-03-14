@@ -1868,10 +1868,10 @@ mat-form-field.styled-field {
           .mat-mdc-form-field-infix {
             .mat-mdc-select {
               .mat-mdc-select-min-line {
-                color: #96a6a6;
+                color: #96a6a6 !important;
               }
               .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
-                color: #96a6a6;
+                color: #96a6a6 !important;
               }
             }
           }
