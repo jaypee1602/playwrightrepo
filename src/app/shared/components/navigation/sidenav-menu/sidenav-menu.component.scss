@@ -3,9 +3,6 @@
     .mdc-list-item:hover .mdc-list-item__primary-text {
       color: inherit;
     }
-    .mat-mdc-list-base .mat-mdc-list-item .mdc-list-item__content {
-      padding-left: 33px !important;
-    }
   }
   flex: 1;
 
@@ -39,15 +36,15 @@
       }
     }
 
-    .mat-expansion-panel .mat-expansion-panel-header:hover:not([aria-disabled=true]),
-    .mat-mdc-list-item.active,
-    .mat-mdc-list-item:hover {
-      background-color: rgba(92, 115, 114, 0.5);
-    }
-
-    .mat-expansion-panel .mat-expansion-panel-header:focus:not([aria-disabled=true]),
-    .mat-list-item:focus {
-      background-color: rgba(92, 115, 114, 0.7);
+    .mat-expansion-panel .mat-expansion-panel-header:hover:not([aria-disabled=true]) {
+      &.mat-mdc-list-item.active {
+        &.mat-mdc-list-item:hover {
+          background-color: rgba(92, 115, 114, 0.5);
+        }
+      }
+      &.mat-list-item:focus {
+        background-color: rgba(92, 115, 114, 0.7);
+      }
     }
 
     .mat-expansion-indicator::after {
