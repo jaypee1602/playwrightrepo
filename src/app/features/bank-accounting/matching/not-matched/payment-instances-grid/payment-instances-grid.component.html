@@ -1,14 +1,14 @@
 <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 <ng-container *ngIf="isDisplayed">
-  <table
-    mat-table
-    matSort
-    [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
-    [dataSource]="dataSource"
-    class="styled-table table-row-pointer matching-payment"
-    [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"
-    matSortDisableClear
-    multiTemplateDataRows>
+ <div class="table-wrapper">
+  <table mat-table
+       matSort
+       [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
+       [dataSource]="dataSource"
+       class="styled-table table-row-pointer"
+       [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"
+       matSortDisableClear
+       multiTemplateDataRows>
 
     <ng-container matColumnDef="select">
       <th mat-header-cell *matHeaderCellDef></th>
@@ -106,4 +106,5 @@
     [pageSizeOptions]="pageSizeOptions"
     class="mat-paginator-sticky styled-paginator">
   </mat-paginator>
+</div>
 </ng-container>

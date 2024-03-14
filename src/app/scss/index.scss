@@ -278,6 +278,10 @@ button:focus {
     0 1px 3px 0 rgba(0, 0, 0, 0.12);
 }
 
+do-payment-instances-grid.table-component {
+  overflow: auto !important;
+}
+
 .bottom-button {
   padding: 20px 0;
 }

@@ -25,10 +25,9 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    const filteredPaymentInstances = paymentInstancesInput.filter((instance) => instance.paid);
+    const filteredPaymentInstances = paymentInstancesInput.filter((instance) => instance.status == "PAID");
     this.isDisplayed = filteredPaymentInstances.length > 0;
     this.dataSource = new MatTableDataSource<PaymentInstance>(filteredPaymentInstances);
-
     this.reSelectTable(filteredPaymentInstances);
   }
 
