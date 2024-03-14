@@ -1836,32 +1836,44 @@ mat-form-field.styled-field {
     }
     &.mat-form-field-disabled {
       .mat-mdc-text-field-wrapper {
-        &.mdc-text-field--outlined {
+        &.mdc-text-field--outlined, .mat-mdc-form-field-flex:hover {
           .mdc-notched-outline__leading,
           .mdc-notched-outline__notch,
           .mdc-notched-outline__trailing {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             border-width: 1px;
           }
           .mdc-notched-outline__leading {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
           }
           .mdc-notched-outline__notch {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
             label {
-              color: #e0e0e0;
+              color: #96a6a6;
             }
 
           }
           .mdc-notched-outline__trailing {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
           }
           .mdc-notched-outline.mdc-notched-outline--notched .mdc-notched-outline__notch {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
+          }
+        }
+        .mat-mdc-form-field-flex {
+          .mat-mdc-form-field-infix {
+            .mat-mdc-select {
+              .mat-mdc-select-min-line {
+                color: #96a6a6;
+              }
+              .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
+                color: #96a6a6;
+              }
+            }
           }
         }
       }
