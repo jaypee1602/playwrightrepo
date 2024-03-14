@@ -11,8 +11,8 @@ export class CostCentersEffects {
   loadCostCentersByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.CostCentersLoad),
-      switchMap(({ refObjectId }) =>
-        this.refObjectsApiService.getAllCostCenters(refObjectId).pipe(
+      switchMap(({ refObjectId, showFinancialAssetsCostCenters }) =>
+        this.refObjectsApiService.getAllCostCenters(refObjectId, showFinancialAssetsCostCenters).pipe(
           map((costCentersData) => actions.CostCentersLoadSuccess({ refObjectId, costCentersData })),
           catchError((error) => of(actions.CostCentersLoadFail({ error }))),
         ),

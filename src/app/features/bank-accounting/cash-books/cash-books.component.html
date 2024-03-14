@@ -4,16 +4,16 @@
   </div>
   <div class="column-body has-table" *ngIf="!(isLoading$ | async)">
     <div class="filter d-flex">
-      <mat-form-field>
+      <mat-form-field class="styled-field filled-select" appearance="filled">
         <mat-label translate>actions.search</mat-label>
         <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{('actions.search' | translate)}}">
       </mat-form-field>
       <div class="filter-select-holder">
-        <span class="filter-label"><span translate>basicEntities.referenceObject</span>:</span>
         <do-ref-object-select-container
           class="inline-select"
           [filterRefObjectType]="nodeTypeIds.RefEstate"
           [isEmptyValue]="true"
+          [forceFloatLabel]="true"
           (selectRefObject)="onSelectRefObjectFilter($event)">
         </do-ref-object-select-container>
       </div>

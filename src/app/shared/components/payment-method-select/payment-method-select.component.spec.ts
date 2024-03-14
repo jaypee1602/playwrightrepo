@@ -55,11 +55,11 @@ describe('PaymentMethodSelectComponent', () => {
 
     spectator.setInput('paymentAccounts', []);
 
-    const trigger = fixture.debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    const trigger = fixture.debugElement.query(By.css('.mat-mdc-select-trigger')).nativeElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable().then(() => {
-      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mat-option-text'));
+      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mdc-list-item__primary-text'));
       expect(inquiryOptions.length).toEqual(1);
     });
 
@@ -78,7 +78,7 @@ describe('PaymentMethodSelectComponent', () => {
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable().then(() => {
-      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mat-option-text'));
+      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mdc-list-item__primary-text'));
       expect(inquiryOptions.length).toEqual(2);
     });
   });

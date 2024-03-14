@@ -10,11 +10,13 @@
     .mat-radio-label {
       position: relative;
     }
-
-    .mat-radio-container {
-      position: absolute;
-      top: 20px;
-      right: 20px;
+    .mdc-form-field {
+      position: relative;
+      .mdc-radio {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+      }
     }
 
     .mat-radio-label-content {
@@ -23,18 +25,17 @@
   }
 }
 
-.mat-radio-button {
-
+.mat-mdc-radio-button {
   &:nth-child(3n + 1) .bank_account-card {
-    background-color: #CFEBE3;
+    background-color: #cfebe3;
   }
 
   &:nth-child(3n + 2) .bank_account-card {
-    background-color: #CFEBEA;
+    background-color: #cfebea;
   }
 
   &:nth-child(3n + 3) .bank_account-card {
-    background-color: #CFE5EB;
+    background-color: #cfe5eb;
   }
 }
 
@@ -51,7 +52,7 @@
     justify-content: space-between;
 
     .header-info {
-      color: #1A7157;
+      color: #1a7157;
       h6 {
         font-size: 16px;
       }
@@ -81,5 +82,4 @@
       color: #022624;
     }
   }
-
 }

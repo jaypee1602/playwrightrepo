@@ -19,7 +19,7 @@ export class TooltipDirective implements OnDestroy {
 
   @Input() public title? = '';
 
-  @Input() public position?: TooltipPosition = TooltipPosition.DEFAULT;
+  @Input() public position?: TooltipPosition = TooltipPosition.ABOVE;
 
   @Input() public showDelay? = 0;
 

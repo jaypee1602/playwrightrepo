@@ -1,7 +1,7 @@
-$border-color: rgba(120, 120, 120, .2);
+$border-color: rgba(120, 120, 120, 0.2);
 
 ::ng-deep {
-  .mat-option-text {
+  .mdc-list-item__primary-text {
     .account-options-wrapper {
       display: flex !important;
       min-width: 400px;
@@ -35,7 +35,7 @@ $border-color: rgba(120, 120, 120, .2);
     }
   }
 
-  .opt-group .mat-optgroup-label {
+  .opt-group .mat-mdc-optgroup-label {
     font-size: 17px;
     border-bottom: 1px solid $border-color;
     color: rgba(0, 0, 0, 0.87);
@@ -45,15 +45,15 @@ $border-color: rgba(120, 120, 120, .2);
     }
   }
 
-  .opt-group.opened .mat-optgroup-label {
+  .opt-group.opened .mat-mdc-optgroup-label {
     background-color: rgba(0, 0, 0, 0.04);
   }
 
-  .opt-group .mat-option:last-child {
+  .opt-group .mat-mdc-option:last-child {
     border-bottom: 1px solid $border-color;
   }
 
-  .account-panel.mat-autocomplete-panel {
+  .account-panel.mat-mdc-autocomplete-panel {
     min-width: 480px;
   }
 
@@ -62,13 +62,12 @@ $border-color: rgba(120, 120, 120, .2);
   }
 }
 
-
 // Media queries
 // Large devices (desktops, less than 1600px)
 @media (max-width: 1599.98px) {
   ::ng-deep .account-panel.mat-autocomplete-panel {
     max-width: 480px;
-    .mat-option {
+    .mat-mdc-option {
       height: 44px;
       line-height: 44px;
       font-size: 14px;

@@ -79,9 +79,9 @@ export class RefObjectsApiService {
 
   getJournalEntryExportContainers(refObjectId: number): Observable<JournalEntryExportContainer[]> {
     return this.http
-      .get<{ exportContainers: JournalEntryExportContainer[] }>(
-        `${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`,
-      )
+      .get<{
+        exportContainers: JournalEntryExportContainer[];
+      }>(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`)
       .pipe(map((data: { exportContainers: JournalEntryExportContainer[] }) => data.exportContainers));
   }
 
@@ -92,11 +92,9 @@ export class RefObjectsApiService {
     const params = new HttpParams().set('yearMonth', yearMonth);
 
     return this.http
-      .post<{ exportContainer: JournalEntryExportContainer }>(
-        `${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`,
-        null,
-        { params },
-      )
+      .post<{
+        exportContainer: JournalEntryExportContainer;
+      }>(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`, null, { params })
       .pipe(map((data: { exportContainer: JournalEntryExportContainer }) => data.exportContainer));
   }
 
@@ -202,8 +200,17 @@ export class RefObjectsApiService {
       .pipe(map((data: { accounts: Account[] }) => data));
   }
 
-  getAllCostCenters(refObjectId: number): Observable<CostCentersData> {
-    return this.http.get<CostCentersData>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`);
+  getAllCostCenters(
+    refObjectId: number,
+    showFinancialAssetsCostCenters = false,
+  ): Observable<CostCentersData> {
+    let params = new HttpParams();
+    if (showFinancialAssetsCostCenters) {
+      params = params.set('showFinancialAssetsCostCenters', showFinancialAssetsCostCenters);
+    }
+    return this.http.get<CostCentersData>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`, {
+      params,
+    });
   }
 
   upsertCostCenter(refObjectId: number, costCenter: CostCenter): Observable<CostCenter> {

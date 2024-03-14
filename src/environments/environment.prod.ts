@@ -1,4 +1,4 @@
-import { DiagLogLevel } from '@opentelemetry/api';
+// import { DiagLogLevel } from '@opentelemetry/api';
 
 let baseUrl = '${BACKEND_BASE_URL}';
 let baseWSUrl = '${BACKEND_BASE_URL}';
@@ -34,16 +34,16 @@ const getWSUrl = () => {
 
 export const environment = {
   production: true,
-  openTelemetryConfig: {
-    commonConfig: {
-      console: false,
-      production: true,
-      serviceName: 'web-frontend',
-      logBody: true,
-      probabilitySampler: '1',
-      logLevel: DiagLogLevel.ALL
-    }
-  },
+  // openTelemetryConfig: {
+  //   commonConfig: {
+  //     console: false,
+  //     production: true,
+  //     serviceName: 'web-frontend',
+  //     logBody: true,
+  //     probabilitySampler: '1',
+  //     logLevel: DiagLogLevel.ALL
+  //   }
+  // },
   api() {
     return {
       baseUrl,

@@ -73,10 +73,9 @@ export class InformationUnitsApiService {
 
   commentInfoUnit(infoUnitId: number, comment: string): Observable<InformationUnitComment> {
     return this.http
-      .post<{ comment: InformationUnitComment }>(
-        `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
-        { comment },
-      )
+      .post<{
+        comment: InformationUnitComment;
+      }>(`${environment.api().informationUnitsApi}/${infoUnitId}/comments`, { comment })
       .pipe(map((data: { comment: InformationUnitComment }) => data.comment));
   }
 
@@ -90,9 +89,9 @@ export class InformationUnitsApiService {
 
   getInfoUnitComments(infoUnitId: number): Observable<InformationUnitComment[]> {
     return this.http
-      .get<{ comments: InformationUnitComment[] }>(
-        `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
-      )
+      .get<{
+        comments: InformationUnitComment[];
+      }>(`${environment.api().informationUnitsApi}/${infoUnitId}/comments`)
       .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
   }
 

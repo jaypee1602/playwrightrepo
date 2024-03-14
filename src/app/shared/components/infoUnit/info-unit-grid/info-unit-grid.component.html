@@ -1,5 +1,6 @@
 <div #scrollMe class="scroll-units">
-<table mat-table matSort [dataSource]="dataSource"  multiTemplateDataRows class="columns-padding"
+<div class="wrapper-div">
+<table mat-table matSort [dataSource]="dataSource"  multiTemplateDataRows class="styled-table wrapper-div"
        matSortActive="{{this.sortProperty}}"
        matSortDirection="{{this.sortDirection}}"
        matSortDisableClear
@@ -222,8 +223,10 @@
                  [pageIndex]="pageIndex"
                  [pageSize]="pageSize"
                  [length]="totalElements"
+                 class="styled-paginator"
                  showFirstLastButtons>
   </mat-paginator>
+</div>
 </div>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>

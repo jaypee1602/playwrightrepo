@@ -1,7 +1,7 @@
 import { Component, Input, Optional, Self, ElementRef } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 
 const selector = 'do-number-input';
@@ -33,7 +33,7 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() allowNegativeNumbers: boolean;
 
-  @Input() floatLabel: FloatLabelType;
+  @Input() floatLabel = true;
 
   @Input() appearance: MatFormFieldAppearance = 'outline';
 

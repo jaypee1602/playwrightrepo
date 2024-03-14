@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Params, Router, RouterEvent } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Params, Router } from '@angular/router';
 import { RefObject, State } from '@app/shared/models';
 import { RefObjectService, UtilsService } from '@app/shared/services/local';
 import * as actions from '@app/store/dashboard/dashboard.actions';
@@ -7,7 +7,7 @@ import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { Observable, filter, switchMap } from 'rxjs';
+import { Observable, filter, switchMap, of } from 'rxjs';
 import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
 
 @UntilDestroy()
@@ -56,8 +56,8 @@ export class DashboardComponent implements OnInit {
     this.router.events
       .pipe(
         untilDestroyed(this),
-        filter((event: RouterEvent) => event instanceof NavigationEnd),
-        switchMap(() => this.activatedRoute.firstChild.params),
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        switchMap((event: NavigationEnd) => this.activatedRoute.firstChild?.params ?? of({})),
       )
       .subscribe((params: Params) => {
         const id = +params.id;

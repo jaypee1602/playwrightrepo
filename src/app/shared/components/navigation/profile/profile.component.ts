@@ -32,7 +32,10 @@ export class ProfileComponent implements OnInit {
     },
   ];
 
-  constructor(private storeService: LocalStoreService, private translate: TranslateService) {}
+  constructor(
+    private storeService: LocalStoreService,
+    private translate: TranslateService,
+  ) {}
 
   ngOnInit() {
     if (this.storeService.getPersisted(STORED_LANGUAGE)) {

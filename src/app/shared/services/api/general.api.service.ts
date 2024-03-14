@@ -16,7 +16,11 @@ import { environment } from '../../../../environments/environment';
 export class GeneralApiService {
   closeCostCenterPopUp: Subject<boolean> = new Subject();
 
-  constructor(private http: HttpClient, private storeService: LocalStoreService, private apollo: Apollo) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+    private apollo: Apollo,
+  ) {}
 
   getFileDataStreamUrl(id: string | number): string {
     return `${environment.api().filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;

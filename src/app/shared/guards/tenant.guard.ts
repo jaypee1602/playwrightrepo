@@ -7,7 +7,10 @@ import { map, take } from 'rxjs/operators';
 
 @Injectable()
 export class TenantGuard implements CanActivate {
-  constructor(private tenantsService: TenantsService, private router: Router) {}
+  constructor(
+    private tenantsService: TenantsService,
+    private router: Router,
+  ) {}
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
     return this.tenantsService.hasTenant$.pipe(

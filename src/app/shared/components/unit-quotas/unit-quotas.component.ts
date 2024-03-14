@@ -51,7 +51,10 @@ export class UnitQuotasComponent {
 
   @Output() changeQuotas = new EventEmitter();
 
-  constructor(private utilsService: UtilsService, private translateService: TranslateService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private translateService: TranslateService,
+  ) {}
 
   private setInitQuotas(year = this.selectedYear) {
     this.items[year] = {

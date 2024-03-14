@@ -8,7 +8,19 @@
 }
 
 .scroll-units {
-  width: 100%;
   height: 100%;
   overflow: auto;
+  min-width: 100%;
+}
+:host {
+  .wrapper-div {
+    width: 100%;
+    min-width: fit-content;
+  }
+  ::ng-deep {
+    .styled-table .mat-mdc-header-cell {
+      font-family: Roboto, sans-serif;
+      -moz-osx-font-smoothing: auto !important;
+    }
+  }
 }

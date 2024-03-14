@@ -49,7 +49,10 @@ export class CategoriesSelectContainer {
 
   categories$: Observable<Category[]>;
 
-  constructor(private store: Store<State>, private fb: FormBuilder) {
+  constructor(
+    private store: Store<State>,
+    private fb: FormBuilder,
+  ) {
     this.categories$ = store.select(getCategoriesAll);
     this._formGroup = this.fb.group({
       category: [''],

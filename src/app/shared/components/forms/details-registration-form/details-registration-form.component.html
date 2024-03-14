@@ -149,7 +149,7 @@
           <div class="col-sm-6">
             <div class="row">
               <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+                <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
                   <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
                   <input
                     matInput
@@ -162,7 +162,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
+                <mat-form-field appearance="outline" class="styled-field full-width">
                   <mat-label translate>journalEntry.serviceDateEnd</mat-label>
                   <input
                     matInput
@@ -194,14 +194,14 @@
           <div class="col-sm-6">
             <div class="row">
               <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
+                <mat-form-field appearance="outline" class="styled-field full-width">
                   <mat-label translate>journalEntry.bookingNote2</mat-label>
                   <input matInput [value]="position.controls.belegfeld2.value" formControlName="belegfeld2">
                 </mat-form-field>
               </div>
 
               <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
+                <mat-form-field appearance="outline" class="styled-field full-width">
                   <mat-label translate>journalEntry.bookingNote</mat-label>
                   <input matInput [value]="position.controls.bookingNote.value" formControlName="bookingNote">
                 </mat-form-field>
@@ -210,7 +210,7 @@
           </div>
         </div>
         <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson" class="quota-line">
-          <mat-form-field floatLabel="never" appearance="outline">
+          <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
               formControlName="vatType">
@@ -227,7 +227,7 @@
       <ng-container *ngIf="position.controls.isRecurring.value">
         <div class="row">
           <div class="col-sm-3">
-            <mat-form-field class="full-width-field" appearance="outline">
+            <mat-form-field class="styled-field full-width" appearance="outline">
               <mat-label translate>journalEntry.period</mat-label>
               <mat-select
               formControlName="period">
@@ -247,7 +247,7 @@
             </do-number-input>
         </div>
         <div class="col-sm-2">
-          <mat-form-field appearance="outline" class="full-width-field">
+          <mat-form-field appearance="outline" class="styled-field full-width">
             <mat-label translate>journalEntry.dueDate</mat-label>
             <input
               matInput
@@ -259,7 +259,7 @@
           </mat-form-field>
         </div>
         <div class="col-sm-2">
-          <mat-form-field appearance="outline" class="full-width-field">
+          <mat-form-field appearance="outline" class="styled-field full-width">
             <mat-label translate>journalEntry.serviceDateStart</mat-label>
             <input
               matInput
@@ -271,7 +271,7 @@
           </mat-form-field>
         </div>
         <div class="col-sm-2">
-          <mat-form-field appearance="outline" class="full-width-field">
+          <mat-form-field appearance="outline" class="styled-field full-width">
             <mat-label translate>journalEntry.serviceDateEnd</mat-label>
             <input
               matInput
