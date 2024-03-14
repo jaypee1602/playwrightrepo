@@ -8,7 +8,7 @@ import { UnifiedProcessViewComponent } from './features/unified-process-view/uni
 import { DocumentsComponent } from './features/documents/documents.component';
 import { TenantsComponent } from './features/tenants/tenants.component';
 import { InfoUnitStatusString } from './shared/models';
-import { InfoUnitDeactivateGuard } from './shared/guards/inofo-unit.deactivate.guard';
+import { InfoUnitDeactivateGuard } from './shared/guards/info-unit.deactivate.guard';
 import { RightsManagementComponent } from './features/settings/users-permissions/rights-management/rights-management.component';
 
 const routes: Routes = [
