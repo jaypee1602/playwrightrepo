@@ -8,7 +8,7 @@
       </h4>
     </div>
     <div class="column-body has-table no-hidden">
-      <mat-tab-group *ngIf="!(isLoadingPartners$ | async)">
+      <mat-tab-group class="styled-tabs"  *ngIf="!(isLoadingPartners$ | async)">
         <mat-tab label="{{('labels.all' | translate)}}">
           <do-partners-grid
             class="table-component"

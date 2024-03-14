@@ -30,7 +30,10 @@ export class UserService {
 
   isUserUpdateLoading$ = this.store.select(userUpdateLoading);
 
-  constructor(private utilsService: UtilsService, private store: Store<State>) {
+  constructor(
+    private utilsService: UtilsService,
+    private store: Store<State>,
+  ) {
     this.load();
     this.store.select(getUsersAll).subscribe((users) => {
       this.users = users;

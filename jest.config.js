@@ -3,14 +3,6 @@ const jestPresetAngularSerializers = require('jest-preset-angular/build/serializ
 module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],
   globals: {
-    'ts-jest': {
-      tsconfig: '<rootDir>/tsconfig.spec.json',
-      stringifyContentPathRegex: '\\.html$',
-      astTransformers: [
-        'jest-preset-angular/build/InlineFilesTransformer',
-        'jest-preset-angular/build/StripStylesTransformer'
-      ],
-    },
     env: {
       BASE_URL: 'http://localhost:2368',
       API_VERSION: 'api/v1',
@@ -18,7 +10,14 @@ module.exports = {
     }
   },
   transform: {
-    '^.+\\.(ts|js|mjs|html|svg)$': 'jest-preset-angular',
+    '^.+\\.(ts|js|mjs|html|svg)$': ['jest-preset-angular', {
+      tsconfig: '<rootDir>/tsconfig.spec.json',
+      stringifyContentPathRegex: '\\.html$',
+      astTransformers: [
+        'jest-preset-angular/build/InlineFilesTransformer',
+        'jest-preset-angular/build/StripStylesTransformer'
+      ],
+    }],
   },
   testEnvironment: 'jest-environment-jsdom',
   moduleFileExtensions: ['ts', 'html', 'js', 'json', 'mjs'],

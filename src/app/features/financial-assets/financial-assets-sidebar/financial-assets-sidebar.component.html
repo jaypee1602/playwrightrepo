@@ -52,7 +52,7 @@
       </div>
 
       <div class="asset-inputs-wrapper">
-        <mat-form-field appearance="outline" class="full-width-field" [hideRequiredMarker]="true">
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
           <mat-label><span translate>basicEntities.name</span>*</mat-label>
           <input matInput formControlName="name">
         </mat-form-field>
@@ -135,7 +135,8 @@
           </div>
         </div>
         <!-- finAssetDocumentUpload end -->
-        <img *ngIf="profilePictureUrl || selectedAsset?.imageURL" [src]="profilePictureUrl || selectedAsset?.imageURL" class="cropped-image"/>
+        <img *ngIf="profilePictureUrl || selectedAsset?.imageURL"
+             [src]="profilePictureUrl || selectedAsset?.imageURL" class="cropped-image" alt="DO24"/>
 
         <ul  *ngIf="profilePictureUrl || selectedAsset?.imageURL" class="profile-actions">
           <li>

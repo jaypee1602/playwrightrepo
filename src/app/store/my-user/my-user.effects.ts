@@ -49,5 +49,8 @@ export class MyUserEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private usersApiService: UsersApiService) {}
+  constructor(
+    private actions$: Actions,
+    private usersApiService: UsersApiService,
+  ) {}
 }

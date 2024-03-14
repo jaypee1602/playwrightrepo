@@ -1,6 +1,6 @@
 .add-user-title {
   color: #022624;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
   font-size: 18px;
   font-weight: 500;
   line-height: 23px;
@@ -15,7 +15,7 @@
 
 .edit-user-name {
   color: #022624;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
   font-size: 20px;
   font-weight: 500;
   line-height: 30px;
@@ -27,6 +27,7 @@
   display: flex;
   gap: 16px;
   align-items: center;
+  margin-bottom: 16px;
 }
 
 .new-user-actions {
@@ -42,8 +43,8 @@
   justify-content: center;
   align-items: center;
 
-  &>.initials-text {
-    font-family: "EuclidSquareBoldWebS", sans-serif;
+  & > .initials-text {
+    font-family: 'EuclidSquareBoldWebS', sans-serif;
     font-size: 11px;
     line-height: 20px;
     letter-spacing: 0.2px;

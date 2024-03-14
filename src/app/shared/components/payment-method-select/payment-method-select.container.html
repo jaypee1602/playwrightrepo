@@ -1,9 +1,10 @@
 <do-payment-method-select
-  class="full-width-field"
   [paymentAccounts]="paymentAccounts$ | async"
   [selectedValue]="selectedValue"
   [limitByRefObject]="limitByRefObject"
   [formGroup]="_formGroup"
+  [floatLabel]="floatLabel"
+  [forceFloatLabel]="forceFloatLabel"
   [disabled]="disabled"
   (selectPaymentAccount)="selectPaymentAccount.emit($event)"
   [appearance]="appearance"

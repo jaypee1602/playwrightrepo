@@ -11,7 +11,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class ValidationErrorDirective implements AfterViewInit {
   @Input() private doValidationError: AbstractControl;
 
-  constructor(private el: ElementRef<HTMLElement>, private translate: TranslateService) {}
+  constructor(
+    private el: ElementRef<HTMLElement>,
+    private translate: TranslateService,
+  ) {}
 
   @HostListener('click') onClick(): void {
     this.checkValidStatus();

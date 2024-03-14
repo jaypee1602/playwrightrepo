@@ -29,7 +29,10 @@ declare interface JournalEntryQueryDescriptor {
   providedIn: 'root',
 })
 export class JournalEntryFacadeService {
-  constructor(private store: Store<State>, private journalEntryApiService: JournalEntriesApiService) {}
+  constructor(
+    private store: Store<State>,
+    private journalEntryApiService: JournalEntriesApiService,
+  ) {}
 
   public isJournalEntriesLoading(): Observable<boolean> {
     return this.store.select(getJournalEntriesIsLoading);
@@ -66,6 +69,7 @@ export class JournalEntryFacadeService {
       refObjectId: number;
       statuses: string[];
       page: number;
+      sourceType: string;
     },
     clearGroup = false,
   ): void {
@@ -105,11 +109,16 @@ export class JournalEntryFacadeService {
   }
 
   updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
-    const manualBooking = journalEntries[0].sourceType === JournalEntrySourceType.MANUAL_BOOKING;
+    const dontFetchPaymentInstances = [
+      JournalEntrySourceType.MANUAL_BOOKING,
+      JournalEntrySourceType.TX_ASSIGN,
+      JournalEntrySourceType.IMPORT,
+    ].includes(journalEntries[0]?.sourceType);
+
     return this.store.dispatch(
       EntityActions.JournalEntriesActions.UpdateJournalEntries({
         journalEntries,
-        manualBooking,
+        dontFetchPaymentInstances,
       }),
     );
   }

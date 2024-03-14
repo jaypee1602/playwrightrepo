@@ -1,5 +1,5 @@
 <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows
-  [attr.aria-label]="'settings.ariaLabels.ccList' | translate">
+  [attr.aria-label]="'settings.ariaLabels.ccList' | translate" class="styled-table not-selectable">
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
@@ -8,27 +8,26 @@
     <td mat-cell *matCellDef="let element">{{ element?.name }}</td>
   </ng-container>
 
-  <!-- Edit Column -->
-  <ng-container matColumnDef="editColumn">
-    <th mat-header-cell id="editColumn" *matHeaderCellDef>
-      <span translate>actions.ccEdit</span>
+  <!-- DATEV-Alias Column -->
+  <ng-container matColumnDef="datevReference">
+    <th mat-header-cell id="datevReference" *matHeaderCellDef mat-sort-header>
+      <span translate>basicEntities.alias</span>
     </th>
-    <td mat-cell *matCellDef="let user">
-      <button mat-icon-button (click)="onSelectCostCenter(user)">
-        <mat-icon>edit</mat-icon>
-      </button>
+    <td mat-cell *matCellDef="let element">
+      <ng-container *ngIf="element?.datevReference">{{ element?.datevReference }}</ng-container>
+      <ng-container *ngIf="!element?.datevReference">
+        <span class="archived" translate>costCenters.unallocated</span></ng-container>
     </td>
   </ng-container>
 
-  <!-- Delete Column -->
-  <ng-container matColumnDef="deleteColumn">
-    <th mat-header-cell id="deleteColumn" *matHeaderCellDef>
-      <span translate>actions.toRemove</span>
+  <!-- Action Column -->
+  <ng-container matColumnDef="actionColumn">
+    <th mat-header-cell id="actionColumn" *matHeaderCellDef class="action-column">
+      <span translate>actions.action</span>
     </th>
-    <td mat-cell *matCellDef="let user">
-      <button mat-icon-button (click)="onDeleteCostCenter(user)">
-        <mat-icon>delete</mat-icon>
-      </button>
+    <td mat-cell *matCellDef="let user" class="action-column paddingRight">
+      <i class="mi-edit" (click)="onSelectCostCenter(user)"></i>
+      <i class="mi-delete" *ngIf="!isFinancial" (click)="onDeleteCostCenter(user)"></i>
     </td>
   </ng-container>
 

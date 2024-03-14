@@ -4,6 +4,7 @@
     <h5 translate>views.matching.belege</h5>
     <div class="column-body has-table info-units-list">
       <do-payment-instances-grid
+        class="table-component"
         *ngIf="(paymentInstances$ | async).length"
         [paging]="pagination$ | async"
         [clearSelection]="matchingMediatorService?.clearSelection$"

@@ -1,8 +1,10 @@
+<div class="table-component">
 <table
   mat-table
   [dataSource]="dataSource"
   matSort
   multiTemplateDataRows
+  class="styled-table"
   [attr.aria-label]="'views.exportJournalEntry.ariaLabels.bookingExportInfo' | translate"
 >
   <!-- Created Column -->
@@ -68,4 +70,5 @@
   translate
 >
   labels.noRecords
+</div>
 </div>

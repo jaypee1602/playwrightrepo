@@ -7,7 +7,7 @@ import {
   BankAccount,
   PaymentAccountType,
 } from '@app/shared/models';
-import { MatFormFieldAppearance } from '@angular/material/form-field';
+import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { OUTLINE } from '@app/shared/constants';
 
 @Component({
@@ -33,6 +33,10 @@ export class PaymentMethodSelectComponent implements OnChanges {
   private originalPaymentAccounts: (BankAccount | CashBook)[] | BankAccount[] | CashBook[] = [];
 
   public outline = OUTLINE;
+
+  @Input() floatLabel: FloatLabelType;
+
+  @Input() forceFloatLabel: boolean;
 
   @Input() tooltip: string;
 

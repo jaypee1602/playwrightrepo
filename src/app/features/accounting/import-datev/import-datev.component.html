@@ -6,6 +6,7 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
+        [forceFloatLabel]="true"
         (selectRefObject)="onSelectRefObject($event.id)">
       </do-ref-object-select-container>
     </div>
@@ -19,21 +20,9 @@
       </do-mapping-select>
     </div>
     <div class="col-sm-6 buttons-holder">
-      <do-upload-button
-        class="upload-btn"
-        [multiple]="false"
-        accept=".csv"
-        [label]="'views.importDatev.uploadBtn' | translate"
-        (changeFiles)="onChangeFiles($event)">
-      </do-upload-button>
-      <teal-button
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        [text]="'views.importDatev.nextBtn' | translate "
-        [disabled]="!(selectedRefObjectId && files?.length)"
-        (buttonClickHandler)="process()">
-      </teal-button>
+      <button class="btn btn--primary import-button" (click)="openFileImportDialog()">
+        {{ 'views.importDatev.importFile' | translate }}
+      </button>
     </div>
   </div>
 

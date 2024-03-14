@@ -9,7 +9,10 @@ import { Account, State } from '@app/shared/models';
 
 @Injectable()
 export class InitGuard implements CanActivate {
-  constructor(private store: Store<State>, private loaderService: LoaderService) {}
+  constructor(
+    private store: Store<State>,
+    private loaderService: LoaderService,
+  ) {}
 
   getFromStore(): Observable<Account[]> {
     this.loaderService.isLoading.next(true);

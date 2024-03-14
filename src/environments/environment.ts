@@ -2,7 +2,7 @@
 // `ng build --configuration production` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { DiagLogLevel } from '@opentelemetry/api';
+// import { DiagLogLevel } from '@opentelemetry/api';
 
 // Don't push changes to this variables
 const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
@@ -27,19 +27,19 @@ const getWSUrl = () => {
 
 export const environment = {
   production: false,
-  openTelemetryConfig: {
-    commonConfig: {
-      console: true,
-      production: false,
-      serviceName: 'web-frontend',
-      logBody: true,
-      probabilitySampler: '1',
-      logLevel: DiagLogLevel.ALL
-    },
-    otelcolConfig: {
-      url: traceUrl,
-    },
-  },
+  // openTelemetryConfig: {
+  //   commonConfig: {
+  //     console: true,
+  //     production: false,
+  //     serviceName: 'web-frontend',
+  //     logBody: true,
+  //     probabilitySampler: '1',
+  //     logLevel: DiagLogLevel.ALL
+  //   },
+  //   otelcolConfig: {
+  //     url: traceUrl,
+  //   },
+  // },
   api() {
     return {
       baseUrl,
@@ -71,7 +71,6 @@ export const environment = {
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 

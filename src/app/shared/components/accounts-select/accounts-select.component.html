@@ -1,6 +1,6 @@
 <div *ngIf="_formGroup">
-  <mat-form-field [appearance]="appearance" class="full-width-field" [floatLabel]="floatLabel">
-    <mat-label>{{label}}</mat-label>
+  <mat-form-field [appearance]="appearance" class="styled-field full-width" [floatLabel]="floatLabel">
+    <mat-label>{{ label }}</mat-label>
     <input
       class="accounts-input"
       matInput
@@ -48,4 +48,3 @@
     <mat-spinner *ngIf="isLoading && !disabled" [diameter]="20" class="spinner"></mat-spinner>
   </mat-form-field>
 </div>
-

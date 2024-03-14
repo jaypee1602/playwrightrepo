@@ -8,6 +8,12 @@ export const getCostCentersState = createSelector(getEntityState, (state: Entity
 
 export const getCostCentersIsLoading = createSelector(getCostCentersState, (state) => state.isLoading);
 export const getCostCentersAll = createSelector(getCostCentersState, CostCentersSelectors.selectAll);
+export const getCostCenters1All = createSelector(getCostCentersAll, (costCenters) =>
+  costCenters.filter((costCenter) => costCenter.isCostCenter1),
+);
+export const getCostCenters2All = createSelector(getCostCentersAll, (costCenters) =>
+  costCenters.filter((costCenter) => !costCenter.isCostCenter1),
+);
 export const getCostCenters1byRefObjectId = (refObjectId) =>
   createSelector(getCostCentersAll, (costCenters) =>
     costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && costCenter.isCostCenter1),

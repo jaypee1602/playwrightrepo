@@ -1,49 +1,53 @@
 <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows
+       class="styled-table"
   [attr.aria-label]="'views.importDatev.ariaLabels.importContainersList' | translate">
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
-      <span translate>basicEntities.name</span>
+      <span class="table-labels" translate>views.importDatev.fileName</span>
     </th>
     <td mat-cell *matCellDef="let container">{{ container?.name }}</td>
   </ng-container>
 
-  <!-- Created Column -->
-  <ng-container matColumnDef="created">
-    <th mat-header-cell id="created" *matHeaderCellDef mat-sort-header>
-      <span translate>views.importDatev.importDate</span>
-    </th>
-    <td mat-cell *matCellDef="let container">{{ container?.created | localizedDate }}</td>
-  </ng-container>
-
   <!-- Mapping Column -->
   <ng-container matColumnDef="importMappingId">
-    <th mat-header-cell id="mapping" *matHeaderCellDef mat-sort-header>
-      <span translate>views.importDatev.mappingName</span>
+    <th mat-header-cell id="importMappingId" *matHeaderCellDef mat-sort-header>
+      <span class="table-labels" translate>views.importDatev.mappingNameTable</span>
     </th>
     <td mat-cell *matCellDef="let container">
       {{ container?.importMappingId | importMappingName : container.refObjectId | async }}
     </td>
   </ng-container>
 
-  <!-- Download Column -->
-  <ng-container matColumnDef="downloadColumn">
-    <th mat-header-cell id="downloadColumn" *matHeaderCellDef translate>actions.download</th>
+  <!-- service dates Column -->
+  <ng-container matColumnDef="serviceDates">
+    <th mat-header-cell id="serviceDates" *matHeaderCellDef>
+      <span class="table-labels" translate>views.importDatev.serviceDates</span>
+    </th>
     <td mat-cell *matCellDef="let container">
-      <button mat-icon-button (click)="startDownload(container)">
-        <mat-icon>cloud_download</mat-icon>
-      </button>
+      {{ container?.serviceDateStart | localizedDate }} - {{ container?.serviceDateEnd | localizedDate }}
     </td>
   </ng-container>
 
-  <!-- Delete Column -->
-  <ng-container matColumnDef="deleteColumn">
-    <th mat-header-cell id="deleteColumn" *matHeaderCellDef>
-      <span translate>actions.toRemove</span>
+  <!-- Created Column -->
+  <ng-container matColumnDef="created">
+    <th mat-header-cell id="created" *matHeaderCellDef mat-sort-header>
+      <span class="table-labels" translate>views.importDatev.creationDate</span>
     </th>
-    <td mat-cell *matCellDef="let container">
-      <button mat-icon-button (click)="onDeleteContainer(container)">
-        <mat-icon>delete</mat-icon>
+    <td mat-cell *matCellDef="let container">{{ container?.created | localizedDate }}</td>
+  </ng-container>
+
+  <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <th class="text-right" mat-header-cell id="actions" *matHeaderCellDef>
+      <span class="table-labels" translate>views.importDatev.actions</span>
+    </th>
+    <td class="text-right" mat-cell *matCellDef="let container">
+      <button class="btn icon-only icon-button-custom" mat-icon-button (click)="onDeleteContainer(container)">
+        <i class="mi-delete action-icons"></i>
+      </button>
+      <button class="btn icon-only icon-button-custom" mat-icon-button (click)="startDownload(container)">
+        <i class="mi-download action-icons"></i>
       </button>
     </td>
   </ng-container>

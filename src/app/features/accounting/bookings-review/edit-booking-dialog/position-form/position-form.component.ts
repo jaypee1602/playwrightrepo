@@ -298,8 +298,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     return paymentInstances.length
       ? paymentInstances.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
       : journalEntry
-      ? [journalEntry]
-      : [];
+        ? [journalEntry]
+        : [];
   }
 
   private onPositionsChanges(form: FormGroup): void {

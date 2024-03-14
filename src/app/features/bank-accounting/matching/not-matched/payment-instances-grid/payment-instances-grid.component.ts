@@ -86,7 +86,10 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
 
   readonly categories = Categories;
 
-  constructor(private utilsService: UtilsService, private store: Store<State>) {
+  constructor(
+    private utilsService: UtilsService,
+    private store: Store<State>,
+  ) {
     this.isLoading$ = this.store.select(getPaymentInstanceIsLoading);
   }
 

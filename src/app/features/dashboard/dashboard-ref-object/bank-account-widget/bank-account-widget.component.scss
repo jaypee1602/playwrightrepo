@@ -1,8 +1,7 @@
-:host ::ng-deep .mat-card-content {
+:host ::ng-deep .mat-mdc-card-content {
   max-height: 330px;
-  height: 270px;
+  height: 290px;
   overflow-y: auto;
-  padding-right: 5px;
 }
 
 :host {

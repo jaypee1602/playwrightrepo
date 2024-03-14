@@ -134,20 +134,22 @@ export class JournalEntriesEffects {
   JournalEntriesLoadPaginated$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoadPaginated),
-      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses }) => {
-        return this.journalEntriesApiService
-          .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses)
-          .pipe(
-            map(({ journalEntries, pageable }) => {
-              return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
-                journalEntries,
-                pageable,
-                date,
-              });
-            }),
-            catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
-          );
-      }),
+      mergeMap(
+        ({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses, sourceType }) => {
+          return this.journalEntriesApiService
+            .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses, sourceType)
+            .pipe(
+              map(({ journalEntries, pageable }) => {
+                return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
+                  journalEntries,
+                  pageable,
+                  date,
+                });
+              }),
+              catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
+            );
+        },
+      ),
     ),
   );
 
@@ -211,13 +213,13 @@ export class JournalEntriesEffects {
   updateJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntries),
-      switchMap(({ journalEntries, manualBooking }) =>
+      switchMap(({ journalEntries, dontFetchPaymentInstances }) =>
         this.journalEntriesApiService.updateJournalEntries(journalEntries).pipe(
           map((updatedJournalEntries) =>
             JournalEntriesActions.UpdateJournalEntriesSuccess({
               journalEntries: updatedJournalEntries,
               successMessage: this.translate.instant('views.notifications.journalEntryUpdateSuccess'),
-              manualBooking,
+              dontFetchPaymentInstances,
             }),
           ),
           catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),
@@ -229,8 +231,8 @@ export class JournalEntriesEffects {
   onUpdateJournalEntriesSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntriesSuccess),
-      mergeMap(({ journalEntries, manualBooking }) => {
-        if (!manualBooking) {
+      mergeMap(({ journalEntries, dontFetchPaymentInstances }) => {
+        if (!dontFetchPaymentInstances) {
           const action = paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
             informationUnitId: journalEntries[0]?.informationUnitId,
           });

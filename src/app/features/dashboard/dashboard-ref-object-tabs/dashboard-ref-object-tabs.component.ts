@@ -18,7 +18,10 @@ export class DashboardRefObjectTabsComponent implements OnInit {
 
   @Input() public refObjects: RefObject[];
 
-  constructor(private router: Router, private route: ActivatedRoute) {}
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {}
 
   public ngOnInit(): void {
     this.setSelectedTabIndex();

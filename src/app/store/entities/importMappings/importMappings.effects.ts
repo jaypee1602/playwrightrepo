@@ -49,7 +49,7 @@ export class ImportMappingsEffects {
   createImportMappingAndContainer$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.CreateImportMappingAndContainer),
-      switchMap(({ refObjectId, importMapping, s3FileId }) =>
+      switchMap(({ refObjectId, importMapping, s3FileId, serviceDateStart, serviceDateEnd, name }) =>
         this.refObjectsApiService.createImportMapping(importMapping).pipe(
           map((newImportMapping) => {
             this.store.dispatch(actions.CreateImportMappingSuccess({ importMapping: newImportMapping }));
@@ -57,6 +57,9 @@ export class ImportMappingsEffects {
               refObjectId,
               importMappingId: newImportMapping?.id,
               s3FileId,
+              serviceDateStart,
+              serviceDateEnd,
+              name,
             });
           }),
           catchError((error) => of(actions.CreateImportMappingFail({ error }))),

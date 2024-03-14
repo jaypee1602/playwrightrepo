@@ -5,7 +5,9 @@
     accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
     (changeFiles)="onSelectFiles($event)"
     [filesState]="filesState"
-    [compressImages]="compressImages">
+    [compressImages]="compressImages"
+  >
+    {{ 'views.dialogues.uploadDialogue.supportedFormats' | translate }}
   </do-upload-zone>
 
   <do-categories-select-container
@@ -17,7 +19,10 @@
   <do-ref-object-select-container
     appearance="outline"
     [isEmptyValue]="true"
-    (selectRefObject)="onSelectRefObject($event)">
+    (selectRefObject)="onSelectRefObject($event)"
+    [forceFloatLabel]="true"
+    floatLabel="auto"
+  >
   </do-ref-object-select-container>
 
   <do-financial-assets-select
@@ -42,6 +47,8 @@
     appearance="outline"
     [displayCashBooks]="true"
     (selectPaymentAccount)="onSelectPaymentAccount($event)"
+    [forceFloatLabel]="true"
+    floatLabel="auto"
     [limitByRefObject]="selectedRefObject?.id">
   </do-payment-method-select-container>
 </div>

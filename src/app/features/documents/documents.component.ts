@@ -1,23 +1,26 @@
-import { routesList } from '@app/shared/constants';
-import { ActivatedRoute, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
-import { MatDialog } from '@angular/material/dialog';
-import { getCategoriesAll } from '@app/store/entities/categories';
-import { InfoUnitSummaryService } from '@app/shared/services/local';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import {
   ALL_CATEGORIES_NAME,
+  Categories,
   CategoriesCount,
   Category,
   DocumentCounts,
+  FinancialAsset,
   InformationUnit,
+  LoadInfoUnitsParams,
   State,
 } from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { GeneralApiService } from '@app/shared/services/api';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { InfoUnitSummaryService } from '@app/shared/services/local';
+import { getCategoriesAll } from '@app/store/entities/categories';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable, combineLatest, filter } from 'rxjs';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -34,8 +37,6 @@ export class DocumentsComponent implements OnInit {
 
   informationUnits: InformationUnit[] = [];
 
-  filteredInfoUnits: InformationUnit[];
-
   isLoading$: Observable<boolean>;
 
   selectedCategory: Category;
@@ -44,9 +45,23 @@ export class DocumentsComponent implements OnInit {
 
   documentCounts: DocumentCounts;
 
+  public financialAssets: FinancialAsset[] = [];
+
+  private infoUnitsFilterValues = {};
+
+  get getSelectedCategory(): Categories {
+    const getCategoryNameFromUrl = this.route.snapshot?.paramMap?.get('category')?.toUpperCase();
+    return Categories[getCategoryNameFromUrl];
+  }
+
+  get categoryIsValid(): boolean {
+    const getCategoryNameFromUrl = this.route.snapshot?.paramMap?.get('category')?.toUpperCase();
+
+    return Boolean(this.getSelectedCategory) || getCategoryNameFromUrl?.toUpperCase() === this.allCatName;
+  }
+
   constructor(
     private router: Router,
-    private dialog: MatDialog,
     private store: Store<State>,
     private route: ActivatedRoute,
     private translateService: TranslateService,
@@ -54,16 +69,24 @@ export class DocumentsComponent implements OnInit {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private generalApiService: GeneralApiService,
+    private financialAssetFacadeService: FinancialAssetsFacadeService,
   ) {
     this.isLoading$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.infoUnitFacadeService
-      .getInfoUnits()
+
+    combineLatest([
+      this.infoUnitFacadeService.getInfoUnits(),
+      this.financialAssetFacadeService.getFinanceAssets(),
+    ])
       .pipe(untilDestroyed(this))
-      .subscribe((infoUnits) => {
+      .subscribe(([infoUnits, finAssets]) => {
         this.informationUnits = infoUnits;
+        this.financialAssets = finAssets;
+
         if (this.selectedCategory) {
           this.selectCategory(this.selectedCategory, false);
         }
+
+        this.getFinancialAssetNameForInfoUnit();
       });
 
     this.route.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -81,6 +104,30 @@ export class DocumentsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.getInfoUnits();
+    this.financialAssetFacadeService.fetchFinancialAssets();
+    this.watchCategories();
+  }
+
+  getDocumentCounts(): void {
+    this.generalApiService.getDocumentCounts().valueChanges.subscribe((res) => {
+      this.documentCounts = res.data.documentCounts;
+      this.getInfoUnitsCount();
+    });
+  }
+
+  private getFinancialAssetNameForInfoUnit(): void {
+    this.informationUnits = this.informationUnits.map((infoUnit) => {
+      return {
+        ...infoUnit,
+        financialAssetName:
+          this.financialAssets.find((financialAsset) => financialAsset?.id === infoUnit?.financialAssetId)
+            ?.name || '-',
+      };
+    });
+  }
+
+  private watchCategories(): void {
     this.store
       .select(getCategoriesAll)
       .pipe(untilDestroyed(this))
@@ -97,13 +144,6 @@ export class DocumentsComponent implements OnInit {
       });
   }
 
-  getDocumentCounts(): void {
-    this.generalApiService.getDocumentCounts().valueChanges.subscribe((res) => {
-      this.documentCounts = res.data.documentCounts;
-      this.getInfoUnitsCount();
-    });
-  }
-
   getInfoUnitsCount(): void | CategoryAugmented {
     this.categories = this.categories.map((item: CategoryAugmented) => ({
       ...item,
@@ -115,12 +155,12 @@ export class DocumentsComponent implements OnInit {
   selectCategory(category?: Category, setUrl = true): void {
     this.selectedCategory = category;
     if (setUrl) {
-      this.router.navigate([routesList.archive, category.name.toLowerCase()]);
+      this.infoUnitsFilterValues = {};
+      this.router.navigate([routesList.documents, category.name.toLowerCase()], {
+        queryParams: this.route.snapshot.queryParams,
+        queryParamsHandling: 'merge',
+      });
     }
-    this.filteredInfoUnits =
-      category.name === this.allCatName
-        ? this.informationUnits
-        : this.informationUnits.filter((item) => item.category === category.name);
   }
 
   onDisplaySummary(infoUnit: InformationUnit): void {
@@ -128,5 +168,95 @@ export class DocumentsComponent implements OnInit {
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnit.id);
     }
     this.infoUnitSummaryService.openSummaryDialog(infoUnit);
+  }
+
+  public onPaginate({
+    currentPageNumber,
+    pageSize,
+    sortProperty,
+    sortDirection,
+  }: {
+    currentPageNumber: number;
+    pageSize: number;
+    sortProperty: string;
+    sortDirection: string;
+  }) {
+    const params = { ...this.route.snapshot.queryParams };
+    params.currentPageNumber = currentPageNumber;
+    params.pageSize = pageSize;
+    if (sortDirection) {
+      params.sort = `${sortProperty},${sortDirection}`;
+    } else {
+      params.sort = '';
+    }
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: params,
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  private returnFormattedArrayFromsString(value: string): (number | string)[] {
+    return value
+      ?.split(',')
+      ?.map((item) => (!isNaN(Number(item.trim())) ? Number(item.trim()) : item.trim()));
+  }
+
+  private readFiltersFromQueryParams(): void {
+    const pageSize = this.route.snapshot?.queryParamMap?.get('pageSize') || '10';
+    const pageNumber = this.route.snapshot?.queryParamMap?.get('currentPageNumber') || '0';
+    const financialAssetId = this.route.snapshot?.queryParamMap?.get('financialAssetId');
+    const refObjectId = this.route.snapshot?.queryParamMap?.get('refObjectId');
+    const status = this.route.snapshot?.queryParamMap?.get('status');
+    const partnerId = this.route.snapshot?.queryParamMap?.get('partnerId');
+    const sort = this.route.snapshot?.queryParamMap?.get('sort');
+    const category = this.getSelectedCategory;
+
+    this.infoUnitsFilterValues = {
+      page: pageNumber,
+      size: pageSize,
+      financialAssetId: this.returnFormattedArrayFromsString(financialAssetId),
+      refObjectId: this.returnFormattedArrayFromsString(refObjectId),
+      status: this.returnFormattedArrayFromsString(status),
+      partnerId: this.returnFormattedArrayFromsString(partnerId),
+      category,
+      sort,
+    };
+  }
+
+  private fetchInfoUnitsWithCategoryName(): void {
+    this.readFiltersFromQueryParams();
+
+    if (this.categoryIsValid) {
+      this.infoUnitFacadeService.loadInfoUnits({ ...this.infoUnitsFilterValues });
+    } else {
+      this.selectedCategory = null;
+    }
+  }
+
+  public onFilterSelect(infoUnitParams: LoadInfoUnitsParams): void {
+    const filterValuesToString = {};
+    Object.keys(infoUnitParams).forEach((key) => {
+      filterValuesToString[key] = infoUnitParams[key]?.toString() || null;
+    });
+
+    this.router.navigate([], {
+      queryParams: filterValuesToString,
+      queryParamsHandling: 'merge',
+      relativeTo: this.route,
+    });
+  }
+
+  private getInfoUnits(): void {
+    this.fetchInfoUnitsWithCategoryName();
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        filter((event) => event instanceof NavigationEnd),
+      )
+      .subscribe(() => {
+        this.fetchInfoUnitsWithCategoryName();
+      });
   }
 }

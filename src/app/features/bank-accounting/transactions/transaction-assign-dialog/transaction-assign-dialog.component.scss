@@ -1,4 +1,5 @@
 .transaction {
+  min-height: 200px;
 
   &-form_title {
     font-weight: normal;
@@ -14,6 +15,7 @@
     font-size: 12px;
     gap: 8px;
     color: #022624;
+    font-family: "EuclidSquareMediumWebS", sans-serif;
 
     &_title  {
       color: #022624;

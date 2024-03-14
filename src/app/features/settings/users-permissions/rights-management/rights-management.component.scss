@@ -10,7 +10,7 @@
 }
 
 .user-roles-title {
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
   color: #022624;
   font-size: 16px;
   line-height: 16px;
@@ -19,7 +19,7 @@
 }
 
 .user-roles-text {
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   color: #364040;
   font-size: 12px;
   font-weight: 400;
@@ -34,20 +34,20 @@
 }
 
 do-ref-object-select-container::ng-deep {
-  .mat-form-field {
+  .mat-mdc-form-field {
     font-size: 14px;
     line-height: 25px;
 
-    .mat-form-field-outline-start {
+    .mdc-notched-outline__leading {
       border-radius: 28px 0 0 28px;
       min-width: 40px;
     }
 
-    .mat-form-field-outline-end {
+    .mdc-notched-outline__trailing {
       border-radius: 0 28px 28px 0;
     }
 
-    .mat-form-field-flex {
+    .mat-mdc-form-field-flex {
       padding: 0 1em 0 1em;
     }
 
@@ -56,15 +56,15 @@ do-ref-object-select-container::ng-deep {
       font-size: 16px;
     }
 
-    .mat-date-range-input-separator {
+    .mat-mdc-date-range-input-separator {
       visibility: hidden;
     }
 
-    .mat-form-field-suffix {
+    .mat-mdc-form-field-suffix {
       top: 0;
     }
 
-    .mat-date-range-input-start-wrapper {
+    .mat-mdc-date-range-input-start-wrapper {
       input::placeholder {
         color: #364040;
       }
@@ -80,12 +80,11 @@ do-ref-object-select-container::ng-deep {
 .users {
   width: 34%;
   padding: 32px;
-  border-right: 1px solid #B2BFBF;
+  border-right: 1px solid #b2bfbf;
   max-height: calc(100vh - 360px);
   overflow: auto;
   padding-bottom: 0px;
   position: relative;
-
 
   &.disabled-border {
     border-right-color: rgb(178, 191, 191, 0.7);
@@ -121,7 +120,6 @@ do-ref-object-select-container::ng-deep {
   margin-bottom: 64px;
 }
 
-
 .bank-permissions {
   position: relative;
   & > .disabled-bg {
@@ -135,7 +133,7 @@ do-ref-object-select-container::ng-deep {
 
 .users-title {
   color: #022624;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
   font-size: 16px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -144,7 +142,7 @@ do-ref-object-select-container::ng-deep {
 
 .users-text {
   color: #364040;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 12px;
   font-style: normal;
   line-height: 20px;
@@ -160,6 +158,7 @@ do-ref-object-select-container::ng-deep {
   display: flex;
   gap: 16px;
   width: 90%;
+  align-items: center;
   @media (max-width: 1366px) {
     max-width: 70%;
   }
@@ -174,8 +173,8 @@ do-ref-object-select-container::ng-deep {
   justify-content: center;
   align-items: center;
 
-  &>.initials-text {
-    font-family: "EuclidSquareBoldWebS", sans-serif;
+  & > .initials-text {
+    font-family: 'EuclidSquareBoldWebS', sans-serif;
     font-size: 11px;
     line-height: 20px;
     letter-spacing: 0.2px;
@@ -189,9 +188,9 @@ do-ref-object-select-container::ng-deep {
   gap: 4px;
   width: 90%;
 
-  &>p {
+  & > p {
     margin-bottom: 0;
-    font-family: "EuclidSquareRegularWebS", sans-serif;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
     font-size: 14px;
     line-height: 16px;
     letter-spacing: 0.2px;
@@ -202,7 +201,7 @@ do-ref-object-select-container::ng-deep {
     }
 
     &.user-email {
-      color: #5C7372;
+      color: #5c7372;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -225,19 +224,18 @@ do-ref-object-select-container::ng-deep {
   border-radius: 8px;
   width: 100%;
 
-
   &:hover {
-    background-color: #F0F2F2;
+    background-color: #f0f2f2;
   }
 
   &.selected {
-    background-color: #D2D9D9;
+    background-color: #d2d9d9;
 
-    &>.item-actions {
+    & > .item-actions {
       display: flex;
       justify-content: flex-end;
 
-      &>.close-button {
+      & > .close-button {
         display: inline-block;
       }
     }
@@ -245,13 +243,13 @@ do-ref-object-select-container::ng-deep {
 }
 
 .custom-add-button {
-  border-color: #B2BFBF;
+  border-color: #b2bfbf;
   padding: 8px 16px;
 }
 
 .permissions-title {
   color: #022624;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
   font-size: 16px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -266,7 +264,7 @@ do-ref-object-select-container::ng-deep {
   gap: 4px;
 
   &:not(:last-child) {
-    border-bottom: 1px solid #B2BFBF;
+    border-bottom: 1px solid #b2bfbf;
   }
 }
 
@@ -279,12 +277,11 @@ do-ref-object-select-container::ng-deep {
     flex-direction: column;
     align-items: flex-start;
   }
-
 }
 
 .permission-item-title {
   color: #022624;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -293,7 +290,7 @@ do-ref-object-select-container::ng-deep {
 
 .permission-item-description {
   color: #657373;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 12px;
   line-height: 20px;
   letter-spacing: 0.2px;
@@ -301,8 +298,8 @@ do-ref-object-select-container::ng-deep {
 }
 
 .permission-item-amount {
-  color: #1A7157;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  color: #1a7157;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -324,24 +321,24 @@ do-ref-object-select-container::ng-deep {
 .toggle-text {
   display: flex;
   width: 32px;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 14px;
   line-height: 24px;
   letter-spacing: 0.1px;
 }
 
 .no-banks-text {
-  color: #5C7372;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  color: #5c7372;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
   letter-spacing: 0.2px;
 
-  &>.no-banks-link {
+  & > .no-banks-link {
     cursor: pointer;
-    color: #5C7372;
-    font-family: "EuclidSquareRegularWebS", sans-serif;
+    color: #5c7372;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 22px;
@@ -360,3 +357,4 @@ do-ref-object-select-container::ng-deep {
   opacity: 0.7;
   z-index: 99;
 }
+

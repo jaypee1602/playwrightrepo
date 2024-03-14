@@ -15,7 +15,10 @@ export class ViewJournalEntryDialogComponent {
 
   journalEntry$: Observable<JournalEntry>;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public transaction: Transaction, private store: Store<State>) {
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public transaction: Transaction,
+    private store: Store<State>,
+  ) {
     this.isLoadingJournalEntry$ = store.select(getIsLoadingAssignedJournalEntry);
     if (transaction?.transactionAssign) {
       this.getJournalEntry(transaction.transactionAssign);

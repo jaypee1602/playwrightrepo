@@ -70,7 +70,7 @@ describe('AccountsSelectComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mdc-list-item__primary-text'));
     expect(matOptions.length).toEqual(1);
 
     const optionToClick = matOptions[0].nativeElement;

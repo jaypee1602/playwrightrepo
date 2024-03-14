@@ -1,31 +1,38 @@
+<h1 translate>costCenters.newCostCenter</h1>
 <div class="row">
   <div [formGroup]="formGroup" class="col-sm-12">
-    <div class="row">
+    <div class="form-fields row">
       <div class="col-sm-6">
-        <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
           <mat-label translate>basicEntities.name</mat-label>
           <input formControlName="name" matInput [placeholder]="'basicEntities.name' | translate" />
         </mat-form-field>
       </div>
       <div class="col-sm-6">
-        <mat-form-field appearance="outline" class="full-width-field">
+        <mat-form-field appearance="outline" class="styled-field full-width">
           <mat-label translate>views.costCenter.datevReference</mat-label>
           <input formControlName="datevReference" matInput
             [placeholder]="'views.costCenter.datevReference' | translate" />
         </mat-form-field>
       </div>
+      <div class="col-sm-12">
+        <do-messages
+          style="margin-bottom: 20px;"
+          *ngIf="_costCenter?.archived"
+          [messageType]="MessageTypes.Success"
+          [withIcon]="true"
+          [title]="'costCenters.notification2Title' | translate"
+          [description]="'costCenters.notification2Text' | translate "
+        ></do-messages>
+        <do-messages
+          *ngIf="_costCenter?.archived"
+          [messageType]="MessageTypes.Success"
+          [withIcon]="true"
+          [title]="'costCenters.notification3Title' | translate"
+          [description]="'costCenters.notification3Text' | translate "
+        ></do-messages>
+      </div>
     </div>
-  </div>
-  <div class="col-sm-12 no-label-mt" *ngIf="!formGroup.controls.id.value">
-    <mat-radio-group [(ngModel)]="isCostCenter1" class="radio-group"
-      [attr.aria-label]="'settings.ariaLabels.selectOption' | translate" color="primary">
-      <mat-radio-button [value]="true">
-        <span translate>views.costCenter.costCenter</span> 1
-      </mat-radio-button>
-      <mat-radio-button [value]="false">
-        <span translate>views.costCenter.costCenter</span> 2
-      </mat-radio-button>
-    </mat-radio-group>
   </div>
 </div>
 
@@ -33,17 +40,17 @@
   <span translate>views.costCenter.alreadyExist</span>
 </div>
 
-<div class="form-buttons">
-  <teal-button *ngIf="!formGroup.controls.id.value" class="add-partner" type="button" size="medium"
-    buttonClass="primary" [text]="'actions.createAlias' | translate" [disabled]="!formGroup.valid || isNameExist"
-    (buttonClickHandler)="onUpsertCostCenter()">
-  </teal-button>
-  <ng-container *ngIf="formGroup.controls.id.value">
-    <teal-button type="button" size="medium" buttonClass="secondary" [text]="'actions.cancel' | translate"
-      (buttonClickHandler)="onResetForm()">
-    </teal-button>
-    <teal-button type="button" size="medium" buttonClass="primary" [text]="'actions.save' | translate"
-      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist" (buttonClickHandler)="onUpsertCostCenter()">
-    </teal-button>
-  </ng-container>
+<div class="actions-wrapper">
+  <button
+          mat-dialog-close
+          mat-stroked-button
+          color="secondary"
+  >{{ 'actions.cancel' | translate }}</button>
+  <button
+          mat-dialog-close
+          mat-raised-button
+          color="primary"
+          [disabled]="!formGroup.valid || isNameExist"
+          (click)="onUpsertCostCenter()"
+  >{{ 'actions.save' | translate }}</button>
 </div>

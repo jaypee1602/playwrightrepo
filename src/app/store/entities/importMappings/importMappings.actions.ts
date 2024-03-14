@@ -49,7 +49,14 @@ export const DeleteImportMappingFail = createAction(
 
 export const CreateImportMappingAndContainer = createAction(
   '[ImportMappings/JournalEntryImportContainers APIs] Create Import Mapping And Container',
-  props<{ refObjectId: number; importMapping: Partial<ImportMapping>; s3FileId?: number }>(),
+  props<{
+    refObjectId: number;
+    importMapping: Partial<ImportMapping>;
+    s3FileId?: number;
+    serviceDateStart: string;
+    serviceDateEnd: string;
+    name: string;
+  }>(),
 );
 
 export const ImportMappingsActions = {

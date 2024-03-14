@@ -1,6 +1,6 @@
-<form [formGroup]="dateForm">
+<form [formGroup]="dateForm" class="outline-rounded-mat-mdc-form-field">
   <span class="date-item">
-    <mat-form-field class="date-field styled-field" appearance="outline">
+    <mat-form-field class="date-field styled-field filter" appearance="outline">
       <mat-select (selectionChange)="selectDateType($event.value)" formControlName="dateType">
         <mat-option *ngFor="let date of dateTypes" [value]="date.id">
            <span translate>{{date.name}}</span>
@@ -9,7 +9,7 @@
     </mat-form-field>
   </span>
   <span class="date-item">
-    <mat-form-field class="date-field styled-field" appearance="outline">
+    <mat-form-field class="date-field styled-field filter" appearance="outline">
       <mat-date-range-input [rangePicker]="picker">
         <input
           matStartDate

@@ -92,7 +92,10 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
-  constructor(private formBuilder: FormBuilder, private partnerService: PartnerService) {
+  constructor(
+    private formBuilder: FormBuilder,
+    private partnerService: PartnerService,
+  ) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
 
@@ -149,7 +152,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     }
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.filter(
-      (item: PaymentInstance) => (item.status as PaymentInstance) !== this.paymentStatusTypes.paymentIn,
+      (item: PaymentInstance) => (item.status as PaymentStatus) !== this.paymentStatusTypes.paymentIn,
     ).length;
     return numSelected === numRows;
   }
@@ -169,7 +172,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
       this.selection.clear();
     } else {
       const filteredData = this.dataSource.data.filter(
-        (item: PaymentInstance) => (item.status as PaymentInstance) !== this.paymentStatusTypes.paymentIn,
+        (item: PaymentInstance) => (item.status as PaymentStatus) !== this.paymentStatusTypes.paymentIn,
       );
       this.selection.select(...filteredData);
       this.selection.selected.forEach((item) => {

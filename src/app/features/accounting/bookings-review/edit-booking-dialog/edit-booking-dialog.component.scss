@@ -1,6 +1,6 @@
 do-booking-status-header {
   height: 40px;
-  background-color: #D8E5E5;
+  margin-bottom: 20px;
 }
 mat-dialog-content {
   display: flex;
@@ -49,8 +49,6 @@ mat-dialog-content {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    padding: 0 16px 0 0;
   }
 }
-
-
-
