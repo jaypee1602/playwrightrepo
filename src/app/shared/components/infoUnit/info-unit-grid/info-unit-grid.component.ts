@@ -34,7 +34,7 @@ interface FilterValue {
   [FilterNames.partnerId]?: number[];
   [FilterNames.refObjectId]?: number[];
   [FilterNames.userId]?: number[];
-  [FilterNames.statusId]?: number[];
+  [FilterNames.status]?: number[];
   [FilterNames.toDate]?: number[];
   [FilterNames.fromDate]?: number[];
 }
@@ -93,7 +93,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
     [FilterNames.partnerId]: [],
     [FilterNames.refObjectId]: [],
     [FilterNames.userId]: [],
-    [FilterNames.statusId]: [],
+    [FilterNames.status]: [],
   };
 
   selectedPartnerId: number;
@@ -293,10 +293,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   handleRoute(): void {
-    if (this.route.snapshot.queryParams.statusId) {
-      const filterName = FilterNames.statusId;
+    if (this.route.snapshot.queryParams.status) {
+      const filterName = FilterNames.status;
       const params = [];
-      this.route.snapshot.queryParams.statusId.split(',').forEach((x) => {
+      this.route.snapshot.queryParams.status.split(',').forEach((x) => {
         params.push({ id: x });
       });
       this.handleFilter(params, filterName);

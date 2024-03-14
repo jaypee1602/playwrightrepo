@@ -2,28 +2,28 @@
 
 exports[`ButtonComponent should match snapshot color param passed 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
   color={[Function String]}
   tooltips={[Function Object]}
-  translate={[Function TranslateService]}
+  translate={[Function _TranslateService]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable mat-accent"
+    class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-mdc-button-base mat-accent"
     mat-icon-button=""
+    mat-ripple-loader-centered=""
+    mat-ripple-loader-class-name="mat-mdc-button-ripple"
+    mat-ripple-loader-uninitialized=""
   >
     <span
-      class="mat-button-wrapper"
-    >
-      <i
-        class="mi-undefined"
-      />
-    </span>
-    <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
-      matripple=""
+      class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+    />
+    <i
+      class="mi-undefined"
     />
     <span
-      class="mat-button-focus-overlay"
+      class="mat-mdc-focus-indicator"
+    />
+    <span
+      class="mat-mdc-button-touch-target"
     />
   </button>
 </do-button>
@@ -31,30 +31,31 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
 
 exports[`ButtonComponent should match snapshot when disabled 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
   color={[Function String]}
   disabled={[Function Boolean]}
   tooltips={[Function Object]}
-  translate={[Function TranslateService]}
+  translate={[Function _TranslateService]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable mat-button-disabled"
+    class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base"
     disabled="true"
     mat-icon-button=""
+    mat-ripple-loader-centered=""
+    mat-ripple-loader-class-name="mat-mdc-button-ripple"
+    mat-ripple-loader-disabled=""
+    mat-ripple-loader-uninitialized=""
   >
     <span
-      class="mat-button-wrapper"
-    >
-      <i
-        class="mi-undefined"
-      />
-    </span>
-    <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
-      matripple=""
+      class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+    />
+    <i
+      class="mi-undefined"
     />
     <span
-      class="mat-button-focus-overlay"
+      class="mat-mdc-focus-indicator"
+    />
+    <span
+      class="mat-mdc-button-touch-target"
     />
   </button>
 </do-button>
@@ -62,29 +63,29 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
 
 exports[`ButtonComponent should match snapshot with known type 1`] = `
 <do-button
-  __ngContext__={[Function Number]}
   color={[Function String]}
   tooltips={[Function Object]}
-  translate={[Function TranslateService]}
+  translate={[Function _TranslateService]}
   type={[Function String]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+    class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base"
     mat-icon-button=""
+    mat-ripple-loader-centered=""
+    mat-ripple-loader-class-name="mat-mdc-button-ripple"
+    mat-ripple-loader-uninitialized=""
   >
     <span
-      class="mat-button-wrapper"
-    >
-      <i
-        class="mi-comment"
-      />
-    </span>
-    <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
-      matripple=""
+      class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"
+    />
+    <i
+      class="mi-comment"
     />
     <span
-      class="mat-button-focus-overlay"
+      class="mat-mdc-focus-indicator"
+    />
+    <span
+      class="mat-mdc-button-touch-target"
     />
   </button>
 </do-button>

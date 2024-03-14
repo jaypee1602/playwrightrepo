@@ -39,7 +39,9 @@ export class CostCenter1Component implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((costCenters) => {
         this.costCenters1 = costCenters.filter((costCenter) => !costCenter.belongsToFinancialAsset);
-        this.financialAssets = costCenters.filter((costCenter) => costCenter.belongsToFinancialAsset);
+        this.financialAssets = costCenters
+          .filter((costCenter) => costCenter.belongsToFinancialAsset)
+          .filter((item) => !item.archived);
       });
   }
 

@@ -10,7 +10,7 @@
           <i class="mi-user"></i>
           <span>{{user.firstName}} {{user.lastName}}</span>
         </div>
-        <mat-form-field class="selector full-width-field" hideRequiredMarker [floatLabel]="true" appearance="outline">
+        <mat-form-field class="selector styled-field full-width" hideRequiredMarker [floatLabel]="true" appearance="outline">
           <mat-label translate>wizard.step3.selectLabel</mat-label>
           <mat-select multiple [(value)]="listedData[i]" (selectionChange)="setPaymentAccountsToUser($event?.value, user.id)">
             <mat-option

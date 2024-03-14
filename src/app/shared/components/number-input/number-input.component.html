@@ -1,6 +1,7 @@
-<mat-form-field [floatLabel]="floatLabel" [appearance]="appearance">
-  <mat-label>{{label}}</mat-label>
+<mat-form-field class="styled-field full-width" [appearance]="appearance">
+  <mat-label *ngIf="floatLabel">{{ label }}</mat-label>
   <input
+    placeholder="{{ !floatLabel ? label : '' }}"
     matInput
     doCommaToDecimal
     maxInputValue

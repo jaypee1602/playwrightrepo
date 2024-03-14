@@ -6,12 +6,19 @@
   ::ng-deep .mat-card-header .mat-card-title {
     margin-bottom: 0;
   }
+  ::ng-deep .mat-mdc-table {
+    table-layout: fixed;
+  }
+  .col-sm-3 {
+    max-width: fit-content !important;
+  }
 }
 
 .cost-centers-wrapper {
   background: white;
   width: 100%;
   padding: 15px;
+  border-radius: 0 8px 8px 8px;
 }
 
 

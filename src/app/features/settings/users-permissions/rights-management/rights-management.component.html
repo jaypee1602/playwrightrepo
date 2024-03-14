@@ -15,12 +15,13 @@
         [confirmationIsRequired]="!permissionsNotChanged"
         [autoSelectLastUsed]="true"
         appearance="outline"
+        filter="true"
       >
       </do-ref-object-select-container>
     </div>
 
     <div class="users-info">
-      
+
       <div class="users" [ngClass]="{'disabled-border': !selectedRefObjectId}">
         <div *ngIf="!selectedRefObjectId" class="disabled-bg"></div>
 
@@ -58,14 +59,12 @@
             userRights.addUser
           </button>
         </div> -->
-
       </div>
 
       <div class="roles">
         <div *ngIf="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin" class="disabled-bg"></div>
 
         <div class="access-rights">
-
           <h3 class="permissions-title" translate>userRights.accessRights</h3>
 
           <div class="permisions-list">
@@ -97,7 +96,6 @@
           <h3 class="permissions-title" translate>userRights.readPermissionsForBankAccounts</h3>
 
           <div class="permisions-list">
-            
             <ng-container *ngIf="filterPaymentAccounts?.length; else noPaymentAccounts">
               <div *ngFor="let account of filterPaymentAccounts" class="permission-item">
                 <div class="permission-item-texts">
@@ -129,9 +127,7 @@
                 >userRights.importNewBanksText</a>
               </p>
             </ng-template>
-
           </div>
-
         </div>
         <div class="sticky-button-wrapper">
           <button

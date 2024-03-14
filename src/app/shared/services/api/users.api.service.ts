@@ -10,7 +10,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class UsersApiService {
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+  ) {}
 
   getAllUsers(): Observable<User[]> {
     return this.http.get(environment.api().usersApi).pipe(map((data: { users: User[] }) => data.users));

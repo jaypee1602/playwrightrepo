@@ -1,69 +1,69 @@
 <div>
-<form
+  <form
   libReactiveFormGroup
   [formGroup]="form"
   (ngSubmit)="onFormSubmit()">
-  <ng-container
+    <ng-container
     libReactiveFormGroup
     formArrayName="positions">
-    <form
-      libReactiveFormGroup
-      *ngFor="let position of positions; let i = index"
-      [formGroupName]="i"
-      class="position-form">
-      <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
-        <button mat-raised-button
+      <form
+        libReactiveFormGroup
+        *ngFor="let position of positions; let i = index"
+        [formGroupName]="i"
+        class="position-form">
+        <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
+          <button mat-raised-button
           type="button"
           (click)="onRemovePosition(position, i)"
         >
-          <i class="mi-delete"></i>
-        </button>
-      </div>
-      <div class="row no-gutters">
-        <div class="col-sm-4">
-          <input
+            <i class="mi-delete"></i>
+          </button>
+        </div>
+        <div class="row no-gutters">
+          <div class="col-sm-4">
+            <input
             [hidden]="true"
             type="number"
             libReactiveInput
             formControlName="id">
-          <input
-            [hidden]="true"
-            type="text"
-            libReactiveInput
-            formControlName="sourceType"
-            [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+            <input
+              [hidden]="true"
+              type="text"
+              libReactiveInput
+              formControlName="sourceType"
+              [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
                   value: this.sourceType }">
-          <input type="number"
+            <input type="number"
             [hidden]="true"
             libReactiveInput
             formControlName="paymentInstanceId">
-          <do-accounts-select
-            *ngIf="isReversed"
-            libReactiveInput
-            [formGroup]="form?.controls?.positions?.controls[i]"
-            formControlName="gegenKonto"
-            [isDisabled]="isSourceTypeMatching(i)"
-            [accounts]="accounts"
-            [groupAccountsByRefObjectType]="refObjectType"
-            [label]="'journalEntry.account' | translate"
-            required>
-          </do-accounts-select>
-          <do-accounts-select
-            *ngIf="!isReversed"
-            libReactiveInput
-            [formGroup]="form?.controls?.positions?.controls[i]"
-            formControlName="konto"
-            [isDisabled]="isSourceTypeMatching(i)"
-            [accounts]="accounts"
-            [groupAccountsByRefObjectType]="refObjectType"
-            [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
-            [label]="'journalEntry.account' | translate"
-            required>
-          </do-accounts-select>
-        </div>
-        <div class="col-sm-8">
-          <div class="row no-gutters">
-            <div class="col-sm-9"
+            <do-accounts-select
+              *ngIf="isReversed"
+              libReactiveInput
+              [formGroup]="form?.controls?.positions?.controls[i]"
+              formControlName="gegenKonto"
+              [isDisabled]="isSourceTypeMatching(i)"
+              [accounts]="accounts"
+              [groupAccountsByRefObjectType]="refObjectType"
+              [label]="'journalEntry.account' | translate"
+              required>
+            </do-accounts-select>
+            <do-accounts-select
+              *ngIf="!isReversed"
+              libReactiveInput
+              [formGroup]="form?.controls?.positions?.controls[i]"
+              formControlName="konto"
+              [isDisabled]="isSourceTypeMatching(i)"
+              [accounts]="accounts"
+              [groupAccountsByRefObjectType]="refObjectType"
+              [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
+              [label]="'journalEntry.account' | translate"
+              required>
+            </do-accounts-select>
+          </div>
+          <div class="col-sm-8">
+            <div class="row no-gutters">
+              <div class="col-sm-9"
               *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-accounts-select
                   libReactiveInput
@@ -75,7 +75,7 @@
                 </do-accounts-select>
               </div>
 
-            <div class="col-sm-3"
+              <div class="col-sm-3"
                 [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-number-input
                   [hidden]="isSourceTypeMatching(i)"
@@ -89,158 +89,158 @@
                   (input)="changeBetrag($event.target.value, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                 </do-number-input>
               </div>
-            <ng-container>
-              <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
-                <do-tax-accounts-select
-                  [hidden]="isSourceTypeMatching(i)"
-                  libReactiveInput
-                  formControlName="taxBookingAccountId"
-                  [taxGroupType]="isIncomingInvoice?
+              <ng-container>
+                <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
+                  <do-tax-accounts-select
+                    [hidden]="isSourceTypeMatching(i)"
+                    libReactiveInput
+                    formControlName="taxBookingAccountId"
+                    [taxGroupType]="isIncomingInvoice?
                     taxAccountGroupType.INCOMING
                     : taxAccountGroupType.OUTGOING"
-                  [label]="('journalEntry.vat' | translate) + '%' + '*'"
-                  [refObjectType]="refObjectType"
-                  (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
-                </do-tax-accounts-select>
-              </div>
-              <div class="col-sm-3"
-                [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
-                <do-number-input
-                  [hidden]="isSourceTypeMatching(i)"
-                  libReactiveInput
-                  [decimal]="true"
-                  [label]="'journalEntry.ust2' | translate"
-                  class="full-width-field no-wrap"
-                  formControlName="ust"
-                  [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO"
-                  (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
-                </do-number-input>
-              </div>
-              <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
-                <do-number-input
-                  libReactiveInput
-                  class="full-width-field"
-                  [label]="(isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ?
+                    [label]="('journalEntry.vat' | translate) + '%' + '*'"
+                    [refObjectType]="refObjectType"
+                    (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  </do-tax-accounts-select>
+                </div>
+                <div class="col-sm-3"
+                  [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
+                  <do-number-input
+                    [hidden]="isSourceTypeMatching(i)"
+                    libReactiveInput
+                    [decimal]="true"
+                    [label]="'journalEntry.ust2' | translate"
+                    class="full-width-field no-wrap"
+                    formControlName="ust"
+                    [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO"
+                    (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  </do-number-input>
+                </div>
+                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
+                  <do-number-input
+                    libReactiveInput
+                    class="full-width-field"
+                    [label]="(isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ?
                     'journalEntry.amountWithoutTaxes' :
                     'journalEntry.Net') | translate"
-                  formControlName="netto"
-                  [decimal]="true"
-                  required
-                  [disabled]="isSourceTypeMatching(i)"
-                  (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
-                </do-number-input>
-              </div>
-            </ng-container>
-          </div>
-        </div>
-        <div
-          *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls)"
-          class="col-sm-10 mb-3">
-          <div class="row no-gutters">
-            <div class="brutto-calculation-error">
-              <i class="mi-warning"></i>
-              <p translate>infoUnit.bruttoCalculationError</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="options"
-        [hidden]="sourceType === sourceTypes.MANUAL_BOOKING || isSourceTypeMatching(i)">
-        <mat-checkbox
-          #isRecurringToggle
-          libReactiveInput
-          disableRipple
-          color="primary"
-          formControlName="isRecurring"
-          [disableControl]="position">
-          <span translate>labels.recurring</span>
-        </mat-checkbox>
-      </div>
-      <div>
-        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
-          <div class="col-sm-6">
-            <do-month-select
-              libReactiveFormGroup
-              formGroupName="preliminaryVatReturnDate"
-              (dateChange)="handleVatReturnDateChange($event, i, true);"
-              [formGroup]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate"
-              [monthPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
-              [yearPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
-            </do-month-select>
-          </div>
-          <div class="col-sm-6">
-            <div class="row no-gutters">
-              <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
-                  <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
-                  <input
-                    matInput
-                    [matDatepicker]="serviceDateStartPickerJE"
-                    placeholder="tt.mm.jjjj"
-                    formControlName="serviceDateStart"
-                    libReactiveInput
+                    formControlName="netto"
+                    [decimal]="true"
                     required
-                    [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                      value: form?.controls?.positions?.controls[0]?.controls?.serviceDateStart?.value }">
-                  <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
-                  <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
-                </mat-form-field>
-              </div>
-              <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
-                  <mat-label translate>journalEntry.serviceDateEnd</mat-label>
-                  <input
-                    matInput
-                    [matDatepicker]="serviceDateEndPickerJE"
-                    placeholder="tt.mm.jjjj"
-                    formControlName="serviceDateEnd"
-                    libReactiveInput
-                    >
-                  <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
-                  <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
-                </mat-form-field>
+                    [disabled]="isSourceTypeMatching(i)"
+                    (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  </do-number-input>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+          <div
+            *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls)"
+            class="col-sm-10 mb-3">
+            <div class="row no-gutters">
+              <div class="brutto-calculation-error">
+                <i class="mi-warning"></i>
+                <p translate>infoUnit.bruttoCalculationError</p>
               </div>
             </div>
           </div>
         </div>
-        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
-          <div class="col-sm-6">
-            <do-cost-centers-select
-              [costCenters1]="costCenters1"
-              [costCenters2]="costCenters2"
-              [formGroup]="form?.controls?.positions?.controls[i]">
-            </do-cost-centers-select>
+        <div class="options"
+        [hidden]="sourceType === sourceTypes.MANUAL_BOOKING || isSourceTypeMatching(i)">
+          <mat-checkbox
+            #isRecurringToggle
+            libReactiveInput
+            disableRipple
+            color="primary"
+            formControlName="isRecurring"
+            [disableControl]="position">
+            <span translate>labels.recurring</span>
+          </mat-checkbox>
+        </div>
+        <div>
+          <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
+            <div class="col-sm-6">
+              <do-month-select
+                libReactiveFormGroup
+                formGroupName="preliminaryVatReturnDate"
+                (dateChange)="handleVatReturnDateChange($event, i, true);"
+                [formGroup]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate"
+                [monthPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
+                [yearPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
+              </do-month-select>
+            </div>
+            <div class="col-sm-6">
+              <div class="row no-gutters">
+                <div class="col-sm-6">
+                  <mat-form-field appearance="outline" class="styled-field full-width-field" hideRequiredMarker>
+                    <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="serviceDateStartPickerJE"
+                      placeholder="tt.mm.jjjj"
+                      formControlName="serviceDateStart"
+                      libReactiveInput
+                      required
+                      [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                        value: form?.controls?.positions?.controls[0]?.controls?.serviceDateStart?.value }">
+                    <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
+                    <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-6">
+                  <mat-form-field appearance="outline" class="styled-field full-width-field">
+                    <mat-label translate>journalEntry.serviceDateEnd</mat-label>
+                    <input
+                      matInput
+                      [matDatepicker]="serviceDateEndPickerJE"
+                      placeholder="tt.mm.jjjj"
+                      formControlName="serviceDateEnd"
+                      libReactiveInput
+                    >
+                    <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
+                    <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="col-sm-6">
-            <div class="row no-gutters">
-              <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
-                  <mat-label translate>journalEntry.bookingNote</mat-label>
-                  <input
+          <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
+            <div class="col-sm-6">
+              <do-cost-centers-select
+                [costCenters1]="costCenters1"
+                [costCenters2]="costCenters2"
+                [formGroup]="form?.controls?.positions?.controls[i]">
+              </do-cost-centers-select>
+            </div>
+            <div class="col-sm-6">
+              <div class="row no-gutters">
+                <div class="col-sm-6">
+                  <mat-form-field appearance="outline" class="styled-field full-width-field">
+                    <mat-label translate>journalEntry.bookingNote</mat-label>
+                    <input
                     libReactiveInput
                     matInput
                     formControlName="bookingNote">
-                </mat-form-field>
-              </div>
-              <div class="col-sm-6">
-                <mat-form-field appearance="outline" class="full-width-field">
-                  <mat-label translate>journalEntry.bookingNote2</mat-label>
-                  <input libReactiveInput
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-6">
+                  <mat-form-field appearance="outline" class="styled-field full-width-field">
+                    <mat-label translate>journalEntry.bookingNote2</mat-label>
+                    <input libReactiveInput
                     matInput
                     formControlName="belegfeld2">
-                </mat-form-field>
+                  </mat-form-field>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
-            <div class="row no-gutters">
+            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
+              <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline">
                   <mat-label translate>journalEntry.quotaSummary</mat-label>
                   <mat-select
                     libReactiveInput
                     formControlName="vatType"
                     [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                    value: form?.controls?.positions?.controls[0]?.controls?.vatType?.value }">
+                      value: form?.controls?.positions?.controls[0]?.controls?.vatType?.value }">
                     <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                       {{quota.name}}
                     </mat-option>
@@ -249,140 +249,140 @@
                 <ng-container *ngIf="form.value?.positions[i].vatType === 'QUOTA' && taxQuotaPercentageArray[i]">
                   <span class="quote-amount-info">  {{taxQuotaPercentageArray[i]}}% tax quota was applied </span>
                 </ng-container>
+              </div>
+            </div>
+          </div>
+          <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
+            <div [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
+              <mat-form-field
+                appearance="outline"
+                class="full-width-field"
+                hideRequiredMarker
+                [hidden]="true">
+                <mat-label translate>journalEntry.documentDate</mat-label>
+                <input
+                  matInput
+                  placeholder="tt.mm.jjjj"
+                  libReactiveInput
+                  formControlName="documentDate"
+                  [matDatepicker]="documentDatePicker"
+                  [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                  value: documentDate }"
+                  required>
+                <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker #documentDatePicker></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div
+              [hidden]="true"
+              [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
+              <mat-form-field class="full-width-field" appearance="outline" >
+                <mat-label translate>journalEntry.currency</mat-label>
+                <mat-select
+                  #lb="libReactiveInput"
+                  libReactiveInput
+                  formControlName="currency"
+                  [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
+                value: currency }"
+                  required>
+                  <mat-option *ngFor="let currency of currencyList"
+                  [value]="currency.value">
+                    {{currency.name}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
             </div>
           </div>
         </div>
-        <div class="row no-gutters" [hidden]="isSourceTypeMatching(i)">
-          <div [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
-            <mat-form-field
-              appearance="outline"
-              class="full-width-field"
-              hideRequiredMarker
-              [hidden]="true">
-              <mat-label translate>journalEntry.documentDate</mat-label>
-              <input
-                matInput
-                placeholder="tt.mm.jjjj"
+        <ng-container *ngIf="isRecurringToggle._checked && !position?.id">
+          <div class="row no-gutters">
+            <div class="col-sm-3">
+              <mat-form-field class="full-width-field" appearance="outline">
+                <mat-label translate>journalEntry.period</mat-label>
+                <mat-select
+                  libReactiveInput
+                  formControlName="period"
+                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
+                  <mat-option value="MONTH"><span translate>time.monthly</span></mat-option>
+                  <mat-option value="QUARTER"><span translate>time.quarterly</span></mat-option>
+                  <mat-option value="HALF_YEAR"><span translate>time.halfYearly</span></mat-option>
+                  <mat-option value="YEAR"><span translate>time.yearly</span></mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <do-number-input
                 libReactiveInput
-                formControlName="documentDate"
-                [matDatepicker]="documentDatePicker"
-                [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                  value: documentDate }"
-                required>
-              <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
-              <mat-datepicker #documentDatePicker></mat-datepicker>
-            </mat-form-field>
-          </div>
-          <div
-            [hidden]="true"
-            [class]="sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4': 'col-sm-6'">
-            <mat-form-field class="full-width-field" appearance="outline" >
-              <mat-label translate>journalEntry.currency</mat-label>
-              <mat-select
-                #lb="libReactiveInput"
-                libReactiveInput
-                formControlName="currency"
-                [prefillValue]="{formGroup: form?.controls?.positions?.controls[i],
-                value: currency }"
-                required>
-                <mat-option *ngFor="let currency of currencyList"
-                  [value]="currency.value">
-                  {{currency.name}}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        </div>
-      </div>
-      <ng-container *ngIf="isRecurringToggle._checked && !position?.id">
-        <div class="row no-gutters">
-          <div class="col-sm-3">
-            <mat-form-field class="full-width-field" appearance="outline">
-              <mat-label translate>journalEntry.period</mat-label>
-              <mat-select
-                libReactiveInput
-                formControlName="period"
+                class="full-width-field"
+                [label]="'journalEntry.recurrences'  | translate"
+                [decimal]="true"
+                formControlName="recurrences"
                 [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                <mat-option value="MONTH"><span translate>time.monthly</span></mat-option>
-                <mat-option value="QUARTER"><span translate>time.quarterly</span></mat-option>
-                <mat-option value="HALF_YEAR"><span translate>time.halfYearly</span></mat-option>
-                <mat-option value="YEAR"><span translate>time.yearly</span></mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-          <div class="col-sm-3">
-            <do-number-input
-              libReactiveInput
-              class="full-width-field"
-              [label]="'journalEntry.recurrences'  | translate"
-              [decimal]="true"
-              formControlName="recurrences"
-              [removedFormGroup]="form?.controls?.positions?.controls[i]">
-            </do-number-input>
-        </div>
-        <div class="col-sm-2">
-          <mat-form-field
+              </do-number-input>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field
             appearance="outline"
             class="full-width-field">
-            <mat-label translate>journalEntry.dueDate</mat-label>
-            <input
-              libReactiveInput
-              matInput
-              [matDatepicker]="executionDate"
-              placeholder="tt.mm.jjjj"
-              formControlName="executionDate"
-              [removedFormGroup]="form?.controls?.positions?.controls[i]">
-            <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
-            <mat-datepicker #executionDate></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-2">
-          <mat-form-field appearance="outline" class="full-width-field">
-            <mat-label translate>journalEntry.serviceDateStart</mat-label>
-            <input
-              matInput
-              [matDatepicker]="scheduledServiceDateStart"
-              placeholder="tt.mm.jjjj"
-              libReactiveInput
-              formControlName="scheduledServiceDateStart"
-              [removedFormGroup]="form?.controls?.positions?.controls[i]">
-            <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
-            <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-2">
-          <mat-form-field appearance="outline" class="full-width-field">
-            <mat-label translate>journalEntry.serviceDateEnd</mat-label>
-            <input
-              matInput
-              [matDatepicker]="scheduledServiceDateEnd"
-              placeholder="tt.mm.jjjj"
-              formControlName="scheduledServiceDateEnd"
-              libReactiveInput
-              [removedFormGroup]="form?.controls?.positions?.controls[i]">
-            <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
-            <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
-          </mat-form-field>
-        </div>
-       </div>
-      </ng-container>
-    </form>
-  </ng-container>
-</form>
+                <mat-label translate>journalEntry.dueDate</mat-label>
+                <input
+                  libReactiveInput
+                  matInput
+                  [matDatepicker]="executionDate"
+                  placeholder="tt.mm.jjjj"
+                  formControlName="executionDate"
+                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
+                <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
+                <mat-datepicker #executionDate></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field appearance="outline" class="full-width-field">
+                <mat-label translate>journalEntry.serviceDateStart</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="scheduledServiceDateStart"
+                  placeholder="tt.mm.jjjj"
+                  libReactiveInput
+                  formControlName="scheduledServiceDateStart"
+                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
+                <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
+                <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field appearance="outline" class="full-width-field">
+                <mat-label translate>journalEntry.serviceDateEnd</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="scheduledServiceDateEnd"
+                  placeholder="tt.mm.jjjj"
+                  formControlName="scheduledServiceDateEnd"
+                  libReactiveInput
+                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
+                <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
+                <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
+              </mat-form-field>
+            </div>
+          </div>
+        </ng-container>
+      </form>
+    </ng-container>
+  </form>
 
-<hr/>
+  <hr/>
 
-<button mat-raised-button
-  type="button"
-  (click)="onAddPosition()"
-  [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
-  <i class="mi-add"></i>
+  <button mat-raised-button
+    type="button"
+    (click)="onAddPosition()"
+    [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
+    <i class="mi-add"></i>
     {{'views.bookingReview.editBookingDialog.addPosition' | translate }}
-</button>
+  </button>
 
-<do-calculation-component
-  *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.paid"
-  [sourceType]="sourceType"
-  [editBookingDialogData]="editBookingDialogData">
-</do-calculation-component>
+  <do-calculation-component
+    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.paid"
+    [sourceType]="sourceType"
+    [editBookingDialogData]="editBookingDialogData">
+  </do-calculation-component>
 </div>

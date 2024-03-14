@@ -15,7 +15,7 @@
   </ul>
   <div class="comment-form">
     <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
-    <mat-form-field class="full-width-field" appearance="outline">
+    <mat-form-field class="styled-field full-width" appearance="outline">
       <mat-label>
         {{comments.length ? ('views.dialogues.commentDialog.addComent'  | translate ): 'views.dialogues.commentDialog.title' | translate}}
       </mat-label>

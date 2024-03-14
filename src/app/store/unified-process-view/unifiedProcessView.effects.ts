@@ -65,5 +65,8 @@ export class UnifiedProcessViewEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private informationUnitsApiService: InformationUnitsApiService) {}
+  constructor(
+    private actions$: Actions,
+    private informationUnitsApiService: InformationUnitsApiService,
+  ) {}
 }

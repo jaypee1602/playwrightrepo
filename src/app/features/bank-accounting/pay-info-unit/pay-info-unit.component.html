@@ -1,4 +1,4 @@
-<teal-side-sheet [isOpen]="true" [sideSheetWidth]="25" sideMode="side">
+<teal-side-sheet class="pay-info-unit" [isOpen]="true" [sideSheetWidth]="25" sideMode="side">
   <ng-container class="teal-content">
     <div class="column-head column-head-md">
       <h4 translate>views.payInfoUnit.title</h4>
@@ -8,6 +8,7 @@
         <div class="col-sm-3">
           <do-ref-object-select-container
             [autoSelectLastUsed]="true"
+            [forceFloatLabel]="true"
             (selectRefObject)="onSelectRefObject($event)"
           >
           </do-ref-object-select-container>

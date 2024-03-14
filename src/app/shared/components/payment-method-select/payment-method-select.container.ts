@@ -6,7 +6,7 @@ import { Store } from '@ngrx/store';
 import { getFilteredPayments, getPaymentsAll } from '@app/store/entities/payments';
 import { CashBooksActions, getCashBooksAll } from '@app/store/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { MatFormFieldAppearance } from '@angular/material/form-field';
+import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
 @UntilDestroy()
@@ -26,6 +26,10 @@ export class PaymentMethodSelectContainer {
   @Input() disabled: boolean;
 
   @Input() tooltip: string;
+
+  @Input() floatLabel: FloatLabelType;
+
+  @Input() forceFloatLabel: boolean;
 
   @Input() limitByRefObject: number;
 
@@ -50,7 +54,10 @@ export class PaymentMethodSelectContainer {
 
   @ViewChild(PaymentMethodSelectComponent) public paymentMethodSelectComponent: PaymentMethodSelectComponent;
 
-  constructor(private fb: FormBuilder, private store: Store<State>) {
+  constructor(
+    private fb: FormBuilder,
+    private store: Store<State>,
+  ) {
     this.getBankAccounts();
     this._formGroup = this.fb.group({
       paymentAccount: [''],

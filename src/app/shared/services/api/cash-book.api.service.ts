@@ -10,7 +10,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class CashBookApiService {
-  constructor(private http: HttpClient, private storeService: LocalStoreService) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: LocalStoreService,
+  ) {}
 
   getCashBooks(): Observable<CashBook[]> {
     return this.http

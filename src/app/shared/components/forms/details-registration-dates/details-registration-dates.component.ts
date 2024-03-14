@@ -75,7 +75,10 @@ export class DetailsRegistrationDatesComponent
     formStatus: boolean;
   }>();
 
-  constructor(public formService: FormService, private utilsService: UtilsService) {
+  constructor(
+    public formService: FormService,
+    private utilsService: UtilsService,
+  ) {
     super(formService);
   }
 

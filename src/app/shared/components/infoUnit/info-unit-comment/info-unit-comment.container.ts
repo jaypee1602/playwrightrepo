@@ -23,7 +23,10 @@ export class InfoUnitCommentContainer {
 
   comments$: Observable<InformationUnitComment[]>;
 
-  constructor(private dialog: MatDialog, private readonly store: Store<State>) {
+  constructor(
+    private dialog: MatDialog,
+    private readonly store: Store<State>,
+  ) {
     this.comments$ = this.store.select(getComments);
   }
 
