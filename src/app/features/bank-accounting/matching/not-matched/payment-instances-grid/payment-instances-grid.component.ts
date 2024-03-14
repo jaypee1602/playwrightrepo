@@ -18,11 +18,18 @@ import { Store } from '@ngrx/store';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
-  @Input() set paymentInstances(paymentsInstance: PaymentInstance[]) {
-    if (paymentsInstance) {
-      this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
-      this.reSelectTable(paymentsInstance);
+  @Input() set paymentInstances(paymentInstancesInput: PaymentInstance[]) {
+    if (!paymentInstancesInput || paymentInstancesInput.length === 0) {
+      this.isDisplayed = false;
+      this.dataSource = new MatTableDataSource<PaymentInstance>([]);
+      return;
     }
+
+    const filteredPaymentInstances = paymentInstancesInput.filter((instance) => instance.paid);
+    this.isDisplayed = filteredPaymentInstances.length > 0;
+    this.dataSource = new MatTableDataSource<PaymentInstance>(filteredPaymentInstances);
+
+    this.reSelectTable(filteredPaymentInstances);
   }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number>();
@@ -75,6 +82,8 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
   public pageSizeOptions: number[] = [10, 20];
 
   public isLoading$: Observable<boolean> = null;
+
+  public isDisplayed = false;
 
   readonly categories = Categories;
 

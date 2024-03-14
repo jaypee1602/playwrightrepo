@@ -9,6 +9,7 @@
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: graphql url after delete workspace from localStorage [WEB-525]
 - feat: redesign & display financial assets on the cost centers page [WEB-376]
+- fix: matching: document that's marked as not paid is not removed from table [WEB-531]
 - feat: fix UI issues according to new material version [WEB-543]
 - fix: wizard: issue after importing banks [WEB-556]
 - code reliability: fixed Bugs for code with Rating below B
