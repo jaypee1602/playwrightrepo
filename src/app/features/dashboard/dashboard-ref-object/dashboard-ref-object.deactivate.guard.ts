@@ -1,13 +1,7 @@
-import { Injectable } from '@angular/core';
-import { CanDeactivate } from '@angular/router';
+import { inject } from '@angular/core';
 import { HttpCancelService } from '@app/shared/services/local/http-cancel.service';
 
-@Injectable({ providedIn: 'root' })
-export class DashboardRefObjectDeactivateGuard implements CanDeactivate<boolean> {
-  constructor(private httpCancelService: HttpCancelService) {}
-
-  public canDeactivate(): boolean {
-    this.httpCancelService.cancelPendingRequests();
-    return true;
-  }
-}
+export const DashboardRefObjectDeactivateGuard = (httpCancelService = inject(HttpCancelService)) => {
+  httpCancelService.cancelPendingRequests();
+  return true;
+};
