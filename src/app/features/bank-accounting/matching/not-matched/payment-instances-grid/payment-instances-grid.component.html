@@ -1,6 +1,7 @@
 <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 <ng-container *ngIf="isDisplayed">
-<table mat-table
+ <div class="table-wrapper">
+  <table mat-table
        matSort
        [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
        [dataSource]="dataSource"
@@ -105,4 +106,5 @@
     [pageSizeOptions]="pageSizeOptions"
     class="styled-paginator">
   </mat-paginator>
+</div>
 </ng-container>

@@ -14,6 +14,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   disabled="false"
   errorMatcher={[Function Object]}
   errorState="false"
+  floatLabel={[Function Boolean]}
   focused="false"
   id={[Function String]}
   label=""
