@@ -306,6 +306,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   ) {
     this.dialogRef = this.dialog.open(FinancialAssetsImageCropperComponent, {
       width: '500px',
+      maxWidth: '500px',
       data: {
         profilePictureUrl: imageUrl,
         selectedAsset: this.selectedAsset,
