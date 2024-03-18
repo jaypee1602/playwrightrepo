@@ -21,6 +21,7 @@
   [description]="'costCenters.notification1Text' | translate "
 ></do-messages>
 <do-cost-centers-grid
+  class="cost-center-grid"
   [costCenters]="financialAssets"
   [isFinancial]="true"
   (selectForEdit)="onEditCostCenter($event, true)"

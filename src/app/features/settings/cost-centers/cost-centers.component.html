@@ -12,7 +12,7 @@
       </do-ref-object-select-container>
     </div>
   </div>
-  <div *ngIf="!(isLoading$ | async)">
+  <div *ngIf="!(isLoading$ | async)" class="tab-content-wrap">
 
     <ul class="nav-bar">
       <li [routerLink]="['/',routesList.settings, routesList.costCenters, routesList.costCenter1]"
