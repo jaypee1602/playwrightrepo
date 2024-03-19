@@ -1,7 +1,7 @@
 :host {
   .column {
-    max-height: calc(100% - 78px);
     height: fit-content;
+    max-height: calc(100% - 78px);
   }
 }
 
@@ -25,7 +25,6 @@
 }
 
 .transactions-list {
-  max-height: 580px;
   padding-right: 1px;
   min-width: 100%;
 }
