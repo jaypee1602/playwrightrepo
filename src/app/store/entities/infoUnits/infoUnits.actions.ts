@@ -42,7 +42,7 @@ export const InfoUnitStatusBumped = createAction(
 
 export const loadInfoUnitById = createAction(
   '[InformationUnits API] Load InfoUnit',
-  props<{ infoUnitId: number }>(),
+  props<{ infoUnitId: number | string }>(),
 );
 
 export const loadInfoUnitByIdSuccess = createAction(

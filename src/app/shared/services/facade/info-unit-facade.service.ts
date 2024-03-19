@@ -78,7 +78,7 @@ export class InfoUnitFacadeService {
     });
   }
 
-  public loadInfoUnitById(infoUnitId: number): void {
+  public loadInfoUnitById(infoUnitId: number | string): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnitById({ infoUnitId }));
   }
 

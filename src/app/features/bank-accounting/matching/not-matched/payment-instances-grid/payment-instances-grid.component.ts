@@ -1,15 +1,13 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { Categories, Paging, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
-import { merge, Observable, Subject } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { MatSort } from '@angular/material/sort';
-import { UtilsService } from '@app/shared/services/local';
-import { tap } from 'rxjs/operators';
-import { MatPaginator } from '@angular/material/paginator';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { Categories, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
+import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
 import { getPaymentInstanceIsLoading } from '@app/store/entities/paymentInstance';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
+import { Observable, Subject } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -17,7 +15,7 @@ import { Store } from '@ngrx/store';
   templateUrl: './payment-instances-grid.component.html',
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
-export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
+export class PaymentInstancesGridComponent implements OnInit {
   @Input() set paymentInstances(paymentInstancesInput: PaymentInstance[]) {
     if (!paymentInstancesInput || paymentInstancesInput.length === 0) {
       this.isDisplayed = false;
@@ -31,11 +29,13 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     this.reSelectTable(filteredPaymentInstances);
   }
 
-  @Output() public notPaidPaymentInstance = new EventEmitter<number>();
+  @Output() public notPaidPaymentInstance = new EventEmitter<number | string>();
 
   @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
   @Output() displaySummary = new EventEmitter();
+
+  @Input() public pageInfo: PageInfo;
 
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
@@ -45,22 +45,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     }
   }
 
-  @Input() set paging(paging: Paging) {
-    if (paging) {
-      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
-    }
-  }
-
-  @Output() paginate = new EventEmitter<{
-    page: number;
-    size: number;
-    sortProperty: string;
-    sortDirection: string;
-  }>();
-
-  @ViewChild(MatSort) sort: MatSort;
-
-  @ViewChild(MatPaginator) paginator: MatPaginator;
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   public displayedColumns: string[];
 
@@ -72,14 +57,6 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
 
   public positiveAmount: boolean;
 
-  public length: number;
-
-  public pageSize = 20;
-
-  public pageIndex: number;
-
-  public pageSizeOptions: number[] = [10, 20];
-
   public isLoading$: Observable<boolean> = null;
 
   public isDisplayed = false;
@@ -89,6 +66,8 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
   constructor(
     private utilsService: UtilsService,
     private store: Store<State>,
+    private partnerService: PartnerService,
+    private infoUnitService: InfoUnitService,
   ) {
     this.isLoading$ = this.store.select(getPaymentInstanceIsLoading);
   }
@@ -99,31 +78,26 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     this.selection = new SelectionModel<PaymentInstance>(true, []);
   }
 
-  ngAfterViewInit() {
-    merge(this.sort.sortChange, this.paginator.page)
-      .pipe(
-        untilDestroyed(this),
-        tap(() => {
-          this.paginate.emit({
-            page: this.paginator.pageIndex,
-            size: this.paginator.pageSize,
-            sortProperty: this.sort.active,
-            sortDirection: this.sort.direction,
-          });
-        }),
-      )
-      .subscribe();
-  }
-
   public toggle(row: PaymentInstance): void {
-    if (!this.isRowDisabled(row.informationUnitCategory)) {
+    if (!this.isRowDisabled(row.document.category)) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
       if (this.selection.selected.length !== 0) {
-        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.informationUnitCategory);
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.document.category);
       }
     }
+  }
+
+  public getCategoryNumber(paymentInstance: PaymentInstance): string | number {
+    return this.infoUnitService.isCategoryContract(paymentInstance.document.category)
+      ? paymentInstance.document.contractNumber
+      : paymentInstance.document.invoiceNumber;
+  }
+
+  public getPartnerNameById(partnerId: string): string {
+    const partner = this.partnerService.getPartnerByID(partnerId);
+    return partner?.company || '';
   }
 
   public reSelectTable(payments: PaymentInstance[]) {
@@ -140,7 +114,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     }
   }
 
-  public onNotPaidPaymentInstance(id: number): void {
+  public onNotPaidPaymentInstance(id: number | string): void {
     this.notPaidPaymentInstance.emit(id);
   }
 
@@ -148,17 +122,11 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     return ['select', 'partnerCompany', 'purpose', 'dueDate', 'category', 'type', 'totalDueAmount', 'action'];
   }
 
-  public setPagination(length: number, pageIndex: number, pageSize: number): void {
-    this.length = length;
-    this.pageIndex = pageIndex;
-    this.pageSize = pageSize;
+  public onDisplaySummary(documentId: string): void {
+    this.displaySummary.emit(documentId);
   }
 
-  public onDisplaySummary(paymentInstance: PaymentInstance): void {
-    this.displaySummary.emit(paymentInstance);
-  }
-
-  public isRowDisabled(category: string) {
+  public isRowDisabled(category: Categories) {
     if (this.selection.selected.length !== 0) {
       return this.positiveAmount
         ? this.utilsService.isCategoryNegativeAmount(category)
@@ -167,7 +135,7 @@ export class PaymentInstancesGridComponent implements OnInit, AfterViewInit {
     return false;
   }
 
-  public isNegativeAmount(informationUnitCategory) {
-    return this.utilsService.isNegativeAmount(informationUnitCategory);
+  public isNegativeAmount(documentCategory) {
+    return this.utilsService.isNegativeAmount(documentCategory);
   }
 }

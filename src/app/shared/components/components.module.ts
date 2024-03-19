@@ -19,6 +19,7 @@ import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { TealUIModule } from '@teal-ui';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { NgChartsModule } from 'ng2-charts';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -33,6 +34,7 @@ import { DocumentActivitiesComponent } from './document-activities/document-acti
 import { DashboardChartWidgetComponent } from './dashboard-chart-widget/dashboard-chart-widget.component';
 import { TooltipComponent } from './tooltip/tooltip.component';
 import { MessagesComponent } from './messages/messages.component';
+import { GraphqlPaginatorComponent } from './graphql-paginator/graphql-paginator.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -48,6 +50,7 @@ const COMPONENTS_TO_EXPORT = [
   DocumentActivitiesComponent,
   DashboardChartWidgetComponent,
   MessagesComponent,
+  GraphqlPaginatorComponent,
 ];
 
 @NgModule({
@@ -74,6 +77,7 @@ const COMPONENTS_TO_EXPORT = [
     PipesModule,
     TealUIModule,
     MatExpansionModule,
+    MatPaginatorModule,
   ],
 })
 export class ComponentsModule {}
