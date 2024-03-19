@@ -22,7 +22,10 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class PaymentInstanceApiService {
-  constructor(private http: HttpClient, private apollo: Apollo) {}
+  constructor(
+    private http: HttpClient,
+    private apollo: Apollo,
+  ) {}
 
   public getPaymentInstances(): Observable<PaymentInstance[]> {
     return this.http
