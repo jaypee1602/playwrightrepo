@@ -1,5 +1,8 @@
 <div [ngClass]="{'row': isHorizontalFields}" *ngIf="_formGroup && !filter" [formGroup]="_formGroup">
-  <div [ngClass]="{'col-sm-6': isHorizontalFields && !onlyCategory, 'col-sm-12': onlyCategory, 'col-sm-12': workflow && !subCategories?.length, 'padded-l-8': workflow}">
+  <div [ngClass]="{'col-sm-6': isHorizontalFields && !onlyCategory,
+ 'col-sm-12': onlyCategory,
+ 'col-sm-12': workflow && !subCategories?.length,
+ 'padded-l-8': workflow}">
     <mat-form-field class="styled-field full-width" hideRequiredMarker [floatLabel]="floatLabel" appearance="outline">
       <mat-label>{{title ? title : 'views.categorySelect.categoryLabel' | translate}}</mat-label>
       <mat-select #categorySelect
