@@ -6,6 +6,7 @@ export interface Category {
 }
 
 export enum Categories {
+  UPLOADED = 'UPLOADED',
   INCOMING_INVOICE = 'INCOMING_INVOICE',
   OUTGOING_INVOICE = 'OUTGOING_INVOICE',
   COST_CONTRACT = 'COST_CONTRACT',

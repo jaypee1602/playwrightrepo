@@ -390,7 +390,7 @@ export class UtilsService {
     return null;
   }
 
-  public isCategoryNegativeAmount(category: string) {
+  public isCategoryNegativeAmount(category: Categories) {
     return category === Categories.COST_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 

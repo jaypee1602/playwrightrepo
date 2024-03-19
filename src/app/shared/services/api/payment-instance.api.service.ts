@@ -8,13 +8,24 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
+import {
+  PageInfo,
+  PageType,
+  PaymentInstanceConnection,
+  PaymentInstanceEdge,
+} from '@app/shared/grapql/graphql-types';
+import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
+import { Apollo } from 'apollo-angular';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PaymentInstanceApiService {
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private apollo: Apollo,
+  ) {}
 
   public getPaymentInstances(): Observable<PaymentInstance[]> {
     return this.http
@@ -184,9 +195,40 @@ export class PaymentInstanceApiService {
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
   }
 
-  public notPayPaymentInstance(paymentInstanceId: number): Observable<PaymentInstance> {
+  public notPayPaymentInstance(paymentInstanceId: number | string): Observable<PaymentInstance> {
     return this.http
       .delete(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}/pay`, {})
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
+  }
+
+  public getPaymentInstancesPaginationGraphql(
+    unitId: number,
+    cursor: string = null,
+    pageType: PageType = PageType.Next,
+  ): Observable<{ paymentInstances: PaymentInstance[]; pageInfo: PageInfo }> {
+    return this.apollo
+      .query<{ paymentInstances: PaymentInstanceConnection }>({
+        query: PAYMENT_INSTANCES_QUERY,
+        variables: {
+          input: {
+            unitId,
+            pageContext: {
+              pageSize: 20,
+              cursor,
+              pageType,
+            },
+          },
+        },
+      })
+      .pipe(
+        map((response) => {
+          return {
+            paymentInstances: response?.data?.paymentInstances?.edges?.map(
+              (edge: PaymentInstanceEdge) => edge.node,
+            ),
+            pageInfo: response?.data?.paymentInstances?.pageInfo,
+          };
+        }),
+      );
   }
 }

@@ -5,13 +5,14 @@
     <div class="column-body has-table info-units-list">
       <do-payment-instances-grid
         class="table-component"
-        *ngIf="(paymentInstances$ | async).length"
-        [paging]="pagination$ | async"
+        *ngIf="(paymentInstancesData$ | async)?.paymentInstances?.length"
+        [pageInfo]="(paymentInstancesData$ | async)?.pageInfo"
+        [pageSize]="pageSize"
         [clearSelection]="matchingMediatorService?.clearSelection$"
-        [paymentInstances]="paymentInstances$ | async"
+        [paymentInstances]="(paymentInstancesData$ | async)?.paymentInstances"
         (selectPaymentInstances)="onSelectPaymentInstances($event)"
         (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
-        (paginate)="onPaginate($event)"
+        (pageChange)="fetchPaymentInstances($event)"
         (displaySummary)="onDisplaySummary($event)">
       </do-payment-instances-grid>
       <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
@@ -40,7 +41,7 @@
       (click)="onMatching(matchings)"
       [disabled]="!(paymentInstancesId?.length && transactionIds?.length) ||
       paymentInstancesAmount < transactionsAmount ||
-      (utilsService.isCategoryNegativeAmount(selectedPaymentInstances[0].informationUnitCategory) ===
+      (utilsService.isCategoryNegativeAmount(selectedPaymentInstances[0].document?.category) ===
       selectedTransactions[0].amount > 0)">
       <span translate>views.matching.createMatching</span>
     </button>

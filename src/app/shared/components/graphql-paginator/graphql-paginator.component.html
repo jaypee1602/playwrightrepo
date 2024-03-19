@@ -1,0 +1,16 @@
+<div class="paginator-wrapper">
+  <mat-paginator
+    hidePageSize
+    class="mat-paginator-sticky styled-paginator hide-action-arrows">
+  </mat-paginator>
+
+  <div class="paginator-custom-arrows">
+    <button [ngClass]="{'disabled': !pageInfo?.hasPreviousPage}" (click)="pageInfo?.hasPreviousPage && previousPage()">
+      <i class="mi-chevron-left arrow"></i>
+    </button>
+
+    <button [ngClass]="{'disabled': !pageInfo?.hasNextPage}" (click)="pageInfo?.hasNextPage && nextPage()">
+      <i class="mi-chevron-right arrow"></i>
+    </button>
+  </div>
+</div>
