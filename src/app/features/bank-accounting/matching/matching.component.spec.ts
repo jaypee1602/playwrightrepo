@@ -1,23 +1,24 @@
-import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import { TransactionsModule } from '@app/features/bank-accounting/transactions/transactions.module';
-import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
-import { MatDialogModule } from '@angular/material/dialog';
-import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
-import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/store';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.module';
-import { HttpClientModule } from '@angular/common/http';
-import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
-import { SharedTestModule } from '@app/shared/shared.module';
-import { TranslateModule } from '@ngx-translate/core';
+import { HttpClientModule } from '@angular/common/http';
+import { MatDialogModule } from '@angular/material/dialog';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterModule } from '@angular/router';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
-import { TealUIModule } from '@teal-ui';
+import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.module';
+import { TransactionsModule } from '@app/features/bank-accounting/transactions/transactions.module';
+import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { TransactionAssignsGridComponent } from './transaction-assign/transaction-assigns-grid/transaction-assigns-grid.component';
+import { SharedTestModule } from '@app/shared/shared.module';
+import * as fromStore from '@app/store';
+import { StoreModule } from '@ngrx/store';
+import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { MatchingComponent } from './matching.component';
+import { TransactionAssignsGridComponent } from './transaction-assign/transaction-assigns-grid/transaction-assigns-grid.component';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -34,6 +35,7 @@ describe('MatchingComponent', () => {
         NoopAnimationsModule,
         RefObjectSelectModule,
         TransactionsModule,
+        ApolloTestingModule,
         PaymentMethodSelectModule,
         InfoUnitGridModule,
         StoreModule.forRoot(fromStore.reducers, {

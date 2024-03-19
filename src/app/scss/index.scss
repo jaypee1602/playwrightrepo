@@ -1043,6 +1043,13 @@ button.button-ml {
   &.mat-paginator-sticky:before {
     background-color: #b2bfbf;
   }
+
+  &.hide-action-arrows {
+    .mat-paginator-range-actions {
+      display: none;
+    }
+  }
+
 }
 
 .styled-table.matching-payment {

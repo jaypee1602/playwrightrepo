@@ -1,0 +1,39 @@
+.paginator-wrapper {
+  position: relative;
+}
+
+.paginator-custom-arrows {
+  position: absolute;
+  right: 30px;
+  top: 11px;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & > button {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    border: 1px solid #B2BFBF;
+    border-radius: 100%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 2px;
+
+    &.disabled {
+      cursor: not-allowed;
+      & > .arrow {
+        color: #96A6A6;
+      }
+    }
+
+    & > .arrow {
+      color: #04403D;
+      font-size: 16px;
+    }
+  }
+}

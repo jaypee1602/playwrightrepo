@@ -178,7 +178,7 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId, i }));
   }
 
-  public notPayPaymentInstance(paymentInstanceId: number): void {
+  public notPayPaymentInstance(paymentInstanceId: number | string): void {
     this.store.dispatch(PaymentInstanceActions.NotPayPaymentInstance({ paymentInstanceId }));
   }
 
