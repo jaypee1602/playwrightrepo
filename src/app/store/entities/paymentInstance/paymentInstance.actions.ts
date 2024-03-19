@@ -270,7 +270,7 @@ export const PayPaymentInstanceFail = createAction(
 
 export const NotPayPaymentInstance = createAction(
   '[PaymentInstance API] Not Pay PaymentInstance',
-  props<{ paymentInstanceId: number }>(),
+  props<{ paymentInstanceId: number | string }>(),
 );
 
 export const NotPayPaymentInstanceSuccess = createAction(

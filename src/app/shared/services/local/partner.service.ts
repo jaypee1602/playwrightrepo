@@ -74,8 +74,8 @@ export class PartnerService {
     return this.utilsService.getPartnerName(id, this.partners);
   }
 
-  getPartnerByID(id: number): Partner {
-    return this.partners.find((partner) => partner.id === id);
+  getPartnerByID(id: number | string): Partner {
+    return this.partners.find((partner) => partner.id === Number(id));
   }
 
   upsertPartner(partner: Partial<Partner>): void {
