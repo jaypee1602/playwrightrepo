@@ -1,6 +1,7 @@
 :host {
   .column {
-    height: calc(100% - 78px);
+    max-height: calc(100% - 78px);
+    height: fit-content;
   }
 }
 
