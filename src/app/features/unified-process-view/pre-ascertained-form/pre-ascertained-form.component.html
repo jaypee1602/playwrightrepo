@@ -4,6 +4,8 @@
     'col-sm-6': financialAssets?.length}">
       <do-ref-object-select-container
         appearance="outline"
+        [forceFloatLabel]="true"
+        floatLabel="auto"
         title="{{'views.refObject.select' | translate}} *"
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"

@@ -73,6 +73,17 @@ do-transactions-container {
   }
 }
 
+do-summary-dialog {
+  height: 100%;
+  justify-content: space-between;
+
+  .dialog-content-wrapper {
+    .mdc-dialog__content {
+       max-height: 100% !important;
+    }
+  }
+}
+
 .column-head {
   display: flex;
   align-items: flex-start;
