@@ -8,6 +8,7 @@
     <li *ngIf="partner?.company">{{partner?.company}}</li>
   </ul>
 </h1>
+<div class="dialog-content-wrapper">
 <div mat-dialog-content [@.disabled]="disableAnimation">
   <div class="summary-content">
     <div class="preview-content">
@@ -630,4 +631,5 @@
     buttonClass="primary"
     [text]="'actions.close' | translate">
   </teal-button>
+</div>
 </div>
