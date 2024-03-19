@@ -12,7 +12,7 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
 }
 
-.mat-mdc-form-field:not(.mat-mdc-form-field-disabled) .mat-mdc-form-field-infix:hover {
+.mat-mdc-form-field:not(.mat-mdc-form-field-disabled) .mat-mdc-form-field-infix:hover:enabled {
   .mat-mdc-select-value,
   .mat-mdc-input-element {
     color: #065955;
@@ -185,6 +185,10 @@
 }
 
 do-payment-instances-grid {
+  &.table-component {
+    width: fit-content;
+   }
+
   .mat-mdc-cell.mat-column-action {
     width: 100% !important;
     justify-content: flex-end !important;
