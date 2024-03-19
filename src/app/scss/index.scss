@@ -1045,7 +1045,8 @@ button.button-ml {
   }
 
   &.hide-action-arrows {
-    .mat-paginator-range-actions {
+    // TODO remove old classname after fully updating material version
+    .mat-paginator-range-actions, .mat-mdc-paginator-range-actions {
       display: none;
     }
   }
