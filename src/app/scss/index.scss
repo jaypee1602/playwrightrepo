@@ -94,10 +94,6 @@ do-summary-dialog {
     margin-bottom: 48px;
   }
 
-  button + button {
-    margin-left: 15px;
-  }
-
   h1,
   h4 {
     margin-bottom: 0;
@@ -292,6 +288,10 @@ do-documents {
   background: #f0f2f2;
 }
 
+.table-row.selected {
+  background: #D6E0E0 !important;
+}
+
 .form-buttons {
   margin-top: 10px;
 
@@ -317,7 +317,6 @@ do-documents {
 
 .filter {
   min-height: 66px;
-  margin-bottom: 29px;
   position: relative;
   &.has-btn {
     padding-bottom: 22px;
@@ -403,7 +402,8 @@ do-documents {
 
 .fake-label {
   color: #364040;
-  font-size: inherit;
+  font-size: 14px;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .flex-h-center {
@@ -1305,6 +1305,7 @@ button.button-ml {
   td.mat-mdc-cell:last-of-type,
   td.mat-mdc-footer-cell:last-of-type {
     padding-right: 0;
+    text-align: start !important;
   }
 
   tr.mat-mdc-header-row {
@@ -2027,6 +2028,9 @@ mat-form-field.styled-field {
           .mdc-text-field__input {
             padding-top: 2px;
             font-size: 14px;
+            &.mat-date-range-input-inner {
+              padding-top: 0;
+            }
           }
         }
       }
@@ -2086,6 +2090,16 @@ mat-form-field.styled-field {
             top: 13px;
           }
         }
+      }
+    }
+  }
+}
+
+do-users-select {
+  .mat-mdc-form-field {
+    &.mat-form-field-appearance-outline {
+      .mat-mdc-text-field-wrapper {
+        margin: 1em 0 24px 0 !important;
       }
     }
   }

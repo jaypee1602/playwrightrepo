@@ -1,10 +1,11 @@
 :host {
   height: 100%;
+  .filter {
+    margin-top: 60px;
+  }
 }
 
-.filter {
-  margin-top: 60px;
-}
+
 
 ::ng-deep {
   .filter {
