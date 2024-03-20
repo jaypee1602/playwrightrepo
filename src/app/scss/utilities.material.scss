@@ -114,6 +114,7 @@
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
         font-size: 16px !important;
+        -moz-osx-font-smoothing: auto !important;
         margin-bottom: 0;
         margin-top: 12px;
         top: 18px !important;
@@ -1490,4 +1491,8 @@ do-upv {
 
 .padded-l-8 {
   padding-left: 8px;
+}
+
+.mat-mdc-select {
+  -moz-osx-font-smoothing: auto !important;
 }
