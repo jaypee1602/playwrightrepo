@@ -4,6 +4,11 @@
   height: 100%;
   margin-right: -20px;
 }
+::ng-deep {
+  .main-container {
+    padding-top: 0 !important;
+  }
+}
 
 h5 {
   margin: 23px 0 28px;
@@ -23,8 +28,12 @@ h5 {
 
 teal-side-sheet::ng-deep {
   height: 100%;
+  mat-drawer {
+    border-radius: 8px !important;
+  }
   mat-drawer-content {
     padding-right: 17.26px;
+    padding-top: 18px;
   }
   mat-drawer-container {
     height: 100%;
