@@ -185,9 +185,6 @@
 }
 
 do-payment-instances-grid {
-  &.table-component {
-    width: fit-content;
-   }
 
   .mat-mdc-cell.mat-column-action {
     width: 100% !important;
