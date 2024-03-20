@@ -114,6 +114,7 @@
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
         font-size: 16px !important;
+        -moz-osx-font-smoothing: auto !important;
         margin-bottom: 0;
         margin-top: 12px;
         top: 18px !important;
@@ -184,8 +185,12 @@
   }
 }
 
-do-payment-instances-grid {
 
+
+do-payment-instances-grid {
+  .table-component {
+    width: 100% !important;
+  }
   .mat-mdc-cell.mat-column-action {
     width: 100% !important;
     justify-content: flex-end !important;
@@ -1489,6 +1494,14 @@ do-upv {
   }
 }
 
-.padded-l-8 {
-  padding-left: 8px;
+.padded-l-6 {
+  padding-left: 6px;
+}
+
+.padding-b-0 {
+  padding-bottom: 0 !important;
+}
+
+.mat-mdc-select {
+  -moz-osx-font-smoothing: auto !important;
 }
