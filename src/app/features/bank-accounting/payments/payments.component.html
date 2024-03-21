@@ -20,11 +20,11 @@
           *ngIf="isUserAdmin$ | async"
           mat-raised-button
           color="primary"
-          [disabled]="isRefreshAllConnectionsLoading$ | async"
+          [disabled]="true"
           (click)="refreshAllBanksConnections()"
         >
-          <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
-            <mat-spinner diameter="20"></mat-spinner>
+          <mat-icon *ngIf="true">
+            <mat-spinner diameter="18"></mat-spinner>
           </mat-icon>
           {{ 'actions.refresh' | translate }}
         </button>
