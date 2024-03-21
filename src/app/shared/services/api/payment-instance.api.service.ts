@@ -8,20 +8,17 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import {
-  PageInfo,
-  PageType,
-  PaymentInstanceConnection,
-  PaymentInstanceEdge,
-} from '@app/shared/grapql/graphql-types';
+import { PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
 import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
-import { Apollo } from 'apollo-angular';
+import { Apollo, QueryRef } from 'apollo-angular';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PaymentInstanceApiService {
+  private paymentInstanceRefForNotMatchedPage: QueryRef<{ paymentInstances: PaymentInstanceConnection }>;
+
   constructor(
     private http: HttpClient,
     private apollo: Apollo,
@@ -201,34 +198,36 @@ export class PaymentInstanceApiService {
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
   }
 
+  public refetchPaymentInstancesForNotMatched(): void {
+    this.paymentInstanceRefForNotMatchedPage.fetchMore({
+      variables: {
+        offset: 0,
+      },
+    });
+  }
+
   public getPaymentInstancesPaginationGraphql(
     unitId: number,
     cursor: string = null,
     pageType: PageType = PageType.Next,
-  ): Observable<{ paymentInstances: PaymentInstance[]; pageInfo: PageInfo }> {
-    return this.apollo
-      .query<{ paymentInstances: PaymentInstanceConnection }>({
-        query: PAYMENT_INSTANCES_QUERY,
-        variables: {
-          input: {
-            unitId,
-            pageContext: {
-              pageSize: 20,
-              cursor,
-              pageType,
-            },
+  ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
+    this.paymentInstanceRefForNotMatchedPage = this.apollo.watchQuery<{
+      paymentInstances: PaymentInstanceConnection;
+    }>({
+      query: PAYMENT_INSTANCES_QUERY,
+      variables: {
+        offset: 0,
+        input: {
+          unitId,
+          pageContext: {
+            pageSize: 20,
+            cursor,
+            pageType,
           },
         },
-      })
-      .pipe(
-        map((response) => {
-          return {
-            paymentInstances: response?.data?.paymentInstances?.edges?.map(
-              (edge: PaymentInstanceEdge) => edge.node,
-            ),
-            pageInfo: response?.data?.paymentInstances?.pageInfo,
-          };
-        }),
-      );
+      },
+    });
+
+    return this.paymentInstanceRefForNotMatchedPage;
   }
 }

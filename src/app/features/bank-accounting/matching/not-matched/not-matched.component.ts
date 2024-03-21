@@ -15,7 +15,7 @@ import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/sha
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable, distinctUntilChanged, filter, map } from 'rxjs';
 
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo, PaymentInstanceEdge } from '@app/shared/grapql/graphql-types';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
 import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
@@ -49,7 +49,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
-  public paymentInstancesData$: Observable<{ paymentInstances: PaymentInstance[]; pageInfo: PageInfo }>;
+  public paymentInstancesData: { paymentInstances: PaymentInstance[]; pageInfo: PageInfo };
 
   public refObjectId: number;
 
@@ -74,14 +74,19 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
     this.fetchPaymentInstances();
+    this.paymentInstanceApiService.refetchPaymentInstancesForNotMatched();
   }
 
   public fetchPaymentInstances(pagingInfo?: PageChangeEmit): void {
-    this.paymentInstancesData$ = this.paymentInstanceApiService.getPaymentInstancesPaginationGraphql(
-      this.refObjectId,
-      pagingInfo?.cursor,
-      pagingInfo?.pageType,
-    );
+    this.paymentInstanceApiService
+      .getPaymentInstancesPaginationGraphql(this.refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe(({ data }) => {
+        this.paymentInstancesData = {
+          paymentInstances: data?.paymentInstances?.edges?.map((edge: PaymentInstanceEdge) => edge.node),
+          pageInfo: data?.paymentInstances?.pageInfo,
+        };
+      });
   }
 
   public ngOnDestroy(): void {
