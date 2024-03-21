@@ -108,7 +108,7 @@
         <div class="col-sm-12">
           <div [formGroup]="tablesForm" class="table-component">
             <table mat-table formArrayName="costCenters1" [dataSource]="costCenters1DataSource"
-                   class="columns-padding-md" aria-label="Cost centers 1 list">
+                   class="columns-padding-md styled-table" aria-label="Cost centers 1 list">
               <ng-container matColumnDef="externalCostCenterName">
                 <th mat-header-cell id="externalCostCenter1Name" *matHeaderCellDef>
                   <span translate>views.importDatev.externalCostName</span>
@@ -124,8 +124,8 @@
                 </th>
                 <td mat-cell *matCellDef="let row; let rowIndex = index" [formGroupName]="rowIndex">
                   <mat-form-field class="styled-field" floatLabel="never">
-                    <mat-label translate>views.importDatev.descriptionLabel</mat-label>
-                    <input matInput formControlName="externalCostCenterDescription">
+                    <input matInput formControlName="externalCostCenterDescription"
+                           placeholder="{{'views.importDatev.descriptionLabel' | translate}}">
                   </mat-form-field>
                 </td>
               </ng-container>
