@@ -1805,6 +1805,19 @@ button.button-ml {
 
 
 mat-form-field.styled-field {
+  --mdc-filled-text-field-error-focus-label-text-color: #04403d;
+  --mdc-filled-text-field-error-label-text-color: #04403d;
+  --mdc-filled-text-field-error-caret-color: #04403d;
+  --mdc-filled-text-field-error-active-indicator-color: transparent;
+  --mdc-filled-text-field-error-focus-active-indicator-color: #04403d;
+  --mdc-filled-text-field-error-hover-active-indicator-color: #04403d;
+  --mdc-outlined-text-field-error-caret-color: #04403d;
+  --mdc-outlined-text-field-error-focus-label-text-color: transparent;
+  --mdc-outlined-text-field-error-label-text-color: transparent;
+  --mdc-outlined-text-field-error-focus-outline-color: transparent;
+  --mdc-outlined-text-field-error-hover-outline-color: #04403d;
+  --mdc-outlined-text-field-error-outline-color: transparent;
+
   &.filter {
     .mat-mdc-text-field-wrapper {
      max-height: 42px !important;
