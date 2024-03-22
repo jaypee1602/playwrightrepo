@@ -706,14 +706,10 @@ do-payment-instances-grid {
     }
     }
     .mdc-dialog__content {
-      padding: 20px 0 24px 1px;
+      padding: 0;
       .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
         margin-bottom: 16px;
       }
-    }
-    .mat-mdc-dialog-actions {
-      padding: 0;
-      margin-top: 25px;
     }
 
     do-transaction-assign-dialog {
