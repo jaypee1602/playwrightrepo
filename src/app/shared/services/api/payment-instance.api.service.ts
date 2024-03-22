@@ -199,7 +199,7 @@ export class PaymentInstanceApiService {
   }
 
   public refetchPaymentInstancesForNotMatched(): void {
-    this.paymentInstanceRefForNotMatchedPage.fetchMore({
+    this.paymentInstanceRefForNotMatchedPage?.fetchMore({
       variables: {
         offset: 0,
       },
@@ -215,6 +215,7 @@ export class PaymentInstanceApiService {
       paymentInstances: PaymentInstanceConnection;
     }>({
       query: PAYMENT_INSTANCES_QUERY,
+      errorPolicy: 'ignore',
       variables: {
         offset: 0,
         input: {

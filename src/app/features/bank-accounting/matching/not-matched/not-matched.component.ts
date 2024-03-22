@@ -73,7 +73,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.fetchPaymentInstances();
     this.paymentInstanceApiService.refetchPaymentInstancesForNotMatched();
   }
 
@@ -127,6 +126,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public onDisplaySummary(documentId: string): void {
     if (documentId) {
       this.infoUnitFacadeService.loadInfoUnitById(documentId);
+      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(+documentId);
       this.actions$
         .pipe(
           untilDestroyed(this),
