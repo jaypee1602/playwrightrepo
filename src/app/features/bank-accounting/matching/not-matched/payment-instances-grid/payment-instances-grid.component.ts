@@ -71,20 +71,20 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   public toggle(row: PaymentInstance): void {
-    if (!this.isRowDisabled(row.document.category)) {
+    if (!this.isRowDisabled(row?.document?.category)) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
       if (this.selection.selected.length !== 0) {
-        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.document.category);
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row?.document?.category);
       }
     }
   }
 
   public getCategoryNumber(paymentInstance: PaymentInstance): string | number {
-    return this.infoUnitService.isCategoryContract(paymentInstance.document.category)
-      ? paymentInstance.document.contractNumber
-      : paymentInstance.document.invoiceNumber;
+    return this.infoUnitService.isCategoryContract(paymentInstance?.document?.category)
+      ? paymentInstance?.document?.contractNumber
+      : paymentInstance?.document?.invoiceNumber;
   }
 
   public getPartnerNameById(partnerId: string): string {
