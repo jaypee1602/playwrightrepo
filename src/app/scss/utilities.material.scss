@@ -257,7 +257,7 @@ do-payment-instances-grid {
         background-color: #f0f2f2;
       }
       &.mdc-list-item--selected {
-        background-color: #bfd9d8;
+        background-color: #d2d9da;
       }
       &.wizard-data-select {
         min-height: 80px !important;
@@ -787,6 +787,12 @@ do-payment-instances-grid {
         }
       }
     }
+    do-forward-dialog, do-pause-dialog {
+      .mdc-dialog__content {
+        padding: 20px 0 0 0;
+        overflow-y: hidden;
+      }
+    }
   }
 
   .mdc-dialog__title {
@@ -852,7 +858,7 @@ do-payment-instances-grid {
       align-items: center;
       margin-top: 20px;
       margin-bottom: 24px;
-      font-size: 13px;
+      font-size: 15px;
 
       &::before {
         content: '!';

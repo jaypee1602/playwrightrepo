@@ -176,6 +176,7 @@ do-year-slider {
   &.has-table {
     display: flex;
     flex-direction: column;
+    margin-bottom: 18px;
   }
   &.no-flex {
     flex: none;
@@ -1821,6 +1822,10 @@ mat-form-field.styled-field {
   --mdc-outlined-text-field-error-focus-outline-color: transparent;
   --mdc-outlined-text-field-error-hover-outline-color: #04403d;
   --mdc-outlined-text-field-error-outline-color: transparent;
+
+  textarea {
+    overflow: hidden;
+  }
 
   &.filter {
     .mat-mdc-text-field-wrapper {
