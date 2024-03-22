@@ -695,6 +695,7 @@ do-payment-instances-grid {
       border-top: 1px solid #d2d9d9 !important;
     }
   }
+
   .mdc-dialog__surface {
     padding: 24px;
     overflow-y: clip !important;
@@ -711,7 +712,11 @@ do-payment-instances-grid {
         margin-bottom: 16px;
       }
     }
-
+    do-view-journal-entry-dialog, do-view-matching-dialog {
+      .mat-mdc-dialog-content {
+        border-top: 1px solid #d2d9d9;
+      }
+    }
     do-transaction-assign-dialog {
       .mat-mdc-dialog-title {
         display: flex;

@@ -150,6 +150,9 @@ do-year-slider {
     display: flex;
     align-items: center;
     margin-bottom: -0.5em;
+    .mat-icon {
+      padding-top: 2px;
+    }
   }
 }
 
