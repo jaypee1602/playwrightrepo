@@ -26,6 +26,9 @@
 }
 
 .mat-mdc-radio-button {
+  &.mat-primary {
+    --mat-radio-checked-ripple-color: transparent !important;
+  }
   &:nth-child(3n + 1) .bank_account-card {
     background-color: #cfebe3;
   }
