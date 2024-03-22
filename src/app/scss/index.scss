@@ -73,9 +73,21 @@ do-transactions-container {
   }
 }
 
+.summary-dialog .mat-mdc-dialog-container .mat-mdc-dialog-content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: 100%;
+  border: none;
+  padding: 0;
+}
+
+.summary-dialog .mat-mdc-dialog-container .mat-mdc-dialog-actions {
+  padding: 16px 0 0;
+  margin-bottom: 0;
+}
 do-summary-dialog {
-  height: 100%;
-  justify-content: space-between;
 
   .dialog-content-wrapper {
     .mdc-dialog__content {
@@ -138,6 +150,9 @@ do-year-slider {
     display: flex;
     align-items: center;
     margin-bottom: -0.5em;
+    .mat-icon {
+      padding-top: 2px;
+    }
   }
 }
 
@@ -164,6 +179,7 @@ do-year-slider {
   &.has-table {
     display: flex;
     flex-direction: column;
+    margin-bottom: 18px;
   }
   &.no-flex {
     flex: none;
@@ -1818,6 +1834,10 @@ mat-form-field.styled-field {
   --mdc-outlined-text-field-error-hover-outline-color: #04403d;
   --mdc-outlined-text-field-error-outline-color: transparent;
 
+  textarea {
+    overflow: hidden;
+  }
+
   &.filter {
     .mat-mdc-text-field-wrapper {
      max-height: 42px !important;
@@ -2175,4 +2195,10 @@ do-users-select {
 
 .mat-mdc-option .wizard-data-select {
   height: 140px !important;
+}
+
+.divider {
+  height: 1px;
+  border-top: 1px solid #D2D9D9;
+  margin: 10px 0;
 }

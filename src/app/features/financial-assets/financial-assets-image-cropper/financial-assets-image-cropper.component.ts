@@ -6,6 +6,7 @@ import { FinancialAsset } from '@app/shared/models';
 @Component({
   selector: 'do-financial-assets-image-cropper',
   templateUrl: './financial-assets-image-cropper.component.html',
+  styleUrls: ['./financial-assets-image-cropper.component.scss'],
 })
 export class FinancialAssetsImageCropperComponent {
   @Output() public crop = new EventEmitter<{ event: ImageCroppedEvent }>();
