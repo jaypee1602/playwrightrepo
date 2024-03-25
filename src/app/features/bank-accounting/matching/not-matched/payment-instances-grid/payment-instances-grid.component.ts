@@ -18,6 +18,9 @@ export class PaymentInstancesGridComponent implements OnInit {
     if (paymentsInstance) {
       this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
       this.reSelectTable(paymentsInstance);
+    } else {
+      this.dataSource = new MatTableDataSource<PaymentInstance>([]);
+      this.reSelectTable([]);
     }
   }
 
