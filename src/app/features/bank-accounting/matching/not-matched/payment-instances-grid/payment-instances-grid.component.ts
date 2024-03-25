@@ -14,17 +14,14 @@ import { Subject } from 'rxjs';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit {
-  @Input() set paymentInstances(paymentInstancesInput: PaymentInstance[]) {
-    if (!paymentInstancesInput || paymentInstancesInput.length === 0) {
-      this.isDisplayed = false;
+  @Input() set paymentInstances(paymentsInstance: PaymentInstance[]) {
+    if (paymentsInstance) {
+      this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
+      this.reSelectTable(paymentsInstance);
+    } else {
       this.dataSource = new MatTableDataSource<PaymentInstance>([]);
-      return;
+      this.reSelectTable([]);
     }
-
-    const filteredPaymentInstances = paymentInstancesInput.filter((instance) => instance.status === 'PAID');
-    this.isDisplayed = filteredPaymentInstances.length > 0;
-    this.dataSource = new MatTableDataSource<PaymentInstance>(filteredPaymentInstances);
-    this.reSelectTable(filteredPaymentInstances);
   }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number | string>();
@@ -56,8 +53,6 @@ export class PaymentInstancesGridComponent implements OnInit {
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
   public positiveAmount: boolean;
-
-  public isDisplayed = false;
 
   readonly categories = Categories;
 
