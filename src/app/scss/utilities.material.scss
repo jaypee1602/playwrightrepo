@@ -1383,6 +1383,18 @@ do-upv {
   }
 }
 
+.bank-permissions {
+  .permission-item-switcher {
+    .mat-mdc-slide-toggle {
+      --mdc-switch-disabled-selected-handle-color: #BBB !important;
+      --mdc-switch-disabled-selected-track-color: #CCC !important;
+      .toggle-text {
+        color: #e1e1e1 !important;
+      }
+    }
+  }
+}
+
 .mat-drawer {
   &.mat-drawer-end {
     --mat-sidenav-container-shape: 8px;
