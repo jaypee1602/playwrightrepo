@@ -213,6 +213,7 @@ export class PaymentInstanceApiService {
     }>({
       query: PAYMENT_INSTANCES_QUERY,
       errorPolicy: 'ignore',
+      useInitialLoading: true,
       variables: {
         offset: 0,
         input: {

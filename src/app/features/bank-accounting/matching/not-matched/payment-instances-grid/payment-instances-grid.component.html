@@ -1,7 +1,7 @@
-<mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+<mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 
 <table mat-table
-       [ngStyle]="{'display': !(isLoading$ | async) ? 'inline-table' : 'none'}"
+       [ngStyle]="{'display': !isLoading ? 'inline-table' : 'none'}"
        [dataSource]="dataSource"
        class="styled-table table-row-pointer matching-payment"
        [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"

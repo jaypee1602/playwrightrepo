@@ -53,6 +53,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public refObjectId: number;
 
+  public graphqlPayementInstancesIsLoading = false;
+
   readonly categories = Categories;
 
   constructor(
@@ -80,7 +82,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.paymentInstanceApiService
       .getPaymentInstancesPaginationGraphql(this.refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
       .valueChanges.pipe(untilDestroyed(this))
-      .subscribe(({ data }) => {
+      .subscribe(({ data, loading }) => {
+        this.graphqlPayementInstancesIsLoading = loading;
         this.paymentInstancesData = {
           paymentInstances: data?.paymentInstances?.edges?.map((edge: PaymentInstanceEdge) => edge.node),
           pageInfo: data?.paymentInstances?.pageInfo,

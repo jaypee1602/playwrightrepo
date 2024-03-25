@@ -2,12 +2,10 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
-import { Categories, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
+import { Categories, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
-import { getPaymentInstanceIsLoading } from '@app/store/entities/paymentInstance';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
-import { Observable, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -39,6 +37,8 @@ export class PaymentInstancesGridComponent implements OnInit {
     }
   }
 
+  @Input() isLoading = false;
+
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   public displayedColumns: string[];
@@ -51,18 +51,13 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-  public isLoading$: Observable<boolean> = null;
-
   readonly categories = Categories;
 
   constructor(
     private utilsService: UtilsService,
-    private store: Store<State>,
     private partnerService: PartnerService,
     private infoUnitService: InfoUnitService,
-  ) {
-    this.isLoading$ = this.store.select(getPaymentInstanceIsLoading);
-  }
+  ) {}
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;

@@ -4,11 +4,11 @@
     <h5 translate>views.matching.belege</h5>
     <div class="column-body has-table info-units-list">
       <do-payment-instances-grid
-        *ngIf="paymentInstancesData?.paymentInstances?.length"
         [pageInfo]="paymentInstancesData?.pageInfo"
         [pageSize]="pageSize"
         [clearSelection]="matchingMediatorService?.clearSelection$"
         [paymentInstances]="paymentInstancesData?.paymentInstances"
+        [isLoading]="graphqlPayementInstancesIsLoading"
         (selectPaymentInstances)="onSelectPaymentInstances($event)"
         (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
         (pageChange)="fetchPaymentInstances($event)"
