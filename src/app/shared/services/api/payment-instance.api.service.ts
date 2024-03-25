@@ -10,6 +10,7 @@ import { map } from 'rxjs/operators';
 
 import { PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
 import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
+import { InfoUnitStatusString } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
 import { environment } from '../../../../environments/environment';
 
@@ -218,6 +219,8 @@ export class PaymentInstanceApiService {
         offset: 0,
         input: {
           unitId,
+          minStatus: InfoUnitStatusString.PAID,
+          maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
           pageContext: {
             pageSize: 20,
             cursor,
