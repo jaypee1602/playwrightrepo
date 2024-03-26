@@ -798,6 +798,11 @@ do-payment-instances-grid {
         overflow-y: hidden;
       }
     }
+    do-upload-dialog {
+      .mdc-dialog__content {
+        overflow-y: hidden;
+      }
+    }
   }
 
   .mdc-dialog__title {
