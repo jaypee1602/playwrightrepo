@@ -683,6 +683,8 @@ do-payment-instances-grid {
 
 // mat-dialog
 
+
+
 .mat-mdc-dialog-container {
   min-width: 364px;
   border-radius: 16px !important;
@@ -795,6 +797,11 @@ do-payment-instances-grid {
     do-forward-dialog, do-pause-dialog {
       .mdc-dialog__content {
         padding: 20px 0 0 0;
+        overflow-y: hidden;
+      }
+    }
+    do-upload-dialog {
+      .mdc-dialog__content {
         overflow-y: hidden;
       }
     }
