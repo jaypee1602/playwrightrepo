@@ -2,12 +2,10 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
-import { Categories, PaymentInstance, PaymentInstanceTypes, State } from '@app/shared/models';
+import { Categories, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
-import { getPaymentInstanceIsLoading } from '@app/store/entities/paymentInstance';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
-import { Observable, Subject } from 'rxjs';
+import { Subject } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -16,17 +14,14 @@ import { Observable, Subject } from 'rxjs';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit {
-  @Input() set paymentInstances(paymentInstancesInput: PaymentInstance[]) {
-    if (!paymentInstancesInput || paymentInstancesInput.length === 0) {
-      this.isDisplayed = false;
+  @Input() set paymentInstances(paymentsInstance: PaymentInstance[]) {
+    if (paymentsInstance) {
+      this.dataSource = new MatTableDataSource<PaymentInstance>(paymentsInstance);
+      this.reSelectTable(paymentsInstance);
+    } else {
       this.dataSource = new MatTableDataSource<PaymentInstance>([]);
-      return;
+      this.reSelectTable([]);
     }
-
-    const filteredPaymentInstances = paymentInstancesInput.filter((instance) => instance.status === 'PAID');
-    this.isDisplayed = filteredPaymentInstances.length > 0;
-    this.dataSource = new MatTableDataSource<PaymentInstance>(filteredPaymentInstances);
-    this.reSelectTable(filteredPaymentInstances);
   }
 
   @Output() public notPaidPaymentInstance = new EventEmitter<number | string>();
@@ -45,6 +40,8 @@ export class PaymentInstancesGridComponent implements OnInit {
     }
   }
 
+  @Input() isLoading = false;
+
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   public displayedColumns: string[];
@@ -57,20 +54,13 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-  public isLoading$: Observable<boolean> = null;
-
-  public isDisplayed = false;
-
   readonly categories = Categories;
 
   constructor(
     private utilsService: UtilsService,
-    private store: Store<State>,
     private partnerService: PartnerService,
     private infoUnitService: InfoUnitService,
-  ) {
-    this.isLoading$ = this.store.select(getPaymentInstanceIsLoading);
-  }
+  ) {}
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
@@ -79,20 +69,20 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   public toggle(row: PaymentInstance): void {
-    if (!this.isRowDisabled(row.document.category)) {
+    if (!this.isRowDisabled(row?.document?.category)) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
       if (this.selection.selected.length !== 0) {
-        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row.document.category);
+        this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row?.document?.category);
       }
     }
   }
 
   public getCategoryNumber(paymentInstance: PaymentInstance): string | number {
-    return this.infoUnitService.isCategoryContract(paymentInstance.document.category)
-      ? paymentInstance.document.contractNumber
-      : paymentInstance.document.invoiceNumber;
+    return this.infoUnitService.isCategoryContract(paymentInstance?.document?.category)
+      ? paymentInstance?.document?.contractNumber
+      : paymentInstance?.document?.invoiceNumber;
   }
 
   public getPartnerNameById(partnerId: string): string {
