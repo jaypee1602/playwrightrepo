@@ -898,7 +898,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       confirmRefObjectChange:
         'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
       confirmFilesChange: 'Vorhandene Daten werden überschrieben. Möchten Sie fortfahren?',
-      deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
+      deleteCostCenter: 'Wollen Sie die Kostenstelle wirklich löschen?',
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
       deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
