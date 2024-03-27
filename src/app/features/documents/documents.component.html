@@ -3,68 +3,20 @@
     <div class="column-head">
       <h4 translate>labels.documentPlural</h4>
     </div>
-    <div
-      class="column-body no-hidden no-flex"
-      *ngIf="!(isLoading$ | async)"
-    >
-      <div class="stacks-list">
-        <div
-          class="stack"
-          *ngFor="let category of categories"
-          [ngClass]="{
-            disabled:
-              !category.count,
-            selected: category.name === selectedCategory?.name
-          }"
-          (click)="selectCategory(category)"
-        >
-          <div class="stack-img">
-            <mat-icon>{{
-              category.name | documentIconName
-            }}</mat-icon>
-          </div>
-          <div class="stack-text">
-            <div class="stack-title">
-              {{ category.label }}
-            </div>
-            <ng-container
-              *ngIf="category.name !== allCatName; else allCatItem"
-            >
-              <small>
-                {{
-                  category.count
-                    ? category.count === 1
-                      ? '1 ' + ('labels.document' | translate)
-                      : category.count +
-                        ' ' +
-                        ('labels.documentPlural' | translate)
-                    : '0 ' + ('labels.documentPlural' | translate)
-                }}
-              </small>
-            </ng-container>
-            <ng-template #allCatItem>
-              <small>{{
-                documentCounts?.total === 1
-                  ? '1 ' + ('labels.document' | translate)
-                  : documentCounts?.total +
-                    ' ' +
-                    ('labels.documentPlural' | translate)
-              }}</small>
-            </ng-template>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ul class="nav-bar">
+      <li *ngFor="let category of categories"
+          class="active"
+          [ngClass]="{'active': category.name === routeCategory}"
+          (click)="selectCategory(category)">
+        <span>{{ category.label }}</span>
+      </li>
+    </ul>
     <mat-spinner
       *ngIf="isLoading$ | async"
       [diameter]="40"
       class="centered-spinner"
     ></mat-spinner>
-
-    <div class="column-head">
-      <h4>{{ selectedCategory?.label }}</h4>
-    </div>
-    <div class="column-body no-hidden has-table">
+    <div>
       <do-documents-grid
         *ngIf="!(isLoading$ | async) && categoryIsValid"
         [informationUnits]="informationUnits"
