@@ -32,7 +32,6 @@ export class DocumentsGridComponent implements AfterViewInit {
     'created',
     'fileData.originalFileName',
     'partnerId',
-    'category',
     'refObjectId',
     'financialAssetId',
     'infoColumn',
