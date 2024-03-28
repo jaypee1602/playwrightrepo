@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@angular/core';
+import { BankImport } from '@app/shared/models';
 import { WINDOW } from '@app/shared/services/local/window.service';
 
 @Injectable({
@@ -18,21 +19,24 @@ export class FinApiService {
     let finalUrl = '';
 
     if (withParams) {
-      const redirectUrlWithParams = `redirectUrl=${currentUrl}${encodeURIComponent('?bankImport=succes')}`;
+      const redirectUrlWithParams = `redirectUrl=${currentUrl}${encodeURIComponent(
+        '?bankImport=' + BankImport.success, // eslint-disable-line
+      )}`;
+
       const errorRedirectUrlWithParams = `errorRedirectUrl=${currentUrl}${encodeURIComponent(
-        '?bankImport=fail',
+        '?bankImport=' + BankImport.fail, // eslint-disable-line
       )}`;
+
       const abortRedirectUrlWithParams = `abortRedirectUrl=${currentUrl}${encodeURIComponent(
-        '?bankImport=fail',
+        '?bankImport=' + BankImport.fail, // eslint-disable-line
       )}`;
+
       const generatedUrlWithParams = `?${redirectUrlWithParams}&${errorRedirectUrlWithParams}&${abortRedirectUrlWithParams}`;
       finalUrl = `${webFormUri}${generatedUrlWithParams}`;
     } else {
       const generatedUrl = `?redirectUrl=${currentUrl}&errorRedirectUrl=${currentUrl}&abortRedirectUrl=${currentUrl}`;
       finalUrl = `${webFormUri}${generatedUrl}`;
     }
-
-    console.log(1111111, 'final Url for redirect', finalUrl);
 
     return finalUrl;
   }
