@@ -4,9 +4,14 @@
 }
 
 .table-component {
+  table {
+    margin-left: 0;
+  }
   border-radius: 0 8px 8px 8px;
-  box-shadow: 0 3px 3px #aeb9d5;
+  box-shadow: 0 2px 2px #aeb9d5;
   overflow: hidden;
+  margin-top: -2px;
+  margin-bottom: 20px;
 }
 
 ::ng-deep.nav-bar li.active {
