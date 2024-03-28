@@ -15,3 +15,4 @@
 - code reliability: fixed Bugs for code with Rating below B
 - tech: improve performance by using the graphql payment instance financial query [WEB-470]
 - feat: documents: introduce category tabs [WEB-544]
+- feat: booking review: split edit form for each scheduled payments [WEB-524]
