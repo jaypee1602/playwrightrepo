@@ -11,6 +11,7 @@ import {
   STORED_WIZARD_REF_OBJECT,
   STORED_WIZARD_SELECTED_USER_IDS,
   STORED_WIZARD_STEP,
+  STORED_WIZARD_SUCCESSFUL_BANK_IMPORT,
 } from '@app/shared/constants/store.constants';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { RefObject } from '@app/shared/models';
@@ -114,6 +115,12 @@ export class FormWizardService {
   public getBankImportFailedState(): boolean {
     return Boolean(
       JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_FAILED_BANK_IMPORT],
+    );
+  }
+
+  public getBankImportSuccessState(): boolean {
+    return Boolean(
+      JSON.parse(this.storeService.getPersisted(STORED_WIZARD_DATA))?.[STORED_WIZARD_SUCCESSFUL_BANK_IMPORT],
     );
   }
 

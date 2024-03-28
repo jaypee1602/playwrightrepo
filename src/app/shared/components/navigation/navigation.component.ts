@@ -4,7 +4,10 @@ import { MatSidenav } from '@angular/material/sidenav';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { AuthFacadeService } from '@app/auth/services/auth-facade.service';
 import { routesList } from '@app/shared/constants';
-import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
+import {
+  STORED_WIZARD_FAILED_BANK_IMPORT,
+  STORED_WIZARD_SUCCESSFUL_BANK_IMPORT,
+} from '@app/shared/constants/store.constants';
 import { BankImport, State, User } from '@app/shared/models';
 import { WorkspaceModel } from '@app/shared/models/workspace.model';
 import {
@@ -74,7 +77,6 @@ export class NavigationComponent implements OnInit {
     this.closeSidenavOnNavigation();
 
     this.isUserAdmin$.pipe(untilDestroyed(this)).subscribe((isUserAdmin) => {
-      console.log('11111111, opening wizard', isUserAdmin);
       this.isMyUserAdmin = isUserAdmin;
       if (this.isMyUserAdmin) {
         this.setWizardOpenState();
@@ -93,13 +95,12 @@ export class NavigationComponent implements OnInit {
   }
 
   private setWizardFailedBankImportState(): void {
-    if (
-      this.isMyUserAdmin &&
-      this.formWizardService.isSavedWizardDataInStorage() &&
-      this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.fail
-    ) {
-      console.log('111111 failed import?');
-      this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
+    if (this.isMyUserAdmin && this.formWizardService.isSavedWizardDataInStorage()) {
+      if (this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.fail) {
+        this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, true);
+      } else if (this.activatedRoute.snapshot.queryParamMap.get('bankImport') === BankImport.success) {
+        this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_SUCCESSFUL_BANK_IMPORT, true);
+      }
     }
   }
 
