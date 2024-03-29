@@ -31,11 +31,23 @@ const reducer = createReducer(
   on(
     UsersActions.BatchUsersRightsLoadSuccess,
     UsersActions.BatchUsersRightsUpdateSuccess,
-    (state, { rightsForUsers }) => ({
-      ...state,
-      usersRights: rightsForUsers,
-      isRightsLoading: false,
-    }),
+    (state, { rightsForUsers }) => {
+      const existingRights = JSON.parse(JSON.stringify(state.usersRights));
+      rightsForUsers.forEach((secondItem) => {
+        const existingIndex = existingRights.findIndex((firstItem) => firstItem.userId === secondItem.userId);
+
+        if (existingIndex !== -1) {
+          existingRights[existingIndex] = secondItem;
+        } else {
+          existingRights.push(secondItem);
+        }
+      });
+      return {
+        ...state,
+        usersRights: existingRights,
+        isRightsLoading: false,
+      };
+    },
   ),
   on(UsersActions.FetchUsersRightsWithIds, (state) => ({
     ...state,

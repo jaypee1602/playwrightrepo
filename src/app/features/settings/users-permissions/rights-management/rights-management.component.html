@@ -12,7 +12,7 @@
         confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="selectedRefObjectId"
-        [confirmationIsRequired]="!permissionsNotChanged"
+        [confirmationIsRequired]="changedPermissionsUserIds?.length"
         [autoSelectLastUsed]="true"
         appearance="outline"
       >
@@ -136,7 +136,7 @@
         <div class="sticky-button-wrapper">
           <button
             class="btn btn--primary permissions-save-button"
-            [disabled]="permissionsNotChanged || (getRightsIsLoading$ | async)"
+            [disabled]="(getRightsIsLoading$ | async) || !changedPermissionsUserIds?.length"
             translate
             (click)="savePermissions()">
             <mat-icon *ngIf="(getRightsIsLoading$ | async)">
