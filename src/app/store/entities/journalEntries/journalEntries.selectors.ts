@@ -50,21 +50,15 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
       (journalEntrie) => journalEntrie?.refObjectId === refObjectId,
     );
     if (isJournalEntries) {
-      return journalEntries
-        .sort((a, b) => {
-          const obj1 = new Date(b[dateType]).setHours(0, 0, 0, 0);
-          const obj2 = new Date(a[dateType]).setHours(0, 0, 0, 0);
-          return obj2 - obj1;
-        })
-        .reduce((groups, journalEntrie) => {
-          const date = (journalEntrie[dateType] as string).slice(0, 7);
-          if (!groups[date]) {
-            // eslint-disable-next-line no-param-reassign
-            groups[date] = [];
-          }
-          groups[date].push(journalEntrie);
-          return groups;
-        }, {});
+      return journalEntries.reduce((groups, journalEntrie) => {
+        const date = (journalEntrie[dateType] as string).slice(0, 7);
+        if (!groups[date]) {
+          // eslint-disable-next-line no-param-reassign
+          groups[date] = [];
+        }
+        groups[date].push(journalEntrie);
+        return groups;
+      }, {});
     }
     return [];
   });
