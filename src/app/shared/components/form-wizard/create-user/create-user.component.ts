@@ -51,11 +51,14 @@ export class CreateUserComponent implements OnInit {
   ngOnInit() {
     this.cdr.detectChanges();
 
-    this.store.select(getUsersRights).subscribe((usersRights: UserRights[]) => {
-      if (usersRights?.length) {
-        this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
-      }
-    });
+    this.store
+      .select(getUsersRights)
+      .pipe(untilDestroyed(this))
+      .subscribe((usersRights: UserRights[]) => {
+        if (usersRights?.length) {
+          this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
+        }
+      });
 
     if (this.formWizardService.getWizardSelectedUserIds()?.length) {
       this.selectedUserIds = this.formWizardService.getWizardSelectedUserIds();

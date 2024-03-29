@@ -3,9 +3,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { select, Store } from '@ngrx/store';
-import { getMyUser, MyUserRightsLoadSuccess } from '@app/store/my-user';
-import { State, User, UserRights } from '@app/shared/models';
+import { Store } from '@ngrx/store';
+import { State, UserRights } from '@app/shared/models';
 import { UsersApiService } from '@app/shared/services/api';
 import { UsersActions } from './users.actions';
 
@@ -57,24 +56,6 @@ export class UsersEffects {
         this.usersApiService.updateUserRights(userRights).pipe(
           map((rightsForUser: UserRights) => UsersActions.UpdateUserRightsSuccess({ rightsForUser })),
           catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
-        ),
-      ),
-    ),
-  );
-
-  updateMyUser$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(UsersActions.BatchUsersRightsUpdateSuccess),
-      mergeMap(({ rightsForUsers }) =>
-        this.store.pipe(
-          select(getMyUser),
-          map((myUser: User) => {
-            const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
-            if (!userRights) {
-              return null;
-            }
-            return MyUserRightsLoadSuccess({ userRights });
-          }),
         ),
       ),
     ),
