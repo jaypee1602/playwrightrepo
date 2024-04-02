@@ -6,6 +6,24 @@
   }
 }
 
+::ng-deep {
+    .no-label-mt {
+      .mat-mdc-checkbox .mdc-form-field > label {
+        margin-left: 5px;
+        top: -2px;
+        position: relative;
+      }
+      .mat-mdc-checkbox .mdc-form-field {
+        margin-bottom: 12px;
+      }
+    }
+    .mat-dialog-title {
+      padding-bottom: 36px !important;
+    }
+    .mat-mdc-dialog-container .mat-mdc-dialog-actions {
+      padding: 24px 0 0 0 !important;
+    }
+  }
 .progress-holder {
   min-height: 4px;
 }
@@ -18,12 +36,4 @@
 .mat-dialog-content {
   border: none;
 }
-::ng-deep {
-  .no-label-mt {
-    .mat-mdc-checkbox .mdc-form-field > label {
-      margin-left: 5px;
-      top: -2px;
-      position: relative;
-    }
-  }
-}
+
