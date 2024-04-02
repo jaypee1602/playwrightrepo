@@ -41,6 +41,8 @@ export class RightsManagementComponent implements OnInit {
 
   public originalUsersRights: UserRights[] = [];
 
+  public changedPermissionsUserIds: number[] = [];
+
   public selectedUserId: number = null;
 
   public selectedRefObjectId: number = null;
@@ -84,10 +86,6 @@ export class RightsManagementComponent implements OnInit {
     return this.paymentAccounts?.filter((account) => account?.refObjectId === this.selectedRefObjectId);
   }
 
-  get permissionsNotChanged(): boolean {
-    return JSON.stringify(this.originalUsersRightsInitial) === JSON.stringify(this.originalUsersRights);
-  }
-
   get refObjectPermissionsAreEmpty(): boolean {
     return !this.getCurrentRefObjectPermissions()?.length;
   }
@@ -126,6 +124,7 @@ export class RightsManagementComponent implements OnInit {
         if (usersRights?.length) {
           this.originalUsersRightsInitial = JSON.parse(JSON.stringify(usersRights));
           this.originalUsersRights = JSON.parse(JSON.stringify(this.originalUsersRightsInitial));
+          this.changedPermissionsUserIds = [];
         }
       });
 
@@ -175,6 +174,24 @@ export class RightsManagementComponent implements OnInit {
       this.clearRefObjectsPermissionsArray();
       this.getCurrentPaymentAccountPermissions().length = 0;
     }
+
+    this.detectChangedUserRight();
+  }
+
+  private detectChangedUserRight(): void {
+    const initailRight = this.originalUsersRightsInitial.find(
+      (right) => right.userId === this.selectedUserId,
+    );
+    const currentRight = this.originalUsersRights.find((right) => right.userId === this.selectedUserId);
+
+    const uniqueSet = new Set(this.changedPermissionsUserIds);
+    if (JSON.stringify(initailRight) !== JSON.stringify(currentRight)) {
+      uniqueSet.add(this.selectedUserId);
+    } else {
+      uniqueSet.delete(this.selectedUserId);
+    }
+
+    this.changedPermissionsUserIds = Array.from(uniqueSet);
   }
 
   private clearRefObjectsPermissionsArray(): void {
@@ -189,6 +206,7 @@ export class RightsManagementComponent implements OnInit {
 
   public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
     this.setPermissionToPaymentAccount(paymentAccountId, paymentAccountType);
+    this.detectChangedUserRight();
   }
 
   private setPermissionToPaymentAccount(
@@ -294,18 +312,23 @@ export class RightsManagementComponent implements OnInit {
   onSelectRefObject(refObject: RefObject): void {
     this.resetPermissions();
     this.selectedRefObjectId = refObject?.id || null;
+    this.changedPermissionsUserIds = [];
   }
 
   public savePermissions(): void {
+    const changedUserRights = this.changedPermissionsUserIds
+      .map((userId) => this.originalUsersRights.find((right) => right.userId === userId))
+      .filter((updatedRight) => updatedRight !== undefined);
+
     this.store.dispatch(
       UsersActions.BatchUsersRightsUpdate({
-        rightsForUsers: this.originalUsersRights,
+        rightsForUsers: changedUserRights,
       }),
     );
   }
 
   public confirmRedirect(): boolean | Observable<boolean> {
-    if (!this.permissionsNotChanged) {
+    if (this.changedPermissionsUserIds?.length) {
       return this.confirmDialogService
         .open(
           this.translateService.instant('userRights.confirmRedirectText'),

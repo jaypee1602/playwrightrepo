@@ -10,7 +10,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import cloneDeep from 'lodash/cloneDeep';
-import { take } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -51,23 +50,17 @@ export class CreateUserComponent implements OnInit {
   ngOnInit() {
     this.cdr.detectChanges();
 
-    this.store.select(getUsersRights).subscribe((usersRights: UserRights[]) => {
-      if (usersRights?.length) {
-        this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
-      }
-    });
+    this.store
+      .select(getUsersRights)
+      .pipe(untilDestroyed(this))
+      .subscribe((usersRights: UserRights[]) => {
+        if (usersRights?.length) {
+          this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
+        }
+      });
 
     if (this.formWizardService.getWizardSelectedUserIds()?.length) {
       this.selectedUserIds = this.formWizardService.getWizardSelectedUserIds();
-
-      // take 2 because on first load it's empty and we only want to fill this users array only once
-      this.userService.user$.pipe(untilDestroyed(this), take(2)).subscribe((users) => {
-        if (users?.length) {
-          this.selectedUserIds.forEach((id) => {
-            this.selectedUsers.push(users.find((user) => user.id === id));
-          });
-        }
-      });
     }
   }
 
@@ -107,11 +100,21 @@ export class CreateUserComponent implements OnInit {
   }
 
   onSelectUser(users: User[]) {
+    this.checkAndRemoveUnselectedUser(users);
+
     this.selectedUsers = users;
     this.selectedUserIds = users.map((user) => user.id);
 
     this.setSelectedUsersInStorage();
     this.checkAndRemoveItemFromRemovedUserIds();
+  }
+
+  private checkAndRemoveUnselectedUser(users: User[]): void {
+    const currentUserIdsSet = new Set(users.map((user) => user.id));
+    const findRemovedUserId = this.selectedUserIds.find((id) => !currentUserIdsSet.has(id));
+    if (findRemovedUserId) {
+      this.removeUsers(findRemovedUserId);
+    }
   }
 
   private checkAndRemoveItemFromRemovedUserIds(): void {

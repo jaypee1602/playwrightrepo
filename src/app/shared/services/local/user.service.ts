@@ -18,6 +18,8 @@ export class UserService {
 
   user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
 
+  myUser: User = null;
+
   myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
 
   isLoadingMyUser$: BehaviorSubject<boolean> = new BehaviorSubject(null);
@@ -40,6 +42,7 @@ export class UserService {
       this.user$.next(users);
     });
     this.store.select(getMyUser).subscribe((myUser) => {
+      this.myUser = myUser;
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
@@ -80,6 +83,11 @@ export class UserService {
   }
 
   getUserRightsWithIds(usersIds: number[]): void {
+    const { myUser } = this;
+
+    if (!usersIds.includes(myUser?.id)) {
+      usersIds.push(myUser?.id);
+    }
     this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
   }
 
@@ -105,28 +113,35 @@ export class UserService {
     return user ? user.username : null;
   }
 
-  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId, removedUserIds: number[]) {
-    return userRights?.map((userRight) => {
-      if (users?.includes(userRight.userId)) {
-        if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
-          // eslint-disable-next-line no-param-reassign
-          userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
-        }
+  userRightsRefObject(
+    userRights: UserRights[],
+    selectedUserIds: number[],
+    refObjectId: number,
+    removedUserIds: number[],
+  ) {
+    return userRights
+      ?.map((userRight) => {
+        if (selectedUserIds?.includes(userRight.userId)) {
+          if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
+            // eslint-disable-next-line no-param-reassign
+            userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
+          }
 
-        userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
-          .map((refObjectRight) => {
-            if (refObjectRight.refObjectId === refObjectId) {
-              refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
-            }
-            return refObjectRight;
-          });
-      } else if (removedUserIds?.includes(userRight.userId)) {
-        // eslint-disable-next-line no-param-reassign
-        userRight.refObjectRights =
-          userRight.refObjectRights?.filter((right) => right.refObjectId !== refObjectId) || [];
-      }
-      return userRight;
-    });
+          userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
+            .map((refObjectRight) => {
+              if (refObjectRight.refObjectId === refObjectId) {
+                refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
+              }
+              return refObjectRight;
+            });
+        } else if (removedUserIds?.includes(userRight.userId)) {
+          // eslint-disable-next-line no-param-reassign
+          userRight.refObjectRights =
+            userRight.refObjectRights?.filter((right) => right.refObjectId !== refObjectId) || [];
+        }
+        return userRight;
+      })
+      ?.filter((userRight) => [...selectedUserIds, ...removedUserIds].includes(userRight.userId));
   }
 
   userRightsBank(
