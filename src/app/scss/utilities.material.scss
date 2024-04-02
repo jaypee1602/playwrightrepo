@@ -800,7 +800,12 @@ do-payment-instances-grid {
     }
     do-upload-dialog {
       .mdc-dialog__content {
-        overflow-y: hidden;
+        overflow-y: auto;
+      }
+    }
+    do-matching-dialog {
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
       }
     }
   }
