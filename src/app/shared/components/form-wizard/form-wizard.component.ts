@@ -15,7 +15,7 @@ import { UsersActions, UsersState, getRightsIsLoading } from '@app/store/entitie
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
 import { first, take } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
 import { BankImportComponent } from './bank-import/bank-import.component';
@@ -66,25 +66,30 @@ export class FormWizardComponent implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, true);
-    this.userService.user$.pipe(untilDestroyed(this)).subscribe((users) => {
-      if (this.createUser && this.users?.length) {
-        const filteredUserIds = users
-          .map((user) => user.id)
-          .filter((id: number) => !this.users.some((user) => user.id === id));
 
-        const filteredUsers = users.filter(
-          (user) => !this.users.some((existingUser) => existingUser.id === user.id),
-        );
+    combineLatest([this.userService.user$, this.userService.myUser$])
+      .pipe(untilDestroyed(this))
+      .subscribe(([users, myUser]) => {
+        if (this.createUser && users?.length) {
+          const filteredUserIds = users
+            .filter(
+              (newUsers) => !this.users.some((user) => user.id === newUsers.id) && newUsers.id !== myUser?.id,
+            )
+            .map((user) => user.id);
 
-        this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...filteredUsers];
-        this.createUser.selectedUserIds = [...this.createUser.selectedUserIds, ...filteredUserIds];
-        this.createUser.setSelectedUsersInStorage();
+          const filteredUsers = users.filter(
+            (user) =>
+              !this.users.some((existingUser) => existingUser.id === user.id) && user.id !== myUser?.id,
+          );
 
-        this.userService.getUserRightsWithIds(filteredUserIds);
-      }
+          this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...filteredUsers];
+          this.createUser.selectedUserIds = [...this.createUser.selectedUserIds, ...filteredUserIds];
+          this.createUser.setSelectedUsersInStorage();
 
-      this.users = users;
-    });
+          this.userService.getUserRightsWithIds(filteredUserIds);
+        }
+        this.users = users;
+      });
 
     this.actions$
       .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsUpdateSuccess))

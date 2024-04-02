@@ -312,6 +312,7 @@ export class RightsManagementComponent implements OnInit {
   onSelectRefObject(refObject: RefObject): void {
     this.resetPermissions();
     this.selectedRefObjectId = refObject?.id || null;
+    this.changedPermissionsUserIds = [];
   }
 
   public savePermissions(): void {
