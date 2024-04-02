@@ -18,6 +18,8 @@ export class UserService {
 
   user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
 
+  myUser: User = null;
+
   myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
 
   isLoadingMyUser$: BehaviorSubject<boolean> = new BehaviorSubject(null);
@@ -40,6 +42,7 @@ export class UserService {
       this.user$.next(users);
     });
     this.store.select(getMyUser).subscribe((myUser) => {
+      this.myUser = myUser;
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
@@ -80,6 +83,11 @@ export class UserService {
   }
 
   getUserRightsWithIds(usersIds: number[]): void {
+    const { myUser } = this;
+
+    if (!usersIds.includes(myUser?.id)) {
+      usersIds.push(myUser?.id);
+    }
     this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
   }
 
