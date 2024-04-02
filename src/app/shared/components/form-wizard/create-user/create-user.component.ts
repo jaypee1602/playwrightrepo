@@ -100,11 +100,21 @@ export class CreateUserComponent implements OnInit {
   }
 
   onSelectUser(users: User[]) {
+    this.checkAndRemoveUnselectedUser(users);
+
     this.selectedUsers = users;
     this.selectedUserIds = users.map((user) => user.id);
 
     this.setSelectedUsersInStorage();
     this.checkAndRemoveItemFromRemovedUserIds();
+  }
+
+  private checkAndRemoveUnselectedUser(users: User[]): void {
+    const currentUserIdsSet = new Set(users.map((user) => user.id));
+    const findRemovedUserId = this.selectedUserIds.find((id) => !currentUserIdsSet.has(id));
+    if (findRemovedUserId) {
+      this.removeUsers(findRemovedUserId);
+    }
   }
 
   private checkAndRemoveItemFromRemovedUserIds(): void {
