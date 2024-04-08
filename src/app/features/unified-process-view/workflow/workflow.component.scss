@@ -7,6 +7,7 @@
   font-size: 14px;
   flex: 1;
   overflow: hidden;
+  max-height: calc(100vh - 84px);
 }
 
 .scrollable-area {
