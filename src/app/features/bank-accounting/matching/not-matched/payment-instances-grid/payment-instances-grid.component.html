@@ -1,10 +1,10 @@
 <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 
-<div *ngIf="dataSource?.filteredData?.length" class="table-wrapper">
+<ng-container *ngIf="dataSource?.filteredData?.length">
   <table mat-table
         [ngStyle]="{'display': !isLoading ? 'inline-table' : 'none'}"
         [dataSource]="dataSource"
-        class="styled-table table-row-pointer matching-payment"
+        class="styled-table table-row-pointer"
         [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"
         multiTemplateDataRows>
 
@@ -98,4 +98,4 @@
     [pageInfo]="pageInfo"
     (pageChange)="pageChange.emit($event)"
   ></do-graphql-paginator>
-</div>
+</ng-container>
