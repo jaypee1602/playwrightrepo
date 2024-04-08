@@ -16,7 +16,7 @@ export class CostCenterService {
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
-  ) {}
+  ) { }
 
   onUpsertCostCenter(costCenter: CostCenter): void {
     this.store.dispatch(
@@ -30,7 +30,12 @@ export class CostCenterService {
   onDeleteCostCenter(costCenterId: number): void {
     const refObjectId = this.selectedRefObjectId;
     this.confirmDialogService
-      .open('views.dialogues.deleteCostCenter')
+      .open(
+        'views.dialogues.deleteCostCenter',
+        undefined,
+        undefined,
+        'dialog-danger',
+      )
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {

@@ -1916,6 +1916,7 @@ mat-form-field.styled-field {
     .mat-mdc-floating-label.mdc-floating-label {
       color: #364040;
       font-size: 14px !important;
+      letter-spacing: 0 !important;
       &.mdc-floating-label--float-above {
         color: #065955;
       }
@@ -2062,7 +2063,6 @@ mat-form-field.styled-field {
         }
         .mat-mdc-form-field-infix {
           .mdc-text-field__input {
-            padding-top: 2px;
             font-size: 14px;
             &.mat-date-range-input-inner {
               padding-top: 0;
