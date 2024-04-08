@@ -1,6 +1,5 @@
 :host {
   height: 100%;
-
   ::ng-deep .mat-row.paused {
     position: relative;
 
@@ -16,6 +15,10 @@
       }
     }
   }
+}
+
+.column-89-height {
+    height: 89% !important;
 }
 
 .info-text {
