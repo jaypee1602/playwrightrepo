@@ -221,7 +221,7 @@ do-payment-instances-grid {
     box-shadow: 4px 10px 30px #00000040;
     display: flex;
     flex-direction: column;
-    min-width: 110%;
+    min-width: 100%;
     .mat-mdc-option {
       font-size: 16px;
       min-height: 42px;
@@ -628,7 +628,6 @@ do-payment-instances-grid {
 }
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-infix {
-  padding: 0.3em 0 0.4em;
   border-top-width: 0.75em;
 }
 
@@ -638,7 +637,7 @@ do-payment-instances-grid {
 }
 }
 
-.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+.mat-mdc-form-field.mat-form-field-appearance-outline {
   margin: 1em 0 8px;
 }
 
@@ -709,7 +708,7 @@ do-payment-instances-grid {
     .mdc-dialog__content {
       padding: 0;
       .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-        margin-bottom: 16px;
+        margin-bottom: 8px;
       }
     }
     do-view-journal-entry-dialog, do-view-matching-dialog {
@@ -913,6 +912,7 @@ do-payment-instances-grid {
       &::before {
         content: '!';
         display: flex;
+        flex-shrink: 0;
         justify-content: center;
         align-items: center;
         font-family: 'EuclidSquareMediumWebS', sans-serif !important;
