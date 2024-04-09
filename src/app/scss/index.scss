@@ -1949,9 +1949,9 @@ mat-form-field.styled-field {
     &.mdc-text-field--outlined {
       height: 34px;
       .mat-mdc-form-field-infix {
-        padding: 0 0 24px 0;
         display: flex;
         align-items: center;
+        height: 100%;
         .mat-mdc-select {
           .mat-mdc-select-trigger {
             .mat-mdc-select-value {
