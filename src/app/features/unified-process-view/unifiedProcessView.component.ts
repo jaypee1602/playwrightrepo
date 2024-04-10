@@ -368,10 +368,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
+    const isLast = infoUnits.length === 1;
     this.confirmDialogService
       .afterConfirm(
         'views.dialogues.deleteInfoUnits',
-        () => this.infoUnitService.deleteInfoUnits(infoUnits),
+        () => this.infoUnitService.deleteInfoUnits(infoUnits, isLast),
         'dialog-danger',
       )
       .pipe(untilDestroyed(this))
