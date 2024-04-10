@@ -339,15 +339,6 @@ do-payment-instances-grid {
   }
 }
 
-.filter {
-  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-    .mat-mdc-form-field-flex {
-      .mat-mdc-form-field-infix {
-        padding: 0 0 14px !important;
-      }
-    }
-  }
-}
 // End mat-form-field
 
 // mat-checkbox
@@ -630,10 +621,6 @@ do-payment-instances-grid {
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
     margin: 1em 0 1.5em;
 }
-}
-
-.mat-mdc-form-field.mat-form-field-appearance-outline {
-  margin: 1em 0 8px;
 }
 
 .mat-form-field-appearance-outline .mat-mdc-form-field-label-wrapper {

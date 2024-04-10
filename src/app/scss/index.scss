@@ -346,9 +346,13 @@ do-documents {
     .mat-mdc-form-field-flex {
       padding: 0 8px !important;
     }
-    .mat-mdc-form-field-infix {
-      padding: 0 0 14px 0 !important;
+  }
+  .filled-select {
+    .mdc-text-field--outlined {
+    .mat-mdc-form-field-flex {
+      margin-top: 2px;
     }
+  }
   }
 }
 
