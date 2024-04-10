@@ -628,7 +628,6 @@ do-payment-instances-grid {
 }
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-infix {
-  padding: 0.3em 0 0.4em;
   border-top-width: 0.75em;
 }
 
@@ -638,7 +637,7 @@ do-payment-instances-grid {
 }
 }
 
-.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
+.mat-mdc-form-field.mat-form-field-appearance-outline {
   margin: 1em 0 8px;
 }
 
@@ -709,7 +708,7 @@ do-payment-instances-grid {
     .mdc-dialog__content {
       padding: 0;
       .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-        margin-bottom: 16px;
+        margin-bottom: 8px;
       }
     }
     do-view-journal-entry-dialog, do-view-matching-dialog {
@@ -726,6 +725,7 @@ do-payment-instances-grid {
 
         i {
           font-size: 20px;
+          margin-right: 0;
         }
 
         &:before {
@@ -742,9 +742,11 @@ do-payment-instances-grid {
         padding: 16px 0 0;
         border-top: 1px solid #d2d9d9;
         overflow-x: hidden;
+        overflow-y: hidden;
         .transaction {
           &-form_title {
             font-weight: normal;
+            color: black;
           }
 
           &-info {
@@ -791,11 +793,17 @@ do-payment-instances-grid {
           }
         }
       }
+      .mat-mdc-dialog-actions {
+        padding: 0;
+      }
     }
     do-forward-dialog, do-pause-dialog {
       .mdc-dialog__content {
         padding: 20px 0 0 0;
         overflow-y: hidden;
+      }
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
       }
     }
     do-upload-dialog {
@@ -804,8 +812,35 @@ do-payment-instances-grid {
       }
     }
     do-matching-dialog {
+      .mdc-dialog__content {
+        overflow-y: hidden;
+      }
       .mat-mdc-dialog-actions {
         padding: 24px 0 0 0;
+      }
+    }
+    do-new-user {
+      .mat-mdc-dialog-actions {
+        padding: 0;
+      }
+    }
+    do-comment-dialog {
+      .mdc-dialog__content {
+        overflow-y: hidden;
+        padding: 16px 0;
+      }
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-confirm-dialog {
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-financial-assets-image-cropper {
+      .mat-mdc-dialog-actions {
+        padding: 0;
       }
     }
   }
@@ -877,6 +912,7 @@ do-payment-instances-grid {
       &::before {
         content: '!';
         display: flex;
+        flex-shrink: 0;
         justify-content: center;
         align-items: center;
         font-family: 'EuclidSquareMediumWebS', sans-serif !important;

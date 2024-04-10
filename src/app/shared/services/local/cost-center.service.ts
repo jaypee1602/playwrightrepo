@@ -30,7 +30,7 @@ export class CostCenterService {
   onDeleteCostCenter(costCenterId: number): void {
     const refObjectId = this.selectedRefObjectId;
     this.confirmDialogService
-      .open('views.dialogues.deleteCostCenter')
+      .open('views.dialogues.deleteCostCenter', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
