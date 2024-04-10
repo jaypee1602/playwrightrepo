@@ -19,7 +19,10 @@ export const loadInfoUnitsFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const InfoUnitDelete = createAction('[InformationUnits Entity] Delete', props<{ id: number }>());
+export const InfoUnitDelete = createAction(
+  '[InformationUnits Entity] Delete',
+  props<{ id: number; isLast: boolean }>(),
+);
 
 export const InfoUnitUnSelect = createAction('[InformationUnits Entity] unselect');
 
