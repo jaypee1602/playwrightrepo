@@ -1621,6 +1621,7 @@ button.button-ml {
 
 .wizard-selected-items {
   width: 100%;
+  margin: 20px 0;
 
   .data-wrapper {
     display: flex;
@@ -2151,7 +2152,6 @@ mat-form-field.styled-field {
           }
         }
         .mat-mdc-form-field-infix {
-          padding: 0px 0 15px;
           .mat-mdc-select-arrow::before {
             top: 13px;
           }
@@ -2171,10 +2171,19 @@ do-users-select {
   }
 }
 
-do-stepper {
-  .mat-mdc-form-field.styled-field {
-    margin-bottom: 22px;
+.wizard-initial {
+  do-users-select {
+    .mat-mdc-form-field {
+      &.mat-form-field-appearance-outline {
+        .mat-mdc-text-field-wrapper {
+          margin: 1em 0 0 0 !important;
+        }
+      }
+    }
   }
+}
+
+do-stepper {
   .panel-select, do-accounts-select, do-details-registration-form do-number-input, do-tax-accounts-select {
     .mat-mdc-form-field.styled-field {
       margin-bottom: 0;
@@ -2202,9 +2211,28 @@ do-create-cash-book-dialog {
   }
 }
 
-do-edit-booking-dialog {
+do-edit-booking-dialog,
+do-users-select-container.user-name-wrapper,
+do-new-user,
+do-stepper {
   .mat-mdc-form-field.styled-field {
       margin-bottom: 22px;
+  }
+}
+
+do-financial-assets-sidebar {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 36px;
+  }
+  .mat-mdc-form-field.filled-select .mat-mdc-form-field-subscript-wrapper {
+    height: 0;
+  }
+}
+
+do-unit-quotas {
+  .mat-mdc-form-field.styled-field {
+    margin-top: 8px;
+    margin-bottom: 20px !important;
   }
 }
 
