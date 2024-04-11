@@ -14,3 +14,5 @@ export enum PageType {
   Next = 'Next',
   Previous = 'Previous',
 }
+
+export const DEFAULT_PAGE_SIZE = 20;

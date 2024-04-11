@@ -16,7 +16,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable, distinctUntilChanged, filter, map } from 'rxjs';
 
 import { PageChangeEmit, PageInfo, PaymentInstanceEdge } from '@app/shared/grapql/graphql-types';
-import { PaymentInstanceApiService } from '@app/shared/services/api';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/api/payment-instance.graphql.service';
 import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, ofType } from '@ngrx/effects';
@@ -65,7 +65,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private paymentInstanceApiService: PaymentInstanceApiService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     public utilsService: UtilsService,
     private refObjectService: RefObjectService,
     private actions$: Actions,
@@ -75,12 +75,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.onChangeRefObject();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.paymentInstanceApiService.refetchPaymentInstancesForNotMatched();
+    this.fetchPaymentInstances();
   }
 
-  public fetchPaymentInstances(pagingInfo?: PageChangeEmit): void {
-    this.paymentInstanceApiService
-      .getPaymentInstancesPaginationGraphql(this.refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
+  public fetchPaymentInstances(pagingInfo?: PageChangeEmit, refObjectId = this.refObjectId): void {
+    let pageInfo = pagingInfo;
+    this.paymentInstanceGraphqlService
+      .getPaymentInstancesPaginationGraphql(refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
         this.graphqlPayementInstancesIsLoading = loading;
@@ -88,10 +89,30 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
           paymentInstances: data?.paymentInstances?.edges?.map((edge: PaymentInstanceEdge) => edge.node),
           pageInfo: data?.paymentInstances?.pageInfo,
         };
+
+        if (!this.paymentInstancesData?.pageInfo) {
+          return;
+        }
+
+        this.paymentInstanceGraphqlService.processCursorState(
+          pageInfo?.pageType,
+          this.paymentInstancesData?.pageInfo?.endCursor,
+        );
+
+        if (
+          !this.paymentInstancesData?.paymentInstances?.length &&
+          this.paymentInstanceGraphqlService.getPreviousPageCursor()
+        ) {
+          this.paymentInstanceGraphqlService.clearSavedCursorState();
+          this.fetchPaymentInstances();
+        }
+
+        pageInfo = null;
       });
   }
 
   public ngOnDestroy(): void {
+    this.paymentInstanceGraphqlService.clearPaymentInstanceQueryRef();
     this.clearTransactions();
     this.matchingFacadeService.clearMatchings();
     this.paymentInstanceFacadeService.clearPaymentInstance();
@@ -106,8 +127,10 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
         untilDestroyed(this),
       )
       .subscribe((refObjectId: number) => {
+        if (this.refObjectId !== refObjectId) {
+          this.fetchPaymentInstances(null, refObjectId);
+        }
         this.refObjectId = refObjectId;
-        this.fetchPaymentInstances();
       });
   }
 

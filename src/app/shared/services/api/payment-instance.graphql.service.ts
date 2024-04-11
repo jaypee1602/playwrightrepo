@@ -1,0 +1,106 @@
+import { Injectable } from '@angular/core';
+import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
+import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
+import { InfoUnitStatusString } from '@app/shared/models';
+import { Apollo, QueryRef } from 'apollo-angular';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class PaymentInstanceGraphqlService {
+  private paymentInstanceQueryRef: QueryRef<{ paymentInstances: PaymentInstanceConnection }>;
+
+  private savePaymentInstanceQueryValues = null;
+
+  private savedCursor: string = null;
+
+  private currentPage = 0;
+
+  private saveCursorsHistory = new Map();
+
+  constructor(private apollo: Apollo) {}
+
+  public processCursorState(pageType: PageType, endCursor): void {
+    const isFirstLoad = this.currentPage === 0 && !pageType;
+
+    if (isFirstLoad || pageType === PageType.Next) {
+      this.currentPage += 1;
+      this.saveCursorsHistory.set(this.currentPage, endCursor);
+      this.setSavedCursorValue(this.getPreviousPageCursor());
+    } else if (pageType === PageType.Previous) {
+      this.saveCursorsHistory.delete(this.currentPage);
+      this.currentPage -= 1;
+      this.setSavedCursorValue(this.getPreviousPageCursor());
+    } else if (endCursor !== this.getSavedCursorValue()) {
+      this.saveCursorsHistory.set(this.currentPage, endCursor);
+    }
+  }
+
+  public getPreviousPageCursor(): string {
+    return this.currentPage - 1 > 0 ? this.saveCursorsHistory.get(this.currentPage - 1) : null;
+  }
+
+  public clearSavedCursorState(): void {
+    this.saveCursorsHistory.clear();
+    this.currentPage = 0;
+  }
+
+  public refetchPaymentInstancesForNotMatched(): void {
+    this.paymentInstanceQueryRef?.refetch({
+      input: {
+        minStatus: InfoUnitStatusString.PAID,
+        maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
+        pageContext: {
+          cursor: this.savedCursor,
+          pageType: PageType.Next,
+          pageSize: DEFAULT_PAGE_SIZE,
+        },
+      },
+    });
+  }
+
+  public getPaymentInstancesPaginationGraphql(
+    unitId: number,
+    cursor: string = null,
+    pageType: PageType = PageType.Next,
+  ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
+    this.savePaymentInstanceQueryValues = {
+      query: PAYMENT_INSTANCES_QUERY,
+      variables: {
+        input: {
+          unitId,
+          minStatus: InfoUnitStatusString.PAID,
+          maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
+          pageContext: {
+            pageSize: DEFAULT_PAGE_SIZE,
+            cursor,
+            pageType,
+          },
+        },
+      },
+    };
+
+    this.paymentInstanceQueryRef = this.apollo.watchQuery<{
+      paymentInstances: PaymentInstanceConnection;
+    }>({
+      useInitialLoading: true,
+      errorPolicy: 'ignore',
+      fetchPolicy: 'no-cache',
+      ...this.savePaymentInstanceQueryValues,
+    });
+
+    return this.paymentInstanceQueryRef;
+  }
+
+  public clearPaymentInstanceQueryRef(): void {
+    this.paymentInstanceQueryRef = null;
+  }
+
+  public setSavedCursorValue(value: string = null): void {
+    this.savedCursor = value;
+  }
+
+  public getSavedCursorValue(): string {
+    return this.savedCursor;
+  }
+}
