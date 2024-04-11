@@ -164,6 +164,6 @@ export class UserService {
         }
       }
       return userRight;
-    });
+    }).filter((userRights) => userIds?.includes(userRights.userId));
   }
 }
