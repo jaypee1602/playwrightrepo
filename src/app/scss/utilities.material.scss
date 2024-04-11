@@ -210,6 +210,7 @@ do-payment-instances-grid {
   &:not(.mat-mdc-select-panel-above) div.mat-mdc-select-panel {
     font-size: 14px;
     border-radius: 8px !important;
+    min-width: calc(100% + 16px);
   }
 
   div.mat-mdc-select-panel {
@@ -699,8 +700,11 @@ do-payment-instances-grid {
       }
     }
     do-create-cash-book-dialog {
-      do-cash-book-fields {
-        padding-top: 8px;
+      .mdc-dialog__content {
+        overflow-y: hidden;
+        do-cash-book-fields {
+          padding-top: 8px;
+        }
       }
     }
     do-transaction-assign-dialog {
@@ -803,6 +807,7 @@ do-payment-instances-grid {
     }
     do-matching-dialog {
       .mdc-dialog__content {
+        padding-top: 8px;
         overflow-y: hidden;
       }
       .mat-mdc-dialog-actions {
