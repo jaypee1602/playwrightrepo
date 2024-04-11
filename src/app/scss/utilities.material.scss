@@ -698,6 +698,11 @@ do-payment-instances-grid {
         border-top: 1px solid #d2d9d9;
       }
     }
+    do-create-cash-book-dialog {
+      do-cash-book-fields {
+        padding-top: 8px;
+      }
+    }
     do-transaction-assign-dialog {
       .mat-mdc-dialog-title {
         display: flex;
@@ -729,6 +734,9 @@ do-payment-instances-grid {
           &-form_title {
             font-weight: normal;
             color: black;
+            &:last-of-type {
+              margin-bottom: 24px;
+            }
           }
 
           &-info {
