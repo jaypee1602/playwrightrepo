@@ -43,6 +43,7 @@ export const JournalEntriesLoad = createAction(
     dateType?: string;
     clearGroup?: boolean;
     statuses?: string[];
+    approved?: boolean;
   }>(),
 );
 

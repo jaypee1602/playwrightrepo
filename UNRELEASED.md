@@ -18,3 +18,4 @@
 - feat: booking review: split edit form for each scheduled payments [WEB-524]
 - fix: booking review: sorting/display of UStVA months [WEB-526]
 - fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB493]
+- fix: can't review document [WEB-535]

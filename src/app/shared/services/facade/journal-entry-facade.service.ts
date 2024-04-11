@@ -23,6 +23,7 @@ declare interface JournalEntryQueryDescriptor {
   date?: string;
   dateType?: string;
   statuses?: string[];
+  approved?: boolean;
 }
 
 @Injectable({
