@@ -146,24 +146,26 @@ export class UserService {
     userIds: number[],
     usersWithPermissions: Record<string, BankAccount[]>,
   ): UserRights[] {
-    return userRights.map((userRight) => {
-      if (userIds.includes(userRight.userId)) {
-        const userPermissions = usersWithPermissions[userRight.userId];
-        if (userPermissions) {
-          // eslint-disable-next-line no-param-reassign
-          userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
-            return {
-              paymentAccountId: bankAccount.id,
-              paymentAccountType: bankAccount.accountType,
-              permissions: [UserPermissionsEnum.READ],
-            };
-          });
-        } else {
-          // eslint-disable-next-line no-param-reassign
-          userRight.paymentAccountRights = [];
+    return userRights
+      .map((userRight) => {
+        if (userIds.includes(userRight.userId)) {
+          const userPermissions = usersWithPermissions[userRight.userId];
+          if (userPermissions) {
+            // eslint-disable-next-line no-param-reassign
+            userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
+              return {
+                paymentAccountId: bankAccount.id,
+                paymentAccountType: bankAccount.accountType,
+                permissions: [UserPermissionsEnum.READ],
+              };
+            });
+          } else {
+            // eslint-disable-next-line no-param-reassign
+            userRight.paymentAccountRights = [];
+          }
         }
-      }
-      return userRight;
-    }).filter((userRights) => userIds?.includes(userRights.userId));
+        return userRight;
+      })
+      .filter((right) => userIds?.includes(right.userId));
   }
 }
