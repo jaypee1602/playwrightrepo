@@ -8,22 +8,13 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
-import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
-import { InfoUnitStatusString } from '@app/shared/models';
-import { Apollo, QueryRef } from 'apollo-angular';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PaymentInstanceApiService {
-  private paymentInstanceRefForNotMatchedPage: QueryRef<{ paymentInstances: PaymentInstanceConnection }>;
-
-  constructor(
-    private http: HttpClient,
-    private apollo: Apollo,
-  ) {}
+  constructor(private http: HttpClient) {}
 
   public getPaymentInstances(): Observable<PaymentInstance[]> {
     return this.http
@@ -197,42 +188,5 @@ export class PaymentInstanceApiService {
     return this.http
       .delete(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}/pay`, {})
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
-  }
-
-  public refetchPaymentInstancesForNotMatched(): void {
-    this.paymentInstanceRefForNotMatchedPage?.fetchMore({
-      variables: {
-        offset: 0,
-      },
-    });
-  }
-
-  public getPaymentInstancesPaginationGraphql(
-    unitId: number,
-    cursor: string = null,
-    pageType: PageType = PageType.Next,
-  ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
-    this.paymentInstanceRefForNotMatchedPage = this.apollo.watchQuery<{
-      paymentInstances: PaymentInstanceConnection;
-    }>({
-      query: PAYMENT_INSTANCES_QUERY,
-      errorPolicy: 'ignore',
-      useInitialLoading: true,
-      variables: {
-        offset: 0,
-        input: {
-          unitId,
-          minStatus: InfoUnitStatusString.PAID,
-          maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
-          pageContext: {
-            pageSize: 20,
-            cursor,
-            pageType,
-          },
-        },
-      },
-    });
-
-    return this.paymentInstanceRefForNotMatchedPage;
   }
 }
