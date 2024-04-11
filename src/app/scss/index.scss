@@ -534,6 +534,10 @@ button.button-ml {
   padding: 0;
 }
 
+.no-padding-bottom {
+  padding-bottom: 0 !important;
+}
+
 .mat-paginator-sticky {
   bottom: 0;
   position: sticky;
@@ -1459,7 +1463,7 @@ button.button-ml {
 }
 
 .summary-list {
-  margin: 15px 0 7px;
+  margin: 15px 0 28px;
   font-size: 12px;
   display: grid;
   row-gap: 10px;
@@ -2147,6 +2151,43 @@ do-users-select {
   }
 }
 
+do-stepper {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 22px;
+  }
+  .panel-select, do-accounts-select, do-details-registration-form do-number-input, do-tax-accounts-select {
+    .mat-mdc-form-field.styled-field {
+      margin-bottom: 0;
+    }
+  }
+  .h3-title {
+      margin: 0 0 19px !important;
+  }
+}
+
+do-upload-dialog {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 26px;
+  }
+  do-ref-object-select {
+    .mat-mdc-form-field.styled-field {
+      margin-bottom: 0;
+    }
+  }
+}
+
+do-create-cash-book-dialog {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 16px;
+  }
+}
+
+do-edit-booking-dialog {
+  .mat-mdc-form-field.styled-field {
+      margin-bottom: 22px;
+  }
+}
+
 .mat-mdc-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   text-decoration: none;
 }
@@ -2167,7 +2208,10 @@ do-users-select {
         display: none !important;
       }
       .mat-mdc-card-content {
-        padding: 18px 16px !important;
+        padding: 18px 16px 0 16px !important;
+        .mat-mdc-form-field.styled-field {
+          margin-bottom: 28px;
+        }
       }
     }
   }
