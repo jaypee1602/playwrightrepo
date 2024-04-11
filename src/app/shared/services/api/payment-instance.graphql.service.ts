@@ -10,7 +10,7 @@ import { Apollo, QueryRef } from 'apollo-angular';
 export class PaymentInstanceGraphqlService {
   private paymentInstanceQueryRef: QueryRef<{ paymentInstances: PaymentInstanceConnection }>;
 
-  private savePaymentInstanceQueryValues = null;
+  private saveRefObjectId: number = null;
 
   private savedCursor: string = null;
 
@@ -48,6 +48,7 @@ export class PaymentInstanceGraphqlService {
   public refetchPaymentInstancesForNotMatched(): void {
     this.paymentInstanceQueryRef?.refetch({
       input: {
+        unitId: this.saveRefObjectId,
         minStatus: InfoUnitStatusString.PAID,
         maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
         pageContext: {
@@ -64,7 +65,14 @@ export class PaymentInstanceGraphqlService {
     cursor: string = null,
     pageType: PageType = PageType.Next,
   ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
-    this.savePaymentInstanceQueryValues = {
+    this.saveRefObjectId = unitId;
+
+    this.paymentInstanceQueryRef = this.apollo.watchQuery<{
+      paymentInstances: PaymentInstanceConnection;
+    }>({
+      useInitialLoading: true,
+      errorPolicy: 'ignore',
+      fetchPolicy: 'no-cache',
       query: PAYMENT_INSTANCES_QUERY,
       variables: {
         input: {
@@ -78,15 +86,6 @@ export class PaymentInstanceGraphqlService {
           },
         },
       },
-    };
-
-    this.paymentInstanceQueryRef = this.apollo.watchQuery<{
-      paymentInstances: PaymentInstanceConnection;
-    }>({
-      useInitialLoading: true,
-      errorPolicy: 'ignore',
-      fetchPolicy: 'no-cache',
-      ...this.savePaymentInstanceQueryValues,
     });
 
     return this.paymentInstanceQueryRef;
