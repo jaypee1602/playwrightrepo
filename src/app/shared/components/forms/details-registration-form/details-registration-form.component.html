@@ -140,13 +140,13 @@
 
       <ng-container *ngIf="position.controls.isAdvanced.value">
         <div class="row">
-          <div class="col-sm-6">
+          <div class="col-sm-6 no-padding-bottom">
             <do-month-select
               (dateChange)="handleVatReturnDateChange($event, i, true);"
               [formGroup]="position.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6 no-padding-bottom">
             <div class="row">
               <div class="col-sm-6">
                 <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
@@ -181,7 +181,7 @@
         </div>
 
         <div class="row">
-          <div class="col-sm-6">
+          <div class="col-sm-6 no-padding-bottom">
             <do-cost-centers-select
               [financialAsset]="financialAssetId"
               [formGroup]="position"
@@ -191,7 +191,7 @@
               [selectedCost2Id]="position.controls.costCenter2Id.value">
             </do-cost-centers-select>
           </div>
-          <div class="col-sm-6">
+          <div class="col-sm-6 no-padding-bottom">
             <div class="row">
               <div class="col-sm-6">
                 <mat-form-field appearance="outline" class="styled-field full-width">
