@@ -30,6 +30,16 @@
   margin-bottom: 16px;
 }
 
+.user-mail-wrapper {
+  position: relative;
+  .mat-mdc-form-field-error {
+    position: absolute;
+    top: 38px;
+    left: 4px;
+    width: 100%;
+  }
+}
+
 .new-user-actions {
   display: flex;
   justify-content: center;
