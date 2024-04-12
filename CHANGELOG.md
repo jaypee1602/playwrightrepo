@@ -19,6 +19,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - UI fixes according to new material version
 ### added
 - feat: documents: introduce category tabs [WEB-544]
+- feat: booking review: split edit form for each scheduled payments [WEB-524]
+
 
 ## [3.34.0] - 2024-03-04
 ### Added

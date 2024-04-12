@@ -50,6 +50,7 @@
         [accounts]="accounts$ | async"
         [editBookingDialogData]="editBookingDialogData"
         [selectedRefObjectId]="editBookingDialogData.refObjectId"
+        [selectedDate]="selectedDate || monthTabsComponent?.dates[0]"
         [informationUnit]="editBookingDialogData?.informationUnit"
         [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING"
         (createEditJournalEntries)="createEditJournalEntries($event)"

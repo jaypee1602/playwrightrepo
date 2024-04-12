@@ -64,6 +64,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   @Input() public selectedRefObjectId: number;
 
+  @Input() public selectedDate: string;
+
   @Input() public informationUnit: InformationUnit;
 
   @Input() public costCenters1: CostCenter[] = [];
@@ -283,9 +285,26 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   private getPositions(journalEntries: JournalEntry[]) {
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
-      ? journalEntries.map((journalEntry) =>
-          this.formService.getPositionFromJournalEntry(journalEntry, this.informationUnit, paymentInstances),
-        )
+      ? journalEntries
+          .map((journalEntry) =>
+            this.formService.getPositionFromJournalEntry(
+              journalEntry,
+              this.informationUnit,
+              paymentInstances,
+            ),
+          )
+          .filter(({ preliminaryVatReturnDate }) => {
+            if (preliminaryVatReturnDate) {
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { year } = preliminaryVatReturnDate;
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { month } = preliminaryVatReturnDate;
+              return year === this.selectedDate.split('-')[0] && month === this.selectedDate.split('-')[1];
+            }
+            return true;
+          })
       : [];
   }
 
