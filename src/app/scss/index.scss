@@ -1613,7 +1613,7 @@ button.button-ml {
 
 .wizard-selected-items {
   width: 100%;
-  margin: 20px 0;
+  margin: 20px 0 0;
 
   .data-wrapper {
     display: flex;
@@ -1632,6 +1632,7 @@ button.button-ml {
     }
   }
 }
+
 // wizard form end
 
 .nav-bar {
@@ -2179,7 +2180,8 @@ do-upload-dialog {
     margin-bottom: 26px;
   }
   do-ref-object-select {
-    .mat-mdc-form-field.styled-field {
+    .mat-mdc-form-field.filled-select .mat-mdc-form-field-subscript-wrapper {
+      height: 0;
       margin-bottom: 0;
     }
   }
