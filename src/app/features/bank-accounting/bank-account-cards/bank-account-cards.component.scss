@@ -14,8 +14,8 @@
       position: relative;
       .mdc-radio {
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: 8px;
+        right: 8px;
       }
     }
 
@@ -26,6 +26,9 @@
 }
 
 .mat-mdc-radio-button {
+  &.mat-primary {
+    --mat-radio-checked-ripple-color: transparent !important;
+  }
   &:nth-child(3n + 1) .bank_account-card {
     background-color: #cfebe3;
   }

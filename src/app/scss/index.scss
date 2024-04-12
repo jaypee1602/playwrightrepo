@@ -73,6 +73,29 @@ do-transactions-container {
   }
 }
 
+.summary-dialog .mat-mdc-dialog-container .mat-mdc-dialog-content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: 100%;
+  border: none;
+  padding: 0;
+}
+
+.summary-dialog .mat-mdc-dialog-container .mat-mdc-dialog-actions {
+  padding: 16px 0 0;
+  margin-bottom: 0;
+}
+do-summary-dialog {
+
+  .dialog-content-wrapper {
+    .mdc-dialog__content {
+       max-height: 100% !important;
+    }
+  }
+}
+
 .column-head {
   display: flex;
   align-items: flex-start;
@@ -81,10 +104,6 @@ do-transactions-container {
 
   &.column-head-mb {
     margin-bottom: 48px;
-  }
-
-  button + button {
-    margin-left: 15px;
   }
 
   h1,
@@ -130,6 +149,10 @@ do-year-slider {
   h6 {
     display: flex;
     align-items: center;
+    margin-bottom: -0.5em;
+    .mat-icon {
+      padding-top: 2px;
+    }
   }
 }
 
@@ -281,6 +304,10 @@ do-documents {
   background: #f0f2f2;
 }
 
+.table-row.selected {
+  background: #D6E0E0 !important;
+}
+
 .form-buttons {
   margin-top: 10px;
 
@@ -306,7 +333,6 @@ do-documents {
 
 .filter {
   min-height: 66px;
-  margin-bottom: 29px;
   position: relative;
   &.has-btn {
     padding-bottom: 22px;
@@ -320,9 +346,13 @@ do-documents {
     .mat-mdc-form-field-flex {
       padding: 0 8px !important;
     }
-    .mat-mdc-form-field-infix {
-      padding: 0 0 14px 0 !important;
+  }
+  .filled-select {
+    .mdc-text-field--outlined {
+    .mat-mdc-form-field-flex {
+      margin-top: 2px;
     }
+  }
   }
 }
 
@@ -344,8 +374,7 @@ do-documents {
   padding: 13px 24px;
 }
 
-.table-component {
-  overflow: clip;
+.table-component, .table-wrapper.table-component {
   box-shadow:
     0 2px 1px -1px rgba(0, 0, 0, 0.2),
     0 1px 1px 0 rgba(0, 0, 0, 0.14),
@@ -353,7 +382,6 @@ do-documents {
   border-radius: 8px;
 
   table {
-    margin-left: 1px;
     width: calc(100% - 2px);
   }
 
@@ -393,7 +421,8 @@ do-documents {
 
 .fake-label {
   color: #364040;
-  font-size: inherit;
+  font-size: 14px;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .flex-h-center {
@@ -503,6 +532,10 @@ button.button-ml {
 
 .no-padding {
   padding: 0;
+}
+
+.no-padding-bottom {
+  padding-bottom: 0 !important;
 }
 
 .mat-paginator-sticky {
@@ -998,6 +1031,9 @@ button.button-ml {
           margin: 0 0 2px 16px;
           color: #6c9190;
         }
+        .mat-pseudo-checkbox {
+          display: none;
+        }
       }
     }
   }
@@ -1295,6 +1331,7 @@ button.button-ml {
   td.mat-mdc-cell:last-of-type,
   td.mat-mdc-footer-cell:last-of-type {
     padding-right: 0;
+    text-align: start !important;
   }
 
   tr.mat-mdc-header-row {
@@ -1426,7 +1463,7 @@ button.button-ml {
 }
 
 .summary-list {
-  margin: 15px 0 7px;
+  margin: 15px 0 28px;
   font-size: 12px;
   display: grid;
   row-gap: 10px;
@@ -1576,6 +1613,7 @@ button.button-ml {
 
 .wizard-selected-items {
   width: 100%;
+  margin: 20px 0 0;
 
   .data-wrapper {
     display: flex;
@@ -1594,6 +1632,7 @@ button.button-ml {
     }
   }
 }
+
 // wizard form end
 
 .nav-bar {
@@ -1785,6 +1824,23 @@ button.button-ml {
 
 
 mat-form-field.styled-field {
+  --mdc-filled-text-field-error-focus-label-text-color: #04403d;
+  --mdc-filled-text-field-error-label-text-color: #04403d;
+  --mdc-filled-text-field-error-caret-color: #04403d;
+  --mdc-filled-text-field-error-active-indicator-color: transparent;
+  --mdc-filled-text-field-error-focus-active-indicator-color: #04403d;
+  --mdc-filled-text-field-error-hover-active-indicator-color: #04403d;
+  --mdc-outlined-text-field-error-caret-color: #04403d;
+  --mdc-outlined-text-field-error-focus-label-text-color: transparent;
+  --mdc-outlined-text-field-error-label-text-color: transparent;
+  --mdc-outlined-text-field-error-focus-outline-color: transparent;
+  --mdc-outlined-text-field-error-hover-outline-color: #04403d;
+  --mdc-outlined-text-field-error-outline-color: transparent;
+
+  textarea {
+    overflow: hidden;
+  }
+
   &.filter {
     .mat-mdc-text-field-wrapper {
      max-height: 42px !important;
@@ -1868,7 +1924,8 @@ mat-form-field.styled-field {
     }
     .mat-mdc-floating-label.mdc-floating-label {
       color: #364040;
-      font-size: 13px !important;
+      font-size: 14px !important;
+      letter-spacing: 0 !important;
       &.mdc-floating-label--float-above {
         color: #065955;
       }
@@ -1877,7 +1934,7 @@ mat-form-field.styled-field {
   }
   .mat-mdc-text-field-wrapper {
     &.mdc-text-field {
-      padding: 0 8px !important;
+      padding: 0 11px !important;
       background: none;
     }
     &.mdc-text-field.mdc-text-field--filled.mdc-text-field--no-label {
@@ -1899,11 +1956,14 @@ mat-form-field.styled-field {
       background: transparent;
     }
     &.mdc-text-field--outlined {
-      height: 33px;
+      height: 34px;
       .mat-mdc-form-field-infix {
-        padding: 0 0 24px 3px;
         display: flex;
         align-items: center;
+        height: 100%;
+        min-height: auto;
+        padding-top: 0;
+        padding-bottom: 0;
         .mat-mdc-select {
           .mat-mdc-select-trigger {
             .mat-mdc-select-value {
@@ -1958,8 +2018,8 @@ mat-form-field.styled-field {
           label {
             text-overflow: ellipsis;
             position: relative;
-            top: 15px;
-            left: 0;
+            top: 16px;
+            left: 3px;
             color: #364040; // Teal Grey 800
           }
           .mat-mdc-floating-label {
@@ -2016,6 +2076,9 @@ mat-form-field.styled-field {
         .mat-mdc-form-field-infix {
           .mdc-text-field__input {
             font-size: 14px;
+            &.mat-date-range-input-inner {
+              padding-top: 0;
+            }
           }
         }
       }
@@ -2036,7 +2099,7 @@ mat-form-field.styled-field {
           content: '\e313';
           font-size: 20px;
           position: absolute;
-          top: 12px;
+          top: 13px;
           left: -8px;
           line-height: 0;
           transition: opacity 0.3s linear; /* Smooth transition for icon change */
@@ -2070,13 +2133,95 @@ mat-form-field.styled-field {
           }
         }
         .mat-mdc-form-field-infix {
-          padding: 0px 0 15px;
           .mat-mdc-select-arrow::before {
             top: 13px;
           }
         }
       }
     }
+  }
+}
+
+do-users-select {
+  .mat-mdc-form-field {
+    &.mat-form-field-appearance-outline {
+      .mat-mdc-text-field-wrapper {
+        margin: 1em 0 24px 0 !important;
+      }
+    }
+  }
+}
+
+.wizard-initial {
+  do-users-select {
+    .mat-mdc-form-field {
+      &.mat-form-field-appearance-outline {
+        .mat-mdc-text-field-wrapper {
+          margin: 1em 0 0 0 !important;
+        }
+      }
+    }
+  }
+}
+
+do-stepper {
+  .panel-select, do-accounts-select, do-details-registration-form do-number-input, do-tax-accounts-select {
+    .mat-mdc-form-field.styled-field {
+      margin-bottom: 0;
+    }
+  }
+  .h3-title {
+      margin: 0 0 19px !important;
+  }
+}
+
+do-upload-dialog {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 26px;
+  }
+  do-ref-object-select {
+    .mat-mdc-form-field.filled-select .mat-mdc-form-field-subscript-wrapper {
+      height: 0;
+      margin-bottom: 0;
+    }
+  }
+}
+
+do-create-cash-book-dialog {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 16px;
+  }
+}
+
+do-edit-booking-dialog,
+do-users-select-container .user-name-wrapper,
+do-new-user,
+do-create-user .user-name-wrapper,
+do-stepper {
+  .mat-mdc-form-field.styled-field {
+      margin-bottom: 22px;
+  }
+}
+
+do-financial-assets-sidebar {
+  .mat-mdc-form-field.styled-field {
+    margin-bottom: 36px;
+  }
+  .mat-mdc-form-field.filled-select .mat-mdc-form-field-subscript-wrapper {
+    height: 0;
+  }
+}
+
+do-unit-quotas {
+  .mat-mdc-form-field.styled-field {
+    margin-top: 8px;
+    margin-bottom: 20px !important;
+  }
+}
+
+do-create-user do-users-select {
+  .mat-mdc-form-field.styled-field {
+      margin-bottom: 12px;
   }
 }
 
@@ -2100,7 +2245,10 @@ mat-form-field.styled-field {
         display: none !important;
       }
       .mat-mdc-card-content {
-        padding: 18px 16px !important;
+        padding: 18px 16px 0 16px !important;
+        .mat-mdc-form-field.styled-field {
+          margin-bottom: 28px;
+        }
       }
     }
   }
@@ -2116,4 +2264,10 @@ mat-form-field.styled-field {
 
 .mat-mdc-option .wizard-data-select {
   height: 140px !important;
+}
+
+.divider {
+  height: 1px;
+  border-top: 1px solid #D2D9D9;
+  margin: 10px 0;
 }
