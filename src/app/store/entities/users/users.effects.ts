@@ -22,7 +22,7 @@ export class UsersEffects {
   loadUsersRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsLoad),
-      switchMap((payload) => this.usersApiService.getBatchUsersRights(payload.users)),
+      switchMap(() => this.usersApiService.getBatchUsersRights()),
       map((rightsForUsers) => UsersActions.BatchUsersRightsLoadSuccess({ rightsForUsers })),
       catchError((error) => of(UsersActions.BatchUsersRightsLoadFail({ error }))),
     ),
