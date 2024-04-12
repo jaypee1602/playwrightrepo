@@ -35,7 +35,7 @@ const routes: Routes = [
       {
         path: routesList.documents,
         pathMatch: 'full',
-        redirectTo: `${routesList.documents}/initial`,
+        redirectTo: `${routesList.documents}/all_categories`,
       },
       {
         path: routesList.unifiedProcessView,

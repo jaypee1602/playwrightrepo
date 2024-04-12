@@ -17,6 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.35.0] - 2024-04-12
 ### Fixed
 - UI fixes according to new material version
+### added
+- feat: documents: introduce category tabs [WEB-544]
 
 ## [3.34.0] - 2024-03-04
 ### Added

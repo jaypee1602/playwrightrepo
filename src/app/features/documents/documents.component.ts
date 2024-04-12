@@ -45,6 +45,10 @@ export class DocumentsComponent implements OnInit {
 
   documentCounts: DocumentCounts;
 
+  routesList: typeof routesList;
+
+  routeCategory: string;
+
   public financialAssets: FinancialAsset[] = [];
 
   private infoUnitsFilterValues = {};
@@ -93,6 +97,7 @@ export class DocumentsComponent implements OnInit {
       const categoryName = params.get('category');
 
       if (categoryName) {
+        this.routeCategory = categoryName.toUpperCase();
         const foundCategory = this.categories.find(
           (category) => category.name.toLowerCase() === categoryName.toLowerCase(),
         );
@@ -104,6 +109,7 @@ export class DocumentsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.routesList = routesList;
     this.getInfoUnits();
     this.financialAssetFacadeService.fetchFinancialAssets();
     this.watchCategories();
