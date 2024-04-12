@@ -12,7 +12,7 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
 }
 
-.mat-mdc-form-field:not(.mat-mdc-form-field-disabled) .mat-mdc-form-field-infix:hover {
+.mat-mdc-form-field:not(.mat-mdc-form-field-disabled) .mat-mdc-form-field-infix:hover:enabled {
   .mat-mdc-select-value,
   .mat-mdc-input-element {
     color: #065955;
@@ -114,6 +114,7 @@
       .mat-mdc-floating-label.mdc-floating-label {
         color: #657373;
         font-size: 16px !important;
+        -moz-osx-font-smoothing: auto !important;
         margin-bottom: 0;
         margin-top: 12px;
         top: 18px !important;
@@ -184,7 +185,12 @@
   }
 }
 
+
+
 do-payment-instances-grid {
+  .table-component {
+    width: 100% !important;
+  }
   .mat-mdc-cell.mat-column-action {
     width: 100% !important;
     justify-content: flex-end !important;
@@ -204,6 +210,7 @@ do-payment-instances-grid {
   &:not(.mat-mdc-select-panel-above) div.mat-mdc-select-panel {
     font-size: 14px;
     border-radius: 8px !important;
+    min-width: calc(100% + 16px);
   }
 
   div.mat-mdc-select-panel {
@@ -251,7 +258,7 @@ do-payment-instances-grid {
         background-color: #f0f2f2;
       }
       &.mdc-list-item--selected {
-        background-color: #bfd9d8;
+        background-color: #d2d9da;
       }
       &.wizard-data-select {
         min-height: 80px !important;
@@ -286,11 +293,6 @@ do-payment-instances-grid {
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
     margin: 0;
     height: 44px;
-    .mat-mdc-form-field-flex {
-      .mat-mdc-form-field-infix {
-        padding: 0 0 21px !important;
-      }
-    }
   }
   .mat-mdc-form-field.mat-form-field-appearance-outline {
     font-size: 14px;
@@ -338,15 +340,6 @@ do-payment-instances-grid {
   }
 }
 
-.filter {
-  .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-    .mat-mdc-form-field-flex {
-      .mat-mdc-form-field-infix {
-        padding: 0 0 14px !important;
-      }
-    }
-  }
-}
 // End mat-form-field
 
 // mat-checkbox
@@ -471,6 +464,7 @@ do-payment-instances-grid {
 .mat-mdc-form-field-type-mat-select {
   .mat-mdc-select-value {
     color: #04403d;
+    padding-top: 2px;
   }
 
   &.mat-mdc-form-field-appearance-legacy {
@@ -621,18 +615,13 @@ do-payment-instances-grid {
 }
 
 .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-form-field-infix {
-  padding: 0.3em 0 0.4em;
   border-top-width: 0.75em;
 }
 
 .select-with-data {
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-    margin: 1em 0 1.5em;
+    margin: 1em 0 0;
 }
-}
-
-.mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-  margin: 1em 0 8px;
 }
 
 .mat-form-field-appearance-outline .mat-mdc-form-field-label-wrapper {
@@ -688,6 +677,7 @@ do-payment-instances-grid {
       border-top: 1px solid #d2d9d9 !important;
     }
   }
+
   .mdc-dialog__surface {
     padding: 24px;
     overflow-y: clip !important;
@@ -699,16 +689,24 @@ do-payment-instances-grid {
     }
     }
     .mdc-dialog__content {
-      padding: 20px 0 24px 1px;
+      padding: 0;
       .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
-        margin-bottom: 16px;
+        margin-bottom: 8px;
       }
     }
-    .mat-mdc-dialog-actions {
-      padding: 0;
-      margin-top: 25px;
+    do-view-journal-entry-dialog, do-view-matching-dialog {
+      .mat-mdc-dialog-content {
+        border-top: 1px solid #d2d9d9;
+      }
     }
-
+    do-create-cash-book-dialog {
+      .mdc-dialog__content {
+        overflow-y: hidden;
+        do-cash-book-fields {
+          padding-top: 8px;
+        }
+      }
+    }
     do-transaction-assign-dialog {
       .mat-mdc-dialog-title {
         display: flex;
@@ -718,6 +716,7 @@ do-payment-instances-grid {
 
         i {
           font-size: 20px;
+          margin-right: 0;
         }
 
         &:before {
@@ -734,9 +733,14 @@ do-payment-instances-grid {
         padding: 16px 0 0;
         border-top: 1px solid #d2d9d9;
         overflow-x: hidden;
+        overflow-y: hidden;
         .transaction {
           &-form_title {
             font-weight: normal;
+            color: black;
+            &:last-of-type {
+              margin-bottom: 24px;
+            }
           }
 
           &-info {
@@ -782,6 +786,56 @@ do-payment-instances-grid {
             }
           }
         }
+      }
+      .mat-mdc-dialog-actions {
+        padding: 0;
+      }
+    }
+    do-forward-dialog, do-pause-dialog {
+      .mdc-dialog__content {
+        padding: 20px 0 0 0;
+        overflow-y: hidden;
+      }
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-upload-dialog {
+      .mdc-dialog__content {
+        overflow-y: auto;
+      }
+    }
+    do-matching-dialog {
+      .mdc-dialog__content {
+        padding-top: 8px;
+        overflow-y: hidden;
+      }
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-new-user {
+      .mat-mdc-dialog-actions {
+        padding: 0;
+      }
+    }
+    do-comment-dialog {
+      .mdc-dialog__content {
+        overflow-y: hidden;
+        padding: 16px 0;
+      }
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-confirm-dialog {
+      .mat-mdc-dialog-actions {
+        padding: 24px 0 0 0;
+      }
+    }
+    do-financial-assets-image-cropper {
+      .mat-mdc-dialog-actions {
+        padding: 0;
       }
     }
   }
@@ -830,8 +884,7 @@ do-payment-instances-grid {
   }
 
   .mat-mdc-dialog-actions {
-    padding: 24px;
-    padding-top: 0;
+    padding: 24px 0;
     justify-content: flex-end;
     min-height: 36px;
 
@@ -849,11 +902,12 @@ do-payment-instances-grid {
       align-items: center;
       margin-top: 20px;
       margin-bottom: 24px;
-      font-size: 13px;
+      font-size: 15px;
 
       &::before {
         content: '!';
         display: flex;
+        flex-shrink: 0;
         justify-content: center;
         align-items: center;
         font-family: 'EuclidSquareMediumWebS', sans-serif !important;
@@ -1370,6 +1424,18 @@ do-upv {
   }
 }
 
+.bank-permissions {
+  .permission-item-switcher {
+    .mat-mdc-slide-toggle {
+      --mdc-switch-disabled-selected-handle-color: #BBB !important;
+      --mdc-switch-disabled-selected-track-color: #CCC !important;
+      .toggle-text {
+        color: #e1e1e1 !important;
+      }
+    }
+  }
+}
+
 .mat-drawer {
   &.mat-drawer-end {
     --mat-sidenav-container-shape: 8px;
@@ -1485,4 +1551,16 @@ do-upv {
       padding-bottom: 14px !important;
     }
   }
+}
+
+.padded-l-6 {
+  padding-left: 6px;
+}
+
+.padding-b-0 {
+  padding-bottom: 0 !important;
+}
+
+.mat-mdc-select {
+  -moz-osx-font-smoothing: auto !important;
 }

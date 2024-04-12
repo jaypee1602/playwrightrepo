@@ -55,7 +55,7 @@
       <th mat-header-cell id="created" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
-            <span translate>labels.date</span>
+            <span translate>labels.date</span>  <i class="mi-calendar"></i> - <i class="mi-calendar"></i>
           </div>
         </div>
       </th>
@@ -109,20 +109,6 @@
       </th>
       <td mat-cell *matCellDef="let element">
         {{ element?.partnerId | partnerName | async }}
-      </td>
-    </ng-container>
-
-    <!-- Category Column -->
-    <ng-container matColumnDef="category">
-      <th mat-header-cell id="category" *matHeaderCellDef>
-        <div class="filter-head">
-          <div mat-sort-header class="sort-text">
-            <span translate>basicEntities.category</span>
-          </div>
-        </div>
-      </th>
-      <td mat-cell *matCellDef="let element">
-        {{ element?.category | categoryName }}
       </td>
     </ng-container>
 

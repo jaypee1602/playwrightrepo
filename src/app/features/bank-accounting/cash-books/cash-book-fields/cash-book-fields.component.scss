@@ -3,3 +3,7 @@
   flex: 1;
   flex-direction: column;
 }
+
+::ng-deep .mat-mdc-dialog-container .mat-mdc-dialog-actions {
+  padding: 5px 0;
+}

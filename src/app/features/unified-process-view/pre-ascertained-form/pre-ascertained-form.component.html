@@ -1,9 +1,11 @@
 <div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
   <div class="row">
-    <div [ngClass]="{'col-sm-12': !financialAssets?.length,
+    <div [ngClass]="{'col-sm-12 padding-b-0': !financialAssets?.length,
     'col-sm-6': financialAssets?.length}">
       <do-ref-object-select-container
         appearance="outline"
+        [forceFloatLabel]="true"
+        floatLabel="auto"
         title="{{'views.refObject.select' | translate}} *"
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
@@ -46,7 +48,7 @@
   </div>
 
   <div class="row">
-    <div class="col-sm-12">
+    <div class="col-sm-12 padding-b-0">
       <do-cost-centers-select
         [formGroup]="formGroup"
         [financialAsset]="formGroup.controls.financialAssetId.value"

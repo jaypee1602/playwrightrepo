@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.35.0] - 2024-04-12
+### Fixed
+- UI fixes according to new material version
+### added
+- feat: documents: introduce category tabs [WEB-544]
+- feat: booking review: split edit form for each scheduled payments [WEB-524]
+
+
 ## [3.34.0] - 2024-03-04
 ### Added
 - feat: redesign & display financial assets on the cost centers page [WEB-376]
