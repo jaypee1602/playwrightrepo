@@ -46,7 +46,7 @@
   .mi-close {
     position: relative;
     margin-left: 410px;
-    top: 43px;
+    top: 28px;
     font-size: 18px;
     color: #065955;
     cursor: pointer;
@@ -62,7 +62,7 @@
 
 .form-divider {
   border-top: 1px solid #b2bfbf;
-  margin: 14px 0 0 0;
+  margin: 2px 0 0 0;
 }
 
 .action-container {
@@ -94,5 +94,11 @@
 .user-name-wrapper {
   margin-bottom: 16px;
   display: flex;
+}
+
+.user-select {
+  .wizard-selected-items {
+    margin: 2px 0 0 !important;
+  }
 }
 
