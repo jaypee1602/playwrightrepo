@@ -136,7 +136,7 @@ describe('Users Reducer', () => {
 
   describe('[My User API] Users Rights Load', () => {
     it('should toggle isRightsLoading in state', () => {
-      const action = UsersActions.BatchUsersRightsLoad({ users });
+      const action = UsersActions.BatchUsersRightsLoad();
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({

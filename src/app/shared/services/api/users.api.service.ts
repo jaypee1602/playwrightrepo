@@ -19,14 +19,10 @@ export class UsersApiService {
     return this.http.get(environment.api().usersApi).pipe(map((data: { users: User[] }) => data.users));
   }
 
-  getBatchUsersRights(users: User[]): Observable<UserRights[]> {
-    const requests = [];
-
-    users.forEach((user) => {
-      requests.push(this.http.get<UserRights>(`${environment.api().userRightsApi}/${user.id}`));
-    });
-
-    return combineLatest<UserRights[]>(requests);
+  getBatchUsersRights(): Observable<UserRights[]> {
+    return this.http
+      .get(`${environment.api().userRightsApi}`)
+      .pipe(map((data: { usersRights: UserRights[] }) => data.usersRights));
   }
 
   getUsersRightsWithIds(userIds: number[]): Observable<UserRights[]> {
