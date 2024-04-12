@@ -101,7 +101,7 @@ export class RightsManagementComponent implements OnInit {
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.store

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { LocalStoreService } from '@app/shared/services/local';
 import { combineLatest, Observable } from 'rxjs';
 import { User, UserCreate, UserRights, UserSettings } from '@app/shared/models';
-import { map, tap } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({
@@ -13,14 +13,16 @@ export class UsersApiService {
   constructor(
     private http: HttpClient,
     private storeService: LocalStoreService,
-  ) { }
+  ) {}
 
   getAllUsers(): Observable<User[]> {
     return this.http.get(environment.api().usersApi).pipe(map((data: { users: User[] }) => data.users));
   }
 
   getBatchUsersRights(): Observable<UserRights[]> {
-    return this.http.get(`${environment.api().userRightsApi}`).pipe(map((data: { usersRights: UserRights[] }) => data.usersRights));
+    return this.http
+      .get(`${environment.api().userRightsApi}`)
+      .pipe(map((data: { usersRights: UserRights[] }) => data.usersRights));
   }
 
   getUsersRightsWithIds(userIds: number[]): Observable<UserRights[]> {
