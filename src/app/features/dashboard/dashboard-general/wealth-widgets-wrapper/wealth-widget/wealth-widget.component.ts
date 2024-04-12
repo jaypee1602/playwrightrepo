@@ -9,6 +9,8 @@ import { WealthWidget, WealthWidgetUnitTypes } from '@app/shared/models/wealth-w
   styleUrls: ['./wealth-widget.component.scss'],
 })
 export class WealthWidgetComponent {
+  routesList = routesList;
+
   @Input() widgetData: WealthWidget;
 
   public readonly wealthWidgetUnitTypes = WealthWidgetUnitTypes;
