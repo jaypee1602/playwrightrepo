@@ -20,3 +20,4 @@
 - fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB493]
 - fix: can't review document [WEB-535]
 - feat: dashboard: document button for wealth widget [WEB-541]
+- tech: improve wizard performance [WEB-498]
