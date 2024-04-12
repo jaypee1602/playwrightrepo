@@ -101,7 +101,7 @@ export class RightsManagementComponent implements OnInit {
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.store
@@ -111,7 +111,7 @@ export class RightsManagementComponent implements OnInit {
         this.users = users;
         this.selectedUserId = this.users?.[0]?.id;
         if (users?.length) {
-          this.dispatchBatchUsersRightsLoad(this.users);
+          this.dispatchBatchUsersRightsLoad();
           this.usersSubscription$.next(true);
           this.usersSubscription$.unsubscribe();
         }
@@ -133,8 +133,8 @@ export class RightsManagementComponent implements OnInit {
     });
   }
 
-  private dispatchBatchUsersRightsLoad(users: User[]): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
+  private dispatchBatchUsersRightsLoad(): void {
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
   }
 
   public removePermissionsForUser(): void {
