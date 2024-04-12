@@ -2212,8 +2212,9 @@ do-create-cash-book-dialog {
 }
 
 do-edit-booking-dialog,
-do-users-select-container.user-name-wrapper,
+do-users-select-container .user-name-wrapper,
 do-new-user,
+do-create-user .user-name-wrapper,
 do-stepper {
   .mat-mdc-form-field.styled-field {
       margin-bottom: 22px;
