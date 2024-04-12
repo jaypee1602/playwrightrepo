@@ -2219,6 +2219,12 @@ do-unit-quotas {
   }
 }
 
+do-create-user do-users-select {
+  .mat-mdc-form-field.styled-field {
+      margin-bottom: 12px;
+  }
+}
+
 .mat-mdc-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   text-decoration: none;
 }
