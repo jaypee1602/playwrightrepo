@@ -1,7 +1,7 @@
 <div class="dashboard-sidebar">
     <h3 class="sidebar-title" translate>views.dashBoard.myTasks</h3>
     <div class="tasks">
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.preAscertainment,
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: preAscertainedStatuses?.join(','),
         page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.preAscertainedCount === 0}">
             <div class="task-item-number">
@@ -9,7 +9,7 @@
             </div>
             <span class="task-item-text" translate>views.dashBoard.preRegistration</span>
         </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.ascertainment,
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: ascertainedStatus,
         page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.ascertainedCount === 0}">
             <div class="task-item-number">
@@ -17,7 +17,7 @@
             </div>
             <span class="task-item-text" translate>views.dashBoard.detailsRecording</span>
         </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: taskStatus.toBeApproved,
+        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: toBeApprovedStatus,
         page: 0, size: 10}"
             class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.toBeApprovedCount === 0}">
             <div class="task-item-number">

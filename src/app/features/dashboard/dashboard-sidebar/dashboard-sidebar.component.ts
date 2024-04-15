@@ -1,19 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import { TaskStatus, routesList } from '@app/shared/constants';
-
+import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID, routesList } from '@app/shared/constants';
+import { InfoUnitStatusString, State } from '@app/shared/models';
 import {
   DashboardSidebarWidgetInfo,
   SidebarCountedInformationUnits,
   SidebarUnpaidAmountsByBookingAccountType,
 } from '@app/shared/models/dashboard.model';
-import { State } from '@app/shared/models';
-import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { BankFacadeService } from '@app/shared/services/facade';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
+import { FetchDashboardSidebarInfo, selectDashboardSidebarInfo } from '@app/store/dashboard';
 import { isMyUserAdmin } from '@app/store/my-user';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
-import { FetchDashboardSidebarInfo, selectDashboardSidebarInfo } from '@app/store/dashboard';
 
 @UntilDestroy()
 @Component({
@@ -24,7 +23,14 @@ import { FetchDashboardSidebarInfo, selectDashboardSidebarInfo } from '@app/stor
 export class DashboardSidebarComponent implements OnInit {
   public routesList = routesList;
 
-  public taskStatus = TaskStatus;
+  public preAscertainedStatuses = [
+    LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
+    InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER,
+  ];
+
+  public ascertainedStatus = InfoUnitStatusString.ASCERTAINED;
+
+  public toBeApprovedStatus = LESS_PAID_STATUS_ID;
 
   public isRefreshAllConnectionsLoading$ = this.store.select(getIsLoadingRefreshAllConnections);
 
