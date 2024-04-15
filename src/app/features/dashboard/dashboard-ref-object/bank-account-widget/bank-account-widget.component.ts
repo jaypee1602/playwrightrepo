@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { combineLatest, map } from 'rxjs';
-import { routesList, TaskStatus } from '@app/shared/constants';
+import { routesList } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { Store } from '@ngrx/store';
@@ -19,8 +19,6 @@ interface BankAccountPagination extends BankAccount {
 })
 export class BankAccountWidgetComponent {
   routesList = routesList;
-
-  taskStatus = TaskStatus;
 
   bankData: BankAccountPagination[] = [];
 

@@ -40,7 +40,7 @@ export class InformationUnitsApiService {
         const pStatusString = [];
         const arrayStatus = value;
         arrayStatus?.forEach((item) => {
-          pStatusString.push(this.statuses.find((x) => x.id === item).params);
+          pStatusString.push(this.statuses.find((x) => x.id === item)?.params);
         });
         params = params.set(key, pStatusString.toString());
       } else if (value?.toString()) {
