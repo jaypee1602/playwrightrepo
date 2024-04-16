@@ -1,13 +1,11 @@
 ## Unreleased
 
-- chore: remove keycloak secret [remove-keycloak-secret]
 - fix: Language names should be translated [DWA-1116]
 - fix: typo in logout window [DWA-1109]
 - fix: broken string in language selection prevents translation to be shown [WEB-332]
 - fix: payment: status tag displays technical label [WEB-457] <= got lost during merge - fixed again
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: graphql url after delete workspace from localStorage [WEB-525]
-- fix: matching: document that's marked as not paid is not removed from table [WEB-531]
 - feat: fix UI issues according to new material version [WEB-543]
 - fix: wizard: issue after importing banks [WEB-556]
 - code reliability: fixed Bugs for code with Rating below B
@@ -19,3 +17,4 @@
 - tech: improve wizard performance [WEB-498]
 - feat: user rights: removal of transferring user rights from edit mode [WEB-566]
 - fix: Meine Aufgaben: links redirects to the same state workflow [WEB-25]
+- feat: workflow: selecting USt% before booking account [WEB-577]
