@@ -20,7 +20,7 @@
           </button>
         </div>
         <div class="row no-gutters">
-          <div class="col-sm-4">
+          <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
             <input
             [hidden]="true"
             type="number"
@@ -37,31 +37,19 @@
             [hidden]="true"
             libReactiveInput
             formControlName="paymentInstanceId">
-            <do-accounts-select
-              *ngIf="isReversed"
+            <do-tax-accounts-select
+              [hidden]="isSourceTypeMatching(i)"
               libReactiveInput
-              [formGroup]="form?.controls?.positions?.controls[i]"
-              formControlName="gegenKonto"
-              [isDisabled]="isSourceTypeMatching(i)"
-              [accounts]="accounts"
-              [groupAccountsByRefObjectType]="refObjectType"
-              [label]="'journalEntry.account' | translate"
-              required>
-            </do-accounts-select>
-            <do-accounts-select
-              *ngIf="!isReversed"
-              libReactiveInput
-              [formGroup]="form?.controls?.positions?.controls[i]"
-              formControlName="konto"
-              [isDisabled]="isSourceTypeMatching(i)"
-              [accounts]="accounts"
-              [groupAccountsByRefObjectType]="refObjectType"
-              [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
-              [label]="'journalEntry.account' | translate"
-              required>
-            </do-accounts-select>
+              formControlName="taxBookingAccountId"
+              [taxGroupType]="isIncomingInvoice?
+                    taxAccountGroupType.INCOMING
+                    : taxAccountGroupType.OUTGOING"
+              [label]="('journalEntry.vat' | translate) + '%' + '*'"
+              [refObjectType]="refObjectType"
+              (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+            </do-tax-accounts-select>
           </div>
-          <div class="col-sm-8">
+          <div class="col-sm-10">
             <div class="row no-gutters">
               <div class="col-sm-9"
               *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
@@ -75,7 +63,7 @@
                 </do-accounts-select>
               </div>
 
-              <div class="col-sm-3"
+              <div class="col-sm-2"
                 [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-number-input
                   [hidden]="isSourceTypeMatching(i)"
@@ -90,20 +78,32 @@
                 </do-number-input>
               </div>
               <ng-container>
-                <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
-                  <do-tax-accounts-select
-                    [hidden]="isSourceTypeMatching(i)"
-                    libReactiveInput
-                    formControlName="taxBookingAccountId"
-                    [taxGroupType]="isIncomingInvoice?
-                    taxAccountGroupType.INCOMING
-                    : taxAccountGroupType.OUTGOING"
-                    [label]="('journalEntry.vat' | translate) + '%' + '*'"
-                    [refObjectType]="refObjectType"
-                    (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
-                  </do-tax-accounts-select>
+                <div class="col-sm-5" >
+                              <do-accounts-select
+                                *ngIf="isReversed"
+                                libReactiveInput
+                                [formGroup]="form?.controls?.positions?.controls[i]"
+                                formControlName="gegenKonto"
+                                [isDisabled]="isSourceTypeMatching(i)"
+                                [accounts]="accounts"
+                                [groupAccountsByRefObjectType]="refObjectType"
+                                [label]="'journalEntry.account' | translate"
+                                required>
+                              </do-accounts-select>
+                              <do-accounts-select
+                                *ngIf="!isReversed"
+                                libReactiveInput
+                                [formGroup]="form?.controls?.positions?.controls[i]"
+                                formControlName="konto"
+                                [isDisabled]="isSourceTypeMatching(i)"
+                                [accounts]="accounts"
+                                [groupAccountsByRefObjectType]="refObjectType"
+                                [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
+                                [label]="'journalEntry.account' | translate"
+                                required>
+                              </do-accounts-select>
                 </div>
-                <div class="col-sm-3"
+                <div class="col-sm-2"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
                     [hidden]="isSourceTypeMatching(i)"
@@ -116,7 +116,7 @@
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
+                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-2' : 'col-sm-7'">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"
