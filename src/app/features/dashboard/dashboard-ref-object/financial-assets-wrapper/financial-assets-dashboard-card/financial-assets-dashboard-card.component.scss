@@ -1,3 +1,20 @@
+.financial-asset-dashboard-card:hover {
+  .open-upload-dialog-btn-rounded {
+    display: block;
+  }
+}
+
+.open-upload-dialog-btn-rounded {
+  min-width: 36px;
+  padding: 0;
+  background-color: #04403D;
+  border-radius: 50%;
+  color: white;
+  font-size: 14px;
+  position: absolute;
+  margin-left: 280px;
+  display: none;
+}
 
 .financial-asset-dashboard-card {
   padding: 16px;
