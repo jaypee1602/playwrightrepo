@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.35.1] - 2024-04-16
+### Fixed
+- fix: cost center page [WEB-376]
+
 ## [3.35.0] - 2024-04-12
 ### Fixed
 - UI fixes according to new material version
