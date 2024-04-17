@@ -18,3 +18,4 @@
 - feat: user rights: removal of transferring user rights from edit mode [WEB-566]
 - fix: Meine Aufgaben: links redirects to the same state workflow [WEB-25]
 - feat: workflow: selecting USt% before booking account [WEB-577]
+- feat: dashboard: fin asset: document button [WEB-551]
