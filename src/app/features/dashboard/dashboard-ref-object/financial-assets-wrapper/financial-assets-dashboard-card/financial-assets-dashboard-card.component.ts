@@ -3,6 +3,7 @@ import { FinancialAsset, FinancialAssetLanguageEnum, FinancialAssetType } from '
 import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
+import { routesList } from '@app/shared/constants';
 
 @UntilDestroy()
 @Component({
@@ -11,6 +12,8 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./financial-assets-dashboard-card.component.scss'],
 })
 export class FinancialAssetsDashboardCardComponent {
+  routesList = routesList;
+
   @Input() financialAsset: FinancialAsset = null;
 
   constructor(
