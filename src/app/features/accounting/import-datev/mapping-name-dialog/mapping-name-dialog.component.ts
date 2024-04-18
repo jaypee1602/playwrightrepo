@@ -6,7 +6,6 @@ import { getImportMappingNameExists } from '@app/store/entities/importMappings';
 
 @UntilDestroy()
 @Component({
-  selector: 'do-forward-dialog',
   templateUrl: './mapping-name-dialog.component.html',
 })
 export class MappingNameDialogComponent {
