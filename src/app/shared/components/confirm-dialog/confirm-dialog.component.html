@@ -1,4 +1,4 @@
-<h4 mat-dialog-title [ngClass]="!isInfoMode || !isLogoutMode ? 'error-text' : ''" *ngIf="!linkObj?.linkText">{{title}}</h4>
+<h4 mat-dialog-title [ngClass]="{ 'error-text': !isInfoMode || !isLogoutMode }" *ngIf="!linkObj?.linkText">{{title}}</h4>
 <h1 mat-dialog-title *ngIf="linkObj?.linkText">{{title}}
   <a routerLink="/{{routesList.unifiedProcessView}}" class="link" target="_blank" [queryParams]="{userId: linkObj?.linkParam,
   page: 0, size: 10}">
