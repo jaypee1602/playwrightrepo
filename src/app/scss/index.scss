@@ -163,7 +163,7 @@ do-year-slider {
 
 .pay-info-unit {
   .column-head-md {
-    padding: 20px 3px;
+    padding: 0 3px 20px 3px;
     min-height: 50px;
     &.column-head {
       margin-bottom: 0;
@@ -215,6 +215,7 @@ do-documents {
   width: 100%;
   border-collapse: separate;
   font-family: 'EuclidSquareRegularWebS', sans-serif;
+  --mat-table-header-headline-font: 'EuclidSquareRegularWebS', sans-serif;
 
   .mat-column-viewMatchingColumn,
   .mat-column-viewJournalEntryColumn,
@@ -1185,6 +1186,16 @@ button.button-ml {
   }
 }
 
+do-import-containers-grid {
+  .styled-table {
+    .mdc-data-table__content {
+      .mat-mdc-cell .mat-column-actions {
+        display: flex;
+      }
+    }
+  }
+}
+
 .styled-paginator {
   .mat-mdc-form-field.mat-form-field-appearance-outline .mat-mdc-text-field-wrapper {
     margin: 0;
@@ -1200,7 +1211,8 @@ button.button-ml {
 
     .mat-mdc-paginator-range-actions {
       .mat-mdc-icon-button {
-        margin-top: 1px;
+        display: flex;
+        align-items: center;
       }
       .mat-mdc-paginator-range-label {
         font-size: 14px;
@@ -1480,6 +1492,7 @@ button.button-ml {
 .summary-group {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
+  gap: 20px;
 }
 
 .summary-block {
@@ -1495,7 +1508,7 @@ button.button-ml {
     color: #657373;
     white-space: nowrap;
     align-self: start;
-    min-height: 18px;
+    min-height: 100%;
 
     &:not(.no-icon) {
       position: relative;
@@ -1802,7 +1815,7 @@ button.button-ml {
   }
 }
 
-.matched-wrapper {
+.matched-wrapper, do-month-tab-panel {
   .styled-tabs {
     &.mat-mdc-tab-group {
       .mat-mdc-tab-header {
@@ -1915,7 +1928,8 @@ mat-form-field.styled-field {
             border-color: #96a6a6;
             box-shadow: none;
             label {
-              color: #96a6a6;
+              color: #e0e0e0;
+              pointer-events: none;
             }
 
           }
@@ -1926,6 +1940,28 @@ mat-form-field.styled-field {
           .mdc-notched-outline.mdc-notched-outline--notched .mdc-notched-outline__notch {
             border-color: #96a6a6;
             box-shadow: none;
+          }
+          .mat-mdc-form-field-infix {
+            .mdc-text-field__input {
+              pointer-events: none;
+            }
+            .mat-mdc-select {
+              .mat-mdc-select-trigger {
+                .mat-mdc-select-value {
+                  color: #e0e0e0;
+                  .mat-mdc-select-value-text {
+                    .mat-mdc-select-min-line {
+                      color: #e0e0e0;
+                    }
+                  }
+                }
+                .mat-mdc-select-arrow-wrapper {
+                  .mat-mdc-select-arrow::before {
+                    color: #e0e0e0;
+                  }
+                }
+              }
+            }
           }
         }
         .mat-mdc-form-field-flex {
@@ -1994,7 +2030,7 @@ mat-form-field.styled-field {
                 }
               }
               .mat-mdc-select-placeholder {
-                font-size: 13px;
+                font-size: 14px;
               }
             }
           }
@@ -2245,6 +2281,20 @@ do-create-user do-users-select {
   }
 }
 
+do-transactions {
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    padding-top: 26px;
+  }
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled)
+  .mat-mdc-form-field-infix .mat-mdc-floating-label.mdc-floating-label:not(.mdc-floating-label--float-above) {
+    margin-top: 21px;
+  }
+  .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled)
+  .mat-mdc-form-field-infix .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
+    top: 12px;
+  }
+}
+
 .mat-mdc-toolbar .mat-mdc-button-base.mat-mdc-button-base.mat-unthemed {
   text-decoration: none;
 }
@@ -2290,4 +2340,11 @@ do-create-user do-users-select {
   height: 1px;
   border-top: 1px solid #D2D9D9;
   margin: 10px 0;
+}
+
+do-buha-review, do-import-datev, do-manual-booking, do-transactions-container,
+do-cash-books, do-partners {
+  .column-body {
+    padding-bottom: 18px;
+  }
 }

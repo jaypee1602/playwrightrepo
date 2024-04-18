@@ -8,7 +8,6 @@ import { first } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
-  selector: 'do-forward-dialog',
   templateUrl: './cost-center-dialog.component.html',
 })
 export class CostCenterDialogComponent {

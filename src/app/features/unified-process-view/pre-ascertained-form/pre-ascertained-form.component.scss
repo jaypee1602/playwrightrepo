@@ -12,6 +12,11 @@ do-ref-object-select-container do-ref-object-select::ng-deep {
 
 .no-label-mt {
   margin-top: 6px;
+  &:last-of-type {
+    .mat-mdc-checkbox-checked {
+      margin-bottom: 16px;
+    }
+  }
 }
 
 .textarea-height{
