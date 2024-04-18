@@ -20,7 +20,7 @@ const reducer = createReducer(
     isLoading: isLoading !== undefined ? isLoading : true,
   })),
   on(CostCentersActions.CostCentersLoadSuccess, (state, { costCentersData }) =>
-    adapter.upsertMany([...costCentersData.costCenters1, ...costCentersData.costCenters2], {
+    adapter.setAll([...costCentersData.costCenters1, ...costCentersData.costCenters2], {
       ...state,
       isLoading: false,
     }),
