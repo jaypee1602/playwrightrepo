@@ -20,3 +20,4 @@
 - feat: workflow: selecting USt% before booking account [WEB-577]
 - feat: dashboard: fin asset: document button [WEB-551]
 - fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
+- fix: user rights: display of admin rights incorrect [WEB-580]
