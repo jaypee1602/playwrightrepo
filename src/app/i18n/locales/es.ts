@@ -125,6 +125,7 @@ export const es = {
     users: 'Usuarios',
     usersRights: 'Derechos de usuarios',
     importDatev: 'Importar',
+    finAssets: 'Activos',
   },
   infoUnit: {
     positions: 'Posiciones',

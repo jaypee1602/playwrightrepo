@@ -6,6 +6,7 @@ import { PaymentsComponent } from '@app/features/bank-accounting/payments/paymen
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-books/cash-book-details/cash-book-details.component';
 import { TransactionsContainer } from './transactions/transactions.container';
+import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
@@ -15,6 +16,8 @@ const routes: Routes = [
       {
         path: routesList.transactions,
         component: TransactionsContainer,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.transactions' },
       },
       {
         path: routesList.matching,
@@ -23,15 +26,21 @@ const routes: Routes = [
       {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.payInfoUnit' },
       },
       {
         path: routesList.cashBooks,
         component: CashBooksComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.cashBooks' },
       },
       {
         path: routesList.payments,
         component: PaymentsComponent,
         canDeactivate: ['canDeactivatePayments'],
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.payments' },
       },
       {
         path: routesList.cashBookDetails,
@@ -51,4 +60,4 @@ const routes: Routes = [
     },
   ],
 })
-export class BankAccountingRoutingModule {}
+export class BankAccountingRoutingModule { }
