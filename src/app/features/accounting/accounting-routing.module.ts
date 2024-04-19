@@ -8,6 +8,7 @@ import { JournalEntriesExportComponent } from './journal-entries-export/journal-
 import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
+import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
@@ -17,10 +18,14 @@ const routes: Routes = [
       {
         path: routesList.manualBooking,
         component: ManualBookingComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.manualBooking' },
       },
       {
         path: routesList.susa,
         component: BuhaReviewComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.susa' },
       },
       {
         path: routesList.bookingsReview,
@@ -29,14 +34,20 @@ const routes: Routes = [
         resolve: {
           informationUnit: InformationUnitResolver,
         },
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.bookingsReview' },
       },
       {
         path: routesList.journalEntriesExport,
         component: JournalEntriesExportComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.journalEntriesExport' },
       },
       {
         path: routesList.importDatev,
         component: ImportDatevComponent,
+        title: CustomTitleResolver,
+        data: { titleKey: 'navigation.importDatev' },
       },
     ],
   },
@@ -46,4 +57,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AccountingRoutingModule {}
+export class AccountingRoutingModule { }
