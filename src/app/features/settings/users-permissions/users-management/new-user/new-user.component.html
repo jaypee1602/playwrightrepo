@@ -43,6 +43,17 @@
       [selectedUserIds]="selectedUserId" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
     </do-users-select-container>
 
+    <div *ngIf="userInfo" class="admin-checkbox-wrapper">
+      <mat-slide-toggle
+        color="primary"
+        [checked]="editableUserIsAdmin"
+        (change)="toggleAdminRole()"
+      >
+        <span class="admin-title">{{ 'views.user.admin' | translate }}</span>
+      </mat-slide-toggle>
+
+      <p class="admin-description">{{ 'views.user.adminDescription' | translate }}</p>
+    </div>
   </form>
 
   <div mat-dialog-actions class="new-user-actions">
@@ -52,8 +63,8 @@
     <button
       mat-raised-button
       color="primary"
-      [disabled]="!userForm.dirty || userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
-      (click)="save()"
+      [disabled]="(!userForm.dirty || userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)) && adminRoleNotChanged"
+      (click)="confirmSave()"
     >
       <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
         <mat-spinner diameter="18"></mat-spinner>
