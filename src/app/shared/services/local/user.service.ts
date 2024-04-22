@@ -85,7 +85,7 @@ export class UserService {
   }
 
   getUserRights(): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad({}));
   }
 
   getUserRightsWithIds(usersIds: number[]): void {

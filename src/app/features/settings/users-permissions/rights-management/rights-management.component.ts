@@ -134,7 +134,7 @@ export class RightsManagementComponent implements OnInit {
   }
 
   private dispatchBatchUsersRightsLoad(): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad({}));
   }
 
   public removePermissionsForUser(): void {
