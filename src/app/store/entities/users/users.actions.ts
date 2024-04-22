@@ -26,7 +26,10 @@ export const FetchUsersRightsWithIdsFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const BatchUsersRightsLoad = createAction('[Users API] Load Users Rights', props<{ users?: User[] }>());
+export const BatchUsersRightsLoad = createAction(
+  '[Users API] Load Users Rights',
+  props<{ users?: User[] }>(),
+);
 
 export const BatchUsersRightsLoadSuccess = createAction(
   '[Users API] Load Users Rights Success',
