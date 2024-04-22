@@ -7,7 +7,14 @@ import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Store } from '@ngrx/store';
 
 import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
-import { UsersActions, getUsersAll, getUsersIsLoading, userUpdateLoading } from '@app/store/entities/users';
+import {
+  UpdateUserRights,
+  UsersActions,
+  getUserRightsById,
+  getUsersAll,
+  getUsersIsLoading,
+  userUpdateLoading,
+} from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({
@@ -77,6 +84,14 @@ export class UserService {
   getUserRights(): void {
     const { users } = this;
     this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
+  }
+
+  updateUserRights(userRights: UserRights): void {
+    this.store.dispatch(UpdateUserRights({ userRights }));
+  }
+
+  selectUserRightsById(userId: number): Observable<UserRights> {
+    return this.store.select(getUserRightsById(userId));
   }
 
   getUsersEmails(userIds: number[]): string {
