@@ -2259,6 +2259,14 @@ do-stepper {
   }
 }
 
+do-new-user {
+  do-users-select-container.custom-margin {
+    .mat-mdc-form-field.styled-field {
+      margin-bottom: 10px !important;
+    }
+  }
+}
+
 do-financial-assets-sidebar {
   .mat-mdc-form-field.styled-field {
     margin-bottom: 36px;
