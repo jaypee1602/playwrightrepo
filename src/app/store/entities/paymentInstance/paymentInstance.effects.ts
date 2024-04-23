@@ -74,8 +74,8 @@ export class PaymentInstanceEffects {
   loadPaymentInstancesByInfoUnitId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.PaymentInstancesLoadByInfoUnitId),
-      switchMap(({ informationUnitId }) =>
-        this.paymentInstanceService.getPaymentInstancesByInformationUnitId(informationUnitId).pipe(
+      switchMap(({ informationUnitId, status }) =>
+        this.paymentInstanceService.getPaymentInstancesByInformationUnitId(informationUnitId, status).pipe(
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
           ),

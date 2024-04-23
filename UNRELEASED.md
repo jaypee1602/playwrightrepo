@@ -17,3 +17,4 @@
 - fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
 - fix: user rights: display of admin rights incorrect [WEB-580]
 - feat: user rights: as a user I can manage user admin rights [WEB-607]
+- fix: booking review broken [WEB-618]
