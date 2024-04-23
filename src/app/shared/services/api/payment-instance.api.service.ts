@@ -72,12 +72,14 @@ export class PaymentInstanceApiService {
 
   public getPaymentInstancesByInformationUnitId(
     infoUnitId: number,
-    status: string,
+    status: string[],
   ): Observable<PaymentInstance[]> {
     let httpParams = new HttpParams();
     httpParams = httpParams.append('informationUnitId', infoUnitId);
-    if (status) {
-      httpParams = httpParams.append('status', status);
+    if (Array.isArray(status)) {
+      status.forEach((s) => {
+        httpParams = httpParams.append('status', s);
+      });
     }
     const httpOptions = { params: httpParams };
     return this.http
