@@ -70,8 +70,15 @@ export class PaymentInstanceApiService {
       );
   }
 
-  public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {
-    const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
+  public getPaymentInstancesByInformationUnitId(
+    infoUnitId: number,
+    status: string,
+  ): Observable<PaymentInstance[]> {
+    let httpParams = new HttpParams();
+    httpParams = httpParams.append('informationUnitId', infoUnitId);
+    if (status) {
+      httpParams = httpParams.append('status', status);
+    }
     const httpOptions = { params: httpParams };
     return this.http
       .get(environment.api().paymentInstanceAPI, httpOptions)
