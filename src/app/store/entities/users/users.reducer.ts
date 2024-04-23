@@ -23,7 +23,26 @@ const reducer = createReducer(
   on(UsersActions.UsersLoadSuccess, (state, { users }) =>
     adapter.upsertMany(users, { ...state, isLoading: false }),
   ),
-
+  on(UsersActions.FetchSingleUserRights, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+  on(UsersActions.FetchSingleUserRightsSuccess, (state, { userRights }) => {
+    const userIndex = state.usersRights?.findIndex((user) => user.userId === userRights.userId);
+    const updatedRights =
+      userIndex === -1
+        ? [...state.usersRights, userRights]
+        : state.usersRights.map((user) => (user.userId === userRights.userId ? userRights : user));
+    return {
+      ...state,
+      usersRights: updatedRights,
+      isRightsLoading: false,
+    };
+  }),
+  on(UsersActions.FetchSingleUserRightsFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
   on(UsersActions.BatchUsersRightsLoad, (state) => ({
     ...state,
     isRightsLoading: true,

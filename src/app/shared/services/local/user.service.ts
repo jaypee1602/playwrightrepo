@@ -8,6 +8,7 @@ import { Store } from '@ngrx/store';
 
 import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
 import {
+  FetchSingleUserRights,
   UpdateUserRights,
   UsersActions,
   getUserRightsById,
@@ -80,12 +81,16 @@ export class UserService {
     this.store.dispatch(UsersActions.UpsertBatchUser({ users }));
   }
 
+  fetchSingleUserRightsWithId(userId: number): void {
+    this.store.dispatch(FetchSingleUserRights({ userId }));
+  }
+
   createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number): void {
     this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
   }
 
   getUserRights(): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad({}));
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
   }
 
   getUserRightsWithIds(usersIds: number[]): void {
