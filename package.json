@@ -37,6 +37,7 @@
     "@angular/router": "^16.2.12",
     "@apollo/client": "^3.8.10",
     "@babel/traverse": "^7.23.2",
+    "@grafana/faro-web-sdk": "^1.6.0",
     "@ngneat/until-destroy": "^9.2.3",
     "@ngrx/effects": "^16.3.0",
     "@ngrx/entity": "^16.3.0",

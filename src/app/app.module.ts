@@ -1,5 +1,5 @@
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -25,6 +25,7 @@ import { TracingIDInterceptor } from './shared/interceptors/tracingid.intercepto
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unified-process-view/unifiedProcessView.module';
+import { faroInitializer } from '../../faro-initializer';
 
 @NgModule({
   declarations: [AppComponent],
@@ -76,6 +77,12 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
         };
       },
       deps: [HttpLink],
+    },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: faroInitializer,
+      deps: [], // <-- Add your dependencies here
+      multi: true,
     },
   ],
   bootstrap: [AppComponent],
