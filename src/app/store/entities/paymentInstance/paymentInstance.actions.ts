@@ -26,7 +26,7 @@ export const PaymentInstancesClearState = createAction('[PaymentInstance API] Cl
 
 export const PaymentInstancesLoadByInfoUnitId = createAction(
   '[PaymentInstance API] Load PaymentInstances By InfoUnit Id',
-  props<{ informationUnitId: number }>(),
+  props<{ informationUnitId: number; status?: string }>(),
 );
 
 export const PaymentInstancesLoad = createAction('[PaymentInstance API] Load PaymentInstances');
