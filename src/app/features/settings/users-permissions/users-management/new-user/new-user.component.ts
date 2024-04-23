@@ -5,7 +5,7 @@ import { UsersSelectModule } from '@app/shared/components/users-select/users-sel
 import { State, User, UserRights, UserRole } from '@app/shared/models';
 import { ConfirmDialogService, UserService } from '@app/shared/services/local';
 import { SharedModule } from '@app/shared/shared.module';
-import { BatchUsersRightsLoad, getUserEmailExists } from '@app/store/entities/users';
+import { getUserEmailExists } from '@app/store/entities/users';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
@@ -93,7 +93,7 @@ export class NewUserComponent {
   }
 
   private fetchSingleUserRights(user: User): void {
-    this.store.dispatch(BatchUsersRightsLoad({ users: [user] }));
+    this.userService.fetchSingleUserRightsWithId(user?.id);
   }
 
   public toggleAdminRole(): void {
