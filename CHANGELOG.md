@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.35.2] - 2024-04-23
+### Fixed
+- fix: booking review broken: [WEB-618]
+
 ## [3.35.1] - 2024-04-16
 ### Fixed
 - fix: cost center page [WEB-376]
