@@ -7,6 +7,7 @@ import { catchError, map, mergeMap, switchMap, take } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { RefObjectsApiService, JournalEntriesApiService } from '@app/shared/services/api';
 import { JournalEntryFacadeService } from '@app/shared/services/facade';
+import { PaymentInstanceStatusString } from '@app/shared/models';
 import { JournalEntriesActions } from './journalEntries.actions';
 import * as paymentInstanceAction from '../paymentInstance/paymentInstance.actions';
 
@@ -237,6 +238,14 @@ export class JournalEntriesEffects {
         if (!dontFetchPaymentInstances) {
           const action = paymentInstanceAction.PaymentInstancesLoadByInfoUnitId({
             informationUnitId: journalEntries[0]?.informationUnitId,
+            status: [
+              PaymentInstanceStatusString.PAYMENT_APPROVED,
+              PaymentInstanceStatusString.IN_PAYMENT,
+              PaymentInstanceStatusString.PAYMENT_FAILED,
+              PaymentInstanceStatusString.PAID,
+              PaymentInstanceStatusString.PARTIALLY_MATCHED,
+              PaymentInstanceStatusString.MATCHED,
+            ],
           });
           return of(action);
         }

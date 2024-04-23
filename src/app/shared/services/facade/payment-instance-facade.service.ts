@@ -87,7 +87,7 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
   }
 
-  public loadPaymentInstancesByInfoUnitId(informationUnitId: number, status?: string): void {
+  public loadPaymentInstancesByInfoUnitId(informationUnitId: number, status?: string[]): void {
     this.store.dispatch(
       PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId({ informationUnitId, status }),
     );
