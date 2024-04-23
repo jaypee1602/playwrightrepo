@@ -53,3 +53,14 @@ export interface ScheduledPayment {
   totalDueAmount?: number;
   paymentInstanceStatus?: string;
 }
+
+export enum PaymentInstanceStatusString {
+  CREATED = 'CREATED',
+  SERVICE_VALIDATED = 'SERVICE_VALIDATED',
+  PAYMENT_APPROVED = 'PAYMENT_APPROVED',
+  IN_PAYMENT = 'IN_PAYMENT',
+  PAYMENT_FAILED = 'PAYMENT_FAILED',
+  PAID = 'PAID',
+  PARTIALLY_MATCHED = 'PARTIALLY_MATCHED',
+  MATCHED = 'MATCHED',
+}
