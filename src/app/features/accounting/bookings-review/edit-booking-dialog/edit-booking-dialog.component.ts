@@ -6,11 +6,11 @@ import {
   Account,
   EditBookingDialogData,
   InformationUnit,
-  InfoUnitStatusString,
   JournalEntry,
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceStatusString,
 } from '@app/shared/models';
 
 import {
@@ -87,7 +87,14 @@ export class EditBookingDialogComponent implements OnInit {
     if (this.editBookingDialogData.journalEntry.informationUnitId) {
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
         this.editBookingDialogData.journalEntry.informationUnitId,
-        InfoUnitStatusString.PAYMENT_APPROVED,
+        [
+          PaymentInstanceStatusString.PAYMENT_APPROVED,
+          PaymentInstanceStatusString.IN_PAYMENT,
+          PaymentInstanceStatusString.PAYMENT_FAILED,
+          PaymentInstanceStatusString.PAID,
+          PaymentInstanceStatusString.PARTIALLY_MATCHED,
+          PaymentInstanceStatusString.MATCHED,
+        ],
       );
       this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
 
