@@ -4,11 +4,11 @@ import { routesList } from '@app/shared/constants';
 import { ImportDatevComponent } from '@app/features/accounting/import-datev/import-datev.component';
 import { InformationUnitResolver } from '@app/shared/resolvers/informationUnit.resolver';
 import { InfoUnitDeactivateGuard } from '@app/shared/guards/info-unit.deactivate.guard';
+import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
-import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
@@ -57,4 +57,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AccountingRoutingModule { }
+export class AccountingRoutingModule {}

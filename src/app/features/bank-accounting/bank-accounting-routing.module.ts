@@ -3,10 +3,10 @@ import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { CashBooksComponent } from '@app/features/bank-accounting/cash-books/cash-books.component';
 import { PaymentsComponent } from '@app/features/bank-accounting/payments/payments.component';
+import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-books/cash-book-details/cash-book-details.component';
 import { TransactionsContainer } from './transactions/transactions.container';
-import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
@@ -60,4 +60,4 @@ const routes: Routes = [
     },
   ],
 })
-export class BankAccountingRoutingModule { }
+export class BankAccountingRoutingModule {}
