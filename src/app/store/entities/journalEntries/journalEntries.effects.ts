@@ -90,7 +90,7 @@ export class JournalEntriesEffects {
   loadJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoad),
-      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses }) => {
+      mergeMap(({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses, approved }) => {
         const getHandler = () => {
           if (infoUnitId) {
             return this.journalEntriesApiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
@@ -103,6 +103,8 @@ export class JournalEntriesEffects {
               date,
               dateType,
               statuses,
+              null,
+              approved,
             );
           }
           return this.journalEntriesApiService.getAllJournalEntries();

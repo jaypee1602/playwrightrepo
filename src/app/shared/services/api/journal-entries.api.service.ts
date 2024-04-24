@@ -40,6 +40,7 @@ export class JournalEntriesApiService {
     dateType?: string,
     statuses?: string[],
     sourceType?: string,
+    approved?: boolean,
   ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     let params = new HttpParams();
     if (statuses?.length > 0) {
@@ -47,6 +48,9 @@ export class JournalEntriesApiService {
     }
     if (sourceType) {
       params = params.append('sourceType', sourceType);
+    }
+    if (approved) {
+      params = params.append('approved', approved);
     }
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     params = params.append('refObjectId', `${refObjectId}`);

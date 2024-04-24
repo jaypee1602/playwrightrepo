@@ -17,6 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.35.2] - 2024-04-24
 ### Dependency updates
 - update: npm packages
+### Fixed
+- fix: can't review document [WEB-535]
 
 ## [3.35.2] - 2024-04-23
 ### Fixed
