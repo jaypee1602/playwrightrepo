@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
+import { State, UserRights } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
-import { State, UserRights } from '@app/shared/models';
-import { UsersApiService } from '@app/shared/services/api';
 import { UsersActions } from './users.actions';
 
 @Injectable()
@@ -58,6 +58,15 @@ export class UsersEffects {
           catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
         ),
       ),
+    ),
+  );
+
+  fetchSingleUserRights$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.FetchSingleUserRights),
+      switchMap(({ userId }) => this.usersApiService.getUserRights(userId)),
+      map((userRights: UserRights) => UsersActions.FetchSingleUserRightsSuccess({ userRights })),
+      catchError((error) => of(UsersActions.FetchSingleUserRightsFail({ error }))),
     ),
   );
 

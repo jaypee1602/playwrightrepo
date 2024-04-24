@@ -475,6 +475,13 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       cloneUserRights: 'Nutzerrechte übernehmen von',
       userRightsManagement: 'Nutzerrechteverwaltung',
       permissionsFor: 'Nutzerrechte für',
+      admin: 'Adminrechte',
+      adminDescription: `Als Admin erhalten Nutzer globale Zugriffsrechte für die Verwaltung von
+        Einheiten, Vermögenswerten, Bankkonten und Nutzerrechten. Darüber hinaus verfügen sie über
+        alle Zugriffsrechtefür den Workflow, Zahlungsaufträge, Bankbuchhaltung sowie Buchhaltung.`,
+      removeAdminPermissionTitle: 'Sicher, dass die Admin Rechte entzogen werden sollen?',
+      removeAdminPermissionDescription: `Durch die Änderungen werden erteilte Zugriffsrechte
+        entzogen und müssen gegebenenfalls neu vergeben werden.`,
     },
     refObject: {
       enterprise: 'Unternehmen',

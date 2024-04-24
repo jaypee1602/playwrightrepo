@@ -466,6 +466,13 @@ finances, and accounting straight away.`,
       cloneUserRights: 'Assume user right',
       userRightsManagement: 'User rights management',
       permissionsFor: 'Permissions for',
+      admin: 'Adminrechte',
+      adminDescription: `Als Admin erhalten Nutzer globale Zugriffsrechte für die Verwaltung von
+        Einheiten, Vermögenswerten, Bankkonten und Nutzerrechten. Darüber hinaus verfügen sie über
+        alle Zugriffsrechtefür den Workflow, Zahlungsaufträge, Bankbuchhaltung sowie Buchhaltung.`,
+      removeAdminPermissionTitle: 'Sicher, dass die Admin Rechte entzogen werden sollen?',
+      removeAdminPermissionDescription: `Durch die Änderungen werden erteilte Zugriffsrechte
+        entzogen und müssen gegebenenfalls neu vergeben werden.`,
     },
     refObject: {
       enterprise: 'Company',

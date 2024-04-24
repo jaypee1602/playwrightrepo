@@ -74,3 +74,28 @@
   position: absolute;
   width: 100%;
 }
+
+.admin-checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+
+  .admin-title {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    color: #212626;
+    user-select: none;
+  }
+
+  .admin-description {
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    color: #657373;
+    max-width: 472px;
+    font-weight: 400;
+  }
+}
