@@ -5,11 +5,10 @@ import { DashboardGeneralModule } from '@app/features/dashboard/dashboard-genera
 import { SharedModule } from '@app/shared/shared.module';
 import { UnitQuotasModule } from '@app/shared/components/unit-quotas/unit-quotas.module';
 import { TealUIModule } from '@teal-ui';
-import { ChartComponent } from './chart/chart.component';
 import { RefObjectsComponent } from './refObjects.components';
 
 @NgModule({
-  declarations: [RefObjectsComponent, ChartComponent],
+  declarations: [RefObjectsComponent],
   imports: [
     SharedModule,
     /* NgxGraphModule, */ DashboardGeneralModule,
@@ -17,6 +16,6 @@ import { RefObjectsComponent } from './refObjects.components';
     UnitQuotasModule,
     TealUIModule,
   ],
-  exports: [RefObjectsComponent, ChartComponent],
+  exports: [RefObjectsComponent],
 })
 export class SettingsRefObjModule {}

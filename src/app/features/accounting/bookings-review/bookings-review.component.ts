@@ -333,6 +333,7 @@ export class BookingsReviewComponent implements OnInit {
         dateType: filters.dateType,
         refObjectId: filters.refObjectId,
         statuses: this.filterStatus,
+        approved: true,
         date,
         page: 0,
         size: 10,

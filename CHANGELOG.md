@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.35.2] - 2024-04-24
+### Dependency updates
+- update: npm packages
+### Fixed
+- fix: can't review document [WEB-535]
+
 ## [3.35.2] - 2024-04-23
 ### Fixed
 - fix: booking review broken: [WEB-618]
