@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 import { MatchedResolver } from './matched/matched.resolver';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
@@ -12,6 +13,8 @@ const routes: Routes = [
   {
     path: '',
     component: MatchingComponent,
+    title: CustomTitleResolver,
+    data: { titleKey: 'navigation.matching' },
     children: [
       {
         path: routesList.notMatched,
