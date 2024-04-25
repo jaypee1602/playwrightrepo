@@ -10,6 +10,7 @@ import {
   InformationUnit,
   JournalEntrySourceType,
   Paging,
+  PaymentInstanceStatusString,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { map, take } from 'rxjs/operators';
@@ -245,6 +246,14 @@ export class BookingsReviewComponent implements OnInit {
           if (journalEntry?.informationUnitId) {
             this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
               journalEntry?.informationUnitId,
+              [
+                PaymentInstanceStatusString.PAYMENT_APPROVED,
+                PaymentInstanceStatusString.IN_PAYMENT,
+                PaymentInstanceStatusString.PAYMENT_FAILED,
+                PaymentInstanceStatusString.PAID,
+                PaymentInstanceStatusString.PARTIALLY_MATCHED,
+                PaymentInstanceStatusString.MATCHED,
+              ],
             );
             this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
           }
@@ -324,6 +333,7 @@ export class BookingsReviewComponent implements OnInit {
         dateType: filters.dateType,
         refObjectId: filters.refObjectId,
         statuses: this.filterStatus,
+        approved: true,
         date,
         page: 0,
         size: 10,
