@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 import { MatchedResolver } from './matched/matched.resolver';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
@@ -13,12 +12,12 @@ const routes: Routes = [
   {
     path: '',
     component: MatchingComponent,
-    title: CustomTitleResolver,
     data: { titleKey: 'navigation.matching' },
     children: [
       {
         path: routesList.notMatched,
         component: NotMatchedComponent,
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.matched,
@@ -26,6 +25,7 @@ const routes: Routes = [
         resolve: {
           matched: MatchedResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.transactionAssign,
@@ -33,6 +33,7 @@ const routes: Routes = [
         resolve: {
           notMatched: TransactionAssignResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
     ],
   },
