@@ -10,7 +10,6 @@ import { TenantsComponent } from './features/tenants/tenants.component';
 import { InfoUnitStatusString } from './shared/models';
 import { InfoUnitDeactivateGuard } from './shared/guards/info-unit.deactivate.guard';
 import { RightsManagementComponent } from './features/settings/users-permissions/rights-management/rights-management.component';
-import { CustomTitleResolver } from './shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
@@ -27,14 +26,12 @@ const routes: Routes = [
         path: routesList.dashboard,
         loadChildren: async () => (await import('./features/dashboard/dashboard.module')).DashboardModule,
         canDeactivate: [InfoUnitDeactivateGuard],
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.dashboard' },
       },
       {
         path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.documents' },
       },
       {
@@ -46,7 +43,6 @@ const routes: Routes = [
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
         canDeactivate: ['canDeactivateUPV', InfoUnitDeactivateGuard],
-        title: CustomTitleResolver,
         data: {
           infoUnitStatus: { min: InfoUnitStatusString.UPLOADED, max: InfoUnitStatusString.SERVICE_VALIDATED },
           titleKey: 'navigation.upv',
@@ -94,4 +90,4 @@ const routes: Routes = [
   ],
   exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

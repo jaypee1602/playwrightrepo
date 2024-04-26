@@ -7,18 +7,17 @@ import { MatchingComponent } from './matching.component';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
 import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
 import { TransactionAssignResolver } from './transaction-assign/transaction-assign.resolver';
-import { CustomTitleResolver } from '@app/shared/resolvers/custom-title.resolver';
 
 const routes: Routes = [
   {
     path: '',
     component: MatchingComponent,
-    title: CustomTitleResolver,
     data: { titleKey: 'navigation.matching' },
     children: [
       {
         path: routesList.notMatched,
         component: NotMatchedComponent,
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.matched,
@@ -26,6 +25,7 @@ const routes: Routes = [
         resolve: {
           matched: MatchedResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.transactionAssign,
@@ -33,6 +33,7 @@ const routes: Routes = [
         resolve: {
           notMatched: TransactionAssignResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
     ],
   },
@@ -42,4 +43,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class MatchingRoutingModule { }
+export class MatchingRoutingModule {}

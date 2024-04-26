@@ -13,10 +13,12 @@ const routes: Routes = [
       {
         path: routesList.costCenter1,
         component: CostCenter1Component,
+        data: { titleKey: 'navigation.costCenters' },
       },
       {
         path: routesList.costCenter2,
         component: CostCenter2Component,
+        data: { titleKey: 'navigation.costCenters' },
       },
       {
         path: '',
