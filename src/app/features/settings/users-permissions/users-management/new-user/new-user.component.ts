@@ -3,6 +3,7 @@ import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/fo
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { State, User, UserRights, UserRole } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
 import { ConfirmDialogService, UserService } from '@app/shared/services/local';
 import { SharedModule } from '@app/shared/shared.module';
 import { getUserEmailExists } from '@app/store/entities/users';
@@ -53,6 +54,7 @@ export class NewUserComponent {
     public userService: UserService,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private userApiService: UsersApiService,
   ) {
     this.userForm = this.fb.group({
       id: [''],
@@ -99,18 +101,10 @@ export class NewUserComponent {
   }
 
   private processCloningRights(userId: number): void {
-    this.fetchSingleUserRights(userId);
-
-    this.userService
-      .selectUserRightsById(userId)
-      .pipe(
-        untilDestroyed(this),
-        filter((right: UserRights) => Boolean(right)),
-      )
-      .subscribe((userRights: UserRights) => {
-        this.userPermissionsForm.patchValue(userRights);
-        this.selectedUserIsAdmin = userRights?.roles?.includes(UserRole.ADMIN);
-      });
+    this.userApiService.getUserRights(userId).subscribe((userRights) => {
+      this.userPermissionsForm.patchValue(userRights);
+      this.selectedUserIsAdmin = userRights?.roles?.includes(UserRole.ADMIN);
+    });
   }
 
   private processUserRights(userRights: UserRights): void {
