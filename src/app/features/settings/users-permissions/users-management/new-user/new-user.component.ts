@@ -22,6 +22,8 @@ import { combineLatest, filter, startWith, switchMap } from 'rxjs';
 export class NewUserComponent {
   public userForm: FormGroup;
 
+  private userPermissionsForm: FormGroup;
+
   public isEmailExist = false;
 
   public selectedUserId: number = null;
@@ -31,6 +33,10 @@ export class NewUserComponent {
   public saveEditableUserRights: UserRights = {};
 
   public editableUserIsAdmin = false;
+
+  public selectedUserIsAdmin = false;
+
+  public userRightsLoadingState$ = this.userService.selectRightsLoadingState();
 
   get adminRoleNotChanged(): boolean {
     return JSON.stringify(this.saveEditableUserRights) === JSON.stringify(this.editableUserRights);
@@ -55,6 +61,13 @@ export class NewUserComponent {
       email: ['', [Validators.required, Validators.email]],
     });
 
+    this.userPermissionsForm = this.fb.group({
+      paymentAccountRights: [[]],
+      refObjectRights: [[]],
+      roles: [[UserRole.READ]],
+      userId: [null],
+    });
+
     this.processUserEdit();
 
     combineLatest([
@@ -71,7 +84,7 @@ export class NewUserComponent {
   private processUserEdit(): void {
     if (this.userInfo) {
       this.userForm.patchValue(this.userInfo);
-      this.fetchSingleUserRights(this.userInfo);
+      this.fetchSingleUserRights(this.userInfo?.id);
 
       this.userService
         .selectUserRightsById(this.userInfo.id)
@@ -85,6 +98,21 @@ export class NewUserComponent {
     }
   }
 
+  private processCloningRights(userId: number): void {
+    this.fetchSingleUserRights(userId);
+
+    this.userService
+      .selectUserRightsById(userId)
+      .pipe(
+        untilDestroyed(this),
+        filter((right: UserRights) => Boolean(right)),
+      )
+      .subscribe((userRights: UserRights) => {
+        this.userPermissionsForm.patchValue(userRights);
+        this.selectedUserIsAdmin = userRights?.roles?.includes(UserRole.ADMIN);
+      });
+  }
+
   private processUserRights(userRights: UserRights): void {
     Object.assign(this.saveEditableUserRights, userRights);
     Object.assign(this.editableUserRights, userRights);
@@ -92,22 +120,40 @@ export class NewUserComponent {
     this.editableUserIsAdmin = this.editableUserRights?.roles?.includes(UserRole.ADMIN);
   }
 
-  private fetchSingleUserRights(user: User): void {
-    this.userService.fetchSingleUserRightsWithId(user?.id);
+  private fetchSingleUserRights(userId: number): void {
+    this.userService.fetchSingleUserRightsWithId(userId);
   }
 
   public toggleAdminRole(): void {
-    const rolesSet = new Set(this.editableUserRights?.roles);
+    const isForCloningRights = !this.saveEditableUserRights?.roles?.length;
+    const rolesSet = new Set<UserRole.ADMIN | UserRole.READ>(
+      isForCloningRights ? this.userPermissionsForm.value?.roles : this.editableUserRights?.roles,
+    );
+
     if (rolesSet.has(UserRole.ADMIN)) {
       rolesSet.delete(UserRole.ADMIN);
+      if (isForCloningRights && this.selectedUserIsAdmin) {
+        this.selectedUserId = null;
+      }
     } else {
       rolesSet.add(UserRole.ADMIN);
     }
-    this.editableUserRights.roles = Array.from(rolesSet);
+
+    if (isForCloningRights) {
+      this.userPermissionsForm.get('roles').setValue(Array.from(rolesSet));
+    } else {
+      this.editableUserRights.roles = Array.from(rolesSet);
+    }
   }
 
   selectUser(userId: number): void {
     this.selectedUserId = userId;
+    this.userPermissionsForm.reset();
+    this.selectedUserIsAdmin = false;
+
+    if (userId) {
+      this.processCloningRights(userId);
+    }
   }
 
   onResetForm(): void {
@@ -138,14 +184,10 @@ export class NewUserComponent {
   }
 
   save(): void {
-    if (this.selectedUserId) {
-      this.userService.createUserWithRightsCloning(this.userForm.value, this.selectedUserId);
-    } else {
-      this.userService.update(this.userForm.value);
+    this.userService.update({ ...this.userForm.value, userRightsDTO: this.userPermissionsForm.value });
 
-      if (this.userInfo) {
-        this.userService.updateUserRights(this.editableUserRights);
-      }
+    if (this.userInfo) {
+      this.userService.updateUserRights(this.editableUserRights);
     }
   }
 }

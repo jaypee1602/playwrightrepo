@@ -11,6 +11,7 @@ import {
   FetchSingleUserRights,
   UpdateUserRights,
   UsersActions,
+  getRightsIsLoading,
   getUserRightsById,
   getUsersAll,
   getUsersIsLoading,
@@ -97,6 +98,10 @@ export class UserService {
 
   selectUserRightsById(userId: number): Observable<UserRights> {
     return this.store.select(getUserRightsById(userId));
+  }
+
+  selectRightsLoadingState(): Observable<boolean> {
+    return this.store.select(getRightsIsLoading);
   }
 
   getUsersEmails(userIds: number[]): string {
