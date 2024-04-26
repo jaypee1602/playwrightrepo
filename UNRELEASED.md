@@ -20,3 +20,4 @@
 - feat: user rights: as a user I can manage user admin rights [WEB-607]
 - fix: booking review broken [WEB-618]
 - fix: browser tab freezes [WEB-625]
+- feat: user rights: invite user as admin [WEB-567]
