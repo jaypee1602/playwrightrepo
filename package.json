@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "3.35.1",
+  "version": "3.35.3",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
