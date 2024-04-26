@@ -16,7 +16,6 @@ const routes: Routes = [
       {
         path: routesList.transactions,
         component: TransactionsContainer,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.transactions' },
       },
       {
@@ -26,20 +25,17 @@ const routes: Routes = [
       {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.payInfoUnit' },
       },
       {
         path: routesList.cashBooks,
         component: CashBooksComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.cashBooks' },
       },
       {
         path: routesList.payments,
         component: PaymentsComponent,
         canDeactivate: ['canDeactivatePayments'],
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.payments' },
       },
       {

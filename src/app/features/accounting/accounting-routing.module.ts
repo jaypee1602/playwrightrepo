@@ -18,13 +18,11 @@ const routes: Routes = [
       {
         path: routesList.manualBooking,
         component: ManualBookingComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.manualBooking' },
       },
       {
         path: routesList.susa,
         component: BuhaReviewComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.susa' },
       },
       {
@@ -34,19 +32,16 @@ const routes: Routes = [
         resolve: {
           informationUnit: InformationUnitResolver,
         },
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.bookingsReview' },
       },
       {
         path: routesList.journalEntriesExport,
         component: JournalEntriesExportComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.journalEntriesExport' },
       },
       {
         path: routesList.importDatev,
         component: ImportDatevComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.importDatev' },
       },
     ],

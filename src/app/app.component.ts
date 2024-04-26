@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { LanguageService, LoaderService } from '@app/shared/services/local';
 import { Observable } from 'rxjs';
 import { SocketService } from './shared/services/local/socket.service';
+import { RouteTitleService } from './shared/services/routeTitle.service';
 
 @Component({
   selector: 'do-root',
@@ -14,6 +15,7 @@ export class AppComponent implements OnInit {
     private loaderService: LoaderService,
     private languageService: LanguageService,
     private socketService: SocketService,
+    private routeTitleService: RouteTitleService,
   ) {
     this.isLoading$ = this.loaderService.isLoading;
     this.languageService.setCurrentLocale();

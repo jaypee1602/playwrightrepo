@@ -11,17 +11,17 @@ const routes: Routes = [
   {
     path: '',
     component: UsersPermissionsComponent,
-    title: CustomTitleResolver,
-    data: { titleKey: 'navigation.usersRights' },
     children: [
       {
         path: routesList.usersRights,
         component: UsersManagementComponent,
+        data: { titleKey: 'navigation.usersRights' },
       },
       {
         path: routesList.usersRoles,
         component: RightsManagementComponent,
         canDeactivate: ['canDeactivateUsersPermissions', UsersPermissionsDeactivateGuard],
+        data: { titleKey: 'navigation.usersRights' },
       },
       {
         path: '',

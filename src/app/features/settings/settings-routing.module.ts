@@ -14,19 +14,16 @@ const routes: Routes = [
       {
         path: routesList.refObjects,
         component: RefObjectsComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.refObjects' },
       },
       {
         path: routesList.partners,
         component: PartnersComponent,
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.partners' },
       },
       {
         path: routesList.costCenters,
         loadChildren: () => import('./cost-centers/cost-centers.module').then((m) => m.CostCentersModule),
-        title: CustomTitleResolver,
         data: { titleKey: 'navigation.costCenters' },
       },
       {
