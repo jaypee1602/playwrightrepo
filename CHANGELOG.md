@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.36.0] - 2024-04-30
+### Added 
+- tech: improve performance by using the graphql payment instance financial query [WEB-470]
+
+
 ## [3.35.3] - 2024-04-24
 ### Dependency updates
 - update: npm packages

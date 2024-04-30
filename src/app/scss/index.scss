@@ -1255,6 +1255,14 @@ button.button-ml {
   &.mat-paginator-sticky:before {
     background-color: #b2bfbf;
   }
+
+  &.hide-action-arrows {
+    // TODO remove old classname after fully updating material version
+    .mat-paginator-range-actions, .mat-mdc-paginator-range-actions {
+      display: none;
+    }
+  }
+
 }
 
 .styled-table.matching-payment {
