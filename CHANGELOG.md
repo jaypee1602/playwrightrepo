@@ -34,6 +34,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: setup wizard: adding/creating new users does not work [WEB-502]
 - fix: Meine Aufgaben: links redirects to the same state workflow [WEB-25]
 
+### Dependency updates
+- update: npm packages
+
 
 ## [3.35.3] - 2024-04-24
 ### Dependency updates

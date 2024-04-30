@@ -1,19 +1,11 @@
 import { Injectable } from '@angular/core';
-import { State, User, UserRights } from '@app/shared/models';
+import { State, UserRights } from '@app/shared/models';
 import { UsersApiService } from '@app/shared/services/api';
-import { MyUserRightsLoadSuccess, getMyUser } from '@app/store/my-user';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store, select } from '@ngrx/store';
+import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
-<<<<<<< HEAD
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { Store } from '@ngrx/store';
-import { State, UserRights } from '@app/shared/models';
-import { UsersApiService } from '@app/shared/services/api';
-=======
->>>>>>> origin/WEB-607
 import { UsersActions } from './users.actions';
 
 @Injectable()
