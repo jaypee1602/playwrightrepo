@@ -209,11 +209,13 @@ export class EditBookingDialogComponent implements OnInit {
       .getPaymentInstanceWithJournalEntryId(entryId)
       .pipe(untilDestroyed(this))
       .subscribe((paymentInstance) => {
-        this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
-          paymentInstance.id,
-          entryId,
-          informationUnit.id,
-        );
+        if (paymentInstance) {
+          this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
+            paymentInstance.id,
+            entryId,
+            informationUnit.id,
+          );
+        }
       });
   }
 
@@ -257,6 +259,32 @@ export class EditBookingDialogComponent implements OnInit {
   private handlePositions(): void {
     if (this.positionFormComponent?.form) {
       this.positionFormComponent.onFormSubmit();
+    }
+    // TO_DO Right now I only check the first available PaymentInstance (paymentInstances[0])
+    // I have to check all possibly available PaymentInstances, based on this.editBookingDialogData.paymentInstances.length
+    if (this.deletedJournalEntries.length > 0) {
+      // If we select all positions to remove
+      if (this.editBookingDialogData.paymentInstances[0].journalEntries.length === this.deletedJournalEntries.length) {
+        this.deletedJournalEntries.forEach((entry, index, array) => {
+          if (!(index === array.length - 1)) {
+            this.deletePymentInstance(entry.paymentInstanceId);
+          } else {
+            this.deletePymentInstanceJournalEntry(entry.id);
+          }
+        });
+        this.dialogRef.close();
+      // If we have multiple positions available
+      } else if (this.editBookingDialogData.paymentInstances[0].journalEntries.length > 1) {
+        this.deletedJournalEntries.length > 1
+          ? this.deletedJournalEntries.forEach((entry: JournalEntry) => {
+              this.deletePymentInstance(entry.paymentInstanceId);
+            })
+          : this.deletePymentInstance(this.deletedJournalEntries[0].paymentInstanceId);
+      // If we only have one position available
+      } else {
+        this.deletePymentInstanceJournalEntry(this.deletedJournalEntries[0].id);
+        this.dialogRef.close();
+      }
     }
   }
 
