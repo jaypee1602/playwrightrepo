@@ -1,11 +1,12 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
+import { MatSort, SortDirection } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { SelectionModel } from '@angular/cdk/collections';
+import { ActivatedRoute } from '@angular/router';
 import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/shared/models';
-import { Subject, merge } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Subject, merge } from 'rxjs';
 import { startWith, tap } from 'rxjs/operators';
 
 @UntilDestroy()
@@ -52,6 +53,10 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
   bankAccountType = PaymentAccountType.BANK_ACCOUNT;
 
   selectedTransactions: TransactionAugmented[] = [];
+
+  public initialSortProperty: string = null;
+
+  public initialSortDirection: SortDirection = 'desc';
 
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
@@ -110,6 +115,10 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   @Output() viewJournalEntry = new EventEmitter<TransactionAugmented>();
 
+  constructor(private route: ActivatedRoute) {
+    this.setSortProperties();
+  }
+
   ngOnInit() {
     if (this.hideRefObj) {
       this.displayedColumns.splice(6, 1);
@@ -131,6 +140,15 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
         }),
       )
       .subscribe();
+  }
+
+  private setSortProperties(): void {
+    this.initialSortProperty = this.route.snapshot.queryParams.sort
+      ? this.route.snapshot.queryParams.sort.split(',')[0]
+      : 'valueDate';
+    this.initialSortDirection = this.route.snapshot.queryParams.sort
+      ? this.route.snapshot.queryParams.sort.split(',')[1]
+      : 'desc';
   }
 
   initTable(transactions: TransactionAugmented[]): void {
