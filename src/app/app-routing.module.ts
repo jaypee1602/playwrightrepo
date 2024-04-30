@@ -26,11 +26,13 @@ const routes: Routes = [
         path: routesList.dashboard,
         loadChildren: async () => (await import('./features/dashboard/dashboard.module')).DashboardModule,
         canDeactivate: [InfoUnitDeactivateGuard],
+        data: { titleKey: 'navigation.dashboard' },
       },
       {
         path: `${routesList.documents}/:category`,
         component: DocumentsComponent,
         canDeactivate: [InfoUnitDeactivateGuard],
+        data: { titleKey: 'navigation.documents' },
       },
       {
         path: routesList.documents,
@@ -43,6 +45,7 @@ const routes: Routes = [
         canDeactivate: ['canDeactivateUPV', InfoUnitDeactivateGuard],
         data: {
           infoUnitStatus: { min: InfoUnitStatusString.UPLOADED, max: InfoUnitStatusString.SERVICE_VALIDATED },
+          titleKey: 'navigation.upv',
         },
       },
       {

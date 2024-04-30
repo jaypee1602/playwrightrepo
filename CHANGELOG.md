@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: dashboard: document button for wealth widget [WEB-541]
 - feat: user rights: as a user I can manage user admin rights [WEB-607]
 - feat: user rights: invite user as admin [WEB-567]
+- feat: add proper page titles instead of "Do24" [WEB-597]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]

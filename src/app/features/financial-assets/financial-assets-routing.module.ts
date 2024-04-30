@@ -7,6 +7,7 @@ const routes: Routes = [
   {
     path: ':id',
     component: FinancialAssetsComponent,
+    data: { titleKey: 'navigation.finAssets' },
   },
 
   {

@@ -15,6 +15,7 @@ const routes: Routes = [
       {
         path: routesList.transactions,
         component: TransactionsContainer,
+        data: { titleKey: 'navigation.transactions' },
       },
       {
         path: routesList.matching,
@@ -23,15 +24,18 @@ const routes: Routes = [
       {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
+        data: { titleKey: 'navigation.payInfoUnit' },
       },
       {
         path: routesList.cashBooks,
         component: CashBooksComponent,
+        data: { titleKey: 'navigation.cashBooks' },
       },
       {
         path: routesList.payments,
         component: PaymentsComponent,
         canDeactivate: ['canDeactivatePayments'],
+        data: { titleKey: 'navigation.payments' },
       },
       {
         path: routesList.cashBookDetails,
