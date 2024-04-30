@@ -20,7 +20,7 @@ export const MyUserRightsLoadSuccess = createAction(
 
 export const MyUserRightsLoadFail = createAction(
   '[My User API] Load My User Rights Fail',
-  props<{ error: HttpErrorResponse }>(),
+  props<{ error?: HttpErrorResponse }>(),
 );
 
 export const MyUserSettingsLoad = createAction('[Widgets API] Load My User Settings');

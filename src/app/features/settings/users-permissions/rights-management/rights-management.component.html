@@ -12,7 +12,7 @@
         confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="selectedRefObjectId"
-        [confirmationIsRequired]="!permissionsNotChanged"
+        [confirmationIsRequired]="changedPermissionsUserIds?.length"
         [autoSelectLastUsed]="true"
         appearance="outline"
         filter="true"
@@ -62,7 +62,12 @@
       </div>
 
       <div class="roles">
-        <div *ngIf="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin" class="disabled-bg"></div>
+        <div
+          *ngIf="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin || (getRightsIsLoading$ | async) "
+          class="disabled-bg with-spinner"
+        >
+          <mat-spinner *ngIf="(getRightsIsLoading$ | async)" diameter="30"></mat-spinner>
+        </div>
 
         <div class="access-rights">
           <h3 class="permissions-title" translate>userRights.accessRights</h3>
@@ -132,7 +137,7 @@
         <div class="sticky-button-wrapper">
           <button
             class="btn btn--primary permissions-save-button"
-            [disabled]="permissionsNotChanged || (getRightsIsLoading$ | async)"
+            [disabled]="(getRightsIsLoading$ | async) || !changedPermissionsUserIds?.length"
             translate
             (click)="savePermissions()">
             <mat-icon *ngIf="(getRightsIsLoading$ | async)">
