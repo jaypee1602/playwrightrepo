@@ -1,20 +1,16 @@
 import { Injectable } from '@angular/core';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, catchError, tap } from 'rxjs/operators';
-import { RefObjectService, LocalStoreService, UtilsService } from '@app/shared/services/local';
-import {
-  GeneralApiService,
-  CashBookApiService,
-  BankAccountsApiService,
-  BankApiService,
-} from '@app/shared/services/api';
-import { of } from 'rxjs';
-import { EntityActions } from '@app/store/entities';
-import { Store } from '@ngrx/store';
-import { FinApiService } from '@app/shared/services/local/fin-api.service';
-import { State, TransactionStatus } from '@app/shared/models';
+import { ActivatedRoute } from '@angular/router';
 import { MAX_ELEMENTS_SIZE } from '@app/shared/constants';
+import { State, TransactionStatus } from '@app/shared/models';
+import { BankAccountsApiService, CashBookApiService } from '@app/shared/services/api';
+import { RefObjectService, UtilsService } from '@app/shared/services/local';
+import { FinApiService } from '@app/shared/services/local/fin-api.service';
+import { EntityActions } from '@app/store/entities';
 import { getRefObjectById } from '@app/store/entities/refObjects';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
+import { of } from 'rxjs';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import * as actions from './bank-accounting.actions';
 
 @Injectable()
@@ -38,14 +34,31 @@ export class BankAccountingEffects {
   loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
-      map(({ bankAccountIds }) =>
-        EntityActions.TransactionsActions.TransactionsLoad({
+      switchMap(() =>
+        this.store.select(
+          getRefObjectById({
+            id: this.refObjectService.getLastStoredRefObjectId(),
+          }),
+        ),
+      ),
+      map(({ bankAccountIds, accountingBeginsAtDate }) => {
+        const sortProperty = this.route.snapshot.queryParams.sort
+          ? this.route.snapshot.queryParams.sort.split(',')[0]
+          : 'valueDate';
+        const sortDirection = this.route.snapshot.queryParams.sort
+          ? this.route.snapshot.queryParams.sort.split(',')[1]
+          : 'desc';
+
+        return EntityActions.TransactionsActions.TransactionsLoad({
           bankAccountIds,
+          sortProperty,
+          sortDirection,
+          fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
           page: 0,
           size: 20,
           status: TransactionStatus?.SYNCHRONIZED,
-        }),
-      ),
+        });
+      }),
     ),
   );
 
@@ -157,13 +170,11 @@ export class BankAccountingEffects {
   constructor(
     private store: Store<State>,
     private actions$: Actions,
-    private apiService: GeneralApiService,
     private bankAccountsApiService: BankAccountsApiService,
     private cashBookApiService: CashBookApiService,
     private utilsService: UtilsService,
-    private storeService: LocalStoreService,
-    private bankService: BankApiService,
     private finApiService: FinApiService,
     private refObjectService: RefObjectService,
+    private route: ActivatedRoute,
   ) {}
 }

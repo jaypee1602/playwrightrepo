@@ -22,3 +22,4 @@
 - fix: browser tab freezes [WEB-625]
 - feat: user rights: invite user as admin [WEB-567]
 - feat: add proper page titles instead of "Do24" [WEB-597]
+- fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
