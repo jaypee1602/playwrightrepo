@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - tech: improve wizard performance [WEB-498]
 - feat: dashboard: fin asset: document button [WEB-551]
 - feat: user rights: removal of transferring user rights from edit mode [WEB-566]
+- feat: dashboard: document button for wealth widget [WEB-541]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]
