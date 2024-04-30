@@ -13,14 +13,17 @@ const routes: Routes = [
       {
         path: routesList.refObjects,
         component: RefObjectsComponent,
+        data: { titleKey: 'navigation.refObjects' },
       },
       {
         path: routesList.partners,
         component: PartnersComponent,
+        data: { titleKey: 'navigation.partners' },
       },
       {
         path: routesList.costCenters,
         loadChildren: () => import('./cost-centers/cost-centers.module').then((m) => m.CostCentersModule),
+        data: { titleKey: 'navigation.costCenters' },
       },
       {
         canActivate: [AdminGuard],

@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
+import { Matching } from '@app/shared/models';
+import { BankAccountsApiService, MatchingApiService } from '@app/shared/services/api';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/api/payment-instance.graphql.service';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { BankAccountsApiService, MatchingApiService } from '@app/shared/services/api';
-import { Matching } from '@app/shared/models';
 import * as actions from './matchings.actions';
 
 @Injectable()
@@ -12,6 +13,7 @@ export class MatchingsEffects {
     private actions$: Actions,
     private bankAccountsApiService: BankAccountsApiService,
     private matchingApiService: MatchingApiService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
   ) {}
 
   public loadMatchings$ = createEffect(() =>
@@ -31,7 +33,10 @@ export class MatchingsEffects {
       ofType(actions.CreateMatching),
       mergeMap(({ paymentInstanceIds, transactionIds, differenceAction, refObjectId, bankAccountIds }) =>
         this.matchingApiService.createMatching({ paymentInstanceIds, transactionIds, differenceAction }).pipe(
-          map((matching) => actions.CreateMatchingSuccess({ matching, refObjectId, bankAccountIds })),
+          map((matching) => {
+            this.paymentInstanceGraphqlService.refetchPaymentInstancesForNotMatched();
+            return actions.CreateMatchingSuccess({ matching, refObjectId, bankAccountIds });
+          }),
           catchError((error) => of(actions.CreateMatchingFail({ error }))),
         ),
       ),

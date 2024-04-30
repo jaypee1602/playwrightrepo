@@ -1,3 +1,9 @@
+.wealth-widget:hover {
+  .open-upload-dialog-btn-rounded {
+    display: block;
+  }
+}
+
 .wealth-widget {
   padding: 16px;
   background-color: #FFFFFF;
@@ -7,6 +13,18 @@
 
   p {
     margin-bottom: 0;
+  }
+
+  .open-upload-dialog-btn-rounded {
+    min-width: 36px;
+    padding: 0;
+    background-color: #04403D;
+    border-radius: 50%;
+    color: white;
+    font-size: 14px;
+    position: absolute;
+    margin-left: 210px;
+    display: none;
   }
 
   .wealth-widget-unit {

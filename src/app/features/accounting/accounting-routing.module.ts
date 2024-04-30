@@ -17,10 +17,12 @@ const routes: Routes = [
       {
         path: routesList.manualBooking,
         component: ManualBookingComponent,
+        data: { titleKey: 'navigation.manualBooking' },
       },
       {
         path: routesList.susa,
         component: BuhaReviewComponent,
+        data: { titleKey: 'navigation.susa' },
       },
       {
         path: routesList.bookingsReview,
@@ -29,14 +31,17 @@ const routes: Routes = [
         resolve: {
           informationUnit: InformationUnitResolver,
         },
+        data: { titleKey: 'navigation.bookingsReview' },
       },
       {
         path: routesList.journalEntriesExport,
         component: JournalEntriesExportComponent,
+        data: { titleKey: 'navigation.journalEntriesExport' },
       },
       {
         path: routesList.importDatev,
         component: ImportDatevComponent,
+        data: { titleKey: 'navigation.importDatev' },
       },
     ],
   },

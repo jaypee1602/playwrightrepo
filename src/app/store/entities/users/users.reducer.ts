@@ -23,7 +23,26 @@ const reducer = createReducer(
   on(UsersActions.UsersLoadSuccess, (state, { users }) =>
     adapter.upsertMany(users, { ...state, isLoading: false }),
   ),
-
+  on(UsersActions.FetchSingleUserRights, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+  on(UsersActions.FetchSingleUserRightsSuccess, (state, { userRights }) => {
+    const userIndex = state.usersRights?.findIndex((user) => user.userId === userRights.userId);
+    const updatedRights =
+      userIndex === -1
+        ? [...state.usersRights, userRights]
+        : state.usersRights.map((user) => (user.userId === userRights.userId ? userRights : user));
+    return {
+      ...state,
+      usersRights: updatedRights,
+      isRightsLoading: false,
+    };
+  }),
+  on(UsersActions.FetchSingleUserRightsFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
   on(UsersActions.BatchUsersRightsLoad, (state) => ({
     ...state,
     isRightsLoading: true,
@@ -31,12 +50,52 @@ const reducer = createReducer(
   on(
     UsersActions.BatchUsersRightsLoadSuccess,
     UsersActions.BatchUsersRightsUpdateSuccess,
-    (state, { rightsForUsers }) => ({
-      ...state,
-      usersRights: rightsForUsers,
-      isRightsLoading: false,
-    }),
+    (state, { rightsForUsers }) => {
+      const existingRights = JSON.parse(JSON.stringify(state.usersRights));
+      rightsForUsers.forEach((secondItem) => {
+        const existingIndex = existingRights.findIndex((firstItem) => firstItem.userId === secondItem.userId);
+
+        if (existingIndex !== -1) {
+          existingRights[existingIndex] = secondItem;
+        } else {
+          existingRights.push(secondItem);
+        }
+      });
+      return {
+        ...state,
+        usersRights: existingRights,
+        isRightsLoading: false,
+      };
+    },
   ),
+  on(UsersActions.FetchUsersRightsWithIds, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+
+  on(UsersActions.FetchUsersRightsWithIdsSuccess, (state, { rightsForUsers }) => {
+    const existingRights = JSON.parse(JSON.stringify(state.usersRights));
+    rightsForUsers.forEach((secondItem) => {
+      const existingIndex = existingRights.findIndex((firstItem) => firstItem.userId === secondItem.userId);
+
+      if (existingIndex !== -1) {
+        existingRights[existingIndex] = secondItem;
+      } else {
+        existingRights.push(secondItem);
+      }
+    });
+    return {
+      ...state,
+      usersRights: existingRights,
+      isRightsLoading: false,
+    };
+  }),
+
+  on(UsersActions.FetchUsersRightsWithIdsFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
+
   on(UsersActions.BatchUsersRightsLoadFail, (state) => ({
     ...state,
     isRightsLoading: false,

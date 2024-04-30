@@ -5,7 +5,6 @@ import { UserService } from '@app/shared/services/local';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'do-forward-dialog',
   templateUrl: './forward-dialog.component.html',
   styleUrls: ['./forward-dialog.component.scss'],
 })

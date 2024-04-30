@@ -34,15 +34,17 @@ export class InfoUnitsEffects {
   redirectAfterDeleteInfoUnit$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.InfoUnitDelete),
-      map(() => InfoUnitsActions.InfoUnitUnSelect()),
-      tap(() => {
+      tap((response) => {
         this.router.navigate([routesList.unifiedProcessView], {
           queryParams: {
-            page: this.route.snapshot.queryParams.page,
+            page: response.isLast
+              ? this.route.snapshot.queryParams.page - 1
+              : this.route.snapshot.queryParams.page,
             size: this.route.snapshot.queryParams.size,
           },
         });
       }),
+      map(() => InfoUnitsActions.InfoUnitUnSelect()),
     ),
   );
 

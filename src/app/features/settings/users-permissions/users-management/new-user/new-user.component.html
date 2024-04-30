@@ -38,10 +38,23 @@
       </mat-error>
     </div>
 
-    <do-users-select-container appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
+    <do-users-select-container *ngIf="!userInfo" class="custom-margin"
+      appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
       [selectedUserIds]="selectedUserId" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
     </do-users-select-container>
 
+    <div class="admin-checkbox-wrapper">
+      <mat-slide-toggle
+        color="primary"
+        [disabled]="userRightsLoadingState$ | async"
+        [checked]="editableUserIsAdmin || selectedUserIsAdmin"
+        (change)="toggleAdminRole()"
+      >
+        <span class="admin-title">{{ 'views.user.admin' | translate }}</span>
+      </mat-slide-toggle>
+
+      <p class="admin-description">{{ 'views.user.adminDescription' | translate }}</p>
+    </div>
   </form>
 
   <div mat-dialog-actions class="new-user-actions">
@@ -51,8 +64,9 @@
     <button
       mat-raised-button
       color="primary"
-      [disabled]="!userForm.dirty || userForm.invalid || isEmailExist || (userService.isUserUpdateLoading$ | async)"
-      (click)="save()"
+      [disabled]="((!userForm.dirty || userForm.invalid || isEmailExist) && adminRoleNotChanged) ||
+        (userService.isUserUpdateLoading$ | async) || (userRightsLoadingState$ | async)"
+      (click)="confirmSave()"
     >
       <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
         <mat-spinner diameter="18"></mat-spinner>

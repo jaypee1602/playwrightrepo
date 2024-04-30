@@ -185,14 +185,14 @@ export class InfoUnitService {
     return this.journalEntryService.deleteJournalEntries(journalEntryIds);
   }
 
-  deleteInfoUnit(id: number): Observable<InformationUnit> {
+  deleteInfoUnit(id: number, isLast: boolean): Observable<InformationUnit> {
     const api$ = this.informationUnitsApiService.deleteInfoUnit(id).pipe(share());
-    api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
+    api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id, isLast })));
     return api$;
   }
 
-  deleteInfoUnits(infoUnits: InformationUnit[]): Observable<InformationUnit[]> {
-    const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id));
+  deleteInfoUnits(infoUnits: InformationUnit[], isLast: boolean): Observable<InformationUnit[]> {
+    const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id, isLast));
     return zip(...ids);
   }
 

@@ -23,7 +23,7 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, map } from 'rxjs';
+import { Observable, Subject, map, takeUntil } from 'rxjs';
 import { GrantUserAccessComponent } from './grant-user-access/grant-user-access.component';
 
 @UntilDestroy()
@@ -41,6 +41,8 @@ export class RightsManagementComponent implements OnInit {
 
   public originalUsersRights: UserRights[] = [];
 
+  public changedPermissionsUserIds: number[] = [];
+
   public selectedUserId: number = null;
 
   public selectedRefObjectId: number = null;
@@ -54,6 +56,8 @@ export class RightsManagementComponent implements OnInit {
   public routesList = routesList;
 
   public getRightsIsLoading$: Observable<boolean> = this.store.select(getRightsIsLoading);
+
+  private usersSubscription$ = new Subject<boolean>();
 
   public refObjectPermissionsList = [
     {
@@ -82,10 +86,6 @@ export class RightsManagementComponent implements OnInit {
     return this.paymentAccounts?.filter((account) => account?.refObjectId === this.selectedRefObjectId);
   }
 
-  get permissionsNotChanged(): boolean {
-    return JSON.stringify(this.originalUsersRightsInitial) === JSON.stringify(this.originalUsersRights);
-  }
-
   get refObjectPermissionsAreEmpty(): boolean {
     return !this.getCurrentRefObjectPermissions()?.length;
   }
@@ -106,12 +106,14 @@ export class RightsManagementComponent implements OnInit {
   ngOnInit(): void {
     this.store
       .select(getUsersAll)
-      .pipe(untilDestroyed(this))
+      .pipe(untilDestroyed(this), takeUntil(this.usersSubscription$))
       .subscribe((users) => {
         this.users = users;
         this.selectedUserId = this.users?.[0]?.id;
         if (users?.length) {
-          this.dispatchBatchUsersRightsLoad(this.users);
+          this.dispatchBatchUsersRightsLoad();
+          this.usersSubscription$.next(true);
+          this.usersSubscription$.unsubscribe();
         }
       });
 
@@ -122,6 +124,7 @@ export class RightsManagementComponent implements OnInit {
         if (usersRights?.length) {
           this.originalUsersRightsInitial = JSON.parse(JSON.stringify(usersRights));
           this.originalUsersRights = JSON.parse(JSON.stringify(this.originalUsersRightsInitial));
+          this.changedPermissionsUserIds = [];
         }
       });
 
@@ -130,8 +133,8 @@ export class RightsManagementComponent implements OnInit {
     });
   }
 
-  private dispatchBatchUsersRightsLoad(users: User[]): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
+  private dispatchBatchUsersRightsLoad(): void {
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
   }
 
   public removePermissionsForUser(): void {
@@ -171,10 +174,28 @@ export class RightsManagementComponent implements OnInit {
       this.clearRefObjectsPermissionsArray();
       this.getCurrentPaymentAccountPermissions().length = 0;
     }
+
+    this.detectChangedUserRight();
+  }
+
+  private detectChangedUserRight(): void {
+    const initailRight = this.originalUsersRightsInitial.find(
+      (right) => right.userId === this.selectedUserId,
+    );
+    const currentRight = this.originalUsersRights.find((right) => right.userId === this.selectedUserId);
+
+    const uniqueSet = new Set(this.changedPermissionsUserIds);
+    if (JSON.stringify(initailRight) !== JSON.stringify(currentRight)) {
+      uniqueSet.add(this.selectedUserId);
+    } else {
+      uniqueSet.delete(this.selectedUserId);
+    }
+
+    this.changedPermissionsUserIds = Array.from(uniqueSet);
   }
 
   private clearRefObjectsPermissionsArray(): void {
-    const refObjRights = this.originalUsersRights.find(
+    const refObjRights = this.originalUsersRights?.find(
       (user) => user.userId === this.selectedUserId,
     )?.refObjectRights;
 
@@ -185,6 +206,7 @@ export class RightsManagementComponent implements OnInit {
 
   public paymentPermissionChange(paymentAccountId: number, paymentAccountType: PaymentAccountType): void {
     this.setPermissionToPaymentAccount(paymentAccountId, paymentAccountType);
+    this.detectChangedUserRight();
   }
 
   private setPermissionToPaymentAccount(
@@ -290,18 +312,23 @@ export class RightsManagementComponent implements OnInit {
   onSelectRefObject(refObject: RefObject): void {
     this.resetPermissions();
     this.selectedRefObjectId = refObject?.id || null;
+    this.changedPermissionsUserIds = [];
   }
 
   public savePermissions(): void {
+    const changedUserRights = this.changedPermissionsUserIds
+      .map((userId) => this.originalUsersRights.find((right) => right.userId === userId))
+      .filter((updatedRight) => updatedRight !== undefined);
+
     this.store.dispatch(
       UsersActions.BatchUsersRightsUpdate({
-        rightsForUsers: this.originalUsersRights,
+        rightsForUsers: changedUserRights,
       }),
     );
   }
 
   public confirmRedirect(): boolean | Observable<boolean> {
-    if (!this.permissionsNotChanged) {
+    if (this.changedPermissionsUserIds?.length) {
       return this.confirmDialogService
         .open(
           this.translateService.instant('userRights.confirmRedirectText'),

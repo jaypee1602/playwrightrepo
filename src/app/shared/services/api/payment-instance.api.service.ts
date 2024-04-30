@@ -193,7 +193,7 @@ export class PaymentInstanceApiService {
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
   }
 
-  public notPayPaymentInstance(paymentInstanceId: number): Observable<PaymentInstance> {
+  public notPayPaymentInstance(paymentInstanceId: number | string): Observable<PaymentInstance> {
     return this.http
       .delete(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}/pay`, {})
       .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));

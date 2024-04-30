@@ -4,8 +4,8 @@
          [dataSource]="dataSource"
          [ngClass]="{'table-row-pointer': _isSelection, 'styled-table': true}"
          [attr.aria-label]="'views.transactions.ariaLabels.txList' | translate"
-         matSortActive="valueDate"
-         matSortDirection="desc"
+         [matSortActive]="initialSortProperty"
+         [matSortDirection]="initialSortDirection"
          matSortDisableClear>
 
     <!-- Checkbox Column -->

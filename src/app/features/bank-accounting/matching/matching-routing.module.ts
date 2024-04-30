@@ -12,10 +12,12 @@ const routes: Routes = [
   {
     path: '',
     component: MatchingComponent,
+    data: { titleKey: 'navigation.matching' },
     children: [
       {
         path: routesList.notMatched,
         component: NotMatchedComponent,
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.matched,
@@ -23,6 +25,7 @@ const routes: Routes = [
         resolve: {
           matched: MatchedResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
       {
         path: routesList.transactionAssign,
@@ -30,6 +33,7 @@ const routes: Routes = [
         resolve: {
           notMatched: TransactionAssignResolver,
         },
+        data: { titleKey: 'navigation.matching' },
       },
     ],
   },

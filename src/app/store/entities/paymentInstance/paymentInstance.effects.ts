@@ -1,19 +1,20 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
+import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
+import { PaymentInstanceApiService } from '@app/shared/services/api';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/api/payment-instance.graphql.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
+import { RefObjectService } from '@app/shared/services/local';
+import { EntityActions } from '@app/store/entities';
+import { InfoUnitsActions } from '@app/store/entities/infoUnits';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, switchMap, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
-import { EntityActions } from '@app/store/entities';
-import { PaymentInstanceApiService } from '@app/shared/services/api';
-import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { RefObjectService } from '@app/shared/services/local';
-import { routesList } from '@app/shared/constants';
-import { ActivatedRoute, Router } from '@angular/router';
-import { InfoUnitsActions } from '@app/store/entities/infoUnits';
-import * as paymentInstanceAction from './paymentInstance.actions';
+import { catchError, map, mergeMap, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
+import * as paymentInstanceAction from './paymentInstance.actions';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -22,6 +23,7 @@ export class PaymentInstanceEffects {
     private refObjectService: RefObjectService,
     private paymentInstanceService: PaymentInstanceApiService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private route: ActivatedRoute,
     private router: Router,
     private translate: TranslateService,
@@ -374,12 +376,13 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.NotPayPaymentInstance),
       switchMap(({ paymentInstanceId }) =>
         this.paymentInstanceService.notPayPaymentInstance(paymentInstanceId).pipe(
-          map((paymentInstance) =>
-            paymentInstanceAction.NotPayPaymentInstanceSuccess({
+          map((paymentInstance) => {
+            this.paymentInstanceGraphqlService.refetchPaymentInstancesForNotMatched();
+            return paymentInstanceAction.NotPayPaymentInstanceSuccess({
               successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstance,
-            }),
-          ),
+            });
+          }),
           catchError((error) => of(paymentInstanceAction.NotPayPaymentInstanceFail({ error }))),
         ),
       ),
