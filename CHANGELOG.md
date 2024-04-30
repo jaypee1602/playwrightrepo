@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: browser tab freezes [WEB-625]
 - fix: performance: changing permissions (frontend) [WEB-475]
+- fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
 
 
 ## [3.35.3] - 2024-04-24
