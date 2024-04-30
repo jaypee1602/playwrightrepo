@@ -1,3 +1,28 @@
+:host {
+  .new-user-container {
+    h3 {
+      margin-bottom: 20px;
+    }
+    .user-initials {
+      margin-bottom: 20px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      & > .initials-text {
+        font-family: 'EuclidSquareBoldWebS', sans-serif;
+        font-size: 11px;
+        line-height: 20px;
+        letter-spacing: 0.2px;
+        color: white;
+      }
+    }
+  }
+}
+
 .add-user-title {
   color: #022624;
   font-family: 'EuclidSquareMediumWebS', sans-serif;
@@ -43,23 +68,6 @@
 .new-user-actions {
   display: flex;
   justify-content: center;
-}
-
-.user-initials {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  & > .initials-text {
-    font-family: 'EuclidSquareBoldWebS', sans-serif;
-    font-size: 11px;
-    line-height: 20px;
-    letter-spacing: 0.2px;
-    color: white;
-  }
 }
 
 .custom-error {

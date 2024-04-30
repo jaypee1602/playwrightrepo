@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: user rights: as a user I can manage user admin rights [WEB-607]
 - feat: user rights: invite user as admin [WEB-567]
 - feat: add proper page titles instead of "Do24" [WEB-597]
+- feat: fix UI issues according to new material version [WEB-543]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]
