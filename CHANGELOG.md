@@ -21,13 +21,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: dashboard: fin asset: document button [WEB-551]
 - feat: user rights: removal of transferring user rights from edit mode [WEB-566]
 - feat: dashboard: document button for wealth widget [WEB-541]
+- feat: user rights: as a user I can manage user admin rights [WEB-607]
+- feat: user rights: invite user as admin [WEB-567]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
 - fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB-493]
-
+- fix: setup wizard: adding/creating new users does not work [WEB-502]
 
 ## [3.35.3] - 2024-04-24
 ### Dependency updates

@@ -7,7 +7,16 @@ import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Store } from '@ngrx/store';
 
 import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
-import { UsersActions, getUsersAll, getUsersIsLoading, userUpdateLoading } from '@app/store/entities/users';
+import {
+  FetchSingleUserRights,
+  UpdateUserRights,
+  UsersActions,
+  getRightsIsLoading,
+  getUserRightsById,
+  getUsersAll,
+  getUsersIsLoading,
+  userUpdateLoading,
+} from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({
@@ -73,6 +82,10 @@ export class UserService {
     this.store.dispatch(UsersActions.UpsertBatchUser({ users }));
   }
 
+  fetchSingleUserRightsWithId(userId: number): void {
+    this.store.dispatch(FetchSingleUserRights({ userId }));
+  }
+
   createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number): void {
     this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
   }
@@ -97,6 +110,18 @@ export class UserService {
       usersIds.push(myUser?.id);
     }
     this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
+  }
+
+  updateUserRights(userRights: UserRights): void {
+    this.store.dispatch(UpdateUserRights({ userRights }));
+  }
+
+  selectUserRightsById(userId: number): Observable<UserRights> {
+    return this.store.select(getUserRightsById(userId));
+  }
+
+  selectRightsLoadingState(): Observable<boolean> {
+    return this.store.select(getRightsIsLoading);
   }
 
   getUsersEmails(userIds: number[]): string {

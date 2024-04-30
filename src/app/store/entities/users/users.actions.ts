@@ -117,6 +117,21 @@ export const DeleteUserFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const FetchSingleUserRights = createAction(
+  '[Users API] Fetch Single User Rights',
+  props<{ userId: number }>(),
+);
+
+export const FetchSingleUserRightsSuccess = createAction(
+  '[Users API] Fetch Single User Rights Success',
+  props<{ userRights: UserRights }>(),
+);
+
+export const FetchSingleUserRightsFail = createAction(
+  '[Users API] Fetch Single User Rights Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const UsersActions = {
   UsersLoad,
   UsersLoadSuccess,
@@ -144,4 +159,7 @@ export const UsersActions = {
   CreateUserWithRightsCloning,
   CreateUserWithRightsCloningSuccess,
   CreateUserWithRightsCloningFail,
+  FetchSingleUserRights,
+  FetchSingleUserRightsSuccess,
+  FetchSingleUserRightsFail,
 };
