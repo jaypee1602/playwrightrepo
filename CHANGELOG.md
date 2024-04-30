@@ -14,6 +14,30 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.36.0] - 2024-04-30
+### Added 
+- tech: improve performance by using the graphql payment instance financial query [WEB-470]
+- tech: improve wizard performance [WEB-498]
+- feat: dashboard: fin asset: document button [WEB-551]
+- feat: user rights: removal of transferring user rights from edit mode [WEB-566]
+- feat: dashboard: document button for wealth widget [WEB-541]
+- feat: user rights: as a user I can manage user admin rights [WEB-607]
+- feat: user rights: invite user as admin [WEB-567]
+- feat: add proper page titles instead of "Do24" [WEB-597]
+- feat: fix UI issues according to new material version [WEB-543]
+
+### Fixed
+- fix: browser tab freezes [WEB-625]
+- fix: performance: changing permissions (frontend) [WEB-475]
+- fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
+- fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB-493]
+- fix: setup wizard: adding/creating new users does not work [WEB-502]
+- fix: Meine Aufgaben: links redirects to the same state workflow [WEB-25]
+
+### Dependency updates
+- update: npm packages
+
+
 ## [3.35.3] - 2024-04-24
 ### Dependency updates
 - update: npm packages
