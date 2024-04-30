@@ -38,7 +38,8 @@
       </mat-error>
     </div>
 
-    <do-users-select-container appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
+    <do-users-select-container *ngIf="!userInfo"
+      appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
       [selectedUserIds]="selectedUserId" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
     </do-users-select-container>
 
