@@ -40,6 +40,7 @@ export class TenantsService {
             this.hasTenant$.next(true);
             resolveFn();
           } else {
+            this.removeTenant();
             this.hasTenant$.next(false);
             rejectFn();
           }

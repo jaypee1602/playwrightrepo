@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added 
 - tech: improve performance by using the graphql payment instance financial query [WEB-470]
 
+### Fixed
+- fix: browser tab freezes [WEB-625]
+
 
 ## [3.35.3] - 2024-04-24
 ### Dependency updates
