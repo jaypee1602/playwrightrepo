@@ -103,15 +103,6 @@ export class UserService {
     this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
   }
 
-  getUserRightsWithIds(usersIds: number[]): void {
-    const { myUser } = this;
-
-    if (!usersIds.includes(myUser?.id)) {
-      usersIds.push(myUser?.id);
-    }
-    this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
-  }
-
   updateUserRights(userRights: UserRights): void {
     this.store.dispatch(UpdateUserRights({ userRights }));
   }
