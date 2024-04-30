@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added 
 - tech: improve performance by using the graphql payment instance financial query [WEB-470]
 - tech: improve wizard performance [WEB-498]
+- feat: dashboard: fin asset: document button [WEB-551]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]
