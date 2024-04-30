@@ -27,12 +27,6 @@ export const STATUSES_LIST = [
   },
 ];
 
-export enum TaskStatus {
-  preAscertainment = 'preAscertainment',
-  ascertainment = 'ascertainment',
-  toBeApproved = 'toBeApproved',
-}
-
 export enum JournalEntryTag {
   notApproved = 'notApproved',
   approved = 'approved',

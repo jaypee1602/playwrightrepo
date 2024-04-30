@@ -30,6 +30,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
 - fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB-493]
 - fix: setup wizard: adding/creating new users does not work [WEB-502]
+- fix: Meine Aufgaben: links redirects to the same state workflow [WEB-25]
+
 
 ## [3.35.3] - 2024-04-24
 ### Dependency updates
