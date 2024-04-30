@@ -1,6 +1,7 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Action, StoreModule } from '@ngrx/store';
@@ -20,7 +21,6 @@ import {
   loadCashBookTransactionsSuccess,
   loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
-import { RouterTestingModule } from '@angular/router/testing';
 
 describe('BankAccountingEffects', () => {
   let cashBookApiService: CashBookApiService;
