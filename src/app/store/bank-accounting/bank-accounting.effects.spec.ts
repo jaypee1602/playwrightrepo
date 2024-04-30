@@ -20,6 +20,7 @@ import {
   loadCashBookTransactionsSuccess,
   loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('BankAccountingEffects', () => {
   let cashBookApiService: CashBookApiService;
@@ -55,6 +56,7 @@ describe('BankAccountingEffects', () => {
         }),
         HttpClientTestingModule,
         ApolloTestingModule,
+        RouterTestingModule,
         TranslateModule.forRoot(),
       ],
     });
