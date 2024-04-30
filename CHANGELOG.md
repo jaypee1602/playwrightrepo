@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.36.0] - 2024-04-30
 ### Added 
 - tech: improve performance by using the graphql payment instance financial query [WEB-470]
+- tech: improve wizard performance [WEB-498]
 
 ### Fixed
 - fix: browser tab freezes [WEB-625]

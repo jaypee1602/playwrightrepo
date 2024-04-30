@@ -78,8 +78,16 @@ export class UserService {
   }
 
   getUserRights(): void {
-    const { users } = this;
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
+  }
+
+  getUserRightsWithIds(usersIds: number[]): void {
+    const { myUser } = this;
+
+    if (!usersIds.includes(myUser?.id)) {
+      usersIds.push(myUser?.id);
+    }
+    this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
   }
 
   getUserRightsWithIds(usersIds: number[]): void {
