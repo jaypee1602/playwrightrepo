@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: browser tab freezes [WEB-625]
 - fix: performance: changing permissions (frontend) [WEB-475]
 - fix: matching: "Buchhaltung beginnen ab" filter not persisting after refresh [WEB-628]
+- fix: workflow: on document upload or infoUnit deletion the pageNumber in the URL isnt updated correctly [WEB-493]
 
 
 ## [3.35.3] - 2024-04-24
