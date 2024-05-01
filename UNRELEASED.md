@@ -4,7 +4,7 @@
 - fix: wizard: issue after importing banks [WEB-556]
 - fix: booking review: sorting/display of UStVA months [WEB-526]
 - fix: can't review document [WEB-535]
-- feat: workflow: selecting USt% before booking account [WEB-577]
+- feat: workflow: selecting USt% before booking account [WEB-577-1]
 - fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
 - fix: user rights: display of admin rights incorrect [WEB-580]
 - fix: booking review broken [WEB-618]
