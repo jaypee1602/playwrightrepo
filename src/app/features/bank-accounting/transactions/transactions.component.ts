@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
 import {
   BankAccount,
   Paging,
@@ -164,8 +163,9 @@ export class TransactionsComponent {
     this.sortDirection = sortDirection;
     let bankAccountIds;
 
-    this.router.navigate([routesList.bankAccounting, routesList.notMatched], {
+    this.router.navigate([], {
       queryParams: { sort: `${this.sortProperty},${this.sortDirection}` },
+      relativeTo: this.route,
       queryParamsHandling: 'merge',
     });
 
