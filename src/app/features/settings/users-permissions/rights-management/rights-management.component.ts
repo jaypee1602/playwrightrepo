@@ -23,7 +23,7 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, Subject, map, takeUntil } from 'rxjs';
+import { Observable, Subject, filter, map, take, takeUntil } from 'rxjs';
 import { GrantUserAccessComponent } from './grant-user-access/grant-user-access.component';
 
 @UntilDestroy()
@@ -132,10 +132,6 @@ export class RightsManagementComponent implements OnInit {
     this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts) => {
       this.paymentAccounts = paymentAccounts;
     });
-  }
-
-  private dispatchBatchUsersRightsLoad(): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
   }
 
   public removePermissionsForUser(): void {
@@ -306,7 +302,17 @@ export class RightsManagementComponent implements OnInit {
     if (id === this.selectedUserId) {
       return;
     }
-    this.userService.fetchSingleUserRightsWithId(id);
+    this.userService
+      .selectUserRightsById(id)
+      .pipe(
+        untilDestroyed(this),
+        take(1),
+        filter((rights) => !rights),
+      )
+      .subscribe(() => {
+        this.userService.fetchSingleUserRightsWithId(id);
+      });
+
     this.selectedUserId = id;
   }
 
