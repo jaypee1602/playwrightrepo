@@ -9,3 +9,4 @@
 - fix: user rights: display of admin rights incorrect [WEB-580]
 - fix: booking review broken [WEB-618]
 - fix: user rights: perf issues when fetching all user rights [WEB-632]
+- fix: websockets pings are not working as expected [WEB-603]
