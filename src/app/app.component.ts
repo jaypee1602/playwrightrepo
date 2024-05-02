@@ -26,5 +26,6 @@ export class AppComponent implements OnInit {
     this.socketService.setUpWSQueueWebform();
     this.socketService.setUpWSQueueRenewBankLogin();
     this.socketService.setUpWSTopicBankImport();
+    this.socketService.setUpWSTopicTipe();
   }
 }
