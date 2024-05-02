@@ -11,7 +11,7 @@ import {
   UserRights,
   UserRole,
 } from '@app/shared/models';
-import { ConfirmDialogService } from '@app/shared/services/local';
+import { ConfirmDialogService, UserService } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import {
   UsersActions,
@@ -101,6 +101,7 @@ export class RightsManagementComponent implements OnInit {
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
@@ -111,7 +112,7 @@ export class RightsManagementComponent implements OnInit {
         this.users = users;
         this.selectedUserId = this.users?.[0]?.id;
         if (users?.length) {
-          this.dispatchBatchUsersRightsLoad();
+          this.userService.fetchSingleUserRightsWithId(this.selectedUserId);
           this.usersSubscription$.next(true);
           this.usersSubscription$.unsubscribe();
         }
@@ -302,6 +303,10 @@ export class RightsManagementComponent implements OnInit {
   }
 
   public selectUser(id: number = null) {
+    if (id === this.selectedUserId) {
+      return;
+    }
+    this.userService.fetchSingleUserRightsWithId(id);
     this.selectedUserId = id;
   }
 

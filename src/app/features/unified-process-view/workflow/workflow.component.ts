@@ -201,6 +201,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private confirmDialogService: ConfirmDialogService,
     private route: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.currentRouter = [routesList.unifiedProcessView];
@@ -215,6 +216,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.isMyUserAdmin$.pipe(untilDestroyed(this)).subscribe((isAdmin) => {
       if (isAdmin) {
         this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+        this.setCompletedStepAccordingStatus(this._infoUnit?.status);
+        this.cdr.detectChanges();
       }
     });
   }
