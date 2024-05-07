@@ -8,6 +8,7 @@ export interface UsersState extends EntityState<User> {
   isLoading: boolean;
   isRightsLoading: boolean;
   isUserUpdateLoading: boolean;
+  selectUserRightsUpdatedSuccessfully?: boolean;
 }
 export const adapter: EntityAdapter<User> = createEntityAdapter<User>();
 export const initialState: UsersState = adapter.getInitialState({
@@ -15,6 +16,7 @@ export const initialState: UsersState = adapter.getInitialState({
   isLoading: false,
   isRightsLoading: false,
   isUserUpdateLoading: false,
+  selectUserRightsUpdatedSuccessfully: false,
 });
 
 const reducer = createReducer(
@@ -125,11 +127,20 @@ const reducer = createReducer(
   })),
   on(UsersActions.UpsertBatchUserSuccess, (state, { users }) => adapter.upsertMany(users, { ...state })),
   on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
+  on(UsersActions.UpdateUserRights, (state) => ({
+    ...state,
+    selectUserRightsUpdatedSuccessfully: false,
+  })),
   on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({
     ...state,
     usersRights: state.usersRights.map((item) =>
       item.userId === rightsForUser.userId ? rightsForUser : item,
     ),
+    selectUserRightsUpdatedSuccessfully: true,
+  })),
+  on(UsersActions.UpdateUserRightsFail, (state) => ({
+    ...state,
+    selectUserRightsUpdatedSuccessfully: false,
   })),
 );
 
