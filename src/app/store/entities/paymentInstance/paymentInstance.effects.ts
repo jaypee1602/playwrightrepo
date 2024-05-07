@@ -13,19 +13,8 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, mergeMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
-import { EntityActions } from '@app/store/entities';
-import { PaymentInstanceApiService } from '@app/shared/services/api';
-import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { RefObjectService } from '@app/shared/services/local';
-import { routesList } from '@app/shared/constants';
-import { ActivatedRoute, Router } from '@angular/router';
-import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import * as paymentInstanceAction from './paymentInstance.actions';
-import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
-import * as paymentInstanceAction from './paymentInstance.actions';
+import { JournalEntriesActions } from '@app/store/entities/journalEntries';
 
 @Injectable()
 export class PaymentInstanceEffects {
