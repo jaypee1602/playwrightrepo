@@ -1871,6 +1871,28 @@ mat-form-field.styled-field {
 
     }
   }
+  &.white-select {
+    .mdc-notched-outline__leading {
+      border-color: white !important;
+    }
+    .mdc-notched-outline__notch {
+      border-color: white !important;
+      label {
+        color: white !important;
+      }
+    }
+    .mdc-notched-outline__trailing {
+      border-color: white !important;
+    }
+    .mat-mdc-form-field-infix {
+      .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
+        color: white !important;
+      }
+      .mat-mdc-select-value-text .mat-mdc-select-min-line {
+        color: white !important;
+      }
+    }
+  }
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
 
