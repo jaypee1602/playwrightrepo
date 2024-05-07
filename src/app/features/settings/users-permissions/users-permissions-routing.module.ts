@@ -14,11 +14,13 @@ const routes: Routes = [
       {
         path: routesList.usersRights,
         component: UsersManagementComponent,
+        data: { titleKey: 'navigation.usersRights' },
       },
       {
         path: routesList.usersRoles,
         component: RightsManagementComponent,
         canDeactivate: ['canDeactivateUsersPermissions', UsersPermissionsDeactivateGuard],
+        data: { titleKey: 'navigation.usersRights' },
       },
       {
         path: '',

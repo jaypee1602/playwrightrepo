@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
+import { State, UserRights } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { select, Store } from '@ngrx/store';
-import { getMyUser, MyUserRightsLoadSuccess } from '@app/store/my-user';
-import { State, User, UserRights } from '@app/shared/models';
-import { UsersApiService } from '@app/shared/services/api';
 import { UsersActions } from './users.actions';
 
 @Injectable()
@@ -23,9 +22,18 @@ export class UsersEffects {
   loadUsersRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsLoad),
-      switchMap((payload) => this.usersApiService.getBatchUsersRights(payload.users)),
+      switchMap(() => this.usersApiService.getBatchUsersRights()),
       map((rightsForUsers) => UsersActions.BatchUsersRightsLoadSuccess({ rightsForUsers })),
       catchError((error) => of(UsersActions.BatchUsersRightsLoadFail({ error }))),
+    ),
+  );
+
+  loadUsersRightsWithIds$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.FetchUsersRightsWithIds),
+      switchMap((payload) => this.usersApiService.getUsersRightsWithIds(payload.usersIds)),
+      map((rightsForUsers) => UsersActions.FetchUsersRightsWithIdsSuccess({ rightsForUsers })),
+      catchError((error) => of(UsersActions.FetchUsersRightsWithIdsFail({ error }))),
     ),
   );
 
@@ -53,21 +61,12 @@ export class UsersEffects {
     ),
   );
 
-  updateMyUser$ = createEffect(() =>
+  fetchSingleUserRights$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UsersActions.BatchUsersRightsUpdateSuccess),
-      mergeMap(({ rightsForUsers }) =>
-        this.store.pipe(
-          select(getMyUser),
-          map((myUser: User) => {
-            const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
-            if (!userRights) {
-              return null;
-            }
-            return MyUserRightsLoadSuccess({ userRights });
-          }),
-        ),
-      ),
+      ofType(UsersActions.FetchSingleUserRights),
+      switchMap(({ userId }) => this.usersApiService.getUserRights(userId)),
+      map((userRights: UserRights) => UsersActions.FetchSingleUserRightsSuccess({ userRights })),
+      catchError((error) => of(UsersActions.FetchSingleUserRightsFail({ error }))),
     ),
   );
 

@@ -19,6 +19,7 @@ describe('RefObject Reducer', () => {
     description: 'description',
   };
   const { id } = infoUnit;
+  const isLast = false;
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
@@ -51,7 +52,7 @@ describe('RefObject Reducer', () => {
 
   describe('[InformationUnits Entity] Delete', () => {
     it('should remove InfoUnit from state', () => {
-      const action = InfoUnitsActions.InfoUnitDelete({ id });
+      const action = InfoUnitsActions.InfoUnitDelete({ id, isLast });
 
       const state = InfoUnitsReducer(
         initialState,

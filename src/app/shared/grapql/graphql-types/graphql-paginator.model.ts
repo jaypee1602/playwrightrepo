@@ -1,0 +1,18 @@
+export interface PageInfo {
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  startCursor: string;
+  endCursor: string;
+}
+
+export interface PageChangeEmit {
+  cursor?: string;
+  pageType?: PageType;
+}
+
+export enum PageType {
+  Next = 'Next',
+  Previous = 'Previous',
+}
+
+export const DEFAULT_PAGE_SIZE = 20;

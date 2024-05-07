@@ -47,6 +47,9 @@ export class BankAccessComponent implements OnInit {
 
   ngOnInit(): void {
     this.cdr.detectChanges();
+    if (this.formWizardService.getWizardSelectedUserIds()?.length) {
+      this.userService.getUserRightsWithIds(this.formWizardService.getWizardSelectedUserIds());
+    }
 
     combineLatest([this.store.select(getUsersRights), this.userService.user$, this.paymentAccounts$])
       .pipe(untilDestroyed(this))

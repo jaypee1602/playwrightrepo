@@ -11,7 +11,22 @@ export const UsersLoadFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const BatchUsersRightsLoad = createAction('[Users API] Load Users Rights', props<{ users: User[] }>());
+export const FetchUsersRightsWithIds = createAction(
+  '[Users API] Load Users Rights With Ids',
+  props<{ usersIds: number[] }>(),
+);
+
+export const FetchUsersRightsWithIdsSuccess = createAction(
+  '[Users API] Load Users Rights With Ids Success',
+  props<{ rightsForUsers: UserRights[] }>(),
+);
+
+export const FetchUsersRightsWithIdsFail = createAction(
+  '[Users API] Load Users Rights With Ids Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const BatchUsersRightsLoad = createAction('[Users API] Load Users Rights');
 
 export const BatchUsersRightsLoadSuccess = createAction(
   '[Users API] Load Users Rights Success',
@@ -102,10 +117,28 @@ export const DeleteUserFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const FetchSingleUserRights = createAction(
+  '[Users API] Fetch Single User Rights',
+  props<{ userId: number }>(),
+);
+
+export const FetchSingleUserRightsSuccess = createAction(
+  '[Users API] Fetch Single User Rights Success',
+  props<{ userRights: UserRights }>(),
+);
+
+export const FetchSingleUserRightsFail = createAction(
+  '[Users API] Fetch Single User Rights Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const UsersActions = {
   UsersLoad,
   UsersLoadSuccess,
   UsersLoadFail,
+  FetchUsersRightsWithIds,
+  FetchUsersRightsWithIdsSuccess,
+  FetchUsersRightsWithIdsFail,
   BatchUsersRightsLoad,
   BatchUsersRightsLoadSuccess,
   BatchUsersRightsLoadFail,
@@ -126,4 +159,7 @@ export const UsersActions = {
   CreateUserWithRightsCloning,
   CreateUserWithRightsCloningSuccess,
   CreateUserWithRightsCloningFail,
+  FetchSingleUserRights,
+  FetchSingleUserRightsSuccess,
+  FetchSingleUserRightsFail,
 };

@@ -7,7 +7,16 @@ import { UtilsService } from '@app/shared/services/local/utils.service';
 import { Store } from '@ngrx/store';
 
 import { REF_OBJECT_PERMISSIONS_LIST } from '@app/shared/constants';
-import { UsersActions, getUsersAll, getUsersIsLoading, userUpdateLoading } from '@app/store/entities/users';
+import {
+  FetchSingleUserRights,
+  UpdateUserRights,
+  UsersActions,
+  getRightsIsLoading,
+  getUserRightsById,
+  getUsersAll,
+  getUsersIsLoading,
+  userUpdateLoading,
+} from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 
 @Injectable({
@@ -17,6 +26,8 @@ export class UserService {
   users: User[] = null;
 
   user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
+
+  myUser: User = null;
 
   myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
 
@@ -40,6 +51,7 @@ export class UserService {
       this.user$.next(users);
     });
     this.store.select(getMyUser).subscribe((myUser) => {
+      this.myUser = myUser;
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
@@ -70,13 +82,37 @@ export class UserService {
     this.store.dispatch(UsersActions.UpsertBatchUser({ users }));
   }
 
+  fetchSingleUserRightsWithId(userId: number): void {
+    this.store.dispatch(FetchSingleUserRights({ userId }));
+  }
+
   createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number): void {
     this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
   }
 
   getUserRights(): void {
-    const { users } = this;
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
+  }
+
+  getUserRightsWithIds(usersIds: number[]): void {
+    const { myUser } = this;
+
+    if (!usersIds.includes(myUser?.id)) {
+      usersIds.push(myUser?.id);
+    }
+    this.store.dispatch(UsersActions.FetchUsersRightsWithIds({ usersIds }));
+  }
+
+  updateUserRights(userRights: UserRights): void {
+    this.store.dispatch(UpdateUserRights({ userRights }));
+  }
+
+  selectUserRightsById(userId: number): Observable<UserRights> {
+    return this.store.select(getUserRightsById(userId));
+  }
+
+  selectRightsLoadingState(): Observable<boolean> {
+    return this.store.select(getRightsIsLoading);
   }
 
   getUsersEmails(userIds: number[]): string {
@@ -101,27 +137,35 @@ export class UserService {
     return user ? user.username : null;
   }
 
-  userRightsRefObject(userRights: UserRights[], users: number[], refObjectId, removedUserIds: number[]) {
-    return userRights?.map((userRight) => {
-      if (users?.includes(userRight.userId)) {
-        if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
-          // eslint-disable-next-line no-param-reassign
-          userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
-        }
+  userRightsRefObject(
+    userRights: UserRights[],
+    selectedUserIds: number[],
+    refObjectId: number,
+    removedUserIds: number[],
+  ) {
+    return userRights
+      ?.map((userRight) => {
+        if (selectedUserIds?.includes(userRight.userId)) {
+          if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
+            // eslint-disable-next-line no-param-reassign
+            userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
+          }
 
-        userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
-          .map((refObjectRight) => {
-            if (refObjectRight.refObjectId === refObjectId) {
-              refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
-            }
-            return refObjectRight;
-          });
-      } else if (removedUserIds?.includes(userRight.userId)) {
-        // eslint-disable-next-line no-param-reassign
-        userRight.refObjectRights = [];
-      }
-      return userRight;
-    });
+          userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
+            .map((refObjectRight) => {
+              if (refObjectRight.refObjectId === refObjectId) {
+                refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
+              }
+              return refObjectRight;
+            });
+        } else if (removedUserIds?.includes(userRight.userId)) {
+          // eslint-disable-next-line no-param-reassign
+          userRight.refObjectRights =
+            userRight.refObjectRights?.filter((right) => right.refObjectId !== refObjectId) || [];
+        }
+        return userRight;
+      })
+      ?.filter((userRight) => [...selectedUserIds, ...removedUserIds].includes(userRight.userId));
   }
 
   userRightsBank(
@@ -129,24 +173,26 @@ export class UserService {
     userIds: number[],
     usersWithPermissions: Record<string, BankAccount[]>,
   ): UserRights[] {
-    return userRights.map((userRight) => {
-      if (userIds.includes(userRight.userId)) {
-        const userPermissions = usersWithPermissions[userRight.userId];
-        if (userPermissions) {
-          // eslint-disable-next-line no-param-reassign
-          userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
-            return {
-              paymentAccountId: bankAccount.id,
-              paymentAccountType: bankAccount.accountType,
-              permissions: [UserPermissionsEnum.READ],
-            };
-          });
-        } else {
-          // eslint-disable-next-line no-param-reassign
-          userRight.paymentAccountRights = [];
+    return userRights
+      .map((userRight) => {
+        if (userIds.includes(userRight.userId)) {
+          const userPermissions = usersWithPermissions[userRight.userId];
+          if (userPermissions) {
+            // eslint-disable-next-line no-param-reassign
+            userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
+              return {
+                paymentAccountId: bankAccount.id,
+                paymentAccountType: bankAccount.accountType,
+                permissions: [UserPermissionsEnum.READ],
+              };
+            });
+          } else {
+            // eslint-disable-next-line no-param-reassign
+            userRight.paymentAccountRights = [];
+          }
         }
-      }
-      return userRight;
-    });
+        return userRight;
+      })
+      .filter((right) => userIds?.includes(right.userId));
   }
 }

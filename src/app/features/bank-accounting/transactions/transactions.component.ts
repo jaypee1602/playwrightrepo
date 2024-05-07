@@ -1,28 +1,28 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Observable, Subject } from 'rxjs';
-import { EntityActions } from '@app/store/entities';
-import { getPaymentsAll } from '@app/store/entities/payments';
-import { getPaging, getTransactionsIsLoading, getTransactionsAll } from '@app/store/entities/transactions';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
+  BankAccount,
   Paging,
   PaymentAccountObj,
-  TransactionAugmented,
   PaymentAccountType,
   RefObject,
-  TransactionStatus,
-  BankAccount,
-  Transaction,
   State,
+  Transaction,
+  TransactionAugmented,
+  TransactionStatus,
 } from '@app/shared/models';
-import { ActivatedRoute } from '@angular/router';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { MatDialog } from '@angular/material/dialog';
 import { UtilsService } from '@app/shared/services/local';
-import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
-import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
-import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
+import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { getPaging, getTransactionsAll, getTransactionsIsLoading } from '@app/store/entities/transactions';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { Observable, Subject } from 'rxjs';
 import { SelectedRefObject } from '../matching/matching-mediator.service';
+import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
+import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
+import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -84,6 +84,7 @@ export class TransactionsComponent {
     private route: ActivatedRoute,
     private dialogService: MatDialog,
     private utilsService: UtilsService,
+    private router: Router,
   ) {
     this.store
       .select(getPaymentsAll)
@@ -161,6 +162,13 @@ export class TransactionsComponent {
     this.sortProperty = sortProperty;
     this.sortDirection = sortDirection;
     let bankAccountIds;
+
+    this.router.navigate([], {
+      queryParams: { sort: `${this.sortProperty},${this.sortDirection}` },
+      relativeTo: this.route,
+      queryParamsHandling: 'merge',
+    });
+
     if (this.paymentId) {
       bankAccountIds = [this.paymentId];
     } else if (this.refObject) {
