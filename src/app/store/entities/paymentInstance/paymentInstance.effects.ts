@@ -13,8 +13,8 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, mergeMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
-import * as paymentInstanceAction from './paymentInstance.actions';
 import { JournalEntriesActions } from '@app/store/entities/journalEntries';
+import * as paymentInstanceAction from './paymentInstance.actions';
 
 @Injectable()
 export class PaymentInstanceEffects {

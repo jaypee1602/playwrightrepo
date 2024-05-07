@@ -263,7 +263,6 @@ export class EditBookingDialogComponent implements OnInit {
 
     if (this.deletedJournalEntries.length > 0) {
       this.editBookingDialogData.paymentInstances.forEach((instance: PaymentInstance) => {
-        console.log('instance.journalEntries.length: ', instance.journalEntries.length);
         // If we select all positions to be removed
         if (
           instance.journalEntries.length === this.deletedJournalEntries.length &&
