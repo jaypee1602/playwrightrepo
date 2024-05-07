@@ -146,6 +146,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
+    console.warn(paymentInstances, journalEntry, informationUnit);
     if (informationUnit?.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
       this.isReversed =
@@ -293,8 +294,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate }) => {
-            if (preliminaryVatReturnDate) {
+          .filter(({ preliminaryVatReturnDate, sourceType }) => {
+            if (preliminaryVatReturnDate && sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
               const { year } = preliminaryVatReturnDate;
