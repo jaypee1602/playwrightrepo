@@ -12,9 +12,9 @@ import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, mergeMap, switchMap, tap, withLatestFrom } from 'rxjs/operators';
-import { JournalEntriesActions } from '../journalEntries/journalEntries.actions';
+import { catchError, map, switchMap, mergeMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
 import * as paymentInstanceAction from './paymentInstance.actions';
+import { JournalEntriesActions } from '@app/store/entities/journalEntries';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -203,7 +203,7 @@ export class PaymentInstanceEffects {
   deleteScheduledPaymentInstances$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeleteScheduledPaymentInstances),
-      switchMap(({ paymentInstanceId, infoUnitId, deleteAll }) =>
+      concatMap(({ paymentInstanceId, infoUnitId, deleteAll }) =>
         this.paymentInstanceService.deleteScheduledPaymentInstances(paymentInstanceId).pipe(
           map(() =>
             paymentInstanceAction.DeleteScheduledPaymentInstancesSuccess({
@@ -221,7 +221,7 @@ export class PaymentInstanceEffects {
   DeleteScheduledPaymentInstanceSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeleteScheduledPaymentInstancesSuccess),
-      switchMap(({ deleteAll, infoUnitId }) =>
+      concatMap(({ deleteAll, infoUnitId }) =>
         !deleteAll ? EMPTY : of(InfoUnitsActions.loadInfoUnitById({ infoUnitId })),
       ),
     ),
@@ -230,7 +230,7 @@ export class PaymentInstanceEffects {
   deletePaymentInstanceJournalEntry$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstanceJournalEntry),
-      switchMap(({ paymentInstanceId, JournalEntryId, infoUnitId }) =>
+      concatMap(({ paymentInstanceId, JournalEntryId, infoUnitId }) =>
         this.paymentInstanceService.deletePaymentInstanceJournalEntry(paymentInstanceId, JournalEntryId).pipe(
           map((data: { paymentInstance?: PaymentInstance }) =>
             paymentInstanceAction.DeletePaymentInstanceJournalEntrySuccess({
@@ -249,7 +249,7 @@ export class PaymentInstanceEffects {
   deletePaymentInstanceJournalEntrySuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstanceJournalEntrySuccess),
-      switchMap(({ paymentInstance, infoUnitId }) =>
+      concatMap(({ paymentInstance, infoUnitId }) =>
         paymentInstance ? EMPTY : of(InfoUnitsActions.loadInfoUnitById({ infoUnitId })),
       ),
     ),
