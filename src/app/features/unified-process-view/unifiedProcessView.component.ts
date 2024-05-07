@@ -247,7 +247,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public confirmRedirect(): boolean | Observable<boolean> {
     if (this.infoUnitWasChanged) {
-      return this.confirmDialogService.open('views.dialogues.confirmUnsavedInfoUnitChange');
+      return this.confirmDialogService.open('views.dialogues.confirmUnsavedInfoUnitChange').pipe(
+        map((value) => {
+          return Boolean(value);
+        }),
+      );
     }
     return true;
   }
