@@ -70,7 +70,6 @@ const routes: Routes = [
   },
   {
     path: routesList.tenants,
-    canActivate: [LocalTenantGuard],
     component: TenantsComponent,
   },
   { path: '**', redirectTo: routesList.dashboard },
