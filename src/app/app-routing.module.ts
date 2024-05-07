@@ -42,7 +42,7 @@ const routes: Routes = [
       {
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
-        canDeactivate: ['canDeactivateUPV', InfoUnitDeactivateGuard],
+        canDeactivate: ['canDeactivateUPV'],
         data: {
           infoUnitStatus: { min: InfoUnitStatusString.UPLOADED, max: InfoUnitStatusString.SERVICE_VALIDATED },
           titleKey: 'navigation.upv',
