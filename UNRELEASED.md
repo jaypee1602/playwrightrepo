@@ -11,4 +11,5 @@
 - fix: user rights: perf issues when fetching all user rights [WEB-632]
 - fix: websockets pings are not working as expected [WEB-603]
 - fix: typo on user page [WEB-626]
+- fix: booking review: edit form is hidden for manual bookings [WEB-631]
 - fix: workflow: cancel action on confirm-dialog doesn't work as expected [WEB-616]
