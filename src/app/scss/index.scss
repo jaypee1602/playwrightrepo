@@ -996,6 +996,11 @@ button.button-ml {
     }
   }
 }
+.payment-instances-mat-menu {
+  .mat-mdc-menu-content {
+    padding: 6px;
+  }
+}
 
 // Lang-Menu in profile.component.html
 .lang-menu.mat-mdc-menu-panel {
