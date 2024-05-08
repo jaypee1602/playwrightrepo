@@ -71,7 +71,7 @@
       <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
         <mat-spinner diameter="18"></mat-spinner>
       </mat-icon>
-      {{ (userInfo ? 'actions.saveChanges' : 'userRights.sendInvitation') | translate }} {{ ' ' + adminRoleNotChanged}}
+      {{ (userInfo ? 'actions.saveChanges' : 'userRights.sendInvitation') | translate }}
     </button>
   </div>
 </div>
