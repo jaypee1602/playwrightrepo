@@ -24,11 +24,11 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
     class="ng-valid ng-touched ng-dirty"
   >
     <mat-form-field
-      class="mat-mdc-form-field styled-field filled-select full-width corner-rounded mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary ng-valid mat-focused ng-touched ng-dirty"
+      class="mat-mdc-form-field styled-field filled-select full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-primary ng-valid mat-focused ng-touched ng-dirty"
       hiderequiredmarker=""
     >
       <div
-        class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--focused"
+        class="mat-mdc-text-field-wrapper mdc-text-field mdc-text-field--filled mdc-text-field--no-label mdc-text-field--focused"
       >
         <div
           class="mat-mdc-form-field-focus-overlay"
@@ -39,14 +39,6 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
           <div
             class="mat-mdc-form-field-infix"
           >
-            <label
-              class="mdc-floating-label mat-mdc-floating-label mdc-floating-label--float-above"
-              matformfieldfloatinglabel=""
-            >
-              <mat-label>
-                views.refObject.select
-              </mat-label>
-            </label>
             <mat-select
               aria-autocomplete="none"
               aria-disabled="false"

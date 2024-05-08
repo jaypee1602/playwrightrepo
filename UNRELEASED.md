@@ -15,4 +15,5 @@
 - fix: booking review: edit form is hidden for manual bookings [WEB-631]
 - fix: workflow: cancel action on confirm-dialog doesn't work as expected [WEB-616]
 - fix: workspace selection unreadable [WEB-627]
+- fix: fix: frontend calls wrong backend after login [WEB-643]
 - fix: granting admin permission to user sets wrong permissions to the user [WEB-621]
