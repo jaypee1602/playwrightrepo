@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef, MatDialogState } from '@angular/material/dialog';
 import { User } from '@app/shared/models';
 import { ConfirmDialogService, UserService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest, filter, map } from 'rxjs';
 import { NewUserComponent } from './new-user/new-user.component';
 
 @UntilDestroy()
@@ -18,6 +18,10 @@ export class UsersManagementComponent implements OnInit {
 
   public myUsers$: Observable<User[]> = this.userService.getUsersAsObservable();
 
+  private selectUserRightsUpdatesSuccessfully$: Observable<boolean> = this.userService
+    .selectUserRightsUpdatedSuccessfully()
+    .pipe(map((updated: boolean) => updated));
+
   public isLoadingUsers$: Observable<boolean>;
 
   public displayedColumns: string[] = ['name', 'addDate', 'actions'];
@@ -30,9 +34,14 @@ export class UsersManagementComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.myUsers$.pipe(untilDestroyed(this)).subscribe(() => {
-      this.dialogRef?.close();
-    });
+    combineLatest([this.myUsers$, this.selectUserRightsUpdatesSuccessfully$])
+      .pipe(
+        untilDestroyed(this),
+        filter(() => this.dialogRef?.getState() === MatDialogState.OPEN),
+      )
+      .subscribe(() => {
+        this.dialogRef?.close();
+      });
   }
 
   onSelectUserForEdit(user: User): void {
