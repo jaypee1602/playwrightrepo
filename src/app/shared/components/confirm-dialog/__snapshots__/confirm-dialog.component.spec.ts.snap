@@ -14,12 +14,12 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   textContent="undefined"
   title={[Function String]}
 >
-  <h1
-    class="mat-mdc-dialog-title mdc-dialog__title"
+  <h4
+    class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
     test text
-  </h1><div
+  </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
     mat-dialog-actions=""
   >
@@ -63,12 +63,12 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   textContent="undefined"
   title={[Function String]}
 >
-  <h1
-    class="mat-mdc-dialog-title mdc-dialog__title"
+  <h4
+    class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
     test text
-  </h1><div
+  </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
     mat-dialog-actions=""
   >
@@ -101,11 +101,11 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
   textContent="undefined"
   title="undefined"
 >
-  <h1
-    class="mat-mdc-dialog-title mdc-dialog__title"
+  <h4
+    class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
-  </h1><div
+  </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
     mat-dialog-actions=""
   >
