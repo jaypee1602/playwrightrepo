@@ -17,3 +17,4 @@
 - fix: workspace selection unreadable [WEB-627]
 - fix: fix: frontend calls wrong backend after login [WEB-643]
 - fix: granting admin permission to user sets wrong permissions to the user [WEB-621]
+- feat: follow up: UI issues according to new material version [WEB-660]
