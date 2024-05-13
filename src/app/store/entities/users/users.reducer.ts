@@ -131,11 +131,9 @@ const reducer = createReducer(
     ...state,
     selectUserRightsUpdatedSuccessfully: false,
   })),
-  on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({
+  on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser, userId }) => ({
     ...state,
-    usersRights: state.usersRights.map((item) =>
-      item.userId === rightsForUser.userId ? rightsForUser : item,
-    ),
+    usersRights: state.usersRights.map((right) => (right.userId === userId ? rightsForUser : right)),
     selectUserRightsUpdatedSuccessfully: true,
   })),
   on(UsersActions.UpdateUserRightsFail, (state) => ({
