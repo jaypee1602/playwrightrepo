@@ -3,7 +3,7 @@
     <h4 translate>views.bookingReview.bookingReview</h4>
   </div>
   <div class="column-body">
-    <div class="filter d-flex">
+    <div class="filter d-flex ">
         <do-ref-object-select-container
           #refObject
           class="inline-select"
@@ -11,6 +11,17 @@
           appearance="outline"
           (selectRefObject)="onSelectRefObject($event.id)">
         </do-ref-object-select-container>
+      <div class="outline-rounded-mat-mdc-form-field">
+      <mat-form-field class="date-field styled-field filter"
+                      appearance="outline" floatLabel="never" >
+        <mat-select (selectionChange)="getMonths($event.value)" [(ngModel)]="selectedYear"
+                    [placeholder]="'time.year' | translate">
+          <mat-option *ngFor="let year of YearsDropDown" [value]="year">
+            {{ year }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+        </div>
 
         <do-bookings-review-filter (filterStatus)="onFilterStatus($event, refObject?.selectedId)"></do-bookings-review-filter>
 
@@ -24,14 +35,13 @@
     </div>
 
       <div class="journals-group" appLazyLoadScroll (loadLazy)="loadLazy()">
-        <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async; let i = index">
+        <div *ngFor="let bookingReviewTableData of filteredJournalEntries$; let i = index">
           <do-booking-review-grid
             [dateType]="dateType"
             [isFirstRun]="i === 0"
-            [pagination]="getPagination(bookingReviewTableData.date) | async"
             [bookingReviewTableData]="bookingReviewTableData"
             [informationUnits]="infoUnits$ | async"
-            (paginate)="onPaginate($event, bookingReviewTableData.date)"
+            (pageChange)="onPaginate($event, bookingReviewTableData.date)"
             (review)="onReview($event)"
             (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">

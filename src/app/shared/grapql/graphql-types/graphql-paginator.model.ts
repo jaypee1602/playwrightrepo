@@ -3,6 +3,7 @@ export interface PageInfo {
   hasPreviousPage: boolean;
   startCursor: string;
   endCursor: string;
+  pageNumber?: number;
 }
 
 export interface PageChangeEmit {

@@ -62,6 +62,12 @@ export enum DateTypes {
   bookingDate = 'bookingDate',
   documentDate = 'documentDate',
 }
+export enum DateTypesGraphQL {
+  serviceDateStart = 'SERVICE_DATE',
+  preliminaryVatReturnDate = 'USTVA_DATE',
+  bookingDate = 'BOOKING_DATE',
+  documentDate = 'DOCUMENT_DATE',
+}
 
 export type Month =
   | 'JANUARY'
