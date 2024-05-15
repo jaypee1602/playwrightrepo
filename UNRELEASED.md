@@ -20,3 +20,4 @@
 - feat: follow up: UI issues according to new material version [WEB-660]
 - fix: the unit drop down on the user rights page is always empty [WEB-637]
 - fix: matching: assign button issue on transaction filter [WEB-633]
+- feat: fix: all expected journal entries are listed on the review page [WEB-623]

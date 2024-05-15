@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
-import { PaymentInstanceGraphqlService } from '@app/shared/services/api/payment-instance.graphql.service';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
 import { RefObjectService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';

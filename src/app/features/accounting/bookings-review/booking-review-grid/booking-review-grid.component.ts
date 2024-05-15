@@ -1,14 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import {
@@ -16,27 +6,25 @@ import {
   InformationUnit,
   JournalEntry,
   JournalEntryStatus,
-  Paging,
   PaymentInstanceTypes,
 } from '@app/shared/models';
-import { MatPaginator } from '@angular/material/paginator';
-import { untilDestroyed } from '@ngneat/until-destroy';
-import { tap } from 'rxjs/operators';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',
   styleUrls: ['./booking-review-grid.component.scss'],
 })
-export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewInit {
+export class BookingReviewGridComponent implements OnInit, OnChanges {
   @Input() public bookingReviewTableData: {
     date: string;
     journalEntries: JournalEntry[];
+    pageInfo: PageInfo;
   };
 
-  @Input() public pagination: Paging;
-
   @Input() public dateType: DateTypes;
+
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   @Input() public informationUnits: InformationUnit[];
 
@@ -72,28 +60,12 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
-  @ViewChild(MatPaginator) public paginator: MatPaginator;
-
   public ngOnInit(): void {
     this.journalEntryStatus = JournalEntryStatus;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
     this.selection = new SelectionModel<JournalEntry>(true, []);
     this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData.journalEntries);
-  }
-
-  public ngAfterViewInit() {
-    this.paginator.page
-      .pipe(
-        untilDestroyed(this),
-        tap(() => {
-          this.paginate.emit({
-            page: this.paginator.pageIndex,
-            size: this.paginator.pageSize,
-          });
-        }),
-      )
-      .subscribe();
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -171,19 +143,5 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
       'preliminaryVatReturnDate',
       'costCenter',
     ];
-  }
-
-  private groupJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
-    return journalEntries
-      .reduce((acc, journalEntry) => {
-        if (journalEntry.paymentInstanceId) {
-          (acc[journalEntry?.paymentInstanceId] = acc[journalEntry?.paymentInstanceId] || []).push(
-            journalEntry,
-          );
-          return [...acc];
-        }
-        return [journalEntry];
-      }, [])
-      .filter((paymentInstances) => paymentInstances);
   }
 }

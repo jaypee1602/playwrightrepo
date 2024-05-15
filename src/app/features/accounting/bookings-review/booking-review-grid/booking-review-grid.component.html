@@ -125,8 +125,8 @@
       </th>
       <td mat-cell *matCellDef="let element" class="types-icons">
         <table class="booking-review_inner-table"
-               *ngIf="element?.paymentInstanceType === 'REGULAR' ||
-               element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED"
+               *ngIf="element?.paymentInstance?.type === 'REGULAR' ||
+               element?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED"
                [attr.aria-label]="'views.bookingReview.ariaLables.type' | translate">
           <tr>
             <th>
@@ -134,13 +134,13 @@
               [matTooltip]="'views.bookingReview.tooltips.typeRecurringBooking' | translate"
               matTooltipPosition="below"
               matTooltipClass="below"
-              *ngIf="element?.paymentInstanceType === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
+              *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
               <div
                 class="regular-type"
                 [matTooltip]="'views.bookingReview.tooltips.typeOneTimeBooking' | translate"
                 matTooltipPosition="below"
                 matTooltipClass="below"
-                *ngIf="element?.paymentInstanceType === paymentInstanceTypes.REGULAR"
+                *ngIf="element?.paymentInstance?.type === paymentInstanceTypes.REGULAR"
               >
                 <span>•</span>
               </div>
@@ -150,8 +150,8 @@
         <ng-container *ngIf="!element?.length">
           <i
             *ngIf="
-              element?.paymentInstanceType !== 'REGULAR' &&
-              element?.paymentInstanceType !== paymentInstanceTypes.SCHEDULED
+              element?.paymentInstance?.type !== 'REGULAR' &&
+              element?.paymentInstance?.type !== paymentInstanceTypes.SCHEDULED
             "
             class="mi-edit-alt"
             [matTooltip]="'views.bookingReview.tooltips.typeManualBooking' | translate"
@@ -367,15 +367,10 @@
     ></tr>
   </table>
 
-  <mat-paginator
-    showFirstLastButtons
-    [pageSizeOptions]="[10, 20, 50, 100]"
-    [pageIndex]="pagination?.currentPageNumber"
-    [pageSize]="pagination?.pageSize"
-    [length]="pagination?.totalElements"
-    class="styled-paginator"
-  >
-  </mat-paginator>
+    <do-graphql-paginator
+      [pageInfo]="bookingReviewTableData.pageInfo"
+      (pageChange)="pageChange.emit($event)"
+    ></do-graphql-paginator>
   </div>
   <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
     <span translate>labels.noRecords</span>

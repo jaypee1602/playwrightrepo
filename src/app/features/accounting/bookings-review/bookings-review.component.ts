@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { debounceTime, merge, Observable, tap, zip } from 'rxjs';
+import { debounceTime, merge, Observable, tap } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -10,19 +10,17 @@ import {
   InformationUnit,
   JournalEntrySourceType,
   Paging,
-  PaymentInstanceStatusString,
+  DateTypesGraphQL,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
-import { map, take } from 'rxjs/operators';
-import {
-  InfoUnitFacadeService,
-  JournalEntryFacadeService,
-  PaymentInstanceFacadeService,
-} from '@app/shared/services/facade';
+import { take } from 'rxjs/operators';
+import { InfoUnitFacadeService, JournalEntryFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { JournalEntryService, UtilsService } from '@app/shared/services/local';
 import { Actions, ofType } from '@ngrx/effects';
 import * as actions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import { JournalEntriesGraphqlService } from '@app/shared/services/graphql/journal-entries.graphql.service';
+import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -47,9 +45,15 @@ export class BookingsReviewComponent implements OnInit {
 
   public selectedJournalEntryId: number;
 
-  public groupedYears: string[] = [];
+  public groupedYearsGraphql: string[] = [];
 
-  public dateType = DateTypes.preliminaryVatReturnDate;
+  public groupedYearsGraphqlFiltered: string[] = [];
+
+  public YearsDropDown: string[] = [];
+
+  public selectedYear: string;
+
+  public dateType = DateTypesGraphQL.preliminaryVatReturnDate;
 
   public refObjectId: number;
 
@@ -59,7 +63,7 @@ export class BookingsReviewComponent implements OnInit {
 
   public isLoadingJournalEntries$: Observable<boolean>;
 
-  public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
+  public filteredJournalEntries$: { date: string; journalEntries: JournalEntry[]; pageInfo: PageInfo }[] = [];
 
   public filterStatus: string[] = ['CREATED'];
 
@@ -78,22 +82,16 @@ export class BookingsReviewComponent implements OnInit {
 
   private selectedPagination: Paging;
 
-  private loadLazyCount = 0;
-
-  private perScrollPage = 4;
-
   public lazyLoader = false;
-
-  private countRequest: number;
 
   constructor(
     private dialog: MatDialog,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
-    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
     private journalEntryService: JournalEntryService,
     private actions$: Actions,
+    private journalEntriesGraphqlService: JournalEntriesGraphqlService,
   ) {}
 
   public ngOnInit(): void {
@@ -118,56 +116,25 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public onSelectRefObject(refObjectId: number): void {
-    this.resetScroll();
     this.refObjectId = refObjectId;
-    this.filteredJournalEntries$ = this.groupJournalEntries({
-      refObjectId,
-      dateType: this.dateType,
-      statuses: this.filterStatus,
-      dateRange: this.dateRange,
-    });
-    this.journalEntryFacadeService.clearGroupedJournalEntries();
-    this.filterJournalEntries({
-      refObjectId,
-      dateType: this.dateType,
-      statuses: this.filterStatus,
-      dateRange: this.dateRange,
-    });
+    this.getYears();
   }
 
   public selectDateType(dateType: DateTypes): void {
-    this.dateType = dateType;
+    this.dateType = DateTypesGraphQL[dateType];
   }
 
   public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
-    this.resetScroll();
     this.dateRange = {
       fromDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.fromDate),
       toDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.toDate),
     };
-
-    this.journalEntryFacadeService.clearGroupedJournalEntries();
-    this.filteredJournalEntries$ = this.groupJournalEntries({
-      refObjectId,
-      dateType: this.dateType,
-      statuses: this.filterStatus,
-      dateRange: this.dateRange,
-    });
-    this.filterJournalEntries({
-      refObjectId,
-      dateType: this.dateType,
-      statuses: this.filterStatus,
-      dateRange: this.dateRange,
-    });
+    this.getMonths();
   }
 
   public onFilterStatus(statuses: string[], refObjectId: number): void {
-    this.resetScroll();
-    const { dateType, dateRange } = this;
     this.filterStatus = statuses;
-    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
-    this.journalEntryFacadeService.clearGroupedJournalEntries();
-    this.filterJournalEntries({ refObjectId, dateType, statuses, dateRange });
+    this.getMonths();
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
@@ -226,129 +193,62 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public navigateJournalEntry(id: number, isNext: boolean, params): void {
-    zip([
-      this.filteredJournalEntries$,
-      this.journalEntryFacadeService.getJournalEntryGroupedPagination(
-        this.editBookingDialogRef.componentInstance.editBookingDialogData.date,
-      ),
-    ])
-      .pipe(untilDestroyed(this.editBookingDialogRef.componentInstance))
-      .subscribe(([pJournalData, pPagination]) => {
-        this.infoUnitFacadeService.deleteInfoUnit();
-        this.selectedPagination = pPagination;
-        const journalEntries = pJournalData
-          ?.filter((item) => item.date === params.date)
-          .reduce((acc, val) => [...acc, ...val.journalEntries], []);
-        const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
-        const nextJournalEntryIndex = currentJournalEntryIndex + 1;
-        const prevJournalEntryIndex = currentJournalEntryIndex - 1;
-        let newIndex;
-        let journalEntry;
-        journalEntry = isNext ? journalEntries[nextJournalEntryIndex] : journalEntries[prevJournalEntryIndex];
-        newIndex = isNext ? nextJournalEntryIndex : prevJournalEntryIndex;
-        if (currentJournalEntryIndex === -1 && !isNext) {
-          journalEntry = journalEntries[this.selectedPagination.pageSize - 1];
-          newIndex = this.selectedPagination.pageSize - 1;
-        }
-        if (journalEntry && pPagination) {
-          this.editBookingDialogRef.componentInstance.editBookingDialogData.paymentInstances = [];
-          if (journalEntry?.informationUnitId) {
-            this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
-              journalEntry?.informationUnitId,
-              [
-                PaymentInstanceStatusString.PAYMENT_APPROVED,
-                PaymentInstanceStatusString.IN_PAYMENT,
-                PaymentInstanceStatusString.PAYMENT_FAILED,
-                PaymentInstanceStatusString.PAID,
-                PaymentInstanceStatusString.PARTIALLY_MATCHED,
-                PaymentInstanceStatusString.MATCHED,
-              ],
-            );
-            this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
-          }
-          if (journalEntry) {
-            this.selectedJournalEntryId = journalEntry?.id;
-            if (this.editBookingDialogRef.componentInstance) {
-              this.editBookingDialogRef.componentInstance.editBookingDialogData = {
-                ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
-                journalEntry,
-                dateType: this.dateType,
-                refObjectId: journalEntry?.refObjectId,
-                disableNextNavigation: this.isDisableNextNavigation(pPagination, newIndex),
-                disablePrevNavigation: this.isDisablePRevNavigation(pPagination, newIndex),
-                index: newIndex,
-              };
-            }
-          }
-        }
-      });
-  }
-
-  private groupJournalEntries(filters: {
-    refObjectId: number;
-    dateType: DateTypes;
-    statuses: string[];
-    dateRange: { fromDate: Date; toDate: Date };
-  }) {
-    return this.journalEntryFacadeService.getFilteredJournalEntry(filters).pipe(
-      tap(() => {
-        if (this.lazyLoader) {
-          this.countRequest -= 1;
-          if (this.countRequest === 0) {
-            this.lazyLoader = false;
-          }
-        }
-      }),
-      map((groups) =>
-        Object.keys(groups).map((date) => ({
-          date,
-          journalEntries: groups[date],
-        })),
-      ),
-    );
-  }
-
-  private filterJournalEntries(filters: {
-    refObjectId: number;
-    dateType: DateTypes;
-    statuses: string[];
-    dateRange: { fromDate: Date; toDate: Date };
-  }) {
-    this.journalEntryFacadeService
-      .getGroupedJournalEntriesDates(filters)
-      .pipe(untilDestroyed(this))
-      .subscribe((years) => {
-        this.groupedYears = years;
-        this.getGroupedJournalEntriesDates(filters);
-      });
-  }
-
-  private getGroupedJournalEntriesDates(
-    filters: {
-      refObjectId: number;
-      dateType: DateTypes;
-      statuses: string[];
-      dateRange: { fromDate: Date; toDate: Date };
-    },
-    fromLazy = false,
-  ) {
-    const loadedAmount = this.loadLazyCount * this.perScrollPage;
-    this.countRequest = this.groupedYears.slice(loadedAmount, loadedAmount + this.perScrollPage).length;
-    if (fromLazy && this.countRequest > 0) {
-      this.lazyLoader = true;
-    }
-    this.groupedYears.slice(loadedAmount, loadedAmount + this.perScrollPage).forEach((date) => {
-      this.journalEntryFacadeService.loadJournalEntries({
-        dateType: filters.dateType,
-        refObjectId: filters.refObjectId,
-        statuses: this.filterStatus,
-        approved: true,
-        date,
-        page: 0,
-        size: 10,
-      });
-    });
-    this.loadLazyCount += 1;
+    // zip([
+    //   this.filteredJournalEntries$,
+    //   this.journalEntryFacadeService.getJournalEntryGroupedPagination(
+    //     this.editBookingDialogRef.componentInstance.editBookingDialogData.date,
+    //   ),
+    // ])
+    //   .pipe(untilDestroyed(this.editBookingDialogRef.componentInstance))
+    //   .subscribe(([pJournalData, pPagination]) => {
+    //     this.infoUnitFacadeService.deleteInfoUnit();
+    //     this.selectedPagination = pPagination;
+    //     const journalEntries = pJournalData
+    //       ?.filter((item) => item.date === params.date)
+    //       .reduce((acc, val) => [...acc, ...val.journalEntries], []);
+    //     const currentJournalEntryIndex = journalEntries?.findIndex((journalEntry) => journalEntry.id === id);
+    //     const nextJournalEntryIndex = currentJournalEntryIndex + 1;
+    //     const prevJournalEntryIndex = currentJournalEntryIndex - 1;
+    //     let newIndex;
+    //     let journalEntry;
+    //     journalEntry = isNext ? journalEntries[nextJournalEntryIndex] : journalEntries[prevJournalEntryIndex];
+    //     newIndex = isNext ? nextJournalEntryIndex : prevJournalEntryIndex;
+    //     if (currentJournalEntryIndex === -1 && !isNext) {
+    //       journalEntry = journalEntries[this.selectedPagination.pageSize - 1];
+    //       newIndex = this.selectedPagination.pageSize - 1;
+    //     }
+    //     if (journalEntry && pPagination) {
+    //       this.editBookingDialogRef.componentInstance.editBookingDialogData.paymentInstances = [];
+    //       if (journalEntry?.informationUnitId) {
+    //         this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
+    //           journalEntry?.informationUnitId,
+    //           [
+    //             PaymentInstanceStatusString.PAYMENT_APPROVED,
+    //             PaymentInstanceStatusString.IN_PAYMENT,
+    //             PaymentInstanceStatusString.PAYMENT_FAILED,
+    //             PaymentInstanceStatusString.PAID,
+    //             PaymentInstanceStatusString.PARTIALLY_MATCHED,
+    //             PaymentInstanceStatusString.MATCHED,
+    //           ],
+    //         );
+    //         this.infoUnitFacadeService.loadInfoUnitById(journalEntry?.informationUnitId);
+    //       }
+    //       if (journalEntry) {
+    //         this.selectedJournalEntryId = journalEntry?.id;
+    //         if (this.editBookingDialogRef.componentInstance) {
+    //           this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+    //             ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+    //             journalEntry,
+    //             dateType: this.dateType,
+    //             refObjectId: journalEntry?.refObjectId,
+    //             disableNextNavigation: this.isDisableNextNavigation(pPagination, newIndex),
+    //             disablePrevNavigation: this.isDisablePRevNavigation(pPagination, newIndex),
+    //             index: newIndex,
+    //           };
+    //         }
+    //       }
+    //     }
+    //   });
   }
 
   private mapForReview(journalEntries: JournalEntry[]) {
@@ -419,22 +319,8 @@ export class BookingsReviewComponent implements OnInit {
       );
   }
 
-  public getPagination(date: string) {
-    return this.journalEntryFacadeService.getJournalEntryGroupedPagination(date);
-  }
-
-  onPaginate(params: { page: number; size: number }, date: string) {
-    this.journalEntryFacadeService.loadJournalEntries(
-      {
-        dateType: this.dateType,
-        refObjectId: this.refObjectId,
-        statuses: this.filterStatus,
-        date,
-        page: params.page,
-        size: params.size,
-      },
-      true,
-    );
+  onPaginate(pageInfo: PageChangeEmit, date: string) {
+    this.getJournalEntries(date, pageInfo);
   }
 
   public isDisablePRevNavigation(pagination: Paging, index: number) {
@@ -459,21 +345,107 @@ export class BookingsReviewComponent implements OnInit {
     return false;
   }
 
-  public loadLazy() {
-    if (!this.lazyLoader) {
-      this.getGroupedJournalEntriesDates(
-        {
+  public loadLazy() {}
+
+  getYears() {
+    this.YearsDropDown = [];
+    this.journalEntriesGraphqlService
+      .getYears({
+        field: this.dateType,
+        refObjectId: this.refObjectId,
+        status: this.filterStatus,
+        approved: true,
+        manual: true,
+      })
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe(({ data }) => {
+        this.YearsDropDown = data?.journalEntryYears;
+        this.selectedYear = this.YearsDropDown?.length ? this.YearsDropDown[0] : null;
+        this.getMonths();
+      });
+  }
+
+  getMonths(year = this.selectedYear) {
+    this.filteredJournalEntries$ = [];
+    if (year) {
+      this.journalEntriesGraphqlService
+        .getMonth({
+          field: this.dateType,
           refObjectId: this.refObjectId,
-          dateType: this.dateType,
-          statuses: this.filterStatus,
-          dateRange: this.dateRange,
-        },
-        true,
-      );
+          status: this.filterStatus,
+          year,
+        })
+        .valueChanges.pipe(untilDestroyed(this))
+        .subscribe(({ data }) => {
+          this.groupedYearsGraphql = data?.journalEntryMonths;
+          this.groupedYearsGraphql
+            ?.filter((date) => this.isDateBetween(new Date(date)))
+            .forEach((date) => {
+              this.getJournalEntries(date);
+            });
+        });
     }
   }
 
-  private resetScroll() {
-    this.loadLazyCount = 0;
+  getJournalEntries(date: string, pageInfo?: PageChangeEmit) {
+    const entryIndex = this.filteredJournalEntries$.findIndex((entry) => entry.date === date);
+    const currentPageNumber = this.filteredJournalEntries$[entryIndex]?.pageInfo?.pageNumber;
+    if (currentPageNumber === 2) {
+      // eslint-disable-next-line no-param-reassign
+      pageInfo = undefined;
+    }
+    this.journalEntriesGraphqlService
+      .getJournalEntries({
+        refObjectId: this.refObjectId,
+        status: this.filterStatus,
+        approved: true,
+        manual: true,
+        preliminaryVatReturnDate: date,
+        pageContext: {
+          cursor: pageInfo ? pageInfo.cursor : null,
+          pageType: pageInfo ? pageInfo.pageType : PageType.Next,
+          pageSize: 10,
+        },
+      })
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe(({ data }) => {
+        if (data) {
+          // If the page is changed, we replace the data in array with the new one
+          if (entryIndex > -1) {
+            this.filteredJournalEntries$[entryIndex] = {
+              date,
+              journalEntries: data?.journalEntries?.edges.map((edge) => edge.node),
+              pageInfo: {
+                ...data?.journalEntries.pageInfo,
+                ...{
+                  pageNumber:
+                    pageInfo?.pageType === PageType.Next ? currentPageNumber + 1 : currentPageNumber - 1,
+                },
+              },
+            };
+          } else {
+            // first load create an array of journal entry tables
+            this.filteredJournalEntries$.push({
+              date,
+              journalEntries: data?.journalEntries?.edges.map((edge) => edge.node),
+              pageInfo: { ...data?.journalEntries.pageInfo, ...{ pageNumber: 1 } },
+            });
+          }
+        }
+      });
+  }
+
+  isDateBetween(
+    dateToCheck: Date,
+    startDate = this.dateRange?.fromDate,
+    endDate = this.dateRange?.toDate,
+  ): boolean {
+    if (endDate) {
+      return dateToCheck >= new Date(startDate) && dateToCheck <= new Date(endDate);
+    }
+    if (startDate) {
+      return dateToCheck >= new Date(startDate);
+    }
+    return true;
   }
 }
