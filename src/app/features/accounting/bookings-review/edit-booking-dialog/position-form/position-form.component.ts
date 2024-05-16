@@ -147,7 +147,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
       this.isReversed =
         informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
@@ -170,6 +170,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     }
   }
 
+  public isReversedChargeTaxAmount(id: string): boolean {
+    return this.positionService.isReversedChargeTaxAmount(id);
+  }
+
   public ngAfterViewInit(): void {
     this.setPositons(this.positions);
     this.setFormPostionForServie(this.form);
@@ -181,10 +185,16 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       return false;
     }
 
-    const result =
-      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
-      currency(positionControls?.betrag?.value).value;
-
+    let result;
+    if (!this.isReversedChargeTaxAmount(positionControls?.taxBookingAccountId?.value)) {
+      result =
+        currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+        currency(positionControls?.betrag?.value).value;
+    } else {
+      result =
+        currency(positionControls?.netto?.value || 0).value !==
+        currency(positionControls?.betrag?.value).value;
+    }
     return result;
   }
 
@@ -259,7 +269,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.positionService.changeBetrag(betrag, index);
   }
 
-  public changeTaxRate(id: number, index: number): void {
+  public changeTaxRate(id: number | string, index: number): void {
     this.positionService.changeTaxRate(id, index);
   }
 
