@@ -22,3 +22,4 @@
 - fix: matching: assign button issue on transaction filter [WEB-633]
 - feat: fix: all expected journal entries are listed on the review page [WEB-623]
 - fix: booking review: editing doesn't support reverse charge [WEB-641]
+- fix: wrong due amount for reverse charge documents [WEB-639]
