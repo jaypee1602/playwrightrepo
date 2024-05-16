@@ -21,3 +21,4 @@
 - fix: the unit drop down on the user rights page is always empty [WEB-637]
 - fix: matching: assign button issue on transaction filter [WEB-633]
 - feat: fix: all expected journal entries are listed on the review page [WEB-623]
+- fix: booking review: editing doesn't support reverse charge [WEB-641]
