@@ -421,6 +421,9 @@ export class BookingsReviewComponent implements OnInit {
               journalEntries: data?.journalEntries?.edges.map((edge) => edge.node),
               pageInfo: { ...data?.journalEntries.pageInfo, ...{ pageNumber: 1 } },
             });
+            this.filteredJournalEntries$ = this.filteredJournalEntries$.sort((a, b) => {
+              return new Date(a.date).getTime() - new Date(b.date).getTime();
+            });
           }
         }
       });
