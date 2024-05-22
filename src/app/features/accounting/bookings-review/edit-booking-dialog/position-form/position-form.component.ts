@@ -143,7 +143,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.isFormStateValid.emit(this.form.valid);
     });
-
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     if (informationUnit?.category) {
@@ -304,14 +303,17 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
             ),
           )
           .filter(({ preliminaryVatReturnDate, sourceType }) => {
-            if (preliminaryVatReturnDate && sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
+            if (sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+              return true;
+            }
+            if (preliminaryVatReturnDate) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
               const { year } = preliminaryVatReturnDate;
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
               const { month } = preliminaryVatReturnDate;
-              return year === this.selectedDate.split('-')[0] && month === this.selectedDate.split('-')[1];
+              return year === this.selectedDate?.split('-')[0] && month === this.selectedDate.split('-')[1];
             }
             return true;
           })

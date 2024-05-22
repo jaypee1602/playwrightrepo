@@ -842,10 +842,10 @@ export class FormService {
       entry.sourceType === sourceTypes.TX_ASSIGN ||
       isReversed
     ) {
-      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+      position = { ...position, gegenKonto: +creditPositions[0].bookingAccountId };
     }
     if (!isReversed) {
-      position = { ...position, konto: debitPositions[0].bookingAccountId };
+      position = { ...position, konto: +debitPositions[0].bookingAccountId };
     }
     return position;
   }

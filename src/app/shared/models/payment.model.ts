@@ -17,6 +17,7 @@ export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
 
 export interface PaymentInstance extends PaymentInstanceOenApi {
   informationUnitCategory?: string;
+  documentId?: number;
   informationUnitId?: number;
   document?: DocumentInterface;
   financialAccounting?: PaymentInstanceFinancialAccounting;
