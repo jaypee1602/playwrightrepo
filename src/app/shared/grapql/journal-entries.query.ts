@@ -40,6 +40,7 @@ export const JOURNAL_ENTRIES = gql`
           paymentInstance {
             type
             status
+            documentId
           }
           creditPositions {
             id

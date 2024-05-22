@@ -1,13 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import {
-  DateTypes,
-  InformationUnit,
-  JournalEntry,
-  JournalEntryStatus,
-  PaymentInstanceTypes,
-} from '@app/shared/models';
+import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 
 @Component({
@@ -25,8 +19,6 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   @Input() public dateType: DateTypes;
 
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
-
-  @Input() public informationUnits: InformationUnit[];
 
   @Input() public isFirstRun: boolean;
 

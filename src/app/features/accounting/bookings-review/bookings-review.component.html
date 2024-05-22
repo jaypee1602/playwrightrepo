@@ -34,13 +34,13 @@
       </div>
     </div>
 
-      <div class="journals-group" appLazyLoadScroll (loadLazy)="loadLazy()">
-        <div *ngFor="let bookingReviewTableData of filteredJournalEntries$; let i = index">
+      <div class="journals-group">
+        <div *ngFor="let bookingReviewTableData of filteredJournalEntries; let i = index">
           <do-booking-review-grid
+            *ngIf="bookingReviewTableData.journalEntries.length > 0"
             [dateType]="dateType"
             [isFirstRun]="i === 0"
             [bookingReviewTableData]="bookingReviewTableData"
-            [informationUnits]="infoUnits$ | async"
             (pageChange)="onPaginate($event, bookingReviewTableData.date)"
             (review)="onReview($event)"
             (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"

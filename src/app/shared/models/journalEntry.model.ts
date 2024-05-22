@@ -1,3 +1,4 @@
+import { PaymentInstance } from '@app/shared/models/payment.model';
 import { components } from './openapi';
 import { Position } from './position.model';
 
@@ -12,6 +13,7 @@ export interface JournalEntry extends JournalEntryDTO {
   informationUnitId?: number;
   netAmount?: number;
   lineItemValues?: JournalEntryLineItems;
+  paymentInstance?: PaymentInstance;
   taxType?: string;
   vatType?: string;
   netto?: number;

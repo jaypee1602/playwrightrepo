@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Observable, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -7,18 +7,18 @@ import {
   JournalEntry,
   JournalEntryStatus,
   DateTypes,
-  InformationUnit,
   JournalEntrySourceType,
   Paging,
   DateTypesGraphQL,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { take } from 'rxjs/operators';
-import { InfoUnitFacadeService, JournalEntryFacadeService } from '@app/shared/services/facade';
+import { JournalEntryFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntryService, UtilsService } from '@app/shared/services/local';
+import { UtilsService } from '@app/shared/services/local';
 import { Actions, ofType } from '@ngrx/effects';
-import * as actions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import * as journalEntryactions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { JournalEntriesGraphqlService } from '@app/shared/services/graphql/journal-entries.graphql.service';
 import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
@@ -53,17 +53,11 @@ export class BookingsReviewComponent implements OnInit {
 
   public selectedYear: string;
 
-  public dateType = DateTypesGraphQL.preliminaryVatReturnDate;
+  public dateType = DateTypes.preliminaryVatReturnDate;
 
   public refObjectId: number;
 
-  public isLoadingInfoUnits$: Observable<boolean>;
-
-  public infoUnits$: Observable<InformationUnit[]>;
-
-  public isLoadingJournalEntries$: Observable<boolean>;
-
-  public filteredJournalEntries$: { date: string; journalEntries: JournalEntry[]; pageInfo: PageInfo }[] = [];
+  public filteredJournalEntries: { date: string; journalEntries: JournalEntry[]; pageInfo: PageInfo }[] = [];
 
   public filterStatus: string[] = ['CREATED'];
 
@@ -86,23 +80,19 @@ export class BookingsReviewComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private infoUnitFacadeService: InfoUnitFacadeService,
     private journalEntryFacadeService: JournalEntryFacadeService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
-    private journalEntryService: JournalEntryService,
     private actions$: Actions,
     private journalEntriesGraphqlService: JournalEntriesGraphqlService,
   ) {}
 
   public ngOnInit(): void {
-    this.infoUnits$ = this.infoUnitFacadeService.getInfoUnits();
-    this.isLoadingInfoUnits$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
-    this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
-    this.journalEntryService.eventScroll.pipe(untilDestroyed(this)).subscribe(() => {
-      this.loadLazy();
+    this.actions$.pipe(ofType(paymentActions.UpdateScheduledPaymentInstanceSuccess)).subscribe(() => {
+      this.getMonths(this.selectedYear, true);
     });
-    this.actions$.pipe(ofType(actions.UpdateScheduledPaymentInstanceSuccess)).subscribe(() => {
-      this.onSelectRefObject(this.refObjectId);
+    this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
+      this.getMonths(this.selectedYear, true);
     });
   }
 
@@ -112,7 +102,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public selectDateType(dateType: DateTypes): void {
-    this.dateType = DateTypesGraphQL[dateType];
+    this.dateType = dateType;
   }
 
   public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
@@ -125,7 +115,7 @@ export class BookingsReviewComponent implements OnInit {
 
   public onFilterStatus(statuses: string[], refObjectId: number): void {
     this.filterStatus = statuses;
-    this.getMonths();
+    this.getMonths(this.selectedYear, true);
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
@@ -336,13 +326,11 @@ export class BookingsReviewComponent implements OnInit {
     return false;
   }
 
-  public loadLazy() {}
-
   getYears() {
     this.YearsDropDown = [];
     this.journalEntriesGraphqlService
       .getYears({
-        field: this.dateType,
+        field: DateTypesGraphQL[this.dateType],
         refObjectId: this.refObjectId,
         status: this.filterStatus,
         approved: true,
@@ -356,12 +344,15 @@ export class BookingsReviewComponent implements OnInit {
       });
   }
 
-  getMonths(year = this.selectedYear) {
-    this.filteredJournalEntries$ = [];
+  getMonths(year = this.selectedYear, updateEntry = false) {
+    if (!updateEntry) {
+      this.filteredJournalEntries = [];
+    }
+
     if (year) {
       this.journalEntriesGraphqlService
         .getMonth({
-          field: this.dateType,
+          field: DateTypesGraphQL[this.dateType],
           refObjectId: this.refObjectId,
           status: this.filterStatus,
           year,
@@ -379,8 +370,8 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   getJournalEntries(date: string, pageInfo?: PageChangeEmit) {
-    const entryIndex = this.filteredJournalEntries$.findIndex((entry) => entry.date === date);
-    const currentPageNumber = this.filteredJournalEntries$[entryIndex]?.pageInfo?.pageNumber;
+    const entryIndex = this.filteredJournalEntries.findIndex((entry) => entry.date === date);
+    const currentPageNumber = this.filteredJournalEntries[entryIndex]?.pageInfo?.pageNumber;
     if (currentPageNumber === 2) {
       // eslint-disable-next-line no-param-reassign
       pageInfo = undefined;
@@ -403,7 +394,7 @@ export class BookingsReviewComponent implements OnInit {
         if (data) {
           // If the page is changed, we replace the data in array with the new one
           if (entryIndex > -1) {
-            this.filteredJournalEntries$[entryIndex] = {
+            this.filteredJournalEntries[entryIndex] = {
               date,
               journalEntries: data?.journalEntries?.edges.map((edge) => edge.node),
               pageInfo: {
@@ -416,12 +407,12 @@ export class BookingsReviewComponent implements OnInit {
             };
           } else {
             // first load create an array of journal entry tables
-            this.filteredJournalEntries$.push({
+            this.filteredJournalEntries.push({
               date,
               journalEntries: data?.journalEntries?.edges.map((edge) => edge.node),
               pageInfo: { ...data?.journalEntries.pageInfo, ...{ pageNumber: 1 } },
             });
-            this.filteredJournalEntries$ = this.filteredJournalEntries$.sort((a, b) => {
+            this.filteredJournalEntries = this.filteredJournalEntries.sort((a, b) => {
               return new Date(a.date).getTime() - new Date(b.date).getTime();
             });
           }
