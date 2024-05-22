@@ -84,9 +84,9 @@ export class EditBookingDialogComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
-    if (this.editBookingDialogData.journalEntry.informationUnitId) {
+    if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
-        this.editBookingDialogData.journalEntry.informationUnitId,
+        this.editBookingDialogData.journalEntry?.paymentInstance.documentId,
         [
           PaymentInstanceStatusString.PAYMENT_APPROVED,
           PaymentInstanceStatusString.IN_PAYMENT,
@@ -96,7 +96,9 @@ export class EditBookingDialogComponent implements OnInit {
           PaymentInstanceStatusString.MATCHED,
         ],
       );
-      this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
+      this.infoUnitFacadeService.loadInfoUnitById(
+        this.editBookingDialogData.journalEntry?.paymentInstance.documentId,
+      );
 
       this.paymentInstanceFacadeService
         .getAllPaymentInstances()
@@ -109,19 +111,20 @@ export class EditBookingDialogComponent implements OnInit {
             paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
           };
         });
+
+      this.infoUnitFacadeService
+        .getSelectedInfoUnit()
+        .pipe(untilDestroyed(this))
+        .subscribe((informationUnit) => {
+          this.editBookingDialogData = {
+            ...this.editBookingDialogData,
+            informationUnit: this.editBookingDialogData.journalEntry?.paymentInstance.documentId
+              ? { ...informationUnit }
+              : {},
+          };
+          this.partner = this.getPartner(informationUnit?.partnerId);
+        });
     }
-    this.infoUnitFacadeService
-      .getSelectedInfoUnit()
-      .pipe(untilDestroyed(this))
-      .subscribe((informationUnit) => {
-        this.editBookingDialogData = {
-          ...this.editBookingDialogData,
-          informationUnit: this.editBookingDialogData.journalEntry.informationUnitId
-            ? { ...informationUnit }
-            : {},
-        };
-        this.partner = this.getPartner(informationUnit?.partnerId);
-      });
 
     const { refObjectId } = this.editBookingDialogData;
     this.accounts$ = this.getBookingAccounts(refObjectId);

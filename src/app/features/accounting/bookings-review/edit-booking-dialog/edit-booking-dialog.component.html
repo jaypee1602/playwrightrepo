@@ -35,8 +35,7 @@
       <do-month-tabs
         *ngIf="!isEditJornalEntries"
         [editBookingDialogData]="editBookingDialogData"
-        (selectDateTab)="selectScheduledDateTab($event)"
-        (tabNavigate)="onTabNavigate($event)">
+        (selectDateTab)="selectScheduledDateTab($event)">
       </do-month-tabs>
       <do-position-accordion *ngIf="!isEditJornalEntries"
         [selectedScheduledDateTab]="selectedDate || monthTabsComponent?.dates[0]"

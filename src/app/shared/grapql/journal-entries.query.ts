@@ -37,6 +37,11 @@ export const JOURNAL_ENTRIES = gql`
           taxType
           vatType
           status
+          paymentInstance {
+            type
+            status
+            documentId
+          }
           creditPositions {
             id
             journalEntryId
