@@ -92,7 +92,7 @@ export class BookingsReviewComponent implements OnInit {
       this.getMonths(this.selectedYear, true);
     });
     this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
-      this.getMonths(this.selectedYear, true);
+      this.getYears(true);
     });
     merge(
       this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
@@ -129,8 +129,6 @@ export class BookingsReviewComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
-    this.bookingsReviewFilter.setActiveFilter('CREATED');
-    this.bookingsReviewFilter.setActiveFilter('REVIEWED');
   }
 
   public onEditBooking({ journalEntry, index }, refObjectId: number, date): void {
@@ -335,7 +333,7 @@ export class BookingsReviewComponent implements OnInit {
     return false;
   }
 
-  getYears() {
+  getYears(updateEntry = false) {
     this.YearsDropDown = [];
     this.journalEntriesGraphqlService
       .getYears({
@@ -347,17 +345,24 @@ export class BookingsReviewComponent implements OnInit {
       })
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data }) => {
-        this.YearsDropDown = data?.journalEntryYears;
-        this.selectedYear = this.YearsDropDown?.length ? this.YearsDropDown[0] : null;
-        this.getMonths();
+        if (data) {
+          this.YearsDropDown = data?.journalEntryYears;
+          if (!updateEntry) {
+            this.selectedYear = this.YearsDropDown?.length ? this.YearsDropDown[0] : null;
+          }
+          this.getMonths(this.selectedYear, updateEntry);
+        }
       });
   }
 
   getMonths(year = this.selectedYear, updateEntry = false) {
     if (!updateEntry) {
       this.filteredJournalEntries = [];
+    } else {
+      this.filteredJournalEntries = this.filteredJournalEntries.filter(
+        (obj) => obj.date.slice(0, 4) !== year,
+      );
     }
-
     if (year) {
       this.journalEntriesGraphqlService
         .getMonth({
