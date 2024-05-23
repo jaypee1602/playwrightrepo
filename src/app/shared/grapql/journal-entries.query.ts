@@ -19,7 +19,6 @@ export const JOURNAL_ENTRIES = gql`
           id
           sourceType
           imported
-          refObjectId
           paymentInstanceId
           costCenter1Id
           costCenter2Id
