@@ -11,7 +11,7 @@
       <do-ref-object-select-container
         confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
         (selectRefObject)="onSelectRefObject($event)"
-        [selectedId]="selectedRefObjectId"
+        [selectedIds]="selectedRefObjectId"
         [confirmationIsRequired]="changedPermissionsUserIds?.length"
         [autoSelectLastUsed]="true"
         appearance="outline"

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { tap } from 'rxjs';
+import { debounceTime, merge, tap } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -94,6 +94,15 @@ export class BookingsReviewComponent implements OnInit {
     this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
       this.getYears(true);
     });
+    merge(
+      this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
+      this.actions$.pipe(ofType(paymentActions.DeletePaymentInstanceJournalEntrySuccess)),
+      this.actions$.pipe(ofType(paymentActions.UpdatePaymentInstanceSuccess)),
+    )
+      .pipe(debounceTime(500))
+      .subscribe(() => {
+        this.onSelectRefObject(this.refObjectId);
+      });
   }
 
   public onSelectRefObject(refObjectId: number): void {

@@ -212,11 +212,13 @@ export class EditBookingDialogComponent implements OnInit {
       .getPaymentInstanceWithJournalEntryId(entryId)
       .pipe(untilDestroyed(this))
       .subscribe((paymentInstance) => {
-        this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
-          paymentInstance.id,
-          entryId,
-          informationUnit.id,
-        );
+        if (paymentInstance) {
+          this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
+            paymentInstance.id,
+            entryId,
+            informationUnit.id,
+          );
+        }
       });
   }
 
@@ -260,6 +262,35 @@ export class EditBookingDialogComponent implements OnInit {
   private handlePositions(): void {
     if (this.positionFormComponent?.form) {
       this.positionFormComponent.onFormSubmit();
+    }
+
+    if (this.deletedJournalEntries.length > 0) {
+      this.editBookingDialogData.paymentInstances.forEach((instance: PaymentInstance) => {
+        // If we select all positions to be removed
+        if (
+          instance.journalEntries.length === this.deletedJournalEntries.length &&
+          this.deletedJournalEntries.length > 1
+        ) {
+          this.deletedJournalEntries.forEach((entry: JournalEntry) => {
+            this.deletePymentInstanceJournalEntry(entry.id);
+          });
+          this.dialogRef.close();
+        }
+        // If we have multiple positions available and select many or one
+        else if (instance.journalEntries.length > 1) {
+          if (this.deletedJournalEntries.length > 1) {
+            this.deletedJournalEntries.forEach((entry: JournalEntry) => {
+              this.deletePymentInstance(entry.paymentInstanceId);
+            });
+          } else {
+            this.deletePymentInstance(this.deletedJournalEntries[0].paymentInstanceId);
+          }
+          // If we only have one position available
+        } else {
+          this.deletePymentInstanceJournalEntry(this.deletedJournalEntries[0].id);
+          this.dialogRef.close();
+        }
+      });
     }
   }
 

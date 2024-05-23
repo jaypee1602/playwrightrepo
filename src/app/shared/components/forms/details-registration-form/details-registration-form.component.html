@@ -3,9 +3,20 @@
        class="position-row">
     <div [formGroupName]="i">
       <div class="row">
-        <div class="col-sm-4">
+        <div [ngClass]="isRefObjectTypePerson ? 'col-sm-4' : 'col-sm-6'">
           <div class="row">
-            <div class="col-sm-12">
+            <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
+              <do-tax-accounts-select
+                formControlName="taxBookingAccountId"
+                [label]="('journalEntry.vat' | translate) + '%'"
+                [refObjectType]="refObjectType"
+                [taxGroupType]="isApplicableForReverseCharge &&
+                    isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
+                (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(position?.controls)"
+                [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
+              </do-tax-accounts-select>
+            </div>
+            <div [ngClass]="isRefObjectTypePerson ? 'col-sm-12' : 'col-sm-8'">
               <do-accounts-select
                 #accountsSelectComponent
                 [formControlName]="accountFormName"
@@ -19,9 +30,9 @@
             </div>
           </div>
         </div>
-        <div class="col-sm-7">
+        <div  [ngClass]="isRefObjectTypePerson ? 'col-sm-7' : 'col-sm-5'">
           <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-4">
               <do-number-input
                 class="full-width-field"
                 label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
@@ -38,18 +49,7 @@
               <ng-template [ngTemplateOutlet]="options"></ng-template>
             </div>
             <ng-container *ngIf="!isRefObjectTypePerson">
-              <div class="col-sm-3">
-                <do-tax-accounts-select
-                  formControlName="taxBookingAccountId"
-                  [label]="('journalEntry.vat' | translate) + '%'"
-                  [refObjectType]="refObjectType"
-                  [taxGroupType]="isApplicableForReverseCharge &&
-                    isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
-                  (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(position?.controls)"
-                  [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
-                </do-tax-accounts-select>
-              </div>
-              <div class="col-sm-3">
+              <div class="col-sm-4">
                 <do-number-input
                   [decimal]="true"
                   label="{{'journalEntry.ust2' | translate}}*"
@@ -63,7 +63,7 @@
                   || !formPositions.at(i).get('taxBookingAccountId').value">
                 </do-number-input>
               </div>
-              <div class="col-sm-3">
+              <div class="col-sm-4">
                 <do-number-input
                   class="full-width-field"
                   label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"

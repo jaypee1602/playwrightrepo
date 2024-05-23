@@ -160,7 +160,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   @Input() set selectedCategoryName(selectedCategoryName: string) {
-    this.isIncomingInvoice = this.accountService.isIncomingInvoice(selectedCategoryName);
+    this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(selectedCategoryName);
   }
 
   @Input() set scheduledJournalEntries(scheduledPayments: ScheduledPayment[]) {

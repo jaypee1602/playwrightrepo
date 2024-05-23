@@ -6,6 +6,10 @@ import { TokenDecoded } from '@app/shared/models';
 import { Router } from '@angular/router';
 import { STORED_TENANT_KEY } from '@app/shared/constants/store.constants';
 import { WorkspaceModel } from '@app/shared/models/workspace.model';
+import { Apollo } from 'apollo-angular';
+import { InMemoryCache } from '@apollo/client/core';
+import { HttpLink } from 'apollo-angular/http';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -18,6 +22,8 @@ export class TenantsService {
   constructor(
     private storeService: LocalStoreService,
     private router: Router,
+    private apollo: Apollo,
+    private httpLink: HttpLink,
   ) {}
 
   setTenantData(token: string): Promise<void> {
@@ -32,8 +38,8 @@ export class TenantsService {
 
     // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
+      const tenantFromStore = this.storeService.getPersisted('tenant');
       if (tenantList?.length > 1) {
-        const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
           const isExist = tenantList.find((x) => x.dnsName === tenantFromStore);
           if (isExist) {
@@ -49,7 +55,14 @@ export class TenantsService {
           rejectFn();
         }
       } else if (tenantList?.length === 1) {
-        this.setTenant(tenantList[0], false);
+        this.setTenant(tenantList[0], !tenantFromStore);
+        this.apollo.removeClient();
+        this.apollo.create({
+          cache: new InMemoryCache(),
+          link: this.httpLink.create({
+            uri: environment.api().graphqlApi,
+          }),
+        });
         this.hasTenant$.next(true);
         resolveFn();
       } else {

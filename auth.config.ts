@@ -9,9 +9,9 @@ export const authConfig: AuthConfig = {
 
   // URL of the SPA to redirect the user to after login
   redirectUri: window.location.origin + window.location.pathname,
+  preserveRequestedRoute: true,
 
   clientId: `${environment.keycloak.keycloakClientId}`,
-  dummyClientSecret: `${environment.keycloak.keycloakClientSecret}`,
 
   // Just needed if your auth server demands a secret. In general, this
   // is a sign that the auth server is not configured with SPAs in mind
