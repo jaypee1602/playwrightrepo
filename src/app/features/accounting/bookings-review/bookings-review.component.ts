@@ -338,7 +338,7 @@ export class BookingsReviewComponent implements OnInit {
     this.journalEntriesGraphqlService
       .getYears({
         field: DateTypesGraphQL[this.dateType],
-        refObjectId: this.refObjectId,
+        unitId: this.refObjectId,
         status: this.filterStatus,
         approved: true,
         manual: true,
@@ -367,7 +367,7 @@ export class BookingsReviewComponent implements OnInit {
       this.journalEntriesGraphqlService
         .getMonth({
           field: DateTypesGraphQL[this.dateType],
-          refObjectId: this.refObjectId,
+          unitId: this.refObjectId,
           status: this.filterStatus,
           year,
         })
@@ -392,7 +392,7 @@ export class BookingsReviewComponent implements OnInit {
     }
     this.journalEntriesGraphqlService
       .getJournalEntries({
-        refObjectId: this.refObjectId,
+        unitId: this.refObjectId,
         status: this.filterStatus,
         approved: true,
         manual: true,
