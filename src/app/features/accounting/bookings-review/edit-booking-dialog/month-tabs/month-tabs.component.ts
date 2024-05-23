@@ -36,7 +36,7 @@ export class MonthTabsComponent {
       this.paymentInstances?.every((position) => position?.type === this.paymentInstanceTypes.SCHEDULED);
     this.selectedJournalEntry = journalEntry;
     this.selectedPaymentInstance = paymentInstances.find(
-      (item) => item.id === journalEntry.paymentInstanceId,
+      (item) => item.id === +journalEntry.paymentInstanceId,
     );
     this.selectedIndex =
       this.dates.indexOf(journalEntry[dateType]) >= 0 ? this.dates.indexOf(journalEntry[dateType]) : 0;
