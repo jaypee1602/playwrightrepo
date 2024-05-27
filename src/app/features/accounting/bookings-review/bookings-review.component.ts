@@ -61,12 +61,6 @@ export class BookingsReviewComponent implements OnInit {
 
   public filterStatus: string[] = ['CREATED'];
 
-  public groupedJournalEntries: {
-    date: string;
-    journalEntries: JournalEntry[];
-    type: DateTypes;
-  }[] = [];
-
   public paramDate = {
     [FilterNames.fromDate]: null,
     [FilterNames.toDate]: null,
@@ -77,6 +71,8 @@ export class BookingsReviewComponent implements OnInit {
   private selectedPagination: Paging;
 
   public lazyLoader = false;
+
+  private clickedReview = false;
 
   constructor(
     private dialog: MatDialog,
@@ -92,7 +88,10 @@ export class BookingsReviewComponent implements OnInit {
       this.getMonths(this.selectedYear, true);
     });
     this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
-      this.getYears(true);
+      if (!this.clickedReview) {
+        this.getYears(true);
+        this.clickedReview = false;
+      }
     });
     merge(
       this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
@@ -128,10 +127,14 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
+    this.clickedReview = true;
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
+    this.bookingsReviewFilter.setActiveFilter('CREATED', false);
+    this.bookingsReviewFilter.setActiveFilter('REVIEWED', true);
   }
 
   public onEditBooking({ journalEntry, index }, refObjectId: number, date): void {
+    const { journalEntries } = this.filteredJournalEntries.filter((entry) => entry.date === date)[0];
     this.selectedJournalEntryId = journalEntry?.id;
     this.journalEntryFacadeService
       .getJournalEntryGroupedPagination(date)
@@ -147,10 +150,9 @@ export class BookingsReviewComponent implements OnInit {
           data: {
             refObjectId,
             journalEntry,
-            index,
             date,
-            disableNextNavigation: this.isDisableNextNavigation(pagination, index),
-            disablePrevNavigation: this.isDisablePRevNavigation(pagination, index),
+            disableNextNavigation: index === journalEntries.length - 1,
+            disablePrevNavigation: index === 0,
             dateType: this.dateType,
             paymentInstances: [],
           },
@@ -181,6 +183,34 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   public navigateJournalEntry(id: number, isNext: boolean, params): void {
+    const { journalEntries } = this.filteredJournalEntries.filter((entry) => entry.date === params.date)[0];
+    const currentIndex = journalEntries.findIndex((entry) => entry.id === id);
+    if (isNext) {
+      this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+        ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+        journalEntry: journalEntries[currentIndex + 1],
+        disableNextNavigation: currentIndex === journalEntries.length - 2,
+        disablePrevNavigation: false,
+      };
+    } else {
+      this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+        ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+        journalEntry: journalEntries[currentIndex - 1],
+        disableNextNavigation: false,
+        disablePrevNavigation: currentIndex === 1,
+      };
+    }
+
+    // }
+    // this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+    //   ...this.editBookingDialogRef.componentInstance.editBookingDialogData,
+    //   journalEntry,
+    //   dateType: this.dateType,
+    //   refObjectId: this.refObjectId,
+    //   disableNextNavigation: false,
+    //   disablePrevNavigation: false,
+    //   index: newIndex,
+    // };
     // zip([
     //   this.filteredJournalEntries$,
     //   this.journalEntryFacadeService.getJournalEntryGroupedPagination(
@@ -263,23 +293,24 @@ export class BookingsReviewComponent implements OnInit {
     this.editBookingDialogRef.componentInstance.next
       .pipe(
         untilDestroyed(this),
-        tap(({ index }) => {
-          if (index === this.selectedPagination.pageSize - 1) {
-            this.journalEntryFacadeService.loadJournalEntries(
-              {
-                refObjectId,
-                statuses: this.filterStatus,
-                date,
-                dateType: this.dateType,
-                page: this.selectedPagination.currentPageNumber + 1,
-                size: this.selectedPagination.pageSize,
-              },
-              true,
-            );
-          }
+        tap(({ journalEntry }) => {
+          // console.warn('index', index);
+          // if (index === this.selectedPagination.pageSize - 1) {
+          //   this.journalEntryFacadeService.loadJournalEntries(
+          //     {
+          //       refObjectId,
+          //       statuses: this.filterStatus,
+          //       date,
+          //       dateType: this.dateType,
+          //       page: this.selectedPagination.currentPageNumber + 1,
+          //       size: this.selectedPagination.pageSize,
+          //     },
+          //     true,
+          //   );
+          // }
         }),
       )
-      .subscribe(({ id, isNext, index }) =>
+      .subscribe(({ id, isNext, journalEntry }) =>
         this.navigateJournalEntry(id, isNext, { refObjectId, date, dateType: this.dateType }),
       );
 
@@ -287,19 +318,19 @@ export class BookingsReviewComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         tap(({ index }) => {
-          if (index === 0) {
-            this.journalEntryFacadeService.loadJournalEntries(
-              {
-                refObjectId,
-                statuses: this.filterStatus,
-                date,
-                dateType: this.dateType,
-                page: this.selectedPagination.currentPageNumber - 1,
-                size: this.selectedPagination.pageSize,
-              },
-              true,
-            );
-          }
+          // if (index === 0) {
+          //   this.journalEntryFacadeService.loadJournalEntries(
+          //     {
+          //       refObjectId,
+          //       statuses: this.filterStatus,
+          //       date,
+          //       dateType: this.dateType,
+          //       page: this.selectedPagination.currentPageNumber - 1,
+          //       size: this.selectedPagination.pageSize,
+          //     },
+          //     true,
+          //   );
+          // }
         }),
       )
       .subscribe(({ id, isNext, index }) =>
@@ -446,5 +477,10 @@ export class BookingsReviewComponent implements OnInit {
       return dateToCheck >= new Date(startDate);
     }
     return true;
+  }
+
+  onChangeYear($event: number) {
+    this.selectedYear = $event.toString();
+    this.getMonths();
   }
 }
