@@ -40,6 +40,7 @@ export const JOURNAL_ENTRIES = gql`
             type
             status
             documentId
+            id
           }
           creditPositions {
             id
