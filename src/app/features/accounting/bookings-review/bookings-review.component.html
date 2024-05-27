@@ -11,17 +11,6 @@
           appearance="outline"
           (selectRefObject)="onSelectRefObject($event.id)">
         </do-ref-object-select-container>
-      <div class="outline-rounded-mat-mdc-form-field">
-      <mat-form-field class="date-field styled-field filter"
-                      appearance="outline" floatLabel="never" >
-        <mat-select (selectionChange)="getMonths($event.value)" [(ngModel)]="selectedYear"
-                    [placeholder]="'time.year' | translate">
-          <mat-option *ngFor="let year of YearsDropDown" [value]="year">
-            {{ year }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-        </div>
 
         <do-bookings-review-filter (filterStatus)="onFilterStatus($event, refObject?.selectedId)"></do-bookings-review-filter>
 
@@ -31,6 +20,12 @@
         (filterChange)="selectDateRange($event, refObject?.selectedId)"
         (dateTypeChange)="selectDateType($event)">
       </do-date-types>
+        <do-year-slider
+          [activeYear]="+selectedYear"
+          [isPrevBtnDisabled]="this.YearsDropDown[0] === selectedYear"
+          [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] === selectedYear"
+          (changeYear)="onChangeYear($event)">
+        </do-year-slider>
       </div>
     </div>
 

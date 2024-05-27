@@ -65,7 +65,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
-  @Output() public next = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
+  @Output() public next = new EventEmitter<{ id: number; isNext: boolean; journalEntry: JournalEntry }>();
 
   @Output() public prev = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
 
@@ -240,7 +240,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onNext(id: number): void {
-    this.next.emit({ id, isNext: true, index: this.editBookingDialogData.index });
+    this.next.emit({ id, isNext: true, journalEntry: this.editBookingDialogData.journalEntry });
   }
 
   public onPrev(id: number): void {
