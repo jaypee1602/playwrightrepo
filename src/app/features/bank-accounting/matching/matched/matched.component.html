@@ -1,13 +1,16 @@
 <div class="matched-wrapper">
   <do-month-tab-panel
+    *ngIf="(matchingFilterDates$ | async)?.length"
     [dateArray]="matchingFilterDates$ | async"
     (selectDateTab)="selectMonth($event)">
   </do-month-tab-panel>
-  <h5 translate>views.matching.matchingTab</h5>
-  <h6>
-    <span translate>views.transactions.dateOfPayment</span>:
-    {{selectedMatchedTab | localizedDate: 'MMMM yyyy'}}
-  </h6>
+  <ng-container *ngIf="(matchingFilterDates$ | async)?.length">
+    <h5 translate>views.matching.matchingTab</h5>
+    <h6>
+      <span translate>views.transactions.dateOfPayment</span>:
+      {{ selectedMatchedTab | localizedDate: 'MMMM yyyy' }}
+    </h6>
+  </ng-container>
   <do-matched-table
     [matchings]="matchings$ | async"
     [isMatchingsLoading]="isMatchingsLoading$ | async"
