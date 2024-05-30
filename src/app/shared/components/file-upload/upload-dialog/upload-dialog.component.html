@@ -36,8 +36,7 @@
   <div class="no-label-mt" translate>
     <mat-checkbox
       color="primary"
-      (change)="changePaid($event.checked)"
-      [disabled]="!selectedRefObject">
+      (change)="changePaid($event.checked)">
       {{ 'labels.Paid' | translate }}
     </mat-checkbox>
   </div>

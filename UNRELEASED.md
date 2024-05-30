@@ -25,3 +25,4 @@
 - fix: wrong due amount for reverse charge documents [WEB-639]
 - fix: matching: date tabs issue [WEB-617]
 - fix: close icon on document preview not properly clickable [WEB-636]
+- fix: workflow: "paid" check box is disabled on document upload modal [WEB-629]
