@@ -45,9 +45,9 @@
     *ngIf="paid"
     appearance="outline"
     [displayCashBooks]="true"
-    (selectPaymentAccount)="onSelectPaymentAccount($event)"
     [forceFloatLabel]="true"
     floatLabel="auto"
+    [formGroup]="paymentAccountForm"
     [limitByRefObject]="selectedRefObject?.id">
   </do-payment-method-select-container>
 </div>
