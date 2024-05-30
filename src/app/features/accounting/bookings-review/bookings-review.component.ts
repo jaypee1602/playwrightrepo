@@ -13,7 +13,7 @@ import {
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import { take } from 'rxjs/operators';
-import { JournalEntryFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { JournalEntryFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { UtilsService } from '@app/shared/services/local';
 import { Actions, ofType } from '@ngrx/effects';
@@ -77,7 +77,6 @@ export class BookingsReviewComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     private journalEntryFacadeService: JournalEntryFacadeService,
-    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private utilsService: UtilsService,
     private actions$: Actions,
     private journalEntriesGraphqlService: JournalEntriesGraphqlService,
@@ -128,9 +127,10 @@ export class BookingsReviewComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.clickedReview = true;
-    this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
-    this.bookingsReviewFilter.setActiveFilter('CREATED', false);
-    this.bookingsReviewFilter.setActiveFilter('REVIEWED', true);
+    // this.paymentInstanceApiService.
+    // this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
+    // this.bookingsReviewFilter.setActiveFilter('CREATED', false);
+    // this.bookingsReviewFilter.setActiveFilter('REVIEWED', true);
   }
 
   public onEditBooking({ journalEntry, index }, refObjectId: number, date): void {
