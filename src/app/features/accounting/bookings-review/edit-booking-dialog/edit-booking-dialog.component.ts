@@ -104,8 +104,6 @@ export class EditBookingDialogComponent implements OnInit {
         .getAllPaymentInstances()
         .pipe(untilDestroyed(this))
         .subscribe((paymentInstances) => {
-          this.editBookingDialogData.paymentInstances =
-            this.filterPaymentInstancesByDateType(paymentInstances);
           this.editBookingDialogData = {
             ...this.editBookingDialogData,
             paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
@@ -265,32 +263,34 @@ export class EditBookingDialogComponent implements OnInit {
     }
 
     if (this.deletedJournalEntries.length > 0) {
-      this.editBookingDialogData.paymentInstances.forEach((instance: PaymentInstance) => {
-        // If we select all positions to be removed
-        if (
-          instance.journalEntries.length === this.deletedJournalEntries.length &&
-          this.deletedJournalEntries.length > 1
-        ) {
-          this.deletedJournalEntries.forEach((entry: JournalEntry) => {
-            this.deletePymentInstanceJournalEntry(entry.id);
-          });
-          this.dialogRef.close();
-        }
-        // If we have multiple positions available and select many or one
-        else if (instance.journalEntries.length > 1) {
-          if (this.deletedJournalEntries.length > 1) {
+      this.editBookingDialogData.paymentInstances
+        .filter((instance) => instance.id === this.deletedJournalEntries[0].paymentInstanceId)
+        .forEach((instance: PaymentInstance) => {
+          // If we select all positions to be removed
+          if (
+            instance.journalEntries.length === this.deletedJournalEntries.length &&
+            this.deletedJournalEntries.length > 1
+          ) {
             this.deletedJournalEntries.forEach((entry: JournalEntry) => {
-              this.deletePymentInstance(entry.paymentInstanceId);
+              this.deletePymentInstanceJournalEntry(entry.id);
             });
-          } else {
-            this.deletePymentInstance(this.deletedJournalEntries[0].paymentInstanceId);
+            this.dialogRef.close();
           }
-          // If we only have one position available
-        } else {
-          this.deletePymentInstanceJournalEntry(this.deletedJournalEntries[0].id);
-          this.dialogRef.close();
-        }
-      });
+          // If we have multiple positions available and select many or one
+          else if (instance.journalEntries.length > 1) {
+            if (this.deletedJournalEntries.length > 1) {
+              this.deletedJournalEntries.forEach((entry: JournalEntry) => {
+                this.deletePymentInstance(entry.paymentInstanceId);
+              });
+            } else {
+              this.deletePymentInstance(this.deletedJournalEntries[0].paymentInstanceId);
+            }
+            // If we only have one position available
+          } else {
+            this.deletePymentInstanceJournalEntry(this.deletedJournalEntries[0].id);
+            this.dialogRef.close();
+          }
+        });
     }
   }
 
