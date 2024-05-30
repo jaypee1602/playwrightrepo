@@ -23,3 +23,4 @@
 - feat: fix: all expected journal entries are listed on the review page [WEB-623]
 - fix: booking review: editing doesn't support reverse charge [WEB-641]
 - fix: wrong due amount for reverse charge documents [WEB-639]
+- fix: matching: date tabs issue [WEB-617]
