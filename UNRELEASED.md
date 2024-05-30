@@ -26,3 +26,4 @@
 - fix: matching: date tabs issue [WEB-617]
 - fix: close icon on document preview not properly clickable [WEB-636]
 - fix: workflow: "paid" check box is disabled on document upload modal [WEB-629]
+- fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
