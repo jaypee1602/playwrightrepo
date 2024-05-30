@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Actions, ofType } from '@ngrx/effects';
-import { map, tap } from 'rxjs/operators';
 import { Matching, PaymentInstance } from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { distinctUntilChanged, filter, Observable, skip } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { InfoUnitSummaryService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
+import { ConfirmDialogService, InfoUnitSummaryService, RefObjectService } from '@app/shared/services/local';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { Observable, distinctUntilChanged, filter } from 'rxjs';
+import { map, tap } from 'rxjs/operators';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 
@@ -40,11 +40,14 @@ export class MatchedComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.onChangeRefObject();
     this.isMatchingsLoading$ = this.matchingFacadeService.isMatchingsLoading();
-    this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate();
   }
 
   public ngOnDestroy(): void {
     this.matchingFacadeService.clearMatchings();
+  }
+
+  private setMonthTabsForRefObject(refObjectId: number): void {
+    this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate(refObjectId);
   }
 
   public selectMonth(dateString: string): void {
@@ -90,12 +93,12 @@ export class MatchedComponent implements OnInit, OnDestroy {
   private onChangeRefObject(): void {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
-        skip(1),
         distinctUntilChanged(),
         filter((refObject: SelectedRefObject) => !!refObject?.nodeType),
         untilDestroyed(this),
       )
       .subscribe(({ id, selectedbankAccountIds }) => {
+        this.setMonthTabsForRefObject(id);
         const selectedAccountIds = selectedbankAccountIds as number[];
         this.selectedBankAccountId = selectedAccountIds?.length > 1 ? null : selectedbankAccountIds?.[0];
         this.matchings$ = this.getMatchings({

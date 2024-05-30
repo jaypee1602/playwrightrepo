@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Store } from '@ngrx/store';
+import { Matching, State, TransactionAssign } from '@app/shared/models';
 import { EntityActions } from '@app/store/entities';
-import { Matching, TransactionAssign, State } from '@app/shared/models';
-import { map, Observable } from 'rxjs';
-import { getFilteredTransaction, getTransactionAssignsAll } from '@app/store/entities/transactionAssigns';
 import { getFilteredMatching, getMatchingsAll, getMatchingsIsLoading } from '@app/store/entities/matchings';
+import { getFilteredTransaction, getTransactionAssignsAll } from '@app/store/entities/transactionAssigns';
+import { Store } from '@ngrx/store';
+import { Observable, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -36,10 +36,19 @@ export class MatchingFacadeService {
     return this.store.select(getMatchingsAll);
   }
 
-  public getMatchigsCreateDate(): Observable<Date[]> {
+  public getMatchigsCreateDate(refObjectId: number): Observable<Date[]> {
     return this.store
       .select(getMatchingsAll)
-      .pipe(map((matchings: Matching[]) => matchings?.map((matching) => new Date(matching?.created))));
+      .pipe(
+        map((matchings: Matching[]) =>
+          matchings
+            ?.filter(
+              (matching: Matching) =>
+                matching?.paymentInstances?.[0]?.journalEntries?.[0]?.refObjectId === refObjectId,
+            )
+            ?.map((matching: Matching) => new Date(matching?.created)),
+        ),
+      );
   }
 
   public getTransactionAssignCreateDate(): Observable<Date[]> {
