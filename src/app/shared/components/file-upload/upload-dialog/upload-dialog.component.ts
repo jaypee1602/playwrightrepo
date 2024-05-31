@@ -1,18 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import {
-  Category,
-  PaymentAccountType,
-  RefObject,
-  CashBook,
-  BankAccount,
-  UploadFileData,
-  FinancialAsset,
-} from '@app/shared/models';
-import { UploadService } from '@app/shared/services/local/upload.service';
-import { Observable } from 'rxjs';
+import { Category, FinancialAsset, RefObject, UploadFileData } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
+import { UploadService } from '@app/shared/services/local/upload.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Observable } from 'rxjs';
 import { UploadZoneComponent } from '../upload-zone/upload-zone.component';
 
 @UntilDestroy()
@@ -30,8 +23,6 @@ export class UploadDialogComponent implements OnInit {
 
   public filesState = [];
 
-  public paymentAccountId: number;
-
   public selectedCategory: Category;
 
   public selectedFinancialAsset: FinancialAsset;
@@ -39,8 +30,6 @@ export class UploadDialogComponent implements OnInit {
   public selectedRefObject: RefObject;
 
   public selectedSubCategoryName: string;
-
-  public paymentAccountType: PaymentAccountType;
 
   public uploadStates: Observable<UploadFileData>[];
 
@@ -50,11 +39,18 @@ export class UploadDialogComponent implements OnInit {
 
   public financialAssets$: Observable<FinancialAsset[]>;
 
+  public paymentAccountForm: FormGroup;
+
   constructor(
     private uploadService: UploadService,
     private financialAssetsApiService: FinancialAssetsApiService,
     public dialogRef: MatDialogRef<UploadDialogComponent>,
-  ) {}
+    private formBuilder: FormBuilder,
+  ) {
+    this.paymentAccountForm = this.formBuilder.group({
+      paymentAccount: null,
+    });
+  }
 
   public ngOnInit(): void {
     this.closeDialogListener();
@@ -62,8 +58,9 @@ export class UploadDialogComponent implements OnInit {
 
   public onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
+    this.paymentAccountForm.reset();
+
     if (!refObject) {
-      this.clearPaymentIds();
       this.clearFinancialAsset();
     } else {
       this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(this.selectedRefObject.id);
@@ -87,19 +84,6 @@ export class UploadDialogComponent implements OnInit {
     this.paid = paid;
   }
 
-  public onSelectPaymentAccount(account: CashBook | BankAccount): void {
-    this.checkAccount(account);
-  }
-
-  public checkAccount(account: CashBook | BankAccount): void {
-    if (account) {
-      this.paymentAccountId = account.id;
-      this.paymentAccountType = account.accountType;
-    } else {
-      this.clearPaymentIds();
-    }
-  }
-
   public uploadFiles(): void {
     this.filesState = this.uploadService.uploadFiles({
       files: this.files,
@@ -109,8 +93,8 @@ export class UploadDialogComponent implements OnInit {
         subCategory: this.selectedSubCategoryName,
         refObjectId: this.selectedRefObject?.id,
         paid: this.paid,
-        paymentAccountId: this.paymentAccountId,
-        paymentAccountType: this.paymentAccountType,
+        paymentAccountId: this.paymentAccountForm.get('paymentAccount').value?.id,
+        paymentAccountType: this.paymentAccountForm.get('paymentAccount').value?.type,
       },
     });
   }
@@ -119,11 +103,6 @@ export class UploadDialogComponent implements OnInit {
     this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
       this.dialogRef.close();
     });
-  }
-
-  private clearPaymentIds(): void {
-    this.paymentAccountId = null;
-    this.paymentAccountType = null;
   }
 
   private clearFinancialAsset(): void {
