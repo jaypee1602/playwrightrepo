@@ -56,14 +56,15 @@ export class BankAssignComponent implements OnInit {
         this.assignBankAccounts.emit();
       } else if (paymentAccounts?.length) {
         this.filteredPaymentAccounts = paymentAccounts?.filter((item) => !item.inUse);
-
-        this.accountsForm
-          .get('bankAccounts')
-          .setValue(
-            this.filteredPaymentAccounts.filter(
-              (account) => account.refObjectId === this.formWizardService.getRefObjectId(),
-            ),
-          );
+        if (this.formWizardService.getRefObjectId()) {
+          this.accountsForm
+            .get('bankAccounts')
+            .setValue(
+              this.filteredPaymentAccounts.filter(
+                (account) => account.refObjectId === this.formWizardService.getRefObjectId(),
+              ),
+            );
+        }
       }
     });
   }
