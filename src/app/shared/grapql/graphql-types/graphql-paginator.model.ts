@@ -9,6 +9,7 @@ export interface PageInfo {
 export interface PageChangeEmit {
   cursor?: string;
   pageType?: PageType;
+  selectJournalEntry?: boolean;
 }
 
 export enum PageType {

@@ -1,8 +1,18 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
 
 @Component({
   selector: 'do-booking-review-grid',
@@ -29,6 +39,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   @Output() public editBooking = new EventEmitter<{
     journalEntry: JournalEntry;
     index: number;
+    paginator: GraphqlPaginatorComponent;
   }>();
 
   @Output() public updateEditBookingDialog = new EventEmitter<{
@@ -39,6 +50,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
     page: number;
     size: number;
   }>();
+
+  @ViewChild('paginator') paginator: GraphqlPaginatorComponent;
 
   public isReviewed: boolean;
 
@@ -101,7 +114,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
 
   public onEditBooking(row: JournalEntry | JournalEntry[], index: number): void {
     const journalEntry = Array.isArray(row) ? row[0] : row;
-    this.editBooking.emit({ journalEntry, index });
+    this.editBooking.emit({ journalEntry, index, paginator: this.paginator });
   }
 
   public onUpdateEditBookingDialog(journalEntries: JournalEntry[]): void {
