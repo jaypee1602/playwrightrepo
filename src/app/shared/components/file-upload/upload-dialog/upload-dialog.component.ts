@@ -9,6 +9,7 @@ import {
   BankAccount,
   UploadFileData,
   FinancialAsset,
+  BankAccountType,
 } from '@app/shared/models';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { Observable } from 'rxjs';
@@ -49,6 +50,8 @@ export class UploadDialogComponent implements OnInit {
   public uploadZone = (files: File[]) => this.uploadZoneComponent.onSelectFiles(files);
 
   public financialAssets$: Observable<FinancialAsset[]>;
+
+  public bankAccountType = BankAccountType;
 
   constructor(
     private uploadService: UploadService,

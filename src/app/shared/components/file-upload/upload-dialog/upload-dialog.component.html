@@ -45,10 +45,11 @@
   <do-payment-method-select-container
     *ngIf="paid"
     appearance="outline"
-    [displayCashBooks]="true"
-    (selectPaymentAccount)="onSelectPaymentAccount($event)"
-    [forceFloatLabel]="true"
     floatLabel="auto"
+    [forceFloatLabel]="true"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)"
+    [filterPaymentAccountsBy]="[bankAccountType.SECURITY, bankAccountType.CREDIT_CARD]"
+    [displayCashBooks]="true"
     [limitByRefObject]="selectedRefObject?.id">
   </do-payment-method-select-container>
 </div>
@@ -64,7 +65,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'views.dialogues.uploadDialogue.upload' | translate"
+    [text]="'views.dialogues.uploadDialogue.upload' | translate"
     (buttonClickHandler)="uploadFiles()"
     [disabled]="!files || filesState?.length">
   </teal-button>
