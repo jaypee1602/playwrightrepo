@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Category, FinancialAsset, RefObject, UploadFileData } from '@app/shared/models';
+import { BankAccountType, Category, FinancialAsset, RefObject, UploadFileData } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -40,6 +40,8 @@ export class UploadDialogComponent implements OnInit {
   public financialAssets$: Observable<FinancialAsset[]>;
 
   public paymentAccountForm: FormGroup;
+
+  public bankAccountType = BankAccountType;
 
   constructor(
     private uploadService: UploadService,
