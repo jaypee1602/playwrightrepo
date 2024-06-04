@@ -27,6 +27,7 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
@@ -302,8 +303,11 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate, sourceType }) => {
+          .filter(({ preliminaryVatReturnDate, sourceType, paymentInstanceType }) => {
             if (sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+              return true;
+            }
+            if (paymentInstanceType === PaymentInstanceTypes.REGULAR) {
               return true;
             }
             if (preliminaryVatReturnDate) {
