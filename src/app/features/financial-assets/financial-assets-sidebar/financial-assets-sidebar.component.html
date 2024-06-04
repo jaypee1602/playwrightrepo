@@ -77,13 +77,22 @@
           [decimal]="true"
         ></do-number-input>
 
-        <do-number-input
-          formControlName="marketValue"
-          (change)="marketValueChange($event)"
-          class="full-width-field"
-          label="{{'financialAssets.marketValueEur' | translate}}"
-          [decimal]="true"
-        ></do-number-input>
+        <mat-form-field class="styled-field full-width" appearance="outline">
+          <mat-label>{{ 'financialAssets.marketValueEur' | translate }}</mat-label>
+          <input
+            matInput
+            doCommaToDecimal
+            maxInputValue
+            [maxValue]="limitInputMaxValue"
+            [minValue]="limitInputMinValue"
+            type="text"
+            inputmode="decimal"
+            formControlName="marketValue"
+            [decimal]="true"
+            [allowNegativeNumbers]="true"
+            (change)="marketValueChange($event)"
+          >
+        </mat-form-field>
 
         <!-- finAssetDocumentUpload start -->
         <div class="documents-upload">
