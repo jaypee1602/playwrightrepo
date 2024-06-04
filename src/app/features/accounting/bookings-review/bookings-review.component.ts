@@ -103,7 +103,7 @@ export class BookingsReviewComponent implements OnInit {
     )
       .pipe(debounceTime(500))
       .subscribe(() => {
-        this.onSelectRefObject(this.refObjectId);
+        this.getMonths(this.selectedYear, true);
       });
   }
 

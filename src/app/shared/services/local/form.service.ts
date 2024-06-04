@@ -822,6 +822,7 @@ export class FormService {
       belegfeld2,
       sourceType,
       paymentInstanceId,
+      paymentInstanceType: paymentInstance?.type,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
       isRecurring,
