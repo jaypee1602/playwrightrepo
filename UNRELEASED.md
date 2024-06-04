@@ -29,3 +29,4 @@
 - fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
 - fix: wizard: bank accounts are pre selected [WEB-500]
 - fix: workflow: extended view for contracts shows incorrect date [WEB-678]
+- feat: users can enter negative marketValues when creating financial assets [WEB-680]
