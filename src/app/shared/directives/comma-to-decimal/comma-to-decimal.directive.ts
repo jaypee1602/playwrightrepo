@@ -60,7 +60,7 @@ export class CommaToDecimalDirective implements OnDestroy {
     if (isNegativeAllowed) {
       if ((e.key !== '-' && this.isSpaceOrNan(e)) || (e.key === '-' && this.inputElement.value?.length)) {
         if (e.key === '-' && this.inputElement.value?.charAt(0) !== '-') {
-          this.inputElement.value = `'-'${this.inputElement.value?.replace(/-/g, '')}`;
+          this.inputElement.value = `-${this.inputElement.value?.replace(/-/g, '')}`;
         }
 
         e.preventDefault();
@@ -79,7 +79,7 @@ export class CommaToDecimalDirective implements OnDestroy {
     }
     if (this.inputElement.value.includes('-')) {
       this.setTimeOutRef = setTimeout(() => {
-        this.inputElement.value = `'-'${this.inputElement.value?.replace(/-/g, '')}`;
+        this.inputElement.value = `-${this.inputElement.value?.replace(/-/g, '')}`;
       });
     }
   }
