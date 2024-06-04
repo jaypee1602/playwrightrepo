@@ -3,6 +3,7 @@ import { NgControl } from '@angular/forms';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
+import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 
 const selector = 'do-number-input';
 
@@ -29,7 +30,7 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
   @Input() disabledControl: boolean;
 
   // limiting max value by default to 100 Billions ;)
-  @Input() maxValue = 100000000000;
+  @Input() maxValue = LIMIT_INPUT_MAX_VALUE;
 
   @Input() allowNegativeNumbers: boolean;
 
