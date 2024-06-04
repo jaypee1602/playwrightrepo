@@ -30,3 +30,4 @@
 - fix: wizard: bank accounts are pre selected [WEB-500]
 - fix: workflow: extended view for contracts shows incorrect date [WEB-678]
 - feat: users can enter negative marketValues when creating financial assets [WEB-680]
+- fix: workflow: bank accounts not displayed in Vorerfassung selection [WEB-497]
