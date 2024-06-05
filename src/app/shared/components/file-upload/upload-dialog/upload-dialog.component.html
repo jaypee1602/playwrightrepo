@@ -21,6 +21,7 @@
     [isEmptyValue]="true"
     (selectRefObject)="onSelectRefObject($event)"
     [forceFloatLabel]="true"
+    [formGroup]="uploadForm"
     floatLabel="auto"
   >
   </do-ref-object-select-container>
@@ -46,10 +47,11 @@
     appearance="outline"
     floatLabel="auto"
     [forceFloatLabel]="true"
-    [formGroup]="paymentAccountForm"
+    [formGroup]="uploadForm"
     [filterPaymentAccountsBy]="[bankAccountType.SECURITY, bankAccountType.CREDIT_CARD]"
     [displayCashBooks]="true"
-    [limitByRefObject]="selectedRefObject?.id">
+    [limitByRefObject]="selectedRefObjectId"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)">
   </do-payment-method-select-container>
 </div>
 <div mat-dialog-actions>
