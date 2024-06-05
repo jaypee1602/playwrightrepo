@@ -43,6 +43,7 @@
 
   <do-payment-method-select-container
     *ngIf="paid"
+    [disabled]="!selectedRefObject"
     appearance="outline"
     floatLabel="auto"
     [forceFloatLabel]="true"

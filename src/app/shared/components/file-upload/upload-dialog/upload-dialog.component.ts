@@ -96,7 +96,7 @@ export class UploadDialogComponent implements OnInit {
         refObjectId: this.selectedRefObject?.id,
         paid: this.paid,
         paymentAccountId: this.paymentAccountForm.get('paymentAccount').value?.id,
-        paymentAccountType: this.paymentAccountForm.get('paymentAccount').value?.type,
+        paymentAccountType: this.paymentAccountForm.get('paymentAccount').value?.accountType,
       },
     });
   }
