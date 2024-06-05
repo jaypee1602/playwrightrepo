@@ -101,7 +101,7 @@
       (focusout)="focusOut.emit()"
       [selectedValue]="paymentAccountObj"
       (selectPaymentAccount)="onSelectPaymentAccount($event)"
-      [filterPaymentAccountsBy]="[bankAccountType.SECURITY, bankAccountType.CREDIT_CARD]"
+      [filterPaymentAccountsBy]="[bankAccountType.CHECKING, bankAccountType.CREDIT_CARD]"
       [displayCashBooks]="true"
       [formGroup]="formGroup"
       [limitByRefObject]="formGroup.controls.refObjectId.value">

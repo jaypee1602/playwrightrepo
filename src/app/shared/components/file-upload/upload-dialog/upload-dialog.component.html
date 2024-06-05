@@ -48,7 +48,7 @@
     floatLabel="auto"
     [forceFloatLabel]="true"
     (selectPaymentAccount)="onSelectPaymentAccount($event)"
-    [filterPaymentAccountsBy]="[bankAccountType.SECURITY, bankAccountType.CREDIT_CARD]"
+    [filterPaymentAccountsBy]="[bankAccountType.CHECKING, bankAccountType.CREDIT_CARD]"
     [displayCashBooks]="true"
     [limitByRefObject]="selectedRefObject?.id">
   </do-payment-method-select-container>
