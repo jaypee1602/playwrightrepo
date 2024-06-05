@@ -1,7 +1,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: fit-content;
 
   .progress-bar-header {
     margin-bottom: 12px;
