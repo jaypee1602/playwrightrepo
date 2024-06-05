@@ -46,6 +46,10 @@ export class UploadDialogComponent implements OnInit {
 
   public uploadForm: FormGroup;
 
+  get selectedRefObjectId() {
+    return this.uploadForm.get('refObjectId').value;
+  }
+
   constructor(
     private uploadService: UploadService,
     private financialAssetsApiService: FinancialAssetsApiService,
@@ -69,9 +73,7 @@ export class UploadDialogComponent implements OnInit {
     if (!refObject) {
       this.clearFinancialAsset();
     } else {
-      this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(
-        this.uploadForm.get('refObjectId').value,
-      );
+      this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(this.selectedRefObjectId);
     }
     this.cdr.detectChanges();
   }
@@ -110,7 +112,7 @@ export class UploadDialogComponent implements OnInit {
         category: this.selectedCategory?.name,
         financialAssetId: this.selectedFinancialAsset?.id,
         subCategory: this.selectedSubCategoryName,
-        refObjectId: this.uploadForm.get('refObjectId').value,
+        refObjectId: this.selectedRefObjectId,
         paid: this.paid,
         paymentAccountId: this.uploadForm.get('paymentAccount').value?.id,
         paymentAccountType: this.uploadForm.get('paymentAccount').value?.accountType,
