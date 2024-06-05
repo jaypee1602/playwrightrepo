@@ -21,6 +21,7 @@
     [isEmptyValue]="true"
     (selectRefObject)="onSelectRefObject($event)"
     [forceFloatLabel]="true"
+    [formGroup]="uploadForm"
     floatLabel="auto"
   >
   </do-ref-object-select-container>
@@ -43,13 +44,13 @@
 
   <do-payment-method-select-container
     *ngIf="paid"
-    [disabled]="!selectedRefObject"
     appearance="outline"
     [displayCashBooks]="true"
     [forceFloatLabel]="true"
     floatLabel="auto"
-    [formGroup]="paymentAccountForm"
-    [limitByRefObject]="selectedRefObject?.id">
+    [formGroup]="uploadForm"
+    [limitByRefObject]="selectedRefObject?.id"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)">
   </do-payment-method-select-container>
 </div>
 <div mat-dialog-actions>
