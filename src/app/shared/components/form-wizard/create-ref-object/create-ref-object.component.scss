@@ -1,5 +1,6 @@
 :host {
-  height: 100%;
+  height: fit-content;
+  margin-bottom: 64px;
 }
 
 ul {
@@ -38,6 +39,12 @@ ul {
       font-family: 'EuclidSquareRegularWebS', sans-serif;
       text-align: center;
       margin-bottom: 16px;
+    }
+
+    form {
+      .title {
+        margin-top: 16px;
+      }
     }
 
     .description {

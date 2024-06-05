@@ -30,6 +30,12 @@
   .mdc-list {
     padding: 16px 0;
     background: transparent;
+    &:first-of-type {
+      border-radius: 4px 4px 0 0;
+    }
+    &:last-of-type {
+      border-radius: 0 0 4px 4px;
+    }
     &:hover {
       background: #f0f2f2;
     }
