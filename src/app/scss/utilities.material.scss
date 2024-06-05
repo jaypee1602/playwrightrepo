@@ -848,7 +848,7 @@ do-payment-instances-grid {
     text-align: start;
     font-size: 18px;
     padding: 0 !important;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
     &::before {
       height: 0;
@@ -974,7 +974,7 @@ do-payment-instances-grid {
 .in-dialog {
   .mat-mdc-form-field {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-      margin: 0 0 18px 30px !important;
+      margin: 8px 0 18px 30px !important;
       width: 92%;
     }
   }
