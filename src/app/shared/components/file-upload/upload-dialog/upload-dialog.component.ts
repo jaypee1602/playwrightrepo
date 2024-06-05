@@ -98,6 +98,9 @@ export class UploadDialogComponent implements OnInit {
 
   public changePaid(paid: boolean): void {
     this.paid = paid;
+    if (!paid) {
+      this.uploadForm.get('paymentAccount').reset();
+    }
   }
 
   public uploadFiles(): void {
