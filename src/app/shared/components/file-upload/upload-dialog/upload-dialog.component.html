@@ -48,7 +48,7 @@
     floatLabel="auto"
     [forceFloatLabel]="true"
     [formGroup]="uploadForm"
-    [filterPaymentAccountsBy]="[bankAccountType.SECURITY, bankAccountType.CREDIT_CARD]"
+    [filterPaymentAccountsBy]="[bankAccountType.CHECKING, bankAccountType.CREDIT_CARD]"
     [displayCashBooks]="true"
     [limitByRefObject]="selectedRefObjectId"
     (selectPaymentAccount)="onSelectPaymentAccount($event)">
