@@ -81,16 +81,13 @@
           <mat-label>{{ 'financialAssets.marketValueEur' | translate }}</mat-label>
           <input
             matInput
-            doCommaToDecimal
+            doRestrictInput
             maxInputValue
             [maxValue]="limitInputMaxValue"
             [minValue]="limitInputMinValue"
             type="text"
-            inputmode="decimal"
-            formControlName="marketValue"
-            [decimal]="true"
-            [allowNegativeNumbers]="true"
             (change)="marketValueChange($event)"
+            formControlName="marketValue"
           >
         </mat-form-field>
 
