@@ -84,6 +84,7 @@ export class EditBookingDialogComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
+    this.selectedDate = this.editBookingDialogData?.journalEntry?.[this.editBookingDialogData?.dateType];
     if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
         this.editBookingDialogData.journalEntry?.paymentInstance.documentId,

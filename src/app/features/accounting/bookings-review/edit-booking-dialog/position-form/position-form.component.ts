@@ -20,6 +20,7 @@ import {
   Account,
   Categories,
   CostCenter,
+  DateTypes,
   EditBookingDialogData,
   FormPosition,
   InformationUnit,
@@ -293,6 +294,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getPositions(journalEntries: JournalEntry[]) {
+    // Edit form: months tab show only selected month data
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries
@@ -303,23 +305,27 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate, sourceType, paymentInstanceType }) => {
-            if (sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+          .filter((journalEntry) => {
+            if (journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
               return true;
             }
-            if (paymentInstanceType === PaymentInstanceTypes.REGULAR) {
+            if (journalEntry.paymentInstanceType === PaymentInstanceTypes.REGULAR) {
               return true;
             }
-            if (preliminaryVatReturnDate) {
+            // if type is scheduled
+            if (this.editBookingDialogData.dateType === DateTypes.preliminaryVatReturnDate) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
-              const { year } = preliminaryVatReturnDate;
+              const { year } = journalEntry.preliminaryVatReturnDate;
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
-              const { month } = preliminaryVatReturnDate;
+              const { month } = journalEntry.preliminaryVatReturnDate;
               return year === this.selectedDate?.split('-')[0] && month === this.selectedDate.split('-')[1];
             }
-            return true;
+            return (
+              journalEntry[this.editBookingDialogData.dateType].substring(0, 7) ===
+              this.selectedDate.substring(0, 7)
+            );
           })
       : [];
   }
