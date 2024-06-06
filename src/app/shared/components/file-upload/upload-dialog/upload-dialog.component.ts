@@ -71,7 +71,7 @@ export class UploadDialogComponent implements OnInit {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
-    this.uploadForm.reset();
+    this.uploadForm?.get('paymentAccount').reset();
 
     if (!refObject) {
       this.clearFinancialAsset();
