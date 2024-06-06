@@ -2,24 +2,32 @@ import { Directive, HostListener } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
-  selector: '[doRestrictInput]'
+  selector: '[doRestrictInput]',
 })
 export class RestrictInputDirective {
   constructor(private control: NgControl) {}
 
   @HostListener('input', ['$event']) onInputChange(event: any) {
     const initialValue = this.control.value;
-    let value = event.target.value;
+    let { value } = event.target;
 
     // Replace Comma with dots and remove invalid characters
-    value = value.replace(/,/g, '.').replace(/[^0-9\.\-]+/g, '');
+    value = value.replace(/,/g, '.').replace(/[^0-9.-]+/g, '');
 
-    const dashCount = (value.match(/\-/g) || []).length;
-    const dotCount = (value.match(/\./g) || []).length;
+    const dashCount = (value.match(/-/g) || []).length;
+    const dotCount = (value.match(/./g) || []).length;
+
+    // Restrict starting with a dot
+    if (value.startsWith('.')) {
+      value = value.replace('.', '');
+    }
+
+    // Restrict writing dot after dash
+    value = value.replace(/-\./g, '-');
 
     // If more than one dash, remove the last one entered
     if (dashCount > 1) {
-      value = value.replace(/-(?=.*-)/, ''); // Remove the first dash
+      value = value.replace(/-(?=.*-)/, '');
     }
 
     // If more than one dot, remove all but the first
@@ -29,7 +37,7 @@ export class RestrictInputDirective {
 
     // If dash is not at the start, move it to the start
     if (value.indexOf('-') > 0) {
-      value = '-' + value.replace(/\-/g, '');
+      value = `${-value.replace(/-/g, '')}`;
     }
 
     // Only update the value if it has changed
