@@ -819,6 +819,7 @@ export class FormService {
       costCenter1Id,
       costCenter2Id,
       bookingNote,
+      bookingDate: entry.bookingDate,
       belegfeld2,
       sourceType,
       paymentInstanceId,
