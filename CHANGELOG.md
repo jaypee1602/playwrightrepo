@@ -29,6 +29,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: websockets pings are not working as expected [WEB-603]
 - fix: workflow: extended view for contracts shows incorrect date [WEB-678]
 - fix: the unit drop down on the user rights page is always empty [WEB-637]
+- fix: user rights: perf issues when fetching all user rights [WEB-632]
 
 
 ## [3.36.1] - 2024-05-02
