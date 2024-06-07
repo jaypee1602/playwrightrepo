@@ -1,10 +1,10 @@
-import { Directive, ElementRef, HostListener, Input, OnDestroy } from '@angular/core';
+import { Directive, ElementRef, HostListener, Input } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
   selector: '[doCommaToDecimal]',
 })
-export class CommaToDecimalDirective implements OnDestroy {
+export class CommaToDecimalDirective {
   private decimalCounter = 0;
 
   private navigationKeys = [
@@ -32,8 +32,6 @@ export class CommaToDecimalDirective implements OnDestroy {
 
   replaceRegExp: RegExp;
 
-  private setTimeOutRef = null;
-
   @Input() decimal = false;
 
   @Input() set allowNegativeNumbers(allowNegativeNumbers: boolean) {
@@ -57,12 +55,9 @@ export class CommaToDecimalDirective implements OnDestroy {
     }
 
     const isNegativeAllowed = this._allowNegativeNumbers;
-    if (isNegativeAllowed) {
-      if ((e.key !== '-' && this.isSpaceOrNan(e)) || (e.key === '-' && this.inputElement.value?.length)) {
-        if (e.key === '-' && this.inputElement.value?.charAt(0) !== '-') {
-          this.inputElement.value = `-${this.inputElement.value?.replace(/-/g, '')}`;
-        }
 
+    if (isNegativeAllowed) {
+      if (this.isSpaceOrNan(e) && !(e.key === '-' && this.inputElement.value === '')) {
         e.preventDefault();
       }
     } else if (this.isSpaceOrNan(e)) {
@@ -76,11 +71,6 @@ export class CommaToDecimalDirective implements OnDestroy {
       this.inputInsertText();
     } else if (!this.decimal && this.inputElement.value === '0' && !isNaN(Number(e.key))) {
       this.inputElement.value = '';
-    }
-    if (this.inputElement.value.includes('-')) {
-      this.setTimeOutRef = setTimeout(() => {
-        this.inputElement.value = `-${this.inputElement.value?.replace(/-/g, '')}`;
-      });
     }
   }
 
@@ -199,12 +189,6 @@ export class CommaToDecimalDirective implements OnDestroy {
     } else if (navigator.clipboard) {
       navigator.clipboard.writeText(inputData);
       document.execCommand('paste');
-    }
-  }
-
-  ngOnDestroy(): void {
-    if (this.setTimeOutRef) {
-      clearTimeout(this.setTimeOutRef);
     }
   }
 }
