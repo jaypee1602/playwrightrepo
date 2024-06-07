@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: close icon on document preview not properly clickable [WEB-636]
 - fix: workflow: 'paid' check box is disabled on document upload modal [WEB-629]
 - fix: wizard: bank accounts are pre selected [WEB-500]
+- fix: workflow: bank accounts not displayed in Vorerfassung selection [WEB-497]
 
 
 ## [3.36.1] - 2024-05-02

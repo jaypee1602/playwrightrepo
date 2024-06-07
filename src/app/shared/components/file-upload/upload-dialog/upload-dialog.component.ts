@@ -8,6 +8,7 @@ import {
   FinancialAsset,
   RefObject,
   UploadFileData,
+  BankAccountType,
 } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadService } from '@app/shared/services/local/upload.service';
@@ -49,6 +50,8 @@ export class UploadDialogComponent implements OnInit {
   get selectedRefObjectId() {
     return this.uploadForm.get('refObjectId').value;
   }
+
+  public bankAccountType = BankAccountType;
 
   constructor(
     private uploadService: UploadService,
