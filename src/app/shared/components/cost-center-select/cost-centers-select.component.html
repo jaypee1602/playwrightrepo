@@ -17,8 +17,7 @@
 
   <div [ngClass]="{'col-sm-12': financialAsset, 'col-sm-6': !financialAsset}">
     <mat-form-field class="styled-field full-width" appearance="outline">
-      <mat-label translate *ngIf="financialAsset">journalEntry.cost</mat-label>
-      <mat-label translate *ngIf="!financialAsset">journalEntry.cost2</mat-label>
+      <mat-label translate>journalEntry.cost2</mat-label>
       <mat-select libReactiveInput (selectionChange)="selectCost2($event.value)"
         [(value)]="selectedCost2Id"
         formControlName="costCenter2Id"
