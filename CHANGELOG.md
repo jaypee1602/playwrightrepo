@@ -31,6 +31,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: the unit drop down on the user rights page is always empty [WEB-637]
 - fix: user rights: perf issues when fetching all user rights [WEB-632]
 - fix: wrong due amount for reverse charge documents [WEB-639]
+- fix: matching: assign button issue on transaction filter [WEB-633]
 
 
 ## [3.36.1] - 2024-05-02

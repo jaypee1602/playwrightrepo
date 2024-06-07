@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { PaymentMethodSelectContainer } from '@app/shared/components/payment-method-select/payment-method-select.container';
 import { routesList } from '@app/shared/constants';
 import { BankAccount, CashBook, RefObject } from '@app/shared/models';
@@ -21,6 +21,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
     public matchingMediatorService: MatchingMediatorService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private router: Router,
+    private activatedRoute: ActivatedRoute,
   ) {}
 
   @ViewChild(PaymentMethodSelectContainer) public paymentMethodSelectContainer: PaymentMethodSelectContainer;
@@ -33,7 +34,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
         filter((ev) => ev instanceof NavigationEnd),
       )
       .subscribe(() => {
-        this.onChangeTabs();
+        if (!this.activatedRoute.snapshot.queryParamMap?.keys?.length) {
+          this.onChangeTabs();
+        }
       });
   }
 
