@@ -301,13 +301,13 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
         this.updateVatReturnDateForAllPositions();
       }
-    }
 
-    if (accounting?.serviceDateStart) {
-      this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
-    }
-    if (accounting?.serviceDateStart) {
-      this.prefillValue('serviceDateEnd', accounting?.serviceDateEnd, '', true);
+      if (accounting?.serviceDateStart) {
+        this.prefillValue('serviceDateStart', accounting?.serviceDateStart, '', true);
+      }
+      if (accounting?.serviceDateStart) {
+        this.prefillValue('serviceDateEnd', accounting?.serviceDateEnd, '', true);
+      }
     }
   }
 
