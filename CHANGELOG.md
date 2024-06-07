@@ -15,6 +15,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.37.0] - 2024-06-07
+### Added
+- feat: users can enter negative marketValues when creating financial assets [WEB-680]
+
 ### Fixed
 - fix: frontend calls wrong backend after login [WEB-643]
 - fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
