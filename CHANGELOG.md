@@ -37,6 +37,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: matching: assign button issue on transaction filter [WEB-633]
 - fix: granting admin permission to user sets wrong permissions to the user [WEB-621]
 
+### Dependency updates
+- update: npm packages
+
 
 ## [3.36.1] - 2024-05-02
 ### Fixed
