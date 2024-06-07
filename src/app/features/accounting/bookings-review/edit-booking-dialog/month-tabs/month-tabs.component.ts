@@ -35,11 +35,11 @@ export class MonthTabsComponent {
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
       this.paymentInstances?.every((position) => position?.type === this.paymentInstanceTypes.SCHEDULED);
     this.selectedJournalEntry = journalEntry;
+    const dateSubString = journalEntry[dateType]?.substring(0, 7);
     this.selectedPaymentInstance = paymentInstances.find(
       (item) => item.id === +journalEntry.paymentInstanceId,
     );
-    this.selectedIndex =
-      this.dates.indexOf(journalEntry[dateType]) >= 0 ? this.dates.indexOf(journalEntry[dateType]) : 0;
+    this.selectedIndex = this.dates.indexOf(dateSubString) >= 0 ? this.dates.indexOf(dateSubString) : 0;
   }
 
   @Output() public selectDateTab = new EventEmitter<{ date: string }>();
@@ -50,7 +50,7 @@ export class MonthTabsComponent {
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
     return this.getPaymentInstancesjournalEntries(paymentInstances)
-      ?.map((journalEntry: JournalEntry) => journalEntry[dateType])
+      ?.map((journalEntry: JournalEntry) => journalEntry[dateType].substring(0, 7))
       .filter((date: string) => date)
       .sort((a, b) => {
         const dateA = new Date(a).getTime();
