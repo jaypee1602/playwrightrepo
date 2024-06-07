@@ -14,14 +14,24 @@
       <mat-option [value]="null">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
-      <mat-option *ngFor="let account of _paymentAccounts" [value]="account"
-        [disabled]="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED">
-        <span>{{account.aliasName || account.name}}</span>
-        <mat-icon *ngIf="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED"
-          matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
-          help
-        </mat-icon>
-      </mat-option>
+      <ng-container *ngFor="let account of _paymentAccounts">
+        <div
+          *ngIf="account?.accountType === paymentAccountType.BANK_ACCOUNT && account?.status !== accountStatus.ACTIVATED; else standartOption"
+          class="option-wrapper"
+        >
+          <mat-icon matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
+            help
+          </mat-icon>
+          <mat-option [value]="account" disabled>
+            <span>{{ account.aliasName || account.name }}</span>
+          </mat-option>
+        </div>
+        <ng-template #standartOption>
+          <mat-option [value]="account">
+            <span>{{ account.aliasName || account.name }}</span>
+          </mat-option>
+        </ng-template>
+      </ng-container>
     </mat-select>
   </mat-form-field>
 </div>

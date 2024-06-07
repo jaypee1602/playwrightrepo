@@ -1,7 +1,15 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Category, FinancialAsset, RefObject, UploadFileData } from '@app/shared/models';
+import {
+  BankAccount,
+  BankAccountType,
+  CashBook,
+  Category,
+  FinancialAsset,
+  RefObject,
+  UploadFileData,
+} from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -27,8 +35,6 @@ export class UploadDialogComponent implements OnInit {
 
   public selectedFinancialAsset: FinancialAsset;
 
-  public selectedRefObject: RefObject;
-
   public selectedSubCategoryName: string;
 
   public uploadStates: Observable<UploadFileData>[];
@@ -39,16 +45,24 @@ export class UploadDialogComponent implements OnInit {
 
   public financialAssets$: Observable<FinancialAsset[]>;
 
-  public paymentAccountForm: FormGroup;
+  public uploadForm: FormGroup;
+
+  get selectedRefObjectId() {
+    return this.uploadForm.get('refObjectId').value;
+  }
+
+  public bankAccountType = BankAccountType;
 
   constructor(
     private uploadService: UploadService,
     private financialAssetsApiService: FinancialAssetsApiService,
     public dialogRef: MatDialogRef<UploadDialogComponent>,
     private formBuilder: FormBuilder,
+    private cdr: ChangeDetectorRef,
   ) {
-    this.paymentAccountForm = this.formBuilder.group({
+    this.uploadForm = this.formBuilder.group({
       paymentAccount: null,
+      refObjectId: null,
     });
   }
 
@@ -57,13 +71,20 @@ export class UploadDialogComponent implements OnInit {
   }
 
   public onSelectRefObject(refObject: RefObject): void {
-    this.selectedRefObject = refObject;
-    this.paymentAccountForm.reset();
+    this.uploadForm?.get('paymentAccount').reset();
 
     if (!refObject) {
       this.clearFinancialAsset();
     } else {
-      this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(this.selectedRefObject.id);
+      this.financialAssets$ = this.financialAssetsApiService.fetchFinancialAssets(this.selectedRefObjectId);
+    }
+    this.cdr.detectChanges();
+  }
+
+  public onSelectPaymentAccount(account: BankAccount | CashBook): void {
+    if (account?.refObjectId) {
+      this.uploadForm.get('refObjectId').setValue(account.refObjectId);
+      this.cdr.detectChanges();
     }
   }
 
@@ -82,6 +103,9 @@ export class UploadDialogComponent implements OnInit {
 
   public changePaid(paid: boolean): void {
     this.paid = paid;
+    if (!paid) {
+      this.uploadForm.get('paymentAccount').reset();
+    }
   }
 
   public uploadFiles(): void {
@@ -91,10 +115,10 @@ export class UploadDialogComponent implements OnInit {
         category: this.selectedCategory?.name,
         financialAssetId: this.selectedFinancialAsset?.id,
         subCategory: this.selectedSubCategoryName,
-        refObjectId: this.selectedRefObject?.id,
+        refObjectId: this.selectedRefObjectId,
         paid: this.paid,
-        paymentAccountId: this.paymentAccountForm.get('paymentAccount').value?.id,
-        paymentAccountType: this.paymentAccountForm.get('paymentAccount').value?.type,
+        paymentAccountId: this.uploadForm.get('paymentAccount').value?.id,
+        paymentAccountType: this.uploadForm.get('paymentAccount').value?.accountType,
       },
     });
   }
