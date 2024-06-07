@@ -32,6 +32,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: user rights: perf issues when fetching all user rights [WEB-632]
 - fix: wrong due amount for reverse charge documents [WEB-639]
 - fix: matching: assign button issue on transaction filter [WEB-633]
+- fix: granting admin permission to user sets wrong permissions to the user [WEB-621]
 
 
 ## [3.36.1] - 2024-05-02

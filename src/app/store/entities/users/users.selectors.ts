@@ -15,6 +15,11 @@ export const getUserRightsById = (id) =>
   createSelector(getUsersRights, (usersRights) => usersRights.find((userRight) => userRight.userId === id));
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
+export const selectUserRightsUpdatedSuccessfully = createSelector(
+  getUsersState,
+  (state) => state?.selectUserRightsUpdatedSuccessfully,
+);
+
 export const getUserEmailExists = ({ email, id }) =>
   createSelector(
     getUsersAll,
