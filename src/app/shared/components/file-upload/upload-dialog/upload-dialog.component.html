@@ -21,6 +21,7 @@
     [isEmptyValue]="true"
     (selectRefObject)="onSelectRefObject($event)"
     [forceFloatLabel]="true"
+    [formGroup]="uploadForm"
     floatLabel="auto"
   >
   </do-ref-object-select-container>
@@ -36,8 +37,7 @@
   <div class="no-label-mt" translate>
     <mat-checkbox
       color="primary"
-      (change)="changePaid($event.checked)"
-      [disabled]="!selectedRefObject">
+      (change)="changePaid($event.checked)">
       {{ 'labels.Paid' | translate }}
     </mat-checkbox>
   </div>
@@ -46,10 +46,11 @@
     *ngIf="paid"
     appearance="outline"
     [displayCashBooks]="true"
-    (selectPaymentAccount)="onSelectPaymentAccount($event)"
     [forceFloatLabel]="true"
     floatLabel="auto"
-    [limitByRefObject]="selectedRefObject?.id">
+    [formGroup]="uploadForm"
+    [limitByRefObject]="selectedRefObjectId"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)">
   </do-payment-method-select-container>
 </div>
 <div mat-dialog-actions>

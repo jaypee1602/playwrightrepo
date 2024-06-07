@@ -63,6 +63,8 @@ export class PaymentMethodSelectComponent implements OnChanges {
     if (refObjectId) {
       this.refObjectId = refObjectId;
       this.filterAccountsByRefObject();
+    } else {
+      this._paymentAccounts = this.originalPaymentAccounts;
     }
   }
 
