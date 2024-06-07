@@ -37,7 +37,7 @@
     "@angular/router": "^16.2.12",
     "@apollo/client": "^3.10.2",
     "@babel/traverse": "^7.24.5",
-    "@ngneat/until-destroy": "^10.0.0",
+    "@ngneat/until-destroy": "^9.2.3",
     "@ngrx/effects": "^16.3.0",
     "@ngrx/entity": "^16.3.0",
     "@ngrx/store": "^16.3.0",
