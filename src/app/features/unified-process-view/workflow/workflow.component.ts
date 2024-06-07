@@ -55,6 +55,7 @@ import { StepperComponent } from '@app/shared/components/stepper/stepper.compone
 import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { isMyUserAdmin } from '@app/store/my-user';
 
 @UntilDestroy()
 @Component({
@@ -136,6 +137,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   public financialAssets$: Observable<FinancialAsset[]> =
     this.financialAssetsFacadeService.getFinanceAssets();
 
+  private isMyUserAdmin$ = this.store.select(isMyUserAdmin);
+
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     [this._infoUnit] = infoUnits;
     this.manageFields(this._infoUnit);
@@ -198,13 +201,25 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private confirmDialogService: ConfirmDialogService,
     private route: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.currentRouter = [routesList.unifiedProcessView];
   }
 
   public ngOnInit() {
+    this.handleAdminRolesRights();
     this.setStepFromRoute();
+  }
+
+  private handleAdminRolesRights(): void {
+    this.isMyUserAdmin$.pipe(untilDestroyed(this)).subscribe((isAdmin) => {
+      if (isAdmin) {
+        this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+        this.setCompletedStepAccordingStatus(this._infoUnit?.status);
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   public ngAfterViewInit(): void {

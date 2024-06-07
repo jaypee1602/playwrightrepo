@@ -200,3 +200,5 @@ export const TAX_ACCOUNT_GROUP_ID_TO_LABEL = {
   [TaxAccountType.IG19]: 'IG Erw 19%',
   [TaxAccountType.IG7]: 'IG Erw 7%',
 };
+
+export const LIMIT_INPUT_MAX_VALUE = 100000000000;

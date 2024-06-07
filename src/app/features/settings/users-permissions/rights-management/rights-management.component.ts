@@ -11,7 +11,7 @@ import {
   UserRights,
   UserRole,
 } from '@app/shared/models';
-import { ConfirmDialogService } from '@app/shared/services/local';
+import { ConfirmDialogService, UserService } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import {
   UsersActions,
@@ -23,7 +23,7 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, Subject, map, takeUntil } from 'rxjs';
+import { Observable, Subject, filter, map, take, takeUntil } from 'rxjs';
 import { GrantUserAccessComponent } from './grant-user-access/grant-user-access.component';
 
 @UntilDestroy()
@@ -101,6 +101,7 @@ export class RightsManagementComponent implements OnInit {
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
+    private userService: UserService,
   ) {}
 
   ngOnInit(): void {
@@ -111,7 +112,7 @@ export class RightsManagementComponent implements OnInit {
         this.users = users;
         this.selectedUserId = this.users?.[0]?.id;
         if (users?.length) {
-          this.dispatchBatchUsersRightsLoad();
+          this.userService.fetchSingleUserRightsWithId(this.selectedUserId);
           this.usersSubscription$.next(true);
           this.usersSubscription$.unsubscribe();
         }
@@ -131,10 +132,6 @@ export class RightsManagementComponent implements OnInit {
     this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts) => {
       this.paymentAccounts = paymentAccounts;
     });
-  }
-
-  private dispatchBatchUsersRightsLoad(): void {
-    this.store.dispatch(UsersActions.BatchUsersRightsLoad());
   }
 
   public removePermissionsForUser(): void {
@@ -302,6 +299,20 @@ export class RightsManagementComponent implements OnInit {
   }
 
   public selectUser(id: number = null) {
+    if (id === this.selectedUserId) {
+      return;
+    }
+    this.userService
+      .selectUserRightsById(id)
+      .pipe(
+        untilDestroyed(this),
+        take(1),
+        filter((rights) => !rights),
+      )
+      .subscribe(() => {
+        this.userService.fetchSingleUserRightsWithId(id);
+      });
+
     this.selectedUserId = id;
   }
 

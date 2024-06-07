@@ -1195,7 +1195,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     userManagement: 'Nutzerverwaltung',
     userManagementDescription: `
       Erleichteren Sie die Verwaltung Ihres Vermögens und arbeiten Sie mit Ihren Partnern zusammen.
-      Fügen Sie alle Personen hinzu, die Sie bei der Arbeit unterstützen und Aufgaben üMEbernehmen.
+      Fügen Sie alle Personen hinzu, die Sie bei der Arbeit unterstützen und Aufgaben übernehmen.
     `,
     addUser: 'Nutzer hinzufügen',
     addedOn: 'Hinzugefügt am',
