@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: frontend calls wrong backend after login [WEB-643]
 - fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
+- fix: matching: date tabs issue [WEB-617]
 
 
 ## [3.36.1] - 2024-05-02
