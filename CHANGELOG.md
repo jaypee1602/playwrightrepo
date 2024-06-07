@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: bank accounts not displayed in Vorerfassung selection [WEB-497]
 - fix: workflow: cancel action on confirm-dialog doesn't work as expected [WEB-616]
 - fix: typo on user page [WEB-626]
+- fix: websockets pings are not working as expected [WEB-603]
 
 
 ## [3.36.1] - 2024-05-02
