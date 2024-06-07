@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: user rights: display of admin rights incorrect [WEB-580]
 - fix: close icon on document preview not properly clickable [WEB-636]
 - fix: workflow: 'paid' check box is disabled on document upload modal [WEB-629]
+- fix: wizard: bank accounts are pre selected [WEB-500]
 
 
 ## [3.36.1] - 2024-05-02
