@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.37.0] - 2024-06-07
+### Fixed
+- fix: frontend calls wrong backend after login [WEB-643]
+
+
 ## [3.36.1] - 2024-05-02
 ### Fixed
 - fix: regression issue for transactions page [WEB-628]
