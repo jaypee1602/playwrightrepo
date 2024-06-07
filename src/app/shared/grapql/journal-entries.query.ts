@@ -30,6 +30,7 @@ export const JOURNAL_ENTRIES = gql`
           importContainerId
           exportContainerId
           bookingNote
+          bookingDate
           belegfeld1
           belegfeld2
           taxDeductionQuota
