@@ -3,12 +3,12 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import {
   BankAccount,
-  BankAccountType,
   CashBook,
   Category,
   FinancialAsset,
   RefObject,
   UploadFileData,
+  BankAccountType,
 } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadService } from '@app/shared/services/local/upload.service';
