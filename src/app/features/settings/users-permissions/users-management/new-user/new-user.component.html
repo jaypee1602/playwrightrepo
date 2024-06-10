@@ -40,14 +40,14 @@
 
     <do-users-select-container *ngIf="!userInfo" class="custom-margin"
       appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
-      [selectedUserIds]="selectedUserId" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
+      [selectedUserIds]="selectedUserIdForRightsClone" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
     </do-users-select-container>
 
     <div class="admin-checkbox-wrapper">
       <mat-slide-toggle
         color="primary"
         [disabled]="userRightsLoadingState$ | async"
-        [checked]="editableUserIsAdmin || selectedUserIsAdmin"
+        [checked]="editableUserIsAdmin"
         (change)="toggleAdminRole()"
       >
         <span class="admin-title">{{ 'views.user.admin' | translate }}</span>
@@ -64,7 +64,7 @@
     <button
       mat-raised-button
       color="primary"
-      [disabled]="((!userForm.dirty || userForm.invalid || isEmailExist) && adminRoleNotChanged) ||
+      [disabled]="((!userForm.dirty || userForm.invalid || emailExists) && (!userInfo || adminRoleNotChanged)) ||
         (userService.isUserUpdateLoading$ | async) || (userRightsLoadingState$ | async)"
       (click)="confirmSave()"
     >

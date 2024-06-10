@@ -164,8 +164,10 @@
 
 .close-dialog-btn {
   position: absolute;
-  right: 16px;
-  top: 21px;
+  right: 22px;
+  top: 27px;
+  z-index: 1;
+  font-size: 24px;
   color: #657373;
   cursor: pointer;
 }

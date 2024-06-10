@@ -108,9 +108,9 @@
       </div>
     </div>
     <div class="total">
-      <div class="total-title" *ngIf="totalAmount">
+      <div class="total-title" *ngIf="totalDueAmount">
         <p translate>journalEntry.total<span>:</span></p>
-        <p>{{ totalAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
+        <p>{{ totalDueAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
       <button
@@ -121,8 +121,8 @@
         [disabled]="
           !(
             selectedBankAccount?.balance &&
-            totalAmount &&
-            selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalAmount
+            totalDueAmount &&
+            selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalDueAmount
           ) || isLoadingBankData || !allPartnerHasIBAN()
         "
         (click)="pay()"

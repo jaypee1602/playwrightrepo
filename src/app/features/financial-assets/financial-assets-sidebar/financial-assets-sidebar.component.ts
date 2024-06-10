@@ -1,5 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
   AttachedInformationUnit,
   Categories,
@@ -7,18 +8,18 @@ import {
   FinancialAssetType,
   FinancialAssetTypeEnum,
 } from '@app/shared/models';
-import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { UploadService } from '@app/shared/services/local/upload.service';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ConfirmDialogService, NotificationService } from '@app/shared/services/local';
-import { Actions, ofType } from '@ngrx/effects';
-import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { ConfirmDialogService, NotificationService } from '@app/shared/services/local';
+import { UploadService } from '@app/shared/services/local/upload.service';
+import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 // eslint-disable-next-line max-len
 import { FinancialAssetsImageCropperComponent } from '@app/features/financial-assets/financial-assets-image-cropper/financial-assets-image-cropper.component';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 
 @UntilDestroy()
 @Component({
@@ -32,6 +33,10 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
 
   private profilePictureName: string;
+
+  public readonly limitInputMaxValue = LIMIT_INPUT_MAX_VALUE;
+
+  public readonly limitInputMinValue = -LIMIT_INPUT_MAX_VALUE;
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
     this.selectedAsset = asset;

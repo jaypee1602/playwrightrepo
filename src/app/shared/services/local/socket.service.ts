@@ -30,6 +30,10 @@ export class SocketService {
     private formWizardService: FormWizardService,
   ) {}
 
+  setUpWSTopicTipe(): void {
+    this.rxStompService.watch('/topic/time').subscribe(() => {});
+  }
+
   setUpWSQueueWebform(): void {
     this.rxStompService.watch('/user/queue/webForm').subscribe((message: Message) => {
       try {

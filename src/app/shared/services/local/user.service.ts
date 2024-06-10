@@ -15,6 +15,7 @@ import {
   getUserRightsById,
   getUsersAll,
   getUsersIsLoading,
+  selectUserRightsUpdatedSuccessfully,
   userUpdateLoading,
 } from '@app/store/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
@@ -113,6 +114,10 @@ export class UserService {
 
   selectRightsLoadingState(): Observable<boolean> {
     return this.store.select(getRightsIsLoading);
+  }
+
+  selectUserRightsUpdatedSuccessfully(): Observable<boolean> {
+    return this.store.select(selectUserRightsUpdatedSuccessfully);
   }
 
   getUsersEmails(userIds: number[]): string {

@@ -23,24 +23,20 @@ import { combineLatest, filter, startWith, switchMap } from 'rxjs';
 export class NewUserComponent {
   public userForm: FormGroup;
 
-  private userPermissionsForm: FormGroup;
+  private userRightsForm: FormGroup;
 
-  public isEmailExist = false;
+  public emailExists = false;
 
-  public selectedUserId: number = null;
-
-  public editableUserRights: UserRights = {};
+  public selectedUserIdForRightsClone: number = null;
 
   public saveEditableUserRights: UserRights = {};
 
   public editableUserIsAdmin = false;
 
-  public selectedUserIsAdmin = false;
-
   public userRightsLoadingState$ = this.userService.selectRightsLoadingState();
 
   get adminRoleNotChanged(): boolean {
-    return JSON.stringify(this.saveEditableUserRights) === JSON.stringify(this.editableUserRights);
+    return JSON.stringify(this.saveEditableUserRights) === JSON.stringify(this.userRightsForm.value);
   }
 
   get email(): AbstractControl {
@@ -63,12 +59,15 @@ export class NewUserComponent {
       email: ['', [Validators.required, Validators.email]],
     });
 
-    this.userPermissionsForm = this.fb.group({
-      paymentAccountRights: [[]],
-      refObjectRights: [[]],
-      roles: [[UserRole.READ]],
-      userId: [null],
+    this.userRightsForm = this.fb.group({
+      refObjectRights: [[], { nonNullable: true }],
+      paymentAccountRights: [[], { nonNullable: true }],
+      roles: [[UserRole.READ], { nonNullable: true }],
+      owner: [false, { nonNullable: true }],
+      userId: [null, { nonNullable: true }],
     });
+
+    Object.assign(this.saveEditableUserRights, this.userRightsForm.value);
 
     this.processUserEdit();
 
@@ -79,7 +78,7 @@ export class NewUserComponent {
       .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists({ email, id }))))
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
-        this.isEmailExist = result;
+        this.emailExists = result;
       });
   }
 
@@ -102,16 +101,15 @@ export class NewUserComponent {
 
   private processCloningRights(userId: number): void {
     this.userApiService.getUserRights(userId).subscribe((userRights) => {
-      this.userPermissionsForm.patchValue(userRights);
-      this.selectedUserIsAdmin = userRights?.roles?.includes(UserRole.ADMIN);
+      this.processUserRights(userRights);
     });
   }
 
   private processUserRights(userRights: UserRights): void {
     Object.assign(this.saveEditableUserRights, userRights);
-    Object.assign(this.editableUserRights, userRights);
+    this.userRightsForm.patchValue(userRights);
 
-    this.editableUserIsAdmin = this.editableUserRights?.roles?.includes(UserRole.ADMIN);
+    this.editableUserIsAdmin = this.saveEditableUserRights?.roles?.includes(UserRole.ADMIN);
   }
 
   private fetchSingleUserRights(userId: number): void {
@@ -119,44 +117,38 @@ export class NewUserComponent {
   }
 
   public toggleAdminRole(): void {
-    const isForCloningRights = !this.saveEditableUserRights?.roles?.length;
-    const rolesSet = new Set<UserRole.ADMIN | UserRole.READ>(
-      isForCloningRights ? this.userPermissionsForm.value?.roles : this.editableUserRights?.roles,
-    );
+    const rolesSet = new Set<UserRole.ADMIN | UserRole.READ>(this.userRightsForm.get('roles').value);
 
     if (rolesSet.has(UserRole.ADMIN)) {
       rolesSet.delete(UserRole.ADMIN);
-      if (isForCloningRights && this.selectedUserIsAdmin) {
-        this.selectedUserId = null;
+
+      if (this.editableUserIsAdmin) {
+        this.selectedUserIdForRightsClone = null;
       }
     } else {
       rolesSet.add(UserRole.ADMIN);
     }
 
-    if (isForCloningRights) {
-      this.userPermissionsForm.get('roles').setValue(Array.from(rolesSet));
-    } else {
-      this.editableUserRights.roles = Array.from(rolesSet);
-    }
+    this.userRightsForm.get('roles').setValue(Array.from(rolesSet));
+    this.userRightsForm.markAsDirty();
   }
 
   selectUser(userId: number): void {
-    this.selectedUserId = userId;
-    this.userPermissionsForm.reset();
-    this.selectedUserIsAdmin = false;
+    this.selectedUserIdForRightsClone = userId;
+    this.userRightsForm.reset();
+    this.editableUserIsAdmin = false;
 
     if (userId) {
       this.processCloningRights(userId);
     }
   }
 
-  onResetForm(): void {
-    this.userForm.reset();
-    this.selectedUserId = null;
-  }
-
   confirmSave(): void {
-    if (!this.adminRoleNotChanged && !this.editableUserRights?.roles?.includes(UserRole.ADMIN)) {
+    if (
+      this.editableUserIsAdmin &&
+      !this.adminRoleNotChanged &&
+      !this.userRightsForm.get('roles')?.value.includes(UserRole.ADMIN)
+    ) {
       this.confirmDialogService
         .open(
           this.translateService.instant('views.user.removeAdminPermissionTitle'),
@@ -170,6 +162,8 @@ export class NewUserComponent {
           filter((confirm: boolean) => confirm),
         )
         .subscribe(() => {
+          this.userRightsForm.reset({ userId: this.saveEditableUserRights.userId });
+          this.userRightsForm.markAsDirty();
           this.save();
         });
     } else {
@@ -178,10 +172,12 @@ export class NewUserComponent {
   }
 
   save(): void {
-    this.userService.update({ ...this.userForm.value, userRightsDTO: this.userPermissionsForm.value });
+    if (this.userForm.dirty) {
+      this.userService.update({ ...this.userForm.value, userRightsDTO: this.userRightsForm.value });
+    }
 
-    if (this.userInfo) {
-      this.userService.updateUserRights(this.editableUserRights);
+    if (this.userInfo && this.userRightsForm.dirty) {
+      this.userService.updateUserRights(this.userRightsForm.value);
     }
   }
 }
