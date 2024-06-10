@@ -9,6 +9,7 @@ import * as fromStore from '@app/store';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { HttpClientModule } from '@angular/common/http';
 import { TenantSelectModule } from '@app/shared/components/tenant-select/tenant-select.module';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { NavigationComponent } from './navigation.component';
 import { ProfileComponent } from './profile/profile.component';
 import { TasksNotificationsComponent } from './tasks-notifications/tasks-notifications.component';
@@ -29,6 +30,7 @@ describe('NavigationComponent', () => {
       FileUploadModule,
       HttpClientModule,
       TenantSelectModule,
+      ApolloTestingModule,
     ],
   });
 

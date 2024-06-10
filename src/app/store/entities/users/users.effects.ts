@@ -54,7 +54,9 @@ export class UsersEffects {
       ofType(UsersActions.UpdateUserRights),
       switchMap(({ userRights }) =>
         this.usersApiService.updateUserRights(userRights).pipe(
-          map((rightsForUser: UserRights) => UsersActions.UpdateUserRightsSuccess({ rightsForUser })),
+          map((rightsForUser: UserRights) =>
+            UsersActions.UpdateUserRightsSuccess({ rightsForUser, userId: userRights.userId }),
+          ),
           catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
         ),
       ),

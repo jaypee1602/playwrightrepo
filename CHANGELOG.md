@@ -14,6 +14,33 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.37.0] - 2024-06-07
+### Added
+- feat: users can enter negative marketValues when creating financial assets [WEB-680]
+
+### Fixed
+- fix: frontend calls wrong backend after login [WEB-643]
+- fix: workflow: rename 'Kostenstelle' to 'Kostenstelle 2' [WEB-488]
+- fix: matching: date tabs issue [WEB-617]
+- fix: user rights: display of admin rights incorrect [WEB-580]
+- fix: close icon on document preview not properly clickable [WEB-636]
+- fix: workflow: 'paid' check box is disabled on document upload modal [WEB-629]
+- fix: wizard: bank accounts are pre selected [WEB-500]
+- fix: workflow: bank accounts not displayed in Vorerfassung selection [WEB-497]
+- fix: workflow: cancel action on confirm-dialog doesn't work as expected [WEB-616]
+- fix: typo on user page [WEB-626]
+- fix: websockets pings are not working as expected [WEB-603]
+- fix: workflow: extended view for contracts shows incorrect date [WEB-678]
+- fix: the unit drop down on the user rights page is always empty [WEB-637]
+- fix: user rights: perf issues when fetching all user rights [WEB-632]
+- fix: wrong due amount for reverse charge documents [WEB-639]
+- fix: matching: assign button issue on transaction filter [WEB-633]
+- fix: granting admin permission to user sets wrong permissions to the user [WEB-621]
+
+### Dependency updates
+- update: npm packages
+
+
 ## [3.36.1] - 2024-05-02
 ### Fixed
 - fix: regression issue for transactions page [WEB-628]

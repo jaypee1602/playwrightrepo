@@ -89,7 +89,7 @@ export const UpdateUserRights = createAction(
 
 export const UpdateUserRightsSuccess = createAction(
   '[Users API] Update User Rights Success',
-  props<{ rightsForUser: UserRights }>(),
+  props<{ rightsForUser: UserRights; userId: number }>(),
 );
 
 export const UpdateUserRightsFail = createAction(
