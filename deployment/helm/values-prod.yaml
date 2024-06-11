@@ -42,7 +42,7 @@ envVars:
   BACKEND_BASE_URL: FAKE_NOT_IN_USE
   BACKEND_API_VERSION: api/v1
   BACKEND_WS_BASE_NAME: wss://b
-  BACKEND_TELEMETRY_BASE_NAME: https://telemetry
+  TELEMETRY_URL: "https://telemetry.app.do24.eu/"
 
 service:
   type: NodePort
