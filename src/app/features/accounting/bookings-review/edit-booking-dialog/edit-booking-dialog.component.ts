@@ -275,7 +275,6 @@ export class EditBookingDialogComponent implements OnInit {
             this.deletedJournalEntries.forEach((entry: JournalEntry) => {
               this.deletePymentInstanceJournalEntry(entry.id);
             });
-            this.dialogRef.close();
           }
           // If we have multiple positions available and select many or one
           else if (instance.journalEntries.length > 1) {
@@ -289,7 +288,6 @@ export class EditBookingDialogComponent implements OnInit {
             // If we only have one position available
           } else {
             this.deletePymentInstanceJournalEntry(this.deletedJournalEntries[0].id);
-            this.dialogRef.close();
           }
         });
     }
