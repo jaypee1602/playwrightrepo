@@ -9,8 +9,6 @@ export function faroInitializer(oAuthService: OAuthService, faroService: FaroSer
     faroService.setTransportRef(oAuthService.getAccessToken());
 
     initializeFaro({
-      url: environment.api().telemetry,
-      apiKey: 'secret',
       app: {
         name: 'do24',
         version: '1.0.0',
