@@ -1,6 +1,7 @@
 import { FaroService } from '@app/shared/services/local/faro-service';
 import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
 import { OAuthService } from 'angular-oauth2-oidc';
+import { environment } from 'src/environments/environment';
 
 // eslint-disable-next-line @typescript-eslint/ban-types
 export function faroInitializer(oAuthService: OAuthService, faroService: FaroService): Function {
@@ -8,10 +9,10 @@ export function faroInitializer(oAuthService: OAuthService, faroService: FaroSer
     faroService.setTransportRef(oAuthService.getAccessToken());
 
     initializeFaro({
-      url: 'https://telemetry.stag.do24.eu/',
+      url: environment.api().telemetry,
       apiKey: 'secret',
       app: {
-        name: 'frontend',
+        name: 'do24',
         version: '1.0.0',
       },
       instrumentations: [
