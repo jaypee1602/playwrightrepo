@@ -32,6 +32,14 @@ const getWSUrl = () => {
   return env.API_URL || baseWSUrl + '/ws';
 };
 
+const getTelemetryUrl = () => {
+  const namespaceId = localStorage.getItem('tenant');
+  if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
+    baseWSUrl = wsBaseName + '-' + namespaceId + '.' + baseTLD;
+  }
+  return env.API_URL || baseWSUrl + '/telemetry';
+};
+
 export const environment = {
   production: true,
   // openTelemetryConfig: {
@@ -68,6 +76,7 @@ export const environment = {
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
+      telemetry: getTelemetryUrl(),
     };
   },
   keycloak: {
