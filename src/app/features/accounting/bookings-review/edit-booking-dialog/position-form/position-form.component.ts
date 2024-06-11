@@ -28,6 +28,7 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceStatusString,
   PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
@@ -128,6 +129,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       value: 'QUOTA',
     },
   ];
+
+  protected readonly PaymentInstanceStatusString = PaymentInstanceStatusString;
 
   constructor(
     formBuilder: FormBuilder,
