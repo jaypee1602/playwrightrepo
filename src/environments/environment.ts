@@ -10,7 +10,7 @@ const traceUrl = 'http://localhost:4318/v1/traces';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
-const telemetryBaseName = '${BACKEND_TELEMETRY_BASE_NAME}';
+const telemetryUrl = '${TELEMETRY_URL}';
 
 const getApiUrl = ()   => {
   const namespaceId = localStorage.getItem('tenant');
@@ -27,7 +27,7 @@ const getWSUrl = () => {
 };
 
 const getTelemetryUrl = () => {
-  return env.API_URL || telemetryBaseName + '.' + baseTLD;
+  return telemetryUrl;
 };
 
 export const environment = {
