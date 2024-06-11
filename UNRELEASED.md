@@ -10,3 +10,4 @@
 - feat: fix: all expected journal entries are listed on the review page [WEB-623]
 - fix: booking review: editing doesn't support reverse charge [WEB-641]
 - fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
+- feat: add grafana faro on project [graphana]

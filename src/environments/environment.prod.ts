@@ -2,11 +2,13 @@
 
 let baseUrl = '${BACKEND_BASE_URL}';
 let baseWSUrl = '${BACKEND_BASE_URL}';
+let baseTelemetryUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}';
 const traceUrl = '';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
+const telemetryBaseName = '${BACKEND_TELEMETRY_BASE_NAME}';
 
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
@@ -35,9 +37,9 @@ const getWSUrl = () => {
 const getTelemetryUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
   if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
-    baseWSUrl = wsBaseName + '-' + namespaceId + '.' + baseTLD;
+    baseTelemetryUrl = telemetryBaseName + '.' + baseTLD;
   }
-  return env.API_URL || baseWSUrl + '/telemetry';
+  return env.API_URL || baseTelemetryUrl;
 };
 
 export const environment = {
