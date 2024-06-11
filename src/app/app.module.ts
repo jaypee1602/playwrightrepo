@@ -1,30 +1,33 @@
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { NgModule } from '@angular/core';
+import { APP_INITIALIZER, ErrorHandler, NgModule } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { InMemoryCache } from '@apollo/client/core';
 import { AuthConfigModule } from '@app/auth/auth.module';
-import { NavigationModule } from '@app/shared/components/navigation/navigation.module';
-import { AdminGuard, AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
-import { ErrorsInterceptor } from '@app/shared/interceptors/errors.interceptor';
 import { DocumentsModule } from '@app/features/documents/documents.module';
 import { TenantsModule } from '@app/features/tenants/tenants.module';
-import { OAuthModule } from 'angular-oauth2-oidc';
-import { environment } from 'src/environments/environment';
+import { NavigationModule } from '@app/shared/components/navigation/navigation.module';
+import { AdminGuard, AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
 import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
-import { ApolloModule, APOLLO_OPTIONS } from 'apollo-angular';
+import { ErrorsInterceptor } from '@app/shared/interceptors/errors.interceptor';
+import { OAuthModule, OAuthService } from 'angular-oauth2-oidc';
+import { APOLLO_OPTIONS, ApolloModule } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
-import { InMemoryCache } from '@apollo/client/core';
+import { environment } from 'src/environments/environment';
+import { faroInitializer } from '../../faro-initializer';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { GlobalErrorHandler } from './auth/services/global-error-handler';
+import { DashboardModule } from './features/dashboard/dashboard.module';
+import { UnifiedProcessViewModule } from './features/unified-process-view/unifiedProcessView.module';
 import { FormWizardModule } from './shared/components/form-wizard/form-wizard.module';
-import { CoreModule } from './store/core.module';
 import { ManageHttpInterceptor } from './shared/interceptors/manage-http.interceptor';
 import { TokenInterceptor } from './shared/interceptors/token.interceptor';
 import { TracingIDInterceptor } from './shared/interceptors/tracingid.interceptor';
+import { FaroService } from './shared/services/local/faro-service';
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
-import { DashboardModule } from './features/dashboard/dashboard.module';
-import { UnifiedProcessViewModule } from './features/unified-process-view/unifiedProcessView.module';
+import { CoreModule } from './store/core.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -76,6 +79,16 @@ import { UnifiedProcessViewModule } from './features/unified-process-view/unifie
         };
       },
       deps: [HttpLink],
+    },
+    {
+      provide: APP_INITIALIZER,
+      useFactory: faroInitializer,
+      deps: [OAuthService, FaroService],
+      multi: true,
+    },
+    {
+      provide: ErrorHandler,
+      useClass: GlobalErrorHandler,
     },
   ],
   bootstrap: [AppComponent],

@@ -25,6 +25,10 @@ const getWSUrl = () => {
   return env.API_URL || `${wsBaseName}${baseTLD}/ws`;
 };
 
+const getTelemetryUrl = () => {
+  return env.API_URL || baseUrl + '/telemetry';
+};
+
 export const environment = {
   production: false,
   // openTelemetryConfig: {
@@ -65,6 +69,7 @@ export const environment = {
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
+      telemetry: getTelemetryUrl(),
     };
   },
   // Don't push changes to this variables
