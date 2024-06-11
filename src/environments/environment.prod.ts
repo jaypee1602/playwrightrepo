@@ -36,7 +36,7 @@ const getWSUrl = () => {
 
 const getTelemetryUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
-  if (baseWSUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
+  if (baseTelemetryUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
     baseTelemetryUrl = telemetryBaseName + '.' + baseTLD;
   }
   return env.API_URL || baseTelemetryUrl;
