@@ -5,7 +5,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute } from '@angular/router';
-import { FilterNames, FilterSelectNames, PaymentStatus, routesList } from '@app/shared/constants';
+import { FilterNames, FilterSelectNames, routesList } from '@app/shared/constants';
 import {
   InfoUnitStatusNumber,
   InfoUnitStatusString,
@@ -79,8 +79,6 @@ export class DocumentsGridComponent implements AfterViewInit {
   sortProperty;
 
   sortDirection;
-
-  public readonly paymentStatusTypes = PaymentStatus;
 
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
