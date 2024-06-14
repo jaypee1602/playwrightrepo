@@ -764,6 +764,11 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
         next: 'siguiente',
         list: 'Lista de resumen de reservas',
       },
+      redirectToUPVHeader: 'You are about to delete the last Payment Instance',
+      redirectToUPVText:
+        'Deleting the last payment instance ' +
+        'will move the document back into the workflow. It can then ' +
+        'be edited again or permanently deleted.',
     },
     tenants: {
       chooseWS: 'Por favor, elige un espacio de trabajo',

@@ -19,6 +19,8 @@ export class MonthTabsComponent {
 
   public selectedPaymentInstance: PaymentInstance;
 
+  public hasScheduledPaymentInstance: boolean;
+
   public selectedIndex: number;
 
   public paymentInstances: PaymentInstance[] = [];
@@ -38,6 +40,9 @@ export class MonthTabsComponent {
     const dateSubString = journalEntry[dateType]?.substring(0, 7);
     this.selectedPaymentInstance = paymentInstances.find(
       (item) => item.id === +journalEntry.paymentInstanceId,
+    );
+    this.hasScheduledPaymentInstance = paymentInstances.some(
+      (item) => item.type === this.paymentInstanceTypes.SCHEDULED,
     );
     this.selectedIndex = this.dates.indexOf(dateSubString) >= 0 ? this.dates.indexOf(dateSubString) : 0;
   }

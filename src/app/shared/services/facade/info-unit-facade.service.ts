@@ -48,6 +48,7 @@ export class InfoUnitFacadeService {
     max?: string,
     infoUnitId?: number | string,
     pageSize?: number,
+    step?: number,
   ): void {
     this.informationUnitsApiService
       .getPageByInfoUnitId(min, max, infoUnitId, pageSize)
@@ -55,6 +56,7 @@ export class InfoUnitFacadeService {
         this.router.navigate([routesList.unifiedProcessView], {
           queryParams: {
             page: response.pageNumber,
+            step,
             infoUnitId,
           },
           queryParamsHandling: 'merge',

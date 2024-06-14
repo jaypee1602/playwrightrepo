@@ -757,6 +757,11 @@ finances, and accounting straight away.`,
         next: 'next',
         list: 'Booking overview list',
       },
+      redirectToUPVHeader: 'You are about to delete the last Payment Instance',
+      redirectToUPVText:
+        'Deleting the last payment instance ' +
+        'will move the document back into the workflow. It can then ' +
+        'be edited again or permanently deleted.',
     },
     tenants: {
       chooseWS: 'Please choose a workspace',
