@@ -768,6 +768,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         next: 'Weiter',
         list: 'Buchungsübersichtsliste',
       },
+      redirectToUPVHeader: 'Löschen der letzten Position im Dokumen',
+      redirectToUPVText:
+        'Durch das Löschen der letzten Position wird das ' +
+        'Dokument zurück in den Workflow verschoben. Es kann anschließend neu ' +
+        'bearbeitet oder endgültig gelöscht werden.',
     },
     tenants: {
       chooseWS: 'Bitte wählen Sie einen Workspace aus',
