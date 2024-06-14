@@ -20,12 +20,29 @@ export interface Account {
   // value and label fields added for handling tax accounts percents
   value?: number;
   label?: string;
+  number?: number;
+  isBookable?: boolean;
+  isAutomatic?: boolean;
+  isCompatibleWithTxAssign?: boolean;
+  compatibleTaxScenarios?: CompatibleTaxScenarios;
+  accountGroupForEnterpriseUnit?: number;
+  accountGroupForPersonUnit?: number;
+  accountGroupForRealEstateUnit?: number;
+}
+
+export interface CompatibleTaxScenarios {
+  possibleTaxTypes: string[];
+  possibleVatTypes: string[];
+}
+
+export interface AccountsObject {
+  [key: string]: Account[];
 }
 
 export enum TaxAccountType {
-  '0%' = 'Keine',
   '19%' = '19%',
   '7%' = '7%',
+  NONE = 'keine',
   O0 = 'O_0',
   O7 = 'O_7',
   O19 = 'O_19',
@@ -33,6 +50,7 @@ export enum TaxAccountType {
   I7 = 'I_7',
   I19 = 'I_19',
   RC19 = 'I_RC_19',
+  RC7 = 'I_RC_7',
   IG19 = 'I_RC_ICA_19',
   IG7 = 'I_RC_ICA_7',
 }

@@ -4,7 +4,6 @@ import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
-  AccountService,
   InfoUnitService,
   NotificationService,
   RefObjectService,
@@ -36,6 +35,7 @@ import { UploadService } from '@app/shared/services/local/upload.service';
 import { getIsLoadingComments } from '@app/store/unified-process-view';
 import * as actions from '@app/store/unified-process-view';
 import { TranslateService } from '@ngx-translate/core';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 
 interface CustomEvent {
   returnValue: string;
@@ -79,7 +79,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   refObjects: RefObject[];
 
-  accounts: Account[];
+  accounts$: Observable<Account[]>;
 
   costCenters1$: Observable<CostCenter[]>;
 
@@ -105,13 +105,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private journalEntryService: JournalEntryService,
     private refObjectService: RefObjectService,
-    private accountService: AccountService,
     private route: ActivatedRoute,
     private router: Router,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private uploadService: UploadService,
     private translateService: TranslateService,
+    private bookingAccountService: BookingAccountService,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -231,16 +231,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.subscribedRefObjectId = refObjectId;
         this.refObjectTypeWasChanged = false;
 
-        this.accountService
-          .getBookingAccounts(refObjectId)
-          .pipe(
-            untilDestroyed(this),
-            takeWhile(() => this.subscribedRefObjectId === refObjectId),
-            filter((item) => !!item),
-          )
-          .subscribe((accounts) => {
-            this.accounts = [...accounts];
-          });
+        this.accounts$ = this.bookingAccountService.getAccountsForUnit(refObjectId);
       }
     }
   }

@@ -14,18 +14,13 @@ import {
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
-import {
-  AccountService,
-  FormService,
-  RefObjectService,
-  UtilsService,
-  BookingCalculationService,
-} from '@app/shared/services/local';
+import { AccountService, FormService, RefObjectService, UtilsService } from '@app/shared/services/local';
 import { AccountsSelectComponent } from '@app/shared/components/accounts-select/accounts-select.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
 import { distinctUntilChanged } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -72,6 +67,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   taxAccountGroupType = TaxAccountGroupType;
 
   taxGroupType: TaxAccountGroupType;
+
+  canUseVAT: boolean;
 
   prevTaxGroupType: TaxAccountGroupType;
 
@@ -187,11 +184,15 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   @Output() public savePaymentInstances = new EventEmitter<void>();
 
+  @Output() public taxTypeSubject$ = new BehaviorSubject<{ taxRate: string; vatType: string }>({
+    taxRate: '',
+    vatType: 'VAT_100',
+  });
+
   constructor(
     private formService: FormService,
     private refObjectService: RefObjectService,
     private accountService: AccountService,
-    private bookingCalculationService: BookingCalculationService,
     private translateService: TranslateService,
     private utilsService: UtilsService,
   ) {}
@@ -453,8 +454,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     }
   }
 
-  public changeTaxRate(id: string | number, index: number): void {
+  public changeTaxRate(id: TaxAccountType, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(index, id);
+    this.updateTaxTypeSubject('taxRate', id);
+    this.canUseVAT = id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0;
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
     const calculatedNetto = currency(betrag / (1 + value)).value;
@@ -472,6 +475,12 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setValue('netto', calculatedNetto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
+  }
+
+  private updateTaxTypeSubject(field: 'taxRate' | 'vatType', value: string | number) {
+    const currentValue = this.taxTypeSubject$.value;
+    const newValue = { ...currentValue, [field]: value };
+    this.taxTypeSubject$.next(newValue);
   }
 
   public handleTaxGroupType(value: string | number, i: number): void {
@@ -590,5 +599,9 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       null,
       this.formPositions.controls.at(positionIndex).get('preliminaryVatReturnDate'),
     );
+  }
+
+  public selectVatType(type: string): void {
+    this.updateTaxTypeSubject('vatType', type);
   }
 }
