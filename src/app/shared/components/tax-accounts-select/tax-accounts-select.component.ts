@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self } from '@angular/core';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
@@ -16,7 +16,7 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | nu
   selector,
   templateUrl: './tax-accounts-select.component.html',
 })
-export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
+export class TaxAccountsSelectComponent extends CustomFormControlBaseClass implements OnInit {
   taxAccounts = [];
 
   _refObjectType: NodeTypeIds;
@@ -55,6 +55,14 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     private accountService: AccountService,
   ) {
     super(_focusMonitor, _elementRef, ngControl);
+  }
+
+  ngOnInit() {
+    // Set the default value and emit selectionChange
+    if (this.taxAccounts.length > 0) {
+      this.val = this.taxAccounts[0].id;
+      this.selectAccount(this.val);
+    }
   }
 
   selectAccount(accountId: string | number): void {
