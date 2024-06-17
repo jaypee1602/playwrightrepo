@@ -19,6 +19,6 @@ export class BookingAccountService {
           unitId,
         },
       })
-      .valueChanges.pipe(map((result: any) => result.data.bookingAccountsForUnit));
+      .valueChanges.pipe(map((result: any) => result.data.bookingAccountsForUnit || []));
   }
 }
