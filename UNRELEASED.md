@@ -12,3 +12,4 @@
 - fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
 - feat: add grafana faro on project [graphana]
 - feat: fin assets: location, description and purchase date of FA [WEB-545]
+- feat: workflow: filter accounts by tax scenario [WEB-601]
