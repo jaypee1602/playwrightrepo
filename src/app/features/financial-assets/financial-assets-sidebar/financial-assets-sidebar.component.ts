@@ -19,13 +19,24 @@ import { TranslateService } from '@ngx-translate/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 // eslint-disable-next-line max-len
 import { FinancialAssetsImageCropperComponent } from '@app/features/financial-assets/financial-assets-image-cropper/financial-assets-image-cropper.component';
-import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
+import { DATE_FORMATS, LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
+import { datetime } from 'rrule';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
 
 @UntilDestroy()
 @Component({
   selector: 'do-financial-assets-sidebar',
   templateUrl: './financial-assets-sidebar.component.html',
   styleUrls: ['./financial-assets-sidebar.component.scss'],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
   profilePictureUrl: SafeUrl;
@@ -112,6 +123,9 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       refObjectId: [null, Validators.required],
       name: ['', Validators.required],
       type: [null, Validators.required],
+      acquisitionDate: [null],
+      acquisitionLocation: [null],
+      description: [null],
       marketValue: [null],
       acquisitionValue: [null, Validators.required],
     });
@@ -352,4 +366,5 @@ export class FinancialAssetsSidebarComponent implements OnInit {
         });
     }
   }
+  protected readonly datetime = datetime;
 }

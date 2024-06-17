@@ -1152,6 +1152,9 @@ finances, and accounting straight away.`,
     fileOverSizeMessage: 'The document exceeds the max. file size of 50MB',
     createdSuccess2: 'Asset successfully added and document uploaded!',
     createdSuccess1: 'Asset successfully added!',
+    location: 'Location',
+    purchaseDate: 'Purchase Date',
+    description: 'Description',
   },
   settings: {
     ariaLabels: {
