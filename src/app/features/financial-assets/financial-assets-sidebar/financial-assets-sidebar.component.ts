@@ -138,7 +138,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       .getFinAssetAfterUpdate()
       .pipe(untilDestroyed(this))
       .subscribe((asset) => {
-        console.log("UPDATE SUCCESS");
         if (asset?.id) {
           const uploadFilesObs = this.uploadService.uploadFiles({
             files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
@@ -270,7 +269,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       this.uploading = true;
     }
     if (this.selectedAsset) {
-      console.log(this.financialAssetForm.value);
       this.financialAssetsFacadeService.updateFinancialAsset(
         this.financialAssetForm.value,
         this.financialAssetForm.get('refObjectId').value,
@@ -368,10 +366,5 @@ export class FinancialAssetsSidebarComponent implements OnInit {
         });
     }
   }
-
-  changeDocumentDate(value: any) {
-    console.log(value);
-  }
-
   protected readonly datetime = datetime;
 }
