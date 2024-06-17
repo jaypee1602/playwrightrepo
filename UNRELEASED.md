@@ -11,3 +11,4 @@
 - fix: booking review: editing doesn't support reverse charge [WEB-641]
 - fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
 - feat: add grafana faro on project [graphana]
+- feat: fin assets: location, description and purchase date of FA [WEB-545]
