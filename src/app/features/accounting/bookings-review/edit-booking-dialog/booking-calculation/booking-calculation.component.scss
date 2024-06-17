@@ -13,10 +13,22 @@
 
   &-edit-info_sucess {
     background-color: #D8E5E5;
+    i {
+      float: left
+    }
+    p {
+      padding-left: 20px;
+    }
   }
 
   &-edit-info_warning {
     background-color: #E5B545;
+    i {
+      float: left
+    }
+    p {
+      padding-left: 20px;
+    }
   }
 
   &-info {
