@@ -366,5 +366,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
         });
     }
   }
+
   protected readonly datetime = datetime;
 }
