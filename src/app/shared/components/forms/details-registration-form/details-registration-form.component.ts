@@ -187,8 +187,8 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   @Output() public savePaymentInstances = new EventEmitter<void>();
 
   @Output() public taxTypeSubject$ = new BehaviorSubject<{ taxRate: string; vatType: string }>({
-    taxRate: '',
-    vatType: 'VAT_100',
+    taxRate: null,
+    vatType: null,
   });
 
   constructor(
@@ -458,8 +458,15 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public changeTaxRate(id: TaxAccountType, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(index, id);
-    this.updateTaxTypeSubject('taxRate', id);
+    const vatTypeControl = this.formPositions.at(index).get('vatType');
     this.canUseVAT = id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0;
+    if (this.canUseVAT && vatTypeControl.value === null) {
+      this.updateTaxTypeSubject({ taxRate: id, vatType: 'VAT_100' }, index);
+    } else if (this.canUseVAT) {
+      this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value }, index);
+    } else {
+      this.updateTaxTypeSubject({ taxRate: id, vatType: null }, index);
+    }
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
     const calculatedNetto = currency(betrag / (1 + value)).value;
@@ -479,9 +486,17 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     this.handleTaxGroupType(taxAccountId, index);
   }
 
-  private updateTaxTypeSubject(field: 'taxRate' | 'vatType', value: string | number) {
+  /**
+   * Updates the fields of the taxTypeSubject with new values.
+   * @param updates An object containing the fields to update with their new values.
+   */
+  private updateTaxTypeSubject(updates: { taxRate?: string; vatType?: string }, index: number) {
+    const vatTypeControl = this.formPositions.at(index).get('vatType');
+    if (updates.vatType !== vatTypeControl.value) {
+      vatTypeControl.setValue(updates.vatType);
+    }
     const currentValue = this.taxTypeSubject$.value;
-    const newValue = { ...currentValue, [field]: value };
+    const newValue = { ...currentValue, ...updates };
     this.taxTypeSubject$.next(newValue);
   }
 
@@ -603,7 +618,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     );
   }
 
-  public selectVatType(type: string): void {
-    this.updateTaxTypeSubject('vatType', type);
+  public selectVatType(type: string, index: number): void {
+    this.updateTaxTypeSubject({ vatType: type }, index);
   }
 }
