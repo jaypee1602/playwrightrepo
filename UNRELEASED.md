@@ -13,3 +13,4 @@
 - feat: add grafana faro on project [graphana]
 - feat: fin assets: location, description and purchase date of FA [WEB-545]
 - feat: workflow: filter accounts by tax scenario [WEB-601]
+- fix: bank import failure not translated [WEB-696]
