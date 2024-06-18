@@ -25,6 +25,7 @@ import * as paymentActions from '@app/store/entities/paymentInstance/paymentInst
 import * as journalEntryactions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { JournalEntriesGraphqlService } from '@app/shared/services/graphql/journal-entries.graphql.service';
 import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -84,6 +85,7 @@ export class BookingsReviewComponent implements OnInit {
     private actions$: Actions,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private journalEntriesGraphqlService: JournalEntriesGraphqlService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
   ) {}
 
   public ngOnInit(): void {
@@ -131,10 +133,12 @@ export class BookingsReviewComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.clickedReview = true;
-    // this.paymentInstanceApiService.
-    // this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
-    // this.bookingsReviewFilter.setActiveFilter('CREATED', false);
-    // this.bookingsReviewFilter.setActiveFilter('REVIEWED', true);
+    this.paymentInstanceGraphqlService
+      .toggleReviewStatus(journalEntries.map((item) => item.id.toString()))
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.getYears(true);
+      });
   }
 
   public onEditBooking({ journalEntry, index, paginator }, refObjectId: number, date): void {
