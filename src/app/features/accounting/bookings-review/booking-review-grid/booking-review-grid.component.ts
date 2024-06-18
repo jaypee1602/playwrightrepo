@@ -149,4 +149,14 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
       'costCenter',
     ];
   }
+
+  isPrevSame(i, journalEntry) {
+    if (i === 0) {
+      return false;
+    }
+
+    return (
+      this.bookingReviewTableData.journalEntries[i - 1].paymentInstanceId === journalEntry.paymentInstanceId
+    );
+  }
 }

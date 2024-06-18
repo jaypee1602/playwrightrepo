@@ -28,6 +28,7 @@ import {
 } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -85,6 +86,7 @@ export class EditBookingDialogComponent implements OnInit {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private paymentInstanceApiService: PaymentInstanceApiService,
     private informationUnitsApiService: InformationUnitsApiService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
   ) {}
 
   public ngOnInit(): void {
@@ -279,7 +281,13 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onReview(journalEntries: JournalEntry[]) {
-    this.review.emit(journalEntries);
+    this.paymentInstanceGraphqlService
+      .toggleReviewStatus([journalEntries[0].id.toString()])
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.loadPaymentInstances();
+        this.review.emit(journalEntries);
+      });
   }
 
   public onNext(id: number): void {
