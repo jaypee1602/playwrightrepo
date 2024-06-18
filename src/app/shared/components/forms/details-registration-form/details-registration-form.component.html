@@ -216,7 +216,7 @@
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
               formControlName="vatType"
-              (selectionChange)="selectVatType($event.value)">
+              (selectionChange)="selectVatType($event.value, i)">
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                 {{quota.name}}
               </mat-option>

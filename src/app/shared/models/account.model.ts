@@ -42,7 +42,7 @@ export interface AccountsObject {
 export enum TaxAccountType {
   '19%' = '19%',
   '7%' = '7%',
-  NONE = 'keine',
+  NONE = 'NONE',
   O0 = 'O_0',
   O7 = 'O_7',
   O19 = 'O_19',
