@@ -16,7 +16,7 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | nu
   selector,
   templateUrl: './tax-accounts-select.component.html',
 })
-export class TaxAccountsSelectComponent extends CustomFormControlBaseClass implements OnInit {
+export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   taxAccounts = [];
 
   _refObjectType: NodeTypeIds;
@@ -55,14 +55,6 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass imple
     private accountService: AccountService,
   ) {
     super(_focusMonitor, _elementRef, ngControl);
-  }
-
-  ngOnInit() {
-    // Set the default value and emit selectionChange
-    if (this.taxAccounts.length > 0) {
-      this.val = this.taxAccounts[0].id;
-      this.selectAccount(this.val);
-    }
   }
 
   selectAccount(accountId: string | number): void {
