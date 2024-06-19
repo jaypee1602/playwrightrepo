@@ -172,8 +172,6 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
     switch (taxTypes.taxRate) {
       case TaxAccountType.NONE:
-        filteredAccounts = accounts.filter((acc) => !acc.compatibleTaxScenarios);
-        break;
       case TaxAccountType.IO:
       case TaxAccountType.O0:
         filteredAccounts = accounts.filter((acc) =>
