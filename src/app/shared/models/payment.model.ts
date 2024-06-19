@@ -65,3 +65,9 @@ export enum PaymentInstanceStatusString {
   PARTIALLY_MATCHED = 'PARTIALLY_MATCHED',
   MATCHED = 'MATCHED',
 }
+
+export enum BookingReviewFilterStatus {
+  CREATED = 'CREATED',
+  REVIEWED = 'REVIEWED',
+  EXPORTED = 'EXPORTED',
+}
