@@ -137,6 +137,8 @@ export class BookingsReviewComponent implements OnInit {
       .toggleReviewStatus(journalEntries.map((item) => item.id.toString()))
       .pipe(untilDestroyed(this))
       .subscribe(() => {
+        this.bookingsReviewFilter.setActiveFilter('CREATED', false);
+        this.bookingsReviewFilter.setActiveFilter('REVIEWED', false);
         this.getYears(true);
       });
   }
