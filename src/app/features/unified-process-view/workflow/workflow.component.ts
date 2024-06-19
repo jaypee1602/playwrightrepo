@@ -328,12 +328,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.formGroup200.markAsUntouched();
     const accountingData = this.getAccountingData();
     const journalEntries = this.getJournalEntries(this.formGroup200);
-
-    // HOTFIX: if taxType is NONE set taxType to null, because the backend expects that in this case
-    const modifiedJournalEntries = journalEntries.value.map((entry) => {
-      return entry.taxType === 'NONE' ? { ...entry, taxType: null } : { ...entry };
-    });
-
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
 
@@ -342,7 +336,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
         ...this.infoUnit,
         ...accountingData,
       },
-      { ...journalEntries, value: modifiedJournalEntries },
+      journalEntries,
       partner,
       status,
       false,
