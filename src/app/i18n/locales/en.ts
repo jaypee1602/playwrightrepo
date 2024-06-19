@@ -1161,6 +1161,11 @@ finances, and accounting straight away.`,
     ariaLabels: {
       payApproveList: 'Payments for the approval list',
     },
+    scheduledPaymentDescription: {
+      part1: 'You can view completed bookings in',
+      part2: 'All Documents.',
+      part3: '',
+    },
   },
   sessions: {
     expired: 'Your session has expired...',

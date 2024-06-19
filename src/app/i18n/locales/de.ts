@@ -1175,6 +1175,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     ariaLabels: {
       payApproveList: 'Zahlungen für die Genehmigungsliste',
     },
+    scheduledPaymentDescription: {
+      part1: 'Abgeschlossene Buchungen können Sie in',
+      part2: 'Alle Dokumente',
+      part3: 'einsehen.',
+    },
   },
   sessions: {
     expired: 'Ihre Sitzung ist abgelaufen...',

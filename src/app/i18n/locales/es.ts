@@ -1167,6 +1167,11 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     ariaLabels: {
       payApproveList: 'Pagos de la lista de aprobación',
     },
+    scheduledPaymentDescription: {
+      part1: 'Abgeschlossene Buchungen können Sie in',
+      part2: 'Alle Dokumente',
+      part3: 'einsehen.',
+    },
   },
   sessions: {
     expired: 'Su sesión ha expirado...',
