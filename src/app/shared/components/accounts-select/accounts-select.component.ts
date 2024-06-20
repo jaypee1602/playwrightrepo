@@ -265,7 +265,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     const accountNumber = val[this.formControlName];
 
     if (accountNumber) {
-      const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber);
+      const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber.toString());
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.selectAccount.emit(selectedAccount);

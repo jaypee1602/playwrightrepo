@@ -1,7 +1,7 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } from '@angular/core';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { NgControl } from '@angular/forms';
+import { FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
 import { NodeTypeIds, TaxAccountGroupType } from '@app/shared/models';
 
@@ -16,14 +16,18 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | nu
   selector,
   templateUrl: './tax-accounts-select.component.html',
 })
-export class TaxAccountsSelectComponent extends CustomFormControlBaseClass implements OnInit {
+export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   taxAccounts = [];
 
   _refObjectType: NodeTypeIds;
 
   _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.INCOMING;
 
+  _formGroup: FormGroup;
+
   @Input() label = '';
+
+  @Input() formControlName: string;
 
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
@@ -35,8 +39,13 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass imple
     this.getTaxAccountsByType(this._taxGroupType);
   }
 
-  get taxGroupType(): TaxAccountGroupType {
-    return this._taxGroupType;
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+      this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
+        this.selectAccount(value);
+      });
+    }
   }
 
   @Output() taxAccountChange = new EventEmitter<number | string>();
@@ -55,14 +64,6 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass imple
     private accountService: AccountService,
   ) {
     super(_focusMonitor, _elementRef, ngControl);
-  }
-
-  ngOnInit() {
-    // Set the default value and emit selectionChange
-    if (this.taxAccounts.length > 0) {
-      this.val = this.taxAccounts[0].id;
-      this.selectAccount(this.val);
-    }
   }
 
   selectAccount(accountId: string | number): void {
