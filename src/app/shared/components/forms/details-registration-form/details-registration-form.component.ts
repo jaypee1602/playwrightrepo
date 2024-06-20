@@ -507,7 +507,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   private updateTaxTypeSubject(updates: { taxRate?: string; vatType?: string | null }, index?: number) {
     if (index !== undefined && index !== null) {
       const vatTypeControl = this.formPositions.at(index).get('vatType');
-      vatTypeControl.setValue(updates.vatType !== undefined ? updates.vatType : null);
+      vatTypeControl.setValue(updates.vatType ?? null);
     }
 
     const currentValue = this.taxTypeSubject.value;
