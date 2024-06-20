@@ -468,9 +468,16 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0,
     );
 
-    if (this.canUseVATSubject.value && (vatTypeControl.value === null || undefined)) {
+    if (
+      this.canUseVATSubject.value &&
+      (vatTypeControl.value === null || vatTypeControl.value === undefined)
+    ) {
       this.updateTaxTypeSubject({ taxRate: id, vatType: 'VAT_100' }, index);
-    } else if (this.canUseVATSubject.value && (vatTypeControl.value !== null || undefined)) {
+    } else if (
+      this.canUseVATSubject.value &&
+      vatTypeControl.value !== null &&
+      vatTypeControl.value !== undefined
+    ) {
       this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value });
     } else if (!this.canUseVATSubject.value && !id) {
       this.updateTaxTypeSubject({ taxRate: TaxAccountType.NONE, vatType: null }, index);
@@ -483,6 +490,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
     const calculatedNetto = currency(betrag / (1 + value)).value;
     const taxRateValue = currency(this.getTaxRate(index, id)?.value).value;
+
     if (
       netto &&
       this.isReversedChargeTaxAmount(this.formPositions.at(index).get('taxBookingAccountId').value)
@@ -495,6 +503,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
       this.setValue('ust', ustValue, index);
       this.setValue('netto', calculatedNetto, index);
     }
+
     this.handleTaxGroupType(taxAccountId, index);
   }
 
