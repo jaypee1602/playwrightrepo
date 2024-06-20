@@ -204,13 +204,19 @@
         <span translate>actions.edit</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">
-        <button
-          mat-icon-button
-          [disabled]="infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
-          (click)="onInfoUnitEditClick(infoUnit?.id)"
+        <div
+          class="edit-button-wrapper"
+          [ngClass]="{'cursor-not-allowed': infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED }"
         >
-          <i class="mi-edit"></i>
-        </button>
+          <button
+            mat-icon-button
+            [disabled]="infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
+            (click)="onInfoUnitEditClick(infoUnit?.id)"
+          >
+            <i class="mi-edit"></i>
+          </button>
+      </div>
+
       </td>
     </ng-container>
 
