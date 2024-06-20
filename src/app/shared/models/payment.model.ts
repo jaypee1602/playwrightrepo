@@ -66,6 +66,17 @@ export enum PaymentInstanceStatusString {
   MATCHED = 'MATCHED',
 }
 
+export enum PaymentInstanceStatusNumber {
+  CREATED,
+  SERVICE_VALIDATED,
+  PAYMENT_APPROVED,
+  IN_PAYMENT,
+  PAYMENT_FAILED,
+  PAID,
+  PARTIALLY_MATCHED,
+  MATCHED,
+}
+
 export enum BookingReviewFilterStatus {
   CREATED = 'CREATED',
   REVIEWED = 'REVIEWED',

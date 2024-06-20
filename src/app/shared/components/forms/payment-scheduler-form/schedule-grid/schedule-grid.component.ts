@@ -12,6 +12,7 @@ import {
   PaymentInstance,
   ScheduledPayment,
   InfoUnitStatusString,
+  PaymentInstanceStatusNumber,
 } from '@app/shared/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -157,7 +158,13 @@ export class ScheduleGridComponent {
   }
 
   initTable(scheduledPayments: ScheduledPayment[]): void {
-    this.dataSource = new MatTableDataSource<ScheduledPayment>(scheduledPayments);
+    const filteredSchedulePayments = scheduledPayments.filter(
+      (schedulePayement) =>
+        PaymentInstanceStatusNumber[schedulePayement.paymentInstanceStatus] <
+        PaymentInstanceStatusNumber.PAYMENT_APPROVED,
+    );
+
+    this.dataSource = new MatTableDataSource<ScheduledPayment>(filteredSchedulePayments);
   }
 
   cleanUpJournalEntry(entry: JournalEntry): Partial<JournalEntry> | null {
