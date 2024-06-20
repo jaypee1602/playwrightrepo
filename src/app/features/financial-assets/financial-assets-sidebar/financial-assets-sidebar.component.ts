@@ -23,6 +23,7 @@ import { DATE_FORMATS, LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 import { datetime } from 'rrule';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
 
 @UntilDestroy()
 @Component({
@@ -346,6 +347,19 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public countOverSizedFiles(): number {
     return this.documentsToUpload.filter((file) => this.isFileSizeOver(file.size, 50)).length;
+  }
+
+  onDateChange(event: MatDatepickerInputEvent<Date>) {
+    const acquisitionDateControl = this.financialAssetForm.get('acquisitionDate');
+    const selectedDate = new Date(event.value);
+
+    if (selectedDate) {
+      const year = selectedDate.getFullYear();
+      const month = `0${selectedDate.getMonth() + 1}`.slice(-2); // Add 1 to month because getMonth() is zero-based
+      const day = `0${selectedDate.getDate()}`.slice(-2);
+      const isoDateString = `${year}-${month}-${day}`;
+      acquisitionDateControl.setValue(isoDateString);
+    }
   }
 
   deleteImage() {
