@@ -3,7 +3,7 @@ import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/form
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { DATE_FORMATS, PaymentStatus, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
+import { DATE_FORMATS, REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
 import {
   Account,
   CostCenter,
