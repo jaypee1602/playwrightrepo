@@ -359,7 +359,7 @@ export class FormService {
       const currentVat =
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
-          : this.accountService.getTaxTypeById(vatType).value;
+          : this.accountService.getTaxTypeById(vatType)?.value;
       const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = this.calculateUStNumber(ust, betrag, netto);
       const ustFinal = this.calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber);

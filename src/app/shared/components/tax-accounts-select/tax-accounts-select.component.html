@@ -1,7 +1,6 @@
 <mat-form-field class="styled-field full-width" appearance="outline">
   <mat-label>{{ label }}</mat-label>
   <mat-select
-    (selectionChange)="selectAccount($event.value)"
     [disabled]="disabled"
     [required]="required"
     (blur)="onTouched()"

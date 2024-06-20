@@ -1,5 +1,15 @@
 import { gql } from 'apollo-angular';
 
+export const CHANGE_REVIEW_STATUS_MUTATION = gql`
+  mutation toggleReview($ids: [ID!]!) {
+    togglePaymentInstanceReview(ids: $ids) {
+      id
+      reviewedByUserId
+      reviewed
+    }
+  }
+`;
+
 export const PAYMENT_INSTANCES_QUERY = gql`
   query documentPis($input: PaymentInstanceSearchInput!) {
     paymentInstances(searchInput: $input) {

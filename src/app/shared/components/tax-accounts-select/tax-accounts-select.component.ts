@@ -1,7 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } from '@angular/core';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { NgControl } from '@angular/forms';
+import { FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
 import { NodeTypeIds, TaxAccountGroupType } from '@app/shared/models';
 
@@ -23,7 +23,11 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.INCOMING;
 
+  _formGroup: FormGroup;
+
   @Input() label = '';
+
+  @Input() formControlName: string;
 
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
@@ -35,8 +39,13 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     this.getTaxAccountsByType(this._taxGroupType);
   }
 
-  get taxGroupType(): TaxAccountGroupType {
-    return this._taxGroupType;
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+      this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
+        this.selectAccount(value);
+      });
+    }
   }
 
   @Output() taxAccountChange = new EventEmitter<number | string>();

@@ -22,6 +22,8 @@ import {
   TaxAccountType,
   TaxTypes,
   State,
+  AccountsObject,
+  AccountsGroup,
 } from '@app/shared/models';
 import {
   REF_OBJ_TO_ACCOUNT_GROUP_MAP,
@@ -267,25 +269,25 @@ export class AccountService {
     this.accountsDict$.next(this.accountsDict);
   }
 
-  groupAccounts(
-    refObjectType: string,
-    accounts: Account[],
-  ): { category: string; accounts: Account[]; $collapsed: boolean }[] {
+  groupAccounts(refObjectType: string, accounts: Account[]): AccountsGroup[] {
     const targetAccountGroup = REF_OBJ_TO_ACCOUNT_GROUP_MAP[refObjectType];
     const targetAccountGroupCaption = REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
-    const filteredAndSortedAccounts = accounts
-      .filter((account) => targetAccountGroupCaption && account[targetAccountGroupCaption])
-      .sort((a, b) => a[targetAccountGroup] - b[targetAccountGroup]);
 
-    // object with category name as keys
-    const groups = filteredAndSortedAccounts.reduce((result, curr) => {
-      // eslint-disable-next-line no-param-reassign
-      (result[curr[targetAccountGroupCaption]] = result[curr[targetAccountGroupCaption]] || []).push(curr);
-      return result;
-    }, {});
+    const filteredAndSortedAccounts: Account[] = accounts
+      .filter((account: Account) => targetAccountGroup && account[targetAccountGroup])
+      .sort((a: Account, b: Account) => a[targetAccountGroup] - b[targetAccountGroup]);
 
-    // add array format
-    return Object.keys(groups).map((category) => ({
+    const groups = filteredAndSortedAccounts.reduce((result: AccountsObject, curr: Account) => {
+      const accountGroupID = curr[targetAccountGroup];
+      const groupCaption = targetAccountGroupCaption[accountGroupID];
+
+      return {
+        ...result,
+        [groupCaption]: [...(result[groupCaption] || []), curr],
+      };
+    }, {} as AccountsObject);
+
+    return Object.keys(groups).map((category: string) => ({
       category,
       accounts: groups[category],
       $collapsed: true,
