@@ -32,4 +32,26 @@
   button + button {
     margin-left: 1em;
   }
+
+  & > h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #022624;
+  }
+
+  & > h4 {
+    font-size: 14px;
+    margin-bottom: 16px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #022624;
+    font-weight: 400;
+
+    & > a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
 }

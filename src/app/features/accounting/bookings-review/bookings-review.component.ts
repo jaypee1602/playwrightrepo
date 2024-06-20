@@ -11,6 +11,7 @@ import {
   Paging,
   DateTypesGraphQL,
   PaymentInstanceStatusString,
+  BookingReviewFilterStatus,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import {
@@ -134,10 +135,11 @@ export class BookingsReviewComponent implements OnInit {
   public onReview(journalEntries: JournalEntry[]): void {
     this.clickedReview = true;
     this.paymentInstanceGraphqlService
-      .toggleReviewStatus(journalEntries.map((item) => item.id.toString()))
+      .toggleReviewStatus(journalEntries.map((item) => item.paymentInstanceId.toString()))
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.getYears(true);
+        this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.CREATED, false);
+        this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.REVIEWED, true);
       });
   }
 

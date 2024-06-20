@@ -54,7 +54,9 @@ export class PaymentInstanceFacadeService {
 
   public getScheduledJournalEntriesByInfoUnitId(
     informationUnitId: number,
-  ): Observable<{ journalEntries: JournalEntryDTO[]; executionDateTime: string }[]> {
+  ): Observable<
+    { journalEntries: JournalEntryDTO[]; executionDateTime: string; paymentInstanceStatus: string }[]
+  > {
     return this.store.select(getSheduledJournalEntriesByInfoUnitId(informationUnitId));
   }
 

@@ -282,7 +282,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]) {
     this.paymentInstanceGraphqlService
-      .toggleReviewStatus([journalEntries[0].id.toString()])
+      .toggleReviewStatus([journalEntries[0].paymentInstanceId.toString()])
       .pipe(untilDestroyed(this))
       .subscribe(() => {
         this.loadPaymentInstances();
