@@ -461,19 +461,22 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   public changeTaxRate(id: TaxAccountType, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const vatTypeControl = this.formPositions.at(index).get('vatType');
+    const taxRateControl = this.formPositions.at(index).get('taxBookingAccountId');
     this.canUseVATSubject.next(
-      id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0,
+      id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0,
     );
-    console.log('useVAT', this.canUseVATSubject.value);
+
     if (this.canUseVATSubject.value && (vatTypeControl.value === null || undefined)) {
       this.updateTaxTypeSubject({ taxRate: id, vatType: 'VAT_100' }, index);
     } else if (this.canUseVATSubject.value && (vatTypeControl.value !== null || undefined)) {
       this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value });
+    } else if (!this.canUseVATSubject.value && !id) {
+      this.updateTaxTypeSubject({ taxRate: TaxAccountType.NONE, vatType: null }, index);
+      taxRateControl.setValue(TaxAccountType.NONE);
     } else {
       this.updateTaxTypeSubject({ taxRate: id, vatType: null }, index);
     }
 
-    console.log(this.taxTypeSubject.value);
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = currency(this.formPositions.at(index).get('betrag').value).value;
     const calculatedNetto = currency(betrag / (1 + value)).value;
@@ -494,23 +497,15 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   /**
-   * Updates the fields of the taxTypeSubject with new values.
+   * Updates the fields of the taxTypeSubject with new values and updates the vatType in the formControl if necessary.
+   * Updating vatType to null is necessary if we have taxRate of I_0, O_0 or NONE.
+   * If we had vatType null and select a taxRate which requires a vatType it sets it to VAT_100 by default.
    * @param updates An object containing the fields to update with their new values.
-   * @param index
    */
-  private updateTaxTypeSubject(
-    updates: { taxRate?: string; vatType?: string | null },
-    index?: number,
-    setDefault?: boolean,
-  ) {
+  private updateTaxTypeSubject(updates: { taxRate?: string; vatType?: string | null }, index?: number) {
     if (index !== undefined && index !== null) {
       const vatTypeControl = this.formPositions.at(index).get('vatType');
       vatTypeControl.setValue(updates.vatType !== undefined ? updates.vatType : null);
-    }
-
-    if (index !== undefined && index !== null && setDefault) {
-      const taxRateControl = this.formPositions.at(index).get('taxBookingAccountId');
-      taxRateControl.setValue(updates.taxRate);
     }
 
     const currentValue = this.taxTypeSubject.value;
@@ -638,6 +633,5 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public selectVatType(type: string, index: number): void {
     this.updateTaxTypeSubject({ vatType: type });
-    console.log(this.taxTypeSubject.value);
   }
 }
