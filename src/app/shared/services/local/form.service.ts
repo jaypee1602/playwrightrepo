@@ -54,7 +54,7 @@ export class FormService {
             : null,
       ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
-      taxBookingAccountId: [null],
+      taxBookingAccountId: ['NONE'],
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [null],
@@ -69,7 +69,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      vatType: ['VAT_100'],
+      vatType: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
