@@ -115,9 +115,19 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public updatePymentInstance(paymentInstanceId: number, journalEntries, isbookingsReview?: boolean): void {
+  public updatePymentInstance(
+    paymentInstanceId: number,
+    journalEntries,
+    isbookingsReview?: boolean,
+    dontFetchPaymentInstances?: boolean,
+  ): void {
     this.store.dispatch(
-      PaymentInstanceActions.UpdatePaymentInstance({ paymentInstanceId, journalEntries, isbookingsReview }),
+      PaymentInstanceActions.UpdatePaymentInstance({
+        paymentInstanceId,
+        journalEntries,
+        isbookingsReview,
+        dontFetchPaymentInstances,
+      }),
     );
   }
 
