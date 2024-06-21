@@ -23,7 +23,8 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.socketService.setUpWSTopicActionItems();
-    this.socketService.setUpWSQueueWebform();
+    // comment for testing..
+    // this.socketService.setUpWSQueueWebform();
     this.socketService.setUpWSQueueRenewBankLogin();
     this.socketService.setUpWSTopicBankImport();
     this.socketService.setUpWSTopicTipe();
