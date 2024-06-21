@@ -138,7 +138,7 @@ export class PaymentInstanceEffects {
   updatePaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdatePaymentInstance),
-      switchMap(({ paymentInstanceId, journalEntries, isbookingsReview }) =>
+      switchMap(({ paymentInstanceId, journalEntries, isbookingsReview, dontFetchPaymentInstances }) =>
         of({ paymentInstanceId, journalEntries }).pipe(
           withLatestFrom(this.paymentInstanceFacadeService.getPaymentInstanceById(paymentInstanceId)),
           switchMap(([, data]) => {
@@ -154,6 +154,7 @@ export class PaymentInstanceEffects {
                 paymentInstanceAction.UpdatePaymentInstanceSuccess({
                   paymentInstance,
                   successMessage: this.translate.instant('views.notifications.paymentInstances.updated'),
+                  dontFetchPaymentInstances,
                 }),
               ),
               catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
@@ -167,9 +168,11 @@ export class PaymentInstanceEffects {
   updatePaymentsWithJournalEntry = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdatePaymentInstanceSuccess),
-      map(({ paymentInstance }) =>
+      map(({ paymentInstance, dontFetchPaymentInstances }) =>
         JournalEntriesActions.UpdateJournalEntriesSuccess({
           journalEntries: paymentInstance.journalEntries,
+          successMessage: null,
+          dontFetchPaymentInstances,
         }),
       ),
     ),
