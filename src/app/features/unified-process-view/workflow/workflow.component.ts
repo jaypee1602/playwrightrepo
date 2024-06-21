@@ -340,6 +340,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       partner,
       status,
       false,
+      false,
+      true,
     );
   }
 
