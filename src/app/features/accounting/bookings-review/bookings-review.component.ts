@@ -247,9 +247,10 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   private editBookingDialogRefCallbacks(refObjectId, date, paginator): void {
-    this.editBookingDialogRef.componentInstance.review
-      .pipe(untilDestroyed(this))
-      .subscribe((journalEntries: JournalEntry[]) => this.onReview(journalEntries));
+    this.editBookingDialogRef.componentInstance.review.pipe(untilDestroyed(this)).subscribe(() => {
+      this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.CREATED, false);
+      this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.REVIEWED, true);
+    });
 
     this.editBookingDialogRef.componentInstance.next
       .pipe(untilDestroyed(this))
