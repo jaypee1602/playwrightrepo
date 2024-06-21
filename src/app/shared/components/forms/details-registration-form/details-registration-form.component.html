@@ -25,7 +25,7 @@
                 [isLoading]="isLoading"
                 [accounts]="accounts"
                 [groupAccountsByRefObjectType]="refObjectType"
-                [taxTypes]="taxTypes$ | async"
+                [taxTypes]="taxTypes$[i] | async"
                 label="{{'journalEntry.account' | translate}}*"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-accounts-select>
@@ -213,7 +213,7 @@
             </div>
           </div>
         </div>
-        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && canUseVAT$ | async" class="quota-line">
+        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && canUseVAT$[i] | async" class="quota-line">
           <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
