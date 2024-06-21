@@ -81,14 +81,12 @@
           <mat-label>{{ 'financialAssets.purchaseDate' | translate }}</mat-label>
           <input
             matInput
-            [matDatepicker]="documentDatePicker"
+            [matDatepicker]="acquisitionDatePicker"
+            formControlName="acquisitionDate"
             placeholder="tt.mm.jjjj"
-            formControlName="acquisitionDate">
-          <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
-          <mat-datepicker
-            [startAt]=""
-            #documentDatePicker>
-          </mat-datepicker>
+            (dateChange)="onDateChange($event)">
+          <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #acquisitionDatePicker></mat-datepicker>
         </mat-form-field>
 
         <mat-form-field class="styled-field full-width divider-below" appearance="outline">

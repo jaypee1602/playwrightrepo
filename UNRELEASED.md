@@ -14,4 +14,6 @@
 - feat: fin assets: location, description and purchase date of FA [WEB-545]
 - feat: workflow: filter accounts by tax scenario [WEB-601]
 - fix: workflow should only show JE with source type UPV [WEB-690]
-
+- feat: design: mouse cursor to pointer for clickable Icon Buttons [WEB-683]
+- fix: workflow: PI details are not displayed after update a PI or add another PI [WEB-704]
+- fix: open bank wizard instead of finapi [WEB-595]
