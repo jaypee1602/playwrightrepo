@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.37.1] - 2024-06-18
+### Fixed
+- fix: bank import failure not translated [WEB-696]
+
+
 ## [3.37.0] - 2024-06-07
 ### Added
 - feat: users can enter negative marketValues when creating financial assets [WEB-680]
