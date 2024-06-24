@@ -244,9 +244,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       return existingCanUseVAT[index] !== undefined
         ? existingCanUseVAT[index]
         : taxRate &&
-        taxRate !== TaxAccountType.NONE &&
-        taxRate !== TaxAccountType.IO &&
-        taxRate !== TaxAccountType.O0;
+            taxRate !== TaxAccountType.NONE &&
+            taxRate !== TaxAccountType.IO &&
+            taxRate !== TaxAccountType.O0;
     });
 
     this.taxTypeSubject.next(taxTypes);
@@ -509,8 +509,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     canUseVAT[index] =
       id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0;
     this.canUseVATSubject.next(canUseVAT);
-
-    console.log("CanUseVAT", canUseVAT);
 
     switch (true) {
       case canUseVAT[index] && (vatTypeControl.value === null || vatTypeControl.value === undefined):
