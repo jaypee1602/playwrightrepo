@@ -241,11 +241,12 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
     const canUseVAT = this.formPositions.controls.map((control, index) => {
       const taxRate = control.get('taxBookingAccountId')?.value;
-      return existingCanUseVAT[index] ?? (
-        taxRate &&
-        taxRate !== TaxAccountType.NONE &&
-        taxRate !== TaxAccountType.IO &&
-        taxRate !== TaxAccountType.O0
+      return (
+        existingCanUseVAT[index] ??
+        (taxRate &&
+          taxRate !== TaxAccountType.NONE &&
+          taxRate !== TaxAccountType.IO &&
+          taxRate !== TaxAccountType.O0)
       );
     });
 
