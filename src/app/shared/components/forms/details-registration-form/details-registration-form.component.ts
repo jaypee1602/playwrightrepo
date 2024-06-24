@@ -571,7 +571,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
         ? TaxAccountGroupType.INCOMING
         : TaxAccountGroupType.OUTGOING;
       if (currTaxGroupType !== this.prevTaxGroupType) {
-        this.setFieldsAfterTaxTypeChange(i);
+        this.formPositions.controls.forEach((item, index) => {
+          this.setFieldsAfterTaxTypeChange(index);
+        });
       }
       this.prevTaxGroupType = currTaxGroupType;
     }
