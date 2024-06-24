@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ViewChild,
+} from '@angular/core';
 import { AbstractControl, FormArray, FormGroup, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatCheckboxChange } from '@angular/material/checkbox';
@@ -36,7 +45,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class DetailsRegistrationFormComponent implements OnChanges {
+export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   isDisabled = false;
 
   taxAccountType = TaxAccountType;
@@ -97,16 +106,15 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public readonly paymentStatusTypes = PaymentStatus;
 
-  private taxTypeSubject = new BehaviorSubject<{ taxRate: string; vatType: string }>({
-    taxRate: null,
-    vatType: null,
-  });
+  private taxTypeSubject: BehaviorSubject<{ taxRate: string; vatType: string }[]> = new BehaviorSubject<
+    { taxRate: string; vatType: string }[]
+  >([]);
 
-  private canUseVATSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+  private canUseVATSubject: BehaviorSubject<boolean[]> = new BehaviorSubject<boolean[]>([]);
 
-  public taxTypes$: Observable<{ taxRate: string; vatType: string }> = this.taxTypeSubject.asObservable();
+  public taxTypes$: Observable<{ taxRate: string; vatType: string }[]> = this.taxTypeSubject.asObservable();
 
-  public canUseVAT$: Observable<boolean> = this.canUseVATSubject.asObservable();
+  public canUseVAT$: Observable<boolean[]> = this.canUseVATSubject.asObservable();
 
   @ViewChild(AccountsSelectComponent) public accountsSelectComponent: AccountsSelectComponent;
 
@@ -203,6 +211,10 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     private utilsService: UtilsService,
   ) {}
 
+  ngOnInit() {
+    this.initializeTaxTypeSubject();
+  }
+
   ngOnChanges(changes: SimpleChanges): void {
     const { formGroup } = changes;
     if (formGroup?.currentValue) {
@@ -215,6 +227,31 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         }
       }, 0);
     }
+  }
+
+  private initializeTaxTypeSubject(): void {
+    const existingTaxTypes = this.taxTypeSubject.getValue();
+    const existingCanUseVAT = this.canUseVATSubject.getValue();
+
+    const taxTypes = this.formPositions.controls.map((control, index) => {
+      const taxRate = control.get('taxBookingAccountId')?.value;
+      const vatType = control.get('vatType')?.value;
+      return existingTaxTypes[index] || { taxRate: taxRate || null, vatType: vatType || null };
+    });
+
+    const canUseVAT = this.formPositions.controls.map((control, index) => {
+      const taxRate = control.get('taxBookingAccountId')?.value;
+      return (
+        existingCanUseVAT[index] ??
+        (taxRate &&
+          taxRate !== TaxAccountType.NONE &&
+          taxRate !== TaxAccountType.IO &&
+          taxRate !== TaxAccountType.O0)
+      );
+    });
+
+    this.taxTypeSubject.next(taxTypes);
+    this.canUseVATSubject.next(canUseVAT);
   }
 
   public showBruttoSumUpError(positionControls): boolean {
@@ -275,9 +312,6 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         },
         { netto: 0, ust: 0 },
       );
-      this.formPositions.getRawValue().forEach(({ taxBookingAccountId }, i) => {
-        this.handleTaxChange(taxBookingAccountId, i);
-      });
     });
   }
 
@@ -376,19 +410,26 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
   }
 
-  public addPositionValidationHandlers(formGroup: AbstractControl): void {
-    // notifying conditional validator that the dependent field was changed
+  private addPositionValidationHandlers(formGroup: AbstractControl): void {
     formGroup
       .get('konto')
       .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
       .subscribe(() => {
         formGroup.get('gegenKonto').updateValueAndValidity();
       });
+
     formGroup
       .get('gegenKonto')
       .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
       .subscribe(() => {
         formGroup.get('konto').updateValueAndValidity();
+      });
+
+    formGroup
+      .get('taxBookingAccountId')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        this.changeTaxRate(value, this.formPositions.controls.indexOf(formGroup));
       });
   }
 
@@ -464,26 +505,26 @@ export class DetailsRegistrationFormComponent implements OnChanges {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const vatTypeControl = this.formPositions.at(index).get('vatType');
     const taxRateControl = this.formPositions.at(index).get('taxBookingAccountId');
-    this.canUseVATSubject.next(
-      id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0,
-    );
+    const canUseVAT = [...this.canUseVATSubject.getValue()];
 
-    if (
-      this.canUseVATSubject.value &&
-      (vatTypeControl.value === null || vatTypeControl.value === undefined)
-    ) {
-      this.updateTaxTypeSubject({ taxRate: id, vatType: 'VAT_100' }, index);
-    } else if (
-      this.canUseVATSubject.value &&
-      vatTypeControl.value !== null &&
-      vatTypeControl.value !== undefined
-    ) {
-      this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value });
-    } else if (!this.canUseVATSubject.value && !id) {
-      this.updateTaxTypeSubject({ taxRate: TaxAccountType.NONE, vatType: null }, index);
-      taxRateControl.setValue(TaxAccountType.NONE);
-    } else {
-      this.updateTaxTypeSubject({ taxRate: id, vatType: null }, index);
+    canUseVAT[index] =
+      id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0;
+    this.canUseVATSubject.next(canUseVAT);
+
+    switch (true) {
+      case canUseVAT[index] && (vatTypeControl.value === null || vatTypeControl.value === undefined):
+        this.updateTaxTypeSubject({ taxRate: id, vatType: 'VAT_100' }, index);
+        break;
+      case canUseVAT[index] && vatTypeControl.value !== null && vatTypeControl.value !== undefined:
+        this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value }, index);
+        break;
+      case !canUseVAT[index] && !id:
+        this.updateTaxTypeSubject({ taxRate: TaxAccountType.NONE, vatType: null }, index);
+        taxRateControl.setValue(TaxAccountType.NONE);
+        break;
+      default:
+        this.updateTaxTypeSubject({ taxRate: id, vatType: null }, index);
+        break;
     }
 
     const netto = this.formPositions.at(index).get('netto').value;
@@ -513,15 +554,15 @@ export class DetailsRegistrationFormComponent implements OnChanges {
    * If we had vatType null and select a taxRate which requires a vatType it sets it to VAT_100 by default.
    * @param updates An object containing the fields to update with their new values.
    */
-  private updateTaxTypeSubject(updates: { taxRate?: string; vatType?: string | null }, index?: number) {
-    if (index !== undefined && index !== null) {
-      const vatTypeControl = this.formPositions.at(index).get('vatType');
-      vatTypeControl.setValue(updates.vatType ?? null);
-    }
+  private updateTaxTypeSubject(updates: { taxRate?: string; vatType?: string | null }, index: number) {
+    const vatTypeControl = this.formPositions.at(index).get('vatType');
+    vatTypeControl.setValue(updates.vatType ?? null);
 
-    const currentValue = this.taxTypeSubject.value;
-    const newValue = { ...currentValue, ...updates };
-    this.taxTypeSubject.next(newValue);
+    const currentTaxTypes = [...this.taxTypeSubject.getValue()];
+    const updatedTaxTypes = { ...currentTaxTypes[index], ...updates };
+    currentTaxTypes[index] = updatedTaxTypes;
+
+    this.taxTypeSubject.next(currentTaxTypes);
   }
 
   public handleTaxGroupType(value: string | number, i: number): void {
@@ -530,9 +571,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
         ? TaxAccountGroupType.INCOMING
         : TaxAccountGroupType.OUTGOING;
       if (currTaxGroupType !== this.prevTaxGroupType) {
-        this.formPositions.controls.forEach((item, index) => {
-          this.setFieldsAfterTaxTypeChange(index);
-        });
+        this.setFieldsAfterTaxTypeChange(i);
       }
       this.prevTaxGroupType = currTaxGroupType;
     }
@@ -540,7 +579,7 @@ export class DetailsRegistrationFormComponent implements OnChanges {
 
   public setFieldsAfterTaxTypeChange(index: number): void {
     if (index > 0) {
-      this.setValue('taxBookingAccountId', null, index);
+      this.setValue('taxBookingAccountId', 'NONE', index);
       const netto = this.formPositions.at(index).get('netto').value;
       if (netto) {
         const betrag = (+netto).toFixed(2);
@@ -643,6 +682,6 @@ export class DetailsRegistrationFormComponent implements OnChanges {
   }
 
   public selectVatType(type: string, index: number): void {
-    this.updateTaxTypeSubject({ vatType: type });
+    this.updateTaxTypeSubject({ vatType: type }, index);
   }
 }
