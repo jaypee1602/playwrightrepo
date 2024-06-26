@@ -108,14 +108,18 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     if (refObjectType) {
       this.areAccountsGrouped = true;
       setTimeout(() => {
-        this.groupedAccounts$.next(
-          this.accountService.groupAccounts(refObjectType, this.filteredOptions$.value),
-        );
+        if (this.filteredOptions$.value) {
+          this.groupedAccounts$.next(
+            this.accountService.groupAccounts(refObjectType, this.filteredOptions$.value),
+          );
+        }
       }, 0);
     }
   }
 
   @Output() selectAccount = new EventEmitter<Account>();
+
+  @Output() accountInputClicked = new EventEmitter<boolean>();
 
   @ViewChild(CdkVirtualScrollViewport) cdkVirtualScrollViewport: CdkVirtualScrollViewport;
 
@@ -174,26 +178,31 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       case TaxAccountType.NONE:
       case TaxAccountType.IO:
       case TaxAccountType.O0:
-        filteredAccounts = accounts.filter((acc) =>
+        filteredAccounts = accounts?.filter((acc) =>
           acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate),
         );
         break;
       default:
-        filteredAccounts = accounts.filter(
+        filteredAccounts = accounts?.filter(
           (acc) =>
             acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate) &&
             acc.compatibleTaxScenarios?.possibleVatTypes?.includes(taxTypes.vatType),
         );
     }
-
-    this.filteredOptions$.next(filteredAccounts);
-    this.groupedAccounts$.next(this.accountService.groupAccounts(this.refObjectType, filteredAccounts));
+    if (filteredAccounts) {
+      this.filteredOptions$.next(filteredAccounts);
+      this.groupedAccounts$.next(this.accountService.groupAccounts(this.refObjectType, filteredAccounts));
+    }
   }
 
   onSelectAccount(account: Account): void {
     if (account) {
       this.selectAccountById(account.id);
     }
+  }
+
+  onInputClick(): void {
+    this.accountInputClicked.emit(true);
   }
 
   displayFn(account: Account): string {

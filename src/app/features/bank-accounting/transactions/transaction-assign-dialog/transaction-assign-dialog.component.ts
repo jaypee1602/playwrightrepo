@@ -1,22 +1,19 @@
 import { Component, Output, EventEmitter, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import {
-  AccountService,
-  FormService,
-  RefObjectService,
-  BookingCalculationService,
-} from '@app/shared/services/local';
+import { AccountService, FormService, RefObjectService } from '@app/shared/services/local';
 import {
   Account,
   NodeTypeIds,
   PaymentAccountType,
   TaxAccountGroupType,
+  TaxAccountType,
   TransactionAssignCreate,
   TransactionAugmented,
 } from '@app/shared/models';
-import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-transaction-assign-dialog',
@@ -57,6 +54,8 @@ export class TransactionAssignDialogComponent {
     },
   ];
 
+  public canUseVAT: boolean = false;
+
   public taxPercentageAmount?: number = null;
 
   @Output() createAssigning = new EventEmitter<TransactionAssignCreate>();
@@ -66,8 +65,8 @@ export class TransactionAssignDialogComponent {
     private translateService: TranslateService,
     private fb: FormBuilder,
     private accountService: AccountService,
+    private bookingAccountService: BookingAccountService,
     private refObjectService: RefObjectService,
-    private bookingCalculationService: BookingCalculationService,
     @Inject(MAT_DIALOG_DATA) public transaction: TransactionAugmented,
   ) {
     this.setRefObject(transaction);
@@ -79,6 +78,13 @@ export class TransactionAssignDialogComponent {
   changeTaxRate(tax: number | string): void {
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
+    this.canUseVAT =
+      tax &&
+      tax !== TaxAccountType.NONE &&
+      tax !== TaxAccountType.IO &&
+      tax !== TaxAccountType.O0 &&
+      tax !== TaxAccountType.RC19 &&
+      tax !== TaxAccountType.RC7;
   }
 
   setRefObject(transaction: TransactionAugmented): void {
@@ -86,7 +92,7 @@ export class TransactionAssignDialogComponent {
       const { refObjectId$ } = transaction;
       this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
       this.isRefObjectTypePerson = this.refObjectType && this.refObjectType === NodeTypeIds.RefPerson;
-      this.accounts$ = this.accountService.getBookingAccounts(refObjectId$);
+      this.accounts$ = this.bookingAccountService.getAccountsForUnit(refObjectId$);
     }
   }
 

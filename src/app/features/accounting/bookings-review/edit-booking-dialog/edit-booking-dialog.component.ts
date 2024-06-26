@@ -14,7 +14,6 @@ import {
 } from '@app/shared/models';
 
 import {
-  AccountService,
   InfoUnitService,
   PartnerService,
   UtilsService,
@@ -26,6 +25,7 @@ import {
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -73,8 +73,8 @@ export class EditBookingDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA)
     public editBookingDialogData: EditBookingDialogData,
     private utilsService: UtilsService,
-    private accountService: AccountService,
     private partnerService: PartnerService,
+    private bookingAccountService: BookingAccountService,
     private infoUnitService: InfoUnitService,
     private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
@@ -124,7 +124,7 @@ export class EditBookingDialogComponent implements OnInit {
       });
 
     const { refObjectId } = this.editBookingDialogData;
-    this.accounts$ = this.getBookingAccounts(refObjectId);
+    this.getBookingAccounts(refObjectId);
     this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
@@ -169,7 +169,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public dismissChanges(): void {
-    if (this.positionFormComponent?.form?.dirty || this.bookingInformationComponent.form?.dirty) {
+    if (this.positionFormComponent?.formGroup?.dirty || this.bookingInformationComponent.form?.dirty) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedPaymentAccountsChange')
         .subscribe((confirm) => {
@@ -246,8 +246,8 @@ export class EditBookingDialogComponent implements OnInit {
     this.selectedDate = date;
   }
 
-  private getBookingAccounts(refObjectId: number): Observable<Account[]> {
-    return this.accountService.getBookingAccounts(refObjectId);
+  private async getBookingAccounts(refObjectId: number): Promise<void> {
+    this.accounts$ = this.bookingAccountService.getAccountsForUnit(refObjectId);
   }
 
   private getPartner(partnerId: number): Partner {
@@ -255,7 +255,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   private handlePositions(): void {
-    if (this.positionFormComponent?.form) {
+    if (this.positionFormComponent?.formGroup) {
       this.positionFormComponent.onFormSubmit();
     }
   }

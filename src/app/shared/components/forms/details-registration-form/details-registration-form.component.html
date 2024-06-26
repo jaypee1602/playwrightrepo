@@ -9,6 +9,8 @@
               <do-tax-accounts-select
                 [formControlName]="'taxBookingAccountId'"
                 [formGroup]="position"
+                [hasScheduledPaymentInstances]="hasScheduledJournalEntries"
+                [accountWasClicked]="accountWasClicked"
                 [label]="('journalEntry.vat' | translate) + '%'"
                 [refObjectType]="refObjectType"
                 [taxGroupType]="isApplicableForReverseCharge &&
@@ -27,6 +29,7 @@
                 [groupAccountsByRefObjectType]="refObjectType"
                 [taxTypes]="(taxTypes$ | async)[i]"
                 label="{{'journalEntry.account' | translate}}*"
+                (accountInputClicked)="accountInputClicked($event.value)"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-accounts-select>
             </div>
