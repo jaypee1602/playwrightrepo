@@ -94,7 +94,9 @@
                 <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-4'">
                   <do-number-input
                     class="full-width-field"
-                    [label]="(isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate"
+                    [label]="(
+                    isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'journalEntry.amountWithoutTaxes'
+                    : 'journalEntry.Net') | translate"
                     formControlName="netto"
                     [decimal]="true"
                     required
@@ -169,7 +171,10 @@
               <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
                   <mat-label translate>journalEntry.quotaSummary</mat-label>
-                  <mat-select formControlName="vatType" [prefillValue]="{formGroup: position, value: formGroup?.controls?.positions?.controls[0]?.controls?.vatType?.value }">
+                  <mat-select formControlName="vatType"
+                              [prefillValue]="{
+                                formGroup: position,
+                                value: formGroup?.controls?.positions?.controls[0]?.controls?.vatType?.value }">
                     <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                       {{quota.name}}
                     </mat-option>
