@@ -15,7 +15,7 @@ export class PositionService {
 
   public prevTaxGroupType: TaxAccountGroupType;
 
-  constructor(private accountService: AccountService) { }
+  constructor(private accountService: AccountService) {}
 
   public setFormPositions(form: FormGroup): void {
     this.formPositions = form;
