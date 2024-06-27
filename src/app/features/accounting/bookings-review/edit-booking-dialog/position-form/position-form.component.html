@@ -383,7 +383,8 @@
   </button>
 
   <do-calculation-component
-    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PAID"
+    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PAID ||
+   editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT"
     [sourceType]="sourceType"
     [editBookingDialogData]="editBookingDialogData">
   </do-calculation-component>
