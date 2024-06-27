@@ -15,7 +15,7 @@ export class PositionService {
 
   public prevTaxGroupType: TaxAccountGroupType;
 
-  constructor(private accountService: AccountService) {}
+  constructor(private accountService: AccountService) { }
 
   public setFormPositions(form: FormGroup): void {
     this.formPositions = form;
@@ -45,7 +45,7 @@ export class PositionService {
     this.formPositionsArray.at(index).patchValue({ [key]: value });
   }
 
-  private updateCanUseVAT(): void {
+  private updateCanUseVAT(): boolean[] {
     const updatedCanUseVAT = this.formPositionsArray.controls.map((control) => {
       const taxRate = control.get('taxBookingAccountId')?.value;
       return (
@@ -55,6 +55,8 @@ export class PositionService {
         taxRate !== TaxAccountType.O0
       );
     });
+
+    return updatedCanUseVAT;
   }
 
   public canUseVAT(index: number): boolean {
@@ -71,7 +73,6 @@ export class PositionService {
   }
 
   public changeTaxRate(id: TaxAccountType | string, index: number): void {
-    console.log('CHANGING TAX RATE');
     if (!this.formPositionsArray) {
       console.error('formPositionsArray is not initialized');
       return;
