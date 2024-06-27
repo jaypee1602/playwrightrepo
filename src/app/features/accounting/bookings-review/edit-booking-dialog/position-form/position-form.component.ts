@@ -326,11 +326,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.formPositions.push(newPosition);
     this.positions = [...this.positions, newPosition.value];
 
-    const taxTypeArray = this.positions.map((position) => ({
-      taxRate: position.taxType,
-      vatType: position.vatType,
-    }));
-    this.taxTypeSubject.next(taxTypeArray);
+    const currentTaxTypes = this.taxTypeSubject.value;
+    currentTaxTypes.push({
+      taxRate: newPosition.value.taxBookingAccountId,
+      vatType: newPosition.value.vatType,
+    });
+    this.taxTypeSubject.next(currentTaxTypes);
 
     this.updateCanUseVAT();
   }
@@ -373,14 +374,21 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public changeTaxRate(id: string, index: number): void {
-    this.positionService.changeTaxRate(id, index);
-    const taxTypes = this.taxTypeSubject.value;
+    this.updateCanUseVAT();
+    const taxTypes = this.taxTypeSubject.value.slice();
+    const vatType = this.formPositions.at(index).get('vatType').value;
+    let vat;
+    if (this.canUseVATSubject.value[index]) {
+      vat = vatType ?? 'VAT_100';
+    } else {
+      vat = null;
+    }
     taxTypes[index] = {
       taxRate: id,
-      vatType: this.positions[index].vatType,
+      vatType: vat,
     };
     this.taxTypeSubject.next(taxTypes);
-    this.updateCanUseVAT();
+    this.positionService.changeTaxRate(id, index);
   }
 
   public handleVatReturnDateChange(value: string, index: number): void {
