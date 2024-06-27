@@ -14,6 +14,10 @@ import { ReactiveInputDirective } from './reactive-form/reactive-input.directive
 import { BookingReviewTagDirective } from './booking-review-tag/booking-review-tag.directive';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 import { RestrictInputDirective } from './restrict-input/restrict-input.directive';
+import { AccountSelectDirective } from './select-booking-accounts/account-select.directive';
+import { TaxAccountChangeDirective } from './select-booking-accounts/tax-account-change.directive';
+import { CalculateAmountsDirective } from './select-booking-accounts/calculate-amounts.directive';
+import { ChangeBetragDirective } from './select-booking-accounts/change-betrag.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -30,6 +34,10 @@ const DIRECTIVES_TO_EXPORT = [
   TooltipDirective,
   LazyLoadScrollDirective,
   RestrictInputDirective,
+  AccountSelectDirective,
+  TaxAccountChangeDirective,
+  CalculateAmountsDirective,
+  ChangeBetragDirective,
 ];
 
 @NgModule({

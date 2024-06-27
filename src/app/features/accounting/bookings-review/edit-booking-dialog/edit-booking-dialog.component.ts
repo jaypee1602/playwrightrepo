@@ -136,6 +136,7 @@ export class EditBookingDialogComponent implements OnInit {
           this.editBookingDialogData.journalEntry = journalEntry;
         }
       });
+    console.log(this.accounts$);
   }
 
   private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
@@ -169,7 +170,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public dismissChanges(): void {
-    if (this.positionFormComponent?.formGroup?.dirty || this.bookingInformationComponent.form?.dirty) {
+    if (this.positionFormComponent?.form?.dirty || this.bookingInformationComponent.form?.dirty) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedPaymentAccountsChange')
         .subscribe((confirm) => {
@@ -255,7 +256,7 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   private handlePositions(): void {
-    if (this.positionFormComponent?.formGroup) {
+    if (this.positionFormComponent?.form) {
       this.positionFormComponent.onFormSubmit();
     }
   }

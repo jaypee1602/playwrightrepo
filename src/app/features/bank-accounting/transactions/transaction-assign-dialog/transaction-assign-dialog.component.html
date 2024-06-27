@@ -34,10 +34,7 @@
               [formGroup]="formGroup"
               [isLoading]="isLoading$ | async"
               [accounts]="accounts$ | async"
-              [taxTypes]="{
-                    taxRate: formGroup.controls?.taxBookingAccountId?.value,
-                    vatType: formGroup.controls?.vatType?.value
-                  }"
+              [taxTypes]="taxTypesSubject$ | async"
               [groupAccountsByRefObjectType]="refObjectType">
             </do-accounts-select>
           </div>

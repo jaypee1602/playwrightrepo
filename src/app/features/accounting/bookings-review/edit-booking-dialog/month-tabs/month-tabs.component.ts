@@ -47,6 +47,7 @@ export class MonthTabsComponent {
 
   public onTabChange(tabIndex: number, paymentInstances?: PaymentInstance[]): void {
     this.selectDateTab.emit({ date: this.dates[tabIndex] });
+    console.log("Date", this.dates);
   }
 
   private getPaymentInstancesDates(paymentInstances: PaymentInstance[], dateType: string): string[] {
