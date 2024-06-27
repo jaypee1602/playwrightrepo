@@ -7,7 +7,7 @@ import { ReactiveFormGroupDirective } from './reactive-form-group.directive';
   exportAs: 'libReactiveInput',
 })
 export class ReactiveInputDirective implements OnDestroy, OnInit {
-  private controlName;
+  private controlName: string;
 
   private formGroup: FormGroup;
 
@@ -17,14 +17,14 @@ export class ReactiveInputDirective implements OnDestroy, OnInit {
   ) {}
 
   @Input()
-  set formControlName(value: string | number) {
+  set formControlName(value: string) {
     this.controlName = value;
     this.attachFormControl();
   }
 
   @Input() public isDisabled = false;
 
-  @Input() set removedFormGroup(value) {
+  @Input() set removedFormGroup(value: FormGroup) {
     this.formGroup = value;
   }
 
@@ -32,7 +32,7 @@ export class ReactiveInputDirective implements OnDestroy, OnInit {
 
   public ngOnInit(): void {
     if (this.prefillValue?.formGroup) {
-      this.prefillConrolValue(this.prefillValue);
+      this.prefillControlValue(this.prefillValue);
     }
   }
 
@@ -40,9 +40,10 @@ export class ReactiveInputDirective implements OnDestroy, OnInit {
     this.removeFormControl();
   }
 
-  public prefillConrolValue({ formGroup, value }): void {
-    if (formGroup && value && !formGroup.get(this.controlName)?.value) {
-      formGroup.get(this.controlName).setValue(value);
+  public prefillControlValue({ formGroup, value }: { formGroup: FormGroup; value: string }): void {
+    const control = formGroup.get(this.controlName);
+    if (formGroup && value && control && !control.value) {
+      control.setValue(value);
     }
   }
 
@@ -56,10 +57,8 @@ export class ReactiveInputDirective implements OnDestroy, OnInit {
   private attachFormControl(): void {
     const { controlName } = this;
     if (typeof controlName !== 'undefined') {
-      this.reactiveFormGroup.registerControl(
-        controlName,
-        new FormControl({ value: null, disabled: this.isDisabled }),
-      );
+      const control = new FormControl({ value: null, disabled: this.isDisabled });
+      this.reactiveFormGroup.registerControl(controlName, control);
     }
   }
 }

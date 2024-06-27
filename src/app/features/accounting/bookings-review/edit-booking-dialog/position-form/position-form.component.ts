@@ -175,7 +175,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.formPositions.controls.forEach((control, index) => {
         control
           .get('vatType')
-          .valueChanges.pipe(untilDestroyed(this))
+          ?.valueChanges.pipe(untilDestroyed(this))
           .subscribe((vatType) => {
             const taxTypes = this.taxTypeSubject.value;
             taxTypes[index] = {
@@ -209,11 +209,14 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
-    if (changes?.editBookingDialogData?.previousValue) {
+    if (changes?.editBookingDialogData?.currentValue) {
       const { paymentInstances, journalEntry } = changes.editBookingDialogData.currentValue;
       const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
       this.positions = this.getPositions(journalEntries);
-      this.updatePositons(this.positions);
+
+      if (this.form && this.form.controls.positions) {
+        this.updatePositons(this.positions);
+      }
     }
   }
 

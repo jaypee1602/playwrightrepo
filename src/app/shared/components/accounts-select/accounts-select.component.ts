@@ -154,11 +154,17 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts?.length) {
         this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
-        this.filteredOptions$.next(this.filteredOptions$.value.filter((item) => item.id !== filterAccountId));
+        if (this.filteredOptions$) {
+          this.filteredOptions$.next(
+            this.filteredOptions$.value.filter((item) => item.id !== filterAccountId),
+          );
+        }
       }
     } else {
       this._accounts = this._initAccounts;
-      this.filteredOptions$.next(this._initAccounts);
+      if (this.filteredOptions$) {
+        this.filteredOptions$.next(this._initAccounts);
+      }
     }
     if (changes.taxTypes?.currentValue) {
       this.applyTaxTypeFilter(changes.taxTypes.currentValue);
