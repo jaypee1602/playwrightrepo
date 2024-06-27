@@ -162,7 +162,9 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
     this.form = this.formBuilder.group({
       positions: this.formBuilder.array(
-        this.positions.map((position) => this.createPositionFormGroup(position)),
+        this.positions.map((position) => {
+          return this.createPositionFormGroup(position);
+        }),
       ),
     });
 
@@ -231,26 +233,26 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   private createPositionFormGroup(position: any): FormGroup {
     return this.formBuilder.group({
-      id: [position.id],
-      sourceType: [position.sourceType],
-      paymentInstanceId: [position.paymentInstanceId],
-      taxBookingAccountId: [position.taxBookingAccountId],
-      konto: [position.konto],
-      gegenKonto: [position.gegenKonto],
-      betrag: [position.betrag],
-      netto: [position.netto],
-      ust: [position.ust],
-      vatType: [position.vatType],
-      isRecurring: [position.isRecurring],
+      id: [position?.id || null],
+      sourceType: [position?.sourceType || ''],
+      paymentInstanceId: [position?.paymentInstanceId || null],
+      taxBookingAccountId: [position?.taxBookingAccountId || TaxAccountType.NONE],
+      konto: [position?.konto || ''],
+      gegenKonto: [position?.gegenKonto || ''],
+      betrag: [position?.betrag || 0],
+      netto: [position?.netto || 0],
+      ust: [position?.ust || 0],
+      vatType: [position?.vatType || null],
+      isRecurring: [position?.isRecurring || false],
       preliminaryVatReturnDate: this.formBuilder.group({
-        year: [position.preliminaryVatReturnDate?.year],
-        month: [position.preliminaryVatReturnDate?.month],
+        year: [position?.preliminaryVatReturnDate?.year || null],
+        month: [position?.preliminaryVatReturnDate?.month || null],
       }),
-      serviceDateStart: [position.serviceDateStart],
-      serviceDateEnd: [position.serviceDateEnd],
-      documentDate: [position.documentDate],
-      bookingNote: [position.bookingNote],
-      belegfeld2: [position.belegfeld2],
+      serviceDateStart: [position?.serviceDateStart || null],
+      serviceDateEnd: [position?.serviceDateEnd || null],
+      documentDate: [position?.documentDate || null],
+      bookingNote: [position?.bookingNote || ''],
+      belegfeld2: [position?.belegfeld2 || ''],
     });
   }
 
@@ -306,8 +308,19 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onAddPosition(): void {
-    this.positions = [...this.positions, null];
+    const newPosition = this.createPositionFormGroup(null);
+    this.formPositions.push(newPosition);
+    this.positions = [...this.positions, newPosition.value];
+
+    const taxTypeArray = this.positions.map((position) => ({
+      taxRate: position.taxType,
+      vatType: position.vatType,
+    }));
+    this.taxTypeSubject.next(taxTypeArray);
+
+    this.updateCanUseVAT();
   }
+
 
   public onRemovePosition(position, formIndex): void {
     if (position?.id) {
@@ -424,10 +437,5 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         this.sidesDifferenceChange.emit(this.bookingCalculationComponent.sidesDifference);
       }
     });
-  }
-
-  protected canUseVAT(index: number): boolean {
-    this.positionService.setFormPositions(this.form);
-    return this.positionService.canUseVAT(index);
   }
 }
