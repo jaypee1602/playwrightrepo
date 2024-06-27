@@ -29,7 +29,7 @@ export class PositionAccordionComponent implements OnInit {
   ngOnInit(): void {
     const { informationUnit, refObjectId } = this.editBookingDialogData;
     if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
     }
 
     if (refObjectId) {

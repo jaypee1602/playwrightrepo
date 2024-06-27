@@ -22,11 +22,12 @@
         <div class="row no-gutters">
           <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
             <do-tax-accounts-select
-              [hidden]="isSourceTypeMatching(i)"
+              [hidden]="isSourceTypeMatching(i) ||
+                      isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
               libReactiveInput
               formControlName="taxBookingAccountId"
               [taxGroupType]="isIncomingInvoice?
-                    taxAccountGroupType.INCOMING
+                    taxAccountGroupType.ALL
                     : taxAccountGroupType.OUTGOING"
               [label]="('journalEntry.vat' | translate) + '%' + '*'"
               [refObjectType]="refObjectType"
@@ -112,11 +113,12 @@
                     [label]="'journalEntry.ust2' | translate"
                     class="full-width-field no-wrap"
                     formControlName="ust"
-                    [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO"
+                    [readonly]="form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===  taxAccountsType.IO ||
+                      form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value === taxAccountsType.O0"
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-4'">
+                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"

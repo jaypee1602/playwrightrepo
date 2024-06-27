@@ -127,8 +127,8 @@ export class AccountService {
     if (!taxAccountType) return null;
 
     const conditionKey: TaxAccountConditionKey = {
-      isIncomingInvoice: this.isIncomingInvoice(category),
-      isQuota: !this.isIncomingInvoice(category) ? false : isQuota,
+      isIncomingInvoice: this.isIncomingInvoiceOrCostContract(category),
+      isQuota: !this.isIncomingInvoiceOrCostContract(category) ? false : isQuota,
       refObjectType,
       taxAccountType,
     };
@@ -253,7 +253,7 @@ export class AccountService {
     return this.getBookingAccounts(refId).pipe(map(() => this.getAccountNameString(id)));
   }
 
-  isIncomingInvoice(category: string): boolean {
+  isIncomingInvoiceOrCostContract(category: string): boolean {
     if (!category) {
       return true;
     }
