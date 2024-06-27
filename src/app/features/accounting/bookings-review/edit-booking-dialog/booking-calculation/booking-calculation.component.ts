@@ -71,14 +71,13 @@ export class BookingCalculationComponent implements OnInit {
         ),
       )
       .map((value) => (value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0)))
-      .reduce((prev, next) => prev + next);
-
+      .reduce((prev, next) => prev + next, 0);
     const currentTabAmount = positions
       .filter((item) => item.sourceType !== JournalEntrySourceType.MATCHING)
       ?.map((value) =>
         value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
       )
-      .reduce((prev, next) => prev + next);
+      .reduce((prev, next) => prev + next, 0);
     return currentTabAmount + otherTabsAmount;
   }
 
