@@ -293,8 +293,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate }) => {
-            if (preliminaryVatReturnDate) {
+          .filter(({ preliminaryVatReturnDate, sourceType }) => {
+            if (preliminaryVatReturnDate && sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
               const { year } = preliminaryVatReturnDate;
