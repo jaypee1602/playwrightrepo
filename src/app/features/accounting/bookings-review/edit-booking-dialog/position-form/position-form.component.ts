@@ -173,6 +173,20 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.isFormStateValid.emit(this.form.valid);
       });
+      this.formPositions.controls.forEach((control, index) => {
+        control
+          .get('vatType')
+          .valueChanges.pipe(untilDestroyed(this))
+          .subscribe((vatType) => {
+            const taxTypes = this.taxTypeSubject.value;
+            taxTypes[index] = {
+              ...taxTypes[index],
+              vatType,
+            };
+            this.taxTypeSubject.next(taxTypes);
+          });
+      });
+      this.updateCanUseVAT();
     }
 
     const taxTypeArray = this.positions.map((position) => ({
@@ -231,7 +245,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     return result;
   }
 
-  private createPositionFormGroup(position: any): FormGroup {
+  private createPositionFormGroup(position?: any): FormGroup {
     return this.formBuilder.group({
       id: [position?.id || null],
       sourceType: [position?.sourceType || ''],
@@ -308,7 +322,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onAddPosition(): void {
-    const newPosition = this.createPositionFormGroup(null);
+    const newPosition = this.createPositionFormGroup();
     this.formPositions.push(newPosition);
     this.positions = [...this.positions, newPosition.value];
 
@@ -320,7 +334,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
     this.updateCanUseVAT();
   }
-
 
   public onRemovePosition(position, formIndex): void {
     if (position?.id) {
@@ -368,7 +381,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     };
     this.taxTypeSubject.next(taxTypes);
     this.updateCanUseVAT();
-    console.log('changeTaxRate', taxTypes);
   }
 
   public handleVatReturnDateChange(value: string, index: number): void {

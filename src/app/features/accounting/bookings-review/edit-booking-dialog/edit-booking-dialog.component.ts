@@ -136,7 +136,6 @@ export class EditBookingDialogComponent implements OnInit {
           this.editBookingDialogData.journalEntry = journalEntry;
         }
       });
-    console.log(this.accounts$);
   }
 
   private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
