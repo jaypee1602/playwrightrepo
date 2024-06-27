@@ -15,6 +15,7 @@ import {
   Categories,
   PaymentInstance,
   PaymentInstanceTypes,
+  TaxAccountType,
 } from '@app/shared/models';
 // import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
@@ -54,7 +55,7 @@ export class FormService {
             : null,
       ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
-      taxBookingAccountId: [null],
+      taxBookingAccountId: [TaxAccountType.NONE],
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [null],
@@ -69,7 +70,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      vatType: ['VAT_100'],
+      vatType: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -78,7 +79,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: ['I_0'],
+      taxType: [TaxAccountType.IO],
       paymentInstanceId: [null],
     };
   }
@@ -359,7 +360,7 @@ export class FormService {
       const currentVat =
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
-          : this.accountService.getTaxTypeById(vatType).value;
+          : this.accountService.getTaxTypeById(vatType)?.value;
       const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = this.calculateUStNumber(ust, betrag, netto);
       const ustFinal = this.calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber);

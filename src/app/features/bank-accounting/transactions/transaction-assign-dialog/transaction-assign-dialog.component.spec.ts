@@ -5,6 +5,7 @@ import { TaxAccountsSelectModule } from '@app/shared/components/tax-accounts-sel
 import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog.component';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('TransactionAssignDialogComponent', () => {
   const createComponent = createComponentFactory({
@@ -14,6 +15,7 @@ describe('TransactionAssignDialogComponent', () => {
       TranslateModule.forRoot(),
       TaxAccountsSelectModule,
       NumberInputModule,
+      ApolloTestingModule,
     ],
     declarations: [TransactionAssignDialogComponent],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],

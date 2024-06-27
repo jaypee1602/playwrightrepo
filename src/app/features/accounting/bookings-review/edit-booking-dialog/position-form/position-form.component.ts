@@ -27,6 +27,7 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceStatusString,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
@@ -37,10 +38,11 @@ import {
   NotificationService,
   RefObjectService,
 } from '@app/shared/services/local';
+import { PositionService } from '@app/shared/services/local/position.service';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
-import { PositionService } from '../position.service';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()
@@ -127,6 +129,18 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     },
   ];
 
+  private canUseVATSubject: BehaviorSubject<boolean[]> = new BehaviorSubject<boolean[]>([]);
+
+  public canUseVAT$: Observable<boolean[]> = this.canUseVATSubject.asObservable();
+
+  private taxTypeSubject: BehaviorSubject<{ taxRate: string; vatType: string }[]> = new BehaviorSubject<
+    { taxRate: string; vatType: string }[]
+  >([]);
+
+  public taxTypes$: Observable<{ taxRate: string; vatType: string }[]> = this.taxTypeSubject.asObservable();
+
+  protected readonly PaymentInstanceStatusString = PaymentInstanceStatusString;
+
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
@@ -140,21 +154,54 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
-    this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.isFormStateValid.emit(this.form.valid);
-    });
-
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
+    const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    this.positions = this.getPositions(journalEntries);
+
+    this.form = this.formBuilder.group({
+      positions: this.formBuilder.array(
+        this.positions.map((position) => {
+          return this.createPositionFormGroup(position);
+        }),
+      ),
+    });
+
+    if (this.form) {
+      this.positionService.setFormPositions(this.form);
+      this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
+        this.isFormStateValid.emit(this.form.valid);
+      });
+      this.formPositions.controls.forEach((control, index) => {
+        control
+          .get('vatType')
+          .valueChanges.pipe(untilDestroyed(this))
+          .subscribe((vatType) => {
+            const taxTypes = this.taxTypeSubject.value;
+            taxTypes[index] = {
+              ...taxTypes[index],
+              vatType,
+            };
+            this.taxTypeSubject.next(taxTypes);
+          });
+      });
+      this.updateCanUseVAT();
+    }
+
+    const taxTypeArray = this.positions.map((position) => ({
+      taxRate: position.taxType,
+      vatType: position.vatType,
+    }));
+    this.taxTypeSubject.next(taxTypeArray);
+
+    this.taxAccountsType = TaxAccountType;
     if (informationUnit?.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
       this.isReversed =
         informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
-    const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
-    this.positions = this.getPositions(journalEntries);
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
@@ -176,7 +223,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public ngAfterViewInit(): void {
     this.setPositons(this.positions);
-    this.setFormPostionForServie(this.form);
     this.onPositionsChanges(this.form);
   }
 
@@ -198,6 +244,31 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     return result;
   }
 
+  private createPositionFormGroup(position?: any): FormGroup {
+    return this.formBuilder.group({
+      id: [position?.id || null],
+      sourceType: [position?.sourceType || ''],
+      paymentInstanceId: [position?.paymentInstanceId || null],
+      taxBookingAccountId: [position?.taxBookingAccountId || TaxAccountType.NONE],
+      konto: [position?.konto || ''],
+      gegenKonto: [position?.gegenKonto || ''],
+      betrag: [position?.betrag || 0],
+      netto: [position?.netto || 0],
+      ust: [position?.ust || 0],
+      vatType: [position?.vatType || null],
+      isRecurring: [position?.isRecurring || false],
+      preliminaryVatReturnDate: this.formBuilder.group({
+        year: [position?.preliminaryVatReturnDate?.year || null],
+        month: [position?.preliminaryVatReturnDate?.month || null],
+      }),
+      serviceDateStart: [position?.serviceDateStart || null],
+      serviceDateEnd: [position?.serviceDateEnd || null],
+      documentDate: [position?.documentDate || null],
+      bookingNote: [position?.bookingNote || ''],
+      belegfeld2: [position?.belegfeld2 || ''],
+    });
+  }
+
   public checkNettoAndUstSum(positionControls) {
     if (this.showBruttoSumUpError(positionControls)) {
       this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
@@ -207,15 +278,21 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
-    positionControls?.ust?.setErrors(error);
-    positionControls?.taxBookingAccountId?.setErrors(error);
-    positionControls?.netto?.setErrors(error);
-    positionControls?.betrag?.setErrors(error);
+    if (positionControls) {
+      positionControls.ust?.setErrors(error);
+      positionControls.taxBookingAccountId?.setErrors(error);
+      positionControls.netto?.setErrors(error);
+      positionControls.betrag?.setErrors(error);
 
-    positionControls?.netto?.markAsTouched();
-    positionControls?.ust?.markAsTouched();
-    positionControls?.taxBookingAccountId?.markAsTouched();
-    positionControls?.betrag?.markAsTouched();
+      positionControls.netto?.markAsTouched();
+      positionControls.ust?.markAsTouched();
+      positionControls.taxBookingAccountId?.markAsTouched();
+      positionControls.betrag?.markAsTouched();
+    }
+  }
+
+  get formPositions(): FormArray {
+    return this.form?.get('positions') as FormArray;
   }
 
   public onFormSubmit(): void {
@@ -244,7 +321,18 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onAddPosition(): void {
-    this.positions = [...this.positions, null];
+    const newPosition = this.createPositionFormGroup();
+    this.formPositions.push(newPosition);
+    this.positions = [...this.positions, newPosition.value];
+
+    const currentTaxTypes = this.taxTypeSubject.value;
+    currentTaxTypes.push({
+      taxRate: newPosition.value.taxBookingAccountId,
+      vatType: newPosition.value.vatType,
+    });
+    this.taxTypeSubject.next(currentTaxTypes);
+
+    this.updateCanUseVAT();
   }
 
   public onRemovePosition(position, formIndex): void {
@@ -265,11 +353,40 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== formIndex);
   }
 
-  public changeBetrag(betrag: number, index: number): void {
-    this.positionService.changeBetrag(betrag, index);
+  private updateCanUseVAT(): void {
+    const updatedCanUseVAT = (this.form.get('positions') as FormArray).controls.map((control) => {
+      const taxRate = control.get('taxBookingAccountId')?.value;
+      return (
+        taxRate &&
+        taxRate !== TaxAccountType.NONE &&
+        taxRate !== TaxAccountType.IO &&
+        taxRate !== TaxAccountType.O0
+      );
+    });
+
+    this.canUseVATSubject.next(updatedCanUseVAT);
   }
 
-  public changeTaxRate(id: number | string, index: number): void {
+  public changeBetrag(betrag: number, index: number): void {
+    this.positionService.changeBetrag(betrag, index);
+    this.positionService.calculateAmounts(index);
+  }
+
+  public changeTaxRate(id: string, index: number): void {
+    this.updateCanUseVAT();
+    const taxTypes = this.taxTypeSubject.value.slice();
+    const vatType = this.formPositions.at(index).get('vatType').value;
+    let vat;
+    if (this.canUseVATSubject.value[index]) {
+      vat = vatType ?? 'VAT_100';
+    } else {
+      vat = null;
+    }
+    taxTypes[index] = {
+      taxRate: id,
+      vatType: vat,
+    };
+    this.taxTypeSubject.next(taxTypes);
     this.positionService.changeTaxRate(id, index);
   }
 
@@ -293,6 +410,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getPositions(journalEntries: JournalEntry[]) {
+    // Edit form: months tab show only selected month data
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries
@@ -311,7 +429,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
               const { month } = preliminaryVatReturnDate;
-              return year === this.selectedDate.split('-')[0] && month === this.selectedDate.split('-')[1];
+              return year === this.selectedDate?.split('-')[0] && month === this.selectedDate?.split('-')[1];
             }
             return true;
           })
@@ -319,7 +437,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private setFormPostionForServie(formGroup: FormGroup): void {
-    this.positionService.setformPositions(formGroup);
+    this.positionService.setFormPositions(formGroup);
   }
 
   private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {

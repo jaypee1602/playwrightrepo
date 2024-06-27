@@ -19,6 +19,8 @@
           <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-3' : 'col-sm-4'">
             <do-tax-accounts-select
               formControlName="taxType"
+              [formControlName]="'taxType'"
+              [formGroup]="formGroup"
               [label]="('journalEntry.vat' | translate) + '%'"
               [refObjectType]="refObjectType"
               [taxGroupType]="setTaxGroup(transaction)"
@@ -32,10 +34,11 @@
               [formGroup]="formGroup"
               [isLoading]="isLoading$ | async"
               [accounts]="accounts$ | async"
+              [taxTypes]="taxTypesSubject$ | async"
               [groupAccountsByRefObjectType]="refObjectType">
             </do-accounts-select>
           </div>
-          <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
+          <div class="col-sm-3" *ngIf="!isRefObjectTypePerson && canUseVAT">
             <mat-form-field class="mat-for-field styled-field" floatLabel="never" appearance="outline">
               <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
               <mat-select

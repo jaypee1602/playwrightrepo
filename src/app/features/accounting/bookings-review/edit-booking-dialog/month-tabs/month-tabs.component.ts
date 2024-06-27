@@ -31,6 +31,7 @@ export class MonthTabsComponent {
     const { paymentInstances, dateType, journalEntry } = data;
     this.paymentInstances = paymentInstances;
     this.dates = [...new Set(this.getPaymentInstancesDates(paymentInstances, dateType))];
+    this.onTabChange(0);
     this.isPaymentInstancesScheduled =
       journalEntry?.sourceType === JournalEntrySourceType.UPV &&
       this.paymentInstances?.every((position) => position?.type === this.paymentInstanceTypes.SCHEDULED);
@@ -44,7 +45,7 @@ export class MonthTabsComponent {
 
   @Output() public selectDateTab = new EventEmitter<{ date: string }>();
 
-  public onTabChange(tabIndex: number, paymentInstances: PaymentInstance[]): void {
+  public onTabChange(tabIndex: number, paymentInstances?: PaymentInstance[]): void {
     this.selectDateTab.emit({ date: this.dates[tabIndex] });
   }
 

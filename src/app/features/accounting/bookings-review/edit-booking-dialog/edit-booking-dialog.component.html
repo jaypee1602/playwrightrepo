@@ -45,9 +45,9 @@
         (review)="onReview($event);">
       </do-position-accordion>
 
-      <do-position-form *ngIf="isEditJornalEntries"
+      <do-position-form *ngIf="isEditJornalEntries && accounts$ | async as accounts"
         [partner]="partner"
-        [accounts]="accounts$ | async"
+        [accounts]="accounts"
         [editBookingDialogData]="editBookingDialogData"
         [selectedRefObjectId]="editBookingDialogData.refObjectId"
         [selectedDate]="selectedDate || monthTabsComponent?.dates[0]"
