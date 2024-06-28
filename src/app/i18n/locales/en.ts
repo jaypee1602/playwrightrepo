@@ -775,6 +775,7 @@ finances, and accounting straight away.`,
     },
     buhaReview: {
       buhaReview: 'SuSa',
+      account: 'Account',
       accountsTotals: 'Total accounts',
       balanceSheetItemsTotals: 'Total of Balance Sheet Items',
       ariaLabels: {
