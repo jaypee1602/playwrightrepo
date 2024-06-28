@@ -58,7 +58,7 @@ export class BuhaReviewGridComponent {
       const keysList = mappedList.map((item) => item.key);
 
       this._datesList = mappedList;
-      this.displayedColumns = this.hideNames ? [...keysList] : ['name', ...keysList];
+      this.displayedColumns = this.hideNames ? [...keysList] : ['accountNumber', 'name', ...keysList];
       this.processTotals();
     }
   }
