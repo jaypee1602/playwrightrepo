@@ -41,8 +41,7 @@ import {
 import { PositionService } from '@app/shared/services/local/position.service';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 import { TranslateService } from '@ngx-translate/core';
-import currency from 'currency.js';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Observable } from 'rxjs';
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()
@@ -162,13 +161,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       ),
     });
 
-    console.log('Form initialized:', this.form);
-
     if (this.form) {
       this.positionService.setFormPositions(this.form);
       this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.isFormStateValid.emit(this.form.valid);
       });
+
       this.positionService.listenToChangesInFormArray(this.formPositions);
       this.positionService
         .getTaxTypeSubject()
@@ -226,10 +224,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public checkNettoAndUstSum(positionControls): void {
     this.positionService.checkNettoAndUstSum(positionControls);
-  }
-
-  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
-    this.positionService.setErrorsForNettoAndUstSumUp(positionControls, error);
   }
 
   get formPositions(): FormArray {
