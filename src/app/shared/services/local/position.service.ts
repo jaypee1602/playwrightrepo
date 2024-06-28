@@ -1,9 +1,12 @@
 import { Injectable } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, FormBuilder } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
 import { TaxAccountGroup, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
 import { AccountService } from '@app/shared/services/local';
 import currency from 'currency.js';
+import { BehaviorSubject } from 'rxjs';
+
+import { untilDestroyed } from '@ngneat/until-destroy';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +18,14 @@ export class PositionService {
 
   public prevTaxGroupType: TaxAccountGroupType;
 
-  constructor(private accountService: AccountService) {}
+  private taxTypeSubject = new BehaviorSubject<{ taxRate: string; vatType: string }[]>([]);
+
+  private canUseVATSubject = new BehaviorSubject<boolean[]>([]);
+
+  constructor(
+    private accountService: AccountService,
+    private formBuilder: FormBuilder,
+  ) {}
 
   public setFormPositions(form: FormGroup): void {
     this.formPositions = form;
@@ -45,7 +55,7 @@ export class PositionService {
     this.formPositionsArray.at(index).patchValue({ [key]: value });
   }
 
-  private updateCanUseVAT(): boolean[] {
+  public updateCanUseVAT(): void {
     const updatedCanUseVAT = this.formPositionsArray.controls.map((control) => {
       const taxRate = control.get('taxBookingAccountId')?.value;
       return (
@@ -55,8 +65,7 @@ export class PositionService {
         taxRate !== TaxAccountType.O0
       );
     });
-
-    return updatedCanUseVAT;
+    this.canUseVATSubject.next(updatedCanUseVAT);
   }
 
   public canUseVAT(index: number): boolean {
@@ -77,6 +86,23 @@ export class PositionService {
       console.error('formPositionsArray is not initialized');
       return;
     }
+    const taxTypes = this.taxTypeSubject.value.slice();
+    const vatType = this.formPositionsArray.at(index).get('vatType').value;
+
+    let vat: string | null;
+
+    if (this.canUseVATSubject.value[index]) {
+      vat = vatType ?? 'VAT_100';
+    } else {
+      vat = null;
+    }
+
+    taxTypes[index] = {
+      taxRate: id,
+      vatType: vat,
+    };
+
+    this.taxTypeSubject.next(taxTypes);
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositionsArray.at(index).get('netto').value;
     const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
@@ -143,6 +169,112 @@ export class PositionService {
       const ustValue = currency(betragToCurrency - netto).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', netto, index);
+    }
+  }
+
+  public createPositionFormGroup(position?: any): FormGroup {
+    return this.formBuilder.group({
+      id: [position?.id || null],
+      sourceType: [position?.sourceType || ''],
+      paymentInstanceId: [position?.paymentInstanceId || null],
+      taxBookingAccountId: [position?.taxBookingAccountId || TaxAccountType.NONE],
+      konto: [position?.konto || ''],
+      gegenKonto: [position?.gegenKonto || ''],
+      betrag: [position?.betrag || 0],
+      netto: [position?.netto || 0],
+      ust: [position?.ust || 0],
+      vatType: [position?.vatType || null],
+      isRecurring: [position?.isRecurring || false],
+      preliminaryVatReturnDate: this.formBuilder.group({
+        year: [position?.preliminaryVatReturnDate?.year || null],
+        month: [position?.preliminaryVatReturnDate?.month || null],
+      }),
+      serviceDateStart: [position?.serviceDateStart || null],
+      serviceDateEnd: [position?.serviceDateEnd || null],
+      documentDate: [position?.documentDate || null],
+      bookingNote: [position?.bookingNote || ''],
+      belegfeld2: [position?.belegfeld2 || ''],
+    });
+  }
+
+  public listenToChangesInFormArray(formArray: FormArray) {
+    formArray.controls.forEach((control, index) => {
+      control
+        .get('vatType')
+        ?.valueChanges.pipe(untilDestroyed(this))
+        .subscribe((vatType) => {
+          const taxTypes = this.taxTypeSubject.value;
+          taxTypes[index] = {
+            ...taxTypes[index],
+            vatType,
+          };
+          this.taxTypeSubject.next(taxTypes);
+        });
+    });
+    this.updateCanUseVAT();
+  }
+
+  public getTaxTypeSubject() {
+    return this.taxTypeSubject.asObservable();
+  }
+
+  public setTaxTypeSubject(taxTypes: { taxRate: string; vatType: string }[]) {
+    this.taxTypeSubject.next(taxTypes);
+  }
+
+  public getCanUseVATSubject() {
+    return this.canUseVATSubject.asObservable();
+  }
+
+  public addPosition(formArray: FormArray): void {
+    const newPosition = this.createPositionFormGroup();
+    formArray.push(newPosition);
+
+    const currentTaxTypes = this.taxTypeSubject.value;
+    currentTaxTypes.push({
+      taxRate: newPosition.value.taxBookingAccountId,
+      vatType: newPosition.value.vatType,
+    });
+    this.setTaxTypeSubject(currentTaxTypes);
+  }
+
+  public showBruttoSumUpError(positionControls): boolean {
+    if (!positionControls?.betrag?.touched) {
+      return false;
+    }
+
+    let result;
+    if (!this.isReversedChargeTaxAmount(positionControls?.taxBookingAccountId?.value)) {
+      result =
+        currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+        currency(positionControls?.betrag?.value).value;
+    } else {
+      result =
+        currency(positionControls?.netto?.value || 0).value !==
+        currency(positionControls?.betrag?.value).value;
+    }
+    return result;
+  }
+
+  public checkNettoAndUstSum(positionControls) {
+    if (this.showBruttoSumUpError(positionControls)) {
+      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
+    } else {
+      this.setErrorsForNettoAndUstSumUp(positionControls, null);
+    }
+  }
+
+  public setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
+    if (positionControls) {
+      positionControls.ust?.setErrors(error);
+      positionControls.taxBookingAccountId?.setErrors(error);
+      positionControls.netto?.setErrors(error);
+      positionControls.betrag?.setErrors(error);
+
+      positionControls.netto?.markAsTouched();
+      positionControls.ust?.markAsTouched();
+      positionControls.taxBookingAccountId?.markAsTouched();
+      positionControls.betrag?.markAsTouched();
     }
   }
 }
