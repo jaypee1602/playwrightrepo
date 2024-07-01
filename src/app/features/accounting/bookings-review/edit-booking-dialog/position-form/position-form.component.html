@@ -23,12 +23,15 @@
           <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
             <do-tax-accounts-select
               [hidden]="isSourceTypeMatching(i) ||
-                isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
+                      isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
               libReactiveInput
               formControlName="taxBookingAccountId"
               [taxGroupType]="isIncomingInvoice?
                 taxAccountGroupType.ALL
                 : taxAccountGroupType.OUTGOING"
+              [formControlName]="'taxBookingAccountId'"
+              [formGroup]="form.controls.positions.at(i)"
+              [taxGroupType]="isIncomingInvoice ? taxAccountGroupType.INCOMING : taxAccountGroupType.OUTGOING"
               [label]="('journalEntry.vat' | translate) + '%' + '*'"
               [refObjectType]="refObjectType"
               (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
@@ -56,23 +59,24 @@
               libReactiveInput
               [formGroup]="form?.controls?.positions?.controls[i]"
               formControlName="gegenKonto"
+              [formControlName]="'gegenKonto'"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
-              [label]="'journalEntry.account' | translate"
-              required>
+              [taxTypes]="(taxTypes$ | async)[i]"
+              label="{{'journalEntry.account' | translate}} *">
             </do-accounts-select>
             <do-accounts-select
               *ngIf="!isReversed"
               libReactiveInput
               [formGroup]="form?.controls?.positions?.controls[i]"
               formControlName="konto"
+              [formControlName]="'konto'"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
-              [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
-              [label]="'journalEntry.account' | translate"
-              required>
+              [taxTypes]="(taxTypes$ | async)[i]"
+              label="{{'journalEntry.account' | translate}}*">
             </do-accounts-select>
           </div>
           <div class="col-sm-6">
@@ -83,9 +87,12 @@
                   libReactiveInput
                   [formGroup]="form?.controls?.positions?.controls[i]"
                   formControlName="gegenKonto"
+                  [formControlName]="'gegenKonto'"
                   [accounts]="accounts"
                   [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
-                  [label]="'journalEntry.outgoingAccount' | translate">
+                  [groupAccountsByRefObjectType]="refObjectType"
+                  [taxTypes]="(taxTypes$ | async)[i]"
+                  label="'journalEntry.outgoingAccount' | translate">
                 </do-accounts-select>
               </div>
 
@@ -118,7 +125,7 @@
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-4'">
+                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"
@@ -166,8 +173,8 @@
                 formGroupName="preliminaryVatReturnDate"
                 (dateChange)="handleVatReturnDateChange($event, i, true);"
                 [formGroup]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate"
-                [monthPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
-                [yearPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
+                [monthPrefillValue]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
+                [yearPrefillValue]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
               </do-month-select>
             </div>
             <div class="col-sm-6">
@@ -234,7 +241,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
+            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice || !(canUseVAT$ | async)[i]">
               <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
                   <mat-label translate>journalEntry.quotaSummary</mat-label>
