@@ -33,7 +33,7 @@
               formControlName="bookingAccountId"
               [formGroup]="formGroup"
               [isLoading]="isLoading$ | async"
-              [accounts]="accounts$ | async"
+              [accounts]="accounts"
               [taxTypes]="taxTypesSubject$ | async"
               [groupAccountsByRefObjectType]="refObjectType">
             </do-accounts-select>

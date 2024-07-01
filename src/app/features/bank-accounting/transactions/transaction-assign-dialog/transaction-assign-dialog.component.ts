@@ -25,7 +25,7 @@ export class TransactionAssignDialogComponent implements OnInit {
 
   isLoading$: Observable<boolean>;
 
-  accounts$: Observable<Account[]>;
+  accounts: Account[];
 
   refObjectType: string;
 
@@ -85,12 +85,8 @@ export class TransactionAssignDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.formGroup.get('vatType').valueChanges.subscribe((vatType) => {
-      this.taxTypesSubject.next({
-        taxRate: this.taxTypesSubject.value.taxRate,
-        vatType,
-      });
-    });
+    const defaultTaxType = this.formGroup.get('taxType').value;
+    this.changeTaxRate(defaultTaxType);
   }
 
   changeTaxRate(tax: string): void {
@@ -109,8 +105,7 @@ export class TransactionAssignDialogComponent implements OnInit {
       taxRate: tax,
       vatType: this.canUseVAT ? vatType : null,
     });
-
-    if (this.formGroup.get('vatType').value !== vatType) {
+    if (this.canUseVAT) {
       this.formGroup.get('vatType').setValue(vatType);
     }
   }
@@ -120,7 +115,9 @@ export class TransactionAssignDialogComponent implements OnInit {
       const { refObjectId$ } = transaction;
       this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
       this.isRefObjectTypePerson = this.refObjectType && this.refObjectType === NodeTypeIds.RefPerson;
-      this.accounts$ = this.bookingAccountService.getAccountsForUnit(refObjectId$);
+      this.bookingAccountService.getAccountsForUnit(refObjectId$).subscribe((accounts) => {
+        this.accounts = accounts;
+      });
     }
   }
 

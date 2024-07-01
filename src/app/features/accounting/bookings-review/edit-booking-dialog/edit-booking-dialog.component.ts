@@ -45,7 +45,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public isEditJornalEntries: boolean;
 
-  public accounts$: Observable<Account[]>;
+  public accounts: Account[];
 
   public selectedDate: string;
 
@@ -247,7 +247,9 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   private async getBookingAccounts(refObjectId: number): Promise<void> {
-    this.accounts$ = this.bookingAccountService.getAccountsForUnit(refObjectId);
+    this.bookingAccountService.getAccountsForUnit(refObjectId).subscribe((accounts: Account[]) => {
+      this.accounts = accounts;
+    });
   }
 
   private getPartner(partnerId: number): Partner {
