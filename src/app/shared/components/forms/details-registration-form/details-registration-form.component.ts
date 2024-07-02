@@ -30,6 +30,7 @@ import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { PositionService } from '@app/shared/services/local/position.service';
 
 @UntilDestroy()
 @Component({
@@ -179,10 +180,18 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(selectedCategoryName);
   }
 
+  hasScheduledJournalEntries: boolean = false;
+
+  accountWasClicked: boolean = false;
+
   @Input() set scheduledJournalEntries(scheduledPayments: ScheduledPayment[]) {
     this.scheduledPaymentsGrossAmount = 0;
     this.scheduledPaymentsNetAmount = 0;
     this.scheduledPaymentsTaxAmount = 0;
+
+    if (scheduledPayments.length) {
+      this.hasScheduledJournalEntries = true;
+    }
 
     scheduledPayments?.forEach((schedulePayemnt) => {
       schedulePayemnt?.journalEntries?.forEach((journalEntry) => {
@@ -209,6 +218,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     private accountService: AccountService,
     private translateService: TranslateService,
     private utilsService: UtilsService,
+    private positionService: PositionService,
   ) {}
 
   ngOnInit() {
@@ -252,6 +262,12 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
     this.taxTypeSubject.next(taxTypes);
     this.canUseVATSubject.next(canUseVAT);
+  }
+
+  public accountInputClicked(accountInputClicked: boolean) {
+    if (accountInputClicked) {
+      this.accountWasClicked = true;
+    }
   }
 
   public showBruttoSumUpError(positionControls): boolean {
@@ -486,6 +502,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   public changeBetrag(betrag: number, index: number): void {
+    if (this.formPositions.at(index)?.get('taxBookingAccountId').value === null) {
+      this.changeTaxRate(TaxAccountType.NONE, index);
+    }
     const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
     const taxRateValue = currency(this.getTaxRate(index, taxBookingAccountId)?.value).value;

@@ -40,10 +40,10 @@ import {
   NotificationService,
   RefObjectService,
 } from '@app/shared/services/local';
+import { PositionService } from '@app/shared/services/local/position.service';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
 import { TranslateService } from '@ngx-translate/core';
-import currency from 'currency.js';
-import { PositionService } from '../position.service';
+import { Observable } from 'rxjs';
 import { BookingCalculationComponent } from '../booking-calculation/booking-calculation.component';
 
 @UntilDestroy()
@@ -130,6 +130,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     },
   ];
 
+  public canUseVAT$: Observable<boolean[]>;
+
+  public taxTypes$: Observable<{ taxRate: string; vatType: string }[]>;
+
   protected readonly PaymentInstanceStatusString = PaymentInstanceStatusString;
 
   constructor(
@@ -145,20 +149,51 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
-    this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.isFormStateValid.emit(this.form.valid);
-    });
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
+    const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    this.positions = this.getPositions(journalEntries);
+    this.setFormPostionForServie(this.form);
+
+    this.form = this.formBuilder.group({
+      positions: this.formBuilder.array(
+        this.positions.map((position) => {
+          return this.positionService.createPositionFormGroup(position);
+        }),
+      ),
+    });
+
+    if (this.form) {
+      this.positionService.setFormPositions(this.form);
+      this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
+        this.isFormStateValid.emit(this.form.valid);
+      });
+
+      this.positionService.listenToChangesInFormArray(this.formPositions);
+      this.positionService
+        .getTaxTypeSubject()
+        .pipe(untilDestroyed(this))
+        .subscribe((taxTypes) => {
+          this.taxTypes$ = this.positionService.getTaxTypeSubject();
+          this.canUseVAT$ = this.positionService.getCanUseVATSubject();
+        });
+    }
+
+    const taxTypeArray = this.positions.map((position) => ({
+      taxRate: position.taxType,
+      vatType: position.vatType,
+    }));
+
+    this.positionService.setTaxTypeSubject(taxTypeArray);
+
+    this.taxAccountsType = TaxAccountType;
     if (informationUnit?.category) {
       this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
       this.isReversed =
         informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
-    const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.sourceTypes = JournalEntrySourceType;
-    this.positions = this.getPositions(journalEntries);
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
@@ -170,7 +205,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       const { paymentInstances, journalEntry } = changes.editBookingDialogData.currentValue;
       const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
       this.positions = this.getPositions(journalEntries);
-      this.updatePositons(this.positions);
+
+      if (this.form?.controls?.positions) {
+        this.updatePositons(this.positions);
+      }
     }
   }
 
@@ -180,46 +218,19 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public ngAfterViewInit(): void {
     this.setPositons(this.positions);
-    this.setFormPostionForServie(this.form);
     this.onPositionsChanges(this.form);
   }
 
   public showBruttoSumUpError(positionControls): boolean {
-    if (!positionControls?.betrag?.touched) {
-      return false;
-    }
-
-    let result;
-    if (!this.isReversedChargeTaxAmount(positionControls?.taxBookingAccountId?.value)) {
-      result =
-        currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
-        currency(positionControls?.betrag?.value).value;
-    } else {
-      result =
-        currency(positionControls?.netto?.value || 0).value !==
-        currency(positionControls?.betrag?.value).value;
-    }
-    return result;
+    return this.positionService.showBruttoSumUpError(positionControls);
   }
 
-  public checkNettoAndUstSum(positionControls) {
-    if (this.showBruttoSumUpError(positionControls)) {
-      this.setErrorsForNettoAndUstSumUp(positionControls, { bruttoSumUpError: true });
-    } else {
-      this.setErrorsForNettoAndUstSumUp(positionControls, null);
-    }
+  public checkNettoAndUstSum(positionControls): void {
+    this.positionService.checkNettoAndUstSum(positionControls);
   }
 
-  private setErrorsForNettoAndUstSumUp(positionControls, error: null | Record<string, boolean>): void {
-    positionControls?.ust?.setErrors(error);
-    positionControls?.taxBookingAccountId?.setErrors(error);
-    positionControls?.netto?.setErrors(error);
-    positionControls?.betrag?.setErrors(error);
-
-    positionControls?.netto?.markAsTouched();
-    positionControls?.ust?.markAsTouched();
-    positionControls?.taxBookingAccountId?.markAsTouched();
-    positionControls?.betrag?.markAsTouched();
+  get formPositions(): FormArray {
+    return this.form?.get('positions') as FormArray;
   }
 
   public onFormSubmit(): void {
@@ -248,7 +259,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onAddPosition(): void {
-    this.positions = [...this.positions, null];
+    this.positionService.addPosition(this.formPositions);
+    this.positions = this.formPositions.value;
   }
 
   public onRemovePosition(position, formIndex): void {
@@ -271,9 +283,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public changeBetrag(betrag: number, index: number): void {
     this.positionService.changeBetrag(betrag, index);
+    this.positionService.calculateAmounts(index);
   }
 
-  public changeTaxRate(id: number | string, index: number): void {
+  public changeTaxRate(id: string, index: number): void {
     this.positionService.changeTaxRate(id, index);
   }
 
@@ -334,7 +347,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private setFormPostionForServie(formGroup: FormGroup): void {
-    this.positionService.setformPositions(formGroup);
+    this.positionService.setFormPositions(formGroup);
   }
 
   private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {

@@ -3,7 +3,7 @@ import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
-import { NodeTypeIds, TaxAccountGroupType } from '@app/shared/models';
+import { NodeTypeIds, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
 
 const selector = 'do-tax-accounts-select';
 
@@ -29,6 +29,8 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   @Input() formControlName: string;
 
+  @Input() hasScheduledPaymentInstances: boolean = false;
+
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
     this.getTaxAccountsByType(this._taxGroupType);
@@ -43,8 +45,16 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     if (formGroup) {
       this._formGroup = formGroup;
       this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
-        this.selectAccount(value);
+        if (!this.hasScheduledPaymentInstances) {
+          this.selectAccount(value);
+        }
       });
+    }
+  }
+
+  @Input() set accountWasClicked(accountWasClicked: boolean) {
+    if (accountWasClicked) {
+      this.selectAccount(TaxAccountType.NONE);
     }
   }
 

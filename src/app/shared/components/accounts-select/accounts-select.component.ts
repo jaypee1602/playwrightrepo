@@ -108,14 +108,18 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     if (refObjectType) {
       this.areAccountsGrouped = true;
       setTimeout(() => {
-        this.groupedAccounts$.next(
-          this.accountService.groupAccounts(refObjectType, this.filteredOptions$.value),
-        );
+        if (this.filteredOptions$.value) {
+          this.groupedAccounts$.next(
+            this.accountService.groupAccounts(refObjectType, this.filteredOptions$.value),
+          );
+        }
       }, 0);
     }
   }
 
   @Output() selectAccount = new EventEmitter<Account>();
+
+  @Output() accountInputClicked = new EventEmitter<boolean>();
 
   @ViewChild(CdkVirtualScrollViewport) cdkVirtualScrollViewport: CdkVirtualScrollViewport;
 
@@ -150,11 +154,17 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts?.length) {
         this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
-        this.filteredOptions$.next(this.filteredOptions$.value.filter((item) => item.id !== filterAccountId));
+        if (this.filteredOptions$) {
+          this.filteredOptions$.next(
+            this.filteredOptions$.value.filter((item) => item.id !== filterAccountId),
+          );
+        }
       }
     } else {
       this._accounts = this._initAccounts;
-      this.filteredOptions$.next(this._initAccounts);
+      if (this.filteredOptions$) {
+        this.filteredOptions$.next(this._initAccounts);
+      }
     }
     if (changes.taxTypes?.currentValue) {
       this.applyTaxTypeFilter(changes.taxTypes.currentValue);
@@ -174,26 +184,31 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       case TaxAccountType.NONE:
       case TaxAccountType.IO:
       case TaxAccountType.O0:
-        filteredAccounts = accounts.filter((acc) =>
+        filteredAccounts = accounts?.filter((acc) =>
           acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate),
         );
         break;
       default:
-        filteredAccounts = accounts.filter(
+        filteredAccounts = accounts?.filter(
           (acc) =>
             acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate) &&
             acc.compatibleTaxScenarios?.possibleVatTypes?.includes(taxTypes.vatType),
         );
     }
-
-    this.filteredOptions$.next(filteredAccounts);
-    this.groupedAccounts$.next(this.accountService.groupAccounts(this.refObjectType, filteredAccounts));
+    if (filteredAccounts) {
+      this.filteredOptions$.next(filteredAccounts);
+      this.groupedAccounts$.next(this.accountService.groupAccounts(this.refObjectType, filteredAccounts));
+    }
   }
 
   onSelectAccount(account: Account): void {
     if (account) {
       this.selectAccountById(account.id);
     }
+  }
+
+  onInputClick(): void {
+    this.accountInputClicked.emit(true);
   }
 
   displayFn(account: Account): string {

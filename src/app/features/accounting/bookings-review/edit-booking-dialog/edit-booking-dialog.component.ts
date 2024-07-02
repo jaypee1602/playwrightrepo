@@ -15,7 +15,6 @@ import {
 } from '@app/shared/models';
 
 import {
-  AccountService,
   InfoUnitService,
   PartnerService,
   UtilsService,
@@ -29,6 +28,7 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -48,7 +48,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public isEditJornalEntries: boolean;
 
-  public accounts$: Observable<Account[]>;
+  public accounts: Account[];
 
   public selectedDate: string;
 
@@ -76,8 +76,8 @@ export class EditBookingDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA)
     public editBookingDialogData: EditBookingDialogData,
     private utilsService: UtilsService,
-    private accountService: AccountService,
     private partnerService: PartnerService,
+    private bookingAccountService: BookingAccountService,
     private infoUnitService: InfoUnitService,
     private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
@@ -122,7 +122,7 @@ export class EditBookingDialogComponent implements OnInit {
     }
 
     const { refObjectId } = this.editBookingDialogData;
-    this.accounts$ = this.getBookingAccounts(refObjectId);
+    this.getBookingAccounts(refObjectId);
     this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
@@ -302,8 +302,10 @@ export class EditBookingDialogComponent implements OnInit {
     this.selectedDate = date;
   }
 
-  private getBookingAccounts(refObjectId: number): Observable<Account[]> {
-    return this.accountService.getBookingAccounts(refObjectId);
+  private async getBookingAccounts(refObjectId: number): Promise<void> {
+    this.bookingAccountService.getAccountsForUnit(refObjectId).subscribe((accounts: Account[]) => {
+      this.accounts = accounts;
+    });
   }
 
   private getPartner(partnerId: number): Partner {

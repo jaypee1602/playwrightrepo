@@ -1,34 +1,31 @@
-import { Component, Output, EventEmitter, Inject } from '@angular/core';
+import { Component, Output, EventEmitter, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import {
-  AccountService,
-  FormService,
-  RefObjectService,
-  BookingCalculationService,
-} from '@app/shared/services/local';
+import { AccountService, FormService, RefObjectService } from '@app/shared/services/local';
 import {
   Account,
   NodeTypeIds,
   PaymentAccountType,
   TaxAccountGroupType,
+  TaxAccountType,
   TransactionAssignCreate,
   TransactionAugmented,
 } from '@app/shared/models';
-import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Component({
   selector: 'do-transaction-assign-dialog',
   templateUrl: './transaction-assign-dialog.component.html',
   styleUrls: ['./transaction-assign-dialog.component.scss'],
 })
-export class TransactionAssignDialogComponent {
+export class TransactionAssignDialogComponent implements OnInit {
   formGroup: FormGroup;
 
   isLoading$: Observable<boolean>;
 
-  accounts$: Observable<Account[]>;
+  accounts: Account[];
 
   refObjectType: string;
 
@@ -57,7 +54,18 @@ export class TransactionAssignDialogComponent {
     },
   ];
 
+  public canUseVAT: boolean = false;
+
   public taxPercentageAmount?: number = null;
+
+  private taxTypesSubject: BehaviorSubject<{ taxRate: string | TaxAccountType; vatType: string | null }> =
+    new BehaviorSubject({
+      taxRate: TaxAccountType.NONE,
+      vatType: null,
+    });
+
+  public taxTypesSubject$: Observable<{ taxRate: string | TaxAccountType; vatType: string }> =
+    this.taxTypesSubject.asObservable();
 
   @Output() createAssigning = new EventEmitter<TransactionAssignCreate>();
 
@@ -66,8 +74,8 @@ export class TransactionAssignDialogComponent {
     private translateService: TranslateService,
     private fb: FormBuilder,
     private accountService: AccountService,
+    private bookingAccountService: BookingAccountService,
     private refObjectService: RefObjectService,
-    private bookingCalculationService: BookingCalculationService,
     @Inject(MAT_DIALOG_DATA) public transaction: TransactionAugmented,
   ) {
     this.setRefObject(transaction);
@@ -76,9 +84,30 @@ export class TransactionAssignDialogComponent {
     this.setTaxPercentageAmount();
   }
 
-  changeTaxRate(tax: number | string): void {
+  ngOnInit(): void {
+    const defaultTaxType = this.formGroup.get('taxType').value;
+    this.changeTaxRate(defaultTaxType);
+  }
+
+  changeTaxRate(tax: string): void {
+    const vatType = this.formGroup.get('vatType').value ?? 'VAT_100';
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
+    this.canUseVAT =
+      tax &&
+      tax !== TaxAccountType.NONE &&
+      tax !== TaxAccountType.IO &&
+      tax !== TaxAccountType.O0 &&
+      tax !== TaxAccountType.RC19 &&
+      tax !== TaxAccountType.RC7;
+
+    this.taxTypesSubject.next({
+      taxRate: tax,
+      vatType: this.canUseVAT ? vatType : null,
+    });
+    if (this.canUseVAT) {
+      this.formGroup.get('vatType').setValue(vatType);
+    }
   }
 
   setRefObject(transaction: TransactionAugmented): void {
@@ -86,7 +115,9 @@ export class TransactionAssignDialogComponent {
       const { refObjectId$ } = transaction;
       this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
       this.isRefObjectTypePerson = this.refObjectType && this.refObjectType === NodeTypeIds.RefPerson;
-      this.accounts$ = this.accountService.getBookingAccounts(refObjectId$);
+      this.bookingAccountService.getAccountsForUnit(refObjectId$).subscribe((accounts) => {
+        this.accounts = accounts;
+      });
     }
   }
 
@@ -111,8 +142,8 @@ export class TransactionAssignDialogComponent {
   private createTransactionAssignDialogForm(formBuilder: FormBuilder): FormGroup {
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
-      taxType: [this.transaction.amount > 0 ? 'I_0' : 'O_0'],
-      vatType: [this.isRefObjectTypePerson ? null : 'VAT_100'],
+      taxType: TaxAccountType.NONE,
+      vatType: null,
     });
   }
 

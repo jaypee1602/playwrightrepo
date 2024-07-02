@@ -31,7 +31,7 @@ export abstract class ReactiveFormComponent<T = { form: FormGroup }> implements 
     },
   };
 
-  constructor(private formBuilder: FormBuilder) {
+  constructor(protected formBuilder: FormBuilder) {
     this.form = this.formBuilder.group({});
   }
 
