@@ -172,28 +172,36 @@ export class PositionService {
     }
   }
 
+  private createPreliminaryVatReturnDateGroup(position: any): FormGroup {
+    return this.formBuilder.group({
+      year: [position?.preliminaryVatReturnDate?.year || null],
+      month: [position?.preliminaryVatReturnDate?.month || null],
+    });
+  }
+
+  private createFormControl(value: any, defaultValue: any): any {
+    return [value ?? defaultValue];
+  }
+
   public createPositionFormGroup(position?: any): FormGroup {
     return this.formBuilder.group({
-      id: [position?.id || null],
-      sourceType: [position?.sourceType || ''],
-      paymentInstanceId: [position?.paymentInstanceId || null],
-      taxBookingAccountId: [position?.taxBookingAccountId || TaxAccountType.NONE],
-      konto: [position?.konto || ''],
-      gegenKonto: [position?.gegenKonto || ''],
-      betrag: [position?.betrag || 0],
-      netto: [position?.netto || 0],
-      ust: [position?.ust || 0],
-      vatType: [position?.vatType || null],
-      isRecurring: [position?.isRecurring || false],
-      preliminaryVatReturnDate: this.formBuilder.group({
-        year: [position?.preliminaryVatReturnDate?.year || null],
-        month: [position?.preliminaryVatReturnDate?.month || null],
-      }),
-      serviceDateStart: [position?.serviceDateStart || null],
-      serviceDateEnd: [position?.serviceDateEnd || null],
-      documentDate: [position?.documentDate || null],
-      bookingNote: [position?.bookingNote || ''],
-      belegfeld2: [position?.belegfeld2 || ''],
+      id: this.createFormControl(position?.id, null),
+      sourceType: this.createFormControl(position?.sourceType, ''),
+      paymentInstanceId: this.createFormControl(position?.paymentInstanceId, null),
+      taxBookingAccountId: this.createFormControl(position?.taxBookingAccountId, TaxAccountType.NONE),
+      konto: this.createFormControl(position?.konto, ''),
+      gegenKonto: this.createFormControl(position?.gegenKonto, ''),
+      betrag: this.createFormControl(position?.betrag, 0),
+      netto: this.createFormControl(position?.netto, 0),
+      ust: this.createFormControl(position?.ust, 0),
+      vatType: this.createFormControl(position?.vatType, null),
+      isRecurring: this.createFormControl(position?.isRecurring, false),
+      preliminaryVatReturnDate: this.createPreliminaryVatReturnDateGroup(position),
+      serviceDateStart: this.createFormControl(position?.serviceDateStart, null),
+      serviceDateEnd: this.createFormControl(position?.serviceDateEnd, null),
+      documentDate: this.createFormControl(position?.documentDate, null),
+      bookingNote: this.createFormControl(position?.bookingNote, ''),
+      belegfeld2: this.createFormControl(position?.belegfeld2, ''),
     });
   }
 
