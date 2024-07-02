@@ -27,7 +27,7 @@
               (taxAccountChange)="changeTaxRate($event)">
             </do-tax-accounts-select>
           </div>
-          <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-6' : 'col-sm-8'">
+          <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-6' : 'col-sm-8'" *ngIf="accounts">
             <do-accounts-select
               label="{{'journalEntry.account' | translate}}*"
               formControlName="bookingAccountId"
