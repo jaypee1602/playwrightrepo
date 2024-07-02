@@ -79,7 +79,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: [TaxAccountType.IO],
+      taxType: [TaxAccountType.NONE],
       paymentInstanceId: [null],
     };
   }
