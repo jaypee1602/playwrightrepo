@@ -3,7 +3,8 @@
     [appearance]="appearance" 
     class="styled-field full-width" 
     [floatLabel]="floatLabel" 
-    (click)="onInputClick()">
+    (click)="onInputClick()"
+    (onKeyDown)="onInputClick()">
     <mat-label *ngIf="appearance !== 'legacy' ">{{ label }}</mat-label>
     <input
       class="accounts-input"

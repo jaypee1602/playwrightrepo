@@ -203,7 +203,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       const { paymentInstances, journalEntry } = changes.editBookingDialogData.currentValue;
       const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
       this.positions = this.getPositions(journalEntries);
-      if (this.form && this.form.value.positions.length > 0) {
+
+      if (this.form?.controls?.positions) {
         this.updatePositons(this.positions);
       }
     }
