@@ -30,6 +30,7 @@ import { TranslateService } from '@ngx-translate/core';
 import currency from 'currency.js';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { PositionService } from '@app/shared/services/local/position.service';
 
 @UntilDestroy()
 @Component({
@@ -217,6 +218,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     private accountService: AccountService,
     private translateService: TranslateService,
     private utilsService: UtilsService,
+    private positionService: PositionService,
   ) {}
 
   ngOnInit() {
