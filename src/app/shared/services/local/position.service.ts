@@ -86,6 +86,10 @@ export class PositionService {
       console.error('formPositionsArray is not initialized');
       return;
     }
+    const updatedCanUseVAT = [...this.canUseVATSubject.value];
+    updatedCanUseVAT[index] = this.canUseVAT(index);
+    this.canUseVATSubject.next(updatedCanUseVAT);
+
     const taxTypes = this.taxTypeSubject.value.slice();
     const vatType = this.formPositionsArray.at(index).get('vatType').value;
 
