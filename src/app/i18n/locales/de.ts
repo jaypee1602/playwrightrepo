@@ -452,6 +452,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       alreadyExist: 'Es existiert bereits eine Kostenstelle mit diesem Namen.',
     },
     importBank: {
+      selectBank: 'Bank auswählen',
+      modalHeader: 'Aktion auswählen',
+      modalOption1: 'Neue Bankkonten importieren',
+      modalOption2:
+        'Weitere Konten einer bereits importierten Bank hinzufügen (z.B. Tagesgeldkonten und Depots)',
       importBank: 'Bank importieren',
       pageTitle: 'Bankverbindungen',
       pageInnerTitle: 'Bitte importieren Sie hier Ihre Bankkonten für Ihre Einheiten.',

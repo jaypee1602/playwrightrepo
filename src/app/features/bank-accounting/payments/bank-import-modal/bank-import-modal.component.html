@@ -1,0 +1,58 @@
+<div class="ib-wrapper">
+
+  <img
+    class="heading-image"
+    src="/assets/images/bank-import/bank-import.png"
+    alt="{{ 'bankUpdateWizard.mainTitle' | translate }}">
+
+  <h1 translate *ngIf="currentStep === modalSteps.CHOOSE || currentStep === modalSteps.NOTIFICATION">
+    views.importBank.modalHeader</h1>
+
+  <mat-radio-group
+    *ngIf="currentStep === modalSteps.CHOOSE"
+    class="radio-group"
+    [attr.aria-label]="'views.dialogues.costCenterDialog.selectOpt' | translate"
+    color="primary">
+  <ul>
+    <li>
+      <mat-radio-button [value]="true"><span translate>views.importBank.modalOption1</span></mat-radio-button>
+      </li>
+    <li>
+      <mat-radio-button [value]="false"><span translate>views.importBank.modalOption2</span></mat-radio-button>
+
+      <mat-form-field floatLabel="never" appearance="outline" class="styled-field full-width">
+        <mat-label translate>views.importBank.selectBank</mat-label>
+        <mat-select>
+          <mat-option *ngFor="let quota of []" [value]="quota.value">
+            {{quota.name}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </li>
+  </ul>
+  </mat-radio-group>
+
+  <do-messages
+    *ngIf="currentStep === modalSteps.NOTIFICATION"
+    [messageType]="MessageTypes.Success"
+    [withIcon]="true"
+    [title]="'costCenters.notification2Title' | translate"
+    [description]="'costCenters.notification2Text' | translate "
+  ></do-messages>
+
+  <mat-dialog-actions align="end">
+
+    <button
+      mat-stroked-button
+      color="primary">
+      {{'views.dialogues.cancelButtonLabel' | translate }}
+    </button>
+
+    <button mat-raised-button
+            (click)="continue()"
+            color="primary">
+      {{'actions.continue' | translate }}
+    </button>
+  </mat-dialog-actions>
+</div>
+
