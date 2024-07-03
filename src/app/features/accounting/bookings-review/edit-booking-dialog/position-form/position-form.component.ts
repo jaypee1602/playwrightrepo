@@ -101,15 +101,13 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public currencyList = CURRENCY_LIST;
 
-  public prevTaxGroupType: TaxAccountGroupType;
-
   public taxAccountsType: typeof TaxAccountType;
 
   public taxQuotaPercentageArray: number[] = [];
 
   public taxAccountGroupType = TaxAccountGroupType;
 
-  public sourceTypes: typeof JournalEntrySourceType;
+  public sourceTypes = JournalEntrySourceType;
 
   public currency: string;
 
@@ -193,7 +191,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
     }
-    this.sourceTypes = JournalEntrySourceType;
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
