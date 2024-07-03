@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
-import { FormArray, FormGroup, FormBuilder } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
 import { TaxAccountGroup, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
 import { AccountService } from '@app/shared/services/local';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import currency from 'currency.js';
 import { BehaviorSubject } from 'rxjs';
 
-import { untilDestroyed } from '@ngneat/until-destroy';
-
+@UntilDestroy()
 @Injectable({
   providedIn: 'root',
 })

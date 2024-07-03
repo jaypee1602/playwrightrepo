@@ -22,16 +22,11 @@
         <div class="row no-gutters">
           <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
             <do-tax-accounts-select
-              [hidden]="isSourceTypeMatching(i) ||
-                      isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
+              [hidden]="isSourceTypeMatching(i)"
               libReactiveInput
               formControlName="taxBookingAccountId"
-              [taxGroupType]="isIncomingInvoice?
-                taxAccountGroupType.ALL
-                : taxAccountGroupType.OUTGOING"
-              [formControlName]="'taxBookingAccountId'"
+              [taxGroupType]="isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
               [formGroup]="form.controls.positions.at(i)"
-              [taxGroupType]="isIncomingInvoice ? taxAccountGroupType.INCOMING : taxAccountGroupType.OUTGOING"
               [label]="('journalEntry.vat' | translate) + '%' + '*'"
               [refObjectType]="refObjectType"
               (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
@@ -59,7 +54,6 @@
               libReactiveInput
               [formGroup]="form?.controls?.positions?.controls[i]"
               formControlName="gegenKonto"
-              [formControlName]="'gegenKonto'"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
@@ -71,7 +65,6 @@
               libReactiveInput
               [formGroup]="form?.controls?.positions?.controls[i]"
               formControlName="konto"
-              [formControlName]="'konto'"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
@@ -87,7 +80,6 @@
                   libReactiveInput
                   [formGroup]="form?.controls?.positions?.controls[i]"
                   formControlName="gegenKonto"
-                  [formControlName]="'gegenKonto'"
                   [accounts]="accounts"
                   [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
                   [groupAccountsByRefObjectType]="refObjectType"

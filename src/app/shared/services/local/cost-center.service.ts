@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
 import { CostCenter, State } from '@app/shared/models';
-import { EntityActions } from '@app/store/entities';
-import { Store } from '@ngrx/store';
 import { ConfirmDialogService } from '@app/shared/services/local/confirm-dialog.service';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { EntityActions } from '@app/store/entities';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
 
+@UntilDestroy()
 @Injectable({
   providedIn: 'root',
 })
