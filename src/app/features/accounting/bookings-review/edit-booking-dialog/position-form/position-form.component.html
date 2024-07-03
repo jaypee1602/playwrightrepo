@@ -106,7 +106,8 @@
                 <div class="col-sm-4"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
-                    [hidden]="isSourceTypeMatching(i)"
+                    [hidden]="isSourceTypeMatching(i)
+                      || isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
                     libReactiveInput
                     [decimal]="true"
                     [label]="'journalEntry.ust2' | translate"
