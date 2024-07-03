@@ -415,15 +415,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   public setDefaultTaxValue(i: number) {
-    let value;
-
-    if (this.isRefObjectTypePerson) {
-      value = null;
-    } else {
-      value = this.isIncomingInvoice ? 'I_0' : 'O_0';
-    }
-
-    this.formPositions.at(i).get('taxBookingAccountId').setValue(value, { emitEvent: false });
+    this.formPositions.at(i).get('taxBookingAccountId').setValue(TaxAccountType.NONE, { emitEvent: false });
   }
 
   private addPositionValidationHandlers(formGroup: AbstractControl): void {
