@@ -49,7 +49,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public selectedDate: string;
 
-  public sourceTypes: typeof JournalEntrySourceType;
+  public sourceTypes = JournalEntrySourceType;
 
   public isLoadingJournalEntries$: Observable<boolean>;
 
@@ -125,7 +125,6 @@ export class EditBookingDialogComponent implements OnInit {
 
     const { refObjectId } = this.editBookingDialogData;
     this.getBookingAccounts(refObjectId);
-    this.sourceTypes = JournalEntrySourceType;
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.isLoadingPayments = this.paymentInstanceFacadeService.isPaymentInstancesLoading();

@@ -20,9 +20,10 @@ import {
   PaymentInstanceTypes,
 } from '@app/shared/models';
 import { MatPaginator } from '@angular/material/paginator';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { tap } from 'rxjs/operators';
 
+@UntilDestroy()
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',
