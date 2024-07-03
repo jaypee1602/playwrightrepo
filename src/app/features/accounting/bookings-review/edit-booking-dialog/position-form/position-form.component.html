@@ -92,8 +92,7 @@
               <ng-container>
                 <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-tax-accounts-select
-                    [hidden]="isSourceTypeMatching(i) ||
-                      isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
+                    [hidden]="isSourceTypeMatching(i)"
                     libReactiveInput
                     formControlName="taxBookingAccountId"
                     [taxGroupType]="isIncomingInvoice?
@@ -107,7 +106,8 @@
                 <div class="col-sm-3"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
-                    [hidden]="isSourceTypeMatching(i)"
+                    [hidden]="isSourceTypeMatching(i)
+                      || isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
                     libReactiveInput
                     [decimal]="true"
                     [label]="'journalEntry.ust2' | translate"
