@@ -36,7 +36,7 @@ export class ConfirmDialogService {
         confirmButtonLabel: this.translateService.instant(confirmButtonLabel),
         cancelButtonLabel: this.translateService.instant(cancelButtonLabel),
         customCancelButtonClass,
-        textContent: this.translateService.instant(textContent),
+        textContent: textContent ? this.translateService.instant(textContent) : null,
       },
     });
     return dialogRef.afterClosed();
