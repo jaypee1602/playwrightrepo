@@ -6,9 +6,16 @@ import { JournalEntry, Account, CostCenter, NodeTypeIds, JournalEntrySourceType 
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/shared/constants';
-import { FormService, UtilsService, AccountService, LocalStoreService } from '@app/shared/services/local';
+import {
+  FormService,
+  UtilsService,
+  AccountService,
+  LocalStoreService,
+  RefObjectService,
+} from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 
 const storeService = new LocalStoreService();
 const appLang = storeService.getPersisted(STORED_LANGUAGE);
@@ -59,6 +66,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   private _refObjectId: number = null;
 
+  public refObjectType: string;
+
   @Input()
   get refObjectId(): number {
     return this._refObjectId;
@@ -66,6 +75,7 @@ export class ManualBookingFormComponent implements OnInit {
 
   set refObjectId(value: number) {
     this._refObjectId = value;
+    this.refObjectType = this.refObjService.getRefObjectType(value);
     this.getBookingAccounts(value);
   }
 
@@ -92,7 +102,8 @@ export class ManualBookingFormComponent implements OnInit {
   constructor(
     private formService: FormService,
     private utilsService: UtilsService,
-    public accountService: AccountService,
+    private bookingAccountService: BookingAccountService,
+    private refObjService: RefObjectService,
   ) {}
 
   ngOnInit(): void {
@@ -111,8 +122,8 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   private getBookingAccounts(id) {
-    this.accountService
-      .getBookingAccounts(id)
+    this.bookingAccountService
+      .getAccountsForUnit(id)
       .pipe(
         takeWhile(() => id === this._refObjectId),
         untilDestroyed(this),
