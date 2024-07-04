@@ -104,6 +104,7 @@ export class ManualBookingFormComponent implements OnInit {
     private utilsService: UtilsService,
     private bookingAccountService: BookingAccountService,
     private refObjService: RefObjectService,
+    protected accountService: AccountService,
   ) {}
 
   ngOnInit(): void {
