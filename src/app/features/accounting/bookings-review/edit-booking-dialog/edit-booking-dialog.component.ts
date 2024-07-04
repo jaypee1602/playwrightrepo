@@ -12,6 +12,7 @@ import {
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
+  State,
 } from '@app/shared/models';
 
 import {
@@ -29,6 +30,8 @@ import {
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { EntityActions } from '@app/store/entities';
+import { Store } from '@ngrx/store';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -87,6 +90,7 @@ export class EditBookingDialogComponent implements OnInit {
     private paymentInstanceApiService: PaymentInstanceApiService,
     private informationUnitsApiService: InformationUnitsApiService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
+    private store: Store<State>,
   ) {}
 
   public ngOnInit(): void {
@@ -254,6 +258,11 @@ export class EditBookingDialogComponent implements OnInit {
           });
       } else {
         this.loadPaymentInstances();
+        this.store.dispatch(
+          EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess({
+            entryIds: this.deletedJournalEntries.map((x) => x.id),
+          }),
+        );
       }
     });
   }
