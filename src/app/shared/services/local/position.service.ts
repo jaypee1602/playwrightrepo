@@ -158,7 +158,7 @@ export class PositionService {
   }
 
   public calculateAmounts(index: number): void {
-    const betrag = this.formPositionsArray.at(index).get('betrag').value;
+    const betrag = Number(this.formPositionsArray.at(index).get('betrag').value);
     const taxBookingAccountId = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
     const taxRate = this.getTaxRate(index, taxBookingAccountId).value;
 
@@ -169,6 +169,9 @@ export class PositionService {
       const ustValue = currency(betragToCurrency * taxRate).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', betragToCurrency, index);
+    } else if (this.formPositionsArray.at(index).get('sourceType').value === 'MATCHING') {
+      this.setValue('netto', betragToCurrency, index);
+      this.setValue('ust', 0, index);
     } else {
       const ustValue = currency(betragToCurrency - netto).value;
       this.setValue('ust', ustValue, index);
