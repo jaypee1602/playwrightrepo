@@ -571,11 +571,12 @@ export class FormService {
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: entry?.taxType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, position) => acc + position.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
@@ -830,11 +831,12 @@ export class FormService {
       taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, val) => acc + val.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
     } as JournalEntry;
 
     if (

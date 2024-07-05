@@ -274,7 +274,10 @@ export class AccountService {
     const targetAccountGroupCaption = REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
 
     const filteredAndSortedAccounts: Account[] = accounts
-      .filter((account: Account) => targetAccountGroup && account[targetAccountGroup])
+      .filter(
+        (account: Account) =>
+          account[targetAccountGroup] !== undefined && account[targetAccountGroup] !== null,
+      )
       .sort((a: Account, b: Account) => a[targetAccountGroup] - b[targetAccountGroup]);
 
     const groups = filteredAndSortedAccounts.reduce((result: AccountsObject, curr: Account) => {
