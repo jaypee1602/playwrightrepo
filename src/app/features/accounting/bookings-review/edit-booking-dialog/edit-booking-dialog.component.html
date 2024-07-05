@@ -21,7 +21,8 @@
       </do-booking-information>
 
       <div class="edit-jornal_entries_btn">
-        <do-booking-date-header [editBookingDialogData]="editBookingDialogData">
+        <do-booking-date-header [editBookingDialogData]="editBookingDialogData"
+        [selectedDate]="selectedDate + '-01'">
         </do-booking-date-header>
         <button
           mat-raised-button
