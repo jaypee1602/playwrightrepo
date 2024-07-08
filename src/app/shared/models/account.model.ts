@@ -33,6 +33,7 @@ export enum TaxAccountType {
   I7 = 'I_7',
   I19 = 'I_19',
   RC19 = 'I_RC_19',
+  RC7 = 'I_RC_7',
   IG19 = 'I_RC_ICA_19',
   IG7 = 'I_RC_ICA_7',
 }
