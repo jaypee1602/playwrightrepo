@@ -29,6 +29,7 @@ export const TAX_ACCOUNT_NUMBERS = [
   1402,
   1404,
   1407,
+  1408,
   1419,
   1413,
   1412,
@@ -112,7 +113,7 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
 
 export const IG_TAX_ACCOUNT_TYPES: string[] = [TaxAccountType.IG19, TaxAccountType.IG7];
 
-export const REVERSE_CHARGE_TAX_ACCOUNT_TYPES: string[] = [TaxAccountType.RC19, ...IG_TAX_ACCOUNT_TYPES];
+export const REVERSE_CHARGE_TAX_ACCOUNT_TYPES: string[] = [TaxAccountType.RC19, TaxAccountType.RC7, ...IG_TAX_ACCOUNT_TYPES];
 
 const getConditionKey = (
   isIncomingInvoice: boolean,
