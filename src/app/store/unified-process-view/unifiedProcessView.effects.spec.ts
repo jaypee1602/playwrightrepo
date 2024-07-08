@@ -79,6 +79,8 @@ describe('UnifiedProcessViewEffects', () => {
       });
 
       actions$ = hot('-a', { a: action });
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.getInfoUnitComments = jest.fn(() => response);
@@ -105,6 +107,8 @@ describe('UnifiedProcessViewEffects', () => {
       const outcome = infoUnitCommentAddError({ errorMessage: error.message });
 
       actions$ = hot('-a', { a: action });
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.commentInfoUnit = jest.fn(() => response);
@@ -133,6 +137,8 @@ describe('UnifiedProcessViewEffects', () => {
       });
 
       actions$ = hot('-a', { a: action });
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-expect-error
       const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.deleteInfoUnitComment = jest.fn(() => response);

@@ -63,7 +63,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-required="false"
                 class="mat-mdc-select ng-untouched ng-valid ng-dirty"
                 formcontrolname="category"
-                ngskiphydration=""
                 role="combobox"
                 tabindex="0"
               >
@@ -190,7 +189,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-required="false"
                 class="mat-mdc-select ng-untouched ng-valid ng-dirty"
                 formcontrolname="category"
-                ngskiphydration=""
                 role="combobox"
                 tabindex="0"
               >
