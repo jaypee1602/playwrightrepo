@@ -154,7 +154,7 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
     { creditAccountNumber: 3837, debitAccountNumber: 1407 },
   ],
   [
-    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC7),
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC19),
     { creditAccountNumber: 3837, debitAccountNumber: 1407 },
   ],
   [
@@ -170,7 +170,7 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
     { creditAccountNumber: 3835, debitAccountNumber: 1408 },
   ],
   [
-    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC19),
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC7),
     { creditAccountNumber: 3835, debitAccountNumber: 1408 },
   ],
   [
