@@ -394,13 +394,13 @@ export class FormService {
         if (positionsDescriptor) {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
-              amount: ustNumber,
+              amount: ustNumber ?? +ustNumber.toFixed(2),
               bookingAccountId: positionsDescriptor.creditAccountNumber,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
-              amount: ustFinal,
+              amount: ustFinal ?? +ustFinal.toFixed(2),
               bookingAccountId: positionsDescriptor.debitAccountNumber,
             } as Position);
           }
@@ -494,8 +494,9 @@ export class FormService {
       if (!isReverseChargeBooking) {
         target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
         oppositeTarget[0].amount += ustDiff;
+        oppositeTarget[0].amount = Number(oppositeTarget[0].amount.toFixed(2));
       } else {
-        oppositeTarget[0].amount = target[0].amount + ustDiff;
+        oppositeTarget[0].amount = Number((target[0].amount + ustDiff).toFixed(2));
       }
     }
   }
@@ -908,13 +909,13 @@ export class FormService {
       if (positionsDescriptor) {
         if (positionsDescriptor.creditAccountNumber) {
           (isReversed ? debitPositions : creditPositions).push({
-            amount: ustNumber,
+            amount: ustNumber ?? +ustNumber.toFixed(0),
             bookingAccountId: positionsDescriptor.creditAccountNumber,
           } as Position);
         }
         if (positionsDescriptor.debitAccountNumber) {
           (isReversed ? creditPositions : debitPositions).push({
-            amount: ustFinal,
+            amount: ustFinal ?? +ustFinal.toFixed(0),
             bookingAccountId: positionsDescriptor.debitAccountNumber,
           } as Position);
         }
