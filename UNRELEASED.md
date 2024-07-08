@@ -20,3 +20,4 @@
 - feat: show account number in SuSa [WEB-720]
 - fix: payment: PI persists on page after status is changed to paid [WEB-685]
 - fix: account numbers not shown in manual booking [WEB-731]
+- fix: refine and correct booked tax accounts in the workflow [WEB-721]
