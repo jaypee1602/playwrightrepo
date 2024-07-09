@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
-import { JournalEntrySourceType, TaxAccountGroup, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
+import {
+  JournalEntrySourceType,
+  TaxAccountGroup,
+  TaxAccountGroupType,
+  TaxAccountType,
+} from '@app/shared/models';
 import { AccountService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import currency from 'currency.js';
@@ -25,7 +30,7 @@ export class PositionService {
   constructor(
     private accountService: AccountService,
     private formBuilder: FormBuilder,
-  ) { }
+  ) {}
 
   public setFormPositions(form: FormGroup): void {
     this.formPositions = form;
@@ -175,7 +180,9 @@ export class PositionService {
       const ustValue = currency(betragToCurrency * taxRate).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', betragToCurrency, index);
-    } else if (this.formPositionsArray.at(index).get('sourceType').value === JournalEntrySourceType.MATCHING) {
+    } else if (
+      this.formPositionsArray.at(index).get('sourceType').value === JournalEntrySourceType.MATCHING
+    ) {
       this.setValue('netto', betragToCurrency, index);
       this.setValue('ust', 0, index);
     } else {
