@@ -43,12 +43,12 @@ describe('AccountsSelectComponent', () => {
     jest.spyOn(spectator.component.selectAccount, 'emit');
     const accounts: Partial<Account[]> = [
       {
-        id: 123,
+        id: '123',
         name: 'acc name',
         accountNumber: 123,
       },
       {
-        id: 123,
+        id: '123',
         name: 'xxxx',
         accountNumber: 124,
       },

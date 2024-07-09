@@ -20,7 +20,7 @@
           </button>
         </div>
         <div class="row no-gutters">
-          <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
+          <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING || isSourceTypeMatching(i)">
             <do-tax-accounts-select
               [hidden]="isSourceTypeMatching(i)"
               libReactiveInput
@@ -72,9 +72,9 @@
               label="{{'journalEntry.account' | translate}}*">
             </do-accounts-select>
           </div>
-          <div class="col-sm-6">
+          <div [class]="isSourceTypeMatching(i) ? 'col-sm-8' : 'col-sm-6'">
             <div class="row no-gutters">
-              <div class="col-sm-8"
+              <div class="col-sm-9"
               *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-accounts-select
                   libReactiveInput
@@ -118,7 +118,7 @@
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : 'col-sm-7'">
+                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-7'">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"
@@ -137,7 +137,7 @@
           </div>
           <div
             *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls)"
-            class="col-sm-10 mb-4">
+            class="col-sm-10 mb-3">
             <div class="row no-gutters">
               <div class="brutto-calculation-error">
                 <i class="mi-warning"></i>

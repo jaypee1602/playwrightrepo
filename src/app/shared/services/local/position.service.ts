@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
-import { TaxAccountGroup, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
+import {
+  JournalEntrySourceType,
+  TaxAccountGroup,
+  TaxAccountGroupType,
+  TaxAccountType,
+} from '@app/shared/models';
 import { AccountService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import currency from 'currency.js';
@@ -60,7 +65,8 @@ export class PositionService {
       const taxRate = control.get('taxBookingAccountId')?.value;
       return (
         taxRate &&
-        taxRate !== TaxAccountType.NONE &&
+        taxRate !== TaxAccountType.I_NONE &&
+        taxRate !== TaxAccountType.O_NONE &&
         taxRate !== TaxAccountType.IO &&
         taxRate !== TaxAccountType.O0
       );
@@ -74,7 +80,12 @@ export class PositionService {
       return false;
     }
     const taxType = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
-    return taxType !== TaxAccountType.NONE && taxType !== TaxAccountType.IO && taxType !== TaxAccountType.O0;
+    return (
+      taxType !== TaxAccountType.I_NONE &&
+      taxType !== TaxAccountType.O_NONE &&
+      taxType !== TaxAccountType.IO &&
+      taxType !== TaxAccountType.O0
+    );
   }
 
   public isReversedChargeTaxAmount(id: string) {
@@ -158,7 +169,7 @@ export class PositionService {
   }
 
   public calculateAmounts(index: number): void {
-    const betrag = this.formPositionsArray.at(index).get('betrag').value;
+    const betrag = Number(this.formPositionsArray.at(index).get('betrag').value);
     const taxBookingAccountId = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
     const taxRate = this.getTaxRate(index, taxBookingAccountId).value;
 
@@ -169,6 +180,11 @@ export class PositionService {
       const ustValue = currency(betragToCurrency * taxRate).value;
       this.setValue('ust', ustValue, index);
       this.setValue('netto', betragToCurrency, index);
+    } else if (
+      this.formPositionsArray.at(index).get('sourceType').value === JournalEntrySourceType.MATCHING
+    ) {
+      this.setValue('netto', betragToCurrency, index);
+      this.setValue('ust', 0, index);
     } else {
       const ustValue = currency(betragToCurrency - netto).value;
       this.setValue('ust', ustValue, index);
@@ -187,12 +203,17 @@ export class PositionService {
     return [value ?? defaultValue];
   }
 
-  public createPositionFormGroup(position?: any): FormGroup {
+  public createPositionFormGroup(position?: any, taxGroupType?: TaxAccountGroupType): FormGroup {
     return this.formBuilder.group({
       id: this.createFormControl(position?.id, null),
       sourceType: this.createFormControl(position?.sourceType, ''),
       paymentInstanceId: this.createFormControl(position?.paymentInstanceId, null),
-      taxBookingAccountId: this.createFormControl(position?.taxBookingAccountId, TaxAccountType.NONE),
+      taxBookingAccountId: this.createFormControl(
+        position?.taxBookingAccountId,
+        taxGroupType === TaxAccountGroupType.INCOMING || taxGroupType === TaxAccountGroupType.ALL
+          ? TaxAccountType.I_NONE
+          : TaxAccountType.O_NONE,
+      ),
       konto: this.createFormControl(position?.konto, ''),
       gegenKonto: this.createFormControl(position?.gegenKonto, ''),
       betrag: this.createFormControl(position?.betrag, 0),
