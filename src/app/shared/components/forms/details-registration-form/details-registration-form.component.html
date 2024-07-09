@@ -66,8 +66,8 @@
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.IO
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O0
-                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.INONE
-                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.ONONE
+                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.I_NONE
+                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O_NONE
                   || !formPositions.at(i).get('taxBookingAccountId').value">
                 </do-number-input>
               </div>

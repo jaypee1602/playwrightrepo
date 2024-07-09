@@ -124,8 +124,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this.noneTaxAccountType =
       this._infoUnitCategory === TaxAccountGroupType.INCOMING ||
       this._infoUnitCategory === TaxAccountGroupType.ALL
-        ? TaxAccountType.INONE
-        : TaxAccountType.ONONE;
+        ? TaxAccountType.I_NONE
+        : TaxAccountType.O_NONE;
   }
 
   @Input() public isScheduledPaymentInstance: boolean;
@@ -261,8 +261,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       return (
         existingCanUseVAT[index] ??
         (taxRate &&
-          taxRate !== TaxAccountType.INONE &&
-          taxRate !== TaxAccountType.ONONE &&
+          taxRate !== TaxAccountType.I_NONE &&
+          taxRate !== TaxAccountType.O_NONE &&
           taxRate !== TaxAccountType.IO &&
           taxRate !== TaxAccountType.O0)
       );
@@ -528,8 +528,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
     canUseVAT[index] =
       id &&
-      id !== TaxAccountType.INONE &&
-      id !== TaxAccountType.ONONE &&
+      id !== TaxAccountType.I_NONE &&
+      id !== TaxAccountType.O_NONE &&
       id !== TaxAccountType.IO &&
       id !== TaxAccountType.O0;
 

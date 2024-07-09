@@ -183,8 +183,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     let filteredAccounts: Account[];
 
     switch (taxTypes.taxRate) {
-      case TaxAccountType.INONE:
-      case TaxAccountType.ONONE:
+      case TaxAccountType.I_NONE:
+      case TaxAccountType.O_NONE:
       case TaxAccountType.IO:
       case TaxAccountType.O0:
         filteredAccounts = accounts?.filter((acc) =>
