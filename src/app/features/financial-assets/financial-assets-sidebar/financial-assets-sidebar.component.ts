@@ -107,6 +107,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public documentsUploaded: AttachedInformationUnit[] = [];
 
+  public readonly financialAssetTypes = this.financialAssetsFacadeService.getFinancialAssetTypes();
+
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
