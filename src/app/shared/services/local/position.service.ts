@@ -65,8 +65,8 @@ export class PositionService {
       const taxRate = control.get('taxBookingAccountId')?.value;
       return (
         taxRate &&
-        taxRate !== TaxAccountType.INONE &&
-        taxRate !== TaxAccountType.ONONE &&
+        taxRate !== TaxAccountType.I_NONE &&
+        taxRate !== TaxAccountType.O_NONE &&
         taxRate !== TaxAccountType.IO &&
         taxRate !== TaxAccountType.O0
       );
@@ -81,8 +81,8 @@ export class PositionService {
     }
     const taxType = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
     return (
-      taxType !== TaxAccountType.INONE &&
-      taxType !== TaxAccountType.ONONE &&
+      taxType !== TaxAccountType.I_NONE &&
+      taxType !== TaxAccountType.O_NONE &&
       taxType !== TaxAccountType.IO &&
       taxType !== TaxAccountType.O0
     );
@@ -211,8 +211,8 @@ export class PositionService {
       taxBookingAccountId: this.createFormControl(
         position?.taxBookingAccountId,
         taxGroupType === TaxAccountGroupType.INCOMING || taxGroupType === TaxAccountGroupType.ALL
-          ? TaxAccountType.INONE
-          : TaxAccountType.ONONE,
+          ? TaxAccountType.I_NONE
+          : TaxAccountType.O_NONE,
       ),
       konto: this.createFormControl(position?.konto, ''),
       gegenKonto: this.createFormControl(position?.gegenKonto, ''),

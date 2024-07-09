@@ -43,8 +43,8 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     this.getTaxAccountsByType(this._taxGroupType);
     this.baseTaxAccount =
       this._taxGroupType === TaxAccountGroupType.INCOMING || this._taxGroupType === TaxAccountGroupType.ALL
-        ? TaxAccountType.INONE
-        : TaxAccountType.ONONE;
+        ? TaxAccountType.I_NONE
+        : TaxAccountType.O_NONE;
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
@@ -64,9 +64,9 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
         this._taxGroupType === TaxAccountGroupType.INCOMING ||
         this._taxGroupType === TaxAccountGroupType.ALL
       ) {
-        this.selectAccount(TaxAccountType.INONE);
+        this.selectAccount(TaxAccountType.I_NONE);
       } else {
-        this.selectAccount(TaxAccountType.ONONE);
+        this.selectAccount(TaxAccountType.O_NONE);
       }
     }
   }
