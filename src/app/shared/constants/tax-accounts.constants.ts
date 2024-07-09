@@ -57,7 +57,7 @@ export const TAX_TYPES: TaxTypes[] = [
 
 export const INCOMING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
-    id: TaxAccountType.NONE,
+    id: TaxAccountType.INONE,
     value: null,
     label: 'keine',
   },
@@ -79,7 +79,7 @@ export const INCOMING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
 ];
 export const OUTGOING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
-    id: TaxAccountType.NONE,
+    id: TaxAccountType.ONONE,
     value: null,
     label: 'keine',
   },

@@ -99,7 +99,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public currencyList = CURRENCY_LIST;
 
-  public taxAccountsType: typeof TaxAccountType;
+  public taxAccountsType = TaxAccountType;
 
   public taxQuotaPercentageArray: number[] = [];
 
@@ -145,7 +145,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public ngOnInit(): void {
-    this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.positions = this.getPositions(journalEntries);
@@ -154,7 +153,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form = this.formBuilder.group({
       positions: this.formBuilder.array(
         this.positions.map((position) => {
-          return this.positionService.createPositionFormGroup(position);
+          return this.positionService.createPositionFormGroup(
+            position,
+            this.taxAccountGroupType[informationUnit.category],
+          );
         }),
       ),
     });
