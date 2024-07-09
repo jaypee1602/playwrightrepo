@@ -124,7 +124,7 @@ export class TransactionAssignDialogComponent implements OnInit {
 
   getTaxGroup(transaction: TransactionAugmented) {
     if (transaction.amount > 0) {
-      return this.taxAccountGroupType.INCOMING;
+      return this.taxAccountGroupType.ALL;
     }
     return this.taxAccountGroupType.OUTGOING;
   }
@@ -142,7 +142,7 @@ export class TransactionAssignDialogComponent implements OnInit {
 
   private createTransactionAssignDialogForm(formBuilder: FormBuilder): FormGroup {
     const defaultTaxAccountType =
-      this.getTaxGroup(this.transaction) === TaxAccountGroupType.INCOMING
+      this.getTaxGroup(this.transaction) === TaxAccountGroupType.ALL
         ? TaxAccountType.INONE
         : TaxAccountType.ONONE;
 
