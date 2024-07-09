@@ -91,11 +91,11 @@ export class AccountService {
   }
 
   isIdBelongToTaxAccount(accountId: number): boolean {
-    return this.taxAccounts.some((account) => account.id === accountId);
+    return this.taxAccounts.some((account) => account.id === accountId.toString());
   }
 
   getTaxAccountById(accountId: number): Account {
-    return this.taxAccounts.find((account) => account.id === accountId);
+    return this.taxAccounts.find((account) => account.id === accountId.toString());
   }
 
   getTaxAccountNumberById(accountId: number): number {
@@ -104,7 +104,8 @@ export class AccountService {
   }
 
   getTaxAccountIdByNumber(accountNumber: number): number {
-    return this.taxAccounts.find((account) => account.accountNumber === accountNumber)?.id;
+    const account = this.taxAccounts.find((acc) => acc.accountNumber === accountNumber);
+    return account ? Number(account.id) : null;
   }
 
   getTaxAccountGroupsByType(groupType: string): TaxAccountGroup[] {

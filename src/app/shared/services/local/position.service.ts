@@ -60,7 +60,8 @@ export class PositionService {
       const taxRate = control.get('taxBookingAccountId')?.value;
       return (
         taxRate &&
-        taxRate !== TaxAccountType.NONE &&
+        taxRate !== TaxAccountType.INONE &&
+        taxRate !== TaxAccountType.ONONE &&
         taxRate !== TaxAccountType.IO &&
         taxRate !== TaxAccountType.O0
       );
@@ -74,7 +75,12 @@ export class PositionService {
       return false;
     }
     const taxType = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
-    return taxType !== TaxAccountType.NONE && taxType !== TaxAccountType.IO && taxType !== TaxAccountType.O0;
+    return (
+      taxType !== TaxAccountType.INONE &&
+      taxType !== TaxAccountType.ONONE &&
+      taxType !== TaxAccountType.IO &&
+      taxType !== TaxAccountType.O0
+    );
   }
 
   public isReversedChargeTaxAmount(id: string) {
@@ -190,12 +196,17 @@ export class PositionService {
     return [value ?? defaultValue];
   }
 
-  public createPositionFormGroup(position?: any): FormGroup {
+  public createPositionFormGroup(position?: any, taxGroupType?: TaxAccountGroupType): FormGroup {
     return this.formBuilder.group({
       id: this.createFormControl(position?.id, null),
       sourceType: this.createFormControl(position?.sourceType, ''),
       paymentInstanceId: this.createFormControl(position?.paymentInstanceId, null),
-      taxBookingAccountId: this.createFormControl(position?.taxBookingAccountId, TaxAccountType.NONE),
+      taxBookingAccountId: this.createFormControl(
+        position?.taxBookingAccountId,
+        taxGroupType === TaxAccountGroupType.INCOMING || taxGroupType === TaxAccountGroupType.ALL
+          ? TaxAccountType.INONE
+          : TaxAccountType.ONONE,
+      ),
       konto: this.createFormControl(position?.konto, ''),
       gegenKonto: this.createFormControl(position?.gegenKonto, ''),
       betrag: this.createFormControl(position?.betrag, 0),

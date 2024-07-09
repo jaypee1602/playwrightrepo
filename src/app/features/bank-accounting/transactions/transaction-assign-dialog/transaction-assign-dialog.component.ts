@@ -60,7 +60,7 @@ export class TransactionAssignDialogComponent implements OnInit {
 
   private taxTypesSubject: BehaviorSubject<{ taxRate: string | TaxAccountType; vatType: string | null }> =
     new BehaviorSubject({
-      taxRate: TaxAccountType.NONE,
+      taxRate: null,
       vatType: null,
     });
 
@@ -95,7 +95,8 @@ export class TransactionAssignDialogComponent implements OnInit {
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
     this.canUseVAT =
       tax &&
-      tax !== TaxAccountType.NONE &&
+      tax !== TaxAccountType.INONE &&
+      tax !== TaxAccountType.ONONE &&
       tax !== TaxAccountType.IO &&
       tax !== TaxAccountType.O0 &&
       tax !== TaxAccountType.RC19 &&
@@ -123,7 +124,7 @@ export class TransactionAssignDialogComponent implements OnInit {
 
   setTaxGroup(transaction: TransactionAugmented) {
     if (transaction.amount > 0) {
-      return this.taxAccountGroupType.ALL;
+      return this.taxAccountGroupType.INCOMING;
     }
     return this.taxAccountGroupType.OUTGOING;
   }
@@ -140,9 +141,14 @@ export class TransactionAssignDialogComponent implements OnInit {
   }
 
   private createTransactionAssignDialogForm(formBuilder: FormBuilder): FormGroup {
+    const taxAccountType =
+      this.setTaxGroup(this.transaction) === TaxAccountGroupType.INCOMING
+        ? TaxAccountType.INONE
+        : TaxAccountType.ONONE;
+
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
-      taxType: TaxAccountType.NONE,
+      taxType: taxAccountType,
       vatType: null,
     });
   }

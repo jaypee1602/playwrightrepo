@@ -127,8 +127,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   // for usage without form control
   set value(value: number) {
-    this._value = Number(value);
-    this.selectAccountById(this._value);
+    this._value = value;
+    this.selectAccountById(this._value.toString());
     this.onChanged(this._value);
     this.onTouched();
     this.stateChanges.next();
@@ -183,7 +183,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     let filteredAccounts: Account[];
 
     switch (taxTypes.taxRate) {
-      case TaxAccountType.NONE:
+      case TaxAccountType.INONE:
+      case TaxAccountType.ONONE:
       case TaxAccountType.IO:
       case TaxAccountType.O0:
         filteredAccounts = accounts?.filter((acc) =>
@@ -307,7 +308,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  private selectAccountById(id: number, emit = true) {
+  private selectAccountById(id: string, emit = true) {
     const selectedAccount = this._accounts.find((acc) => acc.id === id);
     const val = this._formGroup.getRawValue();
 
