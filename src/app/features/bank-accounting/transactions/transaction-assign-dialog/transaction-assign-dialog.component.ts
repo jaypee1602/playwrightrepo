@@ -122,7 +122,7 @@ export class TransactionAssignDialogComponent implements OnInit {
     }
   }
 
-  setTaxGroup(transaction: TransactionAugmented) {
+  getTaxGroup(transaction: TransactionAugmented) {
     if (transaction.amount > 0) {
       return this.taxAccountGroupType.INCOMING;
     }
@@ -141,14 +141,14 @@ export class TransactionAssignDialogComponent implements OnInit {
   }
 
   private createTransactionAssignDialogForm(formBuilder: FormBuilder): FormGroup {
-    const taxAccountType =
-      this.setTaxGroup(this.transaction) === TaxAccountGroupType.INCOMING
+    const defaultTaxAccountType =
+      this.getTaxGroup(this.transaction) === TaxAccountGroupType.INCOMING
         ? TaxAccountType.INONE
         : TaxAccountType.ONONE;
 
     return formBuilder.group({
       bookingAccountId: [null, Validators.required],
-      taxType: taxAccountType,
+      taxType: defaultTaxAccountType,
       vatType: null,
     });
   }
