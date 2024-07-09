@@ -9,7 +9,7 @@ export interface AccountCategory {
 }
 
 export interface Account {
-  id: number;
+  id: string;
   name: string;
   accountNumber?: number;
   accountType?: AccountType;
@@ -42,7 +42,8 @@ export interface AccountsObject {
 export enum TaxAccountType {
   '19%' = '19%',
   '7%' = '7%',
-  NONE = 'NONE',
+  I_NONE = 'I_NONE',
+  O_NONE = 'O_NONE',
   O0 = 'O_0',
   O7 = 'O_7',
   O19 = 'O_19',
@@ -66,8 +67,8 @@ export enum BankAccountType {
 }
 
 export enum TaxAccountGroupType {
-  INCOMING = 'INCOMING',
-  OUTGOING = 'OUTGOING',
+  INCOMING = 'INCOMING_INVOICE',
+  OUTGOING = 'OUTGOING_INVOICE',
   ALL = 'ALL',
 }
 
@@ -103,7 +104,7 @@ export interface AccountsGroup {
 
 export function generateMockAccount(): Account {
   return {
-    id: 139,
+    id: '139',
     name: 'Personenkonto',
     accountNumber: 70001,
     accountType: AccountType.GENERAL,
@@ -122,7 +123,7 @@ export function generateMockAccount(): Account {
 export function generateMockAccounts(): Account[] {
   return [
     {
-      id: 139,
+      id: '139',
       name: 'Personenkonto',
       accountNumber: 70001,
       accountType: AccountType.GENERAL,
@@ -137,7 +138,7 @@ export function generateMockAccounts(): Account[] {
       refEnterpriseAccount: false,
     },
     {
-      id: 140,
+      id: '140',
       name: 'Personenkonto2',
       accountNumber: 70002,
       accountType: AccountType.GENERAL,

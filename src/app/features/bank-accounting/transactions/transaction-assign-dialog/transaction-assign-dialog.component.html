@@ -23,7 +23,7 @@
               [formGroup]="formGroup"
               [label]="('journalEntry.vat' | translate) + '%'"
               [refObjectType]="refObjectType"
-              [taxGroupType]="setTaxGroup(transaction)"
+              [taxGroupType]="getTaxGroup(transaction)"
               (taxAccountChange)="changeTaxRate($event)">
             </do-tax-accounts-select>
           </div>

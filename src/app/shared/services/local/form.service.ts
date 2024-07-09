@@ -15,7 +15,6 @@ import {
   Categories,
   PaymentInstance,
   PaymentInstanceTypes,
-  TaxAccountType,
 } from '@app/shared/models';
 // import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
@@ -55,7 +54,7 @@ export class FormService {
             : null,
       ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
-      taxBookingAccountId: [TaxAccountType.NONE],
+      taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [null],
@@ -79,7 +78,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: [TaxAccountType.NONE],
+      taxType: [null],
       paymentInstanceId: [null],
     };
   }
