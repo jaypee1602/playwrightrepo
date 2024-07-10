@@ -60,6 +60,7 @@
   flex-direction: column;
   height: calc(100vh - 92px - 36px);
   overflow-y: auto;
+  overflow-x: clip;
 }
 
 .asset-type-title {
