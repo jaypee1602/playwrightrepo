@@ -786,6 +786,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     buhaReview: {
       buhaReview: 'SuSa',
+      account: 'Konto',
       accountsTotals: 'Konten insgesamt',
       balanceSheetItemsTotals: 'Summen der Bilanzpositionen',
       ariaLabels: {
