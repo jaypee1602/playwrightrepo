@@ -20,6 +20,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: workflow: selecting USt% before booking account [WEB-577]
 - feat: show account number in SuSa [WEB-720]
 - fix: payment: PI persists on page after status is changed to paid [WEB-685]
+- fix: can't create JE due to rounding error, bricks document [WEB-737]
+- fix: refine and correct booked tax accounts in the workflow [WEB-721]
 
 ## [3.37.1] - 2024-06-18
 ### Fixed
