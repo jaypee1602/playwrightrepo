@@ -14,7 +14,6 @@ export class ActionItemsEffects {
         this.bankWizardService.setBankUpdateWizardProcessingState(true);
         return this.actionItemsApiService.actionItemTriggerBankLogin(actionItemId).pipe(
           map((response: { webFormUri: string }) => {
-            this.bankWizardService.setBankUpdateWizardProcessingState(false);
             return ActionItemsActions.ActionItemsTriggerBankLoginSuccess(response);
           }),
           catchError((error) => {
