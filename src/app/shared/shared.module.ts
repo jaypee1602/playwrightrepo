@@ -2,7 +2,6 @@
 import { getUsersAll, getUsersIsLoading } from '@app/store/entities/users';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { CommonModule, APP_BASE_HREF } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -57,6 +56,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { provideMockStore } from '@ngrx/store/testing';
 import { ConfirmDialogService, LanguageService } from '@app/shared/services/local';
+import { provideHttpClient } from '@angular/common/http';
 import { PipesModule } from './pipes/pipes.module';
 import { DirectivesModule } from './directives/directives.module';
 import { ComponentsModule } from './components/components.module';
@@ -64,7 +64,6 @@ import { ComponentsModule } from './components/components.module';
 const MODULES_TO_EXPORT = [
   CommonModule,
   FormsModule,
-  HttpClientModule,
   ReactiveFormsModule,
   MatCardModule,
   MatButtonModule,
@@ -107,7 +106,7 @@ export class SharedModule {
   static forRoot(): ModuleWithProviders<SharedModule> {
     return {
       ngModule: SharedModule,
-      providers: [LanguageService, ConfirmDialogService],
+      providers: [provideHttpClient(), LanguageService, ConfirmDialogService],
     };
   }
 }
