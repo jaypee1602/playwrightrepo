@@ -22,13 +22,12 @@
         <div class="row no-gutters">
           <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
             <do-tax-accounts-select
-              [hidden]="isSourceTypeMatching(i) ||
-                isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
+              [hidden]="isSourceTypeMatching(i)"
               libReactiveInput
               formControlName="taxBookingAccountId"
               [taxGroupType]="isIncomingInvoice?
-                taxAccountGroupType.ALL
-                : taxAccountGroupType.OUTGOING"
+                    taxAccountGroupType.INCOMING
+                    : taxAccountGroupType.OUTGOING"
               [label]="('journalEntry.vat' | translate) + '%' + '*'"
               [refObjectType]="refObjectType"
               (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
