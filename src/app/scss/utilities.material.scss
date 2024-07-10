@@ -1567,3 +1567,11 @@ do-upv {
 .mat-mdc-select {
   -moz-osx-font-smoothing: auto !important;
 }
+
+.cursor-pointer {
+  cursor: pointer
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}

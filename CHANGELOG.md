@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: payment: PI persists on page after status is changed to paid [WEB-685]
 - fix: can't create JE due to rounding error, bricks document [WEB-737]
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
+- feat: design: mouse cursor to pointer for clickable Icon Buttons [WEB-683]
 
 ## [3.37.1] - 2024-06-18
 ### Fixed
