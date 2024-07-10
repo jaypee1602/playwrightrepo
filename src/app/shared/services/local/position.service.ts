@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
 import {
-  JournalEntrySourceType, NodeTypeIds, RefObjectType,
+  JournalEntrySourceType,
+  NodeTypeIds,
   TaxAccountGroup,
   TaxAccountGroupType,
   TaxAccountType,
