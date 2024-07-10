@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
 import {
-  JournalEntrySourceType,
+  JournalEntrySourceType, NodeTypeIds, RefObjectType,
   TaxAccountGroup,
   TaxAccountGroupType,
   TaxAccountType,
@@ -37,10 +37,11 @@ export class PositionService {
     this.formPositionsArray = this.formPositions?.controls?.positions as FormArray;
   }
 
-  public changeBetrag(betrag: number, index: number): void {
+  public changeBetrag(betrag: number, index: number, refObjectType?: string): void {
     const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
-    const taxRateValue = currency(this.getTaxRate(taxBookingAccountId)?.value).value;
+    const taxRateValue =
+      refObjectType === NodeTypeIds.RefPerson ? 0 : this.getTaxRate(index, taxBookingAccountId).value;
     const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
     const ustValue = currency(betragToCurrency - netto).value;
     this.setValue('ust', ustValue, index);
@@ -92,7 +93,7 @@ export class PositionService {
     return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
   }
 
-  public changeTaxRate(id: TaxAccountType | string, index: number): void {
+  public changeTaxRate(id: TaxAccountType | string, index: number, refObjectType?: string): void {
     if (!this.formPositionsArray) {
       console.error('formPositionsArray is not initialized');
       return;
@@ -122,7 +123,8 @@ export class PositionService {
     const netto = this.formPositionsArray.at(index).get('netto').value;
     const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
     const calculatedNetto = currency(betrag / (1 + value)).value;
-    const taxRateValue = currency(this.getTaxRate(index, id)?.value).value;
+    const taxRateValue =
+      refObjectType === NodeTypeIds.RefPerson ? 0 : currency(this.getTaxRate(index, id)?.value).value;
 
     if (
       netto &&
@@ -138,7 +140,7 @@ export class PositionService {
     }
 
     this.updateCanUseVAT();
-    this.calculateAmounts(index);
+    this.calculateAmounts(index, refObjectType);
     this.handleTaxGroupType(taxAccountId, index);
   }
 
@@ -168,10 +170,11 @@ export class PositionService {
     }
   }
 
-  public calculateAmounts(index: number): void {
+  public calculateAmounts(index: number, refObjectType?: string): void {
     const betrag = Number(this.formPositionsArray.at(index).get('betrag').value);
     const taxBookingAccountId = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
-    const taxRate = this.getTaxRate(index, taxBookingAccountId).value;
+    const taxRate =
+      refObjectType === NodeTypeIds.RefPerson ? 0 : this.getTaxRate(index, taxBookingAccountId).value;
 
     const betragToCurrency = currency(betrag).value;
     const netto = currency(betragToCurrency / (1 + taxRate)).value;

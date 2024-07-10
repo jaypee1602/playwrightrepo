@@ -100,9 +100,9 @@
                   [label]="(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate"
                   formControlName="betrag"
                   [decimal]="true"
-                  (drop)="changeBetrag($event.target.value, i)"
-                  (paste)="changeBetrag($event.target.value, i)"
-                  (input)="changeBetrag($event.target.value, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  (drop)="changeBetrag($event.target.value, i, refObjectType)"
+                  (paste)="changeBetrag($event.target.value, i, refObjectType)"
+                  (input)="changeBetrag($event.target.value, i, refObjectType); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                 </do-number-input>
               </div>
               <ng-container>
