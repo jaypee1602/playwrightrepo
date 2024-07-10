@@ -150,6 +150,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     this.positions = this.getPositions(journalEntries);
+    this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.setFormPostionForServie(this.form);
 
     this.form = this.formBuilder.group({
@@ -195,7 +196,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     }
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
-    this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
   }
 
@@ -281,12 +281,16 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public changeBetrag(betrag: number, index: number): void {
-    this.positionService.changeBetrag(betrag, index);
-    this.positionService.calculateAmounts(index);
+    if (this.refObjectType !== undefined) {
+      this.positionService.changeBetrag(betrag, index, this.refObjectType);
+      this.positionService.calculateAmounts(index, this.refObjectType);
+    }
   }
 
   public changeTaxRate(id: string, index: number): void {
-    this.positionService.changeTaxRate(id, index);
+    if (this.refObjectType !== undefined) {
+      this.positionService.changeTaxRate(id, index, this.refObjectType);
+    }
   }
 
   public handleVatReturnDateChange(value: string, index: number): void {
