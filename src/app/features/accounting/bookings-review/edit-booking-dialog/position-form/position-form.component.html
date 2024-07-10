@@ -56,9 +56,10 @@
               formControlName="gegenKonto"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
+              [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
               [groupAccountsByRefObjectType]="refObjectType"
-              [taxTypes]="(taxTypes$ | async)[i]"
-              label="{{'journalEntry.account' | translate}} *">
+              label="{{'journalEntry.account' | translate}} *"
+              required>
             </do-accounts-select>
             <do-accounts-select
               *ngIf="!isReversed"
@@ -68,11 +69,13 @@
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
-              [taxTypes]="(taxTypes$ | async)[i]"
-              label="{{'journalEntry.account' | translate}}*">
+              [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
+              [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
+              label="{{'journalEntry.account' | translate}}*"
+              required>
             </do-accounts-select>
           </div>
-          <div [class]="isSourceTypeMatching(i) ? 'col-sm-8' : 'col-sm-6'">
+          <div [ngClass]="isSourceTypeMatching(i) || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-8' : 'col-sm-6'">
             <div class="row no-gutters">
               <div class="col-sm-9"
               *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
@@ -83,8 +86,8 @@
                   [accounts]="accounts"
                   [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
                   [groupAccountsByRefObjectType]="refObjectType"
-                  [taxTypes]="(taxTypes$ | async)[i]"
-                  label="'journalEntry.outgoingAccount' | translate">
+                  [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
+                  [label]="'journalEntry.outgoingAccount' | translate">
                 </do-accounts-select>
               </div>
 
@@ -118,7 +121,7 @@
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-7'">
+                <div [class]=" sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : (!isRefObjectTypePerson ? 'col-sm-4' : 'col-sm-7')">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"
@@ -234,7 +237,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice || !(canUseVAT$ | async)[i]">
+            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
               <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
                   <mat-label translate>journalEntry.quotaSummary</mat-label>
