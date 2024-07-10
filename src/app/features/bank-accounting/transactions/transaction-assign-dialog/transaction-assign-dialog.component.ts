@@ -123,7 +123,7 @@ export class TransactionAssignDialogComponent implements OnInit {
   }
 
   getTaxGroup(transaction: TransactionAugmented) {
-    if (transaction.amount > 0) {
+    if (transaction.amount < 0) {
       return this.taxAccountGroupType.ALL;
     }
     return this.taxAccountGroupType.OUTGOING;
