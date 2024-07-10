@@ -25,7 +25,7 @@ import {
   FormPosition,
   InformationUnit,
   JournalEntry,
-  JournalEntrySourceType, NodeTypeIds,
+  JournalEntrySourceType,
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
