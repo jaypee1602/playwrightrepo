@@ -29,6 +29,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: Financial Assets - Yacht and Real Estate [WEB-734]
 - feat: workflow: selecting USt% before booking account [WEB-577]
 - feat: show account number in SuSa [WEB-720]
+- feat: follow up: UI issues according to new material version [WEB-660, web-687]
 
 
 ## [3.37.1] - 2024-06-18

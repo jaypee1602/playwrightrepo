@@ -969,7 +969,7 @@ do-payment-instances-grid {
 .in-dialog {
   .mat-mdc-form-field {
     .mat-mdc-text-field-wrapper.mdc-text-field--outlined {
-      margin: 0 0 18px 30px !important;
+      margin: 8px 0 18px 30px !important;
       width: 92%;
     }
   }
@@ -1108,6 +1108,7 @@ do-payment-instances-grid {
       color: #022624;
       font-size: 14px;
       font-family: 'EuclidSquareRegularWebS', sans-serif;
+      border-radius: 4px;
     }
   }
 
