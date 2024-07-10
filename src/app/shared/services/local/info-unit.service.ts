@@ -73,6 +73,7 @@ export class InfoUnitService {
     status: InfoUnitStatusString,
     isBookingsReview?: boolean,
     journalEntriesToDelete?,
+    dontFetchPaymentInstances = false,
   ) {
     if (this.canHandleJournalEntries(status, journalEntries, infoUnit)) {
       const filteredJournalEntries = journalEntries.value
@@ -114,6 +115,7 @@ export class InfoUnitService {
           infoUnit,
           filteredRemovedJournalEntries,
           isBookingsReview,
+          dontFetchPaymentInstances,
         );
       }
     }
@@ -159,6 +161,7 @@ export class InfoUnitService {
     infoUnit: InformationUnit,
     filteredRemovedJournalEntries,
     isBookingsReview,
+    dontFetchPaymentInstances,
   ) {
     if (regularJournalEntries.length) {
       const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
@@ -174,6 +177,7 @@ export class InfoUnitService {
             journalEntriesToDelete: filteredRemovedJournalEntries,
           },
           isBookingsReview,
+          dontFetchPaymentInstances,
         );
       } else {
         this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
