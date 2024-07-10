@@ -819,9 +819,11 @@ export class FormService {
       costCenter1Id,
       costCenter2Id,
       bookingNote,
+      bookingDate: entry.bookingDate,
       belegfeld2,
       sourceType,
       paymentInstanceId,
+      paymentInstanceType: paymentInstance?.type,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
       isRecurring,
@@ -842,10 +844,10 @@ export class FormService {
       entry.sourceType === sourceTypes.TX_ASSIGN ||
       isReversed
     ) {
-      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+      position = { ...position, gegenKonto: +creditPositions[0].bookingAccountId };
     }
     if (!isReversed) {
-      position = { ...position, konto: debitPositions[0].bookingAccountId };
+      position = { ...position, konto: +debitPositions[0].bookingAccountId };
     }
     return position;
   }

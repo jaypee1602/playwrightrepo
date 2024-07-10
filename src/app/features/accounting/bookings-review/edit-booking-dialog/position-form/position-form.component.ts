@@ -20,6 +20,7 @@ import {
   Account,
   Categories,
   CostCenter,
+  DateTypes,
   EditBookingDialogData,
   FormPosition,
   InformationUnit,
@@ -27,6 +28,8 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceStatusString,
+  PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
@@ -127,6 +130,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     },
   ];
 
+  protected readonly PaymentInstanceStatusString = PaymentInstanceStatusString;
+
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
@@ -143,11 +148,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.isFormStateValid.emit(this.form.valid);
     });
-
     this.taxAccountsType = TaxAccountType;
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
       this.isReversed =
         informationUnit.category === Categories.REVENUE_CONTRACT ||
         informationUnit.category === Categories.OUTGOING_INVOICE;
@@ -170,6 +174,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     }
   }
 
+  public isReversedChargeTaxAmount(id: string): boolean {
+    return this.positionService.isReversedChargeTaxAmount(id);
+  }
+
   public ngAfterViewInit(): void {
     this.setPositons(this.positions);
     this.setFormPostionForServie(this.form);
@@ -181,10 +189,16 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       return false;
     }
 
-    const result =
-      currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
-      currency(positionControls?.betrag?.value).value;
-
+    let result;
+    if (!this.isReversedChargeTaxAmount(positionControls?.taxBookingAccountId?.value)) {
+      result =
+        currency((positionControls?.ust?.value || 0) + (positionControls?.netto?.value || 0)).value !==
+        currency(positionControls?.betrag?.value).value;
+    } else {
+      result =
+        currency(positionControls?.netto?.value || 0).value !==
+        currency(positionControls?.betrag?.value).value;
+    }
     return result;
   }
 
@@ -259,7 +273,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.positionService.changeBetrag(betrag, index);
   }
 
-  public changeTaxRate(id: number, index: number): void {
+  public changeTaxRate(id: number | string, index: number): void {
     this.positionService.changeTaxRate(id, index);
   }
 
@@ -283,6 +297,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getPositions(journalEntries: JournalEntry[]) {
+    // Edit form: months tab show only selected month data
     const { paymentInstances } = this.editBookingDialogData;
     return journalEntries?.length
       ? journalEntries
@@ -293,17 +308,27 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate }) => {
-            if (preliminaryVatReturnDate) {
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-expect-error
-              const { year } = preliminaryVatReturnDate;
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-expect-error
-              const { month } = preliminaryVatReturnDate;
-              return year === this.selectedDate.split('-')[0] && month === this.selectedDate.split('-')[1];
+          .filter((journalEntry) => {
+            if (journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+              return true;
             }
-            return true;
+            if (journalEntry.paymentInstanceType === PaymentInstanceTypes.REGULAR) {
+              return true;
+            }
+            // if type is scheduled
+            if (this.editBookingDialogData.dateType === DateTypes.preliminaryVatReturnDate) {
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { year } = journalEntry.preliminaryVatReturnDate;
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { month } = journalEntry.preliminaryVatReturnDate;
+              return year === this.selectedDate?.split('-')[0] && month === this.selectedDate.split('-')[1];
+            }
+            return (
+              journalEntry[this.editBookingDialogData.dateType].substring(0, 7) ===
+              this.selectedDate.substring(0, 7)
+            );
           })
       : [];
   }

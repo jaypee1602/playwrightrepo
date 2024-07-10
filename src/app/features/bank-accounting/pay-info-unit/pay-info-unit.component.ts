@@ -71,9 +71,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
-  public isUserAdmin$: Observable<boolean>;
-
   selectedPartner: Partner[] = [];
+
+  public isUserAdmin$: Observable<boolean>;
 
   constructor(
     private store: Store<State>,

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Matching } from '@app/shared/models';
 import { BankAccountsApiService, MatchingApiService } from '@app/shared/services/api';
-import { PaymentInstanceGraphqlService } from '@app/shared/services/api/payment-instance.graphql.service';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';

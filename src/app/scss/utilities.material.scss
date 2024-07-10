@@ -674,11 +674,6 @@ do-payment-instances-grid {
   box-shadow: 4px 10px 30px rgba(0, 0, 0, 0.25);
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
   overflow: hidden !important;
-  do-confirm-dialog {
-    .mat-mdc-dialog-content {
-      border-top: 1px solid #d2d9d9 !important;
-    }
-  }
 
   .mdc-dialog__surface {
     padding: 24px;
@@ -848,6 +843,7 @@ do-payment-instances-grid {
     text-align: start;
     font-size: 18px;
     padding: 0 !important;
+    margin-bottom: 18px;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
     &::before {
       height: 0;

@@ -21,7 +21,8 @@
       </do-booking-information>
 
       <div class="edit-jornal_entries_btn">
-        <do-booking-date-header [editBookingDialogData]="editBookingDialogData">
+        <do-booking-date-header [editBookingDialogData]="editBookingDialogData"
+        [selectedDate]="selectedDate + '-01'">
         </do-booking-date-header>
         <button
           mat-raised-button
@@ -33,12 +34,11 @@
       </div>
 
       <do-month-tabs
-        *ngIf="!isEditJornalEntries"
+        [hidden]="isEditJornalEntries"
         [editBookingDialogData]="editBookingDialogData"
-        (selectDateTab)="selectScheduledDateTab($event)"
-        (tabNavigate)="onTabNavigate($event)">
+        (selectDateTab)="selectScheduledDateTab($event)">
       </do-month-tabs>
-      <do-position-accordion *ngIf="!isEditJornalEntries"
+      <do-position-accordion [hidden]="isEditJornalEntries"
         [selectedScheduledDateTab]="selectedDate || monthTabsComponent?.dates[0]"
         [editBookingDialogData]="editBookingDialogData"
         [showAllPosition]="monthTabsComponent?.dates?.length <= 1 || !monthTabsComponent?.isPaymentInstancesScheduled"
