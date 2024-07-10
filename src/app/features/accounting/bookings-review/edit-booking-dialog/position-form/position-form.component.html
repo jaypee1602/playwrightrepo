@@ -20,14 +20,13 @@
           </button>
         </div>
         <div class="row no-gutters">
-          <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
+          <div class="col-sm-2" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING || isSourceTypeMatching(i)">
             <do-tax-accounts-select
               [hidden]="isSourceTypeMatching(i)"
               libReactiveInput
               formControlName="taxBookingAccountId"
-              [taxGroupType]="isIncomingInvoice?
-                    taxAccountGroupType.INCOMING
-                    : taxAccountGroupType.OUTGOING"
+              [taxGroupType]="isIncomingInvoice ? taxAccountGroupType.ALL : taxAccountGroupType.OUTGOING"
+              [formGroup]="form.controls.positions.at(i)"
               [label]="('journalEntry.vat' | translate) + '%' + '*'"
               [refObjectType]="refObjectType"
               (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
@@ -103,10 +102,24 @@
                 </do-number-input>
               </div>
               <ng-container>
-                <div class="col-sm-4"
+                <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
+                  <do-tax-accounts-select
+                    [hidden]="isSourceTypeMatching(i)"
+                    libReactiveInput
+                    formControlName="taxBookingAccountId"
+                    [taxGroupType]="isIncomingInvoice?
+                    taxAccountGroupType.ALL
+                    : taxAccountGroupType.OUTGOING"
+                    [label]="('journalEntry.vat' | translate) + '%' + '*'"
+                    [refObjectType]="refObjectType"
+                    (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  </do-tax-accounts-select>
+                </div>
+                <div class="col-sm-3"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
-                    [hidden]="isSourceTypeMatching(i)"
+                    [hidden]="isSourceTypeMatching(i)
+                      || isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
                     libReactiveInput
                     [decimal]="true"
                     [label]="'journalEntry.ust2' | translate"
