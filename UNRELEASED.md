@@ -22,3 +22,4 @@
 - fix: account numbers not shown in manual booking [WEB-731]
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
 - fix: can't create JE due to rounding error, bricks document [WEB-737]
+- feat: financial assets - yacht and real estate [WEB-734]
