@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: payment: PI persists on page after status is changed to paid [WEB-685]
 - fix: can't create JE due to rounding error, bricks document [WEB-737]
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
+- fix: workflow should only show JE with source type UPV [WEB-690]
 
 
 ### Added
