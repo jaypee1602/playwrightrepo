@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: PI details are not displayed after update a PI or add another PI [WEB-704]
 - feat: workflow: selecting USt% before booking account [WEB-577]
 - feat: show account number in SuSa [WEB-720]
+- fix: payment: PI persists on page after status is changed to paid [WEB-685]
 
 ## [3.37.1] - 2024-06-18
 ### Fixed
