@@ -22,7 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: can't create JE due to rounding error, bricks document [WEB-737]
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
 - fix: workflow should only show JE with source type UPV [WEB-690]
-
+- fix: booking review: editing doesn't support reverse charge [WEB-641]
 
 ### Added
 - feat: design: mouse cursor to pointer for clickable Icon Buttons [WEB-683]
