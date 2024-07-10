@@ -31,14 +31,14 @@
         </mat-label>
         <input
           matInput
-          [matDatepicker]="documentDatePicker"
+          [matDatepicker]="acquisitionDatePicker"
           placeholder="tt.mm.jjjj"
           (dateChange)="changeDocumentDate($event.value)"
           formControlName="documentDate">
-        <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
         <mat-datepicker
           [startAt]="formAccounting.controls.documentDate.value"
-          #documentDatePicker>
+          #acquisitionDatePicker>
         </mat-datepicker>
       </mat-form-field>
     </div>

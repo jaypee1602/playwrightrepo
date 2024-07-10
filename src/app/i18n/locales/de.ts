@@ -1168,6 +1168,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
     createdSuccess2: 'Vermögenswert erfolgreich hinzugefügt und Dokument hochgeladen!',
     createdSuccess1: 'Vermögenswert erfolgreich hinzugefügt!',
+    location: 'Ort',
+    purchaseDate: 'Kaufdatum',
+    description: 'Beschreibung',
   },
   settings: {
     ariaLabels: {

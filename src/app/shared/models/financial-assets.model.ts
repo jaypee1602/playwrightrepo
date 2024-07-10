@@ -9,6 +9,9 @@ export interface FinancialAsset {
   type: FinancialAssetType;
   marketValue: number;
   acquisitionValue?: number;
+  acquisitionDate?: string;
+  acquisitionLocation?: string;
+  description?: string;
   archived?: boolean;
   imageURL?: string;
   attachedInformationUnits?: AttachedInformationUnit[];

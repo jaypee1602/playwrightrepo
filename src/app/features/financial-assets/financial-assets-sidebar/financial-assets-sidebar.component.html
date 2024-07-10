@@ -59,7 +59,19 @@
           [decimal]="true"
         ></do-number-input>
 
-        <mat-form-field class="styled-field full-width" appearance="outline">
+        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+          <mat-label>{{ 'financialAssets.purchaseDate' | translate }}</mat-label>
+          <input
+            matInput
+            [matDatepicker]="acquisitionDatePicker"
+            formControlName="acquisitionDate"
+            placeholder="tt.mm.jjjj"
+            (dateChange)="onDateChange($event)">
+          <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #acquisitionDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="styled-field full-width divider-below" appearance="outline">
           <mat-label>{{ 'financialAssets.marketValueEur' | translate }}</mat-label>
           <input
             matInput
@@ -71,6 +83,18 @@
             (change)="marketValueChange($event)"
             formControlName="marketValue"
           >
+        </mat-form-field>
+
+        <tr class="finAssets-divider"></tr>
+
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+          <mat-label>{{ 'financialAssets.location' | translate }}</mat-label>
+          <input matInput formControlName="acquisitionLocation">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+          <mat-label>{{ 'financialAssets.description' | translate }}</mat-label>
+          <input matInput formControlName="description">
         </mat-form-field>
 
         <!-- finAssetDocumentUpload start -->
