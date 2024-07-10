@@ -23,13 +23,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
 - fix: workflow should only show JE with source type UPV [WEB-690]
 - fix: booking review: editing doesn't support reverse charge [WEB-641]
+- fix: feat: workflow: filter accounts by tax scenario [WEB-601]
 
 ### Added
 - feat: design: mouse cursor to pointer for clickable Icon Buttons [WEB-683]
 - feat: Financial Assets - Yacht and Real Estate [WEB-734]
 - feat: workflow: selecting USt% before booking account [WEB-577]
 - feat: show account number in SuSa [WEB-720]
-- feat: follow up: UI issues according to new material version [WEB-660, web-687]
+- feat: follow up: UI issues according to new material version [WEB-660, WEB-687]
+
 
 
 ## [3.37.1] - 2024-06-18

@@ -56,8 +56,9 @@
               formControlName="gegenKonto"
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
+              [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
               [groupAccountsByRefObjectType]="refObjectType"
-              [label]="'journalEntry.account' | translate"
+              label="{{'journalEntry.account' | translate}} *"
               required>
             </do-accounts-select>
             <do-accounts-select
@@ -68,14 +69,15 @@
               [isDisabled]="isSourceTypeMatching(i)"
               [accounts]="accounts"
               [groupAccountsByRefObjectType]="refObjectType"
+              [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
               [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.gegenKonto?.value"
-              [label]="'journalEntry.account' | translate"
+              label="{{'journalEntry.account' | translate}}*"
               required>
             </do-accounts-select>
           </div>
-          <div class="col-sm-6">
+          <div [ngClass]="isSourceTypeMatching(i) || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-8' : 'col-sm-6'">
             <div class="row no-gutters">
-              <div class="col-sm-8"
+              <div class="col-sm-9"
               *ngIf="sourceType === sourceTypes.MANUAL_BOOKING">
                 <do-accounts-select
                   libReactiveInput
@@ -83,6 +85,8 @@
                   formControlName="gegenKonto"
                   [accounts]="accounts"
                   [filterAccountId]="form?.controls?.positions?.controls[i]?.controls?.konto?.value"
+                  [groupAccountsByRefObjectType]="refObjectType"
+                  [taxTypes]="sourceType !== sourceTypes.MANUAL_BOOKING ? (taxTypes$ | async)[i] : null"
                   [label]="'journalEntry.outgoingAccount' | translate">
                 </do-accounts-select>
               </div>
@@ -96,26 +100,14 @@
                   [label]="(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate"
                   formControlName="betrag"
                   [decimal]="true"
-                  (drop)="changeBetrag($event.target.value, i)"
-                  (paste)="changeBetrag($event.target.value, i)"
-                  (input)="changeBetrag($event.target.value, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                  (drop)="changeBetrag($event.target.value, i, refObjectType)"
+                  (paste)="changeBetrag($event.target.value, i, refObjectType)"
+                  (input)="changeBetrag($event.target.value, i, refObjectType);
+                           checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                 </do-number-input>
               </div>
               <ng-container>
-                <div class="col-sm-3" [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
-                  <do-tax-accounts-select
-                    [hidden]="isSourceTypeMatching(i)"
-                    libReactiveInput
-                    formControlName="taxBookingAccountId"
-                    [taxGroupType]="isIncomingInvoice?
-                    taxAccountGroupType.ALL
-                    : taxAccountGroupType.OUTGOING"
-                    [label]="('journalEntry.vat' | translate) + '%' + '*'"
-                    [refObjectType]="refObjectType"
-                    (taxAccountChange)="changeTaxRate($event, i); checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
-                  </do-tax-accounts-select>
-                </div>
-                <div class="col-sm-3"
+                <div class="col-sm-4"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
                     [hidden]="isSourceTypeMatching(i)
@@ -130,7 +122,7 @@
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                   </do-number-input>
                 </div>
-                <div [class]="!isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-4' : 'col-sm-4'">
+                <div [class]=" sourceType === sourceTypes.MANUAL_BOOKING ? 'col-sm-3' : (!isRefObjectTypePerson ? 'col-sm-4' : 'col-sm-7')">
                   <do-number-input
                     libReactiveInput
                     class="full-width-field"
@@ -149,7 +141,7 @@
           </div>
           <div
             *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls)"
-            class="col-sm-10 mb-4">
+            class="col-sm-10 mb-3">
             <div class="row no-gutters">
               <div class="brutto-calculation-error">
                 <i class="mi-warning"></i>
@@ -178,8 +170,8 @@
                 formGroupName="preliminaryVatReturnDate"
                 (dateChange)="handleVatReturnDateChange($event, i, true);"
                 [formGroup]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate"
-                [monthPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
-                [yearPrefillValue]="form?.controls?.positions?.controls[0]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
+                [monthPrefillValue]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate?.controls?.month?.value"
+                [yearPrefillValue]="form?.controls?.positions?.controls[i]?.controls?.preliminaryVatReturnDate?.controls?.year?.value">
               </do-month-select>
             </div>
             <div class="col-sm-6">
@@ -246,7 +238,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice">
+            <div class="col-sm-12" [hidden]="isRefObjectTypePerson || !isIncomingInvoice || !(canUseVAT$ | async)[i]">
               <div class="row no-gutters">
                 <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
                   <mat-label translate>journalEntry.quotaSummary</mat-label>

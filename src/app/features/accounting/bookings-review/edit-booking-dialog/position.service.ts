@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
-import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
 import { TaxAccountGroup, TaxAccountGroupType } from '@app/shared/models';
 import { AccountService } from '@app/shared/services/local';
 import currency from 'currency.js';
@@ -28,15 +27,9 @@ export class PositionService {
     const taxBookingAccountId = this.formPositionsArray.at(index)?.get('taxBookingAccountId').value;
     const taxRateValue = currency(this.getTaxRate(taxBookingAccountId)?.value).value;
     const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
-    if (this.isReversedChargeTaxAmount(taxBookingAccountId)) {
-      const ustValue = currency(betragToCurrency * taxRateValue).value;
-      this.setValue('ust', ustValue, index);
-      this.setValue('netto', +betrag, index);
-    } else {
-      const ustValue = currency(betragToCurrency - netto).value;
-      this.setValue('ust', ustValue, index);
-      this.setValue('netto', netto, index);
-    }
+    const ustValue = currency(betragToCurrency - netto).value;
+    this.setValue('ust', ustValue, index);
+    this.setValue('netto', netto, index);
   }
 
   public changeUst(value: number, index: number): void {
@@ -47,39 +40,26 @@ export class PositionService {
     this.setValue('netto', netto, index);
   }
 
-  public changeTaxRate(id: number | string, index: number): void {
+  public changeTaxRate(id: number, index: number): void {
     const { value, taxAccountId } = this.getTaxRate(id);
-    const netto = this.formPositionsArray.at(index).get('netto').value;
     const betrag = currency(this.formPositionsArray.at(index).get('betrag').value).value;
-    const calculatedNetto = currency(betrag / (1 + value)).value;
-    const taxRateValue = currency(this.getTaxRate(id)?.value).value;
-    if (
-      netto &&
-      this.isReversedChargeTaxAmount(this.formPositionsArray.at(index).get('taxBookingAccountId').value)
-    ) {
-      const ustValue = currency(betrag * taxRateValue).value;
-      this.setValue('ust', ustValue, index);
-      this.setValue('netto', betrag, index);
-    } else if (betrag) {
-      const ustValue = currency(betrag - calculatedNetto).value;
-      this.setValue('ust', ustValue, index);
-      this.setValue('netto', calculatedNetto, index);
+    if (betrag) {
+      const netto = currency(betrag / (1 + value)).value;
+      const ust = currency(betrag - netto).value;
+      this.setValue('ust', ust, index);
+      this.setValue('netto', netto, index);
     }
     this.handleTaxGroupType(taxAccountId, index);
   }
 
-  private getTaxRate(taxBookingAccountId: number | string): {
+  private getTaxRate(taxBookingAccountId: number): {
     value: number;
-    taxAccountId: number | string;
+    taxAccountId: number;
     account: TaxAccountGroup;
   } {
     const taxAccountId = taxBookingAccountId;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
     return { value: account?.value, account, taxAccountId };
-  }
-
-  public isReversedChargeTaxAmount(id: string): boolean {
-    return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
   }
 
   private handleTaxGroupType(value: string | number, i: number): void {

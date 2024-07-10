@@ -47,7 +47,7 @@
 
       <do-position-form *ngIf="isEditJornalEntries"
         [partner]="partner"
-        [accounts]="accounts$ | async"
+        [accounts]="accounts"
         [editBookingDialogData]="editBookingDialogData"
         [selectedRefObjectId]="editBookingDialogData.refObjectId"
         [selectedDate]="selectedDate || monthTabsComponent?.dates[0]"

@@ -330,6 +330,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     const journalEntries = this.getJournalEntries(this.formGroup200);
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
+
     this.infoUnitService.handleJournalEntries(
       {
         ...this.infoUnit,

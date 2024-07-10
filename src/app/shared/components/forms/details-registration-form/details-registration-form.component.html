@@ -7,7 +7,10 @@
           <div class="row">
             <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
               <do-tax-accounts-select
-                formControlName="taxBookingAccountId"
+                [formControlName]="'taxBookingAccountId'"
+                [formGroup]="position"
+                [hasScheduledPaymentInstances]="hasScheduledJournalEntries"
+                [accountWasClicked]="accountWasClicked"
                 [label]="('journalEntry.vat' | translate) + '%'"
                 [refObjectType]="refObjectType"
                 [taxGroupType]="isApplicableForReverseCharge &&
@@ -24,7 +27,9 @@
                 [isLoading]="isLoading"
                 [accounts]="accounts"
                 [groupAccountsByRefObjectType]="refObjectType"
+                [taxTypes]="(taxTypes$ | async)[i]"
                 label="{{'journalEntry.account' | translate}}*"
+                (accountInputClicked)="accountInputClicked($event.value)"
                 [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-accounts-select>
             </div>
@@ -60,6 +65,8 @@
                   [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.IO
                   || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O0
+                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.I_NONE
+                  || formPositions.at(i).get('taxBookingAccountId').value === taxAccountType.O_NONE
                   || !formPositions.at(i).get('taxBookingAccountId').value">
                 </do-number-input>
               </div>
@@ -209,11 +216,12 @@
             </div>
           </div>
         </div>
-        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson" class="quota-line">
+        <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && (canUseVAT$ | async)[i]" class="quota-line">
           <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
-              formControlName="vatType">
+              formControlName="vatType"
+              (selectionChange)="selectVatType($event.value, i)">
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                 {{quota.name}}
               </mat-option>

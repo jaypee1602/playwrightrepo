@@ -1,3 +1,4 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import {
   Component,
   EventEmitter,
@@ -9,11 +10,12 @@ import {
   ViewChild,
 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { SelectionModel } from '@angular/cdk/collections';
-import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
+import { UntilDestroy } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',

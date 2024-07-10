@@ -1,8 +1,8 @@
 import {
   NodeTypeIds,
-  TaxAccountType,
-  TaxAccountGroup,
   TaxAccountConditionKey,
+  TaxAccountGroup,
+  TaxAccountType,
   TaxTypes,
 } from '@app/shared/models';
 
@@ -60,9 +60,14 @@ export const TAX_TYPES: TaxTypes[] = [
 
 export const INCOMING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
+    id: TaxAccountType.I_NONE,
+    value: null,
+    label: 'keine',
+  },
+  {
     id: TaxAccountType.IO,
     value: 0,
-    label: 'Keine',
+    label: '0%',
   },
   {
     id: TaxAccountType.I19,
@@ -77,9 +82,14 @@ export const INCOMING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
 ];
 export const OUTGOING_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
+    id: TaxAccountType.O_NONE,
+    value: null,
+    label: 'keine',
+  },
+  {
     id: TaxAccountType.O0,
     value: 0,
-    label: 'Keine',
+    label: '0%',
   },
   {
     id: TaxAccountType.O7,
@@ -98,6 +108,11 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
     id: TaxAccountType.RC19,
     value: 0.19,
     label: 'RC 19%',
+  },
+  {
+    id: TaxAccountType.RC7,
+    value: 0.07,
+    label: 'RC 7%',
   },
   {
     id: TaxAccountType.IG19,

@@ -843,7 +843,7 @@ do-payment-instances-grid {
     text-align: start;
     font-size: 18px;
     padding: 0 !important;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     font-family: 'EuclidSquareMediumWebS', sans-serif !important;
     &::before {
       height: 0;
@@ -1081,6 +1081,20 @@ do-payment-instances-grid {
   border-radius: 8px;
   position: relative;
   animation: notificatoin-popup 2s 1;
+}
+
+.mdc-snackbar__actions {
+  display: block !important;
+  flex-shrink: 1 !important;
+  button {
+    display: block !important;
+    height: 100% !important;
+    padding-top: 2px !important;
+  }
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  width: 290px;
 }
 
 @keyframes notificatoin-popup {

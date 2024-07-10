@@ -69,7 +69,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      vatType: ['VAT_100'],
+      vatType: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -78,7 +78,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: ['I_0'],
+      taxType: [null],
       paymentInstanceId: [null],
     };
   }
@@ -359,7 +359,7 @@ export class FormService {
       const currentVat =
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
-          : this.accountService.getTaxTypeById(vatType).value;
+          : this.accountService.getTaxTypeById(vatType)?.value;
       const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = this.calculateUStNumber(ust, betrag, netto);
       const ustFinal = this.calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber);
@@ -571,11 +571,12 @@ export class FormService {
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: entry?.taxType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, position) => acc + position.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
@@ -832,11 +833,12 @@ export class FormService {
       taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, val) => acc + val.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
     } as JournalEntry;
 
     if (
