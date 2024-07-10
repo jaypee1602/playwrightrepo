@@ -15,14 +15,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.38.0] - 2024-07-10
+### Fixed
 - fix: booking review page graphql [WEB-623, WEB-665, WEB-558, WEB-581, WEB-673, WEB-638, WEB-661, WEB-697]
 - fix: workflow: PI details are not displayed after update a PI or add another PI [WEB-704]
-- feat: workflow: selecting USt% before booking account [WEB-577]
-- feat: show account number in SuSa [WEB-720]
 - fix: payment: PI persists on page after status is changed to paid [WEB-685]
 - fix: can't create JE due to rounding error, bricks document [WEB-737]
 - fix: refine and correct booked tax accounts in the workflow [WEB-721]
+
+
+### Added
 - feat: design: mouse cursor to pointer for clickable Icon Buttons [WEB-683]
+- feat: Financial Assets - Yacht and Real Estate [WEB-734]
+- feat: workflow: selecting USt% before booking account [WEB-577]
+- feat: show account number in SuSa [WEB-720]
+
 
 ## [3.37.1] - 2024-06-18
 ### Fixed
