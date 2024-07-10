@@ -35,7 +35,7 @@
     "@angular/platform-browser": "^16.2.12",
     "@angular/platform-browser-dynamic": "^16.2.12",
     "@angular/router": "^16.2.12",
-    "@apollo/client": "^3.9.7",
+    "@apollo/client": "^3.10.2",
     "@babel/traverse": "^7.24.5",
     "@ngneat/until-destroy": "^9.2.3",
     "@ngrx/effects": "^16.3.0",
@@ -73,7 +73,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^16.2.14",
-    "@angular-eslint/builder": "^17.2.1",
+    "@angular-eslint/builder": "^17.3.0",
     "@angular-eslint/eslint-plugin": "^17.3.0",
     "@angular-eslint/eslint-plugin-template": "^17.2.1",
     "@angular-eslint/schematics": "^16.3.1",

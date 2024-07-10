@@ -1,20 +1,21 @@
 import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Observable } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 
 import {
   Account,
   EditBookingDialogData,
   InformationUnit,
+  InfoUnitStatusString,
   JournalEntry,
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
+  State,
 } from '@app/shared/models';
 
 import {
-  AccountService,
   InfoUnitService,
   PartnerService,
   UtilsService,
@@ -26,6 +27,11 @@ import {
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { EntityActions } from '@app/store/entities';
+import { Store } from '@ngrx/store';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -45,11 +51,11 @@ export class EditBookingDialogComponent implements OnInit {
 
   public isEditJornalEntries: boolean;
 
-  public accounts$: Observable<Account[]>;
+  public accounts: Account[];
 
   public selectedDate: string;
 
-  public sourceTypes: typeof JournalEntrySourceType;
+  public sourceTypes = JournalEntrySourceType;
 
   public isLoadingJournalEntries$: Observable<boolean>;
 
@@ -65,7 +71,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
-  @Output() public next = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
+  @Output() public next = new EventEmitter<{ id: number; isNext: boolean; journalEntry: JournalEntry }>();
 
   @Output() public prev = new EventEmitter<{ id: number; isNext: boolean; index: number }>();
 
@@ -73,59 +79,54 @@ export class EditBookingDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA)
     public editBookingDialogData: EditBookingDialogData,
     private utilsService: UtilsService,
-    private accountService: AccountService,
     private partnerService: PartnerService,
+    private bookingAccountService: BookingAccountService,
     private infoUnitService: InfoUnitService,
     private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private paymentInstanceApiService: PaymentInstanceApiService,
+    private informationUnitsApiService: InformationUnitsApiService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
+    private store: Store<State>,
   ) {}
 
   public ngOnInit(): void {
-    if (this.editBookingDialogData.journalEntry.informationUnitId) {
-      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
-        this.editBookingDialogData.journalEntry.informationUnitId,
-        [
-          PaymentInstanceStatusString.PAYMENT_APPROVED,
-          PaymentInstanceStatusString.IN_PAYMENT,
-          PaymentInstanceStatusString.PAYMENT_FAILED,
-          PaymentInstanceStatusString.PAID,
-          PaymentInstanceStatusString.PARTIALLY_MATCHED,
-          PaymentInstanceStatusString.MATCHED,
-        ],
+    this.selectedDate = this.editBookingDialogData?.journalEntry?.[this.editBookingDialogData?.dateType];
+    if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
+      this.loadPaymentInstances();
+      this.infoUnitFacadeService.loadInfoUnitById(
+        this.editBookingDialogData.journalEntry?.paymentInstance.documentId,
       );
-      this.infoUnitFacadeService.loadInfoUnitById(this.editBookingDialogData.journalEntry.informationUnitId);
 
       this.paymentInstanceFacadeService
         .getAllPaymentInstances()
         .pipe(untilDestroyed(this))
         .subscribe((paymentInstances) => {
-          this.editBookingDialogData.paymentInstances =
-            this.filterPaymentInstancesByDateType(paymentInstances);
           this.editBookingDialogData = {
             ...this.editBookingDialogData,
             paymentInstances: [...this.filterPaymentInstancesByDateType(paymentInstances)],
           };
         });
+
+      this.infoUnitFacadeService
+        .getSelectedInfoUnit()
+        .pipe(untilDestroyed(this))
+        .subscribe((informationUnit) => {
+          this.editBookingDialogData = {
+            ...this.editBookingDialogData,
+            informationUnit: this.editBookingDialogData.journalEntry?.paymentInstance.documentId
+              ? { ...informationUnit }
+              : {},
+          };
+          this.partner = this.getPartner(informationUnit?.partnerId);
+        });
     }
-    this.infoUnitFacadeService
-      .getSelectedInfoUnit()
-      .pipe(untilDestroyed(this))
-      .subscribe((informationUnit) => {
-        this.editBookingDialogData = {
-          ...this.editBookingDialogData,
-          informationUnit: this.editBookingDialogData.journalEntry.informationUnitId
-            ? { ...informationUnit }
-            : {},
-        };
-        this.partner = this.getPartner(informationUnit?.partnerId);
-      });
 
     const { refObjectId } = this.editBookingDialogData;
-    this.accounts$ = this.getBookingAccounts(refObjectId);
-    this.sourceTypes = JournalEntrySourceType;
+    this.getBookingAccounts(refObjectId);
     this.isEditJornalEntries = false;
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
     this.isLoadingPayments = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
@@ -136,6 +137,20 @@ export class EditBookingDialogComponent implements OnInit {
           this.editBookingDialogData.journalEntry = journalEntry;
         }
       });
+  }
+
+  loadPaymentInstances() {
+    this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
+      this.editBookingDialogData.journalEntry?.paymentInstance.documentId,
+      [
+        PaymentInstanceStatusString.PAYMENT_APPROVED,
+        PaymentInstanceStatusString.IN_PAYMENT,
+        PaymentInstanceStatusString.PAYMENT_FAILED,
+        PaymentInstanceStatusString.PAID,
+        PaymentInstanceStatusString.PARTIALLY_MATCHED,
+        PaymentInstanceStatusString.MATCHED,
+      ],
+    );
   }
 
   private filterPaymentInstancesByDateType(paymentInstances): PaymentInstance[] {
@@ -187,11 +202,68 @@ export class EditBookingDialogComponent implements OnInit {
   public createEditJournalEntries(formValue: JournalEntry[]): void {
     const paymentInstances = formValue.filter((value) => value.sourceType === this.sourceTypes.UPV);
     const journalEntries = formValue.filter((value) => value.sourceType === this.sourceTypes.MANUAL_BOOKING);
+    if (formValue?.length === 0) {
+      if (this.editBookingDialogData.paymentInstances.length === 1) {
+        this.confirmDialogService
+          .open(
+            'views.bookingReview.redirectToUPVHeader',
+            undefined,
+            undefined,
+            'dialog-danger',
+            'views.bookingReview.redirectToUPVText',
+          )
+          .subscribe((confirm) => {
+            if (confirm) {
+              this.deleteLastPIs(true);
+            } else {
+              this.dialogRef.close();
+            }
+          });
+      } else {
+        this.deleteLastPIs();
+      }
+    }
     if (paymentInstances.length) {
       this.handlePaymentInstances(paymentInstances);
     } else if (journalEntries.length) {
       this.handlejournalEntries(journalEntries);
     }
+  }
+
+  deleteLastPIs(redirectToUPV = false) {
+    const { informationUnit } = this.editBookingDialogData;
+    const obs = this.deletedJournalEntries.map((entry) => {
+      return this.paymentInstanceApiService.deletePaymentInstanceJournalEntry(
+        entry.paymentInstanceId,
+        entry.id,
+      );
+    });
+    forkJoin(obs).subscribe(() => {
+      if (redirectToUPV) {
+        this.informationUnitsApiService
+          .updateInfoUnit({
+            id: informationUnit.id,
+            status: InfoUnitStatusString.ASCERTAINED,
+          })
+          .subscribe(() => {
+            this.dialogRef.close();
+            this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
+              InfoUnitStatusString.UPLOADED,
+              InfoUnitStatusString.SERVICE_VALIDATED,
+              informationUnit.id,
+              10,
+              3,
+            );
+          });
+      } else {
+        this.loadPaymentInstances();
+        this.store.dispatch(
+          EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess({
+            entryIds: this.deletedJournalEntries.map((x) => x.id),
+          }),
+        );
+      }
+    });
   }
 
   public deletePymentInstanceOrJournalEntry(journalEntry: JournalEntry): void {
@@ -201,20 +273,6 @@ export class EditBookingDialogComponent implements OnInit {
       this.deleteJournalEntry(journalEntry.id);
       this.dialogRef.close();
     }
-  }
-
-  public deletePymentInstanceJournalEntry(entryId: number): void {
-    const { informationUnit } = this.editBookingDialogData;
-    this.paymentInstanceFacadeService
-      .getPaymentInstanceWithJournalEntryId(entryId)
-      .pipe(untilDestroyed(this))
-      .subscribe((paymentInstance) => {
-        this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
-          paymentInstance.id,
-          entryId,
-          informationUnit.id,
-        );
-      });
   }
 
   public deletePymentInstance(paymentInstanceId: number): void {
@@ -231,11 +289,17 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onReview(journalEntries: JournalEntry[]) {
-    this.review.emit(journalEntries);
+    this.paymentInstanceGraphqlService
+      .toggleReviewStatus([journalEntries[0].paymentInstanceId.toString()])
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.loadPaymentInstances();
+        this.review.emit(journalEntries);
+      });
   }
 
   public onNext(id: number): void {
-    this.next.emit({ id, isNext: true, index: this.editBookingDialogData.index });
+    this.next.emit({ id, isNext: true, journalEntry: this.editBookingDialogData.journalEntry });
   }
 
   public onPrev(id: number): void {
@@ -246,8 +310,10 @@ export class EditBookingDialogComponent implements OnInit {
     this.selectedDate = date;
   }
 
-  private getBookingAccounts(refObjectId: number): Observable<Account[]> {
-    return this.accountService.getBookingAccounts(refObjectId);
+  private async getBookingAccounts(refObjectId: number): Promise<void> {
+    this.bookingAccountService.getAccountsForUnit(refObjectId).subscribe((accounts: Account[]) => {
+      this.accounts = accounts;
+    });
   }
 
   private getPartner(partnerId: number): Partner {

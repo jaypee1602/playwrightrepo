@@ -85,13 +85,24 @@
         <span translate>views.transactions.assignColumn</span>
       </th>
       <td mat-cell *matCellDef="let transaction">
-        <button
-          id="assign-btn"
-          mat-icon-button
-          (click)="assign.emit(transaction); $event.stopPropagation()"
-          [disabled]="(!transaction?.amount || transaction?.status === transactionStatus.MATCHED) || !transaction?.refObjectId$" >
-          <i class="mi-link"  matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"></i>
-        </button>
+        <div
+          class="assign-button-wrapper"
+          [ngClass]="{'cursor-not-allowed': (!transaction?.amount || transaction?.status === transactionStatus.MATCHED)
+            || !transaction?.refObjectId$}"
+        >
+          <button
+            id="assign-btn"
+            mat-icon-button
+            (click)="assign.emit(transaction); $event.stopPropagation()"
+            [disabled]="(!transaction?.amount || transaction?.status === transactionStatus.MATCHED) || !transaction?.refObjectId$" >
+            <div class="cursor-not-allowed">
+              <i
+                class="mi-link cursor-not-allowed"
+                matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"
+              ></i>
+              </div>
+          </button>
+        </div>
       </td>
     </ng-container>
 

@@ -75,7 +75,7 @@
         </do-button>
       </div>
     </div>
-    <div class="relative column">
+    <div class="relative column" *ngIf="accounts$ | async as accounts">
       <do-workflow
         *ngIf="selectedInfoUnit"
         [regularPaymentInstance]="regularPaymentInstance"
@@ -90,7 +90,6 @@
         [accounts]="accounts"
         (infoUnitWasShared)="handleInfoUnitWasShared()">
       </do-workflow>
-
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">

@@ -6,9 +6,10 @@ import {
   HttpRequest,
   HttpErrorResponse,
   HttpEventType,
+  HttpResponse,
 } from '@angular/common/http';
-import { catchError } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { catchError, take } from 'rxjs/operators';
+import { Observable, tap, timer } from 'rxjs';
 import { NotificationService } from '@app/shared/services/local';
 import { HIDDEN_ERROR_MESSAGES } from '@app/shared/constants';
 import { TranslateService } from '@ngx-translate/core';
@@ -22,6 +23,19 @@ export class ErrorsInterceptor implements HttpInterceptor {
 
   intercept<T>(req: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     return next.handle(req).pipe(
+      tap((data: HttpResponse<any>) => {
+        if (data?.body?.errors) {
+          const mes = data?.body?.errors;
+          const snackTimer = timer(0, 3000).pipe(take(mes.length));
+
+          const sub = snackTimer.subscribe((i) => {
+            this.notificationService.open('views.notifications.error', mes[i]?.message, 'snackbar-fail');
+            if (i === mes[i].length) {
+              sub.unsubscribe();
+            }
+          });
+        }
+      }),
       catchError((err) => {
         if (
           err instanceof HttpErrorResponse &&

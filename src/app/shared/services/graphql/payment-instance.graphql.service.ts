@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
-import { PAYMENT_INSTANCES_QUERY } from '@app/shared/grapql/payment-instances.query';
+import {
+  CHANGE_REVIEW_STATUS_MUTATION,
+  PAYMENT_INSTANCES_QUERY,
+} from '@app/shared/grapql/payment-instances.query';
 import { InfoUnitStatusString } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
 
@@ -56,6 +59,15 @@ export class PaymentInstanceGraphqlService {
           pageType: PageType.Next,
           pageSize: DEFAULT_PAGE_SIZE,
         },
+      },
+    });
+  }
+
+  public toggleReviewStatus(ids: string[]) {
+    return this.apollo.mutate({
+      mutation: CHANGE_REVIEW_STATUS_MUTATION,
+      variables: {
+        ids,
       },
     });
   }

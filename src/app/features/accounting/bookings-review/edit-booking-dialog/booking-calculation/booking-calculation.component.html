@@ -1,15 +1,21 @@
 
 <div class="total_amount"
   *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
+  <div class="total_amount-edit-info_sucess" *ngIf="!sidesDifference">
+    <i class="mi-circle-information"></i>
+    <p>
+      {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoSuccess' | translate}}
+    </p>
+  </div>
+
   <hr>
 
-  <p class="total_amount-edit-info_sucess" *ngIf="!sidesDifference" translate>
-    views.booingReview.editBookingDialog.totalAmountEditInfoSuccess
-  </p>
-
-  <p class="total_amount-edit-info_warning" *ngIf="sidesDifference" translate>
-  views.bookingReview.editBookingDialog.totalAmountEditInfoWarning
-  </p>
+  <div class="total_amount-edit-info_warning" *ngIf="sidesDifference">
+    <i class="mi-warning"></i>
+    <p>
+      {{'views.bookingReview.editBookingDialog.totalAmountEditInfoWarning' | translate}}
+    </p>
+  </div>
 
   <div class="row no-gutters total_amount-info">
     <div class="col-sm-12 total_amount-info_haben">

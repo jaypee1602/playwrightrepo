@@ -79,6 +79,7 @@
                     [formGroup]="bookingFormGroup"
                     [isLoading]="accountService.isLoadingBookingAccounts$ | async"
                     [accounts]="accounts"
+                    [groupAccountsByRefObjectType]="refObjectType"
                     [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
                     label="{{'journalEntry.account' | translate}}*">
                   </do-accounts-select>
@@ -89,6 +90,7 @@
                     [formGroup]="bookingFormGroup"
                     [isLoading]="accountService.isLoadingBookingAccounts$ | async"
                     [accounts]="accounts"
+                    [groupAccountsByRefObjectType]="refObjectType"
                     [filterAccountId]="bookingFormGroup.controls.konto.value"
                     label="{{'journalEntry.outgoingAccount' | translate}}*">
                   </do-accounts-select>

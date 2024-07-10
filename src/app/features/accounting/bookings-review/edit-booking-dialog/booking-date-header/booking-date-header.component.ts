@@ -8,4 +8,6 @@ import { EditBookingDialogData } from '@app/shared/models';
 })
 export class BookingDateHeaderComponent {
   @Input() editBookingDialogData: EditBookingDialogData;
+
+  @Input() selectedDate: string;
 }

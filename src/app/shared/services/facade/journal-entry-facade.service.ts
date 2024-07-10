@@ -8,7 +8,6 @@ import { Observable } from 'rxjs/internal/Observable';
 import {
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
-  getFilteredJournalEntry,
   getJournalEntryPagingByDate,
   getJournalEntryGroupedByDate,
   getJournalEntryById,
@@ -83,10 +82,6 @@ export class JournalEntryFacadeService {
     this.store.dispatch(EntityActions.JournalEntriesActions.RemoveJournalEntriesByGroupDate({ date }));
   }
 
-  public createJournalEntryByRefObjectId(journalEntry: JournalEntry, refObjectId: number): Promise<unknown> {
-    return this.createJournalEntries([journalEntry], { refObjectId });
-  }
-
   public createJournalEntriesByInfoUnitId(
     journalEntries: JournalEntry[],
     infoUnitId: number,
@@ -144,38 +139,5 @@ export class JournalEntryFacadeService {
         }),
       );
     });
-  }
-
-  clearGroupedJournalEntries(): void {
-    this.store.dispatch(EntityActions.JournalEntriesActions.ClearGroupedJournalEntries());
-  }
-
-  public getFilteredJournalEntry(filters: {
-    refObjectId: number;
-    dateType: DateTypes;
-    statuses: string[];
-    dateRange: { fromDate: Date; toDate: Date };
-  }): Observable<unknown> {
-    return this.store.select(getFilteredJournalEntry(filters));
-  }
-
-  public getGroupedJournalEntriesDates(filters): Observable<string[]> {
-    switch (filters.dateType) {
-      case DateTypes.serviceDateStart: {
-        return this.journalEntryApiService.getDistinctServiceDateEnds(filters);
-      }
-      case DateTypes.preliminaryVatReturnDate: {
-        return this.journalEntryApiService.getDistinctPreliminaryVatDates(filters);
-      }
-      case DateTypes.bookingDate: {
-        return this.journalEntryApiService.getDistinctBookingDates(filters);
-      }
-      case DateTypes.documentDate: {
-        return this.journalEntryApiService.getDistinctDocumentDates(filters);
-      }
-      default: {
-        return this.journalEntryApiService.getDistinctPreliminaryVatDates(filters);
-      }
-    }
   }
 }

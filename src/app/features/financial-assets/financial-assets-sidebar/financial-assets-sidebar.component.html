@@ -23,31 +23,13 @@
       <h3 class="asset-type-title" translate>financialAssets.assetType<span>:</span></h3>
 
       <div class="asset-blocks-wrapper">
-        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.VEHICLE}"
-          (click)="changeAssetType(financialAssetTypeEnum.VEHICLE)">
-          <img class="asset-img" src="assets/images/financial-assets/VEHICLE.svg" [attr.alt]="'financialAssets.vehicle' | translate">
-          <p class="asset-name" translate>financialAssets.vehicle</p>
-        </div>
-        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.JEWELRY}"
-          (click)="changeAssetType(financialAssetTypeEnum.JEWELRY)">
-          <img class="asset-img" src="assets/images/financial-assets/JEWELRY.svg" [attr.alt]="'financialAssets.jewelery' | translate">
-          <p class="asset-name" translate>financialAssets.jewelry</p>
-        </div>
-        <div class="asset-type-block"
-          [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.PRECIOUS_METAL}"
-          (click)="changeAssetType(financialAssetTypeEnum.PRECIOUS_METAL)">
-          <img class="asset-img" src="assets/images/financial-assets/PRECIOUS_METAL.svg" [attr.alt]="'financialAssets.preciousMetal' | translate">
-          <p class="asset-name" translate>financialAssets.preciousMetals</p>
-        </div>
-        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.ARTWORK}"
-          (click)="changeAssetType(financialAssetTypeEnum.ARTWORK)">
-          <img class="asset-img" src="assets/images/financial-assets/ARTWORK.svg" [attr.alt]="'financialAssets.artwork' | translate">
-          <p class="asset-name" translate>financialAssets.artwork</p>
-        </div>
-        <div class="asset-type-block" [ngClass]="{'selected': selectedAssetType === financialAssetTypeEnum.OTHER}"
-          (click)="changeAssetType(financialAssetTypeEnum.OTHER)">
-          <img class="asset-img" src="assets/images/financial-assets/OTHER.svg" [attr.alt]="'financialAssets.otherAsset' |  translate">
-          <p class="asset-name" translate>financialAssets.otherAsset</p>
+        <div *ngFor="let asset of financialAssetTypes"
+            class="asset-type-block" 
+            [ngClass]="{'selected': selectedAssetType === asset.type}"
+            (click)="changeAssetType(asset.type)"
+        >
+          <img class="asset-img" [src]="asset.image" [attr.alt]="asset.label">
+          <p class="asset-name">{{ asset.label }}</p>
         </div>
       </div>
 
@@ -77,7 +59,19 @@
           [decimal]="true"
         ></do-number-input>
 
-        <mat-form-field class="styled-field full-width" appearance="outline">
+        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+          <mat-label>{{ 'financialAssets.purchaseDate' | translate }}</mat-label>
+          <input
+            matInput
+            [matDatepicker]="acquisitionDatePicker"
+            formControlName="acquisitionDate"
+            placeholder="tt.mm.jjjj"
+            (dateChange)="onDateChange($event)">
+          <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #acquisitionDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field class="styled-field full-width divider-below" appearance="outline">
           <mat-label>{{ 'financialAssets.marketValueEur' | translate }}</mat-label>
           <input
             matInput
@@ -89,6 +83,18 @@
             (change)="marketValueChange($event)"
             formControlName="marketValue"
           >
+        </mat-form-field>
+
+        <tr class="finAssets-divider"></tr>
+
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+          <mat-label>{{ 'financialAssets.location' | translate }}</mat-label>
+          <input matInput formControlName="acquisitionLocation">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+          <mat-label>{{ 'financialAssets.description' | translate }}</mat-label>
+          <input matInput formControlName="description">
         </mat-form-field>
 
         <!-- finAssetDocumentUpload start -->

@@ -17,6 +17,7 @@ export interface PaymentInstanceWithInfoUnit extends PaymentInstance {
 
 export interface PaymentInstance extends PaymentInstanceOenApi {
   informationUnitCategory?: string;
+  documentId?: number;
   informationUnitId?: number;
   document?: DocumentInterface;
   financialAccounting?: PaymentInstanceFinancialAccounting;
@@ -63,4 +64,21 @@ export enum PaymentInstanceStatusString {
   PAID = 'PAID',
   PARTIALLY_MATCHED = 'PARTIALLY_MATCHED',
   MATCHED = 'MATCHED',
+}
+
+export enum PaymentInstanceStatusNumber {
+  CREATED,
+  SERVICE_VALIDATED,
+  PAYMENT_APPROVED,
+  IN_PAYMENT,
+  PAYMENT_FAILED,
+  PAID,
+  PARTIALLY_MATCHED,
+  MATCHED,
+}
+
+export enum BookingReviewFilterStatus {
+  CREATED = 'CREATED',
+  REVIEWED = 'REVIEWED',
+  EXPORTED = 'EXPORTED',
 }

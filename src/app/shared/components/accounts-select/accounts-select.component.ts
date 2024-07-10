@@ -12,11 +12,12 @@ import {
   Self,
   ViewChild,
 } from '@angular/core';
-import { Account, AccountsGroup } from '@app/shared/models';
+import { Account, AccountsGroup, TaxAccountType } from '@app/shared/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
 const selector = 'do-accounts-select';
@@ -40,9 +41,13 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   searchString: string | Account = '';
 
-  filteredOptions: Account[] = [];
+  filteredOptionsSubject$: BehaviorSubject<Account[]> = new BehaviorSubject<Account[]>([]);
 
-  groupedAccounts: AccountsGroup[] = [];
+  filteredOptions$: Observable<Account[]> = this.filteredOptionsSubject$.asObservable();
+
+  groupedAccountsSubject$: BehaviorSubject<AccountsGroup[]> = new BehaviorSubject<AccountsGroup[]>([]);
+
+  groupedAccounts$: Observable<AccountsGroup[]> = this.groupedAccountsSubject$.asObservable();
 
   areAccountsGrouped = false;
 
@@ -50,9 +55,11 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   scrollViewportHeight: string;
 
+  @Input() refObjId: number;
+
   @Input() set accounts(accounts: Account[]) {
     this._accounts = accounts;
-    this.filteredOptions = accounts;
+    this.filteredOptionsSubject$.next(accounts);
     this._initAccounts = accounts;
 
     if (accounts) {
@@ -74,6 +81,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   @Input() floatLabel: FloatLabelType;
 
   @Input() appearance: MatFormFieldAppearance = 'outline';
+
+  @Input() taxTypes: { taxRate: string; vatType: string };
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -102,20 +111,24 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     this.refObjectType = refObjectType;
     if (refObjectType) {
       this.areAccountsGrouped = true;
-      setTimeout(() => {
-        this.groupedAccounts = this.accountService.groupAccounts(refObjectType, this.filteredOptions);
-      }, 0);
+      this.filteredOptions$.subscribe((accounts) => {
+        if (accounts) {
+          this.groupedAccountsSubject$.next(this.accountService.groupAccounts(refObjectType, accounts));
+        }
+      });
     }
   }
 
   @Output() selectAccount = new EventEmitter<Account>();
 
+  @Output() accountInputClicked = new EventEmitter<boolean>();
+
   @ViewChild(CdkVirtualScrollViewport) cdkVirtualScrollViewport: CdkVirtualScrollViewport;
 
   // for usage without form control
   set value(value: number) {
-    this._value = Number(value);
-    this.selectAccountById(this._value);
+    this._value = value;
+    this.selectAccountById(this._value.toString());
     this.onChanged(this._value);
     this.onTouched();
     this.stateChanges.next();
@@ -143,16 +156,54 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts?.length) {
         this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
-        this.filteredOptions = this.filteredOptions.filter((item) => item.id !== filterAccountId);
+        if (this.filteredOptionsSubject$) {
+          this.filteredOptionsSubject$.next(
+            this.filteredOptionsSubject$.value.filter((item) => item.id !== filterAccountId),
+          );
+        }
       }
     } else {
       this._accounts = this._initAccounts;
-      this.filteredOptions = this._initAccounts;
+      if (this.filteredOptionsSubject$) {
+        this.filteredOptionsSubject$.next(this._initAccounts);
+      }
+    }
+    if (changes.taxTypes?.previousValue !== changes.taxTypes?.currentValue) {
+      this.applyTaxTypeFilter(changes.taxTypes.currentValue);
     }
   }
 
   ngOnInit(): void {
     this.errorMatcher = this.getErrorMatcher();
+  }
+
+  private applyTaxTypeFilter(taxTypes: { taxRate: string; vatType: string }): void {
+    const accounts = this._initAccounts;
+
+    let filteredAccounts: Account[];
+
+    switch (taxTypes.taxRate) {
+      case TaxAccountType.I_NONE:
+      case TaxAccountType.O_NONE:
+      case TaxAccountType.IO:
+      case TaxAccountType.O0:
+        filteredAccounts = accounts?.filter((acc) =>
+          acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate),
+        );
+        break;
+      default:
+        filteredAccounts = accounts?.filter(
+          (acc) =>
+            acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate) &&
+            acc.compatibleTaxScenarios?.possibleVatTypes?.includes(taxTypes.vatType),
+        );
+    }
+    if (filteredAccounts) {
+      this.filteredOptionsSubject$.next(filteredAccounts);
+      this.groupedAccountsSubject$.next(
+        this.accountService.groupAccounts(this.refObjectType, filteredAccounts),
+      );
+    }
   }
 
   onSelectAccount(account: Account): void {
@@ -161,33 +212,51 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
+  onInputClick(): void {
+    this.accountInputClicked.emit(true);
+  }
+
   displayFn(account: Account): string {
     return account ? account.name : null;
   }
 
+  resetFilteredOptions(): void {
+    if (this.taxTypes) {
+      this.applyTaxTypeFilter(this.taxTypes);
+    } else {
+      this.filteredOptionsSubject$.next(this._accounts);
+    }
+  }
+
   filter(): void {
+    this.resetFilteredOptions();
+
     if (typeof this.searchString === 'string') {
       const filterValue = this.searchString.toLowerCase();
+      const availableAccounts = this.filteredOptionsSubject$.value;
 
-      this.filteredOptions = this._accounts.filter(
-        (option) =>
-          (option.name || '').toLowerCase().includes(filterValue) ||
-          `${option.accountNumber}`.toLowerCase().includes(filterValue),
+      this.filteredOptionsSubject$.next(
+        availableAccounts.filter(
+          (option) =>
+            (option.name || '').toLowerCase().includes(filterValue) ||
+            `${option.number}`.toLowerCase().includes(filterValue),
+        ),
       );
       this.clearValue(this.searchString);
     } else {
-      this.filteredOptions = [this.searchString];
+      this.filteredOptionsSubject$.next([this.searchString]);
     }
+
     if (this.areAccountsGrouped) {
-      this.groupOnFilter(this.searchString, this.filteredOptions);
+      this.groupOnFilter(this.searchString, this.filteredOptionsSubject$.value);
     } else {
       this.calculateScrollHeight();
     }
   }
 
   calculateScrollHeight(): void {
-    if (this.filteredOptions.length < 5) {
-      this.scrollViewportHeight = `${this.filteredOptions.length * 48}px`;
+    if (this.filteredOptionsSubject$.value.length < 5) {
+      this.scrollViewportHeight = `${this.filteredOptionsSubject$.value.length * 48}px`;
     } else {
       this.scrollViewportHeight = '240px';
     }
@@ -200,12 +269,14 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   groupOnFilter(searchValue: string | Account, filteredOption: Account[]): void {
-    this.groupedAccounts = this.accountService.groupAccounts(this.refObjectType, filteredOption);
+    this.groupedAccountsSubject$.next(this.accountService.groupAccounts(this.refObjectType, filteredOption));
     if (searchValue) {
-      this.groupedAccounts = this.groupedAccounts.map((item) => ({
-        ...item,
-        $collapsed: false,
-      }));
+      this.groupedAccountsSubject$.next(
+        this.groupedAccountsSubject$.value.map((item) => ({
+          ...item,
+          $collapsed: false,
+        })),
+      );
     }
   }
 
@@ -226,7 +297,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     const accountNumber = val[this.formControlName];
 
     if (accountNumber) {
-      const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber);
+      const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber.toString());
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.selectAccount.emit(selectedAccount);
@@ -237,7 +308,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  private selectAccountById(id: number, emit = true) {
+  private selectAccountById(id: string, emit = true) {
     const selectedAccount = this._accounts.find((acc) => acc.id === id);
     const val = this._formGroup.getRawValue();
 
