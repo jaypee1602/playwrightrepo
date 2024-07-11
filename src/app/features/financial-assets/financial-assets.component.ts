@@ -75,18 +75,18 @@ export class FinancialAssetsComponent implements OnInit {
         this.fetchAssets();
       });
 
-      this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-        const { assetId, focusField } = params;
-        if (assetId) {
-          const asset = this.financialAssets.find((item) => item.id === +assetId);
-          if (asset) {
-            setTimeout(() => {
-              this.selectAsset(asset);
-              this.sidebar.focusInputField(focusField);
-            }, 0);
-          }
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      const { assetId, focusField } = params;
+      if (assetId) {
+        const asset = this.financialAssets.find((item) => item.id === +assetId);
+        if (asset) {
+          setTimeout(() => {
+            this.selectAsset(asset);
+            this.sidebar.focusInputField(focusField);
+          }, 0);
         }
-      });
+      }
+    });
   }
 
   public financialAssetTrackBy(id: number) {
