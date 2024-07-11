@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.38.2] - 2024-07-11
+### Fixed
+- fix: bank wizard issues [WEB-595-fix]
+
+
 ## [3.38.1] - 2024-07-11
 ### Fixed
 - fix: wizard: issue after importing banks [WEB-556]
