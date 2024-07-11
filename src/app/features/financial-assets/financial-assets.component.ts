@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAsset } from '@app/shared/models';
@@ -52,6 +52,7 @@ export class FinancialAssetsComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private translateService: TranslateService,
+    private renderer: Renderer2,
   ) {}
 
   ngOnInit(): void {
@@ -79,9 +80,10 @@ export class FinancialAssetsComponent implements OnInit {
         if (asset) {
           this.selectAsset(asset);
           setTimeout(() => {
-            const inputField = document.querySelector(
+            const inputField = this.renderer.selectRootElement(
               `input[formControlName="${focusField}"]`,
-            ) as HTMLInputElement;
+              true
+            );
             if (inputField) {
               inputField.focus();
             }
