@@ -1,12 +1,12 @@
-import { 
-  ChangeDetectorRef, 
-  Component, 
-  EventEmitter, 
-  Input, 
-  OnInit, 
-  Output, 
-  ViewChild, 
-  ElementRef 
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  ElementRef,
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -49,8 +49,9 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
   @ViewChild('acquisitionDateInput') acquisitionDateInput: ElementRef;
+
   @ViewChild('acquisitionLocationInput') acquisitionLocationInput: ElementRef;
-  
+
   profilePictureUrl: SafeUrl;
 
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
