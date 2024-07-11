@@ -1151,7 +1151,7 @@ finances, and accounting straight away.`,
     location: 'Location',
     addLocation: 'Add Location',
     purchaseDate: 'Purchase Date',
-    addPurchaseDate: ' Add Purchase Date',
+    addPurchaseDate: 'Add Purchase Date',
     description: 'Description',
   },
   settings: {
