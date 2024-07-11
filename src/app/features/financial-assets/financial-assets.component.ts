@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAsset } from '@app/shared/models';
@@ -7,6 +7,7 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financ
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
+import { FinancialAssetsSidebarComponent } from './financial-assets-sidebar/financial-assets-sidebar.component';
 
 @UntilDestroy()
 @Component({
@@ -15,6 +16,8 @@ import { filter } from 'rxjs';
   styleUrls: ['./financial-assets.component.scss'],
 })
 export class FinancialAssetsComponent implements OnInit {
+  @ViewChild(FinancialAssetsSidebarComponent) sidebar: FinancialAssetsSidebarComponent;
+
   public financialAssets$ = this.financialAssetsFacadeService.getFinanceAssets();
 
   private financialAssets: FinancialAsset[] = [];
@@ -52,7 +55,6 @@ export class FinancialAssetsComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private translateService: TranslateService,
-    private renderer: Renderer2,
   ) {}
 
   ngOnInit(): void {
@@ -73,24 +75,18 @@ export class FinancialAssetsComponent implements OnInit {
         this.fetchAssets();
       });
 
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      const { assetId, focusField } = params;
-      if (assetId) {
-        const asset = this.financialAssets.find((item) => item.id === +assetId);
-        if (asset) {
-          this.selectAsset(asset);
-          setTimeout(() => {
-            const inputField = this.renderer.selectRootElement(
-              `input[formControlName="${focusField}"]`,
-              true
-            );
-            if (inputField) {
-              inputField.focus();
-            }
-          }, 0);
+      this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+        const { assetId, focusField } = params;
+        if (assetId) {
+          const asset = this.financialAssets.find((item) => item.id === +assetId);
+          if (asset) {
+            setTimeout(() => {
+              this.selectAsset(asset);
+              this.sidebar.focusInputField(focusField);
+            }, 0);
+          }
         }
-      }
-    });
+      });
   }
 
   public financialAssetTrackBy(id: number) {
