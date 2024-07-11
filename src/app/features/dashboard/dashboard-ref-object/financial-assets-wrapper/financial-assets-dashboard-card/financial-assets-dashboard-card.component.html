@@ -76,7 +76,7 @@
         <span class="item-name" translate>financialAssets.purchasePrice</span>
         <span class="item-value">{{ _financialAsset.acquisitionValue | localizedCurrency }}</span>
       </div>
-      <ng-container *ngIf="_financialAsset.acquisitionDate !== null; else addPurchaseDate">
+      <ng-container *ngIf="_financialAsset.acquisitionDate; else addPurchaseDate">
         <span class="item-sub"><span translate>financialAssets.purchaseDate</span>: {{ _financialAsset.acquisitionDate | date:'dd.MM.yyyy' }}</span>
       </ng-container>
       <ng-template #addPurchaseDate>
