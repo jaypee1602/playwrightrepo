@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "3.37.0",
+  "version": "3.38.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -74,7 +74,7 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^16.2.14",
-    "@angular-eslint/builder": "^18.0.1",
+    "@angular-eslint/builder": "^17.3.0",
     "@angular-eslint/eslint-plugin": "^17.3.0",
     "@angular-eslint/eslint-plugin-template": "^17.2.1",
     "@angular-eslint/schematics": "^18.0.1",
