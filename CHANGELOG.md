@@ -17,6 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.38.1] - 2024-07-11
 ### Fixed
 - fix: wizard: issue after importing banks [WEB-556]
+- fix: open bank wizard instead of finapi [WEB-595]
+- fix: bank update wizard/action item: failed update using wizard via action some time after login [WEB-485]
 
 
 ## [3.38.0] - 2024-07-10
