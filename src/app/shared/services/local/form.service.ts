@@ -15,7 +15,6 @@ import {
   Categories,
   PaymentInstance,
   PaymentInstanceTypes,
-  TaxAccountType,
 } from '@app/shared/models';
 // import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
@@ -55,7 +54,7 @@ export class FormService {
             : null,
       ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
-      taxBookingAccountId: [TaxAccountType.NONE],
+      taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [null],
@@ -79,7 +78,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: [TaxAccountType.NONE],
+      taxType: [null],
       paymentInstanceId: [null],
     };
   }
@@ -394,13 +393,13 @@ export class FormService {
         if (positionsDescriptor) {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
-              amount: ustNumber,
+              amount: ustNumber ?? +ustNumber.toFixed(2),
               bookingAccountId: positionsDescriptor.creditAccountNumber,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
-              amount: ustFinal,
+              amount: ustFinal ?? +ustFinal.toFixed(2),
               bookingAccountId: positionsDescriptor.debitAccountNumber,
             } as Position);
           }
@@ -494,8 +493,9 @@ export class FormService {
       if (!isReverseChargeBooking) {
         target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
         oppositeTarget[0].amount += ustDiff;
+        oppositeTarget[0].amount = Number(oppositeTarget[0].amount.toFixed(2));
       } else {
-        oppositeTarget[0].amount = target[0].amount + ustDiff;
+        oppositeTarget[0].amount = Number((target[0].amount + ustDiff).toFixed(2));
       }
     }
   }
@@ -571,11 +571,12 @@ export class FormService {
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: entry?.taxType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, position) => acc + position.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
@@ -832,11 +833,12 @@ export class FormService {
       taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, val) => acc + val.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
     } as JournalEntry;
 
     if (
@@ -906,13 +908,13 @@ export class FormService {
       if (positionsDescriptor) {
         if (positionsDescriptor.creditAccountNumber) {
           (isReversed ? debitPositions : creditPositions).push({
-            amount: ustNumber,
+            amount: ustNumber ?? +ustNumber.toFixed(0),
             bookingAccountId: positionsDescriptor.creditAccountNumber,
           } as Position);
         }
         if (positionsDescriptor.debitAccountNumber) {
           (isReversed ? creditPositions : debitPositions).push({
-            amount: ustFinal,
+            amount: ustFinal ?? +ustFinal.toFixed(0),
             bookingAccountId: positionsDescriptor.debitAccountNumber,
           } as Position);
         }

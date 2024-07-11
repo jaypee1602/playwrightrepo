@@ -25,6 +25,8 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   _formGroup: FormGroup;
 
+  baseTaxAccount: TaxAccountType;
+
   @Input() label = '';
 
   @Input() formControlName: string;
@@ -39,6 +41,10 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   @Input() set taxGroupType(taxGroupType: TaxAccountGroupType) {
     this._taxGroupType = taxGroupType;
     this.getTaxAccountsByType(this._taxGroupType);
+    this.baseTaxAccount =
+      this._taxGroupType === TaxAccountGroupType.INCOMING || this._taxGroupType === TaxAccountGroupType.ALL
+        ? TaxAccountType.I_NONE
+        : TaxAccountType.O_NONE;
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
@@ -46,7 +52,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
       this._formGroup = formGroup;
       this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
         if (!this.hasScheduledPaymentInstances) {
-          this.selectAccount(value);
+          this.selectAccount(value ?? this.baseTaxAccount);
         }
       });
     }
@@ -54,7 +60,14 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   @Input() set accountWasClicked(accountWasClicked: boolean) {
     if (accountWasClicked) {
-      this.selectAccount(TaxAccountType.NONE);
+      if (
+        this._taxGroupType === TaxAccountGroupType.INCOMING ||
+        this._taxGroupType === TaxAccountGroupType.ALL
+      ) {
+        this.selectAccount(TaxAccountType.I_NONE);
+      } else {
+        this.selectAccount(TaxAccountType.O_NONE);
+      }
     }
   }
 

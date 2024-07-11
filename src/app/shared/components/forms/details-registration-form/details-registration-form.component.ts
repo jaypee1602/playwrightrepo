@@ -49,6 +49,8 @@ import { PositionService } from '@app/shared/services/local/position.service';
 export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   isDisabled = false;
 
+  taxAccountGroupType = TaxAccountGroupType;
+
   taxAccountType = TaxAccountType;
 
   summ = {
@@ -73,12 +75,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   isRefObjectTypePerson: boolean;
 
   isReverseChargeTaxGroupType: boolean;
-
-  taxAccountGroupType = TaxAccountGroupType;
-
-  taxGroupType: TaxAccountGroupType;
-
-  prevTaxGroupType: TaxAccountGroupType;
 
   isIncomingInvoice: boolean;
 
@@ -117,7 +113,20 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   public canUseVAT$: Observable<boolean[]> = this.canUseVATSubject.asObservable();
 
+  private noneTaxAccountType: TaxAccountType;
+
+  private _infoUnitCategory: string;
+
   @ViewChild(AccountsSelectComponent) public accountsSelectComponent: AccountsSelectComponent;
+
+  @Input() set infoUnitCategory(infoUnitCategory: string) {
+    this._infoUnitCategory = infoUnitCategory;
+    this.noneTaxAccountType =
+      this._infoUnitCategory === TaxAccountGroupType.INCOMING ||
+      this._infoUnitCategory === TaxAccountGroupType.ALL
+        ? TaxAccountType.I_NONE
+        : TaxAccountType.O_NONE;
+  }
 
   @Input() public isScheduledPaymentInstance: boolean;
 
@@ -240,13 +249,11 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   private initializeTaxTypeSubject(): void {
-    const existingTaxTypes = this.taxTypeSubject.getValue();
     const existingCanUseVAT = this.canUseVATSubject.getValue();
-
     const taxTypes = this.formPositions.controls.map((control, index) => {
-      const taxRate = control.get('taxBookingAccountId')?.value;
+      const taxRate = control.get('taxBookingAccountId')?.value ?? this.noneTaxAccountType;
       const vatType = control.get('vatType')?.value;
-      return existingTaxTypes[index] || { taxRate: taxRate || null, vatType: vatType || null };
+      return { taxRate, vatType: vatType || null };
     });
 
     const canUseVAT = this.formPositions.controls.map((control, index) => {
@@ -254,7 +261,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       return (
         existingCanUseVAT[index] ??
         (taxRate &&
-          taxRate !== TaxAccountType.NONE &&
+          taxRate !== TaxAccountType.I_NONE &&
+          taxRate !== TaxAccountType.O_NONE &&
           taxRate !== TaxAccountType.IO &&
           taxRate !== TaxAccountType.O0)
       );
@@ -415,7 +423,10 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   public setDefaultTaxValue(i: number) {
-    this.formPositions.at(i).get('taxBookingAccountId').setValue(TaxAccountType.NONE, { emitEvent: false });
+    this.formPositions
+      .at(i)
+      .get('taxBookingAccountId')
+      .setValue(this.noneTaxAccountType, { emitEvent: true });
   }
 
   private addPositionValidationHandlers(formGroup: AbstractControl): void {
@@ -475,9 +486,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     }
     this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
     if (i === 0 && value) {
-      this.taxGroupType = this.isReverseChargeValuesArray[i]
-        ? TaxAccountGroupType.INCOMING
-        : TaxAccountGroupType.OUTGOING;
       this.isReverseChargeTaxGroupType = this.isReverseChargeValuesArray[i];
       this.isReverseChargeTaxGroupTypeSelected.emit(this.isReverseChargeTaxGroupType);
     }
@@ -495,7 +503,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   public changeBetrag(betrag: number, index: number): void {
     if (this.formPositions.at(index)?.get('taxBookingAccountId').value === null) {
-      this.changeTaxRate(TaxAccountType.NONE, index);
+      this.changeTaxRate(this.noneTaxAccountType, index);
     }
     const betragToCurrency = currency(betrag).value;
     const taxBookingAccountId = this.formPositions.at(index)?.get('taxBookingAccountId').value;
@@ -513,13 +521,18 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   public changeTaxRate(id: TaxAccountType, index: number): void {
-    const { value, taxAccountId } = this.getTaxRate(index, id);
+    const { value } = this.getTaxRate(index, id);
     const vatTypeControl = this.formPositions.at(index).get('vatType');
     const taxRateControl = this.formPositions.at(index).get('taxBookingAccountId');
     const canUseVAT = [...this.canUseVATSubject.getValue()];
 
     canUseVAT[index] =
-      id && id !== TaxAccountType.NONE && id !== TaxAccountType.IO && id !== TaxAccountType.O0;
+      id &&
+      id !== TaxAccountType.I_NONE &&
+      id !== TaxAccountType.O_NONE &&
+      id !== TaxAccountType.IO &&
+      id !== TaxAccountType.O0;
+
     this.canUseVATSubject.next(canUseVAT);
 
     switch (true) {
@@ -530,8 +543,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
         this.updateTaxTypeSubject({ taxRate: id, vatType: vatTypeControl.value }, index);
         break;
       case !canUseVAT[index] && !id:
-        this.updateTaxTypeSubject({ taxRate: TaxAccountType.NONE, vatType: null }, index);
-        taxRateControl.setValue(TaxAccountType.NONE);
+        this.updateTaxTypeSubject({ taxRate: this.noneTaxAccountType, vatType: null }, index);
+        taxRateControl.setValue(this.noneTaxAccountType);
         break;
       default:
         this.updateTaxTypeSubject({ taxRate: id, vatType: null }, index);
@@ -555,8 +568,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       this.setValue('ust', ustValue, index);
       this.setValue('netto', calculatedNetto, index);
     }
-
-    this.handleTaxGroupType(taxAccountId, index);
+    this.handleTaxChange(id, index);
   }
 
   /**
@@ -576,21 +588,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this.taxTypeSubject.next(currentTaxTypes);
   }
 
-  public handleTaxGroupType(value: string | number, i: number): void {
-    if (i === 0 && value) {
-      const currTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(value)
-        ? TaxAccountGroupType.INCOMING
-        : TaxAccountGroupType.OUTGOING;
-      if (currTaxGroupType !== this.prevTaxGroupType) {
-        this.setFieldsAfterTaxTypeChange(i);
-      }
-      this.prevTaxGroupType = currTaxGroupType;
-    }
-  }
-
   public setFieldsAfterTaxTypeChange(index: number): void {
     if (index > 0) {
-      this.setValue('taxBookingAccountId', 'NONE', index);
       const netto = this.formPositions.at(index).get('netto').value;
       if (netto) {
         const betrag = (+netto).toFixed(2);
