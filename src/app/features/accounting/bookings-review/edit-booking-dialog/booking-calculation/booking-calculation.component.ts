@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { EditBookingDialogData, JournalEntrySourceType, PaymentInstance } from '@app/shared/models';
-import { UtilsService } from '@app/shared/services/local';
+import { FormService, UtilsService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-calculation-component',
@@ -20,7 +20,10 @@ export class BookingCalculationComponent implements OnInit {
 
   @Input() public editBookingDialogData: EditBookingDialogData;
 
-  constructor(private utilsService: UtilsService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private formService: FormService,
+  ) {}
 
   public ngOnInit(): void {
     this.sourceTypes = JournalEntrySourceType;
@@ -52,12 +55,30 @@ export class BookingCalculationComponent implements OnInit {
     if (positions.length === 0) {
       return 0;
     }
-    return positions
+    let journalEntries = [];
+    this.editBookingDialogData.paymentInstances.forEach((item) =>
+      journalEntries.push(...item.journalEntries),
+    );
+    journalEntries = journalEntries.filter(
+      (journalEntry) => !positions.some((position) => position.id === journalEntry.id),
+    );
+    const otherTabsAmount = journalEntries
+      .map((journalEntry) =>
+        this.formService.getPositionFromJournalEntry(
+          journalEntry,
+          this.editBookingDialogData.informationUnit,
+          this.editBookingDialogData.paymentInstances,
+        ),
+      )
+      .map((value) => (value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0)))
+      .reduce((prev, next) => prev + next, 0);
+    const currentTabAmount = positions
       .filter((item) => item.sourceType !== JournalEntrySourceType.MATCHING)
       ?.map((value) =>
         value?.betrag ? +value.betrag : this.utilsService.toMoneyPrecision(value?.netto || 0),
       )
-      .reduce((prev, next) => prev + next);
+      .reduce((prev, next) => prev + next, 0);
+    return currentTabAmount + otherTabsAmount;
   }
 
   private calculatePaymentInstancesTotalSum(paymentInstances: PaymentInstance[]): number {

@@ -102,7 +102,7 @@
                   [decimal]="true"
                   (drop)="changeBetrag($event.target.value, i, refObjectType)"
                   (paste)="changeBetrag($event.target.value, i, refObjectType)"
-                  (input)="changeBetrag($event.target.value, i, refObjectType); 
+                  (input)="changeBetrag($event.target.value, i, refObjectType);
                            checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
                 </do-number-input>
               </div>
@@ -110,7 +110,8 @@
                 <div class="col-sm-4"
                   [hidden]="isRefObjectTypePerson || sourceType === sourceTypes.MANUAL_BOOKING">
                   <do-number-input
-                    [hidden]="isSourceTypeMatching(i)"
+                    [hidden]="isSourceTypeMatching(i)
+                      || isReversedChargeTaxAmount(form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value)"
                     libReactiveInput
                     [decimal]="true"
                     [label]="'journalEntry.ust2' | translate"
@@ -386,7 +387,8 @@
   </button>
 
   <do-calculation-component
-    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.paid"
+    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PAID ||
+   editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT"
     [sourceType]="sourceType"
     [editBookingDialogData]="editBookingDialogData">
   </do-calculation-component>

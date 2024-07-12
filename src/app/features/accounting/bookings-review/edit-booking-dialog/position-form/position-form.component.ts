@@ -20,6 +20,7 @@ import {
   Account,
   Categories,
   CostCenter,
+  DateTypes,
   EditBookingDialogData,
   FormPosition,
   InformationUnit,
@@ -28,6 +29,7 @@ import {
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
+  PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
@@ -322,17 +324,27 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
               paymentInstances,
             ),
           )
-          .filter(({ preliminaryVatReturnDate, sourceType }) => {
-            if (preliminaryVatReturnDate && sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-expect-error
-              const { year } = preliminaryVatReturnDate;
-              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-              // @ts-expect-error
-              const { month } = preliminaryVatReturnDate;
-              return year === this.selectedDate?.split('-')[0] && month === this.selectedDate?.split('-')[1];
+          .filter((journalEntry) => {
+            if (journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+              return true;
             }
-            return true;
+            if (journalEntry.paymentInstanceType === PaymentInstanceTypes.REGULAR) {
+              return true;
+            }
+            // if type is scheduled
+            if (this.editBookingDialogData.dateType === DateTypes.preliminaryVatReturnDate) {
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { year } = journalEntry.preliminaryVatReturnDate;
+              // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+              // @ts-expect-error
+              const { month } = journalEntry.preliminaryVatReturnDate;
+              return year === this.selectedDate?.split('-')[0] && month === this.selectedDate.split('-')[1];
+            }
+            return (
+              journalEntry[this.editBookingDialogData.dateType].substring(0, 7) ===
+              this.selectedDate.substring(0, 7)
+            );
           })
       : [];
   }

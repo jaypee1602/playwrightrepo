@@ -29,12 +29,15 @@ export const TAX_ACCOUNT_NUMBERS = [
   1402,
   1404,
   1407,
+  1408,
   1419,
   1413,
   1412,
   3837,
   3804,
   3802,
+  3809,
+  3835,
 ];
 
 export const TAX_TYPES: TaxTypes[] = [
@@ -125,7 +128,11 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
 
 export const IG_TAX_ACCOUNT_TYPES: string[] = [TaxAccountType.IG19, TaxAccountType.IG7];
 
-export const REVERSE_CHARGE_TAX_ACCOUNT_TYPES: string[] = [TaxAccountType.RC19, ...IG_TAX_ACCOUNT_TYPES];
+export const REVERSE_CHARGE_TAX_ACCOUNT_TYPES: string[] = [
+  TaxAccountType.RC19,
+  TaxAccountType.RC7,
+  ...IG_TAX_ACCOUNT_TYPES,
+];
 
 const getConditionKey = (
   isIncomingInvoice: boolean,
@@ -140,15 +147,15 @@ const getConditionKey = (
 export const STANDARD_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
   [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.I19), 1406],
   [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.I19), 1406],
-  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I19), 1416],
-  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I19), 1416],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I19), 1406],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I19), 1406],
   [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.O19), 3806],
   [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.O19), 3806],
 
   [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.I7), 1401],
   [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.I7), 1401],
-  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I7), 1411],
-  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I7), 1411],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.I7), 1401],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.I7), 1401],
   [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.O7), 3801],
   [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.O7), 3801],
 ]);
@@ -164,43 +171,59 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.RC19),
-    { creditAccountNumber: 3837, debitAccountNumber: 1419 },
+    { creditAccountNumber: 3837, debitAccountNumber: 1407 },
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC19),
-    { creditAccountNumber: 3837, debitAccountNumber: 1419 },
+    { creditAccountNumber: 3837, debitAccountNumber: 1407 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.RC7),
+    { creditAccountNumber: 3835, debitAccountNumber: 1408 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.RC7),
+    { creditAccountNumber: 3835, debitAccountNumber: 1408 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.RC7),
+    { creditAccountNumber: 3835, debitAccountNumber: 1408 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC7),
+    { creditAccountNumber: 3835, debitAccountNumber: 1408 },
   ],
   [
     getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.IG19),
-    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
+    { creditAccountNumber: 3809, debitAccountNumber: 1404 },
   ],
   [
     getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.IG19),
-    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
+    { creditAccountNumber: 3809, debitAccountNumber: 1404 },
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.IG19),
-    { creditAccountNumber: 3804, debitAccountNumber: 1413 },
+    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.IG19),
-    { creditAccountNumber: 3804, debitAccountNumber: 1413 },
+    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
   ],
   [
     getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.IG7),
-    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
+    { creditAccountNumber: 3809, debitAccountNumber: 1402 },
   ],
   [
     getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.IG7),
-    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
+    { creditAccountNumber: 3809, debitAccountNumber: 1402 },
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.IG7),
-    { creditAccountNumber: 3802, debitAccountNumber: 1412 },
+    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
   ],
   [
     getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.IG7),
-    { creditAccountNumber: 3802, debitAccountNumber: 1412 },
+    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
   ],
 ]);
 

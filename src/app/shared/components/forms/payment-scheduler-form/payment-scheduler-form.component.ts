@@ -1,14 +1,15 @@
-import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { routesList } from '@app/shared/constants';
 import {
   Account,
-  Partner,
   CostCenter,
   JournalEntryAccounting,
   JournalEntrySourceType,
+  Partner,
   PaymentInstance,
 } from '@app/shared/models';
-import { UtilsService, FormService } from '@app/shared/services/local';
-import { FormGroup } from '@angular/forms';
+import { FormService, UtilsService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-payment-scheduler-form',
@@ -39,6 +40,8 @@ export class PaymentSchedulerFormComponent {
   executionDate: Date;
 
   _accountingData: JournalEntryAccounting;
+
+  public readonly routesList = routesList;
 
   @Input() set accountingData(accounting: JournalEntryAccounting) {
     if (!accounting) {

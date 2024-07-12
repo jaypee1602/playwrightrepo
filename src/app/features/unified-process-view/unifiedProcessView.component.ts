@@ -27,6 +27,7 @@ import {
   JournalEntryDTO,
   LoadInfoUnitsParams,
   State,
+  PaymentInstanceStatusNumber,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/shared/constants';
@@ -201,7 +202,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
       .subscribe((journalEntries = []) => {
         if (journalEntries) {
-          this.scheduledJournalEntries = journalEntries.filter((val) => val.journalEntries?.length);
+          this.scheduledJournalEntries = journalEntries.filter(
+            (val) =>
+              val.journalEntries?.length &&
+              PaymentInstanceStatusNumber[val.paymentInstanceStatus] <
+                PaymentInstanceStatusNumber.PAYMENT_APPROVED,
+          );
         }
       });
 

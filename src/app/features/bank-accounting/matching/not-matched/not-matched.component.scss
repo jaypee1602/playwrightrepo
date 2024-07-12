@@ -21,7 +21,6 @@
 }
 
 .info-units-list {
-  max-height: 586px;
   overflow-x: auto;
 }
 
@@ -32,7 +31,9 @@
 
 .button-container {
   padding: 20px 30px;
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
 .table-component {

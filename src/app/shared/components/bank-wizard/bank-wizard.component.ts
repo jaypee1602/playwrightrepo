@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnDestroy } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActionItem } from '@app/shared/models/actionItems.model';
@@ -15,7 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   imports: [CommonModule, TranslateModule, MatProgressSpinnerModule],
 })
-export class BankWizardComponent {
+export class BankWizardComponent implements OnDestroy {
   public isBankUpdateProcessing$ = this.bankUpdateWizardService.isBankUpdateProcessing$;
 
   get selectedActionItemName(): string {
@@ -33,5 +33,9 @@ export class BankWizardComponent {
 
   public renewBankAccount(): void {
     this.bankUpdateWizardService.triggerBankLogin();
+  }
+
+  ngOnDestroy(): void {
+    this.bankUpdateWizardService.setBankUpdateWizardProcessingState(false);
   }
 }

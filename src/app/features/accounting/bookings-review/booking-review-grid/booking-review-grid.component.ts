@@ -1,5 +1,5 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import {
-  AfterViewInit,
   Component,
   EventEmitter,
   Input,
@@ -10,18 +10,10 @@ import {
   ViewChild,
 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { SelectionModel } from '@angular/cdk/collections';
-import {
-  DateTypes,
-  InformationUnit,
-  JournalEntry,
-  JournalEntryStatus,
-  Paging,
-  PaymentInstanceTypes,
-} from '@app/shared/models';
-import { MatPaginator } from '@angular/material/paginator';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { tap } from 'rxjs/operators';
+import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
+import { UntilDestroy } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
@@ -29,17 +21,16 @@ import { tap } from 'rxjs/operators';
   templateUrl: './booking-review-grid.component.html',
   styleUrls: ['./booking-review-grid.component.scss'],
 })
-export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewInit {
+export class BookingReviewGridComponent implements OnInit, OnChanges {
   @Input() public bookingReviewTableData: {
     date: string;
     journalEntries: JournalEntry[];
+    pageInfo: PageInfo;
   };
-
-  @Input() public pagination: Paging;
 
   @Input() public dateType: DateTypes;
 
-  @Input() public informationUnits: InformationUnit[];
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   @Input() public isFirstRun: boolean;
 
@@ -50,6 +41,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
   @Output() public editBooking = new EventEmitter<{
     journalEntry: JournalEntry;
     index: number;
+    paginator: GraphqlPaginatorComponent;
   }>();
 
   @Output() public updateEditBookingDialog = new EventEmitter<{
@@ -60,6 +52,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     page: number;
     size: number;
   }>();
+
+  @ViewChild('paginator') paginator: GraphqlPaginatorComponent;
 
   public isReviewed: boolean;
 
@@ -73,28 +67,12 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
-  @ViewChild(MatPaginator) public paginator: MatPaginator;
-
   public ngOnInit(): void {
     this.journalEntryStatus = JournalEntryStatus;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
     this.selection = new SelectionModel<JournalEntry>(true, []);
     this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData.journalEntries);
-  }
-
-  public ngAfterViewInit() {
-    this.paginator.page
-      .pipe(
-        untilDestroyed(this),
-        tap(() => {
-          this.paginate.emit({
-            page: this.paginator.pageIndex,
-            size: this.paginator.pageSize,
-          });
-        }),
-      )
-      .subscribe();
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -138,7 +116,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
 
   public onEditBooking(row: JournalEntry | JournalEntry[], index: number): void {
     const journalEntry = Array.isArray(row) ? row[0] : row;
-    this.editBooking.emit({ journalEntry, index });
+    this.editBooking.emit({ journalEntry, index, paginator: this.paginator });
   }
 
   public onUpdateEditBookingDialog(journalEntries: JournalEntry[]): void {
@@ -174,17 +152,13 @@ export class BookingReviewGridComponent implements OnInit, OnChanges, AfterViewI
     ];
   }
 
-  private groupJournalEntries(journalEntries: JournalEntry[]): JournalEntry[] {
-    return journalEntries
-      .reduce((acc, journalEntry) => {
-        if (journalEntry.paymentInstanceId) {
-          (acc[journalEntry?.paymentInstanceId] = acc[journalEntry?.paymentInstanceId] || []).push(
-            journalEntry,
-          );
-          return [...acc];
-        }
-        return [journalEntry];
-      }, [])
-      .filter((paymentInstances) => paymentInstances);
+  isPrevSame(i, journalEntry) {
+    if (i === 0) {
+      return false;
+    }
+
+    return (
+      this.bookingReviewTableData.journalEntries[i - 1].paymentInstanceId === journalEntry.paymentInstanceId
+    );
   }
 }

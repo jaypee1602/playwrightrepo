@@ -11,11 +11,19 @@ export class GraphqlPaginatorComponent {
 
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
-  nextPage(): void {
-    this.pageChange.emit({ cursor: this.pageInfo?.endCursor, pageType: PageType.Next });
+  nextPage(selectJournalEntry = false): void {
+    this.pageChange.emit({
+      cursor: this.pageInfo?.endCursor,
+      pageType: PageType.Next,
+      selectJournalEntry,
+    });
   }
 
-  previousPage(): void {
-    this.pageChange.emit({ cursor: this.pageInfo?.startCursor, pageType: PageType.Previous });
+  previousPage(selectJournalEntry = false): void {
+    this.pageChange.emit({
+      cursor: this.pageInfo?.startCursor,
+      pageType: PageType.Previous,
+      selectJournalEntry,
+    });
   }
 }

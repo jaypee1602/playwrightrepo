@@ -1,6 +1,6 @@
-@import './assets/css/bootstrap.min.css';
-@import './assets/css/material_icon.css';
-@import './assets/css/fontawesome_all.css';
+@import url('https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://use.fontawesome.com/releases/v5.6.3/css/all.css');
 
 @import '../scss/custom-fonts.scss';
 @import '../scss/variables.scss';
@@ -996,6 +996,11 @@ button.button-ml {
     }
   }
 }
+.payment-instances-mat-menu {
+  .mat-mdc-menu-content {
+    padding: 6px;
+  }
+}
 
 // Lang-Menu in profile.component.html
 .lang-menu.mat-mdc-menu-panel {
@@ -1871,6 +1876,28 @@ mat-form-field.styled-field {
 
     }
   }
+  &.white-select {
+    .mdc-notched-outline__leading {
+      border-color: white !important;
+    }
+    .mdc-notched-outline__notch {
+      border-color: white !important;
+      label {
+        color: white !important;
+      }
+    }
+    .mdc-notched-outline__trailing {
+      border-color: white !important;
+    }
+    .mat-mdc-form-field-infix {
+      .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
+        color: white !important;
+      }
+      .mat-mdc-select-value-text .mat-mdc-select-min-line {
+        color: white !important;
+      }
+    }
+  }
   &.mat-mdc-form-field {
     --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
 
@@ -1913,19 +1940,19 @@ mat-form-field.styled-field {
     }
     &.mat-form-field-disabled {
       .mat-mdc-text-field-wrapper {
-        &.mdc-text-field--outlined {
+        &.mdc-text-field--outlined, .mat-mdc-form-field-flex:hover {
           .mdc-notched-outline__leading,
           .mdc-notched-outline__notch,
           .mdc-notched-outline__trailing {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             border-width: 1px;
           }
           .mdc-notched-outline__leading {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
           }
           .mdc-notched-outline__notch {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
             label {
               color: #e0e0e0;
@@ -1934,11 +1961,11 @@ mat-form-field.styled-field {
 
           }
           .mdc-notched-outline__trailing {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
           }
           .mdc-notched-outline.mdc-notched-outline--notched .mdc-notched-outline__notch {
-            border-color: #e0e0e0;
+            border-color: #96a6a6;
             box-shadow: none;
           }
           .mat-mdc-form-field-infix {
@@ -1960,6 +1987,18 @@ mat-form-field.styled-field {
                     color: #e0e0e0;
                   }
                 }
+              }
+            }
+          }
+        }
+        .mat-mdc-form-field-flex {
+          .mat-mdc-form-field-infix {
+            .mat-mdc-select {
+              .mat-mdc-select-min-line {
+                color: #96a6a6 !important;
+              }
+              .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow::before {
+                color: #96a6a6 !important;
               }
             }
           }

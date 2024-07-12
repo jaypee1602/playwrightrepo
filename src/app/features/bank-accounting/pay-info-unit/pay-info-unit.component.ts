@@ -28,6 +28,8 @@ import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { PaymentStatus } from '@app/shared/constants';
 import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
 import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
+import { Actions, ofType } from '@ngrx/effects';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
 
 @UntilDestroy()
 @Component({
@@ -71,9 +73,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isBankImportedSuccess: boolean;
 
-  public isUserAdmin$: Observable<boolean>;
-
   selectedPartner: Partner[] = [];
+
+  public isUserAdmin$: Observable<boolean>;
 
   constructor(
     private store: Store<State>,
@@ -84,6 +86,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private partnerService: PartnerService,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
@@ -102,6 +105,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     });
     // check if it work
     this.checkForCallbackAfterAuth();
+
+    this.actions$.pipe(ofType(paymentActions.PayPaymentInstanceSuccess)).subscribe(() => {
+      this.onSelectRefObject(this.selectedRefObject);
+    });
   }
 
   public ngOnDestroy(): void {

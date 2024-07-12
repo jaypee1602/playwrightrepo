@@ -21,18 +21,19 @@ export class BookingsReviewFilterComponent implements OnInit {
     this.onFiltersChanges(this.formFilter);
   }
 
-  public setActiveFilter(filterName: 'CREATED' | 'REVIEWED' | 'EXPORTED'): void {
-    this.formFilter.controls[filterName].setValue(true);
-    this.onFilterStatus(this.formFilter.value);
+  public setActiveFilter(filterName: 'CREATED' | 'REVIEWED' | 'EXPORTED', emitEvent = true): void {
+    this.formFilter.controls[filterName].setValue(true, { emitEvent });
   }
 
   private onFiltersChanges(formFilter: FormGroup): void {
     formFilter.valueChanges.pipe(untilDestroyed(this)).subscribe((values) => this.onFilterStatus(values));
   }
 
-  private onFilterStatus(filters: StatusFilter): void {
+  private onFilterStatus(filters: StatusFilter, emitEvent = true): void {
     const result = Object.keys(filters).filter((k) => filters[k]);
-    this.filterStatus.emit(result);
+    if (emitEvent) {
+      this.filterStatus.emit(result);
+    }
   }
 
   private createFormFilter(formBuilder: FormBuilder): FormGroup {

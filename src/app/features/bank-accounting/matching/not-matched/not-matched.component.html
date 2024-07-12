@@ -36,8 +36,7 @@
   </div>
   <div class="col-sm-12 col-md-12 col-lg-12 button-container">
     <button
-      mat-raised-button
-      color="primary"
+      class="btn btn--primary"
       (click)="onMatching(matchings)"
       [disabled]="!(paymentInstancesId?.length && transactionIds?.length) ||
       paymentInstancesAmount < transactionsAmount ||
