@@ -170,10 +170,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
     if (this.form && this.informationUnit) {
       this.positionService.setFormPositions(this.form);
-      this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
-        this.isFormStateValid.emit(this.form.valid);
-      });
-
       this.positionService.listenToChangesInFormArray(this.formPositions);
       this.positionService
         .getTaxTypeSubject()
@@ -200,6 +196,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
           informationUnit.category === Categories.OUTGOING_INVOICE;
       }
     }
+
+    this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.isFormStateValid.emit(this.form.valid);
+    });
 
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
