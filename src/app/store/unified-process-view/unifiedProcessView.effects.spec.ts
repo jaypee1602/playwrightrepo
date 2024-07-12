@@ -31,7 +31,11 @@ describe('UnifiedProcessViewEffects', () => {
   const commentText = 'text';
   const comment: InformationUnitComment = generateMockComment();
   const comments: InformationUnitComment[] = generateMockComments();
-  const error = new HttpErrorResponse({ error: { message: 'some error' } });
+  const error = new HttpErrorResponse({
+    error: { message: 'Http failure response for (unknown url): 500 Internal Server Error' },
+    status: 500,
+    statusText: 'Internal Server Error',
+  });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -75,11 +79,11 @@ describe('UnifiedProcessViewEffects', () => {
     it('should return an infoUnitCommentsLoadError action, with an error, on failure', () => {
       const action = infoUnitCommentsLoad({ infoUnitId });
       const outcome = infoUnitCommentsLoadError({
-        errorMessage: error.message,
+        errorMessage: error.error.message,
       });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error.message);
+      const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.getInfoUnitComments = jest.fn(() => response);
 
@@ -102,10 +106,10 @@ describe('UnifiedProcessViewEffects', () => {
 
     it('should return an infoUnitCommentAddError action, with an error, on failure', () => {
       const action = infoUnitCommentAdd({ infoUnitId, commentText });
-      const outcome = infoUnitCommentAddError({ errorMessage: error.message });
+      const outcome = infoUnitCommentAddError({ errorMessage: error.error.message });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error.message);
+      const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.commentInfoUnit = jest.fn(() => response);
 
@@ -129,11 +133,11 @@ describe('UnifiedProcessViewEffects', () => {
     it('should return an infoUnitCommentDeleteError action, with an error, on failure', () => {
       const action = infoUnitCommentDelete({ infoUnitId, commentId });
       const outcome = infoUnitCommentDeleteError({
-        errorMessage: error.message,
+        errorMessage: error.error.message,
       });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error.message);
+      const response = cold('-#|', {}, error);
       const expected = cold('--b', { b: outcome });
       informationUnitsApiService.deleteInfoUnitComment = jest.fn(() => response);
 
