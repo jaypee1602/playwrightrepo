@@ -156,15 +156,19 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form = this.formBuilder.group({
       positions: this.formBuilder.array(
         this.positions.map((position) => {
-          return this.positionService.createPositionFormGroup(
+          if (position.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+            return this.positionService.createFormGroup(position, true);
+          }
+          return this.positionService.createFormGroup(
             position,
+            false,
             this.taxAccountGroupType[informationUnit.category],
           );
         }),
       ),
     });
 
-    if (this.form) {
+    if (this.form && this.informationUnit) {
       this.positionService.setFormPositions(this.form);
       this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.isFormStateValid.emit(this.form.valid);
@@ -178,22 +182,25 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
           this.taxTypes$ = this.positionService.getTaxTypeSubject();
           this.canUseVAT$ = this.positionService.getCanUseVATSubject();
         });
+
+      const taxTypeArray = this.positions.map((position) => ({
+        taxRate: position.taxType,
+        vatType: position.vatType,
+      }));
+
+      this.positionService.setTaxTypeSubject(taxTypeArray);
+
+      this.taxAccountsType = TaxAccountType;
+      if (informationUnit?.category) {
+        this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(
+          informationUnit.category,
+        );
+        this.isReversed =
+          informationUnit.category === Categories.REVENUE_CONTRACT ||
+          informationUnit.category === Categories.OUTGOING_INVOICE;
+      }
     }
 
-    const taxTypeArray = this.positions.map((position) => ({
-      taxRate: position.taxType,
-      vatType: position.vatType,
-    }));
-
-    this.positionService.setTaxTypeSubject(taxTypeArray);
-
-    this.taxAccountsType = TaxAccountType;
-    if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
-      this.isReversed =
-        informationUnit.category === Categories.REVENUE_CONTRACT ||
-        informationUnit.category === Categories.OUTGOING_INVOICE;
-    }
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
