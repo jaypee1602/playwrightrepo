@@ -6,3 +6,4 @@
 - feat: dashboard: fin assets iteration [WEB-584]
 - feat: financial assets - yacht and real estate [WEB-734]
 - fix: fix: editing JE in booking review leads to wrong date tabs [WEB-638]
+- fix: matching: tx assign with RC bookings no longer selectable [WEB-751]
