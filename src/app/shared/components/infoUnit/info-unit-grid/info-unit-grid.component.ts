@@ -148,6 +148,20 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
       this.scrollBottom(informationUnits);
+
+      if (
+        this.pageIndex !== undefined &&
+        this.pageSize !== undefined &&
+        this.sortProperty !== undefined &&
+        this.sortDirection !== undefined
+      ) {
+        this.paginate.emit({
+          page: this.pageIndex,
+          size: this.pageSize,
+          sortProperty: this.sortProperty,
+          sortDirection: this.sortDirection,
+        });
+      }
     }
   }
 
