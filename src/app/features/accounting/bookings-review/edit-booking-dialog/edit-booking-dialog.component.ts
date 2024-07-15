@@ -94,6 +94,7 @@ export class EditBookingDialogComponent implements OnInit {
   ) {}
 
   public ngOnInit(): void {
+    console.warn(this.editBookingDialogData);
     this.selectedDate = this.editBookingDialogData?.journalEntry?.[this.editBookingDialogData?.dateType];
     if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
       this.loadPaymentInstances();
@@ -171,7 +172,6 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onSave(): void {
     const { informationUnit, journalEntry, paymentInstances } = this.editBookingDialogData;
-    this.selectedDate = undefined;
     if (this.isEditJornalEntries) {
       this.handlePositions();
       this.isEditJornalEntries = false;
