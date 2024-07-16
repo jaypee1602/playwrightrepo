@@ -560,7 +560,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .getInfoUnitsPagination()
       .pipe(take(1))
       .subscribe((pagination: Paging) => {
-        if (pagination.numberOfElements === 0) {
+        if (pagination.numberOfElements === 0 && page > 0) {
           const newParams = { ...params };
           newParams.infoUnitId = null;
           newParams.page = page - 1;
