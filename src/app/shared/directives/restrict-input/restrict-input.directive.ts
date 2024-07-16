@@ -1,48 +1,105 @@
-import { Directive, HostListener } from '@angular/core';
+import { Directive, HostListener, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { NgControl } from '@angular/forms';
+import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
+import { LanguageService } from '@app/shared/services/local';
 
 @Directive({
   selector: '[doRestrictInput]',
 })
-export class RestrictInputDirective {
-  constructor(private control: NgControl) {}
+export class RestrictInputDirective implements OnChanges {
+  @Input() public maxValue: number = LIMIT_INPUT_MAX_VALUE;
+
+  @Input() public minValue: number = -LIMIT_INPUT_MAX_VALUE;
+
+  // it's used within ngOnChanges
+  @Input() private initialValue: number;
+
+  constructor(
+    private ngControl: NgControl,
+    private languageService: LanguageService,
+  ) {}
 
   @HostListener('input', ['$event']) onInputChange(event: any) {
-    const initialValue = this.control.value;
+    const initialValue = this.ngControl.value;
     let { value } = event.target;
 
-    // Replace Comma with dots and remove invalid characters
-    value = value.replace(/,/g, '.').replace(/[^0-9.-]+/g, '');
+    // clean up entered value to prepare for formatting
+    value = value
+      .replace(RegExp('\\' + this.thousandSeparator(), 'g'), '') // eslint-disable-line
+      .replace(RegExp('[^0-9' + (this.decimalSeparator()) + '-]+', 'g'), ''); // eslint-disable-line
 
     const dashCount = (value.match(/-/g) || []).length;
-    const dotCount = (value.match(/./g) || []).length;
+    const decimalSeparatorCount = (value.match(RegExp('\\' + this.decimalSeparator(), 'g')) || []).length; // eslint-disable-line
 
-    // Restrict starting with a dot
-    if (value.startsWith('.')) {
-      value = value.replace('.', '');
+    // Restrict starting with a dot/comma (based on locale)
+    if (value.startsWith(this.decimalSeparator())) {
+      value = value.replace(this.decimalSeparator(), '');
     }
-
-    // Restrict writing dot after dash
-    value = value.replace(/-\./g, '-');
 
     // If more than one dash, remove the last one entered
     if (dashCount > 1) {
-      value = value.replace(/-(?=.*-)/, '');
+      value = value.replace(/-(?=.*-)/g, '');
     }
 
-    // If more than one dot, remove all but the first
-    if (dotCount > 1) {
-      value = value.split('.').slice(0, 2).join('.') + value.split('.').slice(2).join('');
+    // If more than one dot/comma, remove all but the first (it's for decimal point)
+    if (decimalSeparatorCount > 1) {
+      value =
+        value.split(this.decimalSeparator()).slice(0, 2).join(this.decimalSeparator()) +
+        value.split(this.decimalSeparator()).slice(2).join('');
     }
 
     // If dash is not at the start, move it to the start
     if (value.indexOf('-') > 0) {
-      value = `${-value.replace(/-/g, '')}`;
+      value = `-${value.replace(/-/g, '')}`;
     }
+
+    // if value is more that max number, it sets maximum value
+    if (+value > this.maxValue) {
+      value = this.maxValue.toString();
+    }
+
+    // if value is less that min number, it sets minimum value
+    if (+value < this.minValue) {
+      value = this.minValue.toString();
+    }
+
+    value = this.putThousandSeparators(value);
 
     // Only update the value if it has changed
     if (value !== initialValue) {
-      this.control.control.setValue(value, { emitEvent: true });
+      this.ngControl.control.setValue(value, { emitEvent: true });
     }
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    const controlInitialValue = changes?.initialValue?.currentValue;
+    if (controlInitialValue) {
+      const formattedInitialValue = this.putThousandSeparators(controlInitialValue?.toString());
+      this.ngControl.control.setValue(formattedInitialValue, { emitEvent: true });
+    }
+  }
+
+  // puts thousand separators for integer part of number
+  private putThousandSeparators(value: string): string {
+    const parts = value.split(this.decimalSeparator());
+    const formattedIntegerPart = this.formatNumber(parts[0]);
+    const decimalPart = parts[1] || '';
+    return parts?.length > 1
+      ? `${formattedIntegerPart}${this.decimalSeparator()}${decimalPart}`
+      : formattedIntegerPart;
+  }
+
+  // Matches positions between groups of three digits in a number for inserting thousands separators.
+  private formatNumber(value: string): string {
+    if (!value) return '';
+    return value.replace(RegExp('\\B(?=(\\d{3})+(?!\\d))', 'g'), this.thousandSeparator()); // eslint-disable-line
+  }
+
+  private thousandSeparator(): '.' | ',' {
+    return this.languageService.getThousandSeparator();
+  }
+
+  private decimalSeparator(): '.' | ',' {
+    return this.languageService.getDecimalSeparator();
   }
 }
