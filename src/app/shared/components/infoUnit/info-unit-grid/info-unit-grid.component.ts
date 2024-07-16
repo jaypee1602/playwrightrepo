@@ -148,6 +148,15 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
       this._infoUnits = [...informationUnits];
       this.initTable(this._infoUnits);
       this.scrollBottom(informationUnits);
+
+      if (this.propertiesAreDefined(['pageIndex', 'pageSize', 'sortProperty', 'sortDirection'])) {
+        this.paginate.emit({
+          page: this.pageIndex,
+          size: this.pageSize,
+          sortProperty: this.sortProperty,
+          sortDirection: this.sortDirection,
+        });
+      }
     }
   }
 
@@ -252,6 +261,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
         }),
       )
       .subscribe();
+  }
+
+  propertiesAreDefined(properties: string[]): boolean {
+    return properties.every((property) => this[property] !== undefined);
   }
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {

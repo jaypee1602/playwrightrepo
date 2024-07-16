@@ -28,6 +28,7 @@ import {
   LoadInfoUnitsParams,
   State,
   PaymentInstanceStatusNumber,
+  Paging,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/shared/constants';
@@ -554,10 +555,27 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     } else {
       params.sort = '';
     }
-    this.router.navigate([routesList.unifiedProcessView], {
-      queryParams: params,
-      queryParamsHandling: 'merge',
-    });
+
+    this.infoUnitFacadeService
+      .getInfoUnitsPagination()
+      .pipe(take(1))
+      .subscribe((pagination: Paging) => {
+        if (pagination.numberOfElements === 0) {
+          const newParams = { ...params };
+          newParams.infoUnitId = null;
+          newParams.page = page - 1;
+          newParams.size = size;
+          this.router.navigate([routesList.unifiedProcessView], {
+            queryParams: newParams,
+            queryParamsHandling: 'merge',
+          });
+        } else {
+          this.router.navigate([routesList.unifiedProcessView], {
+            queryParams: params,
+            queryParamsHandling: 'merge',
+          });
+        }
+      });
   }
 
   public onFilter(filters) {
