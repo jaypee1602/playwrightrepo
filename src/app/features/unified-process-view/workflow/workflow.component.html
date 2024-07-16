@@ -181,6 +181,7 @@
                 [costCenters2]="costCenters2"
                 [defaultCost1Id]="infoUnit?.costCenter1Id"
                 [defaultCost2Id]="infoUnit?.costCenter2Id"
+                [infoUnitCategory]="infoUnit?.category"
                 [financialAssetId]="infoUnit?.financialAssetId"
                 (deleteJournalEntry)="onDeleteJournalEntry($event)"
                 [accounts]="accounts"
@@ -195,17 +196,22 @@
                 (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
                 (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
               </do-details-registration-form>
-              <div *ngIf="hasValidateRights" class="status-checkboxes">
+              <div
+                *ngIf="hasValidateRights"
+                class="status-checkboxes"
+                [ngClass]="{'cursor-not-allowed': detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
+                  !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED}"
+                >
                 <mat-checkbox
                   color="primary"
                   [(ngModel)]="isInfoUnitValidated"
                   [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
                   !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED">
                   <span translate>infoUnit.ascertainmentValidated</span>
+                  </mat-checkbox>
                   <mat-icon fontSet="far" fontIcon="fa-question-circle"
                             class="tooltip-icon"
                             matTooltip="{{'infoUnit.ascertainmentToolTip' | translate}}"></mat-icon>
-                </mat-checkbox>
               </div>
             </ng-container>
           </div>

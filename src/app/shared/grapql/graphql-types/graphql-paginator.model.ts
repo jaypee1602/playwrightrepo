@@ -3,11 +3,13 @@ export interface PageInfo {
   hasPreviousPage: boolean;
   startCursor: string;
   endCursor: string;
+  pageNumber?: number;
 }
 
 export interface PageChangeEmit {
   cursor?: string;
   pageType?: PageType;
+  selectJournalEntry?: boolean;
 }
 
 export enum PageType {

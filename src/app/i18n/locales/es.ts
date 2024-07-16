@@ -764,6 +764,11 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
         next: 'siguiente',
         list: 'Lista de resumen de reservas',
       },
+      redirectToUPVHeader: 'You are about to delete the last Payment Instance',
+      redirectToUPVText:
+        'Deleting the last payment instance ' +
+        'will move the document back into the workflow. It can then ' +
+        'be edited again or permanently deleted.',
     },
     tenants: {
       chooseWS: 'Por favor, elige un espacio de trabajo',
@@ -1130,6 +1135,8 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     type: 'Tipo',
     addDocument: 'Añadir documento',
     vehicle: 'Vehículo',
+    yacht: 'Yate',
+    realEstate: 'Bienes raíces',
     jewelry: 'Joyería',
     preciousMetals: 'Metales preciosos',
     artwork: 'Arte',
@@ -1166,6 +1173,11 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     unloadMessage: 'Tienes cambios sin guardar en el documento activo. ¿Realmente desea cerrar la ventana?',
     ariaLabels: {
       payApproveList: 'Pagos de la lista de aprobación',
+    },
+    scheduledPaymentDescription: {
+      part1: 'Abgeschlossene Buchungen können Sie in',
+      part2: 'Alle Dokumente',
+      part3: 'einsehen.',
     },
   },
   sessions: {

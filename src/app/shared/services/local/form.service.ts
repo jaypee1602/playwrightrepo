@@ -69,7 +69,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      vatType: ['VAT_100'],
+      vatType: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -78,7 +78,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
-      taxType: ['I_0'],
+      taxType: [null],
       paymentInstanceId: [null],
     };
   }
@@ -359,7 +359,7 @@ export class FormService {
       const currentVat =
         vatType === 'QUOTA' || !workflow
           ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
-          : this.accountService.getTaxTypeById(vatType).value;
+          : this.accountService.getTaxTypeById(vatType)?.value;
       const taxQuotaIsExist = currentVat !== undefined;
       const ustNumber = this.calculateUStNumber(ust, betrag, netto);
       const ustFinal = this.calculateUStFinal(taxQuotaIsExist, currentVat, ustNumber);
@@ -393,13 +393,13 @@ export class FormService {
         if (positionsDescriptor) {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
-              amount: ustNumber,
+              amount: ustNumber ?? +ustNumber.toFixed(2),
               bookingAccountId: positionsDescriptor.creditAccountNumber,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
-              amount: ustFinal,
+              amount: ustFinal ?? +ustFinal.toFixed(2),
               bookingAccountId: positionsDescriptor.debitAccountNumber,
             } as Position);
           }
@@ -493,8 +493,9 @@ export class FormService {
       if (!isReverseChargeBooking) {
         target[0].amount = Number((target[0].amount + ustNumber).toFixed(2));
         oppositeTarget[0].amount += ustDiff;
+        oppositeTarget[0].amount = Number(oppositeTarget[0].amount.toFixed(2));
       } else {
-        oppositeTarget[0].amount = target[0].amount + ustDiff;
+        oppositeTarget[0].amount = Number((target[0].amount + ustDiff).toFixed(2));
       }
     }
   }
@@ -570,11 +571,12 @@ export class FormService {
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: entry?.taxType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, position) => acc + position.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
       status,
       taxDeductionQuota,
       vatType: entry.vatType,
@@ -819,9 +821,11 @@ export class FormService {
       costCenter1Id,
       costCenter2Id,
       bookingNote,
+      bookingDate: entry.bookingDate,
       belegfeld2,
       sourceType,
       paymentInstanceId,
+      paymentInstanceType: paymentInstance?.type,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,
       isRecurring,
@@ -829,11 +833,12 @@ export class FormService {
       taxBookingAccountId: entry?.taxType || this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
-      betrag:
+      betrag: Number(
         entry?.lineItemValues?.gross ||
-        (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-          .reduce((acc, val) => acc + val.amount, 0)
-          .toFixed(2),
+          (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+            .reduce((acc, val) => acc + val.amount, 0)
+            .toFixed(2),
+      ),
     } as JournalEntry;
 
     if (
@@ -842,10 +847,10 @@ export class FormService {
       entry.sourceType === sourceTypes.TX_ASSIGN ||
       isReversed
     ) {
-      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+      position = { ...position, gegenKonto: +creditPositions[0].bookingAccountId };
     }
     if (!isReversed) {
-      position = { ...position, konto: debitPositions[0].bookingAccountId };
+      position = { ...position, konto: +debitPositions[0].bookingAccountId };
     }
     return position;
   }
@@ -903,13 +908,13 @@ export class FormService {
       if (positionsDescriptor) {
         if (positionsDescriptor.creditAccountNumber) {
           (isReversed ? debitPositions : creditPositions).push({
-            amount: ustNumber,
+            amount: ustNumber ?? +ustNumber.toFixed(0),
             bookingAccountId: positionsDescriptor.creditAccountNumber,
           } as Position);
         }
         if (positionsDescriptor.debitAccountNumber) {
           (isReversed ? creditPositions : debitPositions).push({
-            amount: ustFinal,
+            amount: ustFinal ?? +ustFinal.toFixed(0),
             bookingAccountId: positionsDescriptor.debitAccountNumber,
           } as Position);
         }

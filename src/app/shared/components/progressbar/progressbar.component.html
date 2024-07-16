@@ -1,10 +1,10 @@
 <div class="progress-bar-header">
   <span>{{ 'labels.step' | translate }} {{selectedIndex + 1}} {{ 'labels.to' | translate }} {{steps.length}}:</span> {{selected.label}}
+  <ul class="steps-list">
+     <li
+      *ngFor="let step of steps; let i = index"
+      [ngClass]="{'selected': selectedIndex === i, 'completed': i < selectedIndex}">
+    </li>
+  </ul>
 </div>
-<ul class="steps-list">
-  <li
-    *ngFor="let step of steps; let i = index"
-    [ngClass]="{'selected': selectedIndex === i, 'completed': i < selectedIndex}">
-  </li>
-</ul>
 <ng-container [ngTemplateOutlet]="selected?.content"></ng-container>

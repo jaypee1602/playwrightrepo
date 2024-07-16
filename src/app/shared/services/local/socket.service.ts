@@ -14,6 +14,7 @@ import { Message } from '@stomp/stompjs';
 import { throwError } from 'rxjs';
 import { RxStompService } from '../socket/rx-stomp.service';
 import { ActionItemsService } from './action-items.service';
+import { BankUpdateWizardService } from './bank-update-wizard.service';
 import { FinApiService } from './fin-api.service';
 import { NotificationService } from './notification.service';
 
@@ -28,6 +29,7 @@ export class SocketService {
     private store: Store<State>,
     private notificationService: NotificationService,
     private formWizardService: FormWizardService,
+    private bankUpdateWizardService: BankUpdateWizardService,
   ) {}
 
   setUpWSTopicTipe(): void {
@@ -61,6 +63,7 @@ export class SocketService {
       try {
         const response: ActionItemsWSResponse = JSON.parse(message.body);
         this.setActionItemStateWithSocketResponse(response);
+        this.bankUpdateWizardService.openBankUpdateWizard(response.actionItem);
       } catch {
         throwError(() => "Response body isn't Json type");
       }
@@ -68,7 +71,7 @@ export class SocketService {
   }
 
   setUpWSTopicBankImport(): void {
-    this.rxStompService.watch('/topic/bankImport').subscribe((message: Message) => {
+    this.rxStompService.watch('/user/topic/bankImport').subscribe((message: Message) => {
       try {
         const response: BankImportForWS = JSON.parse(message.body);
 

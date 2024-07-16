@@ -757,6 +757,11 @@ finances, and accounting straight away.`,
         next: 'next',
         list: 'Booking overview list',
       },
+      redirectToUPVHeader: 'You are about to delete the last Payment Instance',
+      redirectToUPVText:
+        'Deleting the last payment instance ' +
+        'will move the document back into the workflow. It can then ' +
+        'be edited again or permanently deleted.',
     },
     tenants: {
       chooseWS: 'Please choose a workspace',
@@ -770,6 +775,7 @@ finances, and accounting straight away.`,
     },
     buhaReview: {
       buhaReview: 'SuSa',
+      account: 'Account',
       accountsTotals: 'Total accounts',
       balanceSheetItemsTotals: 'Total of Balance Sheet Items',
       ariaLabels: {
@@ -1124,6 +1130,8 @@ finances, and accounting straight away.`,
     type: 'Type',
     addDocument: 'Add document',
     vehicle: 'Vehicle',
+    yacht: 'Yacht',
+    realEstate: 'Real Estate',
     jewelry: 'Jewelry',
     preciousMetals: 'Precious Metals',
     artwork: 'Art',
@@ -1147,6 +1155,9 @@ finances, and accounting straight away.`,
     fileOverSizeMessage: 'The document exceeds the max. file size of 50MB',
     createdSuccess2: 'Asset successfully added and document uploaded!',
     createdSuccess1: 'Asset successfully added!',
+    location: 'Location',
+    purchaseDate: 'Purchase Date',
+    description: 'Description',
   },
   settings: {
     ariaLabels: {
@@ -1160,6 +1171,11 @@ finances, and accounting straight away.`,
     unloadMessage: 'You have unsaved changes in the active document. Do you really want to close the window?',
     ariaLabels: {
       payApproveList: 'Payments for the approval list',
+    },
+    scheduledPaymentDescription: {
+      part1: 'You can view completed bookings in',
+      part2: 'All Documents.',
+      part3: '',
     },
   },
   sessions: {

@@ -1,9 +1,9 @@
 import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } from '@angular/core';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { NgControl } from '@angular/forms';
+import { FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
-import { NodeTypeIds, TaxAccountGroupType } from '@app/shared/models';
+import { NodeTypeIds, TaxAccountGroupType, TaxAccountType } from '@app/shared/models';
 
 const selector = 'do-tax-accounts-select';
 
@@ -23,7 +23,15 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.INCOMING;
 
+  _formGroup: FormGroup;
+
+  baseTaxAccount: TaxAccountType;
+
   @Input() label = '';
+
+  @Input() formControlName: string;
+
+  @Input() hasScheduledPaymentInstances: boolean = false;
 
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
@@ -33,10 +41,34 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   @Input() set taxGroupType(taxGroupType: TaxAccountGroupType) {
     this._taxGroupType = taxGroupType;
     this.getTaxAccountsByType(this._taxGroupType);
+    this.baseTaxAccount =
+      this._taxGroupType === TaxAccountGroupType.INCOMING || this._taxGroupType === TaxAccountGroupType.ALL
+        ? TaxAccountType.I_NONE
+        : TaxAccountType.O_NONE;
   }
 
-  get taxGroupType(): TaxAccountGroupType {
-    return this._taxGroupType;
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+      this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
+        if (!this.hasScheduledPaymentInstances) {
+          this.selectAccount(value ?? this.baseTaxAccount);
+        }
+      });
+    }
+  }
+
+  @Input() set accountWasClicked(accountWasClicked: boolean) {
+    if (accountWasClicked) {
+      if (
+        this._taxGroupType === TaxAccountGroupType.INCOMING ||
+        this._taxGroupType === TaxAccountGroupType.ALL
+      ) {
+        this.selectAccount(TaxAccountType.I_NONE);
+      } else {
+        this.selectAccount(TaxAccountType.O_NONE);
+      }
+    }
   }
 
   @Output() taxAccountChange = new EventEmitter<number | string>();

@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core';
-import { AuthConfig, NullValidationHandler, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
-import { filter, take, takeUntil } from 'rxjs/operators';
-import { LocalStoreService, TenantsService } from '@app/shared/services/local';
-import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
-import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { AuthFacadeService } from './auth-facade.service';
+import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
+import { LocalStoreService, TenantsService } from '@app/shared/services/local';
+import { AuthConfig, NullValidationHandler, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
+import { Observable } from 'rxjs';
+import { filter, take, takeUntil } from 'rxjs/operators';
 import {
   INVALID_IN_STATE,
   LOGOUT,
@@ -15,6 +14,7 @@ import {
   TOKEN_RECEIVED,
 } from '../constants/auth.constants';
 import { SessionComponent } from '../session/session.component';
+import { AuthFacadeService } from './auth-facade.service';
 
 @Injectable({
   providedIn: 'root',

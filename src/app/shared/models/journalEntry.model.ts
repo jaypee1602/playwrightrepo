@@ -1,3 +1,4 @@
+import { PaymentInstance } from '@app/shared/models/payment.model';
 import { components } from './openapi';
 import { Position } from './position.model';
 
@@ -12,6 +13,8 @@ export interface JournalEntry extends JournalEntryDTO {
   informationUnitId?: number;
   netAmount?: number;
   lineItemValues?: JournalEntryLineItems;
+  paymentInstance?: PaymentInstance;
+  paymentInstanceType?: string;
   taxType?: string;
   vatType?: string;
   netto?: number;
@@ -61,6 +64,12 @@ export enum DateTypes {
   preliminaryVatReturnDate = 'preliminaryVatReturnDate',
   bookingDate = 'bookingDate',
   documentDate = 'documentDate',
+}
+export enum DateTypesGraphQL {
+  serviceDateStart = 'SERVICE_DATE',
+  preliminaryVatReturnDate = 'USTVA_DATE',
+  bookingDate = 'BOOKING_DATE',
+  documentDate = 'DOCUMENT_DATE',
 }
 
 export type Month =

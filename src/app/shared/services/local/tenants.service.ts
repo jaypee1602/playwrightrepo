@@ -38,8 +38,8 @@ export class TenantsService {
 
     // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
+      const tenantFromStore = this.storeService.getPersisted('tenant');
       if (tenantList?.length > 1) {
-        const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
           const isExist = tenantList.find((x) => x.dnsName === tenantFromStore);
           if (isExist) {
@@ -55,7 +55,7 @@ export class TenantsService {
           rejectFn();
         }
       } else if (tenantList?.length === 1) {
-        this.setTenant(tenantList[0], false);
+        this.setTenant(tenantList[0], !tenantFromStore);
         this.apollo.removeClient();
         this.apollo.create({
           cache: new InMemoryCache(),

@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import { FinancialAsset, FinancialAssetsBatchIds, State } from '@app/shared/models';
+import {
+  FinancialAsset,
+  FinancialAssetLanguageEnum,
+  FinancialAssetTypeEnum,
+  FinancialAssetsBatchIds,
+  State,
+} from '@app/shared/models';
 import {
   ArchiveFinancialAsset,
   CreateFinancialAsset,
@@ -14,13 +20,55 @@ import {
   selectFinancialAssetsLoadingState,
 } from '@app/store/entities/financialAssets/financial-assets.selectors';
 import { Store } from '@ngrx/store';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FinancialAssetsFacadeService {
-  constructor(private store: Store<State>) {}
+  private readonly financialAssetTypes = [
+    {
+      type: FinancialAssetTypeEnum.VEHICLE,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.VEHICLE}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.VEHICLE),
+    },
+    {
+      type: FinancialAssetTypeEnum.YACHT,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.YACHT}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.YACHT),
+    },
+    {
+      type: FinancialAssetTypeEnum.JEWELRY,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.JEWELRY}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.JEWELRY),
+    },
+    {
+      type: FinancialAssetTypeEnum.PRECIOUS_METAL,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.PRECIOUS_METAL}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.PRECIOUS_METAL),
+    },
+    {
+      type: FinancialAssetTypeEnum.REAL_ESTATE,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.REAL_ESTATE}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.REAL_ESTATE),
+    },
+    {
+      type: FinancialAssetTypeEnum.ARTWORK,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.ARTWORK}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.ARTWORK),
+    },
+    {
+      type: FinancialAssetTypeEnum.OTHER,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.OTHER}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.OTHER),
+    },
+  ];
+
+  constructor(
+    private store: Store<State>,
+    private translateService: TranslateService,
+  ) {}
 
   public getFinanceAssets(): Observable<FinancialAsset[]> {
     return this.store.select(getFinancialAssets);
@@ -60,5 +108,9 @@ export class FinancialAssetsFacadeService {
     financialAssetId: number,
   ): void {
     this.store.dispatch(UpdateFinancialAsset({ financialAsset, refObjectId, financialAssetId }));
+  }
+
+  public getFinancialAssetTypes() {
+    return this.financialAssetTypes;
   }
 }

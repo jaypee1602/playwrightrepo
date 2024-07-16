@@ -9,6 +9,7 @@ export const authConfig: AuthConfig = {
 
   // URL of the SPA to redirect the user to after login
   redirectUri: window.location.origin + window.location.pathname,
+  preserveRequestedRoute: true,
 
   clientId: `${environment.keycloak.keycloakClientId}`,
   dummyClientSecret: `${environment.keycloak.keycloakClientSecret}`,

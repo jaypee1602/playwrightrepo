@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RefObjectTypePipe } from '@app/shared/pipes/ref-object-type.pipe';
 import { FinancialAssetNamePipe } from '@app/shared/pipes/financial-asset-name.pipe';
+import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { TaxAccountLabelPipe } from './tax-account-label.pipe';
 import { LocalizedCurrencyPipe } from './localized-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
@@ -62,6 +63,7 @@ import 'moment/locale/es';
     DateTimePipe,
     SumPipe,
     TranslateStatusPipe,
+    Iso8601DatePipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -92,6 +94,7 @@ import 'moment/locale/es';
     DateTimePipe,
     SumPipe,
     TranslateStatusPipe,
+    Iso8601DatePipe,
   ],
 })
 export class PipesModule {}
