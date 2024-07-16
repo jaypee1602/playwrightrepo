@@ -87,6 +87,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   costCenters2$: Observable<CostCenter[]>;
 
+  postApprovePaginate = false;
+
   private subscribedRefObjectId: number = null;
 
   private selectLastInfoUnit = false;
@@ -536,6 +538,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       });
   }
 
+  public handlePostApprovePaginate(isPostApprove: boolean): void {
+    this.postApprovePaginate = isPostApprove;
+  }
+
   public onPaginate({
     page,
     size,
@@ -556,26 +562,29 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       params.sort = '';
     }
 
-    this.infoUnitFacadeService
-      .getInfoUnitsPagination()
-      .pipe(take(1))
-      .subscribe((pagination: Paging) => {
-        if (pagination.numberOfElements === 0 && page > 0) {
-          const newParams = { ...params };
-          newParams.infoUnitId = null;
-          newParams.page = page - 1;
-          newParams.size = size;
-          this.router.navigate([routesList.unifiedProcessView], {
-            queryParams: newParams,
-            queryParamsHandling: 'merge',
-          });
-        } else {
-          this.router.navigate([routesList.unifiedProcessView], {
-            queryParams: params,
-            queryParamsHandling: 'merge',
-          });
-        }
+    if (this.postApprovePaginate && page > 0) {
+      this.infoUnitFacadeService
+        .getInfoUnitsPagination()
+        .pipe(take(1))
+        .subscribe((pagination: Paging) => {
+          if (pagination.numberOfElements === 0) {
+            const newParams = { ...params };
+            newParams.infoUnitId = null;
+            newParams.page = page - 1;
+            newParams.size = size;
+            this.router.navigate([routesList.unifiedProcessView], {
+              queryParams: newParams,
+              queryParamsHandling: 'merge',
+            });
+          }
+        });
+    } else {
+      this.router.navigate([routesList.unifiedProcessView], {
+        queryParams: params,
+        queryParamsHandling: 'merge',
       });
+    }
+    this.postApprovePaginate = false;
   }
 
   public onFilter(filters) {
