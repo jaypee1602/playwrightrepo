@@ -149,12 +149,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
       this.initTable(this._infoUnits);
       this.scrollBottom(informationUnits);
 
-      if (
-        this.pageIndex !== undefined &&
-        this.pageSize !== undefined &&
-        this.sortProperty !== undefined &&
-        this.sortDirection !== undefined
-      ) {
+      if (this.propertiesAreDefined(['pageIndex', 'pageSize', 'sortProperty', 'sortDirection'])) {
         this.paginate.emit({
           page: this.pageIndex,
           size: this.pageSize,
@@ -266,6 +261,10 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
         }),
       )
       .subscribe();
+  }
+
+  propertiesAreDefined(properties: string[]): boolean {
+    return properties.every((property) => this[property] !== undefined);
   }
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
