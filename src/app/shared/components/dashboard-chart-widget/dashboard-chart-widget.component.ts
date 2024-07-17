@@ -1,10 +1,10 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { UtilsService } from '@app/shared/services/local';
 import { ChartConfiguration, CoreChartOptions } from 'chart.js';
+import { _DeepPartialObject } from 'chart.js/types/utils';
 import { Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { AmountChartData } from '@app/shared/models';
-import { _DeepPartialObject } from 'chart.js/dist/types/utils';
 import { LINE_CHART_OPTION } from './chart-constants';
 
 @Component({
