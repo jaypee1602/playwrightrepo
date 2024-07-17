@@ -53,7 +53,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   public readonly limitInputMinValue = -LIMIT_INPUT_MAX_VALUE;
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
-    this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
 
     if (!this.uploading) {
@@ -79,6 +78,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       this.resetForm();
       this.isMarketValueManuallyChanged = false;
     }
+    this.selectedAsset = asset;
   }
 
   @Output() private clearSelectAsset = new EventEmitter();

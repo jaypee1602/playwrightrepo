@@ -36,6 +36,11 @@ export class LanguageService {
   }
 
   transformNumberBasedOnLang(value: string): number {
-    return +value.replace(new RegExp('\\' + this.getThousandSeparator(), 'g'), ''); // eslint-disable-line
+    let tempValue = value?.toString().replace(RegExp('\\' + this.getThousandSeparator(), 'g'), '') // eslint-disable-line
+    if (this.getCurrentLocale() === 'de') {
+      tempValue = tempValue.replace(/,/g, '.');
+    }
+
+    return +tempValue;
   }
 }
