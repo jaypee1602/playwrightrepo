@@ -10,3 +10,4 @@
 - fix: fin assets: decimal point interpreted as comma [WEB-59]
 - feat: bank: support importing additional accounts for existing banks [WEB-706]
 - fix: removed trailing slashes for backend calls (cors) [WEB-754]
+- fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
