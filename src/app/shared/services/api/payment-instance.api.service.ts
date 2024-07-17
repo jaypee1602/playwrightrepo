@@ -162,28 +162,28 @@ export class PaymentInstanceApiService {
   public approvePaymentInstance(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
     return this.http
-      .put(`${environment.api().paymentInstanceAPI}/approve/?${params}`, {})
+      .put(`${environment.api().paymentInstanceAPI}/approve?${params}`, {})
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
   public validatePaymentInstance(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
     return this.http
-      .put(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {})
+      .put(`${environment.api().paymentInstanceAPI}/validate?${params}`, {})
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
   public revokePaymentInstanceValidation(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
     return this.http
-      .delete(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {})
+      .delete(`${environment.api().paymentInstanceAPI}/validate?${params}`, {})
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
   public revokePaymentInstanceApproval(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
     return this.http
-      .delete(`${environment.api().paymentInstanceAPI}/approve/?${params}`, {})
+      .delete(`${environment.api().paymentInstanceAPI}/approve?${params}`, {})
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
