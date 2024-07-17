@@ -1,4 +1,4 @@
-import { Directive, HostListener, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Directive, HostListener, Input } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 import { LanguageService } from '@app/shared/services/local';
@@ -6,13 +6,15 @@ import { LanguageService } from '@app/shared/services/local';
 @Directive({
   selector: '[doRestrictInput]',
 })
-export class RestrictInputDirective implements OnChanges {
+export class RestrictInputDirective {
   @Input() public maxValue: number = LIMIT_INPUT_MAX_VALUE;
 
   @Input() public minValue: number = -LIMIT_INPUT_MAX_VALUE;
 
-  // it's used within ngOnChanges
-  @Input() private initialValue: number;
+  @Input() set initialValue(value: number) {
+    const formattedInitialValue = this.putThousandSeparators(value?.toString());
+    this.ngControl?.control?.setValue(formattedInitialValue, { emitEvent: true });
+  }
 
   constructor(
     private ngControl: NgControl,
@@ -26,7 +28,7 @@ export class RestrictInputDirective implements OnChanges {
     // clean up entered value to prepare for formatting
     value = value
       .replace(RegExp('\\' + this.thousandSeparator(), 'g'), '') // eslint-disable-line
-      .replace(RegExp('[^0-9' + (this.decimalSeparator()) + '-]+', 'g'), ''); // eslint-disable-line
+      .replace(RegExp('[^0-9' + this.decimalSeparator() + '-]+', 'g'), ''); // eslint-disable-line
 
     const dashCount = (value.match(/-/g) || []).length;
     const decimalSeparatorCount = (value.match(RegExp('\\' + this.decimalSeparator(), 'g')) || []).length; // eslint-disable-line
@@ -71,19 +73,15 @@ export class RestrictInputDirective implements OnChanges {
     }
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    const controlInitialValue = changes?.initialValue?.currentValue;
-    if (controlInitialValue) {
-      const formattedInitialValue = this.putThousandSeparators(controlInitialValue?.toString());
-      this.ngControl.control.setValue(formattedInitialValue, { emitEvent: true });
-    }
-  }
-
   // puts thousand separators for integer part of number
   private putThousandSeparators(value: string): string {
-    const parts = value.split(this.decimalSeparator());
-    const formattedIntegerPart = this.formatNumber(parts[0]);
-    const decimalPart = parts[1] || '';
+    let tempValue = value?.toString();
+    if (this.languageService.getCurrentLocale() === 'de') {
+      tempValue = tempValue?.replace(/\./g, ',');
+    }
+    const parts = tempValue?.split(this.decimalSeparator());
+    const formattedIntegerPart = this.formatNumber(parts?.[0]);
+    const decimalPart = parts?.[1] || '';
     return parts?.length > 1
       ? `${formattedIntegerPart}${this.decimalSeparator()}${decimalPart}`
       : formattedIntegerPart;
@@ -92,7 +90,7 @@ export class RestrictInputDirective implements OnChanges {
   // Matches positions between groups of three digits in a number for inserting thousands separators.
   private formatNumber(value: string): string {
     if (!value) return '';
-    return value.replace(RegExp('\\B(?=(\\d{3})+(?!\\d))', 'g'), this.thousandSeparator()); // eslint-disable-line
+    return value?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, this.thousandSeparator());
   }
 
   private thousandSeparator(): '.' | ',' {
