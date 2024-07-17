@@ -48,6 +48,7 @@
         [workflow]="true"
         (paginate)="onPaginate($event)"
         (filterEmit)="onFilter($event)"
+        [postApprovePaginate]="postApprovePaginate"
       >
       </do-infounit-grid>
       <do-infounit-file-preview
@@ -88,7 +89,8 @@
         (selectRefObject)="onSelectRefObject($event)"
         (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
-        (infoUnitWasShared)="handleInfoUnitWasShared()">
+        (infoUnitWasShared)="handleInfoUnitWasShared()"
+        (postApprovePaginate)="handlePostApprovePaginate($event)">
       </do-workflow>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
