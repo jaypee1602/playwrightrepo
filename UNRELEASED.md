@@ -7,5 +7,6 @@
 - feat: financial assets - yacht and real estate [WEB-734]
 - fix: fix: editing JE in booking review leads to wrong date tabs [WEB-638]
 - fix: matching: tx assign with RC bookings no longer selectable [WEB-751]
+- fix: fin assets: decimal point interpreted as comma [WEB-59]
 - feat: bank: support importing additional accounts for existing banks [WEB-706]
 - fix: removed trailing slashes for backend calls (cors) [WEB-754]
