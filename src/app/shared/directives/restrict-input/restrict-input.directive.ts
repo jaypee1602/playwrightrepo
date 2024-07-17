@@ -89,7 +89,19 @@ export class RestrictInputDirective {
 
   // Matches positions between groups of three digits in a number for inserting thousands separators.
   private formatNumber(value: string): string {
-    if (!value) return '';
+    if (!value) {
+      return '';
+    }
+
+    if (
+      value?.toString()?.length > this.maxValue?.toString().length &&
+      value?.toString()?.length > this.minValue?.toString().length
+    ) {
+      return value?.toString();
+    }
+
+    // this regex causes security warning, it can caouse performance issues, if string length is too long
+    // but we're restricting it, so it won't cause an issue
     return value?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, this.thousandSeparator());
   }
 
