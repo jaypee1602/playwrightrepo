@@ -176,6 +176,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   @Output() selectRefObject = new EventEmitter<number>();
 
+  @Output() postApprovePaginate = new EventEmitter<boolean>(false);
+
   @ViewChild('stepper') stepper: StepperComponent;
 
   @ViewChild('preAscertainedForm') preAscertainedForm: PreAscertainedFormComponent;
@@ -435,6 +437,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   public proceedApprovingStep(): void {
     this.paymentInstanceFacadeService.approvePaymentInstance(this.scheduledPaymentsApproveIds);
+    this.postApprovePaginate.emit(true);
   }
 
   public hideInfoUnit(): void {
