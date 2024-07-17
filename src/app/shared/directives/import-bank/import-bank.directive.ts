@@ -4,7 +4,6 @@ import { LocalStoreService } from '@app/shared/services/local';
 import { NotificationService } from '@app/shared/services/local/notification.service';
 import { BankApiService } from '@app/shared/services/api';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
-import { take } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BankImportModalComponent } from '@app/features/bank-accounting/payments/bank-import-modal/bank-import-modal.component';

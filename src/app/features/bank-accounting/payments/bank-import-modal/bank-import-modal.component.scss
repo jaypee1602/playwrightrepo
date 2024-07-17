@@ -36,4 +36,39 @@
     margin-bottom: 20px;
     width: 400px;
   }
+
+  .heading-image.step2 {
+    width: 321px;
+  }
+
+  .heading-image.step3 {
+    width: 380px;
+    margin-top: 45px;
+  }
 }
+
+.mat-dialog-actions > span {
+  flex-grow: 1;
+}
+
+.btn-back:hover {
+  background-color: transparent !important;
+  float: left !important;
+}
+
+.loader-wrapper {
+  text-align: center;
+  display: inline-block;
+}
+
+.radio-group {
+
+  li.active {
+    border: 1px solid #657373 !important;
+  }
+
+  li span {
+    cursor: pointer;
+  }
+}
+
