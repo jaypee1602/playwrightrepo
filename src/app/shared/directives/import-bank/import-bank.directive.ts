@@ -23,19 +23,6 @@ export class ImportBankDirective implements OnInit, OnDestroy {
       height: '507px',
       autoFocus: false,
     });
-    // this.isBankImporting = true;
-    // this.bankService
-    //   .importBank()
-    //   .pipe(take(1))
-    //   .subscribe(
-    //     (webFormUri) => {
-    //       this.finApiService.redirectToWebForm(webFormUri, true);
-    //       this.isBankImporting = false;
-    //     },
-    //     () => {
-    //       this.isBankImporting = false;
-    //     },
-    //   );
   }
 
   public ngOnInit(): void {
