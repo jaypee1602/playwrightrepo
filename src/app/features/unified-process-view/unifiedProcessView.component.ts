@@ -87,7 +87,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   costCenters2$: Observable<CostCenter[]>;
 
-  postApprovePaginate = false;
+  public postApprovePaginate = false;
 
   private subscribedRefObjectId: number = null;
 
@@ -584,7 +584,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         queryParamsHandling: 'merge',
       });
     }
-    this.postApprovePaginate = false;
+    this.handlePostApprovePaginate(false);
   }
 
   public onFilter(filters) {
