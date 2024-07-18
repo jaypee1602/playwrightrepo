@@ -1272,8 +1272,9 @@ finances, and accounting straight away.`,
       'Settings on the assets page.',
     notification2Title: 'The asset has already been archived.',
     notification2Text:
-      'From an accounting perspective, assets can still be exported and closed. ' +
-      'Please make sure that the DATEV aliases match if there are duplicates.',
+      '<p>We will now forward you to our partner <strong>finAP</strong>I. Please note when importing your bank accounts: </p>' +
+      '<p>Click on the blue button <strong>"Import other accounts"</strong> to import <strong>' +
+      '</strong>depots, loans, credit cards and savings accounts</strong></p>',
     notification3Title: 'Please note that any changes made will overwrite the current DATEV alias.',
     notification3Text: 'The new DATEV alias will be transmitted to DATEV during the next export.',
   },
