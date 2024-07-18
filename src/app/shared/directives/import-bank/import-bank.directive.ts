@@ -20,7 +20,7 @@ export class ImportBankDirective implements OnInit, OnDestroy {
   @HostListener('click') onClick() {
     this.dialog.open(BankImportModalComponent, {
       width: '448px',
-      height: '507px',
+      height: 'auto',
       autoFocus: false,
     });
   }

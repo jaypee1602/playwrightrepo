@@ -21,16 +21,16 @@
           *ngIf="_costCenter?.archived"
           [messageType]="MessageTypes.Success"
           [withIcon]="true"
-          [title]="'costCenters.notification2Title' | translate"
-          [description]="'costCenters.notification2Text' | translate "
-        ></do-messages>
+          [title]="'costCenters.notification2Title' | translate">
+          <div description [innerHTML]="'costCenters.notification2Text' | translate "></div>
+        </do-messages>
         <do-messages
           *ngIf="_costCenter?.archived"
           [messageType]="MessageTypes.Success"
           [withIcon]="true"
-          [title]="'costCenters.notification3Title' | translate"
-          [description]="'costCenters.notification3Text' | translate "
-        ></do-messages>
+          [title]="'costCenters.notification3Title' | translate">
+          <div description [innerHTML]="'costCenters.notification3Text' | translate "></div>
+        </do-messages>
       </div>
     </div>
   </div>
