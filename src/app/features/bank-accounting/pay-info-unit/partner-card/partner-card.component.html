@@ -8,9 +8,9 @@
     <do-messages
       *ngIf="!getSelectedPartner(partner).bankConnections?.length"
       [messageType]="messageType"
-      [withIcon]="true"
-      description="{{ 'views.payInfoUnit.informationAboutIban' | translate }}"
-    ></do-messages>
+      [withIcon]="true">
+      <div description [innerHTML]="'views.payInfoUnit.informationAboutIban' | translate "></div>
+    </do-messages>
   </div>
 
 
