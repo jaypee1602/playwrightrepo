@@ -12,3 +12,4 @@
 - fix: removed trailing slashes for backend calls (cors) [WEB-754]
 - fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
 - fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
+- feat: dashboard: remove "überfällig" numbers[WEB-699]
