@@ -1294,8 +1294,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       'Einstellungen auf der Vermögenswerteseite.',
     notification2Title: 'Der Vermögenswert wurde bereits archiviert.',
     notification2Text:
-      'Buchhalterisch können Vermögenswerte nach wie vor exportiert und abgeschlossen werden. ' +
-      'Bitte stellen Sie sicher, dass bei vorhandenen Duplikaten die DATEV-Aliasse übereinstimmen.',
+      '<p>Wir leiten Sie nun an unseren <strong>Partner finAPI</strong> weiter. Beim Import Ihrer Bankkonten gilt zu beachten: </p>' +
+      '<p>Klicken Sie auf den blauen Button <strong>“Weitere Konten importieren”,</strong> um <strong>' +
+      'Depots, Darlehen, Kreditkarten und Tagesgeldkonten </strong> zu importieren</p>',
     notification3Title:
       'Bitte beachten Sie, dass vorgenommene Änderungen den aktuellen DATEV-Alias überschreiben werden.',
     notification3Text: 'Der neue DATEV-Alias wird beim nächsten Export an DATEV übermittelt.',

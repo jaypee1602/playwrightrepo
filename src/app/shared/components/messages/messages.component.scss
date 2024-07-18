@@ -59,7 +59,18 @@
       letter-spacing: 0.2px;
       margin-bottom: 0;
       text-align: left;
+      p {
+        color: black;
+      }
+      p strong {
+        color: black;
+      }
     }
   }
 
+}
+::ng-deep .description {
+  strong {
+    color: black;
+  }
 }

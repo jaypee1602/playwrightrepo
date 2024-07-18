@@ -11,9 +11,9 @@
                 <do-messages
                     [messageType]="messageTypes.Warning"
                     [withIcon]="true"
-                    title="{{ 'wizard.step2.warningTitle' | translate }}"
-                    description="{{ 'wizard.step2.warningDescription' | translate }}"
-                ></do-messages>
+                    title="{{ 'wizard.step2.warningTitle' | translate }}">
+                  <div description [innerHTML]="'wizard.step2.warningDescription' | translate "></div>
+                </do-messages>
             </div>
 
             <button
