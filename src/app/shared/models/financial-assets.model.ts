@@ -34,20 +34,31 @@ export interface FinancialAssetResponse {
 
 export enum FinancialAssetTypeEnum {
   VEHICLE = 'VEHICLE',
+  YACHT = 'YACHT',
   JEWELRY = 'JEWELRY',
   PRECIOUS_METAL = 'PRECIOUS_METAL',
   ARTWORK = 'ARTWORK',
   OTHER = 'OTHER',
+  REAL_ESTATE = 'REAL_ESTATE',
 }
 
-export type FinancialAssetType = 'VEHICLE' | 'JEWELRY' | 'PRECIOUS_METAL' | 'ARTWORK' | 'OTHER';
+export type FinancialAssetType =
+  | 'VEHICLE'
+  | 'YACHT'
+  | 'JEWELRY'
+  | 'PRECIOUS_METAL'
+  | 'ARTWORK'
+  | 'OTHER'
+  | 'REAL_ESTATE';
 
 export enum FinancialAssetLanguageEnum {
   VEHICLE = 'financialAssets.vehicle',
+  YACHT = 'financialAssets.yacht',
   JEWELRY = 'financialAssets.jewelry',
   PRECIOUS_METAL = 'financialAssets.preciousMetals',
   ARTWORK = 'financialAssets.artwork',
   OTHER = 'financialAssets.otherAsset',
+  REAL_ESTATE = 'financialAssets.realEstate',
 }
 
 export interface FinancialAssetsBatchIds {

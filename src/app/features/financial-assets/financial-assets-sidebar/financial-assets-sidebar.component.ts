@@ -1,12 +1,12 @@
 import {
   ChangeDetectorRef,
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   OnInit,
   Output,
   ViewChild,
-  ElementRef,
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -32,6 +32,8 @@ import { DATE_FORMATS, LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 import { datetime } from 'rrule';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 
 @UntilDestroy()
 @Component({
@@ -45,6 +47,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
       deps: [MAT_DATE_LOCALE],
     },
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+    Iso8601DatePipe,
   ],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
@@ -117,6 +120,8 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public documentsUploaded: AttachedInformationUnit[] = [];
 
+  public readonly financialAssetTypes = this.financialAssetsFacadeService.getFinancialAssetTypes();
+
   constructor(
     private fb: FormBuilder,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
@@ -129,6 +134,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private translateService: TranslateService,
     private dialog: MatDialog,
     private sanitizer: DomSanitizer,
+    private iso8601DatePipe: Iso8601DatePipe,
   ) {}
 
   ngOnInit(): void {
@@ -376,6 +382,12 @@ export class FinancialAssetsSidebarComponent implements OnInit {
 
   public countOverSizedFiles(): number {
     return this.documentsToUpload.filter((file) => this.isFileSizeOver(file.size, 50)).length;
+  }
+
+  onDateChange(event: MatDatepickerInputEvent<Date>) {
+    const acquisitionDateControl = this.financialAssetForm.get('acquisitionDate');
+    const selectedDate = event.value;
+    acquisitionDateControl?.setValue(this.iso8601DatePipe.transform(selectedDate));
   }
 
   deleteImage() {

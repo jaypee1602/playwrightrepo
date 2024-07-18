@@ -4,6 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TaxAccountsSelectModule } from '@app/shared/components/tax-accounts-select/tax-accounts-select.module';
 import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog.component';
 
 describe('TransactionAssignDialogComponent', () => {
@@ -14,6 +15,7 @@ describe('TransactionAssignDialogComponent', () => {
       TranslateModule.forRoot(),
       TaxAccountsSelectModule,
       NumberInputModule,
+      ApolloTestingModule,
     ],
     declarations: [TransactionAssignDialogComponent],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],

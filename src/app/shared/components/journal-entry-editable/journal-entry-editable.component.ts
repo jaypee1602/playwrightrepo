@@ -1,4 +1,12 @@
-import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnInit,
+  AfterViewChecked,
+  EventEmitter,
+  Output,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/shared/constants';
@@ -28,10 +36,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class JournalEntryEditableComponent implements OnInit {
+export class JournalEntryEditableComponent implements OnInit, AfterViewChecked {
   entryFormGroup: FormGroup;
 
-  journalEntries: JournalEntry[] = null;
+  journalEntries: JournalEntry[] = [];
 
   infoUnitStatusString = InfoUnitStatusString;
 
@@ -47,29 +55,6 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
-  @Input() set journalEntry(journalEntries: JournalEntry[]) {
-    if (journalEntries) {
-      this.journalEntries = journalEntries;
-      this.formService.setAccountingData(journalEntries, this.entryFormGroup, this.journalEntrySourceType);
-    }
-  }
-
-  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
-    if (this.entryFormGroup) {
-      this.entryFormGroup.patchValue({
-        accounting: { preliminaryVatReturnDate },
-      });
-    }
-  }
-
-  @Input() set documentDate(documentDate: Date | string) {
-    if (this.entryFormGroup) {
-      this.entryFormGroup.patchValue({
-        accounting: { documentDate },
-      });
-    }
-  }
-
   @Input() disabled: boolean;
 
   @Input() journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
@@ -78,13 +63,36 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() defaultCost2Id: number = null;
 
-  @Input() costCenters1: CostCenter[];
+  @Input() costCenters1: CostCenter[] = [];
 
-  @Input() costCenters2: CostCenter[];
+  @Input() costCenters2: CostCenter[] = [];
 
-  @Input() partner: Partner | Partial<Partner>;
+  @Input() partner: Partner | Partial<Partner> = {};
 
   @Input() accountingData: JournalEntryAccounting;
+
+  @Input() set journalEntry(journalEntries: JournalEntry[]) {
+    if (journalEntries) {
+      this.journalEntries = journalEntries;
+      this.formService.setAccountingData(journalEntries, this.entryFormGroup, this.journalEntrySourceType);
+    }
+  }
+
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
+    if (this.entryFormGroup && preliminaryVatReturnDate) {
+      this.entryFormGroup.patchValue({
+        accounting: { preliminaryVatReturnDate },
+      });
+    }
+  }
+
+  @Input() set documentDate(documentDate: Date | string) {
+    if (this.entryFormGroup && documentDate) {
+      this.entryFormGroup.patchValue({
+        accounting: { documentDate },
+      });
+    }
+  }
 
   @Output() journalEntryChange = new EventEmitter<JournalEntry[]>();
 
@@ -93,12 +101,17 @@ export class JournalEntryEditableComponent implements OnInit {
   constructor(
     private formService: FormService,
     private infoUnitService: InfoUnitService,
+    private cdr: ChangeDetectorRef,
   ) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV);
   }
 
   ngOnInit(): void {
     this.entryFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(this.onJournalEntryChange);
+  }
+
+  ngAfterViewChecked(): void {
+    this.cdr.detectChanges();
   }
 
   onJournalEntryChange = (): void => {
@@ -123,6 +136,4 @@ export class JournalEntryEditableComponent implements OnInit {
     );
     return this.entryFormGroup.dirty ? edited : null;
   }
-
-  onSaveScheduledPaymentInstances(status) {}
 }

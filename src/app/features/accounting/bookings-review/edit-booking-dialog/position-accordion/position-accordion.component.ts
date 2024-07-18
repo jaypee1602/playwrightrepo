@@ -29,7 +29,7 @@ export class PositionAccordionComponent implements OnInit {
   ngOnInit(): void {
     const { informationUnit, refObjectId } = this.editBookingDialogData;
     if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoice(informationUnit.category);
+      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
     }
 
     if (refObjectId) {
@@ -43,7 +43,10 @@ export class PositionAccordionComponent implements OnInit {
 
   getSelectedDatePayments(paymentInstances: PaymentInstance[] | undefined) {
     return paymentInstances?.filter((item) => {
-      return item.journalEntries[0].preliminaryVatReturnDate === this.selectedScheduledDateTab;
+      return (
+        item.journalEntries[0][this.editBookingDialogData.dateType].substring(0, 7) ===
+        this.selectedScheduledDateTab.substring(0, 7)
+      );
     });
   }
 }

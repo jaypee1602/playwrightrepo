@@ -4,6 +4,7 @@ import {
   STORED_WIZARD_BANKS_AMOUNT,
   STORED_WIZARD_BANK_IMPORTING,
   STORED_WIZARD_FAILED_BANK_IMPORT,
+  STORED_WIZARD_SUCCESSFUL_BANK_IMPORT,
 } from '@app/shared/constants/store.constants';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -49,11 +50,19 @@ export class BankImportComponent implements OnInit {
     return this.formWizardService.getBankImportFailedState();
   }
 
+  get bankImportSuccessState(): boolean {
+    return this.formWizardService.getBankImportSuccessState();
+  }
+
   constructor(public formWizardService: FormWizardService) {}
 
   ngOnInit(): void {
     if (this.bankImportFailedState) {
       this.setFailedBankImportStepState();
+    } else if (this.bankImportSuccessState) {
+      setTimeout(() => {
+        this.onBankImportIsFinished();
+      }, 0);
     } else if (this.formWizardService.getBankImportingState()) {
       this.setBankImprtingStepState();
     }
@@ -86,6 +95,7 @@ export class BankImportComponent implements OnInit {
 
   private onBankImportIsFinished(): void {
     this.setBankImportingStateInStore(false);
+    this.setSuccessfulBankImportStateInStorage(false);
     this.bankImportIsDone.emit(true);
     this.banksAreImporting.emit(false);
     this.bankImportStep = BankImportSteps.initial;
@@ -99,6 +109,7 @@ export class BankImportComponent implements OnInit {
     this.bankImportButtonIsTriggered = true;
     this.formWizardService.banksAreImporting$.next(true);
     this.setFailedBankImportStateInStorage(false);
+    this.setSuccessfulBankImportStateInStorage(false);
     this.setBankImprtingStepState();
     this.setBankImportingStateInStore();
   }
@@ -119,5 +130,9 @@ export class BankImportComponent implements OnInit {
 
   private setFailedBankImportStateInStorage(state = true): void {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, state);
+  }
+
+  private setSuccessfulBankImportStateInStorage(state = true): void {
+    this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_SUCCESSFUL_BANK_IMPORT, state);
   }
 }

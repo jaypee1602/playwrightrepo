@@ -768,6 +768,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         next: 'Weiter',
         list: 'Buchungsübersichtsliste',
       },
+      redirectToUPVHeader: 'Löschen der letzten Position im Dokumen',
+      redirectToUPVText:
+        'Durch das Löschen der letzten Position wird das ' +
+        'Dokument zurück in den Workflow verschoben. Es kann anschließend neu ' +
+        'bearbeitet oder endgültig gelöscht werden.',
     },
     tenants: {
       chooseWS: 'Bitte wählen Sie einen Workspace aus',
@@ -781,6 +786,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     buhaReview: {
       buhaReview: 'SuSa',
+      account: 'Konto',
       accountsTotals: 'Konten insgesamt',
       balanceSheetItemsTotals: 'Summen der Bilanzpositionen',
       ariaLabels: {
@@ -1180,6 +1186,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       'Sie haben nicht gespeicherte Änderungen im aktiven Dokument. Wollen Sie das Fenster wirklich schließen?',
     ariaLabels: {
       payApproveList: 'Zahlungen für die Genehmigungsliste',
+    },
+    scheduledPaymentDescription: {
+      part1: 'Abgeschlossene Buchungen können Sie in',
+      part2: 'Alle Dokumente',
+      part3: 'einsehen.',
     },
   },
   sessions: {

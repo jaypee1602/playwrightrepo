@@ -54,7 +54,9 @@ export class PaymentInstanceFacadeService {
 
   public getScheduledJournalEntriesByInfoUnitId(
     informationUnitId: number,
-  ): Observable<{ journalEntries: JournalEntryDTO[]; executionDateTime: string }[]> {
+  ): Observable<
+    { journalEntries: JournalEntryDTO[]; executionDateTime: string; paymentInstanceStatus: string }[]
+  > {
     return this.store.select(getSheduledJournalEntriesByInfoUnitId(informationUnitId));
   }
 
@@ -113,9 +115,19 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public updatePymentInstance(paymentInstanceId: number, journalEntries, isbookingsReview?: boolean): void {
+  public updatePymentInstance(
+    paymentInstanceId: number,
+    journalEntries,
+    isbookingsReview?: boolean,
+    dontFetchPaymentInstances?: boolean,
+  ): void {
     this.store.dispatch(
-      PaymentInstanceActions.UpdatePaymentInstance({ paymentInstanceId, journalEntries, isbookingsReview }),
+      PaymentInstanceActions.UpdatePaymentInstance({
+        paymentInstanceId,
+        journalEntries,
+        isbookingsReview,
+        dontFetchPaymentInstances,
+      }),
     );
   }
 

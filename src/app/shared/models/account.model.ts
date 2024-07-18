@@ -9,7 +9,7 @@ export interface AccountCategory {
 }
 
 export interface Account {
-  id: number;
+  id: string;
   name: string;
   accountNumber?: number;
   accountType?: AccountType;
@@ -20,12 +20,30 @@ export interface Account {
   // value and label fields added for handling tax accounts percents
   value?: number;
   label?: string;
+  number?: number;
+  isBookable?: boolean;
+  isAutomatic?: boolean;
+  isCompatibleWithTxAssign?: boolean;
+  compatibleTaxScenarios?: CompatibleTaxScenarios;
+  accountGroupForEnterpriseUnit?: number;
+  accountGroupForPersonUnit?: number;
+  accountGroupForRealEstateUnit?: number;
+}
+
+export interface CompatibleTaxScenarios {
+  possibleTaxTypes: string[];
+  possibleVatTypes: string[];
+}
+
+export interface AccountsObject {
+  [key: string]: Account[];
 }
 
 export enum TaxAccountType {
-  '0%' = 'Keine',
   '19%' = '19%',
   '7%' = '7%',
+  I_NONE = 'I_NONE',
+  O_NONE = 'O_NONE',
   O0 = 'O_0',
   O7 = 'O_7',
   O19 = 'O_19',
@@ -33,6 +51,7 @@ export enum TaxAccountType {
   I7 = 'I_7',
   I19 = 'I_19',
   RC19 = 'I_RC_19',
+  RC7 = 'I_RC_7',
   IG19 = 'I_RC_ICA_19',
   IG7 = 'I_RC_ICA_7',
 }
@@ -48,8 +67,8 @@ export enum BankAccountType {
 }
 
 export enum TaxAccountGroupType {
-  INCOMING = 'INCOMING',
-  OUTGOING = 'OUTGOING',
+  INCOMING = 'INCOMING_INVOICE',
+  OUTGOING = 'OUTGOING_INVOICE',
   ALL = 'ALL',
 }
 
@@ -85,7 +104,7 @@ export interface AccountsGroup {
 
 export function generateMockAccount(): Account {
   return {
-    id: 139,
+    id: '139',
     name: 'Personenkonto',
     accountNumber: 70001,
     accountType: AccountType.GENERAL,
@@ -104,7 +123,7 @@ export function generateMockAccount(): Account {
 export function generateMockAccounts(): Account[] {
   return [
     {
-      id: 139,
+      id: '139',
       name: 'Personenkonto',
       accountNumber: 70001,
       accountType: AccountType.GENERAL,
@@ -119,7 +138,7 @@ export function generateMockAccounts(): Account[] {
       refEnterpriseAccount: false,
     },
     {
-      id: 140,
+      id: '140',
       name: 'Personenkonto2',
       accountNumber: 70002,
       accountType: AccountType.GENERAL,
