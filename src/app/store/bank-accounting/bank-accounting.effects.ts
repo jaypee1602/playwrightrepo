@@ -25,9 +25,22 @@ export class BankAccountingEffects {
           }),
         ),
       ),
-      map(({ bankAccountIds }) =>
-        EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
-      ),
+      map(({ bankAccountIds }) => {
+        const sortProperty = this.route.snapshot.queryParams.sort
+          ? this.route.snapshot.queryParams?.sort?.split(',')[0]
+          : 'valueDate';
+        const sortDirection = this.route.snapshot.queryParams.sort
+          ? this.route.snapshot.queryParams?.sort?.split(',')[1]
+          : 'desc';
+
+        return EntityActions.TransactionsActions.TransactionsLoad({
+          sortDirection,
+          sortProperty,
+          bankAccountIds,
+          page: 0,
+          size: 20,
+        });
+      }),
     ),
   );
 
