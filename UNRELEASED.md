@@ -14,3 +14,4 @@
 - fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
 - feat: dashboard: remove "überfällig" numbers[WEB-699]
 - fix: matching: "Buchhaltung beginnen ab" filter not persisting after tx assign [WEB-714]
+- feat: show bank name in action item and update modal [WEB-702]
