@@ -171,6 +171,10 @@
         }
       }
 
+      i {
+        font-size: 18px;
+      }
+
       &.neutral {
         i, .growthRate, .item-value {
           color: rgba(0, 119, 255, 1);
