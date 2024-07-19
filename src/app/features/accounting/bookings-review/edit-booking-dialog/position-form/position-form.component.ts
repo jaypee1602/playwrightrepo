@@ -29,7 +29,6 @@ import {
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
-  PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
