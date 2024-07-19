@@ -9,7 +9,6 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
       position: { y: 0 },
       grid: {
         color: 'rgba(0, 0, 0, 0)',
-        borderColor: '#6C9190',
         lineWidth: 1,
       },
       ticks: {
