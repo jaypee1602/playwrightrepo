@@ -149,6 +149,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   public ngOnInit(): void {
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    // get positions for Edit form
     this.positions = this.getPositions(journalEntries);
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.setFormPostionForServie(this.form);
@@ -328,10 +329,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
             if (journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
               return true;
             }
-            if (journalEntry.paymentInstanceType === PaymentInstanceTypes.REGULAR) {
-              return true;
-            }
-            // if type is scheduled
+
+            // if date type is preliminaryVatReturnDate: date format is yyyy-MM
             if (this.editBookingDialogData.dateType === DateTypes.preliminaryVatReturnDate) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error
