@@ -43,7 +43,7 @@
     "@ngrx/store": "^18.0.1",
     "@ngrx/store-devtools": "^18.0.1",
     "@ngx-translate/core": "^15.0.0",
-    "@stomp/rx-stomp": "^2.0.0",
+    "@stomp/rx-stomp": "^1.1.4",
     "@stomp/stompjs": "^7.0.0",
     "angular-oauth2-oidc": "^17.0.2",
     "angular-resizable-element": "^7.0.2",
