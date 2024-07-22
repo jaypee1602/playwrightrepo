@@ -8,6 +8,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { PreRegistrationFormComponent } from '@app/shared/components/forms';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('PreRegistrationFormComponent', () => {
   let component: PreRegistrationFormComponent;
@@ -25,6 +27,7 @@ describe('PreRegistrationFormComponent', () => {
         SharedTestModule.forRoot(),
         TranslateModule.forRoot(),
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

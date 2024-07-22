@@ -10,6 +10,8 @@ import { ScheduleGridModule } from '@app/shared/components/forms/payment-schedul
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DocumentsComponent } from './documents.component';
 
 describe('DocumentsComponent', () => {
@@ -31,6 +33,7 @@ describe('DocumentsComponent', () => {
         ScheduleGridModule,
         TealUIModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

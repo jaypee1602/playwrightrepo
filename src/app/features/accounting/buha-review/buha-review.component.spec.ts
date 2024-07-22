@@ -5,6 +5,8 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { BuhaReviewModule } from './buha-review.module';
 import { BuhaReviewComponent } from './buha-review.component';
 
@@ -20,6 +22,7 @@ describe('BuhaReviewComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
     ],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
     declareComponent: false,
   });
 

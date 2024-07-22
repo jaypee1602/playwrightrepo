@@ -7,6 +7,8 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { TealUIModule } from '@teal-ui';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UpsertPartnerComponent } from './upsert-partner.component';
 
 describe('UpsertPartnerComponent', () => {
@@ -25,6 +27,7 @@ describe('UpsertPartnerComponent', () => {
       PartnerFieldsModule,
       TealUIModule,
     ],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
   });
 
   let spectator: Spectator<UpsertPartnerComponent>;

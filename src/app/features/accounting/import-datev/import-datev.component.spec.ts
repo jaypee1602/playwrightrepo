@@ -6,6 +6,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ImportDatevModule } from './import-datev.module';
 import { ImportDatevComponent } from './import-datev.component';
 
@@ -22,6 +24,7 @@ describe('ImportDatevComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
     ],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
     declareComponent: false,
   });
 

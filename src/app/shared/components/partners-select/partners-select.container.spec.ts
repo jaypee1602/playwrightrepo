@@ -5,6 +5,8 @@ import { PartnerService } from '@app/shared/services/local';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PartnersSelectComponent } from './partners-select.component';
 import { PartnersSelectContainer } from './partners-select.container';
 
@@ -23,7 +25,7 @@ describe('PartnersSelectContainer', () => {
           metaReducers: fromStore.metaReducers,
         }),
       ],
-      providers: [PartnerService],
+      providers: [PartnerService, provideHttpClient(), provideHttpClientTesting()],
     });
 
     fixture = TestBed.createComponent(PartnersSelectContainer);

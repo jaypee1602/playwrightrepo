@@ -3,13 +3,15 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PartnerService } from './partner.service';
 import { UtilsService } from './utils.service';
 
 describe('Service: Partner', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
-      providers: [UtilsService],
+      providers: [UtilsService, provideHttpClient(), provideHttpClientTesting()],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,

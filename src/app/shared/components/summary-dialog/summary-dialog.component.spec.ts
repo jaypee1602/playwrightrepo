@@ -5,6 +5,8 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { SummaryDialogComponent } from './summary-dialog.component';
 
 describe('SummaryDialogComponent', () => {
@@ -20,7 +22,11 @@ describe('SummaryDialogComponent', () => {
         ScheduleGridModule,
         ApolloTestingModule,
       ],
-      providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
+      providers: [
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
     }).compileComponents();
   }));
 
