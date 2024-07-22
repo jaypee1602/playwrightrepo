@@ -5,6 +5,8 @@ import { TaxAccountsSelectModule } from '@app/shared/components/tax-accounts-sel
 import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog.component';
 
 describe('TransactionAssignDialogComponent', () => {
@@ -18,7 +20,7 @@ describe('TransactionAssignDialogComponent', () => {
       ApolloTestingModule,
     ],
     declarations: [TransactionAssignDialogComponent],
-    providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }, provideHttpClient(), provideHttpClientTesting()],
   });
 
   let spectator: Spectator<TransactionAssignDialogComponent>;

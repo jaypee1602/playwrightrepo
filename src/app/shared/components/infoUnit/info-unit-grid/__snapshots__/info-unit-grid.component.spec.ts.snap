@@ -23,6 +23,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   paginate={[Function EventEmitter_]}
   paginator={[Function _MatPaginator]}
   partnerType={[Function Object]}
+  postApprovePaginate="false"
   previewMode={[Function EventEmitter_]}
   route={[Function ActivatedRoute]}
   selectInfoUnit={[Function EventEmitter_]}
@@ -679,10 +680,10 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             matformfieldnotchedoutline=""
                           >
                             <div
-                              class="mdc-notched-outline__leading"
+                              class="mat-mdc-notch-piece mdc-notched-outline__leading"
                             />
                             <div
-                              class="mdc-notched-outline__notch"
+                              class="mat-mdc-notch-piece mdc-notched-outline__notch"
                             >
                               <label
                                 class="mdc-floating-label mat-mdc-floating-label"
@@ -695,7 +696,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               </label>
                             </div>
                             <div
-                              class="mdc-notched-outline__trailing"
+                              class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                             />
                           </div>
                           <div
@@ -993,14 +994,14 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       matformfieldnotchedoutline=""
                     >
                       <div
-                        class="mdc-notched-outline__leading"
+                        class="mat-mdc-notch-piece mdc-notched-outline__leading"
                       />
                       <div
-                        class="mdc-notched-outline__notch"
+                        class="mat-mdc-notch-piece mdc-notched-outline__notch"
                       >
                       </div>
                       <div
-                        class="mdc-notched-outline__trailing"
+                        class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                       />
                     </div>
                     <div
