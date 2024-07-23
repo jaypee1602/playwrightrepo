@@ -16,6 +16,7 @@
 - feat: fin assets: new categories [WEB-727 / WEB-866]
 - design: fin asset: implement redesigned sidesheet [WEB-736]
 - design: fin asset: implement redesigned cards [WEB-735]
+- feat: dashboard: customize order on general tab [WEB-624]
 
 
 
