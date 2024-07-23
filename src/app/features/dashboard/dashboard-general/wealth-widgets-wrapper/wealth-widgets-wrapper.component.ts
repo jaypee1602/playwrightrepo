@@ -72,9 +72,9 @@ export class WealthWidgetsWrapperComponent implements OnInit {
     const widgetOrder = this.wealthWidgets.map((widget) => widget.unit.id);
 
     this.dashboardApiService.setWealthWidgetOrder(widgetOrder).subscribe(() => {
-      this.dashboardApiService.getWealthWidgets();
+      this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
     });
-    this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
+    
   }
 
   public onDragged(item: WealthWidget): void {
