@@ -1,6 +1,26 @@
-<div class="wealth-widgets-wrapper">
-  <do-wealth-widget 
-    *ngFor="let wealthWidget of (wealthWidgets$ | async)"
-    [widgetData]="wealthWidget"
-  ></do-wealth-widget>
+<div
+  class="dropzone custom-grid-row"
+  dndDropzone
+  [dndHorizontal]="true"
+  [dndDisableIf]="!isEditMode"
+  dndEffectAllowed="copyMove"
+  (dndDrop)="onDrop($event)"
+>
+  <div dndPlaceholderRef class="dnd-placeholder"></div>
+
+  <div
+    *ngFor="let wealthWidget of wealthWidgets; let i = index"
+    [id]="'widget-' + wealthWidget.unit.id"
+    class="widget-wrapper"
+    [ngClass]="{'wiggle': isEditMode}"
+    dndEffectAllowed="move"
+    [dndDraggable]="wealthWidget"
+    [dndDisableDragIf]="!isEditMode"
+    (dndCopied)="onDragged(wealthWidget)"
+    (dndLinked)="onDragged(wealthWidget)"
+    (dndMoved)="onDragged(wealthWidget)"
+    [ngClass]="{}"
+  >
+    <do-wealth-widget [widgetData]="wealthWidget"></do-wealth-widget>
+  </div>
 </div>
