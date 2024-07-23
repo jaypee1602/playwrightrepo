@@ -15,6 +15,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 
 describe('UnifiedProcessViewComponent', () => {
@@ -41,7 +43,7 @@ describe('UnifiedProcessViewComponent', () => {
         FileUploadModule,
         ApolloTestingModule,
       ],
-      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }, provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

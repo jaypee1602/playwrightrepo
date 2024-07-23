@@ -7,6 +7,8 @@ import { PaymentMethodSelectModule } from '@app/shared/components/payment-method
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PreAscertainedFormComponent } from './pre-ascertained-form.component';
 
 describe('PreRegistrationFormComponent', () => {
@@ -25,6 +27,7 @@ describe('PreRegistrationFormComponent', () => {
         SharedTestModule.forRoot(),
         TranslateModule.forRoot(),
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

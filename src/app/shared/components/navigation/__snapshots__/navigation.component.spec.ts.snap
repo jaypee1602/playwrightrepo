@@ -113,7 +113,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="menu"
               >
                 <a
-                  aria-disabled="false"
                   class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   href="/dashboard"
@@ -143,7 +142,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   />
                 </a>
                 <a
-                  aria-disabled="false"
                   class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   href="/upv?page=0&size=10"
@@ -201,12 +199,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     class="mat-mdc-button-touch-target"
                   />
                 </button>
-                <mat-menu
-                  ngskiphydration=""
-                >
+                <mat-menu>
                 </mat-menu>
                 <a
-                  aria-disabled="false"
                   class="mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
                   disableripple=""
                   href="/documents"
@@ -264,9 +259,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                     class="mat-mdc-button-touch-target"
                   />
                 </button>
-                <mat-menu
-                  ngskiphydration=""
-                >
+                <mat-menu>
                 </mat-menu>
               </div>
             </div>
@@ -358,9 +351,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   />
                 </button>
               </do-button>
-              <mat-menu
-                ngskiphydration=""
-              >
+              <mat-menu>
               </mat-menu>
               <do-profile
                 class="profile"
@@ -372,9 +363,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   style="background: rgb(204, 102, 102); color: white;"
                 >
                 </div>
-                <mat-menu
-                  ngskiphydration=""
-                >
+                <mat-menu>
                 </mat-menu>
               </do-profile>
             </div>

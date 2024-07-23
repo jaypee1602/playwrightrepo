@@ -8,6 +8,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DocumentsGridComponent } from './documents-grid.component';
 
 describe('DocumentsGridComponent', () => {
@@ -28,6 +30,7 @@ describe('DocumentsGridComponent', () => {
         StatusSelectModule,
         TealUIModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 
