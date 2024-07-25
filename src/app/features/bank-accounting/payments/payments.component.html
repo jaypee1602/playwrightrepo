@@ -32,6 +32,7 @@
         <teal-button
           class="ml-3"
           *ngIf="isUserAdmin$ | async"
+          [openModal]="true"
           importBank
           [importedBanksAmount]="payments.length"
           #bank="importBank"
