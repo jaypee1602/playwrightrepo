@@ -350,7 +350,6 @@ finances, and accounting straight away.`,
       salesVolume: 'Revenue',
       creditors: 'Suppliers',
       debtors: 'Customers',
-      overdue: 'Overdue',
       others: 'Others',
       futureTaxPayments: 'Future tax payments',
       futurePaymentsFromContracts: 'Future payments from contracts',
@@ -1250,8 +1249,8 @@ finances, and accounting straight away.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
-      Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
+    description: `The connection to {{bankAccountName}} could not be updated.
+                  Please log in again to authenticate.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
       'Halten Sie Ihre notwendigen Bankzugangsdaten für die Zwei-Faktor-Authentifizierung bereit.',

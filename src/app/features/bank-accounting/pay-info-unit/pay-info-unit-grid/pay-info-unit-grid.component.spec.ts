@@ -4,6 +4,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PayInfoUnitGridComponent } from './pay-info-unit-grid.component';
 
 describe('PayInfoUnitGridComponent', () => {
@@ -19,6 +21,7 @@ describe('PayInfoUnitGridComponent', () => {
         NoopAnimationsModule,
         ApolloTestingModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 

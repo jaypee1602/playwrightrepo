@@ -5,7 +5,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActionItem } from '@app/shared/models/actionItems.model';
 import { BankUpdateWizardService } from '@app/shared/services/local';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -25,10 +25,18 @@ export class BankWizardComponent implements OnDestroy {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: ActionItem,
     private bankUpdateWizardService: BankUpdateWizardService,
+    private translateService: TranslateService,
   ) {}
 
   public closeModal(): void {
     this.bankUpdateWizardService.safeCloseBankUpdateWizard();
+  }
+
+  public getBankUpdateDescription(): string {
+    return this.translateService.instant('bankUpdateWizard.description', {
+      bankAccountName:
+        this.data.bankName || this.translateService.instant('tasksNotifications.bankRenewal.yourBank'),
+    });
   }
 
   public renewBankAccount(): void {

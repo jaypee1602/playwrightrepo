@@ -344,7 +344,7 @@ export class BookingsReviewComponent implements OnInit {
           field: DateTypesGraphQL[this.dateType],
           unitId: this.refObjectId,
           status: this.filterStatus,
-          year,
+          year: +year,
         })
         .valueChanges.pipe(untilDestroyed(this))
         .subscribe(({ data }) => {

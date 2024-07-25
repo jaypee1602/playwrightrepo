@@ -153,10 +153,15 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         this.selectedPartner.push(selectedPartner);
       }
     } else {
-      this.selectedPartner = this.selectedPartner.filter((obj) => obj.id !== row.paymentInstance.partner.id);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
+
+      if (this.isSelectedPartnerDeletable()) {
+        this.selectedPartner = this.selectedPartner.filter(
+          (partner) => partner.id !== row.paymentInstance.partner.id,
+        );
+      }
     }
     if (this.selectedPaymentInstances.length) {
       this.totalDueAmount = this.selectedPaymentInstances.reduce(
@@ -166,6 +171,15 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     } else {
       this.totalDueAmount = null;
     }
+  }
+
+  private isSelectedPartnerDeletable(): boolean {
+    const selectedPartnerIds = new Set(this.selectedPartner.map((partner) => partner.id));
+    const isDeletable = !this.selectedPaymentInstances.some((paymentInstance) =>
+      selectedPartnerIds.has(paymentInstance.partnerId),
+    );
+
+    return isDeletable;
   }
 
   onSelectPayment(bankAccount: BankAccount | null): void {
