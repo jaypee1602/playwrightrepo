@@ -30,7 +30,7 @@ export class BankImportModalComponent implements OnInit {
 
   readonly modalSteps = ModalSteps;
 
-  currentStep = ModalSteps.CHOOSE;
+  currentStep = ModalSteps.NOTIFICATION;
 
   bankConnections: BankConnectionType[] = [];
 
