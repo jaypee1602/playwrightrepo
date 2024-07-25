@@ -6,8 +6,10 @@
     src="/assets/images/bank-import/bank-import.png"
     alt="{{ 'bankUpdateWizard.mainTitle' | translate }}">
 
-  <h1 translate *ngIf="currentStep === modalSteps.CHOOSE || currentStep === modalSteps.NOTIFICATION">
-    views.importBank.modalHeader</h1>
+  <h1 translate *ngIf="currentStep === modalSteps.CHOOSE">
+    views.importBank.modalHeader1</h1>
+  <h1 translate *ngIf="currentStep === modalSteps.NOTIFICATION">
+    views.importBank.modalHeader2</h1>
 
   <mat-radio-group
     *ngIf="currentStep === modalSteps.CHOOSE"

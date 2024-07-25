@@ -452,7 +452,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     importBank: {
       selectBank: 'Bank auswählen',
-      modalHeader: 'Aktion auswählen',
+      modalHeader1: 'Aktion auswählen',
+      modalHeader2: 'Wichtiger Hinweis',
       modalOption1: 'Neue Bankkonten importieren',
       modalOption2:
         'Weitere Konten einer bereits importierten Bank hinzufügen (z.B. Tagesgeldkonten und Depots)',

@@ -20,16 +20,19 @@
       border-radius: 8px;
       padding: 10px;
       text-align: left;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       font-size: 14px;
       font-weight: 400;
+    }
+    li:nth-child(2) {
+      padding-top: 16px;
     }
   }
 }
 
 :host {
   mat-form-field {
-    margin-top: 20px;
+    margin-top: 18px;
     margin-bottom: 10px;
   }
   do-messages {
@@ -50,6 +53,7 @@
 
 .mat-dialog-actions > span {
   flex-grow: 1;
+  padding-top: 0;
 }
 
 .btn-back:hover {
@@ -64,7 +68,7 @@
 }
 
 .radio-group {
-
+ margin-bottom: 24px;
   li.active {
     border: 1px solid #657373 !important;
   }
