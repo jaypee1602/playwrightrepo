@@ -36,7 +36,7 @@ export class BankImportModalComponent implements OnInit {
 
   bankOptions = BankOptions;
 
-  selectedBankOption: BankOptions;
+  selectedBankOption = this.bankOptions.NEW;
 
   selectedBankConnection: BankConnectionType;
 
