@@ -87,7 +87,7 @@
         [costCenters2]="costCenters2$ | async"
         (selectRefObject)="onSelectRefObject($event)"
         (isChanged)="handleInfoUnitChangedState($event)"
-        [accounts]="accounts"
+        [accounts]="accounts$ | async"
         (infoUnitWasShared)="handleInfoUnitWasShared()">
       </do-workflow>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
