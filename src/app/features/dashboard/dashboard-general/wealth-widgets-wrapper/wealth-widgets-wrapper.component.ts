@@ -31,31 +31,20 @@ export class WealthWidgetsWrapperComponent implements OnInit {
   }
 
   private fetchWealthWidgets(): void {
-    this.moveableWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
-      this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
-        this.wealthWidgets = response.data.wealthWidgets;
+    this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
+      this.wealthWidgets = response.data.wealthWidgets;
+      this.moveableWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
         if (order.length === 0) {
           const widgetOrder = this.wealthWidgets.map((widget) => widget.unit.id);
-          this.dashboardApiService.setWealthWidgetOrder(widgetOrder);
           this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
         } else {
+          const orderedWidgets = order.map(id => this.wealthWidgets.find(widget => parseInt(widget.unit.id, 10) === id));
+          this.wealthWidgets = orderedWidgets.filter(widget => widget !== undefined);
           const widgetOrder = order.map((id) => id.toString());
           this.dashboardApiService.setWealthWidgetOrder(widgetOrder);
         }
       });
     });
-  }
-
-  private reapplyWiggleEffect(widgetId: string): void {
-    this.cdr.detectChanges();
-    setTimeout(() => {
-      const element = this.el.nativeElement.querySelector(`#widget-${widgetId}`);
-      if (this.isEditMode) {
-        this.renderer.addClass(element, 'wiggle');
-      } else {
-        this.renderer.removeClass(element, 'wiggle');
-      }
-    }, 0);
   }
 
   public onDrop(event: DndDropEvent): void {
@@ -65,12 +54,10 @@ export class WealthWidgetsWrapperComponent implements OnInit {
       event.data,
       ...this.wealthWidgets.slice(index),
     ];
-    this.reapplyWiggleEffect(event.data.unit.id);
   }
 
   public saveLayout(): void {
     const widgetOrder = this.wealthWidgets.map((widget) => widget.unit.id);
-
     this.dashboardApiService.setWealthWidgetOrder(widgetOrder).subscribe(() => {
       this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
     });
