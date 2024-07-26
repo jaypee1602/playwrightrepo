@@ -33,6 +33,7 @@ import { BookingAccountService } from '@app/shared/services/graphql/booking-acco
 import { EntityActions } from '@app/store/entities';
 import { Store } from '@ngrx/store';
 import { Actions, ofType } from '@ngrx/effects';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
 import * as journalEntryActions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
@@ -102,6 +103,11 @@ export class EditBookingDialogComponent implements OnInit {
       .pipe(ofType(journalEntryActions.UpdateJournalEntriesSuccess))
       .subscribe(({ journalEntries }) => {
         this.selectedDate = journalEntries[0]?.[this.editBookingDialogData?.dateType];
+      });
+    this.actions$
+      .pipe(ofType(paymentActions.UpdateScheduledPaymentInstanceSuccess))
+      .subscribe(({ paymentInstances }) => {
+        this.selectedDate = paymentInstances[0].journalEntries[0]?.[this.editBookingDialogData?.dateType];
       });
     if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
       this.loadPaymentInstances();
