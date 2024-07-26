@@ -55,9 +55,9 @@ export class BookingsReviewComponent implements OnInit {
 
   public groupedYearsGraphqlFiltered: string[] = [];
 
-  public YearsDropDown: string[] = [];
+  public YearsDropDown: number[] = [];
 
-  public selectedYear: string;
+  public selectedYear: number;
 
   public dateType = DateTypes.preliminaryVatReturnDate;
 
@@ -335,7 +335,7 @@ export class BookingsReviewComponent implements OnInit {
       this.filteredJournalEntries = [];
     } else {
       this.filteredJournalEntries = this.filteredJournalEntries.filter(
-        (obj) => obj.date.slice(0, 4) !== year,
+        (obj) => +obj.date.slice(0, 4) !== year,
       );
     }
     if (year) {
@@ -429,7 +429,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   onChangeYear($event: number) {
-    this.selectedYear = $event.toString();
+    this.selectedYear = $event;
     this.getMonths();
   }
 }
