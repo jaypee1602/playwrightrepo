@@ -303,7 +303,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]) {
     this.review.emit(journalEntries);
-    if (journalEntries?.[0].paymentInstanceId) {
+    if (journalEntries?.[0]?.paymentInstanceId) {
       this.loadPaymentInstances();
     }
   }
