@@ -18,3 +18,4 @@
 - fix: booking review: editing a scheduled payment with single payment [WEB-739]
 - fix: switching years on the review sends an invalid graphql request [WEB-761]
 - fix: workflow accounts issue [hotfix/WEB-601]
+- fix: booking review: manual bookings can't be set to 'reviewed' [WEB-752]
