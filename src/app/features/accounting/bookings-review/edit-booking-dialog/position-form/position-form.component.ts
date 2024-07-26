@@ -158,7 +158,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         this.positions.map((position) => {
           return this.positionService.createPositionFormGroup(
             position,
-            this.taxAccountGroupType[informationUnit.category],
+            this.taxAccountGroupType[informationUnit?.category],
           );
         }),
       ),
