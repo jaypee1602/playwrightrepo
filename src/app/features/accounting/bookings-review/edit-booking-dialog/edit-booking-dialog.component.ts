@@ -155,7 +155,7 @@ export class EditBookingDialogComponent implements OnInit {
 
   loadPaymentInstances() {
     this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(
-      this.editBookingDialogData.journalEntry?.paymentInstance.documentId,
+      this.editBookingDialogData?.journalEntry?.paymentInstance?.documentId || null,
       [
         PaymentInstanceStatusString.PAYMENT_APPROVED,
         PaymentInstanceStatusString.IN_PAYMENT,
@@ -302,13 +302,10 @@ export class EditBookingDialogComponent implements OnInit {
   }
 
   public onReview(journalEntries: JournalEntry[]) {
-    this.paymentInstanceGraphqlService
-      .toggleReviewStatus([journalEntries[0].paymentInstanceId.toString()])
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        this.loadPaymentInstances();
-        this.review.emit(journalEntries);
-      });
+    this.review.emit(journalEntries);
+    if (journalEntries?.[0].paymentInstanceId) {
+      this.loadPaymentInstances();
+    }
   }
 
   public onNext(id: number): void {
