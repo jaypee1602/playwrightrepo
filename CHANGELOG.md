@@ -14,7 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.39.0] - 2024-07-29
+## [3.40.0] - 2024-07-29
+### Added
+feat: show bank name in action item and update modal [WEB-702]
+
+## [3.39.0] - 2024-07-29g
 ### Fixed
 - fix: switching years on the review sends an invalid graphql request [WEB-761]
 - fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
