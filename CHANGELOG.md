@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Added 
 - feat: dashboard: remove "überfällig" numbers [WEB-699]
+- feat: dashboard: fin assets iteration [WEB-584] 
 
 ## [3.38.2] - 2024-07-11
 ### Fixed

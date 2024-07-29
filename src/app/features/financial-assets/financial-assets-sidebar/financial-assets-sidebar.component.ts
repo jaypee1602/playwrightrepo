@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
@@ -42,6 +51,10 @@ import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
   ],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
+  @ViewChild('acquisitionDateInput') acquisitionDateInput: ElementRef;
+
+  @ViewChild('acquisitionLocationInput') acquisitionLocationInput: ElementRef;
+
   profilePictureUrl: SafeUrl;
 
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
@@ -138,6 +151,23 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     });
     this.listenToActions();
     this.listenToActionSuccess();
+  }
+
+  public focusInputField(focusField: string): void {
+    switch (focusField) {
+      case 'acquisitionDate':
+        if (this.acquisitionDateInput) {
+          this.acquisitionDateInput.nativeElement.focus();
+        }
+        break;
+      case 'acquisitionLocation':
+        if (this.acquisitionLocationInput) {
+          this.acquisitionLocationInput.nativeElement.focus();
+        }
+        break;
+      default:
+        break;
+    }
   }
 
   listenToActionSuccess(): void {

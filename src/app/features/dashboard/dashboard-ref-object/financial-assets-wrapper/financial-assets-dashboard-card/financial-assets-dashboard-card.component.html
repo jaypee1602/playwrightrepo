@@ -1,54 +1,92 @@
-<div *ngIf="financialAsset" class="financial-asset-dashboard-card">
-  <button mat-button
-          disableRipple
-          [routerLink]="['/', routesList.documents, 'all_categories']"
-          [queryParams]="{financialAssetId: financialAsset.id}"
-          class="open-upload-dialog-btn open-upload-dialog-btn-rounded">
-    <i class="mi-document"></i>
-  </button>
+<div *ngIf="_financialAsset" class="financial-asset-dashboard-card">
+
   <div class="asset-header">
     <div class="img-wrapper">
       <img
         class="asset-img"
-        src="assets/images/financial-assets/{{financialAsset.type}}.svg"
-        [alt]="formatFinancialAssetName(financialAsset.type)"
+        src="assets/images/financial-assets/{{_financialAsset.type}}.svg"
+        [alt]="formatFinancialAssetName(_financialAsset.type)"
       >
     </div>
     <div class="titles">
-      <h5>{{ formatFinancialAssetName(financialAsset.type) }}</h5>
-      <h3>{{ financialAsset.name }}</h3>
+      <h3>{{ _financialAsset.name }}</h3>
+      <h5>
+        <ng-container *ngIf="_financialAsset.acquisitionLocation !== null && _financialAsset.acquisitionLocation !== ''; else addLocation">
+          {{ _financialAsset.acquisitionLocation }}
+        </ng-container>
+        <ng-template #addLocation>
+          <a
+          [routerLink]="['/financial-assets/active']"
+          [queryParams]="{ assetId: _financialAsset.id, focusField: 'acquisitionLocation' }"
+          translate>financialAssets.addLocation</a>
+        </ng-template>
+      </h5>
     </div>
+    <button mat-button
+      disableRipple
+      [routerLink]="['/', routesList.documents, 'all_categories']"
+      [queryParams]="{financialAssetId: _financialAsset.id}"
+      class="open-upload-dialog-btn open-upload-dialog-btn-rounded">
+      <i class="mi-document"></i>
+    </button>
   </div>
 
   <div
-    *ngIf="financialAsset.imageURL"
+    *ngIf="_financialAsset.imageURL"
     class="financial-avatar"
-    [style.background-image]="'url('+financialAsset.imageURL+')'">
+    [style.background-image]="'url('+_financialAsset.imageURL+')'">
   </div>
   <div
-    *ngIf="!financialAsset.imageURL"
+    *ngIf="!_financialAsset.imageURL"
     class="avatar-placeholder">
-    <i class="mi-image"></i>
-    <p translate>financialAssets.imagePlaceHolder</p>
+    <img
+      src="assets/images/financial-assets/IMG_PLACEHOLDER.svg"
+      alt="financial-asset-placeholder"
+    >
   </div>
 
   <div class="market">
     <span class="market-name" translate>financialAssets.currentMarketValue</span>
-    <span class="market-value">{{ financialAsset.marketValue | localizedCurrency }}</span>
+    <div class="values">
+      <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
+      <div class="market-value_difference">
+        <div class="difference_numbers" [ngClass]="
+          {
+            'negative': growthRate < 0,
+            'positive': growthRate > 0,
+            'neutral': growthRate === 0
+          }">
+          <i [ngClass]="{
+            'mi-arrow-right-up': growthRate > 0,
+            'mi-arrow-right-down': growthRate < 0,
+            'mi-arrow-right': growthRate === 0}"></i>
+          <span class="growthRate">{{growthRate}}%</span>
+          <span class="separator">|</span>
+          <span
+            class="item-value"
+            calculateIncreaseValue>
+            {{ calculateIncreaseValue(_financialAsset.marketValue, _financialAsset.acquisitionValue) | localizedCurrency }}
+          </span>
+          <span class="label" translate>financialAssets.performance</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="asset-content">
-    <div class="content-item">
-      <span class="item-name" translate>financialAssets.purchasePrice</span>
-      <span class="item-value">{{ financialAsset.acquisitionValue | localizedCurrency }}</span>
-    </div>
-    <div class="content-item">
-      <span class="item-name" translate>financialAssets.increaseInValue</span>
-      <span
-        class="item-value"
-        [ngClass]="{'color-danger': calculateIncreaseValue(financialAsset.marketValue, financialAsset.acquisitionValue) < 0}"
-        calculateIncreaseValue
-      >{{ calculateIncreaseValue(financialAsset.marketValue, financialAsset.acquisitionValue) | localizedCurrency }}</span>
-    </div>
+      <div class="item-value-wrapper">
+        <span class="item-name" translate>financialAssets.purchasePrice</span>
+        <span class="item-value">{{ _financialAsset.acquisitionValue | localizedCurrency }}</span>
+      </div>
+      <ng-container *ngIf="_financialAsset.acquisitionDate; else addPurchaseDate">
+        <span class="item-sub"><span translate>financialAssets.purchaseDate</span>: {{ _financialAsset.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+      </ng-container>
+      <ng-template #addPurchaseDate>
+        <span class="item-sub">
+          <a [routerLink]="['/financial-assets/active']"
+          [queryParams]="{ assetId: _financialAsset.id, focusField: 'acquisitionDate' }"
+          translate>financialAssets.addPurchaseDate</a>
+        </span>
+      </ng-template>
   </div>
 </div>

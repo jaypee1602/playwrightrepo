@@ -24,7 +24,7 @@
 
       <div class="asset-blocks-wrapper">
         <div *ngFor="let asset of financialAssetTypes"
-            class="asset-type-block" 
+            class="asset-type-block"
             [ngClass]="{'selected': selectedAssetType === asset.type}"
             (click)="changeAssetType(asset.type)"
         >
@@ -66,9 +66,10 @@
         </mat-form-field>
         
 
-        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+        <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
           <mat-label>{{ 'financialAssets.purchaseDate' | translate }}</mat-label>
           <input
+            #acquisitionDateInput
             matInput
             [matDatepicker]="acquisitionDatePicker"
             formControlName="acquisitionDate"
@@ -96,7 +97,7 @@
 
         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
           <mat-label>{{ 'financialAssets.location' | translate }}</mat-label>
-          <input matInput formControlName="acquisitionLocation">
+          <input #acquisitionLocationInput matInput formControlName="acquisitionLocation">
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
