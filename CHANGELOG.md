@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking review: editing a scheduled payment with single payment [WEB-739]
 - fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
 - fix: editing JE in booking review leads to wrong date tabs [WEB-638]
+- fix: workflow: empty page after completion the last document on 2nd page and afterwards [WEB-742]
 
 ### Added 
 - feat: dashboard: remove "überfällig" numbers [WEB-699]
