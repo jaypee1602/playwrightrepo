@@ -19,7 +19,6 @@
           <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-3' : 'col-sm-4'">
             <do-tax-accounts-select
               formControlName="taxType"
-              [formControlName]="'taxType'"
               [formGroup]="formGroup"
               [label]="('journalEntry.vat' | translate) + '%'"
               [refObjectType]="refObjectType"
