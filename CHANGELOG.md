@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
 - fix: fin assets: decimal point interpreted as comma [WEB-59]
 - fix: booking review: editing a scheduled payment with single payment [WEB-739]
+- fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
 
 ### Added 
 - feat: dashboard: remove "überfällig" numbers [WEB-699]
