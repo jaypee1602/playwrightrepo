@@ -18,7 +18,5 @@ export interface SidebarCountedInformationUnits {
 
 export interface SidebarUnpaidAmountsByBookingAccountType {
   creditorsTotalAmount: number;
-  creditorsOverdueAmount: number;
   debtorsTotalAmount: number;
-  debtorsOverdueAmount: number;
 }
