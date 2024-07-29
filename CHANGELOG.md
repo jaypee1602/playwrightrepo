@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.38.3] - 2024-07-29
 ### Fixed
 - fix: switching years on the review sends an invalid graphql request [WEB-761]
+- fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
 
 
 ## [3.38.2] - 2024-07-11
