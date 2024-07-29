@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.38.3] - 2024-07-29
+### Fixed
+- fix: switching years on the review sends an invalid graphql request [WEB-761]
+
+
 ## [3.38.2] - 2024-07-11
 ### Fixed
 - fix: bank wizard issues [WEB-595-fix]

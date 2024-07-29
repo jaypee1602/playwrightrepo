@@ -21,7 +21,7 @@
         (dateTypeChange)="selectDateType($event)">
       </do-date-types>
         <do-year-slider
-          [activeYear]="+selectedYear"
+          [activeYear]="selectedYear"
           [isPrevBtnDisabled]="this.YearsDropDown[0] === selectedYear"
           [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] === selectedYear"
           (changeYear)="onChangeYear($event)">
