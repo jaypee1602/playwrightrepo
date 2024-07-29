@@ -207,30 +207,42 @@ export class PositionService {
     return [value ?? defaultValue];
   }
 
-  public createPositionFormGroup(position?: any, taxGroupType?: TaxAccountGroupType): FormGroup {
+  public createFormGroup(
+    position?: any,
+    isManualBooking: boolean = false,
+    taxGroupType?: TaxAccountGroupType,
+  ): FormGroup {
     return this.formBuilder.group({
+      belegfeld2: this.createFormControl(position?.belegfeld2, ''),
+      betrag: this.createFormControl(position?.betrag, isManualBooking ? null : 0),
+      bookingDate: this.createFormControl(position?.bookingDate, null),
+      bookingNote: this.createFormControl(position?.bookingNote, ''),
+      costCenter1Id: this.createFormControl(position?.costCenter1Id, null),
+      costCenter2Id: this.createFormControl(position?.costCenter2Id, null),
+      currency: this.createFormControl(position?.currency, 'EUR'),
+      documentDate: this.createFormControl(position?.documentDate, null),
+      gegenKonto: this.createFormControl(position?.gegenKonto, ''),
       id: this.createFormControl(position?.id, null),
-      sourceType: this.createFormControl(position?.sourceType, ''),
+      isRecurring: this.createFormControl(position?.isRecurring, false),
+      konto: this.createFormControl(position?.konto, ''),
+      netto: this.createFormControl(position?.netto, isManualBooking ? null : 0),
       paymentInstanceId: this.createFormControl(position?.paymentInstanceId, null),
+      paymentInstanceType: this.createFormControl(position?.paymentInstanceType, undefined),
+      preliminaryVatReturnDate: this.formBuilder.group({
+        year: this.createFormControl(position?.preliminaryVatReturnDate?.year, null),
+        month: this.createFormControl(position?.preliminaryVatReturnDate?.month, null),
+      }),
+      serviceDateEnd: this.createFormControl(position?.serviceDateEnd, null),
+      serviceDateStart: this.createFormControl(position?.serviceDateStart, null),
+      sourceType: this.createFormControl(position?.sourceType, isManualBooking ? 'MANUAL_BOOKING' : ''),
       taxBookingAccountId: this.createFormControl(
         position?.taxBookingAccountId,
         taxGroupType === TaxAccountGroupType.INCOMING || taxGroupType === TaxAccountGroupType.ALL
           ? TaxAccountType.I_NONE
           : TaxAccountType.O_NONE,
       ),
-      konto: this.createFormControl(position?.konto, ''),
-      gegenKonto: this.createFormControl(position?.gegenKonto, ''),
-      betrag: this.createFormControl(position?.betrag, 0),
-      netto: this.createFormControl(position?.netto, 0),
       ust: this.createFormControl(position?.ust, 0),
       vatType: this.createFormControl(position?.vatType, null),
-      isRecurring: this.createFormControl(position?.isRecurring, false),
-      preliminaryVatReturnDate: this.createPreliminaryVatReturnDateGroup(position),
-      serviceDateStart: this.createFormControl(position?.serviceDateStart, null),
-      serviceDateEnd: this.createFormControl(position?.serviceDateEnd, null),
-      documentDate: this.createFormControl(position?.documentDate, null),
-      bookingNote: this.createFormControl(position?.bookingNote, ''),
-      belegfeld2: this.createFormControl(position?.belegfeld2, ''),
     });
   }
 
@@ -264,7 +276,7 @@ export class PositionService {
   }
 
   public addPosition(formArray: FormArray): void {
-    const newPosition = this.createPositionFormGroup();
+    const newPosition = this.createFormGroup();
     formArray.push(newPosition);
 
     const currentTaxTypes = this.taxTypeSubject.value;

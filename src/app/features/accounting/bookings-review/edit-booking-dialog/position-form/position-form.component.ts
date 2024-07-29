@@ -29,7 +29,6 @@ import {
   Partner,
   PaymentInstance,
   PaymentInstanceStatusString,
-  PaymentInstanceTypes,
   TaxAccountGroupType,
   TaxAccountType,
 } from '@app/shared/models';
@@ -149,6 +148,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   public ngOnInit(): void {
     const { paymentInstances, journalEntry, informationUnit } = this.editBookingDialogData;
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
+    // get positions for Edit form
     this.positions = this.getPositions(journalEntries);
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
     this.setFormPostionForServie(this.form);
@@ -156,20 +156,20 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form = this.formBuilder.group({
       positions: this.formBuilder.array(
         this.positions.map((position) => {
-          return this.positionService.createPositionFormGroup(
+          if (position.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
+            return this.positionService.createFormGroup(position, true);
+          }
+          return this.positionService.createFormGroup(
             position,
+            false,
             this.taxAccountGroupType[informationUnit.category],
           );
         }),
       ),
     });
 
-    if (this.form) {
+    if (this.form && this.informationUnit) {
       this.positionService.setFormPositions(this.form);
-      this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
-        this.isFormStateValid.emit(this.form.valid);
-      });
-
       this.positionService.listenToChangesInFormArray(this.formPositions);
       this.positionService
         .getTaxTypeSubject()
@@ -178,22 +178,29 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
           this.taxTypes$ = this.positionService.getTaxTypeSubject();
           this.canUseVAT$ = this.positionService.getCanUseVATSubject();
         });
+
+      const taxTypeArray = this.positions.map((position) => ({
+        taxRate: position.taxType,
+        vatType: position.vatType,
+      }));
+
+      this.positionService.setTaxTypeSubject(taxTypeArray);
+
+      this.taxAccountsType = TaxAccountType;
+      if (informationUnit?.category) {
+        this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(
+          informationUnit.category,
+        );
+        this.isReversed =
+          informationUnit.category === Categories.REVENUE_CONTRACT ||
+          informationUnit.category === Categories.OUTGOING_INVOICE;
+      }
     }
 
-    const taxTypeArray = this.positions.map((position) => ({
-      taxRate: position.taxType,
-      vatType: position.vatType,
-    }));
+    this.form.statusChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.isFormStateValid.emit(this.form.valid);
+    });
 
-    this.positionService.setTaxTypeSubject(taxTypeArray);
-
-    this.taxAccountsType = TaxAccountType;
-    if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
-      this.isReversed =
-        informationUnit.category === Categories.REVENUE_CONTRACT ||
-        informationUnit.category === Categories.OUTGOING_INVOICE;
-    }
     this.currency = this.positions[0]?.currency;
     this.documentDate = this.positions[0]?.documentDate;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
@@ -328,10 +335,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
             if (journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING) {
               return true;
             }
-            if (journalEntry.paymentInstanceType === PaymentInstanceTypes.REGULAR) {
-              return true;
-            }
-            // if type is scheduled
+
+            // if date type is preliminaryVatReturnDate: date format is yyyy-MM
             if (this.editBookingDialogData.dateType === DateTypes.preliminaryVatReturnDate) {
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-expect-error

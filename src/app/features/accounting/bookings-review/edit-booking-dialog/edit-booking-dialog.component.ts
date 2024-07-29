@@ -32,6 +32,9 @@ import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/paym
 import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { EntityActions } from '@app/store/entities';
 import { Store } from '@ngrx/store';
+import { Actions, ofType } from '@ngrx/effects';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import * as journalEntryActions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { PositionFormComponent } from './position-form/position-form.component';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
@@ -91,10 +94,21 @@ export class EditBookingDialogComponent implements OnInit {
     private informationUnitsApiService: InformationUnitsApiService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private store: Store<State>,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
     this.selectedDate = this.editBookingDialogData?.journalEntry?.[this.editBookingDialogData?.dateType];
+    this.actions$
+      .pipe(ofType(journalEntryActions.UpdateJournalEntriesSuccess))
+      .subscribe(({ journalEntries }) => {
+        this.selectedDate = journalEntries[0]?.[this.editBookingDialogData?.dateType];
+      });
+    this.actions$
+      .pipe(ofType(paymentActions.UpdateScheduledPaymentInstanceSuccess))
+      .subscribe(({ paymentInstances }) => {
+        this.selectedDate = paymentInstances[0].journalEntries[0]?.[this.editBookingDialogData?.dateType];
+      });
     if (this.editBookingDialogData.journalEntry?.paymentInstance?.documentId) {
       this.loadPaymentInstances();
       this.infoUnitFacadeService.loadInfoUnitById(
@@ -171,7 +185,6 @@ export class EditBookingDialogComponent implements OnInit {
 
   public onSave(): void {
     const { informationUnit, journalEntry, paymentInstances } = this.editBookingDialogData;
-    this.selectedDate = undefined;
     if (this.isEditJornalEntries) {
       this.handlePositions();
       this.isEditJornalEntries = false;

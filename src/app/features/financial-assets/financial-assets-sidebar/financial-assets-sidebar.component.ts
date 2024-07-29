@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
@@ -10,7 +19,7 @@ import {
 } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { ConfirmDialogService, NotificationService } from '@app/shared/services/local';
+import { ConfirmDialogService, LanguageService, NotificationService } from '@app/shared/services/local';
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -42,6 +51,10 @@ import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
   ],
 })
 export class FinancialAssetsSidebarComponent implements OnInit {
+  @ViewChild('acquisitionDateInput') acquisitionDateInput: ElementRef;
+
+  @ViewChild('acquisitionLocationInput') acquisitionLocationInput: ElementRef;
+
   profilePictureUrl: SafeUrl;
 
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
@@ -53,7 +66,6 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   public readonly limitInputMinValue = -LIMIT_INPUT_MAX_VALUE;
 
   @Input() set activeFinancialAsset(asset: FinancialAsset) {
-    this.selectedAsset = asset;
     this.selectedAssetType = asset?.type || null;
 
     if (!this.uploading) {
@@ -79,6 +91,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
       this.resetForm();
       this.isMarketValueManuallyChanged = false;
     }
+    this.selectedAsset = asset;
   }
 
   @Output() private clearSelectAsset = new EventEmitter();
@@ -121,6 +134,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     private translateService: TranslateService,
     private dialog: MatDialog,
     private sanitizer: DomSanitizer,
+    private languageService: LanguageService,
     private iso8601DatePipe: Iso8601DatePipe,
   ) {}
 
@@ -137,6 +151,23 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     });
     this.listenToActions();
     this.listenToActionSuccess();
+  }
+
+  public focusInputField(focusField: string): void {
+    switch (focusField) {
+      case 'acquisitionDate':
+        if (this.acquisitionDateInput) {
+          this.acquisitionDateInput.nativeElement.focus();
+        }
+        break;
+      case 'acquisitionLocation':
+        if (this.acquisitionLocationInput) {
+          this.acquisitionLocationInput.nativeElement.focus();
+        }
+        break;
+      default:
+        break;
+    }
   }
 
   listenToActionSuccess(): void {
@@ -276,13 +307,13 @@ export class FinancialAssetsSidebarComponent implements OnInit {
     }
     if (this.selectedAsset) {
       this.financialAssetsFacadeService.updateFinancialAsset(
-        this.financialAssetForm.value,
+        this.getFormattedFinAssetFormValue(),
         this.financialAssetForm.get('refObjectId').value,
         this.selectedAsset.id,
       );
     } else {
       this.financialAssetsFacadeService.createFinancialAsset(
-        this.financialAssetForm.value,
+        this.getFormattedFinAssetFormValue(),
         this.financialAssetForm.get('refObjectId').value,
       );
     }
@@ -377,6 +408,18 @@ export class FinancialAssetsSidebarComponent implements OnInit {
           }
         });
     }
+  }
+
+  private getFormattedFinAssetFormValue() {
+    return {
+      ...this.financialAssetForm.value,
+      marketValue: this.languageService.transformNumberBasedOnLang(
+        this.financialAssetForm.get('marketValue').value,
+      ),
+      acquisitionValue: this.languageService.transformNumberBasedOnLang(
+        this.financialAssetForm.get('acquisitionValue').value,
+      ),
+    };
   }
 
   protected readonly datetime = datetime;
