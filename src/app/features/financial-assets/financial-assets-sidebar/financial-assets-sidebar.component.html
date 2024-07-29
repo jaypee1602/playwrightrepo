@@ -51,13 +51,20 @@
         >
         </do-ref-object-select-container>
 
-        <do-number-input
-          formControlName="acquisitionValue"
-          (input)="acquisitionValueInput($event)"
-          class="full-width-field"
-          label="{{'financialAssets.purchasePriceEur' | translate}}*"
-          [decimal]="true"
-        ></do-number-input>
+        <mat-form-field class="styled-field full-width" appearance="outline">
+          <mat-label>{{ 'financialAssets.purchasePriceEur' | translate }}</mat-label>
+          <input
+            matInput
+            doRestrictInput
+            [initialValue]="selectedAsset?.acquisitionValue"
+            [maxValue]="limitInputMaxValue"
+            [minValue]="limitInputMinValue"
+            type="text"
+            (input)="acquisitionValueInput($event)"
+            formControlName="acquisitionValue"
+          >
+        </mat-form-field>
+        
 
         <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
           <mat-label>{{ 'financialAssets.purchaseDate' | translate }}</mat-label>
@@ -76,7 +83,7 @@
           <input
             matInput
             doRestrictInput
-            maxInputValue
+            [initialValue]="selectedAsset?.marketValue"
             [maxValue]="limitInputMaxValue"
             [minValue]="limitInputMinValue"
             type="text"

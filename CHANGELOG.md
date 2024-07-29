@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: switching years on the review sends an invalid graphql request [WEB-761]
 - fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
+- fix: fin assets: decimal point interpreted as comma [WEB-59]
 
 ### Added 
 - feat: dashboard: remove "überfällig" numbers [WEB-699]
