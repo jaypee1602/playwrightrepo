@@ -357,7 +357,7 @@ export class EditBookingDialogComponent implements OnInit {
       this.journalEntryFacadeService.updateJournalEntries(journalEntriesToUpdate);
       this.editBookingDialogData = {
         ...this.editBookingDialogData,
-        journalEntry: journalEntries[0],
+        journalEntry: journalEntriesToUpdate[0],
       };
     } else if (journalEntriesToCreate.length) {
       this.journalEntryFacadeService.createJournalEntriesByInfoUnitId(
