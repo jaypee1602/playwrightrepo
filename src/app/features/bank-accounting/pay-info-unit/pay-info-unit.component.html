@@ -17,7 +17,7 @@
       <h5 translate>basicEntities.confirmingPapers</h5>
 
       <mat-spinner
-        *ngIf="isLoadingPaymentInstances$ | async"
+        *ngIf="(isLoadingPartners$ | async) || (isLoadingPaymentInstances$ | async)"
         [diameter]="40"
         class="centered-spinner"
       ></mat-spinner>
