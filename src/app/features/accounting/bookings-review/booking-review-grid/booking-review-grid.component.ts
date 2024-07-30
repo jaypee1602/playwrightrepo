@@ -73,12 +73,15 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
+  private sortedJournalEntriesData: JournalEntry[] = [];
+
   public ngOnInit(): void {
     this.journalEntryStatus = JournalEntryStatus;
     this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
     this.selection = new SelectionModel<JournalEntry>(true, []);
-    this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData.journalEntries);
+    this.sortedJournalEntriesData = this.sortJournalEntriesByPaymentInstanceId();
+    this.dataSource = new MatTableDataSource<JournalEntry>(this.sortedJournalEntriesData);
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -91,6 +94,34 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
         ),
       );
     }
+  }
+
+  private sortJournalEntriesByPaymentInstanceId(): JournalEntry[] {
+    return this.bookingReviewTableData.journalEntries.slice().sort((a, b) => {
+      // Push null ids to the end
+      if (a.paymentInstanceId === null) {
+        return 1;
+      }
+      if (b.paymentInstanceId === null) {
+        return -1;
+      }
+
+      // Compare ids numerically
+      const paymentInstanceIdsComparison = Number(a.paymentInstanceId) - Number(b.paymentInstanceId);
+      if (paymentInstanceIdsComparison !== 0) {
+        return paymentInstanceIdsComparison;
+      }
+
+      // If ids are the same, prioritize sourceType 'UPV'
+      if (a.sourceType === JournalEntrySourceType.UPV && b.sourceType !== JournalEntrySourceType.UPV) {
+        return -1;
+      }
+      if (a.sourceType !== JournalEntrySourceType.UPV && b.sourceType === JournalEntrySourceType.UPV) {
+        return 1;
+      }
+
+      return 0; // Otherwise, keep the original order
+    });
   }
 
   public toggle(row: JournalEntry): void {
@@ -167,8 +198,6 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
       return false;
     }
 
-    return (
-      this.bookingReviewTableData.journalEntries[i - 1].paymentInstanceId === journalEntry.paymentInstanceId
-    );
+    return this.sortedJournalEntriesData[i - 1].paymentInstanceId === journalEntry.paymentInstanceId;
   }
 }
