@@ -20,6 +20,7 @@
 - fix: workflow accounts issue [hotfix/WEB-601]
 - fix: booking review: manual bookings can't be set to 'reviewed' [WEB-752]
 - fix: payments page broken due to missing partner data [WEB-762]
+- fix: bank update: incorrect redirect URL handling based on API response [WEB-776]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
