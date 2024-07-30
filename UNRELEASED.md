@@ -22,3 +22,4 @@
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
+- fix: booking review: manual bookings are grouped in one checkbox [WEB-778]
