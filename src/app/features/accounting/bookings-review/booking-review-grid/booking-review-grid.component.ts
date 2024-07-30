@@ -153,7 +153,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   }
 
   isPrevSame(i, journalEntry) {
-    if (i === 0) {
+    if (i === 0 || !journalEntry?.paymentAccountId) {
       return false;
     }
 
