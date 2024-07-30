@@ -34,7 +34,7 @@ export class ActionItemsEffects {
         ofType(ActionItemsActions.ActionItemsTriggerBankLoginSuccess),
         tap(({ webFormUri }) => {
           if (webFormUri) {
-            this.finApiService.redirectToWebForm(webFormUri, true);
+            this.finApiService.redirectToWebForm(webFormUri);
           }
         }),
       ),
