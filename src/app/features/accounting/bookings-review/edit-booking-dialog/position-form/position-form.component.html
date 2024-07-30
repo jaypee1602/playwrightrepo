@@ -14,7 +14,7 @@
         <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
           <button mat-raised-button
           type="button"
-          [disabled]="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED"
+          [disabled]="isDeleteDisabled()"
           (click)="onRemovePosition(position, i)"
         >
             <i class="mi-delete"></i>
