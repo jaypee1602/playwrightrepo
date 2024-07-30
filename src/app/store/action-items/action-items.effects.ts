@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ActionItemsApiService } from '@app/shared/services/api';
-import { BankUpdateWizardService } from '@app/shared/services/local';
+import { BankUpdateWizardService, FinApiService } from '@app/shared/services/local';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { ActionItemsActions } from './action-items.actions';
@@ -34,7 +34,7 @@ export class ActionItemsEffects {
         ofType(ActionItemsActions.ActionItemsTriggerBankLoginSuccess),
         tap(({ webFormUri }) => {
           if (webFormUri) {
-            window.location.href = webFormUri;
+            this.finApiService.redirectToWebForm(webFormUri, true);
           }
         }),
       ),
@@ -57,5 +57,6 @@ export class ActionItemsEffects {
     private actions$: Actions,
     private actionItemsApiService: ActionItemsApiService,
     private bankWizardService: BankUpdateWizardService,
+    private finApiService: FinApiService,
   ) {}
 }
