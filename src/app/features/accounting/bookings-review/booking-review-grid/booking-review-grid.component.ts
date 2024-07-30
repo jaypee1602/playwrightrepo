@@ -12,7 +12,13 @@ import {
 import { MatTableDataSource } from '@angular/material/table';
 import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
-import { DateTypes, JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/shared/models';
+import {
+  DateTypes,
+  JournalEntry,
+  JournalEntrySourceType,
+  JournalEntryStatus,
+  PaymentInstanceTypes,
+} from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -153,7 +159,11 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   }
 
   isPrevSame(i, journalEntry) {
-    if (i === 0 || !journalEntry?.paymentAccountId) {
+    if (
+      i === 0 ||
+      journalEntry?.sourceType === JournalEntrySourceType.MANUAL_BOOKING ||
+      journalEntry?.sourceType === JournalEntrySourceType.TX_ASSIGN
+    ) {
       return false;
     }
 
