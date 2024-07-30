@@ -19,3 +19,6 @@
 - fix: switching years on the review sends an invalid graphql request [WEB-761]
 - fix: workflow accounts issue [hotfix/WEB-601]
 - fix: booking review: manual bookings can't be set to 'reviewed' [WEB-752]
+
+## Hotfix
+- hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
