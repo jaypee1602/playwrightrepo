@@ -93,14 +93,12 @@ export class TransactionAssignDialogComponent implements OnInit {
     const vatType = this.formGroup.get('vatType').value ?? 'VAT_100';
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
-    this.canUseVAT =
-      tax &&
-      tax !== TaxAccountType.I_NONE &&
-      tax !== TaxAccountType.O_NONE &&
-      tax !== TaxAccountType.IO &&
-      tax !== TaxAccountType.O0 &&
-      tax !== TaxAccountType.RC19 &&
-      tax !== TaxAccountType.RC7;
+    this.canUseVAT = !(
+      tax === TaxAccountType.I_NONE ||
+      tax === TaxAccountType.O0 ||
+      tax === TaxAccountType.IO ||
+      tax === TaxAccountType.O_NONE
+    );
 
     this.taxTypesSubject.next({
       taxRate: tax,
