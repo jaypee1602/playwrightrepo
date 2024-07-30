@@ -40,7 +40,7 @@ export class SocketService {
     this.rxStompService.watch('/user/queue/webForm').subscribe((message: Message) => {
       try {
         const response: { webFormUrl: string } = JSON.parse(message.body);
-        this.finApiService.redirectToWebForm(response.webFormUrl, true);
+        this.finApiService.redirectToWebForm(response.webFormUrl);
       } catch {
         throwError(() => "Response body isn't Json type");
       }
