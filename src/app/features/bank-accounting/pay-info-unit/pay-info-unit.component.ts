@@ -52,6 +52,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   isLoadingBankData: boolean;
 
+  public isLoadingPartners$ = this.partnerService.isLoading$;
+
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
   selectedPaymentInstances: PaymentInstance[] = [];
@@ -94,7 +96,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
     this.onLoadingBankData();
     this.getBankAccounts();
-    this.getPaymentInstancesSortedByDueDate();
+    this.partnerService.partners$.pipe(untilDestroyed(this)).subscribe((partners: Partner[]) => {
+      if (partners?.length) {
+        this.getPaymentInstancesSortedByDueDate();
+      }
+    });
     this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.isLoadingPaymentProcess$ = this.store.select(getIsLoadingPaymentProcess); // move to facade service
     // check if it work
