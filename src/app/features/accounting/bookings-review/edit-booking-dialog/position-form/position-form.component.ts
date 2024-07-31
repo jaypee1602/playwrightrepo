@@ -375,4 +375,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       }
     });
   }
+
+  isDeleteDisabled() {
+    return this.positions.some((position) => position.sourceType === JournalEntrySourceType.MATCHING);
+  }
 }
