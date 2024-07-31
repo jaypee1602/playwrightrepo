@@ -14,7 +14,7 @@
         <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
           <button mat-raised-button
           type="button"
-          [disabled]="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED"
+          [disabled]="isDeleteDisabled()"
           (click)="onRemovePosition(position, i)"
         >
             <i class="mi-delete"></i>
@@ -133,15 +133,14 @@
                     formControlName="netto"
                     [decimal]="true"
                     required
-                    [disabled]="isSourceTypeMatching(i)"
-                    (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)">
+                    [disabled]="isSourceTypeMatching(i)">
                   </do-number-input>
                 </div>
               </ng-container>
             </div>
           </div>
           <div
-            *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls)"
+            *ngIf="showBruttoSumUpError(form?.controls?.positions?.controls[i]?.controls) && sourceType !== sourceTypes.MANUAL_BOOKING"
             class="col-sm-10 mb-3">
             <div class="row no-gutters">
               <div class="brutto-calculation-error">

@@ -16,7 +16,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.40.0] - 2024-07-29
 ### Added
-feat: show bank name in action item and update modal [WEB-702]
+- feat: show bank name in action item and update modal [WEB-702]
+
+### Fixed
+- fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
+- fix: transaction assign: support RC VAT % for for companies/real estate [WEB-777]
+- fix: booking review: edit form is hidden for manual bookings [WEB-631]
+- fix: booking review: manual bookings are grouped in one checkbox [WEB-778]
 
 ## [3.39.0] - 2024-07-29g
 ### Fixed

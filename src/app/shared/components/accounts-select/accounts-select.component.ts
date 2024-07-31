@@ -168,7 +168,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
         this.filteredOptionsSubject$.next(this._initAccounts);
       }
     }
-    if (changes.taxTypes?.previousValue !== changes.taxTypes?.currentValue) {
+    if (changes.taxTypes?.previousValue !== changes.taxTypes?.currentValue && this.taxTypes != null) {
       this.applyTaxTypeFilter(changes.taxTypes.currentValue);
     }
   }
