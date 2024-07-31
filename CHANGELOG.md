@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
+- fix: transaction assign: support RC VAT % for for companies/real estate [WEB-777]
 
 ## [3.39.0] - 2024-07-29g
 ### Fixed
