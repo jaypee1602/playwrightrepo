@@ -33,9 +33,11 @@ export class BookingReviewTagDirective implements OnChanges {
   ) {}
 
   public ngOnChanges(changes: SimpleChanges): void {
-    this.background = this.generateReviewTag(changes?.reviewTag?.currentValue)?.color;
+    if (changes?.reviewTag?.currentValue) {
+      this.background = this.generateReviewTag(changes.reviewTag.currentValue)?.color;
+    }
     if (this.isFullSize) {
-      this.elementRef.nativeElement.innerHTML = this.generateReviewTag(this.reviewTag).label;
+      this.elementRef.nativeElement.innerHTML = this.generateReviewTag(this.reviewTag)?.label;
     }
   }
 
