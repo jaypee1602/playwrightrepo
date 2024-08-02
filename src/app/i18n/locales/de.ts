@@ -125,6 +125,7 @@ export const de = {
     usersRights: 'Nutzerrechte',
     importDatev: 'Import',
     finAssets: 'Vermögenswerte',
+    depot: 'Depotübersicht',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -998,6 +999,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         quotaInfo: 'Quoten-Konfiguration',
       },
+    },
+    depot: {
+      title: 'Depotübersicht',
     },
   },
   actions: {
