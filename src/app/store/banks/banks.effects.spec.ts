@@ -7,6 +7,8 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { BanksEffects } from '@app/store/banks/banks.effects';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { Action } from '@ngrx/store';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('PaymentsEffects', () => {
   let actions$: Observable<Action>;
@@ -16,6 +18,8 @@ describe('PaymentsEffects', () => {
     TestBed.configureTestingModule({
       imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         BanksEffects,
         {
           provide: GeneralApiService,

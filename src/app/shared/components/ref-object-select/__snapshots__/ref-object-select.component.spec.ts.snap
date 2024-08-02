@@ -4,6 +4,7 @@ exports[`RefObjectSelectComponent should match snapshot with known type 1`] = `n
 
 exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 <do-ref-object-select
+  __ngSimpleChanges__={[Function Object]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   selectRefObject={[Function EventEmitter_]}
@@ -13,6 +14,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 
 exports[`RefObjectSelectComponent should see select options 1`] = `
 <do-ref-object-select
+  __ngSimpleChanges__={[Function Object]}
   _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
@@ -48,7 +50,6 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
               aria-required="false"
               class="mat-mdc-select ng-valid ng-touched ng-dirty"
               formcontrolname="refObjectId"
-              ngskiphydration=""
               role="combobox"
               tabindex="0"
             >

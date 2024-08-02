@@ -13,6 +13,8 @@ import { StatusSelectModule } from '@app/shared/components/status-select/status-
 import { RouterModule } from '@angular/router';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { ApolloTestingModule } from 'apollo-angular/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('InfoUnitGridComponent', () => {
   const createComponent = createComponentFactory({
@@ -32,7 +34,7 @@ describe('InfoUnitGridComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
     ],
-    providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    providers: [{ provide: APP_BASE_HREF, useValue: '/' }, provideHttpClient(), provideHttpClientTesting()],
   });
 
   let spectator: Spectator<InfoUnitGridComponent>;
