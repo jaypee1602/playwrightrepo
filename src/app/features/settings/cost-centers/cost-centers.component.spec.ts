@@ -11,6 +11,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { CostCentersComponent } from './cost-centers.component';
 
 describe('CostCentersComponent', () => {
@@ -32,6 +34,7 @@ describe('CostCentersComponent', () => {
         TranslateModule.forRoot(),
         TealUIModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
       declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
     }).compileComponents();
   }));

@@ -3,13 +3,15 @@ import { TestBed } from '@angular/core/testing';
 
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { FormService } from './form.service';
 
 describe('FormService', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
       imports: [ReactiveFormsModule, TranslateModule.forRoot(), SharedTestModule.forRoot()],
-      providers: [FormBuilder],
+      providers: [FormBuilder, provideHttpClient(), provideHttpClientTesting()],
     }),
   );
 

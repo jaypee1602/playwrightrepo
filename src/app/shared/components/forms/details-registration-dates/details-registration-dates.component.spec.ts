@@ -4,13 +4,15 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import * as fromStore from '@app/store';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DetailsRegistrationDatesModule } from './details-registration-dates.module';
 import { DetailsRegistrationDatesComponent } from './details-registration-dates.component';
 
 describe('DetailsRegistrationDatesComponent', () => {
   const createComponent = createComponentFactory({
     component: DetailsRegistrationDatesComponent,
-    providers: [FormService],
+    providers: [FormService, provideHttpClient(), provideHttpClientTesting()],
     imports: [
       DetailsRegistrationDatesModule,
       SharedTestModule.forRoot(),

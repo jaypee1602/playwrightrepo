@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.41.0] - 2024-07-29
+### Dependency updates
+- update: npm packages
+- update: angular 18
+- update: material 18
+
 ## [3.40.0] - 2024-07-29
 ### Added
 - feat: show bank name in action item and update modal [WEB-702]

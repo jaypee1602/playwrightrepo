@@ -46,7 +46,6 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               aria-invalid="false"
               aria-required="false"
               class="mat-mdc-select mat-mdc-select-empty"
-              ngskiphydration=""
               role="combobox"
               tabindex="0"
             >
@@ -254,7 +253,6 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               aria-invalid="false"
               aria-required="false"
               class="mat-mdc-select"
-              ngskiphydration=""
               role="combobox"
               tabindex="0"
             >

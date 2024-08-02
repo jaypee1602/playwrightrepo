@@ -350,8 +350,8 @@ export class FormService {
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
-      const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
-      const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
+      const creditBookingAccountId = isReversed ? gegenKonto : (partner?.bookingAccountId ?? gegenKonto);
+      const debitBookingAccountId = isReversed ? (partner?.bookingAccountId ?? konto) : konto;
       const isReverseChargeBooking =
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
@@ -868,8 +868,8 @@ export class FormService {
     const isReversed =
       infonUnit?.category === Categories.REVENUE_CONTRACT ||
       infonUnit?.category === Categories.OUTGOING_INVOICE;
-    const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
-    const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
+    const creditBookingAccountId = isReversed ? gegenKonto : (partner?.bookingAccountId ?? gegenKonto);
+    const debitBookingAccountId = isReversed ? (partner?.bookingAccountId ?? konto) : konto;
     const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(position.preliminaryVatReturnDate);
     const currentVat =
       position?.vatType === 'QUOTA'

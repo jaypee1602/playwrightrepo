@@ -1,4 +1,5 @@
 const jestPresetAngularSerializers = require('jest-preset-angular/build/serializers')
+const esModules = ['@stomp', 'jest-preset-angular'].join('|');
 
 module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],

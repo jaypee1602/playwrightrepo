@@ -4,6 +4,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UpsertCashBookDialogComponent } from './upsert-cash-book-dialog.component';
 import { CashBookFieldsComponent } from '../cash-book-fields/cash-book-fields.component';
 
@@ -20,6 +22,7 @@ describe('CreateCashBookDialogComponent', () => {
         TranslateModule.forRoot(),
         RefObjectSelectModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

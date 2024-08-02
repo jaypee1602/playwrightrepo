@@ -6,7 +6,6 @@ import { CommonModule } from '@angular/common';
 import { StoreModule } from '@ngrx/store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 import { EffectsModule } from '@ngrx/effects';
-import { HttpClientModule } from '@angular/common/http';
 import { CustomTranslateLoader } from '../i18n/custom-translate-loader';
 import { PaginatorI18n } from '../i18n/paginator-i18n';
 import { environment } from '../../environments/environment';
@@ -26,7 +25,6 @@ if (environment.production) {
   declarations: [],
   imports: [
     CommonModule,
-    HttpClientModule,
     StoreModule.forRoot(fromStore.reducers, {
       metaReducers: fromStore.metaReducers,
     }),

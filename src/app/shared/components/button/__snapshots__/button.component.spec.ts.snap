@@ -37,7 +37,7 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
   translate={[Function _TranslateService]}
 >
   <button
-    class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base"
+    class="mat-mdc-tooltip-trigger mdc-icon-button mat-mdc-icon-button mat-primary _mat-animation-noopable mat-mdc-button-base mat-mdc-button-disabled"
     disabled="true"
     mat-icon-button=""
     mat-ripple-loader-centered=""

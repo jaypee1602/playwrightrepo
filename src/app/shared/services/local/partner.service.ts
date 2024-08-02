@@ -11,7 +11,7 @@ import {
 } from '@app/store/entities/partners';
 import { catchError, map } from 'rxjs/operators';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TypedAction } from '@ngrx/store/src/models';
+import { Action } from '@ngrx/store/src/models';
 import { PartnersApiService, GeneralApiService } from '@app/shared/services/api';
 import { Partner, PartnerType, State } from '../../models';
 
@@ -90,7 +90,7 @@ export class PartnerService {
     partner: Partial<Partner>,
     type: PartnerType.creditor | PartnerType.debtor,
   ): Promise<
-    Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
+    Partner | ({ error: HttpErrorResponse } & Action<'[Partners API] Create/Update Partner Failed'>)
   > {
     return this.partnersApiService
       .createPartner({ ...partner, type })
@@ -107,7 +107,7 @@ export class PartnerService {
   updatePartnerOnInfoUnitSaving(
     partner: Partial<Partner>,
   ): Promise<
-    Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
+    Partner | ({ error: HttpErrorResponse } & Action<'[Partners API] Create/Update Partner Failed'>)
   > {
     return this.partnersApiService
       .updatePartner(partner)
