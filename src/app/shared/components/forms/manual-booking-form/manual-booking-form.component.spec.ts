@@ -11,8 +11,8 @@ describe('ManualBookingFormComponent', () => {
   const createComponent = createComponentFactory({
     component: ManualBookingFormComponent,
     imports: [ManualBookingFormModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    providers: [provideHttpClient(), provideHttpClientTesting(), { provide: Apollo, useValue: {} }],
     declareComponent: false,
-    providers: [{ provide: Apollo, useValue: {} }, provideHttpClient(), provideHttpClientTesting()],
   });
 
   let spectator: Spectator<ManualBookingFormComponent>;
