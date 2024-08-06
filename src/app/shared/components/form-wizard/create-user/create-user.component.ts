@@ -1,7 +1,10 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
-import { STORED_WIZARD_SELECTED_USER_IDS } from '@app/shared/constants/store.constants';
+import {
+  STORED_WIZARD_REMOVED_USER_IDS,
+  STORED_WIZARD_SELECTED_USER_IDS,
+} from '@app/shared/constants/store.constants';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { NodeTypeIds, User, UserRights, UserRole } from '@app/shared/models';
 import { UserService } from '@app/shared/services/local';
@@ -50,26 +53,44 @@ export class CreateUserComponent implements OnInit {
   ngOnInit() {
     this.cdr.detectChanges();
 
+    this.setSelectedUserIdsFromStorage();
+    this.setRemovedUserIdsFromStorage();
+    this.watchUserRightsChanges();
+  }
+
+  private setSelectedUserIdsFromStorage(): void {
     if (this.formWizardService.getWizardSelectedUserIds()?.length) {
       this.selectedUserIds = this.formWizardService.getWizardSelectedUserIds();
     }
+  }
 
+  private setRemovedUserIdsFromStorage(): void {
+    if (this.formWizardService.getWizardRemovedUserIds()?.length) {
+      this.removedUserIds = this.formWizardService.getWizardRemovedUserIds();
+    }
+  }
+
+  private watchUserRightsChanges(): void {
     this.store
       .select(getUsersRights)
       .pipe(untilDestroyed(this))
       .subscribe((usersRights: UserRights[]) => {
         if (usersRights?.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
-          const nonAdminUsers = this.userService.users?.filter((user) => {
-            const userRights = usersRights.find((right) => right.userId === user.id);
-            return !userRights?.roles.includes(UserRole.ADMIN);
-          });
 
-          this.selectedUsers = nonAdminUsers?.filter((user) => this.selectedUserIds?.includes(user?.id));
-
+          this.setFilteredSelectedUsers();
           this.cdr.detectChanges();
         }
       });
+  }
+
+  private setFilteredSelectedUsers(): void {
+    const nonAdminUsers = this.userService.users?.filter((user) => {
+      const userRights = this.originalUsersRights.find((right) => right.userId === user.id);
+      return !userRights?.roles.includes(UserRole.ADMIN);
+    });
+
+    this.selectedUsers = nonAdminUsers?.filter((user) => this.selectedUserIds?.includes(user?.id));
   }
 
   resetForm() {
@@ -107,6 +128,10 @@ export class CreateUserComponent implements OnInit {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_SELECTED_USER_IDS, this.selectedUserIds);
   }
 
+  public setRemovedUsersInStorage(): void {
+    this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_REMOVED_USER_IDS, this.removedUserIds);
+  }
+
   onSelectUser(users: User[]) {
     this.checkAndRemoveUnselectedUser(users);
 
@@ -136,6 +161,7 @@ export class CreateUserComponent implements OnInit {
   removeUsers(userId: number) {
     if (!this.removedUserIds.includes(userId)) {
       this.removedUserIds.push(userId);
+      this.setRemovedUsersInStorage();
     }
 
     this.selectedUsers = this.selectedUsers.filter((user) => user.id !== userId);
