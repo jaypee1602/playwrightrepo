@@ -1,5 +1,5 @@
 import { StepperSelectionEvent } from '@angular/cdk/stepper';
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { BankAccessComponent } from '@app/shared/components/form-wizard/bank-access/bank-access.component';
 import { CreateRefObjectComponent } from '@app/shared/components/form-wizard/create-ref-object/create-ref-object.component';
 import { CreateUserComponent } from '@app/shared/components/form-wizard/create-user/create-user.component';
@@ -27,7 +27,7 @@ import { FormWizardService } from './form-wizard.service'; // eslint-disable-lin
   templateUrl: './form-wizard.component.html',
   styleUrls: ['./form-wizard.component.scss'],
 })
-export class FormWizardComponent implements OnInit {
+export class FormWizardComponent implements OnInit, AfterViewInit {
   @ViewChild('stepper') stepper: ProgressbarComponent;
 
   @ViewChild('createRefObjectComponent') createRefObjectComponent: CreateRefObjectComponent;
@@ -67,30 +67,6 @@ export class FormWizardComponent implements OnInit {
   ) {
     this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_OPEN_STATE, true);
 
-    combineLatest([this.userService.user$, this.userService.myUser$])
-      .pipe(untilDestroyed(this))
-      .subscribe(([users, myUser]) => {
-        if (this.createUser && users?.length) {
-          const filteredUserIds = users
-            .filter(
-              (newUsers) => !this.users.some((user) => user.id === newUsers.id) && newUsers.id !== myUser?.id,
-            )
-            .map((user) => user.id);
-
-          const filteredUsers = users.filter(
-            (user) =>
-              !this.users.some((existingUser) => existingUser.id === user.id) && user.id !== myUser?.id,
-          );
-
-          this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...filteredUsers];
-          this.createUser.selectedUserIds = [...this.createUser.selectedUserIds, ...filteredUserIds];
-          this.createUser.setSelectedUsersInStorage();
-
-          this.userService.getUserRightsWithIds(filteredUserIds);
-        }
-        this.users = users;
-      });
-
     this.actions$
       .pipe(untilDestroyed(this), ofType(UsersActions.BatchUsersRightsUpdateSuccess))
       .subscribe(() => {
@@ -108,6 +84,7 @@ export class FormWizardComponent implements OnInit {
 
   ngOnInit(): void {
     this.cdr.detectChanges();
+    this.userService.getUserRights();
 
     this.paymentAccounts$.pipe(untilDestroyed(this)).subscribe((paymentAccounts) => {
       this.paymentAccounts = paymentAccounts;
@@ -118,6 +95,42 @@ export class FormWizardComponent implements OnInit {
         );
       }
     });
+  }
+
+  ngAfterViewInit(): void {
+    let skipOnInitialLoad = false;
+    combineLatest([this.userService.user$, this.userService.myUser$])
+      .pipe(untilDestroyed(this))
+      .subscribe(([users, myUser]) => {
+        if (
+          users?.length &&
+          myUser?.id &&
+          this.createUser?.originalUsersRights?.length &&
+          skipOnInitialLoad
+        ) {
+          const filteredUserIds = users
+            .filter(
+              (newUsers) => !this.users.some((user) => user.id === newUsers.id) && newUsers.id !== myUser?.id,
+            )
+            .map((user) => user.id);
+
+          const filteredUsers = users.filter(
+            (user) =>
+              !this.users.some((existingUser) => existingUser.id === user.id) && user.id !== myUser?.id,
+          );
+
+          this.createUser.selectedUsers = [...this.createUser.selectedUsers, ...filteredUsers];
+          this.createUser.selectedUserIds = [...this.createUser.selectedUserIds, ...filteredUserIds];
+          this.createUser.setSelectedUsersInStorage();
+
+          this.userService.getUserRightsWithIds(filteredUserIds);
+        } else {
+          skipOnInitialLoad = true;
+        }
+        this.users = users;
+
+        this.cdr.detectChanges();
+      });
   }
 
   public closeFormWizard(removeState = true): void {
