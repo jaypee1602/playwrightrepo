@@ -3,7 +3,7 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormWizardService } from '@app/shared/components/form-wizard/form-wizard.service';
 import { STORED_WIZARD_SELECTED_USER_IDS } from '@app/shared/constants/store.constants';
 import { WizardStep } from '@app/shared/constants/wizard.constants';
-import { NodeTypeIds, User, UserRights } from '@app/shared/models';
+import { NodeTypeIds, User, UserRights, UserRole } from '@app/shared/models';
 import { UserService } from '@app/shared/services/local';
 import { UsersState, getUsersRights } from '@app/store/entities/users';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -50,18 +50,26 @@ export class CreateUserComponent implements OnInit {
   ngOnInit() {
     this.cdr.detectChanges();
 
+    if (this.formWizardService.getWizardSelectedUserIds()?.length) {
+      this.selectedUserIds = this.formWizardService.getWizardSelectedUserIds();
+    }
+
     this.store
       .select(getUsersRights)
       .pipe(untilDestroyed(this))
       .subscribe((usersRights: UserRights[]) => {
         if (usersRights?.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
+          const nonAdminUsers = this.userService.users?.filter((user) => {
+            const userRights = usersRights.find((right) => right.userId === user.id);
+            return !userRights?.roles.includes(UserRole.ADMIN);
+          });
+
+          this.selectedUsers = nonAdminUsers?.filter((user) => this.selectedUserIds?.includes(user?.id));
+
+          this.cdr.detectChanges();
         }
       });
-
-    if (this.formWizardService.getWizardSelectedUserIds()?.length) {
-      this.selectedUserIds = this.formWizardService.getWizardSelectedUserIds();
-    }
   }
 
   resetForm() {
