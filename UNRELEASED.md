@@ -22,6 +22,7 @@
 - fix: payments page broken due to missing partner data [WEB-762]
 - fix: bank update: incorrect redirect URL handling based on API response [WEB-776]
 - fix: wizard: issue with user rights (step 4) [WEB-783]
+- fix: workflow: empty screen after the last document is finished [WEB-782]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
