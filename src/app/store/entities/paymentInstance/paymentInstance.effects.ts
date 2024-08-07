@@ -397,12 +397,17 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
       map(() => InfoUnitsActions.InfoUnitUnSelect()),
       tap(() => {
-        this.router.navigate([routesList.unifiedProcessView], {
-          queryParams: {
-            page: this.route.snapshot.queryParams.page,
-            size: this.route.snapshot.queryParams.size,
-          },
-        });
+        const currentParams = { ...this.route.snapshot.queryParams };
+        delete currentParams.infoUnitId;
+        delete currentParams.step;
+        this.router
+          .navigate([], {
+            relativeTo: this.route,
+            queryParams: currentParams,
+          })
+          .then(() => {
+            window.location.reload();
+          });
       }),
     ),
   );
