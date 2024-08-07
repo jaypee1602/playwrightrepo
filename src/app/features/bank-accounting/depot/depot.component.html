@@ -1,19 +1,53 @@
 <div class="row full-height">
-  <div class="col-sm-12 col-md-12 col-lg-12 column">
-    <div class="column-head">
-      <h4 translate>views.depot.title</h4>
+  @if (depots?.length > 0) {
+    <div class="col-sm-12 col-md-12 col-lg-12 column">
+      <div class="column-head">
+        <h4 translate>views.depot.title</h4>
+      </div>
+      <ul class="nav-bar">
+        <li [ngClass]="{ active: activeTab === undefined }" (click)="changeTab()">
+          <span translate>views.depot.generalTab</span>
+        </li>
+        @for (depot of depots; track depot) {
+          <li (click)="changeTab(depot)" [ngClass]="{ active: activeTab === depot }">
+            <span>{{ depot }}</span>
+          </li>
+        }
+      </ul>
+      <div class="depot-wrapper">
+        <h1 class="depot-header">
+          {{ (!activeTab ? 'views.depot.allDepots' : 'views.depot.allPositions') | translate }}
+        </h1>
+        <div class="depot-body">
+          <div class="depot-sidebar">
+            <do-depot-sidebar [isDepot]="true"></do-depot-sidebar>
+          </div>
+          <div class="depot-chart-container">
+            <h1 translate>views.depot.totalValue</h1>
+            <div class="depot-chart-header">
+              <div>
+                <p translate>views.depot.allAccounts</p>
+                <span>36.804,72 €</span>
+              </div>
+              <div>
+                <p translate>views.depot.change</p>
+                <span>3.235,26 (27,3%)</span>
+              </div>
+            </div>
+            <do-depot-chart></do-depot-chart>
+          </div>
+        </div>
+      </div>
     </div>
-    <ul class="nav-bar">
-      <li class="active">
-        <span>Portfolioübersicht</span>
-      </li>
-      <li>
-        <span>depot 1</span>
-      </li>
-      <li>
-        <span>depot 2</span>
-      </li>
-    </ul>
-    <div>
+  } @else {
+    <div class="empty-container">
+      <img ngSrc="assets/images/depot/empty.png" alt="empty" height="267" width="364" />
+      <p translate>views.depot.emptyTitle</p>
+      <pre [innerHTML]="'views.depot.emptyText' | translate"></pre>
 
+      <button mat-raised-button color="primary" routerLink="/bank-accounting/payment-methods">
+        {{ 'views.depot.importSecuritiesAccount' | translate }}
+      </button>
     </div>
+  }
+</div>

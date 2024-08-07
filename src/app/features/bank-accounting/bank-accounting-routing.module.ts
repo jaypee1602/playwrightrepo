@@ -23,7 +23,7 @@ const routes: Routes = [
       },
       {
         path: routesList.depot,
-        loadChildren: async () => (await import('./depot/depot.module')).DepotModule,
+        loadComponent: () => import('./depot/depot.component').then((m) => m.DepotComponent),
       },
       {
         path: routesList.payInfoUnit,

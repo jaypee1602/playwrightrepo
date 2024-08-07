@@ -1,0 +1,26 @@
+<ul class="depot-list">
+  @for (depot of depots(); track depot.name) {
+  <li>
+    <div>
+      <div class="circle"></div>
+      <span class="depot-name">{{depot.name}}</span>
+      <span class="depot-amount">{{depot.amount}}</span>
+    </div>
+    <div class="depot-amounts">
+      +{{depot.per1}} +{{depot.per2}}%
+    </div>
+  </li>
+  }
+</ul>
+<ul class="depot-list">
+    <li>
+      <div>
+        <span class="depot-name">MICROSOFT DL-,00000625</span>
+        <span class="depot-amount">16.803,10€</span>
+      </div>
+      <div class="depot-amounts">
+        <span>38 Stk 388,95€</span>
+        +27.200 +12.345%
+      </div>
+    </li>
+</ul>

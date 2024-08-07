@@ -1,0 +1,104 @@
+:host {
+  .depot-wrapper {
+    border-radius: 0 8px 8px 8px;
+    box-shadow: 0 2px 2px #aeb9d5;
+    //overflow: hidden;
+    margin-top: -2px;
+    margin-bottom: 20px;
+    background: white;
+    padding: 16px;
+  }
+  .depot-body {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 16px;
+    align-items: flex-start;
+    flex: 1 0 0;
+    align-self: stretch;
+  }
+  .depot-header {
+    display: flex;
+    padding: 4px 24px;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 16px;
+    margin-bottom: 24px;
+  }
+  .nav-bar li.active {
+    box-shadow: 0 0 3px #aeb9d5;
+  }
+  .depot-sidebar {
+    display: flex;
+    flex: 0 0 385px;
+    flex-shrink: 1;
+  }
+
+  .depot-chart-container:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -24px;
+    border-left: 1px solid #b2bfbf;
+  }
+
+  .depot-chart-container {
+    position: relative;
+    width: calc(100% - 410px);
+    //display: flex;
+    //flex: 1;
+    h1 {
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .depot-chart-header {
+      div {
+        display: inline-grid;
+        p {
+          font-size: 14px;
+          color: #657373;
+          margin-bottom: 0;
+        }
+        span {
+          font-size: 20px;
+          color: #1a7157;
+        }
+      }
+      div:nth-child(2) {
+        height: 60px;
+      }
+      div:first-child {
+        margin-right: 48px;
+        span {
+          font-size: 28px;
+          color: #022624;
+        }
+      }
+    }
+  }
+
+  .empty-container {
+    margin: 100px auto auto;
+    padding: 48px 96px;
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+    align-items: center;
+
+    p {
+      font-size: 20px;
+      margin-bottom: 0;
+    }
+    pre {
+      font-size: 16px;
+      color: #364040;
+      font-family: "EuclidSquareLightWebS", sans-serif;
+      margin-bottom: 0;
+      ::ng-deep strong {
+        font-family: "EuclidSquareRegularWebS", sans-serif;
+        font-weight: normal;
+      }
+    }
+  }
+}
