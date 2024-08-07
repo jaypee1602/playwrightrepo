@@ -23,6 +23,7 @@
 - fix: bank update: incorrect redirect URL handling based on API response [WEB-776]
 - fix: wizard: issue with user rights (step 4) [WEB-783]
 - fix: workflow: empty screen after the last document is finished [WEB-782]
+- fix: workflow: filter retention after editing a record [WEB-789]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
