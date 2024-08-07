@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
 import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
