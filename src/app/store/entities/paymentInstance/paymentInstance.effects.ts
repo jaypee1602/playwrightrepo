@@ -403,9 +403,6 @@ export class PaymentInstanceEffects {
           .navigate([], {
             relativeTo: this.route,
             queryParams: currentParams,
-          })
-          .then(() => {
-            window.location.reload();
           });
       }),
     ),
