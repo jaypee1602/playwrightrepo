@@ -399,14 +399,10 @@ export class PaymentInstanceEffects {
         const currentParams = { ...this.route.snapshot.queryParams };
         delete currentParams.infoUnitId;
         delete currentParams.step;
-        this.router
-          .navigate([], {
-            relativeTo: this.route,
-            queryParams: currentParams,
-          })
-          .then(() => {
-            window.location.reload();
-          });
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: currentParams,
+        });
       }),
     ),
   );
