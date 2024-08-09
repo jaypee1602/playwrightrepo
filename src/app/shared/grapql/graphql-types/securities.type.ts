@@ -30,28 +30,32 @@ export interface BankAccountHistoryAggregationInput {
 }
 
 export interface SecuritiesSearchInput {
-  accountIds?: string[];
+  accountIds?: number[];
   orderBy?: SecuritiesOrderBy;
   pageContext?: PageContext;
 }
 
+export interface SecuritiesNode {
+  node: Securities;
+}
+
 export interface Securities {
-  id: number;
-  finapiId: number;
-  accountId: number;
+  id: string;
+  finapiId: string;
+  accountId: string;
   name: string;
   isin: string;
   wkn: string;
-  quote: string;
+  quote: number;
   quoteCurrency: string;
   quoteType: SecuritiesQuoteType;
   quoteDate: Date;
-  quantityNominal: string;
+  quantityNominal: number;
   quantityNominalType: SecuritiesQuantityNominalType;
-  marketValue: string;
+  marketValue: number;
   marketValueCurrency: string;
-  entryQuote: string;
+  entryQuote: number;
   entryQuoteCurrency: string;
-  profitOrLossValue: string;
-  profitOrLossPercentage: string;
+  profitOrLossValue: number;
+  profitOrLossPercentage: number;
 }

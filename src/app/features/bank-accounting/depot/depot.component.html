@@ -1,5 +1,5 @@
 <div class="row full-height">
-  @if (depots?.length > 0) {
+  @if (depotsAll()?.length > 0) {
     <div class="col-sm-12 col-md-12 col-lg-12 column">
       <div class="column-head">
         <h4 translate>views.depot.title</h4>
@@ -8,9 +8,9 @@
         <li [ngClass]="{ active: activeTab === undefined }" (click)="changeTab()">
           <span translate>views.depot.generalTab</span>
         </li>
-        @for (depot of depots; track depot) {
-          <li (click)="changeTab(depot)" [ngClass]="{ active: activeTab === depot }">
-            <span>{{ depot }}</span>
+        @for (depot of depotsAll(); track depot.id) {
+          <li (click)="changeTab(depot.id)" [ngClass]="{ active: activeTab === depot.id }">
+            <span>{{ depot.name }}</span>
           </li>
         }
       </ul>
@@ -20,18 +20,20 @@
         </h1>
         <div class="depot-body">
           <div class="depot-sidebar">
-            <do-depot-sidebar [isDepot]="true"></do-depot-sidebar>
+            <do-depot-sidebar [isDepot]="activeTab !== undefined" [depots]="depotsAll()" [securities]="securities()"></do-depot-sidebar>
           </div>
           <div class="depot-chart-container">
             <h1 translate>views.depot.totalValue</h1>
             <div class="depot-chart-header">
               <div>
                 <p translate>views.depot.allAccounts</p>
-                <span>36.804,72 €</span>
+                <span *ngIf="activeTab">{{totalSecuritiesAmount() | localizedCurrency: securities()[0]?.quoteCurrency}}</span>
+                <span *ngIf="!activeTab">{{totalDepotsAmount() | localizedCurrency: depotsAll()[0]?.currency}}</span>
               </div>
               <div>
                 <p translate>views.depot.change</p>
-                <span>3.235,26 (27,3%)</span>
+                <span class="profit-loss"  [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue().toFixed(2) < 0}">
+                  {{totalSecuritiesProfitOrLossValue().toFixed(2)}} ({{totalSecuritiesProfitOrLossPercentage().toFixed(2)}}%)</span>
               </div>
             </div>
             <do-depot-chart></do-depot-chart>

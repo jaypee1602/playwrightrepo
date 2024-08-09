@@ -22,10 +22,22 @@
       font-size: 12px;
       margin-top: 4px;
       text-align: right;
-      span {
+      p {
         float: left;
         font-size: 12px;
         color: #364040;
+      }
+      span {
+        margin-left: 10px;
+      }
+      span:before {
+        content: "+";
+      }
+      .negative-amount {
+        color: #B20000;
+      }
+      .negative-amount:before {
+        content: "-";
       }
     }
   }

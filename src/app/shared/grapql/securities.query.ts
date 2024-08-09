@@ -1,8 +1,8 @@
 import { gql } from 'apollo-angular';
 
 export const SECURITIES = gql`
-  query search($input: SecuritiesSearchInput) {
-    securities(searchInput: $input) {
+  query search($searchInput: SecuritiesSearchInput) {
+    securities(searchInput: $searchInput) {
       edges {
         node {
           id
@@ -28,6 +28,16 @@ export const SECURITIES = gql`
     }
   }
 `;
+export const HISTORY_CHART = gql`
+  query getHistoryChart($input: SecuritiesHistoryAggregationInput!) {
+    securitiesHistoryChart(input: $input) {
+      value
+      date
+      interval
+    }
+  }
+`;
+
 export const BANK_ACCOUNT_HISTORY_CHART = gql`
   query BankAccountHistoryChartData($input: BankAccountHistoryAggregationInput!) {
     bankAccountHistoryChart(input: $input) {

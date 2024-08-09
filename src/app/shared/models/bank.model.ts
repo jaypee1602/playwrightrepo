@@ -15,3 +15,8 @@ export enum BankImport {
   success = 'success',
   fail = 'fail',
 }
+
+export enum EnumBankType {
+  Checking = 'Checking',
+  Security = 'Security',
+}
