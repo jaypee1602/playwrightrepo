@@ -126,6 +126,7 @@ export const en = {
     usersRights: 'Users rights',
     importDatev: 'Import Datev',
     finAssets: 'Assets',
+    depot: 'Securities account',
   },
   infoUnit: {
     positions: 'Positions',
@@ -993,6 +994,25 @@ finances, and accounting straight away.`,
       ariaLabels: {
         quotaInfo: 'Quota configuration',
       },
+    },
+    depot: {
+      title: 'Securities account overview',
+      generalTab: 'Portfolio overview',
+      allDepots: 'All securities accounts',
+      allPositions: 'All items',
+      totalValue: 'Total value of all securities accounts',
+      allAccounts: 'All accounts',
+      change: 'Change',
+      emptyTitle: 'Welcome to your securities account overview!',
+      emptyText:
+        '        You have not yet imported a securities account. To import\n' +
+        '        a securities account, please follow these steps:\n' +
+        '         1. Go to <strong>Finance (Finanzen)</strong>\n' +
+        '         2. Select <strong>Bank accounts (Bankverbindungen)</strong>\n' +
+        '         3. Click on Import bank (Bank importieren)\n' +
+        '         4. In <strong>FinAPI</strong> click on <strong>Import additional accounts (weitere\n' +
+        '             Konten importieren)</strong> and follow the further instructions',
+      importSecuritiesAccount: 'Import securities account',
     },
   },
   actions: {

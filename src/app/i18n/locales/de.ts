@@ -125,6 +125,7 @@ export const de = {
     usersRights: 'Nutzerrechte',
     importDatev: 'Import',
     finAssets: 'Vermögenswerte',
+    depot: 'Depotübersicht',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -1006,6 +1007,25 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         quotaInfo: 'Quoten-Konfiguration',
       },
+    },
+    depot: {
+      title: 'Depotübersicht',
+      generalTab: 'Portfolioübersicht',
+      allDepots: 'Alle Depots',
+      allPositions: 'Alle Positionen',
+      totalValue: 'Gesamtwert aller Depots',
+      allAccounts: 'Gesamtwert',
+      change: 'Veränderung',
+      emptyTitle: 'Willkommen bei Ihrer Depotübersicht!',
+      emptyText:
+        '        Sie haben bisher noch kein Depot importiert. Um ein\n' +
+        '        Depot zu importieren, folgen Sie bitte diesen Schritten:\n' +
+        '          1. Gehen Sie zu <strong>Finanzen</strong>\n' +
+        '          2. Wählen Sie <strong>Bankverbindungen</strong>\n' +
+        '          3. Klicken Sie auf <strong>Bank importieren</strong>\n' +
+        '          4. Bei <strong>FinAPI</strong> klicken Sie auf <strong>weitere Konten importieren</strong>\n' +
+        '              und folgen Sie den weiteren Anweisungen',
+      importSecuritiesAccount: 'Depot importieren',
     },
   },
   actions: {

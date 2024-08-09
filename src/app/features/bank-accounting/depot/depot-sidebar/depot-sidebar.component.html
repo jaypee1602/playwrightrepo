@@ -1,0 +1,34 @@
+@if (!isDepot()) {
+<ul class="depot-list">
+  @for (depot of depots(); track depot.name) {
+  <li>
+    <div>
+      <div class="circle"></div>
+      <span class="depot-name">{{depot.name}}</span>
+      <span class="depot-amount">{{depot.balance | localizedCurrency: depot.currency}}</span>
+    </div>
+    <div class="depot-amounts">
+      +{{depot.per1}} +{{depot.per2}}%
+    </div>
+  </li>
+  }
+</ul>
+}
+@if (isDepot()) {
+<ul class="depot-list">
+  @for (securities of securities(); track securities.id) {
+    <li>
+      <div>
+        <span class="depot-name">{{securities.name | truncate:30}}</span>
+        <span class="depot-amount">{{securities.quote | localizedCurrency: securities.quoteCurrency}}</span>
+      </div>
+      <div class="depot-amounts">
+        <p>{{securities.quantityNominal}} Stk &nbsp;
+          {{securities.marketValue | localizedCurrency: securities.quoteCurrency}}</p>
+        <span [ngClass]="{'negative-amount': securities.profitOrLossValue < 0}">{{securities.profitOrLossValue}}</span>
+        <span  [ngClass]="{'negative-amount': securities.profitOrLossPercentage < 0}">{{securities.profitOrLossPercentage}}%</span>
+      </div>
+    </li>
+  }
+</ul>
+}
