@@ -1,0 +1,156 @@
+import { Component, computed, OnInit, signal } from '@angular/core';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import { TranslateModule } from '@ngx-translate/core';
+import { DepotChartComponent } from '@app/features/bank-accounting/depot/depot-chart/depot-chart.component';
+import { DepotSidebarComponent } from '@app/features/bank-accounting/depot/depot-sidebar/depot-sidebar.component';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { AsyncPipe, NgClass, NgIf, NgOptimizedImage } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
+import { EnumBankType } from '@app/shared/models';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import {
+  BankAccountHistoryAggregationInterval,
+  Securities,
+} from '@app/shared/grapql/graphql-types/securities.type';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+
+@UntilDestroy()
+@Component({
+  standalone: true,
+  imports: [
+    DepotSidebarComponent,
+    TranslateModule,
+    DepotChartComponent,
+    NgClass,
+    NgOptimizedImage,
+    AsyncPipe,
+    MatButton,
+    MatIcon,
+    MatProgressSpinner,
+    NgIf,
+    RouterLink,
+    PipesModule,
+  ],
+  templateUrl: './depot.component.html',
+  styleUrls: ['./depot.component.scss'],
+})
+export class DepotComponent implements OnInit {
+  depots: string[] = ['depot 1', 'depot 2'];
+
+  activeTab = undefined;
+
+  depotsAll = signal<BankAccountsType[]>([]);
+
+  securities = signal<Securities[]>([]);
+
+  totalSecuritiesAmount = computed(() => {
+    return this.securities().reduce((acc, value) => {
+      return acc + value.quote;
+    }, 0);
+  });
+
+  totalDepotsAmount = computed(() => {
+    return this.depotsAll().reduce((acc, value) => {
+      return acc + value.balance;
+    }, 0);
+  });
+
+  totalSecuritiesProfitOrLossValue = computed(() => {
+    return this.securities().reduce((acc, value) => {
+      return acc + value.profitOrLossValue;
+    }, 0);
+  });
+
+  totalSecuritiesProfitOrLossPercentage = computed(() => {
+    return this.securities().reduce((acc, value) => {
+      return acc + value.profitOrLossPercentage;
+    }, 0);
+  });
+
+  constructor(
+    private securitiesGraphqlService: SecuritiesGraphqlService,
+    private bankAccountsGraphqlService: BankAccountsGraphqlService,
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+  ) {}
+
+  ngOnInit() {
+    this.getBankAccounts();
+    this.getActiveTab();
+    this.getBankAccountsChart();
+  }
+
+  getBankAccountsChart() {
+    this.securitiesGraphqlService
+      .bankAccountHistoryChart({
+        accountIds: [],
+        interval: BankAccountHistoryAggregationInterval.DAYS_10,
+      })
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((res) => {
+        console.log(res);
+      });
+  }
+
+  getSecuritiesChart(id) {
+    this.securitiesGraphqlService
+      .securityHistoryChart({
+        accountIds: [id],
+        interval: BankAccountHistoryAggregationInterval.DAYS_10,
+      })
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((res) => {
+        console.log(res);
+      });
+  }
+
+  getBankAccounts() {
+    this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
+      this.depotsAll.update(() =>
+        res
+          .flatMap((connection) => connection.bankAccounts)
+          .filter((account) => account.type === EnumBankType.Security),
+      );
+    });
+  }
+
+  public changeTab(param = undefined) {
+    const queryParams: Params = { tab: param };
+
+    this.router.navigate([], {
+      relativeTo: this.activatedRoute,
+      queryParams,
+      queryParamsHandling: 'merge', // remove to replace all query params by provided
+    });
+  }
+
+  getSecurities(id: number) {
+    this.securitiesGraphqlService
+      .getSecurities({
+        accountIds: [id],
+        pageContext: {
+          pageSize: 10,
+          pageType: PageType.Next,
+          cursor: null,
+        },
+      })
+      .subscribe((res) => {
+        this.securities.update(() => res.map((x) => x.node));
+      });
+  }
+
+  private getActiveTab() {
+    this.activatedRoute.queryParamMap.subscribe((params) => {
+      this.activeTab = params.get('tab') ? params.get('tab') : undefined;
+      if (this.activeTab) {
+        this.getSecurities(Number(this.activeTab));
+        this.getSecuritiesChart(Number(this.activeTab));
+      }
+    });
+  }
+}

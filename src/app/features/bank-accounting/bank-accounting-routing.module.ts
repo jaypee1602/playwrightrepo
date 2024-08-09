@@ -22,6 +22,10 @@ const routes: Routes = [
         loadChildren: async () => (await import('./matching/matching.module')).MatchingModule,
       },
       {
+        path: routesList.depot,
+        loadComponent: () => import('./depot/depot.component').then((m) => m.DepotComponent),
+      },
+      {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
         data: { titleKey: 'navigation.payInfoUnit' },
