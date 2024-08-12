@@ -1,5 +1,5 @@
 import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
-import { combineLatest, Observable, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -142,18 +142,21 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.listener();
     this.getInformationUnits();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((queryParams) => {
-      if (!this.selectedInfoUnit) {
-        this.loadInformationUnitByParams();
-      }
+      // commented for debugging
+      // if (!this.selectedInfoUnit) {
+      this.loadInformationUnitByParams();
+      // }
 
       if (
         !this.informationUnits?.some((item) => item.id === +queryParams.infoUnitId) ||
         +queryParams.infoUnitId === this.selectedInfoUnit?.id
       ) {
         this.loadInfoUnits();
-      } else if (queryParams.infoUnitId) {
-        this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
       }
+      // commented for debugging
+      // else if (queryParams.infoUnitId) {
+      //   this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
+      // }
     });
   }
 
@@ -476,6 +479,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(untilDestroyed(this))
       .subscribe((informationUnits: InformationUnit[]) => {
+        console.log('11111 informationUnits ', informationUnits);
         if (this.selectLastInfoUnit) {
           this.selectSingleInfoUnit(informationUnits[informationUnits.length - 1]);
           this.selectLastInfoUnit = false;
@@ -493,6 +497,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .getSelectedInfoUnit()
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
+        console.log('11111 selected info unit ', this.selectedInfoUnit);
         this.selectedInfoUnit = selectedInfoUnit;
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
@@ -516,13 +521,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private loadInformationUnitByParams(): void {
-    combineLatest([this.route.queryParams, this.getInformationUnits$()])
+    this.getInformationUnits$()
       .pipe(
         untilDestroyed(this),
-        filter(([params, infoUnits]) => !!infoUnits.length),
+        filter((infoUnits) => !!infoUnits.length),
         take(1),
       )
-      .subscribe(([params, infoUnits]) => {
+      .subscribe((infoUnits) => {
+        const params = this.route.snapshot.queryParams;
         const infoUnitId = params ? +params.infoUnitId : null;
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
@@ -533,6 +539,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           }
         } else {
           this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
+          console.log('11111 loadInformationUnitByParams???', this.informationUnits, infoUnits);
           this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
