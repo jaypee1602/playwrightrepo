@@ -1,4 +1,4 @@
-import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
+import { Component, OnDestroy, HostListener, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
@@ -116,6 +116,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private uploadService: UploadService,
     private translateService: TranslateService,
     private bookingAccountService: BookingAccountService,
+    private cdr: ChangeDetectorRef,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -277,6 +278,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       setTimeout(() => {
+        console.log('1111111 selectSingleInfoUnit');
         this.selectedInfoUnit = informationUnit;
       });
 
@@ -486,6 +488,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         }
         this.informationUnits = informationUnits.filter((item) => item.hiddenOnUpv === false);
         if (this.informationUnits.length === 0) {
+          console.log('11111 delete info unit?');
           this.deselectInfoUnit();
           this.infoUnitFacadeService.deleteInfoUnit();
         }
@@ -497,8 +500,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .getSelectedInfoUnit()
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
-        console.log('11111 selected info unit ', this.selectedInfoUnit);
         this.selectedInfoUnit = selectedInfoUnit;
+        console.log('11111 selected info unit ', this.selectedInfoUnit);
+        this.cdr.detectChanges();
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
         }

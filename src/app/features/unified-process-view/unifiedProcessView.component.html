@@ -77,21 +77,23 @@
       </div>
     </div>
     <div class="relative column" *ngIf="accounts$ | async as accounts">
-      <do-workflow
-        *ngIf="selectedInfoUnit"
-        [regularPaymentInstance]="regularPaymentInstance"
-        [informationUnits]="[selectedInfoUnit]"
-        [journalEntries]="journalEntries"
-        [scheduledJournalEntries]="scheduledJournalEntries"
-        [paymentsForApproveAndValidate]="paymentsForApproveAndValidate"
-        [costCenters1]="costCenters1$ | async"
-        [costCenters2]="costCenters2$ | async"
-        (selectRefObject)="onSelectRefObject($event)"
-        (isChanged)="handleInfoUnitChangedState($event)"
-        [accounts]="accounts"
-        (infoUnitWasShared)="handleInfoUnitWasShared()"
-        (postApprovePaginate)="handlePostApprovePaginate($event)">
-      </do-workflow>
+      <ng-container *ngIf="selectedInfoUnit">
+        <do-workflow
+          [regularPaymentInstance]="regularPaymentInstance"
+          [informationUnits]="[selectedInfoUnit]"
+          [journalEntries]="journalEntries"
+          [scheduledJournalEntries]="scheduledJournalEntries"
+          [paymentsForApproveAndValidate]="paymentsForApproveAndValidate"
+          [costCenters1]="costCenters1$ | async"
+          [costCenters2]="costCenters2$ | async"
+          (selectRefObject)="onSelectRefObject($event)"
+          (isChanged)="handleInfoUnitChangedState($event)"
+          [accounts]="accounts"
+          (infoUnitWasShared)="handleInfoUnitWasShared()"
+          (postApprovePaginate)="handlePostApprovePaginate($event)">
+        </do-workflow>
+      </ng-container>
+
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
