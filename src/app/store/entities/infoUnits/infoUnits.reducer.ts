@@ -46,38 +46,49 @@ const reducer = createReducer(
     ...state,
     isInfoUnitUpdating: true,
   })),
-  on(InfoUnitsActions.loadInfoUnitByIdSuccess, (state, { infoUnit }) =>
-    adapter.upsertOne(infoUnit, {
-      ...state,
-      isInfoUnitUpdating: false,
-      selectedInfoUnit: infoUnit,
-    }),
-  ),
-  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit, hideUPVUpdate }) => {
-    if (hideUPVUpdate) {
-      return adapter.upsertOne(infoUnit, {
-        ...state,
-        isInfoUnitUpdating: false,
-      });
-    }
+  on(InfoUnitsActions.loadInfoUnitByIdSuccess, (state, { infoUnit }) => {
+    console.log(444444, 'loadInfoUnitByIdSuccess', infoUnit);
+
     return adapter.upsertOne(infoUnit, {
       ...state,
       isInfoUnitUpdating: false,
       selectedInfoUnit: infoUnit,
     });
   }),
-  on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
-    adapter.updateOne(infoUnit, {
+  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit, hideUPVUpdate }) => {
+    console.log(444444, 'InfoUnitUpdateSuccess', infoUnit, hideUPVUpdate);
+
+    if (hideUPVUpdate) {
+      return adapter.upsertOne(infoUnit, {
+        ...state,
+        isInfoUnitUpdating: false,
+      });
+    }
+
+    return adapter.upsertOne(infoUnit, {
+      ...state,
+      isInfoUnitUpdating: false,
+      selectedInfoUnit: infoUnit,
+    });
+  }),
+  on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) => {
+    console.log(444444, 'loadSelectedInfoUnitSuccess', infoUnit);
+
+    return adapter.updateOne(infoUnit, {
       ...state,
       selectedInfoUnit: infoUnit,
       isInfoUnitUpdating: false,
-    }),
-  ),
-  on(InfoUnitsActions.InfoUnitUnSelect, (state) => ({
-    ...state,
-    selectedInfoUnit: null,
-    isInfoUnitUpdating: false,
-  })),
+    });
+  }),
+  on(InfoUnitsActions.InfoUnitUnSelect, (state) => {
+    console.log(444444, 'InfoUnitUnSelect', state);
+
+    return {
+      ...state,
+      selectedInfoUnit: null,
+      isInfoUnitUpdating: false,
+    };
+  }),
 
   on(InfoUnitsActions.InfoUnitUpdateFail, (state) => ({
     ...state,
