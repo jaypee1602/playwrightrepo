@@ -67,7 +67,7 @@ export class InfoUnitsEffects {
         this.informationUnitsApiService.getInformationUnitById(infoUnitId).pipe(
           map((infoUnit) => {
             console.log('9999999 in effect ', infoUnit);
-            return InfoUnitsActions.loadSelectedInfoUnitSuccess({ infoUnit })
+            return InfoUnitsActions.loadSelectedInfoUnitSuccess({ infoUnit });
           }),
           catchError((error) => of(InfoUnitsActions.loadSelectedInfoUnitFail({ error }))),
         ),
