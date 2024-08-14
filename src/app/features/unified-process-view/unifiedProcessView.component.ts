@@ -540,8 +540,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
           if (!findInfoUnit) {
+            console.log(99999999, 'with id', infoUnitId);
             this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
           } else {
+            console.log(99999999, 'findInfoUnit', infoUnitId);
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
         } else {
