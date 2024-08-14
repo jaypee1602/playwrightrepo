@@ -1,43 +1,43 @@
-import { Component, OnDestroy, HostListener, OnInit, ChangeDetectorRef } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { filter, map, take, takeWhile } from 'rxjs/operators';
-import { Store } from '@ngrx/store';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import {
+  Account,
+  CostCenter,
+  InformationUnit,
+  InfoUnitStatusNumber,
+  InfoUnitStatusString,
+  JournalEntryDTO,
+  LoadInfoUnitsParams,
+  Paging,
+  PaymentInstance,
+  PaymentInstanceStatusNumber,
+  RefObject,
+  State,
+} from '@app/shared/models';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import {
+  ConfirmDialogService,
   InfoUnitService,
+  JournalEntryService,
   NotificationService,
   RefObjectService,
-  JournalEntryService,
-  ConfirmDialogService,
 } from '@app/shared/services/local';
+import { UploadService } from '@app/shared/services/local/upload.service';
 import { EntityActions } from '@app/store/entities';
 import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getCostCentersIsLoading,
 } from '@app/store/entities/costCenters';
-import {
-  InformationUnit,
-  RefObject,
-  CostCenter,
-  Account,
-  InfoUnitStatusString,
-  PaymentInstance,
-  InfoUnitStatusNumber,
-  JournalEntryDTO,
-  LoadInfoUnitsParams,
-  State,
-  PaymentInstanceStatusNumber,
-  Paging,
-} from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { routesList } from '@app/shared/constants';
-import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { UploadService } from '@app/shared/services/local/upload.service';
-import { getIsLoadingComments } from '@app/store/unified-process-view';
 import * as actions from '@app/store/unified-process-view';
+import { getIsLoadingComments } from '@app/store/unified-process-view';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { Observable, of } from 'rxjs';
+import { filter, map, take, takeWhile } from 'rxjs/operators';
 
 interface CustomEvent {
   returnValue: string;
@@ -116,7 +116,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private uploadService: UploadService,
     private translateService: TranslateService,
     private bookingAccountService: BookingAccountService,
-    private cdr: ChangeDetectorRef,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -143,10 +142,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.listener();
     this.getInformationUnits();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((queryParams) => {
-      // commented for debugging
-      // if (!this.selectedInfoUnit) {
       this.loadInformationUnitByParams();
-      // }
 
       if (
         !this.informationUnits?.some((item) => item.id === +queryParams.infoUnitId) ||
@@ -154,10 +150,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       ) {
         this.loadInfoUnits();
       }
-      // commented for debugging
-      // else if (queryParams.infoUnitId) {
-      //   this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
-      // }
     });
   }
 
@@ -278,7 +270,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       setTimeout(() => {
-        console.log('1111111 selectSingleInfoUnit');
         this.selectedInfoUnit = informationUnit;
       });
 
@@ -481,19 +472,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(untilDestroyed(this))
       .subscribe((informationUnits: InformationUnit[]) => {
-        console.log('11111 informationUnits ', informationUnits);
         if (this.selectLastInfoUnit) {
           this.selectSingleInfoUnit(informationUnits[informationUnits.length - 1]);
           this.selectLastInfoUnit = false;
         }
         this.informationUnits = informationUnits.filter((item) => item.hiddenOnUpv === false);
         if (this.informationUnits.length === 0) {
-          // for debug purposes
-          setTimeout(() => {
-            console.log('11111 delete info unit?');
-            this.deselectInfoUnit();
-            this.infoUnitFacadeService.deleteInfoUnit();
-          });
+          this.deselectInfoUnit();
+          this.infoUnitFacadeService.deleteInfoUnit();
         }
       });
   }
@@ -504,8 +490,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
-        console.log('11111 selected info unit ', this.selectedInfoUnit);
-        this.cdr.detectChanges();
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
         }
@@ -540,16 +524,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
           if (!findInfoUnit) {
-            console.log(99999999, 'with id', infoUnitId);
             this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
           } else {
-            console.log(99999999, 'findInfoUnit', infoUnitId);
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
         } else {
-          this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
-          console.log('11111 loadInformationUnitByParams???', this.informationUnits, infoUnits);
-          this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
+            this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
+            this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
   }
