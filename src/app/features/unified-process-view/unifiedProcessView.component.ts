@@ -529,8 +529,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
         } else {
-            this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
-            this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
+          this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
+          this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
   }
