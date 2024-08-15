@@ -11,7 +11,7 @@
   .message {
     height: 100%;
     width: 100%;
-    padding: 8px;
+    padding: 12px;
     border-radius: 8px !important;
 
     &.success {
@@ -59,7 +59,24 @@
       letter-spacing: 0.2px;
       margin-bottom: 0;
       text-align: left;
+      p {
+        color: black;
+      }
+      p strong {
+        color: black;
+      }
     }
   }
 
+}
+::ng-deep .description {
+  p {
+    margin-bottom: 10px;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  strong {
+    color: black;
+  }
 }

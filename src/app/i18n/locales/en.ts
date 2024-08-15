@@ -442,6 +442,12 @@ finances, and accounting straight away.`,
       alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
+      selectBank: 'Select a bank',
+      modalHeader1: 'Select action',
+      modalHeader2: 'Important information',
+      modalOption1: 'Import new bank accounts',
+      modalOption2: 'Add further accounts from an already imported bank (e.g. savings accounts and depots)\n',
+      modalOption3: 'You will be forwarded in a few seconds',
       importBank: 'Import bank',
       pageTitle: 'Bank account details',
       pageInnerTitle: 'Please import your bank accounts for your units here.',
@@ -838,6 +844,7 @@ finances, and accounting straight away.`,
       addCCsuccess: 'Cost center added successfully',
       removeCCsuccess: 'Cost center removed successfully',
       refObjectDeleteSuccess: 'Reference Object removed successfully',
+      bankAccountsUpdated: 'Bank accounts updated successfully',
       financialAssets: {
         created: 'Financial asset created successfully',
         deleted: 'Financial asset deleted successfully',
@@ -1268,8 +1275,9 @@ finances, and accounting straight away.`,
       'Settings on the assets page.',
     notification2Title: 'The asset has already been archived.',
     notification2Text:
-      'From an accounting perspective, assets can still be exported and closed. ' +
-      'Please make sure that the DATEV aliases match if there are duplicates.',
+      '<p>We will now forward you to our partner <strong>finAP</strong>I. Please note when importing your bank accounts: </p>' +
+      '<p>Click on the blue button <strong>"Import other accounts"</strong> to import <strong>' +
+      '</strong>depots, loans, credit cards and savings accounts</strong></p>',
     notification3Title: 'Please note that any changes made will overwrite the current DATEV alias.',
     notification3Text: 'The new DATEV alias will be transmitted to DATEV during the next export.',
   },

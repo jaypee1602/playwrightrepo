@@ -3,14 +3,13 @@
     <do-messages
       *ngIf="bankImportNotificationState"
       [messageType]="filteredPaymentAccounts?.length > 0 ? messageTypes.Success : messageTypes.Warning"
-      [withIcon]="true"
-      [description]="
+      [withIcon]="true">
+      <div description [innerHTML]="
         (filteredPaymentAccounts?.length > 0
           ? 'wizard.step3.successDescription'
           : 'wizard.step3.warningDescription'
-        ) | translate
-      "
-    ></do-messages>
+        ) | translate"></div>
+    </do-messages>
   </div>
 
   <div class="text-wrapper">

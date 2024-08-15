@@ -9,6 +9,7 @@ interface UpdateResponse {
 
 export interface RefreshBankConnection {
   updateSuccessfulResponsesMap: UpdateResponse[];
+  webFormUri: string;
 }
 
 export enum BankImport {

@@ -16,6 +16,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 
 ## [3.42.0] - 2024-08-15
+### Added
+- feat: bank: support importing additional accounts for existing banks [WEB-706]
+
 ### Fixed
 - fix: workflow: filter retention after editing a record [WEB-789]
 
