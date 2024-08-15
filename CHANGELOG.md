@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.42.0] - 2024-08-15
+### Fixed
+- fix: workflow: filter retention after editing a record [WEB-789]
+
+
 ## [3.41.0] - 2024-07-29
 ### Dependency updates
 - update: npm packages

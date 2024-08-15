@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
 import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
@@ -397,11 +396,12 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
       map(() => InfoUnitsActions.InfoUnitUnSelect()),
       tap(() => {
-        this.router.navigate([routesList.unifiedProcessView], {
-          queryParams: {
-            page: this.route.snapshot.queryParams.page,
-            size: this.route.snapshot.queryParams.size,
-          },
+        const currentParams = { ...this.route.snapshot.queryParams };
+        delete currentParams.infoUnitId;
+        delete currentParams.step;
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: currentParams,
         });
       }),
     ),
