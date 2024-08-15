@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: workflow: filter retention after editing a record [WEB-789]
+- fix: bank update: incorrect redirect URL handling based on API response [WEB-776]
 
 
 ## [3.41.0] - 2024-07-29
