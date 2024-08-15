@@ -1,6 +1,11 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TAX_TYPES } from '@app/shared/constants';
-import { EditBookingDialogData, JournalEntry, PaymentInstance } from '@app/shared/models';
+import {
+  EditBookingDialogData,
+  JournalEntry,
+  PaymentInstance,
+  PaymentInstanceStatusString,
+} from '@app/shared/models';
 import { AccountService, RefObjectService } from '@app/shared/services/local';
 
 @Component({
@@ -20,6 +25,8 @@ export class PositionAccordionComponent implements OnInit {
   public isIncomingInvoice: boolean;
 
   public isRefObjectTypePerson: boolean;
+
+  public paymentInstanceStatusString = PaymentInstanceStatusString;
 
   constructor(
     private refObjectService: RefObjectService,
