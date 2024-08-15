@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const BANK_ACCOUNTS = gql`
-  query bankConnections {
+  query bankConnections($interval: BankAccountHistoryAggregationInterval) {
     bankConnections {
       id
       name
@@ -33,6 +33,11 @@ export const BANK_ACCOUNTS = gql`
         status
         name
         currency
+        changes(interval: $interval) {
+          changesValue
+          changesPercentage
+          interval
+        }
       }
     }
   }

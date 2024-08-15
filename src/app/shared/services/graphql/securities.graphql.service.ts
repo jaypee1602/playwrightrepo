@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Apollo, QueryRef } from 'apollo-angular';
+import { Apollo } from 'apollo-angular';
 import { BANK_ACCOUNT_HISTORY_CHART, HISTORY_CHART, SECURITIES } from '@app/shared/grapql/securities.query';
 import {
   BankAccountHistoryAggregationInput,
+  DepotChartType,
   SecuritiesNode,
   SecuritiesSearchInput,
 } from '@app/shared/grapql/graphql-types/securities.type';
@@ -13,12 +14,6 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class SecuritiesGraphqlService {
-  private securitiesQueryRef: QueryRef<SecuritiesSearchInput>;
-
-  private bankAccountHistoryAggregationInputQueryRef: QueryRef<BankAccountHistoryAggregationInput>;
-
-  private securitiesHistoryAggregationInputQueryRef: QueryRef<BankAccountHistoryAggregationInput>;
-
   constructor(private apollo: Apollo) {}
 
   public getSecurities(params: SecuritiesSearchInput): Observable<SecuritiesNode[]> {
@@ -39,11 +34,11 @@ export class SecuritiesGraphqlService {
       .valueChanges.pipe(map((result) => result.data?.securities?.edges || []));
   }
 
-  public bankAccountHistoryChart(
-    params: BankAccountHistoryAggregationInput,
-  ): QueryRef<BankAccountHistoryAggregationInput> {
-    this.bankAccountHistoryAggregationInputQueryRef =
-      this.apollo.watchQuery<BankAccountHistoryAggregationInput>({
+  public bankAccountHistoryChart(params: BankAccountHistoryAggregationInput): Observable<DepotChartType[]> {
+    return this.apollo
+      .watchQuery<{
+        bankAccountHistoryChart: DepotChartType[];
+      }>({
         useInitialLoading: true,
         errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
@@ -51,16 +46,15 @@ export class SecuritiesGraphqlService {
         variables: {
           input: params,
         },
-      });
-
-    return this.bankAccountHistoryAggregationInputQueryRef;
+      })
+      .valueChanges.pipe(map((result) => result.data?.bankAccountHistoryChart || []));
   }
 
-  public securityHistoryChart(
-    params: BankAccountHistoryAggregationInput,
-  ): QueryRef<BankAccountHistoryAggregationInput> {
-    this.securitiesHistoryAggregationInputQueryRef =
-      this.apollo.watchQuery<BankAccountHistoryAggregationInput>({
+  public securityHistoryChart(params: BankAccountHistoryAggregationInput): Observable<DepotChartType[]> {
+    return this.apollo
+      .watchQuery<{
+        securitiesHistoryChart: DepotChartType[];
+      }>({
         useInitialLoading: true,
         errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
@@ -68,8 +62,7 @@ export class SecuritiesGraphqlService {
         variables: {
           input: params,
         },
-      });
-
-    return this.securitiesHistoryAggregationInputQueryRef;
+      })
+      .valueChanges.pipe(map((result) => result.data?.securitiesHistoryChart || []));
   }
 }

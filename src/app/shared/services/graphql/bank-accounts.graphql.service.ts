@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { BANK_ACCOUNTS } from '@app/shared/grapql/bank-accounts.query';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
+import { BankAccountHistoryAggregationInterval } from '@app/shared/grapql/graphql-types/securities.type';
 
 @Injectable({
   providedIn: 'root',
@@ -11,10 +12,13 @@ import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 export class BankAccountsGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  getBankConnections(): Observable<BankConnectionType[]> {
+  getBankConnections(interval: BankAccountHistoryAggregationInterval): Observable<BankConnectionType[]> {
     return this.apollo
       .watchQuery<{ bankConnections: BankConnectionType[] }>({
         query: BANK_ACCOUNTS,
+        variables: {
+          interval,
+        },
       })
       .valueChanges.pipe(map((result) => result.data.bankConnections || []));
   }

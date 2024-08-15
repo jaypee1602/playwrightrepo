@@ -1018,6 +1018,14 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         '          4. Bei <strong>FinAPI</strong> klicken Sie auf <strong>weitere Konten importieren</strong>\n' +
         '              und folgen Sie den weiteren Anweisungen',
       importSecuritiesAccount: 'Depot importieren',
+      chartMenu: {
+        d10: '10T',
+        m1: '1M',
+        m3: '3M',
+        m6: '6M',
+        y1: '1J',
+        y5: '5J',
+      },
     },
   },
   actions: {

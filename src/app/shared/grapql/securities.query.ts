@@ -44,6 +44,7 @@ export const BANK_ACCOUNT_HISTORY_CHART = gql`
       value
       date
       interval
+      accountId
     }
   }
 `;

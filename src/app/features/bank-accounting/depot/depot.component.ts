@@ -1,5 +1,5 @@
 import { Component, computed, OnInit, signal } from '@angular/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { TranslateModule } from '@ngx-translate/core';
@@ -16,8 +16,10 @@ import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import {
   BankAccountHistoryAggregationInterval,
   Securities,
+  DepotChartType,
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 
 @UntilDestroy()
 @Component({
@@ -40,13 +42,17 @@ import { PipesModule } from '@app/shared/pipes/pipes.module';
   styleUrls: ['./depot.component.scss'],
 })
 export class DepotComponent implements OnInit {
-  depots: string[] = ['depot 1', 'depot 2'];
+  loading = true;
 
   activeTab = undefined;
 
-  depotsAll = signal<BankAccountsType[]>([]);
+  depots = signal<BankAccountsType[]>([]);
 
   securities = signal<Securities[]>([]);
+
+  securitiesChart = signal<DepotChartType[]>([]);
+
+  bankAccountsChart = signal<DepotChartType[]>([]);
 
   totalSecuritiesAmount = computed(() => {
     return this.securities().reduce((acc, value) => {
@@ -55,7 +61,7 @@ export class DepotComponent implements OnInit {
   });
 
   totalDepotsAmount = computed(() => {
-    return this.depotsAll().reduce((acc, value) => {
+    return this.depots().reduce((acc, value) => {
       return acc + value.balance;
     }, 0);
   });
@@ -72,6 +78,20 @@ export class DepotComponent implements OnInit {
     }, 0);
   });
 
+  totalBankAccountsProfitOrLossValue = computed(() => {
+    return this.depots().reduce((acc, value) => {
+      return acc + value.changes.changesValue;
+    }, 0);
+  });
+
+  totalBankAccountsProfitOrLossPercentage = computed(() => {
+    return this.depots().reduce((acc, value) => {
+      return acc + value.changes.changesPercentage;
+    }, 0);
+  });
+
+  protected readonly chart_colors = CHART_COLORS;
+
   constructor(
     private securitiesGraphqlService: SecuritiesGraphqlService,
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
@@ -82,40 +102,48 @@ export class DepotComponent implements OnInit {
   ngOnInit() {
     this.getBankAccounts();
     this.getActiveTab();
-    this.getBankAccountsChart();
   }
 
-  getBankAccountsChart() {
+  getBankAccountsChart(ids, interval = BankAccountHistoryAggregationInterval.DAYS_10) {
     this.securitiesGraphqlService
       .bankAccountHistoryChart({
-        accountIds: [],
-        interval: BankAccountHistoryAggregationInterval.DAYS_10,
+        accountIds: ids,
+        interval,
       })
-      .valueChanges.pipe(untilDestroyed(this))
       .subscribe((res) => {
-        console.log(res);
+        this.bankAccountsChart.update(() => res);
       });
   }
 
-  getSecuritiesChart(id) {
+  getSecuritiesChart(id, interval = BankAccountHistoryAggregationInterval.DAYS_10) {
     this.securitiesGraphqlService
       .securityHistoryChart({
         accountIds: [id],
-        interval: BankAccountHistoryAggregationInterval.DAYS_10,
+        interval,
       })
-      .valueChanges.pipe(untilDestroyed(this))
       .subscribe((res) => {
-        console.log(res);
+        this.securitiesChart.update(() => res);
       });
   }
 
-  getBankAccounts() {
-    this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
-      this.depotsAll.update(() =>
+  getBankAccounts(interval = BankAccountHistoryAggregationInterval.DAYS_10) {
+    this.bankAccountsGraphqlService.getBankConnections(interval).subscribe((res) => {
+      this.depots.update(() =>
         res
           .flatMap((connection) => connection.bankAccounts)
-          .filter((account) => account.type === EnumBankType.Security),
+          .filter((account) => account.type === EnumBankType.Security)
+          .map((account, index) => {
+            return {
+              ...account,
+              color: this.chart_colors[index],
+            };
+          }),
       );
+      this.getBankAccountsChart(
+        this.depots().map((x) => x.id),
+        interval,
+      );
+      this.loading = false;
     });
   }
 
@@ -152,5 +180,13 @@ export class DepotComponent implements OnInit {
         this.getSecuritiesChart(Number(this.activeTab));
       }
     });
+  }
+
+  onChangePeriod($event: BankAccountHistoryAggregationInterval) {
+    if (this.activeTab) {
+      this.getSecuritiesChart(Number(this.activeTab), $event);
+    } else {
+      this.getBankAccounts($event);
+    }
   }
 }

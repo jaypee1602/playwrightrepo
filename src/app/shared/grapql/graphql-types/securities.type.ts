@@ -29,6 +29,12 @@ export interface BankAccountHistoryAggregationInput {
   interval?: BankAccountHistoryAggregationInterval;
 }
 
+export interface DepotChartType {
+  date: string;
+  interval: BankAccountHistoryAggregationInterval;
+  value: number;
+  accountId: string;
+}
 export interface SecuritiesSearchInput {
   accountIds?: number[];
   orderBy?: SecuritiesOrderBy;
