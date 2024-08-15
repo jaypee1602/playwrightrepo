@@ -9,6 +9,7 @@ import {
   STORED_WIZARD_OPEN_STATE,
   STORED_WIZARD_PROGRESS,
   STORED_WIZARD_REF_OBJECT,
+  STORED_WIZARD_REMOVED_USER_IDS,
   STORED_WIZARD_SELECTED_USER_IDS,
   STORED_WIZARD_STEP,
   STORED_WIZARD_SUCCESSFUL_BANK_IMPORT,
@@ -107,6 +108,11 @@ export class FormWizardService {
   public getWizardSelectedUserIds(): number[] {
     const wizardData = JSON.parse(this.getWizardDataFromStore());
     return wizardData[STORED_WIZARD_SELECTED_USER_IDS];
+  }
+
+  public getWizardRemovedUserIds(): number[] {
+    const wizardData = JSON.parse(this.getWizardDataFromStore());
+    return wizardData[STORED_WIZARD_REMOVED_USER_IDS];
   }
 
   public getBankImportingState(): boolean | null {
