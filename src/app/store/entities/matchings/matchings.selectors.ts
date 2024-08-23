@@ -28,16 +28,16 @@ export const getFilteredMatching = createSelector(
       .filter((matching) => matching?.paymentInstances?.[0])
       .map((matching) => ({
         ...matching,
-        transactions:
-          matching?.paymentInstances?.length > matching?.transactions?.length
+        paymentInstances:
+          matching?.transactions?.length > matching?.paymentInstances?.length
             ? [
-                ...matching.transactions,
+                ...matching.paymentInstances,
 
-                ...[...new Array(matching.paymentInstances.length - matching.transactions.length)].map(
+                ...[...new Array(matching.transactions.length - matching.paymentInstances.length)].map(
                   () => ({}),
                 ),
               ]
-            : matching?.transactions,
+            : matching?.paymentInstances,
       }));
   },
 );
