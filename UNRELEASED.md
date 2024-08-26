@@ -18,6 +18,7 @@
 - fix: workflow accounts issue [hotfix/WEB-601]
 - fix: payments page broken due to missing partner data [WEB-762]
 - fix: workflow: empty screen after the last document is finished [WEB-782]
+- fix: matching: display of remaining amounts in partial payments [WEB-816]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
