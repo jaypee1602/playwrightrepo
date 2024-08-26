@@ -179,17 +179,10 @@
     white-space: nowrap;
     cursor: pointer;
     text-align: start;
-  }
-}
 
-.transaction_grid_header li {
-  overflow: hidden;
-  padding: 15px;
-  font-size: 12px;
-  text-overflow: ellipsis;
-
-  &:last-child {
-    text-align: center;
+    &:last-child {
+      text-align: center;
+    }
   }
 }
 
