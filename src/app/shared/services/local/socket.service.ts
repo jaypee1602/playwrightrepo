@@ -86,7 +86,6 @@ export class SocketService {
         }
 
         switch (response.status) {
-          case BankImportStatusesForWS.imported:
           case BankImportStatusesForWS.synced:
             this.store.dispatch(PaymentsLoad());
             this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, false);
