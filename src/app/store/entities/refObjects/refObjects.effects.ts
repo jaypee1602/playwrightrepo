@@ -106,8 +106,8 @@ export class RefObjEffects {
   public getBookingAccountsTotalsByRefObjectId$ = createEffect(() =>
     this.actions$.pipe(
       ofType(RefObjActions.loadBookingAccountsTotals),
-      mergeMap(({ refObjectId, startDate, endDate }) =>
-        this.refObjectsApiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
+      mergeMap(({ refObjectId, startDate, endDate, accountType }) =>
+        this.refObjectsApiService.getAccountAmounts(refObjectId, startDate, endDate, accountType).pipe(
           map((totals) =>
             RefObjActions.loadBookingAccountsTotalsSuccess({
               refObjectId,

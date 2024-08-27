@@ -36,4 +36,7 @@ export const routesList = {
   costCenter1: 'cost-center-1',
   costCenter2: 'cost-center-2',
   costCenterFinancial: 'cost-center-financial',
+  creditors: 'creditors',
+  debitors: 'debitors',
+  guv: 'guv',
 };
