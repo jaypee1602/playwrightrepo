@@ -163,7 +163,7 @@
               {{ matching?.paymentInstances | sum : 'currentlyUnmatchedAmount' | localizedCurrency }}
             </span>
           </p>
-          <p *ngIf="matching?.differenceAction">
+          <p class="difference-action" *ngIf="matching?.differenceAction">
             {{ matchingDifferenceName[matching?.differenceAction] | translate }}
           </p>
         </div>
