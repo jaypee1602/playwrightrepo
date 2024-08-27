@@ -12,7 +12,7 @@ export class GrossPipe implements PipeTransform {
     }
 
     if (this.taxTypeIsReverseCharge(journalEntry.taxType)) {
-      return journalEntry?.totalDueAmount;
+      return journalEntry?.totalDueAmount ?? journalEntry?.netAmount;
     }
 
     const positions = journalEntry?.creditPositions || journalEntry?.debitPositions;
