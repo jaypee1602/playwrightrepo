@@ -22,7 +22,7 @@ const routes: Routes = [
       {
         path: `${routesList.susa}/:accountType`,
         component: BuhaReviewComponent,
-        data: { titleKey: 'navigation.susa' },
+        data: { titleKey: 'navigation.buhaReview' },
       },
       {
         path: routesList.susa,
