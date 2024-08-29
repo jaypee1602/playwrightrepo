@@ -30,9 +30,13 @@ import { filter, map } from 'rxjs/operators';
   styleUrls: ['./buha-review.component.scss'],
 })
 export class BuhaReviewComponent implements OnInit {
-  displayedAccountCategories: Array<TotalsDescriptor>;
+  displayedAccountCategoriesGuv: Array<TotalsDescriptor>;
 
-  accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+  displayedAccountCategoriesBalance: Array<TotalsDescriptor>;
+
+  accountCategoriesGuv: Dictionary<Array<TotalsDescriptor>> = {};
+
+  accountCategoriesBalance: Dictionary<Array<TotalsDescriptor>> = {};
 
   accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
 
@@ -65,8 +69,8 @@ export class BuhaReviewComponent implements OnInit {
 
   public buhaAccountTypes = BuhaAccountTypes;
 
-  get isGuvTab() {
-    return this.activatedRoute.snapshot.paramMap.get('accountType') === this.buhaAccountTypes.GUV;
+  get activeRouteParam(): string {
+    return this.activatedRoute.snapshot.paramMap.get('accountType');
   }
 
   constructor(
@@ -141,16 +145,39 @@ export class BuhaReviewComponent implements OnInit {
     const queueObject = {
       ...this.datesRange,
       refObjectId: this.selectedRefObjectId,
-      accountType:
-        this.activatedRoute.snapshot.paramMap.get('accountType')?.toUpperCase() ||
-        this.buhaAccountTypes.SUSA.toUpperCase(),
+      accountType: this.getActiveAccountTypeForDataFetching(),
     };
 
-    if (this.isGuvTab) {
+    if (this.activeRouteParam === routesList.guv || this.activeRouteParam === routesList.balanceSheet) {
       this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
     } else {
       this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
     }
+  }
+
+  private getActiveAccountTypeForDataFetching(): string {
+    if (this.activeRouteParam === routesList.balanceSheet) {
+      return BuhaAccountTypes.GUV.toUpperCase();
+    }
+
+    return (
+      this.activatedRoute.snapshot.paramMap.get('accountType')?.toUpperCase() ||
+      this.buhaAccountTypes.SUSA.toUpperCase()
+    );
+  }
+
+  private setAccountCategoriesValues(data: TotalsDescriptor[], refObjectId: number): void {
+    const accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+    accountCategories[refObjectId] = data.map((item) => ({
+      ...item,
+      displayName: item.categoryName,
+    }));
+    this.accountCategoriesGuv[refObjectId] = accountCategories[refObjectId].filter(
+      (account) => account.categoryName.toLowerCase() === BuhaAccountTypes.GUV.toLowerCase(),
+    );
+    this.accountCategoriesBalance[refObjectId] = accountCategories[refObjectId].filter(
+      (account) => account.categoryName.toLowerCase() !== BuhaAccountTypes.GUV.toLowerCase(),
+    );
   }
 
   private calculateDatesRange() {
@@ -188,10 +215,7 @@ export class BuhaReviewComponent implements OnInit {
         .pipe(filter((x) => !!x))
         .subscribe((data) => {
           this.utilsService.sortCategoryAccounts(data);
-          this.accountCategories[refObjectId] = data.map((item) => ({
-            ...item,
-            displayName: item.categoryName,
-          }));
+          this.setAccountCategoriesValues(data, refObjectId);
         });
 
       this.store
