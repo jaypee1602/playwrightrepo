@@ -12,9 +12,19 @@ import { routesList } from '@app/shared/constants';
   styleUrls: ['./financial-assets-dashboard-card.component.scss'],
 })
 export class FinancialAssetsDashboardCardComponent {
-  routesList = routesList;
+  public routesList = routesList;
 
-  @Input() financialAsset: FinancialAsset = null;
+  protected _financialAsset: FinancialAsset = null;
+
+  public growthRate: number = 0;
+
+  @Input() set financialAsset(value: FinancialAsset) {
+    this._financialAsset = value;
+    if (value.marketValue && value.acquisitionValue) {
+      this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
+      this.growthRate = parseFloat(this.growthRate.toFixed(2));
+    }
+  }
 
   constructor(
     private financialAssetsService: FinancialAssetsService,

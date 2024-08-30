@@ -369,7 +369,7 @@
 
     <do-graphql-paginator
       #paginator
-      [pageInfo]="bookingReviewTableData.pageInfo"
+      [pageInfo]="bookingReviewTableData?.pageInfo"
       (pageChange)="pageChange.emit($event)"
     ></do-graphql-paginator>
   </div>

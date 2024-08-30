@@ -230,10 +230,10 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   getPreferredIban(partner: Partner) {
-    return this.partnerService.getPreferredIban(partner.id);
+    return this.partnerService.getPreferredIban(partner?.id);
   }
 
   getSelectedPartner(partner: Partner) {
-    return this.partnerService.getPartnerByID(partner.id);
+    return this.partnerService.getPartnerByID(partner?.id);
   }
 }

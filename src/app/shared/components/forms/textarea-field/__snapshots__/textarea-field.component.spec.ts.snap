@@ -20,10 +20,10 @@ exports[`TextareaFieldComponent should match snapshot without params 1`] = `
           matformfieldnotchedoutline=""
         >
           <div
-            class="mdc-notched-outline__leading"
+            class="mat-mdc-notch-piece mdc-notched-outline__leading"
           />
           <div
-            class="mdc-notched-outline__notch"
+            class="mat-mdc-notch-piece mdc-notched-outline__notch"
           >
             <label
               class="mdc-floating-label mat-mdc-floating-label"
@@ -35,7 +35,7 @@ exports[`TextareaFieldComponent should match snapshot without params 1`] = `
             </label>
           </div>
           <div
-            class="mdc-notched-outline__trailing"
+            class="mat-mdc-notch-piece mdc-notched-outline__trailing"
           />
         </div>
         <div

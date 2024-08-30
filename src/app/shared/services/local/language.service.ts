@@ -26,4 +26,21 @@ export class LanguageService {
   getMonthByNumber(month: number): string {
     return this.translate.instant(`months.${month}`);
   }
+
+  getThousandSeparator(): '.' | ',' {
+    return this.getCurrentLocale() === 'de' ? '.' : ',';
+  }
+
+  getDecimalSeparator(): '.' | ',' {
+    return this.getCurrentLocale() === 'de' ? ',' : '.';
+  }
+
+  transformNumberBasedOnLang(value: string): number {
+    let tempValue = value?.toString().replace(RegExp('\\' + this.getThousandSeparator(), 'g'), '') // eslint-disable-line
+    if (this.getCurrentLocale() === 'de') {
+      tempValue = tempValue.replace(/,/g, '.');
+    }
+
+    return +tempValue;
+  }
 }

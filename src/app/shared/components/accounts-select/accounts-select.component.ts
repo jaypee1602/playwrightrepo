@@ -168,7 +168,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
         this.filteredOptionsSubject$.next(this._initAccounts);
       }
     }
-    if (changes.taxTypes?.previousValue !== changes.taxTypes?.currentValue) {
+    if (changes.taxTypes?.previousValue !== changes.taxTypes?.currentValue && this.taxTypes != null) {
       this.applyTaxTypeFilter(changes.taxTypes.currentValue);
     }
   }
@@ -179,25 +179,29 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   private applyTaxTypeFilter(taxTypes: { taxRate: string; vatType: string }): void {
     const accounts = this._initAccounts;
-
     let filteredAccounts: Account[];
 
-    switch (taxTypes.taxRate) {
-      case TaxAccountType.I_NONE:
-      case TaxAccountType.O_NONE:
-      case TaxAccountType.IO:
-      case TaxAccountType.O0:
-        filteredAccounts = accounts?.filter((acc) =>
-          acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate),
-        );
-        break;
-      default:
-        filteredAccounts = accounts?.filter(
-          (acc) =>
-            acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate) &&
-            acc.compatibleTaxScenarios?.possibleVatTypes?.includes(taxTypes.vatType),
-        );
+    const canUseVAT =
+      taxTypes.taxRate &&
+      taxTypes.taxRate !== TaxAccountType.I_NONE &&
+      taxTypes.taxRate !== TaxAccountType.O_NONE &&
+      taxTypes.taxRate !== TaxAccountType.IO &&
+      taxTypes.taxRate !== TaxAccountType.O0 &&
+      taxTypes.taxRate !== TaxAccountType.RC19 &&
+      taxTypes.taxRate !== TaxAccountType.RC7;
+
+    if (canUseVAT) {
+      filteredAccounts = accounts?.filter(
+        (acc) =>
+          acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate) &&
+          acc.compatibleTaxScenarios?.possibleVatTypes?.includes(taxTypes.vatType),
+      );
+    } else {
+      filteredAccounts = accounts?.filter((acc) =>
+        acc.compatibleTaxScenarios?.possibleTaxTypes?.includes(taxTypes.taxRate),
+      );
     }
+
     if (filteredAccounts) {
       this.filteredOptionsSubject$.next(filteredAccounts);
       this.groupedAccountsSubject$.next(

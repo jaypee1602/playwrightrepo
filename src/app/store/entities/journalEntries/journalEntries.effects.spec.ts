@@ -8,7 +8,8 @@ import { Observable } from 'rxjs';
 import { GeneralApiService, JournalEntriesApiService } from '@app/shared/services/api';
 import { generateMockJournalEntries, generateMockJournalEntry } from '@app/shared/models';
 import { Action } from '@ngrx/store';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,
@@ -32,6 +33,8 @@ describe('JournalEntriesEffects', () => {
       providers: [
         JournalEntriesEffects,
         LanguageService,
+        provideHttpClient(),
+        provideHttpClientTesting(),
         {
           provide: GeneralApiService,
           useValue: {

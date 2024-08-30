@@ -358,7 +358,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       salesVolume: 'Umsatz',
       creditors: 'Lieferanten',
       debtors: 'Kunden',
-      overdue: 'Überfällig',
       others: 'Sonstiges',
       futureTaxPayments: 'Zukünftige Steuerzahlungen',
       futurePaymentsFromContracts: 'Zukünftige Zahlungen aus Verträgen',
@@ -452,6 +451,13 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       alreadyExist: 'Es existiert bereits eine Kostenstelle mit diesem Namen.',
     },
     importBank: {
+      selectBank: 'Bank auswählen',
+      modalHeader1: 'Aktion auswählen',
+      modalHeader2: 'Wichtiger Hinweis',
+      modalOption1: 'Neue Bankkonten importieren',
+      modalOption2:
+        'Weitere Konten einer bereits importierten Bank hinzufügen (z.B. Tagesgeldkonten und Depots)',
+      modalOption3: 'Sie werden in wenigen Sekunden weitergeleitet',
       importBank: 'Bank importieren',
       pageTitle: 'Bankverbindungen',
       pageInnerTitle: 'Bitte importieren Sie hier Ihre Bankkonten für Ihre Einheiten.',
@@ -850,6 +856,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       addCCsuccess: 'Cost centre added successfully',
       removeCCsuccess: 'Cost centre removed successfully',
       refObjectDeleteSuccess: 'Einheit erfolgreich entfernt',
+      bankAccountsUpdated: 'Bankkonten erfolgreich aktualisiert',
       financialAssets: {
         created: 'Vermögenswert erfolgreich erstellt',
         deleted: 'Vermögenswert erfolgreich entfernt',
@@ -1168,8 +1175,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     fileOverSizeMessage: 'Das Dokument übersteigt die max. Dateigröße von 50MB',
     createdSuccess2: 'Vermögenswert erfolgreich hinzugefügt und Dokument hochgeladen!',
     createdSuccess1: 'Vermögenswert erfolgreich hinzugefügt!',
-    location: 'Ort',
+    performance: 'Wertentwicklung',
+    location: 'Standort',
+    addLocation: 'Standort hinzufügen',
     purchaseDate: 'Kaufdatum',
+    addPurchaseDate: 'Kaufdatum hinzufügen',
     description: 'Beschreibung',
   },
   settings: {
@@ -1257,7 +1267,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
   },
   bankUpdateWizard: {
     mainTitle: 'Achtung!',
-    description: `Die Verbindung zur Ihrer Bank konnte nicht aktualisiert werden.
+    description: `Die Verbindung zur {{bankAccountName}} konnte nicht aktualisiert werden.
       Bitte melden Sie sich erneut an, um sich zu authentifizieren.`,
     bankAuth: 'Bank Authentifizierung',
     bankAuthDescription:
@@ -1284,8 +1294,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       'Einstellungen auf der Vermögenswerteseite.',
     notification2Title: 'Der Vermögenswert wurde bereits archiviert.',
     notification2Text:
-      'Buchhalterisch können Vermögenswerte nach wie vor exportiert und abgeschlossen werden. ' +
-      'Bitte stellen Sie sicher, dass bei vorhandenen Duplikaten die DATEV-Aliasse übereinstimmen.',
+      '<p>Wir leiten Sie nun an unseren <strong>Partner finAPI</strong> weiter. Beim Import Ihrer Bankkonten gilt zu beachten: </p>' +
+      '<p>Klicken Sie auf den blauen Button <strong>“Weitere Konten importieren”,</strong> um <strong>' +
+      'Depots, Darlehen, Kreditkarten und Tagesgeldkonten </strong> zu importieren</p>',
     notification3Title:
       'Bitte beachten Sie, dass vorgenommene Änderungen den aktuellen DATEV-Alias überschreiben werden.',
     notification3Text: 'Der neue DATEV-Alias wird beim nächsten Export an DATEV übermittelt.',

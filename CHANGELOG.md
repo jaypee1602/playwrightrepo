@@ -14,6 +14,50 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.42.0] - 2024-08-15
+### Added
+- feat: bank: support importing additional accounts for existing banks [WEB-706]
+
+### Fixed
+- fix: workflow: filter retention after editing a record [WEB-789]
+- fix: bank update: incorrect redirect URL handling based on API response [WEB-776]
+- fix: wizard: issue with user rights (step 4) [WEB-783]
+- fix: booking review: manual bookings can't be set to 'reviewed' [WEB-752]
+- fix: matching: "Buchhaltung beginnen ab" filter not persisting after tx assign [WEB-714]
+
+
+## [3.41.0] - 2024-07-29
+### Dependency updates
+- update: npm packages
+- update: angular 18
+- update: material 18
+
+## [3.40.0] - 2024-07-29
+### Added
+- feat: show bank name in action item and update modal [WEB-702]
+
+### Fixed
+- fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
+- fix: transaction assign: support RC VAT % for for companies/real estate [WEB-777]
+- fix: booking review: edit form is hidden for manual bookings [WEB-631]
+- fix: booking review: manual bookings are grouped in one checkbox [WEB-778]
+
+## [3.39.0] - 2024-07-29g
+### Fixed
+- fix: switching years on the review sends an invalid graphql request [WEB-761]
+- fix: payment page: pay button cannot be clicked after one of two selected payments has been deselected [WEB-753]
+- fix: fin assets: decimal point interpreted as comma [WEB-59]
+- fix: booking review: editing a scheduled payment with single payment [WEB-739]
+- fix: booking review: prevent the deletion or editing of matched PI's [WEB-722]
+- fix: editing JE in booking review leads to wrong date tabs [WEB-638]
+- fix: workflow: empty page after completion the last document on 2nd page and afterwards [WEB-742]
+- fix: matching: tx assign with RC bookings no longer selectable [WEB-751]
+
+### Added 
+- feat: dashboard: remove "überfällig" numbers [WEB-699]
+- feat: dashboard: fin assets iteration [WEB-584] 
+
 ## [3.38.2] - 2024-07-11
 ### Fixed
 - fix: bank wizard issues [WEB-595-fix]

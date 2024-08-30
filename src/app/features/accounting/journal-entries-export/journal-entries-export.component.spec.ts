@@ -6,6 +6,8 @@ import * as fromStore from '@app/store';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { JournalEntriesExportComponent } from './journal-entries-export.component';
 import { JournalEntriesExportModule } from './journal-entries-export.module';
 
@@ -21,6 +23,7 @@ describe('JournalEntriesExportComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
     ],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
     declareComponent: false,
   });
 

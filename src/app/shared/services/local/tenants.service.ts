@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import jwt_decode from 'jwt-decode';
+import { jwtDecode } from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
 import { LocalStoreService } from '@app/shared/services/local/local-store.service';
 import { TokenDecoded } from '@app/shared/models';
@@ -31,7 +31,7 @@ export class TenantsService {
       return;
     }
 
-    const decoded: TokenDecoded = jwt_decode(token);
+    const decoded: TokenDecoded = jwtDecode(token);
 
     const tenantList = (decoded.workspace_permissions.workspaces as unknown as WorkspaceModel[]) || [];
     this.tenantList$.next(tenantList);

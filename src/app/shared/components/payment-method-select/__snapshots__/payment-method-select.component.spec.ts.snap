@@ -2,6 +2,7 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
+  __ngSimpleChanges__={[Function Object]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -15,6 +16,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
+  __ngSimpleChanges__={[Function Object]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -62,7 +64,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               class="mat-mdc-select mat-mdc-tooltip-trigger mat-mdc-select-empty ng-untouched ng-pristine ng-valid"
               formcontrolname="paymentAccount"
               mattooltipposition="above"
-              ngskiphydration=""
               role="combobox"
               tabindex="0"
             >

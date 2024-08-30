@@ -21,7 +21,7 @@
         (dateTypeChange)="selectDateType($event)">
       </do-date-types>
         <do-year-slider
-          [activeYear]="+selectedYear"
+          [activeYear]="selectedYear"
           [isPrevBtnDisabled]="this.YearsDropDown[0] === selectedYear"
           [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] === selectedYear"
           (changeYear)="onChangeYear($event)">
@@ -32,13 +32,13 @@
       <div class="journals-group">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries; let i = index">
           <do-booking-review-grid
-            *ngIf="bookingReviewTableData.journalEntries.length > 0"
+            *ngIf="bookingReviewTableData?.journalEntries?.length > 0"
             [dateType]="dateType"
             [isFirstRun]="i === 0"
             [bookingReviewTableData]="bookingReviewTableData"
-            (pageChange)="onPaginate($event, bookingReviewTableData.date)"
+            (pageChange)="onPaginate($event, bookingReviewTableData?.date)"
             (review)="onReview($event)"
-            (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData.date)"
+            (editBooking)="onEditBooking($event, refObject?.selectedId, bookingReviewTableData?.date)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
           </do-booking-review-grid>
         </div>

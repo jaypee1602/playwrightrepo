@@ -17,9 +17,9 @@
 <do-messages
   [messageType]="MessageTypes.Success"
   [withIcon]="true"
-  [title]="'costCenters.notification1Title' | translate"
-  [description]="'costCenters.notification1Text' | translate "
-></do-messages>
+  [title]="'costCenters.notification1Title' | translate">
+  <div description [innerHTML]="'costCenters.notification1Text' | translate "></div>
+</do-messages>
 <do-cost-centers-grid
   class="cost-center-grid"
   [costCenters]="financialAssets"
