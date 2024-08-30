@@ -97,7 +97,7 @@ export class DashboardComponent implements OnInit {
 
     if (!this.refObjects) return;
 
-    const sortedRefObjects = this.refObjects.sort((a, b) => {
+    const sortedRefObjects = [...this.refObjects].sort((a, b) => {
       return wealthWidgetIds.indexOf(a.id) - wealthWidgetIds.indexOf(b.id);
     });
 
