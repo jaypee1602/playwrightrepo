@@ -11,6 +11,7 @@ import { filter, switchMap, of, BehaviorSubject } from 'rxjs';
 import { DashboardApiService } from '@app/shared/services/api';
 import { WealthWidget } from '@app/shared/models/wealth-widget.model';
 import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
+import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets-wrapper/moveable-wealth-widgets.service';
 
 @UntilDestroy()
 @Component({
@@ -28,7 +29,7 @@ export class DashboardComponent implements OnInit {
   }
 
   get isWealthWidgetsEditMode(): boolean {
-    return this.moveableWidgetsService.isWealthWidgetsEditMode;
+    return this.moveableWealthWidgetsService.isWealthWidgetsEditMode;
   }
 
   get showWidgetsEditActions(): boolean {
@@ -49,6 +50,7 @@ export class DashboardComponent implements OnInit {
     private refObjectService: RefObjectService,
     private utilsService: UtilsService,
     private moveableWidgetsService: MoveableWidgetsService,
+    private moveableWealthWidgetsService: MoveableWealthWidgetsService,
     private activatedRoute: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private router: Router,
@@ -72,12 +74,12 @@ export class DashboardComponent implements OnInit {
   }
 
   private initializeWealthWidgetsOrder(): void {
-    this.moveableWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
+    this.moveableWealthWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
       if (order.length === 0) {
         this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
           const { wealthWidgets } = response.data;
           const widgetOrder = wealthWidgets.map((widget: WealthWidget) => widget.unit.id);
-          this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
+          this.moveableWealthWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
           this.reorderRefObjects(widgetOrder.map((id) => parseInt(id, 10)));
         });
       } else {
@@ -125,7 +127,7 @@ export class DashboardComponent implements OnInit {
   }
 
   public setWealthWidgetsEditMode(value: boolean): void {
-    this.moveableWidgetsService.setWealthWidgetsEditMode(value);
+    this.moveableWealthWidgetsService.setWealthWidgetsEditMode(value);
   }
 
   public saveWidgetsLayout(): void {
@@ -133,7 +135,7 @@ export class DashboardComponent implements OnInit {
   }
 
   public saveWealthWidgetsLayout(): void {
-    this.moveableWidgetsService.saveWealthWidgetsLayout();
+    this.moveableWealthWidgetsService.saveWealthWidgetsLayout();
   }
 
   public openRemovedWidges(): void {
