@@ -90,17 +90,17 @@ export class DashboardComponent implements OnInit {
 
   private reorderRefObjects(wealthWidgetIds: number[]): void {
     if (!wealthWidgetIds) return;
-  
+
     if (!this.refObjects) {
       this.refObjects = this.refObjects$.value;
     }
-  
+
     if (!this.refObjects) return;
-  
-    const sortedRefObjects = this.refObjects.sort((a, b) => {
+
+    const sortedRefObjects = [...this.refObjects].sort((a, b) => {
       return wealthWidgetIds.indexOf(a.id) - wealthWidgetIds.indexOf(b.id);
     });
-  
+
     this.refObjects = sortedRefObjects;
     this.refObjects$.next(sortedRefObjects);
   }
