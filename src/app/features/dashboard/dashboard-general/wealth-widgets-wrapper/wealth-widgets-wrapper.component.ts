@@ -32,20 +32,28 @@ export class WealthWidgetsWrapperComponent implements OnInit {
   private fetchWealthWidgets(): void {
     this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
       this.wealthWidgets = response.data.wealthWidgets;
-      this.moveableWealthWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
-        if (order.length === 0) {
-          const widgetOrder = this.wealthWidgets.map((widget) => widget.unit.id);
-          this.moveableWealthWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
-        } else {
-          const orderedWidgets = order.map((id) =>
-            this.wealthWidgets.find((widget) => parseInt(widget.unit.id, 10) === id),
-          );
-          this.wealthWidgets = orderedWidgets.filter((widget) => widget !== undefined);
-          const widgetOrder = order.map((id) => id.toString());
-          this.dashboardApiService.setWealthWidgetOrder(widgetOrder);
-        }
-      });
+      this.subscribeToWealthWidgetsOrder();
     });
+  }
+
+  private subscribeToWealthWidgetsOrder(): void {
+    this.moveableWealthWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
+      this.updateWealthWidgetsOrder(order);
+    });
+  }
+
+  private updateWealthWidgetsOrder(order: number[]): void {
+    if (order.length === 0) {
+      const widgetOrder = this.wealthWidgets.map((widget) => widget.unit.id);
+      this.moveableWealthWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
+    } else {
+      const orderedWidgets = order.map((id) =>
+        this.wealthWidgets.find((widget) => parseInt(widget.unit.id, 10) === id),
+      );
+      this.wealthWidgets = orderedWidgets.filter((widget) => widget !== undefined);
+      const widgetOrder = order.map((id) => id.toString());
+      this.dashboardApiService.setWealthWidgetOrder(widgetOrder);
+    }
   }
 
   public onDrop(event: DndDropEvent): void {
