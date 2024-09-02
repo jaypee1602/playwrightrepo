@@ -83,8 +83,7 @@ export class TasksNotificationsService {
   checkActionItemsBankTrigger(actionItem: ActionItem, actionitemStatusType: ActionItemStatusType): void {
     const generateBankRenewalTitlte = this.translateService.instant('tasksNotifications.bankRenewal.title', {
       bankAccountName:
-        actionItem.bankConnectionName ||
-        this.translateService.instant('tasksNotifications.bankRenewal.yourBank'),
+        actionItem.bankName || this.translateService.instant('tasksNotifications.bankRenewal.yourBank'),
     });
 
     if (actionitemStatusType === ActionItemStatusType.created) {

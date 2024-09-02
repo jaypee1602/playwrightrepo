@@ -15,7 +15,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18.10'
+          node-version: '20.11'
       - name: Install Dependencies
         run: npm install
       - name: Build
@@ -31,7 +31,7 @@ jobs:
           region: eu-central-1
       - name: Build and Push Docker
         id: docker_build
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64,linux/arm64

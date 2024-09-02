@@ -11,7 +11,7 @@ import {
   providedIn: 'root',
 })
 export class JournalEntriesGraphqlService {
-  private journalEntryYearsQueryRef: QueryRef<{ journalEntryYears: string[] }>;
+  private journalEntryYearsQueryRef: QueryRef<{ journalEntryYears: number[] }>;
 
   private journalEntryMonthQueryRef: QueryRef<{ journalEntryMonths: string[] }>;
 
@@ -37,9 +37,9 @@ export class JournalEntriesGraphqlService {
     return this.journalEntryMonthQueryRef;
   }
 
-  public getYears(params): QueryRef<{ journalEntryYears: string[] }> {
+  public getYears(params): QueryRef<{ journalEntryYears: number[] }> {
     this.journalEntryYearsQueryRef = this.apollo.watchQuery<{
-      journalEntryYears: string[];
+      journalEntryYears: number[];
     }>({
       useInitialLoading: true,
       errorPolicy: 'ignore',

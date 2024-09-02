@@ -55,9 +55,9 @@ export class BookingsReviewComponent implements OnInit {
 
   public groupedYearsGraphqlFiltered: string[] = [];
 
-  public YearsDropDown: string[] = [];
+  public YearsDropDown: number[] = [];
 
-  public selectedYear: string;
+  public selectedYear: number;
 
   public dateType = DateTypes.preliminaryVatReturnDate;
 
@@ -135,13 +135,65 @@ export class BookingsReviewComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.clickedReview = true;
+
+    // Separate journal entries based on their source type
+    const { withPaymentInstances, withoutPaymentInstances } = this.partitionJournalEntries(journalEntries);
+
+    // Toggle review status for journal entries without payment instances
+    if (withoutPaymentInstances.length) {
+      this.toggleReviewStatus(withoutPaymentInstances);
+    }
+
+    // Toggle review status for journal entries with payment instances
+    if (withPaymentInstances.length) {
+      this.toggleReviewStatusWithGraphql(withPaymentInstances);
+    }
+  }
+
+  private partitionJournalEntries(journalEntries: JournalEntry[]) {
+    const journalEntriesWithPaymentInstances: JournalEntry[] = [];
+    const journalEntriesWithoutPaymentInstances: JournalEntry[] = [];
+
+    journalEntries.forEach((journalEntry) => {
+      if (
+        journalEntry.sourceType === JournalEntrySourceType.MANUAL_BOOKING ||
+        journalEntry.sourceType === JournalEntrySourceType.TX_ASSIGN
+      ) {
+        journalEntriesWithoutPaymentInstances.push(journalEntry);
+      } else {
+        journalEntriesWithPaymentInstances.push(journalEntry);
+      }
+    });
+
+    return {
+      withPaymentInstances: journalEntriesWithPaymentInstances,
+      withoutPaymentInstances: journalEntriesWithoutPaymentInstances,
+    };
+  }
+
+  private toggleReviewStatus(journalEntriesWithoutPaymentInstances: JournalEntry[]): void {
+    this.journalEntryFacadeService.updateJournalEntries(
+      this.mapForReview(journalEntriesWithoutPaymentInstances),
+    );
+    this.setReviewFilters();
+  }
+
+  private toggleReviewStatusWithGraphql(journalEntriesWithPaymentInstances: JournalEntry[]): void {
+    const paymentInstanceIds = journalEntriesWithPaymentInstances.map((item) =>
+      item.paymentInstanceId.toString(),
+    );
+
     this.paymentInstanceGraphqlService
-      .toggleReviewStatus(journalEntries.map((item) => item.paymentInstanceId.toString()))
+      .toggleReviewStatus(paymentInstanceIds)
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.CREATED, false);
-        this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.REVIEWED, true);
+        this.setReviewFilters();
       });
+  }
+
+  private setReviewFilters(): void {
+    this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.CREATED, false);
+    this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.REVIEWED, true);
   }
 
   public onEditBooking({ journalEntry, index, paginator }, refObjectId: number, date): void {
@@ -248,10 +300,11 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   private editBookingDialogRefCallbacks(refObjectId, date, paginator): void {
-    this.editBookingDialogRef.componentInstance.review.pipe(untilDestroyed(this)).subscribe(() => {
-      this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.CREATED, false);
-      this.bookingsReviewFilter.setActiveFilter(BookingReviewFilterStatus.REVIEWED, true);
-    });
+    this.editBookingDialogRef.componentInstance.review
+      .pipe(untilDestroyed(this))
+      .subscribe((journalEntries) => {
+        this.onReview(journalEntries);
+      });
 
     this.editBookingDialogRef.componentInstance.next
       .pipe(untilDestroyed(this))
@@ -335,7 +388,7 @@ export class BookingsReviewComponent implements OnInit {
       this.filteredJournalEntries = [];
     } else {
       this.filteredJournalEntries = this.filteredJournalEntries.filter(
-        (obj) => obj.date.slice(0, 4) !== year,
+        (obj) => +obj.date.slice(0, 4) !== year,
       );
     }
     if (year) {
@@ -344,7 +397,7 @@ export class BookingsReviewComponent implements OnInit {
           field: DateTypesGraphQL[this.dateType],
           unitId: this.refObjectId,
           status: this.filterStatus,
-          year,
+          year: +year,
         })
         .valueChanges.pipe(untilDestroyed(this))
         .subscribe(({ data }) => {
@@ -410,8 +463,26 @@ export class BookingsReviewComponent implements OnInit {
           if (selectJournalEntry) {
             this.navigateJournalEntry(null, pageType === PageType.Next, date);
           }
+
+          if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
+            this.updateDialogDataAfterUpdate(date);
+          }
         }
       });
+  }
+
+  private updateDialogDataAfterUpdate(date: string): void {
+    const dateIndex = this.filteredJournalEntries.findIndex((entry) => entry.date === date);
+
+    const editableJournalEntry = this.filteredJournalEntries?.[dateIndex]?.journalEntries?.find(
+      (journalEntry) =>
+        journalEntry?.id ===
+        this.editBookingDialogRef?.componentInstance?.editBookingDialogData?.journalEntry?.id,
+    );
+
+    if (editableJournalEntry) {
+      this.editBookingDialogRef.componentInstance.editBookingDialogData.journalEntry = editableJournalEntry;
+    }
   }
 
   isDateBetween(
@@ -429,7 +500,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   onChangeYear($event: number) {
-    this.selectedYear = $event.toString();
+    this.selectedYear = $event;
     this.getMonths();
   }
 }

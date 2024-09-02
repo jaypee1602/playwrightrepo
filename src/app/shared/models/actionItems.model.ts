@@ -13,6 +13,7 @@ export interface ActionItem {
   description: string;
   bankConnectionId: number;
   bankConnectionName?: string;
+  bankName?: string;
   refObjectName?: string;
   refObjectId?: number;
 }

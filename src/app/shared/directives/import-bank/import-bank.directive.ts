@@ -4,8 +4,10 @@ import { LocalStoreService } from '@app/shared/services/local';
 import { NotificationService } from '@app/shared/services/local/notification.service';
 import { BankApiService } from '@app/shared/services/api';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
-import { take } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
+import { MatDialog } from '@angular/material/dialog';
+import { BankImportModalComponent } from '@app/features/bank-accounting/payments/bank-import-modal/bank-import-modal.component';
+import { take } from 'rxjs/operators';
 
 @Directive({
   selector: '[importBank]',
@@ -14,22 +16,32 @@ import { TranslateService } from '@ngx-translate/core';
 export class ImportBankDirective implements OnInit, OnDestroy {
   @Input() importedBanksAmount = 0;
 
+  @Input() openModal: boolean;
+
   public isBankImporting: boolean;
 
   @HostListener('click') onClick() {
-    this.isBankImporting = true;
-    this.bankService
-      .importBank()
-      .pipe(take(1))
-      .subscribe(
-        (webFormUri) => {
-          this.finApiService.redirectToWebForm(webFormUri, true);
-          this.isBankImporting = false;
-        },
-        () => {
-          this.isBankImporting = false;
-        },
-      );
+    if (this.openModal) {
+      this.dialog.open(BankImportModalComponent, {
+        width: '448px',
+        height: 'auto',
+        autoFocus: false,
+      });
+    } else {
+      this.isBankImporting = true;
+      this.bankService
+        .importBank()
+        .pipe(take(1))
+        .subscribe(
+          (webFormUri) => {
+            this.finApiService.redirectToWebForm(webFormUri, true);
+            this.isBankImporting = false;
+          },
+          () => {
+            this.isBankImporting = false;
+          },
+        );
+    }
   }
 
   public ngOnInit(): void {
@@ -66,6 +78,7 @@ export class ImportBankDirective implements OnInit, OnDestroy {
     private finApiService: FinApiService,
     private storeService: LocalStoreService,
     private translateService: TranslateService,
+    private dialog: MatDialog,
   ) {}
 
   ngOnDestroy(): void {

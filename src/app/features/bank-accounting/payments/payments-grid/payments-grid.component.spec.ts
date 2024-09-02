@@ -3,6 +3,8 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { NumberInputModule } from '@app/shared/components/number-input/number-input.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PaymentsGridComponent } from './payments-grid.component';
 
 describe('PaymentGridComponent', () => {
@@ -14,6 +16,7 @@ describe('PaymentGridComponent', () => {
       TranslateModule.forRoot(),
       NumberInputModule,
     ],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
   });
 
   let spectator: Spectator<PaymentsGridComponent>;

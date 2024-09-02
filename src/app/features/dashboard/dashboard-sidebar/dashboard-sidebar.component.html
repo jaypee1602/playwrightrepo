@@ -46,16 +46,10 @@
         <div class="invoice-item">
             <h4 class="invoice-item-title" translate>views.dashBoard.demands</h4>
             <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.debtorsTotalAmount | localizedCurrency }}</p>
-            <p *ngIf="unpaidAmountsByBookingAccountType?.debtorsOverdueAmount" class="invoice-item-info">
-                {{ 'views.dashBoard.overdue' | translate }}: {{ unpaidAmountsByBookingAccountType?.debtorsOverdueAmount | localizedCurrency }}
-            </p>
         </div>
         <div class="invoice-item">
             <h4 class="invoice-item-title" translate>views.dashBoard.liabilities</h4>
             <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.creditorsTotalAmount | localizedCurrency }}</p>
-            <p *ngIf="unpaidAmountsByBookingAccountType?.creditorsOverdueAmount" class="invoice-item-info">
-                {{ 'views.dashBoard.overdue' | translate }}: {{ unpaidAmountsByBookingAccountType?.creditorsOverdueAmount | localizedCurrency }}
-            </p>
         </div>
     </div>
     <hr>

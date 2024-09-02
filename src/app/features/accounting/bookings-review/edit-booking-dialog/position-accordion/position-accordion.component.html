@@ -233,7 +233,7 @@
       </mat-accordion>
 
       <mat-panel-description *ngIf="paymentInstance">
-        <div class="tag" [reviewTag]="paymentInstance?.journalEntries[0].status" isFullSize="true"></div>
+        <div class="tag" [reviewTag]="paymentInstance?.journalEntries[0]?.status" isFullSize="true"></div>
         <p *ngIf="paymentInstance?.paid">
           <span translate>views.bookingReview.editBookingDialog.payedOn</span>
           {{ paymentInstance?.approvedDate | localizedDate }}

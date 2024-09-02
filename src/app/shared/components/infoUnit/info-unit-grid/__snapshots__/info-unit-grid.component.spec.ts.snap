@@ -23,6 +23,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   paginate={[Function EventEmitter_]}
   paginator={[Function _MatPaginator]}
   partnerType={[Function Object]}
+  postApprovePaginate="false"
   previewMode={[Function EventEmitter_]}
   route={[Function ActivatedRoute]}
   selectInfoUnit={[Function EventEmitter_]}
@@ -50,7 +51,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         matsort=""
         matsortdisableclear=""
         multitemplatedatarows=""
-        ngskiphydration=""
         role="table"
       >
         <thead
@@ -168,7 +168,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             aria-invalid="false"
                             aria-required="false"
                             class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
-                            ngskiphydration=""
                             panelclass="status-select"
                             role="combobox"
                             tabindex="0"
@@ -430,7 +429,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
-                                ngskiphydration=""
                                 role="combobox"
                                 tabindex="0"
                               >
@@ -682,10 +680,10 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             matformfieldnotchedoutline=""
                           >
                             <div
-                              class="mdc-notched-outline__leading"
+                              class="mat-mdc-notch-piece mdc-notched-outline__leading"
                             />
                             <div
-                              class="mdc-notched-outline__notch"
+                              class="mat-mdc-notch-piece mdc-notched-outline__notch"
                             >
                               <label
                                 class="mdc-floating-label mat-mdc-floating-label"
@@ -698,7 +696,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               </label>
                             </div>
                             <div
-                              class="mdc-notched-outline__trailing"
+                              class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                             />
                           </div>
                           <div
@@ -712,7 +710,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               aria-invalid="false"
                               aria-required="false"
                               class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
-                              ngskiphydration=""
                               role="combobox"
                               tabindex="0"
                             >
@@ -889,7 +886,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 aria-invalid="false"
                                 aria-required="false"
                                 class="mat-mdc-select mat-mdc-select-empty mat-mdc-select-multiple"
-                                ngskiphydration=""
                                 role="combobox"
                                 tabindex="0"
                               >
@@ -998,14 +994,14 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       matformfieldnotchedoutline=""
                     >
                       <div
-                        class="mdc-notched-outline__leading"
+                        class="mat-mdc-notch-piece mdc-notched-outline__leading"
                       />
                       <div
-                        class="mdc-notched-outline__notch"
+                        class="mat-mdc-notch-piece mdc-notched-outline__notch"
                       >
                       </div>
                       <div
-                        class="mdc-notched-outline__trailing"
+                        class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                       />
                     </div>
                     <div
@@ -1020,7 +1016,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         aria-required="false"
                         class="mat-mdc-select mat-mdc-select-empty"
                         hidesingleselectionindicator=""
-                        ngskiphydration=""
                         role="combobox"
                         tabindex="0"
                       >
@@ -1057,6 +1052,9 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           </div>
                         </div>
                       </mat-select>
+                      <div
+                        class="mat-mdc-paginator-touch-target"
+                      />
                     </div>
                   </div>
                 </div>
@@ -1085,7 +1083,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </div>
               <button
                 aria-label="First page"
-                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-first mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
+                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-first mdc-icon-button mat-mdc-icon-button mat-mdc-button-disabled _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
                 disabled="true"
                 mat-icon-button=""
                 mat-ripple-loader-centered=""
@@ -1116,7 +1114,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
               <button
                 aria-label="Previous page"
-                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-previous mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
+                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-previous mdc-icon-button mat-mdc-icon-button mat-mdc-button-disabled _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
                 disabled="true"
                 mat-icon-button=""
                 mat-ripple-loader-centered=""
@@ -1147,7 +1145,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
               <button
                 aria-label="Next page"
-                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-next mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
+                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-next mdc-icon-button mat-mdc-icon-button mat-mdc-button-disabled _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
                 disabled="true"
                 mat-icon-button=""
                 mat-ripple-loader-centered=""
@@ -1178,7 +1176,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
               <button
                 aria-label="Last page"
-                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-last mdc-icon-button mat-mdc-icon-button _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
+                class="mat-mdc-tooltip-trigger mat-mdc-paginator-navigation-last mdc-icon-button mat-mdc-icon-button mat-mdc-button-disabled _mat-animation-noopable mat-unthemed mat-mdc-button-base mat-mdc-tooltip-disabled"
                 disabled="true"
                 mat-icon-button=""
                 mat-ripple-loader-centered=""

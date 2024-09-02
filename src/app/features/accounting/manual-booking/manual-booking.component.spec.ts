@@ -10,6 +10,8 @@ import { PositionsGridComponent } from '@app/shared/components/positions-grid/po
 import { SharedTestModule } from '@app/shared/shared.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { JournalEntriesGridComponent } from '../journal-entries-grid/journalEntries-grid.component';
 import { ManualBookingComponent } from './manual-booking.component';
 
@@ -33,6 +35,7 @@ describe('ManualBookingComponent', () => {
         ManualBookingFormModule,
         DateTypesModule,
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   }));
 

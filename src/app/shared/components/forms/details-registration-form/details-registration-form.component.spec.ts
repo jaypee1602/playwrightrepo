@@ -2,6 +2,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { DetailsRegistrationFormModule } from './details-registration-form.module';
 import { DetailsRegistrationFormComponent } from './details-registration-form.component';
 
@@ -26,6 +28,7 @@ describe('DetailsRegistrationFormComponent', () => {
   const createComponent = createComponentFactory({
     component: DetailsRegistrationFormComponent,
     imports: [DetailsRegistrationFormModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    providers: [provideHttpClient(), provideHttpClientTesting()],
     declareComponent: false,
   });
 

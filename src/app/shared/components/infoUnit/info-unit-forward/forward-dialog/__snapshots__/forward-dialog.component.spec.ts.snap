@@ -44,10 +44,10 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 matformfieldnotchedoutline=""
               >
                 <div
-                  class="mdc-notched-outline__leading"
+                  class="mat-mdc-notch-piece mdc-notched-outline__leading"
                 />
                 <div
-                  class="mdc-notched-outline__notch"
+                  class="mat-mdc-notch-piece mdc-notched-outline__notch"
                 >
                   <label
                     class="mdc-floating-label mat-mdc-floating-label"
@@ -60,7 +60,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                   </label>
                 </div>
                 <div
-                  class="mdc-notched-outline__trailing"
+                  class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                 />
               </div>
               <div
@@ -74,7 +74,6 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                   aria-invalid="false"
                   aria-required="false"
                   class="mat-mdc-select mat-mdc-select-disabled mat-mdc-select-empty mat-mdc-select-multiple"
-                  ngskiphydration=""
                   role="combobox"
                   tabindex="-1"
                 >
@@ -242,10 +241,10 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 matformfieldnotchedoutline=""
               >
                 <div
-                  class="mdc-notched-outline__leading"
+                  class="mat-mdc-notch-piece mdc-notched-outline__leading"
                 />
                 <div
-                  class="mdc-notched-outline__notch"
+                  class="mat-mdc-notch-piece mdc-notched-outline__notch"
                 >
                   <label
                     class="mdc-floating-label mat-mdc-floating-label"
@@ -258,7 +257,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                   </label>
                 </div>
                 <div
-                  class="mdc-notched-outline__trailing"
+                  class="mat-mdc-notch-piece mdc-notched-outline__trailing"
                 />
               </div>
               <div
