@@ -21,7 +21,6 @@
 - fix: matching: display of remaining amounts in partial payments [WEB-816]
 - feat: susa: split table into multiple tabs/categories [WEB-791]
 - fix: bank accounts should only be shown after SYNCED event [WEB-829]
-- feat: dashboard: customize order on general tab [WEB-642]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
