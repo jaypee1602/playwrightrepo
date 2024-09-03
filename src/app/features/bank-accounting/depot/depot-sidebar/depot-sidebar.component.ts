@@ -6,6 +6,7 @@ import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { Securities } from '@app/shared/grapql/graphql-types/securities.type';
 import { TruncatePipe } from '@app/shared/pipes/truncate.pipe';
 import { NgClass } from '@angular/common';
+import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 
 @UntilDestroy()
 @Component({
@@ -21,4 +22,6 @@ export class DepotSidebarComponent {
   depots = input<BankAccountsType[]>([]);
 
   securities = input<Securities[]>([]);
+
+  protected readonly chart_colors = CHART_COLORS;
 }

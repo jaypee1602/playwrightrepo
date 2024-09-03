@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const SECURITIES = gql`
-  query search($searchInput: SecuritiesSearchInput) {
+  query search($searchInput: SecuritiesSearchInput, $interval: BankAccountHistoryAggregationInterval) {
     securities(searchInput: $searchInput) {
       edges {
         node {
@@ -23,6 +23,11 @@ export const SECURITIES = gql`
           entryQuoteCurrency
           profitOrLossValue
           profitOrLossPercentage
+          changes(interval: $interval) {
+            changesValue
+            changesPercentage
+            interval
+          }
         }
       }
     }
@@ -44,6 +49,7 @@ export const BANK_ACCOUNT_HISTORY_CHART = gql`
       value
       date
       interval
+      accountId
     }
   }
 `;

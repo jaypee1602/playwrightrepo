@@ -1018,6 +1018,14 @@ finances, and accounting straight away.`,
         '         4. In <strong>FinAPI</strong> click on <strong>Import additional accounts (weitere\n' +
         '             Konten importieren)</strong> and follow the further instructions',
       importSecuritiesAccount: 'Import securities account',
+      chartMenu: {
+        d10: '10d',
+        m1: '1m',
+        m3: '3m',
+        m6: '6m',
+        y1: '1y',
+        y5: '5y',
+      },
     },
   },
   actions: {

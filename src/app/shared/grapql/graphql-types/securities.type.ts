@@ -29,9 +29,16 @@ export interface BankAccountHistoryAggregationInput {
   interval?: BankAccountHistoryAggregationInterval;
 }
 
+export interface DepotChartType {
+  date: string;
+  interval: BankAccountHistoryAggregationInterval;
+  value: number;
+  accountId: string;
+}
 export interface SecuritiesSearchInput {
   accountIds?: number[];
   orderBy?: SecuritiesOrderBy;
+  interval?: BankAccountHistoryAggregationInterval;
   pageContext?: PageContext;
 }
 
@@ -58,4 +65,9 @@ export interface Securities {
   entryQuoteCurrency: string;
   profitOrLossValue: number;
   profitOrLossPercentage: number;
+  changes: {
+    changesValue: number;
+    changesPercentage: number;
+    interval: BankAccountHistoryAggregationInterval;
+  };
 }
