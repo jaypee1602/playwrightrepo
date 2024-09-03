@@ -1,43 +1,43 @@
-import { Component, OnDestroy, HostListener, OnInit } from '@angular/core';
-import { combineLatest, Observable, of } from 'rxjs';
-import { filter, map, take, takeWhile } from 'rxjs/operators';
-import { Store } from '@ngrx/store';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import {
+  Account,
+  CostCenter,
+  InformationUnit,
+  InfoUnitStatusNumber,
+  InfoUnitStatusString,
+  JournalEntryDTO,
+  LoadInfoUnitsParams,
+  Paging,
+  PaymentInstance,
+  PaymentInstanceStatusNumber,
+  RefObject,
+  State,
+} from '@app/shared/models';
+import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import {
+  ConfirmDialogService,
   InfoUnitService,
+  JournalEntryService,
   NotificationService,
   RefObjectService,
-  JournalEntryService,
-  ConfirmDialogService,
 } from '@app/shared/services/local';
+import { UploadService } from '@app/shared/services/local/upload.service';
 import { EntityActions } from '@app/store/entities';
 import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getCostCentersIsLoading,
 } from '@app/store/entities/costCenters';
-import {
-  InformationUnit,
-  RefObject,
-  CostCenter,
-  Account,
-  InfoUnitStatusString,
-  PaymentInstance,
-  InfoUnitStatusNumber,
-  JournalEntryDTO,
-  LoadInfoUnitsParams,
-  State,
-  PaymentInstanceStatusNumber,
-  Paging,
-} from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { routesList } from '@app/shared/constants';
-import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { UploadService } from '@app/shared/services/local/upload.service';
-import { getIsLoadingComments } from '@app/store/unified-process-view';
 import * as actions from '@app/store/unified-process-view';
+import { getIsLoadingComments } from '@app/store/unified-process-view';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
-import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { Observable, of } from 'rxjs';
+import { filter, map, take, takeWhile } from 'rxjs/operators';
 
 interface CustomEvent {
   returnValue: string;
@@ -142,17 +142,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.listener();
     this.getInformationUnits();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((queryParams) => {
-      if (!this.selectedInfoUnit) {
-        this.loadInformationUnitByParams();
-      }
+      this.loadInformationUnitByParams();
 
       if (
         !this.informationUnits?.some((item) => item.id === +queryParams.infoUnitId) ||
         +queryParams.infoUnitId === this.selectedInfoUnit?.id
       ) {
         this.loadInfoUnits();
-      } else if (queryParams.infoUnitId) {
-        this.infoUnitFacadeService.loadSelectedInfoUnit(queryParams.infoUnitId);
       }
     });
   }
@@ -516,13 +512,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private loadInformationUnitByParams(): void {
-    combineLatest([this.route.queryParams, this.getInformationUnits$()])
+    this.getInformationUnits$()
       .pipe(
         untilDestroyed(this),
-        filter(([params, infoUnits]) => !!infoUnits.length),
+        filter((infoUnits) => !!infoUnits.length),
         take(1),
       )
-      .subscribe(([params, infoUnits]) => {
+      .subscribe((infoUnits) => {
+        const params = this.route.snapshot.queryParams;
         const infoUnitId = params ? +params.infoUnitId : null;
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);

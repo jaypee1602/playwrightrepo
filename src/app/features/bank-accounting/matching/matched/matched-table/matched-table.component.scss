@@ -12,7 +12,7 @@
 
     .payment-instance_grid_header {
       display: grid;
-      grid-template-columns: 15% 13% 17% 11% 14% 8% 14% 8%;
+      grid-template-columns: 14% 14.7% 17.1% 15.2% 14.1% 12.9% 12%;
       color: #657373;
       width: calc(100% - 13px);
       height: 46px;
@@ -27,10 +27,6 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         cursor: pointer;
-
-        &:nth-child(1) {
-          text-align: center;
-        }
       }
     }
 
@@ -47,7 +43,7 @@
 
     .payment-instance_grid_rows {
       display: grid;
-      grid-template-columns: 15% 13% 17% 11% 14% 8% 14% 8%;
+      grid-template-columns: 15% 15% 17.7% 15% 15.3% 13% 9%;
       color: #022624;
       box-shadow: 0px 1px 2px #aeb9d5;
       font-size: 10px;
@@ -71,45 +67,21 @@
           margin: 0;
         }
 
-        &:nth-child(2) {
-          box-shadow: -2px 1px 5px -2px #aeb9d4;
+        &:nth-child(1) {
+          font-weight: bolder;
+        }
+
+        &:nth-child(6) {
           font-weight: bolder;
         }
 
         &:nth-child(7) {
-          font-weight: bolder;
-        }
-
-        &:nth-child(8) {
           justify-content: center;
         }
 
         span {
           text-overflow: ellipsis;
           overflow: hidden;
-        }
-      }
-
-      .payment-instance_matching_type {
-        justify-content: center;
-
-        div:nth-child(1) {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-        }
-
-        p:nth-child(2) {
-          background-color: #bfd9d8;
-          border-radius: 16px;
-          padding: 2px 3px;
-          text-transform: uppercase;
-          color: #04403d;
-          max-width: 80px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
         }
       }
     }
@@ -139,40 +111,84 @@
   }
 }
 
-.transaction_wrapper {
-  width: 50%;
+.payment-instance_matching_type {
+  justify-content: center;
+  width: 20%;
 
-  .transaction_grid_header {
-    display: grid;
-    grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
-    color: #657373;
-    padding: 0;
-    margin: 0 0 0 33px;
-    height: 46px;
-    align-items: end;
+  & > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
 
-    li {
-      overflow: hidden;
-      padding: 15px;
-      font-size: 12px;
-      text-overflow: ellipsis;
+    .info {
+      font-size: 10px;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+
+    .difference-action {
+      font-size: 10px;
+      background-color: #bfd9d8;
+      border-radius: 16px;
+      padding: 2px 5px;
+      text-transform: uppercase;
+      color: #04403d;
+      max-width: 102px;
       white-space: nowrap;
-      cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 }
 
-.transaction_grid_header li {
-  overflow: hidden;
-  padding: 15px;
-  font-size: 12px;
-  text-overflow: ellipsis;
+.transaction_section_wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.transaction_table_wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  box-shadow: 0px 1px 2px #aeb9d5;
+  border-radius: 8px;
+}
+
+.transaction_wrapper {
+  width: 100%;
+}
+
+.transaction_grid_header {
+  display: grid;
+  grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
+  color: #657373;
+  padding: 0;
+  margin: 0;
+  height: 46px;
+  align-items: start;
+
+  li {
+    overflow: hidden;
+    padding: 15px;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+    text-align: start;
+
+    &:last-child {
+      text-align: center;
+    }
+  }
 }
 
 .transaction_grid_rows li:nth-child(5) {
   z-index: 2;
   font-weight: bolder;
-  box-shadow: 2px 0.9px 2px #aeb9d5;
 }
 
 .transaction_grid_rows li:nth-child(6) {
@@ -199,6 +215,7 @@
   display: flex;
   align-items: center;
   background-color: white;
+
   span {
     text-overflow: ellipsis;
     overflow: hidden;
@@ -243,11 +260,16 @@
   border-bottom-right-radius: 8px;
 }
 
+.transaction_grid_rows:last-of-type {
+  border-right: 1px solid #B2BFBF;
+  border-radius: 0;
+  margin-right: 20;
+}
+
 .transaction_grid_rows {
   display: grid;
-  grid-template-columns: 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667% 16.6666666667%;
+  grid-template-columns: 20% 20% 20% 20% 20%;
   color: #022624;
-  box-shadow: 0px 1px 2px #aeb9d5;
   white-space: nowrap;
   text-overflow: ellipsis;
   height: 46px;

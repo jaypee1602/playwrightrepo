@@ -37,6 +37,7 @@ export const JOURNAL_ENTRIES = gql`
           taxType
           vatType
           status
+          totalDueAmount
           paymentInstance {
             type
             status
