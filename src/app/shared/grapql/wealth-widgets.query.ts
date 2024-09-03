@@ -14,9 +14,3 @@ export const WEALT_WIDGETS_QUERY = gql`
     }
   }
 `;
-
-export const WEALTH_WIDGET_ORDER_MUTATION = gql`
-  mutation wealthWidgetOrder($widgetOrder: [ID!]) {
-    wealthWidgetOrder(unitOrder: $widgetOrder)
-  }
-`;
