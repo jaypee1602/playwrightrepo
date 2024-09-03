@@ -34,4 +34,13 @@ export interface BankAccountsType {
   status: string;
   name: string;
   currency: string;
+  changes: BankAccountChanges;
+
+  // frontend
+  color: string;
+}
+export interface BankAccountChanges {
+  changesPercentage: number;
+  changesValue: number;
+  interval: string;
 }

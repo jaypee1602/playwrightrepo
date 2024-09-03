@@ -1,14 +1,15 @@
 @if (!isDepot()) {
 <ul class="depot-list">
-  @for (depot of depots(); track depot.name) {
+  @for (depot of depots(); track depot.name; let i = $index) {
   <li>
     <div>
-      <div class="circle"></div>
+      <div class="circle" [style.background-color]="chart_colors[i]"></div>
       <span class="depot-name">{{depot.name}}</span>
       <span class="depot-amount">{{depot.balance | localizedCurrency: depot.currency}}</span>
     </div>
     <div class="depot-amounts">
-      +{{depot.per1}} +{{depot.per2}}%
+      <span [ngClass]="{'negative-amount': depot.changes.changesValue < 0}">{{depot.changes.changesValue}}</span>
+      <span [ngClass]="{'negative-amount': depot.changes.changesPercentage < 0}">{{depot.changes.changesPercentage}}%</span>
     </div>
   </li>
   }
