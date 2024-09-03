@@ -16,7 +16,7 @@ import { Observable } from 'rxjs';
 export class SecuritiesGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  public getSecurities(params: SecuritiesSearchInput): Observable<SecuritiesNode[]> {
+  public getSecurities(params: SecuritiesSearchInput, interval): Observable<SecuritiesNode[]> {
     return this.apollo
       .watchQuery<{
         securities: {
@@ -29,6 +29,7 @@ export class SecuritiesGraphqlService {
         query: SECURITIES,
         variables: {
           searchInput: params,
+          interval,
         },
       })
       .valueChanges.pipe(map((result) => result.data?.securities?.edges || []));

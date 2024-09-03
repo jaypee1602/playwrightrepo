@@ -157,16 +157,19 @@ export class DepotComponent implements OnInit {
     });
   }
 
-  getSecurities(id: number) {
+  getSecurities(id: number, interval = BankAccountHistoryAggregationInterval.DAYS_10) {
     this.securitiesGraphqlService
-      .getSecurities({
-        accountIds: [id],
-        pageContext: {
-          pageSize: 10,
-          pageType: PageType.Next,
-          cursor: null,
+      .getSecurities(
+        {
+          accountIds: [id],
+          pageContext: {
+            pageSize: 10,
+            pageType: PageType.Next,
+            cursor: null,
+          },
         },
-      })
+        interval,
+      )
       .subscribe((res) => {
         this.securities.update(() => res.map((x) => x.node));
       });
@@ -185,6 +188,7 @@ export class DepotComponent implements OnInit {
   onChangePeriod($event: BankAccountHistoryAggregationInterval) {
     if (this.activeTab) {
       this.getSecuritiesChart(Number(this.activeTab), $event);
+      this.getSecurities(Number(this.activeTab), $event);
     } else {
       this.getBankAccounts($event);
     }
