@@ -1,0 +1,63 @@
+.report-type-wrapper {
+  margin: 32px 0;
+  padding: 20px 0;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.radio-button-button {
+  display: flex;
+  align-items: center;
+  border: 1px solid #B2BFBF;
+  border-radius: 8px;
+  padding: 16px;
+  padding-left: 0;
+  gap: 16px;
+  cursor: pointer;
+
+  &.active {
+    background-color: #DDDFDF;
+  }
+}
+
+.radio-group-content {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio-group-texts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.radio-group-title {
+  color: #022624;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  margin-bottom: 0px;
+}
+
+.radio-group-description {
+  max-width: 436px;
+  width: 100%;
+  color: #475959;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  margin-bottom: 0px;
+}
+
+.radio-group-image {
+  max-width: 224px;
+  width: 100%;
+}
