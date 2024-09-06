@@ -1,0 +1,43 @@
+<div class="assets-wrapper">
+
+  <table mat-table [dataSource]="dataSource">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell class="name" *matHeaderCellDef>
+        <mat-checkbox color="primary">
+          <span class="table-col-title" translate>
+            views.reporting.grid.name
+          </span>
+        </mat-checkbox>
+      </th>
+      <td class="table-col-value" mat-cell *matCellDef="let element"> <mat-checkbox
+          color="primary">{{element.name}}</mat-checkbox> </td>
+    </ng-container>
+
+    <ng-container matColumnDef="unit">
+      <th mat-header-cell class="table-col-title unit" *matHeaderCellDef translate>
+        views.reporting.grid.unit
+
+      </th>
+      <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.unit}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="purchasePrice">
+      <th mat-header-cell class="table-col-title text-end purchase-price" *matHeaderCellDef translate>
+        views.reporting.grid.purchasePrice
+
+      </th>
+      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{element.purchasePrice}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="marketValue">
+      <th mat-header-cell class="table-col-title text-end market-value" *matHeaderCellDef translate>
+        views.reporting.grid.marketValue
+      </th>
+      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{element.marketValue}} </td>
+    </ng-container>
+
+    <tr class="sticky-top" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr [ngClass]="{'selected-row': false}" mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
