@@ -1,0 +1,39 @@
+<table mat-table [dataSource]="dataSource">
+
+  <ng-container matColumnDef="reportName">
+    <th mat-header-cell class="table-col-title report-name" *matHeaderCellDef translate>
+      views.reporting.grid.reportName
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.reportName}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="createDate">
+    <th mat-header-cell class="table-col-title creation-date" *matHeaderCellDef>
+      views.reporting.grid.created
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.createDate}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="latestUpdate">
+    <th mat-header-cell class="table-col-title update-date" *matHeaderCellDef>
+      views.reporting.grid.lastUpdated
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.latestUpdate}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell class="table-col-title actions" *matHeaderCellDef>
+      views.reporting.grid.actions
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element">
+      <div class="action-buttons-wrapper">
+        <i class="mi-download action-icons"></i>
+        <i class="mi-edit action-icons"></i>
+        <i class="mi-delete action-icons"></i>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
