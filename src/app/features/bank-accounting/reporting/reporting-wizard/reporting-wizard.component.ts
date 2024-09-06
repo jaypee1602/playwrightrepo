@@ -1,8 +1,13 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { BankGraphqlService } from '@app/shared/services/graphql/bank.graphql.service';
+import { BankConnectionType } from '@app/shared/grapql/graphql-types';
+import { EnumBankType } from '@app/shared/models';
+import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingCompanyComponent } from './reporting-company/reporting-company.component';
@@ -40,7 +45,15 @@ import { ReportingUnitsComponent } from './reporting-units/reporting-units.compo
     CdkStepperModule,
   ],
 })
-export class ReportingWizardComponent {
+export class ReportingWizardComponent implements OnInit {
+  bankAccounts = signal<BankAccountsType[]>([]);
+
+  constructor(private bankAccountsGraphqlService: BankAccountsGraphqlService) {}
+
+  ngOnInit(): void {
+    this.getBankConnections();
+  }
+
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
 
   public nextStep(): void {
@@ -49,5 +62,16 @@ export class ReportingWizardComponent {
 
   public previousStep(): void {
     this.stepper.previous();
+  }
+
+  private getBankConnections() {
+    this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
+      this.bankAccounts.update(() =>
+        res
+          .flatMap((connection) => connection.bankAccounts)
+          .filter((account) => account.type === EnumBankType.Checking),
+      );
+      console.warn(this.bankAccounts());
+    });
   }
 }

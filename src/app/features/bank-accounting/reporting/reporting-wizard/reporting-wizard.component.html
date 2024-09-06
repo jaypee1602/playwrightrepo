@@ -2,7 +2,7 @@
   <h3 mat-dialog-title class="dialog-title">Vermögensreport</h3>
   <i mat-dialog-close class="close-dialog-btn mi-close"></i>
 </div>
-<!-- 
+<!--
 <app-reporting-download-page></app-reporting-download-page>
 
 <button class="btn btn--primary small-border-radius report-download-buton" translate>
@@ -18,7 +18,7 @@
     <app-reporting-units></app-reporting-units>
   </cdk-step>
   <cdk-step label="Cash">
-    <app-reporting-cash></app-reporting-cash>
+    <app-reporting-cash [bankAccounts]="bankAccounts()"></app-reporting-cash>
   </cdk-step>
   <cdk-step label="Wertpapiere">
     <app-reporting-securities></app-reporting-securities>
