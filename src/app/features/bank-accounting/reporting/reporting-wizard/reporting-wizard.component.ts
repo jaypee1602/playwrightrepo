@@ -1,15 +1,15 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { BankGraphqlService } from '@app/shared/services/graphql/bank.graphql.service';
-import { BankConnectionType } from '@app/shared/grapql/graphql-types';
-import { EnumBankType, RefObject, RefObjectType } from '@app/shared/models';
+import { RefObject } from '@app/shared/models';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { forkJoin } from 'rxjs';
 import { RefObjectsApiService } from '@app/shared/services/api';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingCompanyComponent } from './reporting-company/reporting-company.component';
@@ -52,14 +52,17 @@ export class ReportingWizardComponent implements OnInit {
 
   refObjects = signal<RefObject[]>([]);
 
+  financialAssets = signal<FinancialAsset[]>([]);
+
   constructor(
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
     private refObjectsApiService: RefObjectsApiService,
+    private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
   ) {}
 
   ngOnInit(): void {
     this.getAllRefObject();
-    // this.getBankConnections();
+    this.getFinancialAssets();
   }
 
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
@@ -70,6 +73,21 @@ export class ReportingWizardComponent implements OnInit {
 
   public previousStep(): void {
     this.stepper.previous();
+  }
+
+  private getFinancialAssets() {
+    this.financialAssetsGraphqlService
+      .getFinancialAssets({
+        pageContext: {
+          cursor: null,
+          pageType: PageType.Next,
+          pageSize: 1000,
+        },
+      })
+      .subscribe((res) => {
+        this.financialAssets.update(() => res?.edges.map((edge) => edge.node));
+        console.warn('financialAssets', this.financialAssets);
+      });
   }
 
   private getAllRefObject() {

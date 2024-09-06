@@ -47,7 +47,7 @@
       <th mat-header-cell class="table-col-title text-end amount" *matHeaderCellDef translate>
         views.reporting.grid.amount
       </th>
-      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{element.amount}} </td>
+      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{element.balance | localizedCurrency : element.currency}} </td>
     </ng-container>
 
     <tr class="sticky-top" mat-header-row *matHeaderRowDef="displayedColumns"></tr>

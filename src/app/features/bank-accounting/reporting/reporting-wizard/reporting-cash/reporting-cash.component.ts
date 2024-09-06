@@ -4,19 +4,10 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { BankConnectionType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { SelectionModel } from '@angular/cdk/collections';
-import { EnumBankType, JournalEntry } from '@app/shared/models';
-
-const ELEMENT_DATA = [
-  {
-    name: 'Immobilie 1',
-    unit: 'Mushnik 1',
-    bank: '300000',
-    amount: '444444',
-  },
-];
+import { EnumBankType } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 
 @UntilDestroy()
 @Component({
@@ -24,7 +15,7 @@ const ELEMENT_DATA = [
   templateUrl: './reporting-cash.component.html',
   styleUrls: ['./reporting-cash.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass],
+  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
 })
 export class ReportingCashComponent implements OnInit, OnChanges {
   public selection: SelectionModel<BankAccountsType>;
@@ -45,10 +36,16 @@ export class ReportingCashComponent implements OnInit, OnChanges {
         (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
       ),
     );
+
+    console.warn(
+      'cash',
+      this.bankAccounts().filter(
+        (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
+      ),
+    );
   }
 
   public masterToggle(): void {
-    console.warn('masterToggle', this.isAllSelected());
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     this.isAllSelected()
       ? this.selection.clear()
