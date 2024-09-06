@@ -1,0 +1,49 @@
+<div class="dialog-header-wrapper">
+  <h3 mat-dialog-title class="dialog-title">Vermögensreport</h3>
+  <i mat-dialog-close class="close-dialog-btn mi-close"></i>
+</div>
+<!-- 
+<app-reporting-download-page></app-reporting-download-page>
+
+<button class="btn btn--primary small-border-radius report-download-buton" translate>
+  <i class="mi-download download-icon"></i>
+  views.reporting.wizard.downloadReport
+</button> -->
+<!-- <app-reporting-initial-page></app-reporting-initial-page> -->
+<!-- <app-reporting-report-type></app-reporting-report-type> -->
+<!-- <app-reporting-report-name></app-reporting-report-name> -->
+
+<app-reporting-stepper-progressbar #stepper>
+  <cdk-step label="Einheiten">
+    <app-reporting-units></app-reporting-units>
+  </cdk-step>
+  <cdk-step label="Cash">
+    <app-reporting-cash></app-reporting-cash>
+  </cdk-step>
+  <cdk-step label="Wertpapiere">
+    <app-reporting-securities></app-reporting-securities>
+  </cdk-step>
+  <cdk-step label="Immobilien">
+    <app-reporting-real-estate></app-reporting-real-estate>
+  </cdk-step>
+  <cdk-step label="Unternehmen">
+    <app-reporting-company></app-reporting-company>
+  </cdk-step>
+  <cdk-step label="Assets">
+    <app-reporting-assets></app-reporting-assets>
+  </cdk-step>
+  <cdk-step label="Verbindlich-keiten">
+    <app-reporting-liabilities></app-reporting-liabilities>
+  </cdk-step>
+</app-reporting-stepper-progressbar>
+
+
+
+<div class="buttons-wrapper">
+  <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
+    views.reporting.wizard.back
+  </button>
+  <button class="btn btn--primary small-border-radius" translate (click)="nextStep()">
+    views.reporting.wizard.next
+  </button>
+</div>
