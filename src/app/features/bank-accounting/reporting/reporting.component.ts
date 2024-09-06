@@ -25,9 +25,7 @@ export class ReportingComponent {
 
   private dialogRef: MatDialogRef<ReportingWizardComponent>;
 
-  constructor(private matDialog: MatDialog) {
-    this.openReportingWizard();
-  }
+  constructor(private matDialog: MatDialog) {}
 
   public openReportingWizard(): void {
     this.dialogRef = this.matDialog.open(ReportingWizardComponent, { autoFocus: false });
