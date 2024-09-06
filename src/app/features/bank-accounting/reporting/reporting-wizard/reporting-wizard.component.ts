@@ -5,9 +5,11 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 import { BankGraphqlService } from '@app/shared/services/graphql/bank.graphql.service';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types';
-import { EnumBankType } from '@app/shared/models';
+import { EnumBankType, RefObject, RefObjectType } from '@app/shared/models';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { forkJoin } from 'rxjs';
+import { RefObjectsApiService } from '@app/shared/services/api';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingCompanyComponent } from './reporting-company/reporting-company.component';
@@ -48,10 +50,16 @@ import { ReportingUnitsComponent } from './reporting-units/reporting-units.compo
 export class ReportingWizardComponent implements OnInit {
   bankAccounts = signal<BankAccountsType[]>([]);
 
-  constructor(private bankAccountsGraphqlService: BankAccountsGraphqlService) {}
+  refObjects = signal<RefObject[]>([]);
+
+  constructor(
+    private bankAccountsGraphqlService: BankAccountsGraphqlService,
+    private refObjectsApiService: RefObjectsApiService,
+  ) {}
 
   ngOnInit(): void {
-    this.getBankConnections();
+    this.getAllRefObject();
+    // this.getBankConnections();
   }
 
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
@@ -64,14 +72,28 @@ export class ReportingWizardComponent implements OnInit {
     this.stepper.previous();
   }
 
+  private getAllRefObject() {
+    this.refObjectsApiService.getAllRefObjects().subscribe((res) => {
+      this.refObjects.update(() => res);
+      this.getBankConnections();
+    });
+  }
+
   private getBankConnections() {
     this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
       this.bankAccounts.update(() =>
-        res
-          .flatMap((connection) => connection.bankAccounts)
-          .filter((account) => account.type === EnumBankType.Checking),
+        res.flatMap((connection) => {
+          return connection.bankAccounts.map((account) => {
+            return {
+              ...account,
+              connectionId: connection.id,
+              bank: connection.bank,
+              unitName: this.refObjects().find((refObject) => refObject.id.toString() === account.unitId)
+                ?.name,
+            };
+          });
+        }),
       );
-      console.warn(this.bankAccounts());
     });
   }
 }
