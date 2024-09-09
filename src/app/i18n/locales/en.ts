@@ -128,6 +128,7 @@ export const en = {
     importDatev: 'Import Datev',
     finAssets: 'Assets',
     depot: 'Securities account',
+    reporting: 'Reporting',
   },
   infoUnit: {
     positions: 'Positions',
@@ -942,6 +943,59 @@ finances, and accounting straight away.`,
         'Please fill in tax advisor and client numbers from Datev in the master data of the units',
       ariaLabels: {
         bookingExportInfo: 'Booking export overview',
+      },
+    },
+    reporting: {
+      reportingTitle: 'Reporting',
+      createNewReport: 'Create new Report',
+      emptyPageTitle: 'You have not yet created any reports ',
+      emptyPageDescription: 'Manage your asset reports. Create, configure and download reports.',
+      grid: {
+        reportName: 'Report-Name',
+        created: 'Created',
+        lastUpdated: 'Last Updated',
+        actions: 'Actions',
+        name: 'Name',
+        unit: 'Unit',
+        bank: 'Bank',
+        amount: 'Amount',
+        purchasePrice: 'Purchase Price',
+        marketValue: 'Market Value',
+        currentValue: 'Current Value',
+      },
+      wizard: {
+        initialPageTitle: 'Creating your report',
+        initialPageDescription: `In the following steps, you compile your individual report by selecting which
+          assets should be included. The report is then created as a PDF.`,
+        reportTypeTitle: 'What type of report would you like to create?',
+        reportTypeMultiple: 'Total Asset Report (one or more units)',
+        reportTypeDescription: `This report provides you with an overview of your total assets by combining
+          several units or accounts. Ideal for understanding your entire financial situation at a glance.`,
+        reportTypeSingle: 'Individual Report (single unit)',
+        reportTypeSingleDescription: `The individual report gives you detailed insights into the assets of
+          a specific unit. Perfect for analyzing the development and current status of an individual position.`,
+        reportNameTitle1: 'Enter the name for your report.',
+        reportNameTitle2: 'E.g. “Wealth report for tax consultancy”',
+        downloadPageTitle: 'Your report is ready!',
+        downloadPageDescription: `
+          Your personal wealth report has been successfully created and is now ready for you to download.
+          If you would like to make further adjustments, you can return at any time to edit the report or create a new one.`,
+        downloadReport: 'Download Report',
+        back: 'Back',
+        next: 'Next',
+        save: 'Save',
+        saving: 'Saving',
+        startNow: 'Start Now',
+        cancel: 'Cancel',
+      },
+      steps: {
+        units: 'Units',
+        cash: 'Cash',
+        securities: 'Securities',
+        realEstate: 'Real Estate',
+        privateEquity: 'Private Equity',
+        assets: 'Assets',
+        liabilities: 'Liabilities',
       },
     },
     partner: {
