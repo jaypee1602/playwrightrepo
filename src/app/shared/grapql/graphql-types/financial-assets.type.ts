@@ -1,4 +1,4 @@
-import { PageInfo } from "./graphql-paginator.type";
+import { PageInfo } from './graphql-paginator.type';
 
 export interface FinancialAssetConnection {
   edges?: FinancialAssetEdge[];
