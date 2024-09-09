@@ -1,16 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, effect, input, Input } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-
-const ELEMENT_DATA = [
-  {
-    reportName: 'Report Vermögen für Commerzbank',
-    createDate: '03.04.2024',
-    latestUpdate: '06.07.2024',
-    actions: '',
-  },
-];
 
 @UntilDestroy()
 @Component({
@@ -21,9 +13,7 @@ const ELEMENT_DATA = [
   imports: [TranslateModule, MatTableModule],
 })
 export class ReportingGridComponent {
-  @Input() reports = [];
+  wealthReports = input<WealthReport[]>([]);
 
-  public displayedColumns: string[] = ['reportName', 'createDate', 'latestUpdate', 'actions'];
-
-  public dataSource = ELEMENT_DATA;
+  public displayedColumns: string[] = ['name', 'createdAt', 'updatedAt', 'actions'];
 }

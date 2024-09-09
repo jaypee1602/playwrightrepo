@@ -1,5 +1,5 @@
 <div class="dialog-header-wrapper">
-  <h3 mat-dialog-title class="dialog-title">Vermögensreport</h3>
+  <h3 mat-dialog-title class="dialog-title"></h3>
   <i mat-dialog-close class="close-dialog-btn mi-close"></i>
 </div>
 <!--
@@ -14,29 +14,28 @@
 <!-- <app-reporting-report-name></app-reporting-report-name> -->
 
 <app-reporting-stepper-progressbar #stepper>
-  <cdk-step label="Einheiten">
-    <app-reporting-units></app-reporting-units>
+  <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
+    <app-reporting-units [refObjects]="refObjects()"></app-reporting-units>
   </cdk-step>
-  <cdk-step label="Cash">
+  <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
     <app-reporting-cash [bankAccounts]="bankAccounts()"></app-reporting-cash>
   </cdk-step>
-  <cdk-step label="Wertpapiere">
+  <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
     <app-reporting-securities [bankAccounts]="bankAccounts()"></app-reporting-securities>
   </cdk-step>
-  <cdk-step label="Immobilien">
+  <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
     <app-reporting-real-estate></app-reporting-real-estate>
   </cdk-step>
-  <cdk-step label="Unternehmen">
+  <cdk-step label="{{ 'views.reporting.steps.privateEquity' | translate }}">
     <app-reporting-company></app-reporting-company>
   </cdk-step>
-  <cdk-step label="Assets">
+  <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
     <app-reporting-assets></app-reporting-assets>
   </cdk-step>
-  <cdk-step label="Verbindlich-keiten">
+  <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
     <app-reporting-liabilities></app-reporting-liabilities>
   </cdk-step>
 </app-reporting-stepper-progressbar>
-
 
 
 <div class="buttons-wrapper">

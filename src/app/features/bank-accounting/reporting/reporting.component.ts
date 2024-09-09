@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 import { ReportingGridComponent } from './reporting-grid/reporting-grid.component';
 import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.component';
+import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 
 @UntilDestroy()
 @Component({
@@ -21,11 +23,17 @@ import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.co
   ],
 })
 export class ReportingComponent {
-  public reports = [];
+  public wealthReports = signal<WealthReport[]>([]);
 
   private dialogRef: MatDialogRef<ReportingWizardComponent>;
 
-  constructor(private matDialog: MatDialog) {}
+  constructor(private matDialog: MatDialog, private reportingGraphqlService: ReportingGraphqlService) {
+    this.reportingGraphqlService.getWealthReports()
+      .pipe(untilDestroyed(this))
+      .subscribe((wealthReports: WealthReport[]) => {
+        this.wealthReports.update(() => wealthReports);
+    })
+  }
 
   public openReportingWizard(): void {
     this.dialogRef = this.matDialog.open(ReportingWizardComponent, { autoFocus: false });
