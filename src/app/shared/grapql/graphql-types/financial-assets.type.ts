@@ -39,6 +39,9 @@ export interface FinancialAsset {
   shares: number;
 
   totalCost: number;
+
+  // frontend
+  unitName: string;
 }
 
 export enum FinancialAssetType {

@@ -48,9 +48,8 @@ export class ReportingSecuritiesComponent implements OnInit, OnChanges {
   ngOnChanges(): void {
     let securitiesArr = [];
     this.bankAccounts()
-      .filter((account) => account.type === EnumBankType.Security)
+      ?.filter((account) => account.type === EnumBankType.Security)
       .forEach((account) => {
-        console.warn('account');
         this.securitiesGraphqlService
           .getSecurities(
             {
@@ -75,7 +74,6 @@ export class ReportingSecuritiesComponent implements OnInit, OnChanges {
                 };
               }),
             );
-            console.warn('securitiesArr', this.dataSource.data);
           });
       });
   }

@@ -32,14 +32,7 @@ export class ReportingCashComponent implements OnInit, OnChanges {
 
   ngOnChanges(): void {
     this.dataSource = new MatTableDataSource<BankAccountsType>(
-      this.bankAccounts().filter(
-        (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
-      ),
-    );
-
-    console.warn(
-      'cash',
-      this.bankAccounts().filter(
+      this.bankAccounts()?.filter(
         (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
       ),
     );

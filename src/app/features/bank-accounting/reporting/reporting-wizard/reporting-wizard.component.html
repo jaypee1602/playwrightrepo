@@ -24,13 +24,10 @@
     <app-reporting-securities [bankAccounts]="bankAccounts()"></app-reporting-securities>
   </cdk-step>
   <cdk-step label="Immobilien">
-    <app-reporting-real-estate></app-reporting-real-estate>
-  </cdk-step>
-  <cdk-step label="Unternehmen">
-    <app-reporting-company></app-reporting-company>
+    <app-reporting-real-estate [financialAssets]="financialAssets()"></app-reporting-real-estate>
   </cdk-step>
   <cdk-step label="Assets">
-    <app-reporting-assets></app-reporting-assets>
+    <app-reporting-assets [financialAssets]="financialAssets()"></app-reporting-assets>
   </cdk-step>
   <cdk-step label="Verbindlich-keiten">
     <app-reporting-liabilities></app-reporting-liabilities>

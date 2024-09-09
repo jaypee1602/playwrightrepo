@@ -12,7 +12,6 @@ import { PageType } from '@app/shared/grapql/graphql-types';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
-import { ReportingCompanyComponent } from './reporting-company/reporting-company.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
 import { ReportingInitialPageComponent } from './reporting-initial-page/reporting-initial-page.component';
 import { ReportingLiabilitiesComponent } from './reporting-liabilities/reporting-liabilities.component';
@@ -40,7 +39,6 @@ import { ReportingUnitsComponent } from './reporting-units/reporting-units.compo
     ReportingCashComponent,
     ReportingSecuritiesComponent,
     ReportingRealEstateComponent,
-    ReportingCompanyComponent,
     ReportingAssetsComponent,
     ReportingLiabilitiesComponent,
     ReportingDownloadPageComponent,
@@ -62,7 +60,6 @@ export class ReportingWizardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getAllRefObject();
-    this.getFinancialAssets();
   }
 
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
@@ -85,8 +82,16 @@ export class ReportingWizardComponent implements OnInit {
         },
       })
       .subscribe((res) => {
-        this.financialAssets.update(() => res?.edges.map((edge) => edge.node));
-        console.warn('financialAssets', this.financialAssets);
+        this.financialAssets.update(() =>
+          res?.edges
+            .map((edge) => edge.node)
+            .map((node) => {
+              return {
+                ...node,
+                unitName: this.refObjects().find((refObject) => refObject.id.toString() === node.unitId).name,
+              };
+            }),
+        );
       });
   }
 
@@ -94,6 +99,7 @@ export class ReportingWizardComponent implements OnInit {
     this.refObjectsApiService.getAllRefObjects().subscribe((res) => {
       this.refObjects.update(() => res);
       this.getBankConnections();
+      this.getFinancialAssets();
     });
   }
 
