@@ -12,6 +12,7 @@ export const routesList = {
   depot: 'depot',
   cashBookDetails: 'cashbook-details',
   refObjects: 'refobjects',
+  reporting: 'reporting',
   transactions: 'transactions',
   manualBooking: 'manual-booking',
   accounting: 'accounting',

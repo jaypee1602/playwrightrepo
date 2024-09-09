@@ -12,7 +12,9 @@ import { BankAccountHistoryAggregationInterval } from '@app/shared/grapql/graphq
 export class BankAccountsGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  getBankConnections(interval: BankAccountHistoryAggregationInterval): Observable<BankConnectionType[]> {
+  getBankConnections(
+    interval: BankAccountHistoryAggregationInterval = undefined,
+  ): Observable<BankConnectionType[]> {
     return this.apollo
       .watchQuery<{ bankConnections: BankConnectionType[] }>({
         query: BANK_ACCOUNTS,

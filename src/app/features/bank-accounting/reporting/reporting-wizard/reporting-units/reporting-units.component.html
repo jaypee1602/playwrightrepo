@@ -1,0 +1,60 @@
+<div class="units-wrapper">
+
+  <!-- multiple -->
+  <!-- <div class="general-name-wrapper">
+    <mat-checkbox color="primary">
+      <span class="general-name" translate>
+        views.reporting.grid.name
+      </span>
+    </mat-checkbox>
+  </div>
+  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+    <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="example-tree-node">
+      <div class="unit-name-wrapper">
+        <mat-checkbox color="primary">
+          <span class="unit-name">{{node.name}}</span>
+        </mat-checkbox>
+      </div>
+    </mat-tree-node>
+
+    <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="example-tree-node">
+      <div class="unit-name-wrapper">
+        <mat-checkbox color="primary">
+          <span class="unit-name">{{node.name}}</span>
+        </mat-checkbox>
+      </div>
+    </mat-tree-node>
+  </mat-tree> -->
+
+
+  <!-- single -->
+  @if (dataSource) {
+  <div class="general-name-wrapper single-select">
+    <span class="general-name" translate>
+      views.reporting.grid.name
+    </span>
+  </div>
+  <form [formGroup]="unitsForm">
+    <mat-radio-group formControlName="unitIds">
+      <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+        <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+          <div class="unit-name-wrapper single-select">
+            <mat-radio-button color="primary" class="radio-button" [value]="node.id">
+              <span class="unit-name">{{node.name}}</span>
+            </mat-radio-button>
+          </div>
+        </mat-tree-node>
+
+        <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+          <div class="unit-name-wrapper single-select">
+            <mat-radio-button color="primary" class="radio-button" [value]="node.id">
+              <span class="unit-name">{{node.name}}</span>
+            </mat-radio-button>
+          </div>
+        </mat-tree-node>
+      </mat-tree>
+    </mat-radio-group>
+  </form>
+  }
+
+</div>

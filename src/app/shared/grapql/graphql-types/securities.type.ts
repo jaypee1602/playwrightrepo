@@ -70,4 +70,8 @@ export interface Securities {
     changesPercentage: number;
     interval: BankAccountHistoryAggregationInterval;
   };
+
+  // frontend
+  unitName: string;
+  bankName: string;
 }
