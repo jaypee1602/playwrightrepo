@@ -1,24 +1,24 @@
-<table mat-table [dataSource]="dataSource">
+<table mat-table [dataSource]="wealthReports">
 
-  <ng-container matColumnDef="reportName">
+  <ng-container matColumnDef="name">
     <th mat-header-cell class="table-col-title report-name" *matHeaderCellDef translate>
-      views.reporting.grid.reportName
+      views.reporting.grid.name
     </th>
-    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.reportName}} </td>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.name}} </td>
   </ng-container>
 
-  <ng-container matColumnDef="createDate">
+  <ng-container matColumnDef="createdAt">
     <th mat-header-cell class="table-col-title creation-date" *matHeaderCellDef translate>
       views.reporting.grid.created
     </th>
-    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.createDate}} </td>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.createdAt}} </td>
   </ng-container>
 
-  <ng-container matColumnDef="latestUpdate">
+  <ng-container matColumnDef="updatedAt">
     <th mat-header-cell class="table-col-title update-date" *matHeaderCellDef translate>
       views.reporting.grid.lastUpdated
     </th>
-    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.latestUpdate}} </td>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.updatedAt}} </td>
   </ng-container>
 
   <ng-container matColumnDef="actions">

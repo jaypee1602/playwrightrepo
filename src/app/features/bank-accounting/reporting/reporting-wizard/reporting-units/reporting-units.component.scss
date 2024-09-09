@@ -51,6 +51,7 @@
 }
 
 .unit-name {
+  cursor: pointer;
   color: #022624;
   font-size: 14px;
   font-weight: 400;
@@ -69,5 +70,4 @@
   .mdc-checkbox .mdc-checkbox__background {
     border-color: #97A6A6 !important;
   }
-
 }

@@ -12,16 +12,6 @@ import { PageType } from '@app/shared/grapql/graphql-types';
 import { Securities } from '@app/shared/grapql/graphql-types/securities.type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 
-const ELEMENT_DATA = [
-  {
-    name: 'Immobilie 1',
-    unit: 'Mushnik 1',
-    bank: 'BOG',
-    purchasePrice: '300000',
-    marketValue: '444444',
-  },
-];
-
 @UntilDestroy()
 @Component({
   selector: 'app-reporting-securities',

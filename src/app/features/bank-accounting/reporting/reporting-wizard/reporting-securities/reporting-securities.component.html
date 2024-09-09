@@ -51,7 +51,8 @@
       <th mat-header-cell class="table-col-title text-end purchase-price" *matHeaderCellDef translate>
         views.reporting.grid.purchasePrice
       </th>
-      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{(element.quantityNominal * element.entryQuote) | localizedCurrency : element.currency}} </td>
+      <td class="table-col-value text-end" mat-cell *matCellDef="let element">
+        {{(element.quantityNominal * element.entryQuote) | localizedCurrency : element.currency}} </td>
     </ng-container>
 
 

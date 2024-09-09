@@ -33,7 +33,6 @@ export class ReportingRealEstateComponent implements OnInit, OnChanges {
     this.dataSource = new MatTableDataSource<FinancialAsset>(
       this.financialAssets()?.filter((asset) => asset.type === FinancialAssetType.REAL_ESTATE),
     );
-    console.warn('dataSource', this.dataSource.data);
   }
 
   public masterToggle(): void {

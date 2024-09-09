@@ -8,15 +8,6 @@ import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-types/financial-assets.type';
 
-const ELEMENT_DATA = [
-  {
-    name: 'Immobilie 1',
-    unit: 'Mushnik 1',
-    purchasePrice: '300000',
-    marketValue: '444444',
-  },
-];
-
 @UntilDestroy()
 @Component({
   selector: 'app-reporting-assets',

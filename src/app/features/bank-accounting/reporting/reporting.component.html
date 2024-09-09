@@ -8,9 +8,9 @@
         translate>views.reporting.createNewReport</span>
     </button>
     <div class="content-wrapper">
-      @if(!reports?.length) {
+      @if(wealthReports?.length) {
         <div class="reporting-grid-wrapper">
-          <app-reporting-grid></app-reporting-grid>
+          <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
         </div>
       } @else {
       <div class="empty-page">
