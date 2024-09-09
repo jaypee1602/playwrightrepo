@@ -55,3 +55,7 @@
     max-width: 640px;
   }
 }
+
+::ng-deep .mat-mdc-dialog-container .mdc-dialog__surface {
+  padding: 32px !important;
+}

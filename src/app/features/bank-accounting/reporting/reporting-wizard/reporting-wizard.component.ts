@@ -1,15 +1,16 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { Component, OnInit, signal, ViewChild } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
-import { UntilDestroy } from '@ngneat/until-destroy';
-import { TranslateModule } from '@ngx-translate/core';
-import { RefObject } from '@app/shared/models';
-import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
-import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { RefObjectsApiService } from '@app/shared/services/api';
-import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { PageType } from '@app/shared/grapql/graphql-types';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { RefObject } from '@app/shared/models';
+import { RefObjectsApiService } from '@app/shared/services/api';
+import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -21,6 +22,14 @@ import { ReportingReportTypeComponent } from './reporting-report-type/reporting-
 import { ReportingSecuritiesComponent } from './reporting-securities/reporting-securities.component';
 import { ReportingStepperProgressbarComponent } from './reporting-stepper-progressbar/reporting-stepper-progressbar.component';
 import { ReportingUnitsComponent } from './reporting-units/reporting-units.component';
+
+enum ReportingWizardGeneralSteps {
+  Initial = 'Initial',
+  Type = 'Type',
+  Name = 'Name',
+  Stepper = 'Stepper',
+  Download = 'Download',
+}
 
 @UntilDestroy()
 @Component({
@@ -46,30 +55,136 @@ import { ReportingUnitsComponent } from './reporting-units/reporting-units.compo
   ],
 })
 export class ReportingWizardComponent implements OnInit {
+  @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
+
+  @ViewChild('reportTypeComponent') reportTypeComponent: ReportingReportTypeComponent;
+
+  @ViewChild('reportNameComponent') reportNameComponent: ReportingReportNameComponent;
+
+  @ViewChild('reportingUnitsComponent') reportingUnitsComponent: ReportingUnitsComponent;
+
+  @ViewChild('reportingCashComponent') reportingCashComponent: ReportingCashComponent;
+
+  @ViewChild('reportingSecuritiesComponent') reportingSecuritiesComponent: ReportingSecuritiesComponent;
+
+  @ViewChild('reportingRealEstateComponent') reportingRealEstateComponent: ReportingRealEstateComponent;
+
+  @ViewChild('reportingAssetsComponent') reportingAssetsComponent: ReportingAssetsComponent;
+
+  @ViewChild('reportingLiabilitiesComponent') reportingLiabilitiesComponent: ReportingLiabilitiesComponent;
+
   bankAccounts = signal<BankAccountsType[]>([]);
 
   refObjects = signal<RefObject[]>([]);
 
   financialAssets = signal<FinancialAsset[]>([]);
 
+  reportUrl = signal<string>('');
+
+  public reportingWizardGeneralSteps = ReportingWizardGeneralSteps;
+
+  public generalSteps = [
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Initial,
+    },
+    {
+      title: this.translateService.instant('views.reporting.wizard.reportTypeTitle'),
+      step: this.reportingWizardGeneralSteps.Type,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Name,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Stepper,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Download,
+    },
+  ];
+
+  public activeGeneralStepIndex = 0;
+
   constructor(
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
+    private reportingGraphqlService: ReportingGraphqlService,
     private refObjectsApiService: RefObjectsApiService,
     private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
+    private translateService: TranslateService,
   ) {}
 
   ngOnInit(): void {
     this.getAllRefObject();
   }
 
-  @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
+  private generateReportNameForEmptyCase(): string {
+    const date = new Date();
+    return `Report ${date.toLocaleDateString().replaceAll('/', '.')}`;
+  }
+
+  private createReport(): void {
+    const accountIds = [
+      ...this.reportingCashComponent.getSelecteIds(),
+      ...this.reportingSecuritiesComponent.getSelecteIds(),
+      ...this.reportingLiabilitiesComponent.getSelecteIds(),
+    ];
+    const assetIds = [
+      ...this.reportingAssetsComponent.getSelecteIds(),
+      ...this.reportingRealEstateComponent.getSelecteIds(),
+    ];
+
+    const dataToSend = {
+      name: this.reportNameComponent.nameForm.get('name').value || this.generateReportNameForEmptyCase(),
+      multipleUnits: false,
+      unitIds: [this.reportingUnitsComponent.unitsForm.get('unitIds').value],
+      accountIds,
+      assetIds,
+      completed: true,
+    };
+
+    this.reportUrl.update(() => '');
+
+    this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
+      this.nextGeneralStep();
+      this.getReportUrl(value?.data?.createWealthReport?.id);
+    });
+  }
+
+  private getReportUrl(id: string): void {
+    this.reportingGraphqlService.getWealthReportUrl(id).subscribe((url) => {
+      this.reportUrl.update(() => url);
+    });
+  }
+
+  public openReport(): void {
+    window.open(this.reportUrl(), '_blank');
+  }
 
   public nextStep(): void {
-    this.stepper.next();
+    if (this.stepper.selectedIndex === this.stepper.steps.length - 1) {
+      this.createReport();
+    } else {
+      this.stepper.next();
+    }
   }
 
   public previousStep(): void {
-    this.stepper.previous();
+    if (this.stepper.selectedIndex === 0) {
+      this.previousGeneralStep();
+    } else {
+      this.stepper.previous();
+    }
+  }
+
+  public nextGeneralStep(): void {
+    this.activeGeneralStepIndex += 1;
+  }
+
+  public previousGeneralStep(): void {
+    this.activeGeneralStepIndex -= 1;
   }
 
   private getFinancialAssets() {

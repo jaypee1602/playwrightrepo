@@ -1,13 +1,13 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
 import { Component, input, OnChanges, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { UntilDestroy } from '@ngneat/until-destroy';
-import { TranslateModule } from '@ngx-translate/core';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { SelectionModel } from '@angular/cdk/collections';
 import { EnumBankType } from '@app/shared/models';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -36,6 +36,10 @@ export class ReportingCashComponent implements OnInit, OnChanges {
         (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
       ),
     );
+  }
+
+  public getSelecteIds(): string[] {
+    return this.selection.selected.map((value) => value.id);
   }
 
   public masterToggle(): void {

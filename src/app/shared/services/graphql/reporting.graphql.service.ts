@@ -4,7 +4,7 @@ import {
   WealthReport,
   WealthReportSearchInput,
 } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
-import { WEALTH_REPORTS } from '@app/shared/grapql/reporting.query';
+import { CREATE_WEALTH_REPORT_MUTATION, WEALTH_REPORT_URL, WEALTH_REPORTS } from '@app/shared/grapql';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 
@@ -31,5 +31,25 @@ export class ReportingGraphqlService {
         },
       })
       .valueChanges.pipe(map((result) => result.data.wealthReports || []));
+  }
+
+  getWealthReportUrl(input: string): Observable<string> {
+    return this.apollo
+      .watchQuery<{ wealthReportUrl: string }>({
+        query: WEALTH_REPORT_URL,
+        variables: {
+          input,
+        },
+      })
+      .valueChanges.pipe(map((result) => result.data.wealthReportUrl || ''));
+  }
+
+  createWealthReport(input) {
+    return this.apollo.mutate({
+      mutation: CREATE_WEALTH_REPORT_MUTATION,
+      variables: {
+        input,
+      },
+    });
   }
 }

@@ -36,6 +36,10 @@ export class ReportingLiabilitiesComponent implements OnInit, OnChanges {
     );
   }
 
+  public getSelecteIds(): string[] {
+    return this.selection.selected.map((value) => value.id);
+  }
+
   public masterToggle(): void {
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     this.isAllSelected()

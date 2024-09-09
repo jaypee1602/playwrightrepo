@@ -1,16 +1,13 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
 import { Component, input, OnChanges, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { EnumBankType } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { SelectionModel } from '@angular/cdk/collections';
-import { EnumBankType } from '@app/shared/models';
-import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
-import { PageType } from '@app/shared/grapql/graphql-types';
-import { Securities } from '@app/shared/grapql/graphql-types/securities.type';
-import { PipesModule } from '@app/shared/pipes/pipes.module';
 
 @UntilDestroy()
 @Component({
@@ -21,51 +18,26 @@ import { PipesModule } from '@app/shared/pipes/pipes.module';
   imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
 })
 export class ReportingSecuritiesComponent implements OnInit, OnChanges {
-  public selection: SelectionModel<Securities>;
+  public selection: SelectionModel<BankAccountsType>;
 
-  public dataSource: MatTableDataSource<Securities>;
+  public dataSource: MatTableDataSource<BankAccountsType>;
 
-  public displayedColumns: string[] = ['select', 'name', 'unit', 'bank', 'purchasePrice', 'marketValue'];
+  public displayedColumns: string[] = ['select', 'name', 'unit', 'bank', 'currentValue'];
 
   bankAccounts = input<BankAccountsType[]>([]);
 
-  constructor(private securitiesGraphqlService: SecuritiesGraphqlService) {}
-
   ngOnInit(): void {
-    this.selection = new SelectionModel<Securities>(true, []);
+    this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
   ngOnChanges(): void {
-    let securitiesArr = [];
-    this.bankAccounts()
-      ?.filter((account) => account.type === EnumBankType.Security)
-      .forEach((account) => {
-        this.securitiesGraphqlService
-          .getSecurities(
-            {
-              accountIds: [Number(account.id)],
-              pageContext: {
-                cursor: null,
-                pageType: PageType.Next,
-                pageSize: 1000,
-              },
-            },
-            undefined,
-          )
-          .subscribe((securities) => {
-            // securitiesArr.push(securities);
-            securitiesArr = [...securitiesArr, ...securities.map((security) => security.node)];
-            this.dataSource = new MatTableDataSource<Securities>(
-              securitiesArr.map((security) => {
-                return {
-                  ...security,
-                  unitName: account.unitName,
-                  bankName: account.bank.name,
-                };
-              }),
-            );
-          });
-      });
+    this.dataSource = new MatTableDataSource<BankAccountsType>(
+      this.bankAccounts()?.filter((account) => account.type === EnumBankType.Security),
+    );
+  }
+
+  public getSelecteIds(): string[] {
+    return this.selection.selected.map((value) => value.id);
   }
 
   public masterToggle(): void {

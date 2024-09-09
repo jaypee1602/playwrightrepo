@@ -2,44 +2,80 @@
   <h3 mat-dialog-title class="dialog-title"></h3>
   <i mat-dialog-close class="close-dialog-btn mi-close"></i>
 </div>
-<!--
-<app-reporting-download-page></app-reporting-download-page>
 
-<button class="btn btn--primary small-border-radius report-download-buton" translate>
-  <i class="mi-download download-icon"></i>
-  views.reporting.wizard.downloadReport
-</button> -->
-<!-- <app-reporting-initial-page></app-reporting-initial-page> -->
-<!-- <app-reporting-report-type></app-reporting-report-type> -->
-<!-- <app-reporting-report-name></app-reporting-report-name> -->
+<div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Initial">
+  <app-reporting-initial-page></app-reporting-initial-page>
+  <div class="buttons-wrapper">
+    <button class="btn btn--secondary small-border-radius" translate mat-dialog-close>
+      views.reporting.wizard.cancel
+    </button>
+    <button class="btn btn--primary small-border-radius" translate (click)="nextGeneralStep()">
+      views.reporting.wizard.startNow
+    </button>
+  </div>
+</div>
 
-<app-reporting-stepper-progressbar #stepper>
-  <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
-    <app-reporting-units [refObjects]="refObjects()"></app-reporting-units>
-  </cdk-step>
-  <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-    <app-reporting-cash [bankAccounts]="bankAccounts()"></app-reporting-cash>
-  </cdk-step>
-  <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-    <app-reporting-securities [bankAccounts]="bankAccounts()"></app-reporting-securities>
-  </cdk-step>
-  <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-    <app-reporting-real-estate  [financialAssets]="financialAssets()"></app-reporting-real-estate>
-  </cdk-step>
-  <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-    <app-reporting-assets  [financialAssets]="financialAssets()"></app-reporting-assets>
-  </cdk-step>
-  <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-    <app-reporting-liabilities [bankAccounts]="bankAccounts()"></app-reporting-liabilities>
-  </cdk-step>
-</app-reporting-stepper-progressbar>
+<div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Type">
+  <app-reporting-report-type #reportTypeComponent></app-reporting-report-type>
+  <div class="buttons-wrapper">
+    <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
+      views.reporting.wizard.back
+    </button>
+    <button class="btn btn--primary small-border-radius" translate (click)="nextGeneralStep()">
+      views.reporting.wizard.next
+    </button>
+  </div>
+</div>
 
+<div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Name">
+  <app-reporting-report-name #reportNameComponent></app-reporting-report-name>
+  <div class="buttons-wrapper">
+    <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
+      views.reporting.wizard.back
+    </button>
+    <button class="btn btn--primary small-border-radius" translate (click)="nextGeneralStep()">
+      views.reporting.wizard.next
+    </button>
+  </div>
+</div>
 
-<div class="buttons-wrapper">
-  <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
-    views.reporting.wizard.back
-  </button>
-  <button class="btn btn--primary small-border-radius" translate (click)="nextStep()">
-    views.reporting.wizard.next
+<div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Stepper">
+  <app-reporting-stepper-progressbar #stepper>
+    <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
+      <app-reporting-units #reportingUnitsComponent [refObjects]="refObjects()"></app-reporting-units>
+    </cdk-step>
+    <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
+      <app-reporting-cash #reportingCashComponent [bankAccounts]="bankAccounts()"></app-reporting-cash>
+    </cdk-step>
+    <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
+      <app-reporting-securities #reportingSecuritiesComponent [bankAccounts]="bankAccounts()"></app-reporting-securities>
+    </cdk-step>
+    <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
+      <app-reporting-real-estate #reportingRealEstateComponent [financialAssets]="financialAssets()"></app-reporting-real-estate>
+    </cdk-step>
+    <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
+      <app-reporting-assets #reportingAssetsComponent [financialAssets]="financialAssets()"></app-reporting-assets>
+    </cdk-step>
+    <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
+      <app-reporting-liabilities #reportingLiabilitiesComponent [bankAccounts]="bankAccounts()"></app-reporting-liabilities>
+    </cdk-step>
+  </app-reporting-stepper-progressbar>
+
+  <div class="buttons-wrapper">
+    <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
+      views.reporting.wizard.back
+    </button>
+    <button class="btn btn--primary small-border-radius" translate (click)="nextStep()">
+      views.reporting.wizard.next
+    </button>
+  </div>
+</div>
+
+<div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Download">
+  <app-reporting-download-page></app-reporting-download-page>
+
+  <button class="btn btn--primary small-border-radius report-download-buton" translate (click)="openReport()">
+    <i class="mi-download download-icon"></i>
+    views.reporting.wizard.downloadReport
   </button>
 </div>

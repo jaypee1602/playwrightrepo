@@ -1,6 +1,5 @@
 import { ArrayDataSource } from '@angular/cdk/collections';
 import { FlatTreeControl } from '@angular/cdk/tree';
-import { JsonPipe } from '@angular/common';
 import { Component, effect, input } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -16,7 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './reporting-units.component.html',
   styleUrls: ['./reporting-units.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTreeModule, MatCheckboxModule, MatRadioModule, ReactiveFormsModule, JsonPipe],
+  imports: [TranslateModule, MatTreeModule, MatCheckboxModule, MatRadioModule, ReactiveFormsModule],
 })
 export class ReportingUnitsComponent {
   refObjects = input<RefObject[]>();
@@ -79,12 +78,12 @@ export class ReportingUnitsComponent {
 
       // Otherwise, calculate the level based on the highest level of its parents
       let maxParentLevel = -1;
-      for (const parentId of node.parentIds) {
+      node.parentIds.forEach((parentId) => {
         const parentLevel = findLevel(parentId);
         if (parentLevel > maxParentLevel) {
           maxParentLevel = parentLevel;
         }
-      }
+      });
 
       // The level of the current node is one more than the highest level of its parents
       const currentLevel = maxParentLevel + 1;

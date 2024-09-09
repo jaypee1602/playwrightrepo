@@ -28,3 +28,23 @@ export const WEALTH_REPORTS = gql`
     }
   }
 `;
+
+export const WEALTH_REPORT_URL = gql`
+  query wealthReportUrl($input: ID!) {
+    wealthReportUrl(id: $input)
+  }
+`;
+
+export const CREATE_WEALTH_REPORT_MUTATION = gql`
+  mutation createWealthReport($input: WealthReportCreateInput!) {
+    createWealthReport(input: $input) {
+      id
+      name
+      multipleUnits
+      unitIds
+      accountIds
+      assetIds
+      completed
+    }
+  }
+`;

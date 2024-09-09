@@ -1,13 +1,13 @@
 <div class="report-name-wrapper">
   <img class="report-name-image" src="/assets/images/reporting/report-name.png" alt="report name">
-  <div class="report-name-content">
+  <div [formGroup]="nameForm" class="report-name-content">
     <div>
       <h4 class="report-name-title" translate>views.reporting.wizard.reportNameTitle1</h4>
       <h4 class="report-name-title" translate>views.reporting.wizard.reportNameTitle2</h4>
     </div>
     <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
       <mat-label><span translate>basicEntities.name</span>*</mat-label>
-      <input matInput>
+      <input matInput formControlName="name">
     </mat-form-field>
   </div>
 </div>

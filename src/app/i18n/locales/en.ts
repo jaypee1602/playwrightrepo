@@ -955,6 +955,7 @@ finances, and accounting straight away.`,
         amount: 'Amount',
         purchasePrice: 'Purchase Price',
         marketValue: 'Market Value',
+        currentValue: 'Current Value',
       },
       wizard: {
         initialPageTitle: 'Creating your report',
