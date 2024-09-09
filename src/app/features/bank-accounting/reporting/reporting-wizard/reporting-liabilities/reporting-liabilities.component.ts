@@ -1,18 +1,13 @@
 import { NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, input, OnInit, OnChanges } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatTableModule } from '@angular/material/table';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-
-const ELEMENT_DATA = [
-  {
-    name: 'Immobilie 1',
-    unit: 'Mushnik 1',
-    bank: '300000',
-    amount: '444444',
-  },
-];
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { SelectionModel } from '@angular/cdk/collections';
+import { EnumBankType } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 
 @UntilDestroy()
 @Component({
@@ -20,10 +15,37 @@ const ELEMENT_DATA = [
   templateUrl: './reporting-liabilities.component.html',
   styleUrls: ['./reporting-liabilities.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass],
+  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
 })
-export class ReportingLiabilitiesComponent {
-  public displayedColumns: string[] = ['name', 'unit', 'bank', 'amount'];
+export class ReportingLiabilitiesComponent implements OnInit, OnChanges {
+  public selection: SelectionModel<BankAccountsType>;
 
-  public dataSource = ELEMENT_DATA;
+  public dataSource: MatTableDataSource<BankAccountsType>;
+
+  public displayedColumns: string[] = ['select', 'name', 'unit', 'bank', 'amount'];
+
+  bankAccounts = input<BankAccountsType[]>([]);
+
+  ngOnInit(): void {
+    this.selection = new SelectionModel<BankAccountsType>(true, []);
+  }
+
+  ngOnChanges(): void {
+    this.dataSource = new MatTableDataSource<BankAccountsType>(
+      this.bankAccounts()?.filter((account) => account.type === EnumBankType.Loan),
+    );
+  }
+
+  public masterToggle(): void {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    this.isAllSelected()
+      ? this.selection.clear()
+      : this.dataSource.data.forEach((row) => this.selection.select(row));
+  }
+
+  public isAllSelected(): boolean {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
 }

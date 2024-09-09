@@ -30,7 +30,7 @@
     <app-reporting-assets  [financialAssets]="financialAssets()"></app-reporting-assets>
   </cdk-step>
   <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-    <app-reporting-liabilities></app-reporting-liabilities>
+    <app-reporting-liabilities [bankAccounts]="bankAccounts()"></app-reporting-liabilities>
   </cdk-step>
 </app-reporting-stepper-progressbar>
 
