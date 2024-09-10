@@ -34,6 +34,18 @@ export class ReportingUnitsComponent {
     this.createUnitsForm();
   }
 
+  public generateUnitName(refObject: RefObject): string {
+    if (refObject?.name) {
+      return refObject.name;
+    }
+
+    if (refObject?.firstName && refObject?.lastName) {
+      return `${refObject.firstName} ${refObject.lastName}`;
+    }
+
+    return '';
+  }
+
   private createUnitsForm(): void {
     this.unitsForm = this.formBuilder.group({
       unitIds: [[], Validators.required],

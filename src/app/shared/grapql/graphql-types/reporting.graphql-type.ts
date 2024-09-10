@@ -1,4 +1,4 @@
-import { PageContext } from './general.type.type';
+import { PageContext, PageInfo } from './general.type.type';
 
 export interface WealthReport {
   id: string;
@@ -20,6 +20,16 @@ export interface WealthReportSearchInput {
   createdByUserId: string;
   name: string;
   completed: boolean;
+}
+
+export interface WealthReportConnection {
+  edges: WealthReportEdge[];
+  pageInfo: PageInfo;
+}
+
+export interface WealthReportEdge {
+  node: WealthReport;
+  cursor: string;
 }
 
 export enum WealthReportOrderBy {

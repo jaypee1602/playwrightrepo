@@ -1,10 +1,9 @@
 import { Injectable } from '@angular/core';
-import { PageType } from '@app/shared/grapql/graphql-types';
+import { CREATE_WEALTH_REPORT_MUTATION, WEALTH_REPORT_URL, WEALTH_REPORTS } from '@app/shared/grapql';
 import {
-  WealthReport,
+  WealthReportConnection,
   WealthReportSearchInput,
 } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
-import { CREATE_WEALTH_REPORT_MUTATION, WEALTH_REPORT_URL, WEALTH_REPORTS } from '@app/shared/grapql';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 
@@ -14,23 +13,15 @@ import { map, Observable } from 'rxjs';
 export class ReportingGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  getWealthReports(
-    searchInput: Partial<WealthReportSearchInput> = {
-      pageContext: {
-        cursor: null,
-        pageType: PageType.Next,
-        pageSize: 10,
-      },
-    },
-  ): Observable<WealthReport[]> {
+  getWealthReports(searchInput: Partial<WealthReportSearchInput>): Observable<WealthReportConnection> {
     return this.apollo
-      .watchQuery<{ wealthReports: WealthReport[] }>({
+      .watchQuery<{ wealthReports: WealthReportConnection }>({
         query: WEALTH_REPORTS,
         variables: {
           searchInput,
         },
       })
-      .valueChanges.pipe(map((result) => result.data.wealthReports || []));
+      .valueChanges.pipe(map((result) => result.data.wealthReports));
   }
 
   getWealthReportUrl(input: string): Observable<string> {

@@ -8,10 +8,12 @@
         translate>views.reporting.createNewReport</span>
     </button>
     <div class="content-wrapper">
-      @if(wealthReports?.length) {
-        <div class="reporting-grid-wrapper">
-          <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
-        </div>
+      @if(wealthReports()?.length) {
+      <div class="reporting-grid-wrapper">
+        <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
+        <do-graphql-paginator *ngIf="wealthReportsPageInfo()" [pageInfo]="wealthReportsPageInfo()"
+          (pageChange)="pageChange($event)"></do-graphql-paginator>
+      </div>
       } @else {
       <div class="empty-page">
         <img class="empty-page_image" src="/assets/images/reporting/empty-page.png" alt="empty page">
