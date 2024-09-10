@@ -1,0 +1,50 @@
+.dialog-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-title {
+  margin-bottom: 0;
+}
+
+.close-dialog-btn {
+  z-index: 1;
+  font-size: 24px;
+  color: #04403D;
+  cursor: pointer;
+  text-align: end;
+}
+
+.body-wrapper {
+  overflow: auto;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Firefox */
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+}
+
+.distribution-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.action-buttons {
+  display: flex;
+  button:nth-child(2) {
+    margin-left: auto;
+  }
+}

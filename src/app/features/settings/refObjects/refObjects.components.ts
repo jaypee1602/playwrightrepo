@@ -13,6 +13,9 @@ import { DATE_FORMATS } from '@app/shared/constants';
 import isEqual from 'lodash/isEqual';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { ForwardDialogComponent } from '@app/shared/components/infoUnit/info-unit-forward/forward-dialog/forward-dialog.component';
+import { RefObjectDistributionComponents } from '@app/features/settings/refObjects/refObject-distribution/refObject-distribution.components';
+import { MatDialog } from '@angular/material/dialog';
 
 @UntilDestroy()
 @Component({
@@ -74,6 +77,7 @@ export class RefObjectsComponent implements OnInit {
     private refObjectService: RefObjectService,
     private translateService: TranslateService,
     private readonly userService: UserService,
+    private dialog: MatDialog,
   ) {
     this.formGroup = this.fb.group({
       refObjects: this.fb.array([]),
@@ -340,5 +344,13 @@ export class RefObjectsComponent implements OnInit {
     const label =
       refObject.name || refObject.firstName + (refObject.lastName ? ` ${refObject.lastName}` : '');
     return { id: id.toString(), label, type: nodeType };
+  }
+
+  openDistributionDialog(): void {
+    const dialogRef = this.dialog.open(RefObjectDistributionComponents, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+      data: [],
+    });
   }
 }
