@@ -834,6 +834,9 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      unitPage: {
+        updateShares: 'shares are updated successfully',
+      },
       infoUnitSaveSuccess: 'Information units are saved successfully',
       infoUnitDeleteSuccess: 'Information unit deleted successfully',
       infoUnitStatusBumped: 'Congratulations, you have ended your job with Info Unit',
