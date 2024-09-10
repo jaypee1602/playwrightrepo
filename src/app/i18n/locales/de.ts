@@ -852,6 +852,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     notifications: {
+      unitPage: {
+        updateShares: 'shares are updated successfully',
+      },
       infoUnitSaveSuccess: 'Dokument wurde erfolgreich gespeichert',
       infoUnitDeleteSuccess: 'Dokument wurde erfolgreich gelöscht',
       infoUnitStatusBumped: 'Herzlichen Glückwunsch, Sie haben Ihre Arbeit an dem Dokument beendet.',
