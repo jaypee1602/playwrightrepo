@@ -1,3 +1,5 @@
+@if(dataSource?.filteredData?.length) {
+
 <div class="securities-wrapper">
 
   <table mat-table [dataSource]="dataSource">
@@ -52,26 +54,11 @@
         element.currency}} </td>
     </ng-container>
 
-    <!-- purchasePrice Column -->
-    <!-- <ng-container matColumnDef="purchasePrice">
-      <th mat-header-cell class="table-col-title text-end purchase-price" *matHeaderCellDef translate>
-        views.reporting.grid.purchasePrice
-      </th>
-      <td class="table-col-value text-end" mat-cell *matCellDef="let element">
-        {{(element.quantityNominal * element.entryQuote) | localizedCurrency : element.currency}} </td>
-    </ng-container> -->
-
-
-    <!-- marketValue Column -->
-    <!-- <ng-container matColumnDef="marketValue">
-      <th mat-header-cell class="table-col-title text-end market-value" *matHeaderCellDef translate>
-        views.reporting.grid.marketValue
-      </th>
-      <td class="table-col-value text-end" mat-cell *matCellDef="let element"> {{element.marketValue | localizedCurrency : element.currency}} </td>
-    </ng-container> -->
-
     <tr class="sticky-top" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr [ngClass]="{'selected-row': selection.isSelected(row)}" mat-row *matRowDef="let row; columns: displayedColumns;"
       (click)="selection.toggle(row)">
   </table>
 </div>
+} @else {
+<app-reporting-empty-step></app-reporting-empty-step>
+}

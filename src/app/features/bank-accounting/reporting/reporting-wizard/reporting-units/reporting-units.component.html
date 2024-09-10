@@ -1,3 +1,4 @@
+@if(dataSource?._data?.length) {
 <div class="units-wrapper">
 
   <!-- multiple -->
@@ -58,3 +59,7 @@
   }
 
 </div>
+
+} @else {
+<app-reporting-empty-step></app-reporting-empty-step>
+}

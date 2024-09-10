@@ -1,3 +1,5 @@
+@if(dataSource?.filteredData?.length) {
+
 <div class="real-estate-wrapper">
 
   <table mat-table [dataSource]="dataSource">
@@ -57,3 +59,7 @@
       (click)="selection.toggle(row)">
   </table>
 </div>
+
+} @else {
+<app-reporting-empty-step></app-reporting-empty-step>
+}

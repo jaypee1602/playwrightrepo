@@ -990,6 +990,8 @@ finances, and accounting straight away.`,
         privateEquity: 'Private Equity',
         assets: 'Assets',
         liabilities: 'Liabilities',
+        emptyPageDescription: `You have not yet entered any assets from this category into the system.
+          Add new assets so that you have them in the asset report later.`,
       },
     },
     partner: {

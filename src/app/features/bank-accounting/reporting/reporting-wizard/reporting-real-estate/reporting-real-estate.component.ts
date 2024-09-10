@@ -7,6 +7,7 @@ import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-t
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()
 @Component({
@@ -14,7 +15,14 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './reporting-real-estate.component.html',
   styleUrls: ['./reporting-real-estate.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
+  imports: [
+    TranslateModule,
+    MatTableModule,
+    MatCheckboxModule,
+    NgClass,
+    PipesModule,
+    ReportingEmptyStepComponent,
+  ],
 })
 export class ReportingRealEstateComponent implements OnInit {
   public selection: SelectionModel<FinancialAsset>;

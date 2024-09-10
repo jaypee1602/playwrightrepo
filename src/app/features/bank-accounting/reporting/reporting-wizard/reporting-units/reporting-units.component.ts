@@ -8,6 +8,7 @@ import { MatTreeModule } from '@angular/material/tree';
 import { RefObject } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()
 @Component({
@@ -15,7 +16,14 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './reporting-units.component.html',
   styleUrls: ['./reporting-units.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTreeModule, MatCheckboxModule, MatRadioModule, ReactiveFormsModule],
+  imports: [
+    TranslateModule,
+    MatTreeModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    ReactiveFormsModule,
+    ReportingEmptyStepComponent,
+  ],
 })
 export class ReportingUnitsComponent {
   refObjects = input<RefObject[]>();
