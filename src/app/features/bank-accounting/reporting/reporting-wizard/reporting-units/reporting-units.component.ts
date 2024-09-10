@@ -1,6 +1,6 @@
-import { ArrayDataSource } from '@angular/cdk/collections';
+import { ArrayDataSource, SelectionModel } from '@angular/cdk/collections';
 import { FlatTreeControl } from '@angular/cdk/tree';
-import { Component, effect, input } from '@angular/core';
+import { Component, effect, input, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
@@ -25,8 +25,11 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
     ReportingEmptyStepComponent,
   ],
 })
-export class ReportingUnitsComponent {
-  refObjects = input<RefObject[]>();
+export class ReportingUnitsComponent implements OnInit {
+  refObjects = input<Array<RefObject & { level: number }>>();
+
+  public selection: SelectionModel<RefObject>;
+
 
   public treeControl = new FlatTreeControl<RefObject & { level: number; expandable?: boolean }>(
     (node) => node.level,
@@ -40,6 +43,27 @@ export class ReportingUnitsComponent {
   constructor(private formBuilder: FormBuilder) {
     this.watchSignalInputChanges();
     this.createUnitsForm();
+  }
+
+  ngOnInit(): void {
+    this.selection = new SelectionModel<RefObject>(true, []);
+  }
+
+  public getSelecteIds(): number[] {
+    return this.selection.selected.map((value) => value.id);
+  }
+
+  public masterToggle(): void {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    this.isAllSelected()
+      ? this.selection.clear()
+      : this.dataSource._data.forEach((row) => this.selection.select(row));
+  }
+
+  public isAllSelected(): boolean {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource._data.length;
+    return numSelected === numRows;
   }
 
   public generateUnitName(refObject: RefObject): string {
@@ -62,64 +86,32 @@ export class ReportingUnitsComponent {
 
   private watchSignalInputChanges(): void {
     effect(() => {
-      this.dataSource = new ArrayDataSource(this.assignTreeLevelsToRefObjects(this.refObjects()));
+      this.dataSource = new ArrayDataSource(this.generateTree(this.refObjects()));
     });
   }
 
   public hasChild = (_: number, node: RefObject & { level: number; expandable?: boolean }) => node.expandable;
 
-  private assignTreeLevelsToRefObjects(data: RefObject[]): Array<RefObject & { level: number }> {
-    // Create a map to store the level of each node by id
-    const levelMap = new Map<number, number>();
+  generateTree(data: Array<RefObject & { level: number }>) {
+    const generatedTree = [];
 
-    // Initialize the level map with all nodes having level -1 (unassigned)
-    data.forEach((node) => {
-      levelMap.set(node.id, -1);
+    const setLevelForRefObject = (refObject, parentNodeLevel = -1) => {
+      const level = parentNodeLevel + 1;
+      if (refObject?.parentIds?.[0] === 1 || (refObject?.parentIds?.[0] !== 1 && level !== 0)) {
+
+        generatedTree.push({ ...refObject, level });
+        refObject?.childrenIds.forEach((refObjectId) => {
+          const childElement = data.find((refObj) => refObj.id === refObjectId);
+
+          setLevelForRefObject(childElement, level);
+        });
+      }
+    }
+
+    data.forEach((refObject) => {
+      setLevelForRefObject(refObject);
     });
 
-    // Helper function to recursively find the level of a node
-    const findLevel = (nodeId: number): number => {
-      // If the level is already assigned, return it
-      if (levelMap.get(nodeId) !== -1) {
-        return levelMap.get(nodeId)!;
-      }
-
-      // Find the node object by id
-      const node = data.find((n) => n.id === nodeId);
-      if (!node) {
-        throw new Error(`Node with id ${nodeId} not found`);
-      }
-
-      // If the node has no parents, it is at level 0
-      if (node.parentIds.length === 0) {
-        levelMap.set(nodeId, 0);
-        return 0;
-      }
-
-      // Otherwise, calculate the level based on the highest level of its parents
-      let maxParentLevel = -1;
-      node.parentIds.forEach((parentId) => {
-        const parentLevel = findLevel(parentId);
-        if (parentLevel > maxParentLevel) {
-          maxParentLevel = parentLevel;
-        }
-      });
-
-      // The level of the current node is one more than the highest level of its parents
-      const currentLevel = maxParentLevel + 1;
-      levelMap.set(nodeId, currentLevel);
-      return currentLevel;
-    };
-
-    // Calculate levels for all nodes
-    data.forEach((node) => {
-      findLevel(node.id);
-    });
-
-    // Update the data array with the calculated levels
-    return data.map((node) => ({
-      ...node,
-      level: levelMap.get(node.id),
-    }));
+    return generatedTree;
   }
 }

@@ -2,8 +2,9 @@
 <div class="units-wrapper">
 
   <!-- multiple -->
-  <!-- <div class="general-name-wrapper">
-    <mat-checkbox color="primary">
+  <div class="general-name-wrapper">
+    <mat-checkbox color="primary" (change)="$event ? masterToggle() : null"
+      [checked]="selection.hasValue() && isAllSelected()" [indeterminate]="selection.hasValue() && !isAllSelected()">
       <span class="general-name" translate>
         views.reporting.grid.name
       </span>
@@ -12,25 +13,26 @@
   <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
     <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="example-tree-node">
       <div class="unit-name-wrapper">
-        <mat-checkbox color="primary">
-          <span class="unit-name">{{node.name}}</span>
+        <mat-checkbox color="primary" (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(node) : null" [checked]="selection.isSelected(node)">
+          <span class="unit-name">{{ generateUnitName(node) }}</span>
         </mat-checkbox>
       </div>
     </mat-tree-node>
 
     <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="example-tree-node">
       <div class="unit-name-wrapper">
-        <mat-checkbox color="primary">
-          <span class="unit-name">{{node.name}}</span>
+        <mat-checkbox color="primary" (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(node) : null" [checked]="selection.isSelected(node)">
+          <span class="unit-name">{{ generateUnitName(node) }}</span>
         </mat-checkbox>
       </div>
     </mat-tree-node>
-  </mat-tree> -->
+  </mat-tree>
 
 
   <!-- single -->
-  @if (dataSource) {
-  <div class="general-name-wrapper single-select">
+  <!-- <div class="general-name-wrapper single-select">
     <span class="general-name" translate>
       views.reporting.grid.name
     </span>
@@ -55,8 +57,7 @@
         </mat-tree-node>
       </mat-tree>
     </mat-radio-group>
-  </form>
-  }
+  </form> -->
 
 </div>
 
