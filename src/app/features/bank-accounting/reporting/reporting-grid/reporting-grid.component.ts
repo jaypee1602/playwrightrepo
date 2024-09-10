@@ -26,4 +26,10 @@ export class ReportingGridComponent {
       window.open(url, '_blank');
     });
   }
+
+  public deleteReport(id: string): void {
+    this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
+      // todo (message that unit is successfully deleted);
+    });
+  }
 }

@@ -48,3 +48,21 @@ export const CREATE_WEALTH_REPORT_MUTATION = gql`
     }
   }
 `;
+
+export const DELETE_WEALTH_REPORT_MUTATION = gql`
+  mutation deleteWealthReport($input: ID!) {
+    deleteWealthReport(id: $input) {
+      id
+      createdAt
+      updatedAt
+      uuid
+      name
+      multipleUnits
+      createdByUserId
+      completed
+      unitIds
+      accountIds
+      assetIds
+    }
+  }
+`;

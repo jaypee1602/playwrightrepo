@@ -1005,6 +1005,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         privateEquity: 'Unternehmen',
         assets: 'Assets',
         liabilities: 'Verbindlichkeiten',
+        emptyPageDescription: `Sie haben noch keine Vermögenswerte aus dieser Kategorie ins System eingepflegt.
+          Fügen Sie neue Vermögenswerte hinzu, damit Sie die später im Vermögensreport haben.`,
       },
     },
     partner: {

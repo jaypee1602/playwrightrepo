@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
-import { CREATE_WEALTH_REPORT_MUTATION, WEALTH_REPORT_URL, WEALTH_REPORTS } from '@app/shared/grapql';
+import {
+  CREATE_WEALTH_REPORT_MUTATION,
+  DELETE_WEALTH_REPORT_MUTATION,
+  WEALTH_REPORT_URL,
+  WEALTH_REPORTS,
+} from '@app/shared/grapql';
 import {
   WealthReportConnection,
   WealthReportSearchInput,
@@ -41,6 +46,39 @@ export class ReportingGraphqlService {
       variables: {
         input,
       },
+      refetchQueries: [
+        {
+          query: WEALTH_REPORTS,
+          variables: {
+            searchInput: {
+              pageContext: {
+                pageSize: 10,
+              },
+            },
+          },
+        },
+      ],
+    });
+  }
+
+  deleteWealthReport(input) {
+    return this.apollo.mutate({
+      mutation: DELETE_WEALTH_REPORT_MUTATION,
+      variables: {
+        input,
+      },
+      refetchQueries: [
+        {
+          query: WEALTH_REPORTS,
+          variables: {
+            searchInput: {
+              pageContext: {
+                pageSize: 10,
+              },
+            },
+          },
+        },
+      ],
     });
   }
 }
