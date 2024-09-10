@@ -1,12 +1,12 @@
+import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
-import { Component, input, OnChanges, OnInit } from '@angular/core';
+import { Component, effect, input, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { PipesModule } from '@app/shared/pipes/pipes.module';
-import { SelectionModel } from '@angular/cdk/collections';
-import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-types/financial-assets.type';
 
 @UntilDestroy()
 @Component({
@@ -16,7 +16,7 @@ import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-t
   standalone: true,
   imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
 })
-export class ReportingAssetsComponent implements OnInit, OnChanges {
+export class ReportingAssetsComponent implements OnInit {
   public selection: SelectionModel<FinancialAsset>;
 
   public dataSource: MatTableDataSource<FinancialAsset>;
@@ -25,14 +25,20 @@ export class ReportingAssetsComponent implements OnInit, OnChanges {
 
   public displayedColumns: string[] = ['select', 'name', 'unit', 'purchasePrice', 'marketValue'];
 
+  constructor() {
+    this.watchSignalChanges();
+  }
+
   ngOnInit(): void {
     this.selection = new SelectionModel<FinancialAsset>(true, []);
   }
 
-  ngOnChanges(): void {
-    this.dataSource = new MatTableDataSource<FinancialAsset>(
-      this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
-    );
+  private watchSignalChanges(): void {
+    effect(() => {
+      this.dataSource = new MatTableDataSource<FinancialAsset>(
+        this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
+      );
+    });
   }
 
   public getSelecteIds(): string[] {

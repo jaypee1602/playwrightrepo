@@ -45,19 +45,19 @@
       <app-reporting-units #reportingUnitsComponent [refObjects]="refObjects()"></app-reporting-units>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-      <app-reporting-cash #reportingCashComponent [bankAccounts]="bankAccounts()"></app-reporting-cash>
+      <app-reporting-cash #reportingCashComponent [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-cash>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-      <app-reporting-securities #reportingSecuritiesComponent [bankAccounts]="bankAccounts()"></app-reporting-securities>
+      <app-reporting-securities #reportingSecuritiesComponent [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-securities>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-      <app-reporting-real-estate #reportingRealEstateComponent [financialAssets]="financialAssets()"></app-reporting-real-estate>
+      <app-reporting-real-estate #reportingRealEstateComponent [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-real-estate>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-      <app-reporting-assets #reportingAssetsComponent [financialAssets]="financialAssets()"></app-reporting-assets>
+      <app-reporting-assets #reportingAssetsComponent [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-assets>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-      <app-reporting-liabilities #reportingLiabilitiesComponent [bankAccounts]="bankAccounts()"></app-reporting-liabilities>
+      <app-reporting-liabilities #reportingLiabilitiesComponent [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-liabilities>
     </cdk-step>
   </app-reporting-stepper-progressbar>
 

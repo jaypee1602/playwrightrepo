@@ -39,39 +39,27 @@ export class ReportingStepperProgressbarComponent extends CdkStepper {
         .pipe(untilDestroyed(this))
         .subscribe((result) => {
           if (result) {
-            this.movieNextStep(stepIndex);
+            this.moveNextStep(stepIndex);
           }
         });
     } else {
-      this.movieNextStep(stepIndex);
+      this.moveNextStep(stepIndex);
     }
   }
 
-  public movieNextStep(stepIndex: number) {
-    this.canChangeStep = true;
+  public moveNextStep(stepIndex: number) {
     const steps = [...this.steps];
     const step = steps[stepIndex];
     if (step?.completed) {
-      this.changeUrl(stepIndex + 1);
+      this.updateStepIndex(stepIndex + 1);
     }
   }
 
   public previousStep(step: number): void {
     this.previous();
-    this.changeUrl(step - 1);
   }
 
-  public changeUrl(step) {
+  public updateStepIndex(step) {
     this.selectedIndex = step - 1;
-    let qParams;
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      qParams = { ...params };
-      qParams.step = step;
-    });
-
-    this.router.navigate(this.currentRouterList, {
-      queryParams: qParams,
-      queryParamsHandling: 'merge',
-    });
   }
 }
