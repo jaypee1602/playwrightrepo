@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
@@ -11,7 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './reporting-grid.component.html',
   styleUrls: ['./reporting-grid.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule],
+  imports: [TranslateModule, MatTableModule, PipesModule],
 })
 export class ReportingGridComponent {
   wealthReports = input<WealthReport[]>([]);
