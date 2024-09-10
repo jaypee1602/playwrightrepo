@@ -1,5 +1,5 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
-import { Component, OnInit, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, computed, OnInit, signal, ViewChild } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
@@ -9,7 +9,7 @@ import { RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
@@ -54,7 +54,7 @@ enum ReportingWizardGeneralSteps {
     CdkStepperModule,
   ],
 })
-export class ReportingWizardComponent implements OnInit {
+export class ReportingWizardComponent implements OnInit, AfterViewInit {
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
 
   @ViewChild('reportTypeComponent') reportTypeComponent: ReportingReportTypeComponent;
@@ -80,6 +80,16 @@ export class ReportingWizardComponent implements OnInit {
   financialAssets = signal<FinancialAsset[]>([]);
 
   reportUrl = signal<string>('');
+
+  selectedUnits = signal<number[]>([]);
+
+  filteredBankAccountsWithUnitId = computed(() => {
+    return this.bankAccounts()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
+  });
+
+  filteredFinancialAssetsWithUnitId = computed(() => {
+    return this.financialAssets()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
+  });
 
   public reportingWizardGeneralSteps = ReportingWizardGeneralSteps;
 
@@ -120,9 +130,23 @@ export class ReportingWizardComponent implements OnInit {
     this.getAllRefObject();
   }
 
+  ngAfterViewInit(): void {
+    this.unitsFormChange();
+  }
+
   private generateReportNameForEmptyCase(): string {
     const date = new Date();
     return `Report ${date.toLocaleDateString().replaceAll('/', '.')}`;
+  }
+
+  private unitsFormChange(): void {
+    this.reportingUnitsComponent.unitsForm
+      .get('unitIds')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        // will need update after units multiple select
+        this.selectedUnits.update(() => [value]);
+      });
   }
 
   private createReport(): void {
@@ -139,7 +163,7 @@ export class ReportingWizardComponent implements OnInit {
     const dataToSend = {
       name: this.reportNameComponent.nameForm.get('name').value || this.generateReportNameForEmptyCase(),
       multipleUnits: false,
-      unitIds: [this.reportingUnitsComponent.unitsForm.get('unitIds').value],
+      unitIds: this.selectedUnits(),
       accountIds,
       assetIds,
       completed: true,

@@ -1,6 +1,6 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
-import { Component, input, OnChanges, OnInit } from '@angular/core';
+import { Component, effect, input, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
@@ -17,7 +17,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
 })
-export class ReportingCashComponent implements OnInit, OnChanges {
+export class ReportingCashComponent implements OnInit {
   public selection: SelectionModel<BankAccountsType>;
 
   public dataSource: MatTableDataSource<BankAccountsType>;
@@ -26,16 +26,22 @@ export class ReportingCashComponent implements OnInit, OnChanges {
 
   bankAccounts = input<BankAccountsType[]>([]);
 
+  constructor() {
+    this.watchSignalChanges();
+  }
+
   ngOnInit(): void {
     this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
-  ngOnChanges(): void {
-    this.dataSource = new MatTableDataSource<BankAccountsType>(
-      this.bankAccounts()?.filter(
-        (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
-      ),
-    );
+  private watchSignalChanges(): void {
+    effect(() => {
+      this.dataSource = new MatTableDataSource<BankAccountsType>(
+        this.bankAccounts()?.filter(
+          (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
+        ),
+      );
+    });
   }
 
   public getSelecteIds(): string[] {
