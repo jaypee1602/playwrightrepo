@@ -35,12 +35,14 @@
                 <p translate>views.depot.change</p>
                 <span class="profit-loss"
                       *ngIf="!activeTab"
-                      [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue().toFixed(2) < 0}">
+                      [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue().toFixed(2) < 0,
+                                 'zero-amount': totalBankAccountsProfitOrLossValue() === 0}">
                   {{totalBankAccountsProfitOrLossValue().toFixed(2)}} ({{totalBankAccountsProfitOrLossPercentage().toFixed(2)}}%)</span>
                 <span class="profit-loss"
                       *ngIf="activeTab"
-                      [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue().toFixed(2) < 0}">
-                  {{totalSecuritiesProfitOrLossValue().toFixed(2)}} ({{totalSecuritiesProfitOrLossPercentage().toFixed(2)}}%)</span>
+                      [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue().toFixed(2) < 0,
+                                 'zero-amount': totalSecuritiesProfitOrLossPercentage() === 0}">
+                  {{totalSecuritiesProfitOrLossValue().toFixed(2)}} ({{totalSecuritiesProfitOrLossPercentage().toFixed(0)}}%)</span>
               </div>
             </div>
             <do-depot-chart [selectedDepot]="activeTab"
