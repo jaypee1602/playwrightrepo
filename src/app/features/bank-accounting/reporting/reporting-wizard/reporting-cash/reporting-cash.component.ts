@@ -8,6 +8,7 @@ import { EnumBankType } from '@app/shared/models';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()
 @Component({
@@ -15,7 +16,14 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: './reporting-cash.component.html',
   styleUrls: ['./reporting-cash.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, MatCheckboxModule, NgClass, PipesModule],
+  imports: [
+    TranslateModule,
+    MatTableModule,
+    MatCheckboxModule,
+    NgClass,
+    PipesModule,
+    ReportingEmptyStepComponent,
+  ],
 })
 export class ReportingCashComponent implements OnInit {
   public selection: SelectionModel<BankAccountsType>;
