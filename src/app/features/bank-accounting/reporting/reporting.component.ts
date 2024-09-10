@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -27,7 +26,6 @@ import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.co
     MatDialogModule,
     ReportingWizardComponent,
     ComponentsModule,
-    NgIf,
   ],
 })
 export class ReportingComponent {
