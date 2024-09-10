@@ -6,11 +6,15 @@
 }
 
 .action-icons {
+  cursor: pointer;
   font-size: 18px;
   color: #04403D;
-  width: 20px;
-  height: 20px;
+  height: 32px;
+  width: 32px;
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .report-name {

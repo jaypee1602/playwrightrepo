@@ -40,7 +40,7 @@
         <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
           <div class="unit-name-wrapper single-select">
             <mat-radio-button color="primary" class="radio-button" [value]="node.id">
-              <span class="unit-name">{{node.name}}</span>
+              <span class="unit-name">{{ generateUnitName(node) }}</span>
             </mat-radio-button>
           </div>
         </mat-tree-node>
@@ -48,7 +48,7 @@
         <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
           <div class="unit-name-wrapper single-select">
             <mat-radio-button color="primary" class="radio-button" [value]="node.id">
-              <span class="unit-name">{{node.name}}</span>
+              <span class="unit-name">{{ generateUnitName(node) }}</span>
             </mat-radio-button>
           </div>
         </mat-tree-node>
