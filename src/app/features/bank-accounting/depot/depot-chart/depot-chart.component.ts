@@ -106,13 +106,13 @@ export class DepotChartComponent implements OnInit {
       // chart for each tab
       // find color  code according to Bank account
       const { color } = this.depots().find((depot) => depot.id === this.selectedDepot());
-      let gradient: CanvasGradient
-      if(this.chart) {
-      const { ctx } = this.chart?.chart;
-      gradient = ctx.createLinearGradient(0, 25, 0, 300);
-      gradient.addColorStop(0, this.hex2rgba(color, 0.5));
-      gradient.addColorStop(0.35, this.hex2rgba(color, 0.25));
-      gradient.addColorStop(1, this.hex2rgba(color, 0));
+      let gradient: CanvasGradient;
+      if (this.chart?.chart) {
+        const { ctx } = this.chart.chart;
+        gradient = ctx.createLinearGradient(0, 25, 0, 300);
+        gradient.addColorStop(0, this.hex2rgba(color, 0.5));
+        gradient.addColorStop(0.35, this.hex2rgba(color, 0.25));
+        gradient.addColorStop(1, this.hex2rgba(color, 0));
       }
       // chart config for securities account
       this.lineChartOptions = DEPOT_CHART;

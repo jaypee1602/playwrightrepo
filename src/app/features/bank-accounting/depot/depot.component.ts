@@ -71,7 +71,7 @@ export class DepotComponent implements OnInit {
   });
 
   totalSecuritiesProfitOrLossPercentage = computed(() => {
-    return (this.depots().find((x) => x.id === this.activeTab).changes.changesPercentage * 100);
+    return this.depots().find((x) => x.id === this.activeTab).changes.changesPercentage * 100;
   });
 
   totalBankAccountsProfitOrLossValue = computed(() => {
