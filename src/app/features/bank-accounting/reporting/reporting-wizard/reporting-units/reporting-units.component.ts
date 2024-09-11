@@ -95,7 +95,7 @@ export class ReportingUnitsComponent implements OnInit {
   }
 
   public isDetached(refObject: RefObject): boolean {
-    return this.detached.find((unit) => unit.id === refObject.id) !== undefined
+    return this.detached.find((unit) => unit.id === refObject.id) !== undefined;
   }
 
   public generateUnitName(refObject: RefObject): string {
