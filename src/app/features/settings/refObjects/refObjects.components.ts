@@ -345,13 +345,14 @@ export class RefObjectsComponent implements OnInit {
     return { id: id.toString(), label, type: nodeType };
   }
 
-  openDistributionDialog(id): void {
+  openDistributionDialog(id, parentIds): void {
     this.dialog.open(RefObjectDistributionComponents, {
       width: '450px',
       panelClass: 'dialog-centered',
       data: {
         id,
         refObjects: this.refObjects,
+        parentIds,
       },
     });
   }

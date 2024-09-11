@@ -32,7 +32,7 @@
                   </mat-option>
                 </mat-select>
               </mat-form-field>
-              @if (refObject.controls.parentIds.value?.length > 1) {
+              @if (refObject.controls.parentIds.value?.length > 0) {
              <div class="distribution"></div>
               }
               <ng-container *ngIf="refObject.controls.nodeType.value === nodeTypeIds.RefPerson; else fieldName">
@@ -93,13 +93,12 @@
                   </mat-option>
                 </mat-select>
               </mat-form-field>
-              @if (refObject.controls.parentIds.value?.length > 1) {
+              @if (refObject.controls.parentIds.value?.length > 0) {
               <div class="distribution">
                 <button class="btn btn--primary small-border-radius ng18-button"
-                (click)="openDistributionDialog(refObject.controls.id.value)">
+                (click)="openDistributionDialog(refObject.controls.id.value, refObject.controls.parentIds.value)">
                   <i class="mi-edit"></i>
-                  <span class="create-new-report-button_text" translate>
-                  Edit Ownership Distribution</span>
+                  <span class="create-new-report-button_text" translate>views.refObject.editOwnerShip</span>
                 </button>
               </div>
               }
