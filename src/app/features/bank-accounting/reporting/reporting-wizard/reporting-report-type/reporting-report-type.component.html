@@ -1,6 +1,9 @@
-<div class="report-type-wrapper">
-  <mat-radio-group aria-labelledby="choose-report-type" color="primary" class="radio-group">
-    <!-- <mat-radio-button class="radio-button-button" [ngClass]="{'active': false}" value="multiple">
+@if (reportTypeForm) {
+
+<form [formGroup]="reportTypeForm" class="report-type-wrapper">
+  <mat-radio-group aria-labelledby="choose-report-type" formControlName="multipleUnits" color="primary" class="radio-group">
+    <mat-radio-button class="radio-button-button"
+      [ngClass]="{'active': isMultipleSelected}" [value]="true">
       <div class="radio-group-content">
         <div class="radio-group-texts">
           <h4 class="radio-group-title" translate>views.reporting.wizard.reportTypeMultiple</h4>
@@ -10,8 +13,9 @@
         <img class="radio-group-image" src="/assets/images/reporting/report-type-multiple.png"
           alt="report type multiple">
       </div>
-    </mat-radio-button> -->
-    <mat-radio-button class="radio-button-button" [ngClass]="{'active': true}" value="single" [checked]="true">
+    </mat-radio-button>
+    <mat-radio-button class="radio-button-button"
+      [ngClass]="{'active': !isMultipleSelected}" [value]="false">
       <div class="radio-group-content">
         <div class="radio-group-texts">
           <h4 class="radio-group-title" translate>views.reporting.wizard.reportTypeSingle</h4>
@@ -19,9 +23,10 @@
             views.reporting.wizard.reportTypeSingleDescription
           </p>
         </div>
-        <img class="radio-group-image" src="/assets/images/reporting/report-type-single.png" alt="report type multiple">
+        <img class="radio-group-image" src="/assets/images/reporting/report-type-single.png" alt="report type single">
       </div>
 
     </mat-radio-button>
   </mat-radio-group>
-</div>
+</form>
+}

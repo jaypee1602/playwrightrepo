@@ -1008,6 +1008,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         saving: 'Speichern',
         startNow: 'Jetzt losgehen',
         cancel: 'Abbrechen',
+        unitsErrorMessage: 'Einheiten müssen verbunden sein. Bitte nicht verbundene Einheiten verknüpfen.',
+        repordDefaultName: 'Vermögensreport - {{date}}',
       },
       steps: {
         units: 'Einheiten',
