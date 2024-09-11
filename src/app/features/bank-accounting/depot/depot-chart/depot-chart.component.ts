@@ -1,4 +1,4 @@
-import { Component, input, OnInit, ViewChild, effect, output, HostListener } from '@angular/core';
+import { Component, input, OnInit, ViewChild, effect, output } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import {
@@ -146,11 +146,5 @@ export class DepotChartComponent implements OnInit {
     const updatedOptions = { ...lineChartOptions };
     updatedOptions.scales.x.time.unit = unit;
     return updatedOptions;
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    console.warn(event);
-    this.chart.chart.resize();
   }
 }
