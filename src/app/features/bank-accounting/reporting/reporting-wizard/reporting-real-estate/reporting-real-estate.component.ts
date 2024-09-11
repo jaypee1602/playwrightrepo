@@ -36,8 +36,6 @@ export class ReportingRealEstateComponent implements OnInit {
     this.financialAssets()?.filter((asset) => asset.type === FinancialAssetType.REAL_ESTATE),
   );
 
-  cleanUpStepsSelections = input<boolean>();
-
   wealthReportForEdit = input<WealthReport>();
 
   public displayedColumns: string[] = ['select', 'name', 'unit', 'purchasePrice', 'marketValue'];
@@ -54,13 +52,9 @@ export class ReportingRealEstateComponent implements OnInit {
     effect(() => {
       this.dataSource = new MatTableDataSource<FinancialAsset>(this.filteredFinancialAssets());
 
-      if (this.cleanUpStepsSelections()) {
-        this.initSelection();
-      }
-
       if (this.wealthReportForEdit()) {
         const selectedIds: FinancialAsset[] = [];
-        this.wealthReportForEdit().accountIds.forEach((id) => {
+        this.wealthReportForEdit().assetIds.forEach((id) => {
           const selectedAccount = this.filteredFinancialAssets()?.find((value) => value.id === id);
           if (selectedAccount) {
             selectedIds.push(selectedAccount);
@@ -71,7 +65,7 @@ export class ReportingRealEstateComponent implements OnInit {
     });
   }
 
-  private initSelection(): void {
+  public initSelection(): void {
     this.selection = new SelectionModel<FinancialAsset>(true, []);
   }
 

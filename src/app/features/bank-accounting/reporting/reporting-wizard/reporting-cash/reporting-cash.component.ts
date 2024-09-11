@@ -41,8 +41,6 @@ export class ReportingCashComponent implements OnInit {
     ),
   );
 
-  cleanUpStepsSelections = input<boolean>();
-
   wealthReportForEdit = input<WealthReport>();
 
   constructor() {
@@ -57,10 +55,6 @@ export class ReportingCashComponent implements OnInit {
     effect(() => {
       this.dataSource = new MatTableDataSource<BankAccountsType>(this.filteredBankAccounts());
 
-      if (this.cleanUpStepsSelections()) {
-        this.initSelection();
-      }
-
       if (this.wealthReportForEdit()) {
         const selectedIds: BankAccountsType[] = [];
         this.wealthReportForEdit().accountIds.forEach((id) => {
@@ -74,7 +68,7 @@ export class ReportingCashComponent implements OnInit {
     });
   }
 
-  private initSelection(): void {
+  public initSelection(): void {
     this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 

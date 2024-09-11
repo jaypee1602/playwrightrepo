@@ -1,13 +1,17 @@
+:host {
+  margin: 32px 0;
+  padding: 0 8px 8px;
+}
+
 .units-wrapper {
   max-width: 736px;
   width: 100%;
-  margin: 32px 0;
-  padding: 0 8px 8px;
   border: 1px solid #D2D9D9;
   border-radius: 8px;
   max-height: 296px;
   overflow: auto;
   background-color: white;
+  margin-bottom: 12px;
 }
 
 .general-name-wrapper {
@@ -58,6 +62,27 @@
   letter-spacing: 0.1px;
 }
 
+.detach-graphq-error-message {
+  color: #E60000;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  & > i {
+    font-size: 18px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
 // styles to override material
 ::ng-deep {
   .mat-mdc-checkbox .mdc-form-field .mdc-checkbox .mdc-checkbox__background {
@@ -68,5 +93,14 @@
 
   .mdc-checkbox .mdc-checkbox__background {
     border-color: #97A6A6 !important;
+  }
+}
+
+.unit-name-wrapper.error {
+  ::ng-deep {
+    .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background {
+      border-color: #E60000 !important;
+      background-color: #E60000 !important;
+    }
   }
 }
