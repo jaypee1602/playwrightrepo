@@ -987,6 +987,8 @@ finances, and accounting straight away.`,
         saving: 'Saving',
         startNow: 'Start Now',
         cancel: 'Cancel',
+        unitsErrorMessage: 'Units must be linked to a parent. Please reconnect detached units.',
+        repordDefaultName: 'Wealth Report - {{date}}',
       },
       steps: {
         units: 'Units',

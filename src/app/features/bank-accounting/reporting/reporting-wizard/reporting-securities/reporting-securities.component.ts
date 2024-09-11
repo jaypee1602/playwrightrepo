@@ -35,8 +35,6 @@ export class ReportingSecuritiesComponent implements OnInit {
 
   bankAccounts = input<BankAccountsType[]>([]);
 
-  cleanUpStepsSelections = input<boolean>();
-
   filteredBankAccounts = computed(() =>
     this.bankAccounts()?.filter((account) => account.type === EnumBankType.Security),
   );
@@ -55,10 +53,6 @@ export class ReportingSecuritiesComponent implements OnInit {
     effect(() => {
       this.dataSource = new MatTableDataSource<BankAccountsType>(this.filteredBankAccounts());
 
-      if (this.cleanUpStepsSelections()) {
-        this.initSelection();
-      }
-
       if (this.wealthReportForEdit()) {
         const selectedIds: BankAccountsType[] = [];
         this.wealthReportForEdit().accountIds.forEach((id) => {
@@ -72,7 +66,7 @@ export class ReportingSecuritiesComponent implements OnInit {
     });
   }
 
-  private initSelection(): void {
+  public initSelection(): void {
     this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 

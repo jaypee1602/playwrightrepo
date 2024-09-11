@@ -41,8 +41,6 @@ export class ReportingLiabilitiesComponent implements OnInit {
 
   wealthReportForEdit = input<WealthReport>();
 
-  cleanUpStepsSelections = input<boolean>();
-
   constructor() {
     this.watchSignalChanges();
   }
@@ -54,10 +52,6 @@ export class ReportingLiabilitiesComponent implements OnInit {
   private watchSignalChanges(): void {
     effect(() => {
       this.dataSource = new MatTableDataSource<BankAccountsType>(this.filteredBankAccounts());
-
-      if (this.cleanUpStepsSelections()) {
-        this.initSelection();
-      }
 
       if (this.wealthReportForEdit()) {
         const selectedIds: BankAccountsType[] = [];
@@ -72,7 +66,7 @@ export class ReportingLiabilitiesComponent implements OnInit {
     });
   }
 
-  private initSelection(): void {
+  public initSelection(): void {
     this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
