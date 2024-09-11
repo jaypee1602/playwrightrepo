@@ -55,7 +55,8 @@
     </ng-container>
 
     <tr class="sticky-top" mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+    <tr [ngClass]="{'selected-row': selection.isSelected(row)}" mat-row *matRowDef="let row; columns: displayedColumns;"
+      (click)="selection.toggle(row)">
   </table>
 </div>
 } @else {

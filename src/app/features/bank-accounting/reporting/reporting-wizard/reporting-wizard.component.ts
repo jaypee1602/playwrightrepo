@@ -85,7 +85,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   selectedUnits = signal<number[]>([]);
 
-  cleanUpStepsSelections = signal<boolean>(false);
+  reportTypeMultiple = signal<boolean>(true);
 
   wealthReportForEdit = signal<WealthReport>(null);
 
@@ -128,6 +128,10 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   public hideBackButtonForEdit = false;
 
+  get reportName(): string {
+    return this.reportNameComponent?.nameForm?.get('name')?.value || this.generateReportNameForEmptyCase();
+  }
+
   constructor(
     @Inject(MAT_DIALOG_DATA) public editableWealthReport: { id: string },
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
@@ -148,6 +152,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.unitsFormChange();
+    this.reportTypeFormChange();
   }
 
   private editFlow(): void {
@@ -164,12 +169,29 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     this.reportingGraphqlService.getWealthReport(id).subscribe((wealthReport) => {
       this.wealthReportForEdit.update(() => wealthReport);
       this.selectedUnits.update(() => wealthReport.unitIds.map((unitId) => +unitId));
+      this.reportTypeMultiple.update(() => this.wealthReportForEdit().multipleUnits);
     });
   }
 
   private generateReportNameForEmptyCase(): string {
     const date = new Date();
-    return `Report ${date.toLocaleDateString().replaceAll('/', '.')}`;
+    return this.translateService.instant('views.reporting.wizard.repordDefaultName', {
+      date: `${date.toLocaleDateString().replaceAll('/', '.')}`,
+    });
+  }
+
+  private reportTypeFormChange(): void {
+    this.reportTypeComponent.reportTypeForm
+      .get('multipleUnits')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        this.reportTypeMultiple.update(() => value);
+        if (this.reportingUnitsComponent) {
+          this.reportingUnitsComponent.detached = [];
+          this.reportingUnitsComponent.initSelection();
+          this.reportingUnitsComponent.unitsForm.reset();
+        }
+      });
   }
 
   private unitsFormChange(): void {
@@ -177,8 +199,12 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       .get('unitIds')
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
-        // will need update after units multiple select
-        this.selectedUnits.update(() => [value]);
+        if (Array.isArray(value)) {
+          this.selectedUnits.update(() => value);
+        } else {
+          this.selectedUnits.update(() => [value]);
+        }
+
         this.cleanUpCompletedSteps();
         this.unitsFormChanged = true;
       });
@@ -186,7 +212,13 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   cleanUpCompletedSteps(): void {
     this.stepper.reset();
-    this.cleanUpStepsSelections.update(() => true);
+    setTimeout(() => {
+      this.reportingCashComponent?.initSelection();
+      this.reportingSecuritiesComponent?.initSelection();
+      this.reportingRealEstateComponent?.initSelection();
+      this.reportingAssetsComponent?.initSelection();
+      this.reportingLiabilitiesComponent?.initSelection();
+    });
   }
 
   private createReport(): void {
@@ -200,10 +232,12 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       ...this.reportingRealEstateComponent.getSelecteIds(),
     ];
 
+    const unitIds = this.selectedUnits();
+
     const dataToSend = {
-      name: this.reportNameComponent.nameForm.get('name').value || this.generateReportNameForEmptyCase(),
-      multipleUnits: false,
-      unitIds: this.selectedUnits(),
+      name: this.reportName,
+      multipleUnits: this.reportTypeMultiple(),
+      unitIds,
       accountIds,
       assetIds,
       completed: true,
