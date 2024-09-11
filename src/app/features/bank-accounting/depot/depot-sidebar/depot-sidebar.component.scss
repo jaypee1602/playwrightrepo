@@ -39,6 +39,12 @@
       .negative-amount:before {
         content: "";
       }
+      .zero-amount {
+        color: #0077FF
+      }
+      .zero-amount:before {
+        content: "";
+      }
     }
   }
   li:not(:last-child) {
