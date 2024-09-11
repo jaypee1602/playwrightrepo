@@ -17,9 +17,9 @@ import { TranslateModule } from '@ngx-translate/core';
   providers: [{ provide: CdkStepper, useExisting: ReportingStepperProgressbarComponent }],
 })
 export class ReportingStepperProgressbarComponent extends CdkStepper {
-  public canChangeStep = true;
+  @Input() isEdit = false;
 
-  @Input() currentRouterList: string[];
+  public canChangeStep = true;
 
   constructor(
     private dir: Directionality,
@@ -50,7 +50,7 @@ export class ReportingStepperProgressbarComponent extends CdkStepper {
   public moveNextStep(stepIndex: number) {
     const steps = [...this.steps];
     const step = steps[stepIndex];
-    if (step?.completed) {
+    if (step?.completed || this.isEdit) {
       this.updateStepIndex(stepIndex + 1);
     }
   }

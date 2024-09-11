@@ -28,7 +28,7 @@
     <td class="table-col-value" mat-cell *matCellDef="let element">
       <div class="action-buttons-wrapper">
         <i (click)="getReportUrl(element.id)" class="mi-download action-icons"></i>
-        <i class="mi-edit action-icons"></i>
+        <i (click)="editReport(element.id)" class="mi-edit action-icons"></i>
         <i (click)="deleteReport(element.id)" class="mi-delete action-icons"></i>
       </div>
     </td>
