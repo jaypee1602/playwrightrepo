@@ -4,8 +4,10 @@ import { MatTableModule } from '@angular/material/table';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { filter } from 'rxjs';
 import { ReportingWizardComponent } from '../reporting-wizard/reporting-wizard.component';
 
 @UntilDestroy()
@@ -24,6 +26,8 @@ export class ReportingGridComponent {
   constructor(
     private reportingGraphqlService: ReportingGraphqlService,
     private matDialog: MatDialog,
+    private confirmDialogService: ConfirmDialogService,
+    private translateService: TranslateService,
   ) {}
 
   public getReportUrl(id: string): void {
@@ -33,9 +37,21 @@ export class ReportingGridComponent {
   }
 
   public deleteReport(id: string): void {
-    this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
-      // todo (message that unit is successfully deleted);
-    });
+    this.confirmDialogService
+      .open(
+        'views.reporting.wizard.reportRemoveWarning',
+        this.translateService.instant('actions.remove'),
+        undefined,
+        'dialog-danger',
+      )
+      .pipe(filter((confirm) => confirm))
+      .subscribe((confirm) => {
+        if (confirm) {
+          this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
+            // todo (message that unit is successfully deleted);
+          });
+        }
+      });
   }
 
   public editReport(id: string): void {

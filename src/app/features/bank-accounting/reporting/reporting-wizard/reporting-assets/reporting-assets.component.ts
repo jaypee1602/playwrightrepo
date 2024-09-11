@@ -54,7 +54,7 @@ export class ReportingAssetsComponent implements OnInit {
 
       if (this.wealthReportForEdit()) {
         const selectedIds: FinancialAsset[] = [];
-        this.wealthReportForEdit().accountIds.forEach((id) => {
+        this.wealthReportForEdit().assetIds.forEach((id) => {
           const selectedAccount = this.filteredFinancialAssets()?.find((value) => value.id === id);
           if (selectedAccount) {
             selectedIds.push(selectedAccount);
