@@ -75,8 +75,15 @@
       views.reporting.wizard.back
     </button>
     <button class="btn btn--primary small-border-radius" translate (click)="nextStep()"
-      [disabled]="!selectedUnits()?.length">
-      views.reporting.wizard.next
+      [disabled]="!selectedUnits()?.length || reportSaving()">
+      @if(reportSaving()) {
+        <mat-spinner diameter="20"></mat-spinner>
+        <span translate>views.reporting.wizard.saving</span>
+      } @else if (stepper.selectedIndex === stepper.steps.length - 1) {
+        <span translate>views.reporting.wizard.save</span>
+      } @else {
+        <span translate>views.reporting.wizard.next</span>
+      }
     </button>
   </div>
 </div>
