@@ -31,6 +31,8 @@ export class ReportingAssetsComponent implements OnInit {
 
   financialAssets = input<FinancialAsset[]>([]);
 
+  cleanUpStepsSelections = input<boolean>();
+
   public displayedColumns: string[] = ['select', 'name', 'unit', 'purchasePrice', 'marketValue'];
 
   constructor() {
@@ -38,7 +40,7 @@ export class ReportingAssetsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.selection = new SelectionModel<FinancialAsset>(true, []);
+    this.initSelection();
   }
 
   private watchSignalChanges(): void {
@@ -46,7 +48,15 @@ export class ReportingAssetsComponent implements OnInit {
       this.dataSource = new MatTableDataSource<FinancialAsset>(
         this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
       );
+
+      if (this.cleanUpStepsSelections()) {
+        this.initSelection();
+      }
     });
+  }
+
+  private initSelection(): void {
+    this.selection = new SelectionModel<FinancialAsset>(true, []);
   }
 
   public getSelecteIds(): string[] {

@@ -30,7 +30,6 @@ export class ReportingUnitsComponent implements OnInit {
 
   public selection: SelectionModel<RefObject>;
 
-
   public treeControl = new FlatTreeControl<RefObject & { level: number; expandable?: boolean }>(
     (node) => node.level,
     (node) => node.expandable,
@@ -98,7 +97,6 @@ export class ReportingUnitsComponent implements OnInit {
     const setLevelForRefObject = (refObject, parentNodeLevel = -1) => {
       const level = parentNodeLevel + 1;
       if (refObject?.parentIds?.[0] === 1 || (refObject?.parentIds?.[0] !== 1 && level !== 0)) {
-
         generatedTree.push({ ...refObject, level });
         refObject?.childrenIds.forEach((refObjectId) => {
           const childElement = data.find((refObj) => refObj.id === refObjectId);
@@ -106,7 +104,7 @@ export class ReportingUnitsComponent implements OnInit {
           setLevelForRefObject(childElement, level);
         });
       }
-    }
+    };
 
     data.forEach((refObject) => {
       setLevelForRefObject(refObject);
