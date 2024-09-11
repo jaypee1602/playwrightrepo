@@ -53,7 +53,12 @@
       content: none;
     }
 
-    &.completed {
+    &.edit {
+      color: #788282 !important;
+      pointer-events: all !important;
+    }
+
+    &.completed, &.edit {
       color: #788282;
     }
 
@@ -65,7 +70,7 @@
       pointer-events: none;
     }
 
-    &.completed:before {
+    &.completed:before, &.edit:before {
       content: "";
       border-color: #7FB7B7;
       background-color: #7FB7B7;
@@ -75,7 +80,7 @@
       font-family: icons, sans-serif;
     }
 
-    &.completed:after {
+    &.completed:after, &.edit:after {
       background-color: #7FB7B7;
     }
 
@@ -84,7 +89,7 @@
       background-color: #259492;
     }
 
-    &.completed~.selected::after {
+    &.completed~.selected::after, &.edit~.selected::after {
       background-color: #7FB7B7;
     }
 

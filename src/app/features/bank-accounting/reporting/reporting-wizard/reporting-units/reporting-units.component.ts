@@ -5,6 +5,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatTreeModule } from '@angular/material/tree';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
@@ -27,6 +28,8 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
 })
 export class ReportingUnitsComponent implements OnInit {
   refObjects = input<Array<RefObject & { level: number }>>();
+
+  wealthReportForEdit = input<WealthReport>();
 
   public selection: SelectionModel<RefObject>;
 
@@ -79,13 +82,19 @@ export class ReportingUnitsComponent implements OnInit {
 
   private createUnitsForm(): void {
     this.unitsForm = this.formBuilder.group({
-      unitIds: [[], Validators.required],
+      unitIds: [null, Validators.required],
     });
   }
 
   private watchSignalInputChanges(): void {
     effect(() => {
       this.dataSource = new ArrayDataSource(this.generateTree(this.refObjects()));
+
+      if (this.wealthReportForEdit()) {
+        this.unitsForm
+          .get('unitIds')
+          .setValue(+this.wealthReportForEdit().unitIds.join(''), { emitEvent: false });
+      }
     });
   }
 

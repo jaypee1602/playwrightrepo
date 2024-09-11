@@ -1,7 +1,7 @@
 <ul class="steps-list">
   <li
     *ngFor="let step of steps; let i = index"
-    [ngClass]="{'selected': selectedIndex === i, 'completed': step.completed, 'unsaved': false}"
+    [ngClass]="{'selected': selectedIndex === i, 'completed': step.completed, 'edit': isEdit}"
     (click)="selectStep(i)">
     {{ step?.label }}
   </li>

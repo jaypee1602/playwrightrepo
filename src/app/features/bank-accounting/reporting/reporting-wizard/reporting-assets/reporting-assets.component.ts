@@ -1,9 +1,10 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { NgClass } from '@angular/common';
-import { Component, effect, input, OnInit } from '@angular/core';
+import { Component, computed, effect, input, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
@@ -31,7 +32,13 @@ export class ReportingAssetsComponent implements OnInit {
 
   financialAssets = input<FinancialAsset[]>([]);
 
+  filteredFinancialAssets = computed(() =>
+    this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
+  );
+
   cleanUpStepsSelections = input<boolean>();
+
+  wealthReportForEdit = input<WealthReport>();
 
   public displayedColumns: string[] = ['select', 'name', 'unit', 'purchasePrice', 'marketValue'];
 
@@ -45,12 +52,21 @@ export class ReportingAssetsComponent implements OnInit {
 
   private watchSignalChanges(): void {
     effect(() => {
-      this.dataSource = new MatTableDataSource<FinancialAsset>(
-        this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
-      );
+      this.dataSource = new MatTableDataSource<FinancialAsset>(this.filteredFinancialAssets());
 
       if (this.cleanUpStepsSelections()) {
         this.initSelection();
+      }
+
+      if (this.wealthReportForEdit()) {
+        const selectedIds: FinancialAsset[] = [];
+        this.wealthReportForEdit().accountIds.forEach((id) => {
+          const selectedAccount = this.filteredFinancialAssets()?.find((value) => value.id === id);
+          if (selectedAccount) {
+            selectedIds.push(selectedAccount);
+          }
+        });
+        this.selection.setSelection(...selectedIds);
       }
     });
   }
