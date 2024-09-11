@@ -58,23 +58,8 @@ export class RefObjectDistributionComponents implements OnInit {
   ngOnInit(): void {
     this.refObjectGraphqlService.getOrgUnitSharesByChildId(this.data.id).subscribe((data) => {
       this.owners = data;
-      // add owners with 0 share in the list, backend doesn't return them
-      const ownersOnlyIds = new Set(this.owners.map((item) => item.parentId));
-      const parentIdsToPush = this.data.parentIds.filter((item) => !ownersOnlyIds.has(String(item)));
       this.owners.forEach((element) => {
         this.amounts.push(this.createAmount(element.share));
-      });
-
-      parentIdsToPush.forEach((parentId) => {
-        this.amounts.push(this.createAmount(0));
-        this.owners = [
-          ...this.owners,
-          {
-            childId: this.owners[0]?.childId,
-            parentId: parentId.toString(),
-            share: 0,
-          },
-        ];
       });
     });
   }
