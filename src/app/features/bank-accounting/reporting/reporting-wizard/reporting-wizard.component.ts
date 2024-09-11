@@ -145,7 +145,11 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe((value) => {
         // will need update after units multiple select
-        this.selectedUnits.update(() => [value]);
+        if (Array.isArray(value)) {
+          this.selectedUnits.update(() => value);
+        } else {
+          this.selectedUnits.update(() => [value]);
+        }
       });
   }
 
@@ -160,10 +164,12 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       ...this.reportingRealEstateComponent.getSelecteIds(),
     ];
 
+    const unitIds = this.selectedUnits()
+
     const dataToSend = {
       name: this.reportNameComponent.nameForm.get('name').value || this.generateReportNameForEmptyCase(),
-      multipleUnits: false,
-      unitIds: this.selectedUnits(),
+      multipleUnits: unitIds.length > 1,
+      unitIds,
       accountIds,
       assetIds,
       completed: true,
