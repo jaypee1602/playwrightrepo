@@ -850,7 +850,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     notifications: {
       unitPage: {
-        updateShares: 'shares are updated successfully',
+        updateShares: 'Freigaben wurden erfolgreich aktualisiert',
       },
       infoUnitSaveSuccess: 'Dokument wurde erfolgreich gespeichert',
       infoUnitDeleteSuccess: 'Dokument wurde erfolgreich gelöscht',
