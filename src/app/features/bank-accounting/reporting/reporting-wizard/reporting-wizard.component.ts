@@ -234,7 +234,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
     const unitIds = this.selectedUnits();
 
-    const dataToSend = {
+    const dataToSend: Partial<WealthReport> = {
       name: this.reportName,
       unitIds,
       accountIds,
@@ -244,21 +244,19 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
     this.reportUrl.update(() => '');
 
-
     if (this.editableWealthReport?.id) {
-      dataToSend['id'] = this.wealthReportForEdit()?.id;
+      dataToSend.id = this.wealthReportForEdit()?.id;
       this.reportingGraphqlService.updateWealthReport(dataToSend).subscribe((value: any) => {
         this.nextGeneralStep();
-        this.getReportUrl(value?.data?.createWealthReport?.id);
+        this.getReportUrl(value?.data?.updateWealthReport?.id);
       });
     } else {
-      dataToSend['multipleUnits'] = this.reportTypeMultiple();
+      dataToSend.multipleUnits = this.reportTypeMultiple();
       this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
         this.nextGeneralStep();
         this.getReportUrl(value?.data?.createWealthReport?.id);
       });
     }
-
   }
 
   private getReportUrl(id: string): void {
