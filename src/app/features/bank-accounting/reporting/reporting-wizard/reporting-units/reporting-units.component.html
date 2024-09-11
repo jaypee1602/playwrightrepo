@@ -2,7 +2,7 @@
 <div class="units-wrapper">
 
   <!-- multiple -->
-  <!-- <div class="general-name-wrapper">
+<div class="general-name-wrapper">
     <mat-checkbox color="primary" (change)="$event ? masterToggle() : null"
       [checked]="selection.hasValue() && isAllSelected()" [indeterminate]="selection.hasValue() && !isAllSelected()">
       <span class="general-name" translate>
@@ -10,29 +10,37 @@
       </span>
     </mat-checkbox>
   </div>
-  <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
-    <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="example-tree-node">
-      <div class="unit-name-wrapper">
-        <mat-checkbox color="primary" (click)="$event.stopPropagation()"
-          (change)="$event ? selection.toggle(node) : null" [checked]="selection.isSelected(node)">
-          <span class="unit-name">{{ generateUnitName(node) }}</span>
-        </mat-checkbox>
-      </div>
-    </mat-tree-node>
+  <!-- <form [formGroup]="unitsForm"> -->
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+      <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="example-tree-node">
+        <div class="unit-name-wrapper">
+          <mat-checkbox color="primary" (click)="$event.stopPropagation()"
+            (change)="$event ? toggle(node) : null" [checked]="selection.isSelected(node)">
+            <span class="unit-name">{{ generateUnitName(node) }}</span>
+            @if (isDetached(node)) {
+              <span class="error-msg">Detached from graph</span>
+            }
+          </mat-checkbox>
+        </div>
+      </mat-tree-node>
 
-    <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="example-tree-node">
-      <div class="unit-name-wrapper">
-        <mat-checkbox color="primary" (click)="$event.stopPropagation()"
-          (change)="$event ? selection.toggle(node) : null" [checked]="selection.isSelected(node)">
-          <span class="unit-name">{{ generateUnitName(node) }}</span>
-        </mat-checkbox>
-      </div>
-    </mat-tree-node>
-  </mat-tree> -->
+      <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="example-tree-node">
+        <div class="unit-name-wrapper">
+          <mat-checkbox color="primary" (click)="$event.stopPropagation()"
+            (change)="$event ? toggle(node) : null" [checked]="selection.isSelected(node)">
+            <span class="unit-name">{{ generateUnitName(node) }}</span>
+            @if (isDetached(node)) {
+              <span class="error-msg">Detached from graph</span>
+            }
+          </mat-checkbox>
+        </div>
+      </mat-tree-node>
+    </mat-tree>
+  <!-- </form> -->
 
 
   <!-- single -->
-  <div class="general-name-wrapper single-select">
+  <!-- <div class="general-name-wrapper single-select">
     <span class="general-name" translate>
       views.reporting.grid.name
     </span>
@@ -57,7 +65,7 @@
         </mat-tree-node>
       </mat-tree>
     </mat-radio-group>
-  </form>
+  </form> -->
 
 </div>
 

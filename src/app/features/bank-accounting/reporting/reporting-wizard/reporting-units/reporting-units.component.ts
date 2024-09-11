@@ -33,6 +33,8 @@ export class ReportingUnitsComponent implements OnInit {
 
   public selection: SelectionModel<RefObject>;
 
+  public detached: RefObject[] = []
+
   public treeControl = new FlatTreeControl<RefObject & { level: number; expandable?: boolean }>(
     (node) => node.level,
     (node) => node.expandable,
@@ -60,12 +62,32 @@ export class ReportingUnitsComponent implements OnInit {
     this.isAllSelected()
       ? this.selection.clear()
       : this.dataSource._data.forEach((row) => this.selection.select(row));
+    this.detached = this.getDetachedUnits()
+    this.updateFormData()
+  }
+
+  public toggle(unit: RefObject) {
+    this.selection.toggle(unit)
+    this.detached = this.getDetachedUnits()
+    this.updateFormData()
+  }
+
+  private updateFormData() {
+    if (this.detached.length <= 0 && this.selection.selected.length > 0) {
+      this.unitsForm.setValue({unitIds: this.getSelecteIds()})
+    } else {
+      this.unitsForm.setValue({unitIds: []})
+    }
   }
 
   public isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource._data.length;
     return numSelected === numRows;
+  }
+
+  public isDetached(refObject: RefObject): boolean {
+    return this.detached.find(unit => unit.id == refObject.id) !== undefined
   }
 
   public generateUnitName(refObject: RefObject): string {
@@ -96,6 +118,58 @@ export class ReportingUnitsComponent implements OnInit {
           .setValue(+this.wealthReportForEdit().unitIds.join(''), { emitEvent: false });
       }
     });
+  }
+
+  private getChildrenFor(data: RefObject[], id: number): RefObject[] {
+    return data.filter(unit => unit.parentIds.includes(id))
+  }
+
+  private buildLevelMap(
+    units: Map<number, RefObject>,
+    selected: Map<number, RefObject>,
+    levelMap: Map<number, RefObject[]>,
+    unitId: number,
+    level: number) {
+    const unit = selected.get(unitId);
+    if (unit) {
+      const levelList = levelMap.get(level)
+      if (levelList) {
+        levelList.push(unit)
+      } else {
+        levelMap.set(level, [unit])
+      }
+    }
+    const children = this.getChildrenFor([...units.values()], unitId)
+    children.forEach(unit => this.buildLevelMap(units, selected, levelMap, unit.id, level + 1))
+  }
+
+  private depleteSelected(parentId: number, selected: Map<number, RefObject>) {
+    selected.delete(parentId)
+    const children = this.getChildrenFor([...selected.values()], parentId)
+    if (children) {
+      children.forEach(child => selected.delete(child.id))
+      children.forEach(child => this.depleteSelected(child.id, selected))
+    }
+  }
+
+  private getDetachedUnits(): RefObject[] {
+    const units = new Map(this.refObjects().map((unit: RefObject, _) => [unit.id, unit]))
+    const selected = this.selection.selected;
+    // No units (len = 0) => Not detached, 1 Unit (len = 1) => Cannot be detached either
+    if (selected.length <= 1) {
+      return []
+    }
+    const selectedMap = new Map(selected.map(unit => [unit.id, unit]))
+
+    const levelMap: Map<number, RefObject[]> = new Map()
+    this.buildLevelMap(units, selectedMap, levelMap, 1, 0)
+
+    const lowestKey = Math.min(...levelMap.keys());
+    const refObjects = levelMap.get(lowestKey);
+
+    refObjects.forEach(unit => this.depleteSelected(unit.id, selectedMap))
+
+    return [...selectedMap.values()]
   }
 
   public hasChild = (_: number, node: RefObject & { level: number; expandable?: boolean }) => node.expandable;
