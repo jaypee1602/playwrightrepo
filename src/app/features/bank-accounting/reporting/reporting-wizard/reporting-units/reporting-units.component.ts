@@ -60,17 +60,31 @@ export class ReportingUnitsComponent implements OnInit {
       ? this.selection.clear()
       : this.dataSource._data.forEach((row) => this.selection.select(row));
     this.detached = this.getDetachedUnits()
+    this.updateFormData()
   }
 
   public toggle(unit: RefObject) {
     this.selection.toggle(unit)
     this.detached = this.getDetachedUnits()
+    this.updateFormData()
+  }
+
+  private updateFormData() {
+    if (this.detached.length <= 0 && this.selection.selected.length > 0) {
+      this.unitsForm.setValue({unitIds: this.getSelecteIds()})
+    } else {
+      this.unitsForm.setValue({unitIds: []})
+    }
   }
 
   public isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource._data.length;
     return numSelected === numRows;
+  }
+
+  public isDetached(refObject: RefObject): boolean {
+    return this.detached.find(unit => unit.id == refObject.id) !== undefined
   }
 
   public generateUnitName(refObject: RefObject): string {
