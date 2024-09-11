@@ -1,6 +1,7 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { AfterViewInit, Component, computed, Inject, OnInit, signal, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
@@ -13,6 +14,7 @@ import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/fina
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -54,6 +56,7 @@ enum ReportingWizardGeneralSteps {
     ReportingLiabilitiesComponent,
     ReportingDownloadPageComponent,
     CdkStepperModule,
+    MatProgressSpinnerModule,
   ],
 })
 export class ReportingWizardComponent implements OnInit, AfterViewInit {
@@ -86,6 +89,8 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   selectedUnits = signal<number[]>([]);
 
   reportTypeMultiple = signal<boolean>(true);
+
+  reportSaving = signal<boolean>(false);
 
   wealthReportForEdit = signal<WealthReport>(null);
 
@@ -244,18 +249,32 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
     this.reportUrl.update(() => '');
 
+    this.reportSaving.update(() => true);
+
     if (this.editableWealthReport?.id) {
       dataToSend.id = this.wealthReportForEdit()?.id;
-      this.reportingGraphqlService.updateWealthReport(dataToSend).subscribe((value: any) => {
-        this.nextGeneralStep();
-        this.getReportUrl(value?.data?.updateWealthReport?.id);
-      });
+      this.reportingGraphqlService
+        .updateWealthReport(dataToSend)
+        .pipe(
+          untilDestroyed(this),
+          finalize(() => this.reportSaving.update(() => false)),
+        )
+        .subscribe((value: any) => {
+          this.nextGeneralStep();
+          this.getReportUrl(value?.data?.updateWealthReport?.id);
+        });
     } else {
       dataToSend.multipleUnits = this.reportTypeMultiple();
-      this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
-        this.nextGeneralStep();
-        this.getReportUrl(value?.data?.createWealthReport?.id);
-      });
+      this.reportingGraphqlService
+        .createWealthReport(dataToSend)
+        .pipe(
+          untilDestroyed(this),
+          finalize(() => this.reportSaving.update(() => false)),
+        )
+        .subscribe((value: any) => {
+          this.nextGeneralStep();
+          this.getReportUrl(value?.data?.createWealthReport?.id);
+        });
     }
   }
 
