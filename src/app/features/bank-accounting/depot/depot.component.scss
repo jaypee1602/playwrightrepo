@@ -74,6 +74,12 @@
             content: "↓";
           }
         }
+        .profit-loss.zero-amount {
+          color: #0077FF;
+          &:before {
+            content: "";
+          }
+        }
 
       }
       div:nth-child(2) {
