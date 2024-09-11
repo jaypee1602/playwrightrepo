@@ -1,10 +1,11 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
-import { AfterViewInit, Component, computed, OnInit, signal, ViewChild } from '@angular/core';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { AfterViewInit, Component, computed, Inject, OnInit, signal, ViewChild } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
 import { RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
@@ -86,6 +87,10 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   cleanUpStepsSelections = signal<boolean>(false);
 
+  wealthReportForEdit = signal<WealthReport>(null);
+
+  public unitsFormChanged = false;
+
   filteredBankAccountsWithUnitId = computed(() => {
     return this.bankAccounts()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
   });
@@ -121,21 +126,45 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   public activeGeneralStepIndex = 0;
 
+  public hideBackButtonForEdit = false;
+
   constructor(
+    @Inject(MAT_DIALOG_DATA) public editableWealthReport: { id: string },
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
     private reportingGraphqlService: ReportingGraphqlService,
     private refObjectsApiService: RefObjectsApiService,
     private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
     private translateService: TranslateService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
-  ) {}
+  ) {
+    this.getAllRefObject();
+  }
 
   ngOnInit(): void {
-    this.getAllRefObject();
+    if (this.editableWealthReport?.id) {
+      this.editFlow();
+    }
   }
 
   ngAfterViewInit(): void {
     this.unitsFormChange();
+  }
+
+  private editFlow(): void {
+    this.hideBackButtonForEdit = true;
+    this.setSpecifiStepForEditFlow();
+    this.fetchWealthReportForEdit(this.editableWealthReport.id);
+  }
+
+  private setSpecifiStepForEditFlow(): void {
+    this.activeGeneralStepIndex = 2;
+  }
+
+  private fetchWealthReportForEdit(id: string): void {
+    this.reportingGraphqlService.getWealthReport(id).subscribe((wealthReport) => {
+      this.wealthReportForEdit.update(() => wealthReport);
+      this.selectedUnits.update(() => wealthReport.unitIds.map((unitId) => +unitId));
+    });
   }
 
   private generateReportNameForEmptyCase(): string {
@@ -151,6 +180,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
         // will need update after units multiple select
         this.selectedUnits.update(() => [value]);
         this.cleanUpCompletedSteps();
+        this.unitsFormChanged = true;
       });
   }
 

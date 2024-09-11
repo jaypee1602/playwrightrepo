@@ -30,9 +30,11 @@
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Name">
   <app-reporting-report-name #reportNameComponent></app-reporting-report-name>
   <div class="buttons-wrapper">
+    @if(!hideBackButtonForEdit) {
     <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
       views.reporting.wizard.back
     </button>
+    }
     <button class="btn btn--primary small-border-radius" translate (click)="nextGeneralStep()">
       views.reporting.wizard.next
     </button>
@@ -40,28 +42,34 @@
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Stepper">
-  <app-reporting-stepper-progressbar #stepper>
+  <app-reporting-stepper-progressbar #stepper [isEdit]="editableWealthReport?.id && !unitsFormChanged">
     <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
-      <app-reporting-units #reportingUnitsComponent [refObjects]="refObjects()"></app-reporting-units>
+      <app-reporting-units #reportingUnitsComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [refObjects]="refObjects()"></app-reporting-units>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-      <app-reporting-cash #reportingCashComponent [cleanUpStepsSelections]="cleanUpStepsSelections()"
+      <app-reporting-cash #reportingCashComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [cleanUpStepsSelections]="cleanUpStepsSelections()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-cash>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-      <app-reporting-securities #reportingSecuritiesComponent [cleanUpStepsSelections]="cleanUpStepsSelections()"
+      <app-reporting-securities #reportingSecuritiesComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [cleanUpStepsSelections]="cleanUpStepsSelections()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-securities>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-      <app-reporting-real-estate #reportingRealEstateComponent [cleanUpStepsSelections]="cleanUpStepsSelections()"
+      <app-reporting-real-estate #reportingRealEstateComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [cleanUpStepsSelections]="cleanUpStepsSelections()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-real-estate>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-      <app-reporting-assets #reportingAssetsComponent [cleanUpStepsSelections]="cleanUpStepsSelections()"
+      <app-reporting-assets #reportingAssetsComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [cleanUpStepsSelections]="cleanUpStepsSelections()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-assets>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-      <app-reporting-liabilities #reportingLiabilitiesComponent [cleanUpStepsSelections]="cleanUpStepsSelections()"
+      <app-reporting-liabilities #reportingLiabilitiesComponent [wealthReportForEdit]="wealthReportForEdit()"
+        [cleanUpStepsSelections]="cleanUpStepsSelections()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-liabilities>
     </cdk-step>
   </app-reporting-stepper-progressbar>
