@@ -221,7 +221,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     });
   }
 
-  private createReport(): void {
+  private createOrUpdateReport(): void {
     const accountIds = [
       ...this.reportingCashComponent.getSelecteIds(),
       ...this.reportingSecuritiesComponent.getSelecteIds(),
@@ -234,9 +234,8 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
     const unitIds = this.selectedUnits();
 
-    const dataToSend = {
+    const dataToSend: Partial<WealthReport> = {
       name: this.reportName,
-      multipleUnits: this.reportTypeMultiple(),
       unitIds,
       accountIds,
       assetIds,
@@ -245,10 +244,19 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
     this.reportUrl.update(() => '');
 
-    this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
-      this.nextGeneralStep();
-      this.getReportUrl(value?.data?.createWealthReport?.id);
-    });
+    if (this.editableWealthReport?.id) {
+      dataToSend.id = this.wealthReportForEdit()?.id;
+      this.reportingGraphqlService.updateWealthReport(dataToSend).subscribe((value: any) => {
+        this.nextGeneralStep();
+        this.getReportUrl(value?.data?.updateWealthReport?.id);
+      });
+    } else {
+      dataToSend.multipleUnits = this.reportTypeMultiple();
+      this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
+        this.nextGeneralStep();
+        this.getReportUrl(value?.data?.createWealthReport?.id);
+      });
+    }
   }
 
   private getReportUrl(id: string): void {
@@ -264,7 +272,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   public nextStep(): void {
     if (this.stepper.selectedIndex === this.stepper.steps.length - 1) {
-      this.createReport();
+      this.createOrUpdateReport();
     } else {
       this.stepper.next();
     }

@@ -989,8 +989,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
           indem Sie auswählen, welche Vermögenswerte enthalten sein sollen. Anschließend wird der Bericht als PDF erstellt.`,
         reportTypeTitle: 'Was für einen Art Bericht möchten Sie erstellen?',
         reportTypeMultiple: 'Gesamtvermögensreport (eine oder mehrere Einheiten)',
-        reportTypeMultipleDescription: `Mit dem Einzelreport erhalten Sie detaillierte Einblicke in das Vermögen einer bestimmten Einheit.
-          Perfekt, um die Entwicklung und den aktuellen Stand einer einzelnen Position zu analysieren.`,
+        reportTypeMultipleDescription: `Dieser Report bietet Ihnen eine Übersicht über Ihr gesamtes Vermögen, indem mehrere
+          Einheiten oder Konten kombiniert werden. Ideal, um Ihre gesamte finanzielle Situation auf einen Blick zu erfassen.`,
         reportTypeSingle: 'Einzelreport (eine Einheit)',
         reportTypeSingleDescription: `Mit dem Einzelreport erhalten Sie detaillierte Einblicke in das Vermögen einer bestimmten Einheit.
           Perfekt, um die Entwicklung und den aktuellen Stand einer einzelnen Position zu analysieren.`,
@@ -1010,6 +1010,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         cancel: 'Abbrechen',
         unitsErrorMessage: 'Einheiten müssen verbunden sein. Bitte nicht verbundene Einheiten verknüpfen.',
         repordDefaultName: 'Vermögensreport - {{date}}',
+        reportRemoveWarning: 'Report unwiderruflich löschen?',
       },
       steps: {
         units: 'Einheiten',

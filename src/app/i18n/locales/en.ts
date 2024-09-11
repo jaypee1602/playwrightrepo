@@ -975,7 +975,7 @@ finances, and accounting straight away.`,
           assets should be included. The report is then created as a PDF.`,
         reportTypeTitle: 'What type of report would you like to create?',
         reportTypeMultiple: 'Total Asset Report (one or more units)',
-        reportTypeDescription: `This report provides you with an overview of your total assets by combining
+        reportTypeMultipleDescription: `This report provides you with an overview of your total assets by combining
           several units or accounts. Ideal for understanding your entire financial situation at a glance.`,
         reportTypeSingle: 'Individual Report (single unit)',
         reportTypeSingleDescription: `The individual report gives you detailed insights into the assets of
@@ -995,6 +995,7 @@ finances, and accounting straight away.`,
         cancel: 'Cancel',
         unitsErrorMessage: 'Units must be linked to a parent. Please reconnect detached units.',
         repordDefaultName: 'Wealth Report - {{date}}',
+        reportRemoveWarning: 'Delete report permanently?',
       },
       steps: {
         units: 'Units',
