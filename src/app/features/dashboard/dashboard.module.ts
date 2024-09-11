@@ -13,7 +13,6 @@ import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/
 import { FinancialAssetsWrapperComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component';
 // eslint-disable-next-line max-len
 import { FinancialAssetsDashboardCardComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
-import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets-wrapper/moveable-wealth-widgets.service';
 
 @NgModule({
   declarations: [
@@ -30,6 +29,6 @@ import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets
     DashboardRoutingModule,
     DashboardRefObjectModule,
   ],
-  providers: [MoveableWidgetsService, MoveableWealthWidgetsService],
+  providers: [MoveableWidgetsService],
 })
 export class DashboardModule {}

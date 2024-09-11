@@ -1582,3 +1582,15 @@ do-upv {
 .cursor-not-allowed {
   cursor: not-allowed;
 }
+
+.mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background, .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background {
+  background-color: #04403d !important;
+}
+
+.mdc-checkbox__checkmark {
+  color: white !important;
+}
+
+.mdc-checkbox__mixedmark {
+  border-color: white !important;
+}

@@ -1,0 +1,81 @@
+import { SelectionModel } from '@angular/cdk/collections';
+import { NgClass } from '@angular/common';
+import { Component, effect, input, OnInit } from '@angular/core';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { EnumBankType } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule } from '@ngx-translate/core';
+import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
+
+@UntilDestroy()
+@Component({
+  selector: 'app-reporting-liabilities',
+  templateUrl: './reporting-liabilities.component.html',
+  styleUrls: ['./reporting-liabilities.component.scss'],
+  standalone: true,
+  imports: [
+    TranslateModule,
+    MatTableModule,
+    MatCheckboxModule,
+    NgClass,
+    PipesModule,
+    ReportingEmptyStepComponent,
+  ],
+})
+export class ReportingLiabilitiesComponent implements OnInit {
+  public selection: SelectionModel<BankAccountsType>;
+
+  public dataSource: MatTableDataSource<BankAccountsType>;
+
+  public displayedColumns: string[] = ['select', 'name', 'unit', 'bank', 'amount'];
+
+  bankAccounts = input<BankAccountsType[]>([]);
+
+  cleanUpStepsSelections = input<boolean>();
+
+  constructor() {
+    this.watchSignalChanges();
+  }
+
+  ngOnInit(): void {
+    this.initSelection();
+  }
+
+  private watchSignalChanges(): void {
+    effect(() => {
+      this.dataSource = new MatTableDataSource<BankAccountsType>(
+        this.bankAccounts()?.filter(
+          (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
+        ),
+      );
+
+      if (this.cleanUpStepsSelections()) {
+        this.initSelection();
+      }
+    });
+  }
+
+  private initSelection(): void {
+    this.selection = new SelectionModel<BankAccountsType>(true, []);
+  }
+
+  public getSelecteIds(): string[] {
+    return this.selection.selected.map((value) => value.id);
+  }
+
+  public masterToggle(): void {
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    this.isAllSelected()
+      ? this.selection.clear()
+      : this.dataSource.data.forEach((row) => this.selection.select(row));
+  }
+
+  public isAllSelected(): boolean {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+}

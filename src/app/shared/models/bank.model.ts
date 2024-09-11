@@ -20,4 +20,9 @@ export enum BankImport {
 export enum EnumBankType {
   Checking = 'Checking',
   Security = 'Security',
+  Savings = 'Savings',
+  CreditCard = 'CreditCard',
+  Loan = 'Loan',
+  Membership = 'Membership',
+  Bausparen = 'Bausparen',
 }

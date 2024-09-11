@@ -1,0 +1,27 @@
+<div class="report-type-wrapper">
+  <mat-radio-group aria-labelledby="choose-report-type" color="primary" class="radio-group">
+    <!-- <mat-radio-button class="radio-button-button" [ngClass]="{'active': false}" value="multiple">
+      <div class="radio-group-content">
+        <div class="radio-group-texts">
+          <h4 class="radio-group-title" translate>views.reporting.wizard.reportTypeMultiple</h4>
+          <p class="radio-group-description" translate>views.reporting.wizard.reportTypeMultipleDescription
+          </p>
+        </div>
+        <img class="radio-group-image" src="/assets/images/reporting/report-type-multiple.png"
+          alt="report type multiple">
+      </div>
+    </mat-radio-button> -->
+    <mat-radio-button class="radio-button-button" [ngClass]="{'active': true}" value="single" [checked]="true">
+      <div class="radio-group-content">
+        <div class="radio-group-texts">
+          <h4 class="radio-group-title" translate>views.reporting.wizard.reportTypeSingle</h4>
+          <p class="radio-group-description" translate>
+            views.reporting.wizard.reportTypeSingleDescription
+          </p>
+        </div>
+        <img class="radio-group-image" src="/assets/images/reporting/report-type-single.png" alt="report type multiple">
+      </div>
+
+    </mat-radio-button>
+  </mat-radio-group>
+</div>
