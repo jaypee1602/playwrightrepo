@@ -17,6 +17,7 @@ export class RefObjectGraphqlService {
     return this.apollo
       .watchQuery<{ orgUnitSharesByChildId: UpsertOrgUnitSharesParentsInput[] }>({
         query: UNIT_SHARES,
+        fetchPolicy: 'no-cache',
         variables: {
           id,
         },
