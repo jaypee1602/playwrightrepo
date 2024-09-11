@@ -1,0 +1,303 @@
+import { CdkStepperModule } from '@angular/cdk/stepper';
+import { AfterViewInit, Component, computed, Inject, OnInit, signal, ViewChild } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { RefObject } from '@app/shared/models';
+import { RefObjectsApiService } from '@app/shared/services/api';
+import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
+import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
+import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
+import { ReportingInitialPageComponent } from './reporting-initial-page/reporting-initial-page.component';
+import { ReportingLiabilitiesComponent } from './reporting-liabilities/reporting-liabilities.component';
+import { ReportingRealEstateComponent } from './reporting-real-estate/reporting-real-estate.component';
+import { ReportingReportNameComponent } from './reporting-report-name/reporting-report-name.component';
+import { ReportingReportTypeComponent } from './reporting-report-type/reporting-report-type.component';
+import { ReportingSecuritiesComponent } from './reporting-securities/reporting-securities.component';
+import { ReportingStepperProgressbarComponent } from './reporting-stepper-progressbar/reporting-stepper-progressbar.component';
+import { ReportingUnitsComponent } from './reporting-units/reporting-units.component';
+
+enum ReportingWizardGeneralSteps {
+  Initial = 'Initial',
+  Type = 'Type',
+  Name = 'Name',
+  Stepper = 'Stepper',
+  Download = 'Download',
+}
+
+@UntilDestroy()
+@Component({
+  selector: 'app-reporting-wizard',
+  templateUrl: './reporting-wizard.component.html',
+  styleUrls: ['./reporting-wizard.component.scss'],
+  standalone: true,
+  imports: [
+    TranslateModule,
+    MatDialogModule,
+    ReportingInitialPageComponent,
+    ReportingReportTypeComponent,
+    ReportingReportNameComponent,
+    ReportingStepperProgressbarComponent,
+    ReportingUnitsComponent,
+    ReportingCashComponent,
+    ReportingSecuritiesComponent,
+    ReportingRealEstateComponent,
+    ReportingAssetsComponent,
+    ReportingLiabilitiesComponent,
+    ReportingDownloadPageComponent,
+    CdkStepperModule,
+  ],
+})
+export class ReportingWizardComponent implements OnInit, AfterViewInit {
+  @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
+
+  @ViewChild('reportTypeComponent') reportTypeComponent: ReportingReportTypeComponent;
+
+  @ViewChild('reportNameComponent') reportNameComponent: ReportingReportNameComponent;
+
+  @ViewChild('reportingUnitsComponent') reportingUnitsComponent: ReportingUnitsComponent;
+
+  @ViewChild('reportingCashComponent') reportingCashComponent: ReportingCashComponent;
+
+  @ViewChild('reportingSecuritiesComponent') reportingSecuritiesComponent: ReportingSecuritiesComponent;
+
+  @ViewChild('reportingRealEstateComponent') reportingRealEstateComponent: ReportingRealEstateComponent;
+
+  @ViewChild('reportingAssetsComponent') reportingAssetsComponent: ReportingAssetsComponent;
+
+  @ViewChild('reportingLiabilitiesComponent') reportingLiabilitiesComponent: ReportingLiabilitiesComponent;
+
+  bankAccounts = signal<BankAccountsType[]>([]);
+
+  refObjects = signal<RefObject[]>([]);
+
+  financialAssets = signal<FinancialAsset[]>([]);
+
+  reportUrl = signal<string>('');
+
+  selectedUnits = signal<number[]>([]);
+
+  cleanUpStepsSelections = signal<boolean>(false);
+
+  wealthReportForEdit = signal<WealthReport>(null);
+
+  public unitsFormChanged = false;
+
+  filteredBankAccountsWithUnitId = computed(() => {
+    return this.bankAccounts()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
+  });
+
+  filteredFinancialAssetsWithUnitId = computed(() => {
+    return this.financialAssets()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
+  });
+
+  public reportingWizardGeneralSteps = ReportingWizardGeneralSteps;
+
+  public generalSteps = [
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Initial,
+    },
+    {
+      title: this.translateService.instant('views.reporting.wizard.reportTypeTitle'),
+      step: this.reportingWizardGeneralSteps.Type,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Name,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Stepper,
+    },
+    {
+      title: '',
+      step: this.reportingWizardGeneralSteps.Download,
+    },
+  ];
+
+  public activeGeneralStepIndex = 0;
+
+  public hideBackButtonForEdit = false;
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public editableWealthReport: { id: string },
+    private bankAccountsGraphqlService: BankAccountsGraphqlService,
+    private reportingGraphqlService: ReportingGraphqlService,
+    private refObjectsApiService: RefObjectsApiService,
+    private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
+    private translateService: TranslateService,
+    private dialogRef: MatDialogRef<EditBookingDialogComponent>,
+  ) {
+    this.getAllRefObject();
+  }
+
+  ngOnInit(): void {
+    if (this.editableWealthReport?.id) {
+      this.editFlow();
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.unitsFormChange();
+  }
+
+  private editFlow(): void {
+    this.hideBackButtonForEdit = true;
+    this.setSpecifiStepForEditFlow();
+    this.fetchWealthReportForEdit(this.editableWealthReport.id);
+  }
+
+  private setSpecifiStepForEditFlow(): void {
+    this.activeGeneralStepIndex = 2;
+  }
+
+  private fetchWealthReportForEdit(id: string): void {
+    this.reportingGraphqlService.getWealthReport(id).subscribe((wealthReport) => {
+      this.wealthReportForEdit.update(() => wealthReport);
+      this.selectedUnits.update(() => wealthReport.unitIds.map((unitId) => +unitId));
+    });
+  }
+
+  private generateReportNameForEmptyCase(): string {
+    const date = new Date();
+    return `Report ${date.toLocaleDateString().replaceAll('/', '.')}`;
+  }
+
+  private unitsFormChange(): void {
+    this.reportingUnitsComponent.unitsForm
+      .get('unitIds')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        // will need update after units multiple select
+        this.selectedUnits.update(() => [value]);
+        this.cleanUpCompletedSteps();
+        this.unitsFormChanged = true;
+      });
+  }
+
+  cleanUpCompletedSteps(): void {
+    this.stepper.reset();
+    this.cleanUpStepsSelections.update(() => true);
+  }
+
+  private createReport(): void {
+    const accountIds = [
+      ...this.reportingCashComponent.getSelecteIds(),
+      ...this.reportingSecuritiesComponent.getSelecteIds(),
+      ...this.reportingLiabilitiesComponent.getSelecteIds(),
+    ];
+    const assetIds = [
+      ...this.reportingAssetsComponent.getSelecteIds(),
+      ...this.reportingRealEstateComponent.getSelecteIds(),
+    ];
+
+    const dataToSend = {
+      name: this.reportNameComponent.nameForm.get('name').value || this.generateReportNameForEmptyCase(),
+      multipleUnits: false,
+      unitIds: this.selectedUnits(),
+      accountIds,
+      assetIds,
+      completed: true,
+    };
+
+    this.reportUrl.update(() => '');
+
+    this.reportingGraphqlService.createWealthReport(dataToSend).subscribe((value: any) => {
+      this.nextGeneralStep();
+      this.getReportUrl(value?.data?.createWealthReport?.id);
+    });
+  }
+
+  private getReportUrl(id: string): void {
+    this.reportingGraphqlService.getWealthReportUrl(id).subscribe((url) => {
+      this.reportUrl.update(() => url);
+    });
+  }
+
+  public openReport(): void {
+    window.open(this.reportUrl(), '_blank');
+    this.dialogRef.close();
+  }
+
+  public nextStep(): void {
+    if (this.stepper.selectedIndex === this.stepper.steps.length - 1) {
+      this.createReport();
+    } else {
+      this.stepper.next();
+    }
+  }
+
+  public previousStep(): void {
+    if (this.stepper.selectedIndex === 0) {
+      this.previousGeneralStep();
+    } else {
+      this.stepper.previous();
+    }
+  }
+
+  public nextGeneralStep(): void {
+    this.activeGeneralStepIndex += 1;
+  }
+
+  public previousGeneralStep(): void {
+    this.activeGeneralStepIndex -= 1;
+  }
+
+  private getFinancialAssets() {
+    this.financialAssetsGraphqlService
+      .getFinancialAssets({
+        pageContext: {
+          cursor: null,
+          pageType: PageType.Next,
+          pageSize: 1000,
+        },
+      })
+      .subscribe((res) => {
+        this.financialAssets.update(() =>
+          res?.edges
+            .map((edge) => edge.node)
+            .map((node) => {
+              return {
+                ...node,
+                unitName: this.refObjects().find((refObject) => refObject.id.toString() === node.unitId).name,
+              };
+            }),
+        );
+      });
+  }
+
+  private getAllRefObject() {
+    this.refObjectsApiService.getAllRefObjects().subscribe((res) => {
+      this.refObjects.update(() => res);
+      this.getBankConnections();
+      this.getFinancialAssets();
+    });
+  }
+
+  private getBankConnections() {
+    this.bankAccountsGraphqlService.getBankConnections().subscribe((res) => {
+      this.bankAccounts.update(() =>
+        res.flatMap((connection) => {
+          return connection.bankAccounts.map((account) => {
+            return {
+              ...account,
+              connectionId: connection.id,
+              bank: connection.bank,
+              unitName: this.refObjects().find((refObject) => refObject.id.toString() === account.unitId)
+                ?.name,
+            };
+          });
+        }),
+      );
+    });
+  }
+}

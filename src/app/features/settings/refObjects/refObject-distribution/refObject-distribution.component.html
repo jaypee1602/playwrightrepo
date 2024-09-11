@@ -1,0 +1,25 @@
+<div class="distribution-modal" [formGroup]="amountForm">
+  <div class="dialog-header-wrapper">
+    <h3 mat-dialog-title class="dialog-title" translate>views.refObject.distributionTitle</h3>
+    <i mat-dialog-close class="close-dialog-btn mi-close"></i>
+  </div>
+  <div class="body-wrapper" formArrayName="amounts">
+    <div *ngFor="let owner of owners; let i = index" [formGroupName]="i">
+      <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+        <mat-label><span>{{getRefObjectName(owner.parentId)}}</span>*</mat-label>
+        <input matInput type="number" formControlName="amount" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="btn btn--primary small-border-radius ng18-button" (click)="splitAmount()">
+      <span translate>views.refObject.distributionEqually</span>
+    </button>
+    <button class="btn btn--primary medium small-border-radius"
+            [disabled]="!amountForm.valid || isOver100()"
+            (click)="onSubmit()">
+      <span translate>actions.save</span>
+    </button>
+  </div>
+</div>

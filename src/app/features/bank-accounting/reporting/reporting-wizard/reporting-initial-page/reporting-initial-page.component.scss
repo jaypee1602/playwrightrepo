@@ -1,0 +1,36 @@
+.initial-page-wrapper {
+  margin: 32px 0;
+  padding-bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.initlal-page-image {
+  max-width: 296px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.initlal-page-title {
+  text-align: center;
+  color: #022624;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.5px;
+  margin-bottom: 0px;
+}
+
+.initlal-page-description {
+  text-align: center;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.1px;
+  max-width: 736px;
+  width: 100%;
+  margin-bottom: 0px;
+}

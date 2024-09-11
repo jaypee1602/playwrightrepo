@@ -1,0 +1,28 @@
+<div class="row full-height">
+  <div class="col-sm-12 col-md-12 col-lg-12 column">
+    <div class="column-head">
+      <h4 translate>views.reporting.reportingTitle</h4>
+    </div>
+    <button class="btn btn--primary small-border-radius create-new-report-button" (click)="openReportingWizard()">
+      <mat-icon>add</mat-icon> <span class="create-new-report-button_text"
+        translate>views.reporting.createNewReport</span>
+    </button>
+    <div class="content-wrapper">
+      @if(wealthReports()?.length) {
+      <div class="reporting-grid-wrapper">
+        <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
+        @if(wealthReportsPageInfo()) {
+        <do-graphql-paginator [pageInfo]="wealthReportsPageInfo()"
+          (pageChange)="pageChange($event)"></do-graphql-paginator>
+        }
+      </div>
+      } @else {
+      <div class="empty-page">
+        <img class="empty-page_image" src="/assets/images/reporting/empty-page.png" alt="empty page">
+        <h5 class="empty-page_title" translate>views.reporting.emptyPageTitle</h5>
+        <p class="empty-page_description" translate>views.reporting.emptyPageDescription</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

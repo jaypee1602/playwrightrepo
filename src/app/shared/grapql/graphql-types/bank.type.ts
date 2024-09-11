@@ -38,6 +38,8 @@ export interface BankAccountsType {
 
   // frontend
   color: string;
+  unitName: string;
+  bank: BankType;
 }
 export interface BankAccountChanges {
   changesPercentage: number;
