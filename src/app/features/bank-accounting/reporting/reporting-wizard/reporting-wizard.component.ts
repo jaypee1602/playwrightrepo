@@ -1,6 +1,7 @@
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { AfterViewInit, Component, computed, OnInit, signal, ViewChild } from '@angular/core';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
@@ -83,6 +84,8 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   selectedUnits = signal<number[]>([]);
 
+  cleanUpStepsSelections = signal<boolean>(false);
+
   filteredBankAccountsWithUnitId = computed(() => {
     return this.bankAccounts()?.filter((value) => this.selectedUnits()?.includes(+value.unitId));
   });
@@ -124,6 +127,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     private refObjectsApiService: RefObjectsApiService,
     private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
     private translateService: TranslateService,
+    private dialogRef: MatDialogRef<EditBookingDialogComponent>,
   ) {}
 
   ngOnInit(): void {
@@ -146,7 +150,13 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       .subscribe((value) => {
         // will need update after units multiple select
         this.selectedUnits.update(() => [value]);
+        this.cleanUpCompletedSteps();
       });
+  }
+
+  cleanUpCompletedSteps(): void {
+    this.stepper.reset();
+    this.cleanUpStepsSelections.update(() => true);
   }
 
   private createReport(): void {
@@ -185,6 +195,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   public openReport(): void {
     window.open(this.reportUrl(), '_blank');
+    this.dialogRef.close();
   }
 
   public nextStep(): void {
