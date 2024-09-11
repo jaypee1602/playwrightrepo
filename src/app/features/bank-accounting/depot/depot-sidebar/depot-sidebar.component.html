@@ -9,7 +9,8 @@
     </div>
     <div class="depot-amounts">
       <span [ngClass]="{'negative-amount': depot.changes.changesValue < 0,
-                            'zero-amount': depot.changes.changesValue === 0}">{{depot.changes.changesValue}}</span>
+                            'zero-amount': depot.changes.changesValue === 0}">
+        {{depot.changes.changesValue | localizedCurrency: depot.currency}}</span>
       <span [ngClass]="{'negative-amount': depot.changes.changesPercentage < 0,
                             'zero-amount': depot.changes.changesPercentage === 0}">
          {{(depot.changes.changesPercentage * 100).toFixed(0)}}%</span>
@@ -30,7 +31,8 @@
         <p>{{securities.quantityNominal}} Stk &nbsp;
           {{securities.quote | localizedCurrency: securities.quoteCurrency}}</p>
         <span [ngClass]="{'negative-amount': securities.profitOrLossValue < 0,
-                              'zero-amount': securities.profitOrLossValue === 0}">{{securities.profitOrLossValue}}</span>
+                              'zero-amount': securities.profitOrLossValue === 0}">
+          {{securities.profitOrLossValue | localizedCurrency: securities.quoteCurrency}}</span>
         <span  [ngClass]="{'negative-amount': securities.profitOrLossPercentage < 0,
                                'zero-amount': securities.profitOrLossPercentage === 0}">
           {{(securities.profitOrLossPercentage * 100).toFixed(0)}}%</span>
