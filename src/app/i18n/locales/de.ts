@@ -505,6 +505,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       clientNumber: 'Kundennummer',
       accountingBeginsAtDate: 'Buchhaltung beginnen ab',
       select: 'Einheit wählen',
+      distributionTitle: 'Verteilung der Eigentumsverhältnisse',
+      distributionEqually: 'Gleichmäßig aufteilen',
+      editOwnerShip: 'Eigentumsverteilung anpassen',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
@@ -847,7 +850,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     notifications: {
       unitPage: {
-        updateShares: 'shares are updated successfully',
+        updateShares: 'Änderungen gespeichert',
       },
       infoUnitSaveSuccess: 'Dokument wurde erfolgreich gespeichert',
       infoUnitDeleteSuccess: 'Dokument wurde erfolgreich gelöscht',
