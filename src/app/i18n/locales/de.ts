@@ -856,7 +856,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     notifications: {
       unitPage: {
-        updateShares: 'Freigaben wurden erfolgreich aktualisiert',
+        updateShares: 'Änderungen gespeichert',
       },
       infoUnitSaveSuccess: 'Dokument wurde erfolgreich gespeichert',
       infoUnitDeleteSuccess: 'Dokument wurde erfolgreich gelöscht',
