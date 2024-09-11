@@ -34,12 +34,14 @@ export class ReportingLiabilitiesComponent implements OnInit {
 
   bankAccounts = input<BankAccountsType[]>([]);
 
+  cleanUpStepsSelections = input<boolean>();
+
   constructor() {
     this.watchSignalChanges();
   }
 
   ngOnInit(): void {
-    this.selection = new SelectionModel<BankAccountsType>(true, []);
+    this.initSelection();
   }
 
   private watchSignalChanges(): void {
@@ -49,7 +51,15 @@ export class ReportingLiabilitiesComponent implements OnInit {
           (account) => account.type !== EnumBankType.Security && account.type !== EnumBankType.Loan,
         ),
       );
+
+      if (this.cleanUpStepsSelections()) {
+        this.initSelection();
+      }
     });
+  }
+
+  private initSelection(): void {
+    this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
   public getSelecteIds(): string[] {
