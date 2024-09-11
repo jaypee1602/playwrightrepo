@@ -101,7 +101,7 @@ export class RefObjectDistributionComponents implements OnInit {
     const total = 100;
     const numControls = this.amounts.length;
     let share: string | number = total / numControls;
-    share = share.toString()?.length > 2 ? share.toFixed(2) : Number(share);
+    share = share.toString()?.length > 2 ? Number(share.toFixed(2)) : Number(share);
     this.amounts.controls.forEach((control) => {
       control.patchValue({ amount: share });
     });
