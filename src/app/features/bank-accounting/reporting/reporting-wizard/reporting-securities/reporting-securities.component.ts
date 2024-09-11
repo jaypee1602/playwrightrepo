@@ -34,12 +34,14 @@ export class ReportingSecuritiesComponent implements OnInit {
 
   bankAccounts = input<BankAccountsType[]>([]);
 
+  cleanUpStepsSelections = input<boolean>();
+
   constructor() {
     this.watchSignalChanges();
   }
 
   ngOnInit(): void {
-    this.selection = new SelectionModel<BankAccountsType>(true, []);
+    this.initSelection();
   }
 
   private watchSignalChanges(): void {
@@ -47,7 +49,15 @@ export class ReportingSecuritiesComponent implements OnInit {
       this.dataSource = new MatTableDataSource<BankAccountsType>(
         this.bankAccounts()?.filter((account) => account.type === EnumBankType.Security),
       );
+
+      if (this.cleanUpStepsSelections()) {
+        this.initSelection();
+      }
     });
+  }
+
+  private initSelection(): void {
+    this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
   public getSelecteIds(): string[] {
