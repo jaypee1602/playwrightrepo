@@ -28,7 +28,8 @@
             <div class="depot-chart-header">
               <div>
                 <p translate>views.depot.allAccounts</p>
-                <span>{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
+                <span *ngIf="activeTab">{{depotBalance() | localizedCurrency: depots()[0]?.currency}}</span>
+                <span *ngIf="!activeTab">{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
               </div>
               <div>
                 <p translate>views.depot.change</p>
