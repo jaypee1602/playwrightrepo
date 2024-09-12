@@ -96,6 +96,9 @@
               @if (refObject.controls.parentIds.value?.length > 0) {
               <div class="distribution">
                 <button class="btn btn--primary small-border-radius ng18-button"
+                        [disabled]="!(formGroup.pristine || formGroup.invalid ||
+                                      !refObjectsForSave.length ||
+                                     (isLoading$ | async) || isAction)"
                 (click)="openDistributionDialog(refObject.controls.id.value, refObject.controls.parentIds.value)">
                   <i class="mi-edit"></i>
                   <span class="create-new-report-button_text" translate>views.refObject.editOwnerShip</span>
