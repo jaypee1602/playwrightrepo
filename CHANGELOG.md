@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.43.0] - 2024-09-12
+### Added
+- feat: introduce report page and creation modal [WEB-839-new]
+
 
 ## [3.42.0] - 2024-08-15
 ### Added

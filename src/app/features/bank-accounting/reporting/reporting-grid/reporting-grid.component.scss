@@ -1,0 +1,61 @@
+.action-buttons-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+}
+
+.action-icons {
+  cursor: pointer;
+  font-size: 18px;
+  color: #04403D;
+  height: 32px;
+  width: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-name {
+  max-width: 25%;
+  width: 100%;
+}
+
+.creation-date {
+  max-width: 15%;
+  width: 100%;
+}
+
+.update-date {
+  max-width: 15%;
+  width: 100%;
+}
+
+.actions {
+  max-width: 45%;
+  width: 100%;
+  text-align: right;
+}
+
+.table-col-title {
+  color: #657373;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+}
+
+.table-col-value {
+  color: #022624;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+}
+
+.mdc-data-table__row:last-child .mat-mdc-cell {
+  border-bottom: 1px solid #0c09091f;
+}

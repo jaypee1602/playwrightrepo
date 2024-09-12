@@ -84,6 +84,12 @@
                   #bankLinkRef4="routerLinkActive">
                   <span translate>navigation.cashBooks</span>
                 </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.reporting}}"
+                  routerLinkActive="active"
+                  #bankLinkRef4="routerLinkActive">
+                  <span translate>navigation.reporting</span>
+                </a>
               </mat-menu>
 
               <a mat-button disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
