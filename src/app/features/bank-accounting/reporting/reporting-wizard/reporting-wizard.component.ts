@@ -84,8 +84,6 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   financialAssets = signal<FinancialAsset[]>([]);
 
-  reportUrl = signal<string>('');
-
   selectedUnits = signal<number[]>([]);
 
   reportTypeMultiple = signal<boolean>(true);
@@ -132,6 +130,8 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   public activeGeneralStepIndex = 0;
 
   public hideBackButtonForEdit = false;
+
+  private newlySavedReportId: string = null;
 
   get reportName(): string {
     return this.reportNameComponent?.nameForm?.get('name')?.value || this.generateReportNameForEmptyCase();
@@ -194,7 +194,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
         if (this.reportingUnitsComponent) {
           this.reportingUnitsComponent.detached = [];
           this.reportingUnitsComponent.initSelection();
-          this.reportingUnitsComponent.unitsForm.reset();
+          this.reportingUnitsComponent.unitsForm.setValue({ unitIds: [] });
         }
       });
   }
@@ -247,8 +247,6 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       completed: true,
     };
 
-    this.reportUrl.update(() => '');
-
     this.reportSaving.update(() => true);
 
     if (this.editableWealthReport?.id) {
@@ -261,7 +259,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
         )
         .subscribe((value: any) => {
           this.nextGeneralStep();
-          this.getReportUrl(value?.data?.updateWealthReport?.id);
+          this.newlySavedReportId = value?.data?.updateWealthReport?.id;
         });
     } else {
       dataToSend.multipleUnits = this.reportTypeMultiple();
@@ -273,19 +271,19 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
         )
         .subscribe((value: any) => {
           this.nextGeneralStep();
-          this.getReportUrl(value?.data?.createWealthReport?.id);
+          this.newlySavedReportId = value?.data?.createWealthReport?.id;
         });
     }
   }
 
-  private getReportUrl(id: string): void {
-    this.reportingGraphqlService.getWealthReportUrl(id).subscribe((url) => {
-      this.reportUrl.update(() => url);
+  public getReportUrl(): void {
+    this.reportingGraphqlService.getWealthReportUrl(this.newlySavedReportId).subscribe((url) => {
+      this.openReport(url);
     });
   }
 
-  public openReport(): void {
-    window.open(this.reportUrl(), '_blank');
+  private openReport(url: string): void {
+    window.open(url, '_blank');
     this.dialogRef.close();
   }
 

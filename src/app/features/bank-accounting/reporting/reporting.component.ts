@@ -53,8 +53,13 @@ export class ReportingComponent {
       })
       .pipe(untilDestroyed(this))
       .subscribe((wealthReportsConnection: WealthReportConnection) => {
+        if (!wealthReportsConnection?.edges?.length && pageInfo?.cursor) {
+          this.getWealthReports();
+          return;
+        }
+
         this.wealthReports.update(() => wealthReportsConnection.edges.map((edge) => edge.node));
-        this.wealthReportsPageInfo.update(() => wealthReportsConnection.pageInfo);
+        this.wealthReportsPageInfo.update(() => wealthReportsConnection?.pageInfo);
       });
   }
 
