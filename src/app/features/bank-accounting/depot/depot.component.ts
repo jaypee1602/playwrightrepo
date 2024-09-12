@@ -56,8 +56,10 @@ export class DepotComponent implements OnInit {
 
   bankAccountsChart = signal<DepotChartType[]>([]);
 
+  activeDepot = signal<string>(null);
+
   depotBalance = computed(() => {
-    return this.depots().find((x) => x.id === this.activeTab).balance;
+    return this.depots().find((x) => x.id === this.activeDepot()).balance;
   });
 
   totalDepotsAmount = computed(() => {
@@ -67,11 +69,11 @@ export class DepotComponent implements OnInit {
   });
 
   totalSecuritiesProfitOrLossValue = computed(() => {
-    return this.depots().find((x) => x.id === this.activeTab).changes.changesValue;
+    return this.depots().find((x) => x.id === this.activeDepot()).changes.changesValue;
   });
 
   totalSecuritiesProfitOrLossPercentage = computed(() => {
-    return this.depots().find((x) => x.id === this.activeTab).changes.changesPercentage * 100;
+    return this.depots().find((x) => x.id === this.activeDepot()).changes.changesPercentage * 100;
   });
 
   totalBankAccountsProfitOrLossValue = computed(() => {
@@ -176,6 +178,7 @@ export class DepotComponent implements OnInit {
   private getActiveTab() {
     this.activatedRoute.queryParamMap.subscribe((params) => {
       this.activeTab = params.get('tab') ? params.get('tab') : undefined;
+      this.activeDepot.update(() => this.activeTab);
       if (this.activeTab) {
         this.getSecurities(Number(this.activeTab));
         this.getSecuritiesChart(Number(this.activeTab), this.interval);
