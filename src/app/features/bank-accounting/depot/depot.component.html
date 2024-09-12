@@ -24,7 +24,8 @@
             <do-depot-sidebar [isDepot]="activeTab !== undefined" [depots]="depots()" [securities]="securities()"></do-depot-sidebar>
           </div>
           <div class="depot-chart-container">
-            <h1 translate>views.depot.totalValue</h1>
+            <h1  *ngIf="activeTab" translate>views.depot.totalValueTabs</h1>
+            <h1  *ngIf="!activeTab"translate>views.depot.totalValueGeneral</h1>
             <div class="depot-chart-header">
               <div>
                 <p translate>views.depot.allAccounts</p>
