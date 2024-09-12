@@ -19,14 +19,17 @@ import { map, Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class ReportingGraphqlService {
+  saveSearchInput = null;
+
   constructor(private apollo: Apollo) {}
 
   getWealthReports(searchInput: Partial<WealthReportSearchInput>): Observable<WealthReportConnection> {
+    this.saveSearchInput = searchInput;
     return this.apollo
       .watchQuery<{ wealthReports: WealthReportConnection }>({
         query: WEALTH_REPORTS,
         variables: {
-          searchInput,
+          searchInput: this.saveSearchInput,
         },
       })
       .valueChanges.pipe(map((result) => result.data.wealthReports));
@@ -61,16 +64,11 @@ export class ReportingGraphqlService {
       variables: {
         input,
       },
-      fetchPolicy: 'no-cache',
       refetchQueries: [
         {
           query: WEALTH_REPORTS,
           variables: {
-            searchInput: {
-              pageContext: {
-                pageSize: 10,
-              },
-            },
+            searchInput: this.saveSearchInput,
           },
         },
       ],
@@ -83,18 +81,6 @@ export class ReportingGraphqlService {
       variables: {
         input,
       },
-      refetchQueries: [
-        {
-          query: WEALTH_REPORTS,
-          variables: {
-            searchInput: {
-              pageContext: {
-                pageSize: 10,
-              },
-            },
-          },
-        },
-      ],
     });
   }
 
@@ -108,11 +94,7 @@ export class ReportingGraphqlService {
         {
           query: WEALTH_REPORTS,
           variables: {
-            searchInput: {
-              pageContext: {
-                pageSize: 10,
-              },
-            },
+            searchInput: this.saveSearchInput,
           },
         },
       ],

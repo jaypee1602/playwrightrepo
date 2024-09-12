@@ -11,10 +11,8 @@
       @if(wealthReports()?.length) {
       <div class="reporting-grid-wrapper">
         <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
-        @if(wealthReportsPageInfo()) {
         <do-graphql-paginator [pageInfo]="wealthReportsPageInfo()"
           (pageChange)="pageChange($event)"></do-graphql-paginator>
-        }
       </div>
       } @else {
       <div class="empty-page">
