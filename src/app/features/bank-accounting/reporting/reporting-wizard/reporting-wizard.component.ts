@@ -149,6 +149,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
   ) {
     this.getAllRefObject();
+    this.watchDialogCloseAttempts();
   }
 
   ngOnInit(): void {
@@ -362,7 +363,29 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     });
   }
 
-  public closeModalAttempt(): void {
+  private skipConfirmationOnClose(): boolean {
+    return this.activeGeneralStepIndex === 0 || this.activeGeneralStepIndex === this.generalSteps.length - 1;
+  }
+
+  public closeModal(): void {
+    this.onCloseAttempt();
+  }
+
+  private watchDialogCloseAttempts(): void {
+    this.dialogRef.backdropClick().subscribe(() => {
+      this.onCloseAttempt();
+    });
+  }
+
+  private onCloseAttempt(): void {
+    if (this.skipConfirmationOnClose()) {
+      this.dialogRef.close();
+    } else {
+      this.openConfirmationDialogOnCloseAttempt();
+    }
+  }
+
+  private openConfirmationDialogOnCloseAttempt(): void {
     this.confirmDialogService
       .open(
         'views.reporting.wizard.confirmWizardCloseTitle',

@@ -60,20 +60,5 @@ export class ReportingGridComponent {
       disableClose: true,
       data: { id },
     });
-
-    this.dialogRef.backdropClick().subscribe(() => {
-      this.confirmDialogService
-        .open(
-          'views.reporting.wizard.confirmWizardCloseTitle',
-          this.translateService.instant('views.reporting.wizard.confirmWizardCloseButton'),
-          undefined,
-          'dialog-danger',
-          this.translateService.instant('views.reporting.wizard.confirmWizardCloseDescription'),
-        )
-        .pipe(filter((confirm) => confirm))
-        .subscribe(() => {
-          this.dialogRef.close();
-        });
-    });
   }
 }
