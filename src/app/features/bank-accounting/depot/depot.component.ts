@@ -56,10 +56,8 @@ export class DepotComponent implements OnInit {
 
   bankAccountsChart = signal<DepotChartType[]>([]);
 
-  totalSecuritiesAmount = computed(() => {
-    return this.securities().reduce((acc, value) => {
-      return acc + value.quote;
-    }, 0);
+  depotBalance = computed(() => {
+    return this.depots().find((x) => x.id === this.activeTab).balance;
   });
 
   totalDepotsAmount = computed(() => {
