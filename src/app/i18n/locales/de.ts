@@ -1005,6 +1005,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         unitsErrorMessage: 'Einheiten müssen verbunden sein. Bitte nicht verbundene Einheiten verknüpfen.',
         repordDefaultName: 'Vermögensreport - {{date}}',
         reportRemoveWarning: 'Report unwiderruflich löschen?',
+        confirmWizardCloseTitle: 'Bearbeitung des Reports beenden?',
+        confirmWizardCloseDescription: `Sie sind dabei die Bearbeitung des Reports zu beenden.
+          Ungespeicherte Änderungen gehen dabei verloren. Möchten Sie den Vorgang dennoch beenden?`,
+        confirmWizardCloseButton: 'Beenden',
       },
       steps: {
         units: 'Einheiten',

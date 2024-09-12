@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
@@ -23,6 +23,8 @@ export class ReportingGridComponent {
 
   public displayedColumns: string[] = ['name', 'createdAt', 'updatedAt', 'actions'];
 
+  private dialogRef: MatDialogRef<ReportingWizardComponent>;
+
   constructor(
     private reportingGraphqlService: ReportingGraphqlService,
     private matDialog: MatDialog,
@@ -45,16 +47,33 @@ export class ReportingGridComponent {
         'dialog-danger',
       )
       .pipe(filter((confirm) => confirm))
-      .subscribe((confirm) => {
-        if (confirm) {
-          this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
-            // todo (message that unit is successfully deleted);
-          });
-        }
+      .subscribe(() => {
+        this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
+          // todo (message that unit is successfully deleted);
+        });
       });
   }
 
   public editReport(id: string): void {
-    this.matDialog.open(ReportingWizardComponent, { autoFocus: false, data: { id } });
+    this.dialogRef = this.matDialog.open(ReportingWizardComponent, {
+      autoFocus: false,
+      disableClose: true,
+      data: { id },
+    });
+
+    this.dialogRef.backdropClick().subscribe(() => {
+      this.confirmDialogService
+        .open(
+          'views.reporting.wizard.confirmWizardCloseTitle',
+          this.translateService.instant('views.reporting.wizard.confirmWizardCloseButton'),
+          undefined,
+          'dialog-danger',
+          this.translateService.instant('views.reporting.wizard.confirmWizardCloseDescription'),
+        )
+        .pipe(filter((confirm) => confirm))
+        .subscribe(() => {
+          this.dialogRef.close();
+        });
+    });
   }
 }

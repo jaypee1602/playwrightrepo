@@ -990,6 +990,10 @@ finances, and accounting straight away.`,
         unitsErrorMessage: 'Units must be linked to a parent. Please reconnect detached units.',
         repordDefaultName: 'Wealth Report - {{date}}',
         reportRemoveWarning: 'Delete report permanently?',
+        confirmWizardCloseTitle: 'Stop editing Report?',
+        confirmWizardCloseDescription: `You are about to leave the report editor. Any unsaved changes will be lost.
+          Would you still like to leave the process?`,
+        confirmWizardCloseButton: 'End',
       },
       steps: {
         units: 'Units',

@@ -1,6 +1,6 @@
 <div class="dialog-header-wrapper">
   <h3 mat-dialog-title class="dialog-title"></h3>
-  <i mat-dialog-close class="close-dialog-btn mi-close"></i>
+  <i class="close-dialog-btn mi-close" (click)="closeModalAttempt()"></i>
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Initial">

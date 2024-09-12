@@ -12,9 +12,10 @@ import { RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
+import { filter, finalize } from 'rxjs';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -144,6 +145,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     private refObjectsApiService: RefObjectsApiService,
     private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
     private translateService: TranslateService,
+    private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
   ) {
     this.getAllRefObject();
@@ -237,7 +239,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       ...this.reportingRealEstateComponent.getSelecteIds(),
     ];
 
-    const unitIds = this.selectedUnits();
+    const unitIds = [...new Set(this.selectedUnits())];
 
     const dataToSend: Partial<WealthReport> = {
       name: this.reportName,
@@ -358,5 +360,20 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
         }),
       );
     });
+  }
+
+  public closeModalAttempt(): void {
+    this.confirmDialogService
+      .open(
+        'views.reporting.wizard.confirmWizardCloseTitle',
+        this.translateService.instant('views.reporting.wizard.confirmWizardCloseButton'),
+        undefined,
+        'dialog-danger',
+        this.translateService.instant('views.reporting.wizard.confirmWizardCloseDescription'),
+      )
+      .pipe(filter((confirm) => confirm))
+      .subscribe(() => {
+        this.dialogRef.close();
+      });
   }
 }
