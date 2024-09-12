@@ -90,6 +90,8 @@ export class DepotComponent implements OnInit {
 
   protected readonly chart_colors = CHART_COLORS;
 
+  private interval: BankAccountHistoryAggregationInterval = BankAccountHistoryAggregationInterval.DAYS_10;
+
   constructor(
     private securitiesGraphqlService: SecuritiesGraphqlService,
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
@@ -98,7 +100,7 @@ export class DepotComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.getBankAccounts();
+    this.getBankAccounts(this.interval);
     this.getActiveTab();
   }
 
@@ -113,7 +115,7 @@ export class DepotComponent implements OnInit {
       });
   }
 
-  getSecuritiesChart(id, interval = BankAccountHistoryAggregationInterval.DAYS_10) {
+  getSecuritiesChart(id, interval) {
     this.securitiesGraphqlService
       .securityHistoryChart({
         accountIds: [id],
@@ -178,17 +180,17 @@ export class DepotComponent implements OnInit {
       this.activeTab = params.get('tab') ? params.get('tab') : undefined;
       if (this.activeTab) {
         this.getSecurities(Number(this.activeTab));
-        this.getSecuritiesChart(Number(this.activeTab));
+        this.getSecuritiesChart(Number(this.activeTab), this.interval);
       }
     });
   }
 
   onChangePeriod($event: BankAccountHistoryAggregationInterval) {
+    this.interval = $event;
+    this.getBankAccounts($event);
     if (this.activeTab) {
       this.getSecuritiesChart(Number(this.activeTab), $event);
       this.getSecurities(Number(this.activeTab), $event);
-    } else {
-      this.getBankAccounts($event);
     }
   }
 }
