@@ -41,6 +41,11 @@ const routes: Routes = [
         path: routesList.cashBookDetails,
         component: CashBookDetailsComponent,
       },
+      {
+        path: routesList.reporting,
+        loadComponent: () => import('./reporting/reporting.component').then((m) => m.ReportingComponent),
+        data: { titleKey: 'navigation.reporting' },
+      },
     ],
   },
 ];
