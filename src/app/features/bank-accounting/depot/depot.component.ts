@@ -42,6 +42,8 @@ import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/char
   styleUrls: ['./depot.component.scss'],
 })
 export class DepotComponent implements OnInit {
+  protected readonly Number = Number;
+
   loading = true;
 
   activeTab = undefined;
