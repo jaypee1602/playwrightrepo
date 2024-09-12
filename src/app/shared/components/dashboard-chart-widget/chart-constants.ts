@@ -78,8 +78,12 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       },
     },
     y: {
+      beginAtZero: true,
       ticks: {
         display: true,
+        callback(value, index, values) {
+          return `${value} €`;
+        },
       },
       position: 'right',
       grid: {

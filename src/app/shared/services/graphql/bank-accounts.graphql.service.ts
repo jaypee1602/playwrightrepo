@@ -16,6 +16,7 @@ export class BankAccountsGraphqlService {
     return this.apollo
       .watchQuery<{ bankConnections: BankConnectionType[] }>({
         query: BANK_ACCOUNTS,
+        fetchPolicy: 'no-cache',
         variables: {
           interval,
         },
