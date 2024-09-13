@@ -69,11 +69,11 @@ export class DepotComponent implements OnInit {
   });
 
   totalSecuritiesProfitOrLossValue = computed(() => {
-    return this.depots().find((x) => x.id === this.activeDepot()).changes.changesValue;
+    return this.securities()[0].changes.changesValue;
   });
 
   totalSecuritiesProfitOrLossPercentage = computed(() => {
-    return this.depots().find((x) => x.id === this.activeDepot()).changes.changesPercentage * 100;
+    return this.securities()[0].changes.changesPercentage * 100;
   });
 
   totalBankAccountsProfitOrLossValue = computed(() => {
@@ -83,9 +83,11 @@ export class DepotComponent implements OnInit {
   });
 
   totalBankAccountsProfitOrLossPercentage = computed(() => {
-    return this.depots().reduce((acc, value) => {
-      return acc + value.changes.changesPercentage;
-    }, 0);
+    return (
+      this.depots().reduce((acc, value) => {
+        return acc + value.changes.changesPercentage;
+      }, 0) * 100
+    );
   });
 
   protected readonly chart_colors = CHART_COLORS;
