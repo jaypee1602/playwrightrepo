@@ -19,10 +19,17 @@ export class BankApiService {
       .pipe(map((data: { webFormUri: string }) => data.webFormUri));
   }
 
-  public refreshBankConnections(id: number): Observable<RefreshBankConnection> {
-    return this.http.post<RefreshBankConnection>(`${environment.api().banksApi}/connection/update/${id}`, {
-      callbackUrlBasePath: environment.api().baseUrl,
-    });
+  public refreshBankConnections(
+    id: number,
+    includeNewAccounts: boolean = false,
+  ): Observable<RefreshBankConnection> {
+    const suffix = includeNewAccounts ? '?forced=true' : '';
+    return this.http.post<RefreshBankConnection>(
+      `${environment.api().banksApi}/connection/update/${id}${suffix}`,
+      {
+        callbackUrlBasePath: environment.api().baseUrl,
+      },
+    );
   }
 
   public refreshAllBanksConnections(): Observable<RefreshBankConnection> {

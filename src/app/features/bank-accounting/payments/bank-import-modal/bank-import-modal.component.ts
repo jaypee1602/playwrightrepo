@@ -73,7 +73,7 @@ export class BankImportModalComponent implements OnInit {
     } else {
       // import accounts for existing Bank
       this.bankApiService
-        .refreshBankConnections(+this.selectedBankConnection)
+        .refreshBankConnections(+this.selectedBankConnection, true)
         .pipe(tap(() => this.bankFacadeService.RefreshBankConnectionSuccess()))
         .subscribe(({ webFormUri }) => {
           if (webFormUri) {
