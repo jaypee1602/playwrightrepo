@@ -22,6 +22,7 @@
 - feat: susa: split table into multiple tabs/categories [WEB-791]
 - fix: bank accounts should only be shown after SYNCED event [WEB-829]
 - feat: introduce report page and creation modal [WEB-839]
+-  feat(WEB-854): append required query param [fix-bank-import]
 
 ## Hotfix
 - hotfix: trasaction assign vatType filter [WEB-601-DN-fix]
