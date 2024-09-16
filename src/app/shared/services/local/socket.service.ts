@@ -85,11 +85,16 @@ export class SocketService {
           return;
         }
 
-        if (response.status === BankImportStatusesForWS.synced) {
-          this.store.dispatch(PaymentsLoad());
-          this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, false);
-          this.formWizardService.banksAreImporting$.next(false);
-          this.notificationService.closeBankRequestNotification(true);
+        switch (response.status) {
+          case BankImportStatusesForWS.imported:
+          case BankImportStatusesForWS.synced:
+            this.store.dispatch(PaymentsLoad());
+            this.formWizardService.updateWizardDataInStorage(STORED_WIZARD_FAILED_BANK_IMPORT, false);
+            this.formWizardService.banksAreImporting$.next(false);
+            this.notificationService.closeBankRequestNotification(true);
+            break;
+          default:
+            break;
         }
       } catch {
         throwError(() => "Response body isn't Json type");
