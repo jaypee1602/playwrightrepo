@@ -20,8 +20,7 @@
 - fix: workflow: empty screen after the last document is finished [WEB-782]
 - fix: matching: display of remaining amounts in partial payments [WEB-816]
 - feat: susa: split table into multiple tabs/categories [WEB-791]
-- fix: bank accounts should only be shown after SYNCED event [WEB-829]
-- feat: introduce report page and creation modal [WEB-839]
+- fix: bank accounts should only be shown after SYNCED event [WEB-829] - UPDATED
 -  feat(WEB-854): append required query param [fix-bank-import]
 
 ## Hotfix
