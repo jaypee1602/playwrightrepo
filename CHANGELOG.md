@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: edit report returns invalid download url [WEB-857]
 - fix: permission error on unit creation [WEB-856]
+- revert: bank accounts should only be shown after SYNCED event [WEB-829]
 
 
 ## [3.43.1] - 2024-09-13
