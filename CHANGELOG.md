@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.43.2] - 2024-09-16
 ### Fixed
 - fix: edit report returns invalid download url [WEB-857]
+- fix: permission error on unit creation [WEB-856]
 
 
 ## [3.43.1] - 2024-09-13
