@@ -7,7 +7,7 @@ import { UserService, RefObjectService, ConfirmDialogService } from '@app/shared
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { getMyUserRights, MyUserRightsLoad } from '@app/store/my-user';
 import Debounce from 'debounce-decorator';
-import { distinctUntilChanged } from 'rxjs/operators';
+import { delay, distinctUntilChanged, tap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DATE_FORMATS } from '@app/shared/constants';
 import isEqual from 'lodash/isEqual';
@@ -96,12 +96,18 @@ export class RefObjectsComponent implements OnInit {
 
     // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
     this.refObjectService.refObjects$
-      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
+      .pipe(
+        untilDestroyed(this),
+        distinctUntilChanged(this.compareChanges),
+        tap((refObjects) => {
+          this.refObjects = refObjects;
+          this.showGraph();
+          this.setRefObjects(this.refObjects);
+        }),
+        delay(500),
+      )
       .subscribe((refObjects) => {
-        this.refObjects = refObjects;
         this.getPermissions(refObjects);
-        this.showGraph();
-        this.setRefObjects(this.refObjects);
       });
   }
 
