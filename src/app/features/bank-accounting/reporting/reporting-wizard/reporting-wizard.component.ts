@@ -8,6 +8,8 @@ import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
@@ -58,7 +60,9 @@ enum ReportingWizardGeneralSteps {
     ReportingDownloadPageComponent,
     CdkStepperModule,
     MatProgressSpinnerModule,
+    PipesModule,
   ],
+  providers: [LocalizedDatePipe],
 })
 export class ReportingWizardComponent implements OnInit, AfterViewInit {
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
@@ -147,6 +151,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     private translateService: TranslateService,
     private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
+    private localizedDatePipe: LocalizedDatePipe,
   ) {
     this.getAllRefObject();
     this.watchDialogCloseAttempts();
@@ -183,8 +188,9 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   private generateReportNameForEmptyCase(): string {
     const date = new Date();
+
     return this.translateService.instant('views.reporting.wizard.repordDefaultName', {
-      date: `${date.toLocaleDateString().replaceAll('/', '.')}`,
+      date: `${this.localizedDatePipe.transform(date.toString(), 'dd.MM.yyyy')}`,
     });
   }
 
@@ -398,5 +404,14 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       .subscribe(() => {
         this.dialogRef.close();
       });
+  }
+
+  public getWizardTitleName(): string {
+    const activeStep = this.generalSteps[this.activeGeneralStepIndex];
+    if (activeStep.step === ReportingWizardGeneralSteps.Stepper) {
+      return this.reportName;
+    }
+
+    return activeStep.title;
   }
 }
