@@ -181,14 +181,14 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     const accounts = this._initAccounts;
     let filteredAccounts: Account[];
 
-    const canUseVAT =
-      taxTypes.taxRate &&
-      taxTypes.taxRate !== TaxAccountType.I_NONE &&
-      taxTypes.taxRate !== TaxAccountType.O_NONE &&
-      taxTypes.taxRate !== TaxAccountType.IO &&
-      taxTypes.taxRate !== TaxAccountType.O0 &&
-      taxTypes.taxRate !== TaxAccountType.RC19 &&
-      taxTypes.taxRate !== TaxAccountType.RC7;
+    const canUseVAT = !(
+      taxTypes.taxRate === TaxAccountType.I_NONE ||
+      taxTypes.taxRate === TaxAccountType.O0 ||
+      taxTypes.taxRate === TaxAccountType.IO ||
+      taxTypes.taxRate === TaxAccountType.O_NONE ||
+      taxTypes.taxRate === TaxAccountType.O7 ||
+      taxTypes.taxRate === TaxAccountType.O19
+    );
 
     if (canUseVAT) {
       filteredAccounts = accounts?.filter(
