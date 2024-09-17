@@ -22,7 +22,12 @@ export class RefObjectSelectContainer implements OnInit {
 
   private storedRefObjectKey = STORED_REFOBJECT_KEY;
 
-  @Input() selectedId: number;
+  public _selectedId: number;
+
+  @Input() set selectedId(selectedId: number) {
+    this._selectedId = selectedId;
+    this.tryToDetectSelected();
+  }
 
   @Input() selectedIds: number[];
 
@@ -113,13 +118,13 @@ export class RefObjectSelectContainer implements OnInit {
     }
     const refObject = data as RefObject;
 
-    if (refObject && refObject.id !== this.selectedId) {
+    if (refObject && refObject.id !== this._selectedId) {
       if (this.confirmationIsRequired) {
         const result = await this.confirmDialogService.open(this.confirmationLabel).toPromise();
         if (result) {
           this.onSelectRefObject(refObject);
         } else {
-          const oldId = this.selectedId;
+          const oldId = this._selectedId;
           this.setRefObjectId(null);
           setTimeout(() => {
             this.setRefObjectId(oldId);
@@ -137,17 +142,18 @@ export class RefObjectSelectContainer implements OnInit {
   }
 
   private setRefObjectId(refObjectId: number) {
-    if (refObjectId !== this.selectedId) {
-      this.selectedId = refObjectId;
+    if (refObjectId !== this._selectedId) {
+      this._selectedId = refObjectId;
       this._formGroup.patchValue({ refObjectId });
     }
   }
 
   private tryToDetectSelected() {
     // reselect persisted if i auto select mode or select provided refObject matching selectedId
-    if (this._refObjects && (this.autoSelectLastUsed || this.selectedId)) {
-      const targetId: number = this.selectedId
-        ? +this.selectedId
+    if (this._refObjects && (this.autoSelectLastUsed || this._selectedId)) {
+      console.log('try to detect selected', this._selectedId);
+      const targetId: number = this._selectedId
+        ? +this._selectedId
         : +this.storeService.getPersisted(this.storedRefObjectKey);
       const targetRefObject = this._refObjects.find((refObject) => refObject.id === targetId);
 

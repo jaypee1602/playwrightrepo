@@ -1,13 +1,22 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, computed, OnInit, signal, ViewChild } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { FinancialAsset } from '@app/shared/models';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
-import { FinancialAssetsSidebarComponent } from './financial-assets-sidebar/financial-assets-sidebar.component';
+import { FinancialAssetsGQLService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import {
+  FinancialAssetConnection,
+  FinancialAssetGQL,
+  PageOrder,
+  StandardFinancialAssetOutput,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { QueryRef } from 'apollo-angular';
+import { InformationUnit } from '@app/shared/models';
+import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
 @UntilDestroy()
 @Component({
@@ -16,15 +25,17 @@ import { FinancialAssetsSidebarComponent } from './financial-assets-sidebar/fina
   styleUrls: ['./financial-assets.component.scss'],
 })
 export class FinancialAssetsComponent implements OnInit {
-  @ViewChild(FinancialAssetsSidebarComponent) sidebar: FinancialAssetsSidebarComponent;
+  @ViewChild(FinancialAssetsSidebarNgComponent) sidebar: FinancialAssetsSidebarNgComponent;
 
-  public financialAssets$ = this.financialAssetsFacadeService.getFinanceAssets();
+  public sidebarActivated = signal<boolean>(false);
 
-  private financialAssets: FinancialAsset[] = [];
+  public informationUnits = signal<InformationUnit[]>([]);
 
-  public isLoadingFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssetsLoadingState();
+  private financialAssets = signal<FinancialAssetGQL[]>([]);
 
-  public activeFinancialAsset: FinancialAsset;
+  public isLoadingFinancialAssets = signal<boolean>(false);
+
+  public activeFinancialAsset = signal<FinancialAssetGQL | null>(null);
 
   public financialAssetTabs = [
     {
@@ -37,20 +48,36 @@ export class FinancialAssetsComponent implements OnInit {
     },
   ] as const;
 
-  public activeTab: string = routesList.financialAssetsActive;
+  public activeTab = signal<string>(routesList.financialAssetsActive);
 
-  get activeTabIndex(): number {
-    const activeIndex = this.financialAssetTabs.findIndex((item) => item.route === this.activeTab);
+  public activeTabIndex = computed(() => {
+    const activeIndex = this.financialAssetTabs.findIndex((item) => item.route === this.activeTab());
     return activeIndex !== -1 ? activeIndex : 0;
+  });
+
+  public isArchivePage = computed(() => this.activeTab() === routesList.financialAssetsArchive);
+
+  public switchTabs(): void {
+    if (this.isArchivePage()) {
+      this.getAllFinancialAssets()
+        .refetch()
+        .then((res) => {
+          const { edges } = res.data.financialAssets;
+          this.financialAssets.set(edges.map((edge) => edge.node));
+          console.log('financialAssets on switchTabs', this.financialAssets());
+        });
+    } else {
+      this.initFinancialAssets();
+      console.log('financialAssets on switchTabs', this.financialAssets());
+    }
   }
 
-  get isArchivePage(): boolean {
-    return this.activeTab === routesList.financialAssetsArchive;
-  }
+  public standardAssetToSelect = signal<StandardFinancialAssetOutput | null>(null);
 
   constructor(
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private financialAssetFacadeService: FinancialAssetsFacadeService,
+    private financialAssetsService: FinancialAssetsGQLService,
     private confirmDialogService: ConfirmDialogService,
     private router: Router,
     private route: ActivatedRoute,
@@ -58,28 +85,28 @@ export class FinancialAssetsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.financialAssetsFacadeService.fetchFinancialAssets();
-    this.financialAssets$.pipe(untilDestroyed(this)).subscribe((financialAsset) => {
-      this.financialAssets = financialAsset;
-    });
-
-    this.fetchAssets();
-
+    this.initFinancialAssets();
     this.router.events
       .pipe(
         untilDestroyed(this),
         filter((ev) => ev instanceof NavigationEnd),
       )
       .subscribe(() => {
-        this.selectAsset(null);
-        this.fetchAssets();
+        const currentRoute = this.router.url;
+        if (currentRoute.includes(routesList.financialAssetsArchive)) {
+          this.activeTab.set(routesList.financialAssetsArchive);
+        } else {
+          this.activeTab.set(routesList.financialAssetsActive);
+        }
+        this.switchTabs();
       });
 
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       const { assetId, focusField } = params;
       if (assetId) {
-        const asset = this.financialAssets.find((item) => item.id === +assetId);
+        const asset = this.financialAssets().find((item) => item.id === assetId);
         if (asset) {
+          console.log('navigate to asset field ', focusField);
           setTimeout(() => {
             this.selectAsset(asset);
             this.sidebar.focusInputField(focusField);
@@ -91,6 +118,72 @@ export class FinancialAssetsComponent implements OnInit {
 
   public financialAssetTrackBy(id: number) {
     return id;
+  }
+
+  public refetchFinancialAssets(): void {
+    this.isLoadingFinancialAssets.set(true);
+    this.getAllFinancialAssets()
+      .refetch()
+      .then((res) => {
+        const { edges } = res.data.financialAssets;
+        this.financialAssets.set(edges.map((edge) => edge.node));
+        this.isLoadingFinancialAssets.set(false);
+
+        if (this.standardAssetToSelect()) {
+          console.log('Asset to Select', this.standardAssetToSelect());
+          const freshAsset = this.financialAssets().find(
+            (item) => String(item.id) === this.standardAssetToSelect().id,
+          );
+          if (freshAsset) {
+            console.log('freshAsset', freshAsset);
+            this.selectAsset(freshAsset);
+            this.standardAssetToSelect.set(null);
+          }
+        } else {
+          this.selectAsset(null);
+        }
+      });
+  }
+
+  public initFinancialAssets(): void {
+    this.isLoadingFinancialAssets.set(true);
+    this.getAllFinancialAssets()
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((res) => {
+        const { edges } = res.data.financialAssets;
+        this.financialAssets.set(edges.map((edge) => edge.node));
+        this.isLoadingFinancialAssets.set(false);
+
+        if (this.standardAssetToSelect()) {
+          console.log('Asset to Select', this.standardAssetToSelect());
+          const freshAsset = this.financialAssets().find(
+            (item) => String(item.id) === this.standardAssetToSelect().id,
+          );
+          if (freshAsset) {
+            console.log('freshAsset', freshAsset);
+            this.selectAsset(freshAsset);
+            this.standardAssetToSelect.set(null);
+          }
+        } else {
+          this.selectAsset(null);
+        }
+      });
+  }
+
+  public getAllFinancialAssets(): QueryRef<{
+    financialAssets: FinancialAssetConnection;
+  }> {
+    return this.financialAssetsService.getFinancialAssets({
+      unitId: null,
+      archived: this.isArchivePage(),
+      orderBy: 'ID',
+      pageContext: {
+        pageSize: 100,
+        pageType: PageType.Next,
+        pageOrder: PageOrder.Ascending,
+        cursor: null,
+      },
+    });
   }
 
   public archiveFinancialAsset(financialAssetId: number): void {
@@ -109,20 +202,55 @@ export class FinancialAssetsComponent implements OnInit {
       });
   }
 
-  public getActiveFinancialAsset(): FinancialAsset {
-    return this.financialAssets.find((item) => item.id === this.activeFinancialAsset?.id);
-  }
-
-  private fetchAssets(): void {
-    this.activeTab = this.route.snapshot.paramMap.get('id');
-    this.financialAssetsFacadeService.fetchFinancialAssets(null, this.isArchivePage);
+  public getActiveFinancialAsset(): FinancialAssetGQL {
+    return this.financialAssets().find((item) => item.id === this.activeFinancialAsset()?.id);
   }
 
   public tabChange(ev): void {
     this.router.navigate([routesList.financialAssets, this.financialAssetTabs[ev.index].route]);
   }
 
-  public selectAsset(financialAsset: FinancialAsset = null): void {
-    this.activeFinancialAsset = financialAsset;
+  selectAsset(financialAsset: StandardFinancialAssetOutput | null = null): void {
+    if (financialAsset) {
+      const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
+      this.activeFinancialAsset.set(selectedAsset);
+    } else {
+      this.activeFinancialAsset.set(null);
+    }
+  }
+
+  public selectSavedAsset(event: {
+    asset: StandardFinancialAssetOutput;
+    updateFinancialAssetsWithAttachments: boolean;
+  }): void {
+    this.standardAssetToSelect.set(event.asset);
+    if (event.updateFinancialAssetsWithAttachments) {
+      this.getAllFinancialAssets()
+        .refetch()
+        .then((res) => {
+          const { edges } = res.data.financialAssets;
+          this.financialAssets.set(edges.map((edge) => edge.node));
+          const updatedAsset = this.financialAssets().find((item) => String(item.id) === event.asset.id);
+          if (updatedAsset) {
+            this.selectAsset(updatedAsset);
+          }
+        });
+    } else {
+      this.getAllFinancialAssets()
+        .refetch()
+        .then((res) => {
+          const { edges } = res.data.financialAssets;
+          this.financialAssets.set(edges.map((edge) => edge.node));
+          const updatedAsset = this.financialAssets().find((item) => String(item.id) === event.asset.id);
+          if (updatedAsset) {
+            this.selectAsset(updatedAsset);
+          }
+        });
+    }
+  }
+
+  public reloadOnArchive(): void {
+    this.standardAssetToSelect.set(null);
+    this.getAllFinancialAssets().refetch();
   }
 }

@@ -1,5 +1,9 @@
-<div *ngIf="_financialAsset" class="financial-asset-dashboard-card">
-
+<div
+  *ngIf="_financialAsset"
+  class="financial-asset-dashboard-card"
+  [ngClass]="{'selected': isSelected()}"
+  (click)="onSelectAsset()"
+>
   <div class="asset-header">
     <div class="img-wrapper">
       <img
@@ -11,8 +15,8 @@
     <div class="titles">
       <h3>{{ _financialAsset.name }}</h3>
       <h5>
-        <ng-container *ngIf="_financialAsset.acquisitionLocation !== null && _financialAsset.acquisitionLocation !== ''; else addLocation">
-          {{ _financialAsset.acquisitionLocation }}
+        <ng-container *ngIf="_financialAsset.location !== null && _financialAsset.location !== ''; else addLocation">
+          {{ _financialAsset.location }}
         </ng-container>
         <ng-template #addLocation>
           <a
@@ -32,12 +36,12 @@
   </div>
 
   <div
-    *ngIf="_financialAsset.imageURL"
+    *ngIf="imageUrl"
     class="financial-avatar"
-    [style.background-image]="'url('+_financialAsset.imageURL+')'">
+    [style.background-image]="'url('+imageUrl+')'">
   </div>
   <div
-    *ngIf="!_financialAsset.imageURL"
+    *ngIf="!imageUrl"
     class="avatar-placeholder">
     <img
       src="assets/images/financial-assets/IMG_PLACEHOLDER.svg"
