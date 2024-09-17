@@ -181,64 +181,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public documentsToUpload: File[] = []; // you need to handle clear cases for this array(after save and stuff)
 
-  public updateAssetAttachments(): void {
-    effect(
-      () => {
-        const selectedAsset = this.selectedAsset();
-        console.log('++ selectedAsset ++', selectedAsset);
-        console.log('++ computedRefObjectId ++', this.computedRefObjectId());
-        if (selectedAsset !== null && !this.createAssetFlow()) {
-          if (
-            this.editAssetMode() &&
-            this.sidebarStep() === 1 &&
-            selectedAsset.id !== this.previousAsset()?.id
-          ) {
-            if (this.financialAssetsForm.dirty) {
-              console.group('Cancel from Effect');
-              console.log('selectedAsset ID', selectedAsset.id);
-              console.log('previousAsset ID', this.previousAsset()?.id);
-              console.groupEnd();
-              this.onCancelEditStep(true);
-            } else {
-              this.previousAsset.set(selectedAsset);
-              this.setupFormWithSelectedAsset();
-            }
-          }
-          if (
-            !(
-              this.editAssetMode() &&
-              this.sidebarStep() === 1 &&
-              this.financialAssetsForm.touched &&
-              this.previousAsset() &&
-              this.previousAsset().id !== selectedAsset.id
-            )
-          ) {
-            this.loadInfoUnits(selectedAsset.id);
-            if (selectedAsset.imageId !== 'null' && selectedAsset.imageId !== null) {
-              const filePreview = this.generalApiService.getFilePreviewUrl(selectedAsset.imageId);
-              filePreview.subscribe((file) => {
-                untracked(() => this.profilePictureUrl.set(file.fileURL));
-              });
-            } else {
-              this.profilePictureUrl.set(null);
-            }
-          }
-        } else if (
-          untracked(() => this.createAssetFlow()) &&
-          selectedAsset !== null &&
-          untracked(() => this.sidebarStep()) === 1
-        ) {
-          this.onCancelAssetCreate();
-        } else {
-          this.createAssetFlow.set(false);
-          this.editAssetMode.set(false);
-          this.assetInfoUnits.set([]);
-        }
-      },
-      { allowSignalWrites: true, injector: this.injector },
-    );
-  }
-
   constructor(
     private readonly financialAssetsFacadeService: FinancialAssetsFacadeService,
     private financialAssetQuery: FinancialAssetsGQLService,
@@ -268,6 +210,79 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       console.log('Form status changed:', status);
       console.log('Form dirty status:', this.financialAssetsForm.dirty);
     });
+  }
+
+  public updateAssetAttachments(): void {
+    effect(
+      () => {
+        const selectedAsset = this.selectedAsset();
+        console.log('++ selectedAsset ++', selectedAsset);
+        console.log('++ computedRefObjectId ++', this.computedRefObjectId());
+
+        if (selectedAsset !== null && !this.createAssetFlow()) {
+          this.handleSelectedAsset(selectedAsset);
+        } else if (
+          untracked(() => this.createAssetFlow()) &&
+          selectedAsset !== null &&
+          untracked(() => this.sidebarStep()) === 1
+        ) {
+          this.onCancelAssetCreate();
+        } else {
+          this.resetAssetFlow();
+        }
+      },
+      { allowSignalWrites: true, injector: this.injector },
+    );
+  }
+
+  private handleSelectedAsset(selectedAsset: FinancialAssetGQL): void {
+    if (this.shouldCancelEditStep(selectedAsset)) {
+      this.onCancelEditStep(true);
+    } else {
+      this.previousAsset.set(selectedAsset);
+      this.setupFormWithSelectedAsset();
+    }
+
+    if (!this.shouldLoadInfoUnits(selectedAsset)) {
+      this.loadInfoUnits(selectedAsset.id);
+      this.loadProfilePicture(selectedAsset);
+    }
+  }
+
+  private shouldCancelEditStep(selectedAsset: FinancialAssetGQL): boolean {
+    return (
+      this.editAssetMode() &&
+      this.sidebarStep() === 1 &&
+      selectedAsset.id !== this.previousAsset()?.id &&
+      this.financialAssetsForm.dirty
+    );
+  }
+
+  private shouldLoadInfoUnits(selectedAsset: FinancialAssetGQL): boolean {
+    return (
+      this.editAssetMode() &&
+      this.sidebarStep() === 1 &&
+      this.financialAssetsForm.touched &&
+      this.previousAsset() &&
+      this.previousAsset().id !== selectedAsset.id
+    );
+  }
+
+  private loadProfilePicture(selectedAsset: FinancialAssetGQL): void {
+    if (selectedAsset.imageId !== 'null' && selectedAsset.imageId !== null) {
+      const filePreview = this.generalApiService.getFilePreviewUrl(selectedAsset.imageId);
+      filePreview.subscribe((file) => {
+        untracked(() => this.profilePictureUrl.set(file.fileURL));
+      });
+    } else {
+      this.profilePictureUrl.set(null);
+    }
+  }
+
+  private resetAssetFlow(): void {
+    this.createAssetFlow.set(false);
+    this.editAssetMode.set(false);
+    this.assetInfoUnits.set([]);
   }
 
   private loadInfoUnits(assetId: string): void {
@@ -492,151 +507,96 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.uploading.set(true);
     }
     if (this.selectedAsset() && this.editAssetMode()) {
-      console.log('Saving Assets');
-      this.financialAssetQuery
-        .updateStandardFinancialAsset(this.transformEditedAssetToFinancialAssetUpdateInput())
-        .subscribe({
-          next: (res) => {
-            const asset = res.data.updateFinancialAsset;
-            let uploadFilesObs: Observable<UploadFileData>[] = [];
-            if (this.documentsToUpload.length > 0) {
-              uploadFilesObs = this.uploadService.uploadFiles({
-                files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
-                infoUnitCreateDTO: {
-                  financialAssetId: Number(asset?.id),
-                  attachToFinancialAsset: true,
-                  refObjectId: Number(asset.unitId),
-                  category: Categories.IMPORTANT_DOCUMENT,
-                },
-              });
-            }
-
-            if (this.profilePicture) {
-              console.log('Uploading profile picture');
-              this.financialAssetsApiService
-                .uploadProfilePicture(this.profilePicture, Number(asset?.id), this.profilePictureName)
-                .subscribe({
-                  next: () => {
-                    console.log('Profile picture uploaded successfully');
-                    console.log('uploadFilesObs:', uploadFilesObs); // Add this line to log the contents of uploadFilesObs
-                    if (uploadFilesObs.length > 0) {
-                      forkJoin(uploadFilesObs).subscribe({
-                        next: () => {
-                          this.notificationService.open('financialAssets.createdSuccess1');
-                          console.log('Emitted!!! with profile picture and docs');
-                          this.uploading.set(false);
-                          if (this.infoUnitsToDelete().length > 0) {
-                            this.deleteDocuments().subscribe(() => {
-                              console.log('Documents deleted');
-                              this.savedAsset.emit({
-                                asset: { id: asset.id } as StandardFinancialAssetOutput,
-                                updateFinancialAssetsWithAttachments: true,
-                              });
-                              this.infoUnitsToDelete.set([]);
-                              this.previousAsset.set(null);
-                              this.incrementStep();
-                            });
-                          } else {
-                            this.savedAsset.emit({
-                              asset: { id: asset.id } as StandardFinancialAssetOutput,
-                              updateFinancialAssetsWithAttachments: true,
-                            });
-                            this.incrementStep();
-                          }
-                        },
-                        error: (err) => {
-                          console.error('Error in forkJoin uploadFilesObs:', err);
-                        },
-                      });
-                    } else {
-                      this.notificationService.open('financialAssets.createdSuccess1');
-                      console.log('Emitted!!! with profile picture');
-                      if (this.infoUnitsToDelete().length > 0) {
-                        this.deleteDocuments().subscribe(() => {
-                          console.log('Documents deleted');
-                          this.savedAsset.emit({
-                            asset: { id: asset.id } as StandardFinancialAssetOutput,
-                            updateFinancialAssetsWithAttachments: true,
-                          });
-                          this.infoUnitsToDelete.set([]);
-                          this.previousAsset.set(null);
-                          this.incrementStep();
-                        });
-                      } else {
-                        this.savedAsset.emit({
-                          asset: { id: asset.id } as StandardFinancialAssetOutput,
-                          updateFinancialAssetsWithAttachments: true,
-                        });
-                        this.incrementStep();
-                      }
-                    }
-                  },
-                  error: (err) => {
-                    console.error('Error in uploadProfilePicture:', err);
-                  },
-                });
-            } else if (!this.profilePicture && uploadFilesObs.length > 0) {
-              forkJoin(uploadFilesObs).subscribe({
-                next: () => {
-                  this.notificationService.open('financialAssets.createdSuccess1');
-                  console.log('Emitted, with Doc Attachments');
-                  this.uploading.set(false);
-                  if (this.infoUnitsToDelete().length > 0) {
-                    this.deleteDocuments().subscribe(() => {
-                      console.log('Documents deleted');
-                      this.savedAsset.emit({
-                        asset: { id: asset.id } as StandardFinancialAssetOutput,
-                        updateFinancialAssetsWithAttachments: true,
-                      });
-                      this.infoUnitsToDelete.set([]);
-                      this.incrementStep();
-                    });
-                  } else {
-                    this.savedAsset.emit({
-                      asset: { id: asset.id } as StandardFinancialAssetOutput,
-                      updateFinancialAssetsWithAttachments: true,
-                    });
-                    this.previousAsset.set(null);
-                    this.incrementStep();
-                  }
-                },
-                error: (err) => {
-                  console.error('Error in forkJoin uploadFilesObs:', err);
-                },
-              });
-            } else {
-              console.log('Emitted, without Attachments');
-              if (this.infoUnitsToDelete().length > 0) {
-                this.deleteDocuments().subscribe(() => {
-                  console.log('Documents deleted');
-                  this.savedAsset.emit({
-                    asset: { id: asset.id } as StandardFinancialAssetOutput,
-                    updateFinancialAssetsWithAttachments: false,
-                  });
-                  this.infoUnitsToDelete.set([]);
-                  this.incrementStep();
-                  this.clearFiles();
-                });
-              } else {
-                this.savedAsset.emit({
-                  asset: { id: asset.id } as StandardFinancialAssetOutput,
-                  updateFinancialAssetsWithAttachments: false,
-                });
-                this.incrementStep();
-                this.clearFiles();
-              }
-            }
-          },
-          error: (err) => {
-            console.error('Error in updateStandardFinancialAsset:', err);
-          },
-        });
+      this.saveEditedAsset();
     } else {
       this.createNewAsset();
     }
   }
 
-  public uploadDocuments(): Observable<UploadFileData>[] {
+  private saveEditedAsset(): void {
+    console.log('Saving Assets');
+    this.financialAssetQuery
+      .updateStandardFinancialAsset(this.transformEditedAssetToFinancialAssetUpdateInput())
+      .subscribe({
+        next: (res) => this.handleSaveSuccess(res.data.updateFinancialAsset),
+        error: (err) => console.error('Error in updateStandardFinancialAsset:', err),
+      });
+  }
+
+  private handleSaveSuccess(asset: FinancialAssetGQL): void {
+    let uploadFilesObs: Observable<UploadFileData>[] = [];
+    if (this.documentsToUpload.length > 0) {
+      uploadFilesObs = this.uploadService.uploadFiles({
+        files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
+        infoUnitCreateDTO: {
+          financialAssetId: Number(asset?.id),
+          attachToFinancialAsset: true,
+          refObjectId: Number(asset.unitId),
+          category: Categories.IMPORTANT_DOCUMENT,
+        },
+      });
+    }
+
+    if (this.profilePicture) {
+      this.uploadProfilePicture(asset, uploadFilesObs);
+    } else if (uploadFilesObs.length > 0) {
+      this.uploadDocuments(uploadFilesObs, asset);
+    } else {
+      this.emitSavedAsset(asset, false);
+    }
+  }
+
+  private uploadProfilePicture(
+    asset: StandardFinancialAssetOutput,
+    uploadFilesObs: Observable<UploadFileData>[],
+  ): void {
+    console.log('Uploading profile picture');
+    this.financialAssetsApiService
+      .uploadProfilePicture(this.profilePicture, Number(asset?.id), this.profilePictureName)
+      .subscribe({
+        next: () => this.handleProfilePictureUploadSuccess(uploadFilesObs, asset),
+        error: (err) => console.error('Error in uploadProfilePicture:', err),
+      });
+  }
+
+  private handleProfilePictureUploadSuccess(
+    uploadFilesObs: Observable<UploadFileData>[],
+    asset: StandardFinancialAssetOutput,
+  ): void {
+    if (uploadFilesObs.length > 0) {
+      forkJoin(uploadFilesObs).subscribe({
+        next: () => this.emitSavedAsset(asset, true),
+        error: (err) => console.error('Error in forkJoin uploadFilesObs:', err),
+      });
+    } else {
+      this.emitSavedAsset(asset, true);
+    }
+  }
+
+  private uploadDocuments(
+    uploadFilesObs: Observable<UploadFileData>[],
+    asset: StandardFinancialAssetOutput,
+  ): void {
+    forkJoin(uploadFilesObs).subscribe({
+      next: () => this.emitSavedAsset(asset, true),
+      error: (err) => console.error('Error in forkJoin uploadFilesObs:', err),
+    });
+  }
+
+  private emitSavedAsset(
+    asset: StandardFinancialAssetOutput,
+    updateFinancialAssetsWithAttachments: boolean,
+  ): void {
+    this.notificationService.open('financialAssets.createdSuccess1');
+    this.savedAsset.emit({
+      asset: { id: asset.id } as StandardFinancialAssetOutput,
+      updateFinancialAssetsWithAttachments,
+    });
+    this.incrementStep();
+    this.clearFiles();
+  }
+
+  public directUploadDocuments(): Observable<UploadFileData>[] {
     return this.uploadService.uploadFiles({
       files: this.documentsToUpload,
       infoUnitCreateDTO: {
@@ -714,99 +674,52 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         this.transformFormToStandardFinancialAsset(),
         this.selectedAssetType().type,
       )
-      .subscribe((res) => {
-        let savedAsset: StandardFinancialAssetOutput;
+      .subscribe((res) => this.handleCreateSuccess(res));
+  }
 
-        switch (this.selectedAssetType().type) {
-          case FinancialAssetTypeEnum.VEHICLE:
-            savedAsset = res.data.createFinancialAssetVehicle;
-            break;
-          case FinancialAssetTypeEnum.YACHT:
-            savedAsset = res.data.createFinancialAssetYacht;
-            break;
-          case FinancialAssetTypeEnum.JEWELRY:
-            savedAsset = res.data.createFinancialAssetJewelry;
-            break;
-          case FinancialAssetTypeEnum.PRECIOUS_METAL:
-            savedAsset = res.data.createFinancialAssetPreciousMetal;
-            break;
-          case FinancialAssetTypeEnum.ARTWORK:
-            savedAsset = res.data.createFinancialAssetArtwork;
-            break;
-          case FinancialAssetTypeEnum.OTHER:
-            savedAsset = res.data.createFinancialAssetOther;
-            break;
-          default:
-            throw new Error('Invalid asset type');
-        }
+  private handleCreateSuccess(res: any): void {
+    let savedAsset: StandardFinancialAssetOutput;
 
-        const uploadFilesObs = this.uploadService.uploadFiles({
-          files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
-          infoUnitCreateDTO: {
-            financialAssetId: Number(savedAsset?.id),
-            attachToFinancialAsset: true,
-            refObjectId: Number(this.financialAssetsForm.value.id),
-            category: Categories.IMPORTANT_DOCUMENT,
-          },
-        });
+    switch (this.selectedAssetType().type) {
+      case FinancialAssetTypeEnum.VEHICLE:
+        savedAsset = res.data.createFinancialAssetVehicle;
+        break;
+      case FinancialAssetTypeEnum.YACHT:
+        savedAsset = res.data.createFinancialAssetYacht;
+        break;
+      case FinancialAssetTypeEnum.JEWELRY:
+        savedAsset = res.data.createFinancialAssetJewelry;
+        break;
+      case FinancialAssetTypeEnum.PRECIOUS_METAL:
+        savedAsset = res.data.createFinancialAssetPreciousMetal;
+        break;
+      case FinancialAssetTypeEnum.ARTWORK:
+        savedAsset = res.data.createFinancialAssetArtwork;
+        break;
+      case FinancialAssetTypeEnum.OTHER:
+        savedAsset = res.data.createFinancialAssetOther;
+        break;
+      default:
+        throw new Error('Invalid asset type');
+    }
 
-        if (this.profilePicture) {
-          this.financialAssetsApiService
-            .uploadProfilePicture(this.profilePicture, Number(savedAsset?.id), this.profilePictureName)
-            .subscribe({
-              next: () => {
-                if (uploadFilesObs.length > 0) {
-                  forkJoin(uploadFilesObs).subscribe({
-                    next: () => {
-                      this.notificationService.open('financialAssets.createdSuccess1');
-                      this.uploading.set(false);
-                      this.savedAsset.emit({
-                        asset: { id: savedAsset.id } as StandardFinancialAssetOutput,
-                        updateFinancialAssetsWithAttachments: true,
-                      });
-                      this.incrementStep();
-                    },
-                    error: (err) => {
-                      console.error('Error in forkJoin uploadFilesObs:', err);
-                    },
-                  });
-                } else {
-                  this.notificationService.open('financialAssets.createdSuccess1');
-                  this.savedAsset.emit({
-                    asset: { id: savedAsset.id } as StandardFinancialAssetOutput,
-                    updateFinancialAssetsWithAttachments: true,
-                  });
-                  this.incrementStep();
-                }
-              },
-              error: (err) => {
-                console.error('Error in uploadProfilePicture:', err);
-              },
-            });
-        } else if (uploadFilesObs.length > 0) {
-          forkJoin(uploadFilesObs).subscribe({
-            next: () => {
-              this.notificationService.open('financialAssets.createdSuccess1');
-              this.uploading.set(false);
-              this.savedAsset.emit({
-                asset: { id: savedAsset.id } as StandardFinancialAssetOutput,
-                updateFinancialAssetsWithAttachments: true,
-              });
-              this.incrementStep();
-            },
-            error: (err) => {
-              console.error('Error in forkJoin uploadFilesObs:', err);
-            },
-          });
-        } else {
-          this.notificationService.open('financialAssets.createdSuccess1');
-          this.savedAsset.emit({
-            asset: { id: savedAsset.id } as StandardFinancialAssetOutput,
-            updateFinancialAssetsWithAttachments: true,
-          });
-          this.incrementStep();
-        }
-      });
+    const uploadFilesObs = this.uploadService.uploadFiles({
+      files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
+      infoUnitCreateDTO: {
+        financialAssetId: Number(savedAsset?.id),
+        attachToFinancialAsset: true,
+        refObjectId: Number(this.financialAssetsForm.value.id),
+        category: Categories.IMPORTANT_DOCUMENT,
+      },
+    });
+
+    if (this.profilePicture) {
+      this.uploadProfilePicture(savedAsset, uploadFilesObs);
+    } else if (uploadFilesObs.length > 0) {
+      this.uploadDocuments(uploadFilesObs, savedAsset);
+    } else {
+      this.emitSavedAsset(savedAsset, true);
+    }
   }
 
   public onClose(): void {
