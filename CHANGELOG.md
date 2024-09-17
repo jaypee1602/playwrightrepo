@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.43.2] - 2024-09-16
+### Fixed
+- fix: edit report returns invalid download url [WEB-857]
+- fix: permission error on unit creation [WEB-856]
+- revert: bank accounts should only be shown after SYNCED event [WEB-829]
+
+
 ## [3.43.1] - 2024-09-13
 ### Fixed
 - fix: bank accounts should only be shown after SYNCED event [WEB-829]
