@@ -7,6 +7,10 @@
     <ul class="bank-account-widget">
       <ng-container *ngFor="let bank of bankData" >
       <li *ngIf="bank.display"
+          [routerLink]="bank.type === BankAccountType.SECURITY ? ['/',routesList.bankAccounting, routesList.depot] : null"
+          class="can-route"
+          [queryParams]="{tab: bank.id}"
+          [class.can-route] = "bank.type === BankAccountType.SECURITY"
           [class.two-bank] = "bankData?.length > 1">
         <div class="bank-info">
           <span class="bank-acc-name">{{bank.aliasName ? bank.aliasName : bank.name}}</span>
