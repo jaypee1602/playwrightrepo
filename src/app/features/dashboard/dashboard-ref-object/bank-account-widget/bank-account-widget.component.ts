@@ -4,7 +4,7 @@ import { routesList } from '@app/shared/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { Store } from '@ngrx/store';
-import { State, BankAccount } from '@app/shared/models';
+import { State, BankAccount, BankAccountType } from '@app/shared/models';
 import { ActivatedRoute } from '@angular/router';
 
 interface BankAccountPagination extends BankAccount {
@@ -23,6 +23,8 @@ export class BankAccountWidgetComponent {
   bankData: BankAccountPagination[] = [];
 
   totalBalance: number;
+
+  protected readonly BankAccountType = BankAccountType;
 
   constructor(
     private store: Store<State>,
