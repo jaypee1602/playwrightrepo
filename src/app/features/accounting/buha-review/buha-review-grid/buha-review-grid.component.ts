@@ -58,7 +58,9 @@ export class BuhaReviewGridComponent {
       const keysList = mappedList.map((item) => item.key);
 
       this._datesList = mappedList;
-      this.displayedColumns = this.hideNames ? [...keysList] : ['accountNumber', 'name', ...keysList];
+      this.displayedColumns = this.hideNames
+        ? [...keysList]
+        : ['accountNumber', 'name', 'obValue', 'yearEndBalance', ...keysList];
       this.processTotals();
     }
   }
@@ -73,7 +75,12 @@ export class BuhaReviewGridComponent {
           const targetObject =
             index > -1
               ? { ...this.valuesList[index] }
-              : { name: total.displayName, accountNumber: total.accountNumber };
+              : {
+                  name: total.displayName,
+                  accountNumber: total.accountNumber,
+                  obValue: total.obValue,
+                  yearEndBalance: total.yearEndBalance,
+                };
           targetObject[listItem.monthKey] = total.monthlyAmounts[listItem.monthKey];
           if (index > -1) {
             this.valuesList[index] = targetObject;

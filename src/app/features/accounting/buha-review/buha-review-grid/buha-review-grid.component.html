@@ -13,7 +13,23 @@
   <ng-container matColumnDef="name">
     <th mat-header-cell id="name" *matHeaderCellDef>
     </th>
-    <td mat-cell *matCellDef="let element" style="width: 20%"> {{element?.name}} </td>
+    <td mat-cell *matCellDef="let element" style="width: 15%"> {{element?.name}} </td>
+  </ng-container>
+
+  <!-- Total Amount Column -->
+  <ng-container matColumnDef="obValue">
+    <th mat-header-cell id="obValue" *matHeaderCellDef>
+      <span translate>views.buhaReview.obValue</span>
+    </th>
+    <td mat-cell *matCellDef="let element" style="width: 5%"> {{ element?.obValue | localizedCurrency }} </td>
+  </ng-container>
+
+  <!-- Year End Balance Column -->
+  <ng-container matColumnDef="yearEndBalance">
+    <th mat-header-cell id="yearEndBalance" *matHeaderCellDef>
+      <span translate>views.buhaReview.yearEndBalance</span>
+    </th>
+    <td mat-cell *matCellDef="let element" style="width: 5%"> {{ element?.yearEndBalance  | localizedCurrency }} </td>
   </ng-container>
 
   <!-- Balance Columns -->
