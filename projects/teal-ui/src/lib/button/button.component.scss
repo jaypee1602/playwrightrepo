@@ -147,3 +147,19 @@
     }
   }
 }
+
+.ng18-button, .ng18-button:hover {
+  padding: 8px 12px;
+  width: fit-content;
+  border-color: #04403d;
+  border-radius: 8px;
+  float: right;
+  cursor: pointer;
+  &_text {
+    color: #04403d;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+  }
+}

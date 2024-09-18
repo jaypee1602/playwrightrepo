@@ -57,6 +57,8 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Output() selectRefObject = new EventEmitter<RefObject>();
 
+  @Output() selectRefObjectProgramatically = new EventEmitter<RefObject>();
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
@@ -125,10 +127,7 @@ export class RefObjectSelectContainer implements OnInit {
           this.onSelectRefObject(refObject);
         } else {
           const oldId = this._selectedId;
-          this.setRefObjectId(null);
-          setTimeout(() => {
-            this.setRefObjectId(oldId);
-          }, 0);
+          this.setRefObjectId(oldId);
         }
       } else {
         this.setRefObjectId(refObject.id);
@@ -156,13 +155,11 @@ export class RefObjectSelectContainer implements OnInit {
         ? +this._selectedId
         : +this.storeService.getPersisted(this.storedRefObjectKey);
       const targetRefObject = this._refObjects.find((refObject) => refObject.id === targetId);
+      console.log('selected ID in Container', this._selectedId);
 
       if (targetRefObject) {
-        setTimeout(() => {
-          this.setRefObjectId(targetRefObject.id);
-          // no need to emit select event if selected id already provided
-          this.selectRefObject.emit(targetRefObject);
-        }, 20);
+        this.setRefObjectId(targetRefObject.id);
+        this.selectRefObjectProgramatically.emit(targetRefObject);
       } else {
         this.selectDefaultRefObject();
       }

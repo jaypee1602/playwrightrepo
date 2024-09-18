@@ -50,9 +50,11 @@
                     <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
                     <h6>{{ computedAssetType()?.label }}</h6>
                 </div>
-                <button mat-icon-button class="btn icon-only" [matMenuTriggerFor]="menu">
-                    <i class="mi-options-vertical"></i>
-                </button>
+                @if (!createAssetFlow()) {
+                    <button mat-icon-button class="btn icon-only" [matMenuTriggerFor]="menu">
+                        <i class="mi-options-vertical"></i>
+                    </button>
+                }
                 <mat-menu #menu="matMenu">
                     <button mat-menu-item (click)="onArchiveAsset()">
                       <mat-icon>archive</mat-icon>
@@ -79,7 +81,8 @@
                         [isEmptyValue]="false"
                         title="{{'financialAssets.assignTo' | translate}}*"
                         [selectedId]="computedRefObjectId()"
-                        (selectRefObject)="onSelectRefObject($event?.id)">
+                        (selectRefObject)="onSelectRefObject($event?.id)"
+                        (selectRefObjectProgramatically)="onSelectRefObjectProgramatically($event?.id)">
                     </do-ref-object-select-container>
                 </div>
                 <div class="acquisition-details">
