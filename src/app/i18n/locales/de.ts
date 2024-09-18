@@ -803,6 +803,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         totalsBooking: 'Gesamtbeträge für Buchungskategorien',
       },
+      obValue: 'OB Value',
+      yearEndBalance: 'Year-End Balance',
     },
     positionsSides: {
       debit: 'Soll',

@@ -27,6 +27,8 @@ export interface TotalsDescriptor {
   children?: TotalsDescriptor[];
   displayName?: string; // added for handling unique name
   position?: number;
+  obValue?: number,
+  yearEndBalance?: number;
 }
 
 export type AccountAmountType =
@@ -49,6 +51,8 @@ export interface AccountTotalsDescriptor {
   displayName?: string; // added for handling unique name
   position?: number;
   overdueAmount?: number;
+  obValue?: number,
+  yearEndBalance?: number;
 }
 
 export enum NodeTypeIds {

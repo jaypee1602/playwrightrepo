@@ -791,6 +791,8 @@ finances, and accounting straight away.`,
       ariaLabels: {
         totalsBooking: 'Total amounts for booking categories',
       },
+      obValue: 'OB Value',
+      yearEndBalance: 'Year-End Balance',
     },
     positionsSides: {
       debit: 'Debit',
