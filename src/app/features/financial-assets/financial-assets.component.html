@@ -10,42 +10,44 @@
       <mat-tab *ngFor="let asset of financialAssetTabs" [label]="asset.label"></mat-tab>
     </mat-tab-group>
 
-    <ng-container *ngIf="!(isLoadingFinancialAssets$ | async); else loader">
-      <ng-container *ngIf="(financialAssets$ | async) as financialAssets;">
-
-        <div *ngIf="financialAssets.length; else noAssets"
+    @if (!isLoadingFinancialAssets()) {
+      @if (financialAssets().length) {
+        <div
           class="financial-assets-cards"
-          [ngClass]="{'apply-custom-grid-for-3-items': financialAssets.length === 3, 'apply-custom-grid-for-few-items': financialAssets.length < 3}"
+          [ngClass]="
+            {
+              'apply-custom-grid-for-3-items': financialAssets().length === 3,
+              'apply-custom-grid-for-few-items': financialAssets().length < 3
+            }
+          "
         >
-          <do-financial-assets-card
-            *ngFor="let asset of financialAssets; trackBy: financialAssetTrackBy"
+        @for (asset of financialAssets(); track asset.id) {
+          <do-financial-assets-dashboard-card
             [financialAsset]="asset"
-            [isSelected]="activeFinancialAsset?.id === asset.id"
+            [isSelected]="activeFinancialAsset()?.id === asset.id"
             (selectAsset)="selectAsset($event)"
             (archiveAttempt)="archiveFinancialAsset($event)"
-          ></do-financial-assets-card>
+            ></do-financial-assets-dashboard-card>
+          }
         </div>
-
-        <ng-template #noAssets>
-          <h2 class="no-assets-title" translate>
-            financialAssets.emptyAssetsMessage
-          </h2>
-        </ng-template>
-      </ng-container>
-    </ng-container>
-
-    <ng-template #loader>
+      } @else {
+        <div class="no-assets-wrapper">
+          <img src="assets/images/financial-assets/EMPTY.png" alt="no-assets" />
+        </div>
+      }
+    } @else {
       <div class="loader-wrapper">
         <mat-spinner [diameter]="40"></mat-spinner>
       </div>
-    </ng-template>
+    }
   </div>
 
-  <do-financial-assets-sidebar
-    *ngIf="!isArchivePage"
-    [activeFinancialAsset]="getActiveFinancialAsset()"
-    (clearSelectAsset)="selectAsset()"
-    (archiveAttempt)="archiveFinancialAsset($event)"
-  ></do-financial-assets-sidebar>
+  <do-financial-assets-sidebar-ng
+    (savedAsset)="selectSavedAsset($event)"
+    (selectPreviousAsset)="selectAsset($event)"
+    (archivedAsset)="reloadOnArchive()"
+    [selectedAsset]="activeFinancialAsset()"
+    (clearSelectAsset)="selectAsset(null)"
+  ></do-financial-assets-sidebar-ng>
 </div>
 

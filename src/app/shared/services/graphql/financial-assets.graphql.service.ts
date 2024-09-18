@@ -1,9 +1,31 @@
 import { Injectable } from '@angular/core';
-import { Apollo } from 'apollo-angular';
-import { FINANCIAL_ASSETS } from '@app/shared/grapql/financial-assets.query';
+import { Apollo, MutationResult, QueryRef, TypedDocumentNode } from 'apollo-angular';
 import { Observable } from 'rxjs';
-import { FinancialAssetConnection } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { map } from 'rxjs/operators';
+import {
+  GET_FINANCIAL_ASSETS,
+  GET_FINANCIAL_ASSET,
+  CREATE_FINANCIAL_ASSET_VEHICLE,
+  CREATE_FINANCIAL_ASSET_YACHT,
+  CREATE_FINANCIAL_ASSET_REAL_ESTATE,
+  CREATE_FINANCIAL_ASSET_PRECIOUS_METAL,
+  CREATE_FINANCIAL_ASSET_ARTWORK,
+  CREATE_FINANCIAL_ASSET_JEWELRY,
+  CREATE_FINANCIAL_ASSET_OTHER,
+  UPDATE_FINANCIAL_ASSET,
+  ARCHIVE_FINANCIAL_ASSET,
+} from '@app/shared/grapql/financial-assets.query';
+import { FinancialAsset, FinancialAssetTypeEnum } from '@app/shared/models';
+import {
+  FinancialAssetConnection,
+  FinancialAssetSearchInput,
+  StandardFinancialAsset,
+  FinancialAssetCreateResponse,
+  FinancialAssetUpdateInput,
+  FinancialAssetUpdateResponse,
+  FinancialAssetArchiveInput,
+  FinancialAssetArchiveResponse,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
   providedIn: 'root',
@@ -11,19 +33,82 @@ import { map } from 'rxjs/operators';
 export class FinancialAssetsGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  public getFinancialAssets(params): Observable<FinancialAssetConnection> {
+  getFinancialAssets(
+    searchInput: FinancialAssetSearchInput,
+  ): QueryRef<{ financialAssets: FinancialAssetConnection }> {
+    return this.apollo.watchQuery<{
+      financialAssets: FinancialAssetConnection;
+    }>({
+      useInitialLoading: true,
+      errorPolicy: 'ignore',
+      fetchPolicy: 'no-cache',
+      query: GET_FINANCIAL_ASSETS,
+      variables: { searchInput },
+    });
+  }
+
+  createStandardFinancialAsset<T extends FinancialAssetTypeEnum>(
+    asset: StandardFinancialAsset,
+    assetTypeEnum: T,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<T>>> {
+    let mutation: TypedDocumentNode<FinancialAssetCreateResponse<T>, { input: StandardFinancialAsset }>;
+
+    switch (assetTypeEnum) {
+      case FinancialAssetTypeEnum.VEHICLE:
+        mutation = CREATE_FINANCIAL_ASSET_VEHICLE;
+        break;
+      case FinancialAssetTypeEnum.YACHT:
+        mutation = CREATE_FINANCIAL_ASSET_YACHT;
+        break;
+      case FinancialAssetTypeEnum.JEWELRY:
+        mutation = CREATE_FINANCIAL_ASSET_JEWELRY;
+        break;
+      case FinancialAssetTypeEnum.ARTWORK:
+        mutation = CREATE_FINANCIAL_ASSET_ARTWORK;
+        break;
+      case FinancialAssetTypeEnum.PRECIOUS_METAL:
+        mutation = CREATE_FINANCIAL_ASSET_PRECIOUS_METAL;
+        break;
+      case FinancialAssetTypeEnum.REAL_ESTATE:
+        mutation = CREATE_FINANCIAL_ASSET_REAL_ESTATE;
+        break;
+      case FinancialAssetTypeEnum.OTHER:
+        mutation = CREATE_FINANCIAL_ASSET_OTHER;
+        break;
+      default:
+        throw new Error('Invalid asset type');
+    }
+
+    return this.apollo.mutate<FinancialAssetCreateResponse<T>>({
+      mutation,
+      variables: { input: asset },
+    });
+  }
+
+  updateStandardFinancialAsset(
+    asset: FinancialAssetUpdateInput,
+  ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
+    return this.apollo.mutate<FinancialAssetUpdateResponse>({
+      mutation: UPDATE_FINANCIAL_ASSET,
+      variables: { input: asset },
+    });
+  }
+
+  getFinancialAsset(id: number): Observable<FinancialAsset> {
     return this.apollo
-      .watchQuery<{
-        financialAssets: FinancialAssetConnection;
-      }>({
-        useInitialLoading: true,
-        errorPolicy: 'ignore',
-        fetchPolicy: 'no-cache',
-        query: FINANCIAL_ASSETS,
-        variables: {
-          searchInput: { ...params },
-        },
+      .watchQuery({
+        query: GET_FINANCIAL_ASSET,
+        variables: { id },
       })
-      .valueChanges.pipe(map((result) => result.data?.financialAssets));
+      .valueChanges.pipe(map((result: any) => result.data.financialAsset));
+  }
+
+  archiveFinancialAsset(
+    input: FinancialAssetArchiveInput,
+  ): Observable<MutationResult<FinancialAssetArchiveResponse>> {
+    return this.apollo.mutate<FinancialAssetArchiveResponse>({
+      mutation: ARCHIVE_FINANCIAL_ASSET,
+      variables: { input },
+    });
   }
 }

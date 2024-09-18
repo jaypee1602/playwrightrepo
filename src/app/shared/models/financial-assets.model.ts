@@ -14,6 +14,7 @@ export interface FinancialAsset {
   description?: string;
   archived?: boolean;
   imageURL?: string;
+  imageId?: string;
   attachedInformationUnits?: AttachedInformationUnit[];
 }
 
@@ -41,6 +42,12 @@ export enum FinancialAssetTypeEnum {
   OTHER = 'OTHER',
   REAL_ESTATE = 'REAL_ESTATE',
 }
+
+export type FinancialAssetTypeObject = {
+  type: FinancialAssetTypeEnum;
+  label: string;
+  image: string;
+};
 
 export type FinancialAssetType =
   | 'VEHICLE'

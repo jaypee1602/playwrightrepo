@@ -1251,6 +1251,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     purchaseDate: 'Kaufdatum',
     addPurchaseDate: 'Kaufdatum hinzufügen',
     description: 'Beschreibung',
+    addAsset: 'Vermögenswert anlegen',
+    addAssetDescription: 'Wählen Sie eine Kategorie für Ihren Vermögenswert aus:',
   },
   settings: {
     ariaLabels: {

@@ -30,6 +30,10 @@ export class FinancialAssetsApiService {
     fd.append('source', 'WEB_UPLOAD');
     fd.append('image', file, name);
 
+    Array.from((fd as any).entries() as [string, any][]).forEach((pair) => {
+      console.log(`${pair[0]}: ${pair[1]}`);
+    });
+
     return this.http
       .put(`${environment.api().financialAssetsApi}/${financialAssetId}/upload-image`, fd)
       .pipe(shareReplay(1));

@@ -1,0 +1,20 @@
+<h1 mat-dialog-title translate>Möchten Sie die Änderungen verwerfen?</h1>
+<div mat-dialog-actions>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    (buttonClickHandler)="onLeave(false)"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+    class="save-btn"
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'Änderungen verwerfen'"
+    (buttonClickHandler)="onLeave(true)">
+ </teal-button>
+</div>
