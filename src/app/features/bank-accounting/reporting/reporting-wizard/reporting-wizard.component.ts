@@ -323,6 +323,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   private getFinancialAssets() {
     this.financialAssetsGraphqlService
       .getFinancialAssets({
+        archived: false,
         pageContext: {
           cursor: null,
           pageType: PageType.Next,

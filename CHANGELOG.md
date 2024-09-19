@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.43.3] - 2024-09-19
 ### Fixed
 - fix: unit (Person) name not visible in config flow table for reports [WEB-862]
+- fix: hide archived fin assets when creating reports [WEB-860]
 
 
 ## [3.43.2] - 2024-09-16
