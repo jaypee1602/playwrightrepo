@@ -1,3 +1,7 @@
+:host {
+  flex-direction: column;
+}
+
 .units-wrapper {
   padding: 0 8px 8px;
   width: 100%;
@@ -12,6 +16,7 @@
 }
 
 .general-name-wrapper {
+  cursor: pointer;
   padding-left: 16px;
   height: 48px;
   display: flex;
@@ -19,9 +24,9 @@
   border-bottom: 1px solid #D2D9D9;
   position: sticky;
   top: 0;
-  padding-top: 8px;
   background-color: white;
   z-index: 3;
+  margin: 0;
 
   &.single-select {
     padding-left: 40px;
@@ -29,6 +34,7 @@
 }
 
 .unit-name-wrapper {
+  cursor: pointer;
   padding-left: 16px;
   display: flex;
   align-items: center;
@@ -36,6 +42,7 @@
   width: 100%;
   border-bottom: 1px solid #D2D9D9;
   padding-top: 3px;
+  margin: 0;
 
   &.single-select {
     padding-left: 0;
