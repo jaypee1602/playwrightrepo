@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.43.4] - 2024-09-20
 ### Fixed
 - fix: bank import redirect url issue [WEB-876]
+- fix: workflow not showing edit forms on the right [WEB-877]
 
 
 ## [3.43.3] - 2024-09-19
