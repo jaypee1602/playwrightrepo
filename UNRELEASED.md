@@ -11,6 +11,7 @@
 - feat(WEB-854): append required query param [fix-bank-import]
 - feat: susa: show sum per column [WEB-793]
 - fix: reporting page ui fixes [WEB-867]
+- fix: workflow not showing edit forms on the right [WEB-877]
 
 ### Dependency updates
 - update: npm packages [develop-deps-update-after-release-v3.42.0]
