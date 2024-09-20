@@ -1,7 +1,3 @@
-:host {
-  margin: 32px 0;
-}
-
 .units-wrapper {
   padding: 0 8px 8px;
   width: 100%;
@@ -11,6 +7,7 @@
   overflow: auto;
   background-color: white;
   margin-bottom: 12px;
+  max-width: 738px;
 }
 
 .general-name-wrapper {
@@ -72,7 +69,7 @@
   align-items: center;
   gap: 4px;
 
-  & > i {
+  &>i {
     font-size: 18px;
     width: 20px;
     height: 20px;
@@ -97,9 +94,15 @@
 
 .unit-name-wrapper.error {
   ::ng-deep {
-    .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background {
+    .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background {
       border-color: #E60000 !important;
       background-color: #E60000 !important;
     }
+  }
+}
+
+::ng-deep {
+  .mat-mdc-checkbox .mdc-form-field>label {
+    margin-bottom: 0;
   }
 }
