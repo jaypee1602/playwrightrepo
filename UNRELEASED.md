@@ -9,9 +9,8 @@
 - fix: matching: display of remaining amounts in partial payments [WEB-816]
 - feat: susa: split table into multiple tabs/categories [WEB-791]
 - feat(WEB-854): append required query param [fix-bank-import]
-- fix: unit (Person) name not visible in config flow table for reports [WEB-862]
-- feat: hide archived fin assets when creating reports [WEB-860]
 - feat: susa: show sum per column [WEB-793]
+- fix: reporting page ui fixes [WEB-867]
 
 ### Dependency updates
 - update: npm packages [develop-deps-update-after-release-v3.42.0]

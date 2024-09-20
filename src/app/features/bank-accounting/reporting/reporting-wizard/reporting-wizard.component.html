@@ -2,9 +2,8 @@
   <h3 mat-dialog-title class="dialog-title">{{ getWizardTitleName() }}</h3>
   <i class="close-dialog-btn mi-close" (click)="closeModal()"></i>
 </div>
-
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Initial">
-  <app-reporting-initial-page></app-reporting-initial-page>
+  <app-reporting-initial-page class="reporting-wizard-content"></app-reporting-initial-page>
   <div class="buttons-wrapper">
     <button class="btn btn--secondary small-border-radius" translate mat-dialog-close>
       views.reporting.wizard.cancel
@@ -16,7 +15,7 @@
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Type">
-  <app-reporting-report-type #reportTypeComponent></app-reporting-report-type>
+  <app-reporting-report-type class="reporting-wizard-content" #reportTypeComponent></app-reporting-report-type>
   <div class="buttons-wrapper">
     <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
       views.reporting.wizard.back
@@ -28,7 +27,7 @@
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Name">
-  <app-reporting-report-name #reportNameComponent
+  <app-reporting-report-name class="reporting-wizard-content" #reportNameComponent
     [wealthReportForEdit]="wealthReportForEdit()"></app-reporting-report-name>
   <div class="buttons-wrapper">
     @if(!hideBackButtonForEdit) {
@@ -45,27 +44,33 @@
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Stepper">
   <app-reporting-stepper-progressbar #stepper [isEdit]="editableWealthReport?.id && !unitsFormChanged">
     <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
-      <app-reporting-units #reportingUnitsComponent [reportTypeMultiple]="reportTypeMultiple()"
-        [wealthReportForEdit]="wealthReportForEdit()" [refObjects]="refObjects()"></app-reporting-units>
+      <app-reporting-units class="reporting-wizard-stepper-content" #reportingUnitsComponent
+        [reportTypeMultiple]="reportTypeMultiple()" [wealthReportForEdit]="wealthReportForEdit()"
+        [refObjects]="refObjects()"></app-reporting-units>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-      <app-reporting-cash #reportingCashComponent [wealthReportForEdit]="wealthReportForEdit()"
+      <app-reporting-cash class="reporting-wizard-stepper-content" #reportingCashComponent
+        [wealthReportForEdit]="wealthReportForEdit()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-cash>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-      <app-reporting-securities #reportingSecuritiesComponent [wealthReportForEdit]="wealthReportForEdit()"
+      <app-reporting-securities class="reporting-wizard-stepper-content" #reportingSecuritiesComponent
+        [wealthReportForEdit]="wealthReportForEdit()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-securities>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-      <app-reporting-real-estate #reportingRealEstateComponent [wealthReportForEdit]="wealthReportForEdit()"
+      <app-reporting-real-estate class="reporting-wizard-stepper-content" #reportingRealEstateComponent
+        [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-real-estate>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-      <app-reporting-assets #reportingAssetsComponent [wealthReportForEdit]="wealthReportForEdit()"
+      <app-reporting-assets class="reporting-wizard-stepper-content" #reportingAssetsComponent
+        [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-assets>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-      <app-reporting-liabilities #reportingLiabilitiesComponent [wealthReportForEdit]="wealthReportForEdit()"
+      <app-reporting-liabilities class="reporting-wizard-stepper-content" #reportingLiabilitiesComponent
+        [wealthReportForEdit]="wealthReportForEdit()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-liabilities>
     </cdk-step>
   </app-reporting-stepper-progressbar>
@@ -74,19 +79,15 @@
     <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
       views.reporting.wizard.back
     </button>
-    <button
-      class="btn btn--primary small-border-radius"
-      translate
-      [disabled]="(!selectedUnits()?.length || reportSaving())"
-      (click)="nextStep()"
-    >
+    <button class="btn btn--primary small-border-radius" translate
+      [disabled]="(!selectedUnits()?.length || reportSaving())" (click)="nextStep()">
       @if(reportSaving()) {
-        <mat-spinner diameter="20"></mat-spinner>
-        <span translate>views.reporting.wizard.saving</span>
+      <mat-spinner diameter="20"></mat-spinner>
+      <span translate>views.reporting.wizard.saving</span>
       } @else if (stepper?.selectedIndex === stepper?.steps?.length - 1) {
-        <span translate>views.reporting.wizard.save</span>
+      <span translate>views.reporting.wizard.save</span>
       } @else {
-        <span translate>views.reporting.wizard.next</span>
+      <span translate>views.reporting.wizard.next</span>
       }
     </button>
   </div>
