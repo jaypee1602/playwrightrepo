@@ -145,7 +145,10 @@ export class FormWizardComponent implements OnInit, AfterViewInit {
         next: (refObject: RefObject) => {
           this.refObjectService.load();
           this.formWizardService.saveWizardRefObject(refObject);
-          this.userService.getUserRights();
+          const timeoutRef = setTimeout(() => {
+            this.userService.getUserRights();
+            clearTimeout(timeoutRef);
+          }, 1000);
           this.stepper?.next();
         },
       });
