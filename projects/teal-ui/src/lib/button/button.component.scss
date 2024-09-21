@@ -155,11 +155,25 @@
   border-radius: 8px;
   float: right;
   cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  
   &_text {
     color: #04403d;
     font-size: 14px;
     font-weight: 500;
     line-height: 24px;
     letter-spacing: 0.1px;
+  }
+
+  &.ghost {
+    border: none;
+    background: transparent;
+    color: var(--color-primary-teal-850, #04403D);
+  }
+
+  &:disabled {
+    border: 1.5px solid var(--color-other-disabled-background, #F0F2F2);
+    background: var(--color-other-disabled-background, #F0F2F2);
+    color: var(--color-other-disabled-text, #788282);
   }
 }

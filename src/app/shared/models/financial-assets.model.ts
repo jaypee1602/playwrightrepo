@@ -41,6 +41,9 @@ export enum FinancialAssetTypeEnum {
   ARTWORK = 'ARTWORK',
   OTHER = 'OTHER',
   REAL_ESTATE = 'REAL_ESTATE',
+  LOAN = 'LOAN',
+  BANK_ACCOUNT = 'BANK_ACCOUNT',
+  INVESTMENT_ACCOUNT = 'INVESTMENT_ACCOUNT',
 }
 
 export type FinancialAssetTypeObject = {
@@ -56,7 +59,10 @@ export type FinancialAssetType =
   | 'PRECIOUS_METAL'
   | 'ARTWORK'
   | 'OTHER'
-  | 'REAL_ESTATE';
+  | 'REAL_ESTATE'
+  | 'LOAN'
+  | 'BANK_ACCOUNT'
+  | 'INVESTMENT_ACCOUNT';
 
 export enum FinancialAssetLanguageEnum {
   VEHICLE = 'financialAssets.vehicle',
@@ -66,6 +72,9 @@ export enum FinancialAssetLanguageEnum {
   ARTWORK = 'financialAssets.artwork',
   OTHER = 'financialAssets.otherAsset',
   REAL_ESTATE = 'financialAssets.realEstate',
+  LOAN = 'financialAssets.loan',
+  BANK_ACCOUNT = 'financialAssets.bankAccount',
+  INVESTMENT_ACCOUNT = 'financialAssets.investmentAccount',
 }
 
 export interface FinancialAssetsBatchIds {

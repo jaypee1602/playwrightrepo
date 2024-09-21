@@ -21,6 +21,7 @@
 
         &.view-asset-mode {
             gap: 24px;
+            height: calc(100% - 60.4px);
 
             .edit-asset-body {
                 .asset-details {
@@ -90,8 +91,7 @@
                 display: flex;
                 border-radius: 8px;
                 &.no-image {
-                    height: 191.33px;
-                    flex-direction: column;
+                    min-height: 190.217px;
                     justify-content: center;
                     align-items: center;
                     background-color: var(--color-accent-teal-grey-teal-grey-50, #F5F7F7);
@@ -202,26 +202,32 @@
                 .documents-container {
                     display: flex;
                     flex-direction: column;
-                    gap: 16px;
+                    gap: 24px;
 
-                    .uploaded-documents {
+                    .documents-view {
                         display: flex;
                         flex-direction: column;
-                        gap: 8px;
-                    }
+                        gap: 16px;
 
-                    .single-document {
-                        .document-info {
+                        .uploaded-documents {
                             display: flex;
-                            align-items: center;
-                            gap: 4px;
-                            font-family: "EuclidSquareRegularWebS", sans-serif;
-                            font-size: 14px;
-                            font-style: normal;
-                            font-weight: 400;
-                            line-height: 20px; /* 142.857% */
-                            letter-spacing: 0.1px;
-                        }
+                            flex-direction: column;
+                            gap: 8px;
+
+                            .single-document {
+                                .document-info {
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 4px;
+                                    font-family: "EuclidSquareRegularWebS", sans-serif;
+                                    font-size: 14px;
+                                    font-style: normal;
+                                    font-weight: 400;
+                                    line-height: 20px; /* 142.857% */
+                                    letter-spacing: 0.1px;
+                                }
+                            }
+                            }
                     }
                 }
 
@@ -244,17 +250,18 @@
                   }
 
                 .upload-action {
-                    margin-top: 8px;
                     cursor: pointer;
                     display: flex;
                     height: 40px;
                     width: fit-content;
+                    border-radius: var(--radius-radius-8, 8px);
+                    border: 1.5px solid var(--color-primary-teal-850, #04403D);
                     padding: 0 16px;
                     justify-content: center;
                     align-items: center;
                     gap: 8px;
                     font-family: "EuclidSquareRegularWebS", sans-serif;
-                  
+                    transition: all 0.2s ease-in-out;
                     & > .upload-icon {
                       font-size: 24px;
                       line-height: 24px;
@@ -276,6 +283,10 @@
 
                     .upload-input {
                         display: none;
+                    }
+
+                    &:hover {
+                        background: var(--color-accent-teal-light-teal-light-50, #DDDFDF);
                     }
                 }
             }

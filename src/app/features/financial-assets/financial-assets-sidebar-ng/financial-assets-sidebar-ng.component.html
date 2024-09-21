@@ -1,5 +1,5 @@
 <form [formGroup]="financialAssetsForm" class="financial-assets-sidebar-wrapper">
-    @if (createAssetFlow() && sidebarStep() === 0) {
+    @if (createAssetMode() && sidebarStep() === 0) {
         <div class="select-asset-type sidesheet">
             <div class="select-asset-type-header">
                 <article class="step-description">
@@ -32,25 +32,31 @@
 
             <div class="footer">
                 <div class="actions">
-                    <button class="ng18-button btn--secondary medium" (click)="toggleCreateAssetFlow()" translate>
+                    <button class="ng18-button ghost btn--secondary medium" (click)="toggleCreateAssetFlow()" translate>
                         actions.cancel
                     </button>
+                    @if (createAssetMode()) {
+                    <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" (click)="createAssetStartEntry()" translate>
+                        actions.continue
+                    </button>
+                } @else {
                     <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" (click)="incrementStep()" translate>
                         actions.continue
                     </button>
+                }
                 </div>
             </div>
         </div>
     }
 
-    @if ((createAssetFlow() || editAssetMode()) && sidebarStep() === 1) {
+    @if ((createAssetMode() || editAssetMode()) && sidebarStep() === 1) {
         <div class="edit-asset-mode sidesheet no-padding">
             <div class="edit-asset-header">
                 <div class="asset-type-icon">
                     <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
                     <h6>{{ computedAssetType()?.label }}</h6>
                 </div>
-                @if (!createAssetFlow()) {
+                @if (!createAssetMode()) {
                     <button mat-icon-button class="btn icon-only" [matMenuTriggerFor]="menu">
                         <i class="mi-options-vertical"></i>
                     </button>
@@ -69,10 +75,17 @@
                         <mat-label><span translate>basicEntities.name</span>*</mat-label>
                         <input matInput formControlName="name">
                     </mat-form-field>
-                    <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                        <mat-label><span translate>basicEntities.location</span></mat-label>
-                        <input matInput formControlName="location" id="locationInput">
-                    </mat-form-field>
+                    @if (assetTypeCategory() === 'standard') {
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                            <mat-label><span translate>basicEntities.location</span></mat-label>
+                            <input matInput formControlName="location" id="locationInput">
+                        </mat-form-field>
+                    } @else {
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                            <mat-label><span translate>financialAssets.provider</span>*</mat-label>
+                            <input matInput formControlName="provider">
+                        </mat-form-field>
+                    }
                     <do-ref-object-select-container
                         floatLabel="auto"
                         [disabled]="selectedAsset"
@@ -86,27 +99,36 @@
                     </do-ref-object-select-container>
                 </div>
                 <div class="acquisition-details">
-                    <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                        <mat-label><span translate>financialAssets.purchasePriceEur</span>*</mat-label>
-                        <input matInput formControlName="acquisitionValue">
-                    </mat-form-field>
-                    <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                        <mat-label><span translate>financialAssets.marketValue</span></mat-label>
-                        <input matInput formControlName="marketValue">
-                    </mat-form-field>
-                    <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
-                        <mat-label><span translate>financialAssets.purchaseDate</span></mat-label>
-                        <input
-                          #acquisitionDate
-                          id="acquisitionDateInput"
-                          matInput
-                          [matDatepicker]="acquisitionDatePicker"
-                          formControlName="acquisitionDate"
-                          placeholder="tt.mm.jjjj"
-                          (dateChange)="onDateChange($event)">
-                        <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
-                        <mat-datepicker #acquisitionDatePicker></mat-datepicker>
-                    </mat-form-field>
+                    @if (assetTypeCategory() === 'standard') {
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                            <mat-label><span translate>financialAssets.purchasePriceEur</span>*</mat-label>
+                            <input matInput formControlName="acquisitionValue">
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                            <mat-label><span translate>financialAssets.marketValue</span></mat-label>
+                            <input matInput formControlName="marketValue">
+                        </mat-form-field>
+                        <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
+                            <mat-label><span translate>financialAssets.purchaseDate</span></mat-label>
+                            <input
+                            #acquisitionDate
+                            id="acquisitionDateInput"
+                            matInput
+                            [matDatepicker]="acquisitionDatePicker"
+                            formControlName="acquisitionDate"
+                            placeholder="tt.mm.jjjj"
+                            (dateChange)="onDateChange($event)">
+                            <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+                            <mat-datepicker #acquisitionDatePicker></mat-datepicker>
+                        </mat-form-field>
+                    } @else {
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                            <mat-label><span translate>{{ 
+                                selectedAssetType()?.type === 'INVESTMENT_ACCOUNT' ? 'financialAssets.portfolioValue' : 'financialAssets.saldo'
+                            }}</span></mat-label>
+                            <input matInput formControlName="marketValue">
+                        </mat-form-field>
+                    }
                 </div>
 
                 <div class="asset-attachments">
@@ -115,54 +137,56 @@
                         <textarea matInput formControlName="notes" placeholder="Notizen"></textarea>
                     </mat-form-field>
                     <div class="documents-container">
-                        <h6 translate>financialAssets.documents</h6>
-                        <!-- finAssetDocumentUpload start -->
-                        <div class="documents-upload">
-                            <div class="document-actions">
-                                @if (documentsToUpload?.length || assetInfoUnits().length) {  
-                                    <div class="uploaded-documents">
-                                        @for (document of documentsToUpload; track document.id) {
-                                            <div class="single-document">
-                                                <div class="document-info">
-                                                    <i 
-                                                        *ngIf="!uploading() && !isFileSizeOver(document.size, 50)" 
-                                                        class="mi-document document-icon">
-                                                    </i>
-                                                    <i 
-                                                        *ngIf="isFileSizeOver(document.size, 50)" 
-                                                        class="mi-circle-warning document-icon">
-                                                    </i>
-                                                    <mat-spinner 
-                                                        *ngIf="uploading() && !isFileSizeOver(document.size, 50)" 
-                                                        [diameter]="15">
-                                                    </mat-spinner>
-                                                    <span class="document-name">
-                                                        <span 
-                                                            *ngIf="isFileSizeOver(document.size, 50)" translate>
-                                                            financialAssets.fileOverSizeError
+                        <div class="documents-view">
+                            <h6 translate>financialAssets.documents</h6>
+                            <!-- finAssetDocumentUpload start -->
+                            @if (documentsToUpload?.length || assetInfoUnits().length) {   
+                                <div class="documents-upload">
+                                    <div class="document-actions">
+                                        <div class="uploaded-documents">
+                                            @for (document of documentsToUpload; track document.id) {
+                                                <div class="single-document">
+                                                    <div class="document-info">
+                                                        <i 
+                                                            *ngIf="!uploading() && !isFileSizeOver(document.size, 50)" 
+                                                            class="mi-document document-icon">
+                                                        </i>
+                                                        <i 
+                                                            *ngIf="isFileSizeOver(document.size, 50)" 
+                                                            class="mi-circle-warning document-icon">
+                                                        </i>
+                                                        <mat-spinner 
+                                                            *ngIf="uploading() && !isFileSizeOver(document.size, 50)" 
+                                                            [diameter]="15">
+                                                        </mat-spinner>
+                                                        <span class="document-name">
+                                                            <span 
+                                                                *ngIf="isFileSizeOver(document.size, 50)" translate>
+                                                                financialAssets.fileOverSizeError
+                                                            </span>
+                                                            <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
+                                                                {{ document.name }}
+                                                            <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
                                                         </span>
-                                                        <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
-                                                            {{ document.name }}
-                                                        <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
-                                                    </span>
+                                                    </div>
+                                                    <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+                                                    <span class="file-size-error-message"
+                                                        *ngIf="isFileSizeOver(document.size, 50)" translate>financialAssets.fileOverSizeMessage</span>
                                                 </div>
-                                                <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
-                                                <span class="file-size-error-message"
-                                                    *ngIf="isFileSizeOver(document.size, 50)" translate>financialAssets.fileOverSizeMessage</span>
-                                            </div>
-                                        }
-                                        @for (infoUnit of displayedExistingInfoUnits(); track infoUnit.id) {
-                                            <div class="single-document">
-                                                <div class="document-info">
-                                                    <i class="mi-document document-icon"></i>
-                                                    <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
-                                                    <i class="mi-close close-button" (click)="removeInfoUnit(infoUnit)"></i>
+                                            }
+                                            @for (infoUnit of displayedExistingInfoUnits(); track infoUnit.id) {
+                                                <div class="single-document">
+                                                    <div class="document-info">
+                                                        <i class="mi-document document-icon"></i>
+                                                        <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
+                                                        <i class="mi-close close-button" (click)="removeInfoUnit(infoUnit)"></i>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        }
+                                            }
+                                        </div>
                                     </div>
-                                }
-                            </div>
+                                </div>
+                            }
                         </div>
                         <div class="upload-action">
                             <i class="mi-add upload-icon"></i>
@@ -175,57 +199,62 @@
                                 [multiple]="true"
                                 [maxLength]="10"
                                 accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
-                                (change)="onSelectFiles($event.target.files)"/>
+                                (change)="onSelectFiles($event.target.files, false)"/>
                         </div>
                     </div>
                     <!-- finAssetDocumentUpload end -->
+                    @if(selectedAsset() && selectedAsset().imageUrl !== '' && !profilePictureDeleted() && !profilePictureChanged()) {
+                        <img [src]="selectedAsset()?.imageUrl" class="cropped-image" alt="DO24"/>
+                    } @else if (profilePictureUrl()) {
+                        <img [src]="profilePictureUrl()" class="cropped-image" alt="DO24"/>
+                    }
 
-                    <img *ngIf="profilePictureUrl() || selectedAsset()?.imageURL"
-                        [src]="profilePictureUrl() || selectedAsset()?.imageURL" class="cropped-image" alt="DO24"/>
-
-                    <ul  *ngIf="profilePictureUrl() || selectedAsset()?.imageURL" class="profile-actions">
-                        <li>
-                            <input
+                    @if (selectedAsset() && selectedAsset().imageUrl !== '' && !profilePictureDeleted()) {
+                        <ul class="profile-actions">
+                            <li>
+                                <input
+                                    type="file"
+                                    #fileDropRef
+                                    id="fileDropRef2"
+                                    [multiple]="false"
+                                    accept="image/*"
+                                    (change)="onSelectProfile($event.target.files, $event)"/>
+                                <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
+                            </li>
+                            <li (click)="deleteImage()">
+                                <i class="mi-delete"></i><span translate>financialAssets.clearPicture</span>
+                            </li>
+                        </ul>
+                    } @else {
+                        <div>
+                            <h6 translate class="documents-title">financialAssets.profilePicture</h6>
+                            <div class="upload-zone" dragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event.target.files, $event)">
+                              <input
                                 type="file"
                                 #fileDropRef
-                            id="fileDropRef2"
-                            [multiple]="false"
-                            accept="image/*"
-                            (change)="onSelectProfile($event.target.files, $event)"/>
-                            <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
-                        </li>
-                        <li (click)="deleteImage()">
-                          <i class="mi-delete"></i><span translate>financialAssets.clearPicture</span>
-                        </li>
-                    </ul>
-                    <div *ngIf="!(profilePictureUrl() || selectedAsset()?.imageURL)">
-                        <h6 translate class="documents-title">financialAssets.profilePicture</h6>
-                        <div class="upload-zone" dragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event)">
-                          <input
-                            type="file"
-                            #fileDropRef
-                            id="fileDropRef"
-                            [multiple]="false"
-                            accept="image/*"
-                            (change)="onSelectProfile($event.target.files, $event);"/>
-                        <div class="upload-profile-picture">
-                          <i class="mi-image"></i>
-                          <span translate>financialAssets.uploadProfilePicture</span>
-                          <p translate>financialAssets.suppoertedFormats</p>
+                                id="fileDropRef"
+                                [multiple]="false"
+                                accept="image/*"
+                                (change)="onSelectProfile($event.target.files, $event);"/>
+                              <div class="upload-profile-picture">
+                                <i class="mi-image"></i>
+                                <span translate>financialAssets.uploadProfilePicture</span>
+                                <p translate>financialAssets.suppoertedFormats</p>
+                              </div>
+                            </div>
                         </div>
-                        </div>
-                    </div>
+                    }
                 </div>
             </div>
             <div class="footer">
                 <div class="actions">
-                    <button class="ng18-button btn--secondary medium" (click)="cancelEditStep()" translate>
+                    <button class="ng18-button ghost medium" (click)="cancelEditStep()" translate>
                     actions.cancel
                     </button>
                     <button
                         class="ng18-button btn--primary medium"
-                        [disabled]="(!financialAssetsForm?.dirty || financialAssetsForm?.invalid) || submitting"
                         (click)="onSave()"
+                        [disabled]="!financialAssetsForm.valid"
                         translate
                     >
                         actions.save
@@ -235,7 +264,7 @@
         </div>
     }
 
-    @if (((editAssetMode() || createAssetFlow()) && sidebarStep() === 2) || computedViewMode()) {
+    @if (((editAssetMode() || createAssetMode()) && sidebarStep() === 2) || computedViewMode()) {
         <div class="view-asset-mode sidesheet no-padding">
             <div class="edit-asset-header">
                 <div class="asset-type-icon">
@@ -247,8 +276,8 @@
                 </button>
             </div>
             <div class="edit-asset-body">
-                @if (profilePictureUrl()) {
-                    <img class="asset-image" [src]="profilePictureUrl()" alt="DO24"/>
+                @if (selectedAsset()?.imageUrl) {
+                    <img class="asset-image" [src]="selectedAsset()?.imageUrl" alt="DO24"/>
                 } @else {
                     <div class="no-image asset-image">
                         <img
@@ -312,7 +341,7 @@
                             </div>
                         }
                     </div>
-                    <div class="upload-action ng18-button btn--secondary">
+                    <div class="upload-action ng18-button btn--secondary" (click)="fileDropRef.click()">
                         <i class="mi-add upload-icon"></i>
                         <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
                         <input
@@ -337,10 +366,10 @@
         </div>
     }
 
-    @if (!createAssetFlow()) {
+    @if (!createAssetMode()) {
         <button 
             class="ng18-button btn--primary add-asset-button" 
-            [ngClass]="{'absolute-button': !createAssetFlow() && !selectedAsset()}" 
+            [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}" 
             (click)="toggleCreateAssetFlow()">
             + <span translate>financialAssets.addAsset</span>
         </button>

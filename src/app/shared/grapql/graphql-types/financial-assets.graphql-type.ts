@@ -26,7 +26,7 @@ export interface PageContext {
 }
 
 export interface FinancialAssetEdge {
-  node: FinancialAssetGQL;
+  node: FinancialAsset;
   cursor: string;
 }
 
@@ -45,10 +45,24 @@ export interface StandardFinancialAsset {
   notes?: string;
 }
 
-export interface FinancialAssetGQL extends StandardFinancialAsset {
+export interface InstitutionalFinancialAsset {
+  name: string;
+  unitId: string;
+  notes?: string;
+  marketValue: number;
+  provider?: string;
+}
+
+export interface FinancialAsset extends StandardFinancialAsset {
   id: string;
   type: FinancialAssetTypeEnum;
   imageId: string;
+  imageURL?: string;
+  costCenter1Id: string;
+  archived: boolean;
+
+  // frontend only
+  unitName?: string;
 }
 
 export interface StandardFinancialAssetOutput {
@@ -71,14 +85,17 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.PRECIOUS_METAL]: 'createFinancialAssetPreciousMetal';
   [FinancialAssetTypeEnum.REAL_ESTATE]: 'createFinancialAssetRealEstate';
   [FinancialAssetTypeEnum.OTHER]: 'createFinancialAssetOther';
+  [FinancialAssetTypeEnum.LOAN]: 'createFinancialAssetLoan';
+  [FinancialAssetTypeEnum.BANK_ACCOUNT]: 'createFinancialAssetBankAccount';
+  [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: 'createFinancialAssetInvestmentAccount';
 };
 
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {
-  [K in FinancialAssetCreateResponseMap[T]]: StandardFinancialAssetOutput;
+  [K in FinancialAssetCreateResponseMap[T]]: FinancialAsset;
 };
 
 export type FinancialAssetUpdateResponse = {
-  updateFinancialAsset: FinancialAssetGQL;
+  updateFinancialAsset: FinancialAsset;
 };
 
 export type FinancialAssetArchiveResponse = {

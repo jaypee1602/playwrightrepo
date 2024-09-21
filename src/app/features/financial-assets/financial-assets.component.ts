@@ -1,4 +1,4 @@
-import { Component, computed, OnInit, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, computed, effect, OnInit, signal, ViewChild } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { ConfirmDialogService } from '@app/shared/services/local';
@@ -6,11 +6,11 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financ
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { filter } from 'rxjs';
-import { FinancialAssetsGQLService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import {
   FinancialAssetConnection,
-  FinancialAssetGQL,
+  FinancialAsset,
   PageOrder,
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
@@ -31,11 +31,17 @@ export class FinancialAssetsComponent implements OnInit {
 
   public informationUnits = signal<InformationUnit[]>([]);
 
-  private financialAssets = signal<FinancialAssetGQL[]>([]);
+  private financialAssets = signal<FinancialAsset[]>([]);
 
   public isLoadingFinancialAssets = signal<boolean>(false);
 
-  public activeFinancialAsset = signal<FinancialAssetGQL | null>(null);
+  public canBeSetToActive = signal<boolean>(false);
+
+  public focusField = signal<string | null>(null);
+
+  public activeFinancialAsset = signal<FinancialAsset | null>(null);
+
+  public queuedAsset = signal<FinancialAsset | null>(null);
 
   public financialAssetTabs = [
     {
@@ -75,9 +81,8 @@ export class FinancialAssetsComponent implements OnInit {
   public standardAssetToSelect = signal<StandardFinancialAssetOutput | null>(null);
 
   constructor(
-    private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private financialAssetFacadeService: FinancialAssetsFacadeService,
-    private financialAssetsService: FinancialAssetsGQLService,
+    private financialAssetsService: FinancialAssetsGraphqlService,
     private confirmDialogService: ConfirmDialogService,
     private router: Router,
     private route: ActivatedRoute,
@@ -93,6 +98,7 @@ export class FinancialAssetsComponent implements OnInit {
       )
       .subscribe(() => {
         const currentRoute = this.router.url;
+        console.log('currentRoute', currentRoute);
         if (currentRoute.includes(routesList.financialAssetsArchive)) {
           this.activeTab.set(routesList.financialAssetsArchive);
         } else {
@@ -107,10 +113,11 @@ export class FinancialAssetsComponent implements OnInit {
         const asset = this.financialAssets().find((item) => item.id === assetId);
         if (asset) {
           console.log('navigate to asset field ', focusField);
+          console.log('of asset', asset);
           setTimeout(() => {
-            this.selectAsset(asset);
-            this.sidebar.focusInputField(focusField);
-          }, 0);
+            this.focusField.set(focusField);
+            this.queuedAsset.set(asset);
+          }, 500);
         }
       }
     });
@@ -118,6 +125,13 @@ export class FinancialAssetsComponent implements OnInit {
 
   public financialAssetTrackBy(id: number) {
     return id;
+  }
+
+  public setCanBeSetToActive(value: boolean): void {
+    this.canBeSetToActive.set(value);
+    if (value && this.queuedAsset()) {
+      this.selectAsset(this.queuedAsset());
+    }
   }
 
   public refetchFinancialAssets(): void {
@@ -150,11 +164,10 @@ export class FinancialAssetsComponent implements OnInit {
     this.getAllFinancialAssets()
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe((res) => {
-        const { edges } = res.data.financialAssets;
-        this.financialAssets.set(edges.map((edge) => edge.node));
+        this.financialAssets.set(res?.data?.financialAssets?.edges?.map((edge) => edge.node) ?? []);
         this.isLoadingFinancialAssets.set(false);
 
-        if (this.standardAssetToSelect()) {
+        /** if (this.standardAssetToSelect()) {
           console.log('Asset to Select', this.standardAssetToSelect());
           const freshAsset = this.financialAssets().find(
             (item) => String(item.id) === this.standardAssetToSelect().id,
@@ -166,7 +179,7 @@ export class FinancialAssetsComponent implements OnInit {
           }
         } else {
           this.selectAsset(null);
-        }
+        } */
       });
   }
 
@@ -202,7 +215,7 @@ export class FinancialAssetsComponent implements OnInit {
       });
   }
 
-  public getActiveFinancialAsset(): FinancialAssetGQL {
+  public getActiveFinancialAsset(): FinancialAsset {
     return this.financialAssets().find((item) => item.id === this.activeFinancialAsset()?.id);
   }
 
@@ -210,11 +223,23 @@ export class FinancialAssetsComponent implements OnInit {
     this.router.navigate([routesList.financialAssets, this.financialAssetTabs[ev.index].route]);
   }
 
-  selectAsset(financialAsset: StandardFinancialAssetOutput | null = null): void {
-    if (financialAsset) {
+  public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
+    if (financialAsset !== null) {
       const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
-      this.activeFinancialAsset.set(selectedAsset);
-    } else {
+      if (!this.activeFinancialAsset()) {
+        this.activeFinancialAsset.set(selectedAsset);
+      } else if (selectedAsset === this.queuedAsset() && !this.canBeSetToActive()) {
+        this.queuedAsset.set(null);
+        setTimeout(() => this.queuedAsset.set(selectedAsset), 0);
+      } else if (this.canBeSetToActive()) {
+        this.activeFinancialAsset.set(selectedAsset);
+      } else if (selectedAsset !== null && selectedAsset !== this.queuedAsset()) {
+        this.queuedAsset.set(selectedAsset);
+      }
+    } else if (this.queuedAsset() !== null && this.canBeSetToActive()) {
+      this.activeFinancialAsset.set(this.queuedAsset());
+      this.queuedAsset.set(null);
+    } else if (financialAsset === null) {
       this.activeFinancialAsset.set(null);
     }
   }
@@ -225,26 +250,14 @@ export class FinancialAssetsComponent implements OnInit {
   }): void {
     this.standardAssetToSelect.set(event.asset);
     if (event.updateFinancialAssetsWithAttachments) {
-      this.getAllFinancialAssets()
-        .refetch()
-        .then((res) => {
-          const { edges } = res.data.financialAssets;
-          this.financialAssets.set(edges.map((edge) => edge.node));
-          const updatedAsset = this.financialAssets().find((item) => String(item.id) === event.asset.id);
-          if (updatedAsset) {
-            this.selectAsset(updatedAsset);
-          }
-        });
+      this.refetchFinancialAssets();
     } else {
-      this.getAllFinancialAssets()
-        .refetch()
-        .then((res) => {
-          const { edges } = res.data.financialAssets;
-          this.financialAssets.set(edges.map((edge) => edge.node));
-          const updatedAsset = this.financialAssets().find((item) => String(item.id) === event.asset.id);
-          if (updatedAsset) {
-            this.selectAsset(updatedAsset);
-          }
+      this.financialAssetsService
+        .getFinancialAsset(Number(event.asset.id))
+        .valueChanges.pipe(untilDestroyed(this))
+        .subscribe((res) => {
+          const { financialAsset } = res.data;
+          this.queuedAsset.set(financialAsset);
         });
     }
   }

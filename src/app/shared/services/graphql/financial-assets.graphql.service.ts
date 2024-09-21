@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Apollo, MutationResult, QueryRef, TypedDocumentNode } from 'apollo-angular';
 import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
 import {
   GET_FINANCIAL_ASSETS,
   GET_FINANCIAL_ASSET,
@@ -14,8 +13,11 @@ import {
   CREATE_FINANCIAL_ASSET_OTHER,
   UPDATE_FINANCIAL_ASSET,
   ARCHIVE_FINANCIAL_ASSET,
+  CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT,
+  CREATE_FINANCIAL_ASSET_LOAN,
+  CREATE_FINANCIAL_ASSET_BANK_ACCOUNT,
 } from '@app/shared/grapql/financial-assets.query';
-import { FinancialAsset, FinancialAssetTypeEnum } from '@app/shared/models';
+import { FinancialAssetTypeEnum } from '@app/shared/models';
 import {
   FinancialAssetConnection,
   FinancialAssetSearchInput,
@@ -25,6 +27,8 @@ import {
   FinancialAssetUpdateResponse,
   FinancialAssetArchiveInput,
   FinancialAssetArchiveResponse,
+  InstitutionalFinancialAsset,
+  FinancialAsset,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
@@ -85,6 +89,31 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
+  createInstitutionalFinancialAsset<T extends FinancialAssetTypeEnum>(
+    asset: InstitutionalFinancialAsset,
+    assetTypeEnum: T,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<T>>> {
+    let mutation: TypedDocumentNode<FinancialAssetCreateResponse<T>, { input: InstitutionalFinancialAsset }>;
+
+    switch (assetTypeEnum) {
+      case FinancialAssetTypeEnum.INVESTMENT_ACCOUNT:
+        mutation = CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT;
+        break;
+      case FinancialAssetTypeEnum.LOAN:
+        mutation = CREATE_FINANCIAL_ASSET_LOAN;
+        break;
+      case FinancialAssetTypeEnum.BANK_ACCOUNT:
+        mutation = CREATE_FINANCIAL_ASSET_BANK_ACCOUNT;
+        break;
+      default:
+        throw new Error('Invalid asset type');
+    }
+    return this.apollo.mutate<FinancialAssetCreateResponse<T>>({
+      mutation,
+      variables: { input: asset },
+    });
+  }
+
   updateStandardFinancialAsset(
     asset: FinancialAssetUpdateInput,
   ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
@@ -94,13 +123,11 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  getFinancialAsset(id: number): Observable<FinancialAsset> {
-    return this.apollo
-      .watchQuery({
-        query: GET_FINANCIAL_ASSET,
-        variables: { id },
-      })
-      .valueChanges.pipe(map((result: any) => result.data.financialAsset));
+  getFinancialAsset(id: number): QueryRef<{ financialAsset: FinancialAsset }> {
+    return this.apollo.watchQuery<{ financialAsset: FinancialAsset }>({
+      query: GET_FINANCIAL_ASSET,
+      variables: { id },
+    });
   }
 
   archiveFinancialAsset(

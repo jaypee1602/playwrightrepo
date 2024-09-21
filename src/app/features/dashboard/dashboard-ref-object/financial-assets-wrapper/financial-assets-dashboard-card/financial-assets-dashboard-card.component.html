@@ -19,10 +19,7 @@
           {{ _financialAsset.location }}
         </ng-container>
         <ng-template #addLocation>
-          <a
-          [routerLink]="['/financial-assets/active']"
-          [queryParams]="{ assetId: _financialAsset.id, focusField: 'acquisitionLocation' }"
-          translate>financialAssets.addLocation</a>
+          <a (click)="onSetLocation()" translate>financialAssets.addLocation</a>
         </ng-template>
       </h5>
     </div>
@@ -87,9 +84,7 @@
       </ng-container>
       <ng-template #addPurchaseDate>
         <span class="item-sub">
-          <a [routerLink]="['/financial-assets/active']"
-          [queryParams]="{ assetId: _financialAsset.id, focusField: 'acquisitionDate' }"
-          translate>financialAssets.addPurchaseDate</a>
+          <a (click)="onSetDate()" translate>financialAssets.addPurchaseDate</a>
         </span>
       </ng-template>
   </div>

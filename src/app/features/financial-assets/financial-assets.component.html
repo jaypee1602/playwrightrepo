@@ -27,6 +27,8 @@
             [isSelected]="activeFinancialAsset()?.id === asset.id"
             (selectAsset)="selectAsset($event)"
             (archiveAttempt)="archiveFinancialAsset($event)"
+            (focusField)="focusField.set($event)"
+            [currentRoute]="router.url"
             ></do-financial-assets-dashboard-card>
           }
         </div>
@@ -45,9 +47,12 @@
   <do-financial-assets-sidebar-ng
     (savedAsset)="selectSavedAsset($event)"
     (selectPreviousAsset)="selectAsset($event)"
+    (canSetToActive)="setCanBeSetToActive($event)"
     (archivedAsset)="reloadOnArchive()"
+    [queuedAsset]="queuedAsset()"
     [selectedAsset]="activeFinancialAsset()"
     (clearSelectAsset)="selectAsset(null)"
+    [focusField]="focusField()"
   ></do-financial-assets-sidebar-ng>
 </div>
 

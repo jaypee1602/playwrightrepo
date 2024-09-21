@@ -8,6 +8,7 @@ import {
   FinancialAssetSearchInput,
   FinancialAssetUpdateInput,
   FinancialAssetUpdateResponse,
+  InstitutionalFinancialAsset,
   StandardFinancialAsset,
 } from './graphql-types/financial-assets.graphql-type';
 
@@ -47,6 +48,10 @@ export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
           repurchaseValue
 
           shares
+
+          totalCost
+
+          imageUrl
         }
       }
       pageInfo {
@@ -60,9 +65,39 @@ export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
 `;
 
 export const GET_FINANCIAL_ASSET: TypedDocumentNode<{ financialAsset: FinancialAsset }, { id: number }> = gql`
-  query financialAsset($id: Long!) {
+  query financialAsset($id: ID!) {
     financialAsset(id: $id) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -74,6 +109,36 @@ export const CREATE_FINANCIAL_ASSET_VEHICLE: TypedDocumentNode<
   mutation createFinancialAssetVehicle($input: FinancialAssetVehicleCreateInput!) {
     createFinancialAssetVehicle(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -85,6 +150,36 @@ export const CREATE_FINANCIAL_ASSET_YACHT: TypedDocumentNode<
   mutation createFinancialAssetYacht($input: FinancialAssetYachtCreateInput!) {
     createFinancialAssetYacht(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -96,6 +191,36 @@ export const CREATE_FINANCIAL_ASSET_JEWELRY: TypedDocumentNode<
   mutation createFinancialAssetJewelry($input: FinancialAssetJewelryCreateInput!) {
     createFinancialAssetJewelry(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -107,6 +232,36 @@ export const CREATE_FINANCIAL_ASSET_ARTWORK: TypedDocumentNode<
   mutation createFinancialAssetArtwork($input: FinancialAssetArtworkCreateInput!) {
     createFinancialAssetArtwork(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -118,6 +273,36 @@ export const CREATE_FINANCIAL_ASSET_PRECIOUS_METAL: TypedDocumentNode<
   mutation createFinancialAssetPreciousMetal($input: FinancialAssetPreciousMetalCreateInput!) {
     createFinancialAssetPreciousMetal(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -129,6 +314,36 @@ export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
   mutation createFinancialAssetRealEstate($input: FinancialAssetRealEstateCreateInput!) {
     createFinancialAssetRealEstate(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
@@ -180,6 +395,128 @@ export const CREATE_FINANCIAL_ASSET_COMPANY = gql`
   }
 `;
 
+export const CREATE_FINANCIAL_ASSET_LOAN: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
+  { input: InstitutionalFinancialAsset }
+> = gql`
+  mutation createFinancialAssetLoan($input: FinancialAssetLoanCreateInput!) {
+    createFinancialAssetLoan(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
+    }
+  }
+`;
+
+export const CREATE_FINANCIAL_ASSET_BANK_ACCOUNT: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
+  { input: InstitutionalFinancialAsset }
+> = gql`
+  mutation createFinancialAssetBankAccount($input: FinancialAssetBankAccountCreateInput!) {
+    createFinancialAssetBankAccount(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
+    }
+  }
+`;
+
+export const CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
+  { input: InstitutionalFinancialAsset }
+> = gql`
+  mutation createFinancialAssetInvestmentAccount($input: FinancialAssetInvestmentAccountCreateInput!) {
+    createFinancialAssetInvestmentAccount(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
+    }
+  }
+`;
 export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
   FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
   { input: StandardFinancialAsset }
@@ -187,6 +524,36 @@ export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
   mutation createFinancialAssetOther($input: FinancialAssetOtherCreateInput!) {
     createFinancialAssetOther(input: $input) {
       id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
