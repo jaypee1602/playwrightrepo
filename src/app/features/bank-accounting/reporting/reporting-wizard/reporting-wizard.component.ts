@@ -340,7 +340,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
             .map((node) => {
               return {
                 ...node,
-                unitName: this.refObjects().find((refObject) => refObject.id.toString() === node.unitId).name,
+                unitName: this.generateUnitName(this.findRefObjectWithUnitId(node)),
               };
             }),
         );
@@ -364,13 +364,28 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
               ...account,
               connectionId: connection.id,
               bank: connection.bank,
-              unitName: this.refObjects().find((refObject) => refObject.id.toString() === account.unitId)
-                ?.name,
+              unitName: this.generateUnitName(this.findRefObjectWithUnitId(account)),
             };
           });
         }),
       );
     });
+  }
+
+  private findRefObjectWithUnitId(item: { unitId: string }): RefObject {
+    return this.refObjects().find((refObject) => refObject.id.toString() === item.unitId);
+  }
+
+  private generateUnitName(refObject: RefObject): string {
+    if (refObject?.name) {
+      return refObject.name;
+    }
+
+    if (refObject?.firstName && refObject?.lastName) {
+      return `${refObject.firstName} ${refObject.lastName}`;
+    }
+
+    return '';
   }
 
   private skipConfirmationOnClose(): boolean {

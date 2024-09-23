@@ -13,6 +13,10 @@ export class FinApiService {
     this.global.open(redirectUrl, '_self');
   }
 
+  private generateRedirectUrlQueryParams(currentUrl: string, bankImportType: BankImport): string {
+    return (currentUrl?.includes('?') ? '&' : '?') + 'bankImport=' + bankImportType; // eslint-disable-line
+  }
+
   private generateReredirectUrl(webFormUri: string, withParams?: boolean): string {
     const currentUrl = this.global.location.href;
 
@@ -20,15 +24,15 @@ export class FinApiService {
 
     if (withParams) {
       const redirectUrlWithParams = `redirectUrl=${currentUrl}${encodeURIComponent(
-        '?bankImport=' + BankImport.success, // eslint-disable-line
+        this.generateRedirectUrlQueryParams(currentUrl, BankImport.success),
       )}`;
 
       const errorRedirectUrlWithParams = `errorRedirectUrl=${currentUrl}${encodeURIComponent(
-        '?bankImport=' + BankImport.fail, // eslint-disable-line
+        this.generateRedirectUrlQueryParams(currentUrl, BankImport.fail),
       )}`;
 
       const abortRedirectUrlWithParams = `abortRedirectUrl=${currentUrl}${encodeURIComponent(
-        '?bankImport=' + BankImport.fail, // eslint-disable-line
+        this.generateRedirectUrlQueryParams(currentUrl, BankImport.fail),
       )}`;
 
       const generatedUrlWithParams = `?${redirectUrlWithParams}&${errorRedirectUrlWithParams}&${abortRedirectUrlWithParams}`;

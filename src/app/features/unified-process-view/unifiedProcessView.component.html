@@ -76,7 +76,7 @@
         </do-button>
       </div>
     </div>
-    <div class="relative column" *ngIf="accounts$ | async as accounts">
+    <div class="relative column">
       <do-workflow
         *ngIf="selectedInfoUnit"
         [regularPaymentInstance]="regularPaymentInstance"
@@ -88,7 +88,7 @@
         [costCenters2]="costCenters2$ | async"
         (selectRefObject)="onSelectRefObject($event)"
         (isChanged)="handleInfoUnitChangedState($event)"
-        [accounts]="accounts"
+        [accounts]="accounts$ | async"
         (infoUnitWasShared)="handleInfoUnitWasShared()"
         (postApprovePaginate)="handlePostApprovePaginate($event)">
       </do-workflow>
