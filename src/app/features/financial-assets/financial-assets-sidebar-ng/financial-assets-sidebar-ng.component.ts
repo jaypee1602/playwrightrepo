@@ -52,7 +52,7 @@ import {
 import { finalize, forkJoin, map, Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
-import { ImageCropperModule } from 'ngx-image-cropper';
+import { ImageCropperComponent } from 'ngx-image-cropper';
 import { HttpClient } from '@angular/common/http';
 import { MutationResult } from 'apollo-angular';
 import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
@@ -67,7 +67,7 @@ import { CancelAssetUpdateDialogComponent } from './dialog/cancel-asset-update.d
     SharedModule,
     RefObjectSelectModule,
     FileUploadModule,
-    ImageCropperModule,
+    ImageCropperComponent,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',

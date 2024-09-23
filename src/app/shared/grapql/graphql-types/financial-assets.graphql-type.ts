@@ -1,5 +1,5 @@
 import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
-import { PageInfo } from './graphql-paginator.model';
+import { PageInfo } from './general.type.type';
 
 export interface FinancialAssetSearchInput {
   unitId: number;

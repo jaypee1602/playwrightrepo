@@ -1244,6 +1244,8 @@ finances, and accounting straight away.`,
     addLocation: 'Add Location',
     purchaseDate: 'Purchase Date',
     addPurchaseDate: 'Add Purchase Date',
+    addAsset: 'Add Asset',
+    addAssetDescription: 'Select a category for your asset:',
     description: 'Description',
     noAssetsTitle: 'Starten Sie Ihre Vermögensverwaltung - Fügen Sie Ihre ersten Vermögenswerte hinzu!',
     noAssetsDescription: `Sie haben noch keine Vermögenswerte angelegt. Nutzen Sie die Gelegenheit, um Ihre finanziellen Anlagen
