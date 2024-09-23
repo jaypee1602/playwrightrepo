@@ -33,7 +33,7 @@
             ></do-financial-assets-dashboard-card>
           }
         </div>
-      } @else if (sidebarHidden() && !isLoadingFinancialAssets()) {
+      } @else if (sidebarHidden() && !isLoadingFinancialAssets() && !isArchivePage()) {
         <div class="no-assets-wrapper">
           <div class="empty-page">
             <img src="assets/images/financial-assets/EMPTY.png" alt="no-assets" />
@@ -46,7 +46,7 @@
             </button>
           </div>
         </div>
-      } @else if (!sidebarHidden() && !isLoadingFinancialAssets()) {
+      } @else {
         <div class="no-assets-wrapper">
           <div class="empty-page">
             <img src="assets/images/financial-assets/EMPTY.png" alt="no-assets" />
