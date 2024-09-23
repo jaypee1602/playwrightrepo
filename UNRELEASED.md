@@ -12,6 +12,12 @@
 - feat: susa: show sum per column [WEB-793]
 - fix: reporting page ui fixes [WEB-867]
 - feat: workflow: Bring users to the document they just uploaded [WEB-881]
+- feat: add 3 more categories [WEB-866]
+- feat: fin assets: new categories [WEB-727 / WEB-866]
+- design: fin asset: implement redesigned sidesheet [WEB-736]
+- design: fin asset: implement redesigned cards [WEB-735]
+
+
 
 ### Dependency updates
 - update: npm packages [develop-deps-update-after-release-v3.42.0]
