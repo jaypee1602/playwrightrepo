@@ -1,8 +1,10 @@
 <div [formGroup]="tableForm" class="table-component">
   <div class="payment-header">
     <div class="bank-title">
-      <img [ngSrc]="selectedBankConnection().bank?.icon" fill="" alt="">
-     {{selectedBankConnection().bank?.name}}
+      <img
+        *ngIf="selectedBankConnection()?.bank?.icon"
+        [ngSrc]="selectedBankConnection()?.bank.icon" fill="" alt="">
+     {{selectedBankConnection()?.bank?.name}}
     </div>
 
     <button
