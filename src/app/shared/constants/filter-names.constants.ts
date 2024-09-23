@@ -11,6 +11,7 @@ export enum FilterNames {
   partnerId = 'partnerId',
   category = 'category',
   refObjectId = 'refObjectId',
+  unitId = 'unitId',
   fromDate = 'fromDate',
   toDate = 'toDate',
   userId = 'userId',

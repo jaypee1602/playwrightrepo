@@ -172,6 +172,7 @@ export const en = {
     fillRequired: 'Fill in the required fields *',
     fail: 'Fail',
     success: 'Success',
+    save: 'Changes saved',
   },
   languages: {
     german: 'German',
@@ -611,16 +612,30 @@ finances, and accounting straight away.`,
       overdraftLimit: 'Overdraft limit',
       creditLimit: 'Overdraft credit',
       balance: 'Balance',
-      refObject: 'Reference',
+      refObject: 'Unit',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
       selectPaymentAccounts: 'Bank accounts',
       importBank: 'Import bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Name Bank account',
+      aliasName: 'Bank account name',
       alias: 'Alias Name',
       pleaseAssignRefObject: 'Assign bank accounts to a unit',
       unloadMessage: 'You have unsaved changes. Do you really want to close the window?',
+
+      disabledRefObject:
+        'This bank account is already assigned to a unit and the transactions have been matched. ' +
+        'It is not possible to reassign the bank account to another unit.',
+      refObjectTooltip:
+        'If you do not want to actively use this account and do not want it to be included in our evaluations, ' +
+        'simply skip the selection of the unit.',
+      emptyPageTitle: 'Welcome to your bank accounts!',
+      emptyPageDescription:
+        'You have not yet imported any bank accounts. Please <br> import your bank accounts to manage your units.',
+      confirmOnSave: 'Do you want to save the changes?',
+      reAssignButton: 'Reassign',
+      reAssignTitle: 'You are in the process of assigning one or more accounts to other units',
+      reAssignText: 'This changes the bank access rights of all users who have access to these units.',
     },
     matching: {
       receiptDate: 'Receipt date',

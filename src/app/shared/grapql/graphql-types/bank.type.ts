@@ -30,6 +30,7 @@ export interface BankAccountsType {
   overdraft: string;
   overdraftLimit: string;
   availableFunds: string;
+  aliasName: string;
   externalId: string;
   status: string;
   name: string;

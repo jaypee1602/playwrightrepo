@@ -17,10 +17,14 @@ export interface BankAccountType {
   overdraft: number;
   overdraftLimit: number;
   availableFunds: number;
+  aliasName: string;
   externalId: string;
   status: string;
   name: string;
   currency: number;
+
+  // frontend
+  bank: BankType;
 }
 
 export interface BankType {
