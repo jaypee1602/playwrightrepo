@@ -1,4 +1,4 @@
-import { FinancialAssetTypeEnum } from '@app/shared/models';
+import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PageInfo } from './graphql-paginator.model';
 
 export interface FinancialAssetSearchInput {
@@ -41,35 +41,50 @@ export interface StandardFinancialAsset {
   marketValue?: number;
   acquisitionValue: number;
   acquisitionDate?: string;
-  location?: string;
   notes?: string;
+  location?: string;
 }
 
 export interface InstitutionalFinancialAsset {
+  unitId: string;
+  name: string;
+  marketValue: number;
+  provider?: string;
+  notes?: string;
+}
+
+export interface FinancialAsset {
+  id: string;
   name: string;
   unitId: string;
   notes?: string;
-  marketValue: number;
-  provider?: string;
-}
-
-export interface FinancialAsset extends StandardFinancialAsset {
-  id: string;
-  type: FinancialAssetTypeEnum;
+  type: FinancialAssetType;
   imageId: string;
   imageURL?: string;
   costCenter1Id: string;
   archived: boolean;
+  marketValue?: number;
+  acquisitionValue: number;
+  acquisitionDate?: string;
+  location?: string;
+  provider?: string;
 
   // frontend only
   unitName?: string;
+  assetType?: 'standard' | 'institutional';
 }
+
+
 
 export interface StandardFinancialAssetOutput {
   id: string;
 }
 
-export interface FinancialAssetUpdateInput extends StandardFinancialAsset {
+export interface StandardFinancialAssetUpdateInput extends StandardFinancialAsset {
+  id: string;
+}
+
+export interface InstitutionalFinancialAssetUpdateInput extends InstitutionalFinancialAsset {
   id: string;
 }
 

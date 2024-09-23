@@ -14,8 +14,6 @@
   border-radius: 50%;
   color: white;
   font-size: 14px;
-  position: absolute;
-  right: 0;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -57,56 +55,69 @@
   position: relative;
   width: 100%;
   padding: 0px var(--spacing-space-0, 0px) 0px 0px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--spacing-space-8, 8px);
+
+  .asset-header-left {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-space-8, 8px); 
+    overflow: hidden;
+
+    .img-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      padding: 4.566px 0.997px 5.996px 2px;
+      overflow: hidden;
+    }
+
+    .titles {
+      letter-spacing: 0.2px;
+      overflow: hidden;
+      text-wrap: nowrap;
+      text-overflow: ellipsis;
+    
+      & > h5 {
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 16px; /* 133.333% */
+        letter-spacing: 0.2px;
+        overflow: hidden;
+        color: var(--color-accent-teal-grey-teal-grey-700, #788282);
+        font-variant-numeric: lining-nums tabular-nums;
+        text-overflow: ellipsis;
+        font-family: "EuclidSquareRegularWebS", sans-serif;
+        margin-bottom: 0;
+      }
+    
+      & > h3 {
+        overflow: hidden;
+        color: var(--color-primary-teal-900, #022624);
+        font-variant-numeric: lining-nums tabular-nums;
+        text-overflow: ellipsis;
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 28px; /* 140% */
+        letter-spacing: 0.1px;
+        font-family: "EuclidSquareMediumWebS", sans-serif;
+        margin-bottom: 0;
+      }
+    }
+  }
 }
 
-.img-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 4.566px 0.997px 5.996px 2px;
-  overflow: hidden;
-}
+
 
 .asset-img {
   width: 24px;
   height: 24px;
   object-fit: contain;
-}
-
-.titles {
-  letter-spacing: 0.2px;
-
-  & > h5 {
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: 16px; /* 133.333% */
-    letter-spacing: 0.2px;
-    overflow: hidden;
-    color: var(--color-accent-teal-grey-teal-grey-700, #788282);
-    font-variant-numeric: lining-nums tabular-nums;
-    text-overflow: ellipsis;
-    font-family: "EuclidSquareRegularWebS", sans-serif;
-    margin-bottom: 0;
-  }
-
-  & > h3 {
-    overflow: hidden;
-    color: var(--color-primary-teal-900, #022624);
-    font-variant-numeric: lining-nums tabular-nums;
-    text-overflow: ellipsis;
-    font-size: 20px;
-    font-style: normal;
-    font-weight: 500;
-    line-height: 28px; /* 140% */
-    letter-spacing: 0.1px;
-    font-family: "EuclidSquareMediumWebS", sans-serif;
-    margin-bottom: 0;
-  }
 }
 
 .financial-avatar {

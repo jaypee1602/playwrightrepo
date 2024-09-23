@@ -9,6 +9,7 @@ import { TealUIModule } from '@teal-ui';
   standalone: true,
   imports: [CommonModule, SharedModule, TextareaFieldModule, TealUIModule],
   templateUrl: './cancel-asset-update.dialog.component.html',
+  styleUrls: ['./cancel-asset-update.dialog.component.scss'],
 })
 export class CancelAssetUpdateDialogComponent {
   @Output() cancelAssetUpdateClick = new EventEmitter<{ discardChanges: boolean }>();

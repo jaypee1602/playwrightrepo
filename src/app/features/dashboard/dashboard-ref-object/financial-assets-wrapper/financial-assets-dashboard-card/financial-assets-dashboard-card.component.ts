@@ -1,5 +1,5 @@
 import { Component, input, Input, output, signal } from '@angular/core';
-import { FinancialAssetLanguageEnum, FinancialAssetType } from '@app/shared/models';
+import { FinancialAssetLanguageEnum, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -9,6 +9,8 @@ import { SharedModule } from '@app/shared/shared.module';
 import { GeneralApiService } from '@app/shared/services/api';
 import {
   FinancialAsset,
+  InstitutionalFinancialAsset,
+  StandardFinancialAsset,
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { Router } from '@angular/router';
@@ -26,33 +28,39 @@ export class FinancialAssetsDashboardCardComponent {
 
   protected _financialAsset: FinancialAsset = null;
 
+  public financialAssetTypeEnum = FinancialAssetTypeEnum;
+
   public growthRate: number = 0;
 
   public imageUrl: string | null = null;
 
   public currentRoute = input<string>('');
 
+  public assetType = signal<'standard' | 'institutional'>('standard');
+
   @Input() set financialAsset(value: FinancialAsset) {
     this._financialAsset = value;
+    this.assetType.set(value.assetType);
     if (value.imageId !== 'null' && value.imageId !== null) {
       const filePreview = this.generalApiService.getFilePreviewUrl(value.imageId);
       filePreview.subscribe((file) => {
         this.imageUrl = file.fileURL;
       });
     }
+
     if (value.marketValue && value.acquisitionValue) {
       this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     }
   }
 
+  public financialAssetNG = input<StandardFinancialAsset | InstitutionalFinancialAsset>();
+
   public isSelected = input<boolean>(false);
 
   public selectAsset = output<StandardFinancialAssetOutput | null>();
 
   public focusField = output<string>();
-
-  public sharedFocusField = signal<boolean>(false);
 
   constructor(
     private financialAssetsService: FinancialAssetsService,
@@ -75,9 +83,8 @@ export class FinancialAssetsDashboardCardComponent {
     if (!this._financialAsset) return;
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit('acquisitionLocation');
-      this.sharedFocusField.set(true);
     } else {
-      this.router.navigate([this.routesList.financialAssetsActive], {
+      this.router.navigate([`/financial-assets/${this.routesList.financialAssetsActive}`], {
         queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionLocation' },
       });
     }
@@ -88,7 +95,7 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit('acquisitionDate');
     } else {
-      this.router.navigate([this.routesList.financialAssetsActive], {
+      this.router.navigate([`/financial-assets/${this.routesList.financialAssetsActive}`], {
         queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionDate' },
       });
     }

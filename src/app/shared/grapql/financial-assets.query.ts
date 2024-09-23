@@ -6,10 +6,11 @@ import {
   FinancialAssetConnection,
   FinancialAssetCreateResponse,
   FinancialAssetSearchInput,
-  FinancialAssetUpdateInput,
   FinancialAssetUpdateResponse,
   InstitutionalFinancialAsset,
+  InstitutionalFinancialAssetUpdateInput,
   StandardFinancialAsset,
+  StandardFinancialAssetUpdateInput,
 } from './graphql-types/financial-assets.graphql-type';
 
 export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
@@ -560,7 +561,7 @@ export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
 
 export const UPDATE_FINANCIAL_ASSET: TypedDocumentNode<
   FinancialAssetUpdateResponse,
-  { input: FinancialAssetUpdateInput }
+  { input: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput }
 > = gql`
   mutation updateFinancialAsset($input: FinancialAssetUpdateInput!) {
     updateFinancialAsset(input: $input) {

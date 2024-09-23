@@ -5,23 +5,36 @@
   (click)="onSelectAsset()"
 >
   <div class="asset-header">
-    <div class="img-wrapper">
-      <img
-        class="asset-img"
-        src="assets/images/financial-assets/{{_financialAsset.type}}.svg"
-        [alt]="formatFinancialAssetName(_financialAsset.type)"
-      >
-    </div>
-    <div class="titles">
-      <h3>{{ _financialAsset.name }}</h3>
-      <h5>
-        <ng-container *ngIf="_financialAsset.location !== null && _financialAsset.location !== ''; else addLocation">
-          {{ _financialAsset.location }}
-        </ng-container>
-        <ng-template #addLocation>
-          <a (click)="onSetLocation()" translate>financialAssets.addLocation</a>
-        </ng-template>
-      </h5>
+    <div class="asset-header-left">
+      <div class="img-wrapper">
+        <img
+          class="asset-img"
+          src="assets/images/financial-assets/{{_financialAsset.type}}.svg"
+          [alt]="formatFinancialAssetName(_financialAsset.type)"
+        >
+      </div>
+      <div class="titles">
+        <h3>{{ _financialAsset.name }}</h3>
+        @if (assetType() === 'standard') {
+          <h5>
+            <ng-container *ngIf="_financialAsset.location !== null && _financialAsset.location !== ''; else addLocation">
+              {{ _financialAsset.location }}
+            </ng-container>
+            <ng-template #addLocation>
+              <a (click)="onSetLocation()" translate>financialAssets.addLocation</a>
+            </ng-template>
+          </h5>
+        } @else if (assetType() === 'institutional') {
+          <h5>
+            <ng-container *ngIf="_financialAsset.provider !== null && _financialAsset.provider !== ''; else addProvider">
+              {{ _financialAsset.provider }}
+            </ng-container>
+            <ng-template #addProvider>
+              <a (click)="onSetProvider()" translate>financialAssets.addProvider</a>
+            </ng-template>
+          </h5>
+        }
+      </div>
     </div>
     <button mat-button
       disableRipple
@@ -47,45 +60,63 @@
   </div>
 
   <div class="market">
-    <span class="market-name" translate>financialAssets.currentMarketValue</span>
-    <div class="values">
-      <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
-      <div class="market-value_difference">
-        <div class="difference_numbers" [ngClass]="
-          {
-            'negative': growthRate < 0,
-            'positive': growthRate > 0,
-            'neutral': growthRate === 0
-          }">
-          <i [ngClass]="{
-            'mi-arrow-right-up': growthRate > 0,
-            'mi-arrow-right-down': growthRate < 0,
-            'mi-arrow-right': growthRate === 0}"></i>
-          <span class="growthRate">{{growthRate}}%</span>
-          <span class="separator">|</span>
-          <span
-            class="item-value"
-            calculateIncreaseValue>
-            {{ calculateIncreaseValue(_financialAsset.marketValue, _financialAsset.acquisitionValue) | localizedCurrency }}
-          </span>
-          <span class="label" translate>financialAssets.performance</span>
+    @if (assetType() === 'standard') {
+      <span class="market-name" translate>financialAssets.currentMarketValue</span>
+      <div class="values">
+        <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
+        <div class="market-value_difference">
+          <div class="difference_numbers" [ngClass]="
+            {
+              'negative': growthRate < 0,
+              'positive': growthRate > 0,
+              'neutral': growthRate === 0
+            }">
+            <i [ngClass]="{
+              'mi-arrow-right-up': growthRate > 0,
+              'mi-arrow-right-down': growthRate < 0,
+              'mi-arrow-right': growthRate === 0}"></i>
+            <span class="growthRate">{{growthRate}}%</span>
+            <span class="separator">|</span>
+            <span
+              class="item-value"
+              calculateIncreaseValue>
+              {{ calculateIncreaseValue(_financialAsset.marketValue, _financialAsset.acquisitionValue) | localizedCurrency }}
+            </span>
+            <span class="label" translate>financialAssets.performance</span>
+          </div>
         </div>
       </div>
-    </div>
+    } @else if (assetType() === 'institutional') {
+      <span 
+      class="market-name" 
+      translate
+      >
+        {{
+          _financialAsset.type === financialAssetTypeEnum.INVESTMENT_ACCOUNT
+            ? 'financialAssets.portfolioValue'
+            : 'financialAssets.saldo'
+        }}
+      </span>
+      <div class="values">
+        <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
+      </div>
+    }
   </div>
 
-  <div class="asset-content">
-      <div class="item-value-wrapper">
-        <span class="item-name" translate>financialAssets.purchasePrice</span>
-        <span class="item-value">{{ _financialAsset.acquisitionValue | localizedCurrency }}</span>
+    @if (assetType() === 'standard') {
+    <div class="asset-content">
+        <div class="item-value-wrapper">
+          <span class="item-name" translate>financialAssets.purchasePrice</span>
+          <span class="item-value">{{ _financialAsset.acquisitionValue | localizedCurrency }}</span>
+        </div>
+        <ng-container *ngIf="_financialAsset.acquisitionDate; else addPurchaseDate">
+          <span class="item-sub"><span translate>financialAssets.purchaseDate</span>: {{ _financialAsset.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+        </ng-container>
+        <ng-template #addPurchaseDate>
+          <span class="item-sub">
+            <a (click)="onSetDate()" translate>financialAssets.addPurchaseDate</a>
+          </span>
+        </ng-template>
       </div>
-      <ng-container *ngIf="_financialAsset.acquisitionDate; else addPurchaseDate">
-        <span class="item-sub"><span translate>financialAssets.purchaseDate</span>: {{ _financialAsset.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-      </ng-container>
-      <ng-template #addPurchaseDate>
-        <span class="item-sub">
-          <a (click)="onSetDate()" translate>financialAssets.addPurchaseDate</a>
-        </span>
-      </ng-template>
-  </div>
+  }
 </div>

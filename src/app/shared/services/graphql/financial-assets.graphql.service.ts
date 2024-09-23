@@ -23,12 +23,13 @@ import {
   FinancialAssetSearchInput,
   StandardFinancialAsset,
   FinancialAssetCreateResponse,
-  FinancialAssetUpdateInput,
   FinancialAssetUpdateResponse,
   FinancialAssetArchiveInput,
   FinancialAssetArchiveResponse,
   InstitutionalFinancialAsset,
   FinancialAsset,
+  StandardFinancialAssetUpdateInput,
+  InstitutionalFinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
@@ -114,8 +115,8 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  updateStandardFinancialAsset(
-    asset: FinancialAssetUpdateInput,
+  updateFinancialAsset(
+    asset: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput,
   ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
     return this.apollo.mutate<FinancialAssetUpdateResponse>({
       mutation: UPDATE_FINANCIAL_ASSET,

@@ -47,7 +47,7 @@ export enum FinancialAssetTypeEnum {
 }
 
 export type FinancialAssetTypeObject = {
-  type: FinancialAssetTypeEnum;
+  type: FinancialAssetType;
   label: string;
   image: string;
 };
