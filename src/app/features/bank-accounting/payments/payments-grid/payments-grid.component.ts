@@ -10,7 +10,7 @@ import { UntilDestroy } from '@ngneat/until-destroy';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { Store } from '@ngrx/store';
 import { BankFacadeService } from '@app/shared/services/facade';
-import { BankAccountType, BankConnectionType } from '@app/shared/grapql/graphql-types';
+import { BankAccountsType, BankConnectionType } from '@app/shared/grapql/graphql-types';
 
 @UntilDestroy()
 @Component({
@@ -105,7 +105,7 @@ export class PaymentsGridComponent implements OnInit {
       });
   }
 
-  initTable(data: BankAccountType[]): void {
+  initTable(data: BankAccountsType[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payments, filter) => {
       return (
@@ -129,7 +129,7 @@ export class PaymentsGridComponent implements OnInit {
    * @param payments - list of payment accounts
    * @private
    */
-  private setPaymentsToForm(payments: BankAccountType[]) {
+  private setPaymentsToForm(payments: BankAccountsType[]) {
     this.paymentsFormArray.clear();
     this.paymentsFormArray.reset();
     payments.forEach((bankAccount) => {
@@ -142,7 +142,7 @@ export class PaymentsGridComponent implements OnInit {
    * @param account - payment account
    * @private
    */
-  private setAccountsFormArray(account: BankAccountType) {
+  private setAccountsFormArray(account: BankAccountsType) {
     return this.fb.group({
       aliasName: [account.aliasName],
       refObjectId: [+account.unitId],
