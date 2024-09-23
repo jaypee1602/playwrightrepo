@@ -53,6 +53,22 @@ export class InformationUnitsApiService {
       .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Paging }) => data));
   }
 
+  getInformationUnitsOfFinancialAsset(
+    loadInfoUnitsParams: LoadInfoUnitsParams,
+  ): Observable<InformationUnitsResponse> {
+    let params = new HttpParams();
+
+    Object.entries(loadInfoUnitsParams)?.forEach(([key, value]) => {
+      if (value?.toString()) {
+        params = params.set(key, value.toString());
+      }
+    });
+
+    return this.http
+      .get(`${environment.api().informationUnitsApi}`, { params })
+      .pipe(map((data: { informationUnits: InformationUnit[]; pageable: Paging }) => data));
+  }
+
   getInformationUnitById(id: string | number): Observable<InformationUnit> {
     return this.http
       .get(`${environment.api().informationUnitsApi}/${id}`)

@@ -5,7 +5,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
 import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
@@ -29,6 +28,7 @@ import { ReportingReportTypeComponent } from './reporting-report-type/reporting-
 import { ReportingSecuritiesComponent } from './reporting-securities/reporting-securities.component';
 import { ReportingStepperProgressbarComponent } from './reporting-stepper-progressbar/reporting-stepper-progressbar.component';
 import { ReportingUnitsComponent } from './reporting-units/reporting-units.component';
+import { FinancialAsset, PageOrder } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 enum ReportingWizardGeneralSteps {
   Initial = 'Initial',
@@ -323,16 +323,19 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   private getFinancialAssets() {
     this.financialAssetsGraphqlService
       .getFinancialAssets({
+        unitId: null,
         archived: false,
+        orderBy: 'ID',
         pageContext: {
           cursor: null,
           pageType: PageType.Next,
           pageSize: 1000,
+          pageOrder: PageOrder.Ascending,
         },
-      })
+      }).valueChanges.pipe(untilDestroyed(this))
       .subscribe((res) => {
         this.financialAssets.update(() =>
-          res?.edges
+          res?.data?.financialAssets?.edges
             .map((edge) => edge.node)
             .map((node) => {
               return {

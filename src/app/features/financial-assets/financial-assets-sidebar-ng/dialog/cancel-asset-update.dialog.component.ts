@@ -1,0 +1,20 @@
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
+import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
+
+@Component({
+  selector: 'do-cancel-asset-update-dialog',
+  standalone: true,
+  imports: [CommonModule, SharedModule, TextareaFieldModule, TealUIModule],
+  templateUrl: './cancel-asset-update.dialog.component.html',
+  styleUrls: ['./cancel-asset-update.dialog.component.scss'],
+})
+export class CancelAssetUpdateDialogComponent {
+  @Output() cancelAssetUpdateClick = new EventEmitter<{ discardChanges: boolean }>();
+
+  onLeave(discardChanges: boolean): void {
+    this.cancelAssetUpdateClick.emit({ discardChanges });
+  }
+}

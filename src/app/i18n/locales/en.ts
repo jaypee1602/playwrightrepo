@@ -76,6 +76,7 @@ export const en = {
     refObject: 'Reference',
     alias: 'DATEV-Alias',
     referenceObject: 'Unit',
+    unit: 'Unit',
     name: 'Name',
     ccName: 'Unit name',
     cbName: 'Cash book name',
@@ -1224,6 +1225,12 @@ finances, and accounting straight away.`,
     },
   },
   financialAssets: {
+    portfolioValue: 'Portfoliowert',
+    saldo: 'Saldo',
+    provider: 'Provider',
+    notes: 'Notes',
+    documents: 'Documents',
+    assetDetails: 'Details',
     changePicture: 'change picture',
     clearPicture: 'clear picture',
     suppoertedFormats: 'We support JPG, TIFF and PNG formats',
@@ -1249,6 +1256,9 @@ finances, and accounting straight away.`,
     preciousMetals: 'Precious Metals',
     artwork: 'Art',
     otherAsset: 'Other Asset',
+    loan: 'Loan',
+    bankAccount: 'Bank Account',
+    investmentAccount: 'Investment Account',
     archiveConfirmTitle: 'Do you really want to archive the asset?',
     archiveConfirmTextContent: `
       The asset information will be stored on the Archive page and can still be viewed.
@@ -1274,6 +1284,12 @@ finances, and accounting straight away.`,
     purchaseDate: 'Purchase Date',
     addPurchaseDate: 'Add Purchase Date',
     description: 'Description',
+    noAssetsTitle: 'Starten Sie Ihre Vermögensverwaltung - Fügen Sie Ihre ersten Vermögenswerte hinzu!',
+    noAssetsDescription: `Sie haben noch keine Vermögenswerte angelegt. Nutzen Sie die Gelegenheit, um Ihre finanziellen Anlagen
+              übersichtlich und effizient zu verwalten. Indem Sie Ihre Vermögenswerte in unserer App hinzufügen, erhalten Sie
+              einen klaren Überblick über Ihr Portfolio, die Wertentwicklung und wichtige finanzielle Informationen.`,
+
+
   },
   settings: {
     ariaLabels: {

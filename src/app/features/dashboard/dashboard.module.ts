@@ -20,12 +20,12 @@ import { FinancialAssetsDashboardCardComponent } from './dashboard-ref-object/fi
     DashboardSidebarComponent,
     DashboardRefObjectTabsComponent,
     FinancialAssetsWrapperComponent,
-    FinancialAssetsDashboardCardComponent,
   ],
   imports: [
     SharedModule,
     MatTabsModule,
     DashboardGeneralModule,
+    FinancialAssetsDashboardCardComponent,
     DashboardRoutingModule,
     DashboardRefObjectModule,
   ],

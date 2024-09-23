@@ -1,8 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import {
+  FinancialAsset,
+  FinancialAssetConnection,
+  PageOrder,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { QueryRef } from 'apollo-angular';
 
 @UntilDestroy()
 @Component({
@@ -10,16 +17,62 @@ import { UntilDestroy } from '@ngneat/until-destroy';
   templateUrl: './financial-assets-wrapper.component.html',
   styleUrls: ['./financial-assets-wrapper.component.scss'],
 })
-export class FinancialAssetsWrapperComponent {
-  public getFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssets();
+export class FinancialAssetsWrapperComponent implements OnInit {
+  public isLoadingFinancialAssets = signal<boolean>(false);
 
-  public isLoadingFinancialAssets$ = this.financialAssetsFacadeService.getFinanceAssetsLoadingState();
+  public financialAssets = signal<FinancialAsset[]>([]);
 
   constructor(
-    private financialAssetsFacadeService: FinancialAssetsFacadeService,
+    private financialAssetsGqlService: FinancialAssetsGraphqlService,
     private router: Router,
     private route: ActivatedRoute,
   ) {}
+
+  public ngOnInit(): void {
+    this.initFinancialAssets();
+  }
+
+  public initFinancialAssets(): void {
+    this.isLoadingFinancialAssets.set(true);
+    this.getAllFinancialAssets()
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((res) => {
+        const { edges } = res?.data?.financialAssets ?? {};
+        const assets =
+          edges?.map((edge) => ({
+            ...edge.node,
+            assetType: this.getAssetCategory(edge.node),
+          })) ?? [];
+        if (assets.length > 0) {
+          this.financialAssets.set(assets);
+        }
+        this.isLoadingFinancialAssets.set(false);
+      });
+  }
+
+  public getAllFinancialAssets(): QueryRef<{
+    financialAssets: FinancialAssetConnection;
+  }> {
+    return this.financialAssetsGqlService.getFinancialAssets({
+      unitId: null,
+      archived: false,
+      orderBy: 'ID',
+      pageContext: {
+        pageSize: 100,
+        pageType: PageType.Next,
+        pageOrder: PageOrder.Ascending,
+        cursor: null,
+      },
+    });
+  }
+
+  public getAssetCategory(asset: FinancialAsset): 'standard' | 'institutional' {
+    const validTypes = ['INVESTMENT_ACCOUNT', 'BANK_ACCOUNT', 'LOAN'];
+    if (validTypes.includes(asset.type)) {
+      return 'institutional';
+    }
+    return 'standard';
+  }
 
   public returnBackToRefObjectInfo(): void {
     const refObjectId = this.route.snapshot.paramMap.get('id');

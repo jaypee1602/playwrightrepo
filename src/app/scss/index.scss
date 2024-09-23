@@ -955,6 +955,9 @@ button.button-ml {
       display: flex;
       margin-bottom: 6px;
       transition: background-color 0.2s linear;
+      .mat-icon {
+        color: #04403d;
+      }
       &:last-of-type {
         margin-bottom: 0;
       }
@@ -2014,6 +2017,28 @@ mat-form-field.styled-field {
       }
     }
 
+    &.text-area {
+      .mat-mdc-text-field-wrapper {
+        height: fit-content;
+        &.mdc-text-field {
+          padding: 0 !important;
+
+          .mat-mdc-form-field-flex {
+            label {
+              top: 24px !important;
+              margin-bottom: 0 !important;
+            }
+          }
+
+          .mat-mdc-form-field-infix {
+            textarea {
+              height: 120px;
+              padding: 12px 8px;
+            }
+          }
+        }
+      }
+    }
   }
   .mat-mdc-text-field-wrapper {
     &.mdc-text-field {
