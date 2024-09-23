@@ -2383,3 +2383,21 @@ do-cash-books, do-partners {
     padding-bottom: 18px;
   }
 }
+
+.actions-bottom {
+  padding: 24px;
+  width: 100%;
+  left: 0;
+  background: #d8e5e5;
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  justify-content: right;
+  gap: 10px;
+
+  span {
+    font-size: 16px;
+    order: 0;
+    margin-right: auto ;
+  }
+}

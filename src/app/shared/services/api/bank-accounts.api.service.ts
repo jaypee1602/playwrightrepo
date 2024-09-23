@@ -27,14 +27,9 @@ export class BankAccountsApiService {
       .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   }
 
-  updatePaymentAccount(
-    id: number,
-    aliasName: string,
-    refObjectId: number,
-    customOverdraftLimit: number,
-  ): Observable<BankAccount> {
+  updatePaymentAccount(id: number, aliasName: string, refObjectId: number): Observable<BankAccount> {
     return this.http
-      .put(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId, customOverdraftLimit })
+      .put(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId })
       .pipe(map((data: { bankAccount: BankAccount }) => data.bankAccount));
   }
 
@@ -47,8 +42,8 @@ export class BankAccountsApiService {
 
   updateBatchPaymentAccounts(payments: BankAccount[]): Observable<BankAccount[]> {
     const payments$ = payments.map((payment) => {
-      const { id, aliasName, refObjectId, customOverdraftLimit } = payment;
-      return this.updatePaymentAccount(id, aliasName, refObjectId, customOverdraftLimit);
+      const { id, aliasName, refObjectId } = payment;
+      return this.updatePaymentAccount(id, aliasName, refObjectId);
     });
     return zip(...payments$);
   }
