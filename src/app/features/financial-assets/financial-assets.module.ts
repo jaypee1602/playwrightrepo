@@ -3,7 +3,7 @@ import { NumberInputModule } from '@app/shared/components/number-input/number-in
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
-import { ImageCropperComponent } from 'ngx-image-cropper';
+import { ImageCropperModule } from 'ngx-image-cropper';
 import { provideHttpClient } from '@angular/common/http';
 import { FinancialAssetsImageCropperComponent } from './financial-assets-image-cropper/financial-assets-image-cropper.component';
 import { FinancialAssetsCardComponent } from './financial-assets-card/financial-assets-card.component';
