@@ -85,7 +85,8 @@
   background-color: $tial-850;
 
   &:hover {
-    background-color: $tial-900;
+    border: 1.5px solid var(--color-accent-teal-light-teal-light-700, #0E6964);
+    background: var(--color-accent-teal-light-teal-light-700, #0E6964);
   }
 }
 
@@ -151,12 +152,12 @@
 .ng18-button, .ng18-button:hover {
   padding: 8px 12px;
   width: fit-content;
-  border-color: #04403d;
+  border: 1.5px solid #04403d;
   border-radius: 8px;
   float: right;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
-  
+
   &_text {
     color: #04403d;
     font-size: 14px;
