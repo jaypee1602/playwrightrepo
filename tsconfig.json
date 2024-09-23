@@ -30,5 +30,8 @@
         "projects/teal-ui/src/public-api"
       ]
     }
-  }
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
 }
