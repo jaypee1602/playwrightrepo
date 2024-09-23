@@ -17,6 +17,7 @@ import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { filter, finalize } from 'rxjs';
+import { FinancialAsset, PageOrder } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -28,7 +29,6 @@ import { ReportingReportTypeComponent } from './reporting-report-type/reporting-
 import { ReportingSecuritiesComponent } from './reporting-securities/reporting-securities.component';
 import { ReportingStepperProgressbarComponent } from './reporting-stepper-progressbar/reporting-stepper-progressbar.component';
 import { ReportingUnitsComponent } from './reporting-units/reporting-units.component';
-import { FinancialAsset, PageOrder } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 enum ReportingWizardGeneralSteps {
   Initial = 'Initial',
@@ -332,7 +332,8 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
           pageSize: 1000,
           pageOrder: PageOrder.Ascending,
         },
-      }).valueChanges.pipe(untilDestroyed(this))
+      })
+      .valueChanges.pipe(untilDestroyed(this))
       .subscribe((res) => {
         this.financialAssets.update(() =>
           res?.data?.financialAssets?.edges

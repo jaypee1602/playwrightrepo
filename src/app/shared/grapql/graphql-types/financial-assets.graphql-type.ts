@@ -74,8 +74,6 @@ export interface FinancialAsset {
   assetType?: 'standard' | 'institutional';
 }
 
-
-
 export interface StandardFinancialAssetOutput {
   id: string;
 }
