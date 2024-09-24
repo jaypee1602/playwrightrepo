@@ -1,6 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ApolloQueryResult } from '@apollo/client/core/types';
 import { routesList } from '@app/shared/constants';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import {
