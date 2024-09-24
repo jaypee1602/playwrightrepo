@@ -651,6 +651,15 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       reAssignTitle: 'Sie sind dabei, ein oder mehrere Konten anderen Einheiten zuzuordnen',
       reAssignText:
         'Dadurch ändern sich die Bankzugriffsrechte aller Nutzer, die Zugriff auf diese Einheiten haben.',
+      types: {
+        Checking: 'Girokonto',
+        Savings: 'Tagesgeld',
+        CreditCard: 'Kreditkarte',
+        Security: 'Depot',
+        Loan: 'Darlehen',
+        Membership: 'Mitgliedschaft',
+        Bausparen: 'Bausparen',
+      },
     },
     matching: {
       receiptDate: 'Belegdatum',

@@ -147,7 +147,7 @@ export class PaymentsGridComponent implements OnChanges {
   private setAccountsFormArray(account: BankAccountsType) {
     return this.fb.group({
       aliasName: [account.aliasName],
-      refObjectId: [+account.unitId],
+      refObjectId: [+account.unitId ? Number(account.unitId) : null],
       id: [account.id],
     });
   }
