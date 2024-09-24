@@ -1,4 +1,4 @@
-import { Component, input, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, input, Input, OnChanges, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -18,7 +18,7 @@ import { BankAccountsType, BankConnectionType } from '@app/shared/grapql/graphql
   templateUrl: './payments-grid.component.html',
   styleUrls: ['./payments-grid.component.scss'],
 })
-export class PaymentsGridComponent implements OnInit {
+export class PaymentsGridComponent implements OnChanges {
   dataSource;
 
   tableForm: FormGroup;
@@ -73,7 +73,7 @@ export class PaymentsGridComponent implements OnInit {
     this.initForm();
   }
 
-  ngOnInit(): void {
+  ngOnChanges(): void {
     this.initTable(this.formatedData());
   }
 
