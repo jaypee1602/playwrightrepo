@@ -8,6 +8,8 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '@app/shared/shared.module';
 import { GeneralApiService } from '@app/shared/services/api';
 import {
+  AssetCategory,
+  AssetCategoryEnum,
   FinancialAsset,
   InstitutionalFinancialAsset,
   StandardFinancialAsset,
@@ -30,17 +32,19 @@ export class FinancialAssetsDashboardCardComponent {
 
   public financialAssetTypeEnum = FinancialAssetTypeEnum;
 
+  public assetCategoryEnum = AssetCategoryEnum;
+
   public growthRate: number = 0;
 
   public imageUrl: string | null = null;
 
   public currentRoute = input<string>('');
 
-  public assetType = signal<'standard' | 'institutional'>('standard');
+  public assetCategory = signal<AssetCategory>(AssetCategoryEnum.STANDARD);
 
   @Input() set financialAsset(value: FinancialAsset) {
     this._financialAsset = value;
-    this.assetType.set(value.assetType);
+    this.assetCategory.set(value.assetCategory as AssetCategory);
     if (value.imageId !== 'null' && value.imageId !== null) {
       const filePreview = this.generalApiService.getFilePreviewUrl(value.imageId);
       filePreview.subscribe((file) => {
@@ -80,22 +84,20 @@ export class FinancialAssetsDashboardCardComponent {
   }
 
   public onSetLocation(): void {
-    if (!this._financialAsset) return;
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit('acquisitionLocation');
     } else {
-      this.router.navigate([`/financial-assets/${this.routesList.financialAssetsActive}`], {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
         queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionLocation' },
       });
     }
   }
 
   public onSetDate(): void {
-    if (!this._financialAsset) return;
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit('acquisitionDate');
     } else {
-      this.router.navigate([`/financial-assets/${this.routesList.financialAssetsActive}`], {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
         queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionDate' },
       });
     }

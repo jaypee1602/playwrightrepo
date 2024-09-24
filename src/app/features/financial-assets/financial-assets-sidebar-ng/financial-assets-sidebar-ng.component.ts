@@ -30,7 +30,7 @@ import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { ConfirmDialogService, LanguageService, NotificationService } from '@app/shared/services/local';
+import { ConfirmDialogService, LanguageService, NotificationService, RefObjectService } from '@app/shared/services/local';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
@@ -42,6 +42,8 @@ import {
   InstitutionalFinancialAsset,
   InstitutionalFinancialAssetUpdateInput,
   StandardFinancialAssetUpdateInput,
+  AssetCategoryEnum,
+  AssetCategory,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import {
@@ -56,7 +58,15 @@ import { ImageCropperModule } from 'ngx-image-cropper';
 import { HttpClient } from '@angular/common/http';
 import { MutationResult } from 'apollo-angular';
 import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
-import { CancelAssetUpdateDialogComponent } from './dialog/cancel-asset-update.dialog.component';
+import {
+  CancelAssetUpdateAction,
+  CancelAssetUpdateDialogComponent,
+} from './dialog/cancel-asset-update.dialog.component';
+
+export enum SidebarMode {
+  CREATE = 'create-mode',
+  EDIT = 'edit-mode',
+}
 
 @Component({
   standalone: true,
@@ -91,6 +101,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   @ViewChild('acquisitionDate', { static: false }) acquisitionDate: ElementRef;
 
   @ViewChild('location', { static: false }) location: ElementRef;
+
+  public assetTypeEnum = FinancialAssetTypeEnum; // For use in template
+
+  public assetCategoryEnum = AssetCategoryEnum; // For use in template
 
   public financialAssetTypes: Array<FinancialAssetTypeObject> = [];
 
@@ -135,6 +149,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public sidebarIsVisible = output<boolean>();
 
+  public refObjectName = computed(() => this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId)));
+
   public profilePictureUrl = signal<SafeUrl | null>(null);
 
   private infoUnitsToDelete = signal<InformationUnit[]>([]);
@@ -147,7 +163,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public selectedAssetType = signal<FinancialAssetTypeObject | null>(null);
 
-  public assetTypeCategory = signal<string | null>(null);
+  public assetCategory = signal<AssetCategory>(AssetCategoryEnum.STANDARD);
 
   public profilePictureDeleted = signal<boolean>(false);
 
@@ -264,7 +280,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     private financialAssetsApiService: FinancialAssetsApiService,
     private confirmDialogService: ConfirmDialogService,
     private translateService: TranslateService,
-    private generalApiService: GeneralApiService,
     private fb: FormBuilder,
     private iso8601DatePipe: Iso8601DatePipe,
     private uploadService: UploadService,
@@ -272,6 +287,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private languageService: LanguageService,
     private notificationService: NotificationService,
+    private refObjectService: RefObjectService,
     private injector: Injector,
   ) {}
 
@@ -357,9 +373,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       type === FinancialAssetTypeEnum.BANK_ACCOUNT ||
       type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT
     ) {
-      this.assetTypeCategory.set('institutional');
+      this.assetCategory.set(AssetCategoryEnum.INSTITUTIONAL);
     } else {
-      this.assetTypeCategory.set('standard');
+      this.assetCategory.set(AssetCategoryEnum.STANDARD);
     }
     this.financialAssetsForm.get('type').setValue(type);
     this.financialAssetsForm.get('type').markAsDirty();
@@ -373,9 +389,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       type === FinancialAssetTypeEnum.BANK_ACCOUNT ||
       type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT
     ) {
-      this.assetTypeCategory.set('institutional');
+      this.assetCategory.set(AssetCategoryEnum.INSTITUTIONAL);
     } else {
-      this.assetTypeCategory.set('standard');
+      this.assetCategory.set(AssetCategoryEnum.STANDARD);
     }
   }
 
@@ -403,16 +419,22 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.cancelAssetUpdateClick
-      .pipe(untilDestroyed(this))
-      .subscribe(({ discardChanges }) => {
-        if (discardChanges) {
-          this.createAssetMode.set(false);
-          this.onClose();
-        } else {
-          this.clearSelectAsset.emit();
-        }
-      });
+    dialogRef.componentInstance.cancelAssetUpdateClick.pipe(untilDestroyed(this)).subscribe((action) => {
+      if (action === CancelAssetUpdateAction.DISCARD) {
+        this.handleDiscardChangesOnCreate();
+      } else if (action === CancelAssetUpdateAction.KEEP) {
+        this.handleKeepChangesOnCreate();
+      }
+    });
+  }
+
+  private handleDiscardChangesOnCreate(): void {
+    this.createAssetMode.set(false);
+    this.onClose();
+  }
+
+  private handleKeepChangesOnCreate(): void {
+    this.clearSelectAsset.emit();
   }
 
   onCancelAssetEntry(): void {
@@ -421,18 +443,24 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.cancelAssetUpdateClick
-      .pipe(untilDestroyed(this))
-      .subscribe(({ discardChanges }) => {
-        if (discardChanges) {
-          this.clearFiles();
-          this.editAssetMode.set(false);
-          this.createAssetMode.set(true);
-          this.onClose();
-        } else {
-          this.createAssetMode.set(false);
-        }
-      });
+    dialogRef.componentInstance.cancelAssetUpdateClick.pipe(untilDestroyed(this)).subscribe((action) => {
+      if (action === CancelAssetUpdateAction.DISCARD) {
+        this.handleDiscardChanges();
+      } else if (action === CancelAssetUpdateAction.KEEP) {
+        this.handleKeepChanges();
+      }
+    });
+  }
+
+  private handleDiscardChanges(): void {
+    this.clearFiles();
+    this.editAssetMode.set(false);
+    this.createAssetMode.set(true);
+    this.onClose();
+  }
+
+  private handleKeepChanges(): void {
+    this.createAssetMode.set(false);
   }
 
   onCancelEditStep(): void {
@@ -441,18 +469,20 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.cancelAssetUpdateClick
-      .pipe(untilDestroyed(this))
-      .subscribe(({ discardChanges }) => {
-        if (discardChanges) {
-          this.editAssetMode.set(false);
-          this.clearFiles();
-          this.sidebarStep.set(2);
-          this.infoUnitsToDelete.set([]);
-          this.clearFocusField.emit();
-          this.selectedAssetType.set(null);
-        }
-      });
+    dialogRef.componentInstance.cancelAssetUpdateClick.pipe(untilDestroyed(this)).subscribe((action) => {
+      if (action === CancelAssetUpdateAction.DISCARD) {
+        this.handleDiscardChangesOnEdit();
+      }
+    });
+  }
+
+  private handleDiscardChangesOnEdit(): void {
+    this.editAssetMode.set(false);
+    this.clearFiles();
+    this.sidebarStep.set(2);
+    this.infoUnitsToDelete.set([]);
+    this.clearFocusField.emit();
+    this.selectedAssetType.set(null);
   }
 
   onCancelEditStepOnAssetChange(): void {
@@ -461,20 +491,22 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.cancelAssetUpdateClick
-      .pipe(untilDestroyed(this))
-      .subscribe(({ discardChanges }) => {
-        if (discardChanges) {
-          this.resetSidebar('edit-mode');
-          this.profilePictureChanged.set(false);
-          this.abortedCancelEditStep.set(true);
-          this.canSetToActive.emit(true);
-        }
-      });
+    dialogRef.componentInstance.cancelAssetUpdateClick.pipe(untilDestroyed(this)).subscribe((action) => {
+      if (action === CancelAssetUpdateAction.DISCARD) {
+        this.handleDiscardChangesOnAssetChange();
+      }
+    });
   }
 
-  private resetSidebar(mode: 'edit-mode' | 'create-mode'): void {
-    if (mode === 'edit-mode') {
+  private handleDiscardChangesOnAssetChange(): void {
+    this.resetSidebar(SidebarMode.EDIT);
+    this.profilePictureChanged.set(false);
+    this.abortedCancelEditStep.set(true);
+    this.canSetToActive.emit(true);
+  }
+
+  private resetSidebar(mode: SidebarMode): void {
+    if (mode === SidebarMode.EDIT) {
       this.profilePicture = null;
       this.editAssetMode.set(true);
       this.sidebarStep.set(1);
@@ -695,26 +727,28 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   }
 
   public deleteDocuments(): void {
-    const deleteObservables = this.infoUnitsToDelete().map((infoUnit) =>
-      this.infoUnitApiService.deleteInfoUnit(infoUnit.id).pipe(
-        map(() => {
-          this.assetInfoUnits.update((assetInfoUnits) =>
-            assetInfoUnits.filter((unit) => unit.id !== infoUnit.id),
-          );
-        }),
-      ),
-    );
+    const deleteObservables = this.infoUnitsToDelete().map((infoUnit) => this.deleteInfoUnit(infoUnit));
 
     forkJoin(deleteObservables)
-      .pipe(
-        finalize(() => {
-          this.infoUnitsToDelete.set([]);
-          this.financialAssetsForm.markAsPristine();
-          this.financialAssetsForm.markAsUntouched();
-          this.saveEditedAsset();
-        }),
-      )
+      .pipe(finalize(() => this.onDeleteDocumentsFinalize()))
       .subscribe();
+  }
+
+  private deleteInfoUnit(infoUnit: InformationUnit): Observable<void> {
+    return this.infoUnitApiService.deleteInfoUnit(infoUnit.id).pipe(
+      map(() => {
+        this.assetInfoUnits.update((assetInfoUnits) =>
+          assetInfoUnits.filter((unit) => unit.id !== infoUnit.id),
+        );
+      }),
+    );
+  }
+
+  private onDeleteDocumentsFinalize(): void {
+    this.infoUnitsToDelete.set([]);
+    this.financialAssetsForm.markAsPristine();
+    this.financialAssetsForm.markAsUntouched();
+    this.saveEditedAsset();
   }
 
   public onSelectFiles(files: File[], fromViewMode: boolean = false): void {
@@ -759,7 +793,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   }
 
   public createNewAsset(): void {
-    if (this.assetTypeCategory() === 'standard') {
+    if (this.assetCategory() === AssetCategoryEnum.STANDARD) {
       this.financialAssetQuery
         .createStandardFinancialAsset(
           this.transformFormToStandardFinancialAsset(),
@@ -864,16 +898,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public formSetup(): void {
     if (this.selectedAsset() !== null) {
-      this.assetTypeCategory.set(
+      this.assetCategory.set(
         this.selectedAsset().type === FinancialAssetTypeEnum.LOAN ||
           this.selectedAsset().type === FinancialAssetTypeEnum.BANK_ACCOUNT ||
           this.selectedAsset().type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT
-          ? 'institutional'
-          : 'standard',
+          ? AssetCategoryEnum.INSTITUTIONAL
+          : AssetCategoryEnum.STANDARD,
       );
     }
 
-    if (this.assetTypeCategory() === 'standard') {
+    if (this.assetCategory() === AssetCategoryEnum.STANDARD) {
       this.financialAssetsForm = this.fb.group({
         id: new FormControl(null, Validators.required),
         type: new FormControl(null, Validators.required),
@@ -884,7 +918,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         acquisitionValue: new FormControl(null, Validators.required),
         notes: new FormControl(null),
       });
-    } else if (this.assetTypeCategory() === 'institutional') {
+    } else if (this.assetCategory() === AssetCategoryEnum.INSTITUTIONAL) {
       this.financialAssetsForm = this.fb.group({
         id: new FormControl(null, Validators.required),
         type: new FormControl(null, Validators.required),
@@ -907,7 +941,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       });
     }
 
-    if (this.assetTypeCategory() && this.selectedAssetType()) {
+    if (this.assetCategory() && this.selectedAssetType()) {
       this.financialAssetsForm.get('type').setValue(this.selectedAssetType().type);
     }
 
@@ -951,7 +985,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public transformEditedAssetToFinancialAssetUpdateInput():
     | StandardFinancialAssetUpdateInput
     | InstitutionalFinancialAssetUpdateInput {
-    if (this.assetTypeCategory() === 'standard') {
+    if (this.assetCategory() === AssetCategoryEnum.STANDARD) {
       return {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),

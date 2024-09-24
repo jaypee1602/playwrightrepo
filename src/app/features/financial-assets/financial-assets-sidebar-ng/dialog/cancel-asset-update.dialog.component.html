@@ -5,7 +5,7 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    (buttonClickHandler)="onLeave(false)"
+    (buttonClickHandler)="onLeave(cancelAssetUpdateActionEnum.KEEP)"
     [text]="'actions.cancel' | translate">
   </teal-button>
   <teal-button
@@ -15,6 +15,6 @@
     size="medium"
     buttonClass="negative"
     [text]="'Änderungen verwerfen'"
-    (buttonClickHandler)="onLeave(true)">
+    (buttonClickHandler)="onLeave(cancelAssetUpdateActionEnum.DISCARD)">
  </teal-button>
 </div>

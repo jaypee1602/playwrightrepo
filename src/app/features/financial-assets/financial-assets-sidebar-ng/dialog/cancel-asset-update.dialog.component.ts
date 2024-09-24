@@ -4,6 +4,11 @@ import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 
+export enum CancelAssetUpdateAction {
+  DISCARD = 'discardChanges',
+  KEEP = 'keepChanges',
+}
+
 @Component({
   selector: 'do-cancel-asset-update-dialog',
   standalone: true,
@@ -12,9 +17,11 @@ import { TealUIModule } from '@teal-ui';
   styleUrls: ['./cancel-asset-update.dialog.component.scss'],
 })
 export class CancelAssetUpdateDialogComponent {
-  @Output() cancelAssetUpdateClick = new EventEmitter<{ discardChanges: boolean }>();
+  public cancelAssetUpdateActionEnum = CancelAssetUpdateAction;
 
-  onLeave(discardChanges: boolean): void {
-    this.cancelAssetUpdateClick.emit({ discardChanges });
+  @Output() cancelAssetUpdateClick = new EventEmitter<string>();
+
+  onLeave(action: CancelAssetUpdateAction): void {
+    this.cancelAssetUpdateClick.emit(action);
   }
 }

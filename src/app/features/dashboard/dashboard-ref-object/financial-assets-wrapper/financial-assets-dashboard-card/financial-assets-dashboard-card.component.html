@@ -15,23 +15,21 @@
       </div>
       <div class="titles">
         <h3>{{ _financialAsset.name }}</h3>
-        @if (assetType() === 'standard') {
+        @if (assetCategory() === assetCategoryEnum.STANDARD) {
           <h5>
-            <ng-container *ngIf="_financialAsset.location !== null && _financialAsset.location !== ''; else addLocation">
+            @if (_financialAsset.location !== null && _financialAsset.location !== '') {
               {{ _financialAsset.location }}
-            </ng-container>
-            <ng-template #addLocation>
+            } @else {
               <a (click)="onSetLocation()" translate>financialAssets.addLocation</a>
-            </ng-template>
+            }
           </h5>
-        } @else if (assetType() === 'institutional') {
+        } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
           <h5>
-            <ng-container *ngIf="_financialAsset.provider !== null && _financialAsset.provider !== ''; else addProvider">
+            @if (_financialAsset.provider !== null && _financialAsset.provider !== '') {
               {{ _financialAsset.provider }}
-            </ng-container>
-            <ng-template #addProvider>
+            } @else {
               <a (click)="onSetProvider()" translate>financialAssets.addProvider</a>
-            </ng-template>
+            }
           </h5>
         }
       </div>
@@ -60,7 +58,7 @@
   </div>
 
   <div class="market">
-    @if (assetType() === 'standard') {
+    @if (assetCategory() === assetCategoryEnum.STANDARD) {
       <span class="market-name" translate>financialAssets.currentMarketValue</span>
       <div class="values">
         <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
@@ -86,7 +84,7 @@
           </div>
         </div>
       </div>
-    } @else if (assetType() === 'institutional') {
+    } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
       <span 
       class="market-name" 
       translate
@@ -103,7 +101,7 @@
     }
   </div>
 
-    @if (assetType() === 'standard') {
+    @if (assetCategory() === assetCategoryEnum.STANDARD) {
     <div class="asset-content">
         <div class="item-value-wrapper">
           <span class="item-name" translate>financialAssets.purchasePrice</span>

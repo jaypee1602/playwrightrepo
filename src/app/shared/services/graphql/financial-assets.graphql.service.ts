@@ -30,6 +30,7 @@ import {
   FinancialAsset,
   StandardFinancialAssetUpdateInput,
   InstitutionalFinancialAssetUpdateInput,
+  AssetCategoryEnum,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
@@ -38,7 +39,7 @@ import {
 export class FinancialAssetsGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  getFinancialAssets(
+  public getFinancialAssets(
     searchInput: FinancialAssetSearchInput,
   ): QueryRef<{ financialAssets: FinancialAssetConnection }> {
     return this.apollo.watchQuery<{
@@ -52,7 +53,7 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  createStandardFinancialAsset<T extends FinancialAssetTypeEnum>(
+  public createStandardFinancialAsset<T extends FinancialAssetTypeEnum>(
     asset: StandardFinancialAsset,
     assetTypeEnum: T,
   ): Observable<MutationResult<FinancialAssetCreateResponse<T>>> {
@@ -90,7 +91,7 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  createInstitutionalFinancialAsset<T extends FinancialAssetTypeEnum>(
+  public createInstitutionalFinancialAsset<T extends FinancialAssetTypeEnum>(
     asset: InstitutionalFinancialAsset,
     assetTypeEnum: T,
   ): Observable<MutationResult<FinancialAssetCreateResponse<T>>> {
@@ -115,7 +116,7 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  updateFinancialAsset(
+  public updateFinancialAsset(
     asset: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput,
   ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
     return this.apollo.mutate<FinancialAssetUpdateResponse>({
@@ -124,19 +125,31 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
-  getFinancialAsset(id: number): QueryRef<{ financialAsset: FinancialAsset }> {
+  public getFinancialAsset(id: number): QueryRef<{ financialAsset: FinancialAsset }> {
     return this.apollo.watchQuery<{ financialAsset: FinancialAsset }>({
       query: GET_FINANCIAL_ASSET,
       variables: { id },
     });
   }
 
-  archiveFinancialAsset(
+  public archiveFinancialAsset(
     input: FinancialAssetArchiveInput,
   ): Observable<MutationResult<FinancialAssetArchiveResponse>> {
     return this.apollo.mutate<FinancialAssetArchiveResponse>({
       mutation: ARCHIVE_FINANCIAL_ASSET,
       variables: { input },
     });
+  }
+
+  public getAssetCategory(asset: FinancialAsset): AssetCategoryEnum {
+    const validTypes = [
+      FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
+      FinancialAssetTypeEnum.BANK_ACCOUNT,
+      FinancialAssetTypeEnum.LOAN,
+    ];
+    if (validTypes.includes(FinancialAssetTypeEnum[asset.type])) {
+      return AssetCategoryEnum.INSTITUTIONAL;
+    }
+    return AssetCategoryEnum.STANDARD;
   }
 }
