@@ -33,8 +33,8 @@ import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   ConfirmDialogService,
   LanguageService,
-  NotificationService, 
-  RefObjectService, 
+  NotificationService,
+  RefObjectService,
 } from '@app/shared/services/local';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -180,8 +180,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public uploadingPicture = signal<boolean>(false);
 
-  public refObjectName = computed(
-    () => this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId)),
+  public refObjectName = computed(() =>
+    this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId)),
   );
 
   public displayedExistingInfoUnits = computed(() => {
