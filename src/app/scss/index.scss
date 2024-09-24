@@ -582,15 +582,19 @@ button.button-ml {
   align-items: center;
   padding-right: 10px;
   .mat-mdc-icon-button.mat-mdc-button-base {
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     position: relative;
+    border-radius: 4px;
     i {
-      right: 28%;
-      top: 22%;
+      right: 23%;
+      top: 14%;
       position: absolute;
       z-index: 2;
     }
+  }
+  .mat-mdc-icon-button.mat-mdc-button-base:hover {
+    background-color: #F0F2F2;
   }
   .mat-icon {
     font-size: 20px;
@@ -1720,7 +1724,11 @@ do-import-containers-grid {
 .filtering {
   .mat-mdc-icon-button:not(.mat-unthemed) {
     .mat-mdc-button-ripple {
-      background: #BFD9D8;
+      background: #D6E0E0;
+      z-index: 1;
+    }
+    .mat-mdc-button-ripple:hover {
+      background: red;
       z-index: 1;
     }
     .mat-mdc-button-persistent-ripple {
