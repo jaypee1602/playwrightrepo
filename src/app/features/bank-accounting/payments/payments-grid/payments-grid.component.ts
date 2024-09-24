@@ -1,12 +1,16 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, input, Input, OnChanges, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/shared/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { BankAccount } from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BankAccount, State } from '@app/shared/models';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
+import { Store } from '@ngrx/store';
+import { BankFacadeService } from '@app/shared/services/facade';
+import { BankAccountsType, BankConnectionType } from '@app/shared/grapql/graphql-types';
 
 @UntilDestroy()
 @Component({
@@ -14,19 +18,19 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './payments-grid.component.html',
   styleUrls: ['./payments-grid.component.scss'],
 })
-export class PaymentsGridComponent implements OnInit {
+export class PaymentsGridComponent implements OnChanges {
   dataSource;
 
   tableForm: FormGroup;
 
   displayedColumns = [
-    'aliasName',
+    'name',
     'accountNumber',
     'subNumber',
-    'overdraft',
-    'customOverdraftLimit',
+    'type',
     'balance',
     'refObjectId',
+    'editAliasName',
   ];
 
   selection = new SelectionModel<BankAccount>(false, []);
@@ -34,6 +38,8 @@ export class PaymentsGridComponent implements OnInit {
   _isSelection = false;
 
   _isEditable = false;
+
+  isUnitChanged: boolean;
 
   filterSelectNames = FilterSelectNames;
 
@@ -45,74 +51,67 @@ export class PaymentsGridComponent implements OnInit {
     [FilterNames.refObjectId]: [],
   };
 
-  @Input() set payments(payments: BankAccount[]) {
-    if (payments?.length) {
-      const newPayments = payments.map((a) => ({ ...a }));
-      this.initTable(newPayments);
-    }
-  }
-
-  @Input() set filter(filter: { value: [{ id: number }]; name: string }) {
-    if (filter) {
-      this.handleFilter(filter.value, filter.name);
-    } else if (this.dataSource) {
-      this.dataSource.filter = '';
-    }
-  }
-
-  @Input() set clearSelection(clearSelection: Subject<void>) {
-    if (clearSelection) {
-      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
-    }
-  }
-
-  @Input() set isSelection(isSelection: boolean) {
-    if (isSelection) {
-      this._isSelection = true;
-      this.displayedColumns.unshift('select');
-    }
-  }
-
-  @Input() set isType(isType: boolean) {
-    if (isType) {
-      this.displayedColumns.splice(2, 0, 'type');
-    }
-  }
-
-  @Input() set isEditable(isEditable: boolean) {
-    if (isEditable) {
-      this._isEditable = true;
-      this.displayedColumns.unshift('name');
-      this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
-      this.displayedColumns.push('editAliasName');
-    }
-  }
-
   @Input() noTableFilter: boolean;
 
-  @Output() selectPayment = new EventEmitter();
-
-  @Output() paymentChange = new EventEmitter();
+  @Input() isUserAdmin$: Observable<boolean>;
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private fb: FormBuilder) {
+  public isRefreshAllConnectionsLoading$ = this.store.select(getIsLoadingRefreshAllConnections);
+
+  selectedBankId = input<number>();
+
+  selectedBankConnection = input<BankConnectionType>();
+
+  bankConnections = input<BankConnectionType[]>([]);
+
+  constructor(
+    private fb: FormBuilder,
+    private store: Store<State>,
+    private bankFacadeService: BankFacadeService,
+  ) {
+    this.initForm();
+  }
+
+  ngOnChanges(): void {
+    this.initTable(this.formatedData());
+  }
+
+  resetForm(): void {
+    this.initForm();
+    this.setPaymentsToForm(this.formatedData());
+  }
+
+  initForm() {
     this.tableForm = this.fb.group({
       payments: this.fb.array([]),
     });
   }
 
-  ngOnInit(): void {
-    this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe((values) => {
-      this.paymentChange.emit(values.payments);
-    });
+  /**
+   * set Bank object for each bankAccount
+   */
+  formatedData() {
+    return this.bankConnections()
+      .filter((bankConnection) => +bankConnection.id === this.selectedBankId())
+      .flatMap((bankConnection) => bankConnection.bankAccounts)
+      .map((bankAccount) => {
+        const account = {
+          ...bankAccount,
+          bank: this.bankConnections().find((bankConnection) => +bankConnection.id === this.selectedBankId())
+            .bank,
+        };
+        return account;
+      });
   }
 
-  initTable(data: BankAccount[]): void {
+  initTable(data: BankAccountsType[]): void {
     this.dataSource = new MatTableDataSource(data);
-    this.dataSource.filterPredicate = (payments, filter) =>
-      !!filter.refObjectId &&
-      (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));
+    this.dataSource.filterPredicate = (payments, filter) => {
+      return (
+        !!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(+payments.unitId))
+      );
+    };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
     this.setPaymentsToForm(data);
@@ -130,7 +129,9 @@ export class PaymentsGridComponent implements OnInit {
    * @param payments - list of payment accounts
    * @private
    */
-  private setPaymentsToForm(payments: BankAccount[]) {
+  private setPaymentsToForm(payments: BankAccountsType[]) {
+    this.paymentsFormArray.clear();
+    this.paymentsFormArray.reset();
     payments.forEach((bankAccount) => {
       this.paymentsFormArray.push(this.setAccountsFormArray(bankAccount));
     });
@@ -141,11 +142,10 @@ export class PaymentsGridComponent implements OnInit {
    * @param account - payment account
    * @private
    */
-  private setAccountsFormArray(account: BankAccount) {
+  private setAccountsFormArray(account: BankAccountsType) {
     return this.fb.group({
       aliasName: [account.aliasName],
-      refObjectId: [account.refObjectId],
-      customOverdraftLimit: [account.customOverdraftLimit],
+      refObjectId: [+account.unitId],
       id: [account.id],
     });
   }
@@ -167,6 +167,9 @@ export class PaymentsGridComponent implements OnInit {
 
   toggle(row: BankAccount): void {
     this.selection.toggle(row);
-    this.selectPayment.emit(this.selection.selected);
+  }
+
+  public refreshAllBanksConnections(): void {
+    this.bankFacadeService.refreshAllBanksConnections();
   }
 }

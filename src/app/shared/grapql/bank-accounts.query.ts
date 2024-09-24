@@ -29,6 +29,10 @@ export const BANK_ACCOUNTS = gql`
         overdraft
         overdraftLimit
         availableFunds
+        aliasName
+        accountNumber
+        subAccountNumber
+        inUse
         externalId
         status
         name

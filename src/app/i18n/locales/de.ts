@@ -174,6 +174,7 @@ export const de = {
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
     fail: 'Fehlgeschlagen',
     success: 'Erledigt',
+    save: 'Änderungen gespeichert',
   },
   languages: {
     german: 'Deutsch',
@@ -462,7 +463,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       modalOption2:
         'Weitere Konten einer bereits importierten Bank hinzufügen (z.B. Tagesgeldkonten und Depots)',
       modalOption3: 'Sie werden in wenigen Sekunden weitergeleitet',
-      importBank: 'Bank importieren',
+      importBank: 'Bankkonten importieren',
       pageTitle: 'Bankverbindungen',
       pageInnerTitle: 'Bitte importieren Sie hier Ihre Bankkonten für Ihre Einheiten.',
       notification: {
@@ -618,14 +619,14 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     payment: {
-      type: 'Typ',
+      type: 'Kontoart',
       accountNumber: 'Kontonummer',
-      subNumber: 'Unter-Nummer',
+      subNumber: 'Unternummer',
       overdraft: 'Kontoüberziehung',
       overdraftLimit: 'Überziehungsrahmen',
       creditLimit: 'Überziehungskredit',
       balance: 'Saldo',
-      refObject: 'Bezug',
+      refObject: 'Einheit',
       filterByRefObject: 'Filtern nach Einheit',
       paymentAccountsList: 'Liste der Zahlungskonten',
       selectPaymentAccounts: 'Bankkonten',
@@ -635,6 +636,17 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       alias: 'Alias Name',
       pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
       unloadMessage: 'Sie haben ungespeicherte Änderungen. Wollen Sie das Fenster wirklich schließen?',
+      disabledRefObject:
+        'Dieses Bankkonto ist bereits einer Einheit zugeordnet und die Umsätze wurden gematcht. ' +
+        'Eine Neuzuordnung des Bankkontos zu einer anderen Einheit ist nicht möglich.',
+      refObjectTooltip:
+        'Wenn Sie dieses Konto nicht aktiv nutzen möchten und es nicht in unseren Auswertungen berücksichtigt werden soll, ' +
+        'überspringen Sie einfach die Auswahl der Einheit.',
+      emptyPageTitle: 'Willkommen bei Ihren Bankverbindungen!',
+      emptyPageDescription:
+        'Sie haben bisher noch keine Bankkonten importiert. ' +
+        'Bitte <br> importieren Sie Ihre Bankkonten, um Ihre Einheiten zu<br> verwalten.',
+      confirmOnSave: 'Möchten Sie die Änderungen speichern?',
     },
     matching: {
       receiptDate: 'Belegdatum',

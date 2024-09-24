@@ -5,6 +5,8 @@ import { NumberInputModule } from '@app/shared/components/number-input/number-in
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { ApolloTestingModule } from 'apollo-angular/testing';
+import { NgOptimizedImage } from '@angular/common';
 import { PaymentsGridComponent } from './payments-grid.component';
 
 describe('PaymentGridComponent', () => {
@@ -15,6 +17,8 @@ describe('PaymentGridComponent', () => {
       RefObjectSelectModule,
       TranslateModule.forRoot(),
       NumberInputModule,
+      ApolloTestingModule,
+      NgOptimizedImage,
     ],
     providers: [provideHttpClient(), provideHttpClientTesting()],
   });
