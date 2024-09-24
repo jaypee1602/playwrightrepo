@@ -4,8 +4,12 @@ import { OAuthService } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
 
 // eslint-disable-next-line @typescript-eslint/ban-types
-export function faroInitializer(oAuthService: OAuthService, faroService: FaroService): Function {
+export function faroInitializer(oAuthService: OAuthService, faroService: FaroService): Function | void {
   return async () => {
+    if (!environment.api().telemetry) {
+      return
+    }
+
     faroService.setTransportRef(oAuthService.getAccessToken());
 
     initializeFaro({
