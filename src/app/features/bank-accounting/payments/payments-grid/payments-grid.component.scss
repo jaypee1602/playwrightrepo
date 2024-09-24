@@ -20,6 +20,7 @@
 
   .mi-circle-help {
     margin-left: 10px;
+    margin-right: 10px;
     cursor: pointer;
   }
 
@@ -102,4 +103,10 @@
 
 .table-wrapper {
   overflow-x: auto;
+}
+::ng-deep.text-right > div {
+  justify-content: flex-end;
+}
+.text-right {
+  text-align: right;
 }
