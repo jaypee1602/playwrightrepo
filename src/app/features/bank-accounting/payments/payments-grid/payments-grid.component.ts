@@ -5,7 +5,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Observable, Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/shared/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { BankAccount, RefObject, State } from '@app/shared/models';
+import { BankAccount, NodeTypeIds, RefObject, State } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { Store } from '@ngrx/store';
@@ -176,6 +176,10 @@ export class PaymentsGridComponent implements OnChanges {
   }
 
   getRefObjectName(unitId: string) {
-    return this.refObjects().find((refObject) => refObject.id === +unitId)?.name;
+    const refObject = this.refObjects().find((ref) => ref.id === Number(unitId));
+    if (refObject.nodeType === NodeTypeIds.RefPerson) {
+      return `${refObject.firstName} ${refObject.lastName}`;
+    }
+    return refObject?.name;
   }
 }
