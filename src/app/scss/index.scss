@@ -2394,14 +2394,12 @@ do-cash-books, do-partners {
 
 .actions-bottom {
   padding: 24px;
-  width: 100%;
-  left: 0;
+  width: 100vw;
   background: #d8e5e5;
-  position: absolute;
-  bottom: 0;
   display: flex;
   justify-content: right;
   gap: 10px;
+  margin-left: -20px;
 
   span {
     font-size: 16px;
