@@ -1,5 +1,5 @@
 import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
-import { PageInfo } from './general.type.type';
+import { PageInfo, PageOrder, PageType } from './general.type.type';
 
 export interface FinancialAssetSearchInput {
   unitId: number;
@@ -8,15 +8,12 @@ export interface FinancialAssetSearchInput {
   pageContext: PageContext;
 }
 
-export enum PageOrder {
-  Ascending = 'Ascending',
-  Descending = 'Descending',
+export enum AssetCategoryEnum {
+  STANDARD = 'standard',
+  INSTITUTIONAL = 'institutional',
 }
 
-export enum PageType {
-  Next = 'Next',
-  Previous = 'Previous',
-}
+export type AssetCategory = AssetCategoryEnum.STANDARD | AssetCategoryEnum.INSTITUTIONAL;
 
 export interface PageContext {
   pageSize: number;
@@ -71,7 +68,7 @@ export interface FinancialAsset {
 
   // frontend only
   unitName?: string;
-  assetType?: 'standard' | 'institutional';
+  assetCategory?: AssetCategoryEnum;
 }
 
 export interface StandardFinancialAssetOutput {

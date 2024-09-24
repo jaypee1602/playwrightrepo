@@ -11,11 +11,11 @@ import { PageType } from '@app/shared/grapql/graphql-types';
 import {
   FinancialAssetConnection,
   FinancialAsset,
-  PageOrder,
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { QueryRef } from 'apollo-angular';
 import { InformationUnit } from '@app/shared/models';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
 @UntilDestroy()
@@ -79,7 +79,7 @@ export class FinancialAssetsComponent implements OnInit {
           this.financialAssets.set(
             edges.map((edge) => ({
               ...edge.node,
-              assetType: this.assetType(edge.node),
+              assetCategory: this.financialAssetsService.getAssetCategory(edge.node),
             })),
           );
         });
@@ -150,14 +150,6 @@ export class FinancialAssetsComponent implements OnInit {
     this.sidebar.toggleCreateAssetFlow();
   }
 
-  public assetType(asset: FinancialAsset): 'standard' | 'institutional' {
-    const validTypes = ['INVESTMENT_ACCOUNT', 'BANK_ACCOUNT', 'LOAN'];
-    if (validTypes.includes(asset.type)) {
-      return 'institutional';
-    }
-    return 'standard';
-  }
-
   public setCanBeSetToActive(value: boolean): void {
     this.canBeSetToActive.set(value);
     if (value && this.queuedAsset()) {
@@ -173,7 +165,10 @@ export class FinancialAssetsComponent implements OnInit {
       .then((res) => {
         const { edges } = res.data.financialAssets;
         this.financialAssets.set(
-          edges.map((edge) => ({ ...edge.node, assetType: this.assetType(edge.node) })),
+          edges.map((edge) => ({
+            ...edge.node,
+            assetCategory: this.financialAssetsService.getAssetCategory(edge.node),
+          })),
         );
         if (asset) {
           const assetToSelect = this.financialAssets().find((item) => item.id === asset.id);
@@ -193,7 +188,7 @@ export class FinancialAssetsComponent implements OnInit {
         this.financialAssets.set(
           res?.data?.financialAssets?.edges?.map((edge) => ({
             ...edge.node,
-            assetType: this.assetType(edge.node),
+            assetCategory: this.financialAssetsService.getAssetCategory(edge.node),
           })) ?? [],
         );
         this.sidebarHidden.set(this.financialAssets().length === 0);

@@ -361,6 +361,18 @@
 
                     .documents-container {
                         gap: 8px;
+
+                        .document-info {
+                            display: flex;
+                            justify-content: start;
+                            align-items: center;
+                            gap: var(--spacing-space-4, 4px);
+                            width: 100%;
+
+                            .document-name {
+                                font-size: 14px;
+                            }
+                        }
                     }
                 }
 

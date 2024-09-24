@@ -43,17 +43,13 @@ export class UploadService {
     });
     fd.append('infoUnitCreateDTO', infoUnitCreate);
 
-    console.log('uploading file...', fd);
-
     const token = this.authService.decodedAccessToken || this.storeService.retrieve();
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });
 
     return this.http.post(environment.api().filesApi, fd, { headers }).pipe(
-      tap(() => console.log('HTTP request sent')),
       catchError((error) => {
-        console.error('Upload failed', error);
         return of(error);
       }),
       shareReplay(1),

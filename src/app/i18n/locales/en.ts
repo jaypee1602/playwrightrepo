@@ -1240,6 +1240,7 @@ finances, and accounting straight away.`,
     },
   },
   financialAssets: {
+    noNotes: 'Add notes about your asset here.',
     portfolioValue: 'Portfoliowert',
     saldo: 'Saldo',
     provider: 'Provider',

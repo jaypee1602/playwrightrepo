@@ -5,8 +5,8 @@ import { PageType } from '@app/shared/grapql/graphql-types';
 import {
   FinancialAsset,
   FinancialAssetConnection,
-  PageOrder,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { QueryRef } from 'apollo-angular';
@@ -41,7 +41,7 @@ export class FinancialAssetsWrapperComponent implements OnInit {
         const assets =
           edges?.map((edge) => ({
             ...edge.node,
-            assetType: this.getAssetCategory(edge.node),
+            assetCategory: this.financialAssetsGqlService.getAssetCategory(edge.node),
           })) ?? [];
         if (assets.length > 0) {
           this.financialAssets.set(assets);
@@ -64,14 +64,6 @@ export class FinancialAssetsWrapperComponent implements OnInit {
         cursor: null,
       },
     });
-  }
-
-  public getAssetCategory(asset: FinancialAsset): 'standard' | 'institutional' {
-    const validTypes = ['INVESTMENT_ACCOUNT', 'BANK_ACCOUNT', 'LOAN'];
-    if (validTypes.includes(asset.type)) {
-      return 'institutional';
-    }
-    return 'standard';
   }
 
   public returnBackToRefObjectInfo(): void {

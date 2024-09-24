@@ -150,12 +150,10 @@ export class RefObjectSelectContainer implements OnInit {
   private tryToDetectSelected() {
     // reselect persisted if i auto select mode or select provided refObject matching selectedId
     if (this._refObjects && (this.autoSelectLastUsed || this._selectedId)) {
-      console.log('try to detect selected', this._selectedId);
       const targetId: number = this._selectedId
         ? +this._selectedId
         : +this.storeService.getPersisted(this.storedRefObjectKey);
       const targetRefObject = this._refObjects.find((refObject) => refObject.id === targetId);
-      console.log('selected ID in Container', this._selectedId);
 
       if (targetRefObject) {
         this.setRefObjectId(targetRefObject.id);
