@@ -57,7 +57,7 @@
       <th mat-header-cell id="type" *matHeaderCellDef  mat-sort-header>
         <span translate>views.payment.type</span>
       </th>
-      <td mat-cell *matCellDef="let element">{{ element?.type }}</td>
+      <td mat-cell *matCellDef="let element" translate>views.payment.types.{{element?.type}}</td>
     </ng-container>
 
     <!-- Account Number Column -->
