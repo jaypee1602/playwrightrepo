@@ -1,75 +1,90 @@
-<div class="row full-height">
-  <div class="col-sm-12 column">
-    <div class="column-body has-table">
-      <div class="column-head flex-h-center">
-        <h4 translate>views.importBank.pageTitle</h4>
-
-        <teal-button
-          *ngIf="payments.length"
-          class="mr-3"
-          type="button"
-          size="medium"
-          buttonClass="primary"
-          [text]="'actions.save' | translate"
-          [disabled]="(isLoading$ | async) || !paymentsForSave?.length"
-          (buttonClickHandler)="saveBankAccounts()"
-        >
-        </teal-button>
-
-        <button
-          *ngIf="isUserAdmin$ | async"
-          mat-raised-button
-          color="primary"
-          [disabled]="isRefreshAllConnectionsLoading$ | async"
-          (click)="refreshAllBanksConnections()"
-        >
-          <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
-            <mat-spinner diameter="18"></mat-spinner>
-          </mat-icon>
-          {{ 'actions.refresh' | translate }}
-        </button>
-
-        <teal-button
-          class="ml-3"
-          *ngIf="isUserAdmin$ | async"
-          [openModal]="true"
-          importBank
-          [importedBanksAmount]="payments.length"
-          #bank="importBank"
-          color="primary"
-          [disabled]="bank?.isBankImporting"
-          type="button"
-          size="medium"
-          buttonClass="primary"
-          [text]="'views.importBank.importBank' | translate"
-        >
-          <mat-icon *ngIf="bank?.isBankImporting">
-            <mat-spinner diameter="20"></mat-spinner>
-          </mat-icon>
-        </teal-button>
-      </div>
+@if (bankConnections().length > 0) {
+  <div class="row full-height">
+    <div class="col-sm-12 column">
       <div class="column-body has-table">
-        <div *ngFor="let group of groupedBookingAccounts">
-          <h5 class="table-heading">{{ group?.bankName }}</h5>
-          <ng-container *ngIf="!(isLoading$ | async) && payments.length">
-            <do-payments-grid
-              class="table-component payments-grid mb-5"
-              [payments]="group?.payments"
-              [isEditable]="true"
-              [isType]="true"
-              (paymentChange)="onPaymentChange($event)"
-            >
-            </do-payments-grid>
-          </ng-container>
+        <div class="column-head flex-h-center">
+          <h4 translate>views.importBank.pageTitle</h4>
+
+          <button
+            class="btn btn--primary ml-3"
+            *ngIf="isUserAdmin$ | async"
+            [openModal]="true"
+            importBank
+            [importedBanksAmount]="bankConnections().length"
+            #bank="importBank"
+            [disabled]="bank?.isBankImporting"
+          >
+            <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
+            <mat-icon *ngIf="bank?.isBankImporting">
+              <mat-spinner diameter="20"></mat-spinner>
+            </mat-icon>
+            <span translate>views.importBank.importBank</span>
+          </button>
         </div>
-        <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        <div *ngIf="!(isLoading$ | async) && !payments.length">
-          <span translate>views.importBank.pageInnerTitle</span>
-        </div>
-        <div class="loading-shade" *ngIf="isLoadingRefreshConnection$ | async">
-          <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-        </div>
+
+        <ul class="nav-bar">
+          <li
+            *ngFor="let connection of bankConnections()"
+            class="active"
+            [ngClass]="{ active: true }"
+            (click)="redirectToBank(connection.id)"
+          >
+            <span>{{ connection.bank.name }}</span>
+          </li>
+        </ul>
+        <do-payments-grid
+          #gridComponent
+          [bankConnections]="bankConnections()"
+          [selectedBankId]="selectedBankId"
+          [selectedBankConnection]="selectedBankConnection"
+          [isUserAdmin$]="isUserAdmin$"
+        >
+        </do-payments-grid>
       </div>
     </div>
   </div>
+  <div class="actions-bottom" *ngIf="gridComponent?.tableForm?.dirty">
+    <span translate>views.payment.confirmOnSave</span>
+    <button class="btn btn--secondary ml-3" (click)="this.gridComponent.resetForm()">
+      {{ 'actions.cancel' | translate }}
+    </button>
+
+    <teal-button
+      class="mr-3"
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate"
+      (buttonClickHandler)="gridComponent.isUnitChanged ? warningBeforeSave() : saveBankAccounts()"
+    >
+    </teal-button>
+  </div>
+} @else {
+  @if (isLoading === false) {
+    <div class="empty-container">
+      <img ngSrc="assets/images/bank-import/empty-banks.png" alt="empty" height="330" width="364" />
+      <p translate>views.payment.emptyPageTitle</p>
+      <pre [innerHTML]="'views.payment.emptyPageDescription' | translate"></pre>
+
+      <button
+        class="btn btn--primary ml-3"
+        *ngIf="isUserAdmin$ | async"
+        [openModal]="true"
+        importBank
+        [importedBanksAmount]="bankConnections().length"
+        #bank="importBank"
+        [disabled]="bank?.isBankImporting"
+      >
+        <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
+        <mat-icon *ngIf="bank?.isBankImporting">
+          <mat-spinner diameter="20"></mat-spinner>
+        </mat-icon>
+        <span translate>views.importBank.importBank</span>
+      </button>
+    </div>
+  } @else {
+  <div class="loader-wrapper">
+  <mat-spinner [diameter]="40"></mat-spinner>
 </div>
+  }
+}

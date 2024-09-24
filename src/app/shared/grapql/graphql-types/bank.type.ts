@@ -1,9 +1,9 @@
 export interface BankConnectionType {
   id: string;
-  name: string;
-  updateStatus: string;
-  categorizationStatus: string;
-  bankId: string;
+  name?: string;
+  updateStatus?: string;
+  categorizationStatus?: string;
+  bankId?: number;
   bank: BankType;
   bankAccounts: BankAccountsType[];
 }
@@ -17,7 +17,7 @@ export interface BankType {
   city: string;
   popularity: string;
   isTestBank: boolean;
-  ico: string;
+  icon: string;
 }
 
 export interface BankAccountsType {
@@ -30,6 +30,7 @@ export interface BankAccountsType {
   overdraft: string;
   overdraftLimit: string;
   availableFunds: string;
+  aliasName: string;
   externalId: string;
   status: string;
   name: string;
