@@ -25,8 +25,7 @@
         <ul class="nav-bar">
           <li
             *ngFor="let connection of bankConnections()"
-            class="active"
-            [ngClass]="{ active: true }"
+            [ngClass]="{ active: +connection.id === selectedBankId }"
             (click)="redirectToBank(connection.id)"
           >
             <span>{{ connection.bank.name }}</span>
