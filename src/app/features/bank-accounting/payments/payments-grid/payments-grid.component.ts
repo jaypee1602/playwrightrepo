@@ -5,7 +5,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Observable, Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/shared/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { BankAccount, State } from '@app/shared/models';
+import { BankAccount, RefObject, State } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { Store } from '@ngrx/store';
@@ -64,6 +64,8 @@ export class PaymentsGridComponent implements OnChanges {
   selectedBankConnection = input<BankConnectionType>();
 
   bankConnections = input<BankConnectionType[]>([]);
+
+  refObjects = input<RefObject[]>([]);
 
   constructor(
     private fb: FormBuilder,
@@ -171,5 +173,9 @@ export class PaymentsGridComponent implements OnChanges {
 
   public refreshAllBanksConnections(): void {
     this.bankFacadeService.refreshAllBanksConnections();
+  }
+
+  getRefObjectName(unitId: string) {
+    return this.refObjects().find((refObject) => refObject.id === +unitId)?.name;
   }
 }
