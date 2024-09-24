@@ -30,11 +30,11 @@ import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { 
-  ConfirmDialogService, 
-  LanguageService, 
+import {
+  ConfirmDialogService,
+  LanguageService,
   NotificationService, 
-  RefObjectService 
+  RefObjectService, 
 } from '@app/shared/services/local';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -150,10 +150,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public sidebarIsVisible = output<boolean>();
 
-  public refObjectName = computed(() => 
-    this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId))
-  );
-
   public profilePictureUrl = signal<SafeUrl | null>(null);
 
   private infoUnitsToDelete = signal<InformationUnit[]>([]);
@@ -183,6 +179,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public uploading = signal<boolean>(false);
 
   public uploadingPicture = signal<boolean>(false);
+
+  public refObjectName = computed(
+    () => this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId)),
+  );
 
   public displayedExistingInfoUnits = computed(() => {
     return this.assetInfoUnits().filter(
