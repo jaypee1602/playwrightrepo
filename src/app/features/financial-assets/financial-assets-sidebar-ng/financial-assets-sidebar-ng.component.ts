@@ -30,7 +30,12 @@ import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { untilDestroyed } from '@ngneat/until-destroy';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { ConfirmDialogService, LanguageService, NotificationService, RefObjectService } from '@app/shared/services/local';
+import { 
+  ConfirmDialogService, 
+  LanguageService, 
+  NotificationService, 
+  RefObjectService 
+} from '@app/shared/services/local';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
@@ -46,11 +51,7 @@ import {
   AssetCategory,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
-import {
-  FinancialAssetsApiService,
-  GeneralApiService,
-  InformationUnitsApiService,
-} from '@app/shared/services/api';
+import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { finalize, forkJoin, map, Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
@@ -149,7 +150,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public sidebarIsVisible = output<boolean>();
 
-  public refObjectName = computed(() => this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId)));
+  public refObjectName = computed(() => 
+    this.refObjectService.getRefObjectName(Number(this.selectedAsset()?.unitId))
+  );
 
   public profilePictureUrl = signal<SafeUrl | null>(null);
 
