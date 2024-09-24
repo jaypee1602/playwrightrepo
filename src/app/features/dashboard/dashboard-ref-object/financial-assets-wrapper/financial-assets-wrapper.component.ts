@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ApolloQueryResult } from '@apollo/client/core/types';
 import { routesList } from '@app/shared/constants';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import {
@@ -10,6 +11,7 @@ import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { QueryRef } from 'apollo-angular';
+import { catchError, of } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -35,7 +37,14 @@ export class FinancialAssetsWrapperComponent implements OnInit {
   public initFinancialAssets(): void {
     this.isLoadingFinancialAssets.set(true);
     this.getAllFinancialAssets()
-      .valueChanges.pipe(untilDestroyed(this))
+      .valueChanges.pipe(
+        untilDestroyed(this),
+        catchError((error) => {
+          console.error(error);
+          this.isLoadingFinancialAssets.set(false);
+          return of({ data: { financialAssets: { edges: [] } } });
+        }),
+      )
       .subscribe((res) => {
         const { edges } = res?.data?.financialAssets ?? {};
         const assets =
@@ -58,7 +67,7 @@ export class FinancialAssetsWrapperComponent implements OnInit {
       archived: false,
       orderBy: 'ID',
       pageContext: {
-        pageSize: 100,
+        pageSize: 1000,
         pageType: PageType.Next,
         pageOrder: PageOrder.Ascending,
         cursor: null,

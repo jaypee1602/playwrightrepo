@@ -254,17 +254,17 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     effect(
       () => {
         const selectedAsset = this.selectedAsset();
-        if (selectedAsset !== null && !this.createAssetMode()) {
+        if (selectedAsset !== null && !untracked(() => this.createAssetMode())) {
           this.profilePictureChanged.set(false);
           this.handleSelectedAsset(selectedAsset);
         } else if (
           selectedAsset !== null &&
-          this.createAssetMode() &&
+          untracked(() => this.createAssetMode()) &&
           untracked(() => this.sidebarStep()) === 2
         ) {
           this.loadInfoUnits(selectedAsset.id);
         } else if (
-          this.createAssetMode() &&
+          untracked(() => this.createAssetMode()) &&
           selectedAsset !== null &&
           untracked(() => this.sidebarStep()) === 1
         ) {
@@ -369,7 +369,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public selectAssetType(type: FinancialAssetTypeEnum): void {
     const selectedAssetObject = this.financialAssetTypes.find((asset) => asset.type === type);
-    this.selectedAssetType.set(selectedAssetObject);
     this.selectedAssetType.set(selectedAssetObject);
     if (
       type === FinancialAssetTypeEnum.LOAN ||
