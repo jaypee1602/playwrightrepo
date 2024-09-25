@@ -100,7 +100,8 @@
           <div class="refObject-header">
             <span translate>views.payment.refObject</span>
             <i class="mi-circle-help"
-               matTooltip="{{ 'views.payment.refObjectTooltip' | translate }}"></i>
+               matTooltip="{{ 'views.payment.refObjectTooltip' | translate }}"
+               matTooltipPosition="above"></i>
           </div>
           <ng-container *ngIf="!noTableFilter">
             <do-button
@@ -125,7 +126,8 @@
         <ng-container>
           <ng-container *ngIf="element?.inUse">
             <div class="fake-disabled-dd"
-                 matTooltip="{{ 'views.payment.disabledRefObject' | translate }}">
+                 matTooltip="{{ 'views.payment.disabledRefObject' | translate }}"
+                 matTooltipPosition="above">
             {{ getRefObjectName(element?.unitId)}}
               <mat-icon>keyboard_arrow_down</mat-icon>
             </div>

@@ -647,7 +647,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         'Bitte <br> importieren Sie Ihre Bankkonten, um Ihre Einheiten zu<br> verwalten.',
       confirmOnSave: 'Möchten Sie die Änderungen speichern?',
       reAssignButton: 'Neu Zuordnen',
-      reAssignTitle: 'Sie sind dabei, ein oder mehrere Konten anderen Einheiten zuzuordnen',
+      reAssignTitle: 'Sie sind dabei, ein oder mehrere Konten anderen Einheiten zuzuordnen.',
       reAssignText:
         'Dadurch ändern sich die Bankzugriffsrechte aller Nutzer, die Zugriff auf diese Einheiten haben.',
       types: {
