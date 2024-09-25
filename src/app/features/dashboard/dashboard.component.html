@@ -17,6 +17,18 @@
           </button>
         </ng-template>
       </div>
+
+      <div *ngIf="showWealthWidgetsEditActions" class="action-buttons">
+        <button *ngIf="!isWealthWidgetsEditMode; else editModeActions" (click)="setWealthWidgetsEditMode(true)">
+          <i class="mi-edit"></i>
+        </button>
+
+        <ng-template #editModeActions>
+          <button (click)="saveWealthWidgetsLayout()">
+            <i class="mi-save"></i>
+          </button>
+        </ng-template>
+      </div>
     </div>
 
     <do-dashboard-ref-object-tabs
