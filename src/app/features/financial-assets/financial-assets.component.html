@@ -33,7 +33,7 @@
             ></do-financial-assets-dashboard-card>
           }
         </div>
-      } @else if (sidebarHidden() && !isLoadingFinancialAssets() && !isArchivePage()) {
+      } @else if (!sidebarIsVisible() && !isLoadingFinancialAssets() && !isArchivePage()) {
         <div class="no-assets-wrapper">
           <div class="empty-page">
             <img src="assets/images/financial-assets/EMPTY.png" alt="no-assets" />
@@ -42,6 +42,7 @@
               financialAssets.noAssetsDescription
             </span>
             <button class="ng18-button btn--primary" (click)="openCreateAssetFlow()">
+              <i class="mi-add"></i>
               <span translate>financialAssets.addAsset</span>
             </button>
           </div>
@@ -61,7 +62,7 @@
   </div>
 
   <do-financial-assets-sidebar-ng
-    [ngClass]="{'hidden-sidebar': sidebarHidden()}"
+    [ngClass]="{'hidden-sidebar': !sidebarIsVisible()}"
     (sidebarIsVisible)="setSidebarIsVisible($event)"
     (savedAsset)="selectSavedAsset($event)"
     (selectPreviousAsset)="selectAsset($event)"

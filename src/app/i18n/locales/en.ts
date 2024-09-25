@@ -1249,6 +1249,7 @@ finances, and accounting straight away.`,
     },
   },
   financialAssets: {
+    archivedSuccess: 'Successfully archived financial asset!',
     noNotes: 'Add notes about your asset here.',
     portfolioValue: 'Portfoliowert',
     saldo: 'Saldo',

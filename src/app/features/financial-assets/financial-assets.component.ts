@@ -36,8 +36,6 @@ export class FinancialAssetsComponent implements OnInit {
 
   public financialAssets = signal<FinancialAsset[]>([]);
 
-  public sidebarHidden = signal<boolean>(false);
-
   public isLoadingFinancialAssets = signal<boolean>(true);
 
   public canBeSetToActive = signal<boolean>(false);
@@ -146,7 +144,7 @@ export class FinancialAssetsComponent implements OnInit {
   }
 
   public openCreateAssetFlow(): void {
-    this.sidebarHidden.set(false);
+    this.sidebarIsVisible.set(true);
     this.sidebar.toggleCreateAssetFlow();
   }
 
@@ -198,7 +196,7 @@ export class FinancialAssetsComponent implements OnInit {
             assetCategory: this.financialAssetsService.getAssetCategory(edge.node),
           })) ?? [],
         );
-        this.sidebarHidden.set(this.financialAssets().length === 0);
+        this.sidebarIsVisible.set(!(this.financialAssets().length === 0));
         this.isLoadingFinancialAssets.set(false);
       });
   }

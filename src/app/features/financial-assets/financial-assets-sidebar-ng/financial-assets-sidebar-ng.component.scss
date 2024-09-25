@@ -7,6 +7,21 @@
     gap: 16px;
     align-items: flex-end;
 
+    .ng18-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+          font-size: 24px;
+          display: flex;
+        }
+
+        span {
+            text-wrap: nowrap;
+        }
+    }
+
     .sidesheet {
         position: relative;
         display: flex;
@@ -316,6 +331,7 @@
                         text-align: center;
 
                         .ng18-button {
+                            justify-content: center;
                             width: 100% !important;
                             padding: 4px 2px !important;
                         }

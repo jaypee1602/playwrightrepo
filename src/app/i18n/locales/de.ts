@@ -1265,6 +1265,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
   },
   financialAssets: {
+    archivedSuccess: 'Vermögenswert erfolgreich archiviert!',
     noNotes: 'Hier können Sie Notizen zu Ihrem Vermögenswert hinzufügen.',
     portfolioValue: 'Portfoliowert',
     cancelStepTitle: 'Möchten Sie die Änderungen verwerfen?',
