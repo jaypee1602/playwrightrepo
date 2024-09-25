@@ -18,7 +18,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { filter, finalize } from 'rxjs';
 import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
