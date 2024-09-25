@@ -6,28 +6,29 @@
     </div>
   </div>
 
-  <ng-container *ngIf="!(isLoadingFinancialAssets$ | async); else loader">
-
-    <div *ngIf="(getFinancialAssets$ | async) as finAssets;"
-    >
-      <div *ngIf="finAssets.length; else noAssets"
-        class="content financial-assets-cards"
-        [ngClass]="{'apply-custom-grid-for-3-items': finAssets.length === 3, 'apply-custom-grid-for-few-items': finAssets.length < 3}"
-      >
-        <do-financial-assets-dashboard-card
-          *ngFor="let asset of finAssets"
+  @if (!isLoadingFinancialAssets() && financialAssets().length > 0) {
+    <div
+      class="financial-assets-cards"
+      [ngClass]="
+            {
+              'apply-custom-grid-for-3-items': financialAssets().length === 3,
+              'apply-custom-grid-for-few-items': financialAssets().length < 3
+            }
+          "
+        >
+        @for (asset of financialAssets(); track asset.id) {
+          <do-financial-assets-dashboard-card
           [financialAsset]="asset"
+          [currentRoute]="router.url"
+          [isSelected]="false"
         ></do-financial-assets-dashboard-card>
-      </div>
-      <ng-template #noAssets> 
-        <h2 class="no-assets-title" translate>financialAssets.emptyAssetsMessage</h2>
-      </ng-template>
+      }
     </div>
-  </ng-container>
-
-  <ng-template #loader>
+  } @else if (!isLoadingFinancialAssets() && financialAssets().length === 0) {
+    <h2 class="no-assets-title" translate>financialAssets.emptyAssetsMessage</h2>
+  } @else {
     <div class="loader-wrapper">
       <mat-spinner [diameter]="40"></mat-spinner>
     </div>
-  </ng-template>
+  }
 </div>
