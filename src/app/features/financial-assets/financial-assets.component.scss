@@ -17,21 +17,21 @@
 
   .financial-asset-tabs {
     position: absolute;
-    width: 98%;
+    width: calc(100% - 20px);
     transition: all 0.2s ease-in-out;
 
     &.with-sidebar {
-      width: 80%;
+      width: calc(100% - 420px);
     }
   }
 
   .no-assets-wrapper {
-    height: calc(100% - 109.8px);
+    min-height: calc(100% - 109.8px);
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 80px;
     .empty-page {
-      max-width: 951px;
       padding: 48px 96px;
       display: flex;
       justify-content: center;
@@ -39,6 +39,10 @@
       flex-direction: column;
       gap: 24px;
       text-align: center;
+
+      img {
+        max-height: 206px;
+      }
 
       .no-assets-title {
         color: var(--Primary-Teal-900, var(--color-primary-teal-900, #022624));
@@ -48,6 +52,9 @@
         font-weight: 600;
         line-height: 32px; /* 114.286% */
         letter-spacing: 0.2px;
+        min-width: 400px;
+        max-width: 800px;
+        align-self: stretch;  
       }
 
       .no-assets-description {
@@ -58,6 +65,9 @@
         font-weight: 400;
         line-height: 28px;
         letter-spacing: 0.1px;
+        min-width: 400px;
+        max-width: 800px;
+        align-self: stretch;  
       }
     }
   }

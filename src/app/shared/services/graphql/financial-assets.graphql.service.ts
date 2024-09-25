@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Apollo, MutationResult, QueryRef, TypedDocumentNode } from 'apollo-angular';
-import { Observable } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import {
   GET_FINANCIAL_ASSETS,
   GET_FINANCIAL_ASSET,
@@ -39,7 +39,7 @@ import {
 export class FinancialAssetsGraphqlService {
   constructor(private apollo: Apollo) {}
 
-  public getFinancialAssets(
+  public getFinancialAssetsQueryRef(
     searchInput: FinancialAssetSearchInput,
   ): QueryRef<{ financialAssets: FinancialAssetConnection }> {
     return this.apollo.watchQuery<{
@@ -51,6 +51,26 @@ export class FinancialAssetsGraphqlService {
       query: GET_FINANCIAL_ASSETS,
       variables: { searchInput },
     });
+  }
+
+  public getFinancialAssets(searchInput: FinancialAssetSearchInput): Observable<FinancialAssetConnection> {
+    return this.apollo
+      .watchQuery<{
+        financialAssets: FinancialAssetConnection;
+      }>({
+        useInitialLoading: true,
+        errorPolicy: 'ignore',
+        fetchPolicy: 'no-cache',
+        query: GET_FINANCIAL_ASSETS,
+        variables: { searchInput },
+      })
+      .valueChanges.pipe(
+        map((res) => res.data.financialAssets),
+        catchError((error) => {
+          console.error(error);
+          return of({ edges: [] } as FinancialAssetConnection);
+        }),
+      );
   }
 
   public createStandardFinancialAsset<T extends FinancialAssetTypeEnum>(
