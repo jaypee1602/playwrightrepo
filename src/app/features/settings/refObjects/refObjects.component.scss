@@ -53,3 +53,10 @@ input::-webkit-inner-spin-button {
 input[type=number] {
   -moz-appearance: textfield;
 }
+
+.distribution {
+  height: 65px;
+  margin-top: -16px;
+  z-index: 100;
+  position: relative;
+}

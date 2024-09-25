@@ -7,12 +7,14 @@ import { UserService, RefObjectService, ConfirmDialogService } from '@app/shared
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { getMyUserRights, MyUserRightsLoad } from '@app/store/my-user';
 import Debounce from 'debounce-decorator';
-import { distinctUntilChanged } from 'rxjs/operators';
+import { delay, distinctUntilChanged, tap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DATE_FORMATS } from '@app/shared/constants';
 import isEqual from 'lodash/isEqual';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { MatDialog } from '@angular/material/dialog';
+import { RefObjectDistributionComponents } from './refObject-distribution/refObject-distribution.components';
 
 @UntilDestroy()
 @Component({
@@ -74,6 +76,7 @@ export class RefObjectsComponent implements OnInit {
     private refObjectService: RefObjectService,
     private translateService: TranslateService,
     private readonly userService: UserService,
+    private dialog: MatDialog,
   ) {
     this.formGroup = this.fb.group({
       refObjects: this.fb.array([]),
@@ -93,12 +96,18 @@ export class RefObjectsComponent implements OnInit {
 
     // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
     this.refObjectService.refObjects$
-      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
+      .pipe(
+        untilDestroyed(this),
+        distinctUntilChanged(this.compareChanges),
+        tap((refObjects) => {
+          this.refObjects = refObjects;
+          this.showGraph();
+          this.setRefObjects(this.refObjects);
+        }),
+        delay(500),
+      )
       .subscribe((refObjects) => {
-        this.refObjects = refObjects;
         this.getPermissions(refObjects);
-        this.showGraph();
-        this.setRefObjects(this.refObjects);
       });
   }
 
@@ -340,5 +349,17 @@ export class RefObjectsComponent implements OnInit {
     const label =
       refObject.name || refObject.firstName + (refObject.lastName ? ` ${refObject.lastName}` : '');
     return { id: id.toString(), label, type: nodeType };
+  }
+
+  openDistributionDialog(id, parentIds): void {
+    this.dialog.open(RefObjectDistributionComponents, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+      data: {
+        id,
+        refObjects: this.refObjects,
+        parentIds,
+      },
+    });
   }
 }

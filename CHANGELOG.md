@@ -14,6 +14,35 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.43.4] - 2024-09-20
+### Fixed
+- fix: bank import redirect url issue [WEB-876]
+- fix: workflow not showing edit forms on the right [WEB-877]
+- fix: setup wizard shows permission check exception [WEB-878]
+
+
+## [3.43.3] - 2024-09-19
+### Fixed
+- fix: unit (Person) name not visible in config flow table for reports [WEB-862]
+- fix: hide archived fin assets when creating reports [WEB-860]
+
+
+## [3.43.2] - 2024-09-16
+### Fixed
+- fix: edit report returns invalid download url [WEB-857]
+- fix: permission error on unit creation [WEB-856]
+- revert: bank accounts should only be shown after SYNCED event [WEB-829]
+
+
+## [3.43.1] - 2024-09-13
+### Fixed
+- fix: bank accounts should only be shown after SYNCED event [WEB-829]
+
+
+## [3.43.0] - 2024-09-12
+### Added
+- feat: introduce report page and creation modal [WEB-839-new]
+
 
 ## [3.42.0] - 2024-08-15
 ### Added

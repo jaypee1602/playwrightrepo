@@ -1,0 +1,36 @@
+.dialog-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dialog-title {
+  margin-bottom: 0;
+}
+
+.close-dialog-btn {
+  z-index: 1;
+  font-size: 24px;
+  color: #04403D;
+  cursor: pointer;
+  text-align: end;
+}
+
+.buttons-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.report-download-buton {
+  width: fit-content;
+  margin-left: auto;
+
+  &>.download-icon {
+    font-size: 18px;
+    color: white;
+  }
+}

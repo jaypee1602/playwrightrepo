@@ -65,6 +65,10 @@
   &:focus {
     box-shadow: none;
   }
+
+  &.small-border-radius {
+    border-radius: 8px;
+  }
 }
 
 .btn:disabled {
@@ -163,4 +167,25 @@
       background-color: transparent;
     }
   }
+}
+
+// new styles from ng18
+.ng18-button, .ng18-button:hover {
+  padding: 8px 12px;
+  width: fit-content;
+  background: white;
+  border-color: #04403d;
+  color: #04403d;
+  float: right;
+
+  &_text {
+    color: #04403d;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+  }
+}
+.ng18-button:hover {
+  background-color: #DDDFDF;
 }

@@ -1,0 +1,39 @@
+<table mat-table [dataSource]="wealthReports()">
+
+  <ng-container matColumnDef="name">
+    <th mat-header-cell class="table-col-title report-name" *matHeaderCellDef translate>
+      views.reporting.grid.name
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{element.name}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="createdAt">
+    <th mat-header-cell class="table-col-title creation-date" *matHeaderCellDef translate>
+      views.reporting.grid.created
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{ (element.createdAt | localizedDate : 'dd.MM.yyyy') || '-' }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="updatedAt">
+    <th mat-header-cell class="table-col-title update-date" *matHeaderCellDef translate>
+      views.reporting.grid.lastUpdated
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element"> {{ (element.updatedAt | localizedDate : 'dd.MM.yyyy') || '-' }} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell class="table-col-title actions" *matHeaderCellDef translate>
+      views.reporting.grid.actions
+    </th>
+    <td class="table-col-value" mat-cell *matCellDef="let element">
+      <div class="action-buttons-wrapper">
+        <i (click)="getReportUrl(element.id)" class="mi-download action-icons"></i>
+        <i (click)="editReport(element.id)" class="mi-edit action-icons"></i>
+        <i (click)="deleteReport(element.id)" class="mi-delete action-icons"></i>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
