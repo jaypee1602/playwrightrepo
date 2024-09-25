@@ -334,10 +334,10 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
           pageOrder: PageOrder.Ascending,
         },
       })
-      .valueChanges.pipe(untilDestroyed(this))
+      .pipe(untilDestroyed(this))
       .subscribe((res) => {
         this.financialAssets.update(() =>
-          res?.data?.financialAssets?.edges
+          res?.edges
             .map((edge) => edge.node)
             .map((node) => {
               return {

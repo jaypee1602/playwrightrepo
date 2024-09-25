@@ -5,7 +5,7 @@ import { ConfirmDialogService } from '@app/shared/services/local';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { filter } from 'rxjs';
+import { catchError, filter, of } from 'rxjs';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import {
@@ -183,7 +183,14 @@ export class FinancialAssetsComponent implements OnInit {
   public initFinancialAssets(): void {
     this.isLoadingFinancialAssets.set(true);
     this.getAllFinancialAssets()
-      .valueChanges.pipe(untilDestroyed(this))
+      .valueChanges.pipe(
+        untilDestroyed(this),
+        catchError((error) => {
+          console.error(error);
+          this.isLoadingFinancialAssets.set(false);
+          return of({ data: { financialAssets: { edges: [] } } });
+        }),
+      )
       .subscribe((res) => {
         this.financialAssets.set(
           res?.data?.financialAssets?.edges?.map((edge) => ({
@@ -199,7 +206,7 @@ export class FinancialAssetsComponent implements OnInit {
   public getAllFinancialAssets(): QueryRef<{
     financialAssets: FinancialAssetConnection;
   }> {
-    return this.financialAssetsService.getFinancialAssets({
+    return this.financialAssetsService.getFinancialAssetsQueryRef({
       unitId: null,
       archived: this.isArchivePage(),
       orderBy: 'ID',

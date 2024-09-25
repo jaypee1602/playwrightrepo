@@ -61,7 +61,7 @@ export class FinancialAssetsWrapperComponent implements OnInit {
   public getAllFinancialAssets(): QueryRef<{
     financialAssets: FinancialAssetConnection;
   }> {
-    return this.financialAssetsGqlService.getFinancialAssets({
+    return this.financialAssetsGqlService.getFinancialAssetsQueryRef({
       unitId: null,
       archived: false,
       orderBy: 'ID',
