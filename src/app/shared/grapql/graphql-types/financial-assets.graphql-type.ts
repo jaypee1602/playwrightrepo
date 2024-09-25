@@ -2,9 +2,9 @@ import { FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PageInfo, PageOrder, PageType } from './general.type.type';
 
 export interface FinancialAssetSearchInput {
-  unitId: number;
+  unitId?: number;
   archived: boolean;
-  orderBy: 'ID';
+  orderBy?: 'ID';
   pageContext: PageContext;
 }
 
@@ -18,7 +18,7 @@ export type AssetCategory = AssetCategoryEnum.STANDARD | AssetCategoryEnum.INSTI
 export interface PageContext {
   pageSize: number;
   pageType: PageType;
-  pageOrder: PageOrder;
+  pageOrder?: PageOrder;
   cursor?: string;
 }
 

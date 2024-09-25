@@ -324,17 +324,13 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   private getFinancialAssets() {
     this.financialAssetsGraphqlService
       .getFinancialAssets({
-        unitId: null,
         archived: false,
-        orderBy: 'ID',
         pageContext: {
           cursor: null,
           pageType: PageType.Next,
           pageSize: 1000,
-          pageOrder: PageOrder.Ascending,
         },
       })
-      .pipe(untilDestroyed(this))
       .subscribe((res) => {
         this.financialAssets.update(() =>
           res?.edges
