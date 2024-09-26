@@ -105,7 +105,7 @@ export class DepotChartComponent implements OnInit {
     } else {
       // chart for each tab
       // find color  code according to Bank account
-      const color  = '#8FCCB9';
+      const color = '#8FCCB9';
       let gradient: CanvasGradient;
       if (this.chart?.chart) {
         const { ctx } = this.chart.chart;
