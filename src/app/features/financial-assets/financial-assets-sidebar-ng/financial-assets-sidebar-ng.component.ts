@@ -256,7 +256,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         const selectedAsset = this.selectedAsset();
         if (selectedAsset !== null && !untracked(() => this.createAssetMode())) {
           this.profilePictureChanged.set(false);
-          this.handleSelectedAsset(selectedAsset);
+          this.clearProfilePicture();
+          untracked(() => this.handleSelectedAsset(selectedAsset));
         } else if (
           selectedAsset !== null &&
           untracked(() => this.createAssetMode()) &&
@@ -269,6 +270,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           untracked(() => this.sidebarStep()) === 1
         ) {
           this.onCancelAssetCreate();
+        } else if (
+          untracked(() => this.createAssetMode()) &&
+          selectedAsset !== null &&
+          untracked(() => this.sidebarStep()) === 0
+        ) {
+          this.onCloseCreateMode();
+        }
+
+        if (selectedAsset !== null) {
+          this.canSetToActive.emit(false);
         }
       },
       { allowSignalWrites: true, injector: this.injector },
@@ -362,11 +373,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else if (this.createAssetMode() && this.sidebarStep() === 0) {
       this.createAssetMode.set(false);
     } else if (this.computedViewMode()) {
-      this.clearSelectAsset.emit();
       this.onToggleCreateAssetFlow();
+      this.clearSelectAsset.emit();
     } else {
       this.onClose();
-      this.createAssetMode.update((flow) => !flow);
+      this.createAssetMode.set(true);
     }
   }
 
@@ -435,7 +446,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   private handleDiscardChangesOnCreate(): void {
     this.createAssetMode.set(false);
-    this.onClose();
+    this.onCloseCreateMode();
   }
 
   private handleKeepChangesOnCreate(): void {
@@ -549,8 +560,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public onSelectProfile(files: File[], event): void {
     const originFile = files[0];
-    this.financialAssetsForm.markAsDirty();
-    this.profilePictureChanged.set(true);
     this.profilePictureName = originFile.name;
     const reader = new FileReader();
     reader.readAsDataURL(originFile);
@@ -879,11 +888,19 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.financialAssetsForm.reset();
   }
 
+  public onCloseCreateMode(): void {
+    this.clearFiles();
+    this.editAssetMode.set(false);
+    this.createAssetMode.set(false);
+    this.selectedAssetType.set(null);
+    this.sidebarStep.set(0);
+    this.financialAssetsForm.reset();
+  }
+
   public onToggleCreateAssetFlow(): void {
     this.clearFiles();
     this.editAssetMode.set(false);
     this.selectedAssetType.set(null);
-    this.previousAsset.set(null);
     this.sidebarStep.set(0);
     this.financialAssetsForm.reset();
     this.createAssetMode.set(true);
@@ -1073,6 +1090,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.dialogRef.close();
     });
     this.dialogRef.componentInstance.crop.pipe(untilDestroyed(this)).subscribe(({ event }) => {
+      this.financialAssetsForm.markAsDirty();
+      this.profilePictureChanged.set(true);
       this.profilePictureUrl.set(this.sanitizer.bypassSecurityTrustUrl(event.objectUrl));
       this.profilePicture = event.blob;
       this.dialogRef.close();
