@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 
@@ -10,7 +10,9 @@ import { NgxImageCompressService } from 'ngx-image-compress';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
+import { AuthService } from '@app/auth/services/auth.service';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
+import { LocalStoreService } from './local-store.service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,6 +26,8 @@ export class UploadService {
     private imageCompress: NgxImageCompressService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private route: ActivatedRoute,
+    private authService: AuthService,
+    private storeService: LocalStoreService,
   ) {}
 
   private uploadFile(data: UploadFileData): Observable<UploadFileData> {
@@ -39,12 +43,23 @@ export class UploadService {
     });
     fd.append('infoUnitCreateDTO', infoUnitCreate);
 
-    return this.http.post(environment.api().filesApi, fd).pipe(shareReplay(1));
+    const token = this.authService.decodedAccessToken || this.storeService.retrieve();
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.post(environment.api().filesApi, fd, { headers }).pipe(
+      catchError((error) => {
+        return of(error);
+      }),
+      shareReplay(1),
+    );
   }
 
   public uploadFiles(data: {
     files: File[];
     infoUnitCreateDTO: InfoUnitCreate;
+    skipRedirect?: boolean;
   }): Observable<UploadFileData>[] {
     let uploadFailed = false;
     let countRequests = 0;
@@ -61,7 +76,7 @@ export class UploadService {
           countRequests += 1;
           const isUpvPage = this.router?.url.includes(routesList.unifiedProcessView);
           if (countRequests === filesLength) {
-            if (success.file.id) {
+            if (success.file.id && !data.skipRedirect) {
               this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                 InfoUnitStatusString.UPLOADED,
                 InfoUnitStatusString.SERVICE_VALIDATED,

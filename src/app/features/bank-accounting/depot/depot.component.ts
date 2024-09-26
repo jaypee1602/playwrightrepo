@@ -135,9 +135,10 @@ export class DepotComponent implements OnInit {
           .flatMap((connection) => connection.bankAccounts)
           .filter((account) => account.type === EnumBankType.Security)
           .map((account, index) => {
+            const colorIndex = index % this.chart_colors.length;
             return {
               ...account,
-              color: this.chart_colors[index],
+              color: this.chart_colors[colorIndex],
             };
           }),
       );
