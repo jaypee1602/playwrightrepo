@@ -782,7 +782,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
         forkJoin(uploadFilesObs).subscribe({
           next: () => {
-            this.notificationService.open('financialAssets.uploadedDocuments');
+            this.notificationService.open('financialAssets.uploadDocumentsSuccess');
             this.financialAssetsForm.markAsPristine();
             this.financialAssetsForm.markAsUntouched();
             this.savedAsset.emit({
