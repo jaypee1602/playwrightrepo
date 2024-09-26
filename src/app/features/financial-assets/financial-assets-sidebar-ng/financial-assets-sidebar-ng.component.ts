@@ -354,6 +354,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   }
 
   public toggleCreateAssetFlow(): void {
+    if (this.profilePictureChanged()) {
+      this.profilePictureChanged.set(false);
+    }
     if (this.editAssetMode() && this.sidebarStep() === 1 && this.financialAssetsForm.touched) {
       this.onCancelAssetEntry();
     } else if (this.createAssetMode() && this.sidebarStep() === 0) {
@@ -622,6 +625,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     let uploadFilesObs: Observable<UploadFileData>[] = [];
     if (this.documentsToUpload.length > 0) {
       uploadFilesObs = this.uploadService.uploadFiles({
+        skipRedirect: true,
         files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
         infoUnitCreateDTO: {
           financialAssetId: Number(asset?.id),
@@ -670,6 +674,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     asset: StandardFinancialAssetOutput,
   ): void {
     this.uploadingPicture.set(false);
+    this.clearProfilePicture();
     if (uploadFilesObs.length > 0) {
       forkJoin(uploadFilesObs).subscribe({
         next: () => this.emitSavedAsset(asset, true),
@@ -765,6 +770,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       if (this.documentsToUpload.length > 0) {
         this.uploading.set(true);
         uploadFilesObs = this.uploadService.uploadFiles({
+          skipRedirect: true,
           files: this.documentsToUpload.filter((file) => !this.isFileSizeOver(file.size, 50)),
           infoUnitCreateDTO: {
             financialAssetId: Number(this.selectedAsset().id),
