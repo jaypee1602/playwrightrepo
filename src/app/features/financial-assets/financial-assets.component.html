@@ -62,7 +62,7 @@
   </div>
 
   <do-financial-assets-sidebar-ng
-    [ngClass]="{'hidden-sidebar': !sidebarIsVisible()}"
+    [ngClass]="{'hidden-sidebar': !sidebarIsVisible() && financialAssets().length === 0}"
     (sidebarIsVisible)="setSidebarIsVisible($event)"
     (savedAsset)="selectSavedAsset($event)"
     (selectPreviousAsset)="selectAsset($event)"
