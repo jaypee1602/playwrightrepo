@@ -11,6 +11,8 @@ import { FinancialAsset } from '@app/shared/models';
 export class FinancialAssetsImageCropperComponent {
   @Output() public crop = new EventEmitter<{ event: ImageCroppedEvent }>();
 
+  @Output() public closeDialog = new EventEmitter<void>();
+
   private cropped: ImageCroppedEvent;
 
   constructor(
@@ -29,5 +31,9 @@ export class FinancialAssetsImageCropperComponent {
 
   onCrop() {
     this.crop.emit({ event: this.cropped });
+  }
+
+  onClose() {
+    this.closeDialog.emit();
   }
 }
