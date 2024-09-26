@@ -1067,6 +1067,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         imageChangedEvent: globalEvent,
       },
     });
+    this.dialogRef.componentInstance.closeDialog.pipe(untilDestroyed(this)).subscribe(() => {
+      this.clearProfilePicture();
+      this.profilePictureChanged.set(false);
+      this.dialogRef.close();
+    });
     this.dialogRef.componentInstance.crop.pipe(untilDestroyed(this)).subscribe(({ event }) => {
       this.profilePictureUrl.set(this.sanitizer.bypassSecurityTrustUrl(event.objectUrl));
       this.profilePicture = event.blob;
