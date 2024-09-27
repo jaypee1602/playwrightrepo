@@ -106,7 +106,10 @@ export class FinancialAssetsDashboardCardComponent {
       this.focusField.emit(FinAssetSidebarField.ACQUISITION_LOCATION);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.ACQUISITION_LOCATION },
+        queryParams: {
+          assetId: this._financialAsset.id,
+          focusField: FinAssetSidebarField.ACQUISITION_LOCATION,
+        },
       });
     }
   }
