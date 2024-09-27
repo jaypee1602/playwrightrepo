@@ -16,6 +16,7 @@ import {
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { Router } from '@angular/router';
+import { FinAssetSidebarField } from '@app/features/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
 @UntilDestroy()
 @Component({
@@ -52,8 +53,25 @@ export class FinancialAssetsDashboardCardComponent {
       });
     }
 
-    if (value.marketValue && value.acquisitionValue) {
+    if (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY && value.tokenValue && value.tokenAmount) {
+      this.growthRate =
+        ((value.tokenValue * value.tokenAmount - value.acquisitionValue) / value.acquisitionValue) * 100;
+      this.growthRate = parseFloat(this.growthRate.toFixed(2));
+    } else if (
+      (value.assetCategory === AssetCategoryEnum.STANDARD ||
+        value.assetCategory === AssetCategoryEnum.COMPANY ||
+        value.assetCategory === AssetCategoryEnum.REAL_ESTATE) &&
+      value.marketValue &&
+      value.acquisitionValue
+    ) {
       this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
+      this.growthRate = parseFloat(this.growthRate.toFixed(2));
+    } else if (
+      value.assetCategory === AssetCategoryEnum.RETIREMENT_PROVISION &&
+      value.maturityBenefit &&
+      value.acquisitionValue
+    ) {
+      this.growthRate = ((value.maturityBenefit - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     }
   }
@@ -85,20 +103,53 @@ export class FinancialAssetsDashboardCardComponent {
 
   public onSetLocation(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('acquisitionLocation');
+      this.focusField.emit(FinAssetSidebarField.ACQUISITION_LOCATION);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionLocation' },
+        queryParams: {
+          assetId: this._financialAsset.id,
+          focusField: FinAssetSidebarField.ACQUISITION_LOCATION,
+        },
       });
     }
   }
 
   public onSetDate(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('acquisitionDate');
+      this.focusField.emit(FinAssetSidebarField.ACQUISITION_DATE);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionDate' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.ACQUISITION_DATE },
+      });
+    }
+  }
+
+  public onSetProvider(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit(FinAssetSidebarField.PROVIDER);
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.PROVIDER },
+      });
+    }
+  }
+
+  public onSetWallet(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit(FinAssetSidebarField.WALLET);
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.WALLET },
+      });
+    }
+  }
+
+  public onSetTokenAmount(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit(FinAssetSidebarField.TOKEN_AMOUNT);
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.TOKEN_AMOUNT },
       });
     }
   }
