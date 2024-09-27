@@ -5,16 +5,19 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
+import { filter, finalize } from 'rxjs';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -57,7 +60,9 @@ enum ReportingWizardGeneralSteps {
     ReportingDownloadPageComponent,
     CdkStepperModule,
     MatProgressSpinnerModule,
+    PipesModule,
   ],
+  providers: [LocalizedDatePipe],
 })
 export class ReportingWizardComponent implements OnInit, AfterViewInit {
   @ViewChild('stepper') stepper: ReportingStepperProgressbarComponent;
@@ -144,9 +149,12 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
     private refObjectsApiService: RefObjectsApiService,
     private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
     private translateService: TranslateService,
+    private confirmDialogService: ConfirmDialogService,
     private dialogRef: MatDialogRef<EditBookingDialogComponent>,
+    private localizedDatePipe: LocalizedDatePipe,
   ) {
     this.getAllRefObject();
+    this.watchDialogCloseAttempts();
   }
 
   ngOnInit(): void {
@@ -180,8 +188,9 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   private generateReportNameForEmptyCase(): string {
     const date = new Date();
+
     return this.translateService.instant('views.reporting.wizard.repordDefaultName', {
-      date: `${date.toLocaleDateString().replaceAll('/', '.')}`,
+      date: `${this.localizedDatePipe.transform(date.toString(), 'dd.MM.yyyy')}`,
     });
   }
 
@@ -237,7 +246,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
       ...this.reportingRealEstateComponent.getSelecteIds(),
     ];
 
-    const unitIds = this.selectedUnits();
+    const unitIds = [...new Set(this.selectedUnits())];
 
     const dataToSend: Partial<WealthReport> = {
       name: this.reportName,
@@ -314,6 +323,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   private getFinancialAssets() {
     this.financialAssetsGraphqlService
       .getFinancialAssets({
+        archived: false,
         pageContext: {
           cursor: null,
           pageType: PageType.Next,
@@ -327,7 +337,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
             .map((node) => {
               return {
                 ...node,
-                unitName: this.refObjects().find((refObject) => refObject.id.toString() === node.unitId).name,
+                unitName: this.generateUnitName(this.findRefObjectWithUnitId(node)),
               };
             }),
         );
@@ -351,12 +361,73 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
               ...account,
               connectionId: connection.id,
               bank: connection.bank,
-              unitName: this.refObjects().find((refObject) => refObject.id.toString() === account.unitId)
-                ?.name,
+              unitName: this.generateUnitName(this.findRefObjectWithUnitId(account)),
             };
           });
         }),
       );
     });
+  }
+
+  private findRefObjectWithUnitId(item: { unitId: string }): RefObject {
+    return this.refObjects().find((refObject) => refObject.id.toString() === item.unitId);
+  }
+
+  private generateUnitName(refObject: RefObject): string {
+    if (refObject?.name) {
+      return refObject.name;
+    }
+
+    if (refObject?.firstName && refObject?.lastName) {
+      return `${refObject.firstName} ${refObject.lastName}`;
+    }
+
+    return '';
+  }
+
+  private skipConfirmationOnClose(): boolean {
+    return this.activeGeneralStepIndex === 0 || this.activeGeneralStepIndex === this.generalSteps.length - 1;
+  }
+
+  public closeModal(): void {
+    this.onCloseAttempt();
+  }
+
+  private watchDialogCloseAttempts(): void {
+    this.dialogRef.backdropClick().subscribe(() => {
+      this.onCloseAttempt();
+    });
+  }
+
+  private onCloseAttempt(): void {
+    if (this.skipConfirmationOnClose()) {
+      this.dialogRef.close();
+    } else {
+      this.openConfirmationDialogOnCloseAttempt();
+    }
+  }
+
+  private openConfirmationDialogOnCloseAttempt(): void {
+    this.confirmDialogService
+      .open(
+        'views.reporting.wizard.confirmWizardCloseTitle',
+        this.translateService.instant('views.reporting.wizard.confirmWizardCloseButton'),
+        undefined,
+        'dialog-danger',
+        this.translateService.instant('views.reporting.wizard.confirmWizardCloseDescription'),
+      )
+      .pipe(filter((confirm) => confirm))
+      .subscribe(() => {
+        this.dialogRef.close();
+      });
+  }
+
+  public getWizardTitleName(): string {
+    const activeStep = this.generalSteps[this.activeGeneralStepIndex];
+    if (activeStep.step === ReportingWizardGeneralSteps.Stepper) {
+      return this.reportName;
+    }
+
+    return activeStep.title;
   }
 }

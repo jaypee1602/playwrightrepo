@@ -51,6 +51,7 @@ export class ReportingGraphqlService {
     return this.apollo
       .watchQuery<{ wealthReportUrl: string }>({
         query: WEALTH_REPORT_URL,
+        fetchPolicy: 'no-cache',
         variables: {
           input,
         },

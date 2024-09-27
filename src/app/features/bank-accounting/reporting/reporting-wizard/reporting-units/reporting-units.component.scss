@@ -1,5 +1,5 @@
 :host {
-  margin: 32px 0;
+  flex-direction: column;
 }
 
 .units-wrapper {
@@ -11,9 +11,12 @@
   overflow: auto;
   background-color: white;
   margin-bottom: 12px;
+  max-width: 738px;
+  height: fit-content;
 }
 
 .general-name-wrapper {
+  cursor: pointer;
   padding-left: 16px;
   height: 48px;
   display: flex;
@@ -21,9 +24,9 @@
   border-bottom: 1px solid #D2D9D9;
   position: sticky;
   top: 0;
-  padding-top: 8px;
   background-color: white;
   z-index: 3;
+  margin: 0;
 
   &.single-select {
     padding-left: 40px;
@@ -31,6 +34,7 @@
 }
 
 .unit-name-wrapper {
+  cursor: pointer;
   padding-left: 16px;
   display: flex;
   align-items: center;
@@ -38,6 +42,7 @@
   width: 100%;
   border-bottom: 1px solid #D2D9D9;
   padding-top: 3px;
+  margin: 0;
 
   &.single-select {
     padding-left: 0;
@@ -72,7 +77,7 @@
   align-items: center;
   gap: 4px;
 
-  & > i {
+  &>i {
     font-size: 18px;
     width: 20px;
     height: 20px;
@@ -97,9 +102,15 @@
 
 .unit-name-wrapper.error {
   ::ng-deep {
-    .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background {
+    .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background {
       border-color: #E60000 !important;
       background-color: #E60000 !important;
     }
+  }
+}
+
+::ng-deep {
+  .mat-mdc-checkbox .mdc-form-field>label {
+    margin-bottom: 0;
   }
 }

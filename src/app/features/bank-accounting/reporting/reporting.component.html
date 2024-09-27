@@ -7,7 +7,7 @@
       <mat-icon>add</mat-icon> <span class="create-new-report-button_text"
         translate>views.reporting.createNewReport</span>
     </button>
-    <div class="content-wrapper">
+    <div class="content-wrapper full-height">
       @if(wealthReports()?.length) {
       <div class="reporting-grid-wrapper">
         <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>

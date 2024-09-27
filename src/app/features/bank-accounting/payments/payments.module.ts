@@ -5,12 +5,20 @@ import { NumberInputModule } from '@app/shared/components/number-input/number-in
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { BankImportModalComponent } from '@app/features/bank-accounting/payments/bank-import-modal/bank-import-modal.component';
+import { NgOptimizedImage } from '@angular/common';
 import { PaymentsGridComponent } from './payments-grid/payments-grid.component';
 import { PaymentsComponent } from './payments.component';
 
 @NgModule({
   declarations: [PaymentsComponent, PaymentsGridComponent, BankImportModalComponent],
-  imports: [SharedModule, CardViewModule, RefObjectSelectModule, NumberInputModule, TealUIModule],
+  imports: [
+    SharedModule,
+    CardViewModule,
+    RefObjectSelectModule,
+    NumberInputModule,
+    TealUIModule,
+    NgOptimizedImage,
+  ],
   exports: [PaymentsComponent, PaymentsGridComponent],
 })
 export class PaymentsModule {}

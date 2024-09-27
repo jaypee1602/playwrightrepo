@@ -1,14 +1,13 @@
 .assets-wrapper {
   width: 100%;
-  margin: 32px 0;
   padding: 0 8px 8px;
   border: 1px solid #D2D9D9;
   border-radius: 8px;
   max-height: 296px;
   overflow: auto;
   background-color: white;
+  height: fit-content;
 }
-
 
 .table-col-title {
   color: #657373;
@@ -56,7 +55,6 @@
   width: 100%;
 }
 
-
 .sticky-top {
   position: sticky !important;
   top: 0 !important;
@@ -64,4 +62,12 @@
 
 .selected-row {
   background-color: #DDDFDF;
+}
+
+.table-row {
+  cursor: pointer;
+
+  &:hover {
+    background-color: #F0F2F2 !important;
+  }
 }

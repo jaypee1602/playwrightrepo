@@ -63,6 +63,21 @@ export class FinancialAssetsFacadeService {
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.OTHER}.svg`,
       label: this.translateService.instant(FinancialAssetLanguageEnum.OTHER),
     },
+    {
+      type: FinancialAssetTypeEnum.LOAN,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.LOAN}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.LOAN),
+    },
+    {
+      type: FinancialAssetTypeEnum.BANK_ACCOUNT,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.BANK_ACCOUNT}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.BANK_ACCOUNT),
+    },
+    {
+      type: FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.INVESTMENT_ACCOUNT}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.INVESTMENT_ACCOUNT),
+    },
   ];
 
   constructor(

@@ -8,8 +8,9 @@ import {
   WealthReportConnection,
 } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
+import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ReportingGridComponent } from './reporting-grid/reporting-grid.component';
 import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.component';
 
@@ -38,6 +39,8 @@ export class ReportingComponent {
   constructor(
     private matDialog: MatDialog,
     private reportingGraphqlService: ReportingGraphqlService,
+    private translateService: TranslateService,
+    private confirmDialogService: ConfirmDialogService,
   ) {
     this.getWealthReports();
   }
@@ -64,7 +67,12 @@ export class ReportingComponent {
   }
 
   public openReportingWizard(): void {
-    this.dialogRef = this.matDialog.open(ReportingWizardComponent, { autoFocus: false });
+    this.dialogRef = this.matDialog.open(ReportingWizardComponent, {
+      autoFocus: false,
+      disableClose: true,
+      height: '624px',
+      maxWidth: '800px',
+    });
   }
 
   public pageChange(pageInfo: PageChangeEmit): void {

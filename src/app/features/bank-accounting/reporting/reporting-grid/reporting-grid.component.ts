@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
@@ -16,12 +17,14 @@ import { ReportingWizardComponent } from '../reporting-wizard/reporting-wizard.c
   templateUrl: './reporting-grid.component.html',
   styleUrls: ['./reporting-grid.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, PipesModule],
+  imports: [TranslateModule, MatTableModule, PipesModule, MatTooltipModule],
 })
 export class ReportingGridComponent {
   wealthReports = input<WealthReport[]>([]);
 
   public displayedColumns: string[] = ['name', 'createdAt', 'updatedAt', 'actions'];
+
+  private dialogRef: MatDialogRef<ReportingWizardComponent>;
 
   constructor(
     private reportingGraphqlService: ReportingGraphqlService,
@@ -45,16 +48,20 @@ export class ReportingGridComponent {
         'dialog-danger',
       )
       .pipe(filter((confirm) => confirm))
-      .subscribe((confirm) => {
-        if (confirm) {
-          this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
-            // todo (message that unit is successfully deleted);
-          });
-        }
+      .subscribe(() => {
+        this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
+          // todo (message that unit is successfully deleted);
+        });
       });
   }
 
   public editReport(id: string): void {
-    this.matDialog.open(ReportingWizardComponent, { autoFocus: false, data: { id } });
+    this.dialogRef = this.matDialog.open(ReportingWizardComponent, {
+      autoFocus: false,
+      disableClose: true,
+      data: { id },
+      height: '624px',
+      maxWidth: '800px',
+    });
   }
 }
