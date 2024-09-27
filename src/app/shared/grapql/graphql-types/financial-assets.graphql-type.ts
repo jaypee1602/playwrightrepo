@@ -11,9 +11,17 @@ export interface FinancialAssetSearchInput {
 export enum AssetCategoryEnum {
   STANDARD = 'standard',
   INSTITUTIONAL = 'institutional',
+  CRYPTO_CURRENCY = 'crypto',
+  RETIREMENT_PROVISION = 'retirement_provision',
+  COMPANY = 'company',
 }
 
-export type AssetCategory = AssetCategoryEnum.STANDARD | AssetCategoryEnum.INSTITUTIONAL;
+export type AssetCategory =
+  | AssetCategoryEnum.STANDARD
+  | AssetCategoryEnum.INSTITUTIONAL
+  | AssetCategoryEnum.CRYPTO_CURRENCY
+  | AssetCategoryEnum.RETIREMENT_PROVISION
+  | AssetCategoryEnum.COMPANY;
 
 export interface PageContext {
   pageSize: number;
@@ -50,6 +58,40 @@ export interface InstitutionalFinancialAsset {
   notes?: string;
 }
 
+export interface CompanyFinancialAsset {
+  unitId: string;
+  name: string;
+  acquisitionValue: number;
+  acquisitionDate?: string;
+  marketValue?: number;
+  shares?: number;
+  notes?: string;
+  location?: string;
+}
+
+export interface CryptoCurrencyFinancialAsset {
+  unitId: string;
+  name: string;
+  notes?: string;
+  acquisitionValue: number;
+  acquisitionDate?: string;
+  wallet?: string;
+  tokenAmount?: number;
+  tokenValue?: number;
+}
+
+export interface RetirementProvisionFinancialAsset {
+  unitId: string;
+  name: string;
+  acquisitionValue: number;
+  acquisitionDate?: string;
+  maturityBenefit?: number;
+  repurchaseValue?: number;
+  marketValue?: number;
+  provider?: string;
+  notes?: string;
+}
+
 export interface FinancialAsset {
   id: string;
   name: string;
@@ -65,6 +107,8 @@ export interface FinancialAsset {
   acquisitionDate?: string;
   location?: string;
   provider?: string;
+  tokenValue?: number;
+  tokenAmount?: number;
 
   // frontend only
   unitName?: string;
@@ -83,6 +127,18 @@ export interface InstitutionalFinancialAssetUpdateInput extends InstitutionalFin
   id: string;
 }
 
+export interface CompanyFinancialAssetUpdateInput extends CompanyFinancialAsset {
+  id: string;
+}
+
+export interface CryptoCurrencyFinancialAssetUpdateInput extends CryptoCurrencyFinancialAsset {
+  id: string;
+}
+
+export interface RetirementProvisionFinancialAssetUpdateInput extends RetirementProvisionFinancialAsset {
+  id: string;
+}
+
 export interface FinancialAssetArchiveInput {
   id: string;
 }
@@ -98,6 +154,9 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.LOAN]: 'createFinancialAssetLoan';
   [FinancialAssetTypeEnum.BANK_ACCOUNT]: 'createFinancialAssetBankAccount';
   [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: 'createFinancialAssetInvestmentAccount';
+  [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: 'createFinancialAssetCryptoCurrency';
+  [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: 'createFinancialAssetRetirementProvision';
+  [FinancialAssetTypeEnum.COMPANY]: 'createFinancialAssetCompany';
 };
 
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {

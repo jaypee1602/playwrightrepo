@@ -52,7 +52,16 @@ export class FinancialAssetsDashboardCardComponent {
       });
     }
 
-    if (value.marketValue && value.acquisitionValue) {
+    if (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY && value.tokenValue && value.tokenAmount) {
+      this.growthRate =
+        ((value.tokenValue * value.tokenAmount - value.acquisitionValue) / value.acquisitionValue) * 100;
+      this.growthRate = parseFloat(this.growthRate.toFixed(2));
+    } else if (
+      (value.assetCategory === AssetCategoryEnum.STANDARD ||
+        value.assetCategory === AssetCategoryEnum.COMPANY) &&
+      value.marketValue &&
+      value.acquisitionValue
+    ) {
       this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     }
@@ -99,6 +108,36 @@ export class FinancialAssetsDashboardCardComponent {
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
         queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionDate' },
+      });
+    }
+  }
+
+  public onSetProvider(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit('provider');
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: 'provider' },
+      });
+    }
+  }
+
+  public onSetWallet(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit('wallet');
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: 'wallet' },
+      });
+    }
+  }
+
+  public onSetTokenAmount(): void {
+    if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
+      this.focusField.emit('tokenAmount');
+    } else {
+      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
+        queryParams: { assetId: this._financialAsset.id, focusField: 'tokenAmount' },
       });
     }
   }
