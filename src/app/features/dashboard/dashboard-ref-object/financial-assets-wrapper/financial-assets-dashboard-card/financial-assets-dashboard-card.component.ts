@@ -58,11 +58,19 @@ export class FinancialAssetsDashboardCardComponent {
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     } else if (
       (value.assetCategory === AssetCategoryEnum.STANDARD ||
-        value.assetCategory === AssetCategoryEnum.COMPANY) &&
+        value.assetCategory === AssetCategoryEnum.COMPANY ||
+        value.assetCategory === AssetCategoryEnum.REAL_ESTATE) &&
       value.marketValue &&
       value.acquisitionValue
     ) {
       this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
+      this.growthRate = parseFloat(this.growthRate.toFixed(2));
+    } else if (
+      value.assetCategory === AssetCategoryEnum.RETIREMENT_PROVISION &&
+      value.maturityBenefit &&
+      value.acquisitionValue
+    ) {
+      this.growthRate = ((value.maturityBenefit - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     }
   }

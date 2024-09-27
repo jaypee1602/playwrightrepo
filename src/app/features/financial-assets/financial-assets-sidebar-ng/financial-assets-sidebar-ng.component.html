@@ -78,7 +78,11 @@
                         <mat-label><span translate>basicEntities.name</span></mat-label>
                         <input matInput formControlName="name">
                     </mat-form-field>
-                    @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.COMPANY) {
+                    @if (
+                        assetCategory() === assetCategoryEnum.STANDARD ||
+                        assetCategory() === assetCategoryEnum.COMPANY ||
+                        assetCategory() === assetCategoryEnum.REAL_ESTATE
+                    ) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                             <mat-label><span translate>financialAssets.location</span></mat-label>
                             <input matInput formControlName="location" id="locationInput">
@@ -112,20 +116,21 @@
                 <div class="acquisition-details">
                     @if (
                         assetCategory() === assetCategoryEnum.STANDARD ||
+                        assetCategory() === assetCategoryEnum.REAL_ESTATE ||
                         assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
                         assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
                         assetCategory() === assetCategoryEnum.COMPANY
                     ) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
                             <mat-label><span translate>{{
-                                assetCategory() === assetCategoryEnum.STANDARD ? 'financialAssets.purchasePriceEur' :
                                 assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ? 'financialAssets.investedAmount' :
                                 assetCategory() === assetCategoryEnum.COMPANY ? 'financialAssets.capitalAmount' :
-                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' : ''
-                            }}</span>*</mat-label>
+                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' : 
+                                'financialAssets.purchasePriceEur'
+                            }}</span></mat-label>
                             <input matInput formControlName="acquisitionValue">
                         </mat-form-field>
-                        @if (assetCategory() === assetCategoryEnum.STANDARD) {
+                        @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
                                 <input matInput formControlName="marketValue">
@@ -175,6 +180,22 @@
                             <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
                             <mat-datepicker #acquisitionDatePicker></mat-datepicker>
                         </mat-form-field>
+                        @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                            <div class="real-estate-details asset-details">
+                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                                    <mat-label><span translate>financialAssets.yearOfConstruction</span></mat-label>
+                                    <input matInput formControlName="yearOfConstruction">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                                    <mat-label><span translate>financialAssets.surfaceArea</span></mat-label>
+                                    <input matInput formControlName="surfaceArea">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                                    <mat-label><span translate>financialAssets.numberOfResidentialUnits</span></mat-label>
+                                    <input matInput formControlName="numberOfResidentialUnits">
+                                </mat-form-field>
+                            </div>
+                        }
                     } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                             <mat-label><span translate>{{
@@ -469,7 +490,7 @@
                                 <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
                             </div>
                         </div>
-                    } @else if (assetCategory() === assetCategoryEnum.STANDARD) {
+                    } @else if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>
@@ -490,12 +511,37 @@
                                 <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
                             </div>
                         </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.location</span>
-                                <span>{{ selectedAsset()?.location }}</span>
+                        @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.surfaceArea</span>
+                                    <span>{{ selectedAsset()?.surfaceArea }}</span>
+                                </div>
+                                <div class="detail">
+                                    <span translate>financialAssets.numberOfResidentialUnits</span>
+                                    <span>{{ selectedAsset()?.numberOfResidentialUnits }}</span>
+                                </div>
                             </div>
-                        </div>
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.yearOfConstruction</span>
+                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
+                                </div>
+                            </div>
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.location</span>
+                                    <span>{{ selectedAsset()?.location }}</span>
+                                </div>
+                            </div>
+                        } @else {
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.location</span>
+                                    <span>{{ selectedAsset()?.location }}</span>
+                                </div>
+                            </div>
+                        }
                         
                     } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
                         <div class="details-row">

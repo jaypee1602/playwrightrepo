@@ -10,6 +10,7 @@ export interface FinancialAssetSearchInput {
 
 export enum AssetCategoryEnum {
   STANDARD = 'standard',
+  REAL_ESTATE = 'real_estate',
   INSTITUTIONAL = 'institutional',
   CRYPTO_CURRENCY = 'crypto',
   RETIREMENT_PROVISION = 'retirement_provision',
@@ -18,6 +19,7 @@ export enum AssetCategoryEnum {
 
 export type AssetCategory =
   | AssetCategoryEnum.STANDARD
+  | AssetCategoryEnum.REAL_ESTATE
   | AssetCategoryEnum.INSTITUTIONAL
   | AssetCategoryEnum.CRYPTO_CURRENCY
   | AssetCategoryEnum.RETIREMENT_PROVISION
@@ -56,6 +58,19 @@ export interface InstitutionalFinancialAsset {
   marketValue: number;
   provider?: string;
   notes?: string;
+}
+
+export interface RealEstateFinancialAsset {
+  unitId: string;
+  name: string;
+  acquisitionValue: number;
+  acquisitionDate?: string;
+  marketValue?: number;
+  notes?: string;
+  location?: string;
+  yearOfConstruction?: number;
+  surfaceArea?: number;
+  numberOfResidentialUnits?: number;
 }
 
 export interface CompanyFinancialAsset {
@@ -109,6 +124,8 @@ export interface FinancialAsset {
   provider?: string;
   tokenValue?: number;
   tokenAmount?: number;
+  maturityBenefit?: number;
+  repurchaseValue?: number;
 
   // frontend only
   unitName?: string;
@@ -124,6 +141,10 @@ export interface StandardFinancialAssetUpdateInput extends StandardFinancialAsse
 }
 
 export interface InstitutionalFinancialAssetUpdateInput extends InstitutionalFinancialAsset {
+  id: string;
+}
+
+export interface RealEstateFinancialAssetUpdateInput extends RealEstateFinancialAsset {
   id: string;
 }
 

@@ -11,6 +11,7 @@ import {
   FinancialAssetUpdateResponse,
   InstitutionalFinancialAsset,
   InstitutionalFinancialAssetUpdateInput,
+  RealEstateFinancialAsset,
   RetirementProvisionFinancialAsset,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
@@ -313,7 +314,7 @@ export const CREATE_FINANCIAL_ASSET_PRECIOUS_METAL: TypedDocumentNode<
 
 export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
   FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
-  { input: StandardFinancialAsset }
+  { input: RealEstateFinancialAsset }
 > = gql`
   mutation createFinancialAssetRealEstate($input: FinancialAssetRealEstateCreateInput!) {
     createFinancialAssetRealEstate(input: $input) {

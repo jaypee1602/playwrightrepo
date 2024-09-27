@@ -37,6 +37,11 @@ import {
   CompanyFinancialAsset,
   CryptoCurrencyFinancialAsset,
   RetirementProvisionFinancialAsset,
+  RealEstateFinancialAsset,
+  CompanyFinancialAssetUpdateInput,
+  CryptoCurrencyFinancialAssetUpdateInput,
+  RealEstateFinancialAssetUpdateInput,
+  RetirementProvisionFinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
@@ -101,9 +106,6 @@ export class FinancialAssetsGraphqlService {
       case FinancialAssetTypeEnum.PRECIOUS_METAL:
         mutation = CREATE_FINANCIAL_ASSET_PRECIOUS_METAL;
         break;
-      case FinancialAssetTypeEnum.REAL_ESTATE:
-        mutation = CREATE_FINANCIAL_ASSET_REAL_ESTATE;
-        break;
       case FinancialAssetTypeEnum.OTHER:
         mutation = CREATE_FINANCIAL_ASSET_OTHER;
         break;
@@ -142,6 +144,15 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
+  public createRealEstateFinancialAsset(
+    asset: RealEstateFinancialAsset,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.REAL_ESTATE>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.REAL_ESTATE>>({
+      mutation: CREATE_FINANCIAL_ASSET_REAL_ESTATE,
+      variables: { input: asset },
+    });
+  }
+
   public createCompanyFinancialAsset(
     asset: CompanyFinancialAsset,
   ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>> {
@@ -170,7 +181,13 @@ export class FinancialAssetsGraphqlService {
   }
 
   public updateFinancialAsset(
-    asset: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput,
+    asset:
+      | StandardFinancialAssetUpdateInput
+      | InstitutionalFinancialAssetUpdateInput
+      | RealEstateFinancialAssetUpdateInput
+      | CompanyFinancialAssetUpdateInput
+      | CryptoCurrencyFinancialAssetUpdateInput
+      | RetirementProvisionFinancialAssetUpdateInput,
   ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
     return this.apollo.mutate<FinancialAssetUpdateResponse>({
       mutation: UPDATE_FINANCIAL_ASSET,
@@ -211,6 +228,9 @@ export class FinancialAssetsGraphqlService {
     }
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.COMPANY) {
       return AssetCategoryEnum.COMPANY;
+    }
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.REAL_ESTATE) {
+      return AssetCategoryEnum.REAL_ESTATE;
     }
     return AssetCategoryEnum.STANDARD;
   }

@@ -55,6 +55,8 @@ import {
   CompanyFinancialAssetUpdateInput,
   CryptoCurrencyFinancialAssetUpdateInput,
   RetirementProvisionFinancialAssetUpdateInput,
+  RealEstateFinancialAsset,
+  RealEstateFinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
@@ -336,6 +338,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   private handleSelectedAsset(selectedAsset: FinancialAsset): void {
     this.setupFormWithSelectedAsset();
     this.loadInfoUnits(selectedAsset.id);
+    console.log(this.selectedAsset());
   }
 
   private loadInfoUnits(assetId: string): void {
@@ -432,6 +435,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
     } else if (type === FinancialAssetTypeEnum.COMPANY) {
       this.assetCategory.set(AssetCategoryEnum.COMPANY);
+    } else if (type === FinancialAssetTypeEnum.REAL_ESTATE) {
+      this.assetCategory.set(AssetCategoryEnum.REAL_ESTATE);
     } else {
       this.assetCategory.set(AssetCategoryEnum.STANDARD);
     }
@@ -868,6 +873,15 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           next: (res) => this.handleCreateSuccess(res),
           error: (err) => console.error('Error in createStandardFinancialAsset:', err),
         });
+    } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
+      this.financialAssetQuery
+        .createRealEstateFinancialAsset(
+          this.transformFormToRealEstateFinancialAsset(),
+        )
+        .subscribe({
+          next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) => this.handleCreateSuccess(res),
+          error: (err) => console.error('Error in createRealEstateFinancialAsset:', err),
+        });
     } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
       this.financialAssetQuery
         .createCompanyFinancialAsset(
@@ -895,7 +909,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) => this.handleCreateSuccess(res),
           error: (err) => console.error('Error in createRetirementProvisionFinancialAsset:', err),
         });
-    } else {
+    } else if (this.assetCategory() === AssetCategoryEnum.INSTITUTIONAL) {
       this.financialAssetQuery
         .createInstitutionalFinancialAsset(
           this.transformFormToInstitutionalFinancialAsset(),
@@ -1013,6 +1027,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
       } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.COMPANY) {
         this.assetCategory.set(AssetCategoryEnum.COMPANY);
+      } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.REAL_ESTATE) {
+        this.assetCategory.set(AssetCategoryEnum.REAL_ESTATE);
       } else {
         this.assetCategory.set(
           this.selectedAsset().assetCategory === AssetCategoryEnum.INSTITUTIONAL
@@ -1042,7 +1058,21 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         marketValue: new FormControl(null, Validators.required),
         provider: new FormControl(''),
       });
-    } else if(this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
+    } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
+      this.financialAssetsForm = this.fb.group({
+        id: new FormControl(null, Validators.required),
+        type: new FormControl(null, Validators.required),
+        name: new FormControl('', Validators.required),
+        location: new FormControl(null),
+        marketValue: new FormControl(null),
+        acquisitionValue: new FormControl(null, Validators.required),
+        acquisitionDate: new FormControl(null),
+        notes: new FormControl(null),
+        numberOfResidentialUnits: new FormControl(null),
+        yearOfConstruction: new FormControl(null),
+        surfaceArea: new FormControl(null),
+      });
+    } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       this.financialAssetsForm = this.fb.group({
         id: new FormControl(null, Validators.required),
         type: new FormControl(null, Validators.required),
@@ -1152,6 +1182,25 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     };
   }
 
+  public transformFormToRealEstateFinancialAsset(): RealEstateFinancialAsset {
+    return {
+      unitId: this.financialAssetsForm.value.id.toString(),
+      name: this.financialAssetsForm.value.name,
+      location: this.financialAssetsForm.value.location,
+      marketValue: this.financialAssetsForm.value.marketValue ? this.languageService.transformNumberBasedOnLang(
+        this.financialAssetsForm.value.marketValue,
+      ) : null,
+      acquisitionValue: this.languageService.transformNumberBasedOnLang(
+        this.financialAssetsForm.value.acquisitionValue,
+      ),
+      acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
+      notes: this.financialAssetsForm.value.notes,
+      numberOfResidentialUnits: this.financialAssetsForm.value.numberOfResidentialUnits,
+      yearOfConstruction: this.financialAssetsForm.value.yearOfConstruction,
+      surfaceArea: this.financialAssetsForm.value.surfaceArea,
+    };
+  }
+
   public transformFormToCompanyFinancialAsset(): CompanyFinancialAsset {
     return {
       unitId: this.financialAssetsForm.value.id.toString(),
@@ -1212,6 +1261,20 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         marketValue: Number(this.financialAssetsForm.value.marketValue),
         provider: this.financialAssetsForm.value.provider,
       } as InstitutionalFinancialAssetUpdateInput;
+    } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
+      return {
+        id: this.selectedAsset().id.toString(),
+        unitId: this.financialAssetsForm.value.id.toString(),
+        name: this.financialAssetsForm.value.name,
+        location: this.financialAssetsForm.value.location,
+        marketValue: Number(this.financialAssetsForm.value.marketValue),
+        acquisitionValue: Number(this.financialAssetsForm.value.acquisitionValue),
+        acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
+        notes: this.financialAssetsForm.value.notes,
+        numberOfResidentialUnits: Number(this.financialAssetsForm.value.numberOfResidentialUnits),
+        yearOfConstruction: Number(this.financialAssetsForm.value.yearOfConstruction),
+        surfaceArea: Number(this.financialAssetsForm.value.surfaceArea),
+      } as RealEstateFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       return {
         id: this.selectedAsset().id.toString(),
