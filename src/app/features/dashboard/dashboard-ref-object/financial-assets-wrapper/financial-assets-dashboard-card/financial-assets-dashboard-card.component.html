@@ -110,7 +110,11 @@
             <span
               class="item-value"
               calculateIncreaseValue>
-              {{ calculateIncreaseValue(_financialAsset.marketValue, _financialAsset.acquisitionValue) | localizedCurrency }}
+              @if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
+                {{ calculateIncreaseValue(_financialAsset.maturityBenefit, _financialAsset.acquisitionValue) | localizedCurrency }}
+              } @else {
+                {{ calculateIncreaseValue(_financialAsset.marketValue, _financialAsset.acquisitionValue) | localizedCurrency }}
+              }
             </span>
             <span class="label" translate>financialAssets.performance</span>
           </div>
