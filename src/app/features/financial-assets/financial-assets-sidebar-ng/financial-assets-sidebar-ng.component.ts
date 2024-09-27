@@ -1238,6 +1238,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public transformEditedAssetToFinancialAssetUpdateInput():
     | StandardFinancialAssetUpdateInput
     | InstitutionalFinancialAssetUpdateInput
+    | RealEstateFinancialAssetUpdateInput
     | CompanyFinancialAssetUpdateInput
     | CryptoCurrencyFinancialAssetUpdateInput
     | RetirementProvisionFinancialAssetUpdateInput {
@@ -1283,7 +1284,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         wallet: this.financialAssetsForm.value.wallet,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         acquisitionValue: Number(this.financialAssetsForm.value.acquisitionValue),
-        tokenAmount: this.financialAssetsForm.value.tokenAmount,
+        tokenAmount: Number(this.financialAssetsForm.value.tokenAmount),
         tokenValue: Number(this.financialAssetsForm.value.tokenValue),
         notes: this.financialAssetsForm.value.notes,
       } as CryptoCurrencyFinancialAssetUpdateInput;

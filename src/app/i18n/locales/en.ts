@@ -1188,7 +1188,7 @@ finances, and accounting straight away.`,
   financialAssets: {
     surfaceArea: 'Surface Area (m²)',
     yearOfConstruction: 'Year of Construction',
-    numberOfResidentialUntis: 'Number of Residential Units',
+    numberOfResidentialUnits: 'Number of Residential Units',
     addWallet: 'Add Wallet',
     addTokenAmount: 'Add Token Amount',
     addProvider: 'Add Provider',

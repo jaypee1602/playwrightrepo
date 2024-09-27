@@ -2,7 +2,9 @@ import { gql, TypedDocumentNode } from 'apollo-angular';
 import { FinancialAsset, FinancialAssetTypeEnum } from '../models';
 import {
   CompanyFinancialAsset,
+  CompanyFinancialAssetUpdateInput,
   CryptoCurrencyFinancialAsset,
+  CryptoCurrencyFinancialAssetUpdateInput,
   FinancialAssetArchiveInput,
   FinancialAssetArchiveResponse,
   FinancialAssetConnection,
@@ -12,7 +14,9 @@ import {
   InstitutionalFinancialAsset,
   InstitutionalFinancialAssetUpdateInput,
   RealEstateFinancialAsset,
+  RealEstateFinancialAssetUpdateInput,
   RetirementProvisionFinancialAsset,
+  RetirementProvisionFinancialAssetUpdateInput,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
 } from './graphql-types/financial-assets.graphql-type';
@@ -595,20 +599,49 @@ export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
 
 export const UPDATE_FINANCIAL_ASSET: TypedDocumentNode<
   FinancialAssetUpdateResponse,
-  { input: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput }
+  {
+    input:
+      | StandardFinancialAssetUpdateInput
+      | InstitutionalFinancialAssetUpdateInput
+      | RealEstateFinancialAssetUpdateInput
+      | CompanyFinancialAssetUpdateInput
+      | CryptoCurrencyFinancialAssetUpdateInput
+      | RetirementProvisionFinancialAssetUpdateInput;
+  }
 > = gql`
   mutation updateFinancialAsset($input: FinancialAssetUpdateInput!) {
     updateFinancialAsset(input: $input) {
       id
-      unitId
-      name
-      imageId
       type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
       marketValue
       acquisitionValue
       acquisitionDate
       location
-      notes
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;
