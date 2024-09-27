@@ -1142,11 +1142,12 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     return {
       unitId: this.financialAssetsForm.value.id.toString(),
       name: this.financialAssetsForm.value.name,
-      marketValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
-      acquisitionValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-        null,
+      marketValue: this.financialAssetsForm.value.marketValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+        : null,
+      acquisitionValue: this.financialAssetsForm.value.acquisitionValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+        : null,
       acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
       location: this.financialAssetsForm.value.location,
       notes: this.financialAssetsForm.value.notes,
@@ -1157,8 +1158,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     return {
       unitId: this.financialAssetsForm.value.id.toString(),
       name: this.financialAssetsForm.value.name,
-      marketValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+      marketValue: this.financialAssetsForm.value.marketValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+        : null,
       notes: this.financialAssetsForm.value.notes,
       provider: this.financialAssetsForm.value.provider,
     };
@@ -1169,16 +1171,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       unitId: this.financialAssetsForm.value.id.toString(),
       name: this.financialAssetsForm.value.name,
       provider: this.financialAssetsForm.value.provider,
-      acquisitionValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-        null,
+      acquisitionValue: this.financialAssetsForm.value.acquisitionValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+        : null,
       acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
-      maturityBenefit:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.maturityBenefit) ??
-        null,
-      repurchaseValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.repurchaseValue) ??
-        null,
+      maturityBenefit: this.financialAssetsForm.value.maturityBenefit
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.maturityBenefit)
+        : null,
+      repurchaseValue: this.financialAssetsForm.value.repurchaseValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.repurchaseValue)
+        : null,
       notes: this.financialAssetsForm.value.notes,
     };
   }
@@ -1188,22 +1190,25 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       unitId: this.financialAssetsForm.value.id.toString(),
       name: this.financialAssetsForm.value.name,
       location: this.financialAssetsForm.value.location,
-      marketValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
-      acquisitionValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-        null,
+      marketValue: this.financialAssetsForm.value.marketValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+        : null,
+      acquisitionValue: this.financialAssetsForm.value.acquisitionValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+        : null,
       acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
       notes: this.financialAssetsForm.value.notes,
-      numberOfResidentialUnits:
-        this.languageService.transformNumberBasedOnLang(
-          this.financialAssetsForm.value.numberOfResidentialUnits,
-        ) ?? null,
-      yearOfConstruction:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.yearOfConstruction) ??
-        null,
-      surfaceArea:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.surfaceArea) ?? null,
+      numberOfResidentialUnits: this.financialAssetsForm.value.numberOfResidentialUnits
+        ? this.languageService.transformNumberBasedOnLang(
+            this.financialAssetsForm.value.numberOfResidentialUnits,
+          )
+        : null,
+      yearOfConstruction: this.financialAssetsForm.value.yearOfConstruction
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.yearOfConstruction)
+        : null,
+      surfaceArea: this.financialAssetsForm.value.surfaceArea
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.surfaceArea)
+        : null,
     };
   }
 
@@ -1211,13 +1216,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     return {
       unitId: this.financialAssetsForm.value.id.toString(),
       name: this.financialAssetsForm.value.name,
-      shares: this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.shares) ?? null,
-      acquisitionValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-        null,
+      shares: this.financialAssetsForm.value.shares
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.shares)
+        : null,
+      acquisitionValue: this.financialAssetsForm.value.acquisitionValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+        : null,
       acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
-      marketValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+      marketValue: this.financialAssetsForm.value.marketValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+        : null,
       location: this.financialAssetsForm.value.location,
       notes: this.financialAssetsForm.value.notes,
     };
@@ -1229,13 +1237,15 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       name: this.financialAssetsForm.value.name,
       wallet: this.financialAssetsForm.value.wallet,
       acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
-      acquisitionValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-        null,
-      tokenAmount:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenAmount) ?? null,
-      tokenValue:
-        this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenValue) ?? null,
+      acquisitionValue: this.financialAssetsForm.value.acquisitionValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+        : null,
+      tokenAmount: this.financialAssetsForm.value.tokenAmount
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenAmount)
+        : null,
+      tokenValue: this.financialAssetsForm.value.tokenValue
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenValue)
+        : null,
       notes: this.financialAssetsForm.value.notes,
     };
   }
@@ -1248,8 +1258,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
         notes: this.financialAssetsForm.value.notes,
-        marketValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+        marketValue: this.financialAssetsForm.value.marketValue
+          ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+          : null,
         provider: this.financialAssetsForm.value.provider,
       } as InstitutionalFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
@@ -1259,22 +1270,29 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         name: this.financialAssetsForm.value.name,
         location: this.financialAssetsForm.value.location,
         marketValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+          this.financialAssetsForm.value.marketValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+            : null,
         acquisitionValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-          null,
+          this.financialAssetsForm.value.acquisitionValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+            : null,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         notes: this.financialAssetsForm.value.notes,
         numberOfResidentialUnits:
-          this.languageService.transformNumberBasedOnLang(
-            this.financialAssetsForm.value.numberOfResidentialUnits,
-          ) ?? null,
+          this.financialAssetsForm.value.numberOfResidentialUnits
+            ? this.languageService.transformNumberBasedOnLang(
+                this.financialAssetsForm.value.numberOfResidentialUnits,
+              )
+            : null,
         yearOfConstruction:
-          this.languageService.transformNumberBasedOnLang(
-            this.financialAssetsForm.value.yearOfConstruction,
-          ) ?? null,
+          this.financialAssetsForm.value.yearOfConstruction
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.yearOfConstruction)
+            : null,
         surfaceArea:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.surfaceArea) ?? null,
+          this.financialAssetsForm.value.surfaceArea
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.surfaceArea)
+            : null,
       } as RealEstateFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       asset = {
@@ -1284,12 +1302,17 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         wallet: this.financialAssetsForm.value.wallet,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         acquisitionValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-          null,
+          this.financialAssetsForm.value.acquisitionValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+            : null,
         tokenAmount:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenAmount) ?? null,
+          this.financialAssetsForm.value.tokenAmount
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenAmount)
+            : null,
         tokenValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenValue) ?? null,
+          this.financialAssetsForm.value.tokenValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.tokenValue)
+            : null,
         notes: this.financialAssetsForm.value.notes,
       } as CryptoCurrencyFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.RETIREMENT_PROVISION) {
@@ -1300,15 +1323,18 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         notes: this.financialAssetsForm.value.notes,
         provider: this.financialAssetsForm.value.provider,
         acquisitionValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-          null,
+          this.financialAssetsForm.value.acquisitionValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+            : null,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         maturityBenefit:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.maturityBenefit) ??
-          null,
+          this.financialAssetsForm.value.maturityBenefit
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.maturityBenefit)
+            : null,
         repurchaseValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.repurchaseValue) ??
-          null,
+          this.financialAssetsForm.value.repurchaseValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.repurchaseValue)
+            : null,
       } as RetirementProvisionFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
       asset = {
@@ -1317,14 +1343,19 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         name: this.financialAssetsForm.value.name,
         notes: this.financialAssetsForm.value.notes,
         shares:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.shares) ?? null,
+          this.financialAssetsForm.value.shares
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.shares)
+            : null,
         location: this.financialAssetsForm.value.location,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         marketValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+          this.financialAssetsForm.value.marketValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+            : null,
         acquisitionValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-          null,
+          this.financialAssetsForm.value.acquisitionValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+            : null,
       } as CompanyFinancialAssetUpdateInput;
     } else {
       asset = {
@@ -1332,10 +1363,13 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
         marketValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue) ?? null,
+          this.financialAssetsForm.value.marketValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.marketValue)
+            : null,
         acquisitionValue:
-          this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue) ??
-          null,
+          this.financialAssetsForm.value.acquisitionValue
+            ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm.value.acquisitionValue)
+            : null,
         acquisitionDate: this.financialAssetsForm.value.acquisitionDate,
         location: this.financialAssetsForm.value.location,
         notes: this.financialAssetsForm.value.notes,
