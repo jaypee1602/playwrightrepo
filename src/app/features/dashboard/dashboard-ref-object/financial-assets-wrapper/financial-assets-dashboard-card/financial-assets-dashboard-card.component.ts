@@ -96,7 +96,7 @@ export class FinancialAssetsDashboardCardComponent {
   }
 
   public onSelectAsset(): void {
-    if (!this.isSelected()) {
+    if (!this.isSelected() && !this._financialAsset.archived) {
       this.selectAsset.emit({ id: this._financialAsset.id.toString() });
     }
   }
