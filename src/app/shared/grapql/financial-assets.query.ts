@@ -1,6 +1,10 @@
 import { gql, TypedDocumentNode } from 'apollo-angular';
 import { FinancialAsset, FinancialAssetTypeEnum } from '../models';
 import {
+  CompanyFinancialAsset,
+  CompanyFinancialAssetUpdateInput,
+  CryptoCurrencyFinancialAsset,
+  CryptoCurrencyFinancialAssetUpdateInput,
   FinancialAssetArchiveInput,
   FinancialAssetArchiveResponse,
   FinancialAssetConnection,
@@ -9,6 +13,10 @@ import {
   FinancialAssetUpdateResponse,
   InstitutionalFinancialAsset,
   InstitutionalFinancialAssetUpdateInput,
+  RealEstateFinancialAsset,
+  RealEstateFinancialAssetUpdateInput,
+  RetirementProvisionFinancialAsset,
+  RetirementProvisionFinancialAssetUpdateInput,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
 } from './graphql-types/financial-assets.graphql-type';
@@ -310,7 +318,7 @@ export const CREATE_FINANCIAL_ASSET_PRECIOUS_METAL: TypedDocumentNode<
 
 export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
   FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
-  { input: StandardFinancialAsset }
+  { input: RealEstateFinancialAsset }
 > = gql`
   mutation createFinancialAssetRealEstate($input: FinancialAssetRealEstateCreateInput!) {
     createFinancialAssetRealEstate(input: $input) {
@@ -345,53 +353,6 @@ export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
       totalCost
 
       imageUrl
-    }
-  }
-`;
-
-export const CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY = gql`
-  mutation createFinancialAssetCryptoCurrency($input: FinancialAssetCryptoCurrencyCreateInput!) {
-    createFinancialAssetCryptoCurrency(input: $input) {
-      id
-      unitId
-      name
-      acquisitionValue
-      acquisitionDate
-      notes
-      wallet
-      tokenAmount
-      tokenValue
-    }
-  }
-`;
-
-export const CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION = gql`
-  mutation createFinancialAssetRetirementProvision($input: FinancialAssetRetirementProvisionCreateInput!) {
-    createFinancialAssetRetirementProvision(input: $input) {
-      id
-      unitId
-      name
-      acquisitionValue
-      acquisitionDate
-      notes
-      maturityBenefit
-      repurchaseValue
-    }
-  }
-`;
-
-export const CREATE_FINANCIAL_ASSET_COMPANY = gql`
-  mutation createFinancialAssetCompany($input: FinancialAssetCompanyCreateInput!) {
-    createFinancialAssetCompany(input: $input) {
-      id
-      unitId
-      name
-      marketValue
-      acquisitionValue
-      acquisitionDate
-      location
-      notes
-      shares
     }
   }
 `;
@@ -518,6 +479,83 @@ export const CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT: TypedDocumentNode<
     }
   }
 `;
+
+export const CREATE_FINANCIAL_ASSET_COMPANY: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>,
+  { input: CompanyFinancialAsset }
+> = gql`
+  mutation createFinancialAssetCompany($input: FinancialAssetCompanyCreateInput!) {
+    createFinancialAssetCompany(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+      location
+
+      shares
+    }
+  }
+`;
+
+export const CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum.CRYPTO_CURRENCY>,
+  { input: CryptoCurrencyFinancialAsset }
+> = gql`
+  mutation createFinancialAssetCryptoCurrency($input: FinancialAssetCryptoCurrencyCreateInput!) {
+    createFinancialAssetCryptoCurrency(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      acquisitionValue
+      acquisitionDate
+
+      wallet
+      tokenAmount
+      tokenValue
+    }
+  }
+`;
+
+export const CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION: TypedDocumentNode<
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum.RETIREMENT_PROVISION>,
+  { input: RetirementProvisionFinancialAsset }
+> = gql`
+  mutation createFinancialAssetRetirementProvision($input: FinancialAssetRetirementProvisionCreateInput!) {
+    createFinancialAssetRetirementProvision(input: $input) {
+      id
+      type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
+      marketValue
+      acquisitionValue
+      acquisitionDate
+
+      provider
+      maturityBenefit
+      repurchaseValue
+    }
+  }
+`;
+
 export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
   FinancialAssetCreateResponse<FinancialAssetTypeEnum>,
   { input: StandardFinancialAsset }
@@ -561,20 +599,49 @@ export const CREATE_FINANCIAL_ASSET_OTHER: TypedDocumentNode<
 
 export const UPDATE_FINANCIAL_ASSET: TypedDocumentNode<
   FinancialAssetUpdateResponse,
-  { input: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput }
+  {
+    input:
+      | StandardFinancialAssetUpdateInput
+      | InstitutionalFinancialAssetUpdateInput
+      | RealEstateFinancialAssetUpdateInput
+      | CompanyFinancialAssetUpdateInput
+      | CryptoCurrencyFinancialAssetUpdateInput
+      | RetirementProvisionFinancialAssetUpdateInput;
+  }
 > = gql`
   mutation updateFinancialAsset($input: FinancialAssetUpdateInput!) {
     updateFinancialAsset(input: $input) {
       id
-      unitId
-      name
-      imageId
       type
+      name
+      notes
+      costCenter1Id
+      unitId
+      imageId
+      archived
+
       marketValue
       acquisitionValue
       acquisitionDate
       location
-      notes
+
+      yearOfConstruction
+      surfaceArea
+      numberOfResidentialUnits
+
+      wallet
+      tokenAmount
+      tokenValue
+
+      provider
+      maturityBenefit
+      repurchaseValue
+
+      shares
+
+      totalCost
+
+      imageUrl
     }
   }
 `;

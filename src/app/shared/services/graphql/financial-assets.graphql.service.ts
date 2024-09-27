@@ -16,6 +16,9 @@ import {
   CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT,
   CREATE_FINANCIAL_ASSET_LOAN,
   CREATE_FINANCIAL_ASSET_BANK_ACCOUNT,
+  CREATE_FINANCIAL_ASSET_COMPANY,
+  CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY,
+  CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION,
 } from '@app/shared/grapql/financial-assets.query';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 import {
@@ -31,6 +34,14 @@ import {
   StandardFinancialAssetUpdateInput,
   InstitutionalFinancialAssetUpdateInput,
   AssetCategoryEnum,
+  CompanyFinancialAsset,
+  CryptoCurrencyFinancialAsset,
+  RetirementProvisionFinancialAsset,
+  RealEstateFinancialAsset,
+  CompanyFinancialAssetUpdateInput,
+  CryptoCurrencyFinancialAssetUpdateInput,
+  RealEstateFinancialAssetUpdateInput,
+  RetirementProvisionFinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 
 @Injectable({
@@ -95,9 +106,6 @@ export class FinancialAssetsGraphqlService {
       case FinancialAssetTypeEnum.PRECIOUS_METAL:
         mutation = CREATE_FINANCIAL_ASSET_PRECIOUS_METAL;
         break;
-      case FinancialAssetTypeEnum.REAL_ESTATE:
-        mutation = CREATE_FINANCIAL_ASSET_REAL_ESTATE;
-        break;
       case FinancialAssetTypeEnum.OTHER:
         mutation = CREATE_FINANCIAL_ASSET_OTHER;
         break;
@@ -136,8 +144,50 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
+  public createRealEstateFinancialAsset(
+    asset: RealEstateFinancialAsset,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.REAL_ESTATE>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.REAL_ESTATE>>({
+      mutation: CREATE_FINANCIAL_ASSET_REAL_ESTATE,
+      variables: { input: asset },
+    });
+  }
+
+  public createCompanyFinancialAsset(
+    asset: CompanyFinancialAsset,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>({
+      mutation: CREATE_FINANCIAL_ASSET_COMPANY,
+      variables: { input: asset },
+    });
+  }
+
+  public createCryptoCurrencyFinancialAsset(
+    asset: CryptoCurrencyFinancialAsset,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.CRYPTO_CURRENCY>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.CRYPTO_CURRENCY>>({
+      mutation: CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY,
+      variables: { input: asset },
+    });
+  }
+
+  public createRetirementProvisionFinancialAsset(
+    asset: RetirementProvisionFinancialAsset,
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.RETIREMENT_PROVISION>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.RETIREMENT_PROVISION>>({
+      mutation: CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION,
+      variables: { input: asset },
+    });
+  }
+
   public updateFinancialAsset(
-    asset: StandardFinancialAssetUpdateInput | InstitutionalFinancialAssetUpdateInput,
+    asset:
+      | StandardFinancialAssetUpdateInput
+      | InstitutionalFinancialAssetUpdateInput
+      | RealEstateFinancialAssetUpdateInput
+      | CompanyFinancialAssetUpdateInput
+      | CryptoCurrencyFinancialAssetUpdateInput
+      | RetirementProvisionFinancialAssetUpdateInput,
   ): Observable<MutationResult<FinancialAssetUpdateResponse>> {
     return this.apollo.mutate<FinancialAssetUpdateResponse>({
       mutation: UPDATE_FINANCIAL_ASSET,
@@ -162,13 +212,25 @@ export class FinancialAssetsGraphqlService {
   }
 
   public getAssetCategory(asset: FinancialAsset): AssetCategoryEnum {
-    const validTypes = [
+    const validInstitutionalTypes = [
       FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
       FinancialAssetTypeEnum.BANK_ACCOUNT,
       FinancialAssetTypeEnum.LOAN,
     ];
-    if (validTypes.includes(FinancialAssetTypeEnum[asset.type])) {
+    if (validInstitutionalTypes.includes(FinancialAssetTypeEnum[asset.type])) {
       return AssetCategoryEnum.INSTITUTIONAL;
+    }
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.CRYPTO_CURRENCY) {
+      return AssetCategoryEnum.CRYPTO_CURRENCY;
+    }
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
+      return AssetCategoryEnum.RETIREMENT_PROVISION;
+    }
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.COMPANY) {
+      return AssetCategoryEnum.COMPANY;
+    }
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.REAL_ESTATE) {
+      return AssetCategoryEnum.REAL_ESTATE;
     }
     return AssetCategoryEnum.STANDARD;
   }

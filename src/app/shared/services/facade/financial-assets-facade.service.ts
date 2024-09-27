@@ -3,6 +3,7 @@ import {
   FinancialAsset,
   FinancialAssetLanguageEnum,
   FinancialAssetTypeEnum,
+  FinancialAssetTypeObject,
   FinancialAssetsBatchIds,
   State,
 } from '@app/shared/models';
@@ -27,7 +28,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class FinancialAssetsFacadeService {
-  private readonly financialAssetTypes = [
+  private readonly financialAssetTypes: FinancialAssetTypeObject[] = [
     {
       type: FinancialAssetTypeEnum.VEHICLE,
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.VEHICLE}.svg`,
@@ -44,6 +45,11 @@ export class FinancialAssetsFacadeService {
       label: this.translateService.instant(FinancialAssetLanguageEnum.JEWELRY),
     },
     {
+      type: FinancialAssetTypeEnum.ARTWORK,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.ARTWORK}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.ARTWORK),
+    },
+    {
       type: FinancialAssetTypeEnum.PRECIOUS_METAL,
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.PRECIOUS_METAL}.svg`,
       label: this.translateService.instant(FinancialAssetLanguageEnum.PRECIOUS_METAL),
@@ -52,16 +58,6 @@ export class FinancialAssetsFacadeService {
       type: FinancialAssetTypeEnum.REAL_ESTATE,
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.REAL_ESTATE}.svg`,
       label: this.translateService.instant(FinancialAssetLanguageEnum.REAL_ESTATE),
-    },
-    {
-      type: FinancialAssetTypeEnum.ARTWORK,
-      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.ARTWORK}.svg`,
-      label: this.translateService.instant(FinancialAssetLanguageEnum.ARTWORK),
-    },
-    {
-      type: FinancialAssetTypeEnum.OTHER,
-      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.OTHER}.svg`,
-      label: this.translateService.instant(FinancialAssetLanguageEnum.OTHER),
     },
     {
       type: FinancialAssetTypeEnum.LOAN,
@@ -77,6 +73,26 @@ export class FinancialAssetsFacadeService {
       type: FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.INVESTMENT_ACCOUNT}.svg`,
       label: this.translateService.instant(FinancialAssetLanguageEnum.INVESTMENT_ACCOUNT),
+    },
+    {
+      type: FinancialAssetTypeEnum.CRYPTO_CURRENCY,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.CRYPTO_CURRENCY}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.CRYPTO_CURRENCY),
+    },
+    {
+      type: FinancialAssetTypeEnum.RETIREMENT_PROVISION,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.RETIREMENT_PROVISION}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.RETIREMENT_PROVISION),
+    },
+    {
+      type: FinancialAssetTypeEnum.COMPANY,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.COMPANY}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.COMPANY),
+    },
+    {
+      type: FinancialAssetTypeEnum.OTHER,
+      image: `assets/images/financial-assets/${FinancialAssetTypeEnum.OTHER}.svg`,
+      label: this.translateService.instant(FinancialAssetLanguageEnum.OTHER),
     },
   ];
 
@@ -125,7 +141,7 @@ export class FinancialAssetsFacadeService {
     this.store.dispatch(UpdateFinancialAsset({ financialAsset, refObjectId, financialAssetId }));
   }
 
-  public getFinancialAssetTypes() {
+  public getFinancialAssetTypes(): FinancialAssetTypeObject[] {
     return this.financialAssetTypes;
   }
 }
