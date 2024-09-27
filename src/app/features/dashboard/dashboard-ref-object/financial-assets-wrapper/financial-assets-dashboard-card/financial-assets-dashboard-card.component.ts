@@ -16,6 +16,7 @@ import {
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { Router } from '@angular/router';
+import { FinAssetSidebarField } from '@app/features/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
 @UntilDestroy()
 @Component({
@@ -102,50 +103,50 @@ export class FinancialAssetsDashboardCardComponent {
 
   public onSetLocation(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('acquisitionLocation');
+      this.focusField.emit(FinAssetSidebarField.ACQUISITION_LOCATION);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionLocation' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.ACQUISITION_LOCATION },
       });
     }
   }
 
   public onSetDate(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('acquisitionDate');
+      this.focusField.emit(FinAssetSidebarField.ACQUISITION_DATE);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'acquisitionDate' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.ACQUISITION_DATE },
       });
     }
   }
 
   public onSetProvider(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('provider');
+      this.focusField.emit(FinAssetSidebarField.PROVIDER);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'provider' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.PROVIDER },
       });
     }
   }
 
   public onSetWallet(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('wallet');
+      this.focusField.emit(FinAssetSidebarField.WALLET);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'wallet' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.WALLET },
       });
     }
   }
 
   public onSetTokenAmount(): void {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
-      this.focusField.emit('tokenAmount');
+      this.focusField.emit(FinAssetSidebarField.TOKEN_AMOUNT);
     } else {
       this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: 'tokenAmount' },
+        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.TOKEN_AMOUNT },
       });
     }
   }

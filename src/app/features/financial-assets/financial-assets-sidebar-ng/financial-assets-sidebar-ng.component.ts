@@ -78,6 +78,14 @@ export enum SidebarMode {
   EDIT = 'edit-mode',
 }
 
+export enum FinAssetSidebarField {
+  ACQUISITION_DATE = 'acquisitionDateInput',
+  ACQUISITION_LOCATION = 'acquisitionLocationInput',
+  WALLET = 'walletInput',
+  TOKEN_AMOUNT = 'tokenAmountInput',
+  PROVIDER = 'providerInput',
+}
+
 @Component({
   standalone: true,
   imports: [
@@ -358,46 +366,45 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public focusInputField(focusField: string): void {
     this.toggleEditStep();
     setTimeout(() => {
-      const acquisitionDateInput = document.getElementById('acquisitionDateInput');
-      const locationInput = document.getElementById('locationInput');
-      const walletInput = document.getElementById('walletInput');
-      const tokenAmountInput = document.getElementById('tokenAmountInput');
-      const providerInput = document.getElementById('providerInput');
+      const acquisitionDateInput = document.getElementById(FinAssetSidebarField.ACQUISITION_DATE);
+      const locationInput = document.getElementById(FinAssetSidebarField.ACQUISITION_LOCATION);
+      const walletInput = document.getElementById(FinAssetSidebarField.WALLET);
+      const tokenAmountInput = document.getElementById(FinAssetSidebarField.TOKEN_AMOUNT);
+      const providerInput = document.getElementById(FinAssetSidebarField.PROVIDER);
 
       switch (focusField) {
-        case 'acquisitionDate':
+        case FinAssetSidebarField.ACQUISITION_DATE:
           if (acquisitionDateInput) {
             acquisitionDateInput.focus();
             this.clearFocusField.emit();
-          } else {
-            console.error('Element with ID acquisitionDate not found');
           }
           break;
-        case 'acquisitionLocation':
+        case FinAssetSidebarField.ACQUISITION_LOCATION:
           if (locationInput) {
             locationInput.focus();
             this.clearFocusField.emit();
           }
           break;
-        case 'wallet':
+        case FinAssetSidebarField.WALLET:
           if (walletInput) {
             walletInput.focus();
             this.clearFocusField.emit();
           }
           break;
-        case 'tokenAmount':
+        case FinAssetSidebarField.TOKEN_AMOUNT:
           if (tokenAmountInput) {
             tokenAmountInput.focus();
             this.clearFocusField.emit();
           }
           break;
-        case 'provider':
+        case FinAssetSidebarField.PROVIDER:
           if (providerInput) {
             providerInput.focus();
             this.clearFocusField.emit();
           }
           break;
         default:
+          console.error('Element not found');
           break;
       }
     }, 0); // setTimeout to ensure the element is present
