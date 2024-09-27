@@ -2,6 +2,10 @@
   box-shadow: 1px 4px 8px -1px rgba(167, 173, 180, 0.64);
   cursor: pointer;
   z-index: 100;
+  &.archived {
+    cursor: not-allowed;
+    box-shadow: 0px 1px 2px 0px #AEB9D5;
+  }
   .open-upload-dialog-btn-rounded {
     opacity: 1;
   }
@@ -16,6 +20,10 @@
   font-size: 14px;
   opacity: 0;
   transition: opacity 0.3s ease;
+
+  &.archived {
+    display: none;
+  }
 }
 
 .financial-asset-dashboard-card {
@@ -42,6 +50,12 @@
 
     &:hover {
       color: #475959;
+    }
+  }
+
+  &.archived {
+    a {
+      display: none;
     }
   }
 

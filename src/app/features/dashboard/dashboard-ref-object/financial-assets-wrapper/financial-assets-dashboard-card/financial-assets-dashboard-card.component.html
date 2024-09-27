@@ -1,7 +1,7 @@
 <div
   *ngIf="_financialAsset"
   class="financial-asset-dashboard-card"
-  [ngClass]="{'selected': isSelected()}"
+  [ngClass]="{'selected': isSelected(), 'archived': _financialAsset.archived}"
   (click)="onSelectAsset()"
 >
   <div class="asset-header">
@@ -50,7 +50,8 @@
       disableRipple
       [routerLink]="['/', routesList.documents, 'all_categories']"
       [queryParams]="{financialAssetId: _financialAsset.id}"
-      class="open-upload-dialog-btn open-upload-dialog-btn-rounded">
+      class="open-upload-dialog-btn open-upload-dialog-btn-rounded"
+      [ngClass]="{'archived': _financialAsset.archived}">
       <i class="mi-document"></i>
     </button>
   </div>
