@@ -44,6 +44,9 @@ export enum FinancialAssetTypeEnum {
   LOAN = 'LOAN',
   BANK_ACCOUNT = 'BANK_ACCOUNT',
   INVESTMENT_ACCOUNT = 'INVESTMENT_ACCOUNT',
+  CRYPTO_CURRENCY = 'CRYPTO_CURRENCY',
+  RETIREMENT_PROVISION = 'RETIREMENT_PROVISION',
+  COMPANY = 'COMPANY',
 }
 
 export type FinancialAssetTypeObject = {
@@ -62,7 +65,10 @@ export type FinancialAssetType =
   | 'REAL_ESTATE'
   | 'LOAN'
   | 'BANK_ACCOUNT'
-  | 'INVESTMENT_ACCOUNT';
+  | 'INVESTMENT_ACCOUNT'
+  | 'CRYPTO_CURRENCY'
+  | 'RETIREMENT_PROVISION'
+  | 'COMPANY';
 
 export enum FinancialAssetLanguageEnum {
   VEHICLE = 'financialAssets.vehicle',
@@ -75,6 +81,9 @@ export enum FinancialAssetLanguageEnum {
   LOAN = 'financialAssets.loan',
   BANK_ACCOUNT = 'financialAssets.bankAccount',
   INVESTMENT_ACCOUNT = 'financialAssets.investmentAccount',
+  CRYPTO_CURRENCY = 'financialAssets.cryptoCurrency',
+  RETIREMENT_PROVISION = 'financialAssets.retirementProvision',
+  COMPANY = 'financialAssets.company',
 }
 
 export interface FinancialAssetsBatchIds {

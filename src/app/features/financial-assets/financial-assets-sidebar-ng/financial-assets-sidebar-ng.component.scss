@@ -129,6 +129,12 @@
                 padding-bottom: 2px;
                 border-bottom: 1px solid var(--color-accent-teal-grey-teal-grey-200, #E1E5E5);
 
+                &.real-estate-details {
+                    padding-top: 24px;
+                    border-bottom: none;
+                    border-top: 1px solid var(--color-accent-teal-grey-teal-grey-200, #E1E5E5);
+                }
+
                 .details-row {
                     display: flex;
 
