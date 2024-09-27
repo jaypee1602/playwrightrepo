@@ -80,6 +80,7 @@ export class PaymentsGridComponent implements OnChanges {
   }
 
   resetForm(): void {
+    this.isUnitChanged = false;
     this.initForm();
     this.setPaymentsToForm(this.formatedData());
   }
