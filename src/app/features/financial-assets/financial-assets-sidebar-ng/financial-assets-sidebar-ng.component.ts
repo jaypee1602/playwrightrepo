@@ -57,6 +57,7 @@ import {
   RetirementProvisionFinancialAssetUpdateInput,
   RealEstateFinancialAsset,
   RealEstateFinancialAssetUpdateInput,
+  FinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
@@ -1229,15 +1230,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     };
   }
 
-  public transformEditedAssetToFinancialAssetUpdateInput():
-    | StandardFinancialAssetUpdateInput
-    | InstitutionalFinancialAssetUpdateInput
-    | RealEstateFinancialAssetUpdateInput
-    | CompanyFinancialAssetUpdateInput
-    | CryptoCurrencyFinancialAssetUpdateInput
-    | RetirementProvisionFinancialAssetUpdateInput {
+  public transformEditedAssetToFinancialAssetUpdateInput(): FinancialAssetUpdateInput {
+    let asset: FinancialAssetUpdateInput;
     if (this.assetCategory() === AssetCategoryEnum.INSTITUTIONAL) {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1246,7 +1242,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         provider: this.financialAssetsForm.value.provider,
       } as InstitutionalFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1260,7 +1256,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         surfaceArea: Number(this.financialAssetsForm.value.surfaceArea),
       } as RealEstateFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1272,7 +1268,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         notes: this.financialAssetsForm.value.notes,
       } as CryptoCurrencyFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.RETIREMENT_PROVISION) {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1284,7 +1280,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         repurchaseValue: Number(this.financialAssetsForm.value.repurchaseValue),
       } as RetirementProvisionFinancialAssetUpdateInput;
     } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1296,7 +1292,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         acquisitionValue: Number(this.financialAssetsForm.value.acquisitionValue),
       } as CompanyFinancialAssetUpdateInput;
     } else {
-      return {
+      asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm.value.id.toString(),
         name: this.financialAssetsForm.value.name,
@@ -1307,6 +1303,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         notes: this.financialAssetsForm.value.notes,
       } as StandardFinancialAssetUpdateInput;
     }
+    return asset;
   }
 
   private setupFormWithSelectedAsset(): void {

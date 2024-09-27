@@ -160,6 +160,14 @@ export interface RetirementProvisionFinancialAssetUpdateInput extends Retirement
   id: string;
 }
 
+export type FinancialAssetUpdateInput =
+  | StandardFinancialAssetUpdateInput
+  | InstitutionalFinancialAssetUpdateInput
+  | RealEstateFinancialAssetUpdateInput
+  | CompanyFinancialAssetUpdateInput
+  | CryptoCurrencyFinancialAssetUpdateInput
+  | RetirementProvisionFinancialAssetUpdateInput;
+
 export interface FinancialAssetArchiveInput {
   id: string;
 }
