@@ -290,8 +290,11 @@
                             }
 
                             @if (
-                                ((selectedAsset() && selectedAsset().imageUrl !== '') ||
-                                (createAssetMode() && profilePictureChanged())) &&
+                                (
+                                    (selectedAsset() && selectedAsset().imageUrl !== '') ||
+                                    (selectedAsset() && isPictureDirty()) ||
+                                    (createAssetMode() && profilePictureChanged())
+                                ) &&
                                 !profilePictureDeleted()
                             ) {
                                 <div class="profile-actions">

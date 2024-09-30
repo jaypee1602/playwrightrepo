@@ -570,6 +570,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.clearQueuedAsset.emit();
     this.editAssetMode.set(false);
     this.clearFiles();
+    this.clearProfilePicture();
     this.sidebarStep.set(2);
     this.infoUnitsToDelete.set([]);
     this.clearFocusField.emit();
@@ -678,6 +679,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public clearProfilePicture(): void {
     this.profilePicture = undefined;
     this.profilePictureUrl.set(null);
+    this.profilePictureChanged.set(false);
   }
 
   public onSave(): void {
@@ -799,7 +801,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     asset: StandardFinancialAssetOutput,
     updateFinancialAssetsWithAttachments: boolean,
   ): void {
-    this.financialAssetsForm().markAsPristine();
+    this.financialAssetsForm().reset();
+    this.clearQueuedAsset.emit();
     this.savedAsset.emit({
       asset: { id: asset.id } as StandardFinancialAssetOutput,
       updateFinancialAssetsWithAttachments,
