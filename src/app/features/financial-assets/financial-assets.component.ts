@@ -241,28 +241,6 @@ export class FinancialAssetsComponent implements OnInit {
     this.focusField.set(null);
   }
 
-  /** public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
-    if (financialAsset !== null) {
-      const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
-
-      if (!this.activeFinancialAsset()) {
-        this.activeFinancialAsset.set(selectedAsset);
-      } else if (selectedAsset === this.queuedAsset() && !this.canBeSetToActive()) {
-        this.queuedAsset.set(null);
-        setTimeout(() => this.queuedAsset.set(selectedAsset), 0);
-      } else if (this.canBeSetToActive() || this.queuedAsset() === this.activeFinancialAsset()) {
-        this.activeFinancialAsset.set(selectedAsset);
-      } else if (selectedAsset !== null && selectedAsset !== this.queuedAsset()) {
-        this.queuedAsset.set(selectedAsset);
-      }
-    } else if (this.queuedAsset() !== null && this.canBeSetToActive()) {
-      this.activeFinancialAsset.set(this.queuedAsset());
-      this.queuedAsset.set(null);
-    } else if (financialAsset === null) {
-      this.activeFinancialAsset.set(null);
-    }
-  } */
-
   public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
     if (financialAsset !== null) {
       const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
