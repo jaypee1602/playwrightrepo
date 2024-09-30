@@ -1,5 +1,5 @@
 <form
-    [formGroup]="financialAssetsForm"
+    [formGroup]="financialAssetsForm()"
     class="financial-assets-sidebar-wrapper"
 >
     @if (createAssetMode() && sidebarStep() === 0) {
@@ -356,7 +356,7 @@
                     <button
                         class="ng18-button btn--primary medium"
                         (click)="onSave()"
-                        [disabled]="!financialAssetsForm.valid"
+                        [disabled]="!financialAssetsForm().valid"
                         translate
                     >
                         actions.save
