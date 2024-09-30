@@ -4,8 +4,8 @@
     display: flex;
     flex-direction: column;
     position: relative;
-    gap: 16px;
     align-items: flex-end;
+    gap: 16px;
 
     .ng18-button {
         display: flex;
@@ -26,7 +26,6 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        gap: 16px;
         height: calc(100% - 60.4px);
         width: 360px;
         border-radius: 8px;
@@ -483,6 +482,7 @@
             height: 100%;
             .select-asset-type-header {
                 padding: 16px 16px 0 16px;
+                margin-bottom: 16px;
                 .step-description {
                     display: flex;
                     flex-direction: column;
@@ -496,6 +496,7 @@
                 padding: 16px;
                 gap: 8px;
                 height: 100%;
+                overflow-y: auto;
                 .asset-type-row {
                     display: flex;
                     gap: 8px;
