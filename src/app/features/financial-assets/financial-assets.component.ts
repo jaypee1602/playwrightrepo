@@ -38,7 +38,7 @@ export class FinancialAssetsComponent implements OnInit {
 
   public isLoadingFinancialAssets = signal<boolean>(true);
 
-  public canBeSetToActive = signal<boolean>(false);
+  public canBeSetToActive = signal<boolean>(true);
 
   public focusField = signal<string | null>(null);
 
@@ -241,7 +241,7 @@ export class FinancialAssetsComponent implements OnInit {
     this.focusField.set(null);
   }
 
-  public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
+  /** public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
     if (financialAsset !== null) {
       const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
 
@@ -260,6 +260,23 @@ export class FinancialAssetsComponent implements OnInit {
       this.queuedAsset.set(null);
     } else if (financialAsset === null) {
       this.activeFinancialAsset.set(null);
+    }
+  } */
+
+  public selectAsset(financialAsset: StandardFinancialAssetOutput | null): void {
+    if (financialAsset !== null) {
+      const selectedAsset = this.financialAssets().find((item) => item.id === financialAsset.id);
+
+      if (!this.activeFinancialAsset()) {
+        this.activeFinancialAsset.set(selectedAsset);
+      } else if (this.activeFinancialAsset() && this.canBeSetToActive()) {
+        this.activeFinancialAsset.set(selectedAsset);
+      } else if (this.activeFinancialAsset() && !this.canBeSetToActive()) {
+        this.queuedAsset.set(selectedAsset);
+      }
+    } else {
+      this.activeFinancialAsset.set(null);
+      this.queuedAsset.set(null);
     }
   }
 
