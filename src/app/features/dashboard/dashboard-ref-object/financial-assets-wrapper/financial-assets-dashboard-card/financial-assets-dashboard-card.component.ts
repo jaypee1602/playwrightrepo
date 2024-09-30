@@ -95,6 +95,14 @@ export class FinancialAssetsDashboardCardComponent {
     return this.financialAssetsService.calculateIncreaseInValue(marketValue, acquisitionValue);
   }
 
+  public calculateIncreaseValueCrypto(
+    tokenValue: number,
+    tokenAmount: number,
+    acquisitionValue: number,
+  ): number {
+    return this.financialAssetsService.calculateIncreaseInValue(tokenValue * tokenAmount, acquisitionValue);
+  }
+
   public onSelectAsset(): void {
     if (!this.isSelected()) {
       this.selectAsset.emit({ id: this._financialAsset.id.toString() });
