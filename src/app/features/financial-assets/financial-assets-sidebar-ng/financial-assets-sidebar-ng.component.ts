@@ -1267,7 +1267,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.acquisitionValue)
         : null,
-      tokenAmount: this.financialAssetsForm().value.tokenAmount,
+      tokenAmount: this.financialAssetsForm().value.tokenAmount
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.tokenAmount)
+        : null,
       tokenValue: this.financialAssetsForm().value.tokenValue
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.tokenValue)
         : null,
