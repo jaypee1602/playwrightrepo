@@ -587,13 +587,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     dialogRef.componentInstance.cancelAssetUpdateClick.pipe(untilDestroyed(this)).subscribe((action) => {
       if (action === CancelAssetUpdateAction.DISCARD) {
         this.handleDiscardChangesOnAssetChange();
+      } else {
+        this.clearQueuedAsset.emit();
       }
     });
   }
 
   private handleDiscardChangesOnAssetChange(): void {
     this.resetSidebar(SidebarMode.EDIT);
-    this.profilePictureChanged.set(false);
+    this.clearProfilePicture();
+    this.financialAssetsForm().reset();
     this.abortedCancelEditStep.set(true);
     this.canSetToActive.emit(true);
   }
