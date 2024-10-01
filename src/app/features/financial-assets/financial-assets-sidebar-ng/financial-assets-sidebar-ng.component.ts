@@ -1124,7 +1124,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           type: new FormControl(null, Validators.required),
           name: new FormControl('', Validators.required),
           provider: new FormControl(''),
-          acquisitionValue: new FormControl(null),
+          acquisitionValue: new FormControl(null, Validators.required),
           acquisitionDate: new FormControl(null),
           maturityBenefit: new FormControl(null),
           repurchaseValue: new FormControl(null),
@@ -1141,7 +1141,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           location: new FormControl(null),
           acquisitionDate: new FormControl(null),
           marketValue: new FormControl(null),
-          acquisitionValue: new FormControl(null),
+          acquisitionValue: new FormControl(null, Validators.required),
           notes: new FormControl(null),
         }),
       );
@@ -1236,9 +1236,15 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       ),
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       notes: this.financialAssetsForm().value.notes,
-      numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits,
-      yearOfConstruction: this.financialAssetsForm().value.yearOfConstruction,
-      surfaceArea: this.financialAssetsForm().value.surfaceArea,
+      numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.numberOfResidentialUnits)
+        : null,
+      yearOfConstruction: this.financialAssetsForm().value.yearOfConstruction
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.yearOfConstruction)
+        : null,
+      surfaceArea: this.financialAssetsForm().value.surfaceArea
+        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.surfaceArea)
+        : null,
     };
   }
 
@@ -1332,7 +1338,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         unitId: this.financialAssetsForm().value.id.toString(),
         name: this.financialAssetsForm().value.name,
         notes: this.financialAssetsForm().value.notes,
-        shares: this.financialAssetsForm().value.shares,
+        shares: Number(this.financialAssetsForm().value.shares),
         location: this.financialAssetsForm().value.location,
         acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
         marketValue: Number(this.financialAssetsForm().value.marketValue),
