@@ -200,7 +200,7 @@ export class PaymentsComponent {
         'views.payment.reAssignTitle',
         'views.payment.reAssignButton',
         undefined,
-        undefined,
+        'dialog-danger',
         'views.payment.reAssignText',
       )
       .toPromise();
