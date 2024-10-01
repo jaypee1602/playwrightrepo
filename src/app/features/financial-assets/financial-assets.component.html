@@ -71,6 +71,7 @@
     [queuedAsset]="queuedAsset()"
     [selectedAsset]="activeFinancialAsset()"
     (clearSelectAsset)="selectAsset(null)"
+    (clearQueuedAsset)="queuedAsset.set(null)"
     [focusField]="focusField()"
     (clearFocusField)="clearFocusField()"
   ></do-financial-assets-sidebar-ng>
