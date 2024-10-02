@@ -1,5 +1,5 @@
 <form
-    [formGroup]="financialAssetsForm"
+    [formGroup]="financialAssetsForm()"
     class="financial-assets-sidebar-wrapper"
 >
     @if (createAssetMode() && sidebarStep() === 0) {
@@ -121,13 +121,13 @@
                         assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
                         assetCategory() === assetCategoryEnum.COMPANY
                     ) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                             <mat-label><span translate>{{
                                 assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ? 'financialAssets.investedAmount' :
                                 assetCategory() === assetCategoryEnum.COMPANY ? 'financialAssets.capitalAmount' :
-                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' : 
+                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' :
                                 'financialAssets.purchasePrice'
-                            }}</span></mat-label>
+                            }}</span>*</mat-label>
                             <input matInput formControlName="acquisitionValue">
                         </mat-form-field>
                         @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
@@ -159,7 +159,7 @@
                                 <input matInput formControlName="shares">
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.marketValue</span></mat-label>
+                                <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
                                 <input matInput formControlName="marketValue">
                             </mat-form-field>
                         }
@@ -197,7 +197,7 @@
                             </div>
                         }
                     } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
                             <mat-label><span translate>{{
                                 selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT ?
                                 'financialAssets.portfolioValue' :
@@ -290,8 +290,11 @@
                             }
 
                             @if (
-                                ((selectedAsset() && selectedAsset().imageUrl !== '') ||
-                                (createAssetMode() && profilePictureChanged())) &&
+                                (
+                                    (selectedAsset() && selectedAsset().imageUrl !== '') ||
+                                    (selectedAsset() && isPictureDirty()) ||
+                                    (createAssetMode() && profilePictureChanged())
+                                ) &&
                                 !profilePictureDeleted()
                             ) {
                                 <div class="profile-actions">
@@ -356,7 +359,7 @@
                     <button
                         class="ng18-button btn--primary medium"
                         (click)="onSave()"
-                        [disabled]="!financialAssetsForm.valid"
+                        [disabled]="!financialAssetsForm().valid"
                         translate
                     >
                         actions.save
@@ -542,7 +545,7 @@
                                 </div>
                             </div>
                         }
-                        
+
                     } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
                         <div class="details-row">
                             <div class="detail">
