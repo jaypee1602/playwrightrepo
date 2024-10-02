@@ -957,6 +957,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         bookingExportInfo: 'Export Übersicht',
       },
+      downloadModalTitle: 'Wie möchten Sie den Export herunterladen?',
+      downloadModalText: 'Wählen Sie eine der folgenden Optionen:',
+      buttonCSV: 'Buchungsstapel ohne Belege (CSV)',
+      buttonZip: 'Buchungsstapel mit Belegen (ZIP)',
     },
     reporting: {
       reportingTitle: 'Reporting',
