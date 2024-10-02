@@ -1237,7 +1237,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       notes: this.financialAssetsForm().value.notes,
       numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
-        ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.numberOfResidentialUnits)
+        ? this.languageService.transformNumberBasedOnLang(
+            this.financialAssetsForm().value.numberOfResidentialUnits,
+          )
         : null,
       yearOfConstruction: this.financialAssetsForm().value.yearOfConstruction
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.yearOfConstruction)
