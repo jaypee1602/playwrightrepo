@@ -33,11 +33,12 @@ export class JournalEntryExportService {
     return `${monthName}_${container.index}`;
   }
 
-  export(yearMonth: string, refObjectId: number): void {
+  export(yearMonth: string, refObjectId: number, includeDocuments: boolean): void {
     this.store.dispatch(
       JournalEntriesActions.CreateNewExportContainer({
         refObjectId,
         yearMonth,
+        includeDocuments,
       }),
     );
   }
@@ -46,7 +47,9 @@ export class JournalEntryExportService {
     this.store.dispatch(JournalEntriesActions.LoadExportContainers({ refObjectId }));
   }
 
-  download(journalEntryContainer: JournalEntryExportContainer): void {
-    this.store.dispatch(JournalEntriesActions.SaveExportContainerCsv({ journalEntryContainer }));
+  download(journalEntryContainer: JournalEntryExportContainer, includeDocuments = false): void {
+    this.store.dispatch(
+      JournalEntriesActions.SaveExportContainerCsv({ journalEntryContainer, includeDocuments }),
+    );
   }
 }

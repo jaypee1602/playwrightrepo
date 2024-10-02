@@ -142,12 +142,12 @@ export const LoadExportContainersFail = createAction(
 
 export const CreateNewExportContainer = createAction(
   '[Journal Entries API] Create New Journal Entries Export Container',
-  props<{ refObjectId: number; yearMonth: string }>(),
+  props<{ refObjectId: number; yearMonth: string; includeDocuments: boolean }>(),
 );
 
 export const CreateNewExportContainerSuccess = createAction(
   '[Journal Entries API] Create New Journal Entries Export Container Success',
-  props<{ journalEntryContainer: JournalEntryExportContainer }>(),
+  props<{ journalEntryContainer: JournalEntryExportContainer; includeDocuments: boolean }>(),
 );
 
 export const CreateNewExportContainerFail = createAction(
@@ -180,7 +180,7 @@ export const SaveExportContainerCsvSuccess = createAction(
 
 export const SaveExportContainerCsv = createAction(
   '[Journal Entries API] Save Journal Entries Export Container CSV',
-  props<{ journalEntryContainer }>(),
+  props<{ journalEntryContainer; includeDocuments: boolean }>(),
 );
 
 export const SaveExportContainerCsvFail = createAction(

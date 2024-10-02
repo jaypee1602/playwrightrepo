@@ -1,0 +1,19 @@
+<div class="dialog-header-wrapper">
+  <h3 mat-dialog-title class="dialog-title">How would you like to download the export?</h3>
+  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+</div>
+<h2>
+  Select one of the following options:
+</h2>
+
+<button class="btn btn--primary small-border-radius ng18-button"
+ (click)="download(false)">
+  <span translate>Booking batch without documents (CSV)</span>
+  <i class="mi-download action-icons"></i>
+</button>
+
+<button class="btn btn--primary small-border-radius ng18-button"
+        (click)="download(true)">
+  <span translate>Booking batch with documents (ZIP)</span>
+  <i class="mi-download action-icons"></i>
+</button>

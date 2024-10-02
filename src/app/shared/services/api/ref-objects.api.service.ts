@@ -70,11 +70,12 @@ export class RefObjectsApiService {
   getJournalEntryExportCsvString(
     refObjectId: number,
     exportContainerId: number,
+    includeDocuments: boolean,
   ): Observable<{ body: string; filename: string }> {
     const apiUrl = `${
       environment.api().refObjectsApi
     }/${refObjectId}/journalEntryExportContainers/download/${exportContainerId}`;
-    return this.getCsvString(apiUrl, refObjectId);
+    return this.getCsvString(apiUrl, refObjectId, includeDocuments);
   }
 
   getJournalEntryExportContainers(refObjectId: number): Observable<JournalEntryExportContainer[]> {
@@ -295,8 +296,14 @@ export class RefObjectsApiService {
     return this.getCsvString(apiUrl, refObjectId);
   }
 
-  getCsvString(apiUrl: string, refObjectId: number): Observable<{ body: string; filename: string }> {
-    const params = new HttpParams().set('refObjectId', `${refObjectId}`);
+  getCsvString(
+    apiUrl: string,
+    refObjectId: number,
+    includeDocuments?: boolean,
+  ): Observable<{ body: string; filename: string }> {
+    let params = new HttpParams();
+    params = params.set('refObjectId', `${refObjectId}`);
+    params = params.set('includeDocuments', `${includeDocuments}`);
     const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
     return this.http
       .get<string>(apiUrl, {
