@@ -25,6 +25,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: payments page broken due to missing partner data [WEB-762]
+- fix: workflow: empty screen after the last document is finished [WEB-782]
+
 
 
 ## [3.43.4] - 2024-09-20
