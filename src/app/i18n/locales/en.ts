@@ -945,6 +945,10 @@ finances, and accounting straight away.`,
       ariaLabels: {
         bookingExportInfo: 'Booking export overview',
       },
+      downloadModalTitle: 'How would you like to download the export?',
+      downloadModalText: 'Select one of the following options:',
+      buttonCSV: 'Booking batch without documents (CSV)',
+      buttonZip: 'Booking batch with documents (ZIP)',
     },
     reporting: {
       reportingTitle: 'Reporting',

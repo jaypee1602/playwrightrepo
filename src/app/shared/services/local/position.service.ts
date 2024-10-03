@@ -78,7 +78,6 @@ export class PositionService {
 
   public canUseVAT(index: number): boolean {
     if (!this.formPositionsArray) {
-      console.error('formPositionsArray is not initialized');
       return false;
     }
     const taxType = this.formPositionsArray.at(index).get('taxBookingAccountId').value;
@@ -96,7 +95,6 @@ export class PositionService {
 
   public changeTaxRate(id: TaxAccountType | string, index: number, refObjectType?: string): void {
     if (!this.formPositionsArray) {
-      console.error('formPositionsArray is not initialized');
       return;
     }
     const updatedCanUseVAT = [...this.canUseVATSubject.value];
