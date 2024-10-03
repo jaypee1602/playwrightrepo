@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: I can click on the depots listed in the dashboard widget and can see the positions [WEB-652]
 - redesign: bank connections page [WEB-719]
 - feat: tx assign: removal of VAT field in outgoing invoices [WEB-809]
+- feat: workflow: Bring users to the document they just uploaded [WEB-881]
 
 ### Fixed
 - fix: payments page broken due to missing partner data [WEB-762]

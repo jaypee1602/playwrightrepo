@@ -45,6 +45,7 @@ export class UploadService {
   public uploadFiles(data: {
     files: File[];
     infoUnitCreateDTO: InfoUnitCreate;
+    skipRedirect?: boolean;
   }): Observable<UploadFileData>[] {
     let uploadFailed = false;
     let countRequests = 0;
@@ -61,15 +62,13 @@ export class UploadService {
           countRequests += 1;
           const isUpvPage = this.router?.url.includes(routesList.unifiedProcessView);
           if (countRequests === filesLength) {
-            if (isUpvPage) {
-              if (success.file.id) {
-                this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
-                  InfoUnitStatusString.UPLOADED,
-                  InfoUnitStatusString.SERVICE_VALIDATED,
-                  success.infoUnitId,
-                  +this.route.snapshot.queryParams.size,
-                );
-              }
+            if (success.file.id && !data.skipRedirect) {
+              this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
+                InfoUnitStatusString.UPLOADED,
+                InfoUnitStatusString.SERVICE_VALIDATED,
+                success.infoUnitId,
+                isUpvPage ? +this.route.snapshot.queryParams.size : 10,
+              );
             }
             if (!uploadFailed) {
               this.closeUpload.next(true);
