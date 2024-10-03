@@ -1,0 +1,67 @@
+:host {
+  width: 100%;
+}
+.depot-list {
+  padding: 0 12px;
+  width: 100%;
+  li {
+    height: 79px;
+    padding-top: 20px;
+    padding-left: 12px;
+    padding-right: 12px;
+    list-style: none;
+    .depot-name {
+      font-size: 14px;
+      font-family: 'EuclidSquareLightWebS', sans-serif;
+    }
+    .depot-amount {
+      float: right;
+    }
+    .depot-amounts {
+      color: #1a7157;
+      font-size: 12px;
+      margin-top: 4px;
+      text-align: right;
+      p {
+        float: left;
+        font-size: 12px;
+        color: #364040;
+      }
+      span {
+        margin-left: 10px;
+      }
+      span:before {
+        content: "+";
+      }
+      .negative-amount {
+        color: #B20000;
+      }
+      .negative-amount:before {
+        content: "";
+      }
+      .zero-amount {
+        color: #0077FF
+      }
+      .zero-amount:before {
+        content: "";
+      }
+    }
+  }
+  li:not(:last-child) {
+    border-bottom: 1px solid #b2bfbf;
+    padding-bottom: 20px;
+  }
+  li:first-child {
+    padding-top: 16px;
+  }
+}
+.circle {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 10px;
+  background: #8fccb9;
+  display: inline-block;
+  margin-right: 5px;
+}

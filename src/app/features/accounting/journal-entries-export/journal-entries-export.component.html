@@ -39,7 +39,7 @@
             mat-raised-button
             color="primary"
             [disabled]="canExport || !yearMonth || !selectedRefObjectId"
-            (click)="export()">
+            (click)="openDownloadModal(true)">
           <span translate>views.exportJournalEntry.exportButtonLabel</span>
         </button>
         </span>
@@ -63,7 +63,7 @@
       <do-journal-entries-export-containers-grid
         *ngIf="selectedRefObjectId"
         class="table-component"
-        (download)="handleDownload($event)"
+        (download)="openDownloadModal(false, $event)"
         [journalEntries]="journalEntries"
         [accounts]="accounts"
         [exportContainers]="filteredContainers">

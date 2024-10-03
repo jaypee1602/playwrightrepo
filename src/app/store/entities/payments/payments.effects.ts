@@ -21,13 +21,11 @@ export class PaymentsEffects {
   updatePayment$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PaymentsActions.UpdatePayment),
-      switchMap(({ id, aliasName, refObjectId, customOverdraftLimit }) =>
-        this.bankAccountsApiService
-          .updatePaymentAccount(id, aliasName, refObjectId, customOverdraftLimit)
-          .pipe(
-            map((payment) => PaymentsActions.UpdatePaymentSuccess({ payment })),
-            catchError((error) => of(PaymentsActions.UpdatePaymentFail({ error }))),
-          ),
+      switchMap(({ id, aliasName, refObjectId }) =>
+        this.bankAccountsApiService.updatePaymentAccount(id, aliasName, refObjectId).pipe(
+          map((payment) => PaymentsActions.UpdatePaymentSuccess({ payment })),
+          catchError((error) => of(PaymentsActions.UpdatePaymentFail({ error }))),
+        ),
       ),
     ),
   );

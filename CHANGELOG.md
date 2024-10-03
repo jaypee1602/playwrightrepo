@@ -14,6 +14,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.44.0] - 2024-10-03
+### Dependency updates
+- update: npm packages [deps-after-release-v3.42.0-dev]
+
+### Added
+- feat: feat: I can view securities/positions of a depot [WEB-652]
+- feat: I can click on the depots listed in the dashboard widget and can see the positions [WEB-652]
+- redesign: bank connections page [WEB-719]
+
 ## [3.43.4] - 2024-09-20
 ### Fixed
 - fix: bank import redirect url issue [WEB-876]

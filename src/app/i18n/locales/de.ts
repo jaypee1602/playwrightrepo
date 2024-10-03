@@ -126,6 +126,7 @@ export const de = {
     importDatev: 'Import',
     finAssets: 'Vermögenswerte',
     reporting: 'Reporting',
+    depot: 'Depotübersicht',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -171,6 +172,7 @@ export const de = {
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
     fail: 'Fehlgeschlagen',
     success: 'Erledigt',
+    save: 'Änderungen gespeichert',
   },
   languages: {
     german: 'Deutsch',
@@ -459,7 +461,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       modalOption2:
         'Weitere Konten einer bereits importierten Bank hinzufügen (z.B. Tagesgeldkonten und Depots)',
       modalOption3: 'Sie werden in wenigen Sekunden weitergeleitet',
-      importBank: 'Bank importieren',
+      importBank: 'Bankkonten importieren',
       pageTitle: 'Bankverbindungen',
       pageInnerTitle: 'Bitte importieren Sie hier Ihre Bankkonten für Ihre Einheiten.',
       notification: {
@@ -615,23 +617,47 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     payment: {
-      type: 'Typ',
+      type: 'Kontoart',
       accountNumber: 'Kontonummer',
-      subNumber: 'Unter-Nummer',
+      subNumber: 'Unternummer',
       overdraft: 'Kontoüberziehung',
       overdraftLimit: 'Überziehungsrahmen',
       creditLimit: 'Überziehungskredit',
       balance: 'Saldo',
-      refObject: 'Bezug',
+      refObject: 'Einheit',
       filterByRefObject: 'Filtern nach Einheit',
       paymentAccountsList: 'Liste der Zahlungskonten',
       selectPaymentAccounts: 'Bankkonten',
       importBank: 'Bank importieren',
       pleaseImportBank: 'Bitte importieren Sie die Bank, um Zahlungskonten anzuzeigen!',
-      aliasName: 'Bezeichnung Bankkonto',
+      aliasName: 'Bankkontobezeichnung',
       alias: 'Alias Name',
       pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
       unloadMessage: 'Sie haben ungespeicherte Änderungen. Wollen Sie das Fenster wirklich schließen?',
+      disabledRefObject:
+        'Dieses Bankkonto ist bereits einer Einheit zugeordnet und die Umsätze wurden gematcht. ' +
+        'Eine Neuzuordnung des Bankkontos zu einer anderen Einheit ist nicht möglich.',
+      refObjectTooltip:
+        'Wenn Sie dieses Konto nicht aktiv nutzen möchten und es nicht in unseren Auswertungen berücksichtigt werden soll, ' +
+        'überspringen Sie einfach die Auswahl der Einheit.',
+      emptyPageTitle: 'Willkommen bei Ihren Bankverbindungen!',
+      emptyPageDescription:
+        'Sie haben bisher noch keine Bankkonten importiert. ' +
+        'Bitte <br> importieren Sie Ihre Bankkonten, um Ihre Einheiten zu<br> verwalten.',
+      confirmOnSave: 'Möchten Sie die Änderungen speichern?',
+      reAssignButton: 'Neu Zuordnen',
+      reAssignTitle: 'Sie sind dabei, ein oder mehrere Konten anderen Einheiten zuzuordnen.',
+      reAssignText:
+        'Dadurch ändern sich die Bankzugriffsrechte aller Nutzer, die Zugriff auf diese Einheiten haben.',
+      types: {
+        Checking: 'Girokonto',
+        Savings: 'Tagesgeld',
+        CreditCard: 'Kreditkarte',
+        Security: 'Depot',
+        Loan: 'Darlehen',
+        Membership: 'Mitgliedschaft',
+        Bausparen: 'Bausparen',
+      },
     },
     matching: {
       receiptDate: 'Belegdatum',
@@ -957,6 +983,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         bookingExportInfo: 'Export Übersicht',
       },
+      downloadModalTitle: 'Wie möchten Sie den Export herunterladen?',
+      downloadModalText: 'Wählen Sie eine der folgenden Optionen:',
+      buttonCSV: 'Buchungsstapel ohne Belege (CSV)',
+      buttonZip: 'Buchungsstapel mit Belegen (ZIP)',
     },
     reporting: {
       reportingTitle: 'Reporting',
@@ -1075,6 +1105,34 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       perYearLabel: 'Quote pro Jahr',
       ariaLabels: {
         quotaInfo: 'Quoten-Konfiguration',
+      },
+    },
+    depot: {
+      title: 'Depotübersicht',
+      generalTab: 'Portfolioübersicht',
+      allDepots: 'Alle Depots',
+      allPositions: 'Alle Positionen',
+      totalValueGeneral: 'Marktwert aller Depots',
+      totalValueTabs: 'Marktwert des Depots',
+      allAccounts: 'Gesamtwert',
+      change: 'Veränderung',
+      emptyTitle: 'Willkommen bei Ihrer Depotübersicht!',
+      emptyText:
+        '        Sie haben bisher noch kein Depot importiert. Um ein\n' +
+        '        Depot zu importieren, folgen Sie bitte diesen Schritten:\n' +
+        '          1. Gehen Sie zu <strong>Finanzen</strong>\n' +
+        '          2. Wählen Sie <strong>Bankverbindungen</strong>\n' +
+        '          3. Klicken Sie auf <strong>Bank importieren</strong>\n' +
+        '          4. Bei <strong>FinAPI</strong> klicken Sie auf <strong>weitere Konten importieren</strong>\n' +
+        '              und folgen Sie den weiteren Anweisungen',
+      importSecuritiesAccount: 'Depot importieren',
+      chartMenu: {
+        d10: '10T',
+        m1: '1M',
+        m3: '3M',
+        m6: '6M',
+        y1: '1J',
+        y5: '5J',
       },
     },
   },

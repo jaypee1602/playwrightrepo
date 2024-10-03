@@ -67,13 +67,17 @@ export class RefObjectsApiService {
       );
   }
 
-  getJournalEntryExportCsvString(
+  getJournalEntryExportCsvZipString(
     refObjectId: number,
     exportContainerId: number,
-  ): Observable<{ body: string; filename: string }> {
+    includeDocuments: boolean,
+  ): Observable<{ body: string; filename: string; blob: Blob }> {
     const apiUrl = `${
       environment.api().refObjectsApi
     }/${refObjectId}/journalEntryExportContainers/download/${exportContainerId}`;
+    if (includeDocuments) {
+      return this.getZipString(apiUrl, refObjectId);
+    }
     return this.getCsvString(apiUrl, refObjectId);
   }
 
@@ -288,15 +292,40 @@ export class RefObjectsApiService {
   getJournalEntryImportCsvString(
     refObjectId: number,
     importContainerId: number,
-  ): Observable<{ body: string; filename: string }> {
+  ): Observable<{ body: string; filename: string; blob: Blob }> {
     const apiUrl = `${
       environment.api().refObjectsApi
     }/${refObjectId}/journalEntryImportContainers/download/${importContainerId}`;
     return this.getCsvString(apiUrl, refObjectId);
   }
 
-  getCsvString(apiUrl: string, refObjectId: number): Observable<{ body: string; filename: string }> {
-    const params = new HttpParams().set('refObjectId', `${refObjectId}`);
+  getZipString(apiUrl: string, refObjectId: number) {
+    let params = new HttpParams();
+    params = params.set('refObjectId', `${refObjectId}`);
+    params = params.set('includeDocuments', true);
+    return this.http
+      .get(apiUrl, {
+        params,
+        responseType: 'blob',
+      })
+      .pipe(
+        map((blob) => {
+          return {
+            body: undefined,
+            filename: undefined,
+            blob,
+          };
+        }),
+      );
+  }
+
+  getCsvString(
+    apiUrl: string,
+    refObjectId: number,
+  ): Observable<{ body: string; filename: string; blob: Blob }> {
+    let params = new HttpParams();
+    params = params.set('refObjectId', `${refObjectId}`);
+    params = params.set('includeDocuments', false);
     const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
     return this.http
       .get<string>(apiUrl, {
@@ -313,7 +342,7 @@ export class RefObjectsApiService {
             .filter((header) => header.includes('filename'));
           const filename = filenameHeaderString?.split('=')[1];
 
-          return { filename, body: response.body };
+          return { filename, body: response.body, blob: undefined };
         }),
       );
   }
