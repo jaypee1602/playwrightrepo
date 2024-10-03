@@ -29,6 +29,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: empty screen after the last document is finished [WEB-782]
 - fix: matching: display of remaining amounts in partial payments [WEB-816]
 - fix: booking review: incorrect paid status [WEB-767]
+- fix: reporting page ui fixes [WEB-867]
 
 ## [3.43.4] - 2024-09-20
 ### Fixed

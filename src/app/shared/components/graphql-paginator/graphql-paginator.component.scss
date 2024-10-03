@@ -1,5 +1,13 @@
 .paginator-wrapper {
   position: relative;
+
+  mat-paginator {
+    border: none;
+
+    &::before{
+      display: none;
+    }
+  }
 }
 
 .paginator-custom-arrows {
