@@ -1,17 +1,20 @@
 :host {
   display: flex;
   flex-direction: column;
-  height: 100%;
   width: 752px;
   padding-top: 20px;
 }
 
 .steps-list {
-  // counter-reset: li-count;
   display: flex;
   padding: 0;
   position: relative;
   z-index: 1;
+  height: 96px;
+  align-items: center;
+  margin-bottom: 0;
+  max-width: 736px;
+  width: 100%;
 
   li {
     list-style-type: none;

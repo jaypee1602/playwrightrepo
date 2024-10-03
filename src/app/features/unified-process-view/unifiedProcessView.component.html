@@ -92,6 +92,7 @@
         (infoUnitWasShared)="handleInfoUnitWasShared()"
         (postApprovePaginate)="handlePostApprovePaginate($event)">
       </do-workflow>
+
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">

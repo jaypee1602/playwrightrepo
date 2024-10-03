@@ -67,7 +67,12 @@ export class ReportingComponent {
   }
 
   public openReportingWizard(): void {
-    this.dialogRef = this.matDialog.open(ReportingWizardComponent, { autoFocus: false, disableClose: true });
+    this.dialogRef = this.matDialog.open(ReportingWizardComponent, {
+      autoFocus: false,
+      disableClose: true,
+      height: '624px',
+      maxWidth: '800px',
+    });
   }
 
   public pageChange(pageInfo: PageChangeEmit): void {

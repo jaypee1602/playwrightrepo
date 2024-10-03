@@ -3,32 +3,32 @@
 
   <!-- multiple -->
   @if (reportTypeMultiple()) {
-  <div class="general-name-wrapper">
+  <label class="general-name-wrapper">
     <mat-checkbox color="primary" (change)="$event ? masterToggle() : null"
       [checked]="selection.hasValue() && isAllSelected()" [indeterminate]="selection.hasValue() && !isAllSelected()">
       <span class="general-name" translate>
         views.reporting.grid.name
       </span>
     </mat-checkbox>
-  </div>
+  </label>
   <!-- <form [formGroup]="unitsForm"> -->
   <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
     <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding class="example-tree-node">
-      <div class="unit-name-wrapper" [ngClass]="{'error': isDetached(node)}">
+      <label class="unit-name-wrapper" [ngClass]="{'error': isDetached(node)}">
         <mat-checkbox color="primary" (click)="$event.stopPropagation()" (change)="$event ? toggle(node) : null"
           [checked]="selection.isSelected(node)">
           <span class="unit-name">{{ generateUnitName(node) }}</span>
         </mat-checkbox>
-      </div>
+      </label>
     </mat-tree-node>
 
     <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding class="example-tree-node">
-      <div class="unit-name-wrapper" [ngClass]="{'error': isDetached(node)}">
+      <label class="unit-name-wrapper" [ngClass]="{'error': isDetached(node)}">
         <mat-checkbox color="primary" (click)="$event.stopPropagation()" (change)="$event ? toggle(node) : null"
           [checked]="selection.isSelected(node)">
           <span class="unit-name">{{ generateUnitName(node) }}</span>
         </mat-checkbox>
-      </div>
+      </label>
     </mat-tree-node>
   </mat-tree>
   } @else {
@@ -43,19 +43,19 @@
     <mat-radio-group formControlName="unitIds">
       <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
         <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
-          <div class="unit-name-wrapper single-select">
+          <label class="unit-name-wrapper single-select">
             <mat-radio-button color="primary" class="radio-button" [value]="node.id">
               <span class="unit-name">{{ generateUnitName(node) }}</span>
             </mat-radio-button>
-          </div>
+          </label>
         </mat-tree-node>
 
         <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
-          <div class="unit-name-wrapper single-select">
+          <label class="unit-name-wrapper single-select">
             <mat-radio-button color="primary" class="radio-button" [value]="node.id">
               <span class="unit-name">{{ generateUnitName(node) }}</span>
             </mat-radio-button>
-          </div>
+          </label>
         </mat-tree-node>
       </mat-tree>
     </mat-radio-group>

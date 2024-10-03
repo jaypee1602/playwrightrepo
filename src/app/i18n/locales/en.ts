@@ -699,7 +699,7 @@ finances, and accounting straight away.`,
         cancellation: 'cancellation',
       },
       matching: {
-        outstanding: 'outstanding',
+        outstanding: 'open',
       },
       paymentInstancesGrid: {
         documentNumber: 'Receipt no.',
@@ -991,6 +991,9 @@ finances, and accounting straight away.`,
         purchasePrice: 'Purchase Price',
         marketValue: 'Market Value',
         currentValue: 'Current Value',
+        downloadTooltip: 'Download report as PDF',
+        editTooltip: 'Edit report',
+        deleteTooltip: 'Delete report',
       },
       wizard: {
         initialPageTitle: 'Creating your report',

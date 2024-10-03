@@ -235,6 +235,7 @@ export const TAX_ACCOUNT_GROUP_ID_TO_LABEL = {
   [TaxAccountType.O7]: '7%',
   [TaxAccountType.O19]: '19%',
   [TaxAccountType.RC19]: 'RC 19%',
+  [TaxAccountType.RC7]: 'RC 7%',
   [TaxAccountType.IG19]: 'IG Erw 19%',
   [TaxAccountType.IG7]: 'IG Erw 7%',
 };
