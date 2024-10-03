@@ -158,6 +158,7 @@ export class RefObjectSelectContainer implements OnInit {
       if (targetRefObject) {
         this.setRefObjectId(targetRefObject.id);
         this.selectRefObjectProgramatically.emit(targetRefObject);
+        this.selectRefObject.emit(targetRefObject);
       } else {
         this.selectDefaultRefObject();
       }
