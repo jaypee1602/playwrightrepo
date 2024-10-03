@@ -39,17 +39,18 @@ export class JournalEntriesEffects {
       ),
       mergeMap(({ journalEntryContainer, includeDocuments }) =>
         this.refObjectsApiService
-          .getJournalEntryExportCsvString(
+          .getJournalEntryExportCsvZipString(
             journalEntryContainer.refObjectId,
             journalEntryContainer.id,
             includeDocuments,
           )
           .pipe(
-            map(({ body: csv, filename }) =>
+            map(({ body: csv, filename, blob }) =>
               JournalEntriesActions.GetExportContainerCsvSuccess({
                 csv,
                 journalEntryContainer,
                 filename,
+                blob,
               }),
             ),
             catchError((error) => of(JournalEntriesActions.GetExportContainerCsvFail({ error }))),
@@ -61,14 +62,21 @@ export class JournalEntriesEffects {
   saveCsvAsFile$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.GetExportContainerCsvSuccess),
-      mergeMap(({ csv, journalEntryContainer, filename }) => {
+      mergeMap(({ csv, journalEntryContainer, filename, blob }) => {
         let name = filename;
         if (!filename) {
           const monthString = journalEntryContainer.dateExported.split('-')[1];
           const monthName = this.languageService.getMonthByNumber(parseInt(monthString, 10));
-          name = `${monthName}_${journalEntryContainer.index}.csv`;
+          if (blob) {
+            name = `${monthName}_${journalEntryContainer.index}.zip`;
+          } else {
+            name = `${monthName}_${journalEntryContainer.index}.csv`;
+          }
         }
-        return this.utilsService.saveStringAsFile(csv, name).pipe(
+        const obs = blob
+          ? this.utilsService.saveZipFile(blob, name)
+          : this.utilsService.saveStringAsFile(csv, name);
+        return obs.pipe(
           map((data) => JournalEntriesActions.SaveExportContainerCsvSuccess()),
           catchError((error) => of(JournalEntriesActions.SaveExportContainerCsvFail({ error }))),
         );

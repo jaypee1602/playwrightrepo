@@ -105,6 +105,18 @@ export class UtilsService {
   }
 
   /**
+   * Download provided Zip as a file
+   */
+  saveZipFile(blob: Blob, fileName: string): Observable<unknown> {
+    return from(
+      new Promise((resolve) => {
+        saveAs(blob, fileName);
+        resolve(true);
+      }),
+    );
+  }
+
+  /**
    * Provide number representation of value limited to 2 decimals
    * @@param value - number to limit
    */
