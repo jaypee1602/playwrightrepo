@@ -13,6 +13,7 @@ import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { FinApiService } from '@app/shared/services/local/fin-api.service';
 import { WINDOW } from '@app/shared/services/local/window.service';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { PaymentsComponent } from './payments.component';
 
 describe('PaymentComponent', () => {
@@ -33,6 +34,7 @@ describe('PaymentComponent', () => {
         MatSnackBarModule,
         NumberInputModule,
         TealUIModule,
+        ApolloTestingModule,
       ],
       providers: [FinApiService, { provide: WINDOW, useValue: {} }],
     }).compileComponents();

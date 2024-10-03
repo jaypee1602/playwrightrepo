@@ -1,7 +1,15 @@
 :host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100%;
   ::ng-deep .mat-mdc-card {
     padding: 9px 24px 30px;
   }
+}
+
+::ng-deep.nav-bar li.active {
+  box-shadow: 0 0 3px #aeb9d5;
 }
 
 .button-ml {
@@ -19,4 +27,43 @@
   top: 0;
   right: -5px;
   bottom: 0;
+}
+
+button {
+  .mat-mdc-progress-spinner {
+    --mdc-circular-progress-active-indicator-color: white;
+  }
+}
+
+
+.empty-container {
+  margin: 100px auto auto;
+  padding: 48px 96px;
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+  align-items: center;
+
+  p {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+  pre {
+    font-size: 16px;
+    color: #364040;
+    font-family: "EuclidSquareLightWebS", sans-serif;
+    margin-bottom: 0;
+    ::ng-deep strong {
+      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-weight: normal;
+    }
+  }
+}
+
+.loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 80%;
 }

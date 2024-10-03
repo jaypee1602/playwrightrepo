@@ -922,6 +922,10 @@ do-payment-instances-grid {
   text-align: center;
 }
 
+.confirmation-header {
+  display: flex !important;
+}
+
 .dialog-content-text-custom {
   text-align: left;
   font-size: 12px !important;

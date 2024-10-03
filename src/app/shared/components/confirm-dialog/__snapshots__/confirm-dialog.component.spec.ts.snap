@@ -18,6 +18,9 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
+    <i
+      class="mi-circle-information"
+    />
     test text
   </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
@@ -67,6 +70,9 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
+    <i
+      class="mi-circle-information"
+    />
     test text
   </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
@@ -105,6 +111,9 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     class="mat-mdc-dialog-title mdc-dialog__title error-text"
     mat-dialog-title=""
   >
+    <i
+      class="mi-circle-information"
+    />
   </h4><div
     class="mat-mdc-dialog-actions mdc-dialog__actions justify-content-center"
     mat-dialog-actions=""

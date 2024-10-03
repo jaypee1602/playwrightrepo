@@ -21,7 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: feat: I can view securities/positions of a depot [WEB-652]
 - feat: I can click on the depots listed in the dashboard widget and can see the positions [WEB-652]
-
+- redesign: bank connections page [WEB-719]
 
 ## [3.43.4] - 2024-09-20
 ### Fixed

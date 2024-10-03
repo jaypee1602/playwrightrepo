@@ -582,15 +582,19 @@ button.button-ml {
   align-items: center;
   padding-right: 10px;
   .mat-mdc-icon-button.mat-mdc-button-base {
-    width: 30px;
-    height: 30px;
+    width: 24px;
+    height: 24px;
     position: relative;
+    border-radius: 4px;
     i {
-      right: 28%;
-      top: 22%;
+      right: 23%;
+      top: 14%;
       position: absolute;
       z-index: 2;
     }
+  }
+  .mat-mdc-icon-button.mat-mdc-button-base:hover {
+    background-color: #F0F2F2;
   }
   .mat-icon {
     font-size: 20px;
@@ -1717,7 +1721,11 @@ do-import-containers-grid {
 .filtering {
   .mat-mdc-icon-button:not(.mat-unthemed) {
     .mat-mdc-button-ripple {
-      background: #BFD9D8;
+      background: #D6E0E0;
+      z-index: 1;
+    }
+    .mat-mdc-button-ripple:hover {
+      background: red;
       z-index: 1;
     }
     .mat-mdc-button-persistent-ripple {
@@ -2382,4 +2390,43 @@ do-cash-books, do-partners {
   .column-body {
     padding-bottom: 18px;
   }
+}
+
+.actions-bottom {
+  padding: 24px;
+  width: 100vw;
+  background: #d8e5e5;
+  display: flex;
+  justify-content: right;
+  gap: 10px;
+  margin-left: -20px;
+
+  span {
+    font-size: 16px;
+    order: 0;
+    margin-right: auto ;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+}
+
+.mat-mdc-tooltip::before {
+  background-color: #000000;
+  height: 12px;
+  width: 12px;
+  rotate: 45deg;
+  right: 50% !important;
+  left: auto !important;
+  transform: translate(4px, -4px);
+}
+
+.mat-mdc-tooltip-panel-above .mat-mdc-tooltip::before {
+  top: auto;
+  bottom: -6px !important;
+}
+
+.mat-mdc-tooltip-panel-below .mat-mdc-tooltip::before {
+  top: -6px !important;
+  bottom: auto;
 }
