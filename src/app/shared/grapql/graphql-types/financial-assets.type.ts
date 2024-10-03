@@ -1,4 +1,4 @@
-import { PageInfo } from '@app/shared/grapql/graphql-types/graphql-paginator.model';
+import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 
 export interface FinancialAssetConnection {
   edges?: FinancialAssetEdge[];

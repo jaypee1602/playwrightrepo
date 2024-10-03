@@ -1,0 +1,11 @@
+<canvas baseChart
+        style="height: 256px; width: 100%"
+        [type]="'line'"
+        [data]="lineChartData"
+        [options]="lineChartOptions">
+</canvas>
+<ul class="chart-filter">
+  @for (time of period; track time.value) {
+    <li [ngClass]="{'active': activePeriod === time.value}" (click)="setActivePeriod(time.value)">{{time.label}}</li>
+  }
+</ul>

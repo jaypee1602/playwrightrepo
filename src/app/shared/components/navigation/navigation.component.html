@@ -50,7 +50,10 @@
                 [class.active]="
                 bankLinkRef1.isActive ||
                 bankLinkRef2.isActive ||
-                bankLinkRef3.isActive">
+                bankLinkRef3.isActive ||
+                bankLinkRef4.isActive ||
+                bankLinkRef5.isActive ||
+                bankLinkRef5.isActive">
                 <span translate>navigation.bankAccounting</span>
               </button>
               <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
@@ -81,8 +84,14 @@
                 <a mat-menu-item
                   routerLink="/bank-accounting/{{routesList.cashBooks}}"
                   routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
+                  #bankLinkRef5="routerLinkActive">
                   <span translate>navigation.cashBooks</span>
+                </a>
+                <a mat-menu-item
+                  routerLink="/bank-accounting/{{routesList.depot}}"
+                  routerLinkActive="active"
+                  #bankLinkRef5="routerLinkActive">
+                  <span translate>navigation.depot</span>
                 </a>
                 <a mat-menu-item
                   routerLink="/bank-accounting/{{routesList.reporting}}"
