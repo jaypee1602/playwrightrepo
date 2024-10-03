@@ -23,6 +23,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: I can click on the depots listed in the dashboard widget and can see the positions [WEB-652]
 - redesign: bank connections page [WEB-719]
 
+### Fixed
+- fix: payments page broken due to missing partner data [WEB-762]
+
+
 ## [3.43.4] - 2024-09-20
 ### Fixed
 - fix: bank import redirect url issue [WEB-876]
