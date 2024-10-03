@@ -699,7 +699,7 @@ finances, and accounting straight away.`,
         cancellation: 'cancellation',
       },
       matching: {
-        outstanding: 'outstanding',
+        outstanding: 'open',
       },
       paymentInstancesGrid: {
         documentNumber: 'Receipt no.',

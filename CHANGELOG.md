@@ -26,6 +26,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: payments page broken due to missing partner data [WEB-762]
 - fix: workflow: empty screen after the last document is finished [WEB-782]
+- fix: matching: display of remaining amounts in partial payments [WEB-816]
+
 
 
 
