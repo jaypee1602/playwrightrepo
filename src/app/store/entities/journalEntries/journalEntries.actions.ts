@@ -166,6 +166,7 @@ export const GetExportContainerCsvSuccess = createAction(
     csv: string;
     filename?: string;
     journalEntryContainer: JournalEntryExportContainer;
+    blob: Blob;
   }>(),
 );
 
