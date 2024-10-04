@@ -5,10 +5,11 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
-import { EnumBankType } from '@app/shared/models';
+import { EnumBankType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()
@@ -35,6 +36,8 @@ export class ReportingLiabilitiesComponent implements OnInit {
 
   bankAccounts = input<BankAccountsType[]>([]);
 
+  financialAssets = input<FinancialAsset[]>([]);
+
   filteredBankAccounts = computed(() =>
     this.bankAccounts()?.filter((account) => account.type === EnumBankType.Loan),
   );
@@ -51,7 +54,21 @@ export class ReportingLiabilitiesComponent implements OnInit {
 
   private watchSignalChanges(): void {
     effect(() => {
-      this.dataSource = new MatTableDataSource<BankAccountsType>(this.filteredBankAccounts());
+      // merge two types of array in one table
+      this.dataSource = new MatTableDataSource<BankAccountsType>([
+        ...this.filteredBankAccounts(),
+        ...((this.financialAssets()
+          ?.filter((asset) => asset.type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT)
+          .map((asset) => {
+            return {
+              ...asset,
+              bank: {
+                name: asset.provider,
+              },
+              balance: asset.marketValue,
+            };
+          }) as unknown as BankAccountsType[]) || []),
+      ]);
 
       if (this.wealthReportForEdit()) {
         const selectedIds: BankAccountsType[] = [];
@@ -70,8 +87,10 @@ export class ReportingLiabilitiesComponent implements OnInit {
     this.selection = new SelectionModel<BankAccountsType>(true, []);
   }
 
-  public getSelecteIds(): string[] {
-    return this.selection.selected.map((value) => value.id);
+  public getSelectedIds(isBank: boolean): string[] {
+    return this.selection.selected
+      ?.filter((item) => (isBank ? item.bank.id : !item.bank.id))
+      .map((value) => value.id);
   }
 
   public masterToggle(): void {
