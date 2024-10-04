@@ -23,6 +23,7 @@ import {
   InformationUnit,
   UploadFileData,
 } from '@app/shared/models';
+import { ImageCropperComponent } from 'ngx-image-cropper';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { UploadService } from '@app/shared/services/local/upload.service';
@@ -64,7 +65,6 @@ import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shar
 import { finalize, forkJoin, map, Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
-import { ImageCropperModule } from 'ngx-image-cropper';
 import { HttpClient } from '@angular/common/http';
 import { MutationResult } from 'apollo-angular';
 import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
@@ -95,7 +95,7 @@ export enum FinAssetSidebarField {
     SharedModule,
     RefObjectSelectModule,
     FileUploadModule,
-    ImageCropperModule,
+    ImageCropperComponent,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',

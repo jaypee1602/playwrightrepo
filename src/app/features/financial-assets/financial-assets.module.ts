@@ -4,6 +4,7 @@ import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/
 import { SharedModule } from '@app/shared/shared.module';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { ImageCropperComponent } from 'ngx-image-cropper';
+import { provideHttpClient } from '@angular/common/http';
 import { FinancialAssetsImageCropperComponent } from './financial-assets-image-cropper/financial-assets-image-cropper.component';
 import { FinancialAssetsCardComponent } from './financial-assets-card/financial-assets-card.component';
 import { FinancialAssetsRoutingModule } from './financial-assets-routing.module';
