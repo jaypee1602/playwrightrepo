@@ -14,12 +14,30 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.44.0] - 2024-10-03
+### Dependency updates
+- update: npm packages [deps-after-release-v3.42.0-dev]
+
+### Added
+- feat: feat: I can view securities/positions of a depot [WEB-652]
+- feat: I can click on the depots listed in the dashboard widget and can see the positions [WEB-652]
+- redesign: bank connections page [WEB-719]
+- feat: tx assign: removal of VAT field in outgoing invoices [WEB-809]
+- feat: workflow: Bring users to the document they just uploaded [WEB-881]
+
+### Fixed
+- fix: payments page broken due to missing partner data [WEB-762]
+- fix: workflow: empty screen after the last document is finished [WEB-782]
+- fix: matching: display of remaining amounts in partial payments [WEB-816]
+- fix: booking review: incorrect paid status [WEB-767]
+- fix: reporting page ui fixes [WEB-867]
+
 ## [3.43.4] - 2024-09-20
 ### Fixed
 - fix: bank import redirect url issue [WEB-876]
 - fix: workflow not showing edit forms on the right [WEB-877]
 - fix: setup wizard shows permission check exception [WEB-878]
-
+- fix: missing amounts for tx assign bookings in review [WEB-802]
 
 ## [3.43.3] - 2024-09-19
 ### Fixed

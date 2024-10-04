@@ -27,13 +27,15 @@
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Name">
-  <app-reporting-report-name class="reporting-wizard-content" #reportNameComponent
-    [wealthReportForEdit]="wealthReportForEdit()"></app-reporting-report-name>
+  <app-reporting-report-name
+    #reportNameComponent
+    [wealthReportForEdit]="wealthReportForEdit()"
+  ></app-reporting-report-name>
   <div class="buttons-wrapper">
-    @if(!hideBackButtonForEdit) {
-    <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
-      views.reporting.wizard.back
-    </button>
+    @if (!hideBackButtonForEdit) {
+      <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
+        views.reporting.wizard.back
+      </button>
     }
     <button class="btn btn--primary small-border-radius" translate (click)="nextGeneralStep()">
       views.reporting.wizard.next
@@ -44,34 +46,50 @@
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Stepper">
   <app-reporting-stepper-progressbar #stepper [isEdit]="editableWealthReport?.id && !unitsFormChanged">
     <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
-      <app-reporting-units class="reporting-wizard-stepper-content" #reportingUnitsComponent
-        [reportTypeMultiple]="reportTypeMultiple()" [wealthReportForEdit]="wealthReportForEdit()"
-        [refObjects]="refObjects()"></app-reporting-units>
+      <app-reporting-units
+        #reportingUnitsComponent
+        [reportTypeMultiple]="reportTypeMultiple()"
+        [wealthReportForEdit]="wealthReportForEdit()"
+        [refObjects]="refObjects()"
+      ></app-reporting-units>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-      <app-reporting-cash class="reporting-wizard-stepper-content" #reportingCashComponent
+      <app-reporting-cash
+        #reportingCashComponent
         [wealthReportForEdit]="wealthReportForEdit()"
-        [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-cash>
+        [financialAssets]="filteredFinancialAssetsWithUnitId()"
+        [bankAccounts]="filteredBankAccountsWithUnitId()"
+      ></app-reporting-cash>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-      <app-reporting-securities class="reporting-wizard-stepper-content" #reportingSecuritiesComponent
+      <app-reporting-securities
+        #reportingSecuritiesComponent
         [wealthReportForEdit]="wealthReportForEdit()"
-        [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-securities>
+        [financialAssets]="filteredFinancialAssetsWithUnitId()"
+        [bankAccounts]="filteredBankAccountsWithUnitId()"
+      ></app-reporting-securities>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-      <app-reporting-real-estate class="reporting-wizard-stepper-content" #reportingRealEstateComponent
+      <app-reporting-real-estate
+        #reportingRealEstateComponent
         [wealthReportForEdit]="wealthReportForEdit()"
-        [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-real-estate>
+        [financialAssets]="filteredFinancialAssetsWithUnitId()"
+      ></app-reporting-real-estate>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-      <app-reporting-assets class="reporting-wizard-stepper-content" #reportingAssetsComponent
+      <app-reporting-assets
+        #reportingAssetsComponent
         [wealthReportForEdit]="wealthReportForEdit()"
-        [financialAssets]="filteredFinancialAssetsWithUnitId()"></app-reporting-assets>
+        [financialAssets]="filteredFinancialAssetsWithUnitId()"
+      ></app-reporting-assets>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-      <app-reporting-liabilities class="reporting-wizard-stepper-content" #reportingLiabilitiesComponent
+      <app-reporting-liabilities
+        #reportingLiabilitiesComponent
         [wealthReportForEdit]="wealthReportForEdit()"
-        [bankAccounts]="filteredBankAccountsWithUnitId()"></app-reporting-liabilities>
+        [financialAssets]="filteredFinancialAssetsWithUnitId()"
+        [bankAccounts]="filteredBankAccountsWithUnitId()"
+      ></app-reporting-liabilities>
     </cdk-step>
   </app-reporting-stepper-progressbar>
 
@@ -79,11 +97,15 @@
     <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
       views.reporting.wizard.back
     </button>
-    <button class="btn btn--primary small-border-radius" translate
-      [disabled]="(!selectedUnits()?.length || reportSaving())" (click)="nextStep()">
-      @if(reportSaving()) {
-      <mat-spinner diameter="20"></mat-spinner>
-      <span translate>views.reporting.wizard.saving</span>
+    <button
+      class="btn btn--primary small-border-radius"
+      translate
+      [disabled]="!selectedUnits()?.length || reportSaving()"
+      (click)="nextStep()"
+    >
+      @if (reportSaving()) {
+        <mat-spinner diameter="20"></mat-spinner>
+        <span translate>views.reporting.wizard.saving</span>
       } @else if (stepper?.selectedIndex === stepper?.steps?.length - 1) {
       <span translate>views.reporting.wizard.save</span>
       } @else {
@@ -96,7 +118,11 @@
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Download">
   <app-reporting-download-page></app-reporting-download-page>
 
-  <button class="btn btn--primary small-border-radius report-download-buton" translate (click)="getReportUrl()">
+  <button
+    class="btn btn--primary small-border-radius report-download-buton"
+    translate
+    (click)="getReportUrl()"
+  >
     <i class="mi-download download-icon"></i>
     views.reporting.wizard.downloadReport
   </button>

@@ -1,4 +1,5 @@
-import { PageInfo } from './graphql-paginator.type';
+import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
+import { FinancialAssetTypeEnum } from '@app/shared/models';
 
 export interface FinancialAssetConnection {
   edges?: FinancialAssetEdge[];
@@ -11,7 +12,7 @@ export interface FinancialAssetEdge {
 
 export interface FinancialAsset {
   id: string;
-  type: FinancialAssetType;
+  type: FinancialAssetTypeEnum;
   name: string;
   notes: string;
   costCenter1Id: string;
@@ -42,18 +43,4 @@ export interface FinancialAsset {
 
   // frontend
   unitName: string;
-}
-
-export enum FinancialAssetType {
-  VEHICLE = 'VEHICLE',
-  YACHT = 'YACHT',
-  JEWELRY = 'JEWELRY',
-  PRECIOUS_METAL = 'PRECIOUS_METAL',
-  ARTWORK = 'ARTWORK',
-  INVESTMENT_PORTFOLIO = 'INVESTMENT_PORTFOLIO',
-  OTHER = 'OTHER',
-  REAL_ESTATE = 'REAL_ESTATE',
-  CRYPTO_CURRENCY = 'CRYPTO_CURRENCY',
-  RETIREMENT_PROVISION = 'RETIREMENT_PROVISION',
-  COMPANY = 'COMPANY',
 }
