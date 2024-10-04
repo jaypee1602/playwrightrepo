@@ -2,7 +2,7 @@
   [refObjects]="_refObjects"
   [disabled]="disabled"
   [isLoading]="refObjectService.isLoading$ | async"
-  [selectedId]="selectedId"
+  [selectedId]="_selectedId"
   [selectedIds]="selectedIds"
   [filter]="filter"
   (selectRefObject)="handleSelectRefObject($event)"

@@ -9,6 +9,9 @@ import { FinancialAssetsCardComponent } from './financial-assets-card/financial-
 import { FinancialAssetsRoutingModule } from './financial-assets-routing.module';
 import { FinancialAssetsSidebarComponent } from './financial-assets-sidebar/financial-assets-sidebar.component';
 import { FinancialAssetsComponent } from './financial-assets.component';
+import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
+// eslint-disable-next-line max-len
+import { FinancialAssetsDashboardCardComponent } from '../dashboard/dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 
 @NgModule({
   declarations: [
@@ -20,10 +23,13 @@ import { FinancialAssetsComponent } from './financial-assets.component';
   imports: [
     SharedModule,
     FinancialAssetsRoutingModule,
+    FinancialAssetsSidebarNgComponent,
+    FinancialAssetsDashboardCardComponent,
     NumberInputModule,
     RefObjectSelectModule,
     FileUploadModule,
     ImageCropperComponent,
   ],
+  providers: [provideHttpClient()],
 })
 export class FinancialAssetsModule {}

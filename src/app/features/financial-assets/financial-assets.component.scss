@@ -5,6 +5,7 @@
 
 .financial-assets {
   min-height: 100%;
+  max-height: calc(100vh - 148px);
   width: 100%;
   padding: 18px 0;
   display: flex;
@@ -13,6 +14,78 @@
 
 .financial-assets-content {
   width: 100%;
+
+  .financial-asset-tabs {
+    position: absolute;
+    width: calc(100% - 20px);
+    transition: all 0.2s ease-in-out;
+
+    &.with-sidebar {
+      width: calc(100% - 420px);
+    }
+  }
+
+  .no-assets-wrapper {
+    min-height: calc(100% - 109.8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 80px;
+    .empty-page {
+      padding: 48px 96px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 24px;
+      text-align: center;
+
+      img {
+        max-height: 206px;
+      }
+
+      .no-assets-title {
+        color: var(--Primary-Teal-900, var(--color-primary-teal-900, #022624));
+        text-align: center;
+        font-family: "EuclidSquareMediumWebS", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 32px; /* 114.286% */
+        letter-spacing: 0.2px;
+        min-width: 400px;
+        max-width: 800px;
+        align-self: stretch;  
+      }
+
+      .no-assets-description {
+        color: var(--color-accent-teal-grey-teal-grey-900, #475959);
+        text-align: center;
+        font-family: "EuclidSquareRegularWebS", sans-serif;
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 28px;
+        letter-spacing: 0.1px;
+        min-width: 400px;
+        max-width: 800px;
+        align-self: stretch;  
+      }
+
+      .ng18-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        i {
+          font-size: 24px;
+          display: flex;
+        }
+      }
+    }
+  }
+}
+
+.hidden-sidebar {
+  display: none;
 }
 
 .financial-assets-title {
@@ -33,14 +106,22 @@
   text-align: center;
 }
 
-.financial-asset-tabs {
-  margin-bottom: 32px;
-}
-
 .financial-assets-cards {
   display: grid;
+  padding-left: 4px;
+  padding-bottom: 16px;
+  padding-top: 16px;
+  margin-top: 80px;
+  max-height: calc(100vh - 224px);
+  overflow-y: auto;
   gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(350px, 350px));
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+
+  &::-webkit-scrollbar { /* Chrome, Safari, Opera */
+    display: none;
+  }
 }
 
 .apply-custom-grid-for-3-items {

@@ -1,11 +1,11 @@
-enum PageType {
+export enum PageType {
   Next = 'Next',
   Previous = 'Previous',
 }
 
-enum PageOrder {
-  Ascending,
-  Descending,
+export enum PageOrder {
+  Ascending = 'Ascending',
+  Descending = 'Descending',
 }
 
 export interface PageContext {
