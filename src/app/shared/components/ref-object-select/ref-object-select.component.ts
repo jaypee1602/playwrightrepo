@@ -34,6 +34,9 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() set selectedId(selectedId: number | number[]) {
     this._selectedId = selectedId;
+    if (this.formGroup) {
+      this.formGroup.controls.refObjectId.setValue(selectedId);
+    }
     if (selectedId) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
       setTimeout(() => this.onSelectRefObject(this._selectedId), 10);
