@@ -33,4 +33,4 @@ import { FinancialAssetsDashboardCardComponent } from '../dashboard/dashboard-re
   ],
   providers: [provideHttpClient()],
 })
-export class FinancialAssetsModule {}
+export class FinancialAssetsModule { }

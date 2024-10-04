@@ -130,6 +130,7 @@ export const en = {
     finAssets: 'Assets',
     depot: 'Securities account',
     reporting: 'Reporting',
+    depot: 'Securities account',
   },
   infoUnit: {
     positions: 'Positions',
