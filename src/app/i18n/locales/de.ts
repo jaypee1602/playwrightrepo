@@ -127,7 +127,6 @@ export const de = {
     usersRights: 'Nutzerrechte',
     importDatev: 'Import',
     finAssets: 'Vermögenswerte',
-    depot: 'Depotübersicht',
     reporting: 'Reporting',
     depot: 'Depotübersicht',
   },

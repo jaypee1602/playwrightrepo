@@ -128,7 +128,6 @@ export const en = {
     usersRights: 'Users rights',
     importDatev: 'Import Datev',
     finAssets: 'Assets',
-    depot: 'Securities account',
     reporting: 'Reporting',
     depot: 'Securities account',
   },
