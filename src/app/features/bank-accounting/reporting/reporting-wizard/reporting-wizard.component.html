@@ -27,10 +27,8 @@
 </div>
 
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Name">
-  <app-reporting-report-name
-    #reportNameComponent
-    [wealthReportForEdit]="wealthReportForEdit()"
-  ></app-reporting-report-name>
+  <app-reporting-report-name class="reporting-wizard-content" #reportNameComponent
+    [wealthReportForEdit]="wealthReportForEdit()"></app-reporting-report-name>
   <div class="buttons-wrapper">
     @if (!hideBackButtonForEdit) {
       <button class="btn btn--secondary small-border-radius" translate (click)="previousStep()">
@@ -46,7 +44,7 @@
 <div [hidden]="generalSteps[activeGeneralStepIndex].step !== reportingWizardGeneralSteps.Stepper">
   <app-reporting-stepper-progressbar #stepper [isEdit]="editableWealthReport?.id && !unitsFormChanged">
     <cdk-step label="{{ 'views.reporting.steps.units' | translate }}">
-      <app-reporting-units
+      <app-reporting-units class="reporting-wizard-stepper-content"
         #reportingUnitsComponent
         [reportTypeMultiple]="reportTypeMultiple()"
         [wealthReportForEdit]="wealthReportForEdit()"
@@ -54,38 +52,33 @@
       ></app-reporting-units>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.cash' | translate }}">
-      <app-reporting-cash
-        #reportingCashComponent
+      <app-reporting-cash class="reporting-wizard-stepper-content" #reportingCashComponent
         [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"
       ></app-reporting-cash>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.securities' | translate }}">
-      <app-reporting-securities
-        #reportingSecuritiesComponent
+      <app-reporting-securities class="reporting-wizard-stepper-content" #reportingSecuritiesComponent
         [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"
       ></app-reporting-securities>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.realEstate' | translate }}">
-      <app-reporting-real-estate
-        #reportingRealEstateComponent
+      <app-reporting-real-estate class="reporting-wizard-stepper-content" #reportingRealEstateComponent
         [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"
       ></app-reporting-real-estate>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.assets' | translate }}">
-      <app-reporting-assets
-        #reportingAssetsComponent
+      <app-reporting-assets class="reporting-wizard-stepper-content" #reportingAssetsComponent
         [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"
       ></app-reporting-assets>
     </cdk-step>
     <cdk-step label="{{ 'views.reporting.steps.liabilities' | translate }}">
-      <app-reporting-liabilities
-        #reportingLiabilitiesComponent
+      <app-reporting-liabilities class="reporting-wizard-stepper-content" #reportingLiabilitiesComponent
         [wealthReportForEdit]="wealthReportForEdit()"
         [financialAssets]="filteredFinancialAssetsWithUnitId()"
         [bankAccounts]="filteredBankAccountsWithUnitId()"
