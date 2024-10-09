@@ -39,4 +39,5 @@ export const routesList = {
   debitors: 'debitors',
   guv: 'guv',
   balanceSheet: 'balance-sheet',
+  bpa: 'bpa',
 };
