@@ -443,33 +443,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     }, 0); // setTimeout to ensure the element is present
   }
 
-  setAcquisitionValue(value: string) {
-    // Remove currency symbol, dots, and replace comma with dot
-    const numericValue = value.replace(/[^0-9,]/g, '').replace(',', '.');
-
-    // Parse the string to a number
-    const parsedValue = parseFloat(numericValue);
-
-    // Update the form control with the parsed value
-    if (!isNaN(parsedValue)) {
-      this.financialAssetsForm().patchValue({ acquisitionValue: parsedValue }, { emitEvent: false });
-      this.updateFormattedValue(parsedValue);
-    } else {
-      this.formattedAcquisitionValue.set(value);
-    }
-  }
-
-  private updateFormattedValue(value: number) {
-    this.formattedAcquisitionValue.set(
-      value.toLocaleString('de-DE', {
-        style: 'currency',
-        currency: 'EUR',
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      }),
-    );
-  }
-
   public toggleCreateAssetFlow(): void {
     if (this.profilePictureChanged()) {
       this.profilePictureChanged.set(false);
