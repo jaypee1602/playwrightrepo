@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import {
@@ -7,7 +7,9 @@ import {
   State,
   TotalsDescriptor,
 } from '@app/shared/models';
+import { BpaMonths } from '@app/shared/models/bpa.model';
 import { BuhaAccountTypes } from '@app/shared/models/buha.model';
+import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
 import {
   RefObjActions,
@@ -69,6 +71,8 @@ export class BuhaReviewComponent implements OnInit {
 
   public buhaAccountTypes = BuhaAccountTypes;
 
+  public bpaData = signal<BpaMonths[]>([]);
+
   get activeRouteParam(): string {
     return this.activatedRoute.snapshot.paramMap.get('accountType');
   }
@@ -78,6 +82,7 @@ export class BuhaReviewComponent implements OnInit {
     private utilsService: UtilsService,
     private activatedRoute: ActivatedRoute,
     private router: Router,
+    private bpaGraphqlService: BpaGraphqlService,
   ) {
     this.calculateDatesRange();
   }
@@ -108,7 +113,11 @@ export class BuhaReviewComponent implements OnInit {
         filter((event) => event instanceof NavigationEnd),
       )
       .subscribe(() => {
-        this.createDatesList();
+        if (this.activeRouteParam === routesList.bpa) {
+          this.fetchBpaData();
+        } else {
+          this.createDatesList();
+        }
       });
   }
 
@@ -138,7 +147,26 @@ export class BuhaReviewComponent implements OnInit {
     datesArray[datesArray.length - 1].endDate = this.utilsService.dateToISODate(this.endDate);
 
     this.datesList = datesArray;
-    this.fetchTotalsForDateList();
+
+    if (this.activeRouteParam === routesList.bpa) {
+      this.fetchBpaData();
+    } else {
+      this.fetchTotalsForDateList();
+    }
+  }
+
+  private fetchBpaData(): void {
+    this.bpaGraphqlService
+      .getBpa(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: (value) => {
+          this.bpaData.set(value);
+        },
+        error: () => {
+          this.bpaData.set([]);
+        },
+      });
   }
 
   fetchTotalsForDateList(): void {
