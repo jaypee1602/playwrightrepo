@@ -1,11 +1,12 @@
-import { Directive, ElementRef, HostListener, input, OnInit } from '@angular/core';
+import { Directive, ElementRef, HostListener, input } from '@angular/core';
 import { LanguageService } from '@app/shared/services/local';
+import { NgControl } from '@angular/forms';
 
 @Directive({
   selector: '[doNumberFormatter]',
   standalone: true,
 })
-export class NumberFormatterDirective implements OnInit {
+export class NumberFormatterDirective {
   public locale = input('de-DE', {
     transform: (value: string) => {
       if (value === 'de') {
@@ -18,50 +19,41 @@ export class NumberFormatterDirective implements OnInit {
     },
   });
 
-  private lastCursorPosition: number = 0;
-
   constructor(
     private el: ElementRef<HTMLInputElement>,
     private languageService: LanguageService,
+    private attachedForm: NgControl,
   ) {}
-
-  ngOnInit() {
-    if (this.el.nativeElement.value) {
-      this.transformValue();
-    }
-  }
 
   public transformValue() {
     // Swap commas with temporary placeholders to prevent overwriting
     let transformedValue = this.el.nativeElement.value;
     if (this.locale().includes('en')) {
-      transformedValue = transformedValue.replace(/,/g, 'TEMP_DOT');
       transformedValue = transformedValue.replace(/,/g, '.');
-      transformedValue = transformedValue.replace(/TEMP_DOT/g, '.');
     } else {
-      transformedValue = transformedValue.replace(/\./g, 'TEMP_COMMA');
       transformedValue = transformedValue.replace(/\./g, ',');
-      transformedValue = transformedValue.replace(/TEMP_COMMA/g, ',');
     }
-    // Update the input's value with the transformed value
-    this.el.nativeElement.value = transformedValue;
-
-    // Format the transformed value with currency
-    this.formatValueWithCurrency();
+    this.attachedForm.control.setValue(this.formatCurrency(transformedValue, true));
   }
 
   @HostListener('input', ['$event'])
   onInput(event: Event) {
     const valueInput = event.target as HTMLInputElement;
     const rawValue = valueInput.value;
-
-    // Format the value without the currency symbol
+    const cursorPosition = valueInput.selectionStart;
     const formattedValue = this.formatCurrency(rawValue, false);
 
-    // Update the value
-    valueInput.value = formattedValue;
+    this.attachedForm.control.setValue(formattedValue);
 
-    this.setCursorToEnd(valueInput);
+    // Calculate the difference in length between the raw and formatted values
+    const lengthDifference = formattedValue.length - rawValue.length;
+
+    // Restore the cursor position, adjusted by the length difference
+    this.setCursorPosition(valueInput, cursorPosition + lengthDifference);
+  }
+
+  private setCursorPosition(valueInput: HTMLInputElement, position: number): void {
+    valueInput.setSelectionRange(position, position);
   }
 
   @HostListener('blur')
@@ -90,10 +82,12 @@ export class NumberFormatterDirective implements OnInit {
 
   private formatCurrency(value: string, addCurrency: boolean): string {
     let numericValue = value;
+    if (!numericValue) {
+      return '';
+    }
+
     if (this.locale().includes('en')) {
-      // Remove currency symbol and spaces
       numericValue = numericValue.replace(/[^\d.,]/g, '');
-      // Replace commas with nothing (remove thousand separators)
       numericValue = numericValue.replace(/,/g, '');
     } else {
       numericValue = numericValue.replace(/[^0-9,]/g, '');
@@ -143,10 +137,5 @@ export class NumberFormatterDirective implements OnInit {
     }
 
     return formattedValue;
-  }
-
-  private setCursorToEnd(valueInput: HTMLInputElement): void {
-    const { length } = valueInput.value;
-    valueInput.setSelectionRange(length, length);
   }
 }

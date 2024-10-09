@@ -122,12 +122,17 @@
                         assetCategory() === assetCategoryEnum.COMPANY
                     ) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                            <mat-label><span translate>{{
-                                assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ? 'financialAssets.investedAmount' :
-                                assetCategory() === assetCategoryEnum.COMPANY ? 'financialAssets.capitalAmount' :
-                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' :
-                                'financialAssets.purchasePrice'
-                            }}</span>*</mat-label>
+                            <mat-label>
+                                @if(assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
+                                    <span translate>financialAssets.investedAmount</span>*
+                                } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+                                    <span translate>financialAssets.capitalAmount</span>*
+                                } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
+                                    <span translate>financialAssets.sumOfPayments</span>*
+                                } @else {
+                                    <span translate>financialAssets.purchasePrice</span>*
+                                }
+                           </mat-label>
                              <input matInput 
                              formControlName="acquisitionValue"
                              doNumberFormatter
@@ -168,11 +173,14 @@
                             </mat-form-field>
                         }
                         <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
-                            <mat-label><span translate>{{
-                                assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
-                                assetCategory() === assetCategoryEnum.COMPANY ? 'financialAssets.startDate' :
-                                'financialAssets.purchaseDate'
-                            }}</span></mat-label>
+                            <mat-label>
+                                @if(assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
+                                assetCategory() === assetCategoryEnum.COMPANY) {
+                                    <span translate>financialAssets.startDate</span>
+                                } @else {
+                                    <span translate>financialAssets.purchaseDate</span>
+                                }
+                            </mat-label>
                             <input
                             #acquisitionDate
                             id="acquisitionDateInput"
