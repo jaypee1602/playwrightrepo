@@ -17,8 +17,8 @@
 - design: fin asset: implement redesigned sidesheet [WEB-736]
 - design: fin asset: implement redesigned cards [WEB-735]
 - feat: dashboard: customize order on general tab [WEB-624]
-
-
+- feat: susa: display the BWA table [WEB-882]
+- Include subaccounts on the BPA page [WEB-899] (it's included in WEB-882)
 
 ### Dependency updates
 - update: npm packages [develop-deps-update-after-release-v3.42.0]
