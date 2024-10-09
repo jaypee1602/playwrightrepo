@@ -18,6 +18,9 @@
     <li [routerLink]="['/', routesList.accounting, routesList.susa, routesList.susa]" routerLinkActive="active">
       <span translate>views.buhaReview.totalsAndBalances</span>
     </li>
+    <li [routerLink]="['/', routesList.accounting, routesList.susa, routesList.bpa]" routerLinkActive="active">
+      <span translate>views.buhaReview.bpa</span>
+    </li>
     <li [routerLink]="['/', routesList.accounting, routesList.susa, routesList.balanceSheet]" routerLinkActive="active">
       <span translate>views.dashBoard.balanceSheet</span>
     </li>
@@ -36,31 +39,37 @@
   <div class="page-content" *ngIf="selectedRefObjectId">
     <h5 translate>views.buhaReview.itemsAndAccounts</h5>
     @switch (activeRouteParam) {
-      @case(routesList.guv) {
-        <div class="balance-totals-block">
-          <do-categories-tree class="categories-tree" (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
-            [accountCategories]="accountCategoriesGuv[selectedRefObjectId]">
-          </do-categories-tree>
-          <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesGuv"
-            [datesList]="datesList">
-          </do-buha-review-grid>
-        </div>
-      }
-      @case(routesList.balanceSheet) {
-        <div class="balance-totals-block">
-          <do-categories-tree class="categories-tree" (displayedCategoriesListChange)="displayedAccountCategoriesBalance = $event"
-            [accountCategories]="accountCategoriesBalance[selectedRefObjectId]">
-          </do-categories-tree>
-          <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesBalance"
-            [datesList]="datesList">
-          </do-buha-review-grid>
-        </div>
-      }
-      @default {
-        <do-buha-review-grid class="table-component columns-width" [totals]="accountTotals[selectedRefObjectId]"
-          [datesList]="datesList">
-        </do-buha-review-grid>
-      }
+    @case(routesList.guv) {
+    <div class="balance-totals-block">
+      <do-categories-tree class="categories-tree"
+        (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
+        [accountCategories]="accountCategoriesGuv[selectedRefObjectId]">
+      </do-categories-tree>
+      <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesGuv"
+        [datesList]="datesList">
+      </do-buha-review-grid>
+    </div>
+    }
+    @case(routesList.balanceSheet) {
+    <div class="balance-totals-block">
+      <do-categories-tree class="categories-tree"
+        (displayedCategoriesListChange)="displayedAccountCategoriesBalance = $event"
+        [accountCategories]="accountCategoriesBalance[selectedRefObjectId]">
+      </do-categories-tree>
+      <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesBalance"
+        [datesList]="datesList">
+      </do-buha-review-grid>
+    </div>
+    }
+    @case(routesList.bpa) {
+    <do-bpa-grid class="table-component columns-width" [bpaData]="bpaData()">
+    </do-bpa-grid>
+    }
+    @default {
+    <do-buha-review-grid class="table-component columns-width" [totals]="accountTotals[selectedRefObjectId]"
+      [datesList]="datesList">
+    </do-buha-review-grid>
+    }
     }
     <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
   </div>
