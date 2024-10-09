@@ -11,6 +11,7 @@ import {
   signal,
   untracked,
   ViewChild,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
@@ -40,6 +41,7 @@ import {
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
+import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
 import {
   FinancialAssetCreateResponse,
   FinancialAsset,
@@ -67,6 +69,7 @@ import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { HttpClient } from '@angular/common/http';
 import { MutationResult } from 'apollo-angular';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
 import {
   CancelAssetUpdateAction,
@@ -96,6 +99,8 @@ export enum FinAssetSidebarField {
     RefObjectSelectModule,
     FileUploadModule,
     ImageCropperComponent,
+    PipesModule,
+    NumberFormatterDirective,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',
@@ -119,6 +124,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   @ViewChild('acquisitionDate', { static: false }) acquisitionDate: ElementRef;
 
   @ViewChild('location', { static: false }) location: ElementRef;
+
+  @ViewChild(NumberFormatterDirective) numberFormatterDirective!: NumberFormatterDirective;
 
   public assetTypeEnum = FinancialAssetTypeEnum; // For use in template
 
@@ -144,6 +151,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   private financialAssetTypeEnum = FinancialAssetTypeEnum;
 
+  get acquisitionValue(): number {
+    return this.financialAssetsForm().get('acquisitionValue').value;
+  }
+
   public selectedAsset = input<FinancialAsset | null>(null);
 
   public queuedAsset = input<FinancialAsset | null>(null);
@@ -168,6 +179,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public archivedAsset = output<StandardFinancialAssetOutput>();
 
   public sidebarIsVisible = output<boolean>();
+
+  public currentLocale = signal<string>('de-DE');
+
+  public formattedAcquisitionValue = signal<string>('');
 
   public profilePictureUrl = signal<SafeUrl | null>(null);
 
@@ -331,6 +346,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     private notificationService: NotificationService,
     private refObjectService: RefObjectService,
     private injector: Injector,
+    private cdr: ChangeDetectorRef,
   ) {
     effect(() => {
       if (this.financialAssetsForm().dirty || this.isPictureDirty()) {
@@ -342,6 +358,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.currentLocale.set(this.languageService.getCurrentLocale());
     this.financialAssetTypes = this.financialAssetsFacadeService.getFinancialAssetTypes();
     this.formSetup();
     this.getFinancialAssetTypePairs();
@@ -422,6 +439,33 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           break;
       }
     }, 0); // setTimeout to ensure the element is present
+  }
+
+  setAcquisitionValue(value: string) {
+    // Remove currency symbol, dots, and replace comma with dot
+    const numericValue = value.replace(/[^0-9,]/g, '').replace(',', '.');
+
+    // Parse the string to a number
+    const parsedValue = parseFloat(numericValue);
+
+    // Update the form control with the parsed value
+    if (!isNaN(parsedValue)) {
+      this.financialAssetsForm().patchValue({ acquisitionValue: parsedValue }, { emitEvent: false });
+      this.updateFormattedValue(parsedValue);
+    } else {
+      this.formattedAcquisitionValue.set(value);
+    }
+  }
+
+  private updateFormattedValue(value: number) {
+    this.formattedAcquisitionValue.set(
+      value.toLocaleString('de-DE', {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }),
+    );
   }
 
   public toggleCreateAssetFlow(): void {
@@ -1409,6 +1453,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.selectedAssetType.set(
         this.financialAssetTypes.find((type) => type.type === this.selectedAsset().type),
       );
+      // Trigger the directive's transformation logic
+      if (this.numberFormatterDirective) {
+        this.numberFormatterDirective.transformValue();
+      }
       this.financialAssetsForm().get('type').setValue(this.selectedAsset().type);
       this.financialAssetsForm().markAsPristine();
       this.financialAssetsForm().markAsUntouched();

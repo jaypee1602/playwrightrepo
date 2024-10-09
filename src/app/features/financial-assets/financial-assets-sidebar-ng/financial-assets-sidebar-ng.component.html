@@ -128,17 +128,21 @@
                                 assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ? 'financialAssets.sumOfPayments' :
                                 'financialAssets.purchasePrice'
                             }}</span>*</mat-label>
-                            <input matInput formControlName="acquisitionValue">
+                             <input matInput 
+                             formControlName="acquisitionValue"
+                             doNumberFormatter
+                             [locale]="currentLocale()"
+                             type="text">
                         </mat-form-field>
                         @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
-                                <input matInput formControlName="marketValue">
+                                <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                         } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.tokenValue</span></mat-label>
-                                <input matInput formControlName="tokenValue">
+                                <input matInput formControlName="tokenValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.tokenAmount</span></mat-label>
@@ -147,11 +151,11 @@
                         } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.maturityBenefit</span></mat-label>
-                                <input matInput formControlName="maturityBenefit">
+                                <input matInput formControlName="maturityBenefit" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.repurchaseValue</span></mat-label>
-                                <input matInput formControlName="repurchaseValue">
+                                <input matInput formControlName="repurchaseValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                         } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
@@ -160,7 +164,7 @@
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
-                                <input matInput formControlName="marketValue">
+                                <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                         }
                         <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
@@ -203,7 +207,7 @@
                                 'financialAssets.portfolioValue' :
                                 'financialAssets.saldo'
                             }}</span></mat-label>
-                            <input matInput formControlName="marketValue">
+                            <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
                         </mat-form-field>
                     }
                 </div>
@@ -398,21 +402,26 @@
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount }}</span>
+                                <span>{{ (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount) | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.profit</span>
-                                <span>{{ selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount - selectedAsset()?.acquisitionValue }}</span>
+                                <span>
+                                    {{
+                                        (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount -
+                                        selectedAsset()?.acquisitionValue) | localizedCurrency:'EUR'
+                                    }}
+                                </span>
                             </div>
                         </div>
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.investedAmount</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
+                                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.tokenValue</span>
-                                <span>{{ selectedAsset()?.tokenValue }}</span>
+                                <span>{{ selectedAsset()?.tokenValue | localizedCurrency:'EUR' }}</span>
                             </div>
                         </div>
                         <div class="details-row">
@@ -439,11 +448,11 @@
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.marketValue }}</span>
+                                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.capitalAmount</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
+                                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
                             </div>
                         </div>
                         <div class="details-row">
@@ -466,17 +475,17 @@
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.maturityBenefit</span>
-                                <span>{{ selectedAsset()?.maturityBenefit }}</span>
+                                <span>{{ selectedAsset()?.maturityBenefit | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.sumOfPayments</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
+                                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
                             </div>
                         </div>
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.repurchaseValue</span>
-                                <span>{{ selectedAsset()?.repurchaseValue }}</span>
+                                <span>{{ selectedAsset()?.repurchaseValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.provider</span>
@@ -497,11 +506,11 @@
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.marketValue }}</span>
+                                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.purchasePriceEur</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
+                                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
                             </div>
                         </div>
                         <div class="details-row">
@@ -554,7 +563,7 @@
                                     'financialAssets.portfolioValue' :
                                     'financialAssets.saldo'
                                 }}</span>
-                                <span>{{ selectedAsset()?.marketValue }}</span>
+                                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.provider</span>
