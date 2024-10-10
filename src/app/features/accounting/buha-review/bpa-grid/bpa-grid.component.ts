@@ -1,6 +1,6 @@
 import { NgClass, NgStyle } from '@angular/common';
 import { Component, effect, input } from '@angular/core';
-import { BpaCategory, BpaCategoryTypes, BpaMonths } from '@app/shared/models/bpa.model';
+import { BpaAccountDetails, BpaCategory, BpaCategoryTypes, BpaMonths } from '@app/shared/models/bpa.model';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -106,5 +106,9 @@ export class BpaGridComponent {
         counter += 1;
       });
     });
+  }
+
+  makeUnique(allAccounts: BpaAccountDetails[]) {
+    return [...new Map(allAccounts.map((item) => [item.account, item])).values()];
   }
 }

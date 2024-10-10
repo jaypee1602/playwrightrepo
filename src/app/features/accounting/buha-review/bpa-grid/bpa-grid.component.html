@@ -36,7 +36,7 @@
 
     @if (namesCol?.allAccounts?.length) {
 
-    @for(subAccount of namesCol.allAccounts; track $index; let subAccountIndex = $index) {
+    @for(subAccount of makeUnique(namesCol.allAccounts); track $index; let subAccountIndex = $index) {
     <tr>
       <td class="general-row large-padding"> {{subAccount.account}} {{namesCol.name}}</td>
 
