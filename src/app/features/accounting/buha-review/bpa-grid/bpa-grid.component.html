@@ -36,15 +36,15 @@
 
     @if (namesCol?.allAccounts?.length) {
 
-    @for(subAccount of makeUnique(namesCol.allAccounts); track $index; let subAccountIndex = $index) {
+    @for(subAccount of makeUniqueSubAccounts(namesCol.allAccounts); track $index;) {
     <tr>
       <td class="general-row large-padding"> {{subAccount.account}} {{namesCol.name}}</td>
 
-      @for(subBpa of localBpaData; track $index) {
+      @for(subBpa of localBpaData; track $index; let localIndex = $index) {
       <td class="general-row">{{ findAccountInformation(subBpa.categories[parentIndex], subAccount) |
         localizedCurrency}}</td>
       }
-      <td class="general-row">{{ sumColumn[parentIndex]?.allSumAccounts?.[subAccountIndex] | localizedCurrency }}</td>
+      <td class="general-row">{{ sumUpSubAccounts(namesCol.allAccounts, namesCol) | localizedCurrency }}</td>
     </tr>
     }
     }
