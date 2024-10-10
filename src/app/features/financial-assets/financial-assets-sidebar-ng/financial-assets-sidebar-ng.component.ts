@@ -24,7 +24,6 @@ import {
   FinancialAssetTypeEnum,
   FinancialAssetTypeObject,
   InformationUnit,
-  RefObject,
   UploadFileData,
 } from '@app/shared/models';
 import { ImageCropperComponent } from 'ngx-image-cropper';
