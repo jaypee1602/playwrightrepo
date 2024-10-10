@@ -65,9 +65,7 @@ export class BpaGridComponent {
   }
 
   findAccountInformation(categoryData, accountInfo) {
-    const findItem = categoryData?.accountDetails?.find(
-      (acc) => acc.account === accountInfo?.account && acc.amount === accountInfo?.amount,
-    );
+    const findItem = categoryData?.accountDetails?.find((acc) => acc.account === accountInfo?.account);
     return findItem?.amount ?? 0;
   }
 
@@ -108,7 +106,11 @@ export class BpaGridComponent {
     });
   }
 
-  makeUnique(allAccounts: BpaAccountDetails[]) {
+  makeUniqueSubAccounts(allAccounts: BpaAccountDetails[]) {
     return [...new Map(allAccounts.map((item) => [item.account, item])).values()];
+  }
+
+  sumUpSubAccounts(allAccounts: BpaAccountDetails[], namesCol) {
+    return allAccounts.reduce((acc, curr) => acc + curr.amount, 0);
   }
 }
