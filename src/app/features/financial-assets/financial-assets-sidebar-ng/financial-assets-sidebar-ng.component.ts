@@ -24,7 +24,6 @@ import {
   FinancialAssetTypeEnum,
   FinancialAssetTypeObject,
   InformationUnit,
-  RefObject,
   UploadFileData,
 } from '@app/shared/models';
 import { ImageCropperComponent } from 'ngx-image-cropper';
@@ -725,9 +724,14 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   private saveEditedAsset(): void {
     const updateInput = this.transformEditedAssetToFinancialAssetUpdateInput();
+
     if (!this.allRefObjectIds().includes(updateInput.unitId) && this.selectedAsset()) {
       updateInput.unitId = this.selectedAsset().unitId;
+      // We had a sporadic bug where the refObject ID was set to a non existing ID.
+      // The cause is unknown, but this is a check + fallback to prevent the app from throwing an internal server error
+      // and interrupting the users flow.
     }
+
     if (this.financialAssetsForm().dirty) {
       this.financialAssetQuery.updateFinancialAsset(updateInput).subscribe({
         next: (res) => this.handleSaveSuccess(res.data.updateFinancialAsset),
