@@ -4,16 +4,18 @@ let baseUrl = '${BACKEND_BASE_URL}';
 let baseWSUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
-const apiVersion = '${BACKEND_API_VERSION}';
+const apiVersion1 = '${BACKEND_API_VERSION}';
+const apiVersion2 = '${BACKEND_API_VERSION_V2}';
 const traceUrl = '';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '${TELEMETRY_URL}';
 
-const getApiUrl = () => {
+const getApiUrl = (isV1 = true) => {
   const namespaceId = localStorage.getItem('tenant');
   if (baseUrl == 'FAKE_NOT_IN_USE' && namespaceId) {
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
+  const apiVersion = isV1 ? apiVersion1 : apiVersion2;
   return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
