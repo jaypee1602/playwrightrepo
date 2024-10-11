@@ -1,6 +1,4 @@
 ## Unreleased
-- fix: graphql url after delete workspace from localStorage [WEB-525]
-- fix: booking review: edit form is hidden for manual bookings [WEB-631-fix]
 - fix: document page: documents in payment progress show incorrect status and allow editing [WEB-668]
 - feat: add grafana faro on project [graphana]
 - fix: removed trailing slashes for backend calls (cors) [WEB-754]
@@ -21,6 +19,4 @@
 - Include subaccounts on the BPA page [WEB-899] (it's included in WEB-882)
 - fix: Input Fields with € values should be formated as currencies [WEB-904]
 - fix: Company sidesheet does not display market value + sporadic unknown unitId issue fallback [WEB-905]
-
-### Dependency updates
-- update: npm packages [develop-deps-update-after-release-v3.42.0]
+- fix: chart on Depot page is missing dot [hotfix-depot-chart]
