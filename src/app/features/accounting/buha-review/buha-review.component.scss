@@ -4,9 +4,9 @@
   flex-direction: column;
 
   .bwa-download {
-    position: absolute;
+    position: relative;
     margin-top: -50px;
-    right: 40px;
+    float: right;
   }
 
   ::ng-deep .mat-mdc-card-header .mat-mdc-card-title {
