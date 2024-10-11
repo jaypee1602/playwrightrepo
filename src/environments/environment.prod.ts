@@ -76,6 +76,7 @@ export const environment = {
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
       telemetry: getTelemetryUrl(),
+      businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
     };
   },
   keycloak: {
