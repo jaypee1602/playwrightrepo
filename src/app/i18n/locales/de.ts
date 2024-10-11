@@ -105,6 +105,7 @@ export const de = {
     RESULT_BEFORE_TAXES: 'Ergebnis vor Steuern',
     INCOME_AND_PROFIT_TAXES: 'Steuern Einkommen u. Ertrag',
     PRELIMINARY_RESULT: 'Vorläufiges Ergebnis',
+    downloadAsPDF: 'Als PDF herunterladen',
   },
   basicEntities: {
     refObject: 'Bezug',

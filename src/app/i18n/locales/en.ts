@@ -106,6 +106,7 @@ export const en = {
     RESULT_BEFORE_TAXES: 'Result before taxes',
     INCOME_AND_PROFIT_TAXES: 'Income and profit taxes',
     PRELIMINARY_RESULT: 'Preliminary result',
+    downloadAsPDF: 'Download as PDF',
   },
   basicEntities: {
     refObject: 'Reference',

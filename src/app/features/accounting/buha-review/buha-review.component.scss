@@ -3,6 +3,12 @@
   display: flex;
   flex-direction: column;
 
+  .bwa-download {
+    position: absolute;
+    margin-top: -50px;
+    right: 40px;
+  }
+
   ::ng-deep .mat-mdc-card-header .mat-mdc-card-title {
     margin-bottom: 0;
   }

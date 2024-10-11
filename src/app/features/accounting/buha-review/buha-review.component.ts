@@ -24,6 +24,8 @@ import { Store } from '@ngrx/store';
 import { RRule } from 'rrule';
 import { combineLatest } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
+import { BusinessPerformanceApiService } from '@app/shared/services/api';
+import { saveAs } from 'file-saver';
 
 @UntilDestroy()
 @Component({
@@ -83,6 +85,7 @@ export class BuhaReviewComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private bpaGraphqlService: BpaGraphqlService,
+    private businessPerformanceApiService: BusinessPerformanceApiService,
   ) {
     this.calculateDatesRange();
   }
@@ -259,5 +262,14 @@ export class BuhaReviewComponent implements OnInit {
           }));
         });
     }
+  }
+
+  download(b: boolean) {
+    this.businessPerformanceApiService
+      .downloadBWAPDF(this.selectedRefObjectId, this.activeYear)
+      .subscribe((data) => {
+        const fileName = data.headers.get('content-disposition').split('filename=')[1];
+        saveAs(data.body, fileName);
+      });
   }
 }
