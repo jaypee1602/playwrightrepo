@@ -389,9 +389,14 @@
                             align-items: center;
                             gap: var(--spacing-space-4, 4px);
                             width: 100%;
+                            max-width: calc(100% - 20px);
 
                             .document-name {
                                 font-size: 14px;
+                                max-width: calc(100% - 28px);
+                                text-wrap: nowrap;
+                                text-overflow: ellipsis;
+                                overflow: hidden;
                             }
                         }
                     }
