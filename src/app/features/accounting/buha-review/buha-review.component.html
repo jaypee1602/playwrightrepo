@@ -39,6 +39,16 @@
   <div class="page-content" *ngIf="selectedRefObjectId">
     <h5 translate>views.buhaReview.itemsAndAccounts</h5>
     @switch (activeRouteParam) {
+      @case(routesList.bpa) {
+    <button class="btn btn--primary small-border-radius ng18-button bwa-download"
+            (click)="download(false)">
+      <i class="mi-download action-icons"></i>
+      <span translate>bpa.downloadAsPDF</span>
+    </button>
+      }
+    }
+
+    @switch (activeRouteParam) {
     @case(routesList.guv) {
     <div class="balance-totals-block">
       <do-categories-tree class="categories-tree"
