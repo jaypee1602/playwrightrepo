@@ -59,7 +59,7 @@ export class BuhaReviewGridComponent {
 
       this._datesList = mappedList;
       this.displayedColumns = this.hideNames
-        ? [...keysList]
+        ? ['obValue', 'yearEndBalance', ...keysList]
         : ['accountNumber', 'name', 'obValue', 'yearEndBalance', ...keysList];
       this.processTotals();
     }
