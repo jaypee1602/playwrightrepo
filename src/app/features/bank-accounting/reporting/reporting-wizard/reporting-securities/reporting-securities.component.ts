@@ -58,7 +58,7 @@ export class ReportingSecuritiesComponent implements OnInit {
       this.dataSource = new MatTableDataSource<BankAccountsType>([
         ...this.filteredBankAccounts(),
         ...((this.financialAssets()
-          ?.filter((asset) => asset.type === FinancialAssetTypeEnum.LOAN)
+          ?.filter((asset) => asset.type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT)
           .map((asset) => {
             return {
               ...asset,
