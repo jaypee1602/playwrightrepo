@@ -86,11 +86,17 @@ export class NumberFormatterDirective {
       return '';
     }
 
+    // Allow negative sign and remove any non-numeric characters except for the decimal separator
     if (this.locale().includes('en')) {
-      numericValue = numericValue.replace(/[^\d.,]/g, '');
+      numericValue = numericValue.replace(/[^\d.,-]/g, '');
       numericValue = numericValue.replace(/,/g, '');
     } else {
-      numericValue = numericValue.replace(/[^0-9,]/g, '');
+      numericValue = numericValue.replace(/[^0-9,-]/g, '');
+    }
+
+    // Handle the case where the input is just a negative sign
+    if (numericValue === '-') {
+      return numericValue;
     }
 
     const decimalSeperator = this.languageService.getDecimalSeparator();
