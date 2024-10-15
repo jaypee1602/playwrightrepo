@@ -1293,6 +1293,7 @@ finances, and accounting straight away.`,
     },
   },
   financialAssets: {
+    unit: 'Unit',
     cancelStepTitle: 'Do you want to discard changes?',
     surfaceArea: 'Surface Area (m²)',
     yearOfConstruction: 'Year of Construction',
