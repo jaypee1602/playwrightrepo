@@ -306,14 +306,15 @@ export class RefObjectsApiService {
     return this.http
       .get(apiUrl, {
         params,
+        observe: 'response',
         responseType: 'blob',
       })
       .pipe(
-        map((blob) => {
+        map((res) => {
           return {
             body: undefined,
-            filename: undefined,
-            blob,
+            filename: res.headers.get('content-disposition').split('filename=')[1],
+            blob: res.body,
           };
         }),
       );
