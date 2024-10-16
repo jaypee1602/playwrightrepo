@@ -65,14 +65,14 @@ export class BuhaReviewGridComponent {
           }) as DateListItem,
       );
       const keysList = mappedList.map((item) => item.key);
-      const addColumns = this.showObValues && this.hideNames ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
+      const showObColumn = this.showObValues ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
       this._datesList = mappedList;
       this.displayedColumns = this.hideNames
-        ? [...addColumns, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
+        ? [...showObColumn, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
         : [
             BuhaRewviewGridColumnNames.ACCOUNT_NUMBER,
             BuhaRewviewGridColumnNames.NAME,
-            BuhaRewviewGridColumnNames.OB_VALUE,
+            ...showObColumn,
             ...keysList,
             BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
           ];
