@@ -46,7 +46,7 @@ export class BuhaReviewGridComponent {
 
   @Input() hideNames = false;
 
-  @Input() showObValues = false;
+  @Input() showObValues = true;
 
   @Input() set totals(totals: Array<AccountTotalsDescriptor | TotalsDescriptor>) {
     if (totals) {
@@ -67,7 +67,6 @@ export class BuhaReviewGridComponent {
       );
       const keysList = mappedList.map((item) => item.key);
       const addColumns = this.showObValues && this.hideNames ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
-      console.log(addColumns);
       this._datesList = mappedList;
       this.displayedColumns = this.hideNames
         ? [...addColumns, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
