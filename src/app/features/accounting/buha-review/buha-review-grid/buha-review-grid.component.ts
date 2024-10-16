@@ -3,7 +3,6 @@ import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/shared/models';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
 import { routesList } from '@app/shared/constants';
-import {BuhaReviewComponent} from "@app/features/accounting/buha-review/buha-review.component";
 
 declare interface DateListItem {
   startDate: string;
