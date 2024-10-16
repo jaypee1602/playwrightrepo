@@ -3,6 +3,7 @@ import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/shared/models';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
 import { routesList } from '@app/shared/constants';
+import {BuhaReviewComponent} from "@app/features/accounting/buha-review/buha-review.component";
 
 declare interface DateListItem {
   startDate: string;
@@ -45,6 +46,8 @@ export class BuhaReviewGridComponent {
 
   @Input() hideNames = false;
 
+  @Input() showObValues = false;
+
   @Input() set totals(totals: Array<AccountTotalsDescriptor | TotalsDescriptor>) {
     if (totals) {
       this.valuesList = [];
@@ -63,16 +66,17 @@ export class BuhaReviewGridComponent {
           }) as DateListItem,
       );
       const keysList = mappedList.map((item) => item.key);
-
+      const addColumns = this.showObValues && this.hideNames ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
+      console.log(addColumns);
       this._datesList = mappedList;
       this.displayedColumns = this.hideNames
-        ? [BuhaRewviewGridColumnNames.OB_VALUE, BuhaRewviewGridColumnNames.YEAR_END_BALANCE, ...keysList]
+        ? [...addColumns, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
         : [
             BuhaRewviewGridColumnNames.ACCOUNT_NUMBER,
             BuhaRewviewGridColumnNames.NAME,
             BuhaRewviewGridColumnNames.OB_VALUE,
-            BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
             ...keysList,
+            BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
           ];
       this.processTotals();
     }
