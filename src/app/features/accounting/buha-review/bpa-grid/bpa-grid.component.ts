@@ -70,6 +70,7 @@ export class BpaGridComponent {
   }
 
   generateSumColumn(): void {
+    this.sumColumn = [];
     this.localBpaData?.forEach((bpaMonth) => {
       let counter = 0;
       bpaMonth.categories.forEach((bpaCategory) => {
