@@ -21,3 +21,4 @@
 - fix: Company sidesheet does not display market value + sporadic unknown unitId issue fallback [WEB-905]
 - fix: chart on Depot page is missing dot [hotfix-depot-chart]
 - fix: use correct file name when downloading booking exports [WEB-916]
+- fix: BPA switching years multiplies sum [WEB-933]
