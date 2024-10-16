@@ -55,7 +55,7 @@
         (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
         [accountCategories]="accountCategoriesGuv[selectedRefObjectId]">
       </do-categories-tree>
-      <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesGuv"
+      <do-buha-review-grid class="table-component sums" [hideNames]="true" [showObValues]="false" [totals]="displayedAccountCategoriesGuv"
         [datesList]="datesList">
       </do-buha-review-grid>
     </div>
