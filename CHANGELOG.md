@@ -23,7 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: Input Fields with € values should be formated as currencies [WEB-904]
 - fix: Company sidesheet does not display market value [WEB-905]
-
+- fix: use correct file name when downloading booking exports [WEB-916]
 
 ## [3.44.0] - 2024-10-03
 ### Dependency updates
