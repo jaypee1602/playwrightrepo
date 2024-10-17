@@ -1,0 +1,42 @@
+.general-title {
+  padding: 0 16px;
+  color: #657373;
+  letter-spacing: 0.2px;
+  font-size: 12px;
+  font-weight: 500;
+  height: 56px;
+}
+
+.general-row {
+  height: 52px;
+  color: #022624;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  padding: 0 16px;
+
+  &.medium-padding {
+    padding-left: 32px;
+  }
+
+  &.large-padding {
+    padding-left: 48px;
+  }
+
+  &.bold {
+    font-weight: bold;
+  }
+}
+
+table {
+  box-shadow:
+    0 2px 1px -1px rgba(0, 0, 0, 0.2),
+    0 1px 1px 0 rgba(0, 0, 0, 0.14),
+    0 1px 3px 0 rgba(0, 0, 0, 0.12);
+}
+
+tr {
+  &:hover {
+    background-color: #f0f2f2;
+  }
+  border-top: 1px solid #0000001f;
+}

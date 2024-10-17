@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: fin assets: new categories [WEB-727-m]
 - feat: dashboard: customize order on general tab [WEB-642]
+- feat: susa: display the BWA table [WEB-882]
 
 ### Fixed
 - fix: Input Fields with € values should be formated as currencies [WEB-904]

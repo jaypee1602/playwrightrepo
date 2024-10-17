@@ -1,14 +1,14 @@
-import { StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/store';
-
-import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { SharedTestModule } from '@app/shared/shared.module';
-import { MatDialogModule } from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { BuhaReviewModule } from './buha-review.module';
+import { MatDialogModule } from '@angular/material/dialog';
+import { SharedTestModule } from '@app/shared/shared.module';
+import * as fromStore from '@app/store';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { StoreModule } from '@ngrx/store';
+import { TranslateModule } from '@ngx-translate/core';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 import { BuhaReviewComponent } from './buha-review.component';
+import { BuhaReviewModule } from './buha-review.module';
 
 describe('BuhaReviewComponent', () => {
   const createComponent = createComponentFactory({
@@ -21,6 +21,7 @@ describe('BuhaReviewComponent', () => {
       StoreModule.forRoot(fromStore.reducers, {
         metaReducers: fromStore.metaReducers,
       }),
+      ApolloTestingModule,
     ],
     providers: [provideHttpClient(), provideHttpClientTesting()],
     declareComponent: false,

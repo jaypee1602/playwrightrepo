@@ -140,7 +140,7 @@ export const loadGuvAccountsFail = createAction(
 
 export const loadBookingAccountsTotals = createAction(
   '[RefObjects API] Fetch Booking Accounts Totals',
-  props<{ refObjectId: number; startDate: string; endDate: string }>(),
+  props<{ refObjectId: number; startDate: string; endDate: string; accountType: string }>(),
 );
 
 export const loadBookingAccountsTotalsSuccess = createAction(
