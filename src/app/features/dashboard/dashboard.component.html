@@ -18,7 +18,7 @@
         </ng-template>
       </div>
 
-      <div *ngIf="showWealthWidgetsEditActions" class="action-buttons">
+      <div *ngIf="showWealthWidgetsEditActions()" class="action-buttons">
         <button *ngIf="!isWealthWidgetsEditMode; else editModeActions" (click)="setWealthWidgetsEditMode(true)">
           <i class="mi-edit"></i>
         </button>
@@ -32,7 +32,7 @@
     </div>
 
     <do-dashboard-ref-object-tabs
-      [refObjects]="refObjects$ | async">
+      [refObjects]="refObjects()">
     </do-dashboard-ref-object-tabs>
     <div class="dashboard-wrapper">
         <div class="dashboard-content">
