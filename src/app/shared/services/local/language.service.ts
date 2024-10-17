@@ -43,4 +43,15 @@ export class LanguageService {
 
     return +tempValue;
   }
+
+  public cleanUpCurrencyValue(value: string): number {
+    let tempValue = value.toString();
+    if (this.getCurrentLocale().includes('en')) {
+      tempValue = tempValue.replace(/[^0-9.-]/g, '');
+    } else {
+      tempValue = tempValue.replace(/[^0-9,-]/g, '');
+      tempValue = tempValue.replace(/,/g, '.');
+    }
+    return Number(tempValue);
+  }
 }

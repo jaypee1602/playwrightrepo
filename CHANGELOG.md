@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: fin assets: new categories [WEB-727-m]
 
+### Fixed
+- fix: Input Fields with € values should be formated as currencies [WEB-904]
+
 
 ## [3.44.0] - 2024-10-03
 ### Dependency updates

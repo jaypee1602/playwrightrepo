@@ -1,650 +1,660 @@
 <form
-    [formGroup]="financialAssetsForm()"
-    class="financial-assets-sidebar-wrapper"
+  [formGroup]="financialAssetsForm()"
+  class="financial-assets-sidebar-wrapper"
 >
-    @if (createAssetMode() && sidebarStep() === 0) {
-        <div class="select-asset-type sidesheet">
-            <div class="select-asset-type-header">
-                <article class="step-description">
-                    <h5 translate>financialAssets.addAsset</h5>
-                <span translate>financialAssets.addAssetDescription</span>
-                </article>
+  @if (createAssetMode() && sidebarStep() === 0) {
+    <div class="select-asset-type sidesheet">
+      <div class="select-asset-type-header">
+        <article class="step-description">
+          <h5 translate>financialAssets.addAsset</h5>
+          <span translate>financialAssets.addAssetDescription</span>
+        </article>
+      </div>
+
+      <div class="asset-types-wrapper">
+        @for (assetTypePair of financialAssetTypePairs; track assetTypePair) {
+          <div class="asset-type-row">
+            <div class="asset-type"
+                 (click)="selectAssetType(assetTypePair[0].type)"
+                 [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[0].type}">
+              <img [src]="assetTypePair[0].image" [alt]="assetTypePair[0].label" />
+              <span>{{ assetTypePair[0].label }}</span>
             </div>
 
-            <div class="asset-types-wrapper">
-                @for (assetTypePair of financialAssetTypePairs; track assetTypePair) {
-                    <div class="asset-type-row">
-                        <div class="asset-type"
-                            (click)="selectAssetType(assetTypePair[0].type)"
-                            [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[0].type}">
-                            <img [src]="assetTypePair[0].image" [alt]="assetTypePair[0].label" />
-                            <span>{{ assetTypePair[0].label }}</span>
-                        </div>
+            @if (assetTypePair[1]) {
+              <div class="asset-type"
+                   (click)="selectAssetType(assetTypePair[1].type)"
+                   [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[1].type}">
+                <img [src]="assetTypePair[1].image" [alt]="assetTypePair[1].label" />
+                <span>{{ assetTypePair[1].label }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
 
-                        @if (assetTypePair[1]) {
-                            <div class="asset-type"
-                                (click)="selectAssetType(assetTypePair[1].type)"
-                                [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[1].type}">
-                                <img [src]="assetTypePair[1].image" [alt]="assetTypePair[1].label" />
-                                <span>{{ assetTypePair[1].label }}</span>
-                            </div>
-                        }
-                    </div>
-                }
-            </div>
-
-            <div class="footer">
-                <div class="actions">
-                    <button class="ng18-button ghost btn--secondary medium" (click)="toggleCreateAssetFlow()" translate>
-                        actions.cancel
-                    </button>
-                    @if (createAssetMode()) {
-                    <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" (click)="createAssetStartEntry()" translate>
-                        actions.continue
-                    </button>
-                } @else {
-                    <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" (click)="incrementStep()" translate>
-                        actions.continue
-                    </button>
-                }
-                </div>
-            </div>
+      <div class="footer">
+        <div class="actions">
+          <button class="ng18-button ghost btn--secondary medium" (click)="toggleCreateAssetFlow()" translate>
+            actions.cancel
+          </button>
+          @if (createAssetMode()) {
+            <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" (click)="createAssetStartEntry()" translate>
+              actions.continue
+            </button>
+          } @else {
+            <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" (click)="incrementStep()" translate>
+              actions.continue
+            </button>
+          }
         </div>
-    }
+      </div>
+    </div>
+  }
 
-    @if ((createAssetMode() || editAssetMode()) && sidebarStep() === 1) {
-        <div class="edit-asset-mode sidesheet no-padding" [ngClass]="{'full-height': createAssetMode()}">
-            <div class="edit-asset-header">
-                <div class="asset-type-icon">
-                    <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
-                    <h6>{{ computedAssetType()?.label }}</h6>
-                </div>
-                @if (!createAssetMode()) {
-                    <button mat-icon-button class="btn icon-only" [matMenuTriggerFor]="menu">
-                        <i class="mi-options-vertical"></i>
-                    </button>
+  @if ((createAssetMode() || editAssetMode()) && sidebarStep() === 1) {
+    <div class="edit-asset-mode sidesheet no-padding" [ngClass]="{'full-height': createAssetMode()}">
+      <div class="edit-asset-header">
+        <div class="asset-type-icon">
+          <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
+          <h6>{{ computedAssetType()?.label }}</h6>
+        </div>
+        @if (!createAssetMode()) {
+          <button mat-icon-button class="btn icon-only" [matMenuTriggerFor]="menu">
+            <i class="mi-options-vertical"></i>
+          </button>
+        }
+        <mat-menu class="styled-mat-menu" #menu="matMenu">
+          <button mat-menu-item (click)="onArchiveAsset()">
+            <mat-icon>archive</mat-icon>
+            <span translate>financialAssets.archive</span>
+          </button>
+        </mat-menu>
+      </div>
+      <div class="edit-asset-body">
+        <div class="asset-details">
+          <h6 translate>financialAssets.assetDetails</h6>
+          <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
+            <mat-label><span translate>basicEntities.name</span></mat-label>
+            <input matInput formControlName="name">
+          </mat-form-field>
+          @if (
+            assetCategory() === assetCategoryEnum.STANDARD ||
+            assetCategory() === assetCategoryEnum.COMPANY ||
+            assetCategory() === assetCategoryEnum.REAL_ESTATE
+            ) {
+            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+              <mat-label><span translate>financialAssets.location</span></mat-label>
+              <input matInput formControlName="location" id="acquisitionLocationInput">
+            </mat-form-field>
+          } @else if (
+            assetCategory() === assetCategoryEnum.INSTITUTIONAL ||
+            assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
+            ) {
+            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+              <mat-label><span translate>financialAssets.provider</span></mat-label>
+              <input matInput formControlName="provider" id="providerInput">
+            </mat-form-field>
+          } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
+            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+              <mat-label><span translate>financialAssets.cryptoWallet</span></mat-label>
+              <input matInput formControlName="wallet" id="walletInput">
+            </mat-form-field>
+          }
+          <do-ref-object-select-container
+            floatLabel="auto"
+            [disabled]="selectedAsset"
+            [forceFloatLabel]="true"
+            appearance="outline"
+            [isEmptyValue]="false"
+            title="{{'financialAssets.assignTo' | translate}}*"
+            [selectedId]="computedRefObjectId()"
+            (selectRefObject)="onSelectRefObject($event?.id)"
+            (selectRefObjectProgramatically)="onSelectRefObjectProgramatically($event?.id)">
+          </do-ref-object-select-container>
+        </div>
+        <div class="acquisition-details">
+          @if (
+            assetCategory() === assetCategoryEnum.STANDARD ||
+            assetCategory() === assetCategoryEnum.REAL_ESTATE ||
+            assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
+            assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
+            assetCategory() === assetCategoryEnum.COMPANY
+            ) {
+            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+              <mat-label>
+                @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
+                  <span translate>financialAssets.investedAmount</span>
+                } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+                  <span translate>financialAssets.capitalAmount</span>
+                } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
+                  <span translate>financialAssets.sumOfPayments</span>
+                } @else {
+                  <span translate>financialAssets.purchasePrice</span>
                 }
-                <mat-menu class="styled-mat-menu" #menu="matMenu">
-                    <button mat-menu-item (click)="onArchiveAsset()">
-                      <mat-icon>archive</mat-icon>
-                      <span translate>financialAssets.archive</span>
-                    </button>
-                </mat-menu>
-            </div>
-            <div class="edit-asset-body">
-                <div class="asset-details">
-                    <h6 translate>financialAssets.assetDetails</h6>
-                    <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
-                        <mat-label><span translate>basicEntities.name</span></mat-label>
-                        <input matInput formControlName="name">
-                    </mat-form-field>
-                    @if (
-                        assetCategory() === assetCategoryEnum.STANDARD ||
-                        assetCategory() === assetCategoryEnum.COMPANY ||
-                        assetCategory() === assetCategoryEnum.REAL_ESTATE
-                    ) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                            <mat-label><span translate>financialAssets.location</span></mat-label>
-                            <input matInput formControlName="location" id="acquisitionLocationInput">
-                        </mat-form-field>
-                    } @else if (
-                        assetCategory() === assetCategoryEnum.INSTITUTIONAL ||
-                        assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
-                    ) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                            <mat-label><span translate>financialAssets.provider</span></mat-label>
-                            <input matInput formControlName="provider" id="providerInput">
-                        </mat-form-field>
-                    } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                            <mat-label><span translate>financialAssets.cryptoWallet</span></mat-label>
-                            <input matInput formControlName="wallet" id="walletInput">
-                        </mat-form-field>
-                    }
-                    <do-ref-object-select-container
-                        floatLabel="auto"
-                        [disabled]="selectedAsset"
-                        [forceFloatLabel]="true"
-                        appearance="outline"
-                        [isEmptyValue]="false"
-                        title="{{'financialAssets.assignTo' | translate}}*"
-                        [selectedId]="computedRefObjectId()"
-                        (selectRefObject)="onSelectRefObject($event?.id)"
-                        (selectRefObjectProgramatically)="onSelectRefObjectProgramatically($event?.id)">
-                    </do-ref-object-select-container>
-                </div>
-                <div class="acquisition-details">
-                    @if (
-                        assetCategory() === assetCategoryEnum.STANDARD ||
-                        assetCategory() === assetCategoryEnum.REAL_ESTATE ||
-                        assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
-                        assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
-                        assetCategory() === assetCategoryEnum.COMPANY
-                    ) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                            <mat-label>
-                                @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-                                    <span translate>financialAssets.investedAmount</span>
-                                } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
-                                    <span translate>financialAssets.capitalAmount</span>
-                                } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
-                                    <span translate>financialAssets.sumOfPayments</span>
-                                } @else {
-                                    <span translate>financialAssets.purchasePrice</span>
-                                }
-                                <span>*</span>
-                            </mat-label>
-                            <input matInput formControlName="acquisitionValue">
-                        </mat-form-field>
-                        @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
-                                <input matInput formControlName="marketValue">
-                            </mat-form-field>
-                        } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.tokenValue</span></mat-label>
-                                <input matInput formControlName="tokenValue">
-                            </mat-form-field>
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.tokenAmount</span></mat-label>
-                                <input matInput formControlName="tokenAmount" id="tokenAmountInput">
-                            </mat-form-field>
-                        } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.maturityBenefit</span></mat-label>
-                                <input matInput formControlName="maturityBenefit">
-                            </mat-form-field>
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.repurchaseValue</span></mat-label>
-                                <input matInput formControlName="repurchaseValue">
-                            </mat-form-field>
-                        } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.shares</span></mat-label>
-                                <input matInput formControlName="shares">
-                            </mat-form-field>
-                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
-                                <input matInput formControlName="marketValue">
-                            </mat-form-field>
-                        }
-                        <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
-                            <mat-label>
-                                @if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION || assetCategory() === assetCategoryEnum.COMPANY) {
-                                    <span translate>financialAssets.startDate</span>
-                                } @else {
-                                    <span translate>financialAssets.purchaseDate</span>
-                                }
-                            </mat-label>
-                            <input
-                            #acquisitionDate
-                            id="acquisitionDateInput"
-                            matInput
-                            [matDatepicker]="acquisitionDatePicker"
-                            formControlName="acquisitionDate"
-                            placeholder="tt.mm.jjjj"
-                            (dateChange)="onDateChange($event)">
-                            <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
-                            <mat-datepicker #acquisitionDatePicker></mat-datepicker>
-                        </mat-form-field>
-                        @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
-                            <div class="real-estate-details asset-details">
-                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                    <mat-label><span translate>financialAssets.yearOfConstruction</span></mat-label>
-                                    <input matInput formControlName="yearOfConstruction">
-                                </mat-form-field>
-                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                    <mat-label><span translate>financialAssets.surfaceArea</span></mat-label>
-                                    <input matInput formControlName="surfaceArea">
-                                </mat-form-field>
-                                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                    <mat-label><span translate>financialAssets.numberOfResidentialUnits</span></mat-label>
-                                    <input matInput formControlName="numberOfResidentialUnits">
-                                </mat-form-field>
-                            </div>
-                        }
-                    } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
-                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
-                            <mat-label>
-                                @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
-                                    <span translate>financialAssets.portfolioValue</span>
-                                } @else {
-                                    <span translate>financialAssets.saldo</span>
-                                }
-                            </mat-label>
-                            <input matInput formControlName="marketValue">
-                        </mat-form-field>
-                    }
-                </div>
+                <span>*</span>
+              </mat-label>
+              <input matInput
+                     formControlName="acquisitionValue"
+                     doNumberFormatter
+                     [locale]="currentLocale()"
+                     type="text">
+            </mat-form-field>
+            @if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
+                <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
+              </mat-form-field>
+            } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.tokenValue</span></mat-label>
+                <input matInput formControlName="tokenValue" doNumberFormatter [locale]="currentLocale()" type="text">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.tokenAmount</span></mat-label>
+                <input matInput formControlName="tokenAmount" id="tokenAmountInput">
+              </mat-form-field>
+            } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.maturityBenefit</span></mat-label>
+                <input matInput formControlName="maturityBenefit" doNumberFormatter [locale]="currentLocale()" type="text">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.repurchaseValue</span></mat-label>
+                <input matInput formControlName="repurchaseValue" doNumberFormatter [locale]="currentLocale()" type="text">
+              </mat-form-field>
+            } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.shares</span></mat-label>
+                <input matInput formControlName="shares">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                <mat-label><span translate>financialAssets.marketValueEur</span></mat-label>
+                <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
+              </mat-form-field>
+            }
+            <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
+              <mat-label>
+                @if(assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
+                assetCategory() === assetCategoryEnum.COMPANY) {
+                  <span translate>financialAssets.startDate</span>
+                } @else {
+                  <span translate>financialAssets.purchaseDate</span>
+                }
+              </mat-label>
+              <input
+                #acquisitionDate
+                id="acquisitionDateInput"
+                matInput
+                [matDatepicker]="acquisitionDatePicker"
+                formControlName="acquisitionDate"
+                placeholder="tt.mm.jjjj"
+                (dateChange)="onDateChange($event)">
+              <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+              <mat-datepicker #acquisitionDatePicker></mat-datepicker>
+            </mat-form-field>
+            @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+              <div class="real-estate-details asset-details">
+                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                  <mat-label><span translate>financialAssets.yearOfConstruction</span></mat-label>
+                  <input matInput formControlName="yearOfConstruction">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                  <mat-label><span translate>financialAssets.surfaceArea</span></mat-label>
+                  <input matInput formControlName="surfaceArea">
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                  <mat-label><span translate>financialAssets.numberOfResidentialUnits</span></mat-label>
+                  <input matInput formControlName="numberOfResidentialUnits">
+                </mat-form-field>
+              </div>
+            }
+          } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
+            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
+              <mat-label>
+                @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
+                  <span translate>financialAssets.portfolioValue</span>
+                } @else {
+                  <span translate>financialAssets.saldo</span>
+                }
+              </mat-label>
+              <input matInput formControlName="marketValue">
+            </mat-form-field>
+          }
+        </div>
 
-                <div class="asset-attachments">
-                    <mat-form-field appearance="outline" class="styled-field full-width text-area" [hideRequiredMarker]="true">
-                        <mat-label><span translate>financialAssets.notes</span></mat-label>
-                        <textarea matInput formControlName="notes" placeholder="Notizen"></textarea>
-                    </mat-form-field>
-                    <div class="documents-container">
-                        <div class="documents-view">
-                            <h6 translate>financialAssets.documents</h6>
-                            <!-- finAssetDocumentUpload start -->
-                            @if (documentsToUpload?.length || assetInfoUnits().length) {
-                                <div class="documents-upload">
-                                    <div class="document-actions">
-                                        <div class="uploaded-documents">
-                                            @for (document of documentsToUpload; track document.id) {
-                                                <div class="single-document">
-                                                    <div class="document-info">
-                                                        <i
-                                                            *ngIf="!uploading() && !isFileSizeOver(document.size, 50)"
-                                                            class="mi-document document-icon">
-                                                        </i>
-                                                        <i
-                                                            *ngIf="isFileSizeOver(document.size, 50)"
-                                                            class="mi-circle-warning document-icon">
-                                                        </i>
-                                                        <mat-spinner
-                                                            *ngIf="uploading() && !isFileSizeOver(document.size, 50)"
-                                                            [diameter]="15">
-                                                        </mat-spinner>
-                                                        <span class="document-name">
+        <div class="asset-attachments">
+          <mat-form-field appearance="outline" class="styled-field full-width text-area" [hideRequiredMarker]="true">
+            <mat-label><span translate>financialAssets.notes</span></mat-label>
+            <textarea matInput formControlName="notes" placeholder="Notizen"></textarea>
+          </mat-form-field>
+          <div class="documents-container">
+            <div class="documents-view">
+              <h6 translate>financialAssets.documents</h6>
+              <!-- finAssetDocumentUpload start -->
+              @if (documentsToUpload?.length || assetInfoUnits().length) {
+                <div class="documents-upload">
+                  <div class="document-actions">
+                    <div class="uploaded-documents">
+                      @for (document of documentsToUpload; track document.id) {
+                        <div class="single-document">
+                          <div class="document-info">
+                            <i
+                              *ngIf="!uploading() && !isFileSizeOver(document.size, 50)"
+                              class="mi-document document-icon">
+                            </i>
+                            <i
+                              *ngIf="isFileSizeOver(document.size, 50)"
+                              class="mi-circle-warning document-icon">
+                            </i>
+                            <mat-spinner
+                              *ngIf="uploading() && !isFileSizeOver(document.size, 50)"
+                              [diameter]="15">
+                            </mat-spinner>
+                            <span class="document-name">
                                                             <span
-                                                                *ngIf="isFileSizeOver(document.size, 50)" translate>
+                                                              *ngIf="isFileSizeOver(document.size, 50)" translate>
                                                                 financialAssets.fileOverSizeError
                                                             </span>
                                                             <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
-                                                                {{ document.name }}
-                                                            <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
+                              {{ document.name }}
+                              <span *ngIf="isFileSizeOver(document.size, 50)" >"</span>
                                                         </span>
-                                                    </div>
-                                                    <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
-                                                    <span class="file-size-error-message"
-                                                        *ngIf="isFileSizeOver(document.size, 50)" translate>financialAssets.fileOverSizeMessage</span>
-                                                </div>
-                                            }
-                                            @for (infoUnit of displayedExistingInfoUnits(); track infoUnit.id) {
-                                                <div class="single-document">
-                                                    <div class="document-info">
-                                                        <i class="mi-document document-icon"></i>
-                                                        <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
-                                                    </div>
-                                                    <i class="mi-close close-button" (click)="removeInfoUnit(infoUnit)"></i>
-                                                </div>
-                                            }
-                                        </div>
-                                    </div>
-                                </div>
-                            }
+                          </div>
+                          <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+                          <span class="file-size-error-message"
+                                *ngIf="isFileSizeOver(document.size, 50)" translate>financialAssets.fileOverSizeMessage</span>
                         </div>
-                        <div class="upload-action ng18-button btn--secondary">
-                            <i class="mi-add upload-icon"></i>
-                            <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
-                            <input
-                                class="upload-input"
-                                type="file"
-                                #fileDropRef
-                                id="fileUpload"
-                                [multiple]="true"
-                                [maxLength]="10"
-                                accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
-                                (change)="onSelectFiles($event.target.files, false)"/>
+                      }
+                      @for (infoUnit of displayedExistingInfoUnits(); track infoUnit.id) {
+                        <div class="single-document">
+                          <div class="document-info">
+                            <i class="mi-document document-icon"></i>
+                            <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
+                          </div>
+                          <i class="mi-close close-button" (click)="removeInfoUnit(infoUnit)"></i>
                         </div>
+                      }
                     </div>
-                    <!-- finAssetDocumentUpload end -->
-                    <div class="profile-picture-section">
-                        <h6 translate>financialAssets.profilePicture</h6>
-                        <div class="profile-picture">
-                            @if(selectedAsset() && selectedAsset().imageUrl !== '' && !profilePictureDeleted() && !profilePictureChanged()) {
-                                <img [src]="selectedAsset()?.imageUrl" class="cropped-image" alt="DO24"/>
-                            } @else if (profilePictureUrl()) {
-                                <img [src]="profilePictureUrl()" class="cropped-image" alt="DO24"/>
-                            }
+                  </div>
+                </div>
+              }
+            </div>
+            <div class="upload-action ng18-button btn--secondary">
+              <i class="mi-add upload-icon"></i>
+              <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
+              <input
+                class="upload-input"
+                type="file"
+                #fileDropRef
+                id="fileUpload"
+                [multiple]="true"
+                [maxLength]="10"
+                accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+                (change)="onSelectFiles($event.target.files, false)"/>
+            </div>
+          </div>
+          <!-- finAssetDocumentUpload end -->
+          <div class="profile-picture-section">
+            <h6 translate>financialAssets.profilePicture</h6>
+            <div class="profile-picture">
+              @if(selectedAsset() && selectedAsset().imageUrl !== '' && !profilePictureDeleted() && !profilePictureChanged()) {
+                <img [src]="selectedAsset()?.imageUrl" class="cropped-image" alt="DO24"/>
+              } @else if (profilePictureUrl()) {
+                <img [src]="profilePictureUrl()" class="cropped-image" alt="DO24"/>
+              }
 
-                            @if (
-                                (
-                                    (selectedAsset() && selectedAsset().imageUrl !== '') ||
-                                    (selectedAsset() && isPictureDirty()) ||
-                                    (createAssetMode() && profilePictureChanged())
-                                ) &&
-                                !profilePictureDeleted()
-                            ) {
-                                <div class="profile-actions">
-                                    <input
-                                        type="file"
-                                        #fileDropRef
-                                        id="fileDropRef2"
-                                        [multiple]="false"
-                                        accept="image/*"
-                                        (change)="onSelectProfile($event.target.files, $event)"
-                                    />
-                                    <div class="profile-actions-buttons">
-                                        <label for="fileDropRef2" class="ng18-button" translate>
-                                           financialAssets.changeProfilePicture
-                                        </label>
-                                        <i class="mi-delete" (click)="deleteImage()"></i>
-                                    </div>
-                                </div>
-                            } @else if (!profilePictureChanged()) {
-                                <div class="profile-picture-container">
-                                    @if (!uploadingPicture()) {
-                                        <div
-                                            class="upload-zone"
-                                            dragAndDrop
-                                            [onlyImages]="true"
-                                            (fileDropped)="onSelectProfile($event.target.files, $event)">
-                                            <input
-                                                type="file"
-                                                #fileDropRef
-                                                id="fileDropRef"
-                                                [multiple]="false"
-                                                accept="image/*"
-                                                (change)="onSelectProfile($event.target.files, $event)"/>
-                                            <div class="upload-profile-picture">
-                                                <article>
-                                                    <i class="mi-image"></i>
-                                                    <p translate>financialAssets.suppoertedFormats</p>
-                                                </article>
-                                                <label for="fileDropRef" class="ng18-button btn--secondary" translate>
-                                                    financialAssets.uploadProfilePicture
-                                                </label>
-                                            </div>
-                                        </div>
-                                    } @else {
-                                        <div class="upload-zone uploading">
-                                            <mat-spinner [diameter]="25"></mat-spinner>
-                                            <span class="main-text" translate>financialAssets.uploadingPicture</span>
-                                            <span class="sub-text" translate>financialAssets.takeAWhile</span>
-                                        </div>
-                                    }
-                                </div>
-                            }
-                        </div>
+              @if (
+                (
+                  (selectedAsset() && selectedAsset().imageUrl !== '') ||
+                  (selectedAsset() && isPictureDirty()) ||
+                  (createAssetMode() && profilePictureChanged())
+                ) &&
+                !profilePictureDeleted()
+                ) {
+                <div class="profile-actions">
+                  <input
+                    type="file"
+                    #fileDropRef
+                    id="fileDropRef2"
+                    [multiple]="false"
+                    accept="image/*"
+                    (change)="onSelectProfile($event.target.files, $event)"
+                  />
+                  <div class="profile-actions-buttons">
+                    <label for="fileDropRef2" class="ng18-button" translate>
+                      financialAssets.changeProfilePicture
+                    </label>
+                    <i class="mi-delete" (click)="deleteImage()"></i>
+                  </div>
+                </div>
+              } @else if (!profilePictureChanged()) {
+                <div class="profile-picture-container">
+                  @if (!uploadingPicture()) {
+                    <div
+                      class="upload-zone"
+                      dragAndDrop
+                      [onlyImages]="true"
+                      (fileDropped)="onSelectProfile($event.target.files, $event)">
+                      <input
+                        type="file"
+                        #fileDropRef
+                        id="fileDropRef"
+                        [multiple]="false"
+                        accept="image/*"
+                        (change)="onSelectProfile($event.target.files, $event)"/>
+                      <div class="upload-profile-picture">
+                        <article>
+                          <i class="mi-image"></i>
+                          <p translate>financialAssets.suppoertedFormats</p>
+                        </article>
+                        <label for="fileDropRef" class="ng18-button btn--secondary" translate>
+                          financialAssets.uploadProfilePicture
+                        </label>
+                      </div>
                     </div>
+                  } @else {
+                    <div class="upload-zone uploading">
+                      <mat-spinner [diameter]="25"></mat-spinner>
+                      <span class="main-text" translate>financialAssets.uploadingPicture</span>
+                      <span class="sub-text" translate>financialAssets.takeAWhile</span>
+                    </div>
+                  }
                 </div>
+              }
             </div>
-            <div class="footer">
-                <div class="actions">
-                    <button class="ng18-button ghost medium" (click)="cancelEditStep()" translate>
-                    actions.cancel
-                    </button>
-                    <button
-                        class="ng18-button btn--primary medium"
-                        (click)="onSave()"
-                        [disabled]="!financialAssetsForm().valid"
-                        translate
-                    >
-                        actions.save
-                    </button>
-                </div>
-            </div>
+          </div>
         </div>
-    }
-
-    @if (((editAssetMode() || createAssetMode()) && sidebarStep() === 2) || computedViewMode()) {
-        <div class="view-asset-mode sidesheet no-padding">
-            <div class="edit-asset-header">
-                <div class="asset-type-icon">
-                    <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
-                    <h6>{{ selectedAsset()?.name }}</h6>
-                </div>
-                <button mat-icon-button class="btn icon-only" (click)="onClose()">
-                    <i class="mi-close"></i>
-                </button>
-            </div>
-            <div class="edit-asset-body">
-                @if (selectedAsset()?.imageUrl !== '' && !profilePictureDeleted() && !profilePictureChanged()) {
-                    <img class="asset-image" [src]="selectedAsset()?.imageUrl" alt="DO24"/>
-                } @else if (profilePictureUrl()) {
-                    <img class="asset-image" [src]="profilePictureUrl()" alt="DO24"/>
-                } @else {
-                    <div class="no-image asset-image">
-                        <img
-                            src="assets/images/financial-assets/IMG_PLACEHOLDER.svg"
-                            alt="financial-asset-placeholder"
-                        >
-                    </div>
-                }
-                <div class="asset-details">
-                    @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.profit</span>
-                                <span>{{ selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount - selectedAsset()?.acquisitionValue }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.investedAmount</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.tokenValue</span>
-                                <span>{{ selectedAsset()?.tokenValue }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.tokenAmount</span>
-                                <span>{{ selectedAsset()?.tokenAmount }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.cryptoWallet</span>
-                                <span>{{ selectedAsset()?.wallet }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>basicEntities.unit</span>
-                                <span>{{ refObjectName() }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchaseDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
-                        </div>
-                    } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.marketValue }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.capitalAmount</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.shares</span>
-                                <span>{{ selectedAsset()?.shares }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>basicEntities.unit</span>
-                                <span>{{ refObjectName() }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.startDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
-                        </div>
-                    } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.maturityBenefit</span>
-                                <span>{{ selectedAsset()?.maturityBenefit }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.sumOfPayments</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.repurchaseValue</span>
-                                <span>{{ selectedAsset()?.repurchaseValue }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.provider</span>
-                                <span>{{ selectedAsset()?.provider }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>basicEntities.unit</span>
-                                <span>{{ refObjectName() }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchaseDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
-                        </div>
-                    } @else if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ selectedAsset()?.marketValue }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchasePriceEur</span>
-                                <span>{{ selectedAsset()?.acquisitionValue }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>basicEntities.unit</span>
-                                <span>{{ refObjectName() }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchaseDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
-                        </div>
-                        @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.surfaceArea</span>
-                                    <span>{{ selectedAsset()?.surfaceArea }}</span>
-                                </div>
-                                <div class="detail">
-                                    <span translate>financialAssets.numberOfResidentialUnits</span>
-                                    <span>{{ selectedAsset()?.numberOfResidentialUnits }}</span>
-                                </div>
-                            </div>
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.yearOfConstruction</span>
-                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
-                                </div>
-                            </div>
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.location</span>
-                                    <span>{{ selectedAsset()?.location }}</span>
-                                </div>
-                            </div>
-                        } @else {
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.location</span>
-                                    <span>{{ selectedAsset()?.location }}</span>
-                                </div>
-                            </div>
-                        }
-
-                    } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
-                        <div class="details-row">
-                            <div class="detail">
-                                @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
-                                    <span translate>financialAssets.portfolioValue</span>
-                                } @else {
-                                    <span translate>financialAssets.saldo</span>
-                                }
-                                <span>{{ selectedAsset()?.marketValue }}</span>
-                            </div>
-                            <div class="detail">
-                                <span translate>financialAssets.provider</span>
-                                <span>{{ selectedAsset()?.provider }}</span>
-                            </div>
-                        </div>
-                        <div class="details-row">
-                            <div class="detail">
-                                <span translate>financialAssets.unit</span>
-                                <span>{{ refObjectName() }}</span>
-                            </div>
-                        </div>
-                    }
-                    <div class="details-row">
-                        <div class="detail">
-                            <span translate>financialAssets.notes</span>
-                            @if (selectedAsset()?.notes !== '' && selectedAsset()?.notes) {
-                                <span class="notes">{{ selectedAsset()?.notes }}</span>
-                            } @else {
-                                <span class="notes placeholder" translate>financialAssets.noNotes</span>
-                            }
-                        </div>
-                    </div>
-                </div>
-                <div class="asset-attachments view-mode">
-                    <h6 translate>financialAssets.documents</h6>
-                    <div class="documents-container">
-                        @for (infoUnit of assetInfoUnits(); track infoUnit.id) {
-                            <div class="single-document">
-                                <div class="document-info">
-                                    <i class="mi-document document-icon"></i>
-                                    <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
-                                </div>
-                            </div>
-                        }
-                        @for (document of documentsToUpload; track document) {
-                            <div class="single-document">
-                                <div class="document-info">
-                                    @if (uploading()) {
-                                        <mat-spinner [diameter]="15"></mat-spinner>
-                                    } @else {
-                                        <i class="mi-document document-icon"></i>
-                                    }
-                                    <span class="document-name">{{ document.name }}</span>
-                                </div>
-                            </div>
-                        }
-                    </div>
-                    <div class="upload-action ng18-button btn--secondary" (click)="fileDropRef.click()">
-                        <i class="mi-add upload-icon"></i>
-                        <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
-                        <input
-                            class="upload-input"
-                            type="file"
-                            #fileDropRef
-                            id="fileUpload"
-                            [multiple]="true"
-                            [maxLength]="10"
-                            accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
-                            (change)="onSelectFiles($event.target.files, true)"/>
-                    </div>
-                </div>
-            </div>
-            <div class="footer">
-                <div class="actions j-end">
-                    <button class="ng18-button btn--secondary medium" (click)="toggleEditStep()" translate>
-                        actions.edit
-                    </button>
-                </div>
-            </div>
+      </div>
+      <div class="footer">
+        <div class="actions">
+          <button class="ng18-button ghost medium" (click)="cancelEditStep()" translate>
+            actions.cancel
+          </button>
+          <button
+            class="ng18-button btn--primary medium"
+            (click)="onSave()"
+            [disabled]="!financialAssetsForm().valid"
+            translate
+          >
+            actions.save
+          </button>
         </div>
-    }
+      </div>
+    </div>
+  }
 
-    @if (!createAssetMode()) {
-        <button
-            class="ng18-button btn--primary add-asset-button"
-            [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}"
-            (click)="toggleCreateAssetFlow()">
-            <i class="mi-add"></i>
-            <span translate>financialAssets.addAsset</span>
+  @if (((editAssetMode() || createAssetMode()) && sidebarStep() === 2) || computedViewMode()) {
+    <div class="view-asset-mode sidesheet no-padding">
+      <div class="edit-asset-header">
+        <div class="asset-type-icon">
+          <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
+          <h6>{{ selectedAsset()?.name }}</h6>
+        </div>
+        <button mat-icon-button class="btn icon-only" (click)="onClose()">
+          <i class="mi-close"></i>
         </button>
-    }
+      </div>
+      <div class="edit-asset-body">
+        @if (selectedAsset()?.imageUrl !== '' && !profilePictureDeleted() && !profilePictureChanged()) {
+          <img class="asset-image" [src]="selectedAsset()?.imageUrl" alt="DO24"/>
+        } @else if (profilePictureUrl()) {
+          <img class="asset-image" [src]="profilePictureUrl()" alt="DO24"/>
+        } @else {
+          <div class="no-image asset-image">
+            <img
+              src="assets/images/financial-assets/IMG_PLACEHOLDER.svg"
+              alt="financial-asset-placeholder"
+            >
+          </div>
+        }
+        <div class="asset-details">
+          @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.marketValueEur</span>
+                <span>{{ (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount) | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.profit</span>
+                <span>
+                                    {{
+                    (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount -
+                      selectedAsset()?.acquisitionValue) | localizedCurrency:'EUR'
+                  }}
+                                </span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.investedAmount</span>
+                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.tokenValue</span>
+                <span>{{ selectedAsset()?.tokenValue | localizedCurrency:'EUR' }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.tokenAmount</span>
+                <span>{{ selectedAsset()?.tokenAmount }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.cryptoWallet</span>
+                <span>{{ selectedAsset()?.wallet }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>basicEntities.unit</span>
+                <span>{{ refObjectName() }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.purchaseDate</span>
+                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+              </div>
+            </div>
+          } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.marketValueEur</span>
+                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.capitalAmount</span>
+                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.shares</span>
+                <span>{{ selectedAsset()?.shares }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>basicEntities.unit</span>
+                <span>{{ refObjectName() }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.startDate</span>
+                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+              </div>
+            </div>
+          } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.maturityBenefit</span>
+                <span>{{ selectedAsset()?.maturityBenefit | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.sumOfPayments</span>
+                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.repurchaseValue</span>
+                <span>{{ selectedAsset()?.repurchaseValue | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.provider</span>
+                <span>{{ selectedAsset()?.provider }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>basicEntities.unit</span>
+                <span>{{ refObjectName() }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.purchaseDate</span>
+                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+              </div>
+            </div>
+          } @else if (assetCategory() === assetCategoryEnum.STANDARD || assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.marketValueEur</span>
+                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.purchasePriceEur</span>
+                <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>basicEntities.unit</span>
+                <span>{{ refObjectName() }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.purchaseDate</span>
+                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+              </div>
+            </div>
+            @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+              <div class="details-row">
+                <div class="detail">
+                  <span translate>financialAssets.surfaceArea</span>
+                  <span>{{ selectedAsset()?.surfaceArea }}</span>
+                </div>
+                <div class="detail">
+                  <span translate>financialAssets.numberOfResidentialUnits</span>
+                  <span>{{ selectedAsset()?.numberOfResidentialUnits }}</span>
+                </div>
+              </div>
+              <div class="details-row">
+                <div class="detail">
+                  <span translate>financialAssets.yearOfConstruction</span>
+                  <span>{{ selectedAsset()?.yearOfConstruction }}</span>
+                </div>
+              </div>
+              <div class="details-row">
+                <div class="detail">
+                  <span translate>financialAssets.location</span>
+                  <span>{{ selectedAsset()?.location }}</span>
+                </div>
+              </div>
+            } @else {
+              <div class="details-row">
+                <div class="detail">
+                  <span translate>financialAssets.location</span>
+                  <span>{{ selectedAsset()?.location }}</span>
+                </div>
+              </div>
+            }
+
+          } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
+            <div class="details-row">
+              <div class="detail">
+                @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
+                  <span translate>financialAssets.portfolioValue</span>
+                } @else {
+                  <span translate>financialAssets.saldo</span>
+                }
+                <span>{{ selectedAsset()?.marketValue }}</span>
+              </div>
+              <div class="detail">
+                <span translate>financialAssets.provider</span>
+                <span>{{ selectedAsset()?.provider }}</span>
+              </div>
+            </div>
+            <div class="details-row">
+              <div class="detail">
+                <span translate>financialAssets.unit</span>
+                <span>{{ refObjectName() }}</span>
+              </div>
+            </div>
+          }
+          <div class="details-row">
+            <div class="detail">
+              <span translate>financialAssets.notes</span>
+              @if (selectedAsset()?.notes !== '' && selectedAsset()?.notes) {
+                <span class="notes">{{ selectedAsset()?.notes }}</span>
+              } @else {
+                <span class="notes placeholder" translate>financialAssets.noNotes</span>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="asset-attachments view-mode">
+          <h6 translate>financialAssets.documents</h6>
+          <div class="documents-container">
+            @for (infoUnit of assetInfoUnits(); track infoUnit.id) {
+              <div class="single-document">
+                <div class="document-info">
+                  <i class="mi-document document-icon"></i>
+                  <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
+                </div>
+              </div>
+            }
+            @for (document of documentsToUpload; track document) {
+              <div class="single-document">
+                <div class="document-info">
+                  @if (uploading()) {
+                    <mat-spinner [diameter]="15"></mat-spinner>
+                  } @else {
+                    <i class="mi-document document-icon"></i>
+                  }
+                  <span class="document-name">{{ document.name }}</span>
+                </div>
+              </div>
+            }
+          </div>
+          <div class="upload-action ng18-button btn--secondary" (click)="fileDropRef.click()">
+            <i class="mi-add upload-icon"></i>
+            <label class="upload-text" for="fileUpload" translate>financialAssets.addDocument</label>
+            <input
+              class="upload-input"
+              type="file"
+              #fileDropRef
+              id="fileUpload"
+              [multiple]="true"
+              [maxLength]="10"
+              accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+              (change)="onSelectFiles($event.target.files, true)"/>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="actions j-end">
+          <button class="ng18-button btn--secondary medium" (click)="toggleEditStep()" translate>
+            actions.edit
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!createAssetMode()) {
+    <button
+      class="ng18-button btn--primary add-asset-button"
+      [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}"
+      (click)="toggleCreateAssetFlow()">
+      <i class="mi-add"></i>
+      <span translate>financialAssets.addAsset</span>
+    </button>
+  }
 </form>
