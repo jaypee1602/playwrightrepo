@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.45.0] - 2024-10-17
+### Added
+- feat: fin assets: new categories [WEB-727-m]
+
+
 ## [3.44.0] - 2024-10-03
 ### Dependency updates
 - update: npm packages [deps-after-release-v3.42.0-dev]

@@ -17,6 +17,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { ApolloTestingModule } from 'apollo-angular/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { UploadService } from '@app/shared/services/local/upload.service';
+import { AuthConfigModule } from '@app/auth/auth.module';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 
 describe('UnifiedProcessViewComponent', () => {
@@ -42,8 +44,14 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitPauseModule,
         FileUploadModule,
         ApolloTestingModule,
+        AuthConfigModule,
       ],
-      providers: [{ provide: APP_BASE_HREF, useValue: '/' }, provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        { provide: APP_BASE_HREF, useValue: '/' },
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        UploadService,
+      ],
     }).compileComponents();
   }));
 

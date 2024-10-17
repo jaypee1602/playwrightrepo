@@ -1,0 +1,22 @@
+<h1 mat-dialog-title translate>financialAssets.cancelStepTitle</h1>
+<div class="dialog-actions" mat-dialog-actions>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    (buttonClickHandler)="onLeave(cancelAssetUpdateActionEnum.KEEP)"
+    [text]="'actions.cancel' | translate"
+  >
+  </teal-button>
+  <teal-button
+    class="save-btn"
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="negative"
+    [text]="'actions.discardChanges' | translate"
+    (buttonClickHandler)="onLeave(cancelAssetUpdateActionEnum.DISCARD)"
+  >
+  </teal-button>
+</div>
