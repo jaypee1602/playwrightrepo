@@ -18,6 +18,13 @@ declare interface TableValue {
   name: string;
 }
 
+enum BuhaRewviewGridColumnNames {
+  ACCOUNT_NUMBER = 'accountNumber',
+  NAME = 'name',
+  OB_VALUE = 'obValue',
+  YEAR_END_BALANCE = 'yearEndBalance',
+}
+
 @Component({
   selector: 'do-buha-review-grid',
   templateUrl: './buha-review-grid.component.html',
@@ -38,6 +45,8 @@ export class BuhaReviewGridComponent {
 
   @Input() hideNames = false;
 
+  @Input() showObValues = true;
+
   @Input() set totals(totals: Array<AccountTotalsDescriptor | TotalsDescriptor>) {
     if (totals) {
       this.valuesList = [];
@@ -56,11 +65,17 @@ export class BuhaReviewGridComponent {
           }) as DateListItem,
       );
       const keysList = mappedList.map((item) => item.key);
-
+      const showObColumn = this.showObValues ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
       this._datesList = mappedList;
       this.displayedColumns = this.hideNames
-        ? [...keysList]
-        : ['accountNumber', 'name', 'obValue', 'yearEndBalance', ...keysList];
+        ? [...showObColumn, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
+        : [
+            BuhaRewviewGridColumnNames.ACCOUNT_NUMBER,
+            BuhaRewviewGridColumnNames.NAME,
+            ...showObColumn,
+            ...keysList,
+            BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
+          ];
       this.processTotals();
     }
   }
