@@ -9,6 +9,7 @@ export const routesList = {
   partners: 'partners',
   payments: 'payment-methods',
   cashBooks: 'cashbooks',
+  depot: 'depot',
   cashBookDetails: 'cashbook-details',
   refObjects: 'refobjects',
   reporting: 'reporting',

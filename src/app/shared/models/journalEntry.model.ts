@@ -23,6 +23,7 @@ export interface JournalEntry extends JournalEntryDTO {
   taxBookingAccountId?: string;
   ust?: string;
   betrag?: string | number;
+  totalDueAmount?: number;
 }
 
 export interface JournalEntryLineItems {

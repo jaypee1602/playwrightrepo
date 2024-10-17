@@ -1,5 +1,5 @@
 import { PaymentInstance } from '@app/shared/models';
-import { PageInfo } from './graphql-paginator.model';
+import { PageInfo } from '@app/shared/grapql/graphql-types';
 
 export interface PaymentInstanceFinancialAccounting {
   totalDueAmount: number;

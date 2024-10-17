@@ -127,6 +127,7 @@ export const en = {
     importDatev: 'Import Datev',
     finAssets: 'Assets',
     reporting: 'Reporting',
+    depot: 'Securities account',
   },
   infoUnit: {
     positions: 'Positions',
@@ -172,6 +173,7 @@ export const en = {
     fillRequired: 'Fill in the required fields *',
     fail: 'Fail',
     success: 'Success',
+    save: 'Changes saved',
   },
   languages: {
     german: 'German',
@@ -611,16 +613,39 @@ finances, and accounting straight away.`,
       overdraftLimit: 'Overdraft limit',
       creditLimit: 'Overdraft credit',
       balance: 'Balance',
-      refObject: 'Reference',
+      refObject: 'Unit',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',
       selectPaymentAccounts: 'Bank accounts',
       importBank: 'Import bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Name Bank account',
+      aliasName: 'Bank account name',
       alias: 'Alias Name',
       pleaseAssignRefObject: 'Assign bank accounts to a unit',
       unloadMessage: 'You have unsaved changes. Do you really want to close the window?',
+
+      disabledRefObject:
+        'This bank account is already assigned to a unit and the transactions have been matched. ' +
+        'It is not possible to reassign the bank account to another unit.',
+      refObjectTooltip:
+        'If you do not want to actively use this account and do not want it to be included in our evaluations, ' +
+        'simply skip the selection of the unit.',
+      emptyPageTitle: 'Welcome to your bank accounts!',
+      emptyPageDescription:
+        'You have not yet imported any bank accounts. Please <br> import your bank accounts to manage your units.',
+      confirmOnSave: 'Do you want to save the changes?',
+      reAssignButton: 'Reassign',
+      reAssignTitle: 'You are in the process of assigning one or more accounts to other units',
+      reAssignText: 'This changes the bank access rights of all users who have access to these units.',
+      types: {
+        Checking: 'Checking',
+        Savings: 'Savings',
+        CreditCard: 'Credit card',
+        Security: 'Security',
+        Loan: 'Loan',
+        Membership: 'Membership',
+        Bausparen: 'Bausparen',
+      },
     },
     matching: {
       receiptDate: 'Receipt date',
@@ -674,7 +699,7 @@ finances, and accounting straight away.`,
         cancellation: 'cancellation',
       },
       matching: {
-        outstanding: 'outstanding',
+        outstanding: 'open',
       },
       paymentInstancesGrid: {
         documentNumber: 'Receipt no.',
@@ -944,6 +969,10 @@ finances, and accounting straight away.`,
       ariaLabels: {
         bookingExportInfo: 'Booking export overview',
       },
+      downloadModalTitle: 'How would you like to download the export?',
+      downloadModalText: 'Select one of the following options:',
+      buttonCSV: 'Booking batch without documents (CSV)',
+      buttonZip: 'Booking batch with documents (ZIP)',
     },
     reporting: {
       reportingTitle: 'Reporting',
@@ -962,6 +991,9 @@ finances, and accounting straight away.`,
         purchasePrice: 'Purchase Price',
         marketValue: 'Market Value',
         currentValue: 'Current Value',
+        downloadTooltip: 'Download report as PDF',
+        editTooltip: 'Edit report',
+        deleteTooltip: 'Delete report',
       },
       wizard: {
         initialPageTitle: 'Creating your report',
@@ -1060,6 +1092,34 @@ finances, and accounting straight away.`,
       perYearLabel: 'Quota per year',
       ariaLabels: {
         quotaInfo: 'Quota configuration',
+      },
+    },
+    depot: {
+      title: 'Securities account overview',
+      generalTab: 'Portfolio overview',
+      allDepots: 'All securities accounts',
+      allPositions: 'All items',
+      totalValueGeneral: 'Market value of all depots',
+      totalValueTabs: 'Market value of depot',
+      allAccounts: 'All accounts',
+      change: 'Change',
+      emptyTitle: 'Welcome to your securities account overview!',
+      emptyText:
+        '        You have not yet imported a securities account. To import\n' +
+        '        a securities account, please follow these steps:\n' +
+        '         1. Go to <strong>Finance (Finanzen)</strong>\n' +
+        '         2. Select <strong>Bank accounts (Bankverbindungen)</strong>\n' +
+        '         3. Click on Import bank (Bank importieren)\n' +
+        '         4. In <strong>FinAPI</strong> click on <strong>Import additional accounts (weitere\n' +
+        '             Konten importieren)</strong> and follow the further instructions',
+      importSecuritiesAccount: 'Import securities account',
+      chartMenu: {
+        d10: '10d',
+        m1: '1m',
+        m3: '3m',
+        m6: '6m',
+        y1: '1y',
+        y5: '5y',
       },
     },
   },

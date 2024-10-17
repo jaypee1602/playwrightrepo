@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
@@ -16,7 +17,7 @@ import { ReportingWizardComponent } from '../reporting-wizard/reporting-wizard.c
   templateUrl: './reporting-grid.component.html',
   styleUrls: ['./reporting-grid.component.scss'],
   standalone: true,
-  imports: [TranslateModule, MatTableModule, PipesModule],
+  imports: [TranslateModule, MatTableModule, PipesModule, MatTooltipModule],
 })
 export class ReportingGridComponent {
   wealthReports = input<WealthReport[]>([]);
@@ -59,6 +60,8 @@ export class ReportingGridComponent {
       autoFocus: false,
       disableClose: true,
       data: { id },
+      height: '624px',
+      maxWidth: '800px',
     });
   }
 }

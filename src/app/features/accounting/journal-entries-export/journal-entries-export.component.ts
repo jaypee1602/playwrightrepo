@@ -18,6 +18,8 @@ import {
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDialog } from '@angular/material/dialog';
+import { JournalEntriesDownloadComponent } from './journal-entries-download/journal-entries-download.component';
 import { ExportReport, ViewModes } from './@types/journal-entries-export.model';
 
 @UntilDestroy()
@@ -62,6 +64,7 @@ export class JournalEntriesExportComponent {
     private router: Router,
     private accountService: AccountService,
     private journalEntryService: JournalEntryService,
+    private dialog: MatDialog,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       this.currentJournalEntries = null;
@@ -86,12 +89,17 @@ export class JournalEntriesExportComponent {
     });
   }
 
-  export(): void {
-    this.journalEntryExportService.export(this.yearMonth, this.selectedRefObjectId);
-  }
-
-  handleDownload(exportContainer: JournalEntryExportContainer): void {
-    this.journalEntryExportService.download(exportContainer);
+  openDownloadModal(isExport: boolean, exportContainer?: JournalEntryExportContainer): void {
+    this.dialog.open(JournalEntriesDownloadComponent, {
+      width: '552px',
+      panelClass: 'dialog-centered',
+      data: {
+        export: isExport,
+        year: this.yearMonth,
+        selectedRefObjectId: this.selectedRefObjectId,
+        exportContainer,
+      },
+    });
   }
 
   handleSelectRefObject(refObject: RefObject): void {
