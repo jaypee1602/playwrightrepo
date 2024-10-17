@@ -7,7 +7,9 @@ import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { Observable, filter, switchMap, of } from 'rxjs';
+import { filter, switchMap, of, BehaviorSubject } from 'rxjs';
+import { DashboardApiService } from '@app/shared/services/api';
+import { WealthWidget } from '@app/shared/models/wealth-widget.model';
 import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
 
 @UntilDestroy()
@@ -19,14 +21,23 @@ import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/
 export class DashboardComponent implements OnInit {
   private refObjects: RefObject[];
 
-  public refObjects$: Observable<RefObject[]>;
+  public refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject<RefObject[]>([]);
 
   get isEditMode(): boolean {
     return this.moveableWidgetsService.isEditMode;
   }
 
+  get isWealthWidgetsEditMode(): boolean {
+    return this.moveableWidgetsService.isWealthWidgetsEditMode;
+  }
+
   get showWidgetsEditActions(): boolean {
     return Boolean(this.activatedRoute.snapshot.firstChild.paramMap.get('id'));
+  }
+
+  get showWealthWidgetsEditActions(): boolean {
+    const isGeneralTab = !this.activatedRoute.snapshot.firstChild.paramMap.get('id');
+    return isGeneralTab && this.refObjects.length > 0;
   }
 
   get showRestoreWidgetsButton(): boolean {
@@ -41,15 +52,55 @@ export class DashboardComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private router: Router,
+    private dashboardApiService: DashboardApiService,
   ) {}
 
   public ngOnInit(): void {
-    this.refObjects$ = this.refObjectService.getAllRefObjects();
-    this.refObjects = this.refObjectService.refObjects;
+    this.loadRefObjects();
+    this.initializeWealthWidgetsOrder();
     this.batchTotalAmountAccounts(this.refObjects);
     this.store.dispatch(MyUserActions.MyUserSettingsLoad());
     this.subscribeToRouteChanges();
     this.fetchFinancialAssets(+this.activatedRoute.firstChild.snapshot.paramMap.get('id'));
+  }
+
+  private loadRefObjects(): void {
+    this.refObjectService.getAllRefObjects().subscribe((response) => {
+      this.refObjects = response;
+      this.refObjects$.next(response);
+    });
+  }
+
+  private initializeWealthWidgetsOrder(): void {
+    this.moveableWidgetsService.wealthWidgetsOrder$.pipe(untilDestroyed(this)).subscribe((order) => {
+      if (order.length === 0) {
+        this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
+          const { wealthWidgets } = response.data;
+          const widgetOrder = wealthWidgets.map((widget: WealthWidget) => widget.unit.id);
+          this.moveableWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
+          this.reorderRefObjects(widgetOrder.map((id) => parseInt(id, 10)));
+        });
+      } else {
+        this.reorderRefObjects(order);
+      }
+    });
+  }
+
+  private reorderRefObjects(wealthWidgetIds: number[]): void {
+    if (!wealthWidgetIds) return;
+
+    if (!this.refObjects) {
+      this.refObjects = this.refObjects$.value;
+    }
+
+    if (!this.refObjects) return;
+
+    const sortedRefObjects = this.refObjects.sort((a, b) => {
+      return wealthWidgetIds.indexOf(a.id) - wealthWidgetIds.indexOf(b.id);
+    });
+
+    this.refObjects = sortedRefObjects;
+    this.refObjects$.next(sortedRefObjects);
   }
 
   private subscribeToRouteChanges() {
@@ -73,8 +124,16 @@ export class DashboardComponent implements OnInit {
     this.moveableWidgetsService.setEditMode(value);
   }
 
+  public setWealthWidgetsEditMode(value: boolean): void {
+    this.moveableWidgetsService.setWealthWidgetsEditMode(value);
+  }
+
   public saveWidgetsLayout(): void {
     this.moveableWidgetsService.saveLayout();
+  }
+
+  public saveWealthWidgetsLayout(): void {
+    this.moveableWidgetsService.saveWealthWidgetsLayout();
   }
 
   public openRemovedWidges(): void {

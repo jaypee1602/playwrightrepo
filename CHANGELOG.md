@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.45.0] - 2024-10-17
 ### Added
 - feat: fin assets: new categories [WEB-727-m]
+- feat: dashboard: customize order on general tab [WEB-642]
 
 ### Fixed
 - fix: Input Fields with € values should be formated as currencies [WEB-904]
