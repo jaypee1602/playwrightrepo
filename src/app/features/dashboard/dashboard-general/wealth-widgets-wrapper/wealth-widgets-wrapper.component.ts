@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, effect } from '@angular/core';
 import { WealthWidget } from '@app/shared/models/wealth-widget.model';
 import { DashboardApiService } from '@app/shared/services/api';
 import { DndDropEvent } from 'ngx-drag-drop';
 import { untilDestroyed } from '@ngneat/until-destroy';
+import { RefObjectService } from '@app/shared/services/local';
 import { MoveableWealthWidgetsService } from './moveable-wealth-widgets.service';
 
 @Component({
@@ -13,20 +14,31 @@ import { MoveableWealthWidgetsService } from './moveable-wealth-widgets.service'
 export class WealthWidgetsWrapperComponent implements OnInit {
   public wealthWidgets: WealthWidget[] = [];
 
+  public hasRefObjects = signal<boolean>(false);
+
   get isEditMode(): boolean {
     return this.moveableWealthWidgetsService.isWealthWidgetsEditMode;
   }
 
   constructor(
     private dashboardApiService: DashboardApiService,
+    private refObjectService: RefObjectService,
     private moveableWealthWidgetsService: MoveableWealthWidgetsService,
-  ) {}
+  ) {
+    effect(() => {
+      if (this.hasRefObjects()) {
+        this.fetchWealthWidgets();
+        this.moveableWealthWidgetsService.onSaveTrigger
+          .pipe(untilDestroyed(this))
+          .subscribe(() => this.saveLayout());
+      }
+    });
+  }
 
   ngOnInit(): void {
-    this.fetchWealthWidgets();
-    this.moveableWealthWidgetsService.onSaveTrigger
-      .pipe(untilDestroyed(this))
-      .subscribe(() => this.saveLayout());
+    this.refObjectService.refObjects$.pipe(untilDestroyed(this)).subscribe((refObjects) => {
+      this.hasRefObjects.set(refObjects.length > 0);
+    });
   }
 
   private fetchWealthWidgets(): void {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Params, Router } from '@angular/router';
 import { RefObject, State } from '@app/shared/models';
 import { RefObjectService, UtilsService } from '@app/shared/services/local';
@@ -20,7 +20,7 @@ import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-  private refObjects: RefObject[];
+  public refObjects = signal<RefObject[]>([]);
 
   public refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject<RefObject[]>([]);
 
@@ -36,10 +36,10 @@ export class DashboardComponent implements OnInit {
     return Boolean(this.activatedRoute.snapshot.firstChild.paramMap.get('id'));
   }
 
-  get showWealthWidgetsEditActions(): boolean {
+  public showWealthWidgetsEditActions = computed(() => {
     const isGeneralTab = !this.activatedRoute.snapshot.firstChild.paramMap.get('id');
-    return isGeneralTab && this.refObjects.length > 0;
-  }
+    return isGeneralTab && this.refObjects().length > 0;
+  });
 
   get showRestoreWidgetsButton(): boolean {
     return Boolean(this.moveableWidgetsService.removedWidgets.length);
@@ -59,8 +59,7 @@ export class DashboardComponent implements OnInit {
 
   public ngOnInit(): void {
     this.loadRefObjects();
-    this.initializeWealthWidgetsOrder();
-    this.batchTotalAmountAccounts(this.refObjects);
+    this.batchTotalAmountAccounts(this.refObjects());
     this.store.dispatch(MyUserActions.MyUserSettingsLoad());
     this.subscribeToRouteChanges();
     this.fetchFinancialAssets(+this.activatedRoute.firstChild.snapshot.paramMap.get('id'));
@@ -68,8 +67,11 @@ export class DashboardComponent implements OnInit {
 
   private loadRefObjects(): void {
     this.refObjectService.getAllRefObjects().subscribe((response) => {
-      this.refObjects = response;
+      this.refObjects.set(response);
       this.refObjects$.next(response);
+      if (response.length > 0) {
+        this.initializeWealthWidgetsOrder();
+      }
     });
   }
 
@@ -79,8 +81,13 @@ export class DashboardComponent implements OnInit {
         this.dashboardApiService.getWealthWidgets().valueChanges.subscribe((response) => {
           const { wealthWidgets } = response.data;
           const widgetOrder = wealthWidgets.map((widget: WealthWidget) => widget.unit.id);
-          this.moveableWealthWidgetsService.setWealthWidgetsOrder(widgetOrder.map((id) => parseInt(id, 10)));
-          this.reorderRefObjects(widgetOrder.map((id) => parseInt(id, 10)));
+          const parsedWidgetOrder = widgetOrder.map((id) => parseInt(id, 10));
+
+          // Check if the order is different before setting it to avoid recursion
+          if (!this.arraysEqual(parsedWidgetOrder, order)) {
+            this.moveableWealthWidgetsService.setWealthWidgetsOrder(parsedWidgetOrder);
+            this.reorderRefObjects(parsedWidgetOrder);
+          }
         });
       } else {
         this.reorderRefObjects(order);
@@ -88,20 +95,29 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  // Helper function to compare two arrays
+  private arraysEqual(arr1: number[], arr2: number[]): boolean {
+    if (arr1.length !== arr2.length) return false;
+    for (let i = 0; i < arr1.length; i += 1) {
+      if (arr1[i] !== arr2[i]) return false;
+    }
+    return true;
+  }
+
   private reorderRefObjects(wealthWidgetIds: number[]): void {
     if (!wealthWidgetIds) return;
 
-    if (!this.refObjects) {
-      this.refObjects = this.refObjects$.value;
+    if (!this.refObjects()) {
+      this.refObjects.set(this.refObjects$.value);
     }
 
-    if (!this.refObjects) return;
+    if (!this.refObjects()) return;
 
-    const sortedRefObjects = [...this.refObjects].sort((a, b) => {
+    const sortedRefObjects = [...this.refObjects()].sort((a, b) => {
       return wealthWidgetIds.indexOf(a.id) - wealthWidgetIds.indexOf(b.id);
     });
 
-    this.refObjects = sortedRefObjects;
+    this.refObjects.set(sortedRefObjects);
     this.refObjects$.next(sortedRefObjects);
   }
 
