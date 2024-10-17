@@ -3,11 +3,12 @@ import { NgClass } from '@angular/common';
 import { Component, computed, effect, input, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { FinancialAsset, FinancialAssetType } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
+import { FinancialAssetTypeEnum } from '@app/shared/models';
 import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()
@@ -33,7 +34,13 @@ export class ReportingAssetsComponent implements OnInit {
   financialAssets = input<FinancialAsset[]>([]);
 
   filteredFinancialAssets = computed(() =>
-    this.financialAssets()?.filter((asset) => asset.type !== FinancialAssetType.REAL_ESTATE),
+    this.financialAssets()?.filter(
+      (asset) =>
+        asset.type !== FinancialAssetTypeEnum.REAL_ESTATE &&
+        asset.type !== FinancialAssetTypeEnum.BANK_ACCOUNT &&
+        asset.type !== FinancialAssetTypeEnum.INVESTMENT_ACCOUNT &&
+        asset.type !== FinancialAssetTypeEnum.LOAN,
+    ),
   );
 
   wealthReportForEdit = input<WealthReport>();
@@ -69,7 +76,7 @@ export class ReportingAssetsComponent implements OnInit {
     this.selection = new SelectionModel<FinancialAsset>(true, []);
   }
 
-  public getSelecteIds(): string[] {
+  public getSelectedIds(): string[] {
     return this.selection.selected.map((value) => value.id);
   }
 

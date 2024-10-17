@@ -148,6 +148,7 @@ export class RefObjectsApiService {
     refObjectId: number,
     startDate?: string,
     endDate?: string,
+    accountType?: string,
   ): Observable<AccountAmountsCalculation> {
     let params = new HttpParams();
     if (startDate) {
@@ -155,6 +156,9 @@ export class RefObjectsApiService {
     }
     if (endDate) {
       params = params.set('endDate', endDate);
+    }
+    if (accountType) {
+      params = params.set('accountType', accountType.toUpperCase());
     }
     params = params.set('provideMonthAmounts', 'true');
     return this.http
@@ -306,14 +310,15 @@ export class RefObjectsApiService {
     return this.http
       .get(apiUrl, {
         params,
+        observe: 'response',
         responseType: 'blob',
       })
       .pipe(
-        map((blob) => {
+        map((res) => {
           return {
             body: undefined,
-            filename: undefined,
-            blob,
+            filename: res.headers.get('content-disposition').split('filename=')[1],
+            blob: res.body,
           };
         }),
       );

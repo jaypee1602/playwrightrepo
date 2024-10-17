@@ -1,24 +1,31 @@
-import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { combineLatest } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { Component, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
+import {
+  AccountAmountsCalculation,
+  AccountTotalsDescriptor,
+  State,
+  TotalsDescriptor,
+} from '@app/shared/models';
+import { BpaMonths } from '@app/shared/models/bpa.model';
+import { BuhaAccountTypes } from '@app/shared/models/buha.model';
+import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
 import {
-  TotalsDescriptor,
-  AccountTotalsDescriptor,
-  AccountAmountsCalculation,
-  State,
-} from '@app/shared/models';
-import { Dictionary } from '@ngrx/entity';
-import { RRule } from 'rrule';
-import {
   RefObjActions,
+  getAccountTotalsByRefObjectId,
   getAccountsTotalsLoading,
   getBalanceSheetItemsLoading,
-  getAccountTotalsByRefObjectId,
   getBalanceSheetTotalsByRefObjectId,
 } from '@app/store/entities/refObjects';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Dictionary } from '@ngrx/entity';
+import { Store } from '@ngrx/store';
+import { RRule } from 'rrule';
+import { combineLatest } from 'rxjs';
+import { filter, map } from 'rxjs/operators';
+import { BusinessPerformanceApiService } from '@app/shared/services/api';
+import { saveAs } from 'file-saver';
 
 @UntilDestroy()
 @Component({
@@ -27,9 +34,13 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./buha-review.component.scss'],
 })
 export class BuhaReviewComponent implements OnInit {
-  displayedAccountCategories: Array<TotalsDescriptor>;
+  displayedAccountCategoriesGuv: Array<TotalsDescriptor>;
 
-  accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+  displayedAccountCategoriesBalance: Array<TotalsDescriptor>;
+
+  accountCategoriesGuv: Dictionary<Array<TotalsDescriptor>> = {};
+
+  accountCategoriesBalance: Dictionary<Array<TotalsDescriptor>> = {};
 
   accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
 
@@ -58,14 +69,30 @@ export class BuhaReviewComponent implements OnInit {
 
   subscribedToRefObject: number[] = [];
 
+  public routesList = routesList;
+
+  public buhaAccountTypes = BuhaAccountTypes;
+
+  public bpaData = signal<BpaMonths[]>([]);
+
+  get activeRouteParam(): string {
+    return this.activatedRoute.snapshot.paramMap.get('accountType');
+  }
+
   constructor(
     private store: Store<State>,
     private utilsService: UtilsService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router,
+    private bpaGraphqlService: BpaGraphqlService,
+    private businessPerformanceApiService: BusinessPerformanceApiService,
   ) {
     this.calculateDatesRange();
   }
 
   ngOnInit(): void {
+    this.fetchDataOnRouteChange();
+
     const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
@@ -79,6 +106,21 @@ export class BuhaReviewComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         this.isLoading = result;
+      });
+  }
+
+  private fetchDataOnRouteChange(): void {
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        filter((event) => event instanceof NavigationEnd),
+      )
+      .subscribe(() => {
+        if (this.activeRouteParam === routesList.bpa) {
+          this.fetchBpaData();
+        } else {
+          this.createDatesList();
+        }
       });
   }
 
@@ -108,17 +150,65 @@ export class BuhaReviewComponent implements OnInit {
     datesArray[datesArray.length - 1].endDate = this.utilsService.dateToISODate(this.endDate);
 
     this.datesList = datesArray;
-    this.fetchTotalsForDateList();
+
+    if (this.activeRouteParam === routesList.bpa) {
+      this.fetchBpaData();
+    } else {
+      this.fetchTotalsForDateList();
+    }
+  }
+
+  private fetchBpaData(): void {
+    this.bpaGraphqlService
+      .getBpa(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: (value) => {
+          this.bpaData.set(value);
+        },
+        error: () => {
+          this.bpaData.set([]);
+        },
+      });
   }
 
   fetchTotalsForDateList(): void {
     const queueObject = {
       ...this.datesRange,
       refObjectId: this.selectedRefObjectId,
+      accountType: this.getActiveAccountTypeForDataFetching(),
     };
 
-    this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
-    this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
+    if (this.activeRouteParam === routesList.guv || this.activeRouteParam === routesList.balanceSheet) {
+      this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
+    } else {
+      this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
+    }
+  }
+
+  private getActiveAccountTypeForDataFetching(): string {
+    if (this.activeRouteParam === routesList.balanceSheet) {
+      return BuhaAccountTypes.GUV.toUpperCase();
+    }
+
+    return (
+      this.activatedRoute.snapshot.paramMap.get('accountType')?.toUpperCase() ||
+      this.buhaAccountTypes.SUSA.toUpperCase()
+    );
+  }
+
+  private setAccountCategoriesValues(data: TotalsDescriptor[], refObjectId: number): void {
+    const accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+    accountCategories[refObjectId] = data.map((item) => ({
+      ...item,
+      displayName: item.categoryName,
+    }));
+    this.accountCategoriesGuv[refObjectId] = accountCategories[refObjectId].filter(
+      (account) => account.categoryName.toLowerCase() === BuhaAccountTypes.GUV.toLowerCase(),
+    );
+    this.accountCategoriesBalance[refObjectId] = accountCategories[refObjectId].filter(
+      (account) => account.categoryName.toLowerCase() !== BuhaAccountTypes.GUV.toLowerCase(),
+    );
   }
 
   private calculateDatesRange() {
@@ -156,10 +246,7 @@ export class BuhaReviewComponent implements OnInit {
         .pipe(filter((x) => !!x))
         .subscribe((data) => {
           this.utilsService.sortCategoryAccounts(data);
-          this.accountCategories[refObjectId] = data.map((item) => ({
-            ...item,
-            displayName: item.categoryName,
-          }));
+          this.setAccountCategoriesValues(data, refObjectId);
         });
 
       this.store
@@ -175,5 +262,14 @@ export class BuhaReviewComponent implements OnInit {
           }));
         });
     }
+  }
+
+  download(b: boolean) {
+    this.businessPerformanceApiService
+      .downloadBWAPDF(this.selectedRefObjectId, this.activeYear)
+      .subscribe((data) => {
+        const fileName = data.headers.get('content-disposition').split('filename=')[1];
+        saveAs(data.body, fileName);
+      });
   }
 }

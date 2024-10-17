@@ -20,9 +20,14 @@ const routes: Routes = [
         data: { titleKey: 'navigation.manualBooking' },
       },
       {
-        path: routesList.susa,
+        path: `${routesList.susa}/:accountType`,
         component: BuhaReviewComponent,
-        data: { titleKey: 'navigation.susa' },
+        data: { titleKey: 'navigation.buhaReview' },
+      },
+      {
+        path: routesList.susa,
+        pathMatch: 'full',
+        redirectTo: `${routesList.susa}/${routesList.susa}`,
       },
       {
         path: routesList.bookingsReview,

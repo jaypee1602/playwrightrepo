@@ -79,9 +79,11 @@ export class CategoriesTreeComponent implements OnInit {
     counter = 0;
     this.localAccountCategories = this.augmentTotalDescriptors(totals);
     this.flatList = this.flattenTotalDescriptors(this.localAccountCategories);
-    this.markTopNodesAsDisplayed();
+    this.markTopNodesAsDisplayed(true);
     this.updateDisplayedList();
     this.dataSource.data = this.localAccountCategories;
+    this.treeControl.dataNodes = this.localAccountCategories;
+    this.treeControl.expandAll();
   }
 
   private updateDisplayedList() {
@@ -147,9 +149,15 @@ export class CategoriesTreeComponent implements OnInit {
     }, []);
   }
 
-  private markTopNodesAsDisplayed() {
-    this.localAccountCategories.forEach((item) => {
-      this.flatList.find((total) => total.value === item.value).displayed = true;
-    });
+  private markTopNodesAsDisplayed(displayAll = false) {
+    if (displayAll) {
+      this.flatList = this.flatList.map((item) => {
+        return { ...item, displayed: true };
+      });
+    } else {
+      this.localAccountCategories.forEach((item) => {
+        this.flatList.find((total) => total.value === item.value).displayed = true;
+      });
+    }
   }
 }

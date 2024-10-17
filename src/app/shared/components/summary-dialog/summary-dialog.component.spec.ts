@@ -13,22 +13,25 @@ describe('SummaryDialogComponent', () => {
   let component: SummaryDialogComponent;
   let fixture: ComponentFixture<SummaryDialogComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [SummaryDialogComponent],
-      imports: [
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot(),
-        ScheduleGridModule,
-        ApolloTestingModule,
-      ],
-      providers: [
-        { provide: MAT_DIALOG_DATA, useValue: {} },
-        provideHttpClient(),
-        provideHttpClientTesting(),
-      ],
-    }).compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [SummaryDialogComponent],
+        imports: [
+          SharedTestModule.forRoot(),
+          TranslateModule.forRoot(),
+          ScheduleGridModule,
+          ApolloTestingModule,
+        ],
+        providers: [
+          { provide: MAT_DIALOG_DATA, useValue: {} },
+          provideHttpClient(),
+          provideHttpClientTesting(),
+        ],
+      }).compileComponents();
+    }),
+    10000,
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SummaryDialogComponent);

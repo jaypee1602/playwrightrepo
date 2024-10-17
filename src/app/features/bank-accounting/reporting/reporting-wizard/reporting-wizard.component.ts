@@ -5,7 +5,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { EditBookingDialogComponent } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.component';
 import { PageType } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
 import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
 import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
@@ -18,6 +17,7 @@ import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { filter, finalize } from 'rxjs';
+import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { ReportingAssetsComponent } from './reporting-assets/reporting-assets.component';
 import { ReportingCashComponent } from './reporting-cash/reporting-cash.component';
 import { ReportingDownloadPageComponent } from './reporting-download-page/reporting-download-page.component';
@@ -181,7 +181,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
   private fetchWealthReportForEdit(id: string): void {
     this.reportingGraphqlService.getWealthReport(id).subscribe((wealthReport) => {
       this.wealthReportForEdit.update(() => wealthReport);
-      this.selectedUnits.update(() => wealthReport.unitIds.map((unitId) => +unitId));
+      this.selectedUnits.update(() => wealthReport.unitIds?.map((unitId) => +unitId));
       this.reportTypeMultiple.update(() => this.wealthReportForEdit().multipleUnits);
     });
   }
@@ -237,13 +237,16 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
 
   private createOrUpdateReport(): void {
     const accountIds = [
-      ...this.reportingCashComponent.getSelecteIds(),
-      ...this.reportingSecuritiesComponent.getSelecteIds(),
-      ...this.reportingLiabilitiesComponent.getSelecteIds(),
+      ...this.reportingCashComponent.getSelectedIds(true),
+      ...this.reportingSecuritiesComponent.getSelectedIds(true),
+      ...this.reportingLiabilitiesComponent.getSelectedIds(true),
     ];
     const assetIds = [
-      ...this.reportingAssetsComponent.getSelecteIds(),
-      ...this.reportingRealEstateComponent.getSelecteIds(),
+      ...this.reportingAssetsComponent.getSelectedIds(),
+      ...this.reportingRealEstateComponent.getSelectedIds(),
+      ...this.reportingCashComponent.getSelectedIds(false),
+      ...this.reportingSecuritiesComponent.getSelectedIds(false),
+      ...this.reportingLiabilitiesComponent.getSelectedIds(false),
     ];
 
     const unitIds = [...new Set(this.selectedUnits())];

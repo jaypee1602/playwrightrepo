@@ -141,7 +141,7 @@ export class ReportingUnitsComponent implements OnInit {
   }
 
   private getChildrenFor(data: RefObject[], id: number): RefObject[] {
-    return data.filter((unit) => unit.parentIds.includes(id));
+    return data?.filter((unit) => unit.parentIds.includes(id));
   }
 
   private buildLevelMap(
