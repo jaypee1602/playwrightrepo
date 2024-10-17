@@ -70,6 +70,7 @@ export const environment = {
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
+      businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
     };
   },
   keycloak: {
