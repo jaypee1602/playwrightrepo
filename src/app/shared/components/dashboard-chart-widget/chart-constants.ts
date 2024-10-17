@@ -150,9 +150,6 @@ export const ALL_DEPOT_CHART = {
   ...GENERAL_TIMELINE_CHART_OPTIONS,
   elements: {
     ...GENERAL_TIMELINE_CHART_OPTIONS.elements,
-    point: {
-      radius: 0,
-    },
     plugins: {
       tooltip: {},
       legend: {

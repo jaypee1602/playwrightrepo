@@ -99,6 +99,7 @@ export class DepotChartComponent implements OnInit {
               .map((item) => item.value),
             tension: 0,
             borderColor: depot.color,
+            pointBackgroundColor: depot.color,
           };
         }),
       };
