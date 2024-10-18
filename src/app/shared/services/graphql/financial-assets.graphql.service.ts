@@ -151,8 +151,8 @@ export class FinancialAssetsGraphqlService {
 
   public createCompanyFinancialAsset(
     asset: CompanyFinancialAsset,
-  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>> {
-    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>({
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>>({
       mutation: CREATE_FINANCIAL_ASSET_COMPANY,
       variables: { input: asset },
     });
@@ -222,7 +222,7 @@ export class FinancialAssetsGraphqlService {
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       return AssetCategoryEnum.RETIREMENT_PROVISION;
     }
-    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.COMPANY) {
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
       return AssetCategoryEnum.COMPANY;
     }
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.REAL_ESTATE) {
