@@ -83,7 +83,7 @@ export enum FinancialAssetLanguageEnum {
   INVESTMENT_ACCOUNT = 'financialAssets.investmentAccount',
   CRYPTO_CURRENCY = 'financialAssets.cryptoCurrency',
   RETIREMENT_PROVISION = 'financialAssets.retirementProvision',
-  COMPANY = 'financialAssets.company',
+  PRIVATE_EQUITY = 'financialAssets.company',
 }
 
 export interface FinancialAssetsBatchIds {

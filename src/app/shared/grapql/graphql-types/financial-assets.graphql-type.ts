@@ -14,7 +14,7 @@ export enum AssetCategoryEnum {
   INSTITUTIONAL = 'institutional',
   CRYPTO_CURRENCY = 'crypto',
   RETIREMENT_PROVISION = 'retirement_provision',
-  COMPANY = 'company',
+  PRIVATE_EQUITY = 'private_equity',
 }
 
 export type AssetCategory =
@@ -23,7 +23,7 @@ export type AssetCategory =
   | AssetCategoryEnum.INSTITUTIONAL
   | AssetCategoryEnum.CRYPTO_CURRENCY
   | AssetCategoryEnum.RETIREMENT_PROVISION
-  | AssetCategoryEnum.COMPANY;
+  | AssetCategoryEnum.PRIVATE_EQUITY;
 
 export interface PageContext {
   pageSize: number;

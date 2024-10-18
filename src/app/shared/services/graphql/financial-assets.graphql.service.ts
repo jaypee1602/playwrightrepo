@@ -223,7 +223,7 @@ export class FinancialAssetsGraphqlService {
       return AssetCategoryEnum.RETIREMENT_PROVISION;
     }
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
-      return AssetCategoryEnum.COMPANY;
+      return AssetCategoryEnum.PRIVATE_EQUITY;
     }
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.REAL_ESTATE) {
       return AssetCategoryEnum.REAL_ESTATE;
