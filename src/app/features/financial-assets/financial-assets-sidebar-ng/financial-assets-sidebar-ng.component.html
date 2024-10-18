@@ -80,7 +80,7 @@
                     </mat-form-field>
                     @if (
                         assetCategory() === assetCategoryEnum.STANDARD ||
-                        assetCategory() === assetCategoryEnum.COMPANY ||
+                        assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
                         assetCategory() === assetCategoryEnum.REAL_ESTATE
                     ) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
@@ -119,13 +119,13 @@
                         assetCategory() === assetCategoryEnum.REAL_ESTATE ||
                         assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
                         assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
-                        assetCategory() === assetCategoryEnum.COMPANY
+                        assetCategory() === assetCategoryEnum.PRIVATE_EQUITY
                     ) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                             <mat-label>
                                 @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
                                     <span translate>financialAssets.investedAmount</span>
-                                } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+                                } @else if (assetCategory() === assetCategoryEnum.PRIVATE_EQUITY) {
                                     <span translate>financialAssets.capitalAmount</span>
                                 } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
                                     <span translate>financialAssets.sumOfPayments</span>
@@ -134,7 +134,7 @@
                                 }
                                 <span>*</span>
                             </mat-label>
-                            <input matInput 
+                            <input matInput
                             formControlName="acquisitionValue"
                             doNumberFormatter
                             [locale]="currentLocale()"
@@ -163,7 +163,7 @@
                                 <mat-label><span translate>financialAssets.repurchaseValue</span></mat-label>
                                 <input matInput formControlName="repurchaseValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
-                        } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+                        } @else if (assetCategory() === assetCategoryEnum.PRIVATE_EQUITY) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                                 <mat-label><span translate>financialAssets.shares</span></mat-label>
                                 <input matInput formControlName="shares">
@@ -176,7 +176,7 @@
                         <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
                             <mat-label>
                                 @if(assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
-                                assetCategory() === assetCategoryEnum.COMPANY) {
+                                assetCategory() === assetCategoryEnum.PRIVATE_EQUITY) {
                                     <span translate>financialAssets.startDate</span>
                                 } @else {
                                     <span translate>financialAssets.purchaseDate</span>
@@ -455,7 +455,7 @@
                                 <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
                             </div>
                         </div>
-                    } @else if (assetCategory() === assetCategoryEnum.COMPANY) {
+                    } @else if (assetCategory() === assetCategoryEnum.PRIVATE_EQUITY) {
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>

@@ -478,8 +478,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.assetCategory.set(AssetCategoryEnum.CRYPTO_CURRENCY);
     } else if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
-    } else if (type === FinancialAssetTypeEnum.COMPANY) {
-      this.assetCategory.set(AssetCategoryEnum.COMPANY);
+    } else if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
+      this.assetCategory.set(AssetCategoryEnum.PRIVATE_EQUITY);
     } else if (type === FinancialAssetTypeEnum.REAL_ESTATE) {
       this.assetCategory.set(AssetCategoryEnum.REAL_ESTATE);
     } else {
@@ -502,8 +502,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.assetCategory.set(AssetCategoryEnum.CRYPTO_CURRENCY);
     } else if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
-    } else if (type === FinancialAssetTypeEnum.COMPANY) {
-      this.assetCategory.set(AssetCategoryEnum.COMPANY);
+    } else if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
+      this.assetCategory.set(AssetCategoryEnum.PRIVATE_EQUITY);
     } else {
       this.assetCategory.set(AssetCategoryEnum.STANDARD);
     }
@@ -941,7 +941,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             this.handleCreateSuccess(res),
           error: (err) => console.error('Error in createRealEstateFinancialAsset:', err),
         });
-    } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
+    } else if (this.assetCategory() === AssetCategoryEnum.PRIVATE_EQUITY) {
       this.financialAssetQuery
         .createCompanyFinancialAsset(this.transformFormToCompanyFinancialAsset())
         .subscribe({
@@ -1014,8 +1014,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       case FinancialAssetTypeEnum.INVESTMENT_ACCOUNT:
         savedAsset = res.data.createFinancialAssetInvestmentAccount;
         break;
-      case FinancialAssetTypeEnum.COMPANY:
-        savedAsset = res.data.createFinancialAssetCompany;
+      case FinancialAssetTypeEnum.PRIVATE_EQUITY:
+        savedAsset = res.data.createFinancialAssetPrivateEquity;
         break;
       case FinancialAssetTypeEnum.RETIREMENT_PROVISION:
         savedAsset = res.data.createFinancialAssetRetirementProvision;
@@ -1081,8 +1081,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         this.assetCategory.set(AssetCategoryEnum.CRYPTO_CURRENCY);
       } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.RETIREMENT_PROVISION) {
         this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
-      } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.COMPANY) {
-        this.assetCategory.set(AssetCategoryEnum.COMPANY);
+      } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.PRIVATE_EQUITY) {
+        this.assetCategory.set(AssetCategoryEnum.PRIVATE_EQUITY);
       } else if (this.selectedAsset().assetCategory === AssetCategoryEnum.REAL_ESTATE) {
         this.assetCategory.set(AssetCategoryEnum.REAL_ESTATE);
       } else {
@@ -1162,7 +1162,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           notes: new FormControl(null),
         }),
       );
-    } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
+    } else if (this.assetCategory() === AssetCategoryEnum.PRIVATE_EQUITY) {
       this.financialAssetsForm.set(
         this.fb.group({
           unitId: new FormControl(null, Validators.required),
@@ -1396,7 +1396,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.repurchaseValue)
           : null,
       } as RetirementProvisionFinancialAssetUpdateInput;
-    } else if (this.assetCategory() === AssetCategoryEnum.COMPANY) {
+    } else if (this.assetCategory() === AssetCategoryEnum.PRIVATE_EQUITY) {
       asset = {
         id: this.selectedAsset().id.toString(),
         unitId: this.financialAssetsForm().value.unitId.toString(),

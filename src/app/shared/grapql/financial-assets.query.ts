@@ -481,11 +481,11 @@ export const CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT: TypedDocumentNode<
 `;
 
 export const CREATE_FINANCIAL_ASSET_COMPANY: TypedDocumentNode<
-  FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>,
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>,
   { input: CompanyFinancialAsset }
 > = gql`
-  mutation createFinancialAssetCompany($input: FinancialAssetCompanyCreateInput!) {
-    createFinancialAssetCompany(input: $input) {
+  mutation createFinancialAssetPrivateEquity($input: FinancialAssetPrivateEquityCreateInput!) {
+    createFinancialAssetPrivateEquity(input: $input) {
       id
       type
       name

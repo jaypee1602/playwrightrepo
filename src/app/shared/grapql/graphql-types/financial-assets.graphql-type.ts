@@ -14,7 +14,7 @@ export enum AssetCategoryEnum {
   INSTITUTIONAL = 'institutional',
   CRYPTO_CURRENCY = 'crypto',
   RETIREMENT_PROVISION = 'retirement_provision',
-  COMPANY = 'company',
+  PRIVATE_EQUITY = 'private_equity',
 }
 
 export type AssetCategory =
@@ -23,7 +23,7 @@ export type AssetCategory =
   | AssetCategoryEnum.INSTITUTIONAL
   | AssetCategoryEnum.CRYPTO_CURRENCY
   | AssetCategoryEnum.RETIREMENT_PROVISION
-  | AssetCategoryEnum.COMPANY;
+  | AssetCategoryEnum.PRIVATE_EQUITY;
 
 export interface PageContext {
   pageSize: number;
@@ -185,7 +185,7 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: 'createFinancialAssetInvestmentAccount';
   [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: 'createFinancialAssetCryptoCurrency';
   [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: 'createFinancialAssetRetirementProvision';
-  [FinancialAssetTypeEnum.COMPANY]: 'createFinancialAssetCompany';
+  [FinancialAssetTypeEnum.PRIVATE_EQUITY]: 'createFinancialAssetPrivateEquity';
 };
 
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {
