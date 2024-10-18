@@ -68,7 +68,7 @@ export type FinancialAssetType =
   | 'INVESTMENT_ACCOUNT'
   | 'CRYPTO_CURRENCY'
   | 'RETIREMENT_PROVISION'
-  | 'COMPANY';
+  | 'PRIVATE_EQUITY';
 
 export enum FinancialAssetLanguageEnum {
   VEHICLE = 'financialAssets.vehicle',
