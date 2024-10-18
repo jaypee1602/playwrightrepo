@@ -478,7 +478,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.assetCategory.set(AssetCategoryEnum.CRYPTO_CURRENCY);
     } else if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
-    } else if (type === FinancialAssetTypeEnum.COMPANY) {
+    } else if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
       this.assetCategory.set(AssetCategoryEnum.COMPANY);
     } else if (type === FinancialAssetTypeEnum.REAL_ESTATE) {
       this.assetCategory.set(AssetCategoryEnum.REAL_ESTATE);
@@ -502,7 +502,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       this.assetCategory.set(AssetCategoryEnum.CRYPTO_CURRENCY);
     } else if (type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       this.assetCategory.set(AssetCategoryEnum.RETIREMENT_PROVISION);
-    } else if (type === FinancialAssetTypeEnum.COMPANY) {
+    } else if (type === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
       this.assetCategory.set(AssetCategoryEnum.COMPANY);
     } else {
       this.assetCategory.set(AssetCategoryEnum.STANDARD);
@@ -1014,8 +1014,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       case FinancialAssetTypeEnum.INVESTMENT_ACCOUNT:
         savedAsset = res.data.createFinancialAssetInvestmentAccount;
         break;
-      case FinancialAssetTypeEnum.COMPANY:
-        savedAsset = res.data.createFinancialAssetCompany;
+      case FinancialAssetTypeEnum.PRIVATE_EQUITY:
+        savedAsset = res.data.createFinancialAssetPrivateEquity;
         break;
       case FinancialAssetTypeEnum.RETIREMENT_PROVISION:
         savedAsset = res.data.createFinancialAssetRetirementProvision;

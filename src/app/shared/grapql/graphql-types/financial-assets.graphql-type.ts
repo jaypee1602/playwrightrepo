@@ -185,7 +185,7 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: 'createFinancialAssetInvestmentAccount';
   [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: 'createFinancialAssetCryptoCurrency';
   [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: 'createFinancialAssetRetirementProvision';
-  [FinancialAssetTypeEnum.COMPANY]: 'createFinancialAssetCompany';
+  [FinancialAssetTypeEnum.PRIVATE_EQUITY]: 'createFinancialAssetPrivateEquity';
 };
 
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {
