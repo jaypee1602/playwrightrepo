@@ -17,7 +17,7 @@
         <h3>{{ _financialAsset.name }}</h3>
         @if (
           assetCategory() === assetCategoryEnum.STANDARD ||
-          assetCategory() === assetCategoryEnum.COMPANY ||
+          assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
           assetCategory() === assetCategoryEnum.REAL_ESTATE
         ) {
           <h5>
@@ -69,7 +69,7 @@
     @if (
       assetCategory() === assetCategoryEnum.STANDARD ||
       assetCategory() === assetCategoryEnum.REAL_ESTATE ||
-      assetCategory() === assetCategoryEnum.COMPANY ||
+      assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
       assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
       assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY
     ) {
@@ -80,7 +80,7 @@
       }
       <div class="values">
         @if (
-          assetCategory() === assetCategoryEnum.COMPANY ||
+          assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
           assetCategory() === assetCategoryEnum.STANDARD ||
           assetCategory() === assetCategoryEnum.REAL_ESTATE
         ) {
@@ -151,7 +151,7 @@
 
   @if (
     assetCategory() === assetCategoryEnum.STANDARD ||
-    assetCategory() === assetCategoryEnum.COMPANY ||
+    assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
     assetCategory() === assetCategoryEnum.REAL_ESTATE ||
     assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
   ) {
@@ -161,7 +161,7 @@
           {{
             assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
               ? 'financialAssets.maturityBenefit'
-              : assetCategory() === assetCategoryEnum.COMPANY
+              : assetCategory() === assetCategoryEnum.PRIVATE_EQUITY
                 ? 'financialAssets.capitalAmount'
                 : 'financialAssets.purchasePrice'
           }}

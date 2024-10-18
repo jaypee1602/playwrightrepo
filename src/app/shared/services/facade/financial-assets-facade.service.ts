@@ -87,7 +87,7 @@ export class FinancialAssetsFacadeService {
     {
       type: FinancialAssetTypeEnum.PRIVATE_EQUITY,
       image: `assets/images/financial-assets/${FinancialAssetTypeEnum.PRIVATE_EQUITY}.svg`,
-      label: this.translateService.instant(FinancialAssetLanguageEnum.COMPANY),
+      label: this.translateService.instant(FinancialAssetLanguageEnum.PRIVATE_EQUITY),
     },
     {
       type: FinancialAssetTypeEnum.OTHER,
