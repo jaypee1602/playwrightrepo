@@ -13,7 +13,7 @@
         {{depot.changes.changesValue | localizedCurrency: depot.currency}}</span>
       <span [ngClass]="{'negative-amount': depot.changes.changesPercentage < 0,
                             'zero-amount': depot.changes.changesPercentage === 0}">
-         {{(depot.changes.changesPercentage * 100).toFixed(0)}}%</span>
+         {{(depot.changes.changesPercentage * 100)?.toFixed(0)}}%</span>
     </div>
   </li>
   }
@@ -35,7 +35,7 @@
           {{securities.profitOrLossValue | localizedCurrency: securities.quoteCurrency}}</span>
         <span  [ngClass]="{'negative-amount': securities.profitOrLossPercentage < 0,
                                'zero-amount': securities.profitOrLossPercentage === 0}">
-          {{(securities.profitOrLossPercentage * 100).toFixed(0)}}%</span>
+          {{(securities.profitOrLossPercentage * 100)?.toFixed(0)}}%</span>
       </div>
     </li>
   }
