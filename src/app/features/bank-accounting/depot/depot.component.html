@@ -11,7 +11,7 @@
         </li>
         @for (depot of depots(); track depot.id) {
           <li (click)="changeTab(depot.id)" [ngClass]="{ active: activeTab === depot.id }">
-            <span>{{ depot.name }}</span>
+            <span>{{ depot.aliasName || depot.name }}</span>
           </li>
         }
       </ul>
