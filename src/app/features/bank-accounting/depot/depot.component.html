@@ -36,16 +36,16 @@
                 <p translate>views.depot.change</p>
                 <span class="profit-loss"
                       *ngIf="!activeTab"
-                      [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue().toFixed(2) < 0,
+                      [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue()?.toFixed(2) < 0,
                                  'zero-amount': totalBankAccountsProfitOrLossValue() === 0}">
-                  {{Number(totalBankAccountsProfitOrLossValue().toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
-                  ({{totalBankAccountsProfitOrLossPercentage().toFixed(0)}}%)</span>
+                  {{Number(totalBankAccountsProfitOrLossValue()?.toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
+                  ({{totalBankAccountsProfitOrLossPercentage()?.toFixed(0)}}%)</span>
                 <span class="profit-loss"
                       *ngIf="activeTab"
-                      [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue().toFixed(2) < 0,
+                      [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue()?.toFixed(2) < 0,
                                  'zero-amount': totalSecuritiesProfitOrLossPercentage() === 0}">
-                  {{Number(totalSecuritiesProfitOrLossValue().toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
-                  ({{totalSecuritiesProfitOrLossPercentage().toFixed(0)}}%)</span>
+                  {{Number(totalSecuritiesProfitOrLossValue()?.toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
+                  ({{totalSecuritiesProfitOrLossPercentage()?.toFixed(0)}}%)</span>
               </div>
             </div>
             <do-depot-chart [selectedDepot]="activeTab"
