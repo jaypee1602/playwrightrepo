@@ -22,6 +22,8 @@ import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets
 export class DashboardComponent implements OnInit {
   public refObjects = signal<RefObject[]>([]);
 
+  public activeRoute = signal<string>('');
+
   public refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject<RefObject[]>([]);
 
   get isEditMode(): boolean {
@@ -37,7 +39,7 @@ export class DashboardComponent implements OnInit {
   }
 
   public showWealthWidgetsEditActions = computed(() => {
-    const isGeneralTab = !this.activatedRoute.snapshot.firstChild.paramMap.get('id');
+    const isGeneralTab = this.activeRoute().endsWith('/dashboard');
     return isGeneralTab && this.refObjects().length > 0;
   });
 
@@ -59,6 +61,7 @@ export class DashboardComponent implements OnInit {
 
   public ngOnInit(): void {
     this.loadRefObjects();
+    this.activeRoute.set(this.router.url);
     this.batchTotalAmountAccounts(this.refObjects());
     this.store.dispatch(MyUserActions.MyUserSettingsLoad());
     this.subscribeToRouteChanges();
@@ -131,6 +134,7 @@ export class DashboardComponent implements OnInit {
       .subscribe((params: Params) => {
         const id = +params.id;
         this.fetchFinancialAssets(id);
+        this.activeRoute.set(this.router.url);
       });
   }
 
