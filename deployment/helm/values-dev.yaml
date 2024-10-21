@@ -43,8 +43,7 @@ envVars:
   BACKEND_API_VERSION: api/v1
   BACKEND_API_VERSION_V2: api/v2
   BACKEND_WS_BASE_NAME: wss://b
-  TELEMETRY_URL: 'https://telemetry.stag.do24.eu/collect' # FIXME: for testing only
-  # TELEMETRY_URL: ""  # TODO: frontend needs to disable faro if that's empty
+  TELEMETRY_URL: ''
 
 service:
   type: NodePort
