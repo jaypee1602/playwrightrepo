@@ -6,4 +6,5 @@
 - fix: transaction assign is broken for unit type PERSON [WEB-906]
 - fix: positions are not updated if positions are empty [WEB-946]
 - dependency: package updates [npm_3.45.1]
+- fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
 - fix: input fields that should not allow negative values allow negative values [WEB-932]
