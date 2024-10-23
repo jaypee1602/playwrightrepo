@@ -43,7 +43,7 @@
     "@ngrx/store": "^18.1.0",
     "@ngrx/store-devtools": "^18.1.0",
     "@ngx-translate/core": "^15.0.0",
-    "@stomp/rx-stomp": "^2.0.0",
+    "@stomp/rx-stomp": "^1.2.0",
     "@stomp/stompjs": "^7.0.0",
     "angular-oauth2-oidc": "^17.0.2",
     "angular-resizable-element": "^7.0.2",
@@ -73,7 +73,7 @@
     "rrule": "^2.8.1",
     "rxjs": "^7.8.1",
     "tslib": "^2.8.0",
-    "uuid": "^10.0.0",
+    "uuid": "^9.0.0",
     "zone.js": "^0.14.7"
   },
   "devDependencies": {
