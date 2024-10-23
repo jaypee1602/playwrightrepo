@@ -62,7 +62,7 @@ export class FinancialAssetsWrapperComponent implements OnInit {
     financialAssets: FinancialAssetConnection;
   }> {
     return this.financialAssetsGqlService.getFinancialAssetsQueryRef({
-      unitId: null,
+      unitId: +this.route.snapshot.paramMap.get('id') || null,
       archived: false,
       orderBy: 'ID',
       pageContext: {
