@@ -39,21 +39,6 @@ export class ThousandSeparatorDirective {
     valueInput.setSelectionRange(position, position);
   }
 
-  private formatValues(value: string): string {
-    // Remove any non-numeric characters except for the decimal point
-    const numericValue = value.replace(/[^0-9.]/g, '');
-
-    // Convert the string to a number
-    const numberValue = parseFloat(numericValue);
-
-    // Format the number with thousands separators
-    if (!isNaN(numberValue)) {
-      return new Intl.NumberFormat(this.locale()).format(numberValue);
-    }
-
-    return '';
-  }
-
   private formatValue(value: string): string {
     let numericValue = value;
     if (!numericValue) {
