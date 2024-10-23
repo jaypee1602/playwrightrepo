@@ -39,7 +39,6 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               </mat-label>
             </label>
             <mat-select
-              aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
               aria-haspopup="listbox"
@@ -246,7 +245,6 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               </mat-label>
             </label>
             <mat-select
-              aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
               aria-haspopup="listbox"
