@@ -72,6 +72,8 @@ import { FileUploadModule } from '@app/shared/components/file-upload/file-upload
 import { HttpClient } from '@angular/common/http';
 import { MutationResult } from 'apollo-angular';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { NoNegativeDirective } from '@app/shared/directives/input-transformation/no-negative.directive';
+import { ThousandSeparatorDirective } from '@app/shared/directives/input-transformation/thousand-separator.directive';
 import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
 import {
   CancelAssetUpdateAction,
@@ -103,6 +105,8 @@ export enum FinAssetSidebarField {
     ImageCropperComponent,
     PipesModule,
     NumberFormatterDirective,
+    NoNegativeDirective,
+    ThousandSeparatorDirective,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',
@@ -128,6 +132,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   @ViewChild('location', { static: false }) location: ElementRef;
 
   @ViewChildren(NumberFormatterDirective) numberFormatterDirectives!: QueryList<NumberFormatterDirective>;
+
+  @ViewChildren(ThousandSeparatorDirective)
+  thousandSeparatorDirectives!: QueryList<ThousandSeparatorDirective>;
 
   public assetTypeEnum = FinancialAssetTypeEnum; // For use in template
 
@@ -1445,6 +1452,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
       if (this.numberFormatterDirectives) {
         this.numberFormatterDirectives.forEach((directive) => {
+          directive.transformValue();
+        });
+      }
+      if (this.thousandSeparatorDirectives) {
+        this.thousandSeparatorDirectives.forEach((directive) => {
           directive.transformValue();
         });
       }
