@@ -15,7 +15,7 @@ export class TasksNotificationsComponent {
 
   @Input() showNotificationBadge: boolean;
 
-  @Output() toggle = new EventEmitter();
+  @Output() toggleTask = new EventEmitter();
 
   get warningTasks(): boolean {
     return this.tasksNotificationsService.warningTasks;
