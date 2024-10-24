@@ -1451,7 +1451,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
       if (this.numberFormatterDirectives) {
         this.numberFormatterDirectives.forEach((directive) => {
-          directive.transformValue();
+          directive.transformAndSetValue();
         });
       }
       this.financialAssetsForm().get('type').setValue(this.selectedAsset().type);
@@ -1513,7 +1513,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     });
   }
 
-  deleteImage() {
+  public deleteImage() {
     if (this.profilePicture && !this.selectedAsset()?.id) {
       this.clearProfilePicture();
     }
@@ -1533,6 +1533,28 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             this.financialAssetsForm().markAsDirty();
           }
         });
+    }
+  }
+
+  public onAcquisitionValueChange(): void {
+    if (this.createAssetMode()) {
+      if ((this.selectedAssetType()?.type !== FinancialAssetTypeEnum.RETIREMENT_PROVISION) && (this.financialAssetsForm().get('marketValue').value === '' || this.financialAssetsForm().get('marketValue').value === null)) {
+        const newValue = this.financialAssetsForm().get('acquisitionValue').value;
+        this.financialAssetsForm().get('marketValue').patchValue(newValue);
+        this.numberFormatterDirectives.forEach((directive) => {
+          if (directive.getAttachedFormName() === 'marketValue') {
+            directive.transformAndSetValue();
+          }
+        });
+      } else if ((this.selectedAssetType()?.type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) && (this.financialAssetsForm().get('maturityBenefit').value === '' || this.financialAssetsForm().get('maturityBenefit').value === null)) {
+        const newValue = this.financialAssetsForm().get('acquisitionValue').value;
+        this.financialAssetsForm().get('maturityBenefit').patchValue(newValue);
+        this.numberFormatterDirectives.forEach((directive) => {
+          if (directive.getAttachedFormName() === 'maturityBenefit') {
+            directive.transformAndSetValue();
+          }
+        });
+      }
     }
   }
 }

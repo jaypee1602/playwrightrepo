@@ -25,15 +25,9 @@ export class NumberFormatterDirective {
     private attachedForm: NgControl,
   ) {}
 
-  public transformValue() {
-    // Swap commas with temporary placeholders to prevent overwriting
-    let transformedValue = this.el.nativeElement.value;
-    if (this.locale().includes('en')) {
-      transformedValue = transformedValue.replace(/,/g, '.');
-    } else {
-      transformedValue = transformedValue.replace(/\./g, ',');
-    }
-    this.attachedForm.control.setValue(this.formatCurrency(transformedValue, true));
+  public transformAndSetValue() {
+    const value = this.el.nativeElement.value;
+    this.attachedForm.control.setValue(this.formatCurrency(value, true));
   }
 
   @HostListener('input', ['$event'])
@@ -68,6 +62,10 @@ export class NumberFormatterDirective {
     if (this.el.nativeElement.value) {
       this.formatValue();
     }
+  }
+
+  public getAttachedFormName(): string {
+    return this.attachedForm.name as string;
   }
 
   private formatValue() {

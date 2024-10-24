@@ -136,6 +136,7 @@
                             </mat-label>
                             <input matInput
                             formControlName="acquisitionValue"
+                            (change)="onAcquisitionValueChange()"
                             doNumberFormatter
                             [locale]="currentLocale()"
                             type="text">
@@ -413,13 +414,13 @@
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.marketValueEur</span>
-                                <span>{{ (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount) | localizedCurrency:'EUR' }}</span>
+                                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.profit</span>
                                 <span>
                                     {{
-                                        (selectedAsset()?.tokenValue * selectedAsset()?.tokenAmount -
+                                        (selectedAsset()?.marketValue -
                                         selectedAsset()?.acquisitionValue) | localizedCurrency:'EUR'
                                     }}
                                 </span>
