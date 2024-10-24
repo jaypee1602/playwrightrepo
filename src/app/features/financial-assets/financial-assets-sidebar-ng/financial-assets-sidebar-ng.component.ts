@@ -1243,6 +1243,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
+      marketValue: this.financialAssetsForm().value.marketValue
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       maturityBenefit: this.financialAssetsForm().value.maturityBenefit
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.maturityBenefit)
@@ -1269,8 +1272,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       notes: this.financialAssetsForm().value.notes,
       numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
         ? this.languageService.transformNumberBasedOnLang(
-          this.financialAssetsForm().value.numberOfResidentialUnits,
-        )
+            this.financialAssetsForm().value.numberOfResidentialUnits,
+          )
         : null,
       yearOfConstruction: this.financialAssetsForm().value.yearOfConstruction
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.yearOfConstruction)
@@ -1309,6 +1312,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
+      marketValue: this.financialAssetsForm().value.marketValue
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       tokenAmount: this.financialAssetsForm().value.tokenAmount
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.tokenAmount)
         : null,
@@ -1348,13 +1354,13 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         notes: this.financialAssetsForm().value.notes,
         numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
           ? this.languageService.transformNumberBasedOnLang(
-            this.financialAssetsForm().value.numberOfResidentialUnits,
-          )
+              this.financialAssetsForm().value.numberOfResidentialUnits,
+            )
           : null,
         yearOfConstruction: this.financialAssetsForm().value.yearOfConstruction
           ? this.languageService.transformNumberBasedOnLang(
-            this.financialAssetsForm().value.yearOfConstruction,
-          )
+              this.financialAssetsForm().value.yearOfConstruction,
+            )
           : null,
         surfaceArea: this.financialAssetsForm().value.surfaceArea
           ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.surfaceArea)

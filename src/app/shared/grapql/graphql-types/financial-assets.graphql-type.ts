@@ -89,6 +89,7 @@ export interface CryptoCurrencyFinancialAsset {
   name: string;
   notes?: string;
   acquisitionValue: number;
+  marketValue?: number;
   acquisitionDate?: string;
   wallet?: string;
   tokenAmount?: number;
