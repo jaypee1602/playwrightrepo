@@ -1220,7 +1220,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       name: this.financialAssetsForm().value.name,
       marketValue: this.financialAssetsForm().value.marketValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
-        : null,
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
@@ -1250,6 +1250,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
+      marketValue: this.financialAssetsForm().value.marketValue
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       maturityBenefit: this.financialAssetsForm().value.maturityBenefit
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.maturityBenefit)
@@ -1268,7 +1271,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       location: this.financialAssetsForm().value.location,
       marketValue: this.financialAssetsForm().value.marketValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
-        : null,
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
@@ -1301,7 +1304,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       marketValue: this.financialAssetsForm().value.marketValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
-        : null,
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       location: this.financialAssetsForm().value.location,
       notes: this.financialAssetsForm().value.notes,
     };
@@ -1316,6 +1319,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
+      marketValue: this.financialAssetsForm().value.marketValue
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
+        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       tokenAmount: this.financialAssetsForm().value.tokenAmount
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.tokenAmount)
         : null,
