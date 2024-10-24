@@ -8,3 +8,4 @@
 - dependency: package updates [npm_3.45.1]
 - fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
 - fix: input fields that should not allow negative values allow negative values [WEB-932]
+- Prefill Market Value for Financial Assets Based on User Input [WEB-910]
