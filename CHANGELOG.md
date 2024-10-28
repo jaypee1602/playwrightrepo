@@ -14,6 +14,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.45.2] - 2024-10-28
+
+
 ## [3.45.1] - 2024-10-17
 ### Fixed
 - env file
