@@ -23,6 +23,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: transaction assign is broken for unit type PERSON [WEB-906]
 - fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
 
+### Dependency updates
+- update: npm packages [Dependency updates]
 
 ## [3.45.1] - 2024-10-17
 ### Fixed

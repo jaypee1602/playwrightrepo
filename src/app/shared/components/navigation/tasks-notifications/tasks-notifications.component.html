@@ -4,7 +4,7 @@
       mat-icon-button
       class="custom-bell-icon"
       [ngClass]="{'opened': isOpened, 'warning': warningTasks}"
-      (click)="isOpened = !isOpened; toggle.emit()"
+      (click)="isOpened = !isOpened; toggleTask.emit()"
       matBadge="15"
       matBadgeColor="warn"
     >

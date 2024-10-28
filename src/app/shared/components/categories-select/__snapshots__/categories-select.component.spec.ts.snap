@@ -55,7 +55,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
               class="mat-mdc-form-field-infix"
             >
               <mat-select
-                aria-autocomplete="none"
                 aria-disabled="false"
                 aria-expanded="false"
                 aria-haspopup="listbox"
@@ -181,7 +180,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
               class="mat-mdc-form-field-infix"
             >
               <mat-select
-                aria-autocomplete="none"
                 aria-disabled="false"
                 aria-expanded="false"
                 aria-haspopup="listbox"
