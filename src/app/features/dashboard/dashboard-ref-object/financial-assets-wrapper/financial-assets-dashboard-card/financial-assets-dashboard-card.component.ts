@@ -59,7 +59,7 @@ export class FinancialAssetsDashboardCardComponent {
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     } else if (
       (value.assetCategory === AssetCategoryEnum.STANDARD ||
-        value.assetCategory === AssetCategoryEnum.COMPANY ||
+        value.assetCategory === AssetCategoryEnum.PRIVATE_EQUITY ||
         value.assetCategory === AssetCategoryEnum.REAL_ESTATE) &&
       value.marketValue &&
       value.acquisitionValue
