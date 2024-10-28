@@ -15,6 +15,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.45.2] - 2024-10-28
+- fix: tabs on depot page should use aliasName if available [WEB-912]
+
 
 
 ## [3.45.1] - 2024-10-17
