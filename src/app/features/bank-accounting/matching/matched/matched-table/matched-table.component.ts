@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { PartnerService, UtilsService } from '@app/shared/services/local';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 
 @Component({
   selector: 'do-matched-table',
@@ -16,6 +17,10 @@ export class MatchedTableComponent implements OnInit {
   @Output() public deleteMatching = new EventEmitter<number>();
 
   @Output() public displaySummary = new EventEmitter<PaymentInstance>();
+
+  @Input() public pageInfo: PageInfo;
+
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
   public bankAccountType: PaymentAccountType;
 
@@ -59,4 +64,6 @@ export class MatchedTableComponent implements OnInit {
   public isNegativeAmount(informationUnitCategory) {
     return this.utilsService.isNegativeAmount(informationUnitCategory);
   }
+
+  protected readonly Number = Number;
 }

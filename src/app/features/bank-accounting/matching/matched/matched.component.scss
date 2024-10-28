@@ -1,3 +1,16 @@
+mat-tab-group {
+  margin-bottom: 32px;
+}
+::ng-deep {
+  .mat-tab-label {
+    height: 33px;
+  }
+  .mat-tab-label .mat-tab-label-content {
+    font-size: 14px;
+  }
+}
+
+
 .matched-wrapper {
   background-color: white;
   height: 100%;

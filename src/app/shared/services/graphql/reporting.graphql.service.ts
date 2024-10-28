@@ -6,7 +6,7 @@ import {
   WEALTH_REPORT,
   WEALTH_REPORT_URL,
   WEALTH_REPORTS,
-} from '@app/shared/grapql';
+} from '@app/shared/grapql/graphql-queries';
 import {
   WealthReport,
   WealthReportConnection,

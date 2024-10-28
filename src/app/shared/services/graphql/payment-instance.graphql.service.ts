@@ -3,7 +3,7 @@ import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/sha
 import {
   CHANGE_REVIEW_STATUS_MUTATION,
   PAYMENT_INSTANCES_QUERY,
-} from '@app/shared/grapql/payment-instances.query';
+} from '@app/shared/grapql/graphql-queries/payment-instances.query';
 import { InfoUnitStatusString } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
 
