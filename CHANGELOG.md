@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: transaction assign is broken for unit type PERSON [WEB-906]
 - fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
 - fix: input fields that should not allow negative values allow negative values [WEB-932]
+- fix: Dashboard - Tab order customization is buggy on production [WEB-945]
 
 
 ### Dependency updates
