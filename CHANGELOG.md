@@ -22,6 +22,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: typo "Gründungskapital" [WEB-964]
 - fix: transaction assign is broken for unit type PERSON [WEB-906]
 - fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
+- fix: input fields that should not allow negative values allow negative values [WEB-932]
+
 
 ### Dependency updates
 - update: npm packages [Dependency updates]
