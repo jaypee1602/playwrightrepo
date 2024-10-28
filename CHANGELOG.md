@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: positions are not updated if positions are empty [WEB-946]
 - fix: typo "Gründungskapital" [WEB-964]
 - fix: transaction assign is broken for unit type PERSON [WEB-906]
+- fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
 
 
 ## [3.45.1] - 2024-10-17
