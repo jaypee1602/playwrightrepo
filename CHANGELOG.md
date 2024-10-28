@@ -19,6 +19,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: tabs on depot page should use aliasName if available [WEB-912]
 - fix: fin assets: clean up financial asset types  [WEB-943]
 - fix: positions are not updated if positions are empty [WEB-946]
+- fix: typo "Gründungskapital" [WEB-964]
 
 
 ## [3.45.1] - 2024-10-17
