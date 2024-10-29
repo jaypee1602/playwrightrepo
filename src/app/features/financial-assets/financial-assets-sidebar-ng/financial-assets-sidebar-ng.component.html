@@ -148,11 +148,11 @@
                             </mat-form-field>
                         } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.tokenValue</span></mat-label>
+                                <mat-label><span translate>financialAssets.tokenValue</span><span>*</span></mat-label>
                                 <input matInput formControlName="tokenValue" doNumberFormatter [locale]="currentLocale()" type="text">
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-                                <mat-label><span translate>financialAssets.tokenAmount</span></mat-label>
+                                <mat-label><span translate>financialAssets.tokenAmount</span><span>*</span></mat-label>
                                 <input matInput formControlName="tokenAmount" id="tokenAmountInput">
                             </mat-form-field>
                         } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
