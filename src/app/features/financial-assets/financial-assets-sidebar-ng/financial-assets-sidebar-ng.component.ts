@@ -1150,8 +1150,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           wallet: new FormControl(''),
           acquisitionDate: new FormControl(null),
           acquisitionValue: new FormControl(null, Validators.required),
-          tokenAmount: new FormControl(null),
-          tokenValue: new FormControl(null),
+          tokenAmount: new FormControl(null, Validators.required),
+          tokenValue: new FormControl(null, Validators.required),
           notes: new FormControl(null),
         }),
       );
@@ -1319,9 +1319,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
-      marketValue: this.financialAssetsForm().value.marketValue
-        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
-        : this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue),
       tokenAmount: this.financialAssetsForm().value.tokenAmount
         ? this.languageService.transformNumberBasedOnLang(this.financialAssetsForm().value.tokenAmount)
         : null,
@@ -1458,6 +1455,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
       if (this.numberFormatterDirectives) {
         this.numberFormatterDirectives.forEach((directive) => {
+          directive.transformAndSetValue();
+        });
+      }
+      if (this.thousandSeparatorDirectives) {
+        this.thousandSeparatorDirectives.forEach((directive) => {
           directive.transformValue();
         });
       }
@@ -1525,7 +1527,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     });
   }
 
-  deleteImage() {
+  public deleteImage() {
     if (this.profilePicture && !this.selectedAsset()?.id) {
       this.clearProfilePicture();
     }
@@ -1545,6 +1547,36 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             this.financialAssetsForm().markAsDirty();
           }
         });
+    }
+  }
+
+  public onAcquisitionValueChange(): void {
+    if (this.createAssetMode()) {
+      if (
+        this.selectedAssetType()?.type !== FinancialAssetTypeEnum.RETIREMENT_PROVISION &&
+        (this.financialAssetsForm().get('marketValue').value === '' ||
+          this.financialAssetsForm().get('marketValue').value === null)
+      ) {
+        const newValue = this.financialAssetsForm().get('acquisitionValue').value;
+        this.financialAssetsForm().get('marketValue').patchValue(newValue);
+        this.numberFormatterDirectives.forEach((directive) => {
+          if (directive.getAttachedFormName() === 'marketValue') {
+            directive.transformAndSetValue();
+          }
+        });
+      } else if (
+        this.selectedAssetType()?.type === FinancialAssetTypeEnum.RETIREMENT_PROVISION &&
+        (this.financialAssetsForm().get('maturityBenefit').value === '' ||
+          this.financialAssetsForm().get('maturityBenefit').value === null)
+      ) {
+        const newValue = this.financialAssetsForm().get('acquisitionValue').value;
+        this.financialAssetsForm().get('maturityBenefit').patchValue(newValue);
+        this.numberFormatterDirectives.forEach((directive) => {
+          if (directive.getAttachedFormName() === 'maturityBenefit') {
+            directive.transformAndSetValue();
+          }
+        });
+      }
     }
   }
 }
