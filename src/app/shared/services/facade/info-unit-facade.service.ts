@@ -59,7 +59,6 @@ export class InfoUnitFacadeService {
             step,
             infoUnitId,
           },
-          queryParamsHandling: 'merge',
         });
       });
   }
