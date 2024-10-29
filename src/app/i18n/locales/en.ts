@@ -686,12 +686,15 @@ finances, and accounting straight away.`,
       },
       warnings: {
         permissionTitle:
-          'Attention! Your Commerzbank bank details could not be updated automatically. Please log in again to re-establish the connection.',
+          'Attention! Your Commerzbank bank details could not be updated automatically. ' +
+          'Please log in again to re-establish the connection.',
         permissionText:
-          'The next time you log in, activate the "Remember my PIN" checkbox to make future updates easier.',
+          'The next time you log in, activate the "Remember my PIN" checkbox to make future ' +
+          'updates easier.',
         expiredTitle: 'Update your bank account! Your access to Commerzbank has expired.',
         expiredText:
-          'Please log in again and update your bank to re-establish the connection and avoid data gaps that cannot be rectified later.',
+          'Please log in again and update your bank to re-establish the connection and ' +
+          'avoid data gaps that cannot be rectified later.',
       },
     },
     matching: {

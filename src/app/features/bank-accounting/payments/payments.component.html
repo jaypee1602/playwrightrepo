@@ -2,7 +2,7 @@
 <div class="bank-notification">
 <i class="mi-warning"></i>
   <div>
-    @if(warningItem().actionItemType !== actionItemsEnum.ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT) {
+    @if(warningItem().actionItemType === actionItemsEnum.SET_SAVE_BANK_LOGIN) {
       <h1 translate>views.payment.warnings.permissionTitle</h1>
       <span translate>views.payment.warnings.permissionText</span>
     } @else {
@@ -10,7 +10,7 @@
       <span translate>views.payment.warnings.expiredText</span>
     }
   </div>
-  <button class="btn btn--secondary bank-login">
+  <button class="btn btn--secondary bank-login" (click)="redirectToWebForm()">
     {{ 'actions.loginBank' | translate }}
   </button>
 </div>

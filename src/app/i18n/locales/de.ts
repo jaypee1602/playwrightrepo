@@ -698,12 +698,17 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
       warnings: {
         permissionTitle:
-          'Achtung! Ihre Bankverbindung zur Commerzbank konnte nicht automatisch aktualisiert werden. Bitte melden Sie sich erneut an, um die Verbindung wiederherzustellen.',
+          'Achtung! Ihre Bankverbindung zur Commerzbank konnte nicht automatisch aktualisiert werden. ' +
+          'Bitte melden Sie sich erneut an, um die' +
+          ' Verbindung wiederherzustellen.',
         permissionText:
-          'Aktivieren Sie bei der nächsten Anmeldung das Kontrollkästchen „Remember my PIN“, um zukünftige Aktualisierungen zu erleichtern.',
+          'Aktivieren Sie bei der nächsten Anmeldung das Kontrollkästchen „Remember my PIN“, um' +
+          ' zukünftige Aktualisierungen zu erleichtern.',
         expiredTitle: 'Bankzugang aktualisieren! Ihr Zugang zur Commerzbank ist abgelaufen.',
         expiredText:
-          'Bitte melden Sie sich erneut an und aktualisieren Ihre Bank, um die Verbindung wiederherzustellen und Datenlücken zu vermeiden, die später nicht mehr behoben werden können.',
+          'Bitte melden Sie sich erneut an und aktualisieren Ihre Bank, um die Verbindung ' +
+          'wiederherzustellen und Datenlücken zu vermeiden, ' +
+          'die später nicht mehr behoben werden können.',
       },
     },
     matching: {

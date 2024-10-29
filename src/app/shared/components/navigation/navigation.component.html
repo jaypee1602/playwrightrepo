@@ -180,7 +180,7 @@
               *ngIf="isUserAdmin$ | async"
               doClickOutside
               [showNotificationBadge]="isHandset$ | async"
-              (toggle)="drawer ? drawer.close() : null"
+              (toggleTask)="drawer ? drawer.close() : null"
               (clickOutside)="closeTaskNotification(tasksNotificationsComponent)">
             </do-tasks-notifications>
             <ng-container *ngIf="!(isHandset$ | async)">

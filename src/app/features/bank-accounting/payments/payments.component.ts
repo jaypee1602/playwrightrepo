@@ -3,7 +3,12 @@ import { Store } from '@ngrx/store';
 import { forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
-import { NotificationService, LocalStoreService, ConfirmDialogService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  LocalStoreService,
+  ConfirmDialogService,
+  FinApiService,
+} from '@app/shared/services/local';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { getIsLoadingBankData, getIsLoadingRefreshAllConnections } from '@app/store/banks/banks.selectors';
 import { BankAccount, RefObject, State } from '@app/shared/models';
@@ -11,7 +16,11 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { TranslateService } from '@ngx-translate/core';
-import { BankAccountsApiService, RefObjectsApiService } from '@app/shared/services/api';
+import {
+  ActionItemsApiService,
+  BankAccountsApiService,
+  RefObjectsApiService,
+} from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
@@ -68,6 +77,8 @@ export class PaymentsComponent {
 
   selectedBankId: number;
 
+  webFormUri: string;
+
   warningItem = signal<ActionItem>(undefined);
 
   protected readonly actionItemsEnum = ActionItemsEnum;
@@ -86,6 +97,8 @@ export class PaymentsComponent {
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
     private bankAccountsApiService: BankAccountsApiService,
     private actionItemsFacadeService: ActionItemsFacadeService,
+    private actionItemsApiService: ActionItemsApiService,
+    private finApiService: FinApiService,
   ) {
     this.loadActionItems();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -126,12 +139,22 @@ export class PaymentsComponent {
       if (actionItems?.length) {
         this.warningItem.update(() =>
           actionItems.find(
-            (item) => item.actionItemType === ActionItemsEnum.ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT,
+            (item) =>
+              item.actionItemType === ActionItemsEnum.SET_SAVE_BANK_LOGIN ||
+              item.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
           ),
         );
-        console.warn(this.warningItem());
+        this.actionItemsApiService
+          .actionItemTriggerBankLogin(this.warningItem().id)
+          .subscribe((res: { webFormUri: string }) => {
+            this.webFormUri = res?.webFormUri;
+          });
       }
     });
+  }
+
+  redirectToWebForm(): void {
+    this.finApiService.redirectToWebForm(this.webFormUri);
   }
 
   private getAllRefObject() {
