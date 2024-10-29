@@ -53,7 +53,11 @@ export class FinancialAssetsDashboardCardComponent {
       });
     }
 
-    if (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY && value.marketValue && value.acquisitionValue) {
+    if (
+      value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY &&
+      value.marketValue &&
+      value.acquisitionValue
+    ) {
       this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     } else if (
