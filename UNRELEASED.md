@@ -10,3 +10,4 @@
 - fix: input fields that should not allow negative values allow negative values [WEB-932]
 - Prefill Market Value for Financial Assets Based on User Input [WEB-910]
 - fix: typo "Gründungskapital" [WEB-964]
+- fix: Clear query parameters between router calls [WEB-970]
