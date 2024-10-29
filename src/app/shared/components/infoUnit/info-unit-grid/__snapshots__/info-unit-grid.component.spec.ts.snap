@@ -161,7 +161,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           class="mat-mdc-form-field-infix"
                         >
                           <mat-select
-                            aria-autocomplete="none"
                             aria-disabled="false"
                             aria-expanded="false"
                             aria-haspopup="listbox"
@@ -422,7 +421,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 </mat-label>
                               </label>
                               <mat-select
-                                aria-autocomplete="none"
                                 aria-disabled="false"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
@@ -703,7 +701,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             class="mat-mdc-form-field-infix"
                           >
                             <mat-select
-                              aria-autocomplete="none"
                               aria-disabled="false"
                               aria-expanded="false"
                               aria-haspopup="listbox"
@@ -879,7 +876,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 </mat-label>
                               </label>
                               <mat-select
-                                aria-autocomplete="none"
                                 aria-disabled="false"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
@@ -1008,7 +1004,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       class="mat-mdc-form-field-infix"
                     >
                       <mat-select
-                        aria-autocomplete="none"
                         aria-disabled="false"
                         aria-expanded="false"
                         aria-haspopup="listbox"

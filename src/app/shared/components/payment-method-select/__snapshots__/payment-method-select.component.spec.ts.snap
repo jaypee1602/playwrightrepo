@@ -55,7 +55,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               </mat-label>
             </label>
             <mat-select
-              aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
               aria-haspopup="listbox"
