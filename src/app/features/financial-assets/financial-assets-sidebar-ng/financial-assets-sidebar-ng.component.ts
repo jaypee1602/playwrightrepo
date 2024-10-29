@@ -1552,7 +1552,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public onAcquisitionValueChange(): void {
     if (this.createAssetMode()) {
-      if ((this.selectedAssetType()?.type !== FinancialAssetTypeEnum.RETIREMENT_PROVISION) && (this.financialAssetsForm().get('marketValue').value === '' || this.financialAssetsForm().get('marketValue').value === null)) {
+      if (
+        this.selectedAssetType()?.type !== FinancialAssetTypeEnum.RETIREMENT_PROVISION &&
+        (this.financialAssetsForm().get('marketValue').value === '' ||
+          this.financialAssetsForm().get('marketValue').value === null)
+      ) {
         const newValue = this.financialAssetsForm().get('acquisitionValue').value;
         this.financialAssetsForm().get('marketValue').patchValue(newValue);
         this.numberFormatterDirectives.forEach((directive) => {
@@ -1560,7 +1564,11 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             directive.transformAndSetValue();
           }
         });
-      } else if ((this.selectedAssetType()?.type === FinancialAssetTypeEnum.RETIREMENT_PROVISION) && (this.financialAssetsForm().get('maturityBenefit').value === '' || this.financialAssetsForm().get('maturityBenefit').value === null)) {
+      } else if (
+        this.selectedAssetType()?.type === FinancialAssetTypeEnum.RETIREMENT_PROVISION &&
+        (this.financialAssetsForm().get('maturityBenefit').value === '' ||
+          this.financialAssetsForm().get('maturityBenefit').value === null)
+      ) {
         const newValue = this.financialAssetsForm().get('acquisitionValue').value;
         this.financialAssetsForm().get('maturityBenefit').patchValue(newValue);
         this.numberFormatterDirectives.forEach((directive) => {
