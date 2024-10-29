@@ -26,7 +26,7 @@ export class NumberFormatterDirective {
   ) {}
 
   public transformAndSetValue() {
-    const value = this.el.nativeElement.value;
+    const { value } = this.el.nativeElement;
     this.attachedForm.control.setValue(this.formatCurrency(value, true));
   }
 
