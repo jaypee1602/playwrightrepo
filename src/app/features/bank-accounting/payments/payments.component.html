@@ -1,3 +1,21 @@
+@if (warningItem()) {
+<div class="bank-notification">
+<i class="mi-warning"></i>
+  <div>
+    @if(warningItem().actionItemType === actionItemsEnum.SET_SAVE_BANK_LOGIN) {
+      <h1 translate>views.payment.warnings.permissionTitle</h1>
+      <span translate>views.payment.warnings.permissionText</span>
+    } @else {
+      <h1 translate>views.payment.warnings.expiredTitle</h1>
+      <span translate>views.payment.warnings.expiredText</span>
+    }
+  </div>
+  <button class="btn btn--secondary bank-login" (click)="redirectToWebForm()">
+    {{ 'actions.loginBank' | translate }}
+  </button>
+</div>
+}
+<div class="payment-wrap">
 @if (bankConnections().length > 0) {
   <div class="row full-height">
     <div class="col-sm-12 column">
@@ -88,3 +106,4 @@
 </div>
   }
 }
+</div>
