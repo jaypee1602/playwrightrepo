@@ -15,6 +15,8 @@ import { BankAccountsApiService, RefObjectsApiService } from '@app/shared/servic
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
+import { ActionItem, ActionItemsEnum } from '@app/shared/models/actionItems.model';
+import { ActionItemsFacadeService } from '@app/shared/services/facade';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -66,6 +68,10 @@ export class PaymentsComponent {
 
   selectedBankId: number;
 
+  warningItem = signal<ActionItem>(undefined);
+
+  protected readonly actionItemsEnum = ActionItemsEnum;
+
   @ViewChild('gridComponent') gridComponent: PaymentsGridComponent;
 
   constructor(
@@ -79,7 +85,9 @@ export class PaymentsComponent {
     private refObjectsApiService: RefObjectsApiService,
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
     private bankAccountsApiService: BankAccountsApiService,
+    private actionItemsFacadeService: ActionItemsFacadeService,
   ) {
+    this.loadActionItems();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.bankId) {
         this.selectedBankId = +params.bankId;
@@ -111,6 +119,19 @@ export class PaymentsComponent {
       $event.returnValue = this.translateService.instant('views.payment.unloadMessage');
     }
     return $event;
+  }
+
+  public loadActionItems(): void {
+    this.actionItemsFacadeService.selectActionItems().subscribe((actionItems: ActionItem[]) => {
+      if (actionItems?.length) {
+        this.warningItem.update(() =>
+          actionItems.find(
+            (item) => item.actionItemType === ActionItemsEnum.ASSIGN_BANK_ACCOUNT_TO_REF_OBJECT,
+          ),
+        );
+        console.warn(this.warningItem());
+      }
+    });
   }
 
   private getAllRefObject() {
