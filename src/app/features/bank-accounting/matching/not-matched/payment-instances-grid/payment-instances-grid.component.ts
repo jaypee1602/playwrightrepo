@@ -1,11 +1,13 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import { Categories, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subject } from 'rxjs';
+import { FilterSelectNames } from '@app/shared/constants';
+import { MatSort, Sort } from '@angular/material/sort';
 
 @UntilDestroy()
 @Component({
@@ -44,6 +46,10 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
 
+  @Output() sortChange = new EventEmitter<Sort>();
+
+  @Output() filterChange = new EventEmitter<string>();
+
   public displayedColumns: string[];
 
   public dataSource: MatTableDataSource<PaymentInstance>;
@@ -55,6 +61,8 @@ export class PaymentInstancesGridComponent implements OnInit {
   public positiveAmount: boolean;
 
   readonly categories = Categories;
+
+  @ViewChild(MatSort) sort: MatSort;
 
   constructor(
     private utilsService: UtilsService,
@@ -109,7 +117,7 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   private getDisplayedColumns(): string[] {
-    return ['select', 'partnerCompany', 'purpose', 'dueDate', 'category', 'type', 'totalDueAmount', 'action'];
+    return ['select', 'PARTNER', 'DOCUMENT_ID', 'DUE_DATE', 'category', 'type', 'AMOUNT', 'action'];
   }
 
   public onDisplaySummary(documentId: string): void {
@@ -127,5 +135,11 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public isNegativeAmount(documentCategory) {
     return this.utilsService.isNegativeAmount(documentCategory);
+  }
+
+  protected readonly filterSelectNames = FilterSelectNames;
+
+  announceSortChange($event: Sort) {
+    this.sortChange.emit($event);
   }
 }
