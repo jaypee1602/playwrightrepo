@@ -1308,6 +1308,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       currentLoanBalance: this.financialAssetsForm().value.currentLoanBalance
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.currentLoanBalance)
         : null,
+      freeMortgageLien: this.financialAssetsForm().value.freeMortgageLien
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.freeMortgageLien)
+        : null,
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       notes: this.financialAssetsForm().value.notes,
       numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
@@ -1392,6 +1395,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           : null,
         currentLoanBalance: this.financialAssetsForm().value.currentLoanBalance
           ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.currentLoanBalance)
+          : null,
+        freeMortgageLien: this.financialAssetsForm().value.freeMortgageLien
+          ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.freeMortgageLien)
           : null,
         acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
         notes: this.financialAssetsForm().value.notes,
