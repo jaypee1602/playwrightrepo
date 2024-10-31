@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.45.4] - 2024-10-31
+### Fixed
+- Prefill Market Value for Financial Assets Based on User Input [WEB-910]
+- fix: Clear query parameters between router calls [WEB-970]
+
+
 ## [3.45.3] - 2024-10-29
 ### Fixed
 - image file is missed for financial asset type [WEB-943]

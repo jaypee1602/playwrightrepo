@@ -53,9 +53,12 @@ export class FinancialAssetsDashboardCardComponent {
       });
     }
 
-    if (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY && value.tokenValue && value.tokenAmount) {
-      this.growthRate =
-        ((value.tokenValue * value.tokenAmount - value.acquisitionValue) / value.acquisitionValue) * 100;
+    if (
+      value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY &&
+      value.marketValue &&
+      value.acquisitionValue
+    ) {
+      this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     } else if (
       (value.assetCategory === AssetCategoryEnum.STANDARD ||
@@ -93,14 +96,6 @@ export class FinancialAssetsDashboardCardComponent {
 
   public calculateIncreaseValue(marketValue: number, acquisitionValue: number): number {
     return this.financialAssetsService.calculateIncreaseInValue(marketValue, acquisitionValue);
-  }
-
-  public calculateIncreaseValueCrypto(
-    tokenValue: number,
-    tokenAmount: number,
-    acquisitionValue: number,
-  ): number {
-    return this.financialAssetsService.calculateIncreaseInValue(tokenValue * tokenAmount, acquisitionValue);
   }
 
   public onSelectAsset(): void {
