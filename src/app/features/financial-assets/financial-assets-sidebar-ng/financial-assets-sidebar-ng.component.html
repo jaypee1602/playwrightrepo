@@ -562,12 +562,40 @@
                                 <span translate>basicEntities.unit</span>
                                 <span>{{ refObjectName() }}</span>
                             </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchaseDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
+                            @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                                <div class="detail">
+                                    <span translate>financialAssets.originalMortgageAmount</span>
+                                    <span>{{ selectedAsset()?.originalMortgageAmount | localizedCurrency }}</span>
+                                </div>
+                            } @else {
+                                <div class="detail">
+                                    <span translate>financialAssets.purchaseDate</span>
+                                    <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+                                </div>
+                            }
                         </div>
                         @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.currentLoanBalance</span>
+                                    <span>{{ selectedAsset()?.currentLoanBalance | localizedCurrency }}</span>
+                                </div>
+                                <div class="detail">
+                                    <span translate>financialAssets.freeMortgageLien</span>
+                                    <span>{{ selectedAsset()?.freeMortgageLien | localizedCurrency }}</span>
+                                </div>
+                            </div>
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.purchaseDate</span>
+                                    <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+                                </div>
+                                <div class="detail">
+                                    <span translate>financialAssets.yearOfConstruction</span>
+                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
+                                </div>
+                            </div>
+
                             <div class="details-row">
                                 <div class="detail">
                                     <span translate>financialAssets.surfaceArea</span>
@@ -576,12 +604,6 @@
                                 <div class="detail">
                                     <span translate>financialAssets.numberOfResidentialUnits</span>
                                     <span>{{ selectedAsset()?.numberOfResidentialUnits }}</span>
-                                </div>
-                            </div>
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.yearOfConstruction</span>
-                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
                                 </div>
                             </div>
                             <div class="details-row">

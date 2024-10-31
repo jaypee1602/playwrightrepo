@@ -44,6 +44,7 @@ export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
           acquisitionDate
           originalMortgageAmount
           currentLoanBalance
+          freeMortgageLien
           location
 
           yearOfConstruction
@@ -338,6 +339,7 @@ export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
       acquisitionDate
       originalMortgageAmount
       currentLoanBalance
+      freeMortgageLien
       location
 
       yearOfConstruction
@@ -629,6 +631,7 @@ export const UPDATE_FINANCIAL_ASSET: TypedDocumentNode<
       acquisitionDate
       originalMortgageAmount
       currentLoanBalance
+      freeMortgageLien
       location
 
       yearOfConstruction
