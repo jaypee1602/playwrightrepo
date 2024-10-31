@@ -6,6 +6,7 @@ import {
   InfoUnitStatusString,
   Matching,
   PaymentInstance,
+  PaymentsTableFilter,
   RefObject,
   State,
   TransactionAugmented,
@@ -60,6 +61,8 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   private sortData: Sort;
 
+  private paymentFilters: PaymentsTableFilter;
+
   private categoryFilterId: string;
 
   constructor(
@@ -91,7 +94,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
         pagingInfo?.cursor,
         pagingInfo?.pageType,
         this.sortData,
-        this.categoryFilterId,
+        this.paymentFilters,
       )
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
@@ -273,8 +276,9 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     console.warn(this.sortData);
   }
 
-  categoryFilter($event: string) {
-    this.categoryFilterId = $event;
+  categoryFilter($event: PaymentsTableFilter) {
+    this.paymentFilters = $event;
+    console.warn($event);
     this.fetchPaymentInstances();
   }
 }

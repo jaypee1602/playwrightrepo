@@ -37,6 +37,8 @@ export interface PaymentsTableFilter {
   sortProperty?: string;
   sortDirection?: string;
   dueDateMonth?: string;
+  partnerIds?: string[];
+  categoryIds?: string[];
 }
 
 export enum PaymentInstanceTypes {

@@ -63,9 +63,10 @@
           <mat-select
             class="hidden-select"
             #categorySelect
-            (selectionChange)="filterChange.emit($event)"
+            (selectionChange)="categoryFilter($event.value)"
             [multiple]="true">
-            <mat-option *ngFor="let category of ['12', '123']" [value]="category">{{category}}</mat-option>
+            <mat-option *ngFor="let category of categories" [value]="category" >
+              <span translate>{{categoriesToTranslate[category]}}</span></mat-option>
           </mat-select>
         </div>
       </th>

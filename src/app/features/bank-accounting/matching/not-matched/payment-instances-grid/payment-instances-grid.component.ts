@@ -2,7 +2,13 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
-import { Categories, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import {
+  Categories,
+  CategoriesToTranslate,
+  PaymentInstance,
+  PaymentInstanceTypes,
+  PaymentsTableFilter,
+} from '@app/shared/models';
 import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subject } from 'rxjs';
@@ -48,7 +54,17 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   @Output() sortChange = new EventEmitter<Sort>();
 
-  @Output() filterChange = new EventEmitter<string>();
+  @Output() filterChange = new EventEmitter<PaymentsTableFilter>();
+
+  protected categories = [
+    Categories.INCOMING_INVOICE,
+    Categories.OUTGOING_INVOICE,
+    Categories.COST_CONTRACT,
+    Categories.REVENUE_CONTRACT,
+    Categories.IMPORTANT_DOCUMENT,
+  ];
+
+  protected categoriesToTranslate = CategoriesToTranslate;
 
   public displayedColumns: string[];
 
@@ -60,7 +76,10 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-  readonly categories = Categories;
+  public paymentFilters = {
+    categoryIds: undefined,
+    partnerId: undefined,
+  };
 
   @ViewChild(MatSort) sort: MatSort;
 
@@ -141,5 +160,10 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   announceSortChange($event: Sort) {
     this.sortChange.emit($event);
+  }
+
+  categoryFilter(value: string) {
+    this.paymentFilters.categoryIds = value;
+    this.filterChange.emit(this.paymentFilters);
   }
 }
