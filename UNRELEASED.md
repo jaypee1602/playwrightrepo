@@ -11,3 +11,4 @@
 - Prefill Market Value for Financial Assets Based on User Input [WEB-910]
 - fix: typo "Gründungskapital" [WEB-964]
 - fix: Clear query parameters between router calls [WEB-970]
+- feat: Add Mortgage Fields to Property Assets [WEB-956]

@@ -1418,6 +1418,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     noAssetsDescription: `Sie haben noch keine Vermögenswerte angelegt. Nutzen Sie die Gelegenheit, um Ihre finanziellen Anlagen
               übersichtlich und effizient zu verwalten. Indem Sie Ihre Vermögenswerte in unserer App hinzufügen, erhalten Sie
               einen klaren Überblick über Ihr Portfolio, die Wertentwicklung und wichtige finanzielle Informationen.`,
+    originalMortgageAmount: 'Eingetragene Grundschuld',
+    currentLoanBalance: 'Aktuelle Darlehenssumme',
+    freeMortgageLien: 'Freie Grundschuld',
+    mortgageAutoCalculatedText: `Berechnet sich automatisch aus der eingetragenen Grundschuld und dem aktuellen Darlehensbetrag.`,
   },
   settings: {
     ariaLabels: {
