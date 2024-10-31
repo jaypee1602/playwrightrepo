@@ -68,6 +68,7 @@ export interface RealEstateFinancialAsset {
   marketValue?: number;
   originalMortgageAmount?: number;
   currentLoanBalance?: number;
+  freeMortgageLien?: number;
   notes?: string;
   location?: string;
   yearOfConstruction?: number;
