@@ -42,7 +42,6 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             class="mat-mdc-form-field-infix"
           >
             <mat-select
-              aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
               aria-haspopup="listbox"

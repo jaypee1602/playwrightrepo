@@ -67,7 +67,6 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 class="mat-mdc-form-field-infix"
               >
                 <mat-select
-                  aria-autocomplete="none"
                   aria-disabled="true"
                   aria-expanded="false"
                   aria-haspopup="listbox"

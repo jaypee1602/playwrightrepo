@@ -17,7 +17,7 @@
         <h3>{{ _financialAsset.name }}</h3>
         @if (
           assetCategory() === assetCategoryEnum.STANDARD ||
-          assetCategory() === assetCategoryEnum.COMPANY ||
+          assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
           assetCategory() === assetCategoryEnum.REAL_ESTATE
         ) {
           <h5>
@@ -69,7 +69,7 @@
     @if (
       assetCategory() === assetCategoryEnum.STANDARD ||
       assetCategory() === assetCategoryEnum.REAL_ESTATE ||
-      assetCategory() === assetCategoryEnum.COMPANY ||
+      assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
       assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
       assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY
     ) {
@@ -80,7 +80,7 @@
       }
       <div class="values">
         @if (
-          assetCategory() === assetCategoryEnum.COMPANY ||
+          assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
           assetCategory() === assetCategoryEnum.STANDARD ||
           assetCategory() === assetCategoryEnum.REAL_ESTATE
         ) {
@@ -88,9 +88,7 @@
         } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
           <span class="market-value">{{ _financialAsset.maturityBenefit | localizedCurrency }}</span>
         } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-          <span class="market-value">{{
-            _financialAsset.tokenValue * _financialAsset.tokenAmount | localizedCurrency
-          }}</span>
+          <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
         }
         <div class="market-value_difference">
           <div
@@ -115,14 +113,6 @@
                 {{
                   calculateIncreaseValue(_financialAsset.maturityBenefit, _financialAsset.acquisitionValue)
                     | localizedCurrency
-                }}
-              } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
-                {{
-                  calculateIncreaseValueCrypto(
-                    _financialAsset.tokenValue,
-                    _financialAsset.tokenAmount,
-                    _financialAsset.acquisitionValue
-                  ) | localizedCurrency
                 }}
               } @else {
                 {{
@@ -151,7 +141,7 @@
 
   @if (
     assetCategory() === assetCategoryEnum.STANDARD ||
-    assetCategory() === assetCategoryEnum.COMPANY ||
+    assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
     assetCategory() === assetCategoryEnum.REAL_ESTATE ||
     assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
   ) {
@@ -161,7 +151,7 @@
           {{
             assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
               ? 'financialAssets.maturityBenefit'
-              : assetCategory() === assetCategoryEnum.COMPANY
+              : assetCategory() === assetCategoryEnum.PRIVATE_EQUITY
                 ? 'financialAssets.capitalAmount'
                 : 'financialAssets.purchasePrice'
           }}
