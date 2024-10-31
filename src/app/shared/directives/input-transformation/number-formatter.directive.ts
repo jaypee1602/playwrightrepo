@@ -36,6 +36,11 @@ export class NumberFormatterDirective {
     this.attachedForm.control.setValue(this.formatCurrency(transformedValue, true));
   }
 
+  public transformAndSetValue() {
+    const { value } = this.el.nativeElement;
+    this.attachedForm.control.setValue(this.formatCurrency(value, true));
+  }
+
   @HostListener('input', ['$event'])
   onInput(event: Event) {
     const valueInput = event.target as HTMLInputElement;
