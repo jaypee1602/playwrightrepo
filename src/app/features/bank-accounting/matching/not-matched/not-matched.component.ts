@@ -24,7 +24,6 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
 import { Sort } from '@angular/material/sort';
-import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
