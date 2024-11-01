@@ -1,11 +1,14 @@
 <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
 
-<ng-container *ngIf="dataSource?.filteredData?.length">
+<ng-container>
   <table mat-table
-        [ngStyle]="{'display': !isLoading ? 'inline-table' : 'none'}"
+         [hidden]="!dataSource?.filteredData?.length && !this.paymentFilters"
+         [ngStyle]="{'display': !isLoading ? 'inline-table' : 'none'}"
         [dataSource]="dataSource"
         class="styled-table table-row-pointer"
         [attr.aria-label]="'views.bankAccounting.ariaLabels.matchingsList' | translate"
+         matSort
+         (matSortChange)="announceSortChange($event)"
         multiTemplateDataRows>
 
     <ng-container matColumnDef="select">
@@ -21,28 +24,72 @@
       </td>
     </ng-container>
 
-    <ng-container matColumnDef="partnerCompany">
-      <th mat-header-cell *matHeaderCellDef>
-        <span translate>basicEntities.partner</span> </th>
+    <!-- Partner Column-->
+    <ng-container matColumnDef="PARTNER">
+      <th mat-header-cell *matHeaderCellDef  mat-sort-header>
+        <div  class="filter-head">
+        <span translate>basicEntities.partner</span>
+
+        <do-button
+          [class.filtering]="true"
+          [color]="paymentFilters?.partnerIds?.length > 0 ? 'primary' : null"
+          (click)="$event.stopPropagation();partnerSelect.open()"
+          type="filter-alt"
+        >
+        </do-button>
+
+        <mat-select
+          class="hidden-select"
+          #partnerSelect
+          (selectionChange)="partnerFilter($event.value)"
+          [multiple]="true">
+          <mat-option *ngFor="let partner of getPartners()" [value]="partner?.id">
+            <span translate>{{partner?.name}}</span></mat-option>
+        </mat-select>
+        </div>
+      </th>
       <td mat-cell *matCellDef="let element">{{ getPartnerNameById(element.document?.partnerId) }} </td>
     </ng-container>
 
-    <ng-container matColumnDef="dueDate">
-      <th mat-header-cell *matHeaderCellDef>
+    <!-- Due Date Column-->
+    <ng-container matColumnDef="DUE_DATE">
+      <th mat-header-cell *matHeaderCellDef  mat-sort-header>
         <span translate>views.scheduledPayments.dueDateDay</span></th>
       <td mat-cell *matCellDef="let element">{{ element.dueDate | localizedDate }}</td>
     </ng-container>
 
-    <ng-container matColumnDef="purpose">
-      <th mat-header-cell *matHeaderCellDef>
+    <!-- Document Number Column-->
+    <ng-container matColumnDef="DOCUMENT_ID">
+      <th mat-header-cell *matHeaderCellDef  mat-sort-header>
         <span translate>views.bankAccounting.paymentInstancesGrid.documentNumber</span>
       </th>
       <td mat-cell *matCellDef="let element">{{ getCategoryNumber(element)}}</td>
     </ng-container>
 
+    <!-- Category Column-->
     <ng-container matColumnDef="category">
       <th mat-header-cell *matHeaderCellDef>
-      <span translate>basicEntities.category</span></th>
+        <div  class="filter-head">
+      <span translate >basicEntities.category</span>
+
+        <do-button
+          [class.filtering]="true"
+          [color]="paymentFilters?.categoryIds?.length > 0 ? 'primary' : null"
+          (click)="categorySelect.open()"
+          type="filter-alt"
+        >
+        </do-button>
+
+          <mat-select
+            class="hidden-select"
+            #categorySelect
+            (selectionChange)="categoryFilter($event.value)"
+            [multiple]="true">
+            <mat-option *ngFor="let category of categories" [value]="category" >
+              <span translate>{{categoriesToTranslate[category]}}</span></mat-option>
+          </mat-select>
+        </div>
+      </th>
       <td mat-cell *matCellDef="let element">{{element?.document?.category | categoryName}}</td>
     </ng-container>
 
@@ -53,8 +100,8 @@
       </td>
     </ng-container>
 
-    <ng-container matColumnDef="totalDueAmount">
-      <th mat-header-cell *matHeaderCellDef>
+    <ng-container matColumnDef="AMOUNT">
+      <th mat-header-cell *matHeaderCellDef   mat-sort-header>
         <span translate>labels.amount</span>
       </th>
       <td mat-cell *matCellDef="let element">
@@ -95,6 +142,7 @@
   </table>
 
   <do-graphql-paginator
+    [hidden]="!dataSource?.filteredData?.length && !this.paymentFilters"
     [pageInfo]="pageInfo"
     (pageChange)="pageChange.emit($event)"
   ></do-graphql-paginator>
