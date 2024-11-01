@@ -13,6 +13,13 @@ export enum Categories {
   REVENUE_CONTRACT = 'REVENUE_CONTRACT',
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
+export enum CategoriesToTranslate {
+  INCOMING_INVOICE = 'categoriesLabels.INCOMING_INVOICE',
+  OUTGOING_INVOICE = 'categoriesLabels.OUTGOING_INVOICE',
+  COST_CONTRACT = 'categoriesLabels.COST_CONTRACT',
+  REVENUE_CONTRACT = 'categoriesLabels.REVENUE_CONTRACT',
+  IMPORTANT_DOCUMENT = 'categoriesLabels.IMPORTANT_DOCUMENT',
+}
 
 export enum CategoriesCount {
   INCOMING_INVOICE = 'incomingInvoices',

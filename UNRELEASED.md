@@ -10,3 +10,4 @@
 - fix: input fields that should not allow negative values allow negative values [WEB-932]
 - fix: typo "Gründungskapital" [WEB-964]
 - feat: Add Mortgage Fields to Property Assets [WEB-956]
+- feat: matching: filtering/sorting payment instances [WEB-757]
