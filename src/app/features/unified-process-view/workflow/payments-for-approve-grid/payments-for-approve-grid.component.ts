@@ -55,7 +55,10 @@ export class PaymentsForApproveGridComponent {
   @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
   initTable(payments: PaymentInstance[]): void {
-    this.dataSource = new MatTableDataSource(payments);
+    const sortedPayments = payments.sort(
+      (a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime(),
+    );
+    this.dataSource = new MatTableDataSource(sortedPayments);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
