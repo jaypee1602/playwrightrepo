@@ -24,6 +24,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
 import { Sort } from '@angular/material/sort';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
@@ -62,8 +63,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   private sortData: Sort;
 
   private paymentFilters: PaymentsTableFilter;
-
-  private categoryFilterId: string;
 
   constructor(
     private store: Store<State>,
@@ -273,12 +272,10 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   onSortChange($event: Sort) {
     this.sortData = $event;
     this.fetchPaymentInstances();
-    console.warn(this.sortData);
   }
 
-  categoryFilter($event: PaymentsTableFilter) {
+  changeFilter($event: PaymentsTableFilter) {
     this.paymentFilters = $event;
-    console.warn($event);
     this.fetchPaymentInstances();
   }
 }

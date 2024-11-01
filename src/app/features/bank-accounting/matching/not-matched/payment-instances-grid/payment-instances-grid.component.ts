@@ -1,7 +1,7 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo, Partner } from '@app/shared/grapql/graphql-types';
 import {
   Categories,
   CategoriesToTranslate,
@@ -9,11 +9,12 @@ import {
   PaymentInstanceTypes,
   PaymentsTableFilter,
 } from '@app/shared/models';
-import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
+import { InfoUnitService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subject } from 'rxjs';
 import { FilterSelectNames } from '@app/shared/constants';
 import { MatSort, Sort } from '@angular/material/sort';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @UntilDestroy()
 @Component({
@@ -77,16 +78,16 @@ export class PaymentInstancesGridComponent implements OnInit {
   public positiveAmount: boolean;
 
   public paymentFilters = {
-    categoryIds: undefined,
-    partnerId: undefined,
+    categoryIds: [],
+    partnerIds: [],
   };
 
   @ViewChild(MatSort) sort: MatSort;
 
   constructor(
     private utilsService: UtilsService,
-    private partnerService: PartnerService,
     private infoUnitService: InfoUnitService,
+    private partnerGraphqlService: PartnerGraphqlService,
   ) {}
 
   public ngOnInit(): void {
@@ -113,7 +114,7 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   public getPartnerNameById(partnerId: string): string {
-    const partner = this.partnerService.getPartnerByID(partnerId);
+    const partner = this.partnerGraphqlService.getPartnerByID(partnerId);
     return partner?.company || '';
   }
 
@@ -162,8 +163,17 @@ export class PaymentInstancesGridComponent implements OnInit {
     this.sortChange.emit($event);
   }
 
-  categoryFilter(value: string) {
+  categoryFilter(value: string[]) {
     this.paymentFilters.categoryIds = value;
     this.filterChange.emit(this.paymentFilters);
+  }
+
+  partnerFilter(value: string[]) {
+    this.paymentFilters.partnerIds = value;
+    this.filterChange.emit(this.paymentFilters);
+  }
+
+  getPartners(): Partner[] {
+    return this.partnerGraphqlService.getPartners;
   }
 }

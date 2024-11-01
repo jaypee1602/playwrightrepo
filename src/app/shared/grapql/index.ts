@@ -3,3 +3,4 @@ export * from './wealth-widgets.query';
 export * from './bank.query';
 export * from './securities.query';
 export * from './reporting.query';
+export * from './partner.query';
