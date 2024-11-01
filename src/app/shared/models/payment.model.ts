@@ -20,6 +20,7 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
   documentId?: number;
   informationUnitId?: number;
   document?: DocumentInterface;
+  executionDateTime?: string;
   financialAccounting?: PaymentInstanceFinancialAccounting;
   partner?: components['schemas']['PartnerDTO'];
 }
