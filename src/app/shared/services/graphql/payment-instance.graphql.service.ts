@@ -96,7 +96,8 @@ export class PaymentInstanceGraphqlService {
           minStatus: InfoUnitStatusString.PAID,
           maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
           orderBy: sortData?.active,
-          category: paymentFilters?.categoryIds,
+          category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
+          partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
           pageContext: {
             pageSize: DEFAULT_PAGE_SIZE,
             cursor,
