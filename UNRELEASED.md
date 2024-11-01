@@ -11,3 +11,4 @@
 - fix: typo "Gründungskapital" [WEB-964]
 - feat: Add Mortgage Fields to Property Assets [WEB-956]
 - feat: matching: filtering/sorting payment instances [WEB-757]
+- fix: Workflow - Document - sort PIs by due date [WEB-967]
