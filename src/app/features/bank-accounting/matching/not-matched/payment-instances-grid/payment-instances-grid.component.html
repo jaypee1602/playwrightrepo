@@ -44,7 +44,7 @@
           (selectionChange)="partnerFilter($event.value)"
           [multiple]="true">
           <mat-option *ngFor="let partner of getPartners()" [value]="partner?.id">
-            <span translate>{{partner?.name}}</span></mat-option>
+            <span translate>{{partner?.company}}</span></mat-option>
         </mat-select>
         </div>
       </th>
