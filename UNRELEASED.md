@@ -12,3 +12,4 @@
 - feat: Add Mortgage Fields to Property Assets [WEB-956]
 - feat: matching: filtering/sorting payment instances [WEB-757]
 - fix: Workflow - Document - sort PIs by due date [WEB-967]
+- fix: can't finish important documents in workflow [WEB-982]
