@@ -94,8 +94,7 @@ export class MatchedComponent implements OnInit, OnDestroy {
         map((result) => result.data?.matchings || []),
       )
       .subscribe((res: MatchingConnection) => {
-        console.warn(res);
-        if (res?.edges.length > 0) {
+        if (res?.edges?.length > 0) {
           this.pageInfo = res.pageInfo;
           this.matchings = res.edges
             ?.map((edge) => edge.node)

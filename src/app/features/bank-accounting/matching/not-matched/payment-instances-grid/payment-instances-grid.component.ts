@@ -73,7 +73,7 @@ export class PaymentInstancesGridComponent implements OnInit {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.selection.selected);
       this.positiveAmount = undefined;
-      if (this.selection.selected.length !== 0) {
+      if (this.selection.selected?.length !== 0) {
         this.positiveAmount = !this.utilsService.isCategoryNegativeAmount(row?.document?.category);
       }
     }
@@ -117,7 +117,7 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   public isRowDisabled(category: Categories) {
-    if (this.selection.selected.length !== 0) {
+    if (this.selection.selected?.length !== 0) {
       return this.positiveAmount
         ? this.utilsService.isCategoryNegativeAmount(category)
         : !this.utilsService.isCategoryNegativeAmount(category);

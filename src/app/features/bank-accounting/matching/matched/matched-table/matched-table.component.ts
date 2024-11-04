@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
-import { PartnerService, UtilsService } from '@app/shared/services/local';
+import { UtilsService } from '@app/shared/services/local';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @Component({
   selector: 'do-matched-table',
@@ -32,7 +33,7 @@ export class MatchedTableComponent implements OnInit {
 
   constructor(
     private utilsService: UtilsService,
-    private partnerService: PartnerService,
+    private partnerService: PartnerGraphqlService,
   ) {}
 
   public ngOnInit(): void {
