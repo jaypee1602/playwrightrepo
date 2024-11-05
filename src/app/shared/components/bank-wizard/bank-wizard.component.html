@@ -35,7 +35,7 @@
       type="button"
       class="btn btn--secondary"
       translate
-      [disabled]="isBankUpdateProcessing$ | async"
+      [disabled]="manuallyEnableCancelButton() && (isBankUpdateProcessing$ | async)"
       (click)="closeModal()">
       actions.cancel
     </button>
