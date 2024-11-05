@@ -4,7 +4,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActionItem } from '@app/shared/models/actionItems.model';
 import { BankUpdateWizardService } from '@app/shared/services/local';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
@@ -28,7 +28,13 @@ export class BankWizardComponent implements OnDestroy {
     @Inject(MAT_DIALOG_DATA) public data: ActionItem,
     private bankUpdateWizardService: BankUpdateWizardService,
     private translateService: TranslateService,
-  ) {}
+  ) {
+    this.isBankUpdateProcessing$.pipe(untilDestroyed(this)).subscribe((loading) => {
+      if (loading) {
+        this.enableCancelButtonAfterTimeOut();
+      }
+    });
+  }
 
   public closeModal(): void {
     this.bankUpdateWizardService.safeCloseBankUpdateWizard(!this.manuallyEnableCancelButton());
@@ -43,7 +49,6 @@ export class BankWizardComponent implements OnDestroy {
 
   public renewBankAccount(): void {
     this.bankUpdateWizardService.triggerBankLogin();
-    this.enableCancelButtonAfterTimeOut();
   }
 
   // if some reason frontend doesn't receive information from backend, let user to close wizard
