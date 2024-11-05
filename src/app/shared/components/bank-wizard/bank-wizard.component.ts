@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject, OnDestroy } from '@angular/core';
+import { Component, Inject, OnDestroy, signal } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActionItem } from '@app/shared/models/actionItems.model';
@@ -18,6 +18,8 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 export class BankWizardComponent implements OnDestroy {
   public isBankUpdateProcessing$ = this.bankUpdateWizardService.isBankUpdateProcessing$;
 
+  public manuallyEnableCancelButton = signal<boolean>(true);
+
   get selectedActionItemName(): string {
     return this.bankUpdateWizardService.getSelectedActionItem()?.bankConnectionName || '';
   }
@@ -29,7 +31,7 @@ export class BankWizardComponent implements OnDestroy {
   ) {}
 
   public closeModal(): void {
-    this.bankUpdateWizardService.safeCloseBankUpdateWizard();
+    this.bankUpdateWizardService.safeCloseBankUpdateWizard(!this.manuallyEnableCancelButton());
   }
 
   public getBankUpdateDescription(): string {
@@ -41,6 +43,14 @@ export class BankWizardComponent implements OnDestroy {
 
   public renewBankAccount(): void {
     this.bankUpdateWizardService.triggerBankLogin();
+    this.enableCancelButtonAfterTimeOut();
+  }
+
+  // if some reason frontend doesn't receive information from backend, let user to close wizard
+  private enableCancelButtonAfterTimeOut(): void {
+    setTimeout(() => {
+      this.manuallyEnableCancelButton.set(false);
+    }, 10000);
   }
 
   ngOnDestroy(): void {
