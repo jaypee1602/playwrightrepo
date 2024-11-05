@@ -44,7 +44,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
-import { MaxHundredDirective } from '@app/shared/directives/input-transformation/max-hundred.directive';
+import { MaxNumberDirective } from '@app/shared/directives/input-transformation/max-number.directive';
 import {
   FinancialAssetCreateResponse,
   FinancialAsset,
@@ -108,7 +108,7 @@ export enum FinAssetSidebarField {
     NumberFormatterDirective,
     NoNegativeDirective,
     ThousandSeparatorDirective,
-    MaxHundredDirective,
+    MaxNumberDirective,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',
