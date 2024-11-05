@@ -1,11 +1,12 @@
-import { Directive, ElementRef, HostListener } from '@angular/core';
+import { Directive, ElementRef, HostListener, input } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
-  selector: '[doMaxHundred]',
+  selector: '[doMaxNumber]',
   standalone: true,
 })
-export class MaxHundredDirective {
+export class MaxNumberDirective {
+  public maxNumber = input(100);
   constructor(
     private el: ElementRef<HTMLInputElement>,
     private control: NgControl,
@@ -16,8 +17,8 @@ export class MaxHundredDirective {
     const input = event.target as HTMLInputElement;
     let value = input.value.replace(/[^0-9]/g, '');
 
-    if (Number(value) > 100) {
-      value = '100';
+    if (Number(value) > this.maxNumber()) {
+      value = this.maxNumber().toString();
     }
 
     input.value = value;
