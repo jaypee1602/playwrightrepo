@@ -82,7 +82,6 @@ export class UploadService {
                 InfoUnitStatusString.SERVICE_VALIDATED,
                 success.infoUnitId,
                 isUpvPage ? +this.route.snapshot.queryParams.size : 10,
-                1,
               );
             }
             if (!uploadFailed) {
