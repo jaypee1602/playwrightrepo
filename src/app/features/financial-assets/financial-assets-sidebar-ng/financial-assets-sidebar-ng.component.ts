@@ -80,6 +80,7 @@ import {
   CancelAssetUpdateAction,
   CancelAssetUpdateDialogComponent,
 } from './dialog/cancel-asset-update.dialog.component';
+import { MaxHundredDirective } from '@app/shared/directives/input-transformation/max-hundred.directive';
 
 export enum SidebarMode {
   CREATE = 'create-mode',
@@ -109,6 +110,7 @@ export enum FinAssetSidebarField {
     NumberFormatterDirective,
     NoNegativeDirective,
     ThousandSeparatorDirective,
+    MaxHundredDirective,
   ],
   selector: 'do-financial-assets-sidebar-ng',
   templateUrl: 'financial-assets-sidebar-ng.component.html',
@@ -1202,7 +1204,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           unitId: new FormControl(null, Validators.required),
           type: new FormControl(null, Validators.required),
           name: new FormControl('', Validators.required),
-          shares: new FormControl(null),
+          shares: new FormControl(null, Validators.max(100)),
           location: new FormControl(null),
           acquisitionDate: new FormControl(null),
           marketValue: new FormControl(null),
