@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input } from '@angular/core';
+import { Directive, ElementRef, HostListener, input as signal } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
@@ -6,14 +6,15 @@ import { NgControl } from '@angular/forms';
   standalone: true,
 })
 export class MaxNumberDirective {
-  public maxNumber = input(100);
+  public maxNumber = signal(100);
+
   constructor(
     private el: ElementRef<HTMLInputElement>,
     private control: NgControl,
   ) {}
 
   @HostListener('input', ['$event'])
-  onInput(event: InputEvent) {
+  onInputEvent(event: InputEvent) {
     const input = event.target as HTMLInputElement;
     let value = input.value.replace(/[^0-9]/g, '');
 
