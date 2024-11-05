@@ -497,8 +497,21 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(this.selectedInfoUnit?.id);
         }
 
+        if (!this.route.snapshot.queryParamMap.get('step')) {
+          this.addStepParamToRoute(selectedInfoUnit);
+        }
+
         this.handleInfoUnitSelection();
       });
+  }
+
+  private addStepParamToRoute(infoUnit: InformationUnit): void {
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: {
+        step: this.detectStepFromStatus(infoUnit.status),
+      },
+      queryParamsHandling: 'merge',
+    });
   }
 
   private getInformationUnits$(): Observable<InformationUnit[]> {
