@@ -13,3 +13,4 @@
 - feat: matching: filtering/sorting payment instances [WEB-757]
 - fix: Workflow - Document - sort PIs by due date [WEB-967]
 - fix: can't finish important documents in workflow [WEB-982]
+- fix: I can enter ownership percentages > 100% in financial assets [WEB-989]
