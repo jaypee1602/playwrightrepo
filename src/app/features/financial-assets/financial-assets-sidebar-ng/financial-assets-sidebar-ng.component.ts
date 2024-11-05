@@ -44,6 +44,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
+import { MaxHundredDirective } from '@app/shared/directives/input-transformation/max-hundred.directive';
 import {
   FinancialAssetCreateResponse,
   FinancialAsset,
@@ -79,7 +80,6 @@ import {
   CancelAssetUpdateAction,
   CancelAssetUpdateDialogComponent,
 } from './dialog/cancel-asset-update.dialog.component';
-import { MaxHundredDirective } from '@app/shared/directives/input-transformation/max-hundred.directive';
 
 export enum SidebarMode {
   CREATE = 'create-mode',
