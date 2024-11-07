@@ -3,9 +3,7 @@
 
   <div class="table-component">
   <table mat-table formArrayName="paymentInstances" [dataSource]="dataSource" matSort
-         matSortActive="{{matSortActive}}"
-         matSortDirection="{{SortDirection}}"
-         matSortDisableClear
+         (matSortChange)="announceSortChange($event)"
          [attr.aria-label]="'views.payInfoUnit.ariaLabels.instancesList' | translate" class="styled-table table-row-pointer">
 
     <!-- Checkbox Column -->
@@ -21,7 +19,7 @@
         <mat-checkbox (click)="$event.stopPropagation()"
                       (change)="$event ? toggle(paymentInstance) : null"
                       [checked]="selection.isSelected(paymentInstance)"
-                      [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                      [disabled]="paymentInstance.status === paymentStatusTypes.IN_PAYMENT"
                       color="primary">
         </mat-checkbox>
       </td>
@@ -33,8 +31,7 @@
         <span translate>journalEntry.dueDate</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
-        {{(paymentInstance?.type === paymentInstanceTypes.SCHEDULED ?
-        paymentInstance?.executionDate : paymentInstance?.dueDate) | localizedDate : 'dd.MM.yyyy'}}
+        {{paymentInstance?.dueDate | localizedDate : 'dd.MM.yyyy'}}
       </td>
     </ng-container>
     <!-- Due Date Column -->
@@ -45,12 +42,12 @@
       <td mat-cell *matCellDef="let paymentInstance">
         <ng-container [ngSwitch]="paymentInstance.status">
         <span
-          *ngSwitchCase="paymentStatusTypes.paymentTo"
+          *ngSwitchCase="paymentStatusTypes.PAYMENT_APPROVED"
           class="status-label payment-to"
           translate
         >labels.paymentTo</span>
         <span
-          *ngSwitchCase="paymentStatusTypes.paymentFailed"
+          *ngSwitchCase="paymentStatusTypes.PAYMENT_FAILED"
           class="status-label payment-failed"
           translate
           [matTooltip]="'labels.paymentFailedTooltip' | translate"
@@ -59,7 +56,7 @@
           paymentFailedTooltip
         >labels.paymentFailed</span>
         <span
-          *ngSwitchCase="paymentStatusTypes.paymentIn"
+          *ngSwitchCase="paymentStatusTypes.IN_PAYMENT"
           [matTooltip]="'labels.paymentInTooltip' | translate"
           matTooltipPosition="above"
           matTooltipClass="above"
@@ -77,10 +74,10 @@
       </th>
       <td mat-cell *matCellDef="let paymentInstance" class="partner-column">
        <p class="partner-name">{{paymentInstance?.partner?.company}}</p>
-        <p class="partner-iban" *ngIf="getSelectedPartner(paymentInstance?.partner).bankConnections?.length">
+        <p class="partner-iban" *ngIf="getSelectedPartner(paymentInstance?.partner)?.bankConnections?.length">
           {{getPreferredIban(paymentInstance.partner)}}
         </p>
-        <p  class="no-iban" *ngIf="!getSelectedPartner(paymentInstance?.partner).bankConnections?.length" translate>
+        <p  class="no-iban" *ngIf="!getSelectedPartner(paymentInstance?.partner)?.bankConnections?.length" translate>
           views.payInfoUnit.partnerIbanCards.noIban
         </p>
       </td>
@@ -94,7 +91,7 @@
       <td mat-cell *matCellDef="let rowIndex = index;let paymentInstance" [formGroupName]="rowIndex">
         <mat-form-field floatLabel="never" class="styled-field full-width">
           <input matInput placeholder="{{'labels.purpose' | translate}}" formControlName="purpose"
-                 [readonly]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                 [readonly]="paymentInstance.status === paymentStatusTypes.IN_PAYMENT"
                  (click)="$event.stopPropagation()">
         </mat-form-field>
       </td>
@@ -105,7 +102,7 @@
       <th mat-header-cell id="isScheduled" *matHeaderCellDef class="header-align-right"></th>
       <td mat-cell *matCellDef="let paymentInstance" class="text-right">
         <mat-icon *ngIf="paymentInstance?.type === paymentInstanceTypes.SCHEDULED"
-                  [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}">sync</mat-icon>
+                  [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.IN_PAYMENT}">sync</mat-icon>
       </td>
     </ng-container>
 
@@ -115,7 +112,7 @@
         <span translate>journalEntry.brutto</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance" class="text-right">
-        {{paymentInstance?.totalDueAmount | localizedCurrency: paymentInstance?.currency}}
+        {{paymentInstance?.financialAccounting.totalDueAmount | localizedCurrency: paymentInstance?.currency}}
       </td>
     </ng-container>
 
@@ -129,7 +126,7 @@
           <i class="mi-circle-information"></i>
         </button>
         <button mat-icon-button (click)="$event.stopPropagation()"
-                [disabled]="paymentInstance.status === paymentStatusTypes.paymentIn"
+                [disabled]="paymentInstance.status === paymentStatusTypes.IN_PAYMENT"
                 [matMenuTriggerFor]="paymentInstancesMenu" [attr.aria-label]="'views.payInfoUnit.ariaLabels.actionMenu' | translate">
          <i class="mi-options-vertical"></i>
         </button>
@@ -151,7 +148,7 @@
     <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
     <tr mat-row *matRowDef="let paymentInstance; columns: displayedColumns"
         class="table-row"
-        [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.paymentIn}"
+        [ngClass]="{'row-disabled': paymentInstance.status === paymentStatusTypes.IN_PAYMENT}"
         (click)="toggle(paymentInstance)"
         [class.selected]="selection.isSelected(paymentInstance)"></tr>
   </table>
@@ -159,14 +156,10 @@
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
 </div>
-<mat-paginator
-  showFirstLastButtons
-  [pageIndex]="pageIndex"
-  [pageSize]="pageSize"
-  [length]="length"
-  [pageSizeOptions]="pageSizeOptions"
-  class="styled-paginator">
-</mat-paginator>
+    <do-graphql-paginator
+      [pageInfo]="pageInfo"
+      (pageChange)="pageChange.emit($event)"
+    ></do-graphql-paginator>
   </div>
 </div>
 

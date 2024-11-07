@@ -1,15 +1,15 @@
 import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { MatSort } from '@angular/material/sort';
+import { MatSort, Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Paging, Partner, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
-import { PaymentStatus } from '@app/shared/constants';
-import { merge, Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { Partner, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
+import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { PartnerService } from '@app/shared/services/local';
+import { PageChangeEmit, PaymentInstanceStatus } from '@app/shared/grapql/graphql-types';
+import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @UntilDestroy()
 @Component({
@@ -17,7 +17,7 @@ import { PartnerService } from '@app/shared/services/local';
   templateUrl: './pay-info-unit-grid.component.html',
   styleUrls: ['./pay-info-unit-grid.component.scss'],
 })
-export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
+export class PayInfoUnitGridComponent implements OnInit {
   public dataSource: MatTableDataSource<PaymentInstance>;
 
   public selection: SelectionModel<PaymentInstance>;
@@ -39,7 +39,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
-  public paymentStatusTypes: typeof PaymentStatus;
+  public paymentStatusTypes: typeof PaymentInstanceStatus;
 
   public length: number;
 
@@ -50,6 +50,8 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
   public pageSizeOptions: number[] = [10, 20];
 
   public isLoading$: Observable<boolean> = null;
+
+  public pageInfo: PageInfo;
 
   @Input() matSortActive: string;
 
@@ -62,10 +64,8 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     }
   }
 
-  @Input() set pagination(pagination: Paging) {
-    this.length = pagination?.totalElements;
-    this.pageSize = pagination?.pageSize;
-    this.pageIndex = pagination?.currentPageNumber;
+  @Input() set pagination(pageInfo: PageInfo) {
+    this.pageInfo = pageInfo;
   }
 
   @Input() selectedPayments: PaymentInstance[] = [];
@@ -81,12 +81,9 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   @Output() public displaySummary = new EventEmitter<number>();
 
-  @Output() paginate = new EventEmitter<{
-    page: number;
-    size: number;
-    sortProperty: string;
-    sortDirection: string;
-  }>();
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
+
+  @Output() sortChange = new EventEmitter<Sort>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -101,27 +98,11 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   public ngOnInit(): void {
     this.paymentInstanceTypes = PaymentInstanceTypes;
-    this.paymentStatusTypes = PaymentStatus;
+    this.paymentStatusTypes = PaymentInstanceStatus;
     this.selection = new SelectionModel(
       true,
       this.dataSource?.data.filter((x) => this.selectedPayments.some((t) => t.id === x.id)),
     );
-  }
-
-  ngAfterViewInit() {
-    merge(this.sort.sortChange, this.paginator.page)
-      .pipe(
-        untilDestroyed(this),
-        tap(() => {
-          this.paginate.emit({
-            page: this.paginator.pageIndex,
-            size: this.paginator.pageSize,
-            sortProperty: this.sort.active,
-            sortDirection: this.sort.direction,
-          });
-        }),
-      )
-      .subscribe();
   }
 
   public initTable(paymentInstances): void {
@@ -139,7 +120,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
   }
 
   public toggle(row): void {
-    if (row.status !== this.paymentStatusTypes.paymentIn) {
+    if (row.status !== this.paymentStatusTypes.IN_PAYMENT) {
       this.selection.toggle(row);
       this.selectPaymentInstances.emit(this.mapPaymentInstances(row));
     }
@@ -152,7 +133,8 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     }
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.filter(
-      (item: PaymentInstance) => (item.status as PaymentStatus) !== this.paymentStatusTypes.paymentIn,
+      (item: PaymentInstance) =>
+        (item.status as PaymentInstanceStatus) !== this.paymentStatusTypes.IN_PAYMENT,
     ).length;
     return numSelected === numRows;
   }
@@ -172,7 +154,8 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
       this.selection.clear();
     } else {
       const filteredData = this.dataSource.data.filter(
-        (item: PaymentInstance) => (item.status as PaymentStatus) !== this.paymentStatusTypes.paymentIn,
+        (item: PaymentInstance) =>
+          (item.status as PaymentInstanceStatus) !== this.paymentStatusTypes.IN_PAYMENT,
       );
       this.selection.select(...filteredData);
       this.selection.selected.forEach((item) => {
@@ -201,7 +184,7 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
     return this.formBuilder.group({
       informationUnitId: [paymentInstance.informationUnitId],
       scheduledPaymentId: [paymentInstance.scheduledPaymentId],
-      purpose: [paymentInstance.purpose],
+      purpose: [paymentInstance.document.invoiceNumber],
     });
   }
 
@@ -235,5 +218,9 @@ export class PayInfoUnitGridComponent implements OnInit, AfterViewInit {
 
   getSelectedPartner(partner: Partner) {
     return this.partnerService.getPartnerByID(partner?.id);
+  }
+
+  announceSortChange($event: Sort) {
+    this.sortChange.emit($event);
   }
 }

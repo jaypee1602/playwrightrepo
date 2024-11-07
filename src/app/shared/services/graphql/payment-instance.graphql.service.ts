@@ -1,11 +1,20 @@
 import { Injectable } from '@angular/core';
-import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
+import {
+  DEFAULT_PAGE_SIZE,
+  PageType,
+  PaymentInstanceConnection,
+  PaymentInstanceConnectionNew,
+  PaymentInstanceSearchInput,
+} from '@app/shared/grapql/graphql-types';
 import {
   CHANGE_REVIEW_STATUS_MUTATION,
   PAYMENT_INSTANCES_QUERY,
+  PAYMENTINSTANCE_MONTH,
 } from '@app/shared/grapql/payment-instances.query';
 import { InfoUnitStatusString } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
+import { JOURNAL_ENTRIES_YEARS } from '@app/shared/grapql/journal-entries.query';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -113,5 +122,34 @@ export class PaymentInstanceGraphqlService {
 
   public getSavedCursorValue(): string {
     return this.savedCursor;
+  }
+
+  public getYearsMonth(params): Observable<string[]> {
+    return this.apollo
+      .watchQuery<{ paymentInstanceMonths: string[] }>({
+        errorPolicy: 'ignore',
+        fetchPolicy: 'no-cache',
+        query: PAYMENTINSTANCE_MONTH,
+        variables: params,
+      })
+      .valueChanges.pipe(map((result) => result?.data.paymentInstanceMonths));
+  }
+
+  public getPaymentInstances(
+    params: PaymentInstanceSearchInput,
+  ): Observable<{ paymentInstances: PaymentInstanceConnectionNew }> {
+    return this.apollo
+      .watchQuery<{
+        paymentInstances: PaymentInstanceConnectionNew;
+      }>({
+        useInitialLoading: true,
+        errorPolicy: 'ignore',
+        fetchPolicy: 'no-cache',
+        query: PAYMENT_INSTANCES_QUERY,
+        variables: {
+          input: params,
+        },
+      })
+      .valueChanges.pipe(map((result) => result.data));
   }
 }

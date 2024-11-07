@@ -33,3 +33,12 @@ export interface DocumentCounts {
   creditContracts: number;
   importantDocuments: number;
 }
+
+export enum DocumentCategory {
+  UPLOADED = 'UPLOADED',
+  INCOMING_INVOICE = 'INCOMING_INVOICE',
+  OUTGOING_INVOICE = 'OUTGOING_INVOICE',
+  REVENUE_CONTRACT = 'REVENUE_CONTRACT',
+  COST_CONTRACT = 'COST_CONTRACT',
+  IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
+}
