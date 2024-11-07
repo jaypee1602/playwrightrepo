@@ -17,6 +17,8 @@ import { JOURNAL_ENTRIES_YEARS } from '@app/shared/grapql/journal-entries.query'
 import { map, Observable } from 'rxjs';
 import { Sort } from '@angular/material/sort';
 import { PageOrderMate } from '@app/shared/grapql/graphql-types/general.type.type';
+import { JOURNAL_ENTRIES_YEARS } from '@app/shared/grapql/journal-entries.query';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
