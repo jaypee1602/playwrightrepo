@@ -20,6 +20,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: matching: filtering/sorting payment instances [WEB-757]
 - feat: Add Mortgage Fields to Property Assets [WEB-956]
 
+### Fixed
+- fix: Workflow - Document - sort PIs by due date [WEB-967]
+
 
 ## [3.45.4] - 2024-10-31
 ### Fixed
