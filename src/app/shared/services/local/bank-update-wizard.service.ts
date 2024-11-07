@@ -46,8 +46,8 @@ export class BankUpdateWizardService {
     this.dialogRef?.close();
   }
 
-  public safeCloseBankUpdateWizard(): void {
-    if (this.getBankUpdateWizardProcessing()) {
+  public safeCloseBankUpdateWizard(forceClose = false): void {
+    if (!forceClose && this.getBankUpdateWizardProcessing()) {
       return;
     }
 

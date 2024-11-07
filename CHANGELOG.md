@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: Workflow - Document - sort PIs by due date [WEB-967]
+- fix: Allow users to cancel the bank update modal [WEB-969]
 
 
 ## [3.45.4] - 2024-10-31
