@@ -1386,6 +1386,10 @@ finances, and accounting straight away.`,
     noAssetsDescription: `You have not yet added any assets. By adding your assets to our app, you get a clear
     overview of your portfolio, performance and important financial information. Start now and manage your financial
     investments clearly and efficiently.`,
+    originalMortgageAmount: 'Original Mortgage Amount',
+    currentLoanBalance: 'Current Loan Balance',
+    freeMortgageLien: 'Free Mortgage Lien',
+    mortgageAutoCalculatedText: `Calculated automatically from the registered mortgage and the current loan amount.`,
   },
   settings: {
     ariaLabels: {

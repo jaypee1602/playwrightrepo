@@ -4,8 +4,10 @@ import {
   CHANGE_REVIEW_STATUS_MUTATION,
   PAYMENT_INSTANCES_QUERY,
 } from '@app/shared/grapql/payment-instances.query';
-import { InfoUnitStatusString } from '@app/shared/models';
+import { InfoUnitStatusString, PaymentsTableFilter } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
+import { Sort } from '@angular/material/sort';
+import { PageOrderMate } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @Injectable({
   providedIn: 'root',
@@ -76,6 +78,8 @@ export class PaymentInstanceGraphqlService {
     unitId: number,
     cursor: string = null,
     pageType: PageType = PageType.Next,
+    sortData?: Sort,
+    paymentFilters?: PaymentsTableFilter,
   ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
     this.saveRefObjectId = unitId;
 
@@ -91,10 +95,14 @@ export class PaymentInstanceGraphqlService {
           unitId,
           minStatus: InfoUnitStatusString.PAID,
           maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
+          orderBy: sortData?.active,
+          category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
+          partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
           pageContext: {
             pageSize: DEFAULT_PAGE_SIZE,
             cursor,
             pageType,
+            pageOrder: PageOrderMate[sortData?.direction],
           },
         },
       },

@@ -169,6 +169,7 @@
                                 <mat-label><span translate>financialAssets.shares</span></mat-label>
                                 <input matInput
                                 doNoNegative
+                                doMaxNumber
                                 formControlName="shares">
                             </mat-form-field>
                             <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
@@ -179,6 +180,39 @@
                                 formControlName="marketValue"
                                 type="text">
                             </mat-form-field>
+                        }
+
+                        @if(assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                                <mat-label><span translate>financialAssets.originalMortgageAmount</span></mat-label>
+                                <input matInput formControlName="originalMortgageAmount" doNumberFormatter [locale]="currentLocale()" type="text">
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                                <mat-label><span translate>financialAssets.currentLoanBalance</span></mat-label>
+                                <input matInput formControlName="currentLoanBalance" doNumberFormatter [locale]="currentLocale()" type="text">
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="styled-field full-width disabled-actions" [hideRequiredMarker]="true">
+                                <mat-label><span translate>financialAssets.freeMortgageLien</span></mat-label>
+                                <input
+                                    tabindex="-1"
+                                    #freeMortgageLien
+                                    matInput
+                                    formControlName="freeMortgageLien"
+                                    doNumberFormatter
+                                    [locale]="currentLocale()"
+                                    readonly
+                                    type="text"
+                                >
+                            </mat-form-field>
+
+                            <div class="free-mortgage-info">
+                                <i class="mi-circle-information"></i>
+                                <p translate>
+                                    financialAssets.mortgageAutoCalculatedText
+                                </p>
+                            </div>
                         }
                         <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
                             <mat-label>
@@ -546,12 +580,40 @@
                                 <span translate>basicEntities.unit</span>
                                 <span>{{ refObjectName() }}</span>
                             </div>
-                            <div class="detail">
-                                <span translate>financialAssets.purchaseDate</span>
-                                <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
-                            </div>
+                            @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                                <div class="detail">
+                                    <span translate>financialAssets.originalMortgageAmount</span>
+                                    <span>{{ selectedAsset()?.originalMortgageAmount | localizedCurrency }}</span>
+                                </div>
+                            } @else {
+                                <div class="detail">
+                                    <span translate>financialAssets.purchaseDate</span>
+                                    <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+                                </div>
+                            }
                         </div>
                         @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.currentLoanBalance</span>
+                                    <span>{{ selectedAsset()?.currentLoanBalance | localizedCurrency }}</span>
+                                </div>
+                                <div class="detail">
+                                    <span translate>financialAssets.freeMortgageLien</span>
+                                    <span>{{ selectedAsset()?.freeMortgageLien | localizedCurrency }}</span>
+                                </div>
+                            </div>
+                            <div class="details-row">
+                                <div class="detail">
+                                    <span translate>financialAssets.purchaseDate</span>
+                                    <span>{{ selectedAsset()?.acquisitionDate | date:'dd.MM.yyyy' }}</span>
+                                </div>
+                                <div class="detail">
+                                    <span translate>financialAssets.yearOfConstruction</span>
+                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
+                                </div>
+                            </div>
+
                             <div class="details-row">
                                 <div class="detail">
                                     <span translate>financialAssets.surfaceArea</span>
@@ -560,12 +622,6 @@
                                 <div class="detail">
                                     <span translate>financialAssets.numberOfResidentialUnits</span>
                                     <span>{{ selectedAsset()?.numberOfResidentialUnits }}</span>
-                                </div>
-                            </div>
-                            <div class="details-row">
-                                <div class="detail">
-                                    <span translate>financialAssets.yearOfConstruction</span>
-                                    <span>{{ selectedAsset()?.yearOfConstruction }}</span>
                                 </div>
                             </div>
                             <div class="details-row">

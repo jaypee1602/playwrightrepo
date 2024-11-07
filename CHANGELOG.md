@@ -14,6 +14,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.46.0] - 2024-11-07
+### Added
+- feat: matching: filtering/sorting payment instances [WEB-757]
+- feat: Add Mortgage Fields to Property Assets [WEB-956]
+
+### Fixed
+- fix: Workflow - Document - sort PIs by due date [WEB-967]
+- fix: Allow users to cancel the bank update modal [WEB-969]
+- fix: I can enter ownership percentages > 100% in financial assets [WEB-989]
+
+
 ## [3.45.4] - 2024-10-31
 ### Fixed
 - Prefill Market Value for Financial Assets Based on User Input [WEB-910]

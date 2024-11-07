@@ -1590,6 +1590,9 @@ do-upv {
 .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background, .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background {
   background-color: #04403d !important;
 }
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked {
+  background-color: #04403d !important;
+}
 
 .mdc-checkbox__checkmark {
   color: white !important;
