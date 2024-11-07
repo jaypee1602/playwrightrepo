@@ -54,4 +54,13 @@ export class LanguageService {
     }
     return Number(tempValue);
   }
+
+  public tranformDecimalSeparator(value: string): string {
+    let tempValue = value;
+    if (this.getCurrentLocale() === 'de') {
+      tempValue = value.replace(/\./g, ',');
+    }
+
+    return tempValue;
+  }
 }

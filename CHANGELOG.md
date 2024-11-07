@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.46.0] - 2024-11-07
 ### Added
 - feat: matching: filtering/sorting payment instances [WEB-757]
+- feat: Add Mortgage Fields to Property Assets [WEB-956]
 
 
 ## [3.45.4] - 2024-10-31
