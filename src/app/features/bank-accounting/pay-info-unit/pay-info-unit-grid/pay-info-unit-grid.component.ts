@@ -8,7 +8,11 @@ import { Partner, PaymentInstance, PaymentInstanceTypes } from '@app/shared/mode
 import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { PartnerService } from '@app/shared/services/local';
-import { PageChangeEmit, PaymentInstanceStatus } from '@app/shared/grapql/graphql-types';
+import {
+  PageChangeEmit,
+  PaymentInstanceOrderBy,
+  PaymentInstanceStatus,
+} from '@app/shared/grapql/graphql-types';
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @UntilDestroy()
@@ -24,14 +28,16 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public tableForm: FormGroup;
 
+  protected readonly paymentInstanceOrderBy = PaymentInstanceOrderBy;
+
   public displayedColumns = [
     'select',
-    'dueDate',
-    'status',
-    'partnerCompany',
-    'purpose',
-    'isScheduled',
-    'totalAmount',
+    PaymentInstanceOrderBy.DUE_DATE,
+    PaymentInstanceOrderBy.STATUS,
+    PaymentInstanceOrderBy.PARTNER,
+    PaymentInstanceOrderBy.DOCUMENT_ID,
+    PaymentInstanceOrderBy.TYPE,
+    PaymentInstanceOrderBy.AMOUNT,
     'action',
   ];
 
@@ -55,9 +61,9 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   @Input() matSortActive: string;
 
-  @Input() SortDirection: string;
+  @Input() sortDirection: string;
 
-  @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[] }) {
+  @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[]; sortData: Sort }) {
     if (group?.paymentInstances && group?.paymentInstances.length) {
       this.headingDate = group.date;
       this.initTable(group?.paymentInstances);

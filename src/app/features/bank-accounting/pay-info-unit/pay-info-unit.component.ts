@@ -33,7 +33,12 @@ import {
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
 } from '@app/shared/grapql/graphql-types';
-import { PageContext, PageInfo, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
+import {
+  PageContext,
+  PageInfo,
+  PageOrderMate,
+  PageType,
+} from '@app/shared/grapql/graphql-types/general.type.type';
 import { Sort } from '@angular/material/sort';
 
 @UntilDestroy()
@@ -73,6 +78,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     sortDirection?: string;
     paymentInstances: PaymentInstanceGraphql[];
     pageInfo: PageInfo;
+    sortData: Sort;
   }[] = [];
 
   public selectedPartner: Partner[] = [];
@@ -212,22 +218,33 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
           dueDate: month,
           minStatus: PaymentInstanceStatus.PAYMENT_APPROVED,
           maxStatus: PaymentInstanceStatus.PAYMENT_FAILED,
-          orderBy: sortData ? (sortData.active as PaymentInstanceOrderBy) : null,
+          orderBy: sortData ? (sortData.active as PaymentInstanceOrderBy) : undefined,
           pageContext: {
             pageSize: 2,
             cursor: pageEmit ? pageEmit.cursor : null,
             pageType: pageEmit ? pageEmit.pageType : PageType.Next,
+            pageOrder: sortData ? PageOrderMate[sortData?.direction] : undefined,
           },
         })
         .subscribe((res) => {
           if (res?.paymentInstances) {
-            this.generatePaymentInstancesArr(res?.paymentInstances, month, !!pageEmit);
+            this.generatePaymentInstancesArr(
+              res?.paymentInstances,
+              month,
+              !!pageEmit || !!sortData,
+              sortData,
+            );
           }
         });
     });
   }
 
-  generatePaymentInstancesArr(paymentInstanceConnection: PaymentInstanceConnectionNew, date, update): void {
+  generatePaymentInstancesArr(
+    paymentInstanceConnection: PaymentInstanceConnectionNew,
+    date,
+    update,
+    sortData: Sort,
+  ): void {
     if (update) {
       this.paymentInstancesArr = this.paymentInstancesArr.map((item) => {
         if (item.date === date) {
@@ -240,6 +257,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
                 return { ...item2, partner };
               }),
             pageInfo: paymentInstanceConnection?.pageInfo,
+            sortData,
           };
         }
         return item;
@@ -255,6 +273,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
           return { ...item2, partner };
         }),
       pageInfo: paymentInstanceConnection?.pageInfo,
+      sortData: undefined,
     });
 
     console.warn(this.paymentInstancesArr);
@@ -323,14 +342,14 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     return false;
   }
 
-  onPageChange(pageEmit: PageChangeEmit, date: string) {
-    this.getPaymentInstances([date], pageEmit);
+  onPageChange(pageEmit: PageChangeEmit, date: string, sortData: Sort): void {
+    this.getPaymentInstances([date], pageEmit, sortData);
     console.warn(pageEmit);
   }
 
   onSortChange($event: Sort, date: string) {
     this.getPaymentInstances([date], undefined, $event);
     this.sortData = $event;
-    console.warn(this.sortData);
+    console.warn('onSortChange', this.sortData);
   }
 }
