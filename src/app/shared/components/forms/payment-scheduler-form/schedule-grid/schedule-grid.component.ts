@@ -158,11 +158,13 @@ export class ScheduleGridComponent {
   }
 
   initTable(scheduledPayments: ScheduledPayment[]): void {
-    const filteredSchedulePayments = scheduledPayments.filter(
-      (schedulePayement) =>
-        PaymentInstanceStatusNumber[schedulePayement.paymentInstanceStatus] <
-        PaymentInstanceStatusNumber.PAYMENT_APPROVED,
-    );
+    const filteredSchedulePayments = scheduledPayments
+      .filter(
+        (schedulePayement) =>
+          PaymentInstanceStatusNumber[schedulePayement.paymentInstanceStatus] <
+          PaymentInstanceStatusNumber.PAYMENT_APPROVED,
+      )
+      .sort((a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime());
 
     this.dataSource = new MatTableDataSource<ScheduledPayment>(filteredSchedulePayments);
   }
