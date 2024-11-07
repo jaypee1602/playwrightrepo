@@ -32,7 +32,7 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financ
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   ConfirmDialogService,
@@ -64,9 +64,10 @@ import {
   RealEstateFinancialAssetUpdateInput,
   FinancialAssetUpdateInput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import currency from 'currency.js';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
-import { finalize, forkJoin, map, Observable } from 'rxjs';
+import { combineLatest, finalize, forkJoin, map, Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { HttpClient } from '@angular/common/http';
@@ -93,6 +94,7 @@ export enum FinAssetSidebarField {
   PROVIDER = 'providerInput',
 }
 
+@UntilDestroy()
 @Component({
   standalone: true,
   imports: [
@@ -130,6 +132,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   @ViewChild('acquisitionDate', { static: false }) acquisitionDate: ElementRef;
 
   @ViewChild('location', { static: false }) location: ElementRef;
+
+  @ViewChild('freeMortgageLien', { read: NumberFormatterDirective })
+  freeMortgageLien!: NumberFormatterDirective;
 
   @ViewChildren(NumberFormatterDirective) numberFormatterDirectives!: QueryList<NumberFormatterDirective>;
 
@@ -1082,6 +1087,24 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.incrementStep();
   }
 
+  private calculateFreeMortgageLien(): void {
+    combineLatest([
+      this.financialAssetsForm().get('originalMortgageAmount').valueChanges,
+      this.financialAssetsForm().get('currentLoanBalance').valueChanges,
+    ])
+      .pipe(untilDestroyed(this))
+      .subscribe(([originalMortgageAmount, currentLoanBalance]) => {
+        const substract =
+          this.languageService.cleanUpCurrencyValue(originalMortgageAmount) -
+          this.languageService.cleanUpCurrencyValue(currentLoanBalance);
+        const transformedSubstract = this.languageService.tranformDecimalSeparator(
+          currency(substract)?.value?.toString(),
+        );
+        this.financialAssetsForm().get('freeMortgageLien').setValue(transformedSubstract);
+        this.freeMortgageLien.transformAndSetValue();
+      });
+  }
+
   public formSetup(): void {
     if (this.selectedAsset() !== null) {
       if (this.selectedAsset().assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY) {
@@ -1135,12 +1158,16 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           marketValue: new FormControl(null),
           acquisitionValue: new FormControl(null, Validators.required),
           acquisitionDate: new FormControl(null),
+          freeMortgageLien: new FormControl(null),
+          originalMortgageAmount: new FormControl(null),
+          currentLoanBalance: new FormControl(null),
           notes: new FormControl(null),
           numberOfResidentialUnits: new FormControl(null),
           yearOfConstruction: new FormControl(null),
           surfaceArea: new FormControl(null),
         }),
       );
+      this.calculateFreeMortgageLien();
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       this.financialAssetsForm.set(
         this.fb.group({
@@ -1275,6 +1302,15 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       acquisitionValue: this.financialAssetsForm().value.acquisitionValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
         : null,
+      originalMortgageAmount: this.financialAssetsForm().value.originalMortgageAmount
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.originalMortgageAmount)
+        : null,
+      currentLoanBalance: this.financialAssetsForm().value.currentLoanBalance
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.currentLoanBalance)
+        : null,
+      freeMortgageLien: this.financialAssetsForm().value.freeMortgageLien
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.freeMortgageLien)
+        : null,
       acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
       notes: this.financialAssetsForm().value.notes,
       numberOfResidentialUnits: this.financialAssetsForm().value.numberOfResidentialUnits
@@ -1353,6 +1389,15 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           : null,
         acquisitionValue: this.financialAssetsForm().value.acquisitionValue
           ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
+          : null,
+        originalMortgageAmount: this.financialAssetsForm().value.originalMortgageAmount
+          ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.originalMortgageAmount)
+          : null,
+        currentLoanBalance: this.financialAssetsForm().value.currentLoanBalance
+          ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.currentLoanBalance)
+          : null,
+        freeMortgageLien: this.financialAssetsForm().value.freeMortgageLien
+          ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.freeMortgageLien)
           : null,
         acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
         notes: this.financialAssetsForm().value.notes,
