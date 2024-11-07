@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.46.0] - 2024-11-07
+### Added
+- feat: matching: filtering/sorting payment instances [WEB-757]
+
+
 ## [3.45.4] - 2024-10-31
 ### Fixed
 - Prefill Market Value for Financial Assets Based on User Input [WEB-910]

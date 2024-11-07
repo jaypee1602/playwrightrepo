@@ -8,6 +8,11 @@ export enum PageOrder {
   Descending = 'Descending',
 }
 
+export enum PageOrderMate {
+  asc = 'Ascending',
+  desc = 'Descending',
+}
+
 export interface PageContext {
   pageSize?: number;
   pageType?: PageType;

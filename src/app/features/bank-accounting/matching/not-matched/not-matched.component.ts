@@ -6,6 +6,7 @@ import {
   InfoUnitStatusString,
   Matching,
   PaymentInstance,
+  PaymentsTableFilter,
   RefObject,
   State,
   TransactionAugmented,
@@ -22,6 +23,7 @@ import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
+import { Sort } from '@angular/material/sort';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
@@ -57,6 +59,10 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   readonly categories = Categories;
 
+  private sortData: Sort;
+
+  private paymentFilters: PaymentsTableFilter;
+
   constructor(
     private store: Store<State>,
     private dialogService: MatDialog,
@@ -81,7 +87,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public fetchPaymentInstances(pagingInfo?: PageChangeEmit, refObjectId = this.refObjectId): void {
     let pageInfo = pagingInfo;
     this.paymentInstanceGraphqlService
-      .getPaymentInstancesPaginationGraphql(refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
+      .getPaymentInstancesPaginationGraphql(
+        refObjectId,
+        pagingInfo?.cursor,
+        pagingInfo?.pageType,
+        this.sortData,
+        this.paymentFilters,
+      )
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
         this.graphqlPayementInstancesIsLoading = loading;
@@ -254,5 +266,15 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   private clearTransactions(): void {
     this.store.dispatch(EntityActions.TransactionsActions.ClearTransactionsState());
+  }
+
+  onSortChange($event: Sort) {
+    this.sortData = $event;
+    this.fetchPaymentInstances();
+  }
+
+  changeFilter($event: PaymentsTableFilter) {
+    this.paymentFilters = $event;
+    this.fetchPaymentInstances();
   }
 }
