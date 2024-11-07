@@ -11,6 +11,7 @@ const apiVersion1 = '${BACKEND_API_VERSION}' || 'api/v1';
 const apiVersion2 = '${BACKEND_API_VERSION_V2}' || 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
+const telemetryUrl = '${TELEMETRY_URL}';
 
 const getApiUrl = (isV1 = true)   => {
   const namespaceId = localStorage.getItem('tenant');
@@ -25,6 +26,10 @@ const getGraphqlUrl = ()   => {
 
 const getWSUrl = () => {
   return env.API_URL || `${wsBaseName}${baseTLD}/ws`;
+};
+
+const getTelemetryUrl = () => {
+  return telemetryUrl;
 };
 
 export const environment = {
@@ -68,6 +73,7 @@ export const environment = {
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
       businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
+      telemetry: getTelemetryUrl(),
     };
   },
   // Don't push changes to this variables

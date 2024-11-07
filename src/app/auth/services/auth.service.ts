@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { LocalStoreService, TenantsService } from '@app/shared/services/local';
+import { FaroService } from '@app/shared/services/local/faro-service';
 import { AuthConfig, NullValidationHandler, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
 import { Observable } from 'rxjs';
 import { filter, take, takeUntil } from 'rxjs/operators';
@@ -33,6 +34,7 @@ export class AuthService {
     private oauthService: OAuthService,
     private tenantsService: TenantsService,
     private authFacadeService: AuthFacadeService,
+    private faroService: FaroService,
   ) {}
 
   async initAuth(): Promise<void> {
@@ -110,6 +112,7 @@ export class AuthService {
 
   private handleNewToken(): void {
     this._decodedAccessToken = this.oauthService.getAccessToken();
+    this.faroService.refreshTransportRef(this._decodedAccessToken);
   }
 
   private handleLoggedIn(): void {

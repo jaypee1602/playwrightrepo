@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "3.46.1",
+  "version": "3.47.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -37,6 +37,7 @@
     "@angular/router": "^18.2.8",
     "@apollo/client": "^3.11.8",
     "@babel/traverse": "^7.25.3",
+    "@grafana/faro-web-sdk": "^1.6.0",
     "@ngneat/until-destroy": "^10.0.0",
     "@ngrx/effects": "^18.1.0",
     "@ngrx/entity": "^18.1.0",

@@ -8,6 +8,7 @@ const apiVersion1 = '${BACKEND_API_VERSION}';
 const apiVersion2 = '${BACKEND_API_VERSION_V2}';
 const traceUrl = '';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
+const telemetryUrl = '${TELEMETRY_URL}';
 
 const getApiUrl = (isV1 = true) => {
   const namespaceId = localStorage.getItem('tenant');
@@ -32,6 +33,10 @@ const getWSUrl = () => {
     baseWSUrl = wsBaseName + '-' + namespaceId + '.' + baseTLD;
   }
   return env.API_URL || baseWSUrl + '/ws';
+};
+
+const getTelemetryUrl = () => {
+  return telemetryUrl;
 };
 
 export const environment = {
@@ -71,6 +76,7 @@ export const environment = {
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
       businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
+      telemetry: getTelemetryUrl(),
     };
   },
   keycloak: {
