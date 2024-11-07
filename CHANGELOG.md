@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.46.1] - 2024-11-07
+### Fixed
+- fix: can't finish important documents in workflow [WEB-982]
+
 
 ## [3.46.0] - 2024-11-07
 ### Added
