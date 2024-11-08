@@ -14,7 +14,7 @@ import isEqual from 'lodash/isEqual';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { MatDialog } from '@angular/material/dialog';
-import { RefObjectDistributionComponents } from './refObject-distribution/refObject-distribution.components';
+import { RefObjectDistributionComponent } from './refObject-distribution/ref-object-distribution.component';
 
 @UntilDestroy()
 @Component({
@@ -352,7 +352,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   openDistributionDialog(id, parentIds): void {
-    this.dialog.open(RefObjectDistributionComponents, {
+    this.dialog.open(RefObjectDistributionComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
       data: {

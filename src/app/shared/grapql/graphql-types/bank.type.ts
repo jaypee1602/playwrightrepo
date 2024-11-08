@@ -47,3 +47,10 @@ export interface BankAccountChanges {
   changesValue: number;
   interval: string;
 }
+
+export interface SimpleBankConnection {
+  id: string;
+  iban: string;
+  preferred: boolean;
+  aliasName: string;
+}
