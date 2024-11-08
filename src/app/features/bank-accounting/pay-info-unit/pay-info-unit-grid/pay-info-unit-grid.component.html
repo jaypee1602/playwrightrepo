@@ -125,7 +125,7 @@
         <span translate>actions.action</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
-        <button mat-icon-button (click)="displaySummary.emit(paymentInstance?.informationUnitId); $event.stopPropagation()">
+        <button mat-icon-button (click)="displaySummary.emit(paymentInstance?.document.id); $event.stopPropagation()">
           <i class="mi-circle-information"></i>
         </button>
         <button mat-icon-button (click)="$event.stopPropagation()"

@@ -3,8 +3,8 @@ import { DocumentCategory, DocumentInterface, PageInfo } from '@app/shared/grapq
 import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
 
 export interface PaymentInstanceGraphql {
-  id: string;
-  dueDate: Date;
+  id?: string;
+  dueDate?: Date;
   statusNote?: string;
   validatedByUserId?: string;
   validatedDate?: Date;

@@ -1,19 +1,21 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatSort, Sort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { Partner, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { Observable } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
-import { PartnerService } from '@app/shared/services/local';
 import {
   PageChangeEmit,
+  PaymentInstanceGraphql,
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
+  PaymentInstanceType,
+  Partner,
 } from '@app/shared/grapql/graphql-types';
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @UntilDestroy()
 @Component({
@@ -22,9 +24,9 @@ import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
   styleUrls: ['./pay-info-unit-grid.component.scss'],
 })
 export class PayInfoUnitGridComponent implements OnInit {
-  public dataSource: MatTableDataSource<PaymentInstance>;
+  public dataSource: MatTableDataSource<PaymentInstanceGraphql>;
 
-  public selection: SelectionModel<PaymentInstance>;
+  public selection: SelectionModel<PaymentInstanceGraphql>;
 
   public tableForm: FormGroup;
 
@@ -43,7 +45,7 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   public headingDate = '';
 
-  public paymentInstanceTypes: typeof PaymentInstanceTypes;
+  public paymentInstanceTypes: typeof PaymentInstanceType;
 
   public paymentStatusTypes: typeof PaymentInstanceStatus;
 
@@ -63,7 +65,11 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   @Input() sortDirection: string;
 
-  @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[]; sortData: Sort }) {
+  @Input() set groupData(group: {
+    date: string;
+    paymentInstances: PaymentInstanceGraphql[];
+    sortData: Sort;
+  }) {
     if (group?.paymentInstances && group?.paymentInstances.length) {
       this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
@@ -74,10 +80,10 @@ export class PayInfoUnitGridComponent implements OnInit {
     this.pageInfo = pageInfo;
   }
 
-  @Input() selectedPayments: PaymentInstance[] = [];
+  @Input() selectedPayments: PaymentInstanceGraphql[] = [];
 
   @Output() public selectPaymentInstances = new EventEmitter<{
-    paymentInstance: PaymentInstance;
+    paymentInstance: PaymentInstanceGraphql;
     checked: boolean;
   }>();
 
@@ -97,13 +103,13 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private partnerService: PartnerService,
+    private partnerGraphqlService: PartnerGraphqlService,
   ) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
 
   public ngOnInit(): void {
-    this.paymentInstanceTypes = PaymentInstanceTypes;
+    this.paymentInstanceTypes = PaymentInstanceType;
     this.paymentStatusTypes = PaymentInstanceStatus;
     this.selection = new SelectionModel(
       true,
@@ -139,7 +145,7 @@ export class PayInfoUnitGridComponent implements OnInit {
     }
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.filter(
-      (item: PaymentInstance) =>
+      (item: PaymentInstanceGraphql) =>
         (item.status as PaymentInstanceStatus) !== this.paymentStatusTypes.IN_PAYMENT,
     ).length;
     return numSelected === numRows;
@@ -160,7 +166,7 @@ export class PayInfoUnitGridComponent implements OnInit {
       this.selection.clear();
     } else {
       const filteredData = this.dataSource.data.filter(
-        (item: PaymentInstance) =>
+        (item: PaymentInstanceGraphql) =>
           (item.status as PaymentInstanceStatus) !== this.paymentStatusTypes.IN_PAYMENT,
       );
       this.selection.select(...filteredData);
@@ -205,7 +211,7 @@ export class PayInfoUnitGridComponent implements OnInit {
     });
   }
 
-  private mapPaymentInstances(row?: PaymentInstance) {
+  private mapPaymentInstances(row?: PaymentInstanceGraphql) {
     return {
       paymentInstance: row,
       checked: this.selection.selected.some((item) => item.id === row?.id),
@@ -219,11 +225,11 @@ export class PayInfoUnitGridComponent implements OnInit {
   }
 
   getPreferredIban(partner: Partner) {
-    return this.partnerService.getPreferredIban(partner?.id);
+    return this.partnerGraphqlService.getPreferredIban(partner?.id);
   }
 
   getSelectedPartner(partner: Partner) {
-    return this.partnerService.getPartnerByID(partner?.id);
+    return this.partnerGraphqlService.getPartnerByID(partner?.id);
   }
 
   announceSortChange($event: Sort) {

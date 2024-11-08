@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction, Payment, Transaction, PaymentPositions } from '@app/shared/models';
+import { CashBookTransaction, Payment, Transaction } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const createTransaction = createAction(
@@ -34,7 +34,14 @@ export const loadCashBookTransactionsFail = createAction(
 
 export const createPayment = createAction(
   '[Payments API] Create Payment',
-  props<{ callbackUrlBasePath: string; finApiBankAccountId: number; positions: PaymentPositions[] }>(),
+  props<{
+    callbackUrlBasePath: string;
+    finApiBankAccountId: number;
+    positions: {
+      paymentInstanceId: number;
+      purpose: string;
+    }[];
+  }>(),
 );
 
 export const createPaymentSuccess = createAction(
