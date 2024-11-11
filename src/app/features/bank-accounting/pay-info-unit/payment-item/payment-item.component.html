@@ -4,7 +4,7 @@
       <mat-icon *ngIf="paymentItem?.scheduledPaymentId">sync</mat-icon>
       {{paymentItem?.partner?.company}}
     </p>
-    <p>{{paymentItem?.totalDueAmount | localizedCurrency: paymentItem?.currency}}</p>
+    <p>{{paymentItem?.financialAccounting.totalDueAmount | localizedCurrency: paymentItem?.currency}}</p>
   </div>
   <div class="payment-footer">
     <p><span translate>journalEntry.dueDate</span>: {{paymentItem?.dueDate | date: 'd.M.yyy'}}</p>
