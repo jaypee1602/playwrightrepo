@@ -45,3 +45,15 @@ enum MatchingOrderBy {
   ID = 'ID',
   STATUS = 'STATUS',
 }
+
+export interface PaymentCounterpart {
+  id?: string;
+  name?: string;
+  accountNumber?: string;
+  iban?: string;
+  blz?: string;
+  bic?: string;
+  bankName?: string;
+  mandateReference?: string;
+  customerReference?: string;
+}

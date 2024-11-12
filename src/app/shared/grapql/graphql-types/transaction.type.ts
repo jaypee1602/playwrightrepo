@@ -1,3 +1,5 @@
+import { PaymentCounterpart } from '@app/shared/grapql/graphql-types/partner.type';
+
 export interface BankTransaction {
   id: string;
   finApiId: string;
@@ -25,6 +27,8 @@ export interface BankTransaction {
   differentDebtor: string;
   isNew: boolean;
   status: BankTransactionStatus;
+
+  counterpart: PaymentCounterpart;
 }
 
 interface BankTransactionStatus {

@@ -121,7 +121,7 @@
               [ngClass]="{'first': (i === 0 && transaction?.id), last}">
               <li>
                 <span [matTooltip]="transaction?.counterpart?.name" matTooltipPosition="above" matTooltipClass="above">
-                  {{ getPartnerNameById(transaction?.counterpartId) }}
+                  {{ transaction?.counterpart?.name }}
                 </span>
               </li>
               <li>
@@ -160,7 +160,7 @@
               {{ matching?.correctedDifference | localizedCurrency }}
             </span>
             <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
-              {{ matching?.paymentInstances | sum : 'currentlyUnmatchedAmount' | localizedCurrency }}
+              {{ calUnmatchedAmount(matching?.paymentInstances) | localizedCurrency }}
             </span>
           </p>
           <p class="difference-action" *ngIf="matching?.differenceAction">
