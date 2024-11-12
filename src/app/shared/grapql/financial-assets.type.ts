@@ -1,4 +1,4 @@
-import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageInfo } from '@app/shared/grapql/general.type.type';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 
 export interface FinancialAssetConnection {

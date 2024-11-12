@@ -13,7 +13,7 @@ import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants'
 import { TranslateService } from '@ngx-translate/core';
 import { BankAccountsApiService, RefObjectsApiService } from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
-import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
+import { BankConnectionType } from '@app/shared/grapql/bank.type';
 import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
 
 export interface PartialPaymentAccount {

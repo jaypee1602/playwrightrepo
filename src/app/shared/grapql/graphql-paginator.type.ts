@@ -1,4 +1,4 @@
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageOrder } from '@app/shared/grapql/general.type.type';
 
 export interface PageInfo {
   hasNextPage: boolean;

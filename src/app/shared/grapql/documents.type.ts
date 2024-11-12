@@ -1,5 +1,5 @@
 import { Categories, InfoUnitStatusString } from '@app/shared/models';
-import { PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageInfo } from '@app/shared/grapql/index';
 
 export interface DocumentInterface {
   id: string | number;

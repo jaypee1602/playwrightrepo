@@ -6,7 +6,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatTreeModule } from '@angular/material/tree';
-import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { WealthReport } from '@app/shared/grapql/reporting.graphql-type';
 import { RefObject } from '@app/shared/models';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';

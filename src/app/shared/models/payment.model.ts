@@ -1,6 +1,6 @@
 import { JournalEntry } from '@app/shared/models/journalEntry.model';
 import { Paging } from '@app/shared/models/paging.model';
-import { DocumentInterface, PaymentInstanceFinancialAccounting } from '../grapql/graphql-types';
+import { DocumentInterface, PaymentInstanceFinancialAccounting } from '../grapql';
 import { components } from './openapi';
 
 export type Payment = components['schemas']['FinApiPaymentDTO'];

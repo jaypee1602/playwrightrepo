@@ -1,7 +1,7 @@
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
-import { PageType } from '@app/shared/grapql/graphql-types';
+import { PageType } from '@app/shared/grapql';
 import { TranslateModule } from '@ngx-translate/core';
 import { DepotChartComponent } from '@app/features/bank-accounting/depot/depot-chart/depot-chart.component';
 import { DepotSidebarComponent } from '@app/features/bank-accounting/depot/depot-sidebar/depot-sidebar.component';
@@ -12,12 +12,12 @@ import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { EnumBankType } from '@app/shared/models';
-import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
+import { BankAccountsType } from '@app/shared/grapql/bank.type';
 import {
   BankAccountHistoryAggregationInterval,
   Securities,
   DepotChartType,
-} from '@app/shared/grapql/graphql-types/securities.type';
+} from '@app/shared/grapql/securities.type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 

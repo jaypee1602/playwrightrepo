@@ -1,4 +1,4 @@
-import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageContext } from '@app/shared/grapql/general.type.type';
 
 enum SecuritiesOrderBy {
   ID,

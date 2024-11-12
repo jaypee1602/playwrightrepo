@@ -42,7 +42,7 @@ import {
   CryptoCurrencyFinancialAssetUpdateInput,
   RealEstateFinancialAssetUpdateInput,
   RetirementProvisionFinancialAssetUpdateInput,
-} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+} from '@app/shared/grapql/financial-assets.graphql-type';
 
 @Injectable({
   providedIn: 'root',

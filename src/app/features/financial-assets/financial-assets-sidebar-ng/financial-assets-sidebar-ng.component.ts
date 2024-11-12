@@ -63,7 +63,7 @@ import {
   RealEstateFinancialAsset,
   RealEstateFinancialAssetUpdateInput,
   FinancialAssetUpdateInput,
-} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+} from '@app/shared/grapql/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
 import { finalize, forkJoin, map, Observable } from 'rxjs';

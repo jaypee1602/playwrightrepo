@@ -2,7 +2,7 @@ import { NgClass } from '@angular/common';
 import { Component, effect, input } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
-import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { WealthReport } from '@app/shared/grapql/reporting.graphql-type';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 

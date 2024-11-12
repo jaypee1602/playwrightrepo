@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 import {
   UpsertOrgUnitSharesInput,
   UpsertOrgUnitSharesParentsInput,
-} from '@app/shared/grapql/graphql-types/ref-object.graphql-type';
+} from '@app/shared/grapql/ref-object.graphql-type';
 import { MUTATION_SHARE, UNIT_SHARES } from '@app/shared/grapql/graphql-queries/ref-object.query';
 
 @Injectable({

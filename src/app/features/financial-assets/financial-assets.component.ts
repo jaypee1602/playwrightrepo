@@ -7,15 +7,15 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { catchError, filter, of } from 'rxjs';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
-import { PageType } from '@app/shared/grapql/graphql-types';
+import { PageType } from '@app/shared/grapql';
 import {
   FinancialAssetConnection,
   FinancialAsset,
   StandardFinancialAssetOutput,
-} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+} from '@app/shared/grapql/financial-assets.graphql-type';
 import { QueryRef } from 'apollo-angular';
 import { InformationUnit } from '@app/shared/models';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageOrder } from '@app/shared/grapql/general.type.type';
 import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
 @UntilDestroy()

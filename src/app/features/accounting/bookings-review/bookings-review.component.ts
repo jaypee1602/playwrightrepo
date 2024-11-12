@@ -25,7 +25,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
 import * as journalEntryactions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { JournalEntriesGraphqlService } from '@app/shared/services/graphql/journal-entries.graphql.service';
-import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';

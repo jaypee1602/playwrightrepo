@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { MatchedResolver } from './matched/matched.resolver';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
@@ -22,9 +21,6 @@ const routes: Routes = [
       {
         path: routesList.matched,
         component: MatchedComponent,
-        resolve: {
-          matched: MatchedResolver,
-        },
         data: { titleKey: 'navigation.matching' },
       },
       {

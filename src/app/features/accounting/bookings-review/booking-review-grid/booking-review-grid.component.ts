@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql';
 import {
   DateTypes,
   JournalEntry,

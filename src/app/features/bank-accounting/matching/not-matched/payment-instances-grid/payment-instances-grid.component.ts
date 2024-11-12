@@ -1,7 +1,7 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql';
 import { Categories, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { InfoUnitService, PartnerService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

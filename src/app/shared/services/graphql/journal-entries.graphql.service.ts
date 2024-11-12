@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { JournalEntryConnection } from '@app/shared/grapql/graphql-types';
+import { JournalEntryConnection } from '@app/shared/grapql';
 import { Apollo, QueryRef } from 'apollo-angular';
 import {
   JOURNAL_ENTRIES,

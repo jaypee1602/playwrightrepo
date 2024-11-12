@@ -2,11 +2,8 @@ import { Component, signal } from '@angular/core';
 import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { ComponentsModule } from '@app/shared/components/components.module';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
-import {
-  WealthReport,
-  WealthReportConnection,
-} from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql';
+import { WealthReport, WealthReportConnection } from '@app/shared/grapql/reporting.graphql-type';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

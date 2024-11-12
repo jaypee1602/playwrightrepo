@@ -8,15 +8,12 @@ import {
   GraphqlIntervalToChart,
 } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
-import {
-  BankAccountHistoryAggregationInterval,
-  DepotChartType,
-} from '@app/shared/grapql/graphql-types/securities.type';
+import { BankAccountHistoryAggregationInterval, DepotChartType } from '@app/shared/grapql/securities.type';
 import { NgClass } from '@angular/common';
 import 'chartjs-adapter-moment';
 import 'chartjs-adapter-date-fns';
 import { TranslateService } from '@ngx-translate/core';
-import { BankAccountsType } from '@app/shared/grapql/graphql-types';
+import { BankAccountsType } from '@app/shared/grapql';
 
 @UntilDestroy()
 @Component({

@@ -3,13 +3,13 @@ import { NgClass } from '@angular/common';
 import { Component, computed, effect, input, OnInit } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
-import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
+import { BankAccountsType } from '@app/shared/grapql/bank.type';
+import { WealthReport } from '@app/shared/grapql/reporting.graphql-type';
 import { EnumBankType, FinancialAssetTypeEnum } from '@app/shared/models';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
-import { FinancialAsset } from '@app/shared/grapql/graphql-types/financial-assets.type';
+import { FinancialAsset } from '@app/shared/grapql/financial-assets.type';
 import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-empty-step.component';
 
 @UntilDestroy()

@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PaymentInstance } from '@app/shared/models';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { ConfirmDialogService, InfoUnitSummaryService, RefObjectService } from '@app/shared/services/local';
+import { ConfirmDialogService, InfoUnitSummaryService } from '@app/shared/services/local';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
@@ -9,13 +9,7 @@ import { Observable, distinctUntilChanged, filter } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { MatchingGraphqlService } from '@app/shared/services/graphql/matching.graphql.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  MatchingConnection,
-  PageType,
-  Matching,
-  PageInfo,
-  PageChangeEmit,
-} from '@app/shared/grapql/graphql-types';
+import { MatchingConnection, PageType, Matching, PageInfo, PageChangeEmit } from '@app/shared/grapql';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 
@@ -25,7 +19,7 @@ import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator
   templateUrl: './matched.component.html',
   styleUrls: ['./matched.component.scss'],
 })
-export class MatchedComponent implements OnInit, OnDestroy {
+export class MatchedComponent implements OnInit {
   public selectedMatchedTab: string;
 
   public selectedTabIndex: number = 1;
@@ -36,14 +30,13 @@ export class MatchedComponent implements OnInit, OnDestroy {
 
   public pageInfo: PageInfo;
 
-  public isMatchingsLoading$: Observable<boolean>;
+  public isMatchingsLoading = true;
 
   public matchingFilterDates$: Observable<Date[]>;
 
   public dates: string[];
 
   constructor(
-    private refObjectService: RefObjectService,
     private confirmDialogService: ConfirmDialogService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private matchingFacadeService: MatchingFacadeService,
@@ -57,22 +50,12 @@ export class MatchedComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.onChangeRefObject();
-    this.isMatchingsLoading$ = this.matchingFacadeService.isMatchingsLoading();
     this.route.queryParams.subscribe((params) => {
       this.selectedMatchedTab = params?.selectedTab;
     });
   }
 
-  public ngOnDestroy(): void {
-    this.matchingFacadeService.clearMatchings();
-  }
-
-  private setMonthTabsForRefObject(refObjectId: number): void {
-    this.matchingFilterDates$ = this.matchingFacadeService.getMatchigsCreateDate(refObjectId);
-  }
-
   public selectMonth(dateString: string): void {
-    console.warn('selectMonth', dateString, this.selectedTabIndex);
     this.navigateToMonth(dateString);
     this.selectedMatchedTab = dateString;
     this.getMatching();
@@ -95,6 +78,7 @@ export class MatchedComponent implements OnInit, OnDestroy {
       )
       .subscribe((res: MatchingConnection) => {
         if (res?.edges?.length > 0) {
+          this.isMatchingsLoading = false;
           this.pageInfo = res.pageInfo;
           this.matchings = res.edges
             ?.map((edge) => edge.node)
@@ -108,7 +92,6 @@ export class MatchedComponent implements OnInit, OnDestroy {
                 ),
               };
             });
-          // console.warn(this.matchings);
         }
       });
   }
@@ -140,10 +123,6 @@ export class MatchedComponent implements OnInit, OnDestroy {
     }
   }
 
-  private getMatchings(filters: { month: string; accountId: number; refObjectId: number }) {
-    return this.matchingFacadeService.getMatchingsByFilters(filters);
-  }
-
   private onChangeRefObject(): void {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
@@ -156,14 +135,6 @@ export class MatchedComponent implements OnInit, OnDestroy {
           this.dates = res;
           this.selectedTabIndex = this.dates?.indexOf(this.selectedMatchedTab);
         });
-        this.setMonthTabsForRefObject(id);
-        const selectedAccountIds = selectedbankAccountIds as number[];
-        this.selectedBankAccountId = selectedAccountIds?.length > 1 ? null : selectedbankAccountIds?.[0];
-        // this.matchings$ = this.getMatchings({
-        //   refObjectId: id,
-        //   month: this.selectedMatchedTab,
-        //   accountId: this.selectedBankAccountId,
-        // });
       });
   }
 

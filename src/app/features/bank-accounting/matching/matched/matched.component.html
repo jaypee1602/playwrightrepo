@@ -1,9 +1,4 @@
 <div class="matched-wrapper">
-<!--  <do-month-tab-panel-->
-<!--    *ngIf="(matchingFilterDates$ | async)?.length"-->
-<!--    [dateArray]="matchingFilterDates$ | async"-->
-<!--    (selectDateTab)="selectMonth($event)">-->
-<!--  </do-month-tab-panel>-->
 
   <mat-tab-group
     class="styled-tabs"
@@ -15,7 +10,7 @@
   </mat-tab-group>
 
 
-  <ng-container *ngIf="(matchingFilterDates$ | async)?.length">
+  <ng-container *ngIf="dates?.length">
     <h5 translate>views.matching.matchingTab</h5>
     <h6>
       <span translate>views.transactions.dateOfPayment</span>:
@@ -26,7 +21,7 @@
     [matchings]="matchings"
     (pageChange)="getMatching($event)"
     [pageInfo]="pageInfo"
-    [isMatchingsLoading]="isMatchingsLoading$ | async"
+    [isMatchingsLoading]="isMatchingsLoading"
     (deleteMatching)="deleteMatching($event)"
     (displaySummary)="displaySummary($event)">
   </do-matched-table>
