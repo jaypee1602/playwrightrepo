@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
 import { UtilsService } from '@app/shared/services/local';
-import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo, PaymentInstanceGraphql } from '@app/shared/grapql/graphql-types';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @Component({
@@ -30,6 +30,8 @@ export class MatchedTableComponent implements OnInit {
   public matchingDifferenceAction: typeof MatchingDifferenceAction;
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
+
+  protected readonly Number = Number;
 
   constructor(
     private utilsService: UtilsService,
@@ -66,5 +68,10 @@ export class MatchedTableComponent implements OnInit {
     return this.utilsService.isNegativeAmount(informationUnitCategory);
   }
 
-  protected readonly Number = Number;
+  calUnmatchedAmount(paymentInstances: PaymentInstanceGraphql[]) {
+    return paymentInstances?.reduce(
+      (acc, value) => acc + (value?.financialAccounting.unmatchedAmount || 0),
+      0,
+    );
+  }
 }

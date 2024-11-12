@@ -75,7 +75,7 @@ export class MatchedComponent implements OnInit {
         pageContext: {
           cursor: pagingInfo ? pagingInfo?.cursor : null,
           pageType: pagingInfo ? pagingInfo?.pageType : PageType.Next,
-          pageSize: 2,
+          pageSize: 10,
         },
       })
       .valueChanges.pipe(

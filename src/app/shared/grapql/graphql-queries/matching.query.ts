@@ -29,6 +29,7 @@ export const MATCHINGS = gql`
             }
             financialAccounting {
               totalDueAmount
+              unmatchedAmount
             }
           }
           transactions {
@@ -38,6 +39,9 @@ export const MATCHINGS = gql`
             accountId
             matchingId
             id
+            counterpart {
+              name
+            }
           }
           journalEntries {
             id
