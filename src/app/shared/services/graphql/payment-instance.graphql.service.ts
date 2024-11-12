@@ -6,16 +6,16 @@ import {
   PaymentInstanceConnectionNew,
   PaymentInstanceSearchInput,
 } from '@app/shared/grapql/graphql-types';
-import {
-  CHANGE_REVIEW_STATUS_MUTATION,
-  PAYMENT_INSTANCES_QUERY,
-  PAYMENTINSTANCE_MONTH,
-} from '@app/shared/grapql/payment-instances.query';
 import { InfoUnitStatusString, PaymentsTableFilter } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import { Sort } from '@angular/material/sort';
 import { PageOrderMate } from '@app/shared/grapql/graphql-types/general.type.type';
+import {
+  CHANGE_REVIEW_STATUS_MUTATION,
+  PAYMENT_INSTANCES_QUERY,
+  PAYMENTINSTANCE_MONTH,
+} from '@app/shared/grapql/graphql-queries/payment-instances.query';
 
 @Injectable({
   providedIn: 'root',

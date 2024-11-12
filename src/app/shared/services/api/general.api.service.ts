@@ -7,7 +7,7 @@ import { map } from 'rxjs/operators';
 import { Account, DocumentCounts } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local/local-store.service';
 import { Apollo, QueryRef } from 'apollo-angular';
-import { DOCUMENT_COUNTS } from '@app/shared/grapql';
+import { DOCUMENT_COUNTS } from '@app/shared/grapql/graphql-queries';
 import { environment } from '../../../../environments/environment';
 
 @Injectable({

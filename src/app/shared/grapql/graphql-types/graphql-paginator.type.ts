@@ -1,3 +1,5 @@
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+
 export interface PageInfo {
   hasNextPage: boolean;
   hasPreviousPage: boolean;
@@ -9,6 +11,8 @@ export interface PageInfo {
 export interface PageChangeEmit {
   cursor?: string;
   pageType?: PageType;
+  pageSize?: number;
+  pageOrder?: PageOrder;
   selectJournalEntry?: boolean;
 }
 
@@ -17,4 +21,4 @@ export enum PageType {
   Previous = 'Previous',
 }
 
-export const DEFAULT_PAGE_SIZE = 20;
+export const DEFAULT_PAGE_SIZE = 2;
