@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, Observable } from 'rxjs';
-import { PARTNERS } from '@app/shared/grapql/partner.query';
 import { Partner, PartnerConnection } from '@app/shared/grapql/graphql-types/partner.type';
+import { PARTNERS } from '@app/shared/grapql/graphql-queries/partner.query';
 
 @Injectable({
   providedIn: 'root',
