@@ -10,7 +10,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
 import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectGraphqlService } from '@app/shared/services/graphql/ref-object.graphql.service';
-import { UpsertOrgUnitSharesParentsInput } from '@app/shared/grapql/ref-object.graphql-type';
+import { UpsertOrgUnitSharesParentsInput } from '@app/shared/grapql/graphql-types/ref-object.graphql-type';
 import { NodeTypeIds, RefObject } from '@app/shared/models';
 import { NotificationService } from '@app/shared/services/local';
 

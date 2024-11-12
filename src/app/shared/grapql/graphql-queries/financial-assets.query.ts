@@ -19,7 +19,7 @@ import {
   RetirementProvisionFinancialAssetUpdateInput,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
-} from '../financial-assets.graphql-type';
+} from '../graphql-types/financial-assets.graphql-type';
 
 export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
   { financialAssets: FinancialAssetConnection },

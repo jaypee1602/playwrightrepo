@@ -1,6 +1,6 @@
-import { PageInfo } from '@app/shared/grapql/general.type.type';
+import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 import { JournalEntry, PaymentInstance } from '@app/shared/models';
-import { BankTransaction } from '@app/shared/grapql/transaction.type';
+import { BankTransaction } from '@app/shared/grapql/graphql-types/transaction.type';
 
 export interface MatchingConnection {
   edges: MatchingEdge[];

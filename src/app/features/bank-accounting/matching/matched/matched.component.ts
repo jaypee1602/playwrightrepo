@@ -9,7 +9,13 @@ import { Observable, distinctUntilChanged, filter } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { MatchingGraphqlService } from '@app/shared/services/graphql/matching.graphql.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatchingConnection, PageType, Matching, PageInfo, PageChangeEmit } from '@app/shared/grapql';
+import {
+  MatchingConnection,
+  PageType,
+  Matching,
+  PageInfo,
+  PageChangeEmit,
+} from '@app/shared/grapql/graphql-types';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 

@@ -2,7 +2,7 @@ import { Component, effect, input } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { WealthReport } from '@app/shared/grapql/reporting.graphql-type';
+import { WealthReport } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 

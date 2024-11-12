@@ -1,4 +1,4 @@
-import { PageContext, PageInfo } from '@app/shared/grapql/general.type.type';
+import { PageContext, PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 
 export interface PartnerConnection {
   edges: PartnerEdge[];

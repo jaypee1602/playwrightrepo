@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Apollo, QueryRef } from 'apollo-angular';
 import { BANK_CONNECTIONS } from '@app/shared/grapql/graphql-queries';
-import { BankConnectionType } from '@app/shared/grapql';
+import { BankConnectionType } from '@app/shared/grapql/graphql-types';
 
 @Injectable({
   providedIn: 'root',

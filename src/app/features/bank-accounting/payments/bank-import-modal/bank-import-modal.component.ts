@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MessageTypes } from '@app/shared/components/messages/messags.enum';
 import { BankGraphqlService } from '@app/shared/services/graphql/bank.graphql.service';
-import { BankConnectionType } from '@app/shared/grapql';
+import { BankConnectionType } from '@app/shared/grapql/graphql-types';
 import { MatDialogRef } from '@angular/material/dialog';
 import { BankApiService } from '@app/shared/services/api';
 import { take } from 'rxjs/operators';

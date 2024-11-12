@@ -15,7 +15,7 @@ import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/sha
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable, distinctUntilChanged, filter, map } from 'rxjs';
 
-import { PageChangeEmit, PageInfo, PaymentInstanceEdge } from '@app/shared/grapql';
+import { PageChangeEmit, PageInfo, PaymentInstanceEdge } from '@app/shared/grapql/graphql-types';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';

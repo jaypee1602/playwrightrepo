@@ -11,7 +11,7 @@ import {
   WealthReport,
   WealthReportConnection,
   WealthReportSearchInput,
-} from '@app/shared/grapql/reporting.graphql-type';
+} from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 

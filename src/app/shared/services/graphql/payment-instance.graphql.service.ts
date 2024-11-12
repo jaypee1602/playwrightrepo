@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/shared/grapql';
+import { DEFAULT_PAGE_SIZE, PageType, PaymentInstanceConnection } from '@app/shared/grapql/graphql-types';
 import {
   CHANGE_REVIEW_STATUS_MUTATION,
   PAYMENT_INSTANCES_QUERY,

@@ -1,9 +1,12 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
-import { PageType } from '@app/shared/grapql';
-import { FinancialAsset, FinancialAssetConnection } from '@app/shared/grapql/financial-assets.graphql-type';
-import { PageOrder } from '@app/shared/grapql/general.type.type';
+import { PageType } from '@app/shared/grapql/graphql-types';
+import {
+  FinancialAsset,
+  FinancialAssetConnection,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { QueryRef } from 'apollo-angular';

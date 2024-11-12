@@ -10,7 +10,7 @@ import { UntilDestroy } from '@ngneat/until-destroy';
 import { getIsLoadingRefreshAllConnections } from '@app/store/banks';
 import { Store } from '@ngrx/store';
 import { BankFacadeService } from '@app/shared/services/facade';
-import { BankAccountsType, BankConnectionType } from '@app/shared/grapql';
+import { BankAccountsType, BankConnectionType } from '@app/shared/grapql/graphql-types';
 
 @UntilDestroy()
 @Component({

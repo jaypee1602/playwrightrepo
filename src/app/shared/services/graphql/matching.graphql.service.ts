@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Apollo, QueryRef } from 'apollo-angular';
-import { MatchingConnection } from '@app/shared/grapql';
+import { MatchingConnection } from '@app/shared/grapql/graphql-types';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { MATCHING_MONTHS, MATCHINGS } from '@app/shared/grapql/graphql-queries/matching.query';

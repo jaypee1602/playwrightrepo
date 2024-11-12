@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql';
+import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
 
 @Component({
   selector: 'do-graphql-paginator',

@@ -10,7 +10,7 @@ import {
   DepotChartType,
   SecuritiesNode,
   SecuritiesSearchInput,
-} from '@app/shared/grapql/securities.type';
+} from '@app/shared/grapql/graphql-types/securities.type';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 

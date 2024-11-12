@@ -14,7 +14,7 @@ import {
   InstitutionalFinancialAsset,
   StandardFinancialAsset,
   StandardFinancialAssetOutput,
-} from '@app/shared/grapql/financial-assets.graphql-type';
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { Router } from '@angular/router';
 import { FinAssetSidebarField } from '@app/features/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 
