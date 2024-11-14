@@ -1621,4 +1621,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       }
     }
   }
+
+  protected readonly onblur = onblur;
+
+  onBlur() {
+    console.warn('name error');
+  }
 }

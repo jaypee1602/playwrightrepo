@@ -76,7 +76,7 @@
                     <h6 translate>financialAssets.assetDetails</h6>
                     <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
                         <mat-label><span translate>basicEntities.name</span></mat-label>
-                        <input matInput formControlName="name">
+                        <input matInput formControlName="name" (blur)="onBlur()">
                     </mat-form-field>
                     @if (
                         assetCategory() === assetCategoryEnum.STANDARD ||
@@ -103,7 +103,8 @@
                     }
                     <do-ref-object-select-container
                         floatLabel="auto"
-                        [disabled]="selectedAsset"
+                        [filter]="true"
+                        [disabled]="editAssetMode()"
                         [forceFloatLabel]="true"
                         appearance="outline"
                         [isEmptyValue]="false"
