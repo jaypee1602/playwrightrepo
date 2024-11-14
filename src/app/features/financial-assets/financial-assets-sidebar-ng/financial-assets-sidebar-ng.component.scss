@@ -581,3 +581,10 @@
     }
   }
 }
+
+::ng-deep do-ref-object-select-container mat-form-field{
+  max-height: 60px;
+  min-width: 180px;
+  margin-bottom: 14px;
+
+}
