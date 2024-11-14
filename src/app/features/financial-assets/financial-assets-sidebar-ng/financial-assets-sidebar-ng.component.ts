@@ -1637,11 +1637,13 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   checkFormNameValidity() {
     const nameControl = this.financialAssetsForm().get('name');
     if (nameControl.dirty) {
-      this.financialAssetQuery.assetNameUnique(nameControl.value).subscribe((isNameUnique) => {
-        if (!isNameUnique) {
-          nameControl.setErrors({ nameExists: true });
-        }
-      });
+      if (nameControl.value !== this.selectedAsset().name) {
+        this.financialAssetQuery.assetNameUnique(nameControl.value).subscribe((isNameUnique) => {
+          if (!isNameUnique) {
+            nameControl.setErrors({ nameExists: true });
+          }
+        });
+      }
     }
   }
 }
