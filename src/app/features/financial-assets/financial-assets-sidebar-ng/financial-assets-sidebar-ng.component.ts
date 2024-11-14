@@ -32,7 +32,7 @@ import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financ
 import { UploadService } from '@app/shared/services/local/upload.service';
 import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   ConfirmDialogService,
@@ -66,7 +66,7 @@ import {
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
-import { finalize, forkJoin, map, Observable } from 'rxjs';
+import { debounceTime, finalize, forkJoin, map, Observable, Subject } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { HttpClient } from '@angular/common/http';
@@ -91,6 +91,7 @@ export enum FinAssetSidebarField {
   PROVIDER = 'providerInput',
 }
 
+@UntilDestroy()
 @Component({
   standalone: true,
   imports: [
@@ -143,7 +144,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public financialAssetsForm = signal<FormGroup>(new FormGroup({}));
 
-  public finanicialAssetsFormCopy: FormGroup;
+  public typeName = new Subject();
 
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
 
@@ -155,6 +156,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   get acquisitionValue(): number {
     return this.financialAssetsForm().get('acquisitionValue').value;
+  }
+
+  get nameControl(): FormControl {
+    return <FormControl<string>>this.financialAssetsForm().get('name');
   }
 
   public selectedAsset = input<FinancialAsset | null>(null);
@@ -372,6 +377,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.focusFieldEffect();
     this.refObjectService.getAllRefObjects().subscribe((refObjects) => {
       this.allRefObjectIds.set(refObjects.map((refObject) => refObject.id.toString()));
+    });
+    this.typeName.pipe(untilDestroyed(this), debounceTime(800)).subscribe(() => {
+      this.checkFormNameValidity();
     });
   }
 
@@ -1527,6 +1535,17 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             this.financialAssetsForm().markAsDirty();
           }
         });
+    }
+  }
+
+  checkFormNameValidity() {
+    const nameControl = this.financialAssetsForm().get('name');
+    if (nameControl.dirty) {
+      this.financialAssetQuery.assetNameUnique(nameControl.value).subscribe((isNameUnique) => {
+        if (!isNameUnique) {
+          nameControl.setErrors({ nameExists: true });
+        }
+      });
     }
   }
 }

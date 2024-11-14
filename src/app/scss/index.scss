@@ -2455,3 +2455,18 @@ do-cash-books, do-partners {
   top: -6px !important;
   bottom: auto;
 }
+
+// errors
+.valid-error-messages {
+  color: #E60000;
+  font-size: 12px;
+}
+.styled-field.error {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__trailing,
+  .mdc-notched-outline__notch,
+  .mat-mdc-floating-label span{
+    border-color: #E60000 !important;
+    color: #E60000 !important;
+  }
+}

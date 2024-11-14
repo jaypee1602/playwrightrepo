@@ -74,11 +74,19 @@
             <div class="edit-asset-body">
                 <div class="asset-details">
                     <h6 translate>financialAssets.assetDetails</h6>
-                    <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
+                  <div>
+                    <mat-form-field appearance="outline" class="styled-field full-width"
+                                    [class.error]="nameControl.hasError('nameExists')"
+                                    [hideRequiredMarker]="false">
                         <mat-label><span translate>basicEntities.name</span></mat-label>
-                        <input matInput formControlName="name">
+                        <input matInput formControlName="name" (input)="typeName.next(true)">
                     </mat-form-field>
-                    @if (
+                    <div class="valid-error-messages"  *ngIf="nameControl.hasError('nameExists')" >
+                      <i class="mi-circle-information"></i>
+                      <span translate>messages.nameAlreadyExists</span>
+                  </div>
+                  </div>
+                  @if (
                         assetCategory() === assetCategoryEnum.STANDARD ||
                         assetCategory() === assetCategoryEnum.COMPANY ||
                         assetCategory() === assetCategoryEnum.REAL_ESTATE
@@ -103,7 +111,8 @@
                     }
                     <do-ref-object-select-container
                         floatLabel="auto"
-                        [disabled]="selectedAsset"
+                        [filter]="true"
+                        [disabled]="editAssetMode()"
                         [forceFloatLabel]="true"
                         appearance="outline"
                         [isEmptyValue]="false"
@@ -652,6 +661,7 @@
         <button
             class="ng18-button btn--primary add-asset-button"
             [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}"
+            [disabled]="financialAssetsForm().valid"
             (click)="toggleCreateAssetFlow()">
             <i class="mi-add"></i>
             <span translate>financialAssets.addAsset</span>

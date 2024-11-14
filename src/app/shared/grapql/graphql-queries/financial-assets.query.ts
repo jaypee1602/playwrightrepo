@@ -656,3 +656,9 @@ export const ARCHIVE_FINANCIAL_ASSET: TypedDocumentNode<
     }
   }
 `;
+
+export const ASSET_NAME_UNIQUE = gql`
+  query financialAssetNameUnique($name: String!) {
+    financialAssetNameUnique(name: $name)
+  }
+`;
