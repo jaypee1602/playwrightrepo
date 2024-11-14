@@ -75,6 +75,9 @@ export const en = {
     PARTICIPATION_AGREEMENT: 'Beteiligungsvertrag',
     LAND_CHARGE: 'Grundschuldbestellung',
   },
+  extend_booking: {
+    selectBookings: 'Select bookings',
+  },
   bpa: {
     NET_REVENUE: 'Net revenue',
     INVENTORY_CHANGES: 'Inventory changes',
@@ -1214,6 +1217,7 @@ finances, and accounting straight away.`,
     saveSelected: 'Save selected',
     transfer: 'Transfer',
     crop: 'Crop',
+    extendBooking: 'Buchungen verlängern',
   },
   journalEntry: {
     year: 'Year',
