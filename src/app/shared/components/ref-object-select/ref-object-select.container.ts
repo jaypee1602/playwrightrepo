@@ -33,8 +33,6 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Input() filter = false;
 
-  @Input() filterClass = false;
-
   @Input() floatLabel: FloatLabelType;
 
   @Input() forceFloatLabel: boolean;

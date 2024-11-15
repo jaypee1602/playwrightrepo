@@ -73,8 +73,6 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() filter: boolean;
 
-  @Input() filterClass: boolean;
-
   @Output() selectRefObject = new EventEmitter<RefObject | RefObject[]>();
 
   @ViewChild('select') select;
