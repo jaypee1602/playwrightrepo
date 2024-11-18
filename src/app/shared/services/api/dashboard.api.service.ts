@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { WEALT_WIDGETS_QUERY, WEALTH_WIDGET_ORDER_MUTATION } from '@app/shared/grapql';
+import { WEALT_WIDGETS_QUERY, WEALTH_WIDGET_ORDER_MUTATION } from '@app/shared/grapql/graphql-queries';
 import { DashboardSidebar } from '@app/shared/models/dashboard.model';
 import { WealthWidget } from '@app/shared/models/wealth-widget.model';
 import { Apollo, QueryRef } from 'apollo-angular';

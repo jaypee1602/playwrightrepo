@@ -1,4 +1,7 @@
 export const de = {
+  messages: {
+    nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
+  },
   months: {
     1: 'Januar',
     2: 'Februar',

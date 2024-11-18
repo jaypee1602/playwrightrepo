@@ -19,7 +19,8 @@ import {
   CREATE_FINANCIAL_ASSET_COMPANY,
   CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY,
   CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION,
-} from '@app/shared/grapql/financial-assets.query';
+  ASSET_NAME_UNIQUE,
+} from '@app/shared/grapql/graphql-queries/financial-assets.query';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 import {
   FinancialAssetConnection,
@@ -205,6 +206,18 @@ export class FinancialAssetsGraphqlService {
       mutation: ARCHIVE_FINANCIAL_ASSET,
       variables: { input },
     });
+  }
+
+  public assetNameUnique(name: string): Observable<boolean> {
+    return this.apollo
+      .watchQuery<{
+        financialAssetNameUnique: boolean;
+      }>({
+        query: ASSET_NAME_UNIQUE,
+        fetchPolicy: 'no-cache',
+        variables: { name },
+      })
+      .valueChanges.pipe(map((result) => result.data.financialAssetNameUnique));
   }
 
   public getAssetCategory(asset: FinancialAsset): AssetCategoryEnum {

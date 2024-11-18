@@ -68,7 +68,7 @@ import {
 import currency from 'currency.js';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
-import { combineLatest, finalize, forkJoin, map, Observable } from 'rxjs';
+import { combineLatest, debounceTime, finalize, forkJoin, map, Observable } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { HttpClient } from '@angular/common/http';
@@ -157,7 +157,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public financialAssetsForm = signal<FormGroup>(new FormGroup({}));
 
-  public finanicialAssetsFormCopy: FormGroup;
+  public typeName = new Subject();
 
   public dialogRef: MatDialogRef<FinancialAssetsImageCropperComponent>;
 
@@ -169,6 +169,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   get acquisitionValue(): number {
     return this.financialAssetsForm().get('acquisitionValue').value;
+  }
+
+  get nameControl(): FormControl {
+    return <FormControl<string>>this.financialAssetsForm().get('name');
   }
 
   public selectedAsset = input<FinancialAsset | null>(null);
@@ -386,6 +390,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.focusFieldEffect();
     this.refObjectService.getAllRefObjects().subscribe((refObjects) => {
       this.allRefObjectIds.set(refObjects.map((refObject) => refObject.id.toString()));
+    });
+    this.typeName.pipe(untilDestroyed(this), debounceTime(800)).subscribe(() => {
+      this.checkFormNameValidity();
     });
   }
 
@@ -738,13 +745,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   private saveEditedAsset(): void {
     const updateInput = this.transformEditedAssetToFinancialAssetUpdateInput();
-
-    if (!this.allRefObjectIds().includes(updateInput.unitId) && this.selectedAsset()) {
-      updateInput.unitId = this.selectedAsset().unitId;
-      // We had a sporadic bug where the refObject ID was set to a non existing ID.
-      // The cause is unknown, but this is a check + fallback to prevent the app from throwing an internal server error
-      // and interrupting the users flow.
-    }
 
     if (this.financialAssetsForm().dirty) {
       this.financialAssetQuery.updateFinancialAsset(updateInput).subscribe({
@@ -1372,7 +1372,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     if (this.assetCategory() === AssetCategoryEnum.INSTITUTIONAL) {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         notes: this.financialAssetsForm().value.notes,
         marketValue: this.financialAssetsForm().value.marketValue
@@ -1383,7 +1382,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         location: this.financialAssetsForm().value.location,
         marketValue: this.financialAssetsForm().value.marketValue
@@ -1420,7 +1418,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         wallet: this.financialAssetsForm().value.wallet,
         acquisitionDate: this.financialAssetsForm().value.acquisitionDate,
@@ -1438,7 +1435,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else if (this.assetCategory() === AssetCategoryEnum.RETIREMENT_PROVISION) {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         notes: this.financialAssetsForm().value.notes,
         provider: this.financialAssetsForm().value.provider,
@@ -1456,7 +1452,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else if (this.assetCategory() === AssetCategoryEnum.PRIVATE_EQUITY) {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         notes: this.financialAssetsForm().value.notes,
         shares: this.financialAssetsForm().value.shares
@@ -1474,7 +1469,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     } else {
       asset = {
         id: this.selectedAsset().id.toString(),
-        unitId: this.financialAssetsForm().value.unitId.toString(),
         name: this.financialAssetsForm().value.name,
         marketValue: this.financialAssetsForm().value.marketValue
           ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
@@ -1616,6 +1610,24 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         this.numberFormatterDirectives.forEach((directive) => {
           if (directive.getAttachedFormName() === 'maturityBenefit') {
             directive.transformAndSetValue();
+          }
+        });
+      }
+    }
+  }
+
+  checkFormNameValidity() {
+    const nameControl = this.financialAssetsForm().get('name');
+
+    if (nameControl.dirty) {
+      const assetName = nameControl.value;
+      // if form is edit and name is changed
+      const isNameChanged = this.selectedAsset() && assetName !== this.selectedAsset()?.name;
+
+      if (isNameChanged || !this.selectedAsset()) {
+        this.financialAssetQuery.assetNameUnique(assetName).subscribe((isNameUnique) => {
+          if (!isNameUnique) {
+            nameControl.setErrors({ nameExists: true });
           }
         });
       }

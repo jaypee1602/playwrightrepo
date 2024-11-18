@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.47.1] - 2024-11-18
 ### Fixed
 - fix: Sorting on Bank Transfers site is broken (Dev, Stag, Prod) [WEB-990]
+- fix: users should not be able to change unitID of existing assets [WEB-1007]
 
 ## [3.47.0] - 2024-11-07
 ### Added

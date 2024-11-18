@@ -1,5 +1,5 @@
 import { JournalEntry } from '@app/shared/models';
-import { PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageInfo } from '@app/shared/grapql/graphql-types/index';
 
 export interface JournalEntryConnection {
   edges: {
