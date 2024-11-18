@@ -27,7 +27,6 @@ export const initialState: PaymentInstanceState = adapter.getInitialState({
 const reducer = createReducer(
   initialState,
   on(
-    PaymentInstanceActions.PayPaymentInstance,
     PaymentInstanceActions.PaymentInstancesLoadPagination,
     PaymentInstanceActions.NotPayPaymentInstance,
     PaymentInstanceActions.UpdatePaymentInstance,
@@ -36,7 +35,6 @@ const reducer = createReducer(
     PaymentInstanceActions.ValidatePaymentInstance,
     PaymentInstanceActions.CreateRegularPaymentInstance,
     PaymentInstanceActions.RevokeValidatePaymentInstance,
-    PaymentInstanceActions.RevokeApprovalPaymentInstance,
     PaymentInstanceActions.CreateScheduledPaymentInstance,
     PaymentInstanceActions.UpdateScheduledPaymentInstance,
     PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId,
@@ -47,7 +45,6 @@ const reducer = createReducer(
     }),
   ),
   on(
-    PaymentInstanceActions.PayPaymentInstanceFail,
     PaymentInstanceActions.PaymentInstancesLoadFail,
     PaymentInstanceActions.NotPayPaymentInstanceFail,
     PaymentInstanceActions.UpdatePaymentInstanceFail,
@@ -57,7 +54,6 @@ const reducer = createReducer(
     PaymentInstanceActions.ValidatePaymentInstanceFail,
     PaymentInstanceActions.CreateRegularPaymentInstanceFail,
     PaymentInstanceActions.RevokeValidatePaymentInstanceFail,
-    PaymentInstanceActions.RevokeApprovalPaymentInstanceFail,
     PaymentInstanceActions.CreateScheduledPaymentInstanceFail,
     (state) => ({
       ...state,
@@ -100,19 +96,11 @@ const reducer = createReducer(
     }),
   ),
   on(
-    PaymentInstanceActions.PayPaymentInstanceSuccess,
     PaymentInstanceActions.UpdatePaymentInstanceSuccess,
     PaymentInstanceActions.NotPayPaymentInstanceSuccess,
     (state, { paymentInstance }) =>
       adapter.updateOne({ id: paymentInstance.id, changes: paymentInstance }, { ...state, isLoading: false }),
   ),
-  on(PaymentInstanceActions.PaymentInstancesGroupDatesSuccess, (state, { dates }) => ({
-    ...state,
-    groups: {
-      ...state.groups,
-      dates,
-    },
-  })),
   on(
     PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
     (state, { paymentInstance, paymentInstanceId }) => {
@@ -142,40 +130,11 @@ const reducer = createReducer(
   on(PaymentInstanceActions.DeletePaymentInstanceSuccess, (state, { paymentInstanceId }) =>
     adapter.removeMany(paymentInstanceId, { ...state, isLoading: false }),
   ),
-  on(PaymentInstanceActions.RevokeApprovalPaymentInstanceSuccess, (state, { paymentInstances, i }) => ({
-    ...state,
-    groups: {
-      ...state.groups,
-      pagination: state.groups.pagination.map((group, index) =>
-        index === i
-          ? {
-              ...group,
-              totalElements: group.totalElements - paymentInstances.length,
-            }
-          : group,
-      ),
-    },
-  })),
 
-  on(PaymentInstanceActions.PayPaymentInstanceSuccess, (state, { i }) => ({
-    ...state,
-    groups: {
-      ...state.groups,
-      pagination: state.groups.pagination.map((group, index) =>
-        index === i
-          ? {
-              ...group,
-              totalElements: group.totalElements - 1,
-            }
-          : group,
-      ),
-    },
-  })),
   on(
     PaymentInstanceActions.ApprovePaymentInstanceSuccess,
     PaymentInstanceActions.ValidatePaymentInstanceSuccess,
     PaymentInstanceActions.RevokeValidatePaymentInstanceSuccess,
-    PaymentInstanceActions.RevokeApprovalPaymentInstanceSuccess,
     PaymentInstanceActions.UpdateScheduledPaymentInstanceSuccess,
     (state, { paymentInstances: paymentInstance }) =>
       adapter.upsertMany(paymentInstance, { ...state, isLoading: false }),

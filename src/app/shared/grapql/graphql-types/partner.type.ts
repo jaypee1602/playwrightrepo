@@ -1,4 +1,5 @@
-import { PageContext, PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
+import { SimpleBankConnection, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
 
 export interface PartnerConnection {
   edges: PartnerEdge[];
@@ -27,6 +28,7 @@ export interface Partner {
   vatId: string;
   vatId2: string;
   notes: string;
+  bankConnections: SimpleBankConnection[];
 }
 
 export enum PartnerType {

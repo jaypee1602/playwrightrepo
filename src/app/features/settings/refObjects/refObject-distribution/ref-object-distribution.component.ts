@@ -38,7 +38,7 @@ import { NotificationService } from '@app/shared/services/local';
     TranslateModule,
   ],
 })
-export class RefObjectDistributionComponents implements OnInit {
+export class RefObjectDistributionComponent implements OnInit {
   amountForm: FormGroup;
 
   owners: UpsertOrgUnitSharesParentsInput[] = [];
@@ -47,7 +47,7 @@ export class RefObjectDistributionComponents implements OnInit {
     private refObjectGraphqlService: RefObjectGraphqlService,
     private fb: FormBuilder,
     private notificationService: NotificationService,
-    private dialogRef: MatDialogRef<RefObjectDistributionComponents>,
+    private dialogRef: MatDialogRef<RefObjectDistributionComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { id: string; refObjects: RefObject[]; parentIds: number[] },
   ) {
     this.amountForm = this.fb.group({

@@ -10,6 +10,12 @@ export const CHANGE_REVIEW_STATUS_MUTATION = gql`
   }
 `;
 
+export const PAYMENTINSTANCE_MONTH = gql`
+  query paymentInstanceMonths($unitId: ID!) {
+    paymentInstanceMonths(unitId: $unitId)
+  }
+`;
+
 export const PAYMENT_INSTANCES_QUERY = gql`
   query documentPis($input: PaymentInstanceSearchInput!) {
     paymentInstances(searchInput: $input) {

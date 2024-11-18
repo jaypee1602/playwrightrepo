@@ -5,7 +5,7 @@ import { DashboardGeneralModule } from '@app/features/dashboard/dashboard-genera
 import { SharedModule } from '@app/shared/shared.module';
 import { UnitQuotasModule } from '@app/shared/components/unit-quotas/unit-quotas.module';
 import { TealUIModule } from '@teal-ui';
-import { RefObjectDistributionComponents } from './refObject-distribution/refObject-distribution.components';
+import { RefObjectDistributionComponent } from './refObject-distribution/ref-object-distribution.component';
 import { RefObjectsComponent } from './refObjects.components';
 
 @NgModule({
@@ -16,7 +16,7 @@ import { RefObjectsComponent } from './refObjects.components';
     CardViewModule,
     UnitQuotasModule,
     TealUIModule,
-    RefObjectDistributionComponents,
+    RefObjectDistributionComponent,
   ],
   exports: [RefObjectsComponent],
 })
