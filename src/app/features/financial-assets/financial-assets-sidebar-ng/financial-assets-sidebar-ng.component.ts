@@ -68,7 +68,7 @@ import {
 import currency from 'currency.js';
 import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
 import { FinancialAssetsApiService, InformationUnitsApiService } from '@app/shared/services/api';
-import { combineLatest, debounceTime, finalize, forkJoin, map, Observable } from 'rxjs';
+import { debounceTime, combineLatest, finalize, forkJoin, map, Observable, Subject } from 'rxjs';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { FileUploadModule } from '@app/shared/components/file-upload/file-upload.module';
 import { HttpClient } from '@angular/common/http';
