@@ -7,21 +7,6 @@ import {
 } from '@app/shared/models/payment.model';
 import { JournalEntry } from '@app/shared/models';
 
-export const PaymentInstancesGroupDatesLoad = createAction(
-  '[PaymentInstance API] Load PaymentInstances group date',
-  props<{ refObjectId: number; status?: string | string[] }>(),
-);
-
-export const PaymentInstancesGroupDatesFail = createAction(
-  '[PaymentInstance API] PaymentInstances group date Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
-export const PaymentInstancesGroupDatesSuccess = createAction(
-  '[PaymentInstance API] PaymentInstances group date Success',
-  props<{ dates: string[]; refObjectId: number; status?: string | string[] }>(),
-);
-
 export const PaymentInstancesClearState = createAction('[PaymentInstance API] Clear PaymentInstances State');
 
 export const PaymentInstancesLoadByInfoUnitId = createAction(
@@ -228,21 +213,6 @@ export const RevokeValidatePaymentInstanceFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const RevokeApprovalPaymentInstance = createAction(
-  '[PaymentInstance API] Revoke Approval PaymentInstance',
-  props<{ paymentInstanceId: number[]; i: number }>(),
-);
-
-export const RevokeApprovalPaymentInstanceSuccess = createAction(
-  '[PaymentInstance API] Revoke Approval PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: PaymentInstance[]; i: number }>(),
-);
-
-export const RevokeApprovalPaymentInstanceFail = createAction(
-  '[PaymentInstance API] Revoke Approval PaymentInstance Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
 export const ApprovePaymentInstance = createAction(
   '[PaymentInstance API] Approve PaymentInstance',
   props<{ paymentInstanceId: number[] }>(),
@@ -255,21 +225,6 @@ export const ApprovePaymentInstanceSuccess = createAction(
 
 export const ApprovePaymentInstanceFail = createAction(
   '[PaymentInstance API] Approve PaymentInstance Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
-export const PayPaymentInstance = createAction(
-  '[PaymentInstance API] Pay PaymentInstance',
-  props<{ paymentInstanceId: number; i: number }>(),
-);
-
-export const PayPaymentInstanceSuccess = createAction(
-  '[PaymentInstance API] Pay PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstance: PaymentInstance; i: number }>(),
-);
-
-export const PayPaymentInstanceFail = createAction(
-  '[PaymentInstance API] Pay PaymentInstance Fail',
   props<{ error: HttpErrorResponse }>(),
 );
 
@@ -297,9 +252,6 @@ export const PaymentInstanceActions = {
   AddPaymentInstancesInList,
   AddPaymentInstancesInListSuccess,
   AddPaymentInstancesInListFail,
-  PaymentInstancesGroupDatesLoad,
-  PaymentInstancesGroupDatesSuccess,
-  PaymentInstancesGroupDatesFail,
   PaymentInstancesLoad,
   PaymentInstancesLoadByInfoUnitId,
   PaymentInstancesLoadByRefObjectId,
@@ -334,12 +286,6 @@ export const PaymentInstanceActions = {
   ApprovePaymentInstance,
   ApprovePaymentInstanceSuccess,
   ApprovePaymentInstanceFail,
-  RevokeApprovalPaymentInstance,
-  RevokeApprovalPaymentInstanceSuccess,
-  RevokeApprovalPaymentInstanceFail,
-  PayPaymentInstance,
-  PayPaymentInstanceSuccess,
-  PayPaymentInstanceFail,
   PaymentInstancesClearState,
   NotPayPaymentInstance,
   NotPayPaymentInstanceSuccess,

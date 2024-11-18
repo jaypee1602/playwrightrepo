@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { GET_BPA } from '@app/shared/grapql/bpa.query';
+import { GET_BPA } from '@app/shared/grapql/graphql-queries/bpa.query';
 import { BpaGraphqlResponse, BpaMonths } from '@app/shared/models/bpa.model';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';

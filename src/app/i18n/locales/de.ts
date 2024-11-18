@@ -1,4 +1,7 @@
 export const de = {
+  messages: {
+    nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
+  },
   months: {
     1: 'Januar',
     2: 'Februar',
@@ -1092,7 +1095,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
       steps: {
         units: 'Einheiten',
-        cash: 'Cash',
+        cash: 'Konten',
         securities: 'Depots',
         realEstate: 'Immobilien',
         privateEquity: 'Unternehmen',

@@ -32,7 +32,8 @@
 
 <div *ngIf="filter">
   <mat-form-field
-    class="styled-field filter full-width"
+    class="styled-field full-width"
+    [class.filter]="filterClass"
     hideRequiredMarker
     *ngIf="refObjects"
     [appearance]="appearance">

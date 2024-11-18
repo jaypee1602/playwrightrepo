@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { BANK_ACCOUNTS } from '@app/shared/grapql/bank-accounts.query';
+import { BANK_ACCOUNTS } from '@app/shared/grapql/graphql-queries/bank-accounts.query';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 import { BankAccountHistoryAggregationInterval } from '@app/shared/grapql/graphql-types/securities.type';
 

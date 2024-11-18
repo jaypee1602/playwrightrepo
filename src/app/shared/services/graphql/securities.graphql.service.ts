@@ -1,6 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { BANK_ACCOUNT_HISTORY_CHART, HISTORY_CHART, SECURITIES } from '@app/shared/grapql/securities.query';
+import {
+  BANK_ACCOUNT_HISTORY_CHART,
+  HISTORY_CHART,
+  SECURITIES,
+} from '@app/shared/grapql/graphql-queries/securities.query';
 import {
   BankAccountHistoryAggregationInput,
   DepotChartType,

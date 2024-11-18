@@ -108,6 +108,6 @@
 </table>
 <div
   class="empty-table-msg"
-  *ngIf="(dataSource?.filter && !dataSource?.filteredData.length) || !dataSource?.data.length">
+  *ngIf="(dataSource?.filter && !dataSource?.filteredData?.length) || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
 </div>

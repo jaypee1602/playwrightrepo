@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.47.1] - 2024-11-18
+### Fixed
+- fix: Sorting on Bank Transfers site is broken (Dev, Stag, Prod) [WEB-990]
+- fix: users should not be able to change unitID of existing assets [WEB-1007]
+- fix: report: rename cash to konten [WEB-1033]
+- fix: use pagination in matching page [WEB-914]
+
 ## [3.47.0] - 2024-11-07
 ### Added
 - feat: implement grafana faro [grafana-final-changes]

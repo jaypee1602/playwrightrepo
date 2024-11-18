@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { GET_BOOKING_ACCOUNTS_FOR_UNIT } from '@app/shared/grapql/booking-accounts.query';
+import { GET_BOOKING_ACCOUNTS_FOR_UNIT } from '@app/shared/grapql/graphql-queries/booking-accounts.query';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Account } from '@app/shared/models';

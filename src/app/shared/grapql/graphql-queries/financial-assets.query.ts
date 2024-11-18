@@ -1,5 +1,5 @@
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { FinancialAsset, FinancialAssetTypeEnum } from '../models';
+import { FinancialAsset, FinancialAssetTypeEnum } from '../../models';
 import {
   CompanyFinancialAsset,
   CompanyFinancialAssetUpdateInput,
@@ -19,7 +19,7 @@ import {
   RetirementProvisionFinancialAssetUpdateInput,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
-} from './graphql-types/financial-assets.graphql-type';
+} from '../graphql-types/financial-assets.graphql-type';
 
 export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
   { financialAssets: FinancialAssetConnection },
@@ -663,5 +663,11 @@ export const ARCHIVE_FINANCIAL_ASSET: TypedDocumentNode<
     archiveFinancialAsset(input: $input) {
       id
     }
+  }
+`;
+
+export const ASSET_NAME_UNIQUE = gql`
+  query financialAssetNameUnique($name: String!) {
+    financialAssetNameUnique(name: $name)
   }
 `;

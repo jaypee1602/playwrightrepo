@@ -21,6 +21,12 @@ export const PARTNERS = gql`
           vatId
           vatId2
           notes
+          bankConnections {
+            id
+            iban
+            preferred
+            aliasName
+          }
         }
         cursor
       }

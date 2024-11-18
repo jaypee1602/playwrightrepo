@@ -1,7 +1,9 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/shared/constants';
 import { PaymentAccountType, PaymentInstance, PaymentInstanceTypes } from '@app/shared/models';
-import { PartnerService, UtilsService } from '@app/shared/services/local';
+import { UtilsService } from '@app/shared/services/local';
+import { PageChangeEmit, PageInfo, PaymentInstanceGraphql } from '@app/shared/grapql/graphql-types';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @Component({
   selector: 'do-matched-table',
@@ -17,6 +19,10 @@ export class MatchedTableComponent implements OnInit {
 
   @Output() public displaySummary = new EventEmitter<PaymentInstance>();
 
+  @Input() public pageInfo: PageInfo;
+
+  @Output() pageChange = new EventEmitter<PageChangeEmit>();
+
   public bankAccountType: PaymentAccountType;
 
   public paymentInstanceTypes: typeof PaymentInstanceTypes;
@@ -25,9 +31,11 @@ export class MatchedTableComponent implements OnInit {
 
   public matchingDifferenceName: typeof MATCHING_DIFFERENCE_I18N_NAME;
 
+  protected readonly Number = Number;
+
   constructor(
     private utilsService: UtilsService,
-    private partnerService: PartnerService,
+    private partnerGraphqlService: PartnerGraphqlService,
   ) {}
 
   public ngOnInit(): void {
@@ -38,7 +46,7 @@ export class MatchedTableComponent implements OnInit {
   }
 
   public getPartnerNameById(partnerId: number): string {
-    const partner = this.partnerService.getPartnerByID(partnerId);
+    const partner = this.partnerGraphqlService.getPartnerByID(partnerId);
     return partner?.company || '';
   }
 
@@ -58,5 +66,12 @@ export class MatchedTableComponent implements OnInit {
 
   public isNegativeAmount(informationUnitCategory) {
     return this.utilsService.isNegativeAmount(informationUnitCategory);
+  }
+
+  calUnmatchedAmount(paymentInstances: PaymentInstanceGraphql[]) {
+    return paymentInstances?.reduce(
+      (acc, value) => acc + (value?.financialAccounting.unmatchedAmount || 0),
+      0,
+    );
   }
 }
