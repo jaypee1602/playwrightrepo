@@ -1095,7 +1095,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
       steps: {
         units: 'Einheiten',
-        cash: 'Cash',
+        cash: 'Konten',
         securities: 'Depots',
         realEstate: 'Immobilien',
         privateEquity: 'Unternehmen',
