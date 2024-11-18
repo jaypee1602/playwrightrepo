@@ -22,6 +22,8 @@ import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { SelectionModel } from '@angular/cdk/collections';
 import { ActionItem } from '@app/shared/models/actionItems.model';
 import { PaymentInstance } from '@app/shared/models';
+import {ReactiveFormsModule} from "@angular/forms";
+import {SharedTestModule} from "@app/shared/shared.module";
 
 @Component({
   standalone: true,
@@ -47,12 +49,14 @@ import { PaymentInstance } from '@app/shared/models';
     PipesModule,
     NgClass,
     MatHeaderCellDef,
+    ReactiveFormsModule,
+    SharedTestModule,
   ],
 })
 export class ExtendBookingsComponent {
   dataSource;
 
-  displayedColumns = ['select', 'dueDate', 'accountName', 'serviceDates', 'amount', 'validated', 'approved'];
+  displayedColumns = ['select', 'dueDate', 'accountName', 'serviceDates', 'amount'];
 
   selection = new SelectionModel(true, []);
 
