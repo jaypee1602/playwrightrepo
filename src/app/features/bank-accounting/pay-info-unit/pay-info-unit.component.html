@@ -27,7 +27,7 @@
           (pageChange)="onPageChange($event, group.date, group.sortData)"
           (sortChange)="onSortChange($event, group.date)"
           (displaySummary)="onDisplaySummary($event)"
-          (selectPaymentInstances)="onSelectPaymentInstances($event)"
+          (selectPaymentInstances)="onSelectPaymentInstances($event, group)"
           (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event, group)"
           (payPaymentInstance)="onPayPaymentInstance($event, group)"
         >

@@ -24,8 +24,9 @@ export class PartnerGraphqlService {
   loadPartners(params): Observable<PartnerConnection> {
     return this.apollo
       .watchQuery<{ partners: PartnerConnection }>({
-        query: PARTNERS,
+        errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
+        query: PARTNERS,
         variables: {
           input: {
             ...params,

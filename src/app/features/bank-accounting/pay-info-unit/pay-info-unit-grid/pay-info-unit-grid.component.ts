@@ -15,7 +15,7 @@ import {
   Partner,
 } from '@app/shared/grapql/graphql-types';
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
-import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
+import { PartnerService } from '@app/shared/services/local';
 
 @UntilDestroy()
 @Component({
@@ -103,7 +103,7 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private partnerGraphqlService: PartnerGraphqlService,
+    private partnerGraphqlService: PartnerService,
   ) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
@@ -225,7 +225,7 @@ export class PayInfoUnitGridComponent implements OnInit {
   }
 
   getPreferredIban(partner: Partner) {
-    return this.partnerGraphqlService.getPreferredIban(partner?.id);
+    return this.partnerGraphqlService.getPreferredIban(Number(partner?.id));
   }
 
   getSelectedPartner(partner: Partner) {
