@@ -161,13 +161,14 @@ export class JournalEntriesExportComponent {
   private buildDatesArray() {
     if (this.journalEntries?.length) {
       const startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+      const endDate = this.utilsService.endOfYear(this.utilsService.yearNumberToDate(this.activeYear));
 
       const ruleObject = {
         freq: RRule.MONTHLY,
         bymonthday: -1,
         interval: 1,
         dtstart: startDate,
-        until: this.utilsService.today(),
+        until: endDate,
       };
 
       const rule = new RRule(ruleObject);
