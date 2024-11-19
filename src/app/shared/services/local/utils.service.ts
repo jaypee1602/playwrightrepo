@@ -263,6 +263,13 @@ export class UtilsService {
   }
 
   /**
+   * Returns Date for the ending of the current year
+   */
+  endOfYear(date?: Date): Date {
+    return (date ? DateTime.fromJSDate(date) : DateTime.now()).endOf('day').endOf('year').toJSDate();
+  }
+
+  /**
    * Switch date to the start of a particular day of month
    * @param date - date Object
    * @param day - number
