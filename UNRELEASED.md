@@ -1,3 +1,4 @@
 ## Unreleased
 - feat: add grafana faro on project [graphana]
-  Bank Transfer: Load updated IBAN data if set via bank transfer page [WEB-1030]
+- fix: Bank Transfer: Load updated IBAN data if set via bank transfer page [WEB-1030]
+- fix: Export table grows and shrinks when you switch back and forth between years [WEB-1036]
