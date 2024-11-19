@@ -19,16 +19,19 @@ import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import {
+  GroupedPaymentInstance,
   PageChangeEmit,
   PaymentInstanceConnectionNew,
   PaymentInstanceGraphql,
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
 } from '@app/shared/grapql/graphql-types';
-import { PageInfo, PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
 import { Sort } from '@angular/material/sort';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
 import { TranslateService } from '@ngx-translate/core';
+import { Actions, ofType } from '@ngrx/effects';
+import { PartnersActions } from '@app/store/entities/partners';
 import { environment } from '../../../../environments/environment';
 
 @UntilDestroy()
@@ -56,16 +59,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   public selectedPaymentInstances: PaymentInstanceGraphql[] = [];
 
+  public selectedGroup: GroupedPaymentInstance[] = [];
+
   public isLoadingPaymentProcess$: Observable<boolean>;
 
-  public paymentInstancesArr: {
-    date: string;
-    sortProperty?: string;
-    sortDirection?: string;
-    paymentInstances: PaymentInstanceGraphql[];
-    pageInfo: PageInfo;
-    sortData: Sort;
-  }[] = [];
+  public paymentInstancesArr: GroupedPaymentInstance[] = [];
 
   public selectedPartner: Partner[] = [];
 
@@ -83,6 +81,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private partnerGraphqlService: PartnerGraphqlService,
     private translate: TranslateService,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
@@ -99,6 +98,12 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     });
     // check if it work
     this.checkForCallbackAfterAuth();
+
+    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
+      this.selectedGroup.forEach((group) => {
+        this.getPaymentInstances([group.date], group.pageEmit, group.sortData, true);
+      });
+    });
   }
 
   public ngOnDestroy(): void {
@@ -114,7 +119,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
-  onSelectPaymentInstances(row: { paymentInstance: PaymentInstanceGraphql; checked: boolean }): void {
+  onSelectPaymentInstances(
+    row: { paymentInstance: PaymentInstanceGraphql; checked: boolean },
+    paymentGroup: GroupedPaymentInstance,
+  ): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
       const selectedPartner = this.partnerGraphqlService.getPartnerByID(
@@ -123,7 +131,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       if (this.selectedPartner.indexOf(selectedPartner) === -1) {
         this.selectedPartner.push(selectedPartner);
       }
+      if (this.selectedGroup.indexOf(paymentGroup) === -1) {
+        this.selectedGroup.push(paymentGroup);
+      }
     } else {
+      this.selectedGroup = this.selectedGroup.filter((group) => group.date !== paymentGroup.date);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
@@ -303,14 +315,14 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number, paymentGroup): void {
+  public onRevokePaymentInstanceApproval(id: number, paymentGroup: GroupedPaymentInstance): void {
     this.paymentInstanceService.revokePaymentInstanceApproval([id]).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
       this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);
     });
   }
 
-  public onPayPaymentInstance(id: number, paymentGroup): void {
+  public onPayPaymentInstance(id: number, paymentGroup: GroupedPaymentInstance): void {
     this.paymentInstanceService.payPaymentInstance(id).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
       this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);

@@ -1,6 +1,12 @@
 import { PaymentInstance } from '@app/shared/models';
-import { DocumentCategory, DocumentInterface, PageInfo } from '@app/shared/grapql/graphql-types';
+import {
+  DocumentCategory,
+  DocumentInterface,
+  PageChangeEmit,
+  PageInfo,
+} from '@app/shared/grapql/graphql-types';
 import { PageContext } from '@app/shared/grapql/graphql-types/general.type.type';
+import { Sort } from '@angular/material/sort';
 
 export interface PaymentInstanceGraphql {
   id?: string;
@@ -20,6 +26,16 @@ export interface PaymentInstanceGraphql {
   status?: PaymentInstanceStatus;
   documentId?: string;
   document?: DocumentInterface;
+}
+
+export interface GroupedPaymentInstance {
+  date: string;
+  sortProperty?: string;
+  sortDirection?: string;
+  paymentInstances: PaymentInstanceGraphql[];
+  pageInfo: PageInfo;
+  sortData: Sort;
+  pageEmit?: PageChangeEmit;
 }
 
 export interface PaymentInstanceFinancialAccounting {
