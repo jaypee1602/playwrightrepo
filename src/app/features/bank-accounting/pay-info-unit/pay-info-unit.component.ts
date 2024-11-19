@@ -125,12 +125,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   ): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
-      const selectedPartner = this.partnerGraphqlService.getPartnerByID(
-        row.paymentInstance.document.partnerId,
-      );
-      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
-        this.selectedPartner.push(selectedPartner);
-      }
       if (this.selectedGroup.indexOf(paymentGroup) === -1) {
         this.selectedGroup.push(paymentGroup);
       }
@@ -139,13 +133,18 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
-
-      if (this.isSelectedPartnerDeletable()) {
-        this.selectedPartner = this.selectedPartner.filter(
-          (partner) => partner.id !== row.paymentInstance.document.partnerId,
-        );
-      }
     }
+
+    // make selectedPartners unique
+    const uniqueSelectedPartnerIds = new Set(
+      this.selectedPaymentInstances.map((payment) => payment.document.partnerId),
+    );
+    this.selectedPartner = [];
+    uniqueSelectedPartnerIds.forEach((partnerId) => {
+      this.selectedPartner.push(this.partnerGraphqlService.getPartnerByID(partnerId));
+    });
+
+    // count totalDueAmount
     if (this.selectedPaymentInstances.length) {
       this.totalDueAmount = this.selectedPaymentInstances.reduce(
         (sum, payment) => sum + payment.financialAccounting.totalDueAmount,
@@ -154,15 +153,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     } else {
       this.totalDueAmount = null;
     }
-  }
-
-  private isSelectedPartnerDeletable(): boolean {
-    const selectedPartnerIds = new Set(this.selectedPartner.map((partner) => partner.id));
-    const isDeletable = !this.selectedPaymentInstances.some((paymentInstance) =>
-      selectedPartnerIds.has(String(paymentInstance.document.partnerId)),
-    );
-
-    return isDeletable;
   }
 
   onSelectPayment(bankAccount: BankAccount | null): void {
