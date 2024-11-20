@@ -734,7 +734,7 @@
         <button
             class="ng18-button btn--primary add-asset-button"
             [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}"
-            [disabled]="financialAssetsForm().valid"
+            [disabled]="editAssetMode()"
             (click)="toggleCreateAssetFlow()">
             <i class="mi-add"></i>
             <span translate>financialAssets.addAsset</span>
