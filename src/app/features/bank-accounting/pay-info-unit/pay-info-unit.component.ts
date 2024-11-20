@@ -2,7 +2,12 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  InfoUnitSummaryService,
+  LocalStoreService,
+  PartnerService,
+} from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { RefObject, BankAccount, State } from '@app/shared/models';
 
@@ -80,6 +85,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private paymentInstanceService: PaymentInstanceApiService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private partnerGraphqlService: PartnerGraphqlService,
+    private partnerService: PartnerService,
     private translate: TranslateService,
     private actions$: Actions,
   ) {}
@@ -322,7 +328,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   allPartnerHasIBAN() {
     if (this.selectedPartner.length) {
       return this.selectedPartner.every((partner: Partner) =>
-        this.partnerGraphqlService.getPreferredIban(partner.id),
+        this.partnerService.getPreferredIban(Number(partner.id)),
       );
     }
     return false;
