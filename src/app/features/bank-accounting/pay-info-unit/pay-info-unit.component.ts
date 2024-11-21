@@ -202,7 +202,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
           maxStatus: PaymentInstanceStatus.PAYMENT_FAILED,
           orderBy: sortData ? (sortData.active as PaymentInstanceOrderBy) : undefined,
           pageContext: {
-            pageSize: 2,
+            pageSize: 10,
             cursor: pageEmit ? pageEmit.cursor : null,
             pageType: pageEmit ? pageEmit.pageType : PageType.Next,
             pageOrder: sortData ? PageOrderMate[sortData?.direction] : undefined,
