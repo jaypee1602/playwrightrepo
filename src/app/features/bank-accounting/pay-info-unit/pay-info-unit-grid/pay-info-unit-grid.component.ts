@@ -12,10 +12,10 @@ import {
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
   PaymentInstanceType,
-  Partner,
+  SimpleBankConnection,
 } from '@app/shared/grapql/graphql-types';
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
-import { PartnerService } from '@app/shared/services/local';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 
 @UntilDestroy()
 @Component({
@@ -103,7 +103,7 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private partnerGraphqlService: PartnerService,
+    private partnerGraphqlService: PartnerGraphqlService,
   ) {
     this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
@@ -224,12 +224,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     });
   }
 
-  getPreferredIban(partner: Partner) {
-    return this.partnerGraphqlService.getPreferredIban(Number(partner?.id));
-  }
-
-  getSelectedPartner(partner: Partner) {
-    return this.partnerGraphqlService.getPartnerByID(partner?.id);
+  getPreferredIban(connections: SimpleBankConnection[]) {
+    return this.partnerGraphqlService.getPreferredConnection(connections).iban;
   }
 
   announceSortChange($event: Sort) {
