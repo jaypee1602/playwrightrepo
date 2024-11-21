@@ -76,11 +76,11 @@
         <span translate>basicEntities.partner</span>
       </th>
       <td mat-cell *matCellDef="let paymentInstance" class="partner-column">
-       <p class="partner-name">{{paymentInstance?.partner?.company}}</p>
-        <p class="partner-iban" *ngIf="getSelectedPartner(paymentInstance?.partner)?.bankConnections?.length">
-          {{getPreferredIban(paymentInstance.partner)  | ibanFormat}}
+       <p class="partner-name">{{paymentInstance?.document?.partner?.company}}</p>
+        <p class="partner-iban" *ngIf="paymentInstance?.document?.partner?.bankConnections?.length">
+          {{getPreferredIban(paymentInstance?.document?.partner?.bankConnections)  | ibanFormat}}
         </p>
-        <p  class="no-iban" *ngIf="!getSelectedPartner(paymentInstance?.partner)?.bankConnections?.length" translate>
+        <p  class="no-iban" *ngIf="!paymentInstance?.document?.partner?.bankConnections?.length" translate>
           views.payInfoUnit.partnerIbanCards.noIban
         </p>
       </td>

@@ -142,13 +142,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     }
 
     // make selectedPartners unique
-    const uniqueSelectedPartnerIds = new Set(
-      this.selectedPaymentInstances.map((payment) => payment.document.partnerId),
-    );
+    const selectedPaymentsPartner = this.selectedPaymentInstances.map((payment) => payment.document.partner);
     this.selectedPartner = [];
-    uniqueSelectedPartnerIds.forEach((partnerId) => {
-      this.selectedPartner.push(this.partnerGraphqlService.getPartnerByID(partnerId));
-    });
+    this.selectedPartner = selectedPaymentsPartner.filter(
+      (value, index, self) => index === self.findIndex((t) => t.id === value.id),
+    );
 
     // count totalDueAmount
     if (this.selectedPaymentInstances.length) {
@@ -238,12 +236,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (item.date === date) {
           return {
             ...item,
-            paymentInstances: paymentInstanceConnection?.edges
-              .map((edge) => edge.node)
-              .map((item2) => {
-                const partner = this.partnerGraphqlService.getPartnerByID(item2.document.partnerId);
-                return { ...item2, partner };
-              }),
+            paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
             pageInfo: paymentInstanceConnection?.pageInfo,
             sortData,
           };
@@ -254,12 +247,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     }
     this.paymentInstancesArr.push({
       date,
-      paymentInstances: paymentInstanceConnection?.edges
-        .map((edge) => edge.node)
-        .map((item2) => {
-          const partner = this.partnerGraphqlService.getPartnerByID(item2.document.partnerId);
-          return { ...item2, partner };
-        }),
+      paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
       pageInfo: paymentInstanceConnection?.pageInfo,
       sortData: undefined,
     });
