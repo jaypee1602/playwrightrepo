@@ -26,6 +26,17 @@ export const MATCHINGS = gql`
               category
               partnerId
               invoiceNumber
+              partner {
+                id
+                name
+                company
+                bankConnections {
+                  id
+                  iban
+                  preferred
+                  aliasName
+                }
+              }
             }
             financialAccounting {
               totalDueAmount

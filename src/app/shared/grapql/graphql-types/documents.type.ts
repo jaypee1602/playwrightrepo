@@ -1,5 +1,5 @@
 import { Categories, InfoUnitStatusString } from '@app/shared/models';
-import { PageInfo } from '@app/shared/grapql/graphql-types/index';
+import { PageInfo, Partner } from '@app/shared/grapql/graphql-types/index';
 
 export interface DocumentInterface {
   id: string | number;
@@ -13,6 +13,8 @@ export interface DocumentInterface {
   bankAccountId: string | number;
   invoiceNumber: string;
   contractNumber: string;
+
+  partner: Partner;
 }
 
 export interface DocumentConnection {
