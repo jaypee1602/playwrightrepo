@@ -24,7 +24,7 @@
           [matSortActive]="group.sortData?.active"
           [sortDirection]="group.sortData?.direction"
           [selectedPayments]="selectedPaymentInstances"
-          (pageChange)="onPageChange($event, group.date, group.sortData)"
+          (pageChange)="onPageChange($event, group)"
           (sortChange)="onSortChange($event, group.date)"
           (displaySummary)="onDisplaySummary($event)"
           (selectPaymentInstances)="onSelectPaymentInstances($event, group)"

@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
 import {
   DEFAULT_PAGE_SIZE,
+  GroupedPaymentInstance,
   PageType,
   PaymentInstanceConnection,
   PaymentInstanceConnectionNew,
-  PaymentInstanceSearchInput,
+  PaymentInstanceOrderBy,
+  PaymentInstanceStatus,
 } from '@app/shared/grapql/graphql-types';
 import { InfoUnitStatusString, PaymentsTableFilter } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
@@ -30,6 +32,11 @@ export class PaymentInstanceGraphqlService {
   private currentPage = 0;
 
   private saveCursorsHistory = new Map();
+
+  private paymentPageQueries: {
+    dueDate: string;
+    query: QueryRef<{ paymentInstances: PaymentInstanceConnectionNew }>;
+  }[] = [];
 
   constructor(private apollo: Apollo) {}
 
@@ -142,21 +149,54 @@ export class PaymentInstanceGraphqlService {
       .valueChanges.pipe(map((result) => result?.data.paymentInstanceMonths));
   }
 
-  public getPaymentInstances(
-    params: PaymentInstanceSearchInput,
-  ): Observable<{ paymentInstances: PaymentInstanceConnectionNew }> {
-    return this.apollo
-      .watchQuery<{
-        paymentInstances: PaymentInstanceConnectionNew;
-      }>({
-        useInitialLoading: true,
-        errorPolicy: 'ignore',
-        fetchPolicy: 'no-cache',
-        query: PAYMENT_INSTANCES_QUERY,
-        variables: {
-          input: params,
+  public getPaymentInstances(params: {
+    pageContext: { cursor: string; pageType: PageType; pageOrder: PageOrderMate; pageSize: number };
+    maxStatus: PaymentInstanceStatus;
+    dueDate: string;
+    unitId: string;
+    orderBy: PaymentInstanceOrderBy;
+    minStatus: PaymentInstanceStatus;
+  }): Observable<{ paymentInstances: PaymentInstanceConnectionNew }> {
+    const query = this.apollo.watchQuery<{
+      paymentInstances: PaymentInstanceConnectionNew;
+    }>({
+      useInitialLoading: true,
+      errorPolicy: 'ignore',
+      fetchPolicy: 'no-cache',
+      query: PAYMENT_INSTANCES_QUERY,
+      variables: {
+        input: params,
+      },
+    });
+    this.paymentPageQueries.push({
+      dueDate: params.dueDate,
+      query,
+    });
+    return query.valueChanges.pipe(map((result) => result.data));
+  }
+
+  fetchPaymentPageQueries(group?: GroupedPaymentInstance, goBack = false): void {
+    if (group?.date) {
+      // if user delete the last item on the page, we need to go back to the previous page
+      const query = this.paymentPageQueries.find((item) => item.dueDate === group.date)?.query;
+      const { variables } = query;
+      query.refetch({
+        input: {
+          ...variables.input,
+          pageContext: {
+            ...variables.input.pageContext,
+            cursor: goBack
+              ? group?.historyCursor[group.historyCursor.length - 2]
+              : variables.input.pageContext.cursor,
+          },
         },
-      })
-      .valueChanges.pipe(map((result) => result.data));
+      });
+    } else {
+      this.paymentPageQueries.forEach((item) => item.query.refetch());
+    }
+  }
+
+  clearPaymentPageQueries(): void {
+    this.paymentPageQueries = [];
   }
 }
