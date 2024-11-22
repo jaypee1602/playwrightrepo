@@ -1,7 +1,7 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { PageChangeEmit, PageInfo, Partner } from '@app/shared/grapql/graphql-types';
+import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
   Categories,
   CategoriesToTranslate,
@@ -113,11 +113,6 @@ export class PaymentInstancesGridComponent implements OnInit {
       : paymentInstance?.document?.invoiceNumber;
   }
 
-  public getPartnerNameById(partnerId: string): string {
-    const partner = this.partnerGraphqlService.getPartnerByID(partnerId);
-    return partner?.company || '';
-  }
-
   public reSelectTable(payments: PaymentInstance[]) {
     if (this.selection) {
       const itemsToAdd = payments.filter((item) => {
@@ -171,9 +166,5 @@ export class PaymentInstancesGridComponent implements OnInit {
   partnerFilter(value: string[]) {
     this.paymentFilters.partnerIds = value;
     this.filterChange.emit(this.paymentFilters);
-  }
-
-  getPartners(): Partner[] {
-    return this.partnerGraphqlService.getPartners;
   }
 }

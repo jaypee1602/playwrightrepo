@@ -3,6 +3,7 @@ import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { Partner, PartnerConnection } from '@app/shared/grapql/graphql-types/partner.type';
 import { PARTNERS } from '@app/shared/grapql/graphql-queries/partner.query';
+import { SimpleBankConnection } from '@app/shared/grapql/graphql-types';
 
 @Injectable({
   providedIn: 'root',
@@ -12,20 +13,14 @@ export class PartnerGraphqlService {
 
   partners$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
 
-  constructor(private apollo: Apollo) {
-    this.loadPartners({
-      pageContext: {},
-    }).subscribe((res) => {
-      this.partners = res.edges.map((edge) => edge.node);
-      this.partners$.next(this.partners);
-    });
-  }
+  constructor(private apollo: Apollo) {}
 
   loadPartners(params): Observable<PartnerConnection> {
     return this.apollo
       .watchQuery<{ partners: PartnerConnection }>({
-        query: PARTNERS,
+        errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
+        query: PARTNERS,
         variables: {
           input: {
             ...params,
@@ -47,5 +42,9 @@ export class PartnerGraphqlService {
 
   get getPartners(): Partner[] {
     return this.partners;
+  }
+
+  getPreferredConnection(connections: SimpleBankConnection[]): SimpleBankConnection {
+    return connections.find((bankConnection) => bankConnection.preferred);
   }
 }

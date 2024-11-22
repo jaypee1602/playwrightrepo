@@ -2,7 +2,12 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, InfoUnitSummaryService, LocalStoreService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  InfoUnitSummaryService,
+  LocalStoreService,
+  PartnerService,
+} from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { RefObject, BankAccount, State } from '@app/shared/models';
 
@@ -19,16 +24,19 @@ import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import {
+  GroupedPaymentInstance,
   PageChangeEmit,
   PaymentInstanceConnectionNew,
   PaymentInstanceGraphql,
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
 } from '@app/shared/grapql/graphql-types';
-import { PageInfo, PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
 import { Sort } from '@angular/material/sort';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
 import { TranslateService } from '@ngx-translate/core';
+import { Actions, ofType } from '@ngrx/effects';
+import { PartnersActions } from '@app/store/entities/partners';
 import { environment } from '../../../../environments/environment';
 
 @UntilDestroy()
@@ -56,16 +64,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   public selectedPaymentInstances: PaymentInstanceGraphql[] = [];
 
+  public selectedGroup: GroupedPaymentInstance[] = [];
+
   public isLoadingPaymentProcess$: Observable<boolean>;
 
-  public paymentInstancesArr: {
-    date: string;
-    sortProperty?: string;
-    sortDirection?: string;
-    paymentInstances: PaymentInstanceGraphql[];
-    pageInfo: PageInfo;
-    sortData: Sort;
-  }[] = [];
+  public paymentInstancesArr: GroupedPaymentInstance[] = [];
 
   public selectedPartner: Partner[] = [];
 
@@ -82,7 +85,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private paymentInstanceService: PaymentInstanceApiService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private partnerGraphqlService: PartnerGraphqlService,
+    private partnerService: PartnerService,
     private translate: TranslateService,
+    private actions$: Actions,
   ) {}
 
   public ngOnInit(): void {
@@ -99,6 +104,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     });
     // check if it work
     this.checkForCallbackAfterAuth();
+
+    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries();
+    });
   }
 
   public ngOnDestroy(): void {
@@ -114,26 +123,30 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
-  onSelectPaymentInstances(row: { paymentInstance: PaymentInstanceGraphql; checked: boolean }): void {
+  onSelectPaymentInstances(
+    row: { paymentInstance: PaymentInstanceGraphql; checked: boolean },
+    paymentGroup: GroupedPaymentInstance,
+  ): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
-      const selectedPartner = this.partnerGraphqlService.getPartnerByID(
-        row.paymentInstance.document.partnerId,
-      );
-      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
-        this.selectedPartner.push(selectedPartner);
+      if (this.selectedGroup.indexOf(paymentGroup) === -1) {
+        this.selectedGroup.push(paymentGroup);
       }
     } else {
+      this.selectedGroup = this.selectedGroup.filter((group) => group.date !== paymentGroup.date);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
-
-      if (this.isSelectedPartnerDeletable()) {
-        this.selectedPartner = this.selectedPartner.filter(
-          (partner) => partner.id !== row.paymentInstance.document.partnerId,
-        );
-      }
     }
+
+    // make selectedPartners unique
+    const selectedPaymentsPartner = this.selectedPaymentInstances.map((payment) => payment.document.partner);
+    this.selectedPartner = [];
+    this.selectedPartner = selectedPaymentsPartner.filter(
+      (value, index, self) => index === self.findIndex((t) => t.id === value.id),
+    );
+
+    // count totalDueAmount
     if (this.selectedPaymentInstances.length) {
       this.totalDueAmount = this.selectedPaymentInstances.reduce(
         (sum, payment) => sum + payment.financialAccounting.totalDueAmount,
@@ -142,15 +155,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     } else {
       this.totalDueAmount = null;
     }
-  }
-
-  private isSelectedPartnerDeletable(): boolean {
-    const selectedPartnerIds = new Set(this.selectedPartner.map((partner) => partner.id));
-    const isDeletable = !this.selectedPaymentInstances.some((paymentInstance) =>
-      selectedPartnerIds.has(String(paymentInstance.document.partnerId)),
-    );
-
-    return isDeletable;
   }
 
   onSelectPayment(bankAccount: BankAccount | null): void {
@@ -186,7 +190,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
-  getPaymentInstances(months, pageEmit?: PageChangeEmit, sortData?: Sort, strictUpdate = false): void {
+  getPaymentInstances(months: string[], pageEmit?: PageChangeEmit, sortData?: Sort): void {
     months.forEach((month) => {
       this.paymentInstanceGraphqlService
         .getPaymentInstances({
@@ -196,7 +200,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
           maxStatus: PaymentInstanceStatus.PAYMENT_FAILED,
           orderBy: sortData ? (sortData.active as PaymentInstanceOrderBy) : undefined,
           pageContext: {
-            pageSize: 2,
+            pageSize: 10,
             cursor: pageEmit ? pageEmit.cursor : null,
             pageType: pageEmit ? pageEmit.pageType : PageType.Next,
             pageOrder: sortData ? PageOrderMate[sortData?.direction] : undefined,
@@ -204,12 +208,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         })
         .subscribe((res) => {
           if (res?.paymentInstances) {
-            this.generatePaymentInstancesArr(
-              res?.paymentInstances,
-              month,
-              !!pageEmit || !!sortData || strictUpdate,
-              sortData,
-            );
+            this.generatePaymentInstancesArr(res?.paymentInstances, month, sortData);
           }
         });
     });
@@ -218,10 +217,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   generatePaymentInstancesArr(
     paymentInstanceConnection: PaymentInstanceConnectionNew,
     date,
-    update,
     sortData: Sort,
   ): void {
-    if (update) {
+    const isUpdate = this.paymentInstancesArr.some((item) => item.date === date);
+    if (isUpdate) {
       if (paymentInstanceConnection?.edges.length === 0) {
         this.paymentInstancesArr = this.paymentInstancesArr.filter((item) => item.date !== date);
         return;
@@ -230,12 +229,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         if (item.date === date) {
           return {
             ...item,
-            paymentInstances: paymentInstanceConnection?.edges
-              .map((edge) => edge.node)
-              .map((item2) => {
-                const partner = this.partnerGraphqlService.getPartnerByID(item2.document.partnerId);
-                return { ...item2, partner };
-              }),
+            paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
             pageInfo: paymentInstanceConnection?.pageInfo,
             sortData,
           };
@@ -246,14 +240,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     }
     this.paymentInstancesArr.push({
       date,
-      paymentInstances: paymentInstanceConnection?.edges
-        .map((edge) => edge.node)
-        .map((item2) => {
-          const partner = this.partnerGraphqlService.getPartnerByID(item2.document.partnerId);
-          return { ...item2, partner };
-        }),
+      paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
       pageInfo: paymentInstanceConnection?.pageInfo,
       sortData: undefined,
+      historyCursor: [null],
     });
   }
 
@@ -303,31 +293,34 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number, paymentGroup): void {
+  public onRevokePaymentInstanceApproval(id: number, group: GroupedPaymentInstance): void {
     this.paymentInstanceService.revokePaymentInstanceApproval([id]).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
     });
   }
 
-  public onPayPaymentInstance(id: number, paymentGroup): void {
+  public onPayPaymentInstance(id: number, group: GroupedPaymentInstance): void {
     this.paymentInstanceService.payPaymentInstance(id).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
     });
   }
 
   allPartnerHasIBAN() {
     if (this.selectedPartner.length) {
       return this.selectedPartner.every((partner: Partner) =>
-        this.partnerGraphqlService.getPreferredIban(partner.id),
+        this.partnerService.getPreferredIban(Number(partner.id)),
       );
     }
     return false;
   }
 
-  onPageChange(pageEmit: PageChangeEmit, date: string, sortData: Sort): void {
-    this.getPaymentInstances([date], pageEmit, sortData);
+  onPageChange(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
+    this.paymentInstanceGraphqlService.clearPaymentPageQueries();
+    // eslint-disable-next-line no-param-reassign
+    group.historyCursor.push(group.pageInfo.endCursor);
+    this.getPaymentInstances([group.date], pageEmit, group.sortData);
   }
 
   onSortChange($event: Sort, date: string) {

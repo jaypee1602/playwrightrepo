@@ -37,18 +37,10 @@
           type="filter-alt"
         >
         </do-button>
-
-        <mat-select
-          class="hidden-select"
-          #partnerSelect
-          (selectionChange)="partnerFilter($event.value)"
-          [multiple]="true">
-          <mat-option *ngFor="let partner of getPartners()" [value]="partner?.id">
-            <span translate>{{partner?.company}}</span></mat-option>
-        </mat-select>
+          <do-partners-select-v2 #partnerSelect (selectedPartner)="partnerFilter($event)"></do-partners-select-v2>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{ getPartnerNameById(element.document?.partnerId) }} </td>
+      <td mat-cell *matCellDef="let element">{{ element.document?.partner?.company }}</td>
     </ng-container>
 
     <!-- Due Date Column-->
