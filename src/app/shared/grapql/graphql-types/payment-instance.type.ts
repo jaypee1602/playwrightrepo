@@ -36,6 +36,7 @@ export interface GroupedPaymentInstance {
   pageInfo: PageInfo;
   sortData: Sort;
   pageEmit?: PageChangeEmit;
+  historyCursor?: string[];
 }
 
 export interface PaymentInstanceFinancialAccounting {

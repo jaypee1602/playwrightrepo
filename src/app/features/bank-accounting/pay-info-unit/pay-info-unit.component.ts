@@ -106,9 +106,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.checkForCallbackAfterAuth();
 
     this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
-      this.selectedGroup.forEach((group) => {
-        this.getPaymentInstances([group.date], group.pageEmit, group.sortData, true);
-      });
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries();
     });
   }
 
@@ -192,7 +190,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
-  getPaymentInstances(months, pageEmit?: PageChangeEmit, sortData?: Sort, strictUpdate = false): void {
+  getPaymentInstances(months: string[], pageEmit?: PageChangeEmit, sortData?: Sort): void {
     months.forEach((month) => {
       this.paymentInstanceGraphqlService
         .getPaymentInstances({
@@ -210,12 +208,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         })
         .subscribe((res) => {
           if (res?.paymentInstances) {
-            this.generatePaymentInstancesArr(
-              res?.paymentInstances,
-              month,
-              !!pageEmit || !!sortData || strictUpdate,
-              sortData,
-            );
+            this.generatePaymentInstancesArr(res?.paymentInstances, month, sortData);
           }
         });
     });
@@ -224,10 +217,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   generatePaymentInstancesArr(
     paymentInstanceConnection: PaymentInstanceConnectionNew,
     date,
-    update,
     sortData: Sort,
   ): void {
-    if (update) {
+    const isUpdate = this.paymentInstancesArr.some((item) => item.date === date);
+    if (isUpdate) {
       if (paymentInstanceConnection?.edges.length === 0) {
         this.paymentInstancesArr = this.paymentInstancesArr.filter((item) => item.date !== date);
         return;
@@ -250,6 +243,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
       pageInfo: paymentInstanceConnection?.pageInfo,
       sortData: undefined,
+      historyCursor: [null],
     });
   }
 
@@ -299,17 +293,17 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number, paymentGroup: GroupedPaymentInstance): void {
+  public onRevokePaymentInstanceApproval(id: number, group: GroupedPaymentInstance): void {
     this.paymentInstanceService.revokePaymentInstanceApproval([id]).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
     });
   }
 
-  public onPayPaymentInstance(id: number, paymentGroup: GroupedPaymentInstance): void {
+  public onPayPaymentInstance(id: number, group: GroupedPaymentInstance): void {
     this.paymentInstanceService.payPaymentInstance(id).subscribe(() => {
       this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.getPaymentInstances([paymentGroup.date], paymentGroup.pageEmit, paymentGroup.sortData, true);
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
     });
   }
 
@@ -322,8 +316,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     return false;
   }
 
-  onPageChange(pageEmit: PageChangeEmit, date: string, sortData: Sort): void {
-    this.getPaymentInstances([date], pageEmit, sortData);
+  onPageChange(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
+    this.paymentInstanceGraphqlService.clearPaymentPageQueries();
+    // eslint-disable-next-line no-param-reassign
+    group.historyCursor.push(group.pageInfo.endCursor);
+    this.getPaymentInstances([group.date], pageEmit, group.sortData);
   }
 
   onSortChange($event: Sort, date: string) {

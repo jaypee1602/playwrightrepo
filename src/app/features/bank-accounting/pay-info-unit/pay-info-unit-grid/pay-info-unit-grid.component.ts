@@ -70,8 +70,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     paymentInstances: PaymentInstanceGraphql[];
     sortData: Sort;
   }) {
+    this.headingDate = group?.date;
     if (group?.paymentInstances && group?.paymentInstances.length) {
-      this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
     }
   }
