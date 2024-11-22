@@ -12,7 +12,7 @@ import {
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
   PaymentInstanceType,
-  Partner,
+  SimpleBankConnection,
 } from '@app/shared/grapql/graphql-types';
 import { PageInfo } from '@app/shared/grapql/graphql-types/general.type.type';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
@@ -70,8 +70,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     paymentInstances: PaymentInstanceGraphql[];
     sortData: Sort;
   }) {
+    this.headingDate = group?.date;
     if (group?.paymentInstances && group?.paymentInstances.length) {
-      this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
     }
   }
@@ -224,12 +224,8 @@ export class PayInfoUnitGridComponent implements OnInit {
     });
   }
 
-  getPreferredIban(partner: Partner) {
-    return this.partnerGraphqlService.getPreferredIban(partner?.id);
-  }
-
-  getSelectedPartner(partner: Partner) {
-    return this.partnerGraphqlService.getPartnerByID(partner?.id);
+  getPreferredIban(connections: SimpleBankConnection[]) {
+    return this.partnerGraphqlService.getPreferredConnection(connections).iban;
   }
 
   announceSortChange($event: Sort) {

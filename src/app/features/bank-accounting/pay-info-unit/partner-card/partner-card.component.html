@@ -3,7 +3,8 @@
   <div class="iban-info">
     <p *ngIf="!getSelectedPartner(partner)?.bankConnections?.length">
       <span translate>views.payInfoUnit.partnerIbanCards.noIban</span> <i class="mi-edit" (click)="openDialog()"></i></p>
-    <p *ngIf="getSelectedPartner(partner)?.bankConnections?.length"  class="iban-text">IBAN: {{getPreferredIban(partner)}}.
+    <p *ngIf="getSelectedPartner(partner)?.bankConnections?.length"  class="iban-text">IBAN:
+      {{getPreferredIban(partner) | ibanFormat}}
       <i class="mi-edit" (click)="openDialog()"></i></p>
     <do-messages
       *ngIf="!getSelectedPartner(partner)?.bankConnections?.length"

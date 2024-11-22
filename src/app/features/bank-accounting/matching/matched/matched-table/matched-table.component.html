@@ -32,8 +32,8 @@
         <ul class="payment-instance_grid_rows"
           [ngClass]="{first, 'last': (last || !matching?.paymentInstances?.[i + 1]?.id) }">
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            <span [matTooltip]="getPartnerNameById(paymentInstance?.document?.partnerId)" matTooltipPosition="above" matTooltipClass="above">
-              {{ getPartnerNameById(paymentInstance?.document?.partnerId) }}
+            <span [matTooltip]="paymentInstance?.document?.partner?.company" matTooltipPosition="above" matTooltipClass="above">
+              {{ paymentInstance?.document?.partner?.company }}
             </span>
           </li>
 

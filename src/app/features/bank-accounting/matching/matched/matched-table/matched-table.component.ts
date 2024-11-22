@@ -45,11 +45,6 @@ export class MatchedTableComponent implements OnInit {
     this.matchingDifferenceAction = MatchingDifferenceAction;
   }
 
-  public getPartnerNameById(partnerId: number): string {
-    const partner = this.partnerGraphqlService.getPartnerByID(partnerId);
-    return partner?.company || '';
-  }
-
   public getDueDateByPayementInstanceType(paymentInstance: PaymentInstance): string {
     return paymentInstance.type === PaymentInstanceTypes.REGULAR
       ? paymentInstance.dueDate
