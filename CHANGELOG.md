@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.47.2] - 2024-11-22
+### Fixed
+- fix: partner query [WEB-1030, WEB-1050, WEB-1052]
+- fix: Fin Asset - Create Asset Button inactive when viewing other Fin Asset [WEB-1034]
+- fix: Export table grows and shrinks when you switch back and forth between years [WEB-1036]
+
 ## [3.47.1] - 2024-11-18
 ### Fixed
 - fix: Sorting on Bank Transfers site is broken (Dev, Stag, Prod) [WEB-990]
