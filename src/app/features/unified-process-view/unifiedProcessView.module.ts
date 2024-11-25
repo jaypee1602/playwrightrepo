@@ -20,6 +20,7 @@ import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/
 import { StepperModule } from '@app/shared/components/stepper/stepper.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
+import { ExtendBookingsComponent } from '@app/features/unified-process-view/workflow/extend-bookings/extend-bookings.component';
 import { PreAscertainedFormComponent } from './pre-ascertained-form/pre-ascertained-form.component';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve-grid/payments-for-approve-grid.component';
@@ -33,6 +34,7 @@ import { WorkflowComponent } from './workflow/workflow.component';
     PreAscertainedFormComponent,
     SummaryComponent,
     PaymentsForApproveGridComponent,
+    ExtendBookingsComponent,
   ],
   imports: [
     SharedModule,

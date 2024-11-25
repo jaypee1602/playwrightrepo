@@ -1,57 +1,13 @@
-import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
-import { AsyncPipe, NgClass, NgIf } from '@angular/common';
-import {
-  MatCell,
-  MatCellDef,
-  MatColumnDef,
-  MatHeaderCell,
-  MatHeaderCellDef,
-  MatHeaderRow,
-  MatHeaderRowDef,
-  MatRow,
-  MatRowDef,
-  MatTable,
-  MatTableDataSource,
-} from '@angular/material/table';
-import { MatCheckbox } from '@angular/material/checkbox';
-import { MatIcon } from '@angular/material/icon';
-import { MatLabel } from '@angular/material/form-field';
-import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { Component, Inject, signal } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { ActionItem } from '@app/shared/models/actionItems.model';
 import { PaymentInstance } from '@app/shared/models';
-import {ReactiveFormsModule} from "@angular/forms";
-import {SharedTestModule} from "@app/shared/shared.module";
 
 @Component({
-  standalone: true,
+  // standalone: true,
   templateUrl: './extend-bookings.component.html',
   styleUrls: ['./extend-bookings.component.scss'],
-  imports: [
-    MatDialogTitle,
-    TranslateModule,
-    AsyncPipe,
-    MatCell,
-    MatCellDef,
-    MatCheckbox,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatIcon,
-    MatLabel,
-    MatRow,
-    MatRowDef,
-    MatTable,
-    NgIf,
-    PipesModule,
-    NgClass,
-    MatHeaderCellDef,
-    ReactiveFormsModule,
-    SharedTestModule,
-  ],
 })
 export class ExtendBookingsComponent {
   dataSource;
@@ -62,6 +18,8 @@ export class ExtendBookingsComponent {
 
   _payments = [];
 
+  public editMode = signal<boolean>(false);
+
   get payments() {
     return this._payments;
   }
@@ -71,15 +29,16 @@ export class ExtendBookingsComponent {
     private dialogRef: MatDialogRef<ExtendBookingsComponent>,
   ) {
     this.dataSource = new MatTableDataSource(this.getUniqueAccounts([...this.data]));
+    console.warn(this.dataSource.data);
   }
 
   /** get last record for each uniq account */
   getUniqueAccounts(paymentInstance: PaymentInstance[]) {
     const accounts = new Set();
     const result: PaymentInstance[] = [];
-    const sortedPayments = paymentInstance.sort(
-      (a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime(),
-    );
+    const sortedPayments = paymentInstance
+      .sort((a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime())
+      .map(this.populateScheduleAmount);
     sortedPayments.forEach((payment) => {
       const account = payment.journalEntries[0].debitPositions[0].bookingAccountId;
       if (!accounts.has(account)) {
@@ -91,18 +50,20 @@ export class ExtendBookingsComponent {
     return result;
   }
 
-  toggle(payment): void {
-    if (payment?.approvedDate) {
-    }
-    // this.selection.toggle(payment);
-    // this.selectPaymentsForValidate.emit(this.selection.selected);
-    // this.selectPaymentsForApprove.emit(this.selection.selected);
-    // this.calculateTotalAmount();
+  private populateScheduleAmount(schedule) {
+    return {
+      ...schedule,
+      $amount: schedule.journalEntries
+        .filter((item) => item.lineItemValues)
+        .reduce((acc, entry) => {
+          const current = entry?.lineItemValues?.gross;
+          return current + acc;
+        }, 0),
+    };
   }
 
-  /** Whether all selected payments are approved */
-  isAllApproved(): boolean {
-    return this.payments.every((item) => item.approvedDate);
+  toggle(payment): void {
+    this.selection.toggle(payment);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -110,9 +71,7 @@ export class ExtendBookingsComponent {
     if (!this.dataSource) {
       return null;
     }
-    const numSelected = this.selection.selected.length;
-    const notApproved = this.dataSource.data.filter((item) => !item.approvedDate).length;
-    return numSelected === notApproved;
+    return this.selection.selected.length === this.dataSource.data.length;
   }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
@@ -123,18 +82,22 @@ export class ExtendBookingsComponent {
     const payments = this.dataSource.data;
     if (this.isAllSelected()) {
       this.selection.clear();
-      // this.selectPaymentsForValidate.emit([]);
-      // this.selectPaymentsForApprove.emit([]);
     } else {
-      const notApprovedPayments = payments.filter((payment) => !payment.approvedDate);
-      this.selection.select(...notApprovedPayments);
-      // this.selectPaymentsForValidate.emit(this.selection.selected);
-      // this.selectPaymentsForApprove.emit(this.selection.selected);
+      this.selection.select(...payments);
     }
-    // this.calculateTotalAmount();
   }
 
   close() {
     this.dialogRef.close();
+  }
+
+  next() {
+    this.displayedColumns.shift();
+    this.editMode.set(true);
+  }
+
+  prev() {
+    this.displayedColumns.unshift('select');
+    this.editMode.set(false);
   }
 }

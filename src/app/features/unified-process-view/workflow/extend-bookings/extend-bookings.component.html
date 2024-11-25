@@ -2,23 +2,21 @@
   <h3 mat-dialog-title class="dialog-title" translate>extend_booking.selectBookings</h3>
   <i class="close-dialog-btn mi-close" (click)="close()"></i>
 </div>
-
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
-       class="ng18-table" [ngClass]="{'table-row-pointer': isAllApproved()}">
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows
+       [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
+       class="ng18-table">
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select">
     <th mat-header-cell id="select" *matHeaderCellDef>
-      <mat-checkbox *ngIf="!isAllApproved()"
-                    (change)="$event ? masterToggle() : null"
+      <mat-checkbox (change)="$event ? masterToggle() : null"
                     [checked]="selection.hasValue() && isAllSelected()"
                     [indeterminate]="selection.hasValue() && !isAllSelected()"
                     color="primary">
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let payment">
-      <mat-checkbox *ngIf="!payment?.approvedDate"
-                    (click)="$event.stopPropagation()"
+      <mat-checkbox (click)="$event.stopPropagation()"
                     (change)="$event ? toggle(payment) : null"
                     [checked]="selection.isSelected(payment)"
                     color="primary">
@@ -63,8 +61,15 @@
     <th mat-header-cell id="amount" *matHeaderCellDef class="no-wrap text-right">
       <mat-label translate>journalEntry.amountWithoutTaxes</mat-label>&nbsp;
     </th>
-    <td mat-cell *matCellDef="let element" class="text-right" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
-      {{element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : ''}}
+    <td mat-cell *matCellDef="let element" class="text-right cursor-pointer">
+      @if(editMode()) {
+
+        <mat-form-field class="styled-field">
+          <input matInput type="number" placeholder="{{ 'views.payment.alias' | translate }}" [value]="element?.$amount" />
+        </mat-form-field>
+      } @else {
+      {{ element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : '' }}
+      }
     </td>
   </ng-container>
 
@@ -77,3 +82,11 @@
       [class.disabled]="payment?.approved"
       [class.selected]="payment?.approved ? false : selection.isSelected(payment)"></tr>
 </table>
+<div>
+  <button class="btn small-border-radius ng18-button" (click)="next()">
+    <span translate>next</span>
+  </button>
+  <button class="btn btn--primary small-border-radius ng18-button" (click)="prev()">
+    <span translate>prev</span>
+  </button>
+</div>
