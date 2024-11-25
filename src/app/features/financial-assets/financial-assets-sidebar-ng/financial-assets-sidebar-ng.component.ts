@@ -1145,6 +1145,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           unitId: new FormControl(null, Validators.required),
           type: new FormControl(null, Validators.required),
           name: new FormControl('', Validators.required),
+          acquisitionValue: new FormControl(null, Validators.required),
           notes: new FormControl(''),
           marketValue: new FormControl(null, Validators.required),
           provider: new FormControl(''),
@@ -1266,6 +1267,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       marketValue: this.financialAssetsForm().value.marketValue
         ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
         : null,
+      acquisitionValue: this.financialAssetsForm().value.acquisitionValue
+        ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
+        : null,
       notes: this.financialAssetsForm().value.notes,
       provider: this.financialAssetsForm().value.provider,
     };
@@ -1376,6 +1380,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         notes: this.financialAssetsForm().value.notes,
         marketValue: this.financialAssetsForm().value.marketValue
           ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.marketValue)
+          : null,
+        acquisitionValue: this.financialAssetsForm().value.acquisitionValue
+          ? this.languageService.cleanUpCurrencyValue(this.financialAssetsForm().value.acquisitionValue)
           : null,
         provider: this.financialAssetsForm().value.provider,
       } as InstitutionalFinancialAssetUpdateInput;
