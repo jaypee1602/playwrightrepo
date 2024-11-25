@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.47.3] - 2024-11-25
+### Fixed
+- fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
+
 ## [3.47.2] - 2024-11-22
 ### Fixed
 - fix: partner query [WEB-1030, WEB-1050, WEB-1052]
