@@ -20,15 +20,12 @@ export class ExtendBookingsComponent {
 
   public editMode = signal<boolean>(false);
 
-  get payments() {
-    return this._payments;
-  }
-
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: PaymentInstance[],
     private dialogRef: MatDialogRef<ExtendBookingsComponent>,
   ) {
-    this.dataSource = new MatTableDataSource(this.getUniqueAccounts([...this.data]));
+    this._payments = this.getUniqueAccounts([...this.data]);
+    this.dataSource = new MatTableDataSource(this._payments);
     console.warn(this.dataSource.data);
   }
 
@@ -94,9 +91,11 @@ export class ExtendBookingsComponent {
   next() {
     this.displayedColumns.shift();
     this.editMode.set(true);
+    this.dataSource = new MatTableDataSource(this.selection.selected);
   }
 
   prev() {
+    this.dataSource = new MatTableDataSource(this._payments);
     this.displayedColumns.unshift('select');
     this.editMode.set(false);
   }
