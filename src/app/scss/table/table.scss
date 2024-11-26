@@ -1,6 +1,12 @@
 .ng18-table {
   padding: 16px;
 
+  &.bordered {
+    border: 1px solid rgba(12, 9, 9, 0.1215686275);
+    border-radius: 4px;
+    padding: 8px;
+  }
+
   th {
     color: #657373;
     font-size: 14px;

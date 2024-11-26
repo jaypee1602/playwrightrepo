@@ -1217,6 +1217,7 @@ finances, and accounting straight away.`,
     saveSelected: 'Save selected',
     transfer: 'Transfer',
     crop: 'Crop',
+    saveAndContinue: 'Save and continue',
     extendBooking: 'Buchungen verlängern',
   },
   journalEntry: {
@@ -1510,5 +1511,8 @@ finances, and accounting straight away.`,
       '</strong>depots, loans, credit cards and savings accounts</strong></p>',
     notification3Title: 'Please note that any changes made will overwrite the current DATEV alias.',
     notification3Text: 'The new DATEV alias will be transmitted to DATEV during the next export.',
+  },
+  extendBookings: {
+    note: 'Note: Contracts are renewed in the same cycle in which they were created.',
   },
 };

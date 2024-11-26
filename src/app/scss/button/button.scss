@@ -85,25 +85,6 @@
   }
 }
 
-.btn--primary {
-  color: white;
-  background-color: $tial-850;
-
-  &:hover {
-    background-color: $tial-900;
-  }
-}
-
-.btn--secondary {
-  color: $tial-850;
-  border: to-rem(1px) solid $tial-850;
-  background-color: white;
-
-  &:hover {
-    border-color: transparent;
-    background-color: $tial-light-600;
-  }
-}
 
 .btn--light {
   color: white;
@@ -186,6 +167,29 @@
     letter-spacing: 0.1px;
   }
 }
+
 .ng18-button:hover {
   background-color: #DDDFDF;
+}
+
+
+.btn--primary {
+  color: white;
+  background-color: $tial-850;
+
+  &:hover {
+    background-color: $tial-800;
+    color: white;
+  }
+}
+
+.btn--secondary {
+  color: $tial-850;
+  border: to-rem(1px) solid $tial-850;
+  background-color: white;
+
+  &:hover {
+    border-color: transparent;
+    background-color: $tial-light-600;
+  }
 }

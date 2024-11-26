@@ -1233,6 +1233,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     saveSelected: 'Auswahl speichern',
     transfer: 'Überweisen',
     crop: 'Ernte',
+    saveAndContinue: 'Speichern und weiter',
     extendBooking: 'Buchungen verlängern',
   },
   journalEntry: {
@@ -1533,5 +1534,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     notification3Title:
       'Bitte beachten Sie, dass vorgenommene Änderungen den aktuellen DATEV-Alias überschreiben werden.',
     notification3Text: 'Der neue DATEV-Alias wird beim nächsten Export an DATEV übermittelt.',
+  },
+  extendBookings: {
+    note: 'Achtung: Verträge werden um ein Jahr verlängert.',
   },
 };

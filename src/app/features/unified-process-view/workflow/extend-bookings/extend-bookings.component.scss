@@ -1,7 +1,30 @@
+.extend-booking-wrapper{
+  min-height: 545px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.next-button {
+  margin-left: 10px;
+}
+
+.note {
+  font-size: 14px;
+  color: #657373;
+  margin-top: 20px;
+  font-family: "EuclidSquareLightWebS", sans-serif;
+  i {
+    margin-right: 5px;
+    font-size: 16px;
+  }
+}
+
 .dialog-header-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 30px;
 
   h3 {
     margin-bottom: 0;
