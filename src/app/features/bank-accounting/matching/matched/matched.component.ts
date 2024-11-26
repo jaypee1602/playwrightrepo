@@ -109,6 +109,7 @@ export class MatchedComponent implements OnInit {
       .subscribe((result) => {
         if (result) {
           this.matchingFacadeService.deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id);
+          this.matchings = this.matchings.filter((item) => item.id !== id.toString());
         }
       });
   }

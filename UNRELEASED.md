@@ -4,3 +4,4 @@
 - fix: Export table grows and shrinks when you switch back and forth between years [WEB-1036]
 - fix Asset - Create Asset Button inactive when viewing other Fin Asset [WEB-1034]
 - fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
+- fix: Remove matching from list after matching is deleted [WEB-1018]
