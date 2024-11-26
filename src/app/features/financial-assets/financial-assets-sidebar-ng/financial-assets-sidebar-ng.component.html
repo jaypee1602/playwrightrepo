@@ -123,6 +123,13 @@
                     </do-ref-object-select-container>
                 </div>
                 <div class="acquisition-details">
+                    @if (
+                        assetCategory() === assetCategoryEnum.STANDARD ||
+                        assetCategory() === assetCategoryEnum.REAL_ESTATE ||
+                        assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
+                        assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
+                        assetCategory() === assetCategoryEnum.PRIVATE_EQUITY
+                    ) {
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
                             <mat-label>
                                 @if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
@@ -216,7 +223,6 @@
                                 </p>
                             </div>
                         }
-                      @if(assetCategory() !== assetCategoryEnum.INSTITUTIONAL) {
                         <mat-form-field class="styled-field full-width" appearance="outline" hideRequiredMarker>
                             <mat-label>
                                 @if(assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
@@ -237,7 +243,6 @@
                             <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
                             <mat-datepicker #acquisitionDatePicker></mat-datepicker>
                         </mat-form-field>
-                      }
                         @if (assetCategory() === assetCategoryEnum.REAL_ESTATE) {
                             <div class="real-estate-details asset-details">
                                 <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
@@ -264,7 +269,21 @@
                                 </mat-form-field>
                             </div>
                         }
-                    @if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
+                    } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
+                      @if(selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
+                        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+                          <mat-label>
+                              <span translate>financialAssets.purchasePrice</span>
+                            <span>*</span>
+                          </mat-label>
+                          <input matInput
+                                 formControlName="acquisitionValue"
+                                 (change)="onAcquisitionValueChange()"
+                                 doNumberFormatter
+                                 [locale]="currentLocale()"
+                                 type="text">
+                        </mat-form-field>
+                      }
                         <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="false">
                             <mat-label>
                                 @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
