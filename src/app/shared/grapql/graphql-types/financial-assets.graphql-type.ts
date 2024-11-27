@@ -56,7 +56,7 @@ export interface InstitutionalFinancialAsset {
   unitId: string;
   name: string;
   marketValue: number;
-  acquisitionValue: number;
+  acquisitionValue?: number;
   provider?: string;
   notes?: string;
 }
