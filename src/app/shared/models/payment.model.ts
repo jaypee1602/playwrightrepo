@@ -23,6 +23,8 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
   executionDateTime?: string;
   financialAccounting?: PaymentInstanceFinancialAccounting;
   partner?: components['schemas']['PartnerDTO'];
+  period?: string;
+  partnerId?: number;
 }
 
 export interface PaymentInstanceResponse {

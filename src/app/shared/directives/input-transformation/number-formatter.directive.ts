@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input } from '@angular/core';
+import { Directive, ElementRef, HostListener, input, OnInit } from '@angular/core';
 import { LanguageService } from '@app/shared/services/local';
 import { NgControl } from '@angular/forms';
 
@@ -6,7 +6,7 @@ import { NgControl } from '@angular/forms';
   selector: '[doNumberFormatter]',
   standalone: true,
 })
-export class NumberFormatterDirective {
+export class NumberFormatterDirective implements OnInit {
   public locale = input('de-DE', {
     transform: (value: string) => {
       if (value === 'de') {
@@ -24,6 +24,12 @@ export class NumberFormatterDirective {
     private languageService: LanguageService,
     private attachedForm: NgControl,
   ) {}
+
+  ngOnInit() {
+    if (this.el.nativeElement.value) {
+      this.formatValueWithCurrency();
+    }
+  }
 
   public transformAndSetValue() {
     const { value } = this.el.nativeElement;

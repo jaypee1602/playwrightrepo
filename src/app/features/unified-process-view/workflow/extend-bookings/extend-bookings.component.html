@@ -1,124 +1,215 @@
 <div class="dialog-header-wrapper">
-  <h3 mat-dialog-title class="dialog-title" translate>extend_booking.selectBookings</h3>
-  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+  <h3 mat-dialog-title class="dialog-title"
+      *ngIf="currentStep() === ExtendsSteps.INIT"
+      translate>extendBookings.selectBookings</h3>
+  <h3 mat-dialog-title class="dialog-title"
+      *ngIf="currentStep() === ExtendsSteps.EDIT"
+      translate>extendBookings.editTitle</h3>
+  <h3 mat-dialog-title class="dialog-title"
+      *ngIf="currentStep() === ExtendsSteps.SCHEDULED"
+      translate>extendBookings.summary</h3>
+  <i class="close-dialog-btn mi-close"
+     *ngIf="currentStep() !== ExtendsSteps.SCHEDULED"
+     (click)="close()"></i>
 </div>
 <div class="extend-booking-wrapper">
-  <div>
-    <table
-      mat-table
-      [dataSource]="dataSource"
-      multiTemplateDataRows
-      [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
-      class="ng18-table bordered">
-      <!-- Checkbox Column -->
-      <ng-container matColumnDef="select">
-        <th mat-header-cell id="select" *matHeaderCellDef>
-          <mat-checkbox
-            (change)="$event ? masterToggle() : null"
-            [checked]="selection.hasValue() && isAllSelected()"
-            [indeterminate]="selection.hasValue() && !isAllSelected()"
-            color="primary">
-          </mat-checkbox>
-        </th>
-        <td mat-cell *matCellDef="let payment">
-          <mat-checkbox
-            (click)="$event.stopPropagation()"
-            (change)="$event ? toggle(payment) : null"
-            [checked]="selection.isSelected(payment)"
-            color="primary"
-          >
-          </mat-checkbox>
-        </td>
-      </ng-container>
 
-      <!-- Execution Date Column -->
-      <ng-container matColumnDef="dueDate">
-        <th mat-header-cell id="dueDate" *matHeaderCellDef>
-          <mat-label translate>journalEntry.dueDate</mat-label>
-        </th>
-        <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
-          {{ (element?.executionDateTime ? element?.executionDateTime : element?.dueDate) | localizedDate }}
-        </td>
-      </ng-container>
+  @if (currentStep() === ExtendsSteps.INIT || currentStep() === ExtendsSteps.EDIT) {
+    <div [formGroup]="tableForm" >
+      <table
+        mat-table
+        [dataSource]="dataSource"
+        multiTemplateDataRows
+        [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
+        formArrayName="paymentInstances"
+        class="ng18-table bordered">
 
-      <!-- Account Column -->
-      <ng-container matColumnDef="accountName">
-        <th mat-header-cell id="accountName" *matHeaderCellDef>
-          <mat-label translate>labels.bookingAccount</mat-label>
-        </th>
-        <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
-          {{ element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async }}
-        </td>
-      </ng-container>
+        <!-- Checkbox Column -->
+        <ng-container matColumnDef="select">
+          <th mat-header-cell id="select" *matHeaderCellDef>
+            <mat-checkbox
+              (change)="$event ? masterToggle() : null"
+              [checked]="selection.hasValue() && isAllSelected()"
+              [indeterminate]="selection.hasValue() && !isAllSelected()"
+              color="primary">
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let payment">
+            <mat-checkbox
+              (click)="$event.stopPropagation()"
+              (change)="$event ? toggle(payment) : null"
+              [checked]="selection.isSelected(payment)"
+              color="primary"
+            >
+            </mat-checkbox>
+          </td>
+        </ng-container>
 
-      <!-- ServiceDates Column -->
-      <ng-container matColumnDef="serviceDates">
-        <th mat-header-cell id="serviceDates" *matHeaderCellDef>
-          <span translate>journalEntry.serviceDates</span>
-        </th>
-        <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
-          {{ element?.journalEntries[0].serviceDateStart | localizedDate }}
-          <ng-container *ngIf="element?.journalEntries[0].serviceDateEnd">-</ng-container>
-          {{ element?.journalEntries[0].serviceDateEnd | localizedDate }}
-        </td>
-      </ng-container>
+        <!-- Execution Date Column -->
+        <ng-container matColumnDef="dueDate">
+          <th mat-header-cell id="dueDate" *matHeaderCellDef>
+            <mat-label translate>journalEntry.dueDate</mat-label>
+          </th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+            {{ (element?.executionDateTime ? element?.executionDateTime : element?.dueDate) | localizedDate }}
+          </td>
+        </ng-container>
 
-      <!-- Amount Column -->
-      <ng-container matColumnDef="amount">
-        <th mat-header-cell id="amount" *matHeaderCellDef class="no-wrap text-right">
-          <mat-label translate>journalEntry.amountWithoutTaxes</mat-label>&nbsp;
-        </th>
-        <td mat-cell *matCellDef="let element" class="text-right cursor-pointer">
-          @if (editMode()) {
-            <mat-form-field class="styled-field">
-              <input
-                matInput
-                type="number"
-                placeholder="{{ 'views.payment.alias' | translate }}"
-                [value]="element?.$amount"
-              />
+        <!-- PeriodColumn -->
+        <ng-container matColumnDef="period">
+          <th mat-header-cell id="period" *matHeaderCellDef>
+            <mat-label translate>extendBookings.period</mat-label>
+          </th>
+          <td mat-cell *matCellDef="let element; let rowIndex = dataIndex" [formGroupName]="rowIndex">
+            <mat-form-field
+              class="styled-field full-width"
+              hideRequiredMarker
+              [appearance]="'outline'">
+              <mat-select
+                formControlName="period">
+                <mat-option
+                  *ngFor="let period of periods"
+                  class="test-ref-option"
+                  [value]="period.value">
+                  <span >{{period.label | translate}}</span>
+                </mat-option>
+              </mat-select>
             </mat-form-field>
-          } @else {
-            {{
-              element?.$amount
-                ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency)
-                : ''
-            }}
-          }
-        </td>
-      </ng-container>
+          </td>
+        </ng-container>
 
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr
-        mat-row
-        *matRowDef="let payment; columns: displayedColumns"
-        (click)="toggle(payment)"
-        [class.regularPayment]="!payment?.executionDateTime"
-        [class.disabled]="payment?.approved"
-        [class.selected]="payment?.approved ? false : selection.isSelected(payment)"></tr>
-    </table>
-    <p class="note">
-      <i class="mi-circle-information"></i>
-      <span translate>extendBookings.note</span>
-    </p>
-  </div>
+        <!-- Repeats Column -->
+        <ng-container matColumnDef="repeats">
+          <th mat-header-cell id="repeats" *matHeaderCellDef>
+            <mat-label translate>extendBookings.repeats</mat-label>
+          </th>
+          <td mat-cell *matCellDef="let element; let rowIndex = dataIndex">
+            {{getRepeat(rowIndex)}}
+          </td>
+        </ng-container>
 
+        <!-- Account Column -->
+        <ng-container matColumnDef="accountName">
+          <th mat-header-cell id="accountName" *matHeaderCellDef>
+            <mat-label translate>labels.bookingAccount</mat-label>
+          </th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+            {{ element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async }}
+          </td>
+        </ng-container>
+
+        <!-- ServiceDates Column -->
+        <ng-container matColumnDef="serviceDates">
+          <th mat-header-cell id="serviceDates" *matHeaderCellDef>
+            <span translate>journalEntry.serviceDates</span>
+          </th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+            {{ element?.journalEntries[0].serviceDateStart | localizedDate }}
+            <ng-container *ngIf="element?.journalEntries[0].serviceDateEnd">-</ng-container>
+            {{ element?.journalEntries[0].serviceDateEnd | localizedDate }}
+          </td>
+        </ng-container>
+
+        <!-- ServiceDates Column -->
+        <ng-container matColumnDef="partner">
+          <th mat-header-cell id="partner" *matHeaderCellDef>
+            <span translate>basicEntities.partner</span>
+          </th>
+          <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+            {{getPartnerName(element.partnerId)}}
+          </td>
+        </ng-container>
+
+        <!-- Amount Column -->
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell id="amount" *matHeaderCellDef class="no-wrap text-right" >
+            <mat-label translate>journalEntry.amountGross</mat-label>&nbsp;
+          </th>
+          <td mat-cell *matCellDef="let element; let rowIndex = dataIndex" [formGroupName]="rowIndex" class="text-right cursor-pointer">
+            @if (editMode()) {
+              <mat-form-field class="styled-field">
+                <input
+                  matInput
+                  formControlName="price"
+                  placeholder="{{ 'views.payment.alias' | translate }}"
+                  doNumberFormatter
+                  [locale]="currentLocale()"
+                  type="text"
+                />
+              </mat-form-field>
+            } @else {
+              {{
+                element?.$amount
+                  ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency)
+                  : ''
+              }}
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let payment; columns: displayedColumns"
+          [class.regularPayment]="!payment?.executionDateTime"
+          [class.disabled]="payment?.approved"
+          [class.selected]="payment?.approved ? false : selection.isSelected(payment)"></tr>
+      </table>
+      <p class="note" *ngIf="currentStep() === ExtendsSteps.EDIT">
+        <i class="mi-circle-information"></i>
+        <span translate>extendBookings.note</span>
+      </p>
+    </div>
+
+  } @else {
+
+    <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isScheduledPaymentInstancesLoading"></mat-spinner>
+
+    <div class="accordion-wrap" *ngIf="!isScheduledPaymentInstancesLoading">
+      <mat-accordion class="accordion-extend-bookings"
+                     *ngFor="let group of updatedPaymentInstances() | keyvalue; let index">
+        <mat-expansion-panel hideToggle #accordion #panel [ngClass]="{'expanded-color': panel.expanded}">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{ group.key | accountName | async}}
+            </mat-panel-title>
+            <mat-icon>{{panel.expanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down' }}</mat-icon>
+          </mat-expansion-panel-header>
+          <div class="accordion-body">
+            <do-payments-for-approve-grid
+              [viewMode]="true"
+              [payments]="group.value">
+            </do-payments-for-approve-grid>
+
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  }
   <div>
     <button
       class="btn small-border-radius ng18-button btn--primary next-button"
-      *ngIf="!editMode()"
+      *ngIf="currentStep() === ExtendsSteps.INIT"
       (click)="next()"
       [disabled]="this.selection?.selected?.length === 0">
-      <span translate>actions.continue</span>
+      <span translate>extendBookings.continue</span>
     </button>
     <button
       class="btn small-border-radius ng18-button btn--primary next-button"
-      *ngIf="editMode()"
-      (click)="next()"
-      [disabled]="this.selection?.selected?.length === 0">
-      <span translate>actions.save</span>
+      *ngIf="currentStep() === ExtendsSteps.EDIT"
+      (click)="createBookings()"
+      [disabled]="!this.tableForm.valid">
+      <span translate>extendBookings.createBookings</span>
     </button>
-    <button class="btn small-border-radius ng18-button" (click)="prev()" *ngIf="editMode()">
+
+    <button
+      class="btn small-border-radius ng18-button btn--primary next-button"
+      *ngIf="currentStep() === ExtendsSteps.SCHEDULED && !isScheduledPaymentInstancesLoading"
+      (click)="close()">
+      <span translate>extendBookings.done</span>
+    </button>
+    <button class="btn small-border-radius ng18-button" (click)="prev()"
+            *ngIf="currentStep() === ExtendsSteps.EDIT">
       <span translate>actions.back</span>
     </button>
   </div>

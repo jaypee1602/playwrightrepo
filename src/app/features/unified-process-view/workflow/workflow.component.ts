@@ -759,9 +759,13 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       width: '800px',
       minHeight: '624px',
       panelClass: ['session-modal'],
-      data: this.paymentsForApproveAndValidate.filter(
-        (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
-      ),
+      data: {
+        payments: this.paymentsForApproveAndValidate.filter(
+          (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+        ),
+        infoUnit: this.infoUnit,
+        accounts: this.accounts,
+      },
     });
   }
 }
