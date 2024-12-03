@@ -1,0 +1,400 @@
+import { Component, Inject, signal, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatTableDataSource } from '@angular/material/table';
+import { SelectionModel } from '@angular/cdk/collections';
+import { Account, InformationUnit, JournalEntry, PaymentInstance, TaxAccountType } from '@app/shared/models';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  AccountService,
+  FormService,
+  InfoUnitService,
+  PartnerService,
+  RefObjectService,
+  UtilsService,
+} from '@app/shared/services/local';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { Actions, ofType } from '@ngrx/effects';
+import { PaymentInstanceActions } from '@app/store/entities/paymentInstance';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import currency from 'currency.js';
+import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
+
+export enum ExtendsSteps {
+  INIT,
+  EDIT,
+  SCHEDULED,
+}
+
+type GroupedByPaymentInstance = {
+  [key: number]: PaymentInstance[];
+};
+
+@UntilDestroy()
+@Component({
+  // standalone: true,
+  templateUrl: './extend-bookings.component.html',
+  styleUrls: ['./extend-bookings.component.scss'],
+})
+export class ExtendBookingsComponent implements OnInit {
+  dataSource;
+
+  displayedColumns = ['select', 'dueDate', 'accountName', 'serviceDates', 'amount'];
+
+  selection = new SelectionModel(true, []);
+
+  _payments = [];
+
+  expandedIndex = 0;
+
+  public currentStep = signal<ExtendsSteps>(ExtendsSteps.INIT);
+
+  public tableForm: FormGroup;
+
+  public editMode = signal<boolean>(false);
+
+  public currentLocale = signal<string>('en-US');
+
+  public updatedPaymentInstances = signal<GroupedByPaymentInstance>({});
+
+  public isScheduledPaymentInstancesLoading = false;
+
+  periods = [
+    {
+      value: 'MONTH',
+      repeat: 12,
+      label: 'time.monthly',
+    },
+    {
+      value: 'QUARTER',
+      repeat: 4,
+      label: 'time.quarterly',
+    },
+    {
+      value: 'HALF_YEAR',
+      repeat: 2,
+      label: 'time.halfYearly',
+    },
+    {
+      value: 'YEAR',
+      repeat: 1,
+      label: 'time.yearly',
+    },
+  ];
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA)
+    public data: {
+      payments: PaymentInstance[];
+      infoUnit: InformationUnit;
+      accounts: Account[];
+    },
+    private dialogRef: MatDialogRef<ExtendBookingsComponent>,
+    private fb: FormBuilder,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private partnerService: PartnerService,
+    private infoUnitService: InfoUnitService,
+    private utilsService: UtilsService,
+    private actions$: Actions,
+    private accountService: AccountService,
+    private refObjectService: RefObjectService,
+    private formService: FormService,
+  ) {
+    this.initForm();
+    this.listenUpdate();
+  }
+
+  ngOnInit() {
+    this._payments = this.getUniqueAccounts([...this.data.payments]);
+    this.dataSource = new MatTableDataSource(this._payments);
+  }
+
+  fillFormWithSelected() {
+    this.paymentsFormArray.clear();
+    this.selection.selected.forEach((payment) => {
+      this.paymentsFormArray.push(
+        this.fb.group({
+          price: [payment.$amount.toString(), Validators.required],
+          period: [payment.period, Validators.required],
+        }),
+      );
+    });
+  }
+
+  /** get last record for each uniq account */
+  getUniqueAccounts(paymentInstance: PaymentInstance[]) {
+    const accounts = new Set();
+    const result: PaymentInstance[] = [];
+    const sortedPayments = paymentInstance
+      .sort((a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime())
+      .map(this.populateScheduleAmount);
+    sortedPayments.forEach((payment) => {
+      const account = payment.journalEntries[0].debitPositions[0].bookingAccountId;
+      if (!accounts.has(account)) {
+        result.push(payment);
+        accounts.add(account);
+      }
+    });
+
+    return result;
+  }
+
+  /**
+   * calculate total amount for each schedule
+   */
+  private populateScheduleAmount(schedule) {
+    return {
+      ...schedule,
+      $amount: schedule.journalEntries
+        .filter((item) => item.lineItemValues)
+        .reduce((acc, entry) => {
+          const current = entry?.lineItemValues?.gross;
+          return current + acc;
+        }, 0),
+    };
+  }
+
+  toggle(payment): void {
+    this.selection.toggle(payment);
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected(): boolean {
+    if (!this.dataSource) {
+      return null;
+    }
+    return this.selection.selected.length === this.dataSource.data.length;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle(): void {
+    if (!this.dataSource) {
+      return;
+    }
+    const payments = this.dataSource.data;
+    if (this.isAllSelected()) {
+      this.selection.clear();
+    } else {
+      this.selection.select(...payments);
+    }
+  }
+
+  close() {
+    this.dialogRef.close();
+  }
+
+  initForm() {
+    this.tableForm = this.fb.group({
+      paymentInstances: this.fb.array([]),
+    });
+  }
+
+  /**
+   * Gets payments as form array
+   */
+  get paymentsFormArray(): FormArray {
+    return this.tableForm?.get('paymentInstances') as FormArray;
+  }
+
+  /**
+   * go to the edit state
+   */
+  next() {
+    this.currentStep.set(ExtendsSteps.EDIT);
+    this.displayedColumns = ['period', 'repeats', 'accountName', 'partner', 'amount'];
+    this.editMode.set(true);
+    this.fillFormWithSelected();
+    this.dataSource = new MatTableDataSource(this.selection.selected);
+  }
+
+  /**
+   * go to the previous state
+   */
+  prev() {
+    this.currentStep.set(ExtendsSteps.INIT);
+    this.displayedColumns = ['select', 'dueDate', 'accountName', 'serviceDates', 'amount'];
+    this.dataSource = new MatTableDataSource(this._payments);
+    this.editMode.set(false);
+  }
+
+  /**
+   * create scheduled payments
+   */
+  createBookings() {
+    this.currentStep.set(ExtendsSteps.SCHEDULED);
+    this.isScheduledPaymentInstancesLoading = true;
+    const formatedJE = this.selection.selected.map((payment, index) => {
+      const journalEntry = payment.journalEntries[0];
+      const { repeat } = this.periods.find(
+        (item) => item.value === this.paymentsFormArray.at(index).get('period')?.value,
+      );
+      const gross = this.paymentsFormArray.at(index).get('price')?.value;
+      this.calculateLineItems(gross, journalEntry);
+      this.generateAccounts(journalEntry);
+      return {
+        informationUnitId: journalEntry.informationUnitId,
+        journalEntry: {
+          ...journalEntry,
+          category: this.infoUnitService.getCategory(
+            this.data.infoUnit.category,
+            journalEntry,
+            this.partnerService.getPartnerByID(payment.partnerId),
+          ),
+          isRecurring: true,
+          id: null,
+          paymentInstanceId: null,
+          period: payment?.period,
+          recurrences: repeat,
+          status: null,
+        },
+        serviceDateEnd: this.utilsService.dateToISOString(journalEntry.serviceDateEnd, false),
+        serviceDateStart: this.utilsService.dateToISOString(journalEntry.serviceDateStart, false),
+        executionDate: payment.executionDateTime,
+        period: payment?.period,
+        recurrences: repeat,
+      };
+    });
+
+    const createScheduledJournalEntries = { createScheduledDTOList: formatedJE };
+    this.paymentInstanceFacadeService.createScheduledPaymentInstance(
+      this.data.infoUnit.id,
+      createScheduledJournalEntries,
+    );
+  }
+
+  getPartnerName(id: number): string {
+    return this.partnerService.getPartnerByID(id).name;
+  }
+
+  getRepeat(rowIndex) {
+    const period = this.paymentsFormArray.at(rowIndex).get('period').value;
+    return this.periods.find((item) => item.value === period).repeat;
+  }
+
+  protected readonly ExtendsSteps = ExtendsSteps;
+
+  private listenUpdate() {
+    this.actions$
+      .pipe(ofType(PaymentInstanceActions.CreateScheduledPaymentInstanceSuccess), untilDestroyed(this))
+      .subscribe((data) => {
+        this.isScheduledPaymentInstancesLoading = false;
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-expect-error
+        const groupedByBookingAccoun: GroupedByPaymentInstance = data.paymentInstances.reduce(
+          (result, item) => {
+            if (!result[item.journalEntries[0].debitPositions[0].bookingAccountId]) {
+              // eslint-disable-next-line no-param-reassign
+              result[item.journalEntries[0].debitPositions[0].bookingAccountId] = [];
+            }
+            result[item.journalEntries[0].debitPositions[0].bookingAccountId].push(item);
+
+            return result;
+          },
+          {},
+        );
+        this.updatedPaymentInstances.set(groupedByBookingAccoun);
+      });
+  }
+
+  public calculateLineItems(betrag: number, journalEntry: JournalEntry): void {
+    const formatedJournalEntry = journalEntry;
+    const betragToCurrency = currency(betrag).value;
+    const taxRateValue = this.accountService.getTaxAccountGroupById(journalEntry.taxType)?.value;
+    const netto = currency(betragToCurrency / (1 + taxRateValue)).value;
+    if (this.isReversedChargeTaxAmount(journalEntry.taxType)) {
+      const ustValue = currency(betragToCurrency * taxRateValue).value;
+      formatedJournalEntry.lineItemValues.net = +betrag;
+      formatedJournalEntry.lineItemValues.taxAmount = ustValue;
+    } else if (this.refObjectService.isRefObjectTypePerson(journalEntry.refObjectId)) {
+      const ustValue = currency(0).value;
+      formatedJournalEntry.lineItemValues.taxAmount = ustValue;
+      formatedJournalEntry.lineItemValues.net = betrag;
+      formatedJournalEntry.lineItemValues.gross = betrag;
+    } else {
+      const ustValue = currency(betragToCurrency - netto).value;
+      formatedJournalEntry.lineItemValues.taxAmount = ustValue;
+      formatedJournalEntry.lineItemValues.net = netto;
+    }
+  }
+
+  public generateAccounts(journalEntry: JournalEntry): void {
+    const newJournalEntry = journalEntry;
+    const isReversedCharged = this.isReversedChargeTaxAmount(journalEntry.taxType);
+    const taxQuotaIsExist = newJournalEntry.vatType !== undefined;
+    const ustNumber = this.formService.calculateUStNumber(
+      journalEntry.lineItemValues.taxAmount,
+      journalEntry.lineItemValues.gross,
+      journalEntry.lineItemValues.net,
+    );
+    const vatTypeValue = this.accountService.getTaxTypeById(newJournalEntry.vatType)?.value;
+    const ustFinal = this.formService.calculateUStFinal(taxQuotaIsExist, vatTypeValue, ustNumber);
+
+    // tax positions
+    if (journalEntry?.taxType && !this.refObjectService.isRefObjectTypePerson(journalEntry.refObjectId)) {
+      const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
+        newJournalEntry.taxType as TaxAccountType,
+        !!newJournalEntry.vatType,
+        this.data.infoUnit.category,
+        this.refObjectService.getRefObjectType(journalEntry.refObjectId),
+      );
+
+      if (positionsDescriptor) {
+        // Update credit position if needed
+        if (positionsDescriptor.creditAccountNumber) {
+          const creditAmount = isReversedCharged
+            ? (ustNumber ?? +ustNumber.toFixed(2))
+            : (ustFinal ?? +ustFinal.toFixed(2));
+          this.updateTaxPosition(
+            newJournalEntry.creditPositions,
+            positionsDescriptor.creditAccountNumber,
+            creditAmount,
+          );
+        }
+
+        // Update debit position if needed
+        if (positionsDescriptor.debitAccountNumber) {
+          const debitAmount = !isReversedCharged
+            ? (ustNumber ?? +ustNumber.toFixed(2))
+            : (ustFinal ?? +ustFinal.toFixed(2));
+          this.updateTaxPosition(
+            newJournalEntry.debitPositions,
+            positionsDescriptor.debitAccountNumber,
+            debitAmount,
+          );
+        }
+      }
+    }
+
+    // amount positions
+    this.updateAmountPosition(
+      journalEntry.debitPositions,
+      journalEntry.lineItemValues.gross,
+      isReversedCharged,
+    );
+    this.updateAmountPosition(
+      journalEntry.creditPositions,
+      journalEntry.lineItemValues.gross,
+      isReversedCharged,
+    );
+  }
+
+  updateAmountPosition(positions, gross, isReversedCharged) {
+    const taxAmount = positions.find((item) => item.isUst)?.amount || 0;
+    const amountPosition = positions.find((item) => !item.isUst);
+    amountPosition.amount = isReversedCharged ? gross : gross - taxAmount;
+  }
+
+  // Helper function to handle position updates (credit or debit)
+  updateTaxPosition = (positions, accountNumber, amount) => {
+    const index = positions.findIndex((item) => item.bookingAccountId === accountNumber);
+    if (index !== -1) {
+      // eslint-disable-next-line no-param-reassign
+      positions[index].amount = amount;
+      // eslint-disable-next-line no-param-reassign
+      positions[index].isUst = true;
+    }
+  };
+
+  private isReversedChargeTaxAmount(id: string) {
+    return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
+  }
+}

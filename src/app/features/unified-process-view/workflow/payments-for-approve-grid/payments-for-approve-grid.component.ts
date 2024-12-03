@@ -32,15 +32,9 @@ export class PaymentsForApproveGridComponent {
     const regularPayments = payments.filter((payment) => !payment.executionDateTime);
     const allPayments = [...scheduledPayments, ...regularPayments];
     this._payments = allPayments.map(this.populateScheduleAmount);
-    this.displayedColumns = [
-      'select',
-      'dueDate',
-      'accountName',
-      'serviceDates',
-      'amount',
-      'validated',
-      'approved',
-    ];
+    this.displayedColumns = this.viewMode
+      ? ['select', 'dueDate', 'accountName', 'serviceDates', 'amount']
+      : ['select', 'dueDate', 'accountName', 'serviceDates', 'amount', 'validated', 'approved'];
     this.initTable(this._payments);
     this.selection?.clear();
     this.masterToggle();
@@ -53,6 +47,8 @@ export class PaymentsForApproveGridComponent {
   @Output() selectPaymentsForValidate: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
   @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
+
+  @Input() viewMode = false;
 
   initTable(payments: PaymentInstance[]): void {
     const sortedPayments = payments.sort(
