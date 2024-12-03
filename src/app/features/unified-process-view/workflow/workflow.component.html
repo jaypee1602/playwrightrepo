@@ -268,13 +268,18 @@
             <ng-containe *ngIf="paymentsForApproveAndValidate?.length">
               <h3 class="h3-title h3-title-mb">{{ 'basicEntities.bookings' | translate }}</h3>
               <do-payments-for-approve-grid
+                [viewMode]="true"
                 class="payments-grid"
                 [payments]="paymentsForApproveAndValidate"
                 (selectPaymentsForApprove)="selectPaymentsForApprove($event)"
                 (selectPaymentsForValidate)="selectPaymentsForValidate($event)">
               </do-payments-for-approve-grid>
               <div class="validate-btn-wrap">
-                <teal-button
+                <button class="btn ng18-button small-border-radius btn-extend-booking" (click)="openBookingExtendDialog()">
+                  <span translate>actions.extendBooking</span>
+                </button>
+                <div>
+                  <teal-button
                   type="button"
                   size="small"
                   buttonClass="secondary"
@@ -284,6 +289,7 @@
                   [disabled]="(!paymentInstanceRevokeValidationIds?.length && !paymentInstanceForValidateIds?.length)">
                 </teal-button>
                 &nbsp;<mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+                </div>
               </div>
             </ng-containe>
           </div>
