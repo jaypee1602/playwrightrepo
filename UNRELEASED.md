@@ -5,3 +5,4 @@
 - fix Asset - Create Asset Button inactive when viewing other Fin Asset [WEB-1034]
 - fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
 - fix: Remove matching from list after matching is deleted [WEB-1018]
+- feat: Add "Extend Bookings" Button for One-Year Extension [WEB-991]
