@@ -8,6 +8,7 @@ import {
   AccountService,
   FormService,
   InfoUnitService,
+  LanguageService,
   PartnerService,
   RefObjectService,
   UtilsService,
@@ -98,12 +99,14 @@ export class ExtendBookingsComponent implements OnInit {
     private accountService: AccountService,
     private refObjectService: RefObjectService,
     private formService: FormService,
+    private languageService: LanguageService,
   ) {
     this.initForm();
     this.listenUpdate();
   }
 
   ngOnInit() {
+    this.currentLocale.set(this.languageService.getCurrentLocale());
     this._payments = this.getUniqueAccounts([...this.data.payments]);
     this.dataSource = new MatTableDataSource(this._payments);
   }
