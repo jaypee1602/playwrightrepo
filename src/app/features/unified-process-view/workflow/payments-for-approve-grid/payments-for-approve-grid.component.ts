@@ -33,7 +33,7 @@ export class PaymentsForApproveGridComponent {
     const allPayments = [...scheduledPayments, ...regularPayments];
     this._payments = allPayments.map(this.populateScheduleAmount);
     this.displayedColumns = this.viewMode
-      ? ['select', 'dueDate', 'accountName', 'serviceDates', 'amount']
+      ? ['dueDate', 'accountName', 'serviceDates', 'amount']
       : ['select', 'dueDate', 'accountName', 'serviceDates', 'amount', 'validated', 'approved'];
     this.initTable(this._payments);
     this.selection?.clear();

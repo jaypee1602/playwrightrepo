@@ -268,7 +268,6 @@
             <ng-containe *ngIf="paymentsForApproveAndValidate?.length">
               <h3 class="h3-title h3-title-mb">{{ 'basicEntities.bookings' | translate }}</h3>
               <do-payments-for-approve-grid
-                [viewMode]="true"
                 class="payments-grid"
                 [payments]="paymentsForApproveAndValidate"
                 (selectPaymentsForApprove)="selectPaymentsForApprove($event)"
