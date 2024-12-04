@@ -3,7 +3,7 @@
 
   &.bordered {
     border: 1px solid rgba(12, 9, 9, 0.1215686275);
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 8px;
   }
 
@@ -25,5 +25,9 @@
     font-family: "EuclidSquareRegularWebS", sans-serif;
     border-top: 1px solid #0c09091f;
     border-bottom: none;
+  }
+
+  thead tr {
+    height: 48px;
   }
 }

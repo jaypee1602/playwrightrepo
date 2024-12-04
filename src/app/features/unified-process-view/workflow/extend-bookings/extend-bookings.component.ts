@@ -263,7 +263,7 @@ export class ExtendBookingsComponent implements OnInit {
   }
 
   getPartnerName(id: number): string {
-    return this.partnerService.getPartnerByID(id).name;
+    return this.partnerService.getPartnerByID(id).company;
   }
 
   getPeriodObj(rowIndex) {
