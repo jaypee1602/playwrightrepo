@@ -84,7 +84,7 @@
             <mat-label translate>extendBookings.repeats</mat-label>
           </th>
           <td mat-cell *matCellDef="let element; let rowIndex = dataIndex">
-            {{getRepeat(rowIndex)}}
+            {{getPeriodObj(rowIndex)?.repeat}}
           </td>
         </ng-container>
 

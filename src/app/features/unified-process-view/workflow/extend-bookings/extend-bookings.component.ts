@@ -114,7 +114,7 @@ export class ExtendBookingsComponent implements OnInit {
       this.paymentsFormArray.push(
         this.fb.group({
           price: [payment.$amount.toString(), Validators.required],
-          period: [payment.period, Validators.required],
+          period: [payment?.period ? payment.period : this.periods[0].value, Validators.required],
         }),
       );
     });
@@ -224,9 +224,7 @@ export class ExtendBookingsComponent implements OnInit {
     this.isScheduledPaymentInstancesLoading = true;
     const formatedJE = this.selection.selected.map((payment, index) => {
       const journalEntry = payment.journalEntries[0];
-      const { repeat } = this.periods.find(
-        (item) => item.value === this.paymentsFormArray.at(index).get('period')?.value,
-      );
+      const { repeat, value } = this.getPeriodObj(index);
       const gross = this.paymentsFormArray.at(index).get('price')?.value;
       this.calculateLineItems(gross, journalEntry);
       this.generateAccounts(journalEntry);
@@ -242,14 +240,14 @@ export class ExtendBookingsComponent implements OnInit {
           isRecurring: true,
           id: null,
           paymentInstanceId: null,
-          period: payment?.period,
+          period: value,
           recurrences: repeat,
           status: null,
         },
         serviceDateEnd: this.utilsService.dateToISOString(journalEntry.serviceDateEnd, false),
         serviceDateStart: this.utilsService.dateToISOString(journalEntry.serviceDateStart, false),
         executionDate: payment.executionDateTime,
-        period: payment?.period,
+        period: value,
         recurrences: repeat,
       };
     });
@@ -265,9 +263,9 @@ export class ExtendBookingsComponent implements OnInit {
     return this.partnerService.getPartnerByID(id).name;
   }
 
-  getRepeat(rowIndex) {
-    const period = this.paymentsFormArray.at(rowIndex).get('period').value;
-    return this.periods.find((item) => item.value === period).repeat;
+  getPeriodObj(rowIndex) {
+    const period = this.paymentsFormArray.at(rowIndex).get('period')?.value;
+    return this.periods.find((item) => item.value === period);
   }
 
   protected readonly ExtendsSteps = ExtendsSteps;
