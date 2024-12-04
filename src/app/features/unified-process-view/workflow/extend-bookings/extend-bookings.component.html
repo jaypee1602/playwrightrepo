@@ -127,7 +127,7 @@
           </th>
           <td mat-cell *matCellDef="let element; let rowIndex = dataIndex" [formGroupName]="rowIndex" class="text-right cursor-pointer">
             @if (editMode()) {
-              <mat-form-field class="styled-field">
+              <mat-form-field class="styled-field input-betrag">
                 <input
                   matInput
                   formControlName="price"
