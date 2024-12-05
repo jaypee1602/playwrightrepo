@@ -1,9 +1,10 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { MatchedComponent } from './matched/matched.component';
 import { MatchingComponent } from './matching.component';
 import { NotMatchedComponent } from './not-matched/not-matched.component';
+import { ProposedMatchingComponent } from './proposed-matching/proposed-matching.component';
 import { TransactionAssignComponent } from './transaction-assign/transaction-assign.component';
 import { TransactionAssignResolver } from './transaction-assign/transaction-assign.resolver';
 
@@ -21,6 +22,11 @@ const routes: Routes = [
       {
         path: routesList.matched,
         component: MatchedComponent,
+        data: { titleKey: 'navigation.matching' },
+      },
+      {
+        path: routesList.matchingSuggestions,
+        component: ProposedMatchingComponent,
         data: { titleKey: 'navigation.matching' },
       },
       {
