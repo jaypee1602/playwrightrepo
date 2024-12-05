@@ -115,7 +115,7 @@ export class ProposedMatchingComponent implements OnInit {
         pageContext: {
           pageType: pageInfo?.pageType,
           cursor: pageInfo?.cursor,
-          pageSize: 2,
+          pageSize: 10,
         },
       })
       .pipe(untilDestroyed(this))
