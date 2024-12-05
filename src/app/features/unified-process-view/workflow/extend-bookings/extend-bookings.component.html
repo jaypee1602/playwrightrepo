@@ -167,8 +167,8 @@
 
     <div class="accordion-wrap" *ngIf="!isScheduledPaymentInstancesLoading">
       <mat-accordion class="accordion-extend-bookings"
-                     *ngFor="let group of updatedPaymentInstances() | keyvalue; let index">
-        <mat-expansion-panel hideToggle #accordion #panel [ngClass]="{'expanded-color': panel.expanded}">
+                     *ngFor="let group of updatedPaymentInstances() | keyvalue; let index;  first as isFirst">
+        <mat-expansion-panel hideToggle #accordion #panel [ngClass]="{'expanded-color': panel.expanded}" [expanded]="isFirst">
           <mat-expansion-panel-header>
             <mat-panel-title>
               {{ group.key | accountName | async}}
