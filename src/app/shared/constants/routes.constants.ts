@@ -30,6 +30,7 @@ export const routesList = {
   importDatev: 'import-datev',
   notMatched: 'not-matched',
   matched: 'matched',
+  matchingSuggestions: 'matching-suggestions',
   transactionAssign: 'transaction-assign',
   financialAssets: 'financial-assets',
   financialAssetsActive: 'active',

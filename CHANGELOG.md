@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.47.4] - 2024-11-28
+### Fixed
+- fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
+- fix: Fin Asset: Create Asset button inactive after saving edited asset [WEB-1056]
+
+
 ## [3.47.3] - 2024-11-25
 ### Fixed
 - fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
