@@ -746,6 +746,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       paymentInstance: {
         changePaymentStatusNP: 'Zahlungsstatus ändern zu "nicht bezahlt"',
       },
+      matchingSuggestions: 'Matching-Vorschläge',
+      noSuggestionsText: 'Keine Datensätze gefunden',
+      approveSuggestionsText: 'Ausgewählte Akzeptieren',
+      rejectSuggestionsText: 'Ausgewählte Ablehnen',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Getätigte und offene Zahlungen',
