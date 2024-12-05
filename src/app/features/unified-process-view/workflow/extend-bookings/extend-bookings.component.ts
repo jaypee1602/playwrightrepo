@@ -305,15 +305,17 @@ export class ExtendBookingsComponent implements OnInit {
       const ustValue = currency(betragToCurrency * taxRateValue).value;
       formatedJournalEntry.lineItemValues.net = +betrag;
       formatedJournalEntry.lineItemValues.taxAmount = ustValue;
+      formatedJournalEntry.lineItemValues.gross = betragToCurrency;
     } else if (this.refObjectService.isRefObjectTypePerson(journalEntry.refObjectId)) {
       const ustValue = currency(0).value;
       formatedJournalEntry.lineItemValues.taxAmount = ustValue;
       formatedJournalEntry.lineItemValues.net = betrag;
-      formatedJournalEntry.lineItemValues.gross = betrag;
+      formatedJournalEntry.lineItemValues.gross = betragToCurrency;
     } else {
       const ustValue = currency(betragToCurrency - netto).value;
       formatedJournalEntry.lineItemValues.taxAmount = ustValue;
       formatedJournalEntry.lineItemValues.net = netto;
+      formatedJournalEntry.lineItemValues.gross = betragToCurrency;
     }
   }
 
