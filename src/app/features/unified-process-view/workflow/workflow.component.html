@@ -274,9 +274,12 @@
                 (selectPaymentsForValidate)="selectPaymentsForValidate($event)">
               </do-payments-for-approve-grid>
               <div class="validate-btn-wrap">
-                <button class="btn ng18-button small-border-radius btn-extend-booking" (click)="openBookingExtendDialog()">
+                @if (hasPaymentsScheduled()) {
+                <button class="btn ng18-button small-border-radius btn-extend-booking"
+                        (click)="openBookingExtendDialog()">
                   <span translate>actions.extendBooking</span>
                 </button>
+                }
                 <div>
                   <teal-button
                   type="button"

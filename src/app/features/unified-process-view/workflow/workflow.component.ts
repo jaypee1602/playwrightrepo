@@ -768,4 +768,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       },
     });
   }
+
+  hasPaymentsScheduled(): boolean {
+    return this.paymentsForApproveAndValidate.some(
+      (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+    );
+  }
 }
