@@ -125,20 +125,16 @@ export class ExtendBookingsComponent implements OnInit {
 
   /** get last record for each uniq account */
   getUniqueAccounts(paymentInstance: PaymentInstance[]) {
-    const accounts = new Set();
-    const result: PaymentInstance[] = [];
     const sortedPayments = paymentInstance
-      .sort((a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime())
+      .sort((a, b) => new Date(b.dueDate).getTime() - new Date(a.dueDate).getTime())
       .map(this.populateScheduleAmount);
-    sortedPayments.forEach((payment) => {
-      const account = payment.journalEntries[0].debitPositions[0].bookingAccountId;
-      if (!accounts.has(account)) {
-        result.push(payment);
-        accounts.add(account);
-      }
-    });
+    const date = new Date(sortedPayments[0].dueDate);
 
-    return result;
+    return sortedPayments.filter((payment) => {
+      const dueDateMonth = new Date(payment.dueDate).getMonth();
+      const dueDateYear = new Date(payment.dueDate).getFullYear();
+      return dueDateMonth === date.getMonth() && dueDateYear === date.getFullYear();
+    });
   }
 
   /**
