@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { UtilsService } from '@app/shared/services/local';
+import { InfoUnitService, UtilsService } from '@app/shared/services/local';
 import {
   Account,
   JournalEntry,
@@ -139,7 +139,10 @@ export class ScheduleGridComponent {
 
   @Output() updateScheduledPaymentInstances: EventEmitter<FormGroup> = new EventEmitter<FormGroup>();
 
-  constructor(private utilsService: UtilsService) {}
+  constructor(
+    private utilsService: UtilsService,
+    private infoUnitService: InfoUnitService,
+  ) {}
 
   handleEntryDateChange(schedule: ScheduledPayment, event: { value: Date }): void {
     // eslint-disable-next-line no-param-reassign
@@ -262,5 +265,9 @@ export class ScheduleGridComponent {
       status === InfoUnitStatusString.PAID ||
       status === InfoUnitStatusString.PARTIALLY_MATCHED
     );
+  }
+
+  isDebit(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 }
