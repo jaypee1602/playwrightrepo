@@ -767,7 +767,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     });
   }
 
-  // Function to filter persons by a specific month
   filterPaymentsMonth(month, year) {
     return this.paymentsForApproveAndValidate.filter((payment) => {
       const dueDateMonth = new Date(payment.dueDate).getMonth();
