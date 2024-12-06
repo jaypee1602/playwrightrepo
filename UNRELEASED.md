@@ -8,3 +8,4 @@
 - feat: Add "Extend Bookings" Button for One-Year Extension [WEB-991]
 - feat: introduce proposed matchings [WEB-1048]
 - fix: matching items not cleared when switching to a unit without matches [WEB-1086]
+- FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
