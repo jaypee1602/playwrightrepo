@@ -22,6 +22,7 @@ export class FinancialAssetsService {
       return sum + (asset.acquisitionValue || 0);
     }, 0);
   }
+
   public calculateIncreaseInValue(marketValue: number, acquisitionValue: number): number {
     const result = marketValue - acquisitionValue;
     return !isNaN(result) ? result : 0;
