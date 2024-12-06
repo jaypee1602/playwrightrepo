@@ -56,7 +56,7 @@ ul {
   width: 100%;
   min-width: 500px;
   display: grid;
-  grid-template-columns: 7fr 6fr 9fr 7fr 5fr;
+  grid-template-columns: 7fr 8fr 7fr 7fr 5fr;
   padding: 16px 0;
 
   &>li {
@@ -191,7 +191,7 @@ ul {
   min-width: 500px;
   max-width: 100%;
   display: grid;
-  grid-template-columns: 7fr 6fr 9fr 7fr 5fr;
+  grid-template-columns: 7fr 8fr 7fr 7fr 5fr;
   padding: 16px 0;
 
   &:hover {

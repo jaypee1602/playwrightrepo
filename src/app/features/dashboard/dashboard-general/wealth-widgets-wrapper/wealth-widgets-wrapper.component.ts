@@ -2,10 +2,11 @@ import { Component, OnInit, signal, effect } from '@angular/core';
 import { WealthWidget } from '@app/shared/models/wealth-widget.model';
 import { DashboardApiService } from '@app/shared/services/api';
 import { DndDropEvent } from 'ngx-drag-drop';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RefObjectService } from '@app/shared/services/local';
 import { MoveableWealthWidgetsService } from './moveable-wealth-widgets.service';
 
+@UntilDestroy()
 @Component({
   selector: 'do-wealth-widgets-wrapper',
   templateUrl: './wealth-widgets-wrapper.component.html',
