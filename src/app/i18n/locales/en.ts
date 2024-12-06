@@ -1215,7 +1215,7 @@ finances, and accounting straight away.`,
     transfer: 'Transfer',
     crop: 'Crop',
     saveAndContinue: 'Save and continue',
-    extendBooking: 'Buchungen verlängern',
+    extendBooking: 'Extend bookings',
   },
   journalEntry: {
     year: 'Year',
