@@ -83,4 +83,8 @@ do-summary::ng-deep {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  div {
+    margin-left: auto;
+  }
 }
