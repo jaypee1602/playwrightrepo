@@ -3,8 +3,9 @@ import { PageInfo, PartnerEdge } from '@app/shared/grapql/graphql-types';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import { MatSelect } from '@angular/material/select';
 import { debounceTime, Subject } from 'rxjs';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-partners-select-v2',
   templateUrl: './partners-select-v2.component.html',
