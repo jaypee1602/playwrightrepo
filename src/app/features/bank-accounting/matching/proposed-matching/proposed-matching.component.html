@@ -21,10 +21,10 @@
         basicEntities.partner
       </li>
       <li translate>
-        views.scheduledPayments.dueDateDay
+        views.matching.documentNumber
       </li>
       <li translate>
-        views.matching.documentNumber
+        views.scheduledPayments.dueDateDay
       </li>
       <li translate>
         basicEntities.category
@@ -92,7 +92,7 @@
         @for(bankTransaction of matching.node.bankTransactions; track bankTransaction.id) {
         <ul class="transactions-card">
           <li class="card-texts">{{ bankTransaction?.counterpart?.name }}</li>
-          <li class="card-texts">{{ bankTransaction?.purpose}}</li>
+          <li class="card-texts">{{ bankTransaction?.purpose }}</li>
           <li class="card-texts">{{ bankTransaction?.valueDate | localizedDate }}</li>
           <li class="card-texts">{{ bankTransaction?.account?.aliasName || bankTransaction?.account?.name }}</li>
           <li class="card-texts">{{ bankTransaction?.amount | localizedCurrency }}</li>
