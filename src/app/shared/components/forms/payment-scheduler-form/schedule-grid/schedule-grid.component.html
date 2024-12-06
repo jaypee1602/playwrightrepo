@@ -51,10 +51,12 @@
       <mat-label translate>labels.bookingAccount</mat-label>
     </th>
     <td mat-cell *matCellDef="let element">
-      <ng-container *ngIf="!isDebit(element?.informationUnitCategory)">
-        {{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async}}</ng-container>
-      <ng-container *ngIf="isDebit(element?.informationUnitCategory)">
-        {{element?.journalEntries[0].creditPositions[0].bookingAccountId | accountName | async}}</ng-container>
+      @if (!isDebit(element?.informationUnitCategory)) {
+        {{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async}}
+      }
+      @if (isDebit(element?.informationUnitCategory)) {
+        {{element?.journalEntries[0].creditPositions[0].bookingAccountId | accountName | async}}
+      }
     </td>
   </ng-container>
 

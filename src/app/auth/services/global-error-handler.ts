@@ -5,7 +5,7 @@ import { faro } from '@grafana/faro-web-sdk';
 export class GlobalErrorHandler implements ErrorHandler {
   handleError(error: any) {
     if (error instanceof Error) {
-      faro.api.pushError(error);
+      faro.api?.pushError(error);
     }
   }
 }
