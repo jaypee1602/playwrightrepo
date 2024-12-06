@@ -7,3 +7,4 @@
 - fix: Remove matching from list after matching is deleted [WEB-1018]
 - feat: Add "Extend Bookings" Button for One-Year Extension [WEB-991]
 - feat: introduce proposed matchings [WEB-1048]
+- fix: matching items not cleared when switching to a unit without matches [WEB-1086]
