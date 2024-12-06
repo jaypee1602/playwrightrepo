@@ -226,7 +226,7 @@ export class ExtendBookingsComponent implements OnInit {
     this.currentStep.set(ExtendsSteps.SCHEDULED);
     this.isScheduledPaymentInstancesLoading = true;
     const formatedJE = this.selection.selected.map((payment, index) => {
-      const journalEntry = payment.journalEntries[0];
+      const journalEntry = JSON.parse(JSON.stringify(payment.journalEntries[0]));
       const { repeat, value } = this.getPeriodObj(index);
       const gross = this.paymentsFormArray.at(index).get('price')?.value;
       this.calculateLineItems(gross, journalEntry);
@@ -399,5 +399,9 @@ export class ExtendBookingsComponent implements OnInit {
 
   private isReversedChargeTaxAmount(id: string) {
     return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
+  }
+
+  isDebit(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 }
