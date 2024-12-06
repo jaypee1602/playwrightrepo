@@ -30,7 +30,6 @@ import {
   WorkflowStep,
   State,
   FinancialAsset,
-  PaymentInstanceTypes,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
@@ -755,17 +754,25 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   openBookingExtendDialog() {
+    const date = this.paymentsForApproveAndValidate[this.paymentsForApproveAndValidate.length - 1].dueDate;
     return this.dialog.open(ExtendBookingsComponent, {
       width: '800px',
       minHeight: '624px',
       panelClass: ['session-modal'],
       data: {
-        payments: this.paymentsForApproveAndValidate.filter(
-          (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
-        ),
+        payments: this.filterPaymentsMonth(new Date(date).getMonth(), new Date(date).getFullYear()),
         infoUnit: this.infoUnit,
         accounts: this.accounts,
       },
+    });
+  }
+
+  // Function to filter persons by a specific month
+  filterPaymentsMonth(month, year) {
+    return this.paymentsForApproveAndValidate.filter((payment) => {
+      const dueDateMonth = new Date(payment.dueDate).getMonth();
+      const dueDateYear = new Date(payment.dueDate).getFullYear();
+      return dueDateMonth === month && dueDateYear === year;
     });
   }
 }
