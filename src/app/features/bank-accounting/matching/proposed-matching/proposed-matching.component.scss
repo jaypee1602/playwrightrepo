@@ -54,10 +54,10 @@ ul {
 
 .payment-instances {
   width: 100%;
-  min-width: 500px;
+  min-width: 400px;
   display: grid;
-  grid-template-columns: 7fr 8fr 7fr 7fr 5fr;
-  padding: 16px 0;
+  grid-template-columns: 7fr 8fr 7fr 7fr 7fr;
+  padding: 16px 6px;
 
   &>li {
     color: #657373;
@@ -66,18 +66,23 @@ ul {
     line-height: 20px;
     letter-spacing: 0.1px;
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
-    padding: 0 16px;
+    padding: 0 6px;
 
+    &:last-of-type {
+      text-align: end;
+      overflow: visible;
+    }
   }
 }
 
 .transactions {
   width: 100%;
-  min-width: 500px;
+  min-width: 400px;
   display: grid;
-  grid-template-columns: 7fr 9fr 8fr 7fr 5fr;
-  padding: 16px 0;
+  grid-template-columns: 7fr 9fr 8fr 7fr 7fr;
+  padding: 16px 6px;
 
   &>li {
     color: #657373;
@@ -86,8 +91,14 @@ ul {
     line-height: 20px;
     letter-spacing: 0.1px;
     white-space: nowrap;
+    overflow: hidden;
     text-overflow: ellipsis;
-    padding: 0 16px;
+    padding: 0 6px;
+
+    &:last-of-type {
+      text-align: end;
+      overflow: visible;
+    }
   }
 }
 
@@ -101,6 +112,7 @@ ul {
   margin-bottom: 16px;
 
   &>button {
+    height: 32px;
     padding: 6px 12px;
     border-radius: 8px;
     display: flex;
@@ -188,11 +200,11 @@ ul {
 .payment-instance-card {
   cursor: pointer;
   width: 100%;
-  min-width: 500px;
+  min-width: 400px;
   max-width: 100%;
   display: grid;
-  grid-template-columns: 7fr 8fr 7fr 7fr 5fr;
-  padding: 16px 0;
+  grid-template-columns: 7fr 8fr 7fr 7fr 7fr;
+  padding: 16px 6px;
 
   &:hover {
     background-color: #F0F2F2;
@@ -216,11 +228,11 @@ ul {
 
 .transactions-card {
   width: 100%;
-  min-width: 500px;
+  min-width: 400px;
   max-width: 100%;
   display: grid;
-  grid-template-columns: 7fr 9fr 8fr 7fr 5fr;
-  padding: 16px 0;
+  grid-template-columns: 7fr 9fr 8fr 7fr 7fr;
+  padding: 16px 6px;
 
   &:not(:last-of-type) {
     border-bottom: 0.4px solid #97A6A6;
@@ -237,7 +249,12 @@ ul {
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
-  padding: 0 16px;
+  padding: 0 6px;
+
+  &:last-of-type {
+    text-align: end;
+    overflow: visible;
+  }
 }
 
 .card-actions {
@@ -257,6 +274,7 @@ ul {
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 8px;
 
     &.accept {
       color: #04403D;
@@ -265,6 +283,10 @@ ul {
     &.reject {
       color: #B30000;
 
+    }
+
+    &:hover {
+      background-color: #DDDFDF;
     }
   }
 }
