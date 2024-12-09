@@ -10,4 +10,4 @@
 - fix: matching items not cleared when switching to a unit without matches [WEB-1086]
 - FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
 - fix: fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
--fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
+- fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
