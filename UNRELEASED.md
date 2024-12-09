@@ -12,3 +12,4 @@
 - fix: fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
 - fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
 - fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
+- fix: workflow: error appears when new partner is added [WEB-125]
