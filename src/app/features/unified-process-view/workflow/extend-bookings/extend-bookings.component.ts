@@ -224,7 +224,9 @@ export class ExtendBookingsComponent implements OnInit {
     const formatedJE = this.selection.selected.map((payment, index) => {
       const journalEntry = JSON.parse(JSON.stringify(payment.journalEntries[0]));
       const { repeat, value } = this.getPeriodObj(index);
-      const gross = this.paymentsFormArray.at(index).get('price')?.value;
+      const gross = this.languageService.cleanUpCurrencyValue(
+        this.paymentsFormArray.at(index).get('price')?.value,
+      );
       this.calculateLineItems(gross, journalEntry);
       this.generateAccounts(journalEntry);
       return {
