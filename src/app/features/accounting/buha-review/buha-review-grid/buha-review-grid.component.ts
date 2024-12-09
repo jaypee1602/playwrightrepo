@@ -80,6 +80,16 @@ export class BuhaReviewGridComponent {
     }
   }
 
+  @Input() activeYear = this.utilsService.currentYearAsNumber();
+
+  get startYearDate(): Date {
+    return new Date(this.activeYear, 0, 1);
+  }
+
+  get endYearDate(): Date {
+    return new Date(this.activeYear, 11, 31);
+  }
+
   constructor(protected utilsService: UtilsService) {}
 
   private processTotals(totals = this._totals) {
