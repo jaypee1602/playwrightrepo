@@ -243,9 +243,13 @@ export class ExtendBookingsComponent implements OnInit {
           recurrences: repeat,
           status: null,
         },
-        serviceDateEnd: this.utilsService.dateToISOString(journalEntry.serviceDateEnd, false),
-        serviceDateStart: this.utilsService.dateToISOString(journalEntry.serviceDateStart, false),
-        executionDate: payment.executionDateTime,
+        serviceDateEnd: this.getNextMonthDay1(
+          new Date(this.utilsService.dateToISOString(journalEntry.serviceDateEnd, false)),
+        ).slice(0, 7),
+        serviceDateStart: this.getNextMonthDay1(
+          new Date(this.utilsService.dateToISOString(journalEntry.serviceDateStart, false)),
+        ).slice(0, 7),
+        executionDate: this.getNextMonthDay1(payment.executionDateTime),
         period: value,
         recurrences: repeat,
       };
@@ -401,5 +405,12 @@ export class ExtendBookingsComponent implements OnInit {
 
   isDebit(category) {
     return this.infoUnitService.isDebtor(category);
+  }
+
+  getNextMonthDay1(date: Date): string {
+    const nextMonth = new Date(date);
+    nextMonth.setMonth(nextMonth.getMonth() + 1);
+    nextMonth.setDate(1);
+    return nextMonth.toISOString().split('T')[0];
   }
 }
