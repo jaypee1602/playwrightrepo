@@ -327,6 +327,8 @@ export class ExtendBookingsComponent implements OnInit {
     const vatTypeValue = this.accountService.getTaxTypeById(newJournalEntry.vatType)?.value;
     const ustFinal = this.formService.calculateUStFinal(taxQuotaIsExist, vatTypeValue, ustNumber);
 
+    const isIncoming = this.isDebit(this.data.infoUnit.category);
+
     // tax positions
     if (journalEntry?.taxType && !this.refObjectService.isRefObjectTypePerson(journalEntry.refObjectId)) {
       const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
@@ -343,7 +345,7 @@ export class ExtendBookingsComponent implements OnInit {
             ? (ustNumber ?? +ustNumber.toFixed(2))
             : (ustFinal ?? +ustFinal.toFixed(2));
           this.updateTaxPosition(
-            newJournalEntry.creditPositions,
+            isIncoming ? newJournalEntry.creditPositions : newJournalEntry.debitPositions,
             positionsDescriptor.creditAccountNumber,
             creditAmount,
           );
@@ -355,7 +357,7 @@ export class ExtendBookingsComponent implements OnInit {
             ? (ustNumber ?? +ustNumber.toFixed(2))
             : (ustFinal ?? +ustFinal.toFixed(2));
           this.updateTaxPosition(
-            newJournalEntry.debitPositions,
+            !isIncoming ? newJournalEntry.debitPositions : newJournalEntry.creditPositions,
             positionsDescriptor.debitAccountNumber,
             debitAmount,
           );
