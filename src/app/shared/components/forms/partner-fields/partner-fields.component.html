@@ -198,6 +198,6 @@
   </div>
 </div>
 
-<div class="error-msg" *ngIf="isNameExist">
+<div class="error-msg" *ngIf="isNameExist && !(isInfoUnitUpdating$ | async)">
   <span translate>views.partner.alreadyExist</span>
 </div>
