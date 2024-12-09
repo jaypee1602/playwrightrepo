@@ -5,8 +5,8 @@ import { ConfirmDialogService, InfoUnitSummaryService } from '@app/shared/servic
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
-import { Observable, distinctUntilChanged, filter } from 'rxjs';
-import { map, take, tap } from 'rxjs/operators';
+import { Observable, distinctUntilChanged, filter, of } from 'rxjs';
+import { catchError, map, take, tap } from 'rxjs/operators';
 import { MatchingGraphqlService } from '@app/shared/services/graphql/matching.graphql.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -16,6 +16,7 @@ import {
   PageInfo,
   PageChangeEmit,
 } from '@app/shared/grapql/graphql-types';
+import * as actions from '@app/store/entities/matchings/matchings.actions';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 
@@ -106,8 +107,19 @@ export class MatchedComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
-          this.matchingFacadeService.deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id);
-          this.matchings = this.matchings.filter((item) => item.id !== id.toString());
+          this.matchingFacadeService
+            .deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id)
+            .pipe(
+              map(() => {
+                this.matchings = this.matchings.filter((item) => item.id !== id.toString());
+                actions.DeleteMatchingSuccess({
+                  id,
+                  refObjectId: this.matchingMediatorService.selectedRefObject?.id,
+                });
+              }),
+              catchError((error) => of(actions.DeleteMatchingFail({ error }))),
+            )
+            .subscribe();
         }
       });
   }

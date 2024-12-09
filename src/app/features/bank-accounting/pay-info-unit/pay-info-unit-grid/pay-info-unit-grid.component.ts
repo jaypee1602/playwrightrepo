@@ -225,7 +225,7 @@ export class PayInfoUnitGridComponent implements OnInit {
   }
 
   getPreferredIban(connections: SimpleBankConnection[]) {
-    return this.partnerGraphqlService.getPreferredConnection(connections).iban;
+    return this.partnerGraphqlService.getPreferredConnection(connections)?.iban;
   }
 
   announceSortChange($event: Sort) {
