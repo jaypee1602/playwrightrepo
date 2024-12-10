@@ -15,3 +15,4 @@
 - fix: workflow: error appears when new partner is added [WEB-125]
 - FA: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
 - FA: Depot - Display Purchase Price and Performance on Card (Dashboard & Settings) [WEB-1004]
+- fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
