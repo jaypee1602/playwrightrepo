@@ -2,9 +2,7 @@ import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { BankAccount } from '@app/shared/models';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-@UntilDestroy()
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
@@ -19,7 +17,6 @@ export class PartnerFieldsComponent {
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
-    this.setPreferredIban(formGroup);
   }
 
   public isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
@@ -42,20 +39,6 @@ export class PartnerFieldsComponent {
       iban: [null],
       aliasName: [null],
     });
-  }
-
-  setPreferredIban(formGroup: FormGroup): void {
-    if (formGroup?.controls?.bankConnections) {
-      this.formBankConnections.valueChanges.pipe(untilDestroyed(this)).subscribe((connections) => {
-        if (!this.checkConnections(connections)) {
-          this.formPreferredIban.patchValue(null);
-        }
-        if (connections.length === 1) {
-          const { iban } = connections[0];
-          this.formPreferredIban.patchValue(iban);
-        }
-      });
-    }
   }
 
   filterConnections(connections: BankAccount[]): BankAccount[] {
