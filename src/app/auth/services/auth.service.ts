@@ -6,6 +6,7 @@ import { FaroService } from '@app/shared/services/local/faro-service';
 import { AuthConfig, NullValidationHandler, OAuthEvent, OAuthService } from 'angular-oauth2-oidc';
 import { Observable } from 'rxjs';
 import { filter, take, takeUntil } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 import {
   INVALID_IN_STATE,
   LOGOUT,
@@ -112,7 +113,9 @@ export class AuthService {
 
   private handleNewToken(): void {
     this._decodedAccessToken = this.oauthService.getAccessToken();
-    this.faroService.refreshTransportRef(this._decodedAccessToken);
+    if (environment.api().telemetry) {
+      this.faroService.refreshTransportRef(this._decodedAccessToken);
+    }
   }
 
   private handleLoggedIn(): void {
