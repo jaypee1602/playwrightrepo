@@ -6,9 +6,13 @@ import { environment } from 'src/environments/environment';
 // eslint-disable-next-line @typescript-eslint/ban-types
 export function faroInitializer(oAuthService: OAuthService, faroService: FaroService): Function | void {
   return async () => {
+    console.log('faro init', environment.api().telemetry, faroService, oAuthService.getAccessToken());
     if (!environment.api().telemetry) {
+      console.log('faro rejected', environment.api().telemetry);
       return
     }
+
+    console.log('faro launched', environment.api().telemetry);
 
     faroService.setTransportRef(oAuthService.getAccessToken());
 
