@@ -13,3 +13,4 @@
 - fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
 - fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
 - fix: workflow: error appears when new partner is added [WEB-125]
+- FA: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]

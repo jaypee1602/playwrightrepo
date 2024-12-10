@@ -292,7 +292,7 @@
                                     <span translate>financialAssets.saldo</span>
                                 }
                             </mat-label>
-                            <input matInput formControlName="marketValue">
+                            <input matInput formControlName="marketValue" doNumberFormatter [locale]="currentLocale()" type="text">
                         </mat-form-field>
                     }
                 </div>
@@ -670,7 +670,7 @@
                                 } @else {
                                     <span translate>financialAssets.saldo</span>
                                 }
-                                <span>{{ selectedAsset()?.marketValue }}</span>
+                                <span>{{ selectedAsset()?.marketValue | localizedCurrency:'EUR' }}</span>
                             </div>
                             <div class="detail">
                                 <span translate>financialAssets.provider</span>
