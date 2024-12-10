@@ -43,8 +43,11 @@ export class FinancialAssetsDashboardCardComponent {
 
   public assetCategory = signal<AssetCategory>(AssetCategoryEnum.STANDARD);
 
+  public assetType = signal<FinancialAssetTypeEnum>(null);
+
   @Input() set financialAsset(value: FinancialAsset) {
     this._financialAsset = value;
+    this.assetType.set(value.type as FinancialAssetTypeEnum);
     this.assetCategory.set(value.assetCategory as AssetCategory);
     if (value.imageId !== 'null' && value.imageId !== null) {
       const filePreview = this.generalApiService.getFilePreviewUrl(value.imageId);
@@ -54,7 +57,8 @@ export class FinancialAssetsDashboardCardComponent {
     }
 
     if (
-      value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY &&
+      (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY ||
+        value.type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) &&
       value.marketValue &&
       value.acquisitionValue
     ) {

@@ -71,18 +71,26 @@
       assetCategory() === assetCategoryEnum.REAL_ESTATE ||
       assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
       assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
-      assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY
+      assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY ||
+      assetType() === financialAssetTypeEnum.INVESTMENT_ACCOUNT
     ) {
       @if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
         <span class="market-name" translate>financialAssets.maturityBenefit</span>
       } @else {
-        <span class="market-name" translate>financialAssets.currentMarketValue</span>
+        <span class="market-name" translate>
+          {{
+            _financialAsset.type === financialAssetTypeEnum.INVESTMENT_ACCOUNT
+            ? 'financialAssets.portfolioValue'
+            : 'financialAssets.currentMarketValue'
+          }}
+        </span>
       }
       <div class="values">
         @if (
           assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
           assetCategory() === assetCategoryEnum.STANDARD ||
-          assetCategory() === assetCategoryEnum.REAL_ESTATE
+          assetCategory() === assetCategoryEnum.REAL_ESTATE ||
+          assetType() === financialAssetTypeEnum.INVESTMENT_ACCOUNT
         ) {
           <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
         } @else if (assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION) {
@@ -126,13 +134,7 @@
         </div>
       </div>
     } @else if (assetCategory() === assetCategoryEnum.INSTITUTIONAL) {
-      <span class="market-name" translate>
-        {{
-          _financialAsset.type === financialAssetTypeEnum.INVESTMENT_ACCOUNT
-            ? 'financialAssets.portfolioValue'
-            : 'financialAssets.saldo'
-        }}
-      </span>
+      <span class="market-name" translate>financialAssets.saldo</span>
       <div class="values">
         <span class="market-value">{{ _financialAsset.marketValue | localizedCurrency }}</span>
       </div>
@@ -143,7 +145,8 @@
     assetCategory() === assetCategoryEnum.STANDARD ||
     assetCategory() === assetCategoryEnum.PRIVATE_EQUITY ||
     assetCategory() === assetCategoryEnum.REAL_ESTATE ||
-    assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION
+    assetCategory() === assetCategoryEnum.RETIREMENT_PROVISION ||
+    assetType() === financialAssetTypeEnum.INVESTMENT_ACCOUNT
   ) {
     <div class="asset-content">
       <div class="item-value-wrapper">
@@ -158,28 +161,30 @@
         </span>
         <span class="item-value">{{ _financialAsset.acquisitionValue | localizedCurrency }}</span>
       </div>
-      @if (_financialAsset.acquisitionDate) {
-        <span class="item-sub">
-          <span translate>
-            {{
-              assetCategory() === assetCategoryEnum.STANDARD ||
-              assetCategory() === assetCategoryEnum.REAL_ESTATE
-                ? 'financialAssets.purchaseDate'
-                : 'financialAssets.startDate'
-            }} </span
-          >: {{ _financialAsset.acquisitionDate | date: 'dd.MM.yyyy' }}
-        </span>
-      } @else {
-        <span class="item-sub">
-          <a (click)="onSetDate()" translate>
-            {{
-              assetCategory() === assetCategoryEnum.STANDARD ||
-              assetCategory() === assetCategoryEnum.REAL_ESTATE
-                ? 'financialAssets.addPurchaseDate'
-                : 'financialAssets.addStartDate'
-            }}
-          </a>
-        </span>
+      @if (assetType() !== financialAssetTypeEnum.INVESTMENT_ACCOUNT) {
+        @if (_financialAsset.acquisitionDate) {
+          <span class="item-sub">
+            <span translate>
+              {{
+                assetCategory() === assetCategoryEnum.STANDARD ||
+                assetCategory() === assetCategoryEnum.REAL_ESTATE
+                  ? 'financialAssets.purchaseDate'
+                  : 'financialAssets.startDate'
+              }} </span
+            >: {{ _financialAsset.acquisitionDate | date: 'dd.MM.yyyy' }}
+          </span>
+        } @else {
+          <span class="item-sub">
+            <a (click)="onSetDate()" translate>
+              {{
+                assetCategory() === assetCategoryEnum.STANDARD ||
+                assetCategory() === assetCategoryEnum.REAL_ESTATE
+                  ? 'financialAssets.addPurchaseDate'
+                  : 'financialAssets.addStartDate'
+              }}
+            </a>
+          </span>
+        }
       }
     </div>
   } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
