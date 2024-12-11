@@ -14,6 +14,7 @@
 - fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
 - fix: workflow: error appears when new partner is added [WEB-125]
 - FA: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
+- fix: On matching page, payment instances filter are not reset anymore after matching [WEB-1019]
 - FA: Depot - Display Purchase Price and Performance on Card (Dashboard & Settings) [WEB-1004]
 - fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
 - fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
