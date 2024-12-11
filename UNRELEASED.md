@@ -19,3 +19,4 @@
 - fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
 - fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
 - FA: Depot - Display Kaufpreis on all sidesheet views [WEB-1105]
+- fix: Workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
