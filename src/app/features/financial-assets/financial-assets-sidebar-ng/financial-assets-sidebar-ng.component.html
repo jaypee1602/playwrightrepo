@@ -672,16 +672,29 @@
                                 }
                                 <span>{{ selectedAsset()?.marketValue }}</span>
                             </div>
-                            <div class="detail">
-                                <span translate>financialAssets.provider</span>
-                                <span>{{ selectedAsset()?.provider }}</span>
-                            </div>
+                            @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
+                                <div class="detail">
+                                    <span translate>financialAssets.purchasePrice</span>
+                                    <span>{{ selectedAsset()?.acquisitionValue | localizedCurrency:'EUR' }}</span>
+                                </div>
+                            } @else {
+                                <div class="detail">
+                                    <span translate>financialAssets.provider</span>
+                                    <span>{{ selectedAsset()?.provider }}</span>
+                                </div>
+                            }
                         </div>
                         <div class="details-row">
                             <div class="detail">
                                 <span translate>financialAssets.unit</span>
                                 <span>{{ refObjectName() }}</span>
                             </div>
+                            @if (selectedAssetType()?.type === assetTypeEnum.INVESTMENT_ACCOUNT) {
+                                <div class="detail">
+                                    <span translate>financialAssets.provider</span>
+                                    <span>{{ selectedAsset()?.provider }}</span>
+                                </div>
+                            }
                         </div>
                     }
                     <div class="details-row">
