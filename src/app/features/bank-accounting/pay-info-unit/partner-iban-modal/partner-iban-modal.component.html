@@ -30,7 +30,7 @@
     size="medium"
     buttonClass="primary"
     (click)="onUpsertPartner()"
-    [disabled]="!partnerFieldsContainer.value.preferredIban"
+    [disabled]="!partnerFieldsContainer.value.preferredIban && dialogData?.selectedPartner?.bankConnections?.length > 0"
     [text]="'actions.save' | translate ">
   </teal-button>
 </div>
