@@ -87,6 +87,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   costCenters2$: Observable<CostCenter[]>;
 
+  isFiltered: boolean;
+
   public postApprovePaginate = false;
 
   private subscribedRefObjectId: number = null;
@@ -142,6 +144,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.listener();
     this.getInformationUnits();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((queryParams) => {
+      this.isFiltered = !!(
+        queryParams.status ||
+        queryParams.partnerId ||
+        queryParams.category ||
+        queryParams.refObjectId
+      );
       this.loadInformationUnitByParams();
 
       if (
@@ -477,7 +485,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.selectLastInfoUnit = false;
         }
         this.informationUnits = informationUnits.filter((item) => item.hiddenOnUpv === false);
-        if (this.informationUnits.length === 0) {
+        if (this.informationUnits.length === 0 && !this.isFiltered) {
           this.deselectInfoUnit();
           this.infoUnitFacadeService.deleteInfoUnit();
         }
