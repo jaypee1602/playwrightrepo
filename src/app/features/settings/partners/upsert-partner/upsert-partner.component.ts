@@ -1,6 +1,7 @@
 import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Partner, PartnerType } from '@app/shared/models';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-upsert-partner',
@@ -49,5 +50,9 @@ export class UpsertPartnerComponent {
 
   isPartnerNameExist(isNameExist: boolean): void {
     this.isNameExist = isNameExist;
+  }
+
+  countIbans(formGroup: FormGroup | undefined) {
+    return formGroup.controls.bankConnections?.value?.length > 1;
   }
 }
