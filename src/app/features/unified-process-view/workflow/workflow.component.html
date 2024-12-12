@@ -82,7 +82,7 @@
           </div>
         </ng-container>
       </div>
-      <div class="step-buttons">
+      <div class="step-buttons" *ngIf="!(isUpdating$ | async)">
         <teal-button
           type="button"
           size="medium"
