@@ -229,6 +229,6 @@
   </mat-paginator>
 </div>
 </div>
-<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
+<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length && !workflow">
   <span translate>labels.noRecords</span>
 </div>

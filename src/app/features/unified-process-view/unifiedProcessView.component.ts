@@ -139,7 +139,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
-    this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
     this.getInformationUnits();
@@ -307,6 +306,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       this.selectSingleInfoUnit(availableInfoUnits[0]);
       this.infoUnitFacadeService.updateSelectedInfoUnit(availableInfoUnits[0]);
     } else {
+      console.warn('aaa handleInfoUnitWasShared');
       this.infoUnitWasChanged = false;
       this.deselectInfoUnit();
       this.infoUnitFacadeService.deleteInfoUnit();
