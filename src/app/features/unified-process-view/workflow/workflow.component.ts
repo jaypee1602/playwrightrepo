@@ -749,4 +749,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.stepper.canChangeStep = true;
     this.stepper.previousStep(this.urlStep);
   }
+
+  countIbans(formGroup: FormGroup | undefined) {
+    return formGroup.controls.bankConnections?.value?.length > 1;
+  }
 }

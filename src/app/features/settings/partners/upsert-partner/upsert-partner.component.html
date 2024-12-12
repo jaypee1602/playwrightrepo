@@ -35,7 +35,7 @@
       buttonClass="primary"
       [text]="'actions.save' | translate "
       [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist
-       || (!partnerFieldsContainer?.value.preferredIban && partner?.bankConnections?.length > 0)"
+       || (!partnerFieldsContainer?.value.preferredIban && countIbans(partnerFieldsContainer?.formGroup))"
       (buttonClickHandler)="onUpsertPartner()">
     </teal-button>
     <teal-button

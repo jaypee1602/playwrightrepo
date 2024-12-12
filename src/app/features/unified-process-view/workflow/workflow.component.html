@@ -105,7 +105,7 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="!(!!selectedPartnerId) && (!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist)
-           || (!partnerFieldsContainer?.value?.preferredIban && selectedPartner?.bankConnections?.length > 0)"
+           || (!partnerFieldsContainer?.value?.preferredIban && countIbans(partnerFieldsContainer?.formGroup))"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedPartnerStep(InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER)">
         </teal-button>
