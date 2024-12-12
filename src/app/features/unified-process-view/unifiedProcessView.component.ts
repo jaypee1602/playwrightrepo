@@ -497,6 +497,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .getSelectedInfoUnit()
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
+        console.warn('getSelectedInformationUni 11t', selectedInfoUnit);
         this.selectedInfoUnit = selectedInfoUnit;
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
@@ -536,17 +537,20 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(
         untilDestroyed(this),
-        filter((infoUnits) => !!infoUnits.length),
+        filter((infoUnits) => !!infoUnits.length || this.isFiltered),
         take(1),
       )
       .subscribe((infoUnits) => {
         const params = this.route.snapshot.queryParams;
         const infoUnitId = params ? +params.infoUnitId : null;
+        console.warn('infoUnitId', infoUnitId);
         if (infoUnitId) {
           const findInfoUnit = infoUnits.find((infoUnit) => infoUnit.id === infoUnitId);
           if (!findInfoUnit) {
+            console.warn('1');
             this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnitId);
           } else {
+            console.warn('2');
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
         } else {
