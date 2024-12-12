@@ -102,6 +102,7 @@ export class MatchedComponent implements OnInit {
   }
 
   public deleteMatching(id: number): void {
+    const tab = this.selectedMatchedTab;
     this.confirmDialogService
       .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
@@ -112,6 +113,10 @@ export class MatchedComponent implements OnInit {
             .pipe(
               map(() => {
                 this.matchings = this.matchings.filter((item) => item.id !== id.toString());
+
+                if (this.matchings.length === 0) {
+                  this.dates = this.dates.filter((date) => date !== tab);
+                }
                 actions.DeleteMatchingSuccess({
                   id,
                   refObjectId: this.matchingMediatorService.selectedRefObject?.id,
@@ -150,7 +155,7 @@ export class MatchedComponent implements OnInit {
       )
       .subscribe(({ id, selectedbankAccountIds }) => {
         this.matchingGraphqlService.getMatchingMonths(id.toString()).subscribe((res) => {
-          this.dates = res;
+          this.dates = res.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
           this.selectedTabIndex = this.dates?.indexOf(this.selectedMatchedTab);
         });
       });

@@ -153,7 +153,9 @@ export class ExtendBookingsComponent implements OnInit {
   }
 
   toggle(payment): void {
-    this.selection.toggle(payment);
+    if (this.currentStep() === ExtendsSteps.INIT) {
+      this.selection.toggle(payment);
+    }
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -333,7 +335,7 @@ export class ExtendBookingsComponent implements OnInit {
     const vatTypeValue = this.accountService.getTaxTypeById(newJournalEntry.vatType)?.value;
     const ustFinal = this.formService.calculateUStFinal(taxQuotaIsExist, vatTypeValue, ustNumber);
 
-    const isIncoming = this.isDebit(this.data.infoUnit.category);
+    const isIncoming = this.isIncoming(this.data.infoUnit.category);
 
     // tax positions
     if (journalEntry?.taxType && !this.refObjectService.isRefObjectTypePerson(journalEntry.refObjectId)) {
@@ -363,7 +365,7 @@ export class ExtendBookingsComponent implements OnInit {
             ? (ustNumber ?? +ustNumber.toFixed(2))
             : (ustFinal ?? +ustFinal.toFixed(2));
           this.updateTaxPosition(
-            !isIncoming ? newJournalEntry.debitPositions : newJournalEntry.creditPositions,
+            isIncoming ? newJournalEntry.debitPositions : newJournalEntry.creditPositions,
             positionsDescriptor.debitAccountNumber,
             debitAmount,
           );
@@ -405,8 +407,8 @@ export class ExtendBookingsComponent implements OnInit {
     return REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.some((item) => item.id === id);
   }
 
-  isDebit(category) {
-    return this.infoUnitService.isDebtor(category);
+  isIncoming(category) {
+    return !this.infoUnitService.isDebtor(category);
   }
 
   getNextMonthDay1(date: Date): string {
