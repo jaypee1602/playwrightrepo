@@ -109,3 +109,6 @@ networkPolicy:
   namespaceSelector:
     matchLabels:
       infrastructure: true
+
+autoscaling:
+  enabled: true
