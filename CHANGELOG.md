@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.48.0] - 2024-12-13
 ### Added
 - feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
+- feat: introduce proposed matchings [WEB-1048]
 
 ### Fixed
 - fix: Use ledger account instead of partner in the workflow [WEB-1092]
@@ -24,7 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Partners: Ensure a Preferred IBAN is Always Set [WEB-1045]
 - fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
 - fix: Remove matching from list after matching is deleted [WEB-1018]
-
+- fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
 
 ## [3.47.4] - 2024-11-28
 ### Fixed
