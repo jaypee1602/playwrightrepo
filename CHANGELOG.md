@@ -18,6 +18,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
 - feat: introduce proposed matchings [WEB-1048]
+- feat: Depot - Display Purchase Price and Performance on Card (Dashboard & Settings) [WEB-1004]
+- feat: Depot - Display Kaufpreis on all sidesheet views [WEB-1105]
 
 ### Fixed
 - fix: Use ledger account instead of partner in the workflow [WEB-1092]
