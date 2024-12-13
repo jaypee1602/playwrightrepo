@@ -26,6 +26,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
 - fix: Remove matching from list after matching is deleted [WEB-1018]
 - fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
+- fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
+
 
 ## [3.47.4] - 2024-11-28
 ### Fixed
