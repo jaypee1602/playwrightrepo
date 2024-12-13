@@ -84,22 +84,20 @@ export class MatchedComponent implements OnInit {
         map((result) => result.data?.matchings || []),
       )
       .subscribe((res: MatchingConnection) => {
-        if (res?.edges?.length > 0) {
-          this.isMatchingsLoading = false;
-          this.pageInfo = res.pageInfo;
-          this.matchings = res.edges
-            ?.map((edge) => edge.node)
-            ?.map((matching) => {
-              return {
-                ...matching,
-                transactionIds: matching.transactions.map((transaction) => Number(transaction.id)),
-                journalEntryIds: matching.journalEntries.map((journalEntry) => Number(journalEntry.id)),
-                paymentInstanceIds: matching.paymentInstances.map((paymentInstance) =>
-                  Number(paymentInstance.id),
-                ),
-              };
-            });
-        }
+        this.isMatchingsLoading = false;
+        this.pageInfo = res?.pageInfo;
+        this.matchings = res?.edges
+          ?.map((edge) => edge.node)
+          ?.map((matching) => {
+            return {
+              ...matching,
+              transactionIds: matching.transactions.map((transaction) => Number(transaction.id)),
+              journalEntryIds: matching.journalEntries.map((journalEntry) => Number(journalEntry.id)),
+              paymentInstanceIds: matching.paymentInstances.map((paymentInstance) =>
+                Number(paymentInstance.id),
+              ),
+            };
+          });
       });
   }
 

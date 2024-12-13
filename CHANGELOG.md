@@ -30,6 +30,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
 - fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
 - fix: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
+- fix: matching items not cleared when switching to a unit without matches [WEB-1086]
 
 
 ## [3.47.4] - 2024-11-28
