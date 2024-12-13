@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.48.0] - 2024-12-13
+### Added
+- feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
+
+### Fixed
+- fix: Use ledger account instead of partner in the workflow [WEB-1092]
+
+
 ## [3.47.4] - 2024-11-28
 ### Fixed
 - fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]

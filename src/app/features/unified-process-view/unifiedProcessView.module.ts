@@ -20,6 +20,11 @@ import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/
 import { StepperModule } from '@app/shared/components/stepper/stepper.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
+import { ExtendBookingsComponent } from '@app/features/unified-process-view/workflow/extend-bookings/extend-bookings.component';
+import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
+import { CdkAccordion, CdkAccordionItem } from '@angular/cdk/accordion';
+import { ScheduleGridModule } from '@app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { EditBookingDialogModule } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.module';
 import { PreAscertainedFormComponent } from './pre-ascertained-form/pre-ascertained-form.component';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve-grid/payments-for-approve-grid.component';
@@ -33,6 +38,7 @@ import { WorkflowComponent } from './workflow/workflow.component';
     PreAscertainedFormComponent,
     SummaryComponent,
     PaymentsForApproveGridComponent,
+    ExtendBookingsComponent,
   ],
   imports: [
     SharedModule,
@@ -56,6 +62,11 @@ import { WorkflowComponent } from './workflow/workflow.component';
     TealUIModule,
     PaymentSchedulerFormModule,
     FinancialAssetsSelectModule,
+    NumberFormatterDirective,
+    CdkAccordionItem,
+    CdkAccordion,
+    ScheduleGridModule,
+    EditBookingDialogModule,
   ],
 })
 export class UnifiedProcessViewModule {}
