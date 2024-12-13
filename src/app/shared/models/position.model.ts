@@ -6,6 +6,7 @@ type JournalEntryPositionDTO = components['schemas']['JournalEntryPositionDTO'];
 export interface Position extends JournalEntryPositionDTO {
   value?: number;
   shouldApplyTaxQuota?: boolean;
+  isUst?: boolean;
 }
 
 export interface FormPosition extends JournalEntryDTO {

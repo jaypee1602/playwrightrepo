@@ -3,6 +3,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { PaymentInstance } from '@app/shared/models';
+import { InfoUnitService } from '@app/shared/services/local';
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -32,15 +33,9 @@ export class PaymentsForApproveGridComponent {
     const regularPayments = payments.filter((payment) => !payment.executionDateTime);
     const allPayments = [...scheduledPayments, ...regularPayments];
     this._payments = allPayments.map(this.populateScheduleAmount);
-    this.displayedColumns = [
-      'select',
-      'dueDate',
-      'accountName',
-      'serviceDates',
-      'amount',
-      'validated',
-      'approved',
-    ];
+    this.displayedColumns = this.viewMode
+      ? ['dueDate', 'accountName', 'serviceDates', 'amount']
+      : ['select', 'dueDate', 'accountName', 'serviceDates', 'amount', 'validated', 'approved'];
     this.initTable(this._payments);
     this.selection?.clear();
     this.masterToggle();
@@ -54,11 +49,19 @@ export class PaymentsForApproveGridComponent {
 
   @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
+  @Input() viewMode = false;
+
+  constructor(private infoUnitService: InfoUnitService) {}
+
   initTable(payments: PaymentInstance[]): void {
     const sortedPayments = payments.sort(
       (a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime(),
     );
     this.dataSource = new MatTableDataSource(sortedPayments);
+  }
+
+  isDebit(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

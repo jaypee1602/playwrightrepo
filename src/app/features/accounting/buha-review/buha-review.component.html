@@ -67,7 +67,7 @@
         [accountCategories]="accountCategoriesBalance[selectedRefObjectId]">
       </do-categories-tree>
       <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesBalance"
-        [datesList]="datesList">
+        [datesList]="datesList" [activeYear]="activeYear">
       </do-buha-review-grid>
     </div>
     }
@@ -77,7 +77,7 @@
     }
     @default {
     <do-buha-review-grid class="table-component columns-width" [totals]="accountTotals[selectedRefObjectId]"
-      [datesList]="datesList">
+      [datesList]="datesList" [activeYear]="activeYear">
     </do-buha-review-grid>
     }
     }

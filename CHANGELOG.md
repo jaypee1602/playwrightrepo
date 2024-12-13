@@ -14,6 +14,27 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.48.0] - 2024-12-13
+### Added
+- feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
+- feat: introduce proposed matchings [WEB-1048]
+- feat: Depot - Display Purchase Price and Performance on Card (Dashboard & Settings) [WEB-1004]
+- feat: Depot - Display Kaufpreis on all sidesheet views [WEB-1105]
+
+### Fixed
+- fix: Use ledger account instead of partner in the workflow [WEB-1092]
+- fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
+- fix: Partners: Ensure a Preferred IBAN is Always Set [WEB-1045]
+- fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
+- fix: Remove matching from list after matching is deleted [WEB-1018]
+- fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
+- fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
+- fix: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
+- fix: matching items not cleared when switching to a unit without matches [WEB-1086]
+- fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
+- fix: matching: opening multiple modals at the same time [WEB-468]
+
+
 ## [3.47.4] - 2024-11-28
 ### Fixed
 - fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]

@@ -80,6 +80,7 @@ export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
         executionDateTime: paymentInstace?.executionDate,
         totalDueAmount: paymentInstace?.totalDueAmount,
         paymentInstanceStatus: paymentInstace?.status,
+        informationUnitCategory: paymentInstace?.informationUnitCategory,
       })),
   );
 
@@ -91,7 +92,11 @@ export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
       approvedDate: paymentInstace?.approvedDate,
       validatedDate: paymentInstace?.validatedDate,
       dueDate: paymentInstace?.dueDate,
+      type: paymentInstace?.type,
+      period: paymentInstace?.period,
+      partnerId: paymentInstace?.partnerId,
       id: paymentInstace?.id,
+      informationUnitCategory: paymentInstace?.informationUnitCategory,
     })),
   );
 

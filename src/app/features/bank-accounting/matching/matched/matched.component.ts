@@ -5,8 +5,8 @@ import { ConfirmDialogService, InfoUnitSummaryService } from '@app/shared/servic
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
-import { Observable, distinctUntilChanged, filter } from 'rxjs';
-import { map, tap } from 'rxjs/operators';
+import { Observable, distinctUntilChanged, filter, of } from 'rxjs';
+import { catchError, map, take, tap } from 'rxjs/operators';
 import { MatchingGraphqlService } from '@app/shared/services/graphql/matching.graphql.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -16,6 +16,7 @@ import {
   PageInfo,
   PageChangeEmit,
 } from '@app/shared/grapql/graphql-types';
+import * as actions from '@app/store/entities/matchings/matchings.actions';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator.service';
 
@@ -83,32 +84,47 @@ export class MatchedComponent implements OnInit {
         map((result) => result.data?.matchings || []),
       )
       .subscribe((res: MatchingConnection) => {
-        if (res?.edges?.length > 0) {
-          this.isMatchingsLoading = false;
-          this.pageInfo = res.pageInfo;
-          this.matchings = res.edges
-            ?.map((edge) => edge.node)
-            ?.map((matching) => {
-              return {
-                ...matching,
-                transactionIds: matching.transactions.map((transaction) => Number(transaction.id)),
-                journalEntryIds: matching.journalEntries.map((journalEntry) => Number(journalEntry.id)),
-                paymentInstanceIds: matching.paymentInstances.map((paymentInstance) =>
-                  Number(paymentInstance.id),
-                ),
-              };
-            });
-        }
+        this.isMatchingsLoading = false;
+        this.pageInfo = res?.pageInfo;
+        this.matchings = res?.edges
+          ?.map((edge) => edge.node)
+          ?.map((matching) => {
+            return {
+              ...matching,
+              transactionIds: matching.transactions.map((transaction) => Number(transaction.id)),
+              journalEntryIds: matching.journalEntries.map((journalEntry) => Number(journalEntry.id)),
+              paymentInstanceIds: matching.paymentInstances.map((paymentInstance) =>
+                Number(paymentInstance.id),
+              ),
+            };
+          });
       });
   }
 
   public deleteMatching(id: number): void {
+    const tab = this.selectedMatchedTab;
     this.confirmDialogService
       .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
-          this.matchingFacadeService.deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id);
+          this.matchingFacadeService
+            .deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id)
+            .pipe(
+              map(() => {
+                this.matchings = this.matchings.filter((item) => item.id !== id.toString());
+
+                if (this.matchings.length === 0) {
+                  this.dates = this.dates.filter((date) => date !== tab);
+                }
+                actions.DeleteMatchingSuccess({
+                  id,
+                  refObjectId: this.matchingMediatorService.selectedRefObject?.id,
+                });
+              }),
+              catchError((error) => of(actions.DeleteMatchingFail({ error }))),
+            )
+            .subscribe();
         }
       });
   }
@@ -118,6 +134,7 @@ export class MatchedComponent implements OnInit {
       this.infoUnitFacadeService.loadInfoUnitById(paymentInstance?.document?.id);
       this.actions$
         .pipe(
+          take(1),
           untilDestroyed(this),
           ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
           map(({ infoUnit }) => infoUnit),
@@ -138,7 +155,7 @@ export class MatchedComponent implements OnInit {
       )
       .subscribe(({ id, selectedbankAccountIds }) => {
         this.matchingGraphqlService.getMatchingMonths(id.toString()).subscribe((res) => {
-          this.dates = res;
+          this.dates = res.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
           this.selectedTabIndex = this.dates?.indexOf(this.selectedMatchedTab);
         });
       });

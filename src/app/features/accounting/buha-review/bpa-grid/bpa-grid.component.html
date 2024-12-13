@@ -4,7 +4,7 @@
     <tr>
       <th class="general-title" translate>views.buhaReview.designation</th>
       @for(bpa of localBpaData; track bpa.month) {
-      <th class="general-title">{{ getYearAndMonth(bpa) | localizedDate: 'LLLL yyyy' }}</th>
+      <th class="general-title">{{ getYearAndMonth(bpa) | localizedDate: 'LLL yyyy' }}</th>
       }
       <th class="general-title" translate>views.buhaReview.sum</th>
     </tr>

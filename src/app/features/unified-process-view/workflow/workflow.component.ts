@@ -30,6 +30,7 @@ import {
   WorkflowStep,
   State,
   FinancialAsset,
+  PaymentInstanceTypes,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
@@ -56,6 +57,8 @@ import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { isMyUserAdmin } from '@app/store/my-user';
+import { ExtendBookingsComponent } from '@app/features/unified-process-view/workflow/extend-bookings/extend-bookings.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @UntilDestroy()
 @Component({
@@ -204,6 +207,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private route: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private cdr: ChangeDetectorRef,
+    private dialog: MatDialog,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.currentRouter = [routesList.unifiedProcessView];
@@ -748,5 +752,30 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   private stepBack() {
     this.stepper.canChangeStep = true;
     this.stepper.previousStep(this.urlStep);
+  }
+
+  openBookingExtendDialog() {
+    return this.dialog.open(ExtendBookingsComponent, {
+      width: '800px',
+      minHeight: '624px',
+      panelClass: ['session-modal'],
+      data: {
+        payments: this.paymentsForApproveAndValidate.filter(
+          (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+        ),
+        infoUnit: this.infoUnit,
+        accounts: this.accounts,
+      },
+    });
+  }
+
+  hasPaymentsScheduled(): boolean {
+    return this.paymentsForApproveAndValidate.some(
+      (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+    );
+  }
+
+  countIbans(formGroup: FormGroup | undefined) {
+    return formGroup.controls.bankConnections?.value?.length > 1;
   }
 }
