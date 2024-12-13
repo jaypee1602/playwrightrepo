@@ -31,6 +31,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
 - fix: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
 - fix: matching items not cleared when switching to a unit without matches [WEB-1086]
+- fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
 
 
 ## [3.47.4] - 2024-11-28
