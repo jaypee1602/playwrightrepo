@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - fix: Use ledger account instead of partner in the workflow [WEB-1092]
+- fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
 
 
 ## [3.47.4] - 2024-11-28

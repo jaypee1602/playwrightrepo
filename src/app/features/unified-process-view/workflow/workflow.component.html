@@ -82,7 +82,7 @@
           </div>
         </ng-container>
       </div>
-      <div class="step-buttons">
+      <div class="step-buttons" *ngIf="!(isUpdating$ | async)">
         <teal-button
           type="button"
           size="medium"
@@ -100,10 +100,12 @@
           (buttonClickHandler)="hideInfoUnit()">
       </teal-button>
         <teal-button
+          *ngIf="partnerFieldsContainer"
           type="button"
           size="medium"
           buttonClass="secondary"
-          [disabled]="!(!!selectedPartnerId) && (!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist)"
+          [disabled]="!(!!selectedPartnerId) && (!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist)
+           || (!partnerFieldsContainer?.value?.preferredIban && countIbans(partnerFieldsContainer?.formGroup))"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedPartnerStep(InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER)">
         </teal-button>
