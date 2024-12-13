@@ -720,6 +720,10 @@ finances, and accounting straight away.`,
       paymentInstance: {
         changePaymentStatusNP: 'Change payment status to "not paid"',
       },
+      matchingSuggestions: 'Matching Suggestions',
+      noSuggestionsText: 'No records found',
+      approveSuggestionsText: 'Accept Selected',
+      rejectSuggestionsText: 'Reject Selected',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',

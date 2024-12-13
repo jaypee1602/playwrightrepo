@@ -6,7 +6,7 @@ import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { Observable, distinctUntilChanged, filter, of } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError, map, take, tap } from 'rxjs/operators';
 import { MatchingGraphqlService } from '@app/shared/services/graphql/matching.graphql.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -136,6 +136,7 @@ export class MatchedComponent implements OnInit {
       this.infoUnitFacadeService.loadInfoUnitById(paymentInstance?.document?.id);
       this.actions$
         .pipe(
+          take(1),
           untilDestroyed(this),
           ofType(InfoUnitsActions.loadInfoUnitByIdSuccess),
           map(({ infoUnit }) => infoUnit),
