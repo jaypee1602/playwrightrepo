@@ -31,6 +31,8 @@ export class PaymentInstanceGraphqlService {
 
   private currentPage = 0;
 
+  private pageSize = DEFAULT_PAGE_SIZE;
+
   private saveCursorsHistory = new Map();
 
   private sortData: Sort;
@@ -81,7 +83,6 @@ export class PaymentInstanceGraphqlService {
         pageContext: {
           cursor: this.savedCursor,
           pageType: PageType.Next,
-          pageSize: DEFAULT_PAGE_SIZE,
           pageOrder: PageOrderMate[this.sortData?.direction],
         },
       },
@@ -122,7 +123,7 @@ export class PaymentInstanceGraphqlService {
           category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
           partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
           pageContext: {
-            pageSize: DEFAULT_PAGE_SIZE,
+            pageSize: this.pageSize,
             cursor,
             pageType,
             pageOrder: PageOrderMate[sortData?.direction],

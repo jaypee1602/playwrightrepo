@@ -58,6 +58,10 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   public initialSortDirection: SortDirection = 'desc';
 
+  public initialPageIndex: number;
+
+  public initialPageSize: number;
+
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   @ViewChild(MatSort) sort: MatSort;
@@ -117,6 +121,7 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
 
   constructor(private route: ActivatedRoute) {
     this.setSortProperties();
+    this.setPageIndexProperty();
   }
 
   ngOnInit() {
@@ -149,6 +154,11 @@ export class TransactionsGridComponent implements AfterViewInit, OnInit {
     this.initialSortDirection = this.route.snapshot.queryParams.sort
       ? this.route.snapshot.queryParams.sort.split(',')[1]
       : 'desc';
+  }
+
+  private setPageIndexProperty() {
+    this.initialPageSize = this.route.snapshot.queryParams.size || 20;
+    this.initialPageIndex = this.route.snapshot.queryParams.page || 0;
   }
 
   initTable(transactions: TransactionAugmented[]): void {

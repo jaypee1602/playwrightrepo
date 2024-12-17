@@ -27,14 +27,14 @@ export class BankAccountingEffects {
       ),
       map(({ bankAccountIds, accountingBeginsAtDate }) => {
         const { sortProperty, sortDirection } = this.getSortPropertyAndDirection();
-
+        const { pageIndex, pageSize } = this.getPaginationProperties();
         return EntityActions.TransactionsActions.TransactionsLoad({
           sortDirection,
           sortProperty,
           bankAccountIds,
           fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
-          page: 0,
-          size: 20,
+          page: pageIndex,
+          size: pageSize,
         });
       }),
     ),
@@ -52,14 +52,15 @@ export class BankAccountingEffects {
       ),
       map(({ bankAccountIds, accountingBeginsAtDate }) => {
         const { sortProperty, sortDirection } = this.getSortPropertyAndDirection();
+        const { pageIndex, pageSize } = this.getPaginationProperties();
 
         return EntityActions.TransactionsActions.TransactionsLoad({
           bankAccountIds,
           sortProperty,
           sortDirection,
           fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
-          page: 0,
-          size: 20,
+          page: pageIndex,
+          size: pageSize,
           status: TransactionStatus?.SYNCHRONIZED,
         });
       }),
@@ -192,5 +193,13 @@ export class BankAccountingEffects {
       : 'desc';
 
     return { sortProperty, sortDirection };
+  }
+
+  private getPaginationProperties(): { pageIndex: number; pageSize: number } {
+    const pageIndex = this.route.snapshot.queryParams?.page ? this.route.snapshot.queryParams?.page : 0;
+
+    const pageSize = this.route.snapshot.queryParams?.sort ? this.route.snapshot.queryParams?.size : 20;
+
+    return { pageIndex, pageSize };
   }
 }
