@@ -384,6 +384,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     if (newPartner?.error) {
       return;
     }
+
+    if (newPartner?.id) {
+      this.setPartner(newPartner);
+      this.selectedPartnerId = newPartner.id;
+    }
+
     const partnerId = newPartner ? newPartner.id : partner?.id;
     const status =
       InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
