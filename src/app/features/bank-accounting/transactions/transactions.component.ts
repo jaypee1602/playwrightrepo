@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, AfterViewInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -30,7 +30,7 @@ import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matchin
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent {
+export class TransactionsComponent implements AfterViewInit {
   transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
@@ -85,7 +85,9 @@ export class TransactionsComponent {
     private dialogService: MatDialog,
     private utilsService: UtilsService,
     private router: Router,
-  ) {
+  ) {}
+
+  ngAfterViewInit(): void {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
@@ -164,7 +166,11 @@ export class TransactionsComponent {
     let bankAccountIds;
 
     this.router.navigate([], {
-      queryParams: { sort: `${this.sortProperty},${this.sortDirection}` },
+      queryParams: {
+        sort: `${this.sortProperty},${this.sortDirection}`,
+        page: this.pageIndex,
+        size: this.pageSize,
+      },
       relativeTo: this.route,
       queryParamsHandling: 'merge',
     });
@@ -182,6 +188,7 @@ export class TransactionsComponent {
   loadTransactions(bankAccountIds: number | number[]): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
+
     this.store.dispatch(
       EntityActions.TransactionsActions.TransactionsLoad({
         bankAccountIds,
