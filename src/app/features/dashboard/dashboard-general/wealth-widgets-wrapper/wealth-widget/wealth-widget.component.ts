@@ -17,7 +17,7 @@ export class WealthWidgetComponent {
 
   get totalAssets(): number {
     const { bankAccountValue, financialAssetMarketValue, loanValue } = this.widgetData;
-    return bankAccountValue + financialAssetMarketValue + loanValue || 0;
+    return bankAccountValue + financialAssetMarketValue - loanValue || 0;
   }
 
   constructor(private router: Router) {}
