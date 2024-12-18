@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.48.1] - 2024-12-18
+### Added
+- DEVOPS-0: multiple, redundant pods for frontend [hpa_release]
+
+
 ## [3.48.0] - 2024-12-13
 ### Added
 - feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
