@@ -21,3 +21,4 @@
 - fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
 - FA: Depot - Display Kaufpreis on all sidesheet views [WEB-1105]
 - fix: Workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
+- feat: Add generate matching proposals button [WEB-1124]
