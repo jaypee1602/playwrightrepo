@@ -24,6 +24,7 @@ import { Actions, ofType } from '@ngrx/effects';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
 import { MatchingMediatorService } from '../matching-mediator.service';
+import {MatButton} from "@angular/material/button";
 
 @UntilDestroy()
 @Component({
@@ -38,6 +39,7 @@ import { MatchingMediatorService } from '../matching-mediator.service';
     TranslateModule,
     MatProgressSpinnerModule,
     ComponentsModule,
+    MatButton,
   ],
 })
 export class ProposedMatchingComponent implements OnInit {
@@ -104,6 +106,13 @@ export class ProposedMatchingComponent implements OnInit {
 
   public pageChange(pageInfo: PageChangeEmit): void {
     this.fetchProposedMatchings({ pageType: pageInfo.pageType, cursor: pageInfo.cursor });
+  }
+
+  public generateNewProposals(empty: Boolean = false): void {
+    if (empty) {
+      this.proposedMatchingsLoading.set(true);
+    }
+    this.proposedMatchingGraphqlService.generateProposals().pipe(untilDestroyed(this)).subscribe(() => this.fetchProposedMatchings());
   }
 
   private fetchProposedMatchings(pageInfo: PageChangeEmit = null): void {

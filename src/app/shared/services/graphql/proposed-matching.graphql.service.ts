@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import {
-  APPROVE_PROPOSED_MATCHINGS,
+  APPROVE_PROPOSED_MATCHINGS, GENERATE_PROPOSALS,
   PROPOSED_MATCHINGS,
   REJECT_PROPOSED_MATCHINGS,
 } from '@app/shared/grapql/graphql-queries/proposed-matching.query';
@@ -68,5 +68,20 @@ export class ProposedMatchingGraphqlService {
         },
       ],
     });
+  }
+
+  generateProposals() {
+    return this.apollo.mutate({
+      mutation: GENERATE_PROPOSALS,
+      fetchPolicy: 'network-only',
+      refetchQueries: [
+        {
+          query: PROPOSED_MATCHINGS,
+          variables: {
+            searchInput: this.saveSearchInput,
+          }
+        }
+      ]
+    })
   }
 }

@@ -1251,6 +1251,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     loginBank: 'Anmelden',
     saveAndContinue: 'Speichern und weiter',
     extendBooking: 'Buchungen verlängern',
+    generateProposals: 'Vorschläge generieren',
   },
   journalEntry: {
     year: 'Jahr',

@@ -2,11 +2,16 @@
 
 <div class="multiple-action-buttons">
   <button class="accept-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
-    (click)="approveProposedMatchings(getSelectedMatchings())"><i class="mi-check"></i> 
+    (click)="approveProposedMatchings(getSelectedMatchings())"><i class="mi-check"></i>
     <span translate>views.matching.approveSuggestionsText</span></button>
   <button class="reject-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
     (click)="rejectProposedMatchings(getSelectedMatchings())"><i class="mi-close"></i>
     <span translate>views.matching.rejectSuggestionsText</span></button>
+  <div class="action-button-right">
+    <button mat-raised-button color="primary" (click)="generateNewProposals()">
+      {{'actions.generateProposals' | translate }}
+    </button>
+  </div>
 </div>
 
 <div class="table-header">
@@ -121,6 +126,9 @@
 <div class="empty-state">
   <img class="empty-state-image"
     src="../../../../../assets/images/proposed-matchings/proposed-matchings-empty-state.svg" alt="empty state">
+  <button mat-raised-button color="primary" (click)="generateNewProposals(true)">
+    {{'actions.generateProposals' | translate }}
+  </button>
   <h3 class="empty-state-text" translate>views.matching.noSuggestionsText</h3>
 </div>
 }
