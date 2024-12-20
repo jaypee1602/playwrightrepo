@@ -123,11 +123,11 @@ export class ProposedMatchingComponent implements OnInit {
       .subscribe({
         next: () => {
           this.fetchProposedMatchings();
-          this.notificationService.open('views.notifications.matchingGenerateSuccess')
+          this.notificationService.open('views.notifications.matchingGenerateSuccess');
           this.generateButtonLoading.set(false);
         },
         error: () => {
-          this.notificationService.open('views.notifications.matchingGenerateError', '', 'snackbar-fail')
+          this.notificationService.open('views.notifications.matchingGenerateError', '', 'snackbar-fail');
           this.generateButtonLoading.set(false);
         },
       });
