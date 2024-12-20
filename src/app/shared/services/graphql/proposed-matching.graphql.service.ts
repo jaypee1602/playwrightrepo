@@ -79,9 +79,9 @@ export class ProposedMatchingGraphqlService {
           query: PROPOSED_MATCHINGS,
           variables: {
             searchInput: this.saveSearchInput,
-          }
-        }
-      ]
-    })
+          },
+        },
+      ],
+    });
   }
 }

@@ -23,8 +23,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
+import { MatButton } from "@angular/material/button";
 import { MatchingMediatorService } from '../matching-mediator.service';
-import {MatButton} from "@angular/material/button";
 
 @UntilDestroy()
 @Component({
@@ -108,11 +108,13 @@ export class ProposedMatchingComponent implements OnInit {
     this.fetchProposedMatchings({ pageType: pageInfo.pageType, cursor: pageInfo.cursor });
   }
 
-  public generateNewProposals(empty: Boolean = false): void {
+  public generateNewProposals(empty: boolean = false): void {
     if (empty) {
       this.proposedMatchingsLoading.set(true);
     }
-    this.proposedMatchingGraphqlService.generateProposals().pipe(untilDestroyed(this)).subscribe(() => this.fetchProposedMatchings());
+    this.proposedMatchingGraphqlService.generateProposals()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => this.fetchProposedMatchings());
   }
 
   private fetchProposedMatchings(pageInfo: PageChangeEmit = null): void {

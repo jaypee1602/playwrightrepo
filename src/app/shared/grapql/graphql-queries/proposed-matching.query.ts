@@ -79,4 +79,4 @@ export const GENERATE_PROPOSALS = gql`
   mutation generateProposedMatchings {
     generateProposedMatchings
   }
-`
+`;
