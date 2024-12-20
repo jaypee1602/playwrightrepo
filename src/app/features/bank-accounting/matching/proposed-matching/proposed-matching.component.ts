@@ -25,8 +25,8 @@ import { Actions, ofType } from '@ngrx/effects';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
 import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { MatchingMediatorService } from '../matching-mediator.service';
-import { MatIcon } from "@angular/material/icon";
 
 @UntilDestroy()
 @Component({
@@ -123,13 +123,13 @@ export class ProposedMatchingComponent implements OnInit {
       .subscribe({
         next: () => {
           this.fetchProposedMatchings();
-          this.notificationService.open("views.notifications.matchingGenerateSuccess")
+          this.notificationService.open('views.notifications.matchingGenerateSuccess')
           this.generateButtonLoading.set(false);
         },
         error: () => {
-          this.notificationService.open("views.notifications.matchingGenerateError", "", "snackbar-fail")
+          this.notificationService.open('views.notifications.matchingGenerateError', '', 'snackbar-fail')
           this.generateButtonLoading.set(false);
-        }
+        },
       });
   }
 
