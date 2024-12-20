@@ -303,7 +303,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [disabled]="!formGroup.dirty || !formGroup.valid"
+    [disabled]="formDisabled()"
     [text]="'actions.save' | translate"
     (buttonClickHandler)="onSavePaymentInstances()">
   </teal-button>

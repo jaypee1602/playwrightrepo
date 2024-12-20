@@ -144,6 +144,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   @Input() public accounts: Account[];
 
+  @Input() public isPrefilled: boolean = false;
+
   @Input() set selectedRefObjectId(selectedRefObjectId: number) {
     this._selectedRefObjectId = selectedRefObjectId;
     this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
@@ -693,5 +695,12 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   public selectVatType(type: string, index: number): void {
     this.updateTaxTypeSubject({ vatType: type }, index);
+  }
+
+  formDisabled(): boolean {
+    if (this.isPrefilled) {
+      this.formGroup.markAsDirty();
+    }
+    return !this.formGroup.dirty || this.formGroup.invalid;
   }
 }

@@ -191,12 +191,15 @@
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 [disabled]="detailsRegistrationDates?.isChanged
                 || !detailsRegistrationDates.isValid
-                || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
+                || (infoUnitStatusNumber[infoUnit?.status] <= infoUnitStatusNumber.ASCERTAINED && (infoUnit.lineItems?.length < 0))"
+
                 [isRegularPaymentInstanceApproved]="infoUnitStatusNumber[regularPaymentInstance?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
                 [accountingData]="accountingData"
                 [selectedCategoryName]="selectedCategoryName"
                 (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
-                (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
+                (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)"
+                [isPrefilled]="getIsPrefilled()"
+              >
               </do-details-registration-form>
               <div
                 *ngIf="hasValidateRights"

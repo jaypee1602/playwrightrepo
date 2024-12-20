@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { UtilsService } from '@app/shared/services/local/utils.service';
 import {
+  Categories,
   InformationUnit,
   JournalEntry,
   JournalEntrySourceType,
@@ -11,10 +12,10 @@ import {
   LineItemList,
   Month,
   Partner,
-  Position,
-  Categories,
   PaymentInstance,
   PaymentInstanceTypes,
+  Position,
+  TaxAccountType,
 } from '@app/shared/models';
 // import { StandardTaxAccountNumbersForOCR } from '@app/shared/constants';
 import { YEARS_LIST } from '@app/shared/components/month-select/month-select.component';
@@ -83,7 +84,11 @@ export class FormService {
     };
   }
 
-  getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false): FormGroup {
+  getBlankDetailsForm(
+    sourceType: JournalEntrySourceType,
+    flatMode = false,
+    lineItemCount: number = 1,
+  ): FormGroup {
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const accounting = this.fb.group({
       documentDate: [null, isManualBooking ? Validators.required : null],
@@ -93,7 +98,6 @@ export class FormService {
       }),
       currency: ['EUR'],
     });
-
     return flatMode
       ? this.fb.group({
           ...this.getPaymentPositionData(sourceType),
@@ -102,11 +106,23 @@ export class FormService {
         })
       : this.fb.group({
           accounting,
-          positions: this.fb.array([this.getPaymentPosition(sourceType)]),
+          positions: this.fb.array(this.getPositionArray(sourceType, lineItemCount)),
         });
   }
 
-  private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
+  private getPositionArray(sourceType: JournalEntrySourceType, lineItemCount: number = 1) {
+    const arr = Array(lineItemCount);
+    for (let i = 0; i < lineItemCount; i += 1) {
+      arr[i] = this.getPaymentPosition(sourceType);
+    }
+    return arr;
+  }
+
+  // eslint-disable-next-line max-len
+  private prePopulatePosition(
+    { amount, amountExVat, title, vatAmount, vatCode, vatPercentage, accountId }: LineItemList,
+    category: string,
+  ) {
     // code below is outdated. it will be fixed regarding to this one https://do24.atlassian.net/browse/WEB-371
     // let taxBookingAccountId;
     // if (vatAmount) {
@@ -133,8 +149,41 @@ export class FormService {
       bookingNote: title,
       // ust: vatAmount ? vatAmount / 100 : null, this is temporary, we'll see if needed after backend implementation
       ust: null,
-      taxBookingAccountId: null,
+      konto: accountId,
+      taxBookingAccountId: this.getTaxAccountPercentage(category, vatPercentage),
     };
+  }
+
+  private getTaxAccountPercentage(category: string, vatPercentage: number) {
+    if (category === Categories.INCOMING_INVOICE.toString()) {
+      return this.getTaxAccountTypeByPercentageIncoming(vatPercentage);
+    }
+    if (category === Categories.OUTGOING_INVOICE.toString()) {
+      return null;
+    }
+    return this.getTaxAccountTypeByPercentageOutgoing(vatPercentage);
+  }
+
+  private getTaxAccountTypeByPercentageIncoming(percent: number): TaxAccountType {
+    switch (percent) {
+      case 7:
+        return TaxAccountType.I7;
+      case 19:
+        return TaxAccountType.I19;
+      default:
+        return TaxAccountType.I_NONE;
+    }
+  }
+
+  private getTaxAccountTypeByPercentageOutgoing(percent: number): TaxAccountType {
+    switch (percent) {
+      case 7:
+        return TaxAccountType.O7;
+      case 19:
+        return TaxAccountType.O19;
+      default:
+        return TaxAccountType.O_NONE;
+    }
   }
 
   getDueDateFromOCR(lineItems: LineItem[]): string | null {
@@ -147,19 +196,18 @@ export class FormService {
     return this.utils.dateToStringOfYearAndMonthAndDay(date);
   }
 
-  getPrePopulatedDetailsForm(lineItems: LineItem[]): FormGroup {
+  getPrePopulatedDetailsForm(lineItems: LineItem[], category: string = null): FormGroup {
     const flattedArray: LineItemList[] = lineItems.reduce(
       (acc, { lineItemList }) => [...acc, ...lineItemList],
       [],
     );
-
     const flattedFilteredArray = flattedArray.filter((x) => x.amountExVat !== 0);
-
-    const positions = flattedFilteredArray.map((lineItemList) => this.prePopulatePosition(lineItemList));
-    const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV);
+    const positions = flattedFilteredArray.map((lineItemList) =>
+      this.prePopulatePosition(lineItemList, category),
+    );
+    const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions.length);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
-
     return form;
   }
 
@@ -244,7 +292,6 @@ export class FormService {
     sourceType: JournalEntrySourceType,
   ): void {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
-
     linesFormArray.controls = [];
 
     if (!journalEntries?.length) {

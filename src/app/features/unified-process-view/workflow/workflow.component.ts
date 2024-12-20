@@ -570,12 +570,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   private createForm200() {
-    const { status, lineItems } = this.infoUnit;
+    const { status, lineItems, category } = this.infoUnit;
     const isFilledFromOCR = !!(
       InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED && lineItems?.length
     );
     this.formGroup200 = isFilledFromOCR
-      ? this.formService.getPrePopulatedDetailsForm(lineItems)
+      ? this.formService.getPrePopulatedDetailsForm(lineItems, category)
       : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.changeForm(this.formGroup200.dirty);
@@ -783,5 +783,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   countIbans(formGroup: FormGroup | undefined) {
     return formGroup.controls.bankConnections?.value?.length > 1;
+  }
+
+  getIsPrefilled(): boolean {
+    return (
+      InfoUnitStatusNumber[this.infoUnit.status] <= InfoUnitStatusNumber.ASCERTAINED &&
+      this.infoUnit.lineItems.length > 0
+    );
   }
 }
