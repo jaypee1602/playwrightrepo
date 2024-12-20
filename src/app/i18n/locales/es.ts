@@ -860,6 +860,8 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
         removed: 'User removed successfully',
       },
       updatePartnerSuccess: 'La información ha sido actualizada exitosamente.',
+      matchingGenerateSuccess: 'Proposals have been refreshed',
+      matchingGenerateError: 'An unexpected error occurred',
     },
     dialogues: {
       confirmButtonLabel: 'Confirmar',

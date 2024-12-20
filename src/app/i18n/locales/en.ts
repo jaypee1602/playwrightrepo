@@ -960,6 +960,8 @@ finances, and accounting straight away.`,
         removed: 'User removed successfully',
       },
       updatePartnerSuccess: 'The information has been successfully updated',
+      matchingGenerateSuccess: 'Proposals have been refreshed',
+      matchingGenerateError: 'An unexpected error occurred',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
