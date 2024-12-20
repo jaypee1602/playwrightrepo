@@ -975,6 +975,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         removed: 'Nutzer erfolgreich entfernt',
       },
       updatePartnerSuccess: 'Die Informationen wurden erfolgreich aktualisiert',
+      matchingGenerateSuccess: 'Die Vorschläge wurden aktualisiert',
+      matchingGenerateError: 'Ein unerwarteter Fehler ist aufgetreten',
     },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
