@@ -74,3 +74,9 @@ export const REJECT_PROPOSED_MATCHINGS = gql`
     }
   }
 `;
+
+export const GENERATE_PROPOSALS = gql`
+  mutation generateProposedMatchings {
+    generateProposedMatchings
+  }
+`;

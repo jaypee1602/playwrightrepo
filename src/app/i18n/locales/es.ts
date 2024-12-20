@@ -1061,6 +1061,7 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     saveSelected: 'Save selected',
     transfer: 'Transfer',
     crop: 'Crop',
+    generateProposals: 'Generate proposals',
   },
   journalEntry: {
     year: 'Año',

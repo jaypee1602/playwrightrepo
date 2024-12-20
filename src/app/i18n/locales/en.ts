@@ -1233,6 +1233,7 @@ finances, and accounting straight away.`,
     loginBank: 'Log in',
     saveAndContinue: 'Save and continue',
     extendBooking: 'Extend bookings',
+    generateProposals: 'Generate proposals',
   },
   journalEntry: {
     year: 'Year',
