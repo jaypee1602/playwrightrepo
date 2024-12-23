@@ -698,6 +698,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   }
 
   formDisabled(): boolean {
+    if (this.isDisabled) {
+      return true;
+    }
     if (this.isPrefilled) {
       this.formGroup.markAsDirty();
     }

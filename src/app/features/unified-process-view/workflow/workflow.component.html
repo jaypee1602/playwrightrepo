@@ -191,7 +191,7 @@
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 [disabled]="detailsRegistrationDates?.isChanged
                 || !detailsRegistrationDates.isValid
-                || (infoUnitStatusNumber[infoUnit?.status] <= infoUnitStatusNumber.ASCERTAINED && (infoUnit.lineItems?.length < 0))"
+                || (infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED)"
 
                 [isRegularPaymentInstanceApproved]="infoUnitStatusNumber[regularPaymentInstance?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
                 [accountingData]="accountingData"

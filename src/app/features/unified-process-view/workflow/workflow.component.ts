@@ -97,6 +97,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   selectedPartner: Partner = null;
 
+  prefillPartner?: Partner = null;
+
   selectedPartnerId: number = null;
 
   isDebtor: boolean;
@@ -261,8 +263,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       type: paymentAccountType,
       id: paymentAccountId,
     };
-
-    this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
+    this.selectedPartner = { ...this.setPartnerPrefilled(partnerId) };
     this.selectedPartnerId = partnerId;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
     this.handleCategoryType(this.selectedCategoryName);
@@ -790,5 +791,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       InfoUnitStatusNumber[this.infoUnit.status] <= InfoUnitStatusNumber.ASCERTAINED &&
       this.infoUnit.lineItems.length > 0
     );
+  }
+
+  setPartnerPrefilled(partnerId: number): Partner {
+    if (partnerId === null || partnerId === undefined) {
+      return this.infoUnit.partnerPrefill;
+    }
+    return this.partnerService.getPartnerByID(partnerId);
   }
 }
