@@ -220,6 +220,11 @@
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>
 
 </table>
+
+  <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
+    <span translate>labels.noRecords</span>
+  </div>
+
   <mat-paginator [pageSizeOptions]="pageSizeOptions"
                  [pageIndex]="pageIndex"
                  [pageSize]="pageSize"
@@ -228,7 +233,4 @@
                  showFirstLastButtons>
   </mat-paginator>
 </div>
-</div>
-<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length && !workflow">
-  <span translate>labels.noRecords</span>
 </div>
