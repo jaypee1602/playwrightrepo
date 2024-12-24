@@ -139,7 +139,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
-    this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
     this.getInformationUnits();
@@ -536,7 +535,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(
         untilDestroyed(this),
-        filter((infoUnits) => !!infoUnits.length),
+        filter((infoUnits) => !!infoUnits.length || this.isFiltered),
         take(1),
       )
       .subscribe((infoUnits) => {

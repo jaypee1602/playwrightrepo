@@ -66,6 +66,10 @@ const reducer = createReducer(
       selectedInfoUnit: infoUnit,
     });
   }),
+  on(InfoUnitsActions.loadSelectedInfoUnit, (state) => ({
+    ...state,
+    isInfoUnitUpdating: true,
+  })),
   on(InfoUnitsActions.loadSelectedInfoUnitSuccess, (state, { infoUnit }) =>
     adapter.updateOne(infoUnit, {
       ...state,
@@ -73,6 +77,10 @@ const reducer = createReducer(
       isInfoUnitUpdating: false,
     }),
   ),
+  on(InfoUnitsActions.loadSelectedInfoUnitFail, (state) => ({
+    ...state,
+    isInfoUnitUpdating: false,
+  })),
   on(InfoUnitsActions.InfoUnitUnSelect, (state) => ({
     ...state,
     selectedInfoUnit: null,
