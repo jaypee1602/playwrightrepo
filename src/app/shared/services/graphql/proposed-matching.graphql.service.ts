@@ -70,6 +70,7 @@ export class ProposedMatchingGraphqlService {
       ],
     });
   }
+<<<<<<< HEAD
 
   generateProposals() {
     return this.apollo.mutate({
@@ -85,4 +86,6 @@ export class ProposedMatchingGraphqlService {
       ],
     });
   }
+=======
+>>>>>>> e5bc649f4e299b61ad4d0fddfac913d399985acb
 }
