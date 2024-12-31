@@ -7,3 +7,4 @@
 - fix: Prefill of positions of e invoice [WEB-1125]
 - feat: Add generate matching proposals button [WEB-1124]
 - workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
+- fix: invalid accounts listed in workflow [WEB-1123]
