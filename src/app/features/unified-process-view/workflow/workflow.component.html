@@ -174,6 +174,7 @@
               <h3 class="h3-title" translate>basicEntities.position</h3>
               <do-details-registration-form
                 class="grid-sm"
+                [selectedCategoryName]="selectedCategoryName"
                 [isScheduledPaymentInstance]="scheduledJournalEntries?.length > 0"
                 [scheduledJournalEntries]="scheduledJournalEntries"
                 [sourceType]="UPV_SOURCE_TYPE"
@@ -194,7 +195,6 @@
                 || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
                 [isRegularPaymentInstanceApproved]="infoUnitStatusNumber[regularPaymentInstance?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
                 [accountingData]="accountingData"
-                [selectedCategoryName]="selectedCategoryName"
                 (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
                 (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
               </do-details-registration-form>
