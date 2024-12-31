@@ -123,7 +123,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this._infoUnitCategory = infoUnitCategory;
     this.noneTaxAccountType =
       this._infoUnitCategory === TaxAccountGroupType.INCOMING ||
-      this._infoUnitCategory === TaxAccountGroupType.ALL
+      this._infoUnitCategory === TaxAccountGroupType.ALL ||
+      this.isIncomingInvoice
         ? TaxAccountType.I_NONE
         : TaxAccountType.O_NONE;
   }
