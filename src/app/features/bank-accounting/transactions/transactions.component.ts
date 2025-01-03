@@ -206,7 +206,10 @@ export class TransactionsComponent {
       .pipe(untilDestroyed(this))
       .subscribe((createTransactionAssign) => {
         this.store.dispatch(
-          EntityActions.TransactionAssignsActions.CreateTransactionAssign({ createTransactionAssign }),
+          EntityActions.TransactionAssignsActions.CreateTransactionAssign({
+            createTransactionAssign,
+            transactionStatus: this.isFilteredByStatus ? TransactionStatus.SYNCHRONIZED : null,
+          }),
         );
         dialogRef.componentInstance.createAssigning.unsubscribe();
         return dialogRef.close();

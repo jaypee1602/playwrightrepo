@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { TransactionAssign, TransactionAssignCreate } from '@app/shared/models';
+import { TransactionAssign, TransactionAssignCreate, TransactionStatus } from '@app/shared/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const LoadTransactionAssigns = createAction('[Transaction Assigns API] Load Transaction Assigns');
@@ -16,12 +16,12 @@ export const LoadTransactionAssignsFail = createAction(
 
 export const CreateTransactionAssign = createAction(
   '[Transaction Assigns API] Create Transaction Assign',
-  props<{ createTransactionAssign: TransactionAssignCreate }>(),
+  props<{ createTransactionAssign: TransactionAssignCreate; transactionStatus?: TransactionStatus }>(),
 );
 
 export const CreateTransactionAssignSuccess = createAction(
   '[Transaction Assigns API] Create Transaction Assign Success',
-  props<{ transactionAssign: TransactionAssign }>(),
+  props<{ transactionAssign: TransactionAssign; transactionStatus?: TransactionStatus }>(),
 );
 
 export const CreateTransactionAssignFail = createAction(
