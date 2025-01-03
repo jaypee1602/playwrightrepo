@@ -18,14 +18,22 @@ export class BankAccountingEffects {
   loadTransactionsAfterTransactionAssignSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess),
-      switchMap(() =>
-        this.store.select(
-          getRefObjectById({
-            id: this.refObjectService.getLastStoredRefObjectId(),
-          }),
-        ),
+      switchMap(({ transactionStatus }) =>
+        this.store
+          .select(
+            getRefObjectById({
+              id: this.refObjectService.getLastStoredRefObjectId(),
+            }),
+          )
+          .pipe(
+            map((refObject) => ({
+              transactionStatus,
+              bankAccountIds: refObject.bankAccountIds,
+              accountingBeginsAtDate: refObject.accountingBeginsAtDate,
+            })),
+          ),
       ),
-      map(({ bankAccountIds, accountingBeginsAtDate }) => {
+      map(({ bankAccountIds, accountingBeginsAtDate, transactionStatus }) => {
         const { sortProperty, sortDirection } = this.getSortPropertyAndDirection();
         const { pageIndex, pageSize } = this.getPaginationProperties();
         return EntityActions.TransactionsActions.TransactionsLoad({
@@ -35,6 +43,7 @@ export class BankAccountingEffects {
           fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
           page: pageIndex,
           size: pageSize,
+          status: transactionStatus,
         });
       }),
     ),

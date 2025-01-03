@@ -8,3 +8,4 @@
 - feat: Add generate matching proposals button [WEB-1124]
 - workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
 - fix: invalid accounts listed in workflow [WEB-1123]
+- fix: I expect tx-assigned transactions to disappear [WEB-1129]
