@@ -9,3 +9,4 @@
 - workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
 - fix: invalid accounts listed in workflow [WEB-1123]
 - fix: I expect tx-assigned transactions to disappear [WEB-1129]
+- fix: fa: Whole page reloads every time users make one change [WEB-1076]
