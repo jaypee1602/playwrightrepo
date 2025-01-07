@@ -166,6 +166,8 @@ export class FormService {
 
   private getTaxAccountTypeByPercentageIncoming(percent: number): TaxAccountType {
     switch (percent) {
+      case 0:
+        return TaxAccountType.IO;
       case 7:
         return TaxAccountType.I7;
       case 19:
@@ -177,6 +179,8 @@ export class FormService {
 
   private getTaxAccountTypeByPercentageOutgoing(percent: number): TaxAccountType {
     switch (percent) {
+      case 0:
+        return TaxAccountType.O0;
       case 7:
         return TaxAccountType.O7;
       case 19:
