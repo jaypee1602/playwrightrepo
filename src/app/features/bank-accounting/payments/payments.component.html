@@ -1,11 +1,11 @@
-@if (warningItem()) {
+@if (isWarningVisible()) {
 <div class="bank-notification">
 <i class="mi-warning"></i>
   <div>
     @if(warningItem().actionItemType === actionItemsEnum.SET_SAVE_BANK_LOGIN) {
       <h1 translate>views.payment.warnings.permissionTitle</h1>
       <span translate>views.payment.warnings.permissionText</span>
-    } @else {
+    } @else if (warningItem().actionItemType === actionItemsEnum.RENEW_BANK_LOGIN) {
       <h1 translate>views.payment.warnings.expiredTitle</h1>
       <span translate>views.payment.warnings.expiredText</span>
     }
