@@ -242,7 +242,9 @@ export class DocumentsComponent implements OnInit {
   }
 
   public onFilterSelect(infoUnitParams: LoadInfoUnitsParams): void {
-    const filterValuesToString = {};
+    const filterValuesToString = {
+      currentPageNumber: '0',
+    };
     Object.keys(infoUnitParams).forEach((key) => {
       filterValuesToString[key] = infoUnitParams[key]?.toString() || null;
     });
