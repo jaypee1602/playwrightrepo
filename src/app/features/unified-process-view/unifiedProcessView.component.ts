@@ -484,9 +484,16 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.selectLastInfoUnit = false;
         }
         this.informationUnits = informationUnits.filter((item) => item.hiddenOnUpv === false);
-        if (this.informationUnits.length === 0 && !this.isFiltered) {
+        const params = this.route.snapshot.queryParams;
+        const infoUnitId = params ? +params.infoUnitId : null;
+        const isInfoUnitIdInResult = this.informationUnits.some((infoUnit) => infoUnit.id === infoUnitId);
+
+        if ((this.informationUnits.length === 0 && !this.isFiltered) || !isInfoUnitIdInResult) {
           this.deselectInfoUnit();
           this.infoUnitFacadeService.deleteInfoUnit();
+          if (this.informationUnits.length) {
+            this.addRouteParamsToUrl(null, null);
+          }
         }
       });
   }
@@ -548,9 +555,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           } else {
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
-        } else {
-          this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
-          this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
   }
