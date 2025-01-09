@@ -11,6 +11,7 @@ import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { AuthService } from '@app/auth/services/auth.service';
+import { MINIMUM_PAGE_SIZE } from '@app/shared/grapql/graphql-types';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
 import { LocalStoreService } from './local-store.service';
 
@@ -77,11 +78,13 @@ export class UploadService {
           const isUpvPage = this.router?.url.includes(routesList.unifiedProcessView);
           if (countRequests === filesLength) {
             if (success.file.id && !data.skipRedirect) {
+              const pageSize = +this.route.snapshot.queryParams.size || MINIMUM_PAGE_SIZE;
+
               this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                 InfoUnitStatusString.UPLOADED,
                 InfoUnitStatusString.SERVICE_VALIDATED,
                 success.infoUnitId,
-                isUpvPage ? +this.route.snapshot.queryParams.size : 10,
+                isUpvPage ? pageSize : MINIMUM_PAGE_SIZE,
               );
             }
             if (!uploadFailed) {
