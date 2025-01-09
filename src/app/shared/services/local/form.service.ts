@@ -149,7 +149,8 @@ export class FormService {
       bookingNote: title,
       // ust: vatAmount ? vatAmount / 100 : null, this is temporary, we'll see if needed after backend implementation
       ust: null,
-      konto: accountId,
+      konto: category === Categories.INCOMING_INVOICE ? accountId : null,
+      gegenKonto: category === Categories.OUTGOING_INVOICE ? accountId : null,
       taxBookingAccountId: this.getTaxAccountPercentage(category, vatPercentage),
     };
   }
@@ -159,7 +160,7 @@ export class FormService {
       return this.getTaxAccountTypeByPercentageIncoming(vatPercentage);
     }
     if (category === Categories.OUTGOING_INVOICE.toString()) {
-      return null;
+      return this.getTaxAccountTypeByPercentageOutgoing(vatPercentage);
     }
     return this.getTaxAccountTypeByPercentageOutgoing(vatPercentage);
   }
