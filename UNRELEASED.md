@@ -11,3 +11,4 @@
 - fix: I expect tx-assigned transactions to disappear [WEB-1129]
 - fix: fa: Whole page reloads every time users make one change [WEB-1076]
 - fix: documents: Indexing Error when not on first table page [WEB-1071]
+- fix: fa: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
