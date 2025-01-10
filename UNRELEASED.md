@@ -13,3 +13,4 @@
 - fix: documents: Indexing Error when not on first table page [WEB-1071]
 - fix: fa: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
 - fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
+- fix: payments page: sorting makes no sense and changes on refresh [WEB-1079]
