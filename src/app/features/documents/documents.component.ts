@@ -163,7 +163,10 @@ export class DocumentsComponent implements OnInit {
     if (setUrl) {
       this.infoUnitsFilterValues = {};
       this.router.navigate([routesList.documents, category.name.toLowerCase()], {
-        queryParams: this.route.snapshot.queryParams,
+        queryParams: {
+          ...this.route.snapshot.queryParams,
+          currentPageNumber: 0,
+        },
         queryParamsHandling: 'merge',
       });
     }
