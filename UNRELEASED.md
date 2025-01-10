@@ -14,3 +14,4 @@
 - fix: fa: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
 - fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
 - fix: payments page: sorting makes no sense and changes on refresh [WEB-1079]
+- fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
