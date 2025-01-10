@@ -208,9 +208,9 @@ export class PaymentsComponent {
   /**
    * get from Form only dirty values
    */
-  getDirtyValues(form = this.gridComponent.paymentsFormArray): BankAccount[] {
+  getDirtyValues(form = this.gridComponent?.paymentsFormArray): BankAccount[] {
     const dirtyValues = [];
-    form.controls.forEach((control) => {
+    form?.controls.forEach((control) => {
       if (control.dirty) {
         dirtyValues.push(control.value);
       }
