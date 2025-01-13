@@ -227,6 +227,11 @@ do-payment-instances-grid {
         max-width: 280px;
       }
     }
+    .sub-category-mdc-option {
+      .mdc-list-item__primary-text {
+        max-width: 350px;
+      }
+    }
 
     .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple) {
       border-radius: 7px;
