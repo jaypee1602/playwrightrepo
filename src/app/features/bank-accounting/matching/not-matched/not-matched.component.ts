@@ -270,11 +270,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   onSortChange($event: Sort) {
     this.sortData = $event;
+    this.paymentInstanceGraphqlService.updateSortData($event);
     this.fetchPaymentInstances();
   }
 
   changeFilter($event: PaymentsTableFilter) {
     this.paymentFilters = $event;
+    this.paymentInstanceGraphqlService.updatePaymentInstanceFilter($event);
     this.fetchPaymentInstances();
   }
 }

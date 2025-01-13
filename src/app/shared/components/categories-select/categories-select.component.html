@@ -24,9 +24,11 @@
     <mat-form-field class="styled-field full-width" hideRequiredMarker appearance="outline">
       <mat-label translate>views.categorySelect.subCategory</mat-label>
       <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
-        <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.name" [ngClass]="{'sub-label-height': subCategory.subLabel}">
+        <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.name"
+                    class="sub-category-mdc-option"
+                    [ngClass]="{'sub-label-height': subCategory.subLabel}">
           <div class="category-labels-wrapper">
-            <span class="category-label">{{ subCategory.label }}</span>
+            <span class="category-label">{{ subCategory.label }} </span>
             <span class="category-sub-label">{{ subCategory.subLabel }}</span>
           </div>
         </mat-option>

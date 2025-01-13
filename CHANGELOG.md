@@ -14,6 +14,25 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.48.2] - 2025-01-13
+### Fixed
+- fix: payments page: sorting makes no sense and changes on refresh [WEN-1079]
+- fix: documents: Indexing Error when not on first table page [WEB-1071]
+- fix: Whole page reloads every time users make one change [WEB-1076]
+- fix: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
+- fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
+- fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
+- fix: workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
+- fix: invalid accounts listed in workflow [WEB-1123]
+- fix: workflow: error appears when new partner is added [WEB-125]
+- fix: FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
+- fix: workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
+- fix: I expect tx-assigned transactions to disappear [WEB-1129]
+- fix: Matching: Applied filter reset (partly) after matching [WEB-1019]
+- fix: Matching: Banktransaction Table paginator resets to first page after matching [WEB-1055]
+- fix: I want e-invoice journal entries to be pre-filled regarding the default accounts [WEB-1125]
+- fix: I can regenerate auto matching candidates [master_WEB-1124_generate-matchings-button]
+
 ## [3.48.1] - 2024-12-18
 ### Added
 - DEVOPS-0: multiple, redundant pods for frontend [hpa_release]

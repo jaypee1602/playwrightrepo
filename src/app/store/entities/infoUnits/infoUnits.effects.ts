@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
+import { HIDDEN_WORD_ERROR_MESSAGES, routesList } from '@app/shared/constants';
 import { InfoUnitStatusString, InformationUnit } from '@app/shared/models';
 import { InformationUnitsApiService } from '@app/shared/services/api';
 import { NotificationService } from '@app/shared/services/local/notification.service';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { of } from 'rxjs';
+import { EMPTY, of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap, tap } from 'rxjs/operators';
 import { InfoUnitsActions } from './infoUnits.actions';
 
@@ -29,6 +29,23 @@ export class InfoUnitsEffects {
         ),
       ),
     ),
+  );
+
+  loadInformationUnitsFail$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(InfoUnitsActions.loadInfoUnitsFail),
+        mergeMap((errorResponse) => {
+          if (HIDDEN_WORD_ERROR_MESSAGES.some((word) => errorResponse.error.error.message.includes(word))) {
+            this.router.navigate([], {
+              queryParams: { page: 0 },
+              queryParamsHandling: 'merge',
+            });
+          }
+          return EMPTY;
+        }),
+      ),
+    { dispatch: false },
   );
 
   redirectAfterDeleteInfoUnit$ = createEffect(() =>

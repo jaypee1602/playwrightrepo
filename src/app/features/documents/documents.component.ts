@@ -163,7 +163,10 @@ export class DocumentsComponent implements OnInit {
     if (setUrl) {
       this.infoUnitsFilterValues = {};
       this.router.navigate([routesList.documents, category.name.toLowerCase()], {
-        queryParams: this.route.snapshot.queryParams,
+        queryParams: {
+          ...this.route.snapshot.queryParams,
+          currentPageNumber: 0,
+        },
         queryParamsHandling: 'merge',
       });
     }
@@ -242,7 +245,9 @@ export class DocumentsComponent implements OnInit {
   }
 
   public onFilterSelect(infoUnitParams: LoadInfoUnitsParams): void {
-    const filterValuesToString = {};
+    const filterValuesToString = {
+      currentPageNumber: '0',
+    };
     Object.keys(infoUnitParams).forEach((key) => {
       filterValuesToString[key] = infoUnitParams[key]?.toString() || null;
     });

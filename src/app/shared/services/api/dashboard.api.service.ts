@@ -25,6 +25,7 @@ export class DashboardApiService {
   getWealthWidgets(): QueryRef<{ wealthWidgets: WealthWidget[] }> {
     return this.apollo.watchQuery<{ wealthWidgets: WealthWidget[] }>({
       query: WEALT_WIDGETS_QUERY,
+      fetchPolicy: 'no-cache',
     });
   }
 

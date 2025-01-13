@@ -252,13 +252,13 @@ export class InfoUnitFormComponent implements OnInit {
 
   private createForm200() {
     if (!this.isJournalEntries) {
-      const { status, lineItems } = this._infoUnit;
+      const { status, lineItems, category } = this._infoUnit;
 
       this.isFilledFromOCR = !!(
         InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED && lineItems?.length
       );
       this.formGroup200 = this.isFilledFromOCR
-        ? this.formService.getPrePopulatedDetailsForm(lineItems)
+        ? this.formService.getPrePopulatedDetailsForm(lineItems, category)
         : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     }
     this.form200IsChanged = false;

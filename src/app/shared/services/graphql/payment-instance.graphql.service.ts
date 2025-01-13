@@ -31,7 +31,13 @@ export class PaymentInstanceGraphqlService {
 
   private currentPage = 0;
 
+  private pageSize = DEFAULT_PAGE_SIZE;
+
   private saveCursorsHistory = new Map();
+
+  private sortData: Sort;
+
+  private paymentFilters: PaymentsTableFilter;
 
   private paymentPageQueries: {
     dueDate: string;
@@ -71,10 +77,13 @@ export class PaymentInstanceGraphqlService {
         unitId: this.saveRefObjectId,
         minStatus: InfoUnitStatusString.PAID,
         maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
+        category: this.paymentFilters?.categoryIds.length ? this.paymentFilters?.categoryIds : null,
+        partnerId: this.paymentFilters?.partnerIds.length ? this.paymentFilters?.partnerIds : null,
+        orderBy: this.sortData?.active,
         pageContext: {
           cursor: this.savedCursor,
           pageType: PageType.Next,
-          pageSize: DEFAULT_PAGE_SIZE,
+          pageOrder: PageOrderMate[this.sortData?.direction],
         },
       },
     });
@@ -114,7 +123,7 @@ export class PaymentInstanceGraphqlService {
           category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
           partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
           pageContext: {
-            pageSize: DEFAULT_PAGE_SIZE,
+            pageSize: this.pageSize,
             cursor,
             pageType,
             pageOrder: PageOrderMate[sortData?.direction],
@@ -198,5 +207,13 @@ export class PaymentInstanceGraphqlService {
 
   clearPaymentPageQueries(): void {
     this.paymentPageQueries = [];
+  }
+
+  updateSortData(sortData: Sort) {
+    this.sortData = sortData;
+  }
+
+  updatePaymentInstanceFilter(paymentFilters: PaymentsTableFilter) {
+    this.paymentFilters = paymentFilters;
   }
 }

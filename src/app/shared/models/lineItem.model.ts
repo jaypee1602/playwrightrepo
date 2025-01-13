@@ -22,4 +22,5 @@ export interface LineItemList {
   quantity?: number;
   sku?: string;
   vatCode?: string;
+  accountId?: number;
 }

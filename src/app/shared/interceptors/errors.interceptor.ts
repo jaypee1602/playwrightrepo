@@ -11,7 +11,7 @@ import {
 import { catchError, take } from 'rxjs/operators';
 import { Observable, tap, timer } from 'rxjs';
 import { NotificationService } from '@app/shared/services/local';
-import { HIDDEN_ERROR_MESSAGES } from '@app/shared/constants';
+import { HIDDEN_ERROR_MESSAGES, HIDDEN_WORD_ERROR_MESSAGES } from '@app/shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
@@ -42,7 +42,8 @@ export class ErrorsInterceptor implements HttpInterceptor {
           err.status !== 418 &&
           err.error &&
           err.error.message &&
-          !HIDDEN_ERROR_MESSAGES.includes(err.error.message)
+          !HIDDEN_ERROR_MESSAGES.includes(err.error.message) &&
+          !HIDDEN_WORD_ERROR_MESSAGES.some((word) => err.error.message.includes(word))
         ) {
           try {
             this.notificationService.open(

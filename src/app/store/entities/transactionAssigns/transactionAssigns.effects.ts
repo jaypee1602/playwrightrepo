@@ -25,9 +25,11 @@ export class TransactionAssignsEffects {
   createTransactionAssign$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.CreateTransactionAssign),
-      switchMap(({ createTransactionAssign }) =>
+      switchMap(({ createTransactionAssign, transactionStatus }) =>
         this.bankAccountsApiService.createTransactionAssign(createTransactionAssign).pipe(
-          map((transactionAssign) => actions.CreateTransactionAssignSuccess({ transactionAssign })),
+          map((transactionAssign) =>
+            actions.CreateTransactionAssignSuccess({ transactionAssign, transactionStatus }),
+          ),
           catchError((error) => of(actions.CreateTransactionAssignFail({ error }))),
         ),
       ),

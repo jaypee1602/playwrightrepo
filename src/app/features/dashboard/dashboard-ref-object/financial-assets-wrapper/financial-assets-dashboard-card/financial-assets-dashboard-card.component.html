@@ -60,8 +60,8 @@
     </button>
   </div>
 
-  <div *ngIf="imageUrl" class="financial-avatar" [style.background-image]="'url(' + imageUrl + ')'"></div>
-  <div *ngIf="!imageUrl" class="avatar-placeholder">
+  <div *ngIf="_financialAsset.imageUrl" class="financial-avatar" [style.background-image]="'url(' + _financialAsset.imageUrl + ')'"></div>
+  <div *ngIf="!_financialAsset.imageUrl" class="avatar-placeholder">
     <img src="assets/images/financial-assets/IMG_PLACEHOLDER.svg" alt="financial-asset-placeholder" />
   </div>
 
