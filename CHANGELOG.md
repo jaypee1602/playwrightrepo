@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
 - fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
 - fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
+- fix: workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
 
 ## [3.48.1] - 2024-12-18
 ### Added
