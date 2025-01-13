@@ -31,6 +31,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Matching: Applied filter reset (partly) after matching [WEB-1019]
 - fix: Matching: Banktransaction Table paginator resets to first page after matching [WEB-1055]
 - fix: I want e-invoice journal entries to be pre-filled regarding the default accounts [WEB-1125]
+- fix: I can regenerate auto matching candidates [master_WEB-1124_generate-matchings-button]
 
 ## [3.48.1] - 2024-12-18
 ### Added

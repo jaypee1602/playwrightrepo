@@ -1,4 +1,4 @@
-import { NgClass } from '@angular/common';
+import { NgClass, NgIf } from '@angular/common';
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -15,6 +15,7 @@ import { ProposedMatchingGraphqlService } from '@app/shared/services/graphql/pro
 import {
   InfoUnitService,
   InfoUnitSummaryService,
+  NotificationService,
   RefObjectService,
   UtilsService,
 } from '@app/shared/services/local';
@@ -23,6 +24,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { TranslateModule } from '@ngx-translate/core';
 import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 import { MatchingMediatorService } from '../matching-mediator.service';
 
 @UntilDestroy()
@@ -38,12 +41,17 @@ import { MatchingMediatorService } from '../matching-mediator.service';
     TranslateModule,
     MatProgressSpinnerModule,
     ComponentsModule,
+    MatButton,
+    MatIcon,
+    NgIf,
   ],
 })
 export class ProposedMatchingComponent implements OnInit {
   public proposedMatchings = signal<ProposedMatchingEdge[]>([]);
 
   public proposedMatchingsLoading = signal<boolean>(false);
+
+  public generateButtonLoading = signal<boolean>(false);
 
   public proposedMatchingsPageInfo = signal<PageInfo>(null);
 
@@ -78,6 +86,7 @@ export class ProposedMatchingComponent implements OnInit {
     private infoUnitService: InfoUnitService,
     private matchingMediatorService: MatchingMediatorService,
     private refObjectService: RefObjectService,
+    private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -104,6 +113,24 @@ export class ProposedMatchingComponent implements OnInit {
 
   public pageChange(pageInfo: PageChangeEmit): void {
     this.fetchProposedMatchings({ pageType: pageInfo.pageType, cursor: pageInfo.cursor });
+  }
+
+  public generateNewProposals(): void {
+    this.generateButtonLoading.set(true);
+    this.proposedMatchingGraphqlService
+      .generateProposals()
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: () => {
+          this.fetchProposedMatchings();
+          this.notificationService.open('views.notifications.matchingGenerateSuccess');
+          this.generateButtonLoading.set(false);
+        },
+        error: () => {
+          this.notificationService.open('views.notifications.matchingGenerateError', '', 'snackbar-fail');
+          this.generateButtonLoading.set(false);
+        },
+      });
   }
 
   private fetchProposedMatchings(pageInfo: PageChangeEmit = null): void {
