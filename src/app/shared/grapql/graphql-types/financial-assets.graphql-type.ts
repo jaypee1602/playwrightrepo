@@ -131,6 +131,7 @@ export interface FinancialAsset {
   tokenAmount?: number;
   maturityBenefit?: number;
   repurchaseValue?: number;
+  imageUrl?: string;
 
   // frontend only
   unitName?: string;

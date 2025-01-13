@@ -6,7 +6,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { routesList } from '@app/shared/constants';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '@app/shared/shared.module';
-import { GeneralApiService } from '@app/shared/services/api';
 import {
   AssetCategory,
   AssetCategoryEnum,
@@ -37,8 +36,6 @@ export class FinancialAssetsDashboardCardComponent {
 
   public growthRate: number = 0;
 
-  public imageUrl: string | null = null;
-
   public currentRoute = input<string>('');
 
   public assetCategory = signal<AssetCategory>(AssetCategoryEnum.STANDARD);
@@ -49,12 +46,6 @@ export class FinancialAssetsDashboardCardComponent {
     this._financialAsset = value;
     this.assetType.set(value.type as FinancialAssetTypeEnum);
     this.assetCategory.set(value.assetCategory as AssetCategory);
-    if (value.imageId !== 'null' && value.imageId !== null) {
-      const filePreview = this.generalApiService.getFilePreviewUrl(value.imageId);
-      filePreview.subscribe((file) => {
-        this.imageUrl = file.fileURL;
-      });
-    }
 
     if (
       (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY ||
@@ -94,7 +85,6 @@ export class FinancialAssetsDashboardCardComponent {
   constructor(
     private financialAssetsService: FinancialAssetsService,
     private translateService: TranslateService,
-    private generalApiService: GeneralApiService,
     private router: Router,
   ) {}
 

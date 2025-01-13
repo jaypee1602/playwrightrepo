@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - fix: payments page: sorting makes no sense and changes on refresh [WEN-1079]
 - fix: documents: Indexing Error when not on first table page [WEB-1071]
+- fix: Whole page reloads every time users make one change [WEB-1076]
 
 ## [3.48.1] - 2024-12-18
 ### Added
