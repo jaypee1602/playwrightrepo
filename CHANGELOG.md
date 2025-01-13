@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Whole page reloads every time users make one change [WEB-1076]
 - fix: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
 - fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
+- fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
 
 ## [3.48.1] - 2024-12-18
 ### Added
