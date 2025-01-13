@@ -33,12 +33,17 @@ export class PaymentInstanceGraphqlService {
 
   private saveCursorsHistory = new Map();
 
+  private sortData: Sort;
+
+  private paymentFilters: PaymentsTableFilter;
+
   private paymentPageQueries: {
     dueDate: string;
     query: QueryRef<{ paymentInstances: PaymentInstanceConnectionNew }>;
   }[] = [];
 
-  constructor(private apollo: Apollo) {}
+  constructor(private apollo: Apollo) {
+  }
 
   public processCursorState(pageType: PageType, endCursor): void {
     const isFirstLoad = this.currentPage === 0 && !pageType;
@@ -71,10 +76,14 @@ export class PaymentInstanceGraphqlService {
         unitId: this.saveRefObjectId,
         minStatus: InfoUnitStatusString.PAID,
         maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
+        category: this.paymentFilters?.categoryIds.length ? this.paymentFilters?.categoryIds : null,
+        partnerId: this.paymentFilters?.partnerIds.length ? this.paymentFilters?.partnerIds : null,
+        orderBy: this.sortData?.active,
         pageContext: {
           cursor: this.savedCursor,
           pageType: PageType.Next,
           pageSize: DEFAULT_PAGE_SIZE,
+          pageOrder: PageOrderMate[this.sortData?.direction],
         },
       },
     });
@@ -198,5 +207,13 @@ export class PaymentInstanceGraphqlService {
 
   clearPaymentPageQueries(): void {
     this.paymentPageQueries = [];
+  }
+
+  updateSortData(sortData: Sort) {
+    this.sortData = sortData;
+  }
+
+  updatePaymentInstanceFilter(paymentFilters: PaymentsTableFilter) {
+    this.paymentFilters = paymentFilters;
   }
 }

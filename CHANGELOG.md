@@ -28,6 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
 - fix: workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
 - fix: I expect tx-assigned transactions to disappear [WEB-1129]
+- fix: Matching: Applied filter reset (partly) after matching [WEB-1019]
 
 ## [3.48.1] - 2024-12-18
 ### Added
