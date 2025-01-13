@@ -29,6 +29,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
 - fix: I expect tx-assigned transactions to disappear [WEB-1129]
 - fix: Matching: Applied filter reset (partly) after matching [WEB-1019]
+- fix: Matching: Banktransaction Table paginator resets to first page after matching [WEB-1055]
 
 ## [3.48.1] - 2024-12-18
 ### Added

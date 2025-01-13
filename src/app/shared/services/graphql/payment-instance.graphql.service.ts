@@ -31,6 +31,8 @@ export class PaymentInstanceGraphqlService {
 
   private currentPage = 0;
 
+  private pageSize = DEFAULT_PAGE_SIZE;
+
   private saveCursorsHistory = new Map();
 
   private sortData: Sort;
@@ -42,8 +44,7 @@ export class PaymentInstanceGraphqlService {
     query: QueryRef<{ paymentInstances: PaymentInstanceConnectionNew }>;
   }[] = [];
 
-  constructor(private apollo: Apollo) {
-  }
+  constructor(private apollo: Apollo) {}
 
   public processCursorState(pageType: PageType, endCursor): void {
     const isFirstLoad = this.currentPage === 0 && !pageType;
@@ -123,7 +124,7 @@ export class PaymentInstanceGraphqlService {
           category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
           partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
           pageContext: {
-            pageSize: DEFAULT_PAGE_SIZE,
+            pageSize: this.pageSize,
             cursor,
             pageType,
             pageOrder: PageOrderMate[sortData?.direction],
