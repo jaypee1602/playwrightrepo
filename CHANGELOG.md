@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: invalid accounts listed in workflow [WEB-1123]
 - fix: workflow: error appears when new partner is added [WEB-125]
 - fix: FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
+- fix: workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
 
 ## [3.48.1] - 2024-12-18
 ### Added

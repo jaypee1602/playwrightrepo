@@ -87,6 +87,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   costCenters2$: Observable<CostCenter[]>;
 
+  isFiltered: boolean;
+
   public postApprovePaginate = false;
 
   private subscribedRefObjectId: number = null;
@@ -137,11 +139,16 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isBumped$ = this.infoUnitFacadeService.getInfoUnitIsBumped();
     this.refObjects = this.refObjectService.refObjects;
 
-    this.loadInformationUnitByParams();
     this.getSelectedInformationUnit();
     this.listener();
     this.getInformationUnits();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((queryParams) => {
+      this.isFiltered = !!(
+        queryParams.status ||
+        queryParams.partnerId ||
+        queryParams.category ||
+        queryParams.refObjectId
+      );
       this.loadInformationUnitByParams();
 
       if (
@@ -477,9 +484,16 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.selectLastInfoUnit = false;
         }
         this.informationUnits = informationUnits.filter((item) => item.hiddenOnUpv === false);
-        if (this.informationUnits.length === 0) {
+        const params = this.route.snapshot.queryParams;
+        const infoUnitId = params ? +params.infoUnitId : null;
+        const isInfoUnitIdInResult = this.informationUnits.some((infoUnit) => infoUnit.id === infoUnitId);
+
+        if ((this.informationUnits.length === 0 && !this.isFiltered) || !isInfoUnitIdInResult) {
           this.deselectInfoUnit();
           this.infoUnitFacadeService.deleteInfoUnit();
+          if (this.informationUnits.length) {
+            this.addRouteParamsToUrl(null, null);
+          }
         }
       });
   }
@@ -528,7 +542,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.getInformationUnits$()
       .pipe(
         untilDestroyed(this),
-        filter((infoUnits) => !!infoUnits.length),
+        filter((infoUnits) => !!infoUnits.length || this.isFiltered),
         take(1),
       )
       .subscribe((infoUnits) => {
@@ -541,9 +555,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           } else {
             this.infoUnitFacadeService.updateSelectedInfoUnit(findInfoUnit);
           }
-        } else {
-          this.infoUnitFacadeService.loadSelectedInfoUnit(infoUnits[0].id);
-          this.addRouteParamsToUrl(infoUnits[0].id, infoUnits[0].status);
         }
       });
   }
