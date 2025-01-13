@@ -245,6 +245,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       sortData: undefined,
       historyCursor: [null],
     });
+    this.paymentInstancesArr.sort((a, b) => {
+      const dateA = new Date(`${a.date}-01`);
+      const dateB = new Date(`${b.date}-01`);
+      return dateA.getTime() - dateB.getTime();
+    });
   }
 
   getBankData(id: number | string): void {

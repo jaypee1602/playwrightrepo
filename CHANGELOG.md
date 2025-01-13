@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.48.2] - 2025-01-13
+### Added
+- fix: [WEN-1079] payments page: sorting makes no sense and changes on refresh
+
 ## [3.48.1] - 2024-12-18
 ### Added
 - DEVOPS-0: multiple, redundant pods for frontend [hpa_release]
