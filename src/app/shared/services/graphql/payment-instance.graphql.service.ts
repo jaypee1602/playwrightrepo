@@ -83,7 +83,6 @@ export class PaymentInstanceGraphqlService {
         pageContext: {
           cursor: this.savedCursor,
           pageType: PageType.Next,
-          pageSize: DEFAULT_PAGE_SIZE,
           pageOrder: PageOrderMate[this.sortData?.direction],
         },
       },
