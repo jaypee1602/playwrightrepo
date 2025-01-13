@@ -16,7 +16,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [3.48.2] - 2025-01-13
 ### Added
-- fix: [WEN-1079] payments page: sorting makes no sense and changes on refresh
+- fix: payments page: sorting makes no sense and changes on refresh [WEN-1079]
+- fix: documents: Indexing Error when not on first table page [WEB-1071]
 
 ## [3.48.1] - 2024-12-18
 ### Added
