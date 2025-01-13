@@ -1,4 +1,4 @@
-import { Component, HostListener, signal, ViewChild } from '@angular/core';
+import { Component, computed, HostListener, signal, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -81,6 +81,12 @@ export class PaymentsComponent {
 
   warningItem = signal<ActionItem>(undefined);
 
+  isWarningVisible = computed(
+    () =>
+      this.warningItem()?.actionItemType === this.actionItemsEnum.SET_SAVE_BANK_LOGIN ||
+      this.warningItem()?.actionItemType === this.actionItemsEnum.RENEW_BANK_LOGIN,
+  );
+
   protected readonly actionItemsEnum = ActionItemsEnum;
 
   @ViewChild('gridComponent') gridComponent: PaymentsGridComponent;
@@ -135,22 +141,28 @@ export class PaymentsComponent {
   }
 
   public loadActionItems(): void {
-    this.actionItemsFacadeService.selectActionItems().subscribe((actionItems: ActionItem[]) => {
-      if (actionItems?.length) {
-        this.warningItem.update(() =>
-          actionItems.find(
-            (item) =>
-              item.actionItemType === ActionItemsEnum.SET_SAVE_BANK_LOGIN ||
-              item.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
-          ),
-        );
-        this.actionItemsApiService
-          .actionItemTriggerBankLogin(this.warningItem().id)
-          .subscribe((res: { webFormUri: string }) => {
-            this.webFormUri = res?.webFormUri;
-          });
-      }
-    });
+    this.actionItemsFacadeService
+      .selectActionItems()
+      .pipe(untilDestroyed(this))
+      .subscribe((actionItems: ActionItem[]) => {
+        if (actionItems?.length) {
+          this.warningItem.update(() =>
+            actionItems.find(
+              (item) =>
+                item.actionItemType === ActionItemsEnum.SET_SAVE_BANK_LOGIN ||
+                item.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
+            ),
+          );
+          if (this.warningItem()?.id) {
+            this.actionItemsApiService
+              .actionItemTriggerBankLogin(this.warningItem()?.id)
+              .pipe(untilDestroyed(this))
+              .subscribe((res: { webFormUri: string }) => {
+                this.webFormUri = res?.webFormUri;
+              });
+          }
+        }
+      });
   }
 
   redirectToWebForm(): void {

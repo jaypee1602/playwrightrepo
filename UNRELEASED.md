@@ -15,3 +15,4 @@
 - fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
 - fix: payments page: sorting makes no sense and changes on refresh [WEB-1079]
 - fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
+- feat: bank page: warning banners for bank login [WEB-718]
