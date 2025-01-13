@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
 - fix: workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
 - fix: invalid accounts listed in workflow [WEB-1123]
+- fix: workflow: error appears when new partner is added [WEB-125]
 
 ## [3.48.1] - 2024-12-18
 ### Added

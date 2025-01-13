@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { BankAccount } from '@app/shared/models';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
 @Component({
   selector: 'do-partner-fields',
@@ -18,7 +19,12 @@ export class PartnerFieldsComponent {
     this._formGroup = formGroup;
   }
 
-  constructor(private fb: FormBuilder) {}
+  public isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
+
+  constructor(
+    private fb: FormBuilder,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {}
 
   get formBankConnections(): FormArray {
     return this._formGroup.get('bankConnections') as FormArray;
