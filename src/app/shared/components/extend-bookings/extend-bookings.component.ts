@@ -1,9 +1,21 @@
-import { Component, Inject, signal, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
+import { AsyncPipe, KeyValuePipe, NgClass, NgFor, NgIf } from '@angular/common';
+import { Component, Inject, OnInit, signal } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
+import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
 import { Account, InformationUnit, JournalEntry, PaymentInstance, TaxAccountType } from '@app/shared/models';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import {
   AccountService,
   FormService,
@@ -13,12 +25,12 @@ import {
   RefObjectService,
   UtilsService,
 } from '@app/shared/services/local';
-import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { Actions, ofType } from '@ngrx/effects';
 import { PaymentInstanceActions } from '@app/store/entities/paymentInstance';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { TranslateModule } from '@ngx-translate/core';
 import currency from 'currency.js';
-import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants';
+import { PaymentsForApproveGridComponent } from '../payments-for-approve-grid/payments-for-approve-grid.component';
 
 export enum ExtendsSteps {
   INIT,
@@ -32,9 +44,30 @@ type GroupedByPaymentInstance = {
 
 @UntilDestroy()
 @Component({
-  // standalone: true,
   templateUrl: './extend-bookings.component.html',
   styleUrls: ['./extend-bookings.component.scss'],
+  standalone: true,
+  imports: [
+    NgIf,
+    NgFor,
+    NgClass,
+    ReactiveFormsModule,
+    PipesModule,
+    AsyncPipe,
+    TranslateModule,
+    PaymentsForApproveGridComponent,
+    NumberFormatterDirective,
+    KeyValuePipe,
+    MatDialogModule,
+    MatCheckboxModule,
+    MatTableModule,
+    MatFormFieldModule,
+    MatProgressSpinnerModule,
+    MatExpansionModule,
+    MatSelectModule,
+    MatInputModule,
+    MatIconModule,
+  ],
 })
 export class ExtendBookingsComponent implements OnInit {
   dataSource;
