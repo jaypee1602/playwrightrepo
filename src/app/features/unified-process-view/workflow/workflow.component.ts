@@ -57,7 +57,7 @@ import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { isMyUserAdmin } from '@app/store/my-user';
-import { ExtendBookingsComponent } from '@app/features/unified-process-view/workflow/extend-bookings/extend-bookings.component';
+import { ExtendBookingsComponent } from '@app/shared/components/extend-bookings/extend-bookings.component';
 import { MatDialog } from '@angular/material/dialog';
 
 @UntilDestroy()

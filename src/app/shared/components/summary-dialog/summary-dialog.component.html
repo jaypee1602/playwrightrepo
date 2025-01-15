@@ -587,6 +587,12 @@
           </mat-expansion-panel>
         </ng-container>
       </div>
+      <div class="extend-booking-wrapper">
+        <button class="btn ng18-button small-border-radius btn-extend-booking"
+          (click)="openBookingExtendDialog()">
+          <span translate>actions.extendBooking</span>
+        </button>
+      </div>
 
       <mat-expansion-panel class="summary-panel disabled-panel" *ngIf="!isImportantDocument">
         <mat-expansion-panel-header>
