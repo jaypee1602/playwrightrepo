@@ -260,6 +260,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public selectInfoUnit(informationUnit: InformationUnit): void {
+    if (informationUnit?.id === this.selectedInfoUnit?.id) {
+      return;
+    }
+
     if (this.infoUnitWasChanged) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedInfoUnitChange')
