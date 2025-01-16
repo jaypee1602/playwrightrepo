@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.49.0] - 2025-01-16
+### Added
+- documents: Add "Extend Bookings" functionality to completed documents 
+
+
 ## [3.48.2] - 2025-01-13
 ### Fixed
 - fix: payments page: sorting makes no sense and changes on refresh [WEN-1079]
