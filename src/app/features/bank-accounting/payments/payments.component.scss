@@ -1,50 +1,13 @@
 :host {
-
-  ::ng-deep .mat-mdc-card {
-    padding: 9px 24px 30px;
-  }
-  .bank-notification {
-    display: flex;
-    color: #f37500;
-    background-color: #ffcdb2;
-    width: 100vw;
-    margin-left: -20px;
-    gap: 20px;
-    padding: 24px;
-    margin-top: -18px;
-    align-items: center;
-    i {
-      font-size: 24px;
-    }
-    > div {
-      font-size: 14px;
-      font-family: "EuclidSquareLightWebS", sans-serif;
-      width: 100%;
-    }
-    h1 {
-      font-size: 14px;
-      font-family: "EuclidSquareRegularWebS", sans-serif;
-      color: #663114;
-    }
-    span {
-      color: #663114;
-    }
-    .bank-login {
-      background-color: transparent;
-      height: 36px;
-      &:hover {
-        border-color: #04403D;
-      }
-    }
-
-  }
-}
-.payment-wrap {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 100%;
+  ::ng-deep .mat-mdc-card {
+    padding: 9px 24px 30px;
+  }
 }
+
 ::ng-deep.nav-bar li.active {
   box-shadow: 0 0 3px #aeb9d5;
 }
