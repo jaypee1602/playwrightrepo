@@ -1,9 +1,15 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
-import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { SelectionModel } from '@angular/cdk/collections';
+import { AsyncPipe, NgClass, NgIf } from '@angular/common';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { PaymentInstance } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { InfoUnitService } from '@app/shared/services/local';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -15,6 +21,18 @@ import { InfoUnitService } from '@app/shared/services/local';
       state('expanded', style({ height: '*' })),
       transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
+  ],
+  standalone: true,
+  imports: [
+    MatTableModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatIconModule,
+    TranslateModule,
+    NgIf,
+    NgClass,
+    PipesModule,
+    AsyncPipe,
   ],
 })
 export class PaymentsForApproveGridComponent {
