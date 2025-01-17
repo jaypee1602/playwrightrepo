@@ -130,13 +130,19 @@ export class SummaryDialogComponent implements AfterViewInit {
     }
   }
 
+  hasPaymentsScheduled(): boolean {
+    return this.paymentsForApproveAndValidate?.some(
+      (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+    );
+  }
+
   openBookingExtendDialog() {
     return this.dialog.open(ExtendBookingsComponent, {
       width: '800px',
       minHeight: '624px',
       panelClass: ['session-modal'],
       data: {
-        payments: this.paymentsForApproveAndValidate.filter(
+        payments: this.paymentsForApproveAndValidate?.filter(
           (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
         ),
         infoUnit: this.infoUnit,
