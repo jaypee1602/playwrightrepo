@@ -14,9 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.49.1] - 2025-01-17
+### Fixed
+- documents: Add "Extend Bookings" functionality to completed documents - fix [WEB-1085]
+
+
 ## [3.49.0] - 2025-01-16
 ### Added
-- documents: Add "Extend Bookings" functionality to completed documents 
+- documents: Add "Extend Bookings" functionality to completed documents [WEB-1085]
 
 
 ## [3.48.2] - 2025-01-13
