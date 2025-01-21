@@ -4,3 +4,4 @@
 - feat: notification when e invoice can't be processed [WEB-1121]
 - workflow: FE - opening preview of a document while editing it causes unexpected modal [WEB-1158]
 - workflow: FE - wrong page number after upload [WEB-1163]
+- FE - Review: Unable to Update Scheduled Payments in Non-First Month [WEB-1165]

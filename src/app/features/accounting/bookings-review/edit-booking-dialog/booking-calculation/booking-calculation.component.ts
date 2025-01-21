@@ -56,9 +56,13 @@ export class BookingCalculationComponent implements OnInit {
       return 0;
     }
     let journalEntries = [];
-    this.editBookingDialogData.paymentInstances.forEach((item) =>
-      journalEntries.push(...item.journalEntries),
-    );
+    this.editBookingDialogData.paymentInstances.forEach((item) => {
+      item?.journalEntries?.forEach((entry) => {
+        if (entry?.sourceType !== JournalEntrySourceType.MATCHING) {
+          journalEntries.push({ ...entry });
+        }
+      });
+    });
     journalEntries = journalEntries.filter(
       (journalEntry) => !positions.some((position) => position.id === journalEntry.id),
     );
