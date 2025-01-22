@@ -88,14 +88,16 @@ export class TransactionsContainerComponent implements OnInit {
         this.bankAccounts = [...bankAccounts];
       });
 
-    this.route.queryParams.pipe(startWith(this.route.snapshot.queryParams)).subscribe((params) => {
-      this.queryParams = params;
-      this.selectedPaymentValue = {
-        type: PaymentAccountType.BANK_ACCOUNT,
-        id: Number(params?.accountId) || null,
-      };
-      this.loadTransactionsGraph(params);
-    });
+    this.route.queryParams
+      .pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams))
+      .subscribe((params) => {
+        this.queryParams = params;
+        this.selectedPaymentValue = {
+          type: PaymentAccountType.BANK_ACCOUNT,
+          id: Number(params?.accountId) || null,
+        };
+        this.loadTransactionsGraph(params);
+      });
   }
 
   loadTransactionsGraph(queryParams: TransactionQueryParams): void {
