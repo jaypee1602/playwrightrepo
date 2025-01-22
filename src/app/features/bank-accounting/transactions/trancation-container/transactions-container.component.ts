@@ -123,22 +123,25 @@ export class TransactionsContainerComponent implements OnInit {
       delete paramLoadTransactions.matchingId;
       delete paramLoadTransactions.transactionAssignId;
     }
-    this.transactionGraphqlService.loadTransactions(paramLoadTransactions).subscribe((transactions) => {
-      this.isLoading = false;
-      this.pageInfo = transactions.pageInfo;
-      this.transactions = transactions.edges.map((item) => {
-        const refObjectId$ = this.bankAccounts.find(
-          (account) => account.id.toString() === item.node.accountId,
-        )?.refObjectId;
-        return {
-          ...item,
-          node: {
-            ...item.node,
-            refObjectId$,
-          },
-        };
+    this.transactionGraphqlService
+      .loadTransactions(paramLoadTransactions)
+      .pipe(untilDestroyed(this))
+      .subscribe((transactions) => {
+        this.isLoading = false;
+        this.pageInfo = transactions.pageInfo;
+        this.transactions = transactions.edges.map((item) => {
+          const refObjectId$ = this.bankAccounts.find(
+            (account) => account.id.toString() === item.node.accountId,
+          )?.refObjectId;
+          return {
+            ...item,
+            node: {
+              ...item.node,
+              refObjectId$,
+            },
+          };
+        });
       });
-    });
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
