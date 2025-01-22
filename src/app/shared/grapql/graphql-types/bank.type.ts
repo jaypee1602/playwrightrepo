@@ -25,16 +25,19 @@ export interface BankAccountsType {
   connectionId: string;
   unitId: string;
   type: string;
+  accountNumber: string;
+  subAccountNumber: string;
   iban: string;
   balance: number;
   overdraft: string;
   overdraftLimit: string;
   availableFunds: string;
-  aliasName: string;
   externalId: string;
   status: string;
   name: string;
+  aliasName: string;
   currency: string;
+  inUse: boolean;
   changes: BankAccountChanges;
 
   // frontend

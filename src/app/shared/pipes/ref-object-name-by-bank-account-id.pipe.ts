@@ -22,7 +22,7 @@ export class RefObjectNameByBankAccountIdPipe implements PipeTransform {
     return this.store.select(getPaymentsAll).pipe(
       distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
       map((bankAccounts) => {
-        const refObjectId = bankAccounts.find((account) => account.id === id)?.refObjectId;
+        const refObjectId = bankAccounts.find((account) => account.id === Number(id))?.refObjectId;
         return refObjectId ? this.refObjectService.getRefObjectName(refObjectId) : null;
       }),
     );
