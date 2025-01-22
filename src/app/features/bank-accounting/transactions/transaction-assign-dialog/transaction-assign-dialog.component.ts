@@ -8,12 +8,12 @@ import {
   TaxAccountGroupType,
   TaxAccountType,
   TransactionAssignCreate,
-  TransactionAugmented,
 } from '@app/shared/models';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { BehaviorSubject, Observable } from 'rxjs';
+import { BankTransaction } from '@app/shared/grapql/graphql-types';
 
 @Component({
   selector: 'do-transaction-assign-dialog',
@@ -76,7 +76,7 @@ export class TransactionAssignDialogComponent implements OnInit {
     private accountService: AccountService,
     private bookingAccountService: BookingAccountService,
     private refObjectService: RefObjectService,
-    @Inject(MAT_DIALOG_DATA) public transaction: TransactionAugmented,
+    @Inject(MAT_DIALOG_DATA) public transaction: BankTransaction,
   ) {
     this.setRefObject(transaction);
     this.formGroup = this.createTransactionAssignDialogForm(this.fb);
@@ -111,7 +111,7 @@ export class TransactionAssignDialogComponent implements OnInit {
     }
   }
 
-  setRefObject(transaction: TransactionAugmented): void {
+  setRefObject(transaction: BankTransaction): void {
     if (transaction) {
       const { refObjectId$ } = transaction;
       this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
@@ -122,7 +122,7 @@ export class TransactionAssignDialogComponent implements OnInit {
     }
   }
 
-  getTaxGroup(transaction: TransactionAugmented) {
+  getTaxGroup(transaction: BankTransaction) {
     if (transaction.amount < 0) {
       return this.taxAccountGroupType.ALL;
     }

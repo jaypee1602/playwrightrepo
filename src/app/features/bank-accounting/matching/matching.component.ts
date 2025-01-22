@@ -48,6 +48,13 @@ export class MatchingComponent implements OnInit {
   }
 
   public onSelectPaymentAccount(paymentAccount?: BankAccount | CashBook): void {
+    this.router.navigate([], {
+      queryParams: {
+        accountId: paymentAccount ? paymentAccount.id : null,
+      },
+      relativeTo: this.activatedRoute,
+      queryParamsHandling: 'merge',
+    });
     this.matchingMediatorService.selectRefObject({
       ...this.matchingMediatorService.selectedRefObject,
       selectedbankAccountIds: paymentAccount ? [paymentAccount?.id] : null,
