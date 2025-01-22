@@ -388,7 +388,9 @@
 
   <do-calculation-component
     *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PAID ||
-   editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT"
+          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT ||
+          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED ||
+          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.MATCHED"
     [sourceType]="sourceType"
     [editBookingDialogData]="editBookingDialogData">
   </do-calculation-component>
