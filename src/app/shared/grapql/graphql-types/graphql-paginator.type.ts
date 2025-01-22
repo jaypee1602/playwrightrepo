@@ -13,6 +13,7 @@ export interface PageChangeEmit {
   pageType?: PageType;
   pageSize?: number;
   pageOrder?: PageOrder;
+  // TODO:: 'selectJournalEntry' remove from here
   selectJournalEntry?: boolean;
 }
 
