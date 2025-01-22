@@ -63,4 +63,23 @@ export class LanguageService {
 
     return tempValue;
   }
+
+  public transformNumberIntoGermanFormat(value: string): string {
+    let tempValue = value;
+    const splittedValue = tempValue.split('.');
+    if (tempValue.includes(',') && tempValue.includes('.')) {
+      tempValue = value.replace(/\./g, '');
+    } else if (
+      tempValue.includes(this.getThousandSeparator()) &&
+      splittedValue[splittedValue.length - 1].length > 2
+    ) {
+      tempValue = value.replace(/\./g, '');
+    } else if (
+      tempValue.includes(this.getThousandSeparator()) &&
+      splittedValue[splittedValue.length - 1].length <= 2
+    ) {
+      tempValue = value.replace(/\./g, ',');
+    }
+    return tempValue;
+  }
 }
