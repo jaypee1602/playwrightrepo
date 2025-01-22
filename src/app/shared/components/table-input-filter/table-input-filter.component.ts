@@ -2,9 +2,10 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { debounceTime, Subject } from 'rxjs';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
 import { TranslateModule } from '@ngx-translate/core';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatFormField } from '@angular/material/form-field';
 
+@UntilDestroy()
 @Component({
   selector: 'do-table-input-filter',
   templateUrl: './table-input-filter.component.html',
