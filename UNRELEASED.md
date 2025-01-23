@@ -7,3 +7,4 @@
 - FE - Review: Unable to Update Scheduled Payments in Non-First Month [WEB-1165]
 - feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
 - feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
+- FE - Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179]
