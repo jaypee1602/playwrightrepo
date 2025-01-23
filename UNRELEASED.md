@@ -8,3 +8,4 @@
 - feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
 - feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
 - FE - Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179]
+- fix: transaction: filter reset after tx assign [WEB-93]
