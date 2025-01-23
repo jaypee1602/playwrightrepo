@@ -167,7 +167,7 @@
         <button
           id="view-journal-entry-btn"
           mat-icon-button
-          *ngIf="transaction?.node?.status === bankTransactionStatus.MATCHED && transaction?.node?.transactionAssign"
+          *ngIf="transaction?.node?.status === bankTransactionStatus.MATCHED && transaction?.node?.transactionAssignId"
           (click)="viewJournalEntry.emit(transaction?.node)">
           <i class="mi-document"></i>
         </button>

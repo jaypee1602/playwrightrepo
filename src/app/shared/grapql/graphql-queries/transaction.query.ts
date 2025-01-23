@@ -7,6 +7,7 @@ export const TRANSACTIONS_QUERY = gql`
         node {
           id
           matchingId
+          transactionAssignId
           accountId
           counterpartId
           categoryId
