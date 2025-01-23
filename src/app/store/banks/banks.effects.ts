@@ -24,7 +24,10 @@ export class BanksEffects {
       ofType(actions.RefreshBankConnection),
       mergeMap(({ id }) =>
         this.bankApiService.refreshBankConnections(id).pipe(
-          map(() => actions.RefreshBankConnectionSuccess()),
+          map((result) => {
+            this.notificationService.open(result.message);
+            return actions.RefreshBankConnectionSuccess();
+          }),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
               this.utilsService.handleTeapotError(errorData.error);
