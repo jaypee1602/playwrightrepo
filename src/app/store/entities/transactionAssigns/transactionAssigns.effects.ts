@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { GeneralApiService, BankAccountsApiService } from '@app/shared/services/api';
+import { BankAccountsApiService } from '@app/shared/services/api';
 import { TransactionAssign } from '@app/shared/models';
 import { TransactionGraphqlService } from '@app/shared/services/graphql/transaction.graphql.service';
 import * as actions from './transactionAssigns.actions';
