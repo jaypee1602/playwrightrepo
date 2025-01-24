@@ -96,7 +96,10 @@ export class TransactionsContainerComponent implements OnInit {
           type: PaymentAccountType.BANK_ACCOUNT,
           id: Number(params?.accountId) || null,
         };
-        this.loadTransactionsGraph(params);
+        this.transactions = [];
+        if (this.queryParams.unitId || this.isViewMode) {
+          this.loadTransactionsGraph(params);
+        }
       });
   }
 
@@ -160,6 +163,8 @@ export class TransactionsContainerComponent implements OnInit {
     this.navigateQueryParams(
       {
         unitId: refObject?.id.toString(),
+        counterpartName: null,
+        purpose: null,
       },
       true,
     );
@@ -179,14 +184,14 @@ export class TransactionsContainerComponent implements OnInit {
     });
   }
 
-  navigateQueryParams(params: TransactionQueryParams, filter = false) {
+  navigateQueryParams(params: TransactionQueryParams, goFirstPage = false) {
     const restCursorParams = {
       ...params,
       cursor: null,
       pageType: PageType.Next,
     };
     this.router.navigate([], {
-      queryParams: filter ? restCursorParams : params,
+      queryParams: goFirstPage ? restCursorParams : params,
       relativeTo: this.route,
       queryParamsHandling: 'merge',
     });
