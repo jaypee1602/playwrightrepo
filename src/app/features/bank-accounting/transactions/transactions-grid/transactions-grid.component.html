@@ -1,5 +1,6 @@
 <div class="table-component">
     <table mat-table
+         [hidden]="isLoading"
          matSort
          [dataSource]="dataSource"
          [ngClass]="{'table-row-pointer': _isSelection, 'styled-table': true}"
