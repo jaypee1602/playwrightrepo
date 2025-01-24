@@ -130,7 +130,7 @@ export class ManualBookingFormComponent implements OnInit {
         untilDestroyed(this),
       )
       .subscribe((accounts) => {
-        this.accounts = [...accounts];
+        this.accounts = [...accounts.filter((item) => item.isBookable)];
       });
   }
 
