@@ -24,6 +24,7 @@
 
 <ul class="nav-bar">
   <li routerLink="./{{routesList.notMatched}}"
+      [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}"
       routerLinkActive="active">
     <span translate>views.matching.openTransactions</span>
   </li>
