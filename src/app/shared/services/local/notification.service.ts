@@ -41,6 +41,15 @@ export class NotificationService {
     });
   }
 
+  info(message: string, panelClass = 'snackbar-warn', duration = 3000): void {
+    this.zone.run(() => {
+      this.snackBar.open(this.translateService.instant(message), null, {
+        duration,
+        panelClass,
+      });
+    });
+  }
+
   openWidgetNotification(
     action: string,
     panelClass = 'action-snackbar',

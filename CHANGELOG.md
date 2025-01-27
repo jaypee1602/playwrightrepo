@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
 - feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
+- feat: notification when e invoice can't be processed [WEB-1121]
 
 ### Fixed
 - fix: transaction: filter reset after tx assign [WEB-93]

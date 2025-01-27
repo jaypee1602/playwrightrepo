@@ -208,6 +208,8 @@ export const de = {
     },
   },
   notifications: {
+    eInvoiceProcessError:
+      'E-Rechnungsdaten konnten nicht verarbeitet werden. Bitte prüfen Sie die Datei oder füllen Sie die fehlenden Angaben manuell aus.',
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
     addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
