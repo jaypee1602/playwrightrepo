@@ -12,7 +12,7 @@
       mat-raised-button
       color="primary"
       [disabled]="isRefreshAllConnectionsLoading$ | async"
-      (click)="refreshAllBanksConnections()"
+      (click)="refreshBankConnection()"
     >
       <i class="mi-refresh" *ngIf="!(isRefreshAllConnectionsLoading$ | async)"></i>
       <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">

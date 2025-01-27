@@ -172,8 +172,8 @@ export class PaymentsGridComponent implements OnChanges {
     this.selection.toggle(row);
   }
 
-  public refreshAllBanksConnections(): void {
-    this.bankFacadeService.refreshAllBanksConnections();
+  public refreshBankConnection(): void {
+    this.bankFacadeService.refreshBankConnection(this.selectedBankId());
   }
 
   getRefObjectName(unitId: string) {

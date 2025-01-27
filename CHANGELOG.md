@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: workflow: FE - wrong page number after upload [WEB-1163]
 - fix: workflow: FE - opening preview of a document while editing it causes unexpected modal [WEB-1158]
 - fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179]
+- fix: Bank update call should only update the current connection [WEB-1112]
 
 
 ## [3.49.1] - 2025-01-17
