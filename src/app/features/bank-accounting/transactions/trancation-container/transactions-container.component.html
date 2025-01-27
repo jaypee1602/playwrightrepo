@@ -5,7 +5,7 @@
       <do-payment-method-select-container
         class="inline-select select-margin"
         [selectedValue]="selectedPaymentValue"
-        (selectPaymentAccount)="onSelectPaymentAccount($event)">
+        (selectOnlyPaymentAccount)="onSelectPaymentAccount($event)">
       </do-payment-method-select-container>
       <span translate>labels.or</span>
       <do-ref-object-select-container
