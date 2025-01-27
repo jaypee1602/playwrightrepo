@@ -149,7 +149,6 @@ export class TransactionsContainerComponent implements OnInit {
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
-    console.warn('selected payment', payment);
     // NULL is okay
     if (payment !== undefined) {
       this.navigateQueryParams(
