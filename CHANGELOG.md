@@ -21,6 +21,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
  - fix: transaction: filter reset after tx assign [WEB-93]
+ - fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
 
 ## [3.49.1] - 2025-01-17
 ### Fixed
