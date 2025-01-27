@@ -178,10 +178,13 @@ export class TransactionsContainerComponent implements OnInit {
   }
 
   sortChange(sort: Sort): void {
-    this.navigateQueryParams({
-      active: sort?.active,
-      direction: sort?.direction,
-    });
+    this.navigateQueryParams(
+      {
+        active: sort?.active,
+        direction: sort?.direction,
+      },
+      true,
+    );
   }
 
   navigateQueryParams(params: TransactionQueryParams, goFirstPage = false) {
