@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: transaction: filter reset after tx assign [WEB-93]
 - fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
 - fix: workflow: FE - wrong page number after upload [WEB-1163]
+- fix: workflow: FE - opening preview of a document while editing it causes unexpected modal [WEB-1158]
 
 
 ## [3.49.1] - 2025-01-17
