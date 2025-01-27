@@ -20,8 +20,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
 
 ### Fixed
- - fix: transaction: filter reset after tx assign [WEB-93]
- - fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
+- fix: transaction: filter reset after tx assign [WEB-93]
+- fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
+- fix: workflow: FE - wrong page number after upload [WEB-1163]
+
 
 ## [3.49.1] - 2025-01-17
 ### Fixed
