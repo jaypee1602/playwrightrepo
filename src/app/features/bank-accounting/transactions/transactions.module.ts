@@ -8,21 +8,22 @@ import { JournalEntriesGridModule } from '@app/features/accounting/journal-entri
 import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { TableInputFilterComponent } from '@app/shared/components/table-input-filter/table-input-filter.component';
 import { TransactionsGridComponent } from './transactions-grid/transactions-grid.component';
 import { TransactionsComponent } from './transactions.component';
-import { TransactionsContainer } from './transactions.container';
+import { TransactionsContainerComponent } from './trancation-container/transactions-container.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 
 @NgModule({
   declarations: [
-    TransactionsContainer,
     TransactionsComponent,
-    TransactionsGridComponent,
+    TransactionsContainerComponent,
     TransactionAssignDialogComponent,
     ViewMatchingDialogComponent,
     ViewJournalEntryDialogComponent,
+    TransactionsGridComponent,
   ],
   imports: [
     SharedModule,
@@ -34,7 +35,8 @@ import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matchin
     JournalEntriesGridModule,
     InfoUnitGridModule,
     TealUIModule,
+    TableInputFilterComponent,
   ],
-  exports: [TransactionsComponent, TransactionsGridComponent],
+  exports: [TransactionsContainerComponent, TransactionsGridComponent],
 })
 export class TransactionsModule {}

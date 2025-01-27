@@ -23,7 +23,7 @@
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <h5 translate>views.matching.transaction</h5>
     <div class="has-table x-scroll table-component">
-      <do-transactions
+      <do-transactions-container
         [selectedRefObject]="matchingMediatorService?.selectedRefObject"
         [refIdFromInfoUnits]="matchingMediatorService?.selectedRefObject?.id"
         [isFilteredByStatus]="true"
@@ -33,7 +33,7 @@
         [clearSelection]="matchingMediatorService?.clearSelection$"
         (selectTransactions)="onSelectTransactions($event)"
         class="transactions-list elements-list  min-content">
-      </do-transactions>
+      </do-transactions-container>
     </div>
   </div>
   <div class="col-sm-12 col-md-12 col-lg-12 button-container">

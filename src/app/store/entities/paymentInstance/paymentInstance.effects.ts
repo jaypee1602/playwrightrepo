@@ -371,19 +371,6 @@ export class PaymentInstanceEffects {
     ),
   );
 
-  loadInfoPaymentInstanceAfterSuccessMatching$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
-      map(({ refObjectId }) => {
-        const lastStoredRefObjectId = this.refObjectService.getLastStoredRefObjectId();
-        return paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
-          refObjectId: refObjectId || lastStoredRefObjectId,
-          status: [InfoUnitStatusString.PAID, InfoUnitStatusString.PARTIALLY_MATCHED],
-        });
-      }),
-    ),
-  );
-
   loadInfoPaymentInstanceAfterDeleteMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),

@@ -14,6 +14,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.50.0] - 2025-01-27
+### Added
+- feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
+- feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
+
+### Fixed
+ - fix: transaction: filter reset after tx assign [WEB-93]
+
 ## [3.49.1] - 2025-01-17
 ### Fixed
 - documents: Add "Extend Bookings" functionality to completed documents - fix [WEB-1085]

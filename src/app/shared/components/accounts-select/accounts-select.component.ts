@@ -240,7 +240,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const availableAccounts = this.filteredOptionsSubject$.value;
 
       this.filteredOptionsSubject$.next(
-        availableAccounts.filter(
+        availableAccounts?.filter(
           (option) =>
             (option.name || '').toLowerCase().includes(filterValue) ||
             `${option.number}`.toLowerCase().includes(filterValue),
