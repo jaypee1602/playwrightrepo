@@ -92,6 +92,7 @@ export class TransactionsContainerComponent implements OnInit {
       .pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams))
       .subscribe((params) => {
         this.queryParams = params;
+        this.selectedRefObjectId = params?.unitId ? params?.unitId : undefined;
         this.selectedPaymentValue = {
           type: PaymentAccountType.BANK_ACCOUNT,
           id: Number(params?.accountId) || null,
