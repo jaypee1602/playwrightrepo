@@ -95,8 +95,8 @@ export class NumberFormatterDirective implements OnInit {
       numericValue = numericValue.replace(/[^\d.,-]/g, '');
       numericValue = numericValue.replace(/,/g, '');
     } else {
-      numericValue = this.languageService.transformNumberIntoGermanFormat(numericValue);
       numericValue = numericValue.replace(/[^0-9,-]/g, '');
+      numericValue = this.languageService.transformNumberIntoGermanFormat(numericValue);
     }
 
     // Handle the case where the input is just a negative sign
