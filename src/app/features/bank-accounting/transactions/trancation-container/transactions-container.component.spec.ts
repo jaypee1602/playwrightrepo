@@ -13,20 +13,22 @@ import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
-import { TransactionsComponent } from './transactions.component';
+import { ApolloTestingModule } from 'apollo-angular/testing';
+import { TransactionsContainerComponent } from './transactions-container.component';
 
-describe('TransactionsComponent', () => {
-  let component: TransactionsComponent;
-  let fixture: ComponentFixture<TransactionsComponent>;
+describe('TransactionsContainerComponent', () => {
+  let component: TransactionsContainerComponent;
+  let fixture: ComponentFixture<TransactionsContainerComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [TransactionsComponent, TransactionsGridComponent],
+      declarations: [TransactionsContainerComponent, TransactionsGridComponent],
       imports: [
         HttpClientModule,
         RouterModule.forRoot([]),
         BrowserAnimationsModule,
         SharedTestModule.forRoot(),
+        ApolloTestingModule,
         MatDialogModule,
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,
@@ -41,7 +43,7 @@ describe('TransactionsComponent', () => {
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(TransactionsComponent);
+    fixture = TestBed.createComponent(TransactionsContainerComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

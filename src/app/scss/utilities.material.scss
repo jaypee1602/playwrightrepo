@@ -1073,6 +1073,11 @@ do-payment-instances-grid {
   border-radius: 8px;
 }
 
+.mat-mdc-snack-bar-container.snackbar-warn {
+  --mdc-snackbar-container-color: #04403d;
+  border-radius: 8px;
+}
+
 .bank-import-notification.mat-mdc-snack-bar-container {
   --mdc-snackbar-container-color: #04403d;
   color: #ffffff;

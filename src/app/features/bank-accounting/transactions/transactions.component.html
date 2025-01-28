@@ -1,41 +1,11 @@
-<ng-container *ngIf="bankAccountIds.length">
-  <div class="filter d-flex" *ngIf="isViewMode">
-    <div class="filter-select-holder">
-      <span translate>labels.filterBy</span>
-      <do-payment-method-select-container
-        class="inline-select select-margin"
-        [selectedValue]="selectedPaymentValue"
-        (selectPaymentAccount)="onSelectPaymentAccount($event)">
-      </do-payment-method-select-container>
-      <span translate>labels.or</span>
-      <do-ref-object-select-container
-        class="inline-select select-margin"
-        (selectRefObject)="onSelectRefObject($event)"
-        [isEmptyValue]="true"
-        [selectedId]="selectedRefObjectId"
-        [forceFloatLabel]="true"
-      >
-      </do-ref-object-select-container>
+<div class="row full-height">
+  <div class="col-sm-12 col-md-12 col-lg-12 column">
+    <div class="column-head">
+      <h4 translate>basicEntities.transactions</h4>
+    </div>
+    <div class="column-body has-table">
+
+      <do-transactions-container [isViewMode]="true"></do-transactions-container>
     </div>
   </div>
-    <do-transactions-grid
-      [hidden]="(isLoading$ | async)"
-      [refIdFromInfoUnits]="refIdFromInfoUnits"
-      [transactions]="transactions"
-      [hideRefObj]="hideRefObj"
-      [isSelection]="isSelection"
-      [paging]="paging$ | async"
-      [clearSelection]="clearSelection"
-      [isViewMode]="isViewMode"
-      (paginate)="onPaginate($event)"
-      (selectTransactions)="selectTransactions.emit($event)"
-      (viewMatching)="openViewMatchingDialog($event)"
-      (viewJournalEntry)="openViewJournalEntryDialog($event)"
-      (assign)="openAssignDialog($event)">
-    </do-transactions-grid>
-  <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
-</ng-container>
-<div *ngIf="!bankAccountIds.length && !(isLoading$ | async)">
-  <span translate>views.transactions.goTo&ensp;</span>
-  <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
 </div>

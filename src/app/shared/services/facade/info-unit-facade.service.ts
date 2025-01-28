@@ -49,9 +49,10 @@ export class InfoUnitFacadeService {
     infoUnitId?: number | string,
     pageSize?: number,
     step?: number,
+    isHiddenOnUpv?: 'true' | 'false',
   ): void {
     this.informationUnitsApiService
-      .getPageByInfoUnitId(min, max, infoUnitId, pageSize)
+      .getPageByInfoUnitId(min, max, infoUnitId, pageSize, isHiddenOnUpv)
       .subscribe((response) => {
         this.router.navigate([routesList.unifiedProcessView], {
           queryParams: {

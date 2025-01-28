@@ -45,10 +45,6 @@ envVars:
   BACKEND_WS_BASE_NAME: wss://b
   TELEMETRY_URL: 'https://telemetry.app.do24.eu/collect'
 
-service:
-  type: NodePort
-  port: 80
-
 ingress:
   enabled: true
   annotations:

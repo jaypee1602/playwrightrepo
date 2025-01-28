@@ -122,6 +122,7 @@ export class InformationUnitsApiService {
     max?: string,
     infoUnitId?: string | number,
     pageSize = 10,
+    isHiddenOnUpv: 'true' | 'false' = 'false',
   ): Observable<{ pageNumber?: number }> {
     let params = new HttpParams();
     params = params.set('size', pageSize);
@@ -133,6 +134,9 @@ export class InformationUnitsApiService {
     }
     if (infoUnitId) {
       params = params.set('infoUnitId', infoUnitId.toString());
+    }
+    if (isHiddenOnUpv) {
+      params = params.set('isHiddenOnUpv', isHiddenOnUpv);
     }
     return this.http.get(`${environment.api().informationUnitsApi}/${infoUnitId}/page-number`, { params });
   }

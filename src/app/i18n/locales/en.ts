@@ -209,6 +209,8 @@ export const en = {
     },
   },
   notifications: {
+    eInvoiceProcessError:
+      'E-invoice data could not be processed. Please check the file or fill in missing details manually.',
     addCCsuccess: 'Cost center added successfully',
     removeCCsuccess: 'Cost center removed successfully',
     fillRequired: 'Fill in the required fields *',
