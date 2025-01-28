@@ -1521,11 +1521,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           directive.transformValue();
         });
       }
-      if (this.thousandSeparatorDirectives) {
-        this.thousandSeparatorDirectives.forEach((directive) => {
-          directive.transformValue();
-        });
-      }
       this.financialAssetsForm().get('type').setValue(this.selectedAsset().type);
       this.financialAssetsForm().markAsPristine();
       this.financialAssetsForm().markAsUntouched();

@@ -47,8 +47,7 @@
                 (drop)="changeBetrag($event.target.value, i)"
                 (paste)="changeBetrag($event.target.value, i)"
                 (input)="changeBetrag($event.target.value, i); checkNettoAndUstSum(position?.controls)"
-                [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled ||
-                  position?.controls?.status?.value === paymentStatusTypes.IN_PAYMENT">
+                [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
             <div class="col-sm-6" class="options-wrapper" *ngIf="isRefObjectTypePerson">
