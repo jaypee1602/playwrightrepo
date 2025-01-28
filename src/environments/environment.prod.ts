@@ -77,6 +77,7 @@ export const environment = {
       graphqlApi: `${getGraphqlUrl()}/graphql`,
       telemetry: getTelemetryUrl(),
       businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
+      keycloakRequestChunk: 'auth/realms/master',
     };
   },
   keycloak: {

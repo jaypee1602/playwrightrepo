@@ -13,15 +13,15 @@ const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '${TELEMETRY_URL}';
 
-const getApiUrl = (isV1 = true)   => {
+const getApiUrl = (isV1 = true) => {
   const namespaceId = localStorage.getItem('tenant');
   const apiVersion = isV1 ? apiVersion1 : apiVersion2;
-  return env.API_URL || baseUrl + '/b-'+namespaceId + '.proxy/' + apiVersion;
+  return env.API_URL || baseUrl + '/b-' + namespaceId + '.proxy/' + apiVersion;
 };
 
-const getGraphqlUrl = ()   => {
+const getGraphqlUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
-  return env.API_URL || baseUrl + '/b-'+namespaceId + '.proxy';
+  return env.API_URL || baseUrl + '/b-' + namespaceId + '.proxy';
 };
 
 const getWSUrl = () => {
@@ -74,6 +74,7 @@ export const environment = {
       graphqlApi: `${getGraphqlUrl()}/graphql`,
       telemetry: getTelemetryUrl(),
       businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
+      keycloakRequestChunk: 'auth/realms/master',
     };
   },
   // Don't push changes to this variables

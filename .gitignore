@@ -55,4 +55,6 @@ src/environments/environment.ts
 # doc
 /docs/teal-ui/compodoc
 
+# local env
+/src/environments/environment.local.ts
 
