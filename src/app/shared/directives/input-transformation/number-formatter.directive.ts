@@ -82,6 +82,9 @@ export class NumberFormatterDirective implements OnInit {
   private formatValueWithCurrency(onInit = false) {
     const valueInput = this.el.nativeElement;
     valueInput.value = this.formatCurrency(valueInput.value, true, onInit);
+    if (onInit) {
+      this.attachedForm.control.setValue(valueInput.value);
+    }
   }
 
   // Allow negative sign and remove any non-numeric characters except for the decimal separator
