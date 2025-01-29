@@ -422,7 +422,7 @@ export class ExtendBookingsComponent implements OnInit {
   updateAmountPosition(positions, gross, isReversedCharged) {
     const taxAmount = positions.find((item) => item.isUst)?.amount || 0;
     const amountPosition = positions.find((item) => !item.isUst);
-    amountPosition.amount = isReversedCharged ? gross : gross - taxAmount;
+    amountPosition.amount = currency(isReversedCharged ? gross : gross - taxAmount).value;
   }
 
   // Helper function to handle position updates (credit or debit)
