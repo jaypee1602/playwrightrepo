@@ -2,15 +2,17 @@
 <div class="bank-notification">
 <i class="mi-warning"></i>
   <div>
-    @if(warningItem().actionItemType === actionItemsEnum.SET_SAVE_BANK_LOGIN) {
-      <h1 translate>views.payment.warnings.permissionTitle</h1>
+    @if(warningItem().actionItemType === actionItemsEnum.SAVE_BANK_LOGIN) {
+      <h1>{{ 'views.payment.warnings.permissionTitle' | translate: { bankName: warningItem()?.bankName || '' } }}</h1>
       <span translate>views.payment.warnings.permissionText</span>
     } @else if (warningItem().actionItemType === actionItemsEnum.RENEW_BANK_LOGIN) {
-      <h1 translate>views.payment.warnings.expiredTitle</h1>
+      <h1>{{ 'views.payment.warnings.expiredTitle' | translate: { bankName: warningItem()?.bankName || '' } }}</h1>
       <span translate>views.payment.warnings.expiredText</span>
     }
   </div>
-  <button class="btn btn--secondary bank-login" (click)="redirectToWebForm()">
+  <!-- TODO add loading state here -->
+  <button class="btn btn--secondary bank-login" [disabled]="isTriggerLoginLoading()" (click)="logInBank()">
+    <mat-spinner *ngIf="isTriggerLoginLoading()" diameter="20"></mat-spinner>
     {{ 'actions.loginBank' | translate }}
   </button>
 </div>

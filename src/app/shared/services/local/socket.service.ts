@@ -3,6 +3,7 @@ import { FormWizardService } from '@app/shared/components/form-wizard/form-wizar
 import { STORED_WIZARD_FAILED_BANK_IMPORT } from '@app/shared/constants/store.constants';
 import { State } from '@app/shared/models';
 import {
+  ActionItemsEnum,
   ActionItemStatusType,
   BankImportForWS,
   BankImportStatusesForWS,
@@ -63,7 +64,10 @@ export class SocketService {
       try {
         const response: ActionItemsWSResponse = JSON.parse(message.body);
         this.setActionItemStateWithSocketResponse(response);
-        this.bankUpdateWizardService.openBankUpdateWizard(response.actionItem);
+        this.bankUpdateWizardService.openBankUpdateWizard(
+          response.actionItem,
+          this.actionItemsService.getAllActionitems(),
+        );
       } catch {
         throwError(() => "Response body isn't Json type");
       }
@@ -106,7 +110,19 @@ export class SocketService {
     if (response.type === ActionItemStatusType.created) {
       this.actionItemsService.addActionItemsInList(response.actionItem);
       this.actionItemsService.addActionItem(response.actionItem);
-      this.actionItemsService.addNotificationMessage(response.actionItem);
+
+      // SAVE_BANK_LOGIN action item is prior than RENEW_BANK_LOGIN, so if it exists, it should be set always.
+      const findSaveBankLoginActionItem = this.actionItemsService
+        .getAllActionitems()
+        ?.find((actionItem) => actionItem.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN);
+      if (
+        findSaveBankLoginActionItem &&
+        response.actionItem?.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN
+      ) {
+        this.actionItemsService.addNotificationMessage(findSaveBankLoginActionItem);
+      } else {
+        this.actionItemsService.addNotificationMessage(response.actionItem);
+      }
     } else if (response.type === ActionItemStatusType.resolved) {
       this.actionItemsService.deleteActionItem(response.actionItemId);
       this.actionItemsService.resolveNotificationMessage(response.actionItemId);

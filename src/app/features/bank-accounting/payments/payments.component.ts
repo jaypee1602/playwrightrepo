@@ -1,6 +1,6 @@
 import { Component, computed, HostListener, signal, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { forkJoin, Observable } from 'rxjs';
+import { finalize, forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import {
@@ -83,11 +83,13 @@ export class PaymentsComponent {
 
   isWarningVisible = computed(
     () =>
-      this.warningItem()?.actionItemType === this.actionItemsEnum.SET_SAVE_BANK_LOGIN ||
+      this.warningItem()?.actionItemType === this.actionItemsEnum.SAVE_BANK_LOGIN ||
       this.warningItem()?.actionItemType === this.actionItemsEnum.RENEW_BANK_LOGIN,
   );
 
   protected readonly actionItemsEnum = ActionItemsEnum;
+
+  public isTriggerLoginLoading = signal(false);
 
   @ViewChild('gridComponent') gridComponent: PaymentsGridComponent;
 
@@ -140,33 +142,64 @@ export class PaymentsComponent {
     return $event;
   }
 
+  private setWarningActionItem(actionItems: ActionItem[]): void {
+    const saveBankLoginActionItem = actionItems.find(
+      (actionItem) => actionItem.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN,
+    );
+
+    if (saveBankLoginActionItem) {
+      this.warningItem.set(saveBankLoginActionItem);
+    } else {
+      const renewBankLoginActionItem = actionItems.find(
+        (actionItem) => actionItem.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
+      );
+      if (renewBankLoginActionItem) {
+        this.warningItem.set(renewBankLoginActionItem);
+      }
+    }
+  }
+
   public loadActionItems(): void {
     this.actionItemsFacadeService
       .selectActionItems()
       .pipe(untilDestroyed(this))
       .subscribe((actionItems: ActionItem[]) => {
         if (actionItems?.length) {
-          this.warningItem.update(() =>
-            actionItems.find(
-              (item) =>
-                item.actionItemType === ActionItemsEnum.SET_SAVE_BANK_LOGIN ||
-                item.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
-            ),
-          );
-          if (this.warningItem()?.id) {
-            this.actionItemsApiService
-              .actionItemTriggerBankLogin(this.warningItem()?.id)
-              .pipe(untilDestroyed(this))
-              .subscribe((res: { webFormUri: string }) => {
-                this.webFormUri = res?.webFormUri;
-              });
-          }
+          this.setWarningActionItem(actionItems);
+          // we might not need this
+          // if (this.warningItem()?.id) {
+          //   this.actionItemsApiService
+          //     .actionItemTriggerBankLogin(this.warningItem()?.id)
+          //     .pipe(untilDestroyed(this))
+          //     .subscribe((res: { webFormUri: string }) => {
+          //       this.webFormUri = res?.webFormUri;
+          //     });
+          // }
         }
       });
   }
 
-  redirectToWebForm(): void {
-    this.finApiService.redirectToWebForm(this.webFormUri);
+  private triggerBankLogin(): Observable<any> {
+    return this.actionItemsApiService.actionItemTriggerBankLogin(this.warningItem()?.id);
+  }
+
+  public logInBank(): void {
+    this.isTriggerLoginLoading.set(true);
+
+    this.triggerBankLogin()
+      .pipe(
+        untilDestroyed(this),
+        finalize(() => this.isTriggerLoginLoading.set(false)),
+      )
+      .subscribe((response) => {
+        if (response?.webFormUri) {
+          this.redirectToWebForm(response.webFormUri);
+        }
+      });
+  }
+
+  private redirectToWebForm(webFormUri: string): void {
+    this.finApiService.redirectToWebForm(webFormUri);
   }
 
   private getAllRefObject() {

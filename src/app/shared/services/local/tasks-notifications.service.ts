@@ -80,7 +80,11 @@ export class TasksNotificationsService {
     }
   }
 
-  checkActionItemsBankTrigger(actionItem: ActionItem, actionitemStatusType: ActionItemStatusType): void {
+  checkActionItemsBankTrigger(
+    actionItem: ActionItem,
+    actionitemStatusType: ActionItemStatusType,
+    actionItems: ActionItem[] = [],
+  ): void {
     const generateBankRenewalTitlte = this.translateService.instant('tasksNotifications.bankRenewal.title', {
       bankAccountName:
         actionItem.bankName || this.translateService.instant('tasksNotifications.bankRenewal.yourBank'),
@@ -93,7 +97,7 @@ export class TasksNotificationsService {
         text: this.translateService.instant('tasksNotifications.bankRenewal.text'),
         iconName: 'mi-refresh',
         warning: true,
-        action: () => this.bankUpdateWizardService.openBankUpdateWizard(actionItem),
+        action: () => this.bankUpdateWizardService.openBankUpdateWizard(actionItem, actionItems),
       });
     } else {
       this.removeTask(generateBankRenewalTitlte, actionItem.id);
