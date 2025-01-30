@@ -1,9 +1,14 @@
-import { Component, HostListener, signal, ViewChild } from '@angular/core';
+import { Component, computed, HostListener, signal, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { forkJoin, Observable } from 'rxjs';
+import { finalize, forkJoin, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
-import { NotificationService, LocalStoreService, ConfirmDialogService } from '@app/shared/services/local';
+import {
+  NotificationService,
+  LocalStoreService,
+  ConfirmDialogService,
+  FinApiService,
+} from '@app/shared/services/local';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { getIsLoadingBankData, getIsLoadingRefreshAllConnections } from '@app/store/banks/banks.selectors';
 import { BankAccount, RefObject, State } from '@app/shared/models';
@@ -11,10 +16,16 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
 import { TranslateService } from '@ngx-translate/core';
-import { BankAccountsApiService, RefObjectsApiService } from '@app/shared/services/api';
+import {
+  ActionItemsApiService,
+  BankAccountsApiService,
+  RefObjectsApiService,
+} from '@app/shared/services/api';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { BankConnectionType } from '@app/shared/grapql/graphql-types/bank.type';
 import { PaymentsGridComponent } from '@app/features/bank-accounting/payments/payments-grid/payments-grid.component';
+import { ActionItem, ActionItemsEnum } from '@app/shared/models/actionItems.model';
+import { ActionItemsFacadeService } from '@app/shared/services/facade';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -66,6 +77,20 @@ export class PaymentsComponent {
 
   selectedBankId: number;
 
+  webFormUri: string;
+
+  warningItem = signal<ActionItem>(undefined);
+
+  isWarningVisible = computed(
+    () =>
+      this.warningItem()?.actionItemType === this.actionItemsEnum.SAVE_BANK_LOGIN ||
+      this.warningItem()?.actionItemType === this.actionItemsEnum.RENEW_BANK_LOGIN,
+  );
+
+  protected readonly actionItemsEnum = ActionItemsEnum;
+
+  public isTriggerLoginLoading = signal(false);
+
   @ViewChild('gridComponent') gridComponent: PaymentsGridComponent;
 
   constructor(
@@ -79,7 +104,11 @@ export class PaymentsComponent {
     private refObjectsApiService: RefObjectsApiService,
     private bankAccountsGraphqlService: BankAccountsGraphqlService,
     private bankAccountsApiService: BankAccountsApiService,
+    private actionItemsFacadeService: ActionItemsFacadeService,
+    private actionItemsApiService: ActionItemsApiService,
+    private finApiService: FinApiService,
   ) {
+    this.loadActionItems();
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.bankId) {
         this.selectedBankId = +params.bankId;
@@ -111,6 +140,66 @@ export class PaymentsComponent {
       $event.returnValue = this.translateService.instant('views.payment.unloadMessage');
     }
     return $event;
+  }
+
+  private setWarningActionItem(actionItems: ActionItem[]): void {
+    const saveBankLoginActionItem = actionItems.find(
+      (actionItem) => actionItem.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN,
+    );
+
+    if (saveBankLoginActionItem) {
+      this.warningItem.set(saveBankLoginActionItem);
+    } else {
+      const renewBankLoginActionItem = actionItems.find(
+        (actionItem) => actionItem.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
+      );
+      if (renewBankLoginActionItem) {
+        this.warningItem.set(renewBankLoginActionItem);
+      }
+    }
+  }
+
+  public loadActionItems(): void {
+    this.actionItemsFacadeService
+      .selectActionItems()
+      .pipe(untilDestroyed(this))
+      .subscribe((actionItems: ActionItem[]) => {
+        if (actionItems?.length) {
+          this.setWarningActionItem(actionItems);
+          // we might not need this
+          // if (this.warningItem()?.id) {
+          //   this.actionItemsApiService
+          //     .actionItemTriggerBankLogin(this.warningItem()?.id)
+          //     .pipe(untilDestroyed(this))
+          //     .subscribe((res: { webFormUri: string }) => {
+          //       this.webFormUri = res?.webFormUri;
+          //     });
+          // }
+        }
+      });
+  }
+
+  private triggerBankLogin(): Observable<any> {
+    return this.actionItemsApiService.actionItemTriggerBankLogin(this.warningItem()?.id);
+  }
+
+  public logInBank(): void {
+    this.isTriggerLoginLoading.set(true);
+
+    this.triggerBankLogin()
+      .pipe(
+        untilDestroyed(this),
+        finalize(() => this.isTriggerLoginLoading.set(false)),
+      )
+      .subscribe((response) => {
+        if (response?.webFormUri) {
+          this.redirectToWebForm(response.webFormUri);
+        }
+      });
+  }
+
+  private redirectToWebForm(webFormUri: string): void {
+    this.finApiService.redirectToWebForm(webFormUri);
   }
 
   private getAllRefObject() {

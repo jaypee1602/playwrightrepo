@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.51.0] - 2025-01-30
+### Added
+- feat: bank page: warning banners for bank login [WEB-718]
+
+
 ## [3.50.1] - 2025-01-29
 ### Fixed
 - fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179-hotfix]

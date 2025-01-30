@@ -26,8 +26,8 @@ export class PaymentsGridComponent implements OnChanges {
   displayedColumns = [
     'name',
     'accountNumber',
-    'subNumber',
     'type',
+    'updatedAt',
     'balance',
     'refObjectId',
     'editAliasName',
