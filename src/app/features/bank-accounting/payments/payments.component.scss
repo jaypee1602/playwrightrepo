@@ -70,8 +70,13 @@ button {
   .mat-mdc-progress-spinner {
     --mdc-circular-progress-active-indicator-color: white;
   }
-}
 
+  &.bank-login {
+    .mat-mdc-progress-spinner {
+      --mdc-circular-progress-active-indicator-color: #04403D;
+    }
+  }
+}
 
 .empty-container {
   margin: 100px auto auto;
