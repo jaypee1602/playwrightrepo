@@ -689,6 +689,18 @@ finances, and accounting straight away.`,
         Membership: 'Membership',
         Bausparen: 'Bausparen',
       },
+      warnings: {
+        permissionTitle:
+          'Attention! Your Commerzbank bank details could not be updated automatically. ' +
+          'Please log in again to re-establish the connection.',
+        permissionText:
+          'The next time you log in, activate the "Remember my PIN" checkbox to make future ' +
+          'updates easier.',
+        expiredTitle: 'Update your bank account! Your access to Commerzbank has expired.',
+        expiredText:
+          'Please log in again and update your bank to re-establish the connection and ' +
+          'avoid data gaps that cannot be rectified later.',
+      },
     },
     matching: {
       receiptDate: 'Receipt date',
@@ -1222,6 +1234,7 @@ finances, and accounting straight away.`,
     saveSelected: 'Save selected',
     transfer: 'Transfer',
     crop: 'Crop',
+    loginBank: 'Log in',
     saveAndContinue: 'Save and continue',
     extendBooking: 'Extend bookings',
     generateProposals: 'Generate proposals',
