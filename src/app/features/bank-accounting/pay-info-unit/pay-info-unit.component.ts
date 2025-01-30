@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { combineLatest, Observable, Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
@@ -9,27 +9,35 @@ import {
   PartnerService,
 } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import {
-  RefObject,
-  BankAccount,
-  PaymentInstance,
-  PaymentsTableFilter,
-  State,
-  Partner,
-} from '@app/shared/models';
+import { RefObject, BankAccount, State } from '@app/shared/models';
+
+import { Partner } from '@app/shared/grapql/graphql-types/partner.type';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
-import { environment } from 'src/environments/environment';
 import { isMyUserAdmin } from '@app/store/my-user';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { PaymentStatus } from '@app/shared/constants';
 import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
 import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
+import {
+  GroupedPaymentInstance,
+  PageChangeEmit,
+  PaymentInstanceConnectionNew,
+  PaymentInstanceGraphql,
+  PaymentInstanceOrderBy,
+  PaymentInstanceStatus,
+} from '@app/shared/grapql/graphql-types';
+import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
+import { Sort } from '@angular/material/sort';
+import { PaymentInstanceApiService } from '@app/shared/services/api';
+import { TranslateService } from '@ngx-translate/core';
 import { Actions, ofType } from '@ngrx/effects';
-import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import { PartnersActions } from '@app/store/entities/partners';
+import { environment } from '../../../../environments/environment';
 
 @UntilDestroy()
 @Component({
@@ -38,44 +46,31 @@ import * as paymentActions from '@app/store/entities/paymentInstance/paymentInst
   styleUrls: ['./pay-info-unit.component.scss'],
 })
 export class PayInfoUnitComponent implements OnInit, OnDestroy {
-  bankAccounts: BankAccount[] = [];
+  public bankAccounts: BankAccount[] = [];
 
-  selectedBankAccount: BankAccount;
+  public selectedBankAccount: BankAccount;
 
-  selectedRefObject: RefObject;
+  public selectedRefObject: RefObject;
 
   public totalDueAmount: number = null;
 
-  clearSelection: Subject<void> = new Subject();
+  public clearSelection: Subject<void> = new Subject();
 
-  bankAccountsByRefObject: BankAccount[];
+  public bankAccountsByRefObject: BankAccount[];
 
-  isLoadingBankData: boolean;
+  public isLoadingBankData: boolean;
 
-  public isLoadingPartners$ = this.partnerService.isLoading$;
+  public snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
+  public selectedPaymentInstances: PaymentInstanceGraphql[] = [];
 
-  selectedPaymentInstances: PaymentInstance[] = [];
+  public selectedGroup: GroupedPaymentInstance[] = [];
 
-  isLoadingPaymentInstances$: Observable<boolean>;
+  public isLoadingPaymentProcess$: Observable<boolean>;
 
-  isLoadingPaymentProcess$: Observable<boolean>;
+  public paymentInstancesArr: GroupedPaymentInstance[] = [];
 
-  paymentInstancesArr: {
-    date: string;
-    sortProperty?: string;
-    sortDirection?: string;
-    paymentInstances: PaymentInstance[];
-  }[] = [];
-
-  sortPropertyArr: string[] = [];
-
-  sortDirectionArr: string[] = [];
-
-  isBankImportedSuccess: boolean;
-
-  selectedPartner: Partner[] = [];
+  public selectedPartner: Partner[] = [];
 
   public isUserAdmin$: Observable<boolean>;
 
@@ -87,7 +82,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private paymentInstanceService: PaymentInstanceApiService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
+    private partnerGraphqlService: PartnerGraphqlService,
     private partnerService: PartnerService,
+    private translate: TranslateService,
     private actions$: Actions,
   ) {}
 
@@ -96,12 +95,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
     this.onLoadingBankData();
     this.getBankAccounts();
-    this.partnerService.partners$.pipe(untilDestroyed(this)).subscribe((partners: Partner[]) => {
-      if (partners?.length) {
-        this.getPaymentInstancesSortedByDueDate();
-      }
-    });
-    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.isLoadingPaymentProcess$ = this.store.select(getIsLoadingPaymentProcess); // move to facade service
     // check if it work
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -112,8 +105,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     // check if it work
     this.checkForCallbackAfterAuth();
 
-    this.actions$.pipe(ofType(paymentActions.PayPaymentInstanceSuccess)).subscribe(() => {
-      this.onSelectRefObject(this.selectedRefObject);
+    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries();
     });
   }
 
@@ -130,62 +123,38 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
-  public getPaymentInstancesSortedByDueDate(): void {
-    combineLatest([
-      this.paymentInstanceFacadeService.getPaymentInstancesSortedByDueDate(),
-      this.paymentInstanceFacadeService.getPaymentInstanceGroupDates(),
-    ])
-      .pipe(untilDestroyed(this))
-      .subscribe(([paymentInstances, dates]) => {
-        if (dates?.length) {
-          this.paymentInstancesArr = dates.map((date, index) => ({
-            date,
-            paymentInstances: paymentInstances[date]?.map((item) => {
-              const partner = this.partnerService.getPartnerByID(item.partnerId);
-              return { ...item, partner };
-            }),
-            sortDirection: this.sortDirectionArr[index],
-            sortProperty: this.sortPropertyArr[index],
-          }));
-        }
-      });
-  }
-
-  onSelectPaymentInstances(row: { paymentInstance: PaymentInstance; checked: boolean }): void {
+  onSelectPaymentInstances(
+    row: { paymentInstance: PaymentInstanceGraphql; checked: boolean },
+    paymentGroup: GroupedPaymentInstance,
+  ): void {
     if (row.checked) {
       this.selectedPaymentInstances.push(row.paymentInstance);
-      const selectedPartner = this.partnerService.getPartnerByID(row.paymentInstance.partner.id);
-      if (this.selectedPartner.indexOf(selectedPartner) === -1) {
-        this.selectedPartner.push(selectedPartner);
+      if (this.selectedGroup.indexOf(paymentGroup) === -1) {
+        this.selectedGroup.push(paymentGroup);
       }
     } else {
+      this.selectedGroup = this.selectedGroup.filter((group) => group.date !== paymentGroup.date);
       this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
         (item) => item.id !== row.paymentInstance.id,
       );
-
-      if (this.isSelectedPartnerDeletable()) {
-        this.selectedPartner = this.selectedPartner.filter(
-          (partner) => partner.id !== row.paymentInstance.partner.id,
-        );
-      }
     }
+
+    // make selectedPartners unique
+    const selectedPaymentsPartner = this.selectedPaymentInstances.map((payment) => payment.document.partner);
+    this.selectedPartner = [];
+    this.selectedPartner = selectedPaymentsPartner.filter(
+      (value, index, self) => index === self.findIndex((t) => t.id === value.id),
+    );
+
+    // count totalDueAmount
     if (this.selectedPaymentInstances.length) {
       this.totalDueAmount = this.selectedPaymentInstances.reduce(
-        (sum, payment) => sum + payment.totalDueAmount,
+        (sum, payment) => sum + payment.financialAccounting.totalDueAmount,
         0,
       );
     } else {
       this.totalDueAmount = null;
     }
-  }
-
-  private isSelectedPartnerDeletable(): boolean {
-    const selectedPartnerIds = new Set(this.selectedPartner.map((partner) => partner.id));
-    const isDeletable = !this.selectedPaymentInstances.some((paymentInstance) =>
-      selectedPartnerIds.has(paymentInstance.partnerId),
-    );
-
-    return isDeletable;
   }
 
   onSelectPayment(bankAccount: BankAccount | null): void {
@@ -198,50 +167,89 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
         callbackUrlBasePath: environment.api().baseUrl,
         finApiBankAccountId: this.selectedBankAccount.id,
         positions: this.selectedPaymentInstances.map((item) => {
-          const { id, purpose } = item;
-          return { paymentInstanceId: id, purpose };
+          const { id, document } = item;
+          const { invoiceNumber } = document;
+          return { paymentInstanceId: Number(id), purpose: invoiceNumber };
         }),
       }),
     );
   }
 
-  getGroupPagination(index: number) {
-    return this.paymentInstanceFacadeService.getPaymentInstanceGroupPagination(index);
-  }
-
-  onPaginate(
-    { page, size, sortProperty, sortDirection }: PaymentsTableFilter,
-    group: { paymentInstances: PaymentInstance[]; date: string },
-    index: number,
-  ): void {
-    this.sortPropertyArr[index] = sortProperty;
-    this.sortDirectionArr[index] = sortDirection;
-    this.paymentInstanceFacadeService.removePaymentInstances(group.paymentInstances);
-    this.paymentInstanceFacadeService.addPaymentInstancesInList(
-      {
-        page,
-        size,
-        sortProperty,
-        sortDirection,
-        refObjectId: this.selectedRefObject?.id,
-        status: [PaymentStatus.paymentTo, PaymentStatus.paymentIn, PaymentStatus.paymentFailed],
-        dueDateMonth: group.date,
-      },
-      index,
-    );
-  }
-
   onSelectRefObject(refObject: RefObject): void {
-    this.selectedPartner = [];
-    this.paymentInstanceFacadeService.paymentsInstanceClear();
     this.selectedRefObject = refObject;
-    this.paymentInstanceFacadeService.loadPaymentsGroupDates(this.selectedRefObject?.id, [
-      PaymentStatus.paymentTo,
-      PaymentStatus.paymentIn,
-      PaymentStatus.paymentFailed,
-    ]);
+    this.getMonthYears();
     this.clearSelections();
     this.bankAccountsByRefObject = this.getBankAccountsByRefObject(this.selectedRefObject);
+  }
+
+  getMonthYears() {
+    this.paymentInstanceGraphqlService
+      .getYearsMonth({ unitId: this.selectedRefObject.id.toString() })
+      .subscribe((result) => {
+        this.getPaymentInstances(result);
+      });
+  }
+
+  getPaymentInstances(months: string[], pageEmit?: PageChangeEmit, sortData?: Sort): void {
+    months.forEach((month) => {
+      this.paymentInstanceGraphqlService
+        .getPaymentInstances({
+          unitId: this.selectedRefObject.id.toString(),
+          dueDate: month,
+          minStatus: PaymentInstanceStatus.PAYMENT_APPROVED,
+          maxStatus: PaymentInstanceStatus.PAYMENT_FAILED,
+          orderBy: sortData ? (sortData.active as PaymentInstanceOrderBy) : undefined,
+          pageContext: {
+            pageSize: 10,
+            cursor: pageEmit ? pageEmit.cursor : null,
+            pageType: pageEmit ? pageEmit.pageType : PageType.Next,
+            pageOrder: sortData ? PageOrderMate[sortData?.direction] : undefined,
+          },
+        })
+        .subscribe((res) => {
+          if (res?.paymentInstances) {
+            this.generatePaymentInstancesArr(res?.paymentInstances, month, sortData);
+          }
+        });
+    });
+  }
+
+  generatePaymentInstancesArr(
+    paymentInstanceConnection: PaymentInstanceConnectionNew,
+    date,
+    sortData: Sort,
+  ): void {
+    const isUpdate = this.paymentInstancesArr.some((item) => item.date === date);
+    if (isUpdate) {
+      if (paymentInstanceConnection?.edges.length === 0) {
+        this.paymentInstancesArr = this.paymentInstancesArr.filter((item) => item.date !== date);
+        return;
+      }
+      this.paymentInstancesArr = this.paymentInstancesArr.map((item) => {
+        if (item.date === date) {
+          return {
+            ...item,
+            paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
+            pageInfo: paymentInstanceConnection?.pageInfo,
+            sortData,
+          };
+        }
+        return item;
+      });
+      return;
+    }
+    this.paymentInstancesArr.push({
+      date,
+      paymentInstances: paymentInstanceConnection?.edges.map((edge) => edge.node),
+      pageInfo: paymentInstanceConnection?.pageInfo,
+      sortData: undefined,
+      historyCursor: [null],
+    });
+    this.paymentInstancesArr.sort((a, b) => {
+      const dateA = new Date(`${a.date}-01`);
+      const dateB = new Date(`${b.date}-01`);
+      return dateA.getTime() - dateB.getTime();
+    });
   }
 
   getBankData(id: number | string): void {
@@ -253,6 +261,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   clearSelections(): void {
+    this.selectedPartner = [];
+    this.paymentInstancesArr = [];
     this.clearSelection.next();
     this.totalDueAmount = null;
     this.selectedPaymentInstances = [];
@@ -288,20 +298,37 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 
-  public onRevokePaymentInstanceApproval(id: number, i: number): void {
-    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id], i);
+  public onRevokePaymentInstanceApproval(id: number, group: GroupedPaymentInstance): void {
+    this.paymentInstanceService.revokePaymentInstanceApproval([id]).subscribe(() => {
+      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
+    });
   }
 
-  public onPayPaymentInstance(id: number, i: number): void {
-    this.paymentInstanceFacadeService.payPaymentInstance(id, i);
+  public onPayPaymentInstance(id: number, group: GroupedPaymentInstance): void {
+    this.paymentInstanceService.payPaymentInstance(id).subscribe(() => {
+      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
+      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
+    });
   }
 
   allPartnerHasIBAN() {
     if (this.selectedPartner.length) {
       return this.selectedPartner.every((partner: Partner) =>
-        this.partnerService.getPreferredIban(partner.id),
+        this.partnerService.getPreferredIban(Number(partner.id)),
       );
     }
     return false;
+  }
+
+  onPageChange(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
+    this.paymentInstanceGraphqlService.clearPaymentPageQueries();
+    // eslint-disable-next-line no-param-reassign
+    group.historyCursor.push(group.pageInfo.endCursor);
+    this.getPaymentInstances([group.date], pageEmit, group.sortData);
+  }
+
+  onSortChange($event: Sort, date: string) {
+    this.getPaymentInstances([date], undefined, $event);
   }
 }

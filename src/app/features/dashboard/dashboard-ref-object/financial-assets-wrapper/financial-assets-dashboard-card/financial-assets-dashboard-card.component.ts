@@ -6,7 +6,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { routesList } from '@app/shared/constants';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '@app/shared/shared.module';
-import { GeneralApiService } from '@app/shared/services/api';
 import {
   AssetCategory,
   AssetCategoryEnum,
@@ -37,29 +36,28 @@ export class FinancialAssetsDashboardCardComponent {
 
   public growthRate: number = 0;
 
-  public imageUrl: string | null = null;
-
   public currentRoute = input<string>('');
 
   public assetCategory = signal<AssetCategory>(AssetCategoryEnum.STANDARD);
 
+  public assetType = signal<FinancialAssetTypeEnum>(null);
+
   @Input() set financialAsset(value: FinancialAsset) {
     this._financialAsset = value;
+    this.assetType.set(value.type as FinancialAssetTypeEnum);
     this.assetCategory.set(value.assetCategory as AssetCategory);
-    if (value.imageId !== 'null' && value.imageId !== null) {
-      const filePreview = this.generalApiService.getFilePreviewUrl(value.imageId);
-      filePreview.subscribe((file) => {
-        this.imageUrl = file.fileURL;
-      });
-    }
 
-    if (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY && value.tokenValue && value.tokenAmount) {
-      this.growthRate =
-        ((value.tokenValue * value.tokenAmount - value.acquisitionValue) / value.acquisitionValue) * 100;
+    if (
+      (value.assetCategory === AssetCategoryEnum.CRYPTO_CURRENCY ||
+        value.type === FinancialAssetTypeEnum.INVESTMENT_ACCOUNT) &&
+      value.marketValue &&
+      value.acquisitionValue
+    ) {
+      this.growthRate = ((value.marketValue - value.acquisitionValue) / value.acquisitionValue) * 100;
       this.growthRate = parseFloat(this.growthRate.toFixed(2));
     } else if (
       (value.assetCategory === AssetCategoryEnum.STANDARD ||
-        value.assetCategory === AssetCategoryEnum.COMPANY ||
+        value.assetCategory === AssetCategoryEnum.PRIVATE_EQUITY ||
         value.assetCategory === AssetCategoryEnum.REAL_ESTATE) &&
       value.marketValue &&
       value.acquisitionValue
@@ -87,20 +85,11 @@ export class FinancialAssetsDashboardCardComponent {
   constructor(
     private financialAssetsService: FinancialAssetsService,
     private translateService: TranslateService,
-    private generalApiService: GeneralApiService,
     private router: Router,
   ) {}
 
   public calculateIncreaseValue(marketValue: number, acquisitionValue: number): number {
     return this.financialAssetsService.calculateIncreaseInValue(marketValue, acquisitionValue);
-  }
-
-  public calculateIncreaseValueCrypto(
-    tokenValue: number,
-    tokenAmount: number,
-    acquisitionValue: number,
-  ): number {
-    return this.financialAssetsService.calculateIncreaseInValue(tokenValue * tokenAmount, acquisitionValue);
   }
 
   public onSelectAsset(): void {

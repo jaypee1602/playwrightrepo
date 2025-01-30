@@ -79,3 +79,13 @@ td.mat-mdc-cell {
   width: 100%;
   min-width: fit-content;
 }
+
+.hidden-select {
+  position: absolute;
+}
+
+.filter-head {
+  .filtering {
+    margin-left: 5px;
+  }
+}

@@ -11,7 +11,7 @@ import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, switchMap, mergeMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
+import { catchError, map, switchMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
 import { JournalEntriesActions } from '@app/store/entities/journalEntries';
 import * as paymentInstanceAction from './paymentInstance.actions';
 
@@ -322,24 +322,6 @@ export class PaymentInstanceEffects {
     ),
   );
 
-  revokeApprovalPaymentInstance$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.RevokeApprovalPaymentInstance),
-      switchMap(({ paymentInstanceId, i }) =>
-        this.paymentInstanceService.revokePaymentInstanceApproval(paymentInstanceId).pipe(
-          map((paymentInstances) =>
-            paymentInstanceAction.RevokeApprovalPaymentInstanceSuccess({
-              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
-              paymentInstances,
-              i,
-            }),
-          ),
-          catchError((error) => of(paymentInstanceAction.RevokeApprovalPaymentInstanceFail({ error }))),
-        ),
-      ),
-    ),
-  );
-
   deletePaymentInstanceById$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.DeletePaymentInstance),
@@ -352,24 +334,6 @@ export class PaymentInstanceEffects {
           catchError((error) => of(paymentInstanceAction.DeletePaymentInstanceFail({ error }))),
         );
       }),
-    ),
-  );
-
-  payPaymentInstance$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.PayPaymentInstance),
-      switchMap(({ paymentInstanceId, i }) =>
-        this.paymentInstanceService.payPaymentInstance(paymentInstanceId).pipe(
-          map((paymentInstance) =>
-            paymentInstanceAction.PayPaymentInstanceSuccess({
-              successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
-              paymentInstance,
-              i,
-            }),
-          ),
-          catchError((error) => of(paymentInstanceAction.PayPaymentInstanceFail({ error }))),
-        ),
-      ),
     ),
   );
 
@@ -407,19 +371,6 @@ export class PaymentInstanceEffects {
     ),
   );
 
-  loadInfoPaymentInstanceAfterSuccessMatching$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
-      map(({ refObjectId }) => {
-        const lastStoredRefObjectId = this.refObjectService.getLastStoredRefObjectId();
-        return paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
-          refObjectId: refObjectId || lastStoredRefObjectId,
-          status: [InfoUnitStatusString.PAID, InfoUnitStatusString.PARTIALLY_MATCHED],
-        });
-      }),
-    ),
-  );
-
   loadInfoPaymentInstanceAfterDeleteMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),
@@ -430,49 +381,6 @@ export class PaymentInstanceEffects {
           status: [InfoUnitStatusString.MATCHED, InfoUnitStatusString.PARTIALLY_MATCHED],
         });
       }),
-    ),
-  );
-
-  loadPaymentsInstanceGroupDates$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.PaymentInstancesGroupDatesLoad),
-      switchMap(({ refObjectId, status }) =>
-        this.paymentInstanceService.getPaymentsInstanceGroupDates(refObjectId, status).pipe(
-          map((dates) =>
-            paymentInstanceAction.PaymentInstancesGroupDatesSuccess({
-              dates,
-              refObjectId,
-              status,
-            }),
-          ),
-          catchError((error) => of(paymentInstanceAction.PaymentInstancesGroupDatesFail({ error }))),
-        ),
-      ),
-    ),
-  );
-
-  loadPaymentsInstanceGroupDatesSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.PaymentInstancesGroupDatesSuccess),
-      switchMap(({ dates, refObjectId, status }) =>
-        forkJoin([
-          ...dates.map((dueDateMonth) =>
-            this.paymentInstanceService.getPaymentInstancesPagination({
-              refObjectId,
-              status,
-              dueDateMonth,
-            }),
-          ),
-        ]).pipe(
-          mergeMap((paymentInstances: PaymentInstanceResponse[]) => {
-            const array = paymentInstances.map((paymentInstancesResponse) => {
-              return paymentInstanceAction.PaymentInstancesAddNewDataSuccess({ paymentInstancesResponse });
-            });
-            return array;
-          }),
-          catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
-        ),
-      ),
     ),
   );
 }

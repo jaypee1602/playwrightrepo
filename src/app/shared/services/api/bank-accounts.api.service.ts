@@ -6,7 +6,6 @@ import {
   CreatePayment,
   Paging,
   Payment,
-  PaymentPositions,
   Transaction,
   TransactionAssign,
   TransactionAssignCreate,
@@ -96,7 +95,10 @@ export class BankAccountsApiService {
   createPayment(
     callbackUrlBasePath: string,
     finApiBankAccountId: number,
-    positions: PaymentPositions[],
+    positions: {
+      paymentInstanceId: number;
+      purpose: string;
+    }[],
   ): Observable<CreatePayment> {
     return this.http
       .post(environment.api().paymentsApi, {

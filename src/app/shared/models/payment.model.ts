@@ -20,8 +20,11 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
   documentId?: number;
   informationUnitId?: number;
   document?: DocumentInterface;
+  executionDateTime?: string;
   financialAccounting?: PaymentInstanceFinancialAccounting;
   partner?: components['schemas']['PartnerDTO'];
+  period?: string;
+  partnerId?: number;
 }
 
 export interface PaymentInstanceResponse {
@@ -37,6 +40,8 @@ export interface PaymentsTableFilter {
   sortProperty?: string;
   sortDirection?: string;
   dueDateMonth?: string;
+  partnerIds?: string[];
+  categoryIds?: string[];
 }
 
 export enum PaymentInstanceTypes {

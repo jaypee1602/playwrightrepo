@@ -1,8 +1,15 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
-import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { SelectionModel } from '@angular/cdk/collections';
+import { AsyncPipe, NgClass, NgIf } from '@angular/common';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { PaymentInstance } from '@app/shared/models';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { InfoUnitService } from '@app/shared/services/local';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -14,6 +21,18 @@ import { PaymentInstance } from '@app/shared/models';
       state('expanded', style({ height: '*' })),
       transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
+  ],
+  standalone: true,
+  imports: [
+    MatTableModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatIconModule,
+    TranslateModule,
+    NgIf,
+    NgClass,
+    PipesModule,
+    AsyncPipe,
   ],
 })
 export class PaymentsForApproveGridComponent {
@@ -32,15 +51,9 @@ export class PaymentsForApproveGridComponent {
     const regularPayments = payments.filter((payment) => !payment.executionDateTime);
     const allPayments = [...scheduledPayments, ...regularPayments];
     this._payments = allPayments.map(this.populateScheduleAmount);
-    this.displayedColumns = [
-      'select',
-      'dueDate',
-      'accountName',
-      'serviceDates',
-      'amount',
-      'validated',
-      'approved',
-    ];
+    this.displayedColumns = this.viewMode
+      ? ['dueDate', 'accountName', 'serviceDates', 'amount']
+      : ['select', 'dueDate', 'accountName', 'serviceDates', 'amount', 'validated', 'approved'];
     this.initTable(this._payments);
     this.selection?.clear();
     this.masterToggle();
@@ -54,8 +67,19 @@ export class PaymentsForApproveGridComponent {
 
   @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
 
+  @Input() viewMode = false;
+
+  constructor(private infoUnitService: InfoUnitService) {}
+
   initTable(payments: PaymentInstance[]): void {
-    this.dataSource = new MatTableDataSource(payments);
+    const sortedPayments = payments.sort(
+      (a, b) => new Date(b.executionDateTime).getTime() - new Date(a.executionDateTime).getTime(),
+    );
+    this.dataSource = new MatTableDataSource(sortedPayments);
+  }
+
+  isDebit(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

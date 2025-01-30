@@ -22,6 +22,17 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
     this.setInitialValue(partner);
   }
 
+  @Input() set prefillPartner(partner: Partner) {
+    if (
+      this.partner === null ||
+      this.partner === undefined ||
+      this.partner.name === null ||
+      this.partner.name === undefined
+    ) {
+      this.setInitialValue(partner);
+    }
+  }
+
   @Input() set disabled(isDisabled: boolean) {
     if (isDisabled) {
       this.formGroup.disable();

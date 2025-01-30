@@ -9,6 +9,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   originalPaymentAccounts={[Function Array]}
   outline={[Function String]}
   paymentAccountType={[Function Object]}
+  selectOnlyPaymentAccount={[Function EventEmitter_]}
   selectPaymentAccount={[Function EventEmitter_]}
 >
 </do-payment-method-select>
@@ -23,6 +24,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
   originalPaymentAccounts={[Function Array]}
   outline={[Function String]}
   paymentAccountType={[Function Object]}
+  selectOnlyPaymentAccount={[Function EventEmitter_]}
   selectPaymentAccount={[Function EventEmitter_]}
   tooltip={[Function String]}
 >
@@ -55,7 +57,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               </mat-label>
             </label>
             <mat-select
-              aria-autocomplete="none"
               aria-disabled="false"
               aria-expanded="false"
               aria-haspopup="listbox"
@@ -131,6 +132,7 @@ exports[`PaymentMethodSelectComponent should match snapshot without params 1`] =
   originalPaymentAccounts={[Function Array]}
   outline={[Function String]}
   paymentAccountType={[Function Object]}
+  selectOnlyPaymentAccount={[Function EventEmitter_]}
   selectPaymentAccount={[Function EventEmitter_]}
 >
 </do-payment-method-select>

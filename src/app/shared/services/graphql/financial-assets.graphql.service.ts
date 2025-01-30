@@ -19,7 +19,8 @@ import {
   CREATE_FINANCIAL_ASSET_COMPANY,
   CREATE_FINANCIAL_ASSET_CRYPTO_CURRENCY,
   CREATE_FINANCIAL_ASSET_RETIREMENT_PROVISION,
-} from '@app/shared/grapql/financial-assets.query';
+  ASSET_NAME_UNIQUE,
+} from '@app/shared/grapql/graphql-queries/financial-assets.query';
 import { FinancialAssetTypeEnum } from '@app/shared/models';
 import {
   FinancialAssetConnection,
@@ -151,8 +152,8 @@ export class FinancialAssetsGraphqlService {
 
   public createCompanyFinancialAsset(
     asset: CompanyFinancialAsset,
-  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>> {
-    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>>({
+  ): Observable<MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>>> {
+    return this.apollo.mutate<FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>>({
       mutation: CREATE_FINANCIAL_ASSET_COMPANY,
       variables: { input: asset },
     });
@@ -207,6 +208,18 @@ export class FinancialAssetsGraphqlService {
     });
   }
 
+  public assetNameUnique(name: string): Observable<boolean> {
+    return this.apollo
+      .watchQuery<{
+        financialAssetNameUnique: boolean;
+      }>({
+        query: ASSET_NAME_UNIQUE,
+        fetchPolicy: 'no-cache',
+        variables: { name },
+      })
+      .valueChanges.pipe(map((result) => result.data.financialAssetNameUnique));
+  }
+
   public getAssetCategory(asset: FinancialAsset): AssetCategoryEnum {
     const validInstitutionalTypes = [
       FinancialAssetTypeEnum.INVESTMENT_ACCOUNT,
@@ -222,8 +235,8 @@ export class FinancialAssetsGraphqlService {
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.RETIREMENT_PROVISION) {
       return AssetCategoryEnum.RETIREMENT_PROVISION;
     }
-    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.COMPANY) {
-      return AssetCategoryEnum.COMPANY;
+    if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.PRIVATE_EQUITY) {
+      return AssetCategoryEnum.PRIVATE_EQUITY;
     }
     if (FinancialAssetTypeEnum[asset.type] === FinancialAssetTypeEnum.REAL_ESTATE) {
       return AssetCategoryEnum.REAL_ESTATE;

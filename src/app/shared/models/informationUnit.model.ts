@@ -4,6 +4,7 @@ import {
   Paging,
   JournalEntry,
   PaymentInstance,
+  Partner,
 } from '@app/shared/models/index';
 import { components } from './openapi';
 
@@ -20,6 +21,7 @@ export interface InformationUnit extends InformationUnitDTO {
   position?: number;
   documentTitle?: string;
   status?: InfoUnitStatusString;
+  partnerPrefill?: Partner;
 }
 export interface InformationUnitsResponse {
   informationUnits?: InformationUnit[];
@@ -191,6 +193,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       costCenter1Id: null,
       costCenter2Id: null,
       processingUserIds: [],
+      partnerPrefill: null,
     },
     {
       id: 1,
@@ -239,6 +242,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       costCenter1Id: null,
       costCenter2Id: null,
       processingUserIds: [],
+      partnerPrefill: null,
     },
   ];
 }
@@ -291,6 +295,7 @@ export function generateMockInfoUnit(): InformationUnit {
     costCenter1Id: null,
     costCenter2Id: null,
     processingUserIds: [],
+    partnerPrefill: null,
   };
 }
 

@@ -1,5 +1,5 @@
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { FinancialAsset, FinancialAssetTypeEnum } from '../models';
+import { FinancialAsset, FinancialAssetTypeEnum } from '../../models';
 import {
   CompanyFinancialAsset,
   CompanyFinancialAssetUpdateInput,
@@ -19,7 +19,7 @@ import {
   RetirementProvisionFinancialAssetUpdateInput,
   StandardFinancialAsset,
   StandardFinancialAssetUpdateInput,
-} from './graphql-types/financial-assets.graphql-type';
+} from '../graphql-types/financial-assets.graphql-type';
 
 export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
   { financialAssets: FinancialAssetConnection },
@@ -42,6 +42,9 @@ export const GET_FINANCIAL_ASSETS: TypedDocumentNode<
           marketValue
           acquisitionValue
           acquisitionDate
+          originalMortgageAmount
+          currentLoanBalance
+          freeMortgageLien
           location
 
           yearOfConstruction
@@ -334,6 +337,9 @@ export const CREATE_FINANCIAL_ASSET_REAL_ESTATE: TypedDocumentNode<
       marketValue
       acquisitionValue
       acquisitionDate
+      originalMortgageAmount
+      currentLoanBalance
+      freeMortgageLien
       location
 
       yearOfConstruction
@@ -481,11 +487,11 @@ export const CREATE_FINANCIAL_ASSET_INVESTMENT_ACCOUNT: TypedDocumentNode<
 `;
 
 export const CREATE_FINANCIAL_ASSET_COMPANY: TypedDocumentNode<
-  FinancialAssetCreateResponse<FinancialAssetTypeEnum.COMPANY>,
+  FinancialAssetCreateResponse<FinancialAssetTypeEnum.PRIVATE_EQUITY>,
   { input: CompanyFinancialAsset }
 > = gql`
-  mutation createFinancialAssetCompany($input: FinancialAssetCompanyCreateInput!) {
-    createFinancialAssetCompany(input: $input) {
+  mutation createFinancialAssetPrivateEquity($input: FinancialAssetPrivateEquityCreateInput!) {
+    createFinancialAssetPrivateEquity(input: $input) {
       id
       type
       name
@@ -623,6 +629,9 @@ export const UPDATE_FINANCIAL_ASSET: TypedDocumentNode<
       marketValue
       acquisitionValue
       acquisitionDate
+      originalMortgageAmount
+      currentLoanBalance
+      freeMortgageLien
       location
 
       yearOfConstruction
@@ -654,5 +663,11 @@ export const ARCHIVE_FINANCIAL_ASSET: TypedDocumentNode<
     archiveFinancialAsset(input: $input) {
       id
     }
+  }
+`;
+
+export const ASSET_NAME_UNIQUE = gql`
+  query financialAssetNameUnique($name: String!) {
+    financialAssetNameUnique(name: $name)
   }
 `;

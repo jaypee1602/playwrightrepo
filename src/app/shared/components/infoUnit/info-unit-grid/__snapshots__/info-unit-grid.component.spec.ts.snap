@@ -161,7 +161,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           class="mat-mdc-form-field-infix"
                         >
                           <mat-select
-                            aria-autocomplete="none"
                             aria-disabled="false"
                             aria-expanded="false"
                             aria-haspopup="listbox"
@@ -422,7 +421,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 </mat-label>
                               </label>
                               <mat-select
-                                aria-autocomplete="none"
                                 aria-disabled="false"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
@@ -703,7 +701,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             class="mat-mdc-form-field-infix"
                           >
                             <mat-select
-                              aria-autocomplete="none"
                               aria-disabled="false"
                               aria-expanded="false"
                               aria-haspopup="listbox"
@@ -855,7 +852,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   >
                     <div>
                       <mat-form-field
-                        class="mat-mdc-form-field styled-field filter full-width mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
+                        class="mat-mdc-form-field styled-field full-width filter mat-mdc-form-field-type-mat-select mat-form-field-no-animations mat-form-field-appearance-fill mat-form-field-hide-placeholder mat-primary"
                         hiderequiredmarker=""
                       >
                         <div
@@ -879,7 +876,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 </mat-label>
                               </label>
                               <mat-select
-                                aria-autocomplete="none"
                                 aria-disabled="false"
                                 aria-expanded="false"
                                 aria-haspopup="listbox"
@@ -961,6 +957,15 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         >
         </tfoot>
       </table>
+      <div
+        class="empty-table-msg"
+      >
+        <span
+          translate=""
+        >
+          labels.noRecords
+        </span>
+      </div>
       <mat-paginator
         class="mat-mdc-paginator styled-paginator"
         role="group"
@@ -1008,7 +1013,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       class="mat-mdc-form-field-infix"
                     >
                       <mat-select
-                        aria-autocomplete="none"
                         aria-disabled="false"
                         aria-expanded="false"
                         aria-haspopup="listbox"
@@ -1210,14 +1214,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </div>
       </mat-paginator>
     </div>
-  </div><div
-    class="empty-table-msg"
-  >
-    <span
-      translate=""
-    >
-      labels.noRecords
-    </span>
   </div>
 </do-infounit-grid>
 `;

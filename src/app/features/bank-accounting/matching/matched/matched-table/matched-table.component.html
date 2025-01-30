@@ -32,25 +32,25 @@
         <ul class="payment-instance_grid_rows"
           [ngClass]="{first, 'last': (last || !matching?.paymentInstances?.[i + 1]?.id) }">
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            <span [matTooltip]="paymentInstance?.partnerCompany" matTooltipPosition="above" matTooltipClass="above">
-              {{ getPartnerNameById(paymentInstance.partnerId) }}
+            <span [matTooltip]="paymentInstance?.document?.partner?.company" matTooltipPosition="above" matTooltipClass="above">
+              {{ paymentInstance?.document?.partner?.company }}
             </span>
           </li>
 
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            <span [matTooltip]="paymentInstance?.purpose" matTooltipPosition="above" matTooltipClass="above">
-              {{ paymentInstance?.purpose || '-' }}</span>
+            <span [matTooltip]="paymentInstance?.document?.invoiceNumber" matTooltipPosition="above" matTooltipClass="above">
+              {{ paymentInstance?.document?.invoiceNumber || '-' }}</span>
           </li>
 
           <li *ngIf="!isMatchingsLoading; else ghost_content">
-            {{ getDueDateByPayementInstanceType(paymentInstance) | localizedDate }}
+            {{  getDueDateByPayementInstanceType(paymentInstance) | localizedDate }}
           </li>
 
           <li>
             <span
-              matTooltip="{{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}"
+              matTooltip="{{{ id: Number(matching?.transactions?.[0]?.accountId), type: bankAccountType } | paymentAccountName | async}}"
               matTooltipPosition="above" matTooltipClass="above">
-              {{{ id: matching?.transactions?.[0]?.accountId, type: bankAccountType } | paymentAccountName | async}}
+              {{{ id: Number(matching?.transactions?.[0]?.accountId), type: bankAccountType } | paymentAccountName | async}}
             </span>
           </li>
 
@@ -66,7 +66,7 @@
 
           <li *ngIf="!isMatchingsLoading; else ghost_content">
             <span [ngClass]="{ 'negative-amount': isNegativeAmount(paymentInstance?.informationUnitCategory) }">
-              {{ paymentInstance?.totalDueAmount | localizedCurrency : paymentInstance?.currency }}
+              {{ paymentInstance?.financialAccounting?.totalDueAmount | localizedCurrency : paymentInstance?.currency }}
             </span>
           </li>
 
@@ -134,9 +134,9 @@
               </li>
               <li>
                 <span matTooltip="{{
-                    { id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async
+                    { id: Number(transaction?.accountId), type: bankAccountType } | paymentAccountName | async
                   }}" matTooltipPosition="above" matTooltipClass="above">
-                  {{ { id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async }}
+                  {{ { id: Number(transaction?.accountId), type: bankAccountType } | paymentAccountName | async }}
                 </span>
               </li>
               <li>
@@ -160,7 +160,7 @@
               {{ matching?.correctedDifference | localizedCurrency }}
             </span>
             <span *ngIf="matching?.differenceAction === matchingDifferenceAction.PARTIAL_PAYMENT">
-              {{ matching?.paymentInstances | sum : 'currentlyUnmatchedAmount' | localizedCurrency }}
+              {{ calUnmatchedAmount(matching?.paymentInstances) | localizedCurrency }}
             </span>
           </p>
           <p class="difference-action" *ngIf="matching?.differenceAction">
@@ -171,3 +171,8 @@
     </div>
   </div>
 </div>
+
+<do-graphql-paginator
+  [pageInfo]="pageInfo"
+  (pageChange)="pageChange.emit($event)"
+></do-graphql-paginator>

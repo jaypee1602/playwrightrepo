@@ -14,7 +14,7 @@ export enum AssetCategoryEnum {
   INSTITUTIONAL = 'institutional',
   CRYPTO_CURRENCY = 'crypto',
   RETIREMENT_PROVISION = 'retirement_provision',
-  COMPANY = 'company',
+  PRIVATE_EQUITY = 'private_equity',
 }
 
 export type AssetCategory =
@@ -23,7 +23,7 @@ export type AssetCategory =
   | AssetCategoryEnum.INSTITUTIONAL
   | AssetCategoryEnum.CRYPTO_CURRENCY
   | AssetCategoryEnum.RETIREMENT_PROVISION
-  | AssetCategoryEnum.COMPANY;
+  | AssetCategoryEnum.PRIVATE_EQUITY;
 
 export interface PageContext {
   pageSize: number;
@@ -56,6 +56,7 @@ export interface InstitutionalFinancialAsset {
   unitId: string;
   name: string;
   marketValue: number;
+  acquisitionValue?: number;
   provider?: string;
   notes?: string;
 }
@@ -66,6 +67,9 @@ export interface RealEstateFinancialAsset {
   acquisitionValue: number;
   acquisitionDate?: string;
   marketValue?: number;
+  originalMortgageAmount?: number;
+  currentLoanBalance?: number;
+  freeMortgageLien?: number;
   notes?: string;
   location?: string;
   yearOfConstruction?: number;
@@ -89,6 +93,7 @@ export interface CryptoCurrencyFinancialAsset {
   name: string;
   notes?: string;
   acquisitionValue: number;
+  marketValue?: number;
   acquisitionDate?: string;
   wallet?: string;
   tokenAmount?: number;
@@ -126,6 +131,7 @@ export interface FinancialAsset {
   tokenAmount?: number;
   maturityBenefit?: number;
   repurchaseValue?: number;
+  imageUrl?: string;
 
   // frontend only
   unitName?: string;
@@ -185,7 +191,7 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.INVESTMENT_ACCOUNT]: 'createFinancialAssetInvestmentAccount';
   [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: 'createFinancialAssetCryptoCurrency';
   [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: 'createFinancialAssetRetirementProvision';
-  [FinancialAssetTypeEnum.COMPANY]: 'createFinancialAssetCompany';
+  [FinancialAssetTypeEnum.PRIVATE_EQUITY]: 'createFinancialAssetPrivateEquity';
 };
 
 export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {

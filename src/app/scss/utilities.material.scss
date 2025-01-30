@@ -227,6 +227,11 @@ do-payment-instances-grid {
         max-width: 280px;
       }
     }
+    .sub-category-mdc-option {
+      .mdc-list-item__primary-text {
+        max-width: 350px;
+      }
+    }
 
     .mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple) {
       border-radius: 7px;
@@ -1068,6 +1073,11 @@ do-payment-instances-grid {
   border-radius: 8px;
 }
 
+.mat-mdc-snack-bar-container.snackbar-warn {
+  --mdc-snackbar-container-color: #04403d;
+  border-radius: 8px;
+}
+
 .bank-import-notification.mat-mdc-snack-bar-container {
   --mdc-snackbar-container-color: #04403d;
   color: #ffffff;
@@ -1564,6 +1574,9 @@ do-upv {
     &.mat-column-purpose {
       padding-bottom: 14px !important;
     }
+    &.mat-column-DOCUMENT_ID {
+      padding-bottom: 14px !important;
+    }
   }
 }
 
@@ -1588,6 +1601,9 @@ do-upv {
 }
 
 .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background, .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background {
+  background-color: #04403d !important;
+}
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked {
   background-color: #04403d !important;
 }
 

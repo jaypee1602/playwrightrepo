@@ -11,8 +11,13 @@ import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { AuthService } from '@app/auth/services/auth.service';
+import { MINIMUM_PAGE_SIZE } from '@app/shared/grapql/graphql-types';
+import { NotificationService } from '@app/shared/services/local/notification.service';
+import { TranslateService } from '@ngx-translate/core';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
 import { LocalStoreService } from './local-store.service';
+
+const E_INVOICE_PROCESS_ERROR = 'notifications.eInvoiceProcessError';
 
 @Injectable({
   providedIn: 'root',
@@ -28,6 +33,8 @@ export class UploadService {
     private route: ActivatedRoute,
     private authService: AuthService,
     private storeService: LocalStoreService,
+    private notificationService: NotificationService,
+    private translateService: TranslateService,
   ) {}
 
   private uploadFile(data: UploadFileData): Observable<UploadFileData> {
@@ -73,15 +80,20 @@ export class UploadService {
           return of(error?.message);
         }),
         tap((success) => {
+          if (success.additionalInformation && success.additionalInformation === 'einvoice.process.error') {
+            this.notificationService.info(this.translateService.instant(E_INVOICE_PROCESS_ERROR));
+          }
           countRequests += 1;
           const isUpvPage = this.router?.url.includes(routesList.unifiedProcessView);
           if (countRequests === filesLength) {
             if (success.file.id && !data.skipRedirect) {
+              const pageSize = +this.route.snapshot.queryParams.size || MINIMUM_PAGE_SIZE;
+
               this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                 InfoUnitStatusString.UPLOADED,
                 InfoUnitStatusString.SERVICE_VALIDATED,
                 success.infoUnitId,
-                isUpvPage ? +this.route.snapshot.queryParams.size : 10,
+                isUpvPage ? pageSize : MINIMUM_PAGE_SIZE,
               );
             }
             if (!uploadFailed) {

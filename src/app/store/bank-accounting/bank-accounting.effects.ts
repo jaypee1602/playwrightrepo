@@ -11,61 +11,11 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
+import { TransactionGraphqlService } from '@app/shared/services/graphql/transaction.graphql.service';
 import * as actions from './bank-accounting.actions';
 
 @Injectable()
 export class BankAccountingEffects {
-  loadTransactionsAfterTransactionAssignSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess),
-      switchMap(() =>
-        this.store.select(
-          getRefObjectById({
-            id: this.refObjectService.getLastStoredRefObjectId(),
-          }),
-        ),
-      ),
-      map(({ bankAccountIds, accountingBeginsAtDate }) => {
-        const { sortProperty, sortDirection } = this.getSortPropertyAndDirection();
-
-        return EntityActions.TransactionsActions.TransactionsLoad({
-          sortDirection,
-          sortProperty,
-          bankAccountIds,
-          fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
-          page: 0,
-          size: 20,
-        });
-      }),
-    ),
-  );
-
-  loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(EntityActions.MatchingsActions.CreateMatchingSuccess),
-      switchMap(() =>
-        this.store.select(
-          getRefObjectById({
-            id: this.refObjectService.getLastStoredRefObjectId(),
-          }),
-        ),
-      ),
-      map(({ bankAccountIds, accountingBeginsAtDate }) => {
-        const { sortProperty, sortDirection } = this.getSortPropertyAndDirection();
-
-        return EntityActions.TransactionsActions.TransactionsLoad({
-          bankAccountIds,
-          sortProperty,
-          sortDirection,
-          fromDate: this.utilsService.dateToStringOfYearAndMonthAndDay(accountingBeginsAtDate),
-          page: 0,
-          size: 20,
-          status: TransactionStatus?.SYNCHRONIZED,
-        });
-      }),
-    ),
-  );
-
   loadTransactionsAfteDeleteMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(EntityActions.MatchingsActions.DeleteMatchingSuccess),
@@ -180,6 +130,7 @@ export class BankAccountingEffects {
     private finApiService: FinApiService,
     private refObjectService: RefObjectService,
     private route: ActivatedRoute,
+    private transactionGraphqlService: TransactionGraphqlService,
   ) {}
 
   private getSortPropertyAndDirection(): { sortProperty: string; sortDirection: string } {
@@ -192,5 +143,13 @@ export class BankAccountingEffects {
       : 'desc';
 
     return { sortProperty, sortDirection };
+  }
+
+  private getPaginationProperties(): { pageIndex: number; pageSize: number } {
+    const pageIndex = this.route.snapshot.queryParams?.page ? this.route.snapshot.queryParams?.page : 0;
+
+    const pageSize = this.route.snapshot.queryParams?.sort ? this.route.snapshot.queryParams?.size : 20;
+
+    return { pageIndex, pageSize };
   }
 }

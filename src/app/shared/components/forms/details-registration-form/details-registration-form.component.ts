@@ -123,7 +123,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this._infoUnitCategory = infoUnitCategory;
     this.noneTaxAccountType =
       this._infoUnitCategory === TaxAccountGroupType.INCOMING ||
-      this._infoUnitCategory === TaxAccountGroupType.ALL
+      this._infoUnitCategory === TaxAccountGroupType.ALL ||
+      this.isIncomingInvoice
         ? TaxAccountType.I_NONE
         : TaxAccountType.O_NONE;
   }
@@ -143,6 +144,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
   @Input() public isRegularPaymentInstanceApproved: boolean;
 
   @Input() public accounts: Account[];
+
+  @Input() public isPrefilled: boolean = false;
 
   @Input() set selectedRefObjectId(selectedRefObjectId: number) {
     this._selectedRefObjectId = selectedRefObjectId;
@@ -693,5 +696,15 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   public selectVatType(type: string, index: number): void {
     this.updateTaxTypeSubject({ vatType: type }, index);
+  }
+
+  formDisabled(): boolean {
+    if (this.isDisabled) {
+      return true;
+    }
+    if (this.isPrefilled) {
+      this.formGroup.markAsDirty();
+    }
+    return !this.formGroup.dirty || this.formGroup.invalid;
   }
 }

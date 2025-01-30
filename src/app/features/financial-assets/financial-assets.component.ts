@@ -157,7 +157,6 @@ export class FinancialAssetsComponent implements OnInit {
   }
 
   public refetchFinancialAssets(asset?: StandardFinancialAssetOutput): void {
-    this.isLoadingFinancialAssets.set(true);
     this.getAllFinancialAssets()
       .refetch()
       .then((res) => {
@@ -174,7 +173,6 @@ export class FinancialAssetsComponent implements OnInit {
             this.queuedAsset.set(assetToSelect);
           }
         }
-        this.isLoadingFinancialAssets.set(false);
       });
   }
 

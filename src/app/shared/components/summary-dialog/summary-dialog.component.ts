@@ -1,16 +1,20 @@
 import { AfterViewInit, Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
 import {
+  Account,
   CostCenter,
   InformationUnit,
-  Partner,
   JournalEntry,
-  Account,
+  Partner,
   PaymentAccountType,
+  PaymentInstance,
+  PaymentInstanceTypes,
   ScheduledPayment,
 } from '@app/shared/models';
-import { Observable } from 'rxjs';
 import { AccountService, FormService, InfoUnitService } from '@app/shared/services/local';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Observable } from 'rxjs';
+import { ExtendBookingsComponent } from '../extend-bookings/extend-bookings.component';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -19,10 +23,12 @@ declare interface DialogData {
   partner: Partner;
   regularJournalEntries$: Observable<JournalEntry[]>;
   sheduledJournalEntries$: Observable<ScheduledPayment[]>;
+  paymentsForApproveAndValidate$: Observable<PaymentInstance[]>;
   accounts$: Observable<Account[]>;
   isRefObjectTypePerson: boolean;
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-summary-dialog',
   templateUrl: './summary-dialog.component.html',
@@ -55,6 +61,8 @@ export class SummaryDialogComponent implements AfterViewInit {
 
   mappedScheduledPayments: ScheduledPayment[] = [];
 
+  paymentsForApproveAndValidate: PaymentInstance[];
+
   paymentAccountType = PaymentAccountType;
 
   constructor(
@@ -62,6 +70,7 @@ export class SummaryDialogComponent implements AfterViewInit {
     private formService: FormService,
     private accountService: AccountService,
     private infoUnitService: InfoUnitService,
+    private dialog: MatDialog,
   ) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
@@ -72,7 +81,7 @@ export class SummaryDialogComponent implements AfterViewInit {
     this.isContract = this.infoUnitService.isCategoryContract(this.infoUnit?.category);
 
     if (dialogData?.regularJournalEntries$) {
-      dialogData.regularJournalEntries$.subscribe((journalEntries) => {
+      dialogData.regularJournalEntries$.pipe(untilDestroyed(this)).subscribe((journalEntries) => {
         if (journalEntries?.length) {
           this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
           this.isReverseChargeTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(
@@ -85,27 +94,61 @@ export class SummaryDialogComponent implements AfterViewInit {
     }
 
     if (dialogData?.sheduledJournalEntries$) {
-      dialogData.sheduledJournalEntries$.subscribe((journalEntries: ScheduledPayment[]) => {
-        this.mappedScheduledPayments = journalEntries.map((item) => {
-          return {
-            ...item,
-            $amount: (item.journalEntries as JournalEntry[]).reduce((acc, entry) => {
-              const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
-              return current + acc;
-            }, 0),
-            journalEntries: (item.journalEntries as JournalEntry[]).map((entry: JournalEntry) =>
-              this.formService.setJournalEntry(entry),
-            ),
-          };
+      dialogData.sheduledJournalEntries$
+        .pipe(untilDestroyed(this))
+        .subscribe((journalEntries: ScheduledPayment[]) => {
+          this.mappedScheduledPayments = journalEntries.map((item) => {
+            return {
+              ...item,
+              $amount: (item.journalEntries as JournalEntry[]).reduce((acc, entry) => {
+                const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
+                return current + acc;
+              }, 0),
+              journalEntries: (item.journalEntries as JournalEntry[]).map((entry: JournalEntry) =>
+                this.formService.setJournalEntry(entry),
+              ),
+            };
+          });
         });
-      });
+
+      if (dialogData?.paymentsForApproveAndValidate$) {
+        dialogData.paymentsForApproveAndValidate$
+          .pipe(untilDestroyed(this))
+          .subscribe((paymentInstances: PaymentInstance[]) => {
+            this.paymentsForApproveAndValidate = paymentInstances;
+          });
+      }
     }
 
     if (this.infoUnit?.fileData?.id) {
-      this.infoUnitService.getFilePreviewUrl(this.infoUnit?.fileData?.id).subscribe((url) => {
-        this.previewFileUrl = url.fileURL;
-      });
+      this.infoUnitService
+        .getFilePreviewUrl(this.infoUnit?.fileData?.id)
+        .pipe(untilDestroyed(this))
+        .subscribe((url) => {
+          this.previewFileUrl = url.fileURL;
+        });
     }
+  }
+
+  hasPaymentsScheduled(): boolean {
+    return this.paymentsForApproveAndValidate?.some(
+      (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+    );
+  }
+
+  openBookingExtendDialog() {
+    return this.dialog.open(ExtendBookingsComponent, {
+      width: '800px',
+      minHeight: '624px',
+      panelClass: ['session-modal'],
+      data: {
+        payments: this.paymentsForApproveAndValidate?.filter(
+          (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+        ),
+        infoUnit: this.infoUnit,
+        accounts: [],
+      },
+    });
   }
 
   ngAfterViewInit(): void {

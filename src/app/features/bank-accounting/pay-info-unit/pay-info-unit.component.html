@@ -16,24 +16,20 @@
       </div>
       <h5 translate>basicEntities.confirmingPapers</h5>
 
-      <mat-spinner
-        *ngIf="(isLoadingPartners$ | async) || (isLoadingPaymentInstances$ | async)"
-        [diameter]="40"
-        class="centered-spinner"
-      ></mat-spinner>
       <ng-container *ngFor="let group of paymentInstancesArr; let i = index">
         <do-pay-info-unit-grid
           class="instances-item"
           [groupData]="group"
-          [matSortActive]="group.sortProperty"
-          [SortDirection]="group.sortDirection"
-          [pagination]="getGroupPagination(i) | async"
-          (paginate)="onPaginate($event, group, i)"
+          [pagination]="group.pageInfo"
+          [matSortActive]="group.sortData?.active"
+          [sortDirection]="group.sortData?.direction"
           [selectedPayments]="selectedPaymentInstances"
+          (pageChange)="onPageChange($event, group)"
+          (sortChange)="onSortChange($event, group.date)"
           (displaySummary)="onDisplaySummary($event)"
-          (selectPaymentInstances)="onSelectPaymentInstances($event)"
-          (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event, i)"
-          (payPaymentInstance)="onPayPaymentInstance($event, i)"
+          (selectPaymentInstances)="onSelectPaymentInstances($event, group)"
+          (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event, group)"
+          (payPaymentInstance)="onPayPaymentInstance($event, group)"
         >
         </do-pay-info-unit-grid>
       </ng-container>

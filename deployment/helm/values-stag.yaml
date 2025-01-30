@@ -43,10 +43,7 @@ envVars:
   BACKEND_API_VERSION: api/v1
   BACKEND_API_VERSION_V2: api/v2
   BACKEND_WS_BASE_NAME: wss://b
-
-service:
-  type: NodePort
-  port: 80
+  TELEMETRY_URL: 'https://telemetry.stag.do24.eu/collect'
 
 ingress:
   enabled: true
@@ -108,3 +105,6 @@ networkPolicy:
   namespaceSelector:
     matchLabels:
       infrastructure: true
+
+autoscaling:
+  enabled: true

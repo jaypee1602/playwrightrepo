@@ -5,7 +5,7 @@ import { CashBooksComponent } from '@app/features/bank-accounting/cash-books/cas
 import { PaymentsComponent } from '@app/features/bank-accounting/payments/payments.component';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-books/cash-book-details/cash-book-details.component';
-import { TransactionsContainer } from './transactions/transactions.container';
+import { TransactionsComponent } from './transactions/transactions.component';
 
 const routes: Routes = [
   {
@@ -14,7 +14,7 @@ const routes: Routes = [
     children: [
       {
         path: routesList.transactions,
-        component: TransactionsContainer,
+        component: TransactionsComponent,
         data: { titleKey: 'navigation.transactions' },
       },
       {

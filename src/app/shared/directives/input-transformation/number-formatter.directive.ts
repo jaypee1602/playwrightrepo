@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input } from '@angular/core';
+import { Directive, ElementRef, HostListener, input, OnInit } from '@angular/core';
 import { LanguageService } from '@app/shared/services/local';
 import { NgControl } from '@angular/forms';
 
@@ -6,7 +6,7 @@ import { NgControl } from '@angular/forms';
   selector: '[doNumberFormatter]',
   standalone: true,
 })
-export class NumberFormatterDirective {
+export class NumberFormatterDirective implements OnInit {
   public locale = input('de-DE', {
     transform: (value: string) => {
       if (value === 'de') {
@@ -25,15 +25,15 @@ export class NumberFormatterDirective {
     private attachedForm: NgControl,
   ) {}
 
-  public transformValue() {
-    // Swap commas with temporary placeholders to prevent overwriting
-    let transformedValue = this.el.nativeElement.value;
-    if (this.locale().includes('en')) {
-      transformedValue = transformedValue.replace(/,/g, '.');
-    } else {
-      transformedValue = transformedValue.replace(/\./g, ',');
+  ngOnInit() {
+    if (this.el.nativeElement.value) {
+      this.formatValueWithCurrency(true);
     }
-    this.attachedForm.control.setValue(this.formatCurrency(transformedValue, true));
+  }
+
+  public transformAndSetValue() {
+    const { value } = this.el.nativeElement;
+    this.attachedForm.control.setValue(this.formatCurrency(value, true));
   }
 
   @HostListener('input', ['$event'])
@@ -70,29 +70,48 @@ export class NumberFormatterDirective {
     }
   }
 
+  public getAttachedFormName(): string {
+    return this.attachedForm.name as string;
+  }
+
   private formatValue() {
     const valueInput = this.el.nativeElement;
     valueInput.value = this.formatCurrency(valueInput.value, false);
   }
 
-  private formatValueWithCurrency() {
+  private formatValueWithCurrency(onInit = false) {
     const valueInput = this.el.nativeElement;
-    valueInput.value = this.formatCurrency(valueInput.value, true);
+    valueInput.value = this.formatCurrency(valueInput.value, true, onInit);
+    if (onInit) {
+      this.attachedForm.control.setValue(valueInput.value);
+    }
   }
 
-  private formatCurrency(value: string, addCurrency: boolean): string {
+  // Allow negative sign and remove any non-numeric characters except for the decimal separator
+  private formatNumericValue(numericValue: string, onInit: boolean): string {
+    let value = numericValue;
+    if (this.locale().includes('en')) {
+      // Remove all non-numeric characters except for '.' and '-'
+      return value.replace(/[^\d.,-]/g, '').replace(/,/g, '');
+    }
+    // Handle German formatting
+    if (onInit) {
+      value = this.languageService.transformNumberIntoGermanFormat(value);
+    }
+    value = value.replace(/[^0-9,-]/g, '');
+    if (!onInit) {
+      value = this.languageService.transformNumberIntoGermanFormat(value);
+    }
+    return value;
+  }
+
+  private formatCurrency(value: string, addCurrency: boolean, onInit = false): string {
     let numericValue = value;
     if (!numericValue) {
       return '';
     }
 
-    // Allow negative sign and remove any non-numeric characters except for the decimal separator
-    if (this.locale().includes('en')) {
-      numericValue = numericValue.replace(/[^\d.,-]/g, '');
-      numericValue = numericValue.replace(/,/g, '');
-    } else {
-      numericValue = numericValue.replace(/[^0-9,-]/g, '');
-    }
+    numericValue = this.formatNumericValue(numericValue, onInit);
 
     // Handle the case where the input is just a negative sign
     if (numericValue === '-') {

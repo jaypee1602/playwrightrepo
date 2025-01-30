@@ -20,6 +20,8 @@ import { TealUIModule } from '@teal-ui';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { NgChartsModule } from 'ng2-charts';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { PartnersSelectV2Component } from '@app/shared/components/partners-select-v2/partners-select-v2.component';
+import { MatSelect } from '@angular/material/select';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -51,6 +53,7 @@ const COMPONENTS_TO_EXPORT = [
   DashboardChartWidgetComponent,
   MessagesComponent,
   GraphqlPaginatorComponent,
+  PartnersSelectV2Component,
 ];
 
 @NgModule({
@@ -78,6 +81,7 @@ const COMPONENTS_TO_EXPORT = [
     TealUIModule,
     MatExpansionModule,
     MatPaginatorModule,
+    MatSelect,
   ],
 })
 export class ComponentsModule {}

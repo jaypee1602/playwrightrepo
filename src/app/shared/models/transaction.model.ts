@@ -5,11 +5,6 @@ export type TransactionAssignCreate = components['schemas']['TransactionAssignCr
 
 export type Transaction = components['schemas']['FinApiBankTransactionDTO'];
 
-export interface TransactionAugmented extends Transaction {
-  refObjectId$: number;
-  position?: string;
-}
-
 export enum TransactionStatus {
   SYNCHRONIZED = 100,
   MATCHED = 300,

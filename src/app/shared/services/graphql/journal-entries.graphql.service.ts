@@ -5,7 +5,7 @@ import {
   JOURNAL_ENTRIES,
   JOURNAL_ENTRIES_MONTHS,
   JOURNAL_ENTRIES_YEARS,
-} from '@app/shared/grapql/journal-entries.query';
+} from '@app/shared/grapql/graphql-queries/journal-entries.query';
 
 @Injectable({
   providedIn: 'root',

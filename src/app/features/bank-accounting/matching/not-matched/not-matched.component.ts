@@ -6,22 +6,28 @@ import {
   InfoUnitStatusString,
   Matching,
   PaymentInstance,
+  PaymentsTableFilter,
   RefObject,
   State,
-  TransactionAugmented,
 } from '@app/shared/models';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable, distinctUntilChanged, filter, map } from 'rxjs';
 
-import { PageChangeEmit, PageInfo, PaymentInstanceEdge } from '@app/shared/grapql/graphql-types';
+import {
+  BankTransaction,
+  PageChangeEmit,
+  PageInfo,
+  PaymentInstanceEdge,
+} from '@app/shared/grapql/graphql-types';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
 import { take, tap } from 'rxjs/operators';
+import { Sort } from '@angular/material/sort';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
@@ -45,7 +51,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public selectedPaymentInstances: PaymentInstance[];
 
-  public selectedTransactions: TransactionAugmented[];
+  public selectedTransactions: BankTransaction[];
 
   public isPaymentInstancesLoading$: Observable<boolean>;
 
@@ -56,6 +62,10 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public graphqlPayementInstancesIsLoading = false;
 
   readonly categories = Categories;
+
+  private sortData: Sort;
+
+  private paymentFilters: PaymentsTableFilter;
 
   constructor(
     private store: Store<State>,
@@ -74,6 +84,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
     this.onChangeRefObject();
+    this.matchingFacadeService.loadMatchings();
     this.matchings$ = this.matchingFacadeService.getMatchings();
     this.fetchPaymentInstances();
   }
@@ -81,7 +92,13 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   public fetchPaymentInstances(pagingInfo?: PageChangeEmit, refObjectId = this.refObjectId): void {
     let pageInfo = pagingInfo;
     this.paymentInstanceGraphqlService
-      .getPaymentInstancesPaginationGraphql(refObjectId, pagingInfo?.cursor, pagingInfo?.pageType)
+      .getPaymentInstancesPaginationGraphql(
+        refObjectId,
+        pagingInfo?.cursor,
+        pagingInfo?.pageType,
+        this.sortData,
+        this.paymentFilters,
+      )
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
         this.graphqlPayementInstancesIsLoading = loading;
@@ -136,16 +153,16 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
     this.selectedPaymentInstances = paymentInstances.filter((item) => item.id);
-    this.paymentInstancesId = this.selectedPaymentInstances.map((item) => item.id);
+    this.paymentInstancesId = this.selectedPaymentInstances.map((item) => Number(item.id));
     this.paymentInstancesAmount = this.selectedPaymentInstances.reduce(
       (prev, next) => prev + next.financialAccounting.unmatchedAmount,
       0,
     );
   }
 
-  public onSelectTransactions(transactions: TransactionAugmented[]): void {
+  public onSelectTransactions(transactions: BankTransaction[]): void {
     this.selectedTransactions = transactions.filter((item) => item.id);
-    this.transactionIds = transactions.map((item) => item.id);
+    this.transactionIds = transactions.map((item) => Number(item.id));
     this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
   }
 
@@ -254,5 +271,17 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   private clearTransactions(): void {
     this.store.dispatch(EntityActions.TransactionsActions.ClearTransactionsState());
+  }
+
+  onSortChange($event: Sort) {
+    this.sortData = $event;
+    this.paymentInstanceGraphqlService.updateSortData($event);
+    this.fetchPaymentInstances();
+  }
+
+  changeFilter($event: PaymentsTableFilter) {
+    this.paymentFilters = $event;
+    this.paymentInstanceGraphqlService.updatePaymentInstanceFilter($event);
+    this.fetchPaymentInstances();
   }
 }

@@ -24,10 +24,12 @@
         <span translate>navigation.bankAccounting</span>
       </mat-expansion-panel-header>
       <mat-nav-list>
-        <a mat-list-item routerLink="/bank-accounting/{{routesList.transactions}}" routerLinkActive="active">
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.transactions}}"
+           [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}" routerLinkActive="active">
           <span translate>navigation.transactions</span>
         </a>
-        <a mat-list-item routerLink="/bank-accounting/{{routesList.notMatched}}" routerLinkActive="active">
+        <a mat-list-item routerLink="/bank-accounting/{{routesList.notMatched}}"
+           [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}" routerLinkActive="active">
           <span translate>navigation.matching</span>
         </a>
         <a mat-list-item routerLink="/bank-accounting/{{routesList.payInfoUnit}}" routerLinkActive="active">

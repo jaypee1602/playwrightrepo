@@ -30,6 +30,7 @@ import {
   WorkflowStep,
   State,
   FinancialAsset,
+  PaymentInstanceTypes,
 } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
@@ -56,6 +57,8 @@ import { ActivatedRoute } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { isMyUserAdmin } from '@app/store/my-user';
+import { ExtendBookingsComponent } from '@app/shared/components/extend-bookings/extend-bookings.component';
+import { MatDialog } from '@angular/material/dialog';
 
 @UntilDestroy()
 @Component({
@@ -93,6 +96,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   isUpdating$: Observable<boolean> = of(false);
 
   selectedPartner: Partner = null;
+
+  prefillPartner?: Partner = null;
 
   selectedPartnerId: number = null;
 
@@ -204,6 +209,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     private route: ActivatedRoute,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private cdr: ChangeDetectorRef,
+    private dialog: MatDialog,
   ) {
     this.isUpdating$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.currentRouter = [routesList.unifiedProcessView];
@@ -257,8 +263,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       type: paymentAccountType,
       id: paymentAccountId,
     };
-
-    this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
+    this.selectedPartner = { ...this.setPartnerPrefilled(partnerId) };
     this.selectedPartnerId = partnerId;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
     this.handleCategoryType(this.selectedCategoryName);
@@ -384,6 +389,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     if (newPartner?.error) {
       return;
     }
+
+    if (newPartner?.id) {
+      this.setPartner(newPartner);
+      this.selectedPartnerId = newPartner.id;
+    }
+
     const partnerId = newPartner ? newPartner.id : partner?.id;
     const status =
       InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
@@ -560,12 +571,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   private createForm200() {
-    const { status, lineItems } = this.infoUnit;
+    const { status, lineItems, category } = this.infoUnit;
     const isFilledFromOCR = !!(
       InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED && lineItems?.length
     );
     this.formGroup200 = isFilledFromOCR
-      ? this.formService.getPrePopulatedDetailsForm(lineItems)
+      ? this.formService.getPrePopulatedDetailsForm(lineItems, category)
       : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.changeForm(this.formGroup200.dirty);
@@ -748,5 +759,44 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   private stepBack() {
     this.stepper.canChangeStep = true;
     this.stepper.previousStep(this.urlStep);
+  }
+
+  openBookingExtendDialog() {
+    return this.dialog.open(ExtendBookingsComponent, {
+      width: '800px',
+      minHeight: '624px',
+      panelClass: ['session-modal'],
+      data: {
+        payments: this.paymentsForApproveAndValidate.filter(
+          (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+        ),
+        infoUnit: this.infoUnit,
+        accounts: this.accounts,
+      },
+    });
+  }
+
+  hasPaymentsScheduled(): boolean {
+    return this.paymentsForApproveAndValidate.some(
+      (payment) => payment.type === PaymentInstanceTypes.SCHEDULED,
+    );
+  }
+
+  countIbans(formGroup: FormGroup | undefined) {
+    return formGroup.controls.bankConnections?.value?.length > 1;
+  }
+
+  getIsPrefilled(): boolean {
+    return (
+      InfoUnitStatusNumber[this.infoUnit.status] <= InfoUnitStatusNumber.ASCERTAINED &&
+      this.infoUnit.lineItems.length > 0
+    );
+  }
+
+  setPartnerPrefilled(partnerId: number): Partner {
+    if (partnerId === null || partnerId === undefined) {
+      return this.infoUnit.partnerPrefill;
+    }
+    return this.partnerService.getPartnerByID(partnerId);
   }
 }

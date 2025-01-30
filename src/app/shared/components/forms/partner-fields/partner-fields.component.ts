@@ -1,9 +1,8 @@
 import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { BankAccount } from '@app/shared/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
-@UntilDestroy()
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
@@ -18,10 +17,14 @@ export class PartnerFieldsComponent {
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
-    this.setPreferredIban(formGroup);
   }
 
-  constructor(private fb: FormBuilder) {}
+  public isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
+
+  constructor(
+    private fb: FormBuilder,
+    private infoUnitFacadeService: InfoUnitFacadeService,
+  ) {}
 
   get formBankConnections(): FormArray {
     return this._formGroup.get('bankConnections') as FormArray;
@@ -36,20 +39,6 @@ export class PartnerFieldsComponent {
       iban: [null],
       aliasName: [null],
     });
-  }
-
-  setPreferredIban(formGroup: FormGroup): void {
-    if (formGroup?.controls?.bankConnections) {
-      this.formBankConnections.valueChanges.pipe(untilDestroyed(this)).subscribe((connections) => {
-        if (!this.checkConnections(connections)) {
-          this.formPreferredIban.patchValue(null);
-        }
-        if (connections.length === 1) {
-          const { iban } = connections[0];
-          this.formPreferredIban.patchValue(iban);
-        }
-      });
-    }
   }
 
   filterConnections(connections: BankAccount[]): BankAccount[] {

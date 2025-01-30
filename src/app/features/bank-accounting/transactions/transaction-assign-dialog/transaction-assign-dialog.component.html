@@ -16,7 +16,9 @@
       <div class="grid-sm transaction-form" [formGroup]="formGroup">
         <h5 class="transaction-form_title" translate>views.transactions.assignDialog.subTitle</h5>
         <div class="row">
-          <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-3' : 'col-sm-4'">
+          <div
+            *ngIf="!isRefObjectTypePerson"
+            [ngClass]="!isRefObjectTypePerson ? 'col-sm-3' : 'col-sm-4'">
             <do-tax-accounts-select
               formControlName="taxType"
               [formGroup]="formGroup"
@@ -26,7 +28,7 @@
               (taxAccountChange)="changeTaxRate($event)">
             </do-tax-accounts-select>
           </div>
-          <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-6' : 'col-sm-8'" *ngIf="accounts">
+          <div [ngClass]="!isRefObjectTypePerson ? 'col-sm-8 min-w-75' : 'col-sm-8 min-w-100'">
             <do-accounts-select
               label="{{'journalEntry.account' | translate}}*"
               formControlName="bookingAccountId"

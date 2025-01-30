@@ -1,16 +1,26 @@
 import { Injectable } from '@angular/core';
 import { Matching, State, TransactionAssign } from '@app/shared/models';
 import { EntityActions } from '@app/store/entities';
-import { getFilteredMatching, getMatchingsAll, getMatchingsIsLoading } from '@app/store/entities/matchings';
+import {
+  getFilteredMatching,
+  getMatchingsAll,
+  getMatchingsIsLoading,
+  MatchingsEffects,
+} from '@app/store/entities/matchings';
 import { getFilteredTransaction, getTransactionAssignsAll } from '@app/store/entities/transactionAssigns';
 import { Store } from '@ngrx/store';
 import { Observable, map } from 'rxjs';
+import { MatchingApiService } from '@app/shared/services/api';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MatchingFacadeService {
-  constructor(private store: Store<State>) {}
+  constructor(
+    private store: Store<State>,
+    private matchingsEffects: MatchingsEffects,
+    private matchingApiService: MatchingApiService,
+  ) {}
 
   public createMatching(matching: {
     paymentInstanceIds: number[];
@@ -81,8 +91,8 @@ export class MatchingFacadeService {
     return this.store.select(getFilteredMatching, { month, accountId, refObjectId });
   }
 
-  public deleteMatching(id: number, refObjectId: number): void {
-    this.store.dispatch(EntityActions.MatchingsActions.DeleteMatching({ id, refObjectId }));
+  public deleteMatching(id: number, refObjectId: number): Observable<Matching> {
+    return this.matchingApiService.deleteMatching(id);
   }
 
   public loadMatchings(): void {

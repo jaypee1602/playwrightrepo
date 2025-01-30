@@ -177,6 +177,7 @@
             [isEmptyValue]="true"
             [multiple]="true"
             [filter]="true"
+            [filterClass]="true"
             [selectedIds]="filterValues[filterNames.refObjectId]"
             [openChanges]="openChanges"
             (selectRefObject)="handleFilter($event, filterNames.refObjectId, true)">
@@ -219,6 +220,11 @@
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>
 
 </table>
+
+  <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
+    <span translate>labels.noRecords</span>
+  </div>
+
   <mat-paginator [pageSizeOptions]="pageSizeOptions"
                  [pageIndex]="pageIndex"
                  [pageSize]="pageSize"
@@ -227,7 +233,4 @@
                  showFirstLastButtons>
   </mat-paginator>
 </div>
-</div>
-<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
-  <span translate>labels.noRecords</span>
 </div>

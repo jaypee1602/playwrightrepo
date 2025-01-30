@@ -1,3 +1,8 @@
+.filter-head {
+  span {
+    margin-right: 10px;
+  }
+}
 td.mat-cell,
 td.mat-footer-cell,
 th.mat-header-cell {
@@ -27,8 +32,4 @@ tr.mat-header-row {
 
 .table-component {
   overflow: hidden !important;
-}
-
-.assign-button-wrapper {
-  width: fit-content;
 }

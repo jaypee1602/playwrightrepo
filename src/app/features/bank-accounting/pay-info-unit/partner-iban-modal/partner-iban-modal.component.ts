@@ -3,6 +3,7 @@ import { Partner } from '@app/shared/models';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PartnerService } from '@app/shared/services/local';
 import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-partner-iban-modal',
@@ -25,5 +26,9 @@ export class PartnerIbanModalComponent {
       ...this.partnerFieldsContainer.value,
       type: this.dialogData.selectedPartner.type,
     });
+  }
+
+  countIbans(formGroup: FormGroup | undefined) {
+    return formGroup.controls.bankConnections?.value?.length > 1;
   }
 }

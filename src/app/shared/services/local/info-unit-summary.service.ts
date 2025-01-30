@@ -63,6 +63,8 @@ export class InfoUnitSummaryService {
               })),
             ),
           ),
+        paymentsForApproveAndValidate$:
+          this.paymentInstanceFacadeService.getPaymentsForApproveAndValidateByInfoUnitId(id),
         isRefObjectTypePerson: this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId),
       },
     });

@@ -1,4 +1,7 @@
 export const en = {
+  messages: {
+    nameAlreadyExists: 'The name already exists. Please choose a different name.',
+  },
   months: {
     1: 'January',
     2: 'February',
@@ -206,6 +209,8 @@ export const en = {
     },
   },
   notifications: {
+    eInvoiceProcessError:
+      'E-invoice data could not be processed. Please check the file or fill in missing details manually.',
     addCCsuccess: 'Cost center added successfully',
     removeCCsuccess: 'Cost center removed successfully',
     fillRequired: 'Fill in the required fields *',
@@ -729,6 +734,10 @@ finances, and accounting straight away.`,
       paymentInstance: {
         changePaymentStatusNP: 'Change payment status to "not paid"',
       },
+      matchingSuggestions: 'Matching Suggestions',
+      noSuggestionsText: 'No records found',
+      approveSuggestionsText: 'Accept Selected',
+      rejectSuggestionsText: 'Reject Selected',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -953,6 +962,8 @@ finances, and accounting straight away.`,
         removed: 'User removed successfully',
       },
       updatePartnerSuccess: 'The information has been successfully updated',
+      matchingGenerateSuccess: 'Proposals have been refreshed',
+      matchingGenerateError: 'An unexpected error occurred',
     },
     dialogues: {
       confirmButtonLabel: 'Confirm',
@@ -1224,6 +1235,9 @@ finances, and accounting straight away.`,
     transfer: 'Transfer',
     crop: 'Crop',
     loginBank: 'Log in',
+    saveAndContinue: 'Save and continue',
+    extendBooking: 'Extend bookings',
+    generateProposals: 'Generate proposals',
   },
   journalEntry: {
     year: 'Year',
@@ -1232,9 +1246,10 @@ finances, and accounting straight away.`,
     vatsMonth: 'VAT Return month',
     vatYear: 'VAT Return year',
     vatsYear: 'VAT Return year',
-    advanced: 'Advancned view',
+    advanced: 'Advanced view',
     amount: 'Amount',
     amountWithoutTaxes: 'Amount',
+    amountGross: 'Amount (Gross)',
     vat: 'VAT rate',
     vat2: 'VAT%',
     applyTaxQuota: 'Apply tax quota',
@@ -1399,6 +1414,10 @@ finances, and accounting straight away.`,
     noAssetsDescription: `You have not yet added any assets. By adding your assets to our app, you get a clear
     overview of your portfolio, performance and important financial information. Start now and manage your financial
     investments clearly and efficiently.`,
+    originalMortgageAmount: 'Original Mortgage Amount',
+    currentLoanBalance: 'Current Loan Balance',
+    freeMortgageLien: 'Free Mortgage Lien',
+    mortgageAutoCalculatedText: `Calculated automatically from the registered mortgage and the current loan amount.`,
   },
   settings: {
     ariaLabels: {
@@ -1512,5 +1531,16 @@ finances, and accounting straight away.`,
       '</strong>depots, loans, credit cards and savings accounts</strong></p>',
     notification3Title: 'Please note that any changes made will overwrite the current DATEV alias.',
     notification3Text: 'The new DATEV alias will be transmitted to DATEV during the next export.',
+  },
+  extendBookings: {
+    editTitle: 'Change and create bookings',
+    note: 'Contracts will be extended by one year.',
+    selectBookings: 'Select bookings',
+    period: 'Payment period',
+    repeats: 'Repeats',
+    continue: 'Continue',
+    createBookings: 'Create Bookings',
+    summary: 'Summary',
+    done: 'Done',
   },
 };

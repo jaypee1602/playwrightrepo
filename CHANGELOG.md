@@ -14,6 +14,150 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.50.1] - 2025-01-29
+### Fixed
+- fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179-hotfix]
+
+
+## [3.50.0] - 2025-01-27
+### Added
+- feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
+- feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
+- feat: notification when e invoice can't be processed [WEB-1121]
+
+### Fixed
+- fix: transaction: filter reset after tx assign [WEB-93]
+- fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
+- fix: workflow: FE - wrong page number after upload [WEB-1163]
+- fix: workflow: FE - opening preview of a document while editing it causes unexpected modal [WEB-1158]
+- fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179]
+- fix: Bank update call should only update the current connection [WEB-1112]
+
+
+## [3.49.1] - 2025-01-17
+### Fixed
+- documents: Add "Extend Bookings" functionality to completed documents - fix [WEB-1085]
+
+
+## [3.49.0] - 2025-01-16
+### Added
+- documents: Add "Extend Bookings" functionality to completed documents [WEB-1085]
+
+
+## [3.48.2] - 2025-01-13
+### Fixed
+- fix: payments page: sorting makes no sense and changes on refresh [WEN-1079]
+- fix: documents: Indexing Error when not on first table page [WEB-1071]
+- fix: Whole page reloads every time users make one change [WEB-1076]
+- fix: first file selections doesn’t work and finder/explorer appears again [WEB-1082]
+- fix: workflow: sub category not correctly displayed in dropdown in workflow [WEB-1122]
+- fix: documents: fe - `currentPageNumber` Does Not Reset When Switching Document Tabs [WEB-1164]
+- fix: workflow: fromIndex > toIndex error when uploading documents on second page [WEB-1113]
+- fix: invalid accounts listed in workflow [WEB-1123]
+- fix: workflow: error appears when new partner is added [WEB-125]
+- fix: FA: Loan asset values need to be deducted, not added, on the dashboard summary [WEB-1077]
+- fix: workflow: Filtering list with a partner that is not used results in the upload screen [WEB-1104]
+- fix: I expect tx-assigned transactions to disappear [WEB-1129]
+- fix: Matching: Applied filter reset (partly) after matching [WEB-1019]
+- fix: Matching: Banktransaction Table paginator resets to first page after matching [WEB-1055]
+- fix: I want e-invoice journal entries to be pre-filled regarding the default accounts [WEB-1125]
+- fix: I can regenerate auto matching candidates [master_WEB-1124_generate-matchings-button]
+
+## [3.48.1] - 2024-12-18
+### Added
+- DEVOPS-0: multiple, redundant pods for frontend [hpa_release]
+
+
+## [3.48.0] - 2024-12-13
+### Added
+- feat: Add 'Extend Bookings' Button for One-Year Extension [WEB-991]
+- feat: introduce proposed matchings [WEB-1048]
+- feat: Depot - Display Purchase Price and Performance on Card (Dashboard & Settings) [WEB-1004]
+- feat: Depot - Display Kaufpreis on all sidesheet views [WEB-1105]
+
+### Fixed
+- fix: Use ledger account instead of partner in the workflow [WEB-1092]
+- fix: Partners: Dropdown needs to preselect IBAN which is preferred:true [WEB-1084]
+- fix: Partners: Ensure a Preferred IBAN is Always Set [WEB-1045]
+- fix: we need additional check in the frontend if there is no preffered iban [WEB-1096]
+- fix: Remove matching from list after matching is deleted [WEB-1018]
+- fix: Accounting: Correct the labels and translation strings for SUSA tables [WEB-934]
+- fix: workflow: missing asterisk (*) for 'Firmenname' [WEB-99]
+- fix: Loan, Depot, Bank Account - Inputs not formatted as currency [WEB-1010]
+- fix: matching items not cleared when switching to a unit without matches [WEB-1086]
+- fix: Handle Telemetry Initialization Error When URL Is Undefined [WEB-1111]
+- fix: matching: opening multiple modals at the same time [WEB-468]
+
+
+## [3.47.4] - 2024-11-28
+### Fixed
+- fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
+- fix: Fin Asset: Create Asset button inactive after saving edited asset [WEB-1056]
+
+
+## [3.47.3] - 2024-11-25
+### Fixed
+- fix: Add Kaufpreis as Input to Sidesheet [WEB-1003]
+
+## [3.47.2] - 2024-11-22
+### Fixed
+- fix: partner query [WEB-1030, WEB-1050, WEB-1052]
+- fix: Fin Asset - Create Asset Button inactive when viewing other Fin Asset [WEB-1034]
+- fix: Export table grows and shrinks when you switch back and forth between years [WEB-1036]
+
+## [3.47.1] - 2024-11-18
+### Fixed
+- fix: Sorting on Bank Transfers site is broken (Dev, Stag, Prod) [WEB-990]
+- fix: users should not be able to change unitID of existing assets [WEB-1007]
+- fix: report: rename cash to konten [WEB-1033]
+- fix: use pagination in matching page [WEB-914]
+
+## [3.47.0] - 2024-11-07
+### Added
+- feat: implement grafana faro [grafana-final-changes]
+
+
+## [3.46.1] - 2024-11-07
+### Fixed
+- fix: can't finish important documents in workflow [WEB-982]
+
+
+## [3.46.0] - 2024-11-07
+### Added
+- feat: matching: filtering/sorting payment instances [WEB-757]
+- feat: Add Mortgage Fields to Property Assets [WEB-956]
+
+### Fixed
+- fix: Workflow - Document - sort PIs by due date [WEB-967]
+- fix: Allow users to cancel the bank update modal [WEB-969]
+- fix: I can enter ownership percentages > 100% in financial assets [WEB-989]
+
+
+## [3.45.4] - 2024-10-31
+### Fixed
+- Prefill Market Value for Financial Assets Based on User Input [WEB-910]
+- fix: Clear query parameters between router calls [WEB-970]
+
+
+## [3.45.3] - 2024-10-29
+### Fixed
+- image file is missed for financial asset type [WEB-943]
+
+## [3.45.2] - 2024-10-28
+### Fixed
+- fix: tabs on depot page should use aliasName if available [WEB-912]
+- fix: fin assets: clean up financial asset types  [WEB-943]
+- fix: positions are not updated if positions are empty [WEB-946]
+- fix: typo "Gründungskapital" [WEB-964]
+- fix: transaction assign is broken for unit type PERSON [WEB-906]
+- fix: Dashboard - Unit - Financial Assets: Lists wrong assets [WEB-962]
+- fix: input fields that should not allow negative values allow negative values [WEB-932]
+- fix: Dashboard - Tab order customization is buggy on production [WEB-945]
+
+
+### Dependency updates
+- update: npm packages [Dependency updates]
+
 ## [3.45.1] - 2024-10-17
 ### Fixed
 - env file
