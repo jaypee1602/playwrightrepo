@@ -42,6 +42,7 @@ export const BANK_ACCOUNTS = gql`
           changesPercentage
           interval
         }
+        updatedAt
       }
     }
   }
