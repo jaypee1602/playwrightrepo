@@ -20,6 +20,10 @@ export class ActionItemsService {
     this.createActionItemsObject();
   }
 
+  public getAllActionitems(): ActionItem[] {
+    return this.actionItems;
+  }
+
   public addActionItemsInList(actionItem: ActionItem): void {
     this.actionItems = [...this.actionItems, actionItem];
   }
@@ -55,6 +59,7 @@ export class ActionItemsService {
         );
         break;
 
+      case ActionItemsEnum.SAVE_BANK_LOGIN:
       case ActionItemsEnum.RENEW_BANK_LOGIN:
         this.tasksNotificationsService.checkActionItemsBankTrigger(actionItem, status);
         break;
@@ -109,9 +114,16 @@ export class ActionItemsService {
         this.actionItems = actionItems;
 
         this.bankUpdateWizardService.handleExisintActionItem(actionItems);
+        const findSaveBankLoginActionItem = actionItems.find(
+          (actionItem) => actionItem.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN,
+        );
         actionItems.forEach((actionItem) => {
           this.addActionItem(actionItem);
-          this.addNotificationMessage(actionItem);
+          if (findSaveBankLoginActionItem && actionItem.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN) {
+            this.addNotificationMessage(findSaveBankLoginActionItem);
+          } else {
+            this.addNotificationMessage(actionItem);
+          }
         });
       }
     });
