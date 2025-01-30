@@ -6,6 +6,6 @@ import { DatePipe } from '@angular/common';
 })
 export class DateTimePipe extends DatePipe implements PipeTransform {
   transform(value: string, args: string): any {
-    return super.transform(value, 'dd.MM.YY, hh:mm');
+    return super.transform(value, 'dd.MM.yy, hh:mm');
   }
 }

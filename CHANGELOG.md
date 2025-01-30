@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: bank page: warning banners for bank login [WEB-718]
 
+### Fixed
+- fix years format for dateTime pipe [fix-datetime-format]
+
 
 ## [3.50.1] - 2025-01-29
 ### Fixed
