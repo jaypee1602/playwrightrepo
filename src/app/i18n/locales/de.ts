@@ -286,6 +286,7 @@ export const de = {
       bei Ihrer Bank. Sobald die Zahlung akzeptiert wurde,
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
+    passwordManagement: 'Passwortverwaltung',
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
