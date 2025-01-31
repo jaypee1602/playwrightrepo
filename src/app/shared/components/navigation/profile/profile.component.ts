@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { routesList } from '@app/shared/constants';
+import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 import { User } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local';
-import { STORED_LANGUAGE } from '@app/shared/constants/store.constants';
 import { TranslateService } from '@ngx-translate/core';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'do-profile',
@@ -57,5 +58,9 @@ export class ProfileComponent implements OnInit {
 
   onLogout(): void {
     this.logout.emit();
+  }
+
+  public generateKeycloakPasswordManagementUrl(): string {
+    return `${environment.keycloak.keycloakBaseUrl}/realms/master/account/#/security/signingin`;
   }
 }
