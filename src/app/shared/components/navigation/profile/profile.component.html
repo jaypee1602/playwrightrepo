@@ -36,6 +36,15 @@
     </ng-container>
   </mat-menu>
   <hr class="rounded divider" />
+  <a
+    mat-menu-item
+    disableRipple
+    class="bordered-link profile-link"
+    [href]="generateKeycloakPasswordManagementUrl()"
+    target="_blank"
+  >
+    <span translate>labels.passwordManagement</span>
+  </a>
   <a mat-menu-item (click)="onLogout()" class="logout-link">
     <span translate>labels.logout</span>
     <mat-icon color="primary">logout</mat-icon>
