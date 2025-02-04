@@ -1,15 +1,13 @@
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
-import { PageType } from '@app/shared/grapql/graphql-types';
+import { PageType, StockDataForSecurity } from '@app/shared/grapql/graphql-types';
 import { TranslateModule } from '@ngx-translate/core';
 import { DepotChartComponent } from '@app/features/bank-accounting/depot/depot-chart/depot-chart.component';
 import { DepotSidebarComponent } from '@app/features/bank-accounting/depot/depot-sidebar/depot-sidebar.component';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
-import { AsyncPipe, NgClass, NgIf, NgOptimizedImage } from '@angular/common';
+import { NgClass, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
 import { EnumBankType } from '@app/shared/models';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
@@ -20,6 +18,8 @@ import {
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
+import { ComponentsModule } from '@app/shared/components/components.module';
+import { DepotDetailInformationComponent } from './depot-detail-information/depot-detail-information.component';
 
 @UntilDestroy()
 @Component({
@@ -30,13 +30,12 @@ import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/char
     DepotChartComponent,
     NgClass,
     NgOptimizedImage,
-    AsyncPipe,
     MatButton,
-    MatIcon,
-    MatProgressSpinner,
     NgIf,
     RouterLink,
     PipesModule,
+    DepotDetailInformationComponent,
+    ComponentsModule,
   ],
   templateUrl: './depot.component.html',
   styleUrls: ['./depot.component.scss'],
@@ -52,14 +51,24 @@ export class DepotComponent implements OnInit {
 
   securities = signal<Securities[]>([]);
 
+  selectedSecurity = signal<Securities>(null);
+
   securitiesChart = signal<DepotChartType[]>([]);
 
   bankAccountsChart = signal<DepotChartType[]>([]);
 
+  stockDataForSecurity = signal<StockDataForSecurity>(undefined);
+
   activeDepot = signal<string>(null);
 
-  depotBalance = computed(() => {
-    return this.depots().find((x) => x.id === this.activeDepot()).balance;
+  selectedDepot = computed(() => {
+    return this.depots().find((x) => x.id === this.activeDepot());
+  });
+
+  lastStockData = computed(() => {
+    return this.stockDataForSecurity()?.values.sort(
+      (a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime(),
+    )[0];
   });
 
   totalDepotsAmount = computed(() => {
@@ -68,12 +77,8 @@ export class DepotComponent implements OnInit {
     }, 0);
   });
 
-  totalSecuritiesProfitOrLossValue = computed(() => {
-    return this.securities()[0]?.changes.changesValue;
-  });
-
-  totalSecuritiesProfitOrLossPercentage = computed(() => {
-    return Number(this.securities()[0]?.changes.changesPercentage) * 100 || 0;
+  priceGainPercentage = computed(() => {
+    return Number(this.stockDataForSecurity()?.metadata?.priceGain) * 100 || 0;
   });
 
   totalBankAccountsProfitOrLossValue = computed(() => {
@@ -117,14 +122,17 @@ export class DepotComponent implements OnInit {
       });
   }
 
-  getSecuritiesChart(id, interval) {
+  getSecuritiesChart(id, interval, isin?: string) {
     this.securitiesGraphqlService
-      .securityHistoryChart({
-        accountIds: [id],
+      .stockDataForSecurities({
+        accountId: id.toString(),
         interval,
+        isin,
       })
-      .subscribe((res) => {
-        this.securitiesChart.update(() => res);
+      .subscribe((stockDataForSecurity: StockDataForSecurity) => {
+        if (stockDataForSecurity) {
+          this.stockDataForSecurity.update(() => stockDataForSecurity);
+        }
       });
   }
 
@@ -160,7 +168,7 @@ export class DepotComponent implements OnInit {
     });
   }
 
-  getSecurities(id: number, interval = BankAccountHistoryAggregationInterval.DAYS_10) {
+  getSecurities(id: number, interval: BankAccountHistoryAggregationInterval, selectByDefault: boolean) {
     this.securitiesGraphqlService
       .getSecurities(
         {
@@ -175,6 +183,10 @@ export class DepotComponent implements OnInit {
       )
       .subscribe((res) => {
         this.securities.update(() => res.map((x) => x.node));
+        this.selectedSecurity.update(() => res[0]?.node);
+        if (res[0]?.node.isin && selectByDefault) {
+          this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
+        }
       });
   }
 
@@ -183,8 +195,7 @@ export class DepotComponent implements OnInit {
       this.activeTab = params.get('tab') ? params.get('tab') : undefined;
       this.activeDepot.update(() => this.activeTab);
       if (this.activeTab) {
-        this.getSecurities(Number(this.activeTab));
-        this.getSecuritiesChart(Number(this.activeTab), this.interval);
+        this.getSecurities(Number(this.activeTab), BankAccountHistoryAggregationInterval.DAYS_10, true);
       }
     });
   }
@@ -193,8 +204,12 @@ export class DepotComponent implements OnInit {
     this.interval = $event;
     this.getBankAccounts($event);
     if (this.activeTab) {
-      this.getSecuritiesChart(Number(this.activeTab), $event);
-      this.getSecurities(Number(this.activeTab), $event);
+      this.getSecuritiesChart(Number(this.activeTab), this.interval, this.selectedSecurity().isin);
     }
+  }
+
+  onSelectSecurity($event: Securities) {
+    this.selectedSecurity.update(() => $event);
+    this.getSecuritiesChart(Number(this.activeTab), this.interval, this.selectedSecurity().isin);
   }
 }
