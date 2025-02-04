@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {
   AttachedInformationUnit,
   Categories,
@@ -25,15 +26,14 @@ import { FinancialAssetsActions } from '@app/store/entities/financialAssets';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 // eslint-disable-next-line max-len
-import { FinancialAssetsImageCropperComponent } from '@app/features/financial-assets/financial-assets-image-cropper/financial-assets-image-cropper.component';
-import { DATE_FORMATS, LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
-import { datetime } from 'rrule';
-import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDatepickerInputEvent } from '@angular/material/datepicker';
+import { DATE_FORMATS, LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
+import { datetime } from 'rrule';
+import { FinancialAssetsImageCropperComponent } from '../financial-assets-image-cropper/financial-assets-image-cropper.component';
 
 @UntilDestroy()
 @Component({

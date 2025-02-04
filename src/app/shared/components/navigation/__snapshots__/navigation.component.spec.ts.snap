@@ -261,6 +261,37 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </button>
                 <mat-menu>
                 </mat-menu>
+                <button
+                  aria-expanded="false"
+                  aria-haspopup="menu"
+                  class="mat-mdc-menu-trigger mdc-button mat-mdc-button mat-unthemed mat-mdc-button-base"
+                  disableripple=""
+                  mat-button=""
+                  mat-ripple-loader-class-name="mat-mdc-button-ripple"
+                  mat-ripple-loader-disabled=""
+                  mat-ripple-loader-uninitialized=""
+                >
+                  <span
+                    class="mat-mdc-button-persistent-ripple mdc-button__ripple"
+                  />
+                  <span
+                    class="mdc-button__label"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.wealth
+                    </span>
+                  </span>
+                  <span
+                    class="mat-mdc-focus-indicator"
+                  />
+                  <span
+                    class="mat-mdc-button-touch-target"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
               </div>
             </div>
             <div

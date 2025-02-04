@@ -168,6 +168,7 @@ export const de = {
     finAssets: 'Vermögenswerte',
     reporting: 'Reporting',
     depot: 'Depotübersicht',
+    wealth: 'Vermögen',
   },
   infoUnit: {
     positions: 'Positionen',
