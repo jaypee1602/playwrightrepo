@@ -63,10 +63,10 @@ export class DepotComponent implements OnInit {
     return this.depots().find((x) => x.id === this.activeDepot());
   });
 
-  totalSecurityAmount = computed(() => {
+  lastStockData = computed(() => {
     return this.stockDataForSecurity()?.values.sort(
       (a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime(),
-    )[0]?.value;
+    )[0];
   });
 
   totalDepotsAmount = computed(() => {

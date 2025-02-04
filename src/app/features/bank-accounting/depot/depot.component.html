@@ -40,7 +40,7 @@
               <div>
                 @if (activeTab) {
                   <p translate>views.depot.currentValue</p>
-                  <span>{{totalSecurityAmount() | localizedCurrency: depots()[0]?.currency}}</span>
+                  <span>{{lastStockData()?.value | localizedCurrency: depots()[0]?.currency}}</span>
                 } @else {
                   <p translate>views.depot.allAccounts</p>
                   <span>{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
@@ -64,7 +64,7 @@
             </div>
             @if (activeTab) {
             <div class="dates">
-              Tradegate - 20.03.2024, 17:08
+              Tradegate - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
             </div>
             }
             <do-depot-chart [selectedDepot]="activeTab"

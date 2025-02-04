@@ -119,7 +119,7 @@ export class DepotChartComponent implements OnInit {
       // chart config for securities account
       this.lineChartOptions = DEPOT_CHART;
       this.lineChartData = {
-        labels: this.stockChart()?.map((item) => item.datetime),
+        labels: this.stockChart()?.map((item) => item.datetime.substring(0, 10)),
         datasets: [
           {
             fill: true,

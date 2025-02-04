@@ -24,12 +24,10 @@
 }
 @if (isDepot()) {
   <div class="depots-header">
-    <div class="depots-name">
-      <span translate>views.depot.marketValueOfDepot</span>
-      <span>{{selectedDepot().balance | localizedCurrency: selectedDepot().currency}}</span>
-    </div>
+      <h2 class="balance-label" translate>views.depot.marketValueOfDepot</h2>
+      <h1 class="balance-value">{{selectedDepot().balance | localizedCurrency: selectedDepot().currency}}</h1>
     <div class="depot-change ">
-      <span translate>views.depot.change </span>
+      <p translate>views.depot.change </p>
       <span [ngClass]="{'negative-amount': selectedDepot().changes.changesValue < 0,
                               'zero-amount': selectedDepot().changes.changesValue === 0}">
           {{selectedDepot().changes.changesValue | localizedCurrency: selectedDepot().currency}}</span>
