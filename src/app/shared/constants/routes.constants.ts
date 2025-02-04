@@ -6,6 +6,7 @@ export const routesList = {
   unifiedProcessView: 'upv',
   settings: 'settings',
   bankAccounting: 'bank-accounting',
+  wealth: 'wealth',
   partners: 'partners',
   payments: 'payment-methods',
   cashBooks: 'cashbooks',
