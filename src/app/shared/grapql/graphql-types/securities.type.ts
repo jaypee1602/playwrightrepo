@@ -91,15 +91,12 @@ export interface Securities {
   quantityNominalType: SecuritiesQuantityNominalType;
   marketValue: number;
   marketValueCurrency: string;
+  entryMarketValue: number;
+  entryMarketValueCurrency: string;
   entryQuote: number;
   entryQuoteCurrency: string;
   profitOrLossValue: number;
   profitOrLossPercentage: number;
-  changes: {
-    changesValue: number;
-    changesPercentage: number;
-    interval: BankAccountHistoryAggregationInterval;
-  };
 
   // frontend
   unitName: string;

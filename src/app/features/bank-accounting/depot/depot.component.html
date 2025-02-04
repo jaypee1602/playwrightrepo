@@ -36,6 +36,7 @@
               </div>
             }
 
+            @if(!(this.activeTab && !stockDataForSecurity())) {
             <div class="depot-chart-header">
               <div>
                 @if (activeTab) {
@@ -62,9 +63,10 @@
                   ({{stockDataForSecurity()?.metadata?.priceGain?.toFixed(0)}}%)</span>
               </div>
             </div>
-            @if (activeTab) {
+            }
+              @if (activeTab && stockDataForSecurity()) {
             <div class="dates">
-              Tradegate - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
+              {{stockDataForSecurity()?.metadata?.exchange}} - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
             </div>
             }
             <do-depot-chart [selectedDepot]="activeTab"

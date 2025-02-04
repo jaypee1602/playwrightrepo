@@ -18,6 +18,7 @@ import {
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
+import { ComponentsModule } from '@app/shared/components/components.module';
 import { DepotDetailInformationComponent } from './depot-detail-information/depot-detail-information.component';
 
 @UntilDestroy()
@@ -34,6 +35,7 @@ import { DepotDetailInformationComponent } from './depot-detail-information/depo
     RouterLink,
     PipesModule,
     DepotDetailInformationComponent,
+    ComponentsModule,
   ],
   templateUrl: './depot.component.html',
   styleUrls: ['./depot.component.scss'],
@@ -73,10 +75,6 @@ export class DepotComponent implements OnInit {
     return this.depots().reduce((acc, value) => {
       return acc + value.balance;
     }, 0);
-  });
-
-  totalSecuritiesProfitOrLossValue = computed(() => {
-    return this.securities()[0]?.changes.changesValue;
   });
 
   priceGainPercentage = computed(() => {

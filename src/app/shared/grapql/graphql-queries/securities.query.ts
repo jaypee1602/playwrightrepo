@@ -19,6 +19,8 @@ export const SECURITIES = gql`
           quantityNominalType
           marketValue
           marketValueCurrency
+          entryMarketValue
+          entryMarketValueCurrency
           entryQuote
           entryQuoteCurrency
           profitOrLossValue
@@ -33,17 +35,8 @@ export const SECURITIES = gql`
     }
   }
 `;
-export const HISTORY_CHART = gql`
-  query getHistoryChart($input: SecuritiesHistoryAggregationInput!) {
-    securitiesHistoryChart(input: $input) {
-      value
-      date
-      interval
-    }
-  }
-`;
 
-export const HISTORY_CHART2 = gql`
+export const HISTORY_CHART = gql`
   query stockDataForSecurities($input: StockDataForSecurityInput!) {
     stockDataForSecurities(input: $input) {
       metadata {

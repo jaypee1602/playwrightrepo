@@ -22,7 +22,7 @@
     <div class="label" translate>views.depot.purchasePrice</div>
     <div>{{ selectedSecurity()?.quote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</div>
     <div class="label" translate>views.depot.purchaseValue</div>
-    <div>9.718,88 €</div>
+    <div>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</div>
     <div class="label" translate>views.depot.change</div>
     <div
       [ngClass]="{

@@ -3,7 +3,6 @@ import { Apollo } from 'apollo-angular';
 import {
   BANK_ACCOUNT_HISTORY_CHART,
   HISTORY_CHART,
-  HISTORY_CHART2,
   SECURITIES,
 } from '@app/shared/grapql/graphql-queries/securities.query';
 import {
@@ -58,22 +57,6 @@ export class SecuritiesGraphqlService {
       .valueChanges.pipe(map((result) => result.data?.bankAccountHistoryChart || []));
   }
 
-  public securityHistoryChart(params: BankAccountHistoryAggregationInput): Observable<DepotChartType[]> {
-    return this.apollo
-      .watchQuery<{
-        securitiesHistoryChart: DepotChartType[];
-      }>({
-        useInitialLoading: true,
-        errorPolicy: 'ignore',
-        fetchPolicy: 'no-cache',
-        query: HISTORY_CHART,
-        variables: {
-          input: params,
-        },
-      })
-      .valueChanges.pipe(map((result) => result.data?.securitiesHistoryChart || []));
-  }
-
   public stockDataForSecurities(params: StockDataForSecurityInput): Observable<StockDataForSecurity> {
     return this.apollo
       .watchQuery<{
@@ -82,7 +65,7 @@ export class SecuritiesGraphqlService {
         useInitialLoading: true,
         errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
-        query: HISTORY_CHART2,
+        query: HISTORY_CHART,
         variables: {
           input: params,
         },
