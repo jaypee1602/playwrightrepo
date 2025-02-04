@@ -16,6 +16,27 @@
   </a>
 
   <mat-accordion>
+    <mat-expansion-panel #panel4 (afterExpand)="afterExpand(panel4)">
+      <mat-expansion-panel-header>
+        <div class="d-flex align-items-center">
+
+        <span class="icon-holder">
+          <img src="../../../../../assets/svg/monitorig.svg" alt="monitoring">
+        </span>
+        <span translate>navigation.wealth</span>
+      </div>
+
+      </mat-expansion-panel-header>
+      <mat-nav-list>
+        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.reporting]" routerLinkActive="active">
+          <span translate>navigation.reporting</span>
+        </a>
+        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.financialAssets]" routerLinkActive="active">
+          <span translate>financialAssets.financialAssetsName</span>
+        </a>
+      </mat-nav-list>
+    </mat-expansion-panel>
+
     <mat-expansion-panel #panel2 (afterExpand)="afterExpand(panel2)">
       <mat-expansion-panel-header>
         <span class="icon-holder">
@@ -43,12 +64,6 @@
         </a>
       </mat-nav-list>
     </mat-expansion-panel>
-    <a mat-list-item disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
-      <span class="icon-holder">
-        <i class="mi-document-empty"></i>
-      </span>
-      <span translate>navigation.documents</span>
-    </a>
     <mat-expansion-panel #panel1 (afterExpand)="afterExpand(panel1)">
       <mat-expansion-panel-header>
         <span class="icon-holder">
@@ -74,27 +89,12 @@
         </a>
       </mat-nav-list>
     </mat-expansion-panel>
-
-    <mat-expansion-panel #panel4 (afterExpand)="afterExpand(panel4)">
-      <mat-expansion-panel-header>
-        <div class="d-flex align-items-center">
-
-        <span class="icon-holder">
-          <img src="../../../../../assets/svg/monitorig.svg" alt="monitoring">
-        </span>
-        <span translate>navigation.wealth</span>
-      </div>
-
-      </mat-expansion-panel-header>
-      <mat-nav-list>
-        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.reporting]" routerLinkActive="active">
-          <span translate>navigation.reporting</span>
-        </a>
-        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.financialAssets]" routerLinkActive="active">
-          <span translate>financialAssets.financialAssetsName</span>
-        </a>
-      </mat-nav-list>
-    </mat-expansion-panel>
+    <a mat-list-item disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
+      <span class="icon-holder">
+        <i class="mi-document-empty"></i>
+      </span>
+      <span translate>navigation.documents</span>
+    </a>
 
     <mat-expansion-panel #panel3 (afterExpand)="afterExpand(panel3)">
       <mat-expansion-panel-header>

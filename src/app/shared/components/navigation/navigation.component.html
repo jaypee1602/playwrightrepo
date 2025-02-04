@@ -44,6 +44,29 @@
 
               <button
                 mat-button disableRipple
+                [matMenuTriggerFor]="wealth"
+                [class.active]="t3.menuOpen"
+                #t3="matMenuTrigger"
+                [class.active]=" wealth1.isActive || wealth2.isActive">
+                <span translate>navigation.wealth</span>
+              </button>
+              <mat-menu #wealth="matMenu" class="styled-mat-menu">
+                <a mat-menu-item
+                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
+                  routerLinkActive="active"
+                  #wealth1="routerLinkActive">
+                  <span translate>navigation.reporting</span>
+                </a>
+                <a mat-menu-item
+                  [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
+                  routerLinkActive="active"
+                  #wealth2="routerLinkActive">
+                  <span translate>financialAssets.financialAssetsName</span>
+                </a>
+              </mat-menu>
+
+              <button
+                mat-button disableRipple
                 [matMenuTriggerFor]="bankAccounting"
                 [class.active]="t2.menuOpen"
                 #t2="matMenuTrigger"
@@ -97,10 +120,6 @@
                 </a>
               </mat-menu>
 
-              <a mat-button disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
-                <span translate>navigation.documents</span>
-              </a>
-
               <button
                 mat-button
                 disableRipple
@@ -151,28 +170,9 @@
                 </a>
               </mat-menu>
 
-              <button
-                mat-button disableRipple
-                [matMenuTriggerFor]="wealth"
-                [class.active]="t3.menuOpen"
-                #t3="matMenuTrigger"
-                [class.active]=" wealth1.isActive || wealth2.isActive">
-                <span translate>navigation.wealth</span>
-              </button>
-              <mat-menu #wealth="matMenu" class="styled-mat-menu">
-                <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
-                  routerLinkActive="active"
-                  #wealth1="routerLinkActive">
-                  <span translate>navigation.reporting</span>
-                </a>
-                <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
-                  routerLinkActive="active"
-                  #wealth2="routerLinkActive">
-                  <span translate>financialAssets.financialAssetsName</span>
-                </a>
-              </mat-menu>
+              <a mat-button disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
+                <span translate>navigation.documents</span>
+              </a>
             </div>
           </div>
 
