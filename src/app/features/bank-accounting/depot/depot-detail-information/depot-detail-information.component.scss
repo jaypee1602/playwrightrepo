@@ -1,0 +1,40 @@
+.detail-information {
+  h1 {
+    color: #022624;
+    font-size: 16px;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  .holding-number {
+    color: #022624;
+    font-size: 26px;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    margin-right: 48px;
+  }
+  .holding-percentage {
+    font-size: 20px;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+  }
+  .detail-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    padding-left: 0;
+    padding-right: 0;
+    > div {
+      flex: 1 1 calc(25% - 16px);
+      box-sizing: border-box;
+      font-family: 'EuclidSquareRegularWebS', sans-serif;
+      color: #022624;
+      font-size: 14px;
+    }
+    .flex-date {
+      flex: 0 1 calc(25% - 16px);
+    }
+    .label {
+      font-family: 'EuclidSquareLightWebS', sans-serif;
+    }
+  }
+}

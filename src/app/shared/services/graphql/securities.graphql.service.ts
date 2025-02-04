@@ -10,6 +10,8 @@ import {
   DepotChartType,
   SecuritiesNode,
   SecuritiesSearchInput,
+  StockDataForSecurity,
+  StockDataForSecurityInput,
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -55,10 +57,10 @@ export class SecuritiesGraphqlService {
       .valueChanges.pipe(map((result) => result.data?.bankAccountHistoryChart || []));
   }
 
-  public securityHistoryChart(params: BankAccountHistoryAggregationInput): Observable<DepotChartType[]> {
+  public stockDataForSecurities(params: StockDataForSecurityInput): Observable<StockDataForSecurity> {
     return this.apollo
       .watchQuery<{
-        securitiesHistoryChart: DepotChartType[];
+        stockDataForSecurities: StockDataForSecurity;
       }>({
         useInitialLoading: true,
         errorPolicy: 'ignore',
@@ -68,6 +70,6 @@ export class SecuritiesGraphqlService {
           input: params,
         },
       })
-      .valueChanges.pipe(map((result) => result.data?.securitiesHistoryChart || []));
+      .valueChanges.pipe(map((result) => result.data?.stockDataForSecurities));
   }
 }

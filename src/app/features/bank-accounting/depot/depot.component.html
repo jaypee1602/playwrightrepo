@@ -5,6 +5,7 @@
       <div class="column-head">
         <h4 translate>views.depot.title</h4>
       </div>
+    <!-- TABS-->
       <ul class="nav-bar">
         <li [ngClass]="{ active: activeTab === undefined }" (click)="changeTab()">
           <span translate>views.depot.generalTab</span>
@@ -16,21 +17,35 @@
         }
       </ul>
       <div class="depot-wrapper">
-        <h1 class="depot-header">
-          {{ (!activeTab ? 'views.depot.allDepots' : 'views.depot.allPositions') | translate }}
-        </h1>
         <div class="depot-body">
           <div class="depot-sidebar">
-            <do-depot-sidebar [isDepot]="activeTab !== undefined" [depots]="depots()" [securities]="securities()"></do-depot-sidebar>
+            <do-depot-sidebar [isDepot]="activeTab !== undefined"
+                              [depots]="depots()"
+                              [selectedSecurity]="selectedSecurity()"
+                              [selectedDepot]="selectedDepot()"
+                              [securities]="securities()"
+            (selectSecurity)="onSelectSecurity($event)">
+            </do-depot-sidebar>
           </div>
           <div class="depot-chart-container">
-            <h1  *ngIf="activeTab" translate>views.depot.totalValueTabs</h1>
+            <h1  *ngIf="activeTab" class="active-tab-header">{{selectedSecurity()?.name}}</h1>
             <h1  *ngIf="!activeTab"translate>views.depot.totalValueGeneral</h1>
+            @if (activeTab && selectedSecurity()) {
+              <div class="wkn-isin">
+                <span><b>WKN:</b> {{selectedSecurity()?.wkn}} <b class="ISIN">ISIN:</b> {{selectedSecurity()?.isin}}</span>
+              </div>
+            }
+
+            @if(!(this.activeTab && !stockDataForSecurity())) {
             <div class="depot-chart-header">
               <div>
-                <p translate>views.depot.allAccounts</p>
-                <span *ngIf="activeTab">{{depotBalance() | localizedCurrency: depots()[0]?.currency}}</span>
-                <span *ngIf="!activeTab">{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
+                @if (activeTab) {
+                  <p translate>views.depot.currentValue</p>
+                  <span>{{lastStockData()?.value | localizedCurrency: depots()[0]?.currency}}</span>
+                } @else {
+                  <p translate>views.depot.allAccounts</p>
+                  <span>{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
+                }
               </div>
               <div>
                 <p translate>views.depot.change</p>
@@ -42,17 +57,26 @@
                   ({{totalBankAccountsProfitOrLossPercentage()?.toFixed(0)}}%)</span>
                 <span class="profit-loss"
                       *ngIf="activeTab"
-                      [ngClass]="{'negative-amount': totalSecuritiesProfitOrLossValue()?.toFixed(2) < 0,
-                                 'zero-amount': totalSecuritiesProfitOrLossPercentage() === 0}">
-                  {{Number(totalSecuritiesProfitOrLossValue()?.toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
-                  ({{totalSecuritiesProfitOrLossPercentage()?.toFixed(0)}}%)</span>
+                      [ngClass]="{'negative-amount': stockDataForSecurity()?.metadata?.priceGain.toFixed(2) < 0,
+                                 'zero-amount': stockDataForSecurity()?.metadata?.priceGain === 0}">
+                  {{Number(stockDataForSecurity()?.metadata?.priceGain?.toFixed(2)) | localizedCurrency: selectedDepot()?.currency}}
+                  ({{stockDataForSecurity()?.metadata?.priceGain?.toFixed(0)}}%)</span>
               </div>
             </div>
+            }
+              @if (activeTab && stockDataForSecurity()) {
+            <div class="dates">
+              {{stockDataForSecurity()?.metadata?.exchange}} - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
+            </div>
+            }
             <do-depot-chart [selectedDepot]="activeTab"
                             [depots]="depots()"
-                            [securitiesChart]="securitiesChart()"
+                            [stockChart]="stockDataForSecurity()?.values"
                             [bankAccountsChart]="bankAccountsChart()"
                             (onChangePeriod)="onChangePeriod($event)"></do-depot-chart>
+            @if (activeTab) {
+              <do-depot-detail-information [selectedSecurity]="selectedSecurity()"></do-depot-detail-information>
+            }
           </div>
         </div>
       </div>
