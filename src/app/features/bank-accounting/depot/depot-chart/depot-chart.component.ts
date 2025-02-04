@@ -11,6 +11,7 @@ import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
 import {
   BankAccountHistoryAggregationInterval,
   DepotChartType,
+  StockDataForSecuritiesValues,
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { NgClass } from '@angular/common';
 import 'chartjs-adapter-moment';
@@ -33,7 +34,7 @@ export class DepotChartComponent implements OnInit {
 
   selectedDepot = input<string>();
 
-  securitiesChart = input<DepotChartType[]>([]);
+  stockChart = input<StockDataForSecuritiesValues[]>([]);
 
   bankAccountsChart = input<DepotChartType[]>([]);
 
@@ -118,14 +119,14 @@ export class DepotChartComponent implements OnInit {
       // chart config for securities account
       this.lineChartOptions = DEPOT_CHART;
       this.lineChartData = {
-        labels: this.securitiesChart().map((item) => item.date),
+        labels: this.stockChart()?.map((item) => item.datetime),
         datasets: [
           {
             fill: true,
             backgroundColor: gradient,
             pointBackgroundColor: this.hex2rgba(color, 1),
             borderColor: this.hex2rgba(color, 1),
-            data: this.securitiesChart().map((item) => item.value),
+            data: this.stockChart()?.map((item) => item.value),
           },
         ],
       };

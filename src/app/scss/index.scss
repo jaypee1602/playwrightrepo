@@ -2483,3 +2483,25 @@ do-cash-books, do-partners {
     font-size: 14px;
   }
 }
+
+//colors by positive/negative
+.negative-amount-color {
+  color: #b20000;
+}
+
+.negative-amount-color:before {
+  content: '-';
+}
+
+.positive-amount-color {
+  color: #1a7157;
+}
+
+.positive-amount-color:before {
+  content: '+';
+}
+
+.zero-amount-color {
+  color: #0077ff;
+}
+
