@@ -1,11 +1,9 @@
-import { Component, input, Input, output, signal } from '@angular/core';
-import { FinancialAssetLanguageEnum, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
-import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
-import { UntilDestroy } from '@ngneat/until-destroy';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { routesList } from '@app/shared/constants';
 import { CommonModule } from '@angular/common';
-import { SharedModule } from '@app/shared/shared.module';
+import { Component, input, Input, output, signal } from '@angular/core';
+import { Router } from '@angular/router';
+// eslint-disable-next-line max-len
+import { FinAssetSidebarField } from '@app/features/wealth/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
+import { routesList } from '@app/shared/constants';
 import {
   AssetCategory,
   AssetCategoryEnum,
@@ -14,8 +12,11 @@ import {
   StandardFinancialAsset,
   StandardFinancialAssetOutput,
 } from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
-import { Router } from '@angular/router';
-import { FinAssetSidebarField } from '@app/features/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
+import { FinancialAssetLanguageEnum, FinancialAssetType, FinancialAssetTypeEnum } from '@app/shared/models';
+import { FinancialAssetsService } from '@app/shared/services/local/financial-assets.service';
+import { SharedModule } from '@app/shared/shared.module';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -102,12 +103,15 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit(FinAssetSidebarField.ACQUISITION_LOCATION);
     } else {
-      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: {
-          assetId: this._financialAsset.id,
-          focusField: FinAssetSidebarField.ACQUISITION_LOCATION,
+      this.router.navigate(
+        ['/', this.routesList.wealth, this.routesList.financialAssets, this.routesList.financialAssetsActive],
+        {
+          queryParams: {
+            assetId: this._financialAsset.id,
+            focusField: FinAssetSidebarField.ACQUISITION_LOCATION,
+          },
         },
-      });
+      );
     }
   }
 
@@ -115,9 +119,15 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit(FinAssetSidebarField.ACQUISITION_DATE);
     } else {
-      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.ACQUISITION_DATE },
-      });
+      this.router.navigate(
+        ['/', this.routesList.wealth, this.routesList.financialAssets, this.routesList.financialAssetsActive],
+        {
+          queryParams: {
+            assetId: this._financialAsset.id,
+            focusField: FinAssetSidebarField.ACQUISITION_DATE,
+          },
+        },
+      );
     }
   }
 
@@ -125,9 +135,12 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit(FinAssetSidebarField.PROVIDER);
     } else {
-      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.PROVIDER },
-      });
+      this.router.navigate(
+        ['/', this.routesList.wealth, this.routesList.financialAssets, this.routesList.financialAssetsActive],
+        {
+          queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.PROVIDER },
+        },
+      );
     }
   }
 
@@ -135,9 +148,12 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit(FinAssetSidebarField.WALLET);
     } else {
-      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.WALLET },
-      });
+      this.router.navigate(
+        ['/', this.routesList.wealth, this.routesList.financialAssets, this.routesList.financialAssetsActive],
+        {
+          queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.WALLET },
+        },
+      );
     }
   }
 
@@ -145,9 +161,12 @@ export class FinancialAssetsDashboardCardComponent {
     if (this.currentRoute().includes(this.routesList.financialAssetsActive)) {
       this.focusField.emit(FinAssetSidebarField.TOKEN_AMOUNT);
     } else {
-      this.router.navigate([`/${this.routesList.financialAssets}/${this.routesList.financialAssetsActive}`], {
-        queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.TOKEN_AMOUNT },
-      });
+      this.router.navigate(
+        ['/', this.routesList.wealth, this.routesList.financialAssets, this.routesList.financialAssetsActive],
+        {
+          queryParams: { assetId: this._financialAsset.id, focusField: FinAssetSidebarField.TOKEN_AMOUNT },
+        },
+      );
     }
   }
 

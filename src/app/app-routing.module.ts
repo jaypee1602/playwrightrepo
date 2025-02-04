@@ -61,9 +61,8 @@ const routes: Routes = [
           import('./features/bank-accounting/bank-accounting.module').then((m) => m.BankAccountingModule),
       },
       {
-        path: routesList.financialAssets,
-        loadChildren: () =>
-          import('./features/financial-assets/financial-assets.module').then((m) => m.FinancialAssetsModule),
+        path: routesList.wealth,
+        loadChildren: () => import('./features/wealth/wealth.module').then((m) => m.WealthModule),
       },
     ],
   },

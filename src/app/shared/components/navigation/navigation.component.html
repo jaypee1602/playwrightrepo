@@ -53,7 +53,7 @@
                 bankLinkRef3.isActive ||
                 bankLinkRef4.isActive ||
                 bankLinkRef5.isActive ||
-                bankLinkRef5.isActive">
+                bankLinkRef6.isActive">
                 <span translate>navigation.bankAccounting</span>
               </button>
               <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
@@ -92,14 +92,8 @@
                 <a mat-menu-item
                   routerLink="/bank-accounting/{{routesList.depot}}"
                   routerLinkActive="active"
-                  #bankLinkRef5="routerLinkActive">
+                  #bankLinkRef6="routerLinkActive">
                   <span translate>navigation.depot</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.reporting}}"
-                  routerLinkActive="active"
-                  #bankLinkRef4="routerLinkActive">
-                  <span translate>navigation.reporting</span>
                 </a>
               </mat-menu>
 
@@ -156,6 +150,29 @@
                   <span translate>navigation.importDatev</span>
                 </a>
               </mat-menu>
+
+              <button
+                mat-button disableRipple
+                [matMenuTriggerFor]="wealth"
+                [class.active]="t3.menuOpen"
+                #t3="matMenuTrigger"
+                [class.active]=" wealth1.isActive || wealth2.isActive">
+                <span translate>navigation.wealth</span>
+              </button>
+              <mat-menu #wealth="matMenu" class="styled-mat-menu">
+                <a mat-menu-item
+                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
+                  routerLinkActive="active"
+                  #wealth1="routerLinkActive">
+                  <span translate>navigation.reporting</span>
+                </a>
+                <a mat-menu-item
+                  [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
+                  routerLinkActive="active"
+                  #wealth2="routerLinkActive">
+                  <span translate>financialAssets.financialAssetsName</span>
+                </a>
+              </mat-menu>
             </div>
           </div>
 
@@ -190,9 +207,6 @@
               <mat-menu #settings="matMenu" class="styled-mat-menu">
                 <a mat-menu-item routerLink="/settings/{{routesList.refObjects}}" routerLinkActive="active">
                   <span translate>navigation.refObjects</span>
-                </a>
-                <a mat-menu-item routerLink="{{routesList.financialAssets}}" routerLinkActive="active">
-                  <span translate>financialAssets.financialAssetsName</span>
                 </a>
                 <a mat-menu-item routerLink="/settings/{{routesList.permissions}}" routerLinkActive="active"
                    *ngIf="isUserAdmin$ | async">

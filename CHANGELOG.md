@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.52.0] - 2025-01-31
+### Added
+- feat: FE - add navigation button for password management [WEB-1199-fe]
+
+
 ## [3.51.0] - 2025-01-30
 ### Added
 - feat: bank page: warning banners for bank login [WEB-718]

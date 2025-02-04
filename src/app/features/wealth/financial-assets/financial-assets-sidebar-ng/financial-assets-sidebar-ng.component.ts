@@ -116,7 +116,7 @@ export enum FinAssetSidebarField {
   templateUrl: 'financial-assets-sidebar-ng.component.html',
   styleUrls: [
     './financial-assets-sidebar-ng.component.scss',
-    '../../../../../projects/teal-ui/src/lib/button/button.component.scss',
+    '../../../../../../projects/teal-ui/src/lib/button/button.component.scss',
   ],
   providers: [
     {

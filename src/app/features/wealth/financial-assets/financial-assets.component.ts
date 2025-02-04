@@ -24,7 +24,7 @@ import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng
   templateUrl: './financial-assets.component.html',
   styleUrls: [
     './financial-assets.component.scss',
-    '../../../../projects/teal-ui/src/lib/button/button.component.scss',
+    '../../../../../projects/teal-ui/src/lib/button/button.component.scss',
   ],
 })
 export class FinancialAssetsComponent implements OnInit {
@@ -57,7 +57,7 @@ export class FinancialAssetsComponent implements OnInit {
     },
   ] as const;
 
-  public activeTab = signal<string>(routesList.financialAssetsActive);
+  public activeTab = signal<string>(null);
 
   public sidebarIsVisible = signal<boolean>(false);
 
@@ -70,9 +70,11 @@ export class FinancialAssetsComponent implements OnInit {
 
   public switchTabs(): void {
     if (this.isArchivePage()) {
+      this.isLoadingFinancialAssets.set(true);
       this.getAllFinancialAssets()
         .refetch()
         .then((res) => {
+          this.isLoadingFinancialAssets.set(false);
           const { edges } = res.data.financialAssets;
           this.financialAssets.set(
             edges.map((edge) => ({
@@ -117,22 +119,27 @@ export class FinancialAssetsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.initFinancialAssets();
+    this.setActivePageAndFetchData();
     this.loadAssetsOnRouteChange();
+
     this.router.events
       .pipe(
         untilDestroyed(this),
         filter((ev) => ev instanceof NavigationEnd),
       )
       .subscribe(() => {
-        const currentRoute = this.router.url;
-        if (currentRoute.includes(routesList.financialAssetsArchive)) {
-          this.activeTab.set(routesList.financialAssetsArchive);
-        } else {
-          this.activeTab.set(routesList.financialAssetsActive);
-        }
-        this.switchTabs();
+        this.setActivePageAndFetchData();
       });
+  }
+
+  private setActivePageAndFetchData(): void {
+    const currentRoute = this.router.url;
+    if (currentRoute.includes(routesList.financialAssetsArchive)) {
+      this.activeTab.set(routesList.financialAssetsArchive);
+    } else {
+      this.activeTab.set(routesList.financialAssetsActive);
+    }
+    this.switchTabs();
   }
 
   public financialAssetTrackBy(id: number) {
@@ -232,7 +239,11 @@ export class FinancialAssetsComponent implements OnInit {
   }
 
   public tabChange(ev): void {
-    this.router.navigate([routesList.financialAssets, this.financialAssetTabs[ev.index].route]);
+    this.router.navigate([
+      routesList.wealth,
+      routesList.financialAssets,
+      this.financialAssetTabs[ev.index].route,
+    ]);
   }
 
   public clearFocusField(): void {
