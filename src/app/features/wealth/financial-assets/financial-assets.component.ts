@@ -24,7 +24,7 @@ import { FinancialAssetsSidebarNgComponent } from './financial-assets-sidebar-ng
   templateUrl: './financial-assets.component.html',
   styleUrls: [
     './financial-assets.component.scss',
-    '../../../../projects/teal-ui/src/lib/button/button.component.scss',
+    '../../../../../projects/teal-ui/src/lib/button/button.component.scss',
   ],
 })
 export class FinancialAssetsComponent implements OnInit {
