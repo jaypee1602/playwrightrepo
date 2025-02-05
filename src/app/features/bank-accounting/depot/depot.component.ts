@@ -177,6 +177,7 @@ export class DepotComponent implements OnInit {
     this.chartLoader = true;
     if (param) {
       this.stockDataForSecurity.update(() => undefined);
+      this.existStock = true;
     }
     const queryParams: Params = { tab: param };
 
