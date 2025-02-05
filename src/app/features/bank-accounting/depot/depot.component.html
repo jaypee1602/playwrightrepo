@@ -67,7 +67,9 @@
             }
               @if (activeTab && existStock) {
             <div class="dates">
-              {{stockDataForSecurity()?.metadata?.exchange}} - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
+              {{stockDataForSecurity()?.metadata?.exchange}} -
+              {{lastStockData()?.datetime | localizedDate }}
+              {{lastStockData()?.datetime | localizedDate : 'HH:MM'}}
             </div>
             }
             <!-- if empty stock tabs-->

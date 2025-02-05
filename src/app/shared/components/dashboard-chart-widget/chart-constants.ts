@@ -120,30 +120,6 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       displayColors: false,
       enabled: true,
       titleMarginBottom: 10,
-      callbacks: {
-        label(context) {
-          const date = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            day: 'numeric',
-          });
-          const month = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            month: 'short',
-          });
-          return `${date} ${month}`;
-        },
-        title(tooltipItems) {
-          let label = tooltipItems[0].dataset.label || '';
-
-          if (label) {
-            label += ': ';
-          }
-          if (tooltipItems[0].parsed.y !== null) {
-            label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(
-              tooltipItems[0].parsed.y,
-            );
-          }
-          return label;
-        },
-      },
     },
     legend: {
       display: false,
