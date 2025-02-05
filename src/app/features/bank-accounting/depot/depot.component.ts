@@ -19,6 +19,7 @@ import {
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { ComponentsModule } from '@app/shared/components/components.module';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { DepotDetailInformationComponent } from './depot-detail-information/depot-detail-information.component';
 
 @UntilDestroy()
@@ -36,6 +37,7 @@ import { DepotDetailInformationComponent } from './depot-detail-information/depo
     PipesModule,
     DepotDetailInformationComponent,
     ComponentsModule,
+    MatProgressSpinner,
   ],
   templateUrl: './depot.component.html',
   styleUrls: ['./depot.component.scss'],
@@ -46,6 +48,10 @@ export class DepotComponent implements OnInit {
   loading = true;
 
   activeTab = undefined;
+
+  existStock = true;
+
+  chartLoader: boolean;
 
   depots = signal<BankAccountsType[]>([]);
 
@@ -129,15 +135,20 @@ export class DepotComponent implements OnInit {
         interval,
         isin,
       })
-      .subscribe((stockDataForSecurity: StockDataForSecurity) => {
-        if (stockDataForSecurity) {
-          this.stockDataForSecurity.update(() => stockDataForSecurity);
+      .subscribe((data: { stockDataForSecurities: StockDataForSecurity }) => {
+        if (data === null) {
+          this.existStock = false;
+        }
+        if (data) {
+          this.chartLoader = false;
+          this.stockDataForSecurity.update(() => data.stockDataForSecurities);
         }
       });
   }
 
   getBankAccounts(interval = BankAccountHistoryAggregationInterval.DAYS_10) {
     this.bankAccountsGraphqlService.getBankConnections(interval).subscribe((res) => {
+      this.chartLoader = false;
       this.depots.update(() =>
         res
           .flatMap((connection) => connection.bankAccounts)
@@ -202,6 +213,7 @@ export class DepotComponent implements OnInit {
 
   onChangePeriod($event: BankAccountHistoryAggregationInterval) {
     this.interval = $event;
+    this.chartLoader = true;
     this.getBankAccounts($event);
     if (this.activeTab) {
       this.getSecuritiesChart(Number(this.activeTab), this.interval, this.selectedSecurity().isin);
