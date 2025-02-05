@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const SECURITIES = gql`
-  query securities($searchInput: SecuritiesSearchInput, $interval: BankAccountHistoryAggregationInterval) {
+  query securities($searchInput: SecuritiesSearchInput) {
     securities(searchInput: $searchInput) {
       edges {
         node {
@@ -25,11 +25,6 @@ export const SECURITIES = gql`
           entryQuoteCurrency
           profitOrLossValue
           profitOrLossPercentage
-          changes(interval: $interval) {
-            changesValue
-            changesPercentage
-            interval
-          }
         }
       }
     }
