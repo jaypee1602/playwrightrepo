@@ -1187,10 +1187,11 @@ finances, and accounting straight away.`,
       purchaseValue: 'Purchase Value',
       dateOfLastTransaction: 'Date of Last Transaction',
       byTheBank: 'Values ​​recorded by the bank',
-      stockDataIsUnavailableTitle: 'Live Stock Data Unavailable',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
       stockDataIsUnavailableDescription:
-        'Unfortunately, we do not have live stock data available for this position at the moment.' +
-        ' Please contact service@do24.eu so we can resolve this issue for you.',
+        'Unfortunately, we do not have live stock data available for this position at the moment. <br>' +
+        ' Please contact <a href="mailto:service@do24.eu?subject=Live Stock Data Unavailable">service@do24.eu</a>' +
+        ' so we can resolve this issue for you.',
     },
   },
   actions: {
@@ -1237,6 +1238,7 @@ finances, and accounting straight away.`,
     saveAndContinue: 'Save and continue',
     extendBooking: 'Extend bookings',
     generateProposals: 'Generate proposals',
+    contactSupport: 'Contact Support',
   },
   journalEntry: {
     year: 'Year',

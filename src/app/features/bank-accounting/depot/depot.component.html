@@ -71,13 +71,14 @@
             </div>
             }
             <!-- if empty stock tabs-->
-            @if (!existStock) {
+            @if (activeTab && !existStock) {
               <div class="empty-stock">
-                <i class="mi-circle-check "></i>
                 <h1 translate>views.depot.stockDataIsUnavailableTitle</h1>
-               <p translate>
-                 views.depot.stockDataIsUnavailableDescription
-               </p>
+                <div class="empty-description">
+                  <pre [innerHTML]="'views.depot.stockDataIsUnavailableDescription' | translate"></pre>
+                </div>
+                <a href="mailto:service@do24.eu?subject={{'views.depot.stockDataIsUnavailableTitle' | translate}}"
+                   translate> actions.contactSupport </a>
               </div>
             } @else {
               <mat-spinner [diameter]="40" class="chart-loader"

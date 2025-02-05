@@ -1205,7 +1205,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       byTheBank: 'Von der Bank erfasste Werte',
       stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
       stockDataIsUnavailableDescription:
-        'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte kontaktieren Sie service@do24.eu, ' +
+        'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte <br>' +
+        ' kontaktieren Sie  <a href="mailto:service@do24.eu?subject=Aktuelle Börsendaten nicht verfügbar">service@do24.eu</a>, ' +
         'damit wir das Problem für Sie lösen können.',
     },
   },
@@ -1253,6 +1254,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     saveAndContinue: 'Speichern und weiter',
     extendBooking: 'Buchungen verlängern',
     generateProposals: 'Vorschläge generieren',
+    contactSupport: 'Support Kontaktieren',
   },
   journalEntry: {
     year: 'Jahr',

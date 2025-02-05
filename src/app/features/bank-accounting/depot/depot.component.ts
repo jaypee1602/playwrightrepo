@@ -51,7 +51,7 @@ export class DepotComponent implements OnInit {
 
   existStock = true;
 
-  chartLoader: boolean;
+  chartLoader = true;
 
   depots = signal<BankAccountsType[]>([]);
 
@@ -124,6 +124,9 @@ export class DepotComponent implements OnInit {
         interval,
       })
       .subscribe((res) => {
+        if (!this.activeTab) {
+          this.chartLoader = false;
+        }
         this.bankAccountsChart.update(() => res);
       });
   }
@@ -148,7 +151,6 @@ export class DepotComponent implements OnInit {
 
   getBankAccounts(interval = BankAccountHistoryAggregationInterval.DAYS_10) {
     this.bankAccountsGraphqlService.getBankConnections(interval).subscribe((res) => {
-      this.chartLoader = false;
       this.depots.update(() =>
         res
           .flatMap((connection) => connection.bankAccounts)
@@ -161,15 +163,21 @@ export class DepotComponent implements OnInit {
             };
           }),
       );
-      this.getBankAccountsChart(
-        this.depots().map((x) => x.id),
-        interval,
-      );
+      if (!this.activeTab) {
+        this.getBankAccountsChart(
+          this.depots().map((x) => x.id),
+          interval,
+        );
+      }
       this.loading = false;
     });
   }
 
   public changeTab(param = undefined) {
+    this.chartLoader = true;
+    if (param) {
+      this.stockDataForSecurity.update(() => undefined);
+    }
     const queryParams: Params = { tab: param };
 
     this.router.navigate([], {
@@ -207,6 +215,11 @@ export class DepotComponent implements OnInit {
       this.activeDepot.update(() => this.activeTab);
       if (this.activeTab) {
         this.getSecurities(Number(this.activeTab), BankAccountHistoryAggregationInterval.DAYS_10, true);
+      } else if (this.depots().length > 0) {
+        this.getBankAccountsChart(
+          this.depots().map((x) => x.id),
+          BankAccountHistoryAggregationInterval.DAYS_10,
+        );
       }
     });
   }
@@ -221,6 +234,7 @@ export class DepotComponent implements OnInit {
   }
 
   onSelectSecurity($event: Securities) {
+    this.chartLoader = true;
     this.selectedSecurity.update(() => $event);
     this.getSecuritiesChart(Number(this.activeTab), this.interval, this.selectedSecurity().isin);
   }
