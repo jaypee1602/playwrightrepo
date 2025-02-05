@@ -1203,6 +1203,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       purchaseValue: 'Kaufwert',
       dateOfLastTransaction: 'Datum letzter Umsatz',
       byTheBank: 'Von der Bank erfasste Werte',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
+      stockDataIsUnavailableDescription:
+        'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte kontaktieren Sie service@do24.eu, ' +
+        'damit wir das Problem für Sie lösen können.',
     },
   },
   actions: {

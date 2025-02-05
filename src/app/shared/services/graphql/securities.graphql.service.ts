@@ -57,7 +57,9 @@ export class SecuritiesGraphqlService {
       .valueChanges.pipe(map((result) => result.data?.bankAccountHistoryChart || []));
   }
 
-  public stockDataForSecurities(params: StockDataForSecurityInput): Observable<StockDataForSecurity> {
+  public stockDataForSecurities(params: StockDataForSecurityInput): Observable<{
+    stockDataForSecurities: StockDataForSecurity;
+  }> {
     return this.apollo
       .watchQuery<{
         stockDataForSecurities: StockDataForSecurity;
@@ -70,6 +72,6 @@ export class SecuritiesGraphqlService {
           input: params,
         },
       })
-      .valueChanges.pipe(map((result) => result.data?.stockDataForSecurities));
+      .valueChanges.pipe(map((result) => result.data));
   }
 }

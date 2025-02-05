@@ -36,7 +36,8 @@
               </div>
             }
 
-            @if(!(this.activeTab && !stockDataForSecurity())) {
+             <!-- when is active depot and stocks exist-->
+            @if(!(this.activeTab && !existStock)) {
             <div class="depot-chart-header">
               <div>
                 @if (activeTab) {
@@ -64,16 +65,29 @@
               </div>
             </div>
             }
-              @if (activeTab && stockDataForSecurity()) {
+              @if (activeTab && existStock) {
             <div class="dates">
               {{stockDataForSecurity()?.metadata?.exchange}} - {{lastStockData()?.datetime | localizedDate : 'MM.dd.yyy, HH:MM'}}
             </div>
             }
-            <do-depot-chart [selectedDepot]="activeTab"
-                            [depots]="depots()"
-                            [stockChart]="stockDataForSecurity()?.values"
-                            [bankAccountsChart]="bankAccountsChart()"
-                            (onChangePeriod)="onChangePeriod($event)"></do-depot-chart>
+            <!-- if empty stock tabs-->
+            @if (!existStock) {
+              <div class="empty-stock">
+                <i class="mi-circle-check "></i>
+                <h1 translate>views.depot.stockDataIsUnavailableTitle</h1>
+               <p translate>
+                 views.depot.stockDataIsUnavailableDescription
+               </p>
+              </div>
+            } @else {
+              <mat-spinner [diameter]="40" class="chart-loader"
+                           [hidden]="!chartLoader"></mat-spinner>
+              <do-depot-chart [selectedDepot]="activeTab"
+                              [depots]="depots()"
+                              [stockChart]="stockDataForSecurity()?.values"
+                              [bankAccountsChart]="bankAccountsChart()"
+                              (onChangePeriod)="onChangePeriod($event)"></do-depot-chart>
+            }
             @if (activeTab) {
               <do-depot-detail-information [selectedSecurity]="selectedSecurity()"></do-depot-detail-information>
             }

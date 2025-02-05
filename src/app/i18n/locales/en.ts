@@ -1187,6 +1187,10 @@ finances, and accounting straight away.`,
       purchaseValue: 'Purchase Value',
       dateOfLastTransaction: 'Date of Last Transaction',
       byTheBank: 'Values ​​recorded by the bank',
+      stockDataIsUnavailableTitle: 'Live Stock Data Unavailable',
+      stockDataIsUnavailableDescription:
+        'Unfortunately, we do not have live stock data available for this position at the moment.' +
+        ' Please contact service@do24.eu so we can resolve this issue for you.',
     },
   },
   actions: {
