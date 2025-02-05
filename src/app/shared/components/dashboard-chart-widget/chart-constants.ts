@@ -55,6 +55,10 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
   responsive: false,
   maintainAspectRatio: false,
   locale: 'en-US',
+  interaction: {
+    intersect: false,
+    mode: 'index',
+  },
   scales: {
     x: {
       type: 'time',
@@ -95,6 +99,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
     },
   },
   elements: {
+    point: {
+      radius: 0,
+    },
     line: {
       tension: 0.1,
       borderWidth: 1.5,
@@ -112,8 +119,6 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       caretPadding: 10,
       displayColors: false,
       enabled: true,
-      intersect: true,
-      mode: 'x',
       titleMarginBottom: 10,
       callbacks: {
         label(context) {
