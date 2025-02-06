@@ -55,6 +55,10 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
   responsive: false,
   maintainAspectRatio: false,
   locale: 'en-US',
+  interaction: {
+    intersect: false,
+    mode: 'index',
+  },
   scales: {
     x: {
       type: 'time',
@@ -95,6 +99,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
     },
   },
   elements: {
+    point: {
+      radius: 0,
+    },
     line: {
       tension: 0.1,
       borderWidth: 1.5,
@@ -112,33 +119,7 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       caretPadding: 10,
       displayColors: false,
       enabled: true,
-      intersect: true,
-      mode: 'x',
       titleMarginBottom: 10,
-      callbacks: {
-        label(context) {
-          const date = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            day: 'numeric',
-          });
-          const month = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            month: 'short',
-          });
-          return `${date} ${month}`;
-        },
-        title(tooltipItems) {
-          let label = tooltipItems[0].dataset.label || '';
-
-          if (label) {
-            label += ': ';
-          }
-          if (tooltipItems[0].parsed.y !== null) {
-            label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(
-              tooltipItems[0].parsed.y,
-            );
-          }
-          return label;
-        },
-      },
     },
     legend: {
       display: false,

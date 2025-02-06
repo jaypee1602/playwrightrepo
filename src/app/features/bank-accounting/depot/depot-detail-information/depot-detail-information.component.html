@@ -1,0 +1,36 @@
+<div class="detail-information">
+  <div>
+    <h1 translate>views.depot.portfolioHolding</h1>
+    <div class="by-the-bank">
+      <i class="mi-circle-information"></i> <span translate>views.depot.byTheBank</span>
+    </div>
+  </div>
+  <span class="holding-number"
+    >{{ selectedSecurity()?.marketValue | localizedCurrency: selectedSecurity()?.marketValueCurrency }}
+  </span>
+  <span
+    class="holding-percentage color-symbol"
+    [ngClass]="{
+      'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
+      'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
+      'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
+    }">
+    {{ (selectedSecurity()?.profitOrLossPercentage * 100)?.toFixed(0) }}%</span>
+  <div class="detail-container">
+    <div class="label" translate>views.depot.purchaseQuantity</div>
+    <div>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</div>
+    <div class="label" translate>views.depot.purchasePrice</div>
+    <div>{{ selectedSecurity()?.quote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</div>
+    <div class="label" translate>views.depot.purchaseValue</div>
+    <div>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</div>
+    <div class="label" translate>views.depot.change</div>
+    <div
+      [ngClass]="{
+      'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
+      'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
+      'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
+    }"> {{ selectedSecurity()?.profitOrLossValue | localizedCurrency: selectedSecurity()?.marketValueCurrency}}</div>
+    <div class="label flex-date" translate>views.depot.dateOfLastTransaction</div>
+    <div>{{selectedSecurity()?.quoteDate | localizedDate}}</div>
+  </div>
+</div>

@@ -1,7 +1,9 @@
 @if (!isDepot()) {
+<h1 class="depot-header" translate>views.depot.allDepots</h1>
 <ul class="depot-list">
   @for (depot of depots(); track depot.name; let i = $index) {
   <li>
+    <div class="li-wrapper">
     <div>
       <div class="circle" [style.background-color]="chart_colors[i]"></div>
       <span class="depot-name">{{depot.name}}</span>
@@ -15,14 +17,34 @@
                             'zero-amount': depot.changes.changesPercentage === 0}">
          {{(depot.changes.changesPercentage * 100)?.toFixed(0)}}%</span>
     </div>
+    </div>
   </li>
   }
 </ul>
 }
 @if (isDepot()) {
+  <div class="depots-header">
+      <h2 class="balance-label" translate>views.depot.marketValueOfDepot</h2>
+      <h1 class="balance-value">{{selectedDepot().balance | localizedCurrency: selectedDepot().currency}}</h1>
+    <div class="depot-change ">
+      <p translate>views.depot.change </p>
+      <span [ngClass]="{'negative-amount': selectedDepot().changes.changesValue < 0,
+                              'zero-amount': selectedDepot().changes.changesValue === 0}">
+          {{selectedDepot().changes.changesValue | localizedCurrency: selectedDepot().currency}}</span>
+      <span  [ngClass]="{'negative-amount': selectedDepot().changes.changesValue < 0,
+                               'zero-amount': selectedDepot().changes.changesValue === 0}">
+          ({{(selectedDepot().changes.changesPercentage * 100)?.toFixed(0)}}%)</span>
+      </div>
+  </div>
+  <div class="by-the-bank">
+    <i class="mi-circle-information"></i> <span translate>views.depot.byTheBank</span>
+  </div>
+  <h1 class="depot-header" translate>views.depot.allPositions</h1>
+
 <ul class="depot-list">
   @for (securities of securities(); track securities.id) {
-    <li>
+    <li (click)="selectSecurity.emit(securities)">
+      <div class="li-wrapper hover-effect" [ngClass]="{selected: selectedSecurity() === securities}">
       <div>
         <span class="depot-name">{{securities.name | truncate:30}}</span>
         <span class="depot-amount">{{securities.marketValue | localizedCurrency: securities.quoteCurrency}}</span>
@@ -36,6 +58,7 @@
         <span  [ngClass]="{'negative-amount': securities.profitOrLossPercentage < 0,
                                'zero-amount': securities.profitOrLossPercentage === 0}">
           {{(securities.profitOrLossPercentage * 100)?.toFixed(0)}}%</span>
+      </div>
       </div>
     </li>
   }

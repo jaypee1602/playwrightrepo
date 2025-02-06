@@ -29,6 +29,36 @@ export interface BankAccountHistoryAggregationInput {
   interval?: BankAccountHistoryAggregationInterval;
 }
 
+export interface StockDataForSecurityInput {
+  accountId: number;
+  isin: string;
+  interval: BankAccountHistoryAggregationInterval;
+}
+
+export interface StockDataForSecurity {
+  security: Securities;
+  metadata: StockDataForSecuritiesMetadata;
+  values: [StockDataForSecuritiesValues];
+}
+
+export interface StockDataForSecuritiesValues {
+  datetime: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+  value: number;
+}
+
+export interface StockDataForSecuritiesMetadata {
+  symbol?: string;
+  interval?: BankAccountHistoryAggregationInterval;
+  currency?: string;
+  exchange?: string;
+  priceGain?: number;
+  priceGainPercentage?: number;
+}
 export interface DepotChartType {
   date: string;
   interval: BankAccountHistoryAggregationInterval;
@@ -56,20 +86,17 @@ export interface Securities {
   quote: number;
   quoteCurrency: string;
   quoteType: SecuritiesQuoteType;
-  quoteDate: Date;
+  quoteDate: string;
   quantityNominal: number;
   quantityNominalType: SecuritiesQuantityNominalType;
   marketValue: number;
   marketValueCurrency: string;
+  entryMarketValue: number;
+  entryMarketValueCurrency: string;
   entryQuote: number;
   entryQuoteCurrency: string;
   profitOrLossValue: number;
   profitOrLossPercentage: number;
-  changes: {
-    changesValue: number;
-    changesPercentage: number;
-    interval: BankAccountHistoryAggregationInterval;
-  };
 
   // frontend
   unitName: string;
