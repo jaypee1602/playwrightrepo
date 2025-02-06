@@ -42,7 +42,7 @@
               <div>
                 @if (activeTab) {
                   <p translate>views.depot.currentValue</p>
-                  <span>{{lastStockData()?.value | localizedCurrency: depots()[0]?.currency}}</span>
+                  <span>{{lastStockData()?.value | localizedCurrency: stockDataForSecurity().metadata?.currency}}</span>
                 } @else {
                   <p translate>views.depot.allAccounts</p>
                   <span>{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
