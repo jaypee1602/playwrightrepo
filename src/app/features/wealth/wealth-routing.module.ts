@@ -17,6 +17,10 @@ const routes: Routes = [
         loadChildren: () =>
           import('./financial-assets/financial-assets.module').then((m) => m.FinancialAssetsModule),
       },
+      {
+        path: routesList.depot,
+        loadComponent: () => import('./depot/depot.component').then((m) => m.DepotComponent),
+      },
     ],
   },
 ];

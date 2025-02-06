@@ -28,11 +28,14 @@
 
       </mat-expansion-panel-header>
       <mat-nav-list>
-        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.reporting]" routerLinkActive="active">
-          <span translate>navigation.reporting</span>
+        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.depot]" routerLinkActive="active">
+          <span translate>navigation.depot</span>
         </a>
         <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.financialAssets]" routerLinkActive="active">
           <span translate>financialAssets.financialAssetsName</span>
+        </a>
+        <a mat-list-item [routerLink]="['/', routesList.wealth, routesList.reporting]" routerLinkActive="active">
+          <span translate>navigation.reporting</span>
         </a>
       </mat-nav-list>
     </mat-expansion-panel>
