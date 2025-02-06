@@ -20,7 +20,7 @@
     <div class="label" translate>views.depot.purchaseQuantity</div>
     <div>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</div>
     <div class="label" translate>views.depot.purchasePrice</div>
-    <div>{{ selectedSecurity()?.quote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</div>
+    <div>{{ selectedSecurity()?.entryQuote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</div>
     <div class="label" translate>views.depot.purchaseValue</div>
     <div>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</div>
     <div class="label" translate>views.depot.change</div>
