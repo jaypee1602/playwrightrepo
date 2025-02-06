@@ -1,6 +1,47 @@
 import { ChartOptions } from 'chart.js';
 
 export const CHART_COLORS = ['#8FCCB9', '#80A8FF', '#C680FF', '#FE7FB0', '#FF8080', '#FFAC80', '#FFD780'];
+const lang = localStorage.getItem('language');
+function translateMonth(month: string) {
+  let result = month;
+  switch (month) {
+    case 'Feb':
+      result = 'Febr';
+      break;
+    case 'Mar':
+      result = 'März';
+      break;
+    case 'May':
+      result = 'Mai';
+      break;
+    case 'Jun':
+      result = 'Juni';
+      break;
+    case 'Jul':
+      result = 'Juli';
+      break;
+    case 'Sep':
+      result = 'Sept';
+      break;
+    case 'Oct':
+      result = 'Okt';
+      break;
+    case 'Dec':
+      result = 'Dez';
+      break;
+    default:
+      result = month;
+  }
+  return result;
+}
+
+function translateThisLabel(label) {
+  const month = label.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g);
+  if (!month) return label;
+  const translation = translateMonth(month[0]);
+
+  return label.replace(month, translation, 'g');
+}
 
 export enum GraphqlIntervalToChart {
   DAYS_10 = 'day',
@@ -55,6 +96,10 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
   responsive: false,
   maintainAspectRatio: false,
   locale: 'en-US',
+  interaction: {
+    intersect: false,
+    mode: 'index',
+  },
   scales: {
     x: {
       type: 'time',
@@ -70,6 +115,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
         display: true,
         font: {
           size: 10,
+        },
+        callback(label) {
+          return lang === 'de' ? translateThisLabel(label) : label;
         },
       },
       grid: {
@@ -95,6 +143,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
     },
   },
   elements: {
+    point: {
+      radius: 0,
+    },
     line: {
       tension: 0.1,
       borderWidth: 1.5,
@@ -112,33 +163,7 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       caretPadding: 10,
       displayColors: false,
       enabled: true,
-      intersect: true,
-      mode: 'x',
       titleMarginBottom: 10,
-      callbacks: {
-        label(context) {
-          const date = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            day: 'numeric',
-          });
-          const month = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            month: 'short',
-          });
-          return `${date} ${month}`;
-        },
-        title(tooltipItems) {
-          let label = tooltipItems[0].dataset.label || '';
-
-          if (label) {
-            label += ': ';
-          }
-          if (tooltipItems[0].parsed.y !== null) {
-            label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(
-              tooltipItems[0].parsed.y,
-            );
-          }
-          return label;
-        },
-      },
     },
     legend: {
       display: false,

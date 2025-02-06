@@ -61,6 +61,6 @@ export class ProfileComponent implements OnInit {
   }
 
   public generateKeycloakPasswordManagementUrl(): string {
-    return `${environment.keycloak.keycloakBaseUrl}/realms/master/account/#/security/signingin`;
+    return `${environment.keycloak.keycloakBaseUrl}/realms/master/account/password`;
   }
 }

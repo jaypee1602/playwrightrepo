@@ -14,6 +14,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.53.0] - 2025-02-06
+### Added
+- FE - Navigation: Introduce 'Vermögen' tab [WEB-1214]
+- FE - Depot: Display Updated Securities Account Performance [WEB-975]
+
+
 ## [3.52.0] - 2025-01-31
 ### Added
 - feat: FE - add navigation button for password management [WEB-1199-fe]

@@ -7,7 +7,7 @@
       [ngClass]="{'with-sidebar': sidebarIsVisible()}"
       animationDuration="0ms"
       (selectedTabChange)="tabChange($event)"
-      [selectedIndex]="activeTabIndex">
+      [selectedIndex]="activeTabIndex()">
       <mat-tab *ngFor="let asset of financialAssetTabs" [label]="asset.label"></mat-tab>
     </mat-tab-group>
 

@@ -22,10 +22,6 @@ const routes: Routes = [
         loadChildren: async () => (await import('./matching/matching.module')).MatchingModule,
       },
       {
-        path: routesList.depot,
-        loadComponent: () => import('./depot/depot.component').then((m) => m.DepotComponent),
-      },
-      {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
         data: { titleKey: 'navigation.payInfoUnit' },
@@ -44,11 +40,6 @@ const routes: Routes = [
       {
         path: routesList.cashBookDetails,
         component: CashBookDetailsComponent,
-      },
-      {
-        path: routesList.reporting,
-        loadComponent: () => import('./reporting/reporting.component').then((m) => m.ReportingComponent),
-        data: { titleKey: 'navigation.reporting' },
       },
     ],
   },
