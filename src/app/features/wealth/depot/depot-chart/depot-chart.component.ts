@@ -11,18 +11,23 @@ import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
 import {
   BankAccountHistoryAggregationInterval,
   DepotChartType,
+  StockDataForSecuritiesValues,
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { NgClass } from '@angular/common';
 import 'chartjs-adapter-moment';
 import 'chartjs-adapter-date-fns';
 import { TranslateService } from '@ngx-translate/core';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LanguageService } from '@app/shared/services/local';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 
 @UntilDestroy()
 @Component({
   standalone: true,
   selector: 'do-depot-chart',
   imports: [NgChartsModule, NgClass],
+  providers: [LanguageService, LocalizedCurrencyPipe, LocalizedDatePipe],
   templateUrl: './depot-chart.component.html',
   styleUrls: ['./depot-chart.component.scss'],
 })
@@ -33,7 +38,7 @@ export class DepotChartComponent implements OnInit {
 
   selectedDepot = input<string>();
 
-  securitiesChart = input<DepotChartType[]>([]);
+  stockChart = input<StockDataForSecuritiesValues[]>([]);
 
   bankAccountsChart = input<DepotChartType[]>([]);
 
@@ -76,7 +81,11 @@ export class DepotChartComponent implements OnInit {
     },
   ];
 
-  constructor(private translateService: TranslateService) {
+  constructor(
+    private translateService: TranslateService,
+    private localizedCurrencyPipe: LocalizedCurrencyPipe,
+    private localizedDatePipe: LocalizedDatePipe,
+  ) {
     effect(() => {
       this.setChart();
     });
@@ -89,7 +98,23 @@ export class DepotChartComponent implements OnInit {
   setChart() {
     if (!this.selectedDepot()) {
       // general chart
-      this.lineChartOptions = ALL_DEPOT_CHART;
+      this.lineChartOptions = {
+        ...ALL_DEPOT_CHART,
+        plugins: {
+          ...ALL_DEPOT_CHART.plugins,
+          tooltip: {
+            ...ALL_DEPOT_CHART.plugins.tooltip,
+            callbacks: {
+              label: (context) => {
+                return this.localizedDatePipe.transform(context.parsed.x.toString());
+              },
+              title: (tooltipItems) => {
+                return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
+              },
+            },
+          },
+        },
+      };
       this.lineChartData = {
         labels: this.bankAccountsChart().map((item) => item.date),
         datasets: this.depots().map((depot) => {
@@ -116,16 +141,32 @@ export class DepotChartComponent implements OnInit {
         gradient.addColorStop(0.5, this.hex2rgba(color, 0));
       }
       // chart config for securities account
-      this.lineChartOptions = DEPOT_CHART;
+      this.lineChartOptions = {
+        ...DEPOT_CHART,
+        plugins: {
+          ...DEPOT_CHART.plugins,
+          tooltip: {
+            ...DEPOT_CHART.plugins.tooltip,
+            callbacks: {
+              label: (context) => {
+                return this.localizedDatePipe.transform(context.parsed.x.toString());
+              },
+              title: (tooltipItems) => {
+                return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
+              },
+            },
+          },
+        },
+      };
       this.lineChartData = {
-        labels: this.securitiesChart().map((item) => item.date),
+        labels: this.stockChart()?.map((item) => item.datetime.substring(0, 10)),
         datasets: [
           {
             fill: true,
             backgroundColor: gradient,
             pointBackgroundColor: this.hex2rgba(color, 1),
             borderColor: this.hex2rgba(color, 1),
-            data: this.securitiesChart().map((item) => item.value),
+            data: this.stockChart()?.map((item) => item.value),
           },
         ],
       };

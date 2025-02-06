@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule } from '@ngx-translate/core';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
@@ -22,6 +22,12 @@ export class DepotSidebarComponent {
   depots = input<BankAccountsType[]>([]);
 
   securities = input<Securities[]>([]);
+
+  selectedSecurity = input<Securities>(null);
+
+  selectedDepot = input<BankAccountsType>(null);
+
+  selectSecurity = output<Securities>();
 
   protected readonly chart_colors = CHART_COLORS;
 }

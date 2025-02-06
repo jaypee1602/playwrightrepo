@@ -169,6 +169,7 @@ export const en = {
     finAssets: 'Assets',
     reporting: 'Reporting',
     depot: 'Securities account',
+    wealth: 'Wealth',
   },
   infoUnit: {
     positions: 'Positions',
@@ -1174,7 +1175,9 @@ finances, and accounting straight away.`,
       totalValueGeneral: 'Market value of all depots',
       totalValueTabs: 'Market value of depot',
       allAccounts: 'All accounts',
+      currentValue: 'Current Value',
       change: 'Change',
+      marketValueOfDepot: 'Market value of depot',
       emptyTitle: 'Welcome to your securities account overview!',
       emptyText:
         '        You have not yet imported a securities account. To import\n' +
@@ -1193,6 +1196,17 @@ finances, and accounting straight away.`,
         y1: '1y',
         y5: '5y',
       },
+      portfolioHolding: 'Portfolio Holdings',
+      purchaseQuantity: 'Purchase Quantity',
+      purchasePrice: 'Purchase Price',
+      purchaseValue: 'Purchase Value',
+      dateOfLastTransaction: 'Date of Last Transaction',
+      byTheBank: 'Values ​​recorded by the bank',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
+      stockDataIsUnavailableDescription:
+        'Unfortunately, we do not have live stock data available for this position at the moment. <br>' +
+        ' Please contact <a href="mailto:service@do24.eu?subject=Live Stock Data Unavailable">service@do24.eu</a>' +
+        ' so we can resolve this issue for you.',
     },
   },
   actions: {
@@ -1240,6 +1254,7 @@ finances, and accounting straight away.`,
     saveAndContinue: 'Save and continue',
     extendBooking: 'Extend bookings',
     generateProposals: 'Generate proposals',
+    contactSupport: 'Contact Support',
   },
   journalEntry: {
     year: 'Year',

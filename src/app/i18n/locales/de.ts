@@ -168,6 +168,7 @@ export const de = {
     finAssets: 'Vermögenswerte',
     reporting: 'Reporting',
     depot: 'Depotübersicht',
+    wealth: 'Vermögen',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -1192,7 +1193,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       totalValueGeneral: 'Marktwert aller Depots',
       totalValueTabs: 'Marktwert des Depots',
       allAccounts: 'Gesamtwert',
+      currentValue: 'Aktueller Wert',
       change: 'Veränderung',
+      marketValueOfDepot: 'Marktwert des Depots',
       emptyTitle: 'Willkommen bei Ihrer Depotübersicht!',
       emptyText:
         '        Sie haben bisher noch kein Depot importiert. Um ein\n' +
@@ -1211,6 +1214,17 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         y1: '1J',
         y5: '5J',
       },
+      portfolioHolding: 'Bestand im Depot',
+      purchaseQuantity: 'Kaufmenge',
+      purchasePrice: 'Kaufkurs',
+      purchaseValue: 'Kaufwert',
+      dateOfLastTransaction: 'Datum letzter Umsatz',
+      byTheBank: 'Von der Bank erfasste Werte',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
+      stockDataIsUnavailableDescription:
+        'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte <br>' +
+        ' kontaktieren Sie  <a href="mailto:service@do24.eu?subject=Aktuelle Börsendaten nicht verfügbar">service@do24.eu</a>, ' +
+        'damit wir das Problem für Sie lösen können.',
     },
   },
   actions: {
@@ -1258,6 +1272,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     saveAndContinue: 'Speichern und weiter',
     extendBooking: 'Buchungen verlängern',
     generateProposals: 'Vorschläge generieren',
+    contactSupport: 'Support Kontaktieren',
   },
   journalEntry: {
     year: 'Jahr',
