@@ -1,26 +1,26 @@
-import { Component, computed, OnInit, signal } from '@angular/core';
-import { UntilDestroy } from '@ngneat/until-destroy';
-import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
-import { PageType, StockDataForSecurity } from '@app/shared/grapql/graphql-types';
-import { TranslateModule } from '@ngx-translate/core';
-import { DepotChartComponent } from '@app/features/bank-accounting/depot/depot-chart/depot-chart.component';
-import { DepotSidebarComponent } from '@app/features/bank-accounting/depot/depot-sidebar/depot-sidebar.component';
-import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 import { NgClass, NgIf, NgOptimizedImage } from '@angular/common';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
-import { EnumBankType } from '@app/shared/models';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { ComponentsModule } from '@app/shared/components/components.module';
+import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
+import { PageType, StockDataForSecurity } from '@app/shared/grapql/graphql-types';
 import { BankAccountsType } from '@app/shared/grapql/graphql-types/bank.type';
 import {
   BankAccountHistoryAggregationInterval,
-  Securities,
   DepotChartType,
+  Securities,
 } from '@app/shared/grapql/graphql-types/securities.type';
+import { EnumBankType } from '@app/shared/models';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
-import { CHART_COLORS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
-import { ComponentsModule } from '@app/shared/components/components.module';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { BankAccountsGraphqlService } from '@app/shared/services/graphql/bank-accounts.graphql.service';
+import { SecuritiesGraphqlService } from '@app/shared/services/graphql/securities.graphql.service';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import { TranslateModule } from '@ngx-translate/core';
+import { DepotChartComponent } from './depot-chart/depot-chart.component';
 import { DepotDetailInformationComponent } from './depot-detail-information/depot-detail-information.component';
+import { DepotSidebarComponent } from './depot-sidebar/depot-sidebar.component';
 
 @UntilDestroy()
 @Component({

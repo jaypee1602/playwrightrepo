@@ -47,21 +47,27 @@
                 [matMenuTriggerFor]="wealth"
                 [class.active]="t3.menuOpen"
                 #t3="matMenuTrigger"
-                [class.active]=" wealth1.isActive || wealth2.isActive">
+                [class.active]=" wealth1.isActive || wealth2.isActive || wealth3.isActive ">
                 <span translate>navigation.wealth</span>
               </button>
               <mat-menu #wealth="matMenu" class="styled-mat-menu">
                 <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
+                  [routerLink]="['/', routesList.wealth, routesList.depot]"
                   routerLinkActive="active"
                   #wealth1="routerLinkActive">
-                  <span translate>navigation.reporting</span>
+                  <span translate>navigation.depot</span>
                 </a>
                 <a mat-menu-item
                   [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
                   routerLinkActive="active"
                   #wealth2="routerLinkActive">
                   <span translate>financialAssets.financialAssetsName</span>
+                </a>
+                <a mat-menu-item
+                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
+                  routerLinkActive="active"
+                  #wealth3="routerLinkActive">
+                  <span translate>navigation.reporting</span>
                 </a>
               </mat-menu>
 
@@ -75,8 +81,7 @@
                 bankLinkRef2.isActive ||
                 bankLinkRef3.isActive ||
                 bankLinkRef4.isActive ||
-                bankLinkRef5.isActive ||
-                bankLinkRef6.isActive">
+                bankLinkRef5.isActive">
                 <span translate>navigation.bankAccounting</span>
               </button>
               <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
@@ -111,12 +116,6 @@
                   routerLinkActive="active"
                   #bankLinkRef5="routerLinkActive">
                   <span translate>navigation.cashBooks</span>
-                </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.depot}}"
-                  routerLinkActive="active"
-                  #bankLinkRef6="routerLinkActive">
-                  <span translate>navigation.depot</span>
                 </a>
               </mat-menu>
 
