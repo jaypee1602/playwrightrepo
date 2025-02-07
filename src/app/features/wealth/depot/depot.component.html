@@ -42,7 +42,7 @@
               <div>
                 @if (activeTab) {
                   <p translate>views.depot.currentValue</p>
-                  <span>{{lastStockData()?.value | localizedCurrency: depots()[0]?.currency}}</span>
+                  <span>{{lastStockData()?.value | localizedCurrency: stockDataForSecurity()?.metadata?.currency}}</span>
                 } @else {
                   <p translate>views.depot.allAccounts</p>
                   <span>{{totalDepotsAmount() | localizedCurrency: depots()[0]?.currency}}</span>
@@ -60,7 +60,7 @@
                       *ngIf="activeTab"
                       [ngClass]="{'negative-amount': stockDataForSecurity()?.metadata?.priceGain.toFixed(2) < 0,
                                  'zero-amount': stockDataForSecurity()?.metadata?.priceGain === 0}">
-                  {{Number(stockDataForSecurity()?.metadata?.priceGain?.toFixed(2)) | localizedCurrency: selectedDepot()?.currency}}
+                  {{Number(stockDataForSecurity()?.metadata?.priceGain?.toFixed(2)) | localizedCurrency: stockDataForSecurity()?.metadata?.currency}}
                   ({{stockDataForSecurity()?.metadata?.priceGainPercentage?.toFixed(0)}}%)</span>
               </div>
             </div>
