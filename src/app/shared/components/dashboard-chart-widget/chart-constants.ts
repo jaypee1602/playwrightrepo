@@ -126,7 +126,7 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       },
     },
     y: {
-      beginAtZero: true,
+      beginAtZero: false,
       ticks: {
         display: true,
         callback(value, index, values) {

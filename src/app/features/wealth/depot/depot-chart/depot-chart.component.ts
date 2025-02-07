@@ -128,19 +128,6 @@ export class DepotChartComponent implements OnInit {
           };
         }),
       };
-      const allValues = this.bankAccountsChart().map((item) => item.value);
-      const minValue = Math.min(...allValues);
-      const yMin = minValue - Math.round(Math.abs(minValue) * 0.05);
-      this.lineChartOptions = {
-        ...this.lineChartOptions,
-        scales: {
-          ...this.lineChartOptions.scales,
-          y: {
-            beginAtZero: false,
-            min: yMin,
-          },
-        },
-      };
     } else {
       // chart for each tab
       // find color  code according to Bank account
@@ -182,19 +169,6 @@ export class DepotChartComponent implements OnInit {
             data: this.stockChart()?.map((item) => item.value),
           },
         ],
-      };
-      const allValues = this.stockChart()?.map((item) => item.value) || [];
-      const minValue = Math.min(...allValues);
-      const yMin = minValue - Math.round(Math.abs(minValue) * 0.05);
-      this.lineChartOptions = {
-        ...this.lineChartOptions,
-        scales: {
-          ...this.lineChartOptions.scales,
-          y: {
-            beginAtZero: false,
-            min: yMin,
-          },
-        },
       };
     }
   }
