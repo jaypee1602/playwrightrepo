@@ -123,12 +123,21 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       });
   }
 
+  updateOrAddPaymentInstance(paymentInstance) {
+    const index = this.selectedPaymentInstances.findIndex((item) => item.id === paymentInstance.id);
+    if (index !== -1) {
+      this.selectedPaymentInstances[index] = paymentInstance;
+    } else {
+      this.selectedPaymentInstances.push(paymentInstance);
+    }
+  }
+
   onSelectPaymentInstances(
     row: { paymentInstance: PaymentInstanceGraphql; checked: boolean },
     paymentGroup: GroupedPaymentInstance,
   ): void {
     if (row.checked) {
-      this.selectedPaymentInstances.push(row.paymentInstance);
+      this.updateOrAddPaymentInstance(row.paymentInstance);
       if (this.selectedGroup.indexOf(paymentGroup) === -1) {
         this.selectedGroup.push(paymentGroup);
       }
