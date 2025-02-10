@@ -15,6 +15,7 @@
                 @for (assetTypePair of financialAssetTypePairs; track assetTypePair) {
                     <div class="asset-type-row">
                         <div class="asset-type"
+                             [attr.data-cy]="'asset-type_' + assetTypePair[0].type"
                             (click)="selectAssetType(assetTypePair[0].type)"
                             [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[0].type}">
                             <img [src]="assetTypePair[0].image" [alt]="assetTypePair[0].label" />
@@ -23,7 +24,8 @@
 
                         @if (assetTypePair[1]) {
                             <div class="asset-type"
-                                (click)="selectAssetType(assetTypePair[1].type)"
+                                 [attr.data-cy]="'asset-type_' + assetTypePair[1].type"
+                                 (click)="selectAssetType(assetTypePair[1].type)"
                                 [ngClass]="{'selected': selectedAssetType()?.type === assetTypePair[1].type}">
                                 <img [src]="assetTypePair[1].image" [alt]="assetTypePair[1].label" />
                                 <span>{{ assetTypePair[1].label }}</span>
@@ -39,11 +41,21 @@
                         actions.cancel
                     </button>
                     @if (createAssetMode()) {
-                    <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" (click)="createAssetStartEntry()" translate>
+                    <button [disabled]="!selectedAssetType()"
+                            class="ng18-button btn--primary medium"
+                            data-cy="button_continue-asset"
+                            (click)="createAssetStartEntry()"
+                            translate
+                    >
                         actions.continue
                     </button>
                 } @else {
-                    <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" (click)="incrementStep()" translate>
+                    <button [disabled]="!computedAssetType()"
+                            class="ng18-button btn--primary medium"
+                            data-cy="button_continue-asset"
+                            (click)="incrementStep()"
+                            translate
+                    >
                         actions.continue
                     </button>
                 }
@@ -446,6 +458,7 @@
                     actions.cancel
                     </button>
                     <button
+                      data-cy="button_save-fin-asset"
                         class="ng18-button btn--primary medium"
                         (click)="onSave()"
                         [disabled]="!financialAssetsForm().valid"
@@ -459,7 +472,7 @@
     }
 
     @if (((editAssetMode() || createAssetMode()) && sidebarStep() === 2) || computedViewMode()) {
-        <div class="view-asset-mode sidesheet no-padding">
+        <div class="view-asset-mode sidesheet no-padding" data-cy="edit-finasset">
             <div class="edit-asset-header">
                 <div class="asset-type-icon">
                     <img [src]="computedAssetType()?.image" [alt]="computedAssetType()?.label" />
@@ -760,6 +773,7 @@
     @if (!createAssetMode()) {
         <button
             class="ng18-button btn--primary add-asset-button"
+            data-cy="button_add-asset"
             [ngClass]="{'absolute-button': !createAssetMode() && !selectedAsset()}"
             [disabled]="editAssetMode()"
             (click)="toggleCreateAssetFlow()">
