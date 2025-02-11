@@ -6,7 +6,7 @@
     <div class="li-wrapper">
     <div>
       <div class="circle" [style.background-color]="chart_colors[i]"></div>
-      <span class="depot-name">{{depot.name}}</span>
+      <span class="depot-name">{{depot.aliasName || depot.name}}</span>
       <span class="depot-amount">{{depot.balance | localizedCurrency: depot.currency}}</span>
     </div>
     <div class="depot-amounts">

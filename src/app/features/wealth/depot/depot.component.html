@@ -61,7 +61,7 @@
                       [ngClass]="{'negative-amount': stockDataForSecurity()?.metadata?.priceGain.toFixed(2) < 0,
                                  'zero-amount': stockDataForSecurity()?.metadata?.priceGain === 0}">
                   {{Number(stockDataForSecurity()?.metadata?.priceGain?.toFixed(2)) | localizedCurrency: stockDataForSecurity()?.metadata?.currency}}
-                  ({{stockDataForSecurity()?.metadata?.priceGainPercentage?.toFixed(0)}}%)</span>
+                  ({{stockDataForSecurity()?.metadata?.priceGainPercentage?.toFixed(0)}}%)</span>11
               </div>
             </div>
             }
@@ -85,9 +85,11 @@
             } @else {
               <mat-spinner [diameter]="40" class="chart-loader"
                            [hidden]="!chartLoader"></mat-spinner>
-              <do-depot-chart [selectedDepot]="activeTab"
+              <do-depot-chart class="do-depot-chart"
+                              [selectedDepot]="activeTab"
                               [depots]="depots()"
                               [stockChart]="stockDataForSecurity()?.values"
+                              [metaData]="stockDataForSecurity()?.metadata"
                               [bankAccountsChart]="bankAccountsChart()"
                               (onChangePeriod)="onChangePeriod($event)"></do-depot-chart>
             }
