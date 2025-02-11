@@ -2,15 +2,15 @@ import { Component, input, OnInit, ViewChild, effect, output } from '@angular/co
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import {
-  ALL_DEPOT_CHART,
   CHART_COLORS,
-  DEPOT_CHART,
+  DEPOT_CHART_OPTIONS,
   GraphqlIntervalToChart,
 } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
 import {
   BankAccountHistoryAggregationInterval,
   DepotChartType,
+  StockDataForSecuritiesMetadata,
   StockDataForSecuritiesValues,
 } from '@app/shared/grapql/graphql-types/securities.type';
 import { NgClass } from '@angular/common';
@@ -39,6 +39,8 @@ export class DepotChartComponent implements OnInit {
   selectedDepot = input<string>();
 
   stockChart = input<StockDataForSecuritiesValues[]>([]);
+
+  metaData = input<StockDataForSecuritiesMetadata>();
 
   bankAccountsChart = input<DepotChartType[]>([]);
 
@@ -96,25 +98,41 @@ export class DepotChartComponent implements OnInit {
   }
 
   setChart() {
-    if (!this.selectedDepot()) {
-      // general chart
-      this.lineChartOptions = {
-        ...ALL_DEPOT_CHART,
-        plugins: {
-          ...ALL_DEPOT_CHART.plugins,
-          tooltip: {
-            ...ALL_DEPOT_CHART.plugins.tooltip,
-            callbacks: {
-              label: (context) => {
-                return this.localizedDatePipe.transform(context.parsed.x.toString());
-              },
-              title: (tooltipItems) => {
-                return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
-              },
+    this.lineChartOptions = {
+      ...DEPOT_CHART_OPTIONS,
+      plugins: {
+        ...DEPOT_CHART_OPTIONS.plugins,
+        tooltip: {
+          ...DEPOT_CHART_OPTIONS.plugins.tooltip,
+          callbacks: {
+            label: (context) => {
+              return this.localizedDatePipe.transform(context.parsed.x.toString());
+            },
+            title: (tooltipItems) => {
+              return this.localizedCurrencyPipe.transform(
+                tooltipItems[0].parsed.y,
+                this.metaData()?.currency,
+              );
             },
           },
         },
-      };
+      },
+      scales: {
+        ...DEPOT_CHART_OPTIONS.scales,
+        y: {
+          ...DEPOT_CHART_OPTIONS.scales.y,
+          ticks: {
+            ...DEPOT_CHART_OPTIONS.scales.y.ticks,
+            callback: (value) => {
+              return this.localizedCurrencyPipe.transform(Number(value), this.metaData()?.currency);
+            },
+          },
+        },
+      },
+    };
+
+    if (!this.selectedDepot()) {
+      // general chart
       this.lineChartData = {
         labels: this.bankAccountsChart().map((item) => item.date),
         datasets: this.depots().map((depot) => {
@@ -129,7 +147,7 @@ export class DepotChartComponent implements OnInit {
         }),
       };
     } else {
-      // chart for each tab
+      // chart for each stock
       // find color  code according to Bank account
       const color = '#8FCCB9';
       let gradient: CanvasGradient;
@@ -140,33 +158,18 @@ export class DepotChartComponent implements OnInit {
         gradient.addColorStop(0.35, this.hex2rgba(color, 0.1));
         gradient.addColorStop(0.5, this.hex2rgba(color, 0));
       }
-      // chart config for securities account
-      this.lineChartOptions = {
-        ...DEPOT_CHART,
-        plugins: {
-          ...DEPOT_CHART.plugins,
-          tooltip: {
-            ...DEPOT_CHART.plugins.tooltip,
-            callbacks: {
-              label: (context) => {
-                return this.localizedDatePipe.transform(context.parsed.x.toString());
-              },
-              title: (tooltipItems) => {
-                return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
-              },
-            },
-          },
-        },
-      };
+      const sortedValues = this.stockChart()?.sort(
+        (a, b) => new Date(b.datetime).getTime() - new Date(a.datetime).getTime(),
+      );
       this.lineChartData = {
-        labels: this.stockChart()?.map((item) => item.datetime.substring(0, 10)),
+        labels: sortedValues.map((item) => item.datetime.substring(0, 10)),
         datasets: [
           {
             fill: true,
             backgroundColor: gradient,
             pointBackgroundColor: this.hex2rgba(color, 1),
             borderColor: this.hex2rgba(color, 1),
-            data: this.stockChart()?.map((item) => item.value),
+            data: sortedValues.map((item) => item.value),
           },
         ],
       };

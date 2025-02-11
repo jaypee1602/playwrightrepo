@@ -92,7 +92,7 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   },
 };
 
-export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
+export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
   responsive: false,
   maintainAspectRatio: false,
   locale: 'en-US',
@@ -129,9 +129,6 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       beginAtZero: false,
       ticks: {
         display: true,
-        callback(value, index, values) {
-          return `${value} €`;
-        },
       },
       position: 'right',
       grid: {
@@ -172,9 +169,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
 };
 
 export const ALL_DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
+  ...DEPOT_CHART_OPTIONS,
   elements: {
-    ...GENERAL_TIMELINE_CHART_OPTIONS.elements,
+    ...DEPOT_CHART_OPTIONS.elements,
     plugins: {
       tooltip: {},
       legend: {
@@ -182,8 +179,4 @@ export const ALL_DEPOT_CHART = {
       },
     },
   },
-};
-
-export const DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
 };

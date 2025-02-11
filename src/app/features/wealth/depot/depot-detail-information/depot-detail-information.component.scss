@@ -26,17 +26,22 @@
     padding-left: 0;
     padding-right: 0;
     > div {
-      flex: 1 1 calc(25% - 16px);
+      flex: 1 1 calc(10% - 16px);
       box-sizing: border-box;
       font-family: 'EuclidSquareRegularWebS', sans-serif;
       color: #022624;
       font-size: 14px;
     }
-    .flex-date {
-      flex: 0 1 calc(25% - 16px);
-    }
     .label {
+      flex: 1 1 calc(35% - 16px);
+      span {
+        float: right;
+        color: #022624 !important;
+      }
       font-family: 'EuclidSquareLightWebS', sans-serif;
+    }
+    .label.label-date {
+      flex: 1 1 calc(29% - 16px)
     }
   }
 }
