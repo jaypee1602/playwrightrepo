@@ -55,13 +55,13 @@
                       [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue()?.toFixed(2) < 0,
                                  'zero-amount': totalBankAccountsProfitOrLossValue() === 0}">
                   {{Number(totalBankAccountsProfitOrLossValue()?.toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
-                  ({{totalBankAccountsProfitOrLossPercentage()?.toFixed(0)}}%)</span>
+                  ({{totalBankAccountsProfitOrLossPercentage()}}%)</span>
                 <span class="profit-loss"
                       *ngIf="activeTab"
                       [ngClass]="{'negative-amount': stockDataForSecurity()?.metadata?.priceGain.toFixed(2) < 0,
                                  'zero-amount': stockDataForSecurity()?.metadata?.priceGain === 0}">
                   {{Number(stockDataForSecurity()?.metadata?.priceGain?.toFixed(2)) | localizedCurrency: stockDataForSecurity()?.metadata?.currency}}
-                  ({{stockDataForSecurity()?.metadata?.priceGainPercentage?.toFixed(0)}}%)</span>11
+                  ({{stockDataForSecurity()?.metadata?.priceGainPercentage?.toFixed(0)}}%)</span>
               </div>
             </div>
             }

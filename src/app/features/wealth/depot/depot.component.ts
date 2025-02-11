@@ -94,8 +94,7 @@ export class DepotComponent implements OnInit {
   });
 
   totalBankAccountsProfitOrLossPercentage = computed(() => {
-    console.warn(this.depots());
-    return this.totalBankAccountsProfitOrLossValue() / this.totalDepotsAmount();
+    return Number((this.totalBankAccountsProfitOrLossValue() / this.totalDepotsAmount()) * 100).toFixed(0);
   });
 
   protected readonly chart_colors = CHART_COLORS;
