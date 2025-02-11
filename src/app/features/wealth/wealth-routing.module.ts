@@ -20,6 +20,7 @@ const routes: Routes = [
       {
         path: routesList.depot,
         loadComponent: () => import('./depot/depot.component').then((m) => m.DepotComponent),
+        data: { titleKey: 'navigation.depot' },
       },
     ],
   },
