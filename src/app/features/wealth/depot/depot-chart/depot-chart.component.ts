@@ -98,6 +98,7 @@ export class DepotChartComponent implements OnInit {
   }
 
   setChart() {
+    const currency = this.selectedDepot() ? this.metaData()?.currency : this.depots()[0].currency;
     this.lineChartOptions = {
       ...DEPOT_CHART_OPTIONS,
       plugins: {
@@ -109,10 +110,7 @@ export class DepotChartComponent implements OnInit {
               return this.localizedDatePipe.transform(context.parsed.x.toString());
             },
             title: (tooltipItems) => {
-              return this.localizedCurrencyPipe.transform(
-                tooltipItems[0].parsed.y,
-                this.metaData()?.currency,
-              );
+              return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y, currency);
             },
           },
         },
@@ -124,7 +122,7 @@ export class DepotChartComponent implements OnInit {
           ticks: {
             ...DEPOT_CHART_OPTIONS.scales.y.ticks,
             callback: (value) => {
-              return this.localizedCurrencyPipe.transform(Number(value), this.metaData()?.currency);
+              return this.localizedCurrencyPipe.transform(Number(value), currency);
             },
           },
         },

@@ -201,11 +201,12 @@ export class DepotComponent implements OnInit {
       )
       .subscribe((res) => {
         if (res) {
-          this.securities.update(() => res.map((x) => x.node));
-          this.selectedSecurity.update(() => res[0]?.node);
           if (res.length === 0) {
             this.stocksAreEmpty = true;
           }
+          this.securities.update(() => res.map((x) => x.node));
+          this.selectedSecurity.update(() => res[0]?.node);
+          this.stocksAreEmpty = false;
           if (res[0]?.node.isin && selectByDefault) {
             this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
           }
