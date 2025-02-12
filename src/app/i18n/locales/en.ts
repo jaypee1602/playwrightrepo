@@ -1178,7 +1178,7 @@ finances, and accounting straight away.`,
       allAccounts: 'All accounts',
       currentValue: 'Current Value',
       change: 'Change',
-      marketValueOfDepot: 'Market value of depot',
+      marketValueOfDepot: 'Market value of securities account',
       emptyTitle: 'Welcome to your securities account overview!',
       emptyText:
         '        You have not yet imported a securities account. To import\n' +
