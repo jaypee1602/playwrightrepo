@@ -28,7 +28,7 @@
             (selectSecurity)="onSelectSecurity($event)">
             </do-depot-sidebar>
           </div>
-            @if (!this.stocksAreEmpty) {
+            @if (!stocksAreEmpty) {
 
           <div class="depot-chart-container">
             <h1  *ngIf="activeTab" class="active-tab-header">{{selectedSecurity()?.name}}</h1>
@@ -40,7 +40,7 @@
             }
 
              <!-- when is active depot and stocks exist-->
-            @if(!(this.activeTab && !existStockChart)) {
+            @if(!(activeTab && !existStockChart)) {
             <div class="depot-chart-header">
               <div>
                 @if (activeTab) {

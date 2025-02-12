@@ -44,7 +44,8 @@ function translateThisLabel(label) {
 }
 
 export enum GraphqlIntervalToChart {
-  DAYS_10 = 'day',
+  DAYS_10 = 'week',
+  // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   MONTHS_1 = 'week',
   MONTHS_3 = 'month',
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
@@ -93,7 +94,7 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
 };
 
 export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
-  responsive: false,
+  responsive: true,
   maintainAspectRatio: false,
   locale: 'en-US',
   interaction: {
@@ -105,13 +106,14 @@ export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
       type: 'time',
       time: {
         parser: 'yyyy-MM-dd',
-        unit: 'day',
+        unit: 'week',
         displayFormats: {
           day: 'dd',
           month: 'MMM',
         },
       },
       ticks: {
+        source: 'data',
         display: true,
         font: {
           size: 10,
