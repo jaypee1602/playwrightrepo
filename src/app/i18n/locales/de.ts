@@ -1190,6 +1190,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       generalTab: 'Portfolioübersicht',
       allDepots: 'Alle Depots',
       allPositions: 'Alle Positionen',
+      noPositions: 'Keine Positionen',
       totalValueGeneral: 'Marktwert aller Depots',
       totalValueTabs: 'Marktwert des Depots',
       allAccounts: 'Gesamtwert',
@@ -1225,6 +1226,14 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte <br>' +
         ' kontaktieren Sie  <a href="mailto:service@do24.eu?subject=Aktuelle Börsendaten nicht verfügbar">service@do24.eu</a>, ' +
         'damit wir das Problem für Sie lösen können.',
+      emptyStock: {
+        title: 'Keine Wertpapiere in diesem Depot',
+        description:
+          'Es sieht so aus, als ob sich derzeit keine Wertpapiere in diesem Depot befinden. ' +
+          'Sobald Sie Wertpapiere über Ihren Depot-Anbieter erwerben, werden sie automatisch hier angezeigt.\n' +
+          'Falls Sie bereits Wertpapiere in diesem Depot besitzen und diese hier nicht angezeigt werden, ' +
+          'kontaktieren Sie bitte unseren Support.',
+      },
     },
   },
   actions: {
