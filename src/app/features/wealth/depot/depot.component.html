@@ -22,11 +22,14 @@
             <do-depot-sidebar [isDepot]="activeTab !== undefined"
                               [depots]="depots()"
                               [selectedSecurity]="selectedSecurity()"
+                              [stocksAreEmpty]="stocksAreEmpty"
                               [selectedDepot]="selectedDepot()"
                               [securities]="securities()"
             (selectSecurity)="onSelectSecurity($event)">
             </do-depot-sidebar>
           </div>
+            @if (!this.stocksAreEmpty) {
+
           <div class="depot-chart-container">
             <h1  *ngIf="activeTab" class="active-tab-header">{{selectedSecurity()?.name}}</h1>
             <h1  *ngIf="!activeTab"translate>views.depot.totalValueGeneral</h1>
@@ -37,7 +40,7 @@
             }
 
              <!-- when is active depot and stocks exist-->
-            @if(!(this.activeTab && !existStock)) {
+            @if(!(this.activeTab && !existStockChart)) {
             <div class="depot-chart-header">
               <div>
                 @if (activeTab) {
@@ -65,7 +68,7 @@
               </div>
             </div>
             }
-              @if (activeTab && existStock) {
+              @if (activeTab && existStockChart) {
             <div class="dates">
               {{stockDataForSecurity()?.metadata?.exchange}} -
               {{lastStockData()?.datetime | localizedDate }}
@@ -73,7 +76,7 @@
             </div>
             }
             <!-- if empty stock tabs-->
-            @if (activeTab && !existStock) {
+            @if (activeTab && !existStockChart) {
               <div class="empty-stock">
                 <h1 translate>views.depot.stockDataIsUnavailableTitle</h1>
                 <div class="empty-description">
@@ -97,6 +100,15 @@
               <do-depot-detail-information [selectedSecurity]="selectedSecurity()"></do-depot-detail-information>
             }
           </div>
+            } @else {
+                <div class="empty-stock-container">
+                    <img [src]="'assets/images/depot/empty-stock.png'" alt="empty stock">
+                    <h1 translate>views.depot.emptyStock.title</h1>
+                    <p translate>views.depot.emptyStock.description</p>
+                    <a href="mailto:service@do24.eu?subject={{'views.depot.stockDataIsUnavailableTitle' | translate}}"
+                       translate>actions.contactSupport</a>
+                </div>
+            }
         </div>
       </div>
     </div>

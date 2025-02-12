@@ -25,6 +25,8 @@ export class DepotSidebarComponent {
 
   selectedSecurity = input<Securities>(null);
 
+  stocksAreEmpty = input<boolean>(false);
+
   selectedDepot = input<BankAccountsType>(null);
 
   selectSecurity = output<Securities>();
