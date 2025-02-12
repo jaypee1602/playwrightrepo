@@ -37,9 +37,15 @@
       </div>
   </div>
   <div class="by-the-bank">
+    @if(!this.stocksAreEmpty()) {
     <i class="mi-circle-information"></i> <span translate>views.depot.byTheBank</span>
+    }
   </div>
-  <h1 class="depot-header" translate>views.depot.allPositions</h1>
+  @if (this.stocksAreEmpty()) {
+    <h1 class="depot-header" translate>views.depot.noPositions</h1>
+  } @else {
+    <h1 class="depot-header" translate>views.depot.allPositions</h1>
+  }
 
 <ul class="depot-list">
   @for (securities of securities(); track securities.id) {
