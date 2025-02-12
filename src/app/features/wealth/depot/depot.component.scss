@@ -123,7 +123,7 @@
           }
         }
         .profit-loss.zero-amount {
-          color: #0077ff;
+          color: #0064E0;
           &:before {
             content: '';
           }
@@ -173,7 +173,7 @@
 ::ng-deep.by-the-bank {
   display: inline-block;
   padding: 0 11px;
-  color: #97a6a6;
+  color: #657373;
   font-size: 12px;
   span {
     margin-left: 4px;

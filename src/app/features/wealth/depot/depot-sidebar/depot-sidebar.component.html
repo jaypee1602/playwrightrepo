@@ -6,9 +6,11 @@
     <div class="li-wrapper">
     <div>
       <div class="circle" [style.background-color]="chart_colors[i]"></div>
-      <span class="depot-name">{{depot.aliasName || depot.name}}</span>
-      <span class="depot-amount">{{depot.balance | localizedCurrency: depot.currency}}</span>
+      <span class="depot-name">{{(depot.aliasName || depot.name) | truncate :  40}}</span>
     </div>
+      <div>
+        <span class="depot-amount">{{depot.balance | localizedCurrency: depot.currency}}</span>
+      </div>
     <div class="depot-amounts">
       <span [ngClass]="{'negative-amount': depot.changes.changesValue < 0,
                             'zero-amount': depot.changes.changesValue === 0}">
@@ -24,6 +26,7 @@
 }
 @if (isDepot()) {
   <div class="depots-header">
+      <h1 class="depot-name">{{selectedDepot()?.aliasName || selectedDepot()?.name}}</h1>
       <h2 class="balance-label" translate>views.depot.marketValueOfDepot</h2>
       <h1 class="balance-value">{{selectedDepot().balance | localizedCurrency: selectedDepot().currency}}</h1>
     <div class="depot-change ">
@@ -37,11 +40,11 @@
       </div>
   </div>
   <div class="by-the-bank">
-    @if(!this.stocksAreEmpty()) {
+    @if(!stocksAreEmpty()) {
     <i class="mi-circle-information"></i> <span translate>views.depot.byTheBank</span>
     }
   </div>
-  @if (this.stocksAreEmpty()) {
+  @if (stocksAreEmpty()) {
     <h1 class="depot-header" translate>views.depot.noPositions</h1>
   } @else {
     <h1 class="depot-header" translate>views.depot.allPositions</h1>
@@ -52,10 +55,12 @@
     <li (click)="selectSecurity.emit(securities)">
       <div class="li-wrapper hover-effect" [ngClass]="{selected: selectedSecurity() === securities}">
       <div>
-        <span class="depot-name">{{securities.name | truncate:30}}</span>
-        <span class="depot-amount">{{securities.marketValue | localizedCurrency: securities.quoteCurrency}}</span>
+        <span class="depot-name">{{securities.name | truncate:40}}</span>
       </div>
-      <div class="depot-amounts">
+        <div>
+          <span class="depot-amount">{{securities.marketValue | localizedCurrency: securities.quoteCurrency}}</span>
+        </div>
+      <div class="depot-amounts securities">
         <p>{{securities.quantityNominal}} Stk &nbsp;
           {{securities.quote | localizedCurrency: securities.quoteCurrency}}</p>
         <span [ngClass]="{'negative-amount': securities.profitOrLossValue < 0,
