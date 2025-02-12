@@ -26,7 +26,47 @@
     padding-right: 16px;
   }
 
-  .depot-chart-container:before {
+  .empty-stock-container{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+    position: relative;
+    width: calc(100% - 410px);
+    padding: 48px;
+    margin-left: 16px;
+    img {
+      width: 306px;
+      margin: auto;
+    }
+    h1 {
+      color: #022624;
+      text-align: center;
+      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-size: 28px;
+      line-height: 32px;
+      letter-spacing: 0.2px;
+    }
+    p {
+      color: #364040;
+      text-align: center;
+      font-family: "EuclidSquareLightWebS", sans-serif;
+      font-size: 20px;
+      line-height: 28px;
+      letter-spacing: 0.1px;
+      max-width: 785px;
+      margin: auto;
+    }
+    a {
+      color: #04403D;
+      text-align: center;
+      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-size: 14px;
+      line-height: 40px;
+      letter-spacing: 0.1px;
+    }
+  }
+  .depot-chart-container:before, .empty-stock-container:before {
     content: '';
     position: absolute;
     top: 0;

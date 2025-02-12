@@ -49,9 +49,11 @@ export class DepotComponent implements OnInit {
 
   activeTab = undefined;
 
-  existStock = true;
+  existStockChart = true;
 
   chartLoader = true;
+
+  stocksAreEmpty = false;
 
   depots = signal<BankAccountsType[]>([]);
 
@@ -136,7 +138,7 @@ export class DepotComponent implements OnInit {
       })
       .subscribe((data: { stockDataForSecurities: StockDataForSecurity }) => {
         if (data === null) {
-          this.existStock = false;
+          this.existStockChart = false;
         }
         if (data) {
           this.chartLoader = false;
@@ -173,7 +175,7 @@ export class DepotComponent implements OnInit {
     this.chartLoader = true;
     if (param) {
       this.stockDataForSecurity.update(() => undefined);
-      this.existStock = true;
+      this.existStockChart = true;
     }
     const queryParams: Params = { tab: param };
 
@@ -198,10 +200,15 @@ export class DepotComponent implements OnInit {
         interval,
       )
       .subscribe((res) => {
-        this.securities.update(() => res.map((x) => x.node));
-        this.selectedSecurity.update(() => res[0]?.node);
-        if (res[0]?.node.isin && selectByDefault) {
-          this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
+        if (res) {
+          this.securities.update(() => res.map((x) => x.node));
+          this.selectedSecurity.update(() => res[0]?.node);
+          if (res.length === 0) {
+            this.stocksAreEmpty = true;
+          }
+          if (res[0]?.node.isin && selectByDefault) {
+            this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
+          }
         }
       });
   }

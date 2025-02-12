@@ -38,7 +38,7 @@ export class SecuritiesGraphqlService {
           interval,
         },
       })
-      .valueChanges.pipe(map((result) => result.data?.securities?.edges || []));
+      .valueChanges.pipe(map((result) => result.data?.securities?.edges));
   }
 
   public bankAccountHistoryChart(params: BankAccountHistoryAggregationInput): Observable<DepotChartType[]> {
