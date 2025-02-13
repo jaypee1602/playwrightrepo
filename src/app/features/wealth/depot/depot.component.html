@@ -22,11 +22,14 @@
             <do-depot-sidebar [isDepot]="activeTab !== undefined"
                               [depots]="depots()"
                               [selectedSecurity]="selectedSecurity()"
+                              [stocksAreEmpty]="stocksAreEmpty"
                               [selectedDepot]="selectedDepot()"
                               [securities]="securities()"
             (selectSecurity)="onSelectSecurity($event)">
             </do-depot-sidebar>
           </div>
+            @if (!stocksAreEmpty) {
+
           <div class="depot-chart-container">
             <h1  *ngIf="activeTab" class="active-tab-header">{{selectedSecurity()?.name}}</h1>
             <h1  *ngIf="!activeTab"translate>views.depot.totalValueGeneral</h1>
@@ -37,7 +40,7 @@
             }
 
              <!-- when is active depot and stocks exist-->
-            @if(!(this.activeTab && !existStock)) {
+            @if(!(activeTab && !existStockChart)) {
             <div class="depot-chart-header">
               <div>
                 @if (activeTab) {
@@ -55,7 +58,7 @@
                       [ngClass]="{'negative-amount': totalBankAccountsProfitOrLossValue()?.toFixed(2) < 0,
                                  'zero-amount': totalBankAccountsProfitOrLossValue() === 0}">
                   {{Number(totalBankAccountsProfitOrLossValue()?.toFixed(2)) | localizedCurrency: depots()[0]?.currency}}
-                  ({{totalBankAccountsProfitOrLossPercentage()?.toFixed(0)}}%)</span>
+                  ({{totalBankAccountsProfitOrLossPercentage()}}%)</span>
                 <span class="profit-loss"
                       *ngIf="activeTab"
                       [ngClass]="{'negative-amount': stockDataForSecurity()?.metadata?.priceGain.toFixed(2) < 0,
@@ -65,7 +68,7 @@
               </div>
             </div>
             }
-              @if (activeTab && existStock) {
+              @if (activeTab && existStockChart) {
             <div class="dates">
               {{stockDataForSecurity()?.metadata?.exchange}} -
               {{lastStockData()?.datetime | localizedDate }}
@@ -73,7 +76,7 @@
             </div>
             }
             <!-- if empty stock tabs-->
-            @if (activeTab && !existStock) {
+            @if (activeTab && !existStockChart) {
               <div class="empty-stock">
                 <h1 translate>views.depot.stockDataIsUnavailableTitle</h1>
                 <div class="empty-description">
@@ -85,9 +88,11 @@
             } @else {
               <mat-spinner [diameter]="40" class="chart-loader"
                            [hidden]="!chartLoader"></mat-spinner>
-              <do-depot-chart [selectedDepot]="activeTab"
+              <do-depot-chart class="do-depot-chart"
+                              [selectedDepot]="activeTab"
                               [depots]="depots()"
                               [stockChart]="stockDataForSecurity()?.values"
+                              [metaData]="stockDataForSecurity()?.metadata"
                               [bankAccountsChart]="bankAccountsChart()"
                               (onChangePeriod)="onChangePeriod($event)"></do-depot-chart>
             }
@@ -95,6 +100,15 @@
               <do-depot-detail-information [selectedSecurity]="selectedSecurity()"></do-depot-detail-information>
             }
           </div>
+            } @else {
+                <div class="empty-stock-container">
+                    <img [src]="'assets/images/depot/empty-stock.png'" alt="empty stock">
+                    <h1 translate>views.depot.emptyStock.title</h1>
+                    <p translate>views.depot.emptyStock.description</p>
+                    <a href="mailto:service@do24.eu?subject={{'views.depot.stockDataIsUnavailableTitle' | translate}}"
+                       translate>actions.contactSupport</a>
+                </div>
+            }
         </div>
       </div>
     </div>

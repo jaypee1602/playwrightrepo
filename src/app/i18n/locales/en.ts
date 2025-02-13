@@ -1172,12 +1172,13 @@ finances, and accounting straight away.`,
       generalTab: 'Portfolio overview',
       allDepots: 'All securities accounts',
       allPositions: 'All items',
+      noPositions: 'No positions',
       totalValueGeneral: 'Market value of all depots',
       totalValueTabs: 'Market value of depot',
       allAccounts: 'All accounts',
       currentValue: 'Current Value',
       change: 'Change',
-      marketValueOfDepot: 'Market value of depot',
+      marketValueOfDepot: 'Market value of securities account',
       emptyTitle: 'Welcome to your securities account overview!',
       emptyText:
         '        You have not yet imported a securities account. To import\n' +
@@ -1207,6 +1208,13 @@ finances, and accounting straight away.`,
         'Unfortunately, we do not have live stock data available for this position at the moment. <br>' +
         ' Please contact <a href="mailto:service@do24.eu?subject=Live Stock Data Unavailable">service@do24.eu</a>' +
         ' so we can resolve this issue for you.',
+      emptyStock: {
+        title: 'No securities in this depot',
+        description:
+          'It looks like there are currently no securities in this portfolio. ' +
+          'Once you purchase securities through your portfolio provider, they will automatically appear here.\n' +
+          'If you already own securities in this portfolio and they are not displayed here, please contact our support team.',
+      },
     },
   },
   actions: {

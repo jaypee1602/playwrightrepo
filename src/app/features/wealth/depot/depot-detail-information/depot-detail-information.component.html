@@ -17,20 +17,32 @@
     }">
     {{ (selectedSecurity()?.profitOrLossPercentage * 100)?.toFixed(0) }}%</span>
   <div class="detail-container">
-    <div class="label" translate>views.depot.purchaseQuantity</div>
-    <div>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</div>
-    <div class="label" translate>views.depot.purchasePrice</div>
-    <div>{{ selectedSecurity()?.entryQuote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</div>
-    <div class="label" translate>views.depot.purchaseValue</div>
-    <div>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</div>
-    <div class="label" translate>views.depot.change</div>
-    <div
-      [ngClass]="{
+    <div class="label" translate>views.depot.purchaseQuantity
+    <span>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</span>
+    </div>
+    <div></div>
+    <div class="label" translate>views.depot.purchasePrice
+    <span>{{ selectedSecurity()?.entryQuote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</span>
+    </div>
+    <div></div>
+
+    <div class="label" translate>views.depot.purchaseValue
+    <span>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</span>
+    </div>
+        <div></div>
+    <div class="label" translate>views.depot.change
+      <span
+        [ngClass]="{
       'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
       'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
       'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
-    }"> {{ selectedSecurity()?.profitOrLossValue | localizedCurrency: selectedSecurity()?.marketValueCurrency}}</div>
-    <div class="label flex-date" translate>views.depot.dateOfLastTransaction</div>
-    <div>{{selectedSecurity()?.quoteDate | localizedDate}}</div>
+    }"> {{ selectedSecurity()?.profitOrLossValue | localizedCurrency: selectedSecurity()?.marketValueCurrency}}</span>
+    </div>
+    <div></div>
+    <div class="label label-date" translate>views.depot.dateOfLastTransaction
+    <span>{{selectedSecurity()?.quoteDate | localizedDate}}</span>
+    </div>
+    <div></div>
+    <div class="label"></div>
   </div>
 </div>

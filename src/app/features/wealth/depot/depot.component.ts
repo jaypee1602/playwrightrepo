@@ -49,9 +49,11 @@ export class DepotComponent implements OnInit {
 
   activeTab = undefined;
 
-  existStock = true;
+  existStockChart = true;
 
   chartLoader = true;
+
+  stocksAreEmpty = false;
 
   depots = signal<BankAccountsType[]>([]);
 
@@ -94,11 +96,7 @@ export class DepotComponent implements OnInit {
   });
 
   totalBankAccountsProfitOrLossPercentage = computed(() => {
-    return (
-      this.depots().reduce((acc, value) => {
-        return acc + value.changes.changesPercentage;
-      }, 0) * 100
-    );
+    return Number((this.totalBankAccountsProfitOrLossValue() / this.totalDepotsAmount()) * 100).toFixed(0);
   });
 
   protected readonly chart_colors = CHART_COLORS;
@@ -140,7 +138,7 @@ export class DepotComponent implements OnInit {
       })
       .subscribe((data: { stockDataForSecurities: StockDataForSecurity }) => {
         if (data === null) {
-          this.existStock = false;
+          this.existStockChart = false;
         }
         if (data) {
           this.chartLoader = false;
@@ -177,7 +175,7 @@ export class DepotComponent implements OnInit {
     this.chartLoader = true;
     if (param) {
       this.stockDataForSecurity.update(() => undefined);
-      this.existStock = true;
+      this.existStockChart = true;
     }
     const queryParams: Params = { tab: param };
 
@@ -202,10 +200,13 @@ export class DepotComponent implements OnInit {
         interval,
       )
       .subscribe((res) => {
-        this.securities.update(() => res.map((x) => x.node));
-        this.selectedSecurity.update(() => res[0]?.node);
-        if (res[0]?.node.isin && selectByDefault) {
-          this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
+        if (res) {
+          this.stocksAreEmpty = res.length === 0;
+          this.securities.update(() => res.map((x) => x.node));
+          this.selectedSecurity.update(() => res[0]?.node);
+          if (res[0]?.node.isin && selectByDefault) {
+            this.getSecuritiesChart(Number(this.activeTab), this.interval, res[0]?.node.isin);
+          }
         }
       });
   }
