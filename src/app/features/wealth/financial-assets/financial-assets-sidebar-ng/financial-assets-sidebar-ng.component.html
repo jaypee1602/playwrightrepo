@@ -41,11 +41,13 @@
                         actions.cancel
                     </button>
                     @if (createAssetMode()) {
-                    <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" data-cy="button_continue-asset" (click)="createAssetStartEntry()" translate>
+                    <button [disabled]="!selectedAssetType()" class="ng18-button btn--primary medium" data-cy="button_continue-asset"
+                            (click)="createAssetStartEntry()" translate>
                         actions.continue
                     </button>
                 } @else {
-                    <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" data-cy="button_continue-asset" (click)="incrementStep()" translate>
+                    <button [disabled]="!computedAssetType()" class="ng18-button btn--primary medium" data-cy="button_continue-asset"
+                            (click)="incrementStep()" translate>
                         actions.continue
                     </button>
                 }
