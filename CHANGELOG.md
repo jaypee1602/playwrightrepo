@@ -18,6 +18,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
  - fix: depot page fixes && upgrades
 
+### Added
+- feat: cypress 
+
 ## [3.53.0] - 2025-02-06
 ### Added
 - FE - Navigation: Introduce 'Vermögen' tab [WEB-1214]
