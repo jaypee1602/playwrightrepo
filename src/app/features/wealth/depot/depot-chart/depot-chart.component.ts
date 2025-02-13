@@ -1,10 +1,11 @@
-import { Component, input, OnInit, ViewChild, effect, output } from '@angular/core';
+import { Component, effect, input, OnInit, output, ViewChild } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { ChartConfiguration, ChartOptions } from 'chart.js';
 import {
   CHART_COLORS,
   DEPOT_CHART_OPTIONS,
   GraphqlIntervalToChart,
+  translateThisLabel,
 } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
 import {
@@ -128,6 +129,7 @@ export class DepotChartComponent implements OnInit {
         },
       },
     };
+    this.formatDatesXAxis(GraphqlIntervalToChart[this.activePeriod]);
 
     if (!this.selectedDepot()) {
       // general chart
@@ -185,9 +187,19 @@ export class DepotChartComponent implements OnInit {
     this.changeTimeUnit(this.lineChartOptions, GraphqlIntervalToChart[period]);
   }
 
-  changeTimeUnit(lineChartOptions, unit: GraphqlIntervalToChart) {
+  changeTimeUnit(lineChartOptions, interval: GraphqlIntervalToChart) {
     const updatedOptions = { ...lineChartOptions };
-    updatedOptions.scales.x.time.unit = unit;
+    updatedOptions.scales.x.time.unit = interval;
     return updatedOptions;
+  }
+
+  formatDatesXAxis(interval: GraphqlIntervalToChart) {
+    const lang = localStorage.getItem('language');
+    this.lineChartOptions.scales.x.ticks.callback = (item) => {
+      if (interval === GraphqlIntervalToChart.DAYS_10) {
+        return this.localizedDatePipe.transform(new Date(item).toISOString());
+      }
+      return lang === 'de' ? translateThisLabel(item) : item;
+    };
   }
 }
