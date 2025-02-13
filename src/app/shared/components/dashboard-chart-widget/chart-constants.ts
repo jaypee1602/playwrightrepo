@@ -1,7 +1,6 @@
 import { ChartOptions } from 'chart.js';
 
 export const CHART_COLORS = ['#8FCCB9', '#80A8FF', '#C680FF', '#FE7FB0', '#FF8080', '#FFAC80', '#FFD780'];
-const lang = localStorage.getItem('language');
 function translateMonth(month: string) {
   let result = month;
   switch (month) {
@@ -35,7 +34,7 @@ function translateMonth(month: string) {
   return result;
 }
 
-function translateThisLabel(label) {
+export function translateThisLabel(label) {
   const month = label.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g);
   if (!month) return label;
   const translation = translateMonth(month[0]);
@@ -117,9 +116,6 @@ export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
         display: true,
         font: {
           size: 10,
-        },
-        callback(label) {
-          return lang === 'de' ? translateThisLabel(label) : label;
         },
       },
       grid: {
