@@ -1,7 +1,6 @@
 import { ChartOptions } from 'chart.js';
 
 export const CHART_COLORS = ['#8FCCB9', '#80A8FF', '#C680FF', '#FE7FB0', '#FF8080', '#FFAC80', '#FFD780'];
-const lang = localStorage.getItem('language');
 function translateMonth(month: string) {
   let result = month;
   switch (month) {
@@ -35,7 +34,7 @@ function translateMonth(month: string) {
   return result;
 }
 
-function translateThisLabel(label) {
+export function translateThisLabel(label) {
   const month = label.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g);
   if (!month) return label;
   const translation = translateMonth(month[0]);
@@ -44,7 +43,8 @@ function translateThisLabel(label) {
 }
 
 export enum GraphqlIntervalToChart {
-  DAYS_10 = 'day',
+  DAYS_10 = 'week',
+  // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   MONTHS_1 = 'week',
   MONTHS_3 = 'month',
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
@@ -92,8 +92,8 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   },
 };
 
-export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
-  responsive: false,
+export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
+  responsive: true,
   maintainAspectRatio: false,
   locale: 'en-US',
   interaction: {
@@ -105,19 +105,17 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       type: 'time',
       time: {
         parser: 'yyyy-MM-dd',
-        unit: 'day',
+        unit: 'week',
         displayFormats: {
           day: 'dd',
           month: 'MMM',
         },
       },
       ticks: {
+        source: 'data',
         display: true,
         font: {
           size: 10,
-        },
-        callback(label) {
-          return lang === 'de' ? translateThisLabel(label) : label;
         },
       },
       grid: {
@@ -129,9 +127,6 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       beginAtZero: false,
       ticks: {
         display: true,
-        callback(value, index, values) {
-          return `${value} €`;
-        },
       },
       position: 'right',
       grid: {
@@ -172,9 +167,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
 };
 
 export const ALL_DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
+  ...DEPOT_CHART_OPTIONS,
   elements: {
-    ...GENERAL_TIMELINE_CHART_OPTIONS.elements,
+    ...DEPOT_CHART_OPTIONS.elements,
     plugins: {
       tooltip: {},
       legend: {
@@ -182,8 +177,4 @@ export const ALL_DEPOT_CHART = {
       },
     },
   },
-};
-
-export const DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
 };
