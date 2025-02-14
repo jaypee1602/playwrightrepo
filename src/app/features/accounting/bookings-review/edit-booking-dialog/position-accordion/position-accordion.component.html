@@ -54,7 +54,13 @@
                       review.emit(paymentInstance?.journalEntries || [editBookingDialogData?.journalEntry]);
                       $event.stopPropagation()
                     " [disabled]="journalEntry?.status === 'EXPORTED'">
-                    {{ journalEntry?.status === 'CREATED' ? 'Review' : 'Reviewed' }}
+                    <span translate>
+                      {{
+                      journalEntry?.status === 'CREATED'
+                      ? 'views.bookingReview.review'
+                      : 'views.bookingReview.reviewed'
+                      }}
+                    </span>
                   </button>
                 </div>
               </div>
