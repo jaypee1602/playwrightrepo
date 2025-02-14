@@ -109,12 +109,12 @@
         >
           <tr *ngFor="let journalEntry of element">
             <th>
-              {{ journalEntry?.preliminaryVatReturnDate | date : 'MMMM y' }}
+              {{ journalEntry?.preliminaryVatReturnDate | localizedDate : 'MMMM y' }}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ element?.preliminaryVatReturnDate | date : 'MMMM y' }}
+          {{ element?.preliminaryVatReturnDate | localizedDate : 'MMMM y' }}
         </ng-container>
       </td>
     </ng-container>
