@@ -181,8 +181,6 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
       'konto_name',
       'gegenKonto',
       'gegenKonto_name',
-      'invoiceNumber',
-      'created',
       'serviceDateStart',
       'preliminaryVatReturnDate',
       'costCenter',
