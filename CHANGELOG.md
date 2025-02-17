@@ -15,8 +15,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## [3.54.1] - 2025-02-17
-### Added
+### Fixed
 - FE - Unit Page: Only send date (not UTC time) with 'Buchhaltung beginnen ab' Input [WEB-1256]
+- fix: booking review: table displays UStVA dates in English [WEB-166]
+- review: remove document number and date columns from list [WEB-1248]
+- review: review button sometimes localized as 'review' and sometimes in 'prüfung' in German localization [WEB-1249]
+- FE - Review: We don't show all available reviews, year switcher not working as expected [WEB-1217]
 
 
 ## [3.54.0] - 2025-02-13

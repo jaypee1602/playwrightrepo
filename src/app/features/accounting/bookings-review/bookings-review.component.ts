@@ -130,7 +130,7 @@ export class BookingsReviewComponent implements OnInit {
 
   public onFilterStatus(statuses: string[], refObjectId: number): void {
     this.filterStatus = statuses;
-    this.getMonths(this.selectedYear);
+    this.getYears(true);
   }
 
   public onReview(journalEntries: JournalEntry[]): void {
