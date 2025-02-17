@@ -22,8 +22,8 @@
       </do-date-types>
         <do-year-slider
           [activeYear]="selectedYear"
-          [isPrevBtnDisabled]="this.YearsDropDown[0] === selectedYear"
-          [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] === selectedYear"
+          [isPrevBtnDisabled]="this.YearsDropDown[0] >= selectedYear"
+          [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] <= selectedYear"
           (changeYear)="onChangeYear($event)">
         </do-year-slider>
       </div>
