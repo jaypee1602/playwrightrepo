@@ -1,19 +1,20 @@
-import { TranslateService } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-import { Store } from '@ngrx/store';
-import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights, State } from '@app/shared/models';
-import { UserService, RefObjectService, ConfirmDialogService } from '@app/shared/services/local';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { getMyUserRights, MyUserRightsLoad } from '@app/store/my-user';
-import Debounce from 'debounce-decorator';
-import { delay, distinctUntilChanged, tap } from 'rxjs/operators';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { DATE_FORMATS } from '@app/shared/constants';
-import isEqual from 'lodash/isEqual';
-import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
+import { DATE_FORMATS } from '@app/shared/constants';
+import { NodeTypeIds, RefObject, RefObjectsChart, State, User, UserRights } from '@app/shared/models';
+import { ConfirmDialogService, RefObjectService, UserService } from '@app/shared/services/local';
+import { getMyUserRights, MyUserRightsLoad } from '@app/store/my-user';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { TranslateService } from '@ngx-translate/core';
+import Debounce from 'debounce-decorator';
+import isEqual from 'lodash/isEqual';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { delay, distinctUntilChanged, tap } from 'rxjs/operators';
 import { RefObjectDistributionComponent } from './refObject-distribution/ref-object-distribution.component';
 
 @UntilDestroy()
@@ -77,6 +78,7 @@ export class RefObjectsComponent implements OnInit {
     private translateService: TranslateService,
     private readonly userService: UserService,
     private dialog: MatDialog,
+    private datePipe: DatePipe,
   ) {
     this.formGroup = this.fb.group({
       refObjects: this.fb.array([]),
@@ -258,6 +260,19 @@ export class RefObjectsComponent implements OnInit {
     this.getRefObjectFormGroup(index).controls.name.updateValueAndValidity();
   }
 
+  private getDateFormattedRefObjects(): RefObject[] {
+    return this.refObjectsForSave.map((refObject) => {
+      const accountingBeginsAtDate = this.datePipe.transform(
+        new Date(refObject.accountingBeginsAtDate),
+        'yyyy-MM-dd',
+      );
+      return {
+        ...refObject,
+        accountingBeginsAtDate,
+      };
+    });
+  }
+
   saveRefObjects(): void {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
@@ -267,8 +282,10 @@ export class RefObjectsComponent implements OnInit {
       return newItem;
     });
 
+    const formatRefObjects = this.getDateFormattedRefObjects();
+
     this.refObjectService
-      .saveBatchRefObjects(this.refObjectsForSave)
+      .saveBatchRefObjects(formatRefObjects)
       .pipe(untilDestroyed(this))
       .subscribe({
         next: (refObjects) => {
