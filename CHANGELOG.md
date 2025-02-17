@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.54.1] - 2025-02-17
+### Added
+- FE - Unit Page: Only send date (not UTC time) with 'Buchhaltung beginnen ab' Input [WEB-1256]
+
+
 ## [3.54.0] - 2025-02-13
 ### Fixed
  - fix: depot page fixes && upgrades
