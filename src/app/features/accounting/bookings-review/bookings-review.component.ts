@@ -1,32 +1,37 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { debounceTime, merge } from 'rxjs';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import {
-  JournalEntry,
-  JournalEntryStatus,
-  DateTypes,
-  JournalEntrySourceType,
-  Paging,
-  DateTypesGraphQL,
-  PaymentInstanceStatusString,
-  BookingReviewFilterStatus,
-} from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
+import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
+import {
+  BookingReviewFilterStatus,
+  CostCenter,
+  DateTypes,
+  DateTypesGraphQL,
+  JournalEntry,
+  JournalEntrySourceType,
+  JournalEntryStatus,
+  Paging,
+  PaymentInstanceStatusString,
+  State,
+} from '@app/shared/models';
 import {
   InfoUnitFacadeService,
   JournalEntryFacadeService,
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { UtilsService } from '@app/shared/services/local';
-import { Actions, ofType } from '@ngrx/effects';
-import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
-import * as journalEntryactions from '@app/store/entities/journalEntries/journalEntries.actions';
 import { JournalEntriesGraphqlService } from '@app/shared/services/graphql/journal-entries.graphql.service';
-import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-types';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { UtilsService } from '@app/shared/services/local';
+import { EntityActions } from '@app/store/entities';
+import { getCostCenters1All } from '@app/store/entities/costCenters';
+import * as journalEntryactions from '@app/store/entities/journalEntries/journalEntries.actions';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
+import { debounceTime, merge } from 'rxjs';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
 
@@ -67,6 +72,8 @@ export class BookingsReviewComponent implements OnInit {
 
   public filterStatus: string[] = ['CREATED'];
 
+  public costCenters1: CostCenter[];
+
   public paramDate = {
     [FilterNames.fromDate]: null,
     [FilterNames.toDate]: null,
@@ -79,6 +86,7 @@ export class BookingsReviewComponent implements OnInit {
   private clickedReview = false;
 
   constructor(
+    private store: Store<State>,
     private dialog: MatDialog,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
@@ -93,12 +101,14 @@ export class BookingsReviewComponent implements OnInit {
     this.actions$.pipe(ofType(paymentActions.UpdateScheduledPaymentInstanceSuccess)).subscribe(() => {
       this.getMonths(this.selectedYear, true);
     });
+
     this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
       if (!this.clickedReview) {
         this.getYears(true);
         this.clickedReview = false;
       }
     });
+
     merge(
       this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
       this.actions$.pipe(ofType(paymentActions.DeletePaymentInstanceJournalEntrySuccess)),
@@ -109,11 +119,31 @@ export class BookingsReviewComponent implements OnInit {
       .subscribe(() => {
         this.getMonths(this.selectedYear, true);
       });
+
+    // Listen to cost centers from the store. the cost centers depend on the refObjectId
+    this.store
+      .select(getCostCenters1All)
+      .pipe(untilDestroyed(this))
+      .subscribe((costCenters) => {
+        this.costCenters1 = costCenters;
+      });
+  }
+
+  /**
+   * Load cost centers from the store
+   */
+  private loadCostCenters(): void {
+    this.store.dispatch(
+      EntityActions.CostCentersActions.CostCentersLoad({
+        refObjectId: this.refObjectId,
+      }),
+    );
   }
 
   public onSelectRefObject(refObjectId: number): void {
     this.refObjectId = refObjectId;
     this.getYears();
+    this.loadCostCenters();
   }
 
   public selectDateType(dateType: DateTypes): void {

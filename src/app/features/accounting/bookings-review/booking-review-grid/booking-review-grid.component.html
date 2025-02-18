@@ -310,12 +310,12 @@
         >
           <tr *ngFor="let journalEntry of element">
             <th>
-              {{ (element?.costCenter1Id | costCenterName) || '-' }}
+              {{ (element?.costCenter1Id | costCenterName : costCenters) || '-' }}
             </th>
           </tr>
         </table>
         <ng-container *ngIf="!element?.length">
-          {{ (element?.costCenter1Id | costCenterName) || '-' }}
+          {{ (element?.costCenter1Id | costCenterName : costCenters) || '-' }}
         </ng-container>
       </td>
     </ng-container>

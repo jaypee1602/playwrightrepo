@@ -81,7 +81,7 @@
               <div class="info_content-category">
                 <i class="mi-archive"></i>
                 <p translate>views.bookingReview.costCenter<span> 1:</span></p>
-                <p>{{ (journalEntry?.costCenter1Id | costCenterName) || '-' }}</p>
+                <p>{{ (journalEntry?.costCenter1Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-tag"></i>
@@ -103,7 +103,7 @@
               <div class="info_content-category">
                 <i class="mi-archive"></i>
                 <p translate>views.bookingReview.costCenter<span> 2:</span></p>
-                <p>{{ (journalEntry?.costCenter2Id | costCenterName) || '-' }}</p>
+                <p>{{ (journalEntry?.costCenter2Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-tag"></i>
@@ -207,7 +207,7 @@
               <div class="info_content-category">
                 <i class="mi-archive"></i>
                 <p>Kost 1<span>:</span></p>
-                <p>{{ (journalEntry?.costCenter1Id | costCenterName) || '-' }}</p>
+                <p>{{ (journalEntry?.costCenter1Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-tag"></i>
@@ -229,7 +229,7 @@
               <div class="info_content-category">
                 <i class="mi-archive"></i>
                 <p>Kost2<span>:</span></p>
-                <p>{{ (journalEntry?.costCenter2Id | costCenterName) || '-' }}</p>
+                <p>{{ (journalEntry?.costCenter2Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-tag"></i>
