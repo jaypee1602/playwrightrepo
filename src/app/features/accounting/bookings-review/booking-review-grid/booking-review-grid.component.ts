@@ -13,6 +13,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { GraphqlPaginatorComponent } from '@app/shared/components/graphql-paginator/graphql-paginator.component';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
+  CostCenter,
   DateTypes,
   JournalEntry,
   JournalEntrySourceType,
@@ -34,6 +35,8 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
     pageInfo: PageInfo;
   };
 
+  @Input() costCenters: CostCenter[] = [];
+  
   @Input() public dateType: DateTypes;
 
   @Output() pageChange = new EventEmitter<PageChangeEmit>();

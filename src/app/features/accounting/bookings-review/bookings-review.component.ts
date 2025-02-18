@@ -3,6 +3,7 @@ import { debounceTime, merge } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { Store } from '@ngrx/store';
 import {
   JournalEntry,
   JournalEntryStatus,
@@ -11,7 +12,8 @@ import {
   Paging,
   DateTypesGraphQL,
   PaymentInstanceStatusString,
-  BookingReviewFilterStatus,
+  BookingReviewFilterStatus, State,
+  CostCenter,
 } from '@app/shared/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/shared/constants';
 import {
@@ -29,6 +31,8 @@ import { PageChangeEmit, PageInfo, PageType } from '@app/shared/grapql/graphql-t
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
+import { EntityActions } from '@app/store/entities';
+import { getCostCenters1All, getCostCentersIsLoading } from '@app/store/entities/costCenters';
 
 @UntilDestroy()
 @Component({
@@ -67,6 +71,8 @@ export class BookingsReviewComponent implements OnInit {
 
   public filterStatus: string[] = ['CREATED'];
 
+  public costCenters1: CostCenter[]
+
   public paramDate = {
     [FilterNames.fromDate]: null,
     [FilterNames.toDate]: null,
@@ -79,6 +85,7 @@ export class BookingsReviewComponent implements OnInit {
   private clickedReview = false;
 
   constructor(
+    private store: Store<State>,
     private dialog: MatDialog,
     private journalEntryFacadeService: JournalEntryFacadeService,
     private infoUnitFacadeService: InfoUnitFacadeService,
@@ -87,18 +94,20 @@ export class BookingsReviewComponent implements OnInit {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private journalEntriesGraphqlService: JournalEntriesGraphqlService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
-  ) {}
+  ) { }
 
   public ngOnInit(): void {
     this.actions$.pipe(ofType(paymentActions.UpdateScheduledPaymentInstanceSuccess)).subscribe(() => {
       this.getMonths(this.selectedYear, true);
     });
+
     this.actions$.pipe(ofType(journalEntryactions.UpdateJournalEntriesSuccess)).subscribe(() => {
       if (!this.clickedReview) {
         this.getYears(true);
         this.clickedReview = false;
       }
     });
+
     merge(
       this.actions$.pipe(ofType(paymentActions.DeleteScheduledPaymentInstancesSuccess)),
       this.actions$.pipe(ofType(paymentActions.DeletePaymentInstanceJournalEntrySuccess)),
@@ -109,11 +118,32 @@ export class BookingsReviewComponent implements OnInit {
       .subscribe(() => {
         this.getMonths(this.selectedYear, true);
       });
+
+
+    // Listen to cost centers from the store. the cost centers depend on the refObjectId
+    this.store
+      .select(getCostCenters1All)
+      .pipe(untilDestroyed(this))
+      .subscribe((costCenters) => {
+        this.costCenters1 = costCenters;
+      });
+  }
+
+  /**
+   * Load cost centers from the store
+   */
+  private loadCostCenters(): void {
+    this.store.dispatch(
+      EntityActions.CostCentersActions.CostCentersLoad({
+        refObjectId: this.refObjectId,
+      }),
+    );
   }
 
   public onSelectRefObject(refObjectId: number): void {
     this.refObjectId = refObjectId;
     this.getYears();
+    this.loadCostCenters();
   }
 
   public selectDateType(dateType: DateTypes): void {
