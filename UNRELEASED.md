@@ -11,4 +11,4 @@
 - FE - Review: We don't show all available reviews, year switcher not working as expected [WEB-1217]
 <!-- those 4 tickets are done in one branch:  WEB-166-WEB-1248-WEB-1249-WEB-1217 -->
 
-- fix(WEB-1239): booking accounts missing in list
+- fix: booking accounts missing in list [WEB-1239]
