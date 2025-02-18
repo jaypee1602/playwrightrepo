@@ -36,7 +36,7 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
   };
 
   @Input() costCenters: CostCenter[] = [];
-  
+
   @Input() public dateType: DateTypes;
 
   @Output() pageChange = new EventEmitter<PageChangeEmit>();
