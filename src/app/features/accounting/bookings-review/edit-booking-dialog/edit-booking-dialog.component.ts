@@ -99,7 +99,7 @@ export class EditBookingDialogComponent implements OnInit {
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     private store: Store<State>,
     private actions$: Actions,
-  ) { }
+  ) {}
 
   public ngOnInit(): void {
     this.selectedDate = this.editBookingDialogData?.journalEntry?.[this.editBookingDialogData?.dateType];
