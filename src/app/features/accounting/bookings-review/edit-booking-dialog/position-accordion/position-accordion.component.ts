@@ -34,7 +34,7 @@ export class PositionAccordionComponent implements OnInit {
   constructor(
     private refObjectService: RefObjectService,
     private accountService: AccountService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     const { informationUnit, refObjectId } = this.editBookingDialogData;
