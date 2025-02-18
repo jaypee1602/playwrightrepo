@@ -45,6 +45,11 @@ export class BookingReviewGridComponent implements OnInit, OnChanges {
 
   @Input() public filteredJournalEntries: JournalEntry[];
 
+  /**
+   * The refObjectId is required as otherwise no BankingAccounts data can be loaded as these are assigned to an object.
+   */
+  @Input() public refObjectId: number;
+
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
   @Output() public editBooking = new EventEmitter<{

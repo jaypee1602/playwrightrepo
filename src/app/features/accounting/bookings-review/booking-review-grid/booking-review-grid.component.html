@@ -230,12 +230,12 @@
                 matTooltipPosition="above"
                 matTooltipClass="above"
                 [matTooltip]="(journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async)">
-                {{(journalEntry?.debitPositions[0]?.bookingAccountId | accountName | async) || '-'}}
+                {{(journalEntry?.debitPositions[0]?.bookingAccountId | accountName: refObjectId | async) || '-'}}
               </th>
             </tr>
           </table>
           <ng-container *ngIf="!element?.length">
-            {{(element?.debitPositions?.[0]?.bookingAccountId | accountName | async) || '-'}}
+            {{(element?.debitPositions?.[0]?.bookingAccountId | accountName: refObjectId | async) || '-'}}
           </ng-container>
       </td>
     </ng-container>
