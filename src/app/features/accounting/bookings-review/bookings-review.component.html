@@ -36,6 +36,7 @@
             [dateType]="dateType"
             [isFirstRun]="i === 0"
             [bookingReviewTableData]="bookingReviewTableData"
+            [refObjectId]="refObjectId"
             (pageChange)="onPaginate($event, bookingReviewTableData?.date)"
             (review)="onReview($event)"
             (editBooking)="onEditBooking($event, refObject?._selectedId, bookingReviewTableData?.date)"
