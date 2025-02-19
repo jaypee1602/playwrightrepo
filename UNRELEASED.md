@@ -11,6 +11,7 @@
 - FE - Review: We don't show all available reviews, year switcher not working as expected [WEB-1217]
 <!-- those 4 tickets are done in one branch:  WEB-166-WEB-1248-WEB-1249-WEB-1217 -->
 
+- fix: file upload has no padding [NO-TICKET]
 - fix: cost center is not displayed in list and modal [WEB-1247]
 - fix: booking accounts missing in list [WEB-1239]
 - fix: fix padding of bank accounts [WEB-1270]
