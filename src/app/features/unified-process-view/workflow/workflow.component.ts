@@ -177,6 +177,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   @Input() regularPaymentInstance: PaymentInstance[];
 
+  // we need this input to know if selected info unit is last one in the list, so we can update 'page' info in url
+  @Input() isLastInfoUnit: boolean = false;
+
   @Output() isChanged = new EventEmitter<boolean>();
 
   @Output() selectRefObject = new EventEmitter<number>();
@@ -447,7 +450,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   }
 
   public proceedApprovingStep(): void {
-    this.paymentInstanceFacadeService.approvePaymentInstance(this.scheduledPaymentsApproveIds);
+    this.paymentInstanceFacadeService.approvePaymentInstance(
+      this.scheduledPaymentsApproveIds,
+      this.isLastInfoUnit,
+    );
     this.postApprovePaginate.emit(true);
   }
 
