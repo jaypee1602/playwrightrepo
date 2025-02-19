@@ -1,0 +1,153 @@
+:host {
+  width: 100%;
+}
+.depot-list {
+  padding: 0 0;
+  width: 100%;
+  li {
+    height: 114px;
+    list-style: none;
+    margin-bottom: 8px;
+    margin-top: 8px;
+
+    .selected:first-child {
+      background: #e1e5e5;
+    }
+    .hover-effect:hover {
+      background: #f0f2f2;
+    }
+    .li-wrapper {
+      border-radius: 8px;
+      padding: 16px;
+      cursor: pointer;
+      .depot-name {
+        font-size: 14px;
+        font-family: 'EuclidSquareLightWebS', sans-serif;
+      }
+      .depot-amount {
+        line-height: 28px;
+      }
+      .depot-amounts {
+        color: #1a7157;
+        font-size: 12px;
+        margin-top: 4px;
+        &.securities {
+          text-align: left;
+          span {
+            margin-right: 10px;
+          }
+        }
+        p {
+          float: right;
+          font-size: 12px;
+          color: #364040;
+        }
+        span:before {
+          content: '+';
+        }
+        .negative-amount {
+          color: #b20000;
+        }
+        .negative-amount:before {
+          content: '';
+        }
+        .zero-amount {
+          color: #0064E0;
+        }
+        .zero-amount:before {
+          content: '';
+        }
+      }
+    }
+  }
+  li:not(:last-child)::after {
+    content: '';
+    border-bottom: 1px solid #b2bfbf;
+    display: block;
+    margin: 9px auto 0;
+    width: 100%;
+  }
+}
+.circle {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 10px;
+  background: #8fccb9;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.depots-header {
+  padding: 0 11px;
+  margin-bottom: 4px;
+  .depot-name {
+    font-family: "EuclidSquareLightWebS", sans-serif;
+    color: #022624;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0.1px;
+    margin-bottom: 8px;
+  }
+  .balance-label {
+    font-size: 14px;
+    color: #657373;
+    line-height: 20px;
+    margin-bottom: 0;
+  }
+  .balance-value {
+    line-height: 28px;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .depot-change {
+    font-size: 14px;
+    p {
+      font-size: 12px;
+      color: #657373;
+      margin-bottom: 0;
+      line-height: 16px;
+    }
+    span {
+      color: #1a7157;
+      line-height: 20px;
+    }
+    span:first-child:before {
+      content: '+';
+      color: #1a7157;
+    }
+    .negative-amount:before {
+      content: '' !important;
+    }
+    .negative-amount {
+      color: #b20000 !important;
+    }
+    .zero-amount {
+      color: #0064E0 !important;
+    }
+    .zero-amount:before {
+      content: '' !important;
+    }
+    span:first-child {
+      color: #657373;
+      margin-right: 8px;
+    }
+  }
+}
+
+.depot-header {
+  display: flex;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 16px;
+  margin-bottom: 16px;
+  padding-left: 16px;
+}
+
+.by-the-bank {
+  margin-bottom: 16px;
+  display: block;
+  text-align: right;
+}

@@ -168,6 +168,7 @@ export const de = {
     finAssets: 'Vermögenswerte',
     reporting: 'Reporting',
     depot: 'Depotübersicht',
+    wealth: 'Vermögen',
   },
   infoUnit: {
     positions: 'Positionen',
@@ -208,6 +209,8 @@ export const de = {
     },
   },
   notifications: {
+    eInvoiceProcessError:
+      'E-Rechnungsdaten konnten nicht verarbeitet werden. Bitte prüfen Sie die Datei oder füllen Sie die fehlenden Angaben manuell aus.',
     fillRequired: 'Füllen Sie die erforderlichen Felder aus *',
     addCCsuccess: 'Kostenstelle erfolgreich hinzugefügt',
     removeCCsuccess: 'Kostenstelle erfolgreich entfernt',
@@ -284,6 +287,7 @@ export const de = {
       bei Ihrer Bank. Sobald die Zahlung akzeptiert wurde,
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
+    passwordManagement: 'Passwortverwaltung',
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
@@ -699,6 +703,21 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         Membership: 'Mitgliedschaft',
         Bausparen: 'Bausparen',
       },
+      warnings: {
+        permissionTitle:
+          'Achtung! Ihre Bankverbindung zur {{bankName}} konnte nicht automatisch aktualisiert werden. ' +
+          'Bitte melden Sie sich erneut an, um die' +
+          ' Verbindung wiederherzustellen.',
+        permissionText:
+          'Aktivieren Sie bei der nächsten Anmeldung das Kontrollkästchen „Remember my PIN“, um' +
+          ' zukünftige Aktualisierungen zu erleichtern.',
+        expiredTitle: 'Bankzugang aktualisieren! Ihr Zugang zur {{bankName}} ist abgelaufen.',
+        expiredText:
+          'Bitte melden Sie sich erneut an und aktualisieren Ihre Bank, um die Verbindung ' +
+          'wiederherzustellen und Datenlücken zu vermeiden, ' +
+          'die später nicht mehr behoben werden können.',
+      },
+      updatedAt: 'Zuletzt aktualisiert',
     },
     matching: {
       receiptDate: 'Belegdatum',
@@ -1171,10 +1190,13 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       generalTab: 'Portfolioübersicht',
       allDepots: 'Alle Depots',
       allPositions: 'Alle Positionen',
+      noPositions: 'Keine Positionen',
       totalValueGeneral: 'Marktwert aller Depots',
       totalValueTabs: 'Marktwert des Depots',
       allAccounts: 'Gesamtwert',
+      currentValue: 'Aktueller Kurs',
       change: 'Veränderung',
+      marketValueOfDepot: 'Marktwert des Depots',
       emptyTitle: 'Willkommen bei Ihrer Depotübersicht!',
       emptyText:
         '        Sie haben bisher noch kein Depot importiert. Um ein\n' +
@@ -1192,6 +1214,25 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         m6: '6M',
         y1: '1J',
         y5: '5J',
+      },
+      portfolioHolding: 'Bestand im Depot',
+      purchaseQuantity: 'Kaufmenge',
+      purchasePrice: 'Kaufkurs',
+      purchaseValue: 'Kaufwert',
+      dateOfLastTransaction: 'Datum letzter Umsatz',
+      byTheBank: 'Von der Bank erfasste Werte',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
+      stockDataIsUnavailableDescription:
+        'Leider haben wir für diese Position momentan keine aktuellen Börsendaten. Bitte <br>' +
+        ' kontaktieren Sie  <a href="mailto:service@do24.eu?subject=Aktuelle Börsendaten nicht verfügbar">service@do24.eu</a>, ' +
+        'damit wir das Problem für Sie lösen können.',
+      emptyStock: {
+        title: 'Keine Wertpapiere in diesem Depot',
+        description:
+          'Es sieht so aus, als ob sich derzeit keine Wertpapiere in diesem Depot befinden. ' +
+          'Sobald Sie Wertpapiere über Ihren Depot-Anbieter erwerben, werden sie automatisch hier angezeigt.\n' +
+          'Falls Sie bereits Wertpapiere in diesem Depot besitzen und diese hier nicht angezeigt werden, ' +
+          'kontaktieren Sie bitte unseren Support.',
       },
     },
   },
@@ -1236,9 +1277,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     saveSelected: 'Auswahl speichern',
     transfer: 'Überweisen',
     crop: 'Ernte',
+    loginBank: 'Anmelden',
     saveAndContinue: 'Speichern und weiter',
     extendBooking: 'Buchungen verlängern',
     generateProposals: 'Vorschläge generieren',
+    contactSupport: 'Support Kontaktieren',
   },
   journalEntry: {
     year: 'Jahr',

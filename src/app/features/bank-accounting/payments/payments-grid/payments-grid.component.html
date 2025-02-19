@@ -12,7 +12,7 @@
       mat-raised-button
       color="primary"
       [disabled]="isRefreshAllConnectionsLoading$ | async"
-      (click)="refreshAllBanksConnections()"
+      (click)="refreshBankConnection()"
     >
       <i class="mi-refresh" *ngIf="!(isRefreshAllConnectionsLoading$ | async)"></i>
       <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
@@ -69,11 +69,11 @@
     </ng-container>
 
     <!-- Sub Number Column -->
-    <ng-container matColumnDef="subNumber">
-      <th mat-header-cell id="subNumber" *matHeaderCellDef  mat-sort-header>
-        <span translate>views.payment.subNumber</span>
+    <ng-container matColumnDef="updatedAt">
+      <th mat-header-cell id="updatedAt" *matHeaderCellDef  mat-sort-header>
+        <span translate>views.payment.updatedAt</span>
       </th>
-      <td mat-cell *matCellDef="let element">{{ element?.subNumber }}</td>
+      <td mat-cell *matCellDef="let element">{{ element?.updatedAt | dateTime }}</td>
     </ng-container>
 
     <!-- Balance Column -->

@@ -26,8 +26,8 @@ export class PaymentsGridComponent implements OnChanges {
   displayedColumns = [
     'name',
     'accountNumber',
-    'subNumber',
     'type',
+    'updatedAt',
     'balance',
     'refObjectId',
     'editAliasName',
@@ -172,8 +172,8 @@ export class PaymentsGridComponent implements OnChanges {
     this.selection.toggle(row);
   }
 
-  public refreshAllBanksConnections(): void {
-    this.bankFacadeService.refreshAllBanksConnections();
+  public refreshBankConnection(): void {
+    this.bankFacadeService.refreshBankConnection(this.selectedBankId());
   }
 
   getRefObjectName(unitId: string) {

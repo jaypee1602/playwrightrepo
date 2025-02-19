@@ -1,9 +1,50 @@
 import { ChartOptions } from 'chart.js';
 
 export const CHART_COLORS = ['#8FCCB9', '#80A8FF', '#C680FF', '#FE7FB0', '#FF8080', '#FFAC80', '#FFD780'];
+function translateMonth(month: string) {
+  let result = month;
+  switch (month) {
+    case 'Feb':
+      result = 'Febr';
+      break;
+    case 'Mar':
+      result = 'März';
+      break;
+    case 'May':
+      result = 'Mai';
+      break;
+    case 'Jun':
+      result = 'Juni';
+      break;
+    case 'Jul':
+      result = 'Juli';
+      break;
+    case 'Sep':
+      result = 'Sept';
+      break;
+    case 'Oct':
+      result = 'Okt';
+      break;
+    case 'Dec':
+      result = 'Dez';
+      break;
+    default:
+      result = month;
+  }
+  return result;
+}
+
+export function translateThisLabel(label) {
+  const month = label.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g);
+  if (!month) return label;
+  const translation = translateMonth(month[0]);
+
+  return label.replace(month, translation, 'g');
+}
 
 export enum GraphqlIntervalToChart {
-  DAYS_10 = 'day',
+  DAYS_10 = 'week',
+  // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
   MONTHS_1 = 'week',
   MONTHS_3 = 'month',
   // eslint-disable-next-line @typescript-eslint/no-duplicate-enum-values
@@ -51,22 +92,27 @@ export const LINE_CHART_OPTION: ChartOptions<'line'> = {
   },
 };
 
-export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
-  responsive: false,
+export const DEPOT_CHART_OPTIONS: ChartOptions<'line'> = {
+  responsive: true,
   maintainAspectRatio: false,
   locale: 'en-US',
+  interaction: {
+    intersect: false,
+    mode: 'index',
+  },
   scales: {
     x: {
       type: 'time',
       time: {
         parser: 'yyyy-MM-dd',
-        unit: 'day',
+        unit: 'week',
         displayFormats: {
           day: 'dd',
           month: 'MMM',
         },
       },
       ticks: {
+        source: 'data',
         display: true,
         font: {
           size: 10,
@@ -78,12 +124,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       },
     },
     y: {
-      beginAtZero: true,
+      beginAtZero: false,
       ticks: {
         display: true,
-        callback(value, index, values) {
-          return `${value} €`;
-        },
       },
       position: 'right',
       grid: {
@@ -95,6 +138,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
     },
   },
   elements: {
+    point: {
+      radius: 0,
+    },
     line: {
       tension: 0.1,
       borderWidth: 1.5,
@@ -112,33 +158,7 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
       caretPadding: 10,
       displayColors: false,
       enabled: true,
-      intersect: true,
-      mode: 'x',
       titleMarginBottom: 10,
-      callbacks: {
-        label(context) {
-          const date = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            day: 'numeric',
-          });
-          const month = new Date(context.parsed.x).toLocaleDateString('en-US', {
-            month: 'short',
-          });
-          return `${date} ${month}`;
-        },
-        title(tooltipItems) {
-          let label = tooltipItems[0].dataset.label || '';
-
-          if (label) {
-            label += ': ';
-          }
-          if (tooltipItems[0].parsed.y !== null) {
-            label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(
-              tooltipItems[0].parsed.y,
-            );
-          }
-          return label;
-        },
-      },
     },
     legend: {
       display: false,
@@ -147,9 +167,9 @@ export const GENERAL_TIMELINE_CHART_OPTIONS: ChartOptions<'line'> = {
 };
 
 export const ALL_DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
+  ...DEPOT_CHART_OPTIONS,
   elements: {
-    ...GENERAL_TIMELINE_CHART_OPTIONS.elements,
+    ...DEPOT_CHART_OPTIONS.elements,
     plugins: {
       tooltip: {},
       legend: {
@@ -157,8 +177,4 @@ export const ALL_DEPOT_CHART = {
       },
     },
   },
-};
-
-export const DEPOT_CHART = {
-  ...GENERAL_TIMELINE_CHART_OPTIONS,
 };

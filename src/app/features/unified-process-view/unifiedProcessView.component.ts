@@ -260,6 +260,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public selectInfoUnit(informationUnit: InformationUnit): void {
+    if (informationUnit?.id === this.selectedInfoUnit?.id) {
+      return;
+    }
+
     if (this.infoUnitWasChanged) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedInfoUnitChange')
@@ -504,6 +508,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
+        if (!this.selectedInfoUnit) {
+          this.handleInfoUnitChangedState(false);
+        }
+
         if (!this.selectedInfoUnit && !this.showGrid) {
           this.showGrid = true;
         }

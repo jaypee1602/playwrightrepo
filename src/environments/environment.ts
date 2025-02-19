@@ -72,8 +72,8 @@ export const environment = {
       financialAssetsApi: `${getApiUrl()}/financialAssets`,
       ws: getWSUrl(),
       graphqlApi: `${getGraphqlUrl()}/graphql`,
-      businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
       telemetry: getTelemetryUrl(),
+      businessPerformanceAnalyticsApi: `${getApiUrl(false)}/businessPerformanceAnalytics`,
     };
   },
   // Don't push changes to this variables

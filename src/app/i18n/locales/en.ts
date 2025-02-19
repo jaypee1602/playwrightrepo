@@ -169,6 +169,7 @@ export const en = {
     finAssets: 'Assets',
     reporting: 'Reporting',
     depot: 'Securities account',
+    wealth: 'Wealth',
   },
   infoUnit: {
     positions: 'Positions',
@@ -209,6 +210,8 @@ export const en = {
     },
   },
   notifications: {
+    eInvoiceProcessError:
+      'E-invoice data could not be processed. Please check the file or fill in missing details manually.',
     addCCsuccess: 'Cost center added successfully',
     removeCCsuccess: 'Cost center removed successfully',
     fillRequired: 'Fill in the required fields *',
@@ -285,6 +288,7 @@ export const en = {
       bei deiner Bank. Sobald die Zahlung akzeptiert wurde,
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
+    passwordManagement: 'Password Management',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
@@ -687,6 +691,19 @@ finances, and accounting straight away.`,
         Membership: 'Membership',
         Bausparen: 'Bausparen',
       },
+      warnings: {
+        permissionTitle:
+          'Attention! Your {{bankName}} details could not be updated automatically. ' +
+          'Please log in again to re-establish the connection.',
+        permissionText:
+          'The next time you log in, activate the "Remember my PIN" checkbox to make future ' +
+          'updates easier.',
+        expiredTitle: 'Update your bank account! Your access to {{bankName}} has expired.',
+        expiredText:
+          'Please log in again and update your bank to re-establish the connection and ' +
+          'avoid data gaps that cannot be rectified later.',
+      },
+      updatedAt: 'Last updated',
     },
     matching: {
       receiptDate: 'Receipt date',
@@ -1155,10 +1172,13 @@ finances, and accounting straight away.`,
       generalTab: 'Portfolio overview',
       allDepots: 'All securities accounts',
       allPositions: 'All items',
+      noPositions: 'No positions',
       totalValueGeneral: 'Market value of all depots',
       totalValueTabs: 'Market value of depot',
       allAccounts: 'All accounts',
+      currentValue: 'Current Value',
       change: 'Change',
+      marketValueOfDepot: 'Market value of securities account',
       emptyTitle: 'Welcome to your securities account overview!',
       emptyText:
         '        You have not yet imported a securities account. To import\n' +
@@ -1176,6 +1196,24 @@ finances, and accounting straight away.`,
         m6: '6m',
         y1: '1y',
         y5: '5y',
+      },
+      portfolioHolding: 'Portfolio Holdings',
+      purchaseQuantity: 'Purchase Quantity',
+      purchasePrice: 'Purchase Price',
+      purchaseValue: 'Purchase Value',
+      dateOfLastTransaction: 'Date of Last Transaction',
+      byTheBank: 'Values ​​recorded by the bank',
+      stockDataIsUnavailableTitle: 'Aktuelle Börsendaten nicht verfügbar',
+      stockDataIsUnavailableDescription:
+        'Unfortunately, we do not have live stock data available for this position at the moment. <br>' +
+        ' Please contact <a href="mailto:service@do24.eu?subject=Live Stock Data Unavailable">service@do24.eu</a>' +
+        ' so we can resolve this issue for you.',
+      emptyStock: {
+        title: 'No securities in this depot',
+        description:
+          'It looks like there are currently no securities in this portfolio. ' +
+          'Once you purchase securities through your portfolio provider, they will automatically appear here.\n' +
+          'If you already own securities in this portfolio and they are not displayed here, please contact our support team.',
       },
     },
   },
@@ -1220,9 +1258,11 @@ finances, and accounting straight away.`,
     saveSelected: 'Save selected',
     transfer: 'Transfer',
     crop: 'Crop',
+    loginBank: 'Log in',
     saveAndContinue: 'Save and continue',
     extendBooking: 'Extend bookings',
     generateProposals: 'Generate proposals',
+    contactSupport: 'Contact Support',
   },
   journalEntry: {
     year: 'Year',

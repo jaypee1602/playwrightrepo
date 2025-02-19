@@ -46,7 +46,7 @@ envVars:
   TELEMETRY_URL: 'https://telemetry.stag.do24.eu/'
 
 service:
-  type: NodePort
+  type: ClusterIP
   port: 80
 
 ingress:

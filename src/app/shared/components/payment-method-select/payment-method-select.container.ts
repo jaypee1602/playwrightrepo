@@ -39,6 +39,8 @@ export class PaymentMethodSelectContainer {
 
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 
+  @Output() selectOnlyPaymentAccount = new EventEmitter<BankAccount | CashBook>();
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;

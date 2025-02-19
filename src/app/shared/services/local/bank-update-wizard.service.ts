@@ -65,15 +65,20 @@ export class BankUpdateWizardService {
         this.setBankUpdateWizardProcessingState(true);
       }
 
-      this.openBankUpdateWizard(getSavedActionItemFromStorage);
+      this.openBankUpdateWizard(getSavedActionItemFromStorage, actionItems);
     } else {
-      const findActionItem = actionItems?.find(
+      const findSaveBankLoginActionItem = actionItems?.find(
+        (actionItem) => actionItem.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN,
+      );
+      const findRenewBankLoginActionItem = actionItems?.find(
         (actionItem) => actionItem.actionItemType === ActionItemsEnum.RENEW_BANK_LOGIN,
       );
 
-      if (findActionItem) {
+      const availableActionItem = findSaveBankLoginActionItem || findRenewBankLoginActionItem;
+
+      if (availableActionItem) {
         this.resolveBankUpdateWizardActionItem();
-        this.openBankUpdateWizard(findActionItem);
+        this.openBankUpdateWizard(availableActionItem, actionItems);
       }
     }
   }
@@ -86,17 +91,24 @@ export class BankUpdateWizardService {
     this.localStorageService.removePersisted(STORED_BANK_UPDATE_WIZARD_DATA);
   }
 
-  public openBankUpdateWizard(actionItem: ActionItem = this.selectedActionItem): void {
+  public openBankUpdateWizard(
+    actionItem: ActionItem = this.selectedActionItem,
+    actionItems: ActionItem[] = [],
+  ): void {
     if (this.isBankUpdateWizardOpen) {
       return;
     }
-
     this.setBankUpdateWizardOpenState(true);
     this.setActionItem(actionItem);
 
+    const findSaveBankLoginActionItem = actionItems.find(
+      (item) => item.actionItemType === ActionItemsEnum.SAVE_BANK_LOGIN,
+    );
+
+    const actionItemToUpdate = findSaveBankLoginActionItem || actionItem;
     this.dialogRef = this.dialog.open(BankWizardComponent, {
       width: '570px',
-      data: actionItem,
+      data: actionItemToUpdate,
       disableClose: true,
     });
   }

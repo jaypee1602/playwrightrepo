@@ -67,7 +67,7 @@ button:focus {
   height: 100%;
 }
 
-do-transactions-container {
+do-transactions {
   .column {
     height: unset;
   }
@@ -2349,7 +2349,7 @@ do-create-user do-users-select {
   }
 }
 
-do-transactions {
+do-transactions-container {
   .mat-mdc-form-field.filled-select .mdc-text-field--filled:not(.mdc-text-field--disabled) {
     padding-top: 26px;
   }
@@ -2410,7 +2410,7 @@ do-transactions {
   margin: 10px 0;
 }
 
-do-buha-review, do-import-datev, do-manual-booking, do-transactions-container,
+do-buha-review, do-import-datev, do-manual-booking, do-transactions,
 do-cash-books, do-partners {
   .column-body {
     padding-bottom: 18px;
@@ -2470,3 +2470,34 @@ do-cash-books, do-partners {
     color: #E60000 !important;
   }
 }
+
+.filter-overlay {
+  background: white;
+  box-shadow: 4px 10px 30px #00000040;
+  border-radius: 8px;
+  padding: 8px;
+
+  input {
+    outline: none;
+    padding: 5px;
+    font-size: 14px;
+  }
+}
+
+//colors by positive/negative
+.negative-amount-color {
+  color: #b20000;
+}
+
+.positive-amount-color {
+  color: #1a7157;
+}
+
+.positive-amount-color:before {
+  content: '+';
+}
+
+.zero-amount-color {
+  color: #0064E0;
+}
+

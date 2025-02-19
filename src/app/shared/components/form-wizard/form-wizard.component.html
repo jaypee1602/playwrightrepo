@@ -5,6 +5,7 @@
       <button class="btn btn--secondary" type="button" (click)="closeFormWizard()" translate>actions.cancel</button>
 
       <button class="btn btn--secondary"
+              data-cy="button_wizard-continue-later"
               *ngIf="formWizardService.getStep() !== wizardStep.init"
               type="button" (click)="closeFormWizard(false)" translate>wizard.continueLater</button>
     </div>
@@ -22,6 +23,7 @@
             </button>
 
             <button type="button" class="btn btn--primary"
+                    data-cy="button_wizard-continue"
                     [disabled]="!createRefObjectComponent.form.valid"
                     (click)="onSaveRefObject()" translate>
               actions.continue

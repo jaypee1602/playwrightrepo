@@ -14,6 +14,61 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.54.1] - 2025-02-17
+### Fixed
+- FE - Unit Page: Only send date (not UTC time) with 'Buchhaltung beginnen ab' Input [WEB-1256]
+- fix: booking review: table displays UStVA dates in English [WEB-166]
+- review: remove document number and date columns from list [WEB-1248]
+- review: review button sometimes localized as 'review' and sometimes in 'prüfung' in German localization [WEB-1249]
+- FE - Review: We don't show all available reviews, year switcher not working as expected [WEB-1217]
+
+
+## [3.54.0] - 2025-02-13
+### Fixed
+ - fix: depot page fixes && upgrades
+
+### Added
+- feat: cypress 
+
+## [3.53.0] - 2025-02-06
+### Added
+- FE - Navigation: Introduce 'Vermögen' tab [WEB-1214]
+- FE - Depot: Display Updated Securities Account Performance [WEB-975]
+
+
+## [3.52.0] - 2025-01-31
+### Added
+- feat: FE - add navigation button for password management [WEB-1199-fe]
+
+
+## [3.51.0] - 2025-01-30
+### Added
+- feat: bank page: warning banners for bank login [WEB-718]
+
+### Fixed
+- fix years format for dateTime pipe [fix-datetime-format]
+
+
+## [3.50.1] - 2025-01-29
+### Fixed
+- fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179-hotfix]
+
+
+## [3.50.0] - 2025-01-27
+### Added
+- feat: matching: FE - Add Name-Based Filtering to transactions table [WEB-1139]
+- feat: Transaction & Matching: Use graphql and Implement Filtering and Sorting [WEB-979]
+- feat: notification when e invoice can't be processed [WEB-1121]
+
+### Fixed
+- fix: transaction: filter reset after tx assign [WEB-93]
+- fix: manual bookings: users can’t find the desired booking accounts [WEB-1157]
+- fix: workflow: FE - wrong page number after upload [WEB-1163]
+- fix: workflow: FE - opening preview of a document while editing it causes unexpected modal [WEB-1158]
+- fix: Workflow/Documents: Incorrect Handling of Fractional Numbers in Recurring Payments Extension [WEB-1179]
+- fix: Bank update call should only update the current connection [WEB-1112]
+
+
 ## [3.49.1] - 2025-01-17
 ### Fixed
 - documents: Add "Extend Bookings" functionality to completed documents - fix [WEB-1085]
