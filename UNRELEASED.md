@@ -8,3 +8,4 @@
 - fix: booking accounts missing in list [WEB-1239]
 - fix: fix padding of bank accounts [WEB-1270]
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
+- fix: FE - Tech: Speed up the lint action [WEB-1272]
