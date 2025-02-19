@@ -313,7 +313,21 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       this.infoUnitWasChanged = false;
       this.deselectInfoUnit();
       this.infoUnitFacadeService.deleteInfoUnit();
+      this.handlePageChangeOnLastImportantDocumentSave();
     }
+  }
+
+  private handlePageChangeOnLastImportantDocumentSave(): void {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { page, infoUnitId, step, ...params } = this.route.snapshot.queryParams; // we need to exclude infoUnitId and step info from url
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        ...params,
+        page: Math.max(0, parseInt(page, 10) - 1),
+      },
+    });
   }
 
   public togglePreviewMode(): void {
