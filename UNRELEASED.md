@@ -13,3 +13,4 @@
 
 - fix: cost center is not displayed in list and modal [WEB-1247]
 - fix: booking accounts missing in list [WEB-1239]
+- fix: payments: remove restrictions on payments page for bank accounts with negative saldo/amount [WEB-1259]
