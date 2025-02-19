@@ -109,17 +109,21 @@
         <p>{{ totalDueAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
+      <div class="total-action">
+        <p *ngIf="(
+          selectedBankAccount?.balance !== null &&
+          !!totalDueAmount &&
+          selectedBankAccount?.customOverdraftLimit + (selectedBankAccount?.balance ?? 0) < totalDueAmount
+        )">
+        {{ 'actions.transferUnderfunding' | translate }}
+        </p>
       <button
         *ngIf="bankAccounts.length"
         mat-raised-button
         color="primary"
         class="primary-btn_spinner"
         [disabled]="
-          !(
-            selectedBankAccount?.balance &&
-            totalDueAmount &&
-            selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalDueAmount
-          ) || isLoadingBankData || !allPartnerHasIBAN()
+          !(selectedBankAccount?.balance !== null && totalDueAmount) || isLoadingBankData || !allPartnerHasIBAN()
         "
         (click)="pay()"
       >
@@ -128,6 +132,7 @@
         </mat-icon>
         {{ 'actions.transfer' | translate }}
       </button>
+      </div>
     </div>
   </ng-container>
 </teal-side-sheet>

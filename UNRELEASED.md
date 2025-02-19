@@ -6,6 +6,7 @@
 - fix: file upload has no padding [NO-TICKET]
 - fix: cost center is not displayed in list and modal [WEB-1247]
 - fix: booking accounts missing in list [WEB-1239]
+- fix: payments: remove restrictions on payments page for bank accounts with negative saldo/amount [WEB-1259]
 - fix: fix padding of bank accounts [WEB-1270]
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
 - fix: FE - Tech: Speed up the lint action [WEB-1272]
