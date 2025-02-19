@@ -81,6 +81,7 @@
     <div class="relative column">
       <do-workflow
         *ngIf="selectedInfoUnit"
+        [isLastInfoUnit]="informationUnits?.length === 1"
         [regularPaymentInstance]="regularPaymentInstance"
         [informationUnits]="[selectedInfoUnit]"
         [journalEntries]="journalEntries"
