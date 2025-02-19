@@ -6,7 +6,7 @@
     "start": "ng serve",
     "local": "ng s -c local",
     "build": "ng build",
-    "lint": "ng lint",
+    "lint": "TSESTREE_NO_INVALIDATION=true ng lint",
     "e2e": "ng e2e",
     "test": "jest",
     "test:watch": "jest --watch",
