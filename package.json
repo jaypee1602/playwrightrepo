@@ -50,7 +50,7 @@
     "angular-oauth2-oidc": "^17.0.2",
     "angular-resizable-element": "^7.0.2",
     "angular13-organization-chart": "^2.0.1",
-    "apollo-angular": "^7.2.1",
+    "apollo-angular": "^10.0.2",
     "chart.js": "^3.9.1",
     "chartjs-adapter-date-fns": "^3.0.0",
     "chartjs-adapter-moment": "^1.0.1",
