@@ -11,3 +11,4 @@
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
 - fix: FE - Tech: Speed up the lint action [WEB-1271]
 - refactor: Migrate to ESLint 9 [WEB-1272]
+- refactor: Migrate to apollo-angular 10 [WEB-1273]
