@@ -1,5 +1,5 @@
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { APP_INITIALIZER, ErrorHandler, NgModule } from '@angular/core';
+import { APP_INITIALIZER, ErrorHandler, inject, NgModule } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -12,7 +12,7 @@ import { AdminGuard, AuthGuard, InitGuard, TenantGuard } from '@app/shared/guard
 import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
 import { ErrorsInterceptor } from '@app/shared/interceptors/errors.interceptor';
 import { OAuthModule, OAuthService } from 'angular-oauth2-oidc';
-import { APOLLO_OPTIONS, ApolloModule } from 'apollo-angular';
+import { APOLLO_OPTIONS, provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from 'src/environments/environment';
 import { faroInitializer } from '../../faro-initializer';
@@ -45,7 +45,6 @@ import { CoreModule } from './store/core.module';
     OAuthModule.forRoot(),
     MatProgressSpinnerModule,
     FormWizardModule,
-    ApolloModule,
   ],
   providers: [
     InitGuard,
@@ -67,20 +66,17 @@ import { CoreModule } from './store/core.module';
     },
     { provide: HTTP_INTERCEPTORS, useClass: ManageHttpInterceptor, multi: true },
     provideHttpClient(withInterceptorsFromDi()),
-    {
-      provide: APOLLO_OPTIONS,
-      useFactory(httpLink: HttpLink) {
-        return {
-          cache: new InMemoryCache({
-            addTypename: false,
-          }),
-          link: httpLink.create({
-            uri: environment.api().graphqlApi,
-          }),
-        };
-      },
-      deps: [HttpLink],
-    },
+    provideApollo(() => {
+      const httpLink = inject(HttpLink);
+      return {
+        cache: new InMemoryCache({
+          addTypename: false,
+        }),
+        link: httpLink.create({
+          uri: environment.api().graphqlApi,
+        }),
+      };
+    }),
     {
       provide: APP_INITIALIZER,
       useFactory: faroInitializer,
@@ -94,4 +90,4 @@ import { CoreModule } from './store/core.module';
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule {}
+export class AppModule { }
