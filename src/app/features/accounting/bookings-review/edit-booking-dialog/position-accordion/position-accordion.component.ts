@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { TAX_TYPES } from '@app/shared/constants';
 import {
+  CostCenter,
   EditBookingDialogData,
   JournalEntry,
   PaymentInstance,
@@ -21,6 +22,8 @@ export class PositionAccordionComponent implements OnInit {
   @Input() public editBookingDialogData: EditBookingDialogData;
 
   @Output() public review = new EventEmitter<JournalEntry>();
+
+  @Input() costCenters: CostCenter[] = [];
 
   public isIncomingInvoice: boolean;
 

@@ -42,6 +42,7 @@
         [selectedScheduledDateTab]="selectedDate || monthTabsComponent?.dates[0]"
         [editBookingDialogData]="editBookingDialogData"
         [showAllPosition]="monthTabsComponent?.dates?.length <= 1 || !monthTabsComponent?.isPaymentInstancesScheduled"
+        [costCenters]="costCenters"
         (review)="onReview($event);">
       </do-position-accordion>
 
