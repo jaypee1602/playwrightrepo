@@ -2,10 +2,15 @@
   "name": "teal-ui",
   "version": "0.0.1",
   "peerDependencies": {
-    "@angular/common": "~12.2.1",
-    "@angular/core": "~12.2.1"
+    "@angular/common": "^18.2.9",
+    "@angular/core": "^18.2.9"
   },
   "dependencies": {
+    "@ng-icons/core": "^30.3.0",
+    "@ng-icons/font-awesome": "^30.3.0",
+    "@ng-icons/heroicons": "^30.3.0",
+    "@ng-icons/material-icons": "^30.3.0",
+    "class-variance-authority": "^0.7.1",
     "tslib": "^2.3.1"
   }
 }

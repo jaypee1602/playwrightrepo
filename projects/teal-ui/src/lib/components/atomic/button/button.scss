@@ -1,0 +1,182 @@
+@import '../../../scss/colors.scss';
+@import '../../../scss/variables.scss';
+
+$smallButtonFactor: 0.75;
+$mediumButtonFactor: 1;
+$largeButtonFactor: 1.25;
+
+.teal-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: $rounded;
+  border: 1px solid transparent;
+
+  cursor: pointer;
+  user-select: none;
+
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  text-align: center;
+  text-decoration: none !important;
+
+  &.primary {
+    background-color: $teal-800;
+
+    color: $white;
+    fill: $white;
+
+    &:hover {
+      background-color: $teal-light-700;
+    }
+
+    &:active {
+      background-color: $teal-light-600;
+    }
+
+    &:focus {
+      background-color: $teal-light-600;
+    }
+  }
+
+  &.secondary {
+    background-color: $white;
+
+    border: 1px solid $teal-850;
+
+    color: $teal-850;
+    fill: $teal-850;
+
+    &:hover {
+      background-color: $teal-light-50;
+    }
+
+    &:active {
+      background-color: $teal-grey-300;
+    }
+
+    &:focus {
+      background-color: $teal-grey-300;
+    }
+
+    &:disabled {
+      background-color: $white;
+
+      color: $disabled;
+      fill: $disabled;
+    }
+  }
+
+  &.danger {
+    background-color: $tomato-700;
+
+    color: $white;
+    fill: $white;
+
+    &:hover {
+      background-color: $tomato-700;
+    }
+
+    &:active {
+      background-color: $tomato-600;
+    }
+
+    &:focus {
+      background-color: $tomato-600;
+    }
+  }
+
+  &.warning {
+    background-color: $banana-600;
+    color: $teal-850;
+
+    &:hover {
+      background-color: $banana-500;
+    }
+
+    &:active {
+      background-color: $banana-500;
+    }
+
+    &:focus {
+      background-color: $banana-500;
+    }
+  }
+
+  &.ghost {
+    background-color: transparent;
+    color: $teal-850;
+
+    &:hover {
+      background-color: $teal-grey-50;
+    }
+
+    &:active {
+      background-color: $teal-grey-300;
+    }
+
+    &:focus {
+      background-color: $teal-grey-300;
+    }
+  }
+
+  &.disabled,
+  &:disabled,
+  [disabled] {
+    cursor: not-allowed;
+    background-color: $disabled-background !important;
+    color: $disabled !important;
+    opacity: 1;
+  }
+
+  &.small {
+
+    font-size: 0.65rem;
+    line-height: 1.15;
+
+    gap: 0.15rem;
+
+    padding: 0.5rem 0.75rem;
+
+    .icon {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+
+  &.medium {
+    font-size: 0.875rem;
+    line-height: 1.25;
+
+    gap: 0.25rem;
+
+    &:not(.icon-only) {
+      min-width: 4.875rem;
+      padding: 0.5rem 1rem;
+    }
+
+    &.icon-only {
+      padding: 0.5rem;
+    }
+
+    .icon {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  &.large {
+    font-size: 1rem;
+    line-height: 1.5;
+
+    gap: 0.5rem;
+
+    padding: 0.5rem 1rem;
+
+    .icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+}

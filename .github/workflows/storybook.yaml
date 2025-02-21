@@ -1,0 +1,61 @@
+name: Deliver Storybook
+
+on:
+  push:
+    branches:
+      - develop
+      - develop-storybook # remove this later
+    paths:
+      - .github/workflows/storybook.yaml
+      - 'projects/teal-ui/**'
+  pull_request:
+    branches:
+      - develop
+    paths:
+      - .github/workflows/storybook.yaml
+      - 'projects/teal-ui/**'
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          cache: 'yarn' # We have to use yarn here, otherwise the dependencies (typescript) cannot be resolved correctly.
+          node-version: '20.11'
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile # see setup node
+
+      - name: Install dependencies of Teal UI
+        working-directory: projects/teal-ui
+        run: yarn install --frozen-lockfile # see setup node
+      
+      - name: Build Storybook
+        run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng run teal-ui:build-storybook
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to ECR
+        id: ecr
+        uses: jwalton/gh-ecr-login@v3
+        with:
+          access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          region: eu-central-1
+
+      - name: Build and Push Docker
+        id: docker_build
+        uses: docker/build-push-action@v6
+        with:
+          file: projects/teal-ui/Dockerfile
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: '318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-teal-ui:latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-teal-ui:snapshot-${{ github.sha }}'
