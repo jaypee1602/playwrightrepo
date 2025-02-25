@@ -272,8 +272,13 @@ export class AccountService {
   getAccountAliasNameStringForBankAccounts(refId: number, id: number): Observable<string> {
     const account = this.accountsDict[id];
 
+    if (!account) {
+      return of("");
+    }
+
     // only bank accounts have alias names
     if (account.accountType === "BANK_ACCOUNT") {
+
       return this.bankAccountService.getPaymentAccountsOfRefObject(refId).pipe(map((bankAccounts) => {
         const matchingBankAccount = bankAccounts.find((acc) => acc.bookingAccountId == id);
         return matchingBankAccount?.aliasName ?? "";
