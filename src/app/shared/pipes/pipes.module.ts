@@ -9,6 +9,7 @@ import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
 import { PartnerNamePipe } from './partner-name.pipe';
 import { AccountNamePipe } from './account-name.pipe';
+import { AccountAliasNamePipe } from './account-alias-name.pipe';
 import { DocumentIconNamePipe } from './document-icon-name.pipe';
 import { UsersNamesPipe } from './users-names.pipe';
 import { CostCenterNamePipe } from './cost-center-name.pipe';
@@ -44,6 +45,7 @@ import 'moment/locale/es';
     RefObjectTypePipe,
     PartnerNamePipe,
     AccountNamePipe,
+    AccountAliasNamePipe,
     DocumentIconNamePipe,
     UsersNamesPipe,
     CostCenterNamePipe,
@@ -76,6 +78,7 @@ import 'moment/locale/es';
     RefObjectTypePipe,
     PartnerNamePipe,
     AccountNamePipe,
+    AccountAliasNamePipe,
     DocumentIconNamePipe,
     UsersNamesPipe,
     CostCenterNamePipe,
@@ -100,4 +103,4 @@ import 'moment/locale/es';
     IbanFormatPipe,
   ],
 })
-export class PipesModule {}
+export class PipesModule { }
