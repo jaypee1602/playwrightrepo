@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
 - fix: booking accounts missing in list [WEB-1239]
+- fix: cost center is not displayed in list and modal [WEB-1247]
 
 
 ## [3.54.1] - 2025-02-17
