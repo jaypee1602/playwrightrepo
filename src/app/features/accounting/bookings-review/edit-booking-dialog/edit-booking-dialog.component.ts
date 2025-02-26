@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { forkJoin, Observable } from 'rxjs';
 
 import {
   Account,
+  CostCenter,
   EditBookingDialogData,
   InformationUnit,
   InfoUnitStatusString,
@@ -15,29 +16,30 @@ import {
   State,
 } from '@app/shared/models';
 
-import {
-  InfoUnitService,
-  PartnerService,
-  UtilsService,
-  ConfirmDialogService,
-} from '@app/shared/services/local';
+import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
 import {
   InfoUnitFacadeService,
   JournalEntryFacadeService,
   PaymentInstanceFacadeService,
 } from '@app/shared/services/facade';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { InformationUnitsApiService, PaymentInstanceApiService } from '@app/shared/services/api';
-import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import {
+  ConfirmDialogService,
+  InfoUnitService,
+  PartnerService,
+  UtilsService,
+} from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
-import { Store } from '@ngrx/store';
-import { Actions, ofType } from '@ngrx/effects';
-import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import { getCostCentersAll } from '@app/store/entities/costCenters';
 import * as journalEntryActions from '@app/store/entities/journalEntries/journalEntries.actions';
-import { PositionFormComponent } from './position-form/position-form.component';
+import * as paymentActions from '@app/store/entities/paymentInstance/paymentInstance.actions';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { Store } from '@ngrx/store';
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { MonthTabsComponent } from './month-tabs/month-tabs.component';
+import { PositionFormComponent } from './position-form/position-form.component';
 
 @UntilDestroy()
 @Component({
@@ -65,6 +67,8 @@ export class EditBookingDialogComponent implements OnInit {
   public isLoadingPayments: Observable<boolean>;
 
   private deletedJournalEntries: JournalEntry[] = [];
+
+  public costCenters: CostCenter[];
 
   @ViewChild(MonthTabsComponent) public monthTabsComponent: MonthTabsComponent;
 
@@ -139,6 +143,14 @@ export class EditBookingDialogComponent implements OnInit {
         });
     }
 
+    // Listen to cost centers from the store. the cost centers depend on the refObjectId
+    this.store
+      .select(getCostCentersAll)
+      .pipe(untilDestroyed(this))
+      .subscribe((costCenters) => {
+        this.costCenters = costCenters;
+      });
+
     const { refObjectId } = this.editBookingDialogData;
     this.getBookingAccounts(refObjectId);
     this.isEditJornalEntries = false;
@@ -151,6 +163,19 @@ export class EditBookingDialogComponent implements OnInit {
           this.editBookingDialogData.journalEntry = journalEntry;
         }
       });
+
+    this.loadCostCenters(refObjectId);
+  }
+
+  /**
+   * Load cost centers from the store
+   */
+  private loadCostCenters(refObjectId: number): void {
+    this.store.dispatch(
+      EntityActions.CostCentersActions.CostCentersLoad({
+        refObjectId,
+      }),
+    );
   }
 
   loadPaymentInstances() {

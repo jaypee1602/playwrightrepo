@@ -1,5 +1,5 @@
 :host {
-  padding: 0 12px;
+  padding: 0;
   display: block;
 
   ::ng-deep {
@@ -10,8 +10,11 @@
     .mat-radio-label {
       position: relative;
     }
+
     .mdc-form-field {
       position: relative;
+      margin: 0 12px 12px 0;
+
       .mdc-radio {
         position: absolute;
         top: 8px;
@@ -25,10 +28,12 @@
   }
 }
 
+
 .mat-mdc-radio-button {
   &.mat-primary {
     --mat-radio-checked-ripple-color: transparent !important;
   }
+
   &:nth-child(3n + 1) .bank_account-card {
     background-color: #cfebe3;
   }
@@ -56,9 +61,11 @@
 
     .header-info {
       color: #1a7157;
+
       h6 {
         font-size: 16px;
       }
+
       p {
         font-size: 10px;
       }
