@@ -22,6 +22,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: fix padding of bank accounts [WEB-1270]
 - fix: FE - Tech: Speed up the lint action [WEB-1271]
 
+### Dependency updates
+- refactor: Migrate to ESLint 9 [WEB-1272]
+- refactor: Migrate to apollo-angular 10 [WEB-1273]
+
 
 ## [3.54.1] - 2025-02-17
 ### Fixed
