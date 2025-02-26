@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: booking accounts missing in list [WEB-1239]
 - fix: cost center is not displayed in list and modal [WEB-1247]
 - fix: fix padding of bank accounts [WEB-1270]
+- fix: FE - Tech: Speed up the lint action [WEB-1271]
 
 
 ## [3.54.1] - 2025-02-17
