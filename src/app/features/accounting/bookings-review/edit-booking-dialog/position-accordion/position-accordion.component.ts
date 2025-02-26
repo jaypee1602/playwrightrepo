@@ -4,6 +4,7 @@ import {
   CostCenter,
   EditBookingDialogData,
   JournalEntry,
+  JournalEntryStatus,
   PaymentInstance,
   PaymentInstanceStatusString,
 } from '@app/shared/models';
@@ -30,6 +31,8 @@ export class PositionAccordionComponent implements OnInit {
   public isRefObjectTypePerson: boolean;
 
   public paymentInstanceStatusString = PaymentInstanceStatusString;
+
+  public journalEntryStatus = JournalEntryStatus;
 
   constructor(
     private refObjectService: RefObjectService,
