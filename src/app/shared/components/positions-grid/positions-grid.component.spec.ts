@@ -3,12 +3,19 @@ import { Position } from '@app/shared/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { PositionsGridComponent } from './positions-grid.component';
+import { BankAccountsApiService } from '@app/shared/services/api';
+
+class MockBankAccountsApiService {
+}
 
 describe('PositionsGridComponent', () => {
   const createComponent = createComponentFactory({
     component: PositionsGridComponent,
     declarations: [PositionsGridComponent],
     imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    providers: [
+      { provide: BankAccountsApiService, useClass: MockBankAccountsApiService },
+    ],
   });
 
   let spectator: Spectator<PositionsGridComponent>;

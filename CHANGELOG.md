@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.55.0] - 2025-02-26
 ### Fixed
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
+- fix: booking accounts missing in list [WEB-1239]
 
 
 ## [3.54.1] - 2025-02-17
