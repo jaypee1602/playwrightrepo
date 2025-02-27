@@ -12,3 +12,5 @@
 - fix: FE - Tech: Speed up the lint action [WEB-1271]
 - refactor: Migrate to ESLint 9 [WEB-1272]
 - refactor: Migrate to apollo-angular 10 [WEB-1273]
+
+- fix: dispo note and dispo limit [WEB-1296]
