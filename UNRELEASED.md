@@ -14,3 +14,4 @@
 - refactor: Migrate to apollo-angular 10 [WEB-1273]
 
 - fix: dispo note and dispo limit [WEB-1296]
+- feat: add tracing [WEB-1279]
