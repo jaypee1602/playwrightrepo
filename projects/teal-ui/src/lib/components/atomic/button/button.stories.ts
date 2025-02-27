@@ -1,12 +1,12 @@
 import { action } from '@storybook/addon-actions';
 import type { Meta, StoryObj } from '@storybook/angular';
-import { expect, userEvent, within } from '@storybook/test';
+import { userEvent, within, expect, waitFor, fn } from '@storybook/test';
 
-import { ButtonComponent } from './button.component';
+import { TealUIButtonComponent } from '@teal-ui';
 
-const meta: Meta<ButtonComponent> = {
+const meta: Meta<TealUIButtonComponent> = {
   title: 'Atomic/Button',
-  component: ButtonComponent,
+  component: TealUIButtonComponent,
   tags: ['autodocs'],
   argTypes: {
     color: {
@@ -44,15 +44,24 @@ const meta: Meta<ButtonComponent> = {
       control: { type: 'text' },
       description: 'Icon to be displayed on the button as trailing icon',
     },
+    onClick: { action: 'onClick' },
   },
   args: {
-    onClick: action('onClick'),
+    onClick: fn(),
+  },
+  play: async ({ args, canvasElement }) => {
+
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button'));
+    await waitFor(() => expect(args.onClick).toHaveBeenCalled());
+
   },
 };
 
-type Story = StoryObj<ButtonComponent>;
-
 export default meta;
+
+type Story = StoryObj<TealUIButtonComponent>;
 
 export const Primary: Story = {
   args: {
@@ -60,13 +69,6 @@ export const Primary: Story = {
     size: 'medium',
     text: 'Primary',
   },
-  // play: async ({ canvasElement, args }) => {
-  //   const element = within(canvasElement);
-  //   await userEvent.click(element.getByText('Primary').parentElement);
-  //   expect(args.onClick).toHaveBeenCalledWith(1);
-  //   await userEvent.click(element.getByText('Primary').parentElement);
-  //   expect(args.onClick).toHaveBeenCalledWith(1);
-  // }
 };
 
 export const Secondary: Story = {
@@ -124,6 +126,14 @@ export const Disabled: Story = {
     text: 'Disabled',
     disabled: true,
   },
+  play: async ({ args, canvasElement }) => {
+
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button'));
+    await waitFor(() => expect(args.onClick).not.toHaveBeenCalled());
+
+  },
 };
 
 export const WithIcon: Story = {
@@ -163,5 +173,3 @@ export const WithBothIcons: Story = {
     trailingIcon: 'matHelp',
   },
 };
-
-

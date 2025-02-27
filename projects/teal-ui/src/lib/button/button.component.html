@@ -1,0 +1,20 @@
+<button class="btn"
+        [disabled]="disabled"
+        (click)="onButtonClick($event)"
+        (keyup)="onKeyUp($event)"
+        [attr.type]="type"
+        [ngClass]="{
+          'btn--primary': buttonClass === 'primary',
+          'btn--secondary': buttonClass === 'secondary',
+          'btn--tertiary': buttonClass === 'tertiary',
+          'btn--negative': buttonClass === 'negative',
+          'btn--ghost': buttonClass === 'ghost',
+
+          'icon-only': !!iconOnly,
+          'small': size === 'small',
+          'medium': size === 'medium',
+          'large': size === 'large'
+        }">
+          <mat-icon *ngIf="iconBefore || iconOnly ">{{iconBefore || iconOnly}}</mat-icon>
+          <ng-container *ngIf="!iconOnly">{{ text ? text : ''}}</ng-container>
+</button>

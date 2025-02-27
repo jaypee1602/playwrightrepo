@@ -1,0 +1,21 @@
+@import '../scss/tools.scss';
+
+mat-drawer {
+  margin: to-rem(8px);
+  border-radius: to-rem(8px);
+  padding: to-rem(24px);
+}
+
+.mat-drawer {
+  box-shadow: list-to-rem(4px 10px 30px) rgba(5, 63, 71, 0.1);
+}
+
+.mat-drawer-container {
+  background-color: transparent;
+}
+
+.mat-drawer-side.mat-drawer-end {
+  border: none;
+}
+
+

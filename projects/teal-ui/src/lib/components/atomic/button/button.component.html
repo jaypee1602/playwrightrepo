@@ -1,4 +1,4 @@
-<button [type]="type" [ngClass]="classes" [disabled]="disabled" (click)="onClick($event)" (keyup)="onKeyUp($event)">
+<button [type]="type" [ngClass]="classes" [disabled]="disabled" (click)="handleClick($event)">
     <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
     <span *ngIf="hasText">{{ text ?? "" }}</span>
     <ng-icon *ngIf="!!trailingIcon" class="icon trailing-icon" [name]="trailingIcon" />

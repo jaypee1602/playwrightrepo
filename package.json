@@ -1,6 +1,10 @@
 {
   "name": "do24",
   "version": "3.54.0",
+  "private": true,
+  "workspaces": [
+    "projects/teal-ui"
+  ],
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -21,7 +25,6 @@
     "cypress": "npx cypress open",
     "teal-ui:storybook": "ng run teal-ui:storybook"
   },
-  "private": true,
   "dependencies": {
     "@angular-builders/custom-webpack": "^18.0.0",
     "@angular/animations": "^18.2.9",
@@ -46,6 +49,7 @@
     "@ngx-translate/core": "^15.0.0",
     "@stomp/rx-stomp": "^1.2.0",
     "@stomp/stompjs": "^7.0.0",
+    "@storybook/addon-knobs": "^8.0.1",
     "angular-oauth2-oidc": "^17.0.2",
     "angular-resizable-element": "^7.0.2",
     "angular13-organization-chart": "^2.0.1",
@@ -77,10 +81,20 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^18.2.9",
+    "@angular-builders/jest": "^18.0.0",
     "@angular/cli": "^18.2.9",
     "@angular/compiler-cli": "^18.2.9",
+    "@compodoc/compodoc": "^1.1.26",
     "@cypress/webpack-preprocessor": "^6.0.2",
     "@ngneat/spectator": "^19.0.0",
+    "@storybook/addon-docs": "8.5.0",
+    "@storybook/addon-essentials": "8.5.0",
+    "@storybook/addon-interactions": "8.5.0",
+    "@storybook/addon-onboarding": "8.5.0",
+    "@storybook/angular": "8.5.0",
+    "@storybook/blocks": "8.5.0",
+    "@storybook/test": "8.5.0",
+    "@storybook/test-runner": "0.21.3",
     "@types/jest": "^29.5.14",
     "@types/luxon": "^3.4.2",
     "@types/node": "^22.7.9",
@@ -93,21 +107,14 @@
     "jest": "^29.7.0",
     "jest-marbles": "^3.1.0",
     "jest-preset-angular": "^14.2.4",
+    "ng-packagr": "^18.2.0",
     "npm-force-resolutions": "^0.0.10",
     "openapi-typescript": "^7.4.1",
     "prettier": "^3.3.3",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.5.4",
-    "typescript-eslint": "8.23.0",
-    "webpack-bundle-analyzer": "^4.10.2",
     "storybook": "8.5.0",
-    "@storybook/angular": "8.5.0",
-    "@storybook/blocks": "8.5.0",
-    "@storybook/addon-onboarding": "8.5.0",
-    "@storybook/addon-essentials": "8.5.0",
-    "@storybook/test": "8.5.0",
-    "@storybook/addon-interactions": "8.5.0",
-    "@compodoc/compodoc": "^1.1.26",
-    "@storybook/addon-docs": "8.5.0"
+    "ts-node": "^10.9.2",
+    "typescript": "5.5.4",
+    "typescript-eslint": "8.23.0",
+    "webpack-bundle-analyzer": "^4.10.2"
   }
 }

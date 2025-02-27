@@ -5,10 +5,12 @@ import { TealUICompositeComponentsModule } from './composite/composite.module';
 
 @NgModule({
     imports: [
-
         TealUIAtomicComponentsModule,
         TealUICompositeComponentsModule,
     ],
-
+    exports: [
+        TealUIAtomicComponentsModule,
+        TealUICompositeComponentsModule,
+    ],
 })
 export class TealUIComponentsModule { }

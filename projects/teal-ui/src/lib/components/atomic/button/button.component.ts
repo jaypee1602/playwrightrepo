@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 
@@ -34,15 +34,15 @@ const button = cva(["font-semibold", "border", "rounded"], {
 export type ButtonProps = VariantProps<typeof button>;
 
 @Component({
-  selector: 'teal-button',
+  selector: 'tealui-button',
   standalone: true,
   templateUrl: 'button.component.html',
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
   viewProviders: [provideIcons({ ...baselineIcons })],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-
-export class ButtonComponent {
+export class TealUIButtonComponent {
 
   /**
    *
@@ -50,7 +50,7 @@ export class ButtonComponent {
    * @default "primary"
    */
   @Input()
-  public color: ButtonProps["color"] = "primary";
+  color: ButtonProps["color"] = "primary";
 
   /**
    * 
@@ -58,14 +58,14 @@ export class ButtonComponent {
    * @default "medium"
    */
   @Input()
-  public size: ButtonProps["size"] = "medium";
+  size: ButtonProps["size"] = "medium";
 
   /**
    * 
    * @optional
    */
   @Input()
-  public disabled: boolean = false;
+  disabled: boolean = false;
 
   /**
    * 
@@ -73,7 +73,7 @@ export class ButtonComponent {
    * @default "button"
    */
   @Input()
-  public type: "button" | "submit" | "reset" = "button";
+  type: "button" | "submit" | "reset" = "button";
 
   /**
    * Button contents
@@ -81,7 +81,7 @@ export class ButtonComponent {
    * @required
    */
   @Input()
-  public text;
+  text;
 
   /**
    * Button icon leading
@@ -89,7 +89,7 @@ export class ButtonComponent {
    * @optional
    */
   @Input()
-  public icon?: string;
+  icon?: string;
 
   /**
    * Button icon trailing
@@ -97,20 +97,17 @@ export class ButtonComponent {
    * @optional
    */
   @Input()
-  public trailingIcon?: string;
+  trailingIcon?: string;
 
   @Output()
-  public onClick = new EventEmitter<Event>();
-
-  @Output()
-  public onKeyUp = new EventEmitter<Event>();
+  onClick = new EventEmitter<Event>();
 
   /**
    * Gets the classes for the button.
    */
-  public get classes(): string[] {
+  get classes(): string[] {
     return [
-      "btn", "teal-button",
+      "btn", "tealui-button",
       button({
         color: this.color,
         size: this.size,
@@ -125,14 +122,25 @@ export class ButtonComponent {
    * 
    * @returns `true` if the button has no text and either a leading or trailing icon; otherwise, `false`.
    */
-  private get iconOnly() {
+  protected get iconOnly() {
     return !this.text && (this.icon || this.trailingIcon);
   }
 
   /**
    * Determines if the button has text.
    */
-  private get hasText() {
+  protected get hasText() {
     return this.text ?? "".length > 0
   }
+
+  /**
+   * Handles the click event 
+   * @param event {Event} The click event
+   */
+  protected handleClick(event: Event): void {
+    if (this.disabled !== true) {
+      this.onClick.emit(event);
+    }
+  }
+
 }
