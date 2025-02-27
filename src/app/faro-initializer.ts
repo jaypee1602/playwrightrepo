@@ -1,5 +1,5 @@
 import { OAuthService } from 'angular-oauth2-oidc';
-import { getWebInstrumentations, initializeFaro, InternalLoggerLevel } from '@grafana/faro-web-sdk';
+import { getWebInstrumentations, initializeFaro } from '@grafana/faro-web-sdk';
 import { TracingInstrumentation, TracingInstrumentationOptions } from '@grafana/faro-web-tracing';
 import { GetWebInstrumentationsOptions } from '@grafana/faro-web-sdk/dist/types/config';
 
@@ -21,8 +21,7 @@ const instrumentationOptions: TracingInstrumentationOptions = {
   }
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-types
-export function faroInitializer(oAuthService: OAuthService, faroService: FaroService): Function | void {
+export function faroInitializer(oAuthService: OAuthService, faroService: FaroService) {
   return async () => {
     if (!environment.api().telemetry) {
       return

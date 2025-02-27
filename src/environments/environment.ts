@@ -5,13 +5,13 @@
 // import { DiagLogLevel } from '@opentelemetry/api';
 
 // Don't push changes to this variables
-const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
+const baseUrl = 'http://localhost:2368';
 const traceUrl = 'http://localhost:4318/v1/traces';
-const apiVersion1 = '${BACKEND_API_VERSION}' || 'api/v1';
-const apiVersion2 = '${BACKEND_API_VERSION_V2}' || 'api/v2';
+const apiVersion1 = 'api/v1';
+const apiVersion2 = 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
-const telemetryUrl = '${TELEMETRY_URL}';
+const telemetryUrl = '';
 const deployEnvironment = 'local';
 
 const getApiUrl = (isV1 = true) => {
@@ -81,8 +81,9 @@ export const environment = {
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
-    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakBaseUrl: 'http://localhost:28080',
+    keycloakClientId: 'do24test',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 
@@ -94,3 +95,4 @@ export const environment = {
  * on performance if an error is thrown.
  */
 // import 'zone.js/dist/zone-error';  // Included with Angular CLI.
+
