@@ -110,6 +110,13 @@
       </div>
 
       <div class="total-action">
+        <p *ngIf="(
+          selectedBankAccount?.balance !== null &&
+          !!totalDueAmount &&
+          selectedBankAccount?.customOverdraftLimit + (selectedBankAccount?.balance ?? 0) < totalDueAmount
+        )">
+        {{ 'actions.transferUnderfunding' | translate }}
+        </p>
       <button
         *ngIf="bankAccounts.length"
         mat-raised-button
