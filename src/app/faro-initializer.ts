@@ -6,7 +6,7 @@ import { GetWebInstrumentationsOptions } from '@grafana/faro-web-sdk/dist/types/
 import { FaroService } from '@app/shared/services/local/faro-service';
 import { environment } from 'src/environments/environment';
 
-import { version } from '../../package.json';
+import pckg from '../../package.json';
 
 const webInstrumentationsOptions: GetWebInstrumentationsOptions = {
   captureConsole: true,
@@ -42,7 +42,7 @@ export function faroInitializer(oAuthService: OAuthService, faroService: FaroSer
     initializeFaro({
       app: {
         name: 'do24',
-        version
+        version: pckg.version,
       },
       instrumentations,
       transports: [
