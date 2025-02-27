@@ -36,11 +36,8 @@ jobs:
       - name: Build Storybook
         run: npx ng run teal-ui:build-storybook 
 
-      # - name: Install Test Dependencies
-      #   run: npm install -g concurrently http-server wait-on
-
       - name: Serve Storybook and run tests
         run: |
           npx concurrently -k -s first -n "SB,TEST" -c "magenta,blue" \
-            "npx http-server storybook-static --port 6006 --silent" \
-            "npx wait-on tcp:127.0.0.1:6006 && npm run test-storybook:ci -w ./projects/teal-ui"
+            "npx http-server dist/storybook/teal-ui --port 6006 --silent" \
+            "npx wait-on tcp:localhost:6006 && npm run test-storybook:ci -w ./projects/teal-ui"
