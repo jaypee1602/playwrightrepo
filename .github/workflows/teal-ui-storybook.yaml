@@ -1,6 +1,7 @@
 name: Teal UI Deliver Storybook
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - develop

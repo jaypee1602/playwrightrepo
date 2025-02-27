@@ -1,6 +1,7 @@
 name: Teal UI Test
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'projects/teal-ui/**'
