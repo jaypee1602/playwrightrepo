@@ -15,7 +15,7 @@ import { OAuthModule, OAuthService } from 'angular-oauth2-oidc';
 import { APOLLO_OPTIONS, provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from 'src/environments/environment';
-import { faroInitializer } from '../../faro-initializer';
+import { faroInitializer } from './faro-initializer';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { GlobalErrorHandler } from './auth/services/global-error-handler';
