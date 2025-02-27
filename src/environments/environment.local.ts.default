@@ -12,6 +12,7 @@ const apiVersion2 = 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '';
+const deployEnvironment = 'local';
 
 const getApiUrl = (isV1 = true) => {
   const namespaceId = localStorage.getItem('tenant');
@@ -33,6 +34,7 @@ const getTelemetryUrl = () => {
 };
 
 export const environment = {
+  environment: deployEnvironment,
   production: false,
   // openTelemetryConfig: {
   //   commonConfig: {
