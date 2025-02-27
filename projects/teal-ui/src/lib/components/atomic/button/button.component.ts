@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
-const button = cva(["font-semibold", "border", "rounded"], {
+const button = cva(["btn", "tealui-button"], {
   variants: {
     color: {
       primary: ["primary"],
@@ -23,6 +23,10 @@ const button = cva(["font-semibold", "border", "rounded"], {
       false: null,
       true: [],
     },
+    iconOnly: {
+      false: null,
+      true: ["icon-only"],
+    }
   },
   defaultVariants: {
     color: "primary",
@@ -40,7 +44,6 @@ export type ButtonProps = VariantProps<typeof button>;
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
   viewProviders: [provideIcons({ ...baselineIcons })],
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TealUIButtonComponent {
 
@@ -81,7 +84,7 @@ export class TealUIButtonComponent {
    * @required
    */
   @Input()
-  text;
+  text: string;
 
   /**
    * Button icon leading
@@ -105,16 +108,13 @@ export class TealUIButtonComponent {
   /**
    * Gets the classes for the button.
    */
-  get classes(): string[] {
-    return [
-      "btn", "tealui-button",
-      button({
-        color: this.color,
-        size: this.size,
-        disabled: this.disabled,
-      }),
-      this.iconOnly ? "icon-only" : "",
-    ];
+  get classes(): string {
+    return button({
+      color: this.color,
+      size: this.size,
+      disabled: this.disabled,
+      iconOnly: this.iconOnly,
+    });
   }
 
   /**
@@ -122,15 +122,15 @@ export class TealUIButtonComponent {
    * 
    * @returns `true` if the button has no text and either a leading or trailing icon; otherwise, `false`.
    */
-  protected get iconOnly() {
-    return !this.text && (this.icon || this.trailingIcon);
+  protected get iconOnly(): boolean {
+    return !this.text && (!!this.icon || !!this.trailingIcon);
   }
 
   /**
    * Determines if the button has text.
    */
   protected get hasText() {
-    return this.text ?? "".length > 0
+    return (this.text ?? "").length > 0
   }
 
   /**

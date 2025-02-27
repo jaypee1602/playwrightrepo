@@ -15,6 +15,7 @@ $disabled-text: #96A6A6;
 $disabled-background: #F0F2F2;
 
 /* Teal */
+$teal-700: #0E6964;
 $teal-800: #065955;
 $teal-850: #04403D;
 $teal-900: #022624;
@@ -71,19 +72,29 @@ $banana-600: #E0A700;
 $banana-700: #B38900;
 $banana-800: #806400;
 
+/* Mint */
+$mint-100: #E6F5F5;
+$mint-200: #BFE6E6;
+$mint-300: #99D6D6;
+$mint-400: #4DB3B3;
+$mint-500: #009F9F;
+$mint-600: #007F7F;
+$mint-700: #005F5F;
+$mint-800: #003F3F;
+
 /**
  * THE FOLLOWING CODE IS LEGACY CODE AND SHOULD BE DELETED LATER
  */
- $tial-800: #065955;
- $tial-850: #04403D;
- $tial-900: #022624;
- 
- $tial-light-100: #ECFDFC;
- $tial-light-300: #DAF7F5;
- $tial-light-500: #C5E8E7;
- $tial-light-600: #B4D6D5;
- $tial-light-700: #6C9190;
- 
- $negative-100: #ED5C47;
- $negative-200: #E50000;
- $negative-300: #F28F78;
+$tial-800: #065955;
+$tial-850: #04403D;
+$tial-900: #022624;
+
+$tial-light-100: #ECFDFC;
+$tial-light-300: #DAF7F5;
+$tial-light-500: #C5E8E7;
+$tial-light-600: #B4D6D5;
+$tial-light-700: #6C9190;
+
+$negative-100: #ED5C47;
+$negative-200: #E50000;
+$negative-300: #F28F78;

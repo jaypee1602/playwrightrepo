@@ -1,0 +1,38 @@
+@use '../../../scss/colors';
+@use '../../../scss/variables';
+
+@mixin border-variant($variant, $border-color: transparent) {
+  &.border-#{$variant} {
+    border: 1px solid $border-color;
+  }
+}
+
+@mixin spacing($space, $gap: 0) {
+  &.#{$space} {
+    gap: $gap;
+  }
+}
+
+.tealui-button-group {
+
+  display: flex;
+  flex-direction: row;
+
+  width: fit-content;
+  height: fit-content;
+
+  background: transparent;
+
+  border-radius: variables.$rounded;
+
+  @include border-variant('primary', colors.$teal-850);
+  @include border-variant('danger', colors.$tomato-700);
+  @include border-variant('warning', colors.$banana-600);
+  @include border-variant('ghost', transparent);
+
+  @include spacing('space-0');
+  @include spacing('space-1', 0.25rem);
+  @include spacing('space-2', 0.5rem);
+  @include spacing('space-3', 1rem);
+
+}

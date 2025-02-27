@@ -56,6 +56,9 @@ const meta: Meta<TealUIButtonComponent> = {
     await userEvent.click(canvas.getByRole('button'));
     await waitFor(() => expect(args.onClick).toHaveBeenCalled());
 
+    // jump away from the button to avoid focus on preview
+    await userEvent.tab();
+
   },
 };
 

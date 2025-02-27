@@ -13,6 +13,8 @@ export * from './lib/components/components.module';
  */
 export * from './lib/components/atomic/atomic.module';
 export * from './lib/components/atomic/button/button.component';
+export * from './lib/components/atomic/button-group/button-group.component';
+export * from './lib/components/atomic/info-card/info-card.component';
 
 /**
  * Composite Components
