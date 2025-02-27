@@ -1,4 +1,4 @@
-<div [ngClass]="classes" [disabled]="disabled" (click)="handleClick($event)">
+<div [ngClass]="classes">
     <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
     <span *ngIf="hasLabel" class="label">{{ label ?? "" }}</span>
     <span *ngIf="hasText" class="text">{{ text ?? "" }}</span>

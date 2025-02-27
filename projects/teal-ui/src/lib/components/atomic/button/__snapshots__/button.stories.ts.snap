@@ -1,0 +1,309 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Button Danger smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="danger"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="Danger"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button danger mediu"
+            class="btn tealui-button danger medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Danger
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Disabled play-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-disabled="true"
+                 ng-reflect-text="Disabled"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            disabled
+            class="btn tealui-button primary medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Disabled
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Ghost smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="ghost"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="Ghost"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button ghost medium"
+            class="btn tealui-button ghost medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Ghost
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button IconOnly smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-icon="matPlus"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            class="btn tealui-button primary medium icon-only"
+    >
+      <ng-icon _ngcontent-ng-c671904240
+               class="icon leading-icon"
+               _nghost-ng-c3901516272
+               ng-reflect-name="matPlus"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Large smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="large"
+                 ng-reflect-text="Large"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary larg"
+            class="btn tealui-button primary large"
+    >
+      <span _ngcontent-ng-c671904240>
+        Large
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Primary smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="Primary"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            class="btn tealui-button primary medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Primary
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Secondary smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="secondary"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="Secondary"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button secondary me"
+            class="btn tealui-button secondary medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Secondary
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Small smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="small"
+                 ng-reflect-text="Small"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary smal"
+            class="btn tealui-button primary small"
+    >
+      <span _ngcontent-ng-c671904240>
+        Small
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Warning smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="warning"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="Warning"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button warning medi"
+            class="btn tealui-button warning medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        Warning
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button WithBothIcons smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="With both Icons"
+                 ng-reflect-icon="matPlus"
+                 ng-reflect-trailing-icon="matHelp"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            class="btn tealui-button primary medium"
+    >
+      <ng-icon _ngcontent-ng-c671904240
+               class="icon leading-icon"
+               _nghost-ng-c3901516272
+               ng-reflect-name="matPlus"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span _ngcontent-ng-c671904240>
+        With both Icons
+      </span>
+      <ng-icon _ngcontent-ng-c671904240
+               class="icon trailing-icon"
+               _nghost-ng-c3901516272
+               ng-reflect-name="matHelp"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41c0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button WithIcon smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="With Leading Icon"
+                 ng-reflect-icon="matPlus"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            class="btn tealui-button primary medium"
+    >
+      <ng-icon _ngcontent-ng-c671904240
+               class="icon leading-icon"
+               _nghost-ng-c3901516272
+               ng-reflect-name="matPlus"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span _ngcontent-ng-c671904240>
+        With Leading Icon
+      </span>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
+
+exports[`Atomic/Button WithTrailingIcon smoke-test 1`] = `
+<storybook-root ng-version="18.2.13">
+  <tealui-button _nghost-ng-c671904240
+                 ng-reflect-color="primary"
+                 ng-reflect-size="medium"
+                 ng-reflect-text="With Trailing Icon"
+                 ng-reflect-trailing-icon="matChevronRight"
+  >
+    <button _ngcontent-ng-c671904240
+            type="button"
+            ng-reflect-ng-class="btn tealui-button primary medi"
+            class="btn tealui-button primary medium"
+    >
+      <span _ngcontent-ng-c671904240>
+        With Trailing Icon
+      </span>
+      <ng-icon _ngcontent-ng-c671904240
+               class="icon trailing-icon"
+               _nghost-ng-c3901516272
+               ng-reflect-name="matChevronRight"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-button>
+</storybook-root>
+`;
