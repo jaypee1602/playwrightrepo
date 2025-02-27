@@ -34,6 +34,7 @@ securityContext: {}
 # runAsGroup: 2000
 
 envVars:
+  ENVIRONMENT: stag
   KEYCLOAK_BASE_URL: https://auth.stag.do24.eu/auth
   KEYCLOAK_CLIENT_ID: backend
   KEYCLOAK_CLIENT_SECRET: 0434e3c2-1dff-459e-be67-5e92240ee2f9
