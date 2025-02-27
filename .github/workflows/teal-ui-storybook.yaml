@@ -6,13 +6,13 @@ on:
       - develop
       - develop-storybook # remove this later
     paths:
-      - .github/workflows/storybook.yaml
+      - .github/workflows/teal-ui-storybook.yaml
       - 'projects/teal-ui/**'
   pull_request:
     branches:
       - develop
     paths:
-      - .github/workflows/storybook.yaml
+      - .github/workflows/teal-ui-storybook.yaml
       - 'projects/teal-ui/**'
 
 jobs:
@@ -26,7 +26,6 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          cache: 'yarn' # We have to use yarn here, otherwise the dependencies (typescript) cannot be resolved correctly.
           node-version: '20.11'
 
       - name: Install dependencies
