@@ -1,3 +1,90 @@
+/* base */
+$white: #ffffff;
+$black: #000000;
+
+/* background */
+$background: #F7F8FA;
+$background-elevated: #022624;
+
+/* named colors */
+$annotation: #9747FF;
+
+/* Disabled */
+$disabled: #788282;
+$disabled-text: #96A6A6;
+$disabled-background: #F0F2F2;
+
+/* Teal */
+$teal-700: #0E6964;
+$teal-800: #065955;
+$teal-850: #04403D;
+$teal-900: #022624;
+
+/* Teal light */
+$teal-light-50: #F0F2F2;
+$teal-light-100: #E1E5E5;
+$teal-light-200: #D2D9D9;
+$teal-light-300: #4CA2A2;
+$teal-light-400: #259492;
+$teal-light-500: #078481;
+$teal-light-600: #037673;
+$teal-light-700: #0E6964;
+$teal-light-800: #065955;
+
+/* Teal grey */
+$teal-grey-50: #F0F2F2;
+$teal-grey-100: #E1E5E5;
+$teal-grey-200: #D2D9D9;
+$teal-grey-300: #D2D9D9;
+$teal-grey-400: #259492;
+$teal-grey-500: #078481;
+$teal-grey-600: #037673;
+$teal-grey-700: #0E6964;
+$teal-grey-800: #065955;
+
+/* Tomato */
+$tomato-100: #FFE5E5;
+$tomato-200: #FFb2B2;
+$tomato-300: #FF8080;
+$tomato-400: #FF4D4D;
+$tomato-500: #FF1A1A;
+$tomato-600: #E60000;
+$tomato-700: #B30000;
+$tomato-800: #800000;
+
+/* Apricot */
+$apricot-100: #FFF2E8;
+$apricot-200: #FFDFCC;
+$apricot-300: #FFCCB0;
+$apricot-400: #FFB996;
+$apricot-500: #FF6633;
+$apricot-600: #FF3300;
+$apricot-700: #CC2900;
+$apricot-800: #991F00;
+
+/* Banana */
+$banana-100: #FFF7E6;
+$banana-200: #FFEFC0;
+$banana-300: #FFE799;
+$banana-400: #FFD34D;
+$banana-500: #FFC000;
+$banana-600: #E0A700;
+$banana-700: #B38900;
+$banana-800: #806400;
+
+/* Mint */
+$mint-100: #E6F5F5;
+$mint-200: #BFE6E6;
+$mint-300: #99D6D6;
+$mint-400: #4DB3B3;
+$mint-500: #009F9F;
+$mint-600: #007F7F;
+$mint-700: #005F5F;
+$mint-800: #003F3F;
+
+/**
+ * THE FOLLOWING CODE IS LEGACY CODE AND SHOULD BE DELETED LATER
+ */
 $tial-800: #065955;
 $tial-850: #04403D;
 $tial-900: #022624;
@@ -11,9 +98,3 @@ $tial-light-700: #6C9190;
 $negative-100: #ED5C47;
 $negative-200: #E50000;
 $negative-300: #F28F78;
-
-$disabled: #F0F2F2;
-$disabled-text: #96A6A6;
-
-
-

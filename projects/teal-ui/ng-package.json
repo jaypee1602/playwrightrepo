@@ -3,5 +3,9 @@
   "dest": "../../dist/teal-ui",
   "lib": {
     "entryFile": "src/public-api.ts"
-  }
+  },
+  "assets": [
+    "src/lib/**/**.scss",
+    "src/assets"
+  ]
 }

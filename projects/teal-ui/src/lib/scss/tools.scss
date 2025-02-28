@@ -1,22 +1,30 @@
+/**
+ * THE FOLLOWING CODE IS LEGACY CODE AND SHOULD BE DELETED LATER
+ */
+
 @use "sass:list";
 @use "sass:math";
 
 $global-font-size: 16px !default;
 
 @function to-rem($number) {
-  @return math.div($number, $global-font-size) * 1rem;
+    @return math.div($number, $global-font-size) * 1rem;
 }
 
 @function list-to-rem($numberList) {
-  $new-list: ();
-  $non-alterables: 0, auto, none, inherit;
+    $new-list: (
+    );
+$non-alterables: 0, auto, none, inherit;
 
-  @each $number in $numberList {
+@each $number in $numberList {
     @if list.index($non-alterables, $number) {
-      $new-list: append($new-list, $number);
-    } @else {
-      $new-list: append($new-list, to-rem($number));
+        $new-list: append($new-list, $number);
     }
-  }
-  @return $new-list;
+
+    @else {
+        $new-list: append($new-list, to-rem($number));
+    }
+}
+
+@return $new-list;
 }
