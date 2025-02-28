@@ -42,7 +42,7 @@ $large-info-card-factor: 1.25;
   }
 }
 
-.tealui-info-card {
+:host {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -72,14 +72,10 @@ $large-info-card-factor: 1.25;
   text-decoration: none !important;
 
   @include info-card-variant('primary', colors.$mint-100, colors.$teal-850, colors.$teal-850);
-  // @include info-card-variant('secondary', colors.$white, colors.$teal-850, colors.$teal-850);
-  // @include info-card-variant('danger', colors.$tomato-700, colors.$tomato-700, colors.$tomato-700);
-  // @include info-card-variant('warning', colors.$banana-600, colors.$banana-600, colors.$banana-600);
-  // @include info-card-variant('ghost', transparent, colors.$teal-850, null);
 
   width: fit-content;
   height: fit-content;
-  
+
   @include info-card-size('small', 0.65rem, 1.15, 0.15rem, 0.5rem 0.75rem, 0.75rem);
   @include info-card-size('medium', 0.875rem, 1.25, 0.25rem, 0.5rem 1rem, 1.1rem, 4.875rem);
   @include info-card-size('large', 1rem, 1.5, 0.5rem, 0.5rem 1rem, 1.5rem);

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from "class-variance-authority";
 
 const buttonGroup = cva(["tealui-button-group"], {
@@ -27,9 +27,9 @@ export type ButtonGroupProps = VariantProps<typeof buttonGroup>;
 @Component({
   selector: 'tealui-button-group',
   standalone: true,
-  templateUrl: 'button-group.component.html',
   styleUrls: ['./button-group.scss'],
   imports: [CommonModule],
+  template: `<ng-content></ng-content>`,
 })
 export class TealUIButtonGroupComponent {
 
@@ -52,7 +52,7 @@ export class TealUIButtonGroupComponent {
   /**
    * Gets the classes for the button.
    */
-  get classes(): string {
+  @HostBinding('class') get classes(): string {
     return buttonGroup({
       color: this.color,
       spacing: this.spacing,

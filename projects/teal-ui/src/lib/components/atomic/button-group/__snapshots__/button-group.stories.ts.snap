@@ -1,518 +1,331 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="primary"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="primary"
-                       ng-reflect-spacing="undefined"
+                       class="border-primary tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-pri"
-         class="tealui-button-group border-primary"
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matChevronLeft"
     >
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matChevronLeft"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matChevronLeft"
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronLeft"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matChevronRight"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matChevronRight"
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matChevronRight"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronRight"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-    </div>
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="ghost"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="ghost"
-                       ng-reflect-spacing="undefined"
+                       class="border-ghost tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-gho"
-         class="tealui-button-group border-ghost"
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matKeyboardDoubleArrowLeft"
     >
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matKeyboardDoubleArrowLeft"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matKeyboardDoubleArrowLeft"
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matKeyboardDoubleArrowLeft"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M17.59 18L19 16.59L14.42 12L19 7.41L17.59 6l-6 6z">
-              </path>
-              <path d="M11 18l1.41-1.41L7.83 12l4.58-4.59L11 6l-6 6z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matKeyboardArrowLeft"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matKeyboardArrowLeft"
+            <path d="M17.59 18L19 16.59L14.42 12L19 7.41L17.59 6l-6 6z">
+            </path>
+            <path d="M11 18l1.41-1.41L7.83 12l4.58-4.59L11 6l-6 6z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matKeyboardArrowLeft"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matKeyboardArrowLeft"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6l6 6l1.41-1.41z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button disabled="true"
-                     color="ghost"
-                     size="medium"
-                     icon="matKeyboardArrowRight"
-                     _nghost-ng-c671904240
-                     ng-reflect-disabled="true"
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matKeyboardArrowRight"
+            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6l6 6l1.41-1.41z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button disabled="true"
+                   color="ghost"
+                   size="medium"
+                   icon="matKeyboardArrowRight"
+    >
+      <button type="button"
+              disabled
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                disabled
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matKeyboardArrowRight"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6l-1.41-1.41z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button disabled="true"
-                     color="ghost"
-                     size="medium"
-                     icon="matKeyboardDoubleArrowRight"
-                     _nghost-ng-c671904240
-                     ng-reflect-disabled="true"
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matKeyboardDoubleArrowRight"
+            <path d="M8.59 16.59L13.17 12L8.59 7.41L10 6l6 6l-6 6l-1.41-1.41z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button disabled="true"
+                   color="ghost"
+                   size="medium"
+                   icon="matKeyboardDoubleArrowRight"
+    >
+      <button type="button"
+              disabled
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                disabled
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matKeyboardDoubleArrowRight"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M6.41 6L5 7.41L9.58 12L5 16.59L6.41 18l6-6z">
-              </path>
-              <path d="M13 6l-1.41 1.41L16.17 12l-4.58 4.59L13 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-    </div>
+            <path d="M6.41 6L5 7.41L9.58 12L5 16.59L6.41 18l6-6z">
+            </path>
+            <path d="M13 6l-1.41 1.41L16.17 12l-4.58 4.59L13 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="ghost"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="ghost"
-                       ng-reflect-spacing="undefined"
+                       class="border-ghost tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-gho"
-         class="tealui-button-group border-ghost"
+    <tealui-button color="ghost"
+                   size="large"
+                   icon="matChevronLeft"
     >
-      <tealui-button color="ghost"
-                     size="large"
-                     icon="matChevronLeft"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="large"
-                     ng-reflect-icon="matChevronLeft"
+      <button type="button"
+              class="btn tealui-button ghost large icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost large "
-                class="btn tealui-button ghost large icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronLeft"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="large"
-                     icon="matChevronRight"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="large"
-                     ng-reflect-icon="matChevronRight"
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="large"
+                   icon="matChevronRight"
+    >
+      <button type="button"
+              class="btn tealui-button ghost large icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost large "
-                class="btn tealui-button ghost large icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronRight"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-    </div>
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="ghost"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="ghost"
-                       ng-reflect-spacing="undefined"
+                       class="border-ghost tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-gho"
-         class="tealui-button-group border-ghost"
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matChevronLeft"
     >
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matChevronLeft"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matChevronLeft"
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronLeft"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     icon="matChevronRight"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-icon="matChevronRight"
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   icon="matChevronRight"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium icon-only"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium icon-only"
-        >
-          <ng-icon _ngcontent-ng-c671904240
-                   class="icon leading-icon"
-                   _nghost-ng-c3901516272
-                   ng-reflect-name="matChevronRight"
+        <ng-icon class="icon leading-icon">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
           >
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-        </button>
-      </tealui-button>
-    </div>
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group Switch smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="ghost"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="ghost"
-                       ng-reflect-spacing="undefined"
+                       class="border-ghost tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-gho"
-         class="tealui-button-group border-ghost"
+    <tealui-button color="primary"
+                   size="medium"
+                   text="On"
     >
-      <tealui-button color="primary"
-                     size="medium"
-                     text="On"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="primary"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="On"
+      <button type="button"
+              class="btn tealui-button primary medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button primary medi"
-                class="btn tealui-button primary medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            On
-          </span>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     text="Off"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="Off"
+        <span>
+          On
+        </span>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   text="Off"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            Off
-          </span>
-        </button>
-      </tealui-button>
-    </div>
+        <span>
+          Off
+        </span>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group SwitchWithBorder smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="primary"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="primary"
-                       ng-reflect-spacing="undefined"
+                       class="border-primary tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-pri"
-         class="tealui-button-group border-primary"
+    <tealui-button color="primary"
+                   size="medium"
+                   text="On"
     >
-      <tealui-button color="primary"
-                     size="medium"
-                     text="On"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="primary"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="On"
+      <button type="button"
+              class="btn tealui-button primary medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button primary medi"
-                class="btn tealui-button primary medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            On
-          </span>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     text="Off"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="Off"
+        <span>
+          On
+        </span>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   text="Off"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            Off
-          </span>
-        </button>
-      </tealui-button>
-    </div>
+        <span>
+          Off
+        </span>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Group TextNavigation smoke-test 1`] = `
-<storybook-root ng-version="18.2.13">
+<storybook-root>
   <tealui-button-group color="ghost"
                        spacing="undefined"
-                       _nghost-ng-c2755052159
-                       ng-reflect-color="ghost"
-                       ng-reflect-spacing="undefined"
+                       class="border-ghost tealui-button-group"
   >
-    <div _ngcontent-ng-c2755052159
-         ng-reflect-ng-class="tealui-button-group border-gho"
-         class="tealui-button-group border-ghost"
+    <tealui-button color="ghost"
+                   size="medium"
+                   text="Back"
     >
-      <tealui-button color="ghost"
-                     size="medium"
-                     text="Back"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="Back"
+      <button type="button"
+              class="btn tealui-button ghost medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            Back
-          </span>
-        </button>
-      </tealui-button>
-      <tealui-button color="ghost"
-                     size="medium"
-                     text="Next"
-                     _nghost-ng-c671904240
-                     ng-reflect-color="ghost"
-                     ng-reflect-size="medium"
-                     ng-reflect-text="Next"
+        <span>
+          Back
+        </span>
+      </button>
+    </tealui-button>
+    <tealui-button color="ghost"
+                   size="medium"
+                   text="Next"
+    >
+      <button type="button"
+              class="btn tealui-button ghost medium"
       >
-        <button _ngcontent-ng-c671904240
-                type="button"
-                ng-reflect-ng-class="btn tealui-button ghost medium"
-                class="btn tealui-button ghost medium"
-        >
-          <span _ngcontent-ng-c671904240>
-            Next
-          </span>
-        </button>
-      </tealui-button>
-    </div>
+        <span>
+          Next
+        </span>
+      </button>
+    </tealui-button>
   </tealui-button-group>
 </storybook-root>
 `;

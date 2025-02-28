@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 
@@ -100,7 +100,7 @@ export class TealUIInfoCardComponent {
   /**
    * Gets the classes for the button.
    */
-  get classes(): string {
+  @HostBinding('class') get classes(): string {
     return infoCard({
       color: this.color,
       size: this.size,
