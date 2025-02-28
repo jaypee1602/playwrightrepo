@@ -2,16 +2,12 @@ name: Teal UI Test
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'projects/teal-ui/**'
-      - .github/workflows/teal-ui-test.yaml
   pull_request:
     branches:
       - develop
     paths:
+      - '.github/workflows/teal-ui-test.yaml'
       - 'projects/teal-ui/**'
-      - .github/workflows/teal-ui-test.yaml
 
 jobs:
   test:

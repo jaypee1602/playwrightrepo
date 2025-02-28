@@ -6,7 +6,7 @@ on:
     branches:
       - develop
     paths:
-      - .github/workflows/teal-ui-storybook.yaml
+      - '.github/workflows/teal-ui-test.yaml'
       - 'projects/teal-ui/**'
   
 jobs:
