@@ -14,6 +14,28 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.55.0] - 2025-02-26
+### Fixed
+- fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]
+- fix: booking accounts missing in list [WEB-1239]
+- fix: cost center is not displayed in list and modal [WEB-1247]
+- fix: fix padding of bank accounts [WEB-1270]
+- fix: FE - Tech: Speed up the lint action [WEB-1271]
+
+### Dependency updates
+- refactor: Migrate to ESLint 9 [WEB-1272]
+- refactor: Migrate to apollo-angular 10 [WEB-1273]
+
+
+## [3.54.1] - 2025-02-17
+### Fixed
+- FE - Unit Page: Only send date (not UTC time) with 'Buchhaltung beginnen ab' Input [WEB-1256]
+- fix: booking review: table displays UStVA dates in English [WEB-166]
+- review: remove document number and date columns from list [WEB-1248]
+- review: review button sometimes localized as 'review' and sometimes in 'prüfung' in German localization [WEB-1249]
+- FE - Review: We don't show all available reviews, year switcher not working as expected [WEB-1217]
+
+
 ## [3.54.0] - 2025-02-13
 ### Fixed
  - fix: depot page fixes && upgrades
