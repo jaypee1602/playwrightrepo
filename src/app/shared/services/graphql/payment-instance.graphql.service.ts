@@ -104,6 +104,7 @@ export class PaymentInstanceGraphqlService {
     pageType: PageType = PageType.Next,
     sortData?: Sort,
     paymentFilters?: PaymentsTableFilter,
+    minDueDate?: string,
   ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
     this.saveRefObjectId = unitId;
 
@@ -117,6 +118,7 @@ export class PaymentInstanceGraphqlService {
       variables: {
         input: {
           unitId,
+          minDueDate,
           minStatus: InfoUnitStatusString.PAID,
           maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
           orderBy: sortData?.active,

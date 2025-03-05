@@ -89,7 +89,11 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.fetchPaymentInstances();
   }
 
-  public fetchPaymentInstances(pagingInfo?: PageChangeEmit, refObjectId = this.refObjectId): void {
+  public fetchPaymentInstances(
+    pagingInfo?: PageChangeEmit,
+    refObjectId = this.refObjectId,
+    minDueDate = this.matchingMediatorService?.selectedRefObject?.accountingBeginsAtDate,
+  ): void {
     let pageInfo = pagingInfo;
     this.paymentInstanceGraphqlService
       .getPaymentInstancesPaginationGraphql(
@@ -98,6 +102,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
         pagingInfo?.pageType,
         this.sortData,
         this.paymentFilters,
+        minDueDate,
       )
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
@@ -139,15 +144,14 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.matchingMediatorService.selectedRefObject$
       .pipe(
         distinctUntilChanged(),
-        map((refObject: RefObject) => refObject?.id),
-        filter((refObjectId: number) => !!refObjectId),
+        filter((refObject: RefObject) => !!refObject?.id),
         untilDestroyed(this),
       )
-      .subscribe((refObjectId: number) => {
-        if (this.refObjectId !== refObjectId) {
-          this.fetchPaymentInstances(null, refObjectId);
+      .subscribe((refObject: RefObject) => {
+        if (this.refObjectId !== refObject?.id) {
+          this.fetchPaymentInstances(null, refObject?.id, refObject?.accountingBeginsAtDate);
         }
-        this.refObjectId = refObjectId;
+        this.refObjectId = refObject?.id;
       });
   }
 

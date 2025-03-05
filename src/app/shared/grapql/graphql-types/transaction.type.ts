@@ -57,6 +57,7 @@ export interface BankTransactionSearchInput {
   unitId?: string;
   purpose?: string;
   counterpartName?: string;
+  minValueDate?: string;
 }
 
 export enum BankTransactionOrderBy {

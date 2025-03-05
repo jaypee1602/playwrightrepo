@@ -18,3 +18,4 @@
 
 
 - feat: Setup Storybook [WEB-1282]
+- feat: FE - Matching: Searching for a partner in the Matching page ignores "Buchhaltung beginnen ab" [WEB-1232]
