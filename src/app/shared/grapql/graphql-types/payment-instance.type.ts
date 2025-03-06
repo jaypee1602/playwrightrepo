@@ -85,6 +85,7 @@ export interface PaymentInstanceSearchInput {
   category?: DocumentCategory[];
   partnerId?: string[];
   dueDate?: string;
+  minDueDate: Date;
   unitId?: string;
   documentId?: string;
   orderBy?: PaymentInstanceOrderBy;
