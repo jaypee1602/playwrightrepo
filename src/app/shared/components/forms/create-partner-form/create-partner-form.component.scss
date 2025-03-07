@@ -1,0 +1,116 @@
+.dialog-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+
+.close-dialog-btn {
+  z-index: 1;
+  font-size: 24px;
+  color: var(--color-primary-teal-900, #022624);
+  cursor: pointer;
+  text-align: end;
+  align-self: flex-start;
+}
+
+.iban-container:not(:last-child) {
+  margin-bottom: 32px;
+}
+
+.short-iban {
+  width: 435px;
+  position: relative;
+  i {
+    position: absolute;
+    top: 32px;
+    font-size: 18px;
+    margin-left: 12px;
+    cursor: pointer;
+  }
+}
+
+.dialog-title {
+  color: var(--color-primary-teal-900, #022624);
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-size: 20px !important;
+  line-height: 28px !important;
+}
+
+.margin-bottom-16 {
+  margin-bottom: 16px;
+}
+
+.divider {
+  margin: 0 !important;
+}
+
+.textarea {
+  height: 100px;
+}
+
+.show-less {
+  color: var(--color-primary-teal-850, #04403D);
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  width: max-content;
+  margin-bottom: 32px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.add-iban {
+  text-align: right;
+  margin-top: 24px;
+  color: var(--color-primary-teal-850, #04403d);
+
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  i,
+  span {
+    cursor: pointer;
+  }
+}
+
+.partner-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: auto;
+  padding: 32px 0;
+
+  mat-form-field {
+    padding: 0;
+
+    &.textarea {
+      .mdc-notched-outline {
+        height: 100px;
+      }
+      .mat-mdc-form-field-infix {
+        display: block !important;
+      }
+    }
+  }
+  div {
+    h1 {
+      color: var(--color-primary-teal-900, #022624);
+      font-family: 'EuclidSquareRegularWebS', sans-serif;
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 24px;
+    }
+  }
+}
+
+.gap-16 {
+  gap: 16px;
+}
