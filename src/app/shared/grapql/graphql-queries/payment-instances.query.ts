@@ -10,9 +10,25 @@ export const CHANGE_REVIEW_STATUS_MUTATION = gql`
   }
 `;
 
-export const PAYMENTINSTANCE_MONTH = gql`
+export const PAYMENT_INSTANCE_MONTH = gql`
   query paymentInstanceMonths($unitId: ID!) {
     paymentInstanceMonths(unitId: $unitId)
+  }
+`;
+
+export const UPDATE_PAYMENT_INSTANCE = gql`
+  mutation updatePaymentInstance($input: UpdatePaymentInstanceInput!) {
+    updatePaymentInstance(input: $input) {
+      id
+    }
+  }
+`;
+
+export const CREATE_PAYMENT_INSTANCE = gql`
+  mutation createPaymentInstance($input: CreatePaymentInstanceInput!) {
+    createPaymentInstance(input: $input) {
+      id
+    }
   }
 `;
 

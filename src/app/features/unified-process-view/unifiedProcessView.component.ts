@@ -38,6 +38,9 @@ import { Store } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
+import { SpeedFlowComponent } from '@app/shared/components/speed-flow/speed-flow.component';
+import { MatDialog } from '@angular/material/dialog';
+import { SPEED_FLOW } from '@app/shared/constants/store.constants';
 
 interface CustomEvent {
   returnValue: string;
@@ -104,6 +107,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.select(getIsLoadingComments),
   ];
 
+  public speedFlowOpened: boolean;
+
   constructor(
     private store: Store<State>,
     private infoUnitService: InfoUnitService,
@@ -118,6 +123,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private uploadService: UploadService,
     private translateService: TranslateService,
     private bookingAccountService: BookingAccountService,
+    private dialog: MatDialog,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -508,6 +514,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
+        if (this.selectedInfoUnit && sessionStorage.getItem(SPEED_FLOW) && !this.speedFlowOpened) {
+          this.openSpeedFlowDialog();
+        }
         if (!this.selectedInfoUnit) {
           this.handleInfoUnitChangedState(false);
         }
@@ -525,6 +534,24 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
         this.handleInfoUnitSelection();
       });
+  }
+
+  openSpeedFlowDialog(): void {
+    this.speedFlowOpened = true;
+    const dialogRef = this.dialog.open(SpeedFlowComponent, {
+      width: '70vw',
+      maxWidth: '70vw',
+      height: '92vh',
+      maxHeight: '92vh',
+      disableClose: true,
+      data: {
+        selectedUnit: this.selectedInfoUnit,
+      },
+    });
+    dialogRef.afterClosed().subscribe(() => {
+      this.speedFlowOpened = false;
+      sessionStorage.removeItem(SPEED_FLOW);
+    });
   }
 
   private addStepParamToRoute(infoUnit: InformationUnit): void {

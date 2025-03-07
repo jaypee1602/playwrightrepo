@@ -14,6 +14,7 @@ import { AuthService } from '@app/auth/services/auth.service';
 import { MINIMUM_PAGE_SIZE } from '@app/shared/grapql/graphql-types';
 import { NotificationService } from '@app/shared/services/local/notification.service';
 import { TranslateService } from '@ngx-translate/core';
+import { SPEED_FLOW } from '@app/shared/constants/store.constants';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
 import { LocalStoreService } from './local-store.service';
 
@@ -67,10 +68,11 @@ export class UploadService {
     files: File[];
     infoUnitCreateDTO: InfoUnitCreate;
     skipRedirect?: boolean;
+    speedFlow?: boolean;
   }): Observable<UploadFileData>[] {
     let uploadFailed = false;
     let countRequests = 0;
-    const { files, infoUnitCreateDTO } = data;
+    const { files, infoUnitCreateDTO, speedFlow } = data;
     const filesArray = [...files];
     const filesLength = filesArray.length;
     return filesArray.map((file, index) =>
@@ -88,7 +90,9 @@ export class UploadService {
           if (countRequests === filesLength) {
             if (success.file.id && !data.skipRedirect) {
               const pageSize = +this.route.snapshot.queryParams.size || MINIMUM_PAGE_SIZE;
-
+              if (speedFlow) {
+                sessionStorage.setItem(SPEED_FLOW, success.file.id);
+              }
               this.infoUnitFacadeService.navigateToUPVPageWithIntoUnitId(
                 InfoUnitStatusString.UPLOADED,
                 InfoUnitStatusString.SERVICE_VALIDATED,

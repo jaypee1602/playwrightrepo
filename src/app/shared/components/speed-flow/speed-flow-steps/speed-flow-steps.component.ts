@@ -1,0 +1,323 @@
+import { Component, Inject, inject, OnInit, signal, ViewChild, ViewEncapsulation } from '@angular/core';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatStep, MatStepper, MatStepperModule } from '@angular/material/stepper';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { InformationUnit, Partner, PartnerType, RefObject } from '@app/shared/models';
+import { TranslateModule } from '@ngx-translate/core';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { NgClass, NgForOf, NgIf } from '@angular/common';
+import { PageType, PaymentInstanceGraphql } from '@app/shared/grapql/graphql-types';
+import { FinancialAssetsGraphqlService } from '@app/shared/services/graphql/financial-assets.graphql.service';
+import {
+  AssetCategoryEnum,
+  FinancialAsset,
+} from '@app/shared/grapql/graphql-types/financial-assets.graphql-type';
+import { MatOption } from '@angular/material/autocomplete';
+import { MatSelect } from '@angular/material/select';
+import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
+import { InfoUnitService, LanguageService, UtilsService } from '@app/shared/services/local';
+import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
+import {
+  MatDatepicker,
+  MatDatepickerInput,
+  MatDatepickerInputEvent,
+  MatDatepickerToggle,
+} from '@angular/material/datepicker';
+import { FinancialAssetsSelectModule } from '@app/shared/components/financial-assets-select/financial-assets-select.module';
+import { MatIcon } from '@angular/material/icon';
+
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import { DocumentGraphqlService, PaymentInstanceGraphqlService } from '@app/shared/services/graphql';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { MutationResult } from 'apollo-angular/types';
+import { SpeedFlowComponent } from '@app/shared/components/speed-flow/speed-flow.component';
+import { CreatePartnerFormComponent } from '@app/shared/components/forms/create-partner-form/create-partner-form.component';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DATE_FORMATS } from '@app/shared/constants';
+import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
+
+enum STEPS {
+  UNIT,
+  PARTNER,
+  PAYMENT,
+  PAID,
+  REVIEW,
+}
+@UntilDestroy()
+@Component({
+  selector: 'app-speed-flow-steps',
+  templateUrl: './speed-flow-steps.component.html',
+  styleUrls: ['./speed-flow-steps.component.scss'],
+  standalone: true,
+  encapsulation: ViewEncapsulation.None,
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { displayDefaultIndicatorType: false },
+    },
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+    Iso8601DatePipe,
+  ],
+  imports: [
+    MatStepperModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    InfoUnitFilePreviewModule,
+    TranslateModule,
+    RefObjectSelectModule,
+    NgIf,
+    MatOption,
+    MatSelect,
+    NgForOf,
+    PartnersSelectModule,
+    NumberFormatterDirective,
+    MatDatepicker,
+    MatDatepickerInput,
+    MatDatepickerToggle,
+    FinancialAssetsSelectModule,
+    MatIcon,
+    PipesModule,
+    NgClass,
+  ],
+})
+export class SpeedFlowStepsComponent implements OnInit {
+  private _formBuilder = inject(FormBuilder);
+
+  selectedUnit: RefObject;
+
+  formGroup: FormGroup = this._formBuilder.group({
+    refObjectId: ['', Validators.required],
+    financialAsset: [null],
+    partnerId: ['', Validators.required],
+    grossAmount: ['', Validators.required],
+    dueDate: ['', Validators.required],
+  });
+
+  financialAssets = signal<FinancialAsset[]>([]);
+
+  currentLocale = signal<string>('de-DE');
+
+  secondFormGroup: FormGroup = this._formBuilder.group({ secondCtrl: ['', Validators.required] });
+
+  isEditable = false;
+
+  isDebtor: boolean;
+
+  selectedPartner: Partner;
+
+  selectedIndex: number;
+
+  paymentInstance: PaymentInstanceGraphql;
+
+  @ViewChild('stepper') stepper: MatStepper;
+
+  @ViewChild('step3') step3: MatStep;
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA)
+    public data: {
+      selectedUnit: InformationUnit;
+    },
+    private financialAssetsGraphqlService: FinancialAssetsGraphqlService,
+    private infoUnitService: InfoUnitService,
+    private languageService: LanguageService,
+    private documentGraphqlService: DocumentGraphqlService,
+    private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
+    private utilsService: UtilsService,
+    public dialogRef: MatDialogRef<SpeedFlowComponent>,
+    private dialog: MatDialog,
+  ) {
+    this.setActiveStep();
+  }
+
+  ngOnInit(): void {
+    this.currentLocale.set(this.languageService.getCurrentLocale());
+    const unitId = this.data?.selectedUnit.refObjectId;
+    this.setValues(unitId);
+    this.getPaymentInstance();
+    this.getFinancialAssets(unitId);
+  }
+
+  setValues(unitId: number) {
+    this.formGroup.get('refObjectId').setValue(unitId);
+    this.formGroup.get('financialAsset').setValue(this.data?.selectedUnit?.financialAssetId?.toString());
+    this.isDebtor = this.infoUnitService.isDebtor(this.data.selectedUnit?.category);
+  }
+
+  setActiveStep(): void {
+    if (this.data.selectedUnit?.refObjectId) {
+      this.selectedIndex = STEPS.PARTNER;
+    }
+    if (this.data.selectedUnit?.partnerId) {
+      this.selectedIndex = STEPS.PAYMENT;
+    }
+    if (this.data.selectedUnit?.paid) {
+      this.selectedIndex = STEPS.REVIEW;
+    }
+  }
+
+  selectRefObject(unit: RefObject) {
+    this.selectedUnit = unit;
+    if (unit.id !== this.data.selectedUnit?.refObjectId) {
+      this.formGroup.get('financialAsset').setValue(null);
+    }
+    this.getFinancialAssets(unit.id);
+  }
+
+  private getFinancialAssets(unitId: number) {
+    this.financialAssetsGraphqlService
+      .getFinancialAssetsDropDown({
+        unitId,
+        archived: false,
+        pageContext: {
+          cursor: null,
+          pageType: PageType.Next,
+          pageSize: 1000,
+        },
+      })
+      .subscribe((res) => {
+        this.financialAssets.update(() => res?.edges.map((edge) => edge.node));
+      });
+  }
+
+  protected readonly partnerType = PartnerType;
+
+  protected readonly assetCategoryEnum = AssetCategoryEnum;
+
+  setPartner($event: Partner) {
+    this.selectedPartner = $event;
+    this.formGroup.get('partnerId').setValue(this.selectedPartner?.id);
+    this.formGroup.get('partnerId').markAsDirty();
+  }
+
+  updateUnitInfo(step: MatStep, paid?: boolean) {
+    const id = this.data.selectedUnit.id.toString();
+    const unitId = this.formGroup.get('refObjectId').value.toString();
+    const partnerId = this.formGroup.get('partnerId').value
+      ? this.formGroup.get('partnerId').value.toString()
+      : undefined;
+    const dueDate = this.formGroup.get('dueDate').value
+      ? this.utilsService.ensureDateIsInString(this.formGroup.get('dueDate').value)
+      : undefined;
+    const amount = this.languageService.cleanUpCurrencyValue(this.formGroup.get('grossAmount').value);
+    const financialAsset = this.formGroup.get('financialAsset').value;
+
+    if (this.stepper.selectedIndex !== STEPS.PAYMENT) {
+      this.updateDocument(step, id, unitId, partnerId, paid, financialAsset);
+    } else if (this.paymentInstance) {
+      this.updatePaymentInstance(step, dueDate, amount);
+    } else {
+      this.createPaymentInstance(step, id, unitId, dueDate, amount);
+    }
+  }
+
+  updatePaymentInstance(step: MatStep, dueDate: string, amount: number): void {
+    this.paymentInstanceGraphqlService
+      .updatePaymentInstance({
+        id: this.paymentInstance?.id.toString(),
+        credit: false,
+        amount,
+        dueDate,
+      })
+      .subscribe(() => {
+        // eslint-disable-next-line no-param-reassign
+        step.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  createPaymentInstance(step: MatStep, id: string, unitId: string, dueDate: string, amount: number): void {
+    this.paymentInstanceGraphqlService
+      .createPaymentInstance({
+        documentId: id,
+        unitId,
+        credit: false,
+        amount,
+        dueDate,
+      })
+      .subscribe((res: MutationResult<{ createPaymentInstance: PaymentInstanceGraphql }>) => {
+        this.paymentInstance = res.data?.createPaymentInstance;
+        // eslint-disable-next-line no-param-reassign
+        step.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  updateDocument(
+    step: MatStep,
+    id: string,
+    unitId: string,
+    partnerId: string,
+    paid: boolean,
+    financialAsset: string,
+  ) {
+    this.documentGraphqlService
+      .updateDocument({
+        id,
+        unitId,
+        partnerId,
+        paid,
+        financialAsset,
+      })
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        // to reset dirty values
+        this.formGroup.reset(this.formGroup.value);
+        // eslint-disable-next-line no-param-reassign
+        step.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  getPaymentInstance(): void {
+    this.paymentInstanceGraphqlService
+      .getPaymentInstances({
+        documentId: this.data.selectedUnit.id.toString(),
+        pageContext: {
+          pageSize: 10,
+          cursor: null,
+          pageType: PageType.Next,
+        },
+      })
+      .subscribe((res) => {
+        if (res?.paymentInstances) {
+          this.paymentInstance = res?.paymentInstances?.edges[0]?.node;
+          if (this.paymentInstance) {
+            this.step3.completed = true;
+            this.selectedIndex = STEPS.PAID;
+          }
+          this.formGroup
+            .get('grossAmount')
+            .setValue(this.paymentInstance?.financialAccounting?.totalDueAmount);
+          this.formGroup.get('dueDate').setValue(this.paymentInstance?.dueDate);
+        }
+      });
+  }
+
+  openPartnerModal() {
+    this.dialog.open(CreatePartnerFormComponent, {
+      width: '528px',
+      maxWidth: '528px',
+      minHeight: '472px',
+      maxHeight: '800px',
+      disableClose: true,
+      data: {
+        isDebtor: this.isDebtor,
+      },
+    });
+  }
+}

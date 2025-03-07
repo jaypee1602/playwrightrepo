@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import {
+  CreatePaymentInstanceInput,
   DEFAULT_PAGE_SIZE,
   GroupedPaymentInstance,
   PageType,
   PaymentInstanceConnection,
   PaymentInstanceConnectionNew,
+  PaymentInstanceGraphql,
   PaymentInstanceOrderBy,
   PaymentInstanceStatus,
+  UpdatePaymentInstanceInput,
 } from '@app/shared/grapql/graphql-types';
 import { InfoUnitStatusString, PaymentsTableFilter } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
@@ -16,8 +19,11 @@ import { PageOrderMate } from '@app/shared/grapql/graphql-types/general.type.typ
 import {
   CHANGE_REVIEW_STATUS_MUTATION,
   PAYMENT_INSTANCES_QUERY,
-  PAYMENTINSTANCE_MONTH,
+  PAYMENT_INSTANCE_MONTH,
+  UPDATE_PAYMENT_INSTANCE,
+  CREATE_PAYMENT_INSTANCE,
 } from '@app/shared/grapql/graphql-queries/payment-instances.query';
+import type { MutationResult } from 'apollo-angular/types';
 
 @Injectable({
   providedIn: 'root',
@@ -152,19 +158,20 @@ export class PaymentInstanceGraphqlService {
       .watchQuery<{ paymentInstanceMonths: string[] }>({
         errorPolicy: 'ignore',
         fetchPolicy: 'no-cache',
-        query: PAYMENTINSTANCE_MONTH,
+        query: PAYMENT_INSTANCE_MONTH,
         variables: params,
       })
       .valueChanges.pipe(map((result) => result?.data.paymentInstanceMonths));
   }
 
   public getPaymentInstances(params: {
-    pageContext: { cursor: string; pageType: PageType; pageOrder: PageOrderMate; pageSize: number };
-    maxStatus: PaymentInstanceStatus;
-    dueDate: string;
-    unitId: string;
-    orderBy: PaymentInstanceOrderBy;
-    minStatus: PaymentInstanceStatus;
+    pageContext: { cursor: string; pageType: PageType; pageOrder?: PageOrderMate; pageSize: number };
+    maxStatus?: PaymentInstanceStatus;
+    dueDate?: string;
+    unitId?: string;
+    orderBy?: PaymentInstanceOrderBy;
+    minStatus?: PaymentInstanceStatus;
+    documentId?: string;
   }): Observable<{ paymentInstances: PaymentInstanceConnectionNew }> {
     const query = this.apollo.watchQuery<{
       paymentInstances: PaymentInstanceConnectionNew;
@@ -215,5 +222,31 @@ export class PaymentInstanceGraphqlService {
 
   updatePaymentInstanceFilter(paymentFilters: PaymentsTableFilter) {
     this.paymentFilters = paymentFilters;
+  }
+
+  updatePaymentInstance(
+    input: UpdatePaymentInstanceInput,
+  ): Observable<MutationResult<{ updatePaymentInstance: PaymentInstanceGraphql }>> {
+    return this.apollo.mutate<{
+      updatePaymentInstance: PaymentInstanceGraphql;
+    }>({
+      mutation: UPDATE_PAYMENT_INSTANCE,
+      variables: {
+        input,
+      },
+    });
+  }
+
+  createPaymentInstance(
+    input: CreatePaymentInstanceInput,
+  ): Observable<MutationResult<{ createPaymentInstance: PaymentInstanceGraphql }>> {
+    return this.apollo.mutate<{
+      createPaymentInstance: PaymentInstanceGraphql;
+    }>({
+      mutation: CREATE_PAYMENT_INSTANCE,
+      variables: {
+        input,
+      },
+    });
   }
 }

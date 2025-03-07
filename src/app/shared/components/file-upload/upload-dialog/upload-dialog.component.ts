@@ -9,6 +9,7 @@ import {
   RefObject,
   UploadFileData,
   BankAccountType,
+  Categories,
 } from '@app/shared/models';
 import { FinancialAssetsApiService } from '@app/shared/services/api';
 import { UploadService } from '@app/shared/services/local/upload.service';
@@ -108,7 +109,7 @@ export class UploadDialogComponent implements OnInit {
     }
   }
 
-  public uploadFiles(): void {
+  public uploadFiles(speedFlow = false): void {
     this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
@@ -120,6 +121,8 @@ export class UploadDialogComponent implements OnInit {
         paymentAccountId: this.uploadForm.get('paymentAccount').value?.id,
         paymentAccountType: this.uploadForm.get('paymentAccount').value?.accountType,
       },
+      skipRedirect: false,
+      speedFlow,
     });
   }
 
@@ -135,5 +138,12 @@ export class UploadDialogComponent implements OnInit {
 
   onSelectFinancialAsset(financialAsset: FinancialAsset) {
     this.selectedFinancialAsset = financialAsset;
+  }
+
+  isIncomingOrOutgoing() {
+    return (
+      this.selectedCategory?.name === Categories.INCOMING_INVOICE ||
+      this.selectedCategory?.name === Categories.OUTGOING_INVOICE
+    );
   }
 }

@@ -81,6 +81,22 @@ export class FinancialAssetsGraphqlService {
       .valueChanges.pipe(map((result) => result.data?.financialAssets));
   }
 
+  public getFinancialAssetsDropDown(params: FinancialAssetSearchInput): Observable<FinancialAssetConnection> {
+    return this.apollo
+      .watchQuery<{
+        financialAssets: FinancialAssetConnection;
+      }>({
+        useInitialLoading: true,
+        errorPolicy: 'ignore',
+        fetchPolicy: 'no-cache',
+        query: GET_FINANCIAL_ASSETS,
+        variables: {
+          searchInput: { ...params },
+        },
+      })
+      .valueChanges.pipe(map((result) => result.data?.financialAssets));
+  }
+
   public createStandardFinancialAsset<T extends FinancialAssetTypeEnum>(
     asset: StandardFinancialAsset,
     assetTypeEnum: T,

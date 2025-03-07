@@ -61,6 +61,21 @@ export interface PaymentInstanceConnectionNew {
   pageInfo: PageInfo;
 }
 
+export interface CreatePaymentInstanceInput {
+  documentId: string;
+  unitId?: string;
+  amount?: number;
+  credit?: boolean;
+  dueDate?: string;
+}
+
+export interface UpdatePaymentInstanceInput {
+  id: string;
+  amount: number;
+  credit: boolean;
+  dueDate: string;
+}
+
 export interface PaymentInstanceEdgeNew {
   node: PaymentInstanceGraphql;
   cursor: string;
