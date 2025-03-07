@@ -1,7 +1,7 @@
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { Component, Inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -45,7 +45,6 @@ export class CreatePartnerFormComponent implements OnInit {
     private dialogRef: MatDialogRef<CreatePartnerFormComponent>,
     private formBuilder: FormBuilder,
     private partnerService: PartnerService,
-    private translate: TranslateService,
     private partnerGraphqlService: PartnerGraphqlService,
   ) {}
 
@@ -55,26 +54,26 @@ export class CreatePartnerFormComponent implements OnInit {
 
   initForm() {
     this.formGroup = this.formBuilder.group({
-      company: ['company'],
-      vatId: ['vatId'],
-      vatId2: ['vatId2'],
-      taxNo: ['taxNo'],
-      name: ['name'],
-      phone1: ['phone1'],
-      phone2: ['phone2'],
-      email: ['email'],
-      street: ['street'],
-      zip: ['zip'],
-      city: ['city'],
-      notes: ['notes'],
+      company: [''],
+      vatId: [''],
+      vatId2: [''],
+      taxNo: [''],
+      name: [''],
+      phone1: [''],
+      phone2: [''],
+      email: [''],
+      street: [''],
+      zip: [''],
+      city: [''],
+      notes: [''],
       bankConnections: this.formBuilder.array([this.createBankConnection()]),
     });
   }
 
   createBankConnection(): FormGroup {
     return this.formBuilder.group({
-      iban: ['DE02500105170137075030'],
-      aliasName: ['aliasName'],
+      iban: [''],
+      aliasName: [''],
     });
   }
 
