@@ -550,6 +550,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     });
     dialogRef.afterClosed().subscribe(() => {
       this.speedFlowOpened = false;
+      this.infoUnitFacadeService.loadSelectedInfoUnit(this.selectedInfoUnit.id);
       sessionStorage.removeItem(SPEED_FLOW);
     });
   }

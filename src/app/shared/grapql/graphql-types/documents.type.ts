@@ -27,6 +27,7 @@ export interface UpdateDocumentInput {
   financialAsset?: string;
   boostsValue?: boolean;
   dueDate?: Date;
+  approved?: boolean;
 }
 
 export interface DocumentConnection {

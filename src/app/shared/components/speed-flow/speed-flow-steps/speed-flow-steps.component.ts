@@ -113,7 +113,7 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   secondFormGroup: FormGroup = this._formBuilder.group({ secondCtrl: ['', Validators.required] });
 
-  isEditable = false;
+  isEditable = true;
 
   isDebtor: boolean;
 
@@ -204,7 +204,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     this.formGroup.get('partnerId').markAsDirty();
   }
 
-  updateUnitInfo(step: MatStep, paid?: boolean) {
+  updateUnitInfo(step: MatStep, paid?: boolean, approved = false) {
     const id = this.data.selectedUnit.id.toString();
     const unitId = this.formGroup.get('refObjectId').value.toString();
     const partnerId = this.formGroup.get('partnerId').value
@@ -215,9 +215,12 @@ export class SpeedFlowStepsComponent implements OnInit {
       : undefined;
     const amount = this.languageService.cleanUpCurrencyValue(this.formGroup.get('grossAmount').value);
     const financialAsset = this.formGroup.get('financialAsset').value;
+    if (approved) {
+      this.isEditable = false;
+    }
 
     if (this.stepper.selectedIndex !== STEPS.PAYMENT) {
-      this.updateDocument(step, id, unitId, partnerId, paid, financialAsset);
+      this.updateDocument(step, id, unitId, partnerId, paid, financialAsset, approved);
     } else if (this.paymentInstance) {
       this.updatePaymentInstance(step, dueDate, amount);
     } else {
@@ -264,6 +267,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     partnerId: string,
     paid: boolean,
     financialAsset: string,
+    approved: boolean,
   ) {
     this.documentGraphqlService
       .updateDocument({
@@ -272,6 +276,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         partnerId,
         paid,
         financialAsset,
+        approved,
       })
       .pipe(untilDestroyed(this))
       .subscribe(() => {
