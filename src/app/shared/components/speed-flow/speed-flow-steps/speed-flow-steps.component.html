@@ -24,7 +24,7 @@
 
   <form [formGroup]="formGroup">
   <!--step 1 UNIT-->
-  <mat-step #step [completed]="data?.selectedUnit?.refObjectId"  [editable]="isEditable">
+  <mat-step #step [completed]="data?.selectedUnit?.refObjectId">
       <ng-template matStepLabel>
         @if (stepper.selected === step) {
           <h1 class="step-header" translate>views.speedFlow.assignedDocument</h1>
@@ -75,7 +75,7 @@
   </mat-step>
 
   <!--step 2. Partner-->
-  <mat-step #step2  [completed]="data?.selectedUnit?.partnerId" [editable]="isEditable">
+  <mat-step #step2  [completed]="data?.selectedUnit?.partnerId">
     <ng-template matStepLabel>
       @if (stepper.selected === step2) {
         <h1 class="step-header" translate>basicEntities.partner</h1>
@@ -110,7 +110,7 @@
   </mat-step>
 
   <!--step 3 paymentInstance-->
-  <mat-step #step3   [completed]="paymentInstance"  [editable]="isEditable">
+  <mat-step #step3   [completed]="paymentInstance">
     <ng-template matStepLabel>
       @if (stepper.selected === step3) {
         <h1 class="step-header" translate>views.speedFlow.invoiceAmount</h1>
@@ -163,7 +163,7 @@
   </mat-step>
 
   <!--step 4 isPaid -->
-  <mat-step #step4  [editable]="isEditable">
+  <mat-step #step4>
     <ng-template matStepLabel>
       @if (stepper.selected === step4) {
         <h1 class="step-header" translate>views.speedFlow.paymentStatus</h1>
@@ -177,12 +177,12 @@
     <div class="marginTop16 two-button">
       <button class="btn btn--secondary small-border-radius ng18-button"
               [ngClass]="{'pressed': this.data.selectedUnit.paid}"
-              (click)="updateUnitInfo(step4, true, true)">
+              (click)="updateUnitInfo(step4, true)">
         <span translate>labels.yes</span>
       </button>
       <button class="btn btn--secondary small-border-radius ng18-button"
               [ngClass]="{'pressed': !this.data.selectedUnit.paid}"
-              (click)="updateUnitInfo(step4, false, true)">
+              (click)="updateUnitInfo(step4)">
         <span translate>labels.no</span>
       </button>
     </div>
@@ -198,7 +198,7 @@
     <p class="step-description" [innerHTML]="'views.speedFlow.step4Description' | translate"></p>
 
     <div class="marginTop16">
-      <button class="btn btn--primary small-border-radius ng18-button" (click)="dialogRef.close()">
+      <button class="btn btn--primary small-border-radius ng18-button" (click)="approve()">
         <span translate>labels.finish</span>
       </button>
     </div>
