@@ -20,3 +20,4 @@
 - feat: Setup Storybook [WEB-1282]
 - feat: FE - Matching: Searching for a partner in the Matching page ignores "Buchhaltung beginnen ab" [WEB-1232]
 - feat: FE - Review: Cost center input does not display any options [WEB-1283]
+- FE: fix colors after storybook [WEB-1308]
