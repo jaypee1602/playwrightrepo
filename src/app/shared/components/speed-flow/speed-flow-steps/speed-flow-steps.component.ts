@@ -41,6 +41,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
+import { ActivatedRoute, Router } from '@angular/router';
 
 enum STEPS {
   UNIT,
@@ -113,8 +114,6 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   secondFormGroup: FormGroup = this._formBuilder.group({ secondCtrl: ['', Validators.required] });
 
-  isEditable = true;
-
   isDebtor: boolean;
 
   selectedPartner: Partner;
@@ -140,6 +139,8 @@ export class SpeedFlowStepsComponent implements OnInit {
     private utilsService: UtilsService,
     public dialogRef: MatDialogRef<SpeedFlowComponent>,
     private dialog: MatDialog,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.setActiveStep();
   }
@@ -204,7 +205,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     this.formGroup.get('partnerId').markAsDirty();
   }
 
-  updateUnitInfo(step: MatStep, paid?: boolean, approved = false) {
+  updateUnitInfo(step: MatStep, paid?: boolean) {
     const id = this.data.selectedUnit.id.toString();
     const unitId = this.formGroup.get('refObjectId').value.toString();
     const partnerId = this.formGroup.get('partnerId').value
@@ -215,12 +216,9 @@ export class SpeedFlowStepsComponent implements OnInit {
       : undefined;
     const amount = this.languageService.cleanUpCurrencyValue(this.formGroup.get('grossAmount').value);
     const financialAsset = this.formGroup.get('financialAsset').value;
-    if (approved) {
-      this.isEditable = false;
-    }
 
     if (this.stepper.selectedIndex !== STEPS.PAYMENT) {
-      this.updateDocument(step, id, unitId, partnerId, paid, financialAsset, approved);
+      this.updateDocument(step, id, unitId, partnerId, paid, financialAsset);
     } else if (this.paymentInstance) {
       this.updatePaymentInstance(step, dueDate, amount);
     } else {
@@ -267,7 +265,6 @@ export class SpeedFlowStepsComponent implements OnInit {
     partnerId: string,
     paid: boolean,
     financialAsset: string,
-    approved: boolean,
   ) {
     this.documentGraphqlService
       .updateDocument({
@@ -276,7 +273,6 @@ export class SpeedFlowStepsComponent implements OnInit {
         partnerId,
         paid,
         financialAsset,
-        approved,
       })
       .pipe(untilDestroyed(this))
       .subscribe(() => {
@@ -324,5 +320,24 @@ export class SpeedFlowStepsComponent implements OnInit {
         isDebtor: this.isDebtor,
       },
     });
+  }
+
+  approve() {
+    this.documentGraphqlService
+      .updateDocument({
+        id: this.data.selectedUnit.id.toString(),
+        approved: true,
+      })
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.dialogRef.close();
+        const currentParams = { ...this.route.snapshot.queryParams };
+        this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: {
+            page: currentParams.page,
+          },
+        });
+      });
   }
 }
