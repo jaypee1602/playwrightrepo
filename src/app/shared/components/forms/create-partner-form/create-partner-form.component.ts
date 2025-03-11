@@ -1,5 +1,5 @@
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { Component, Inject, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Inject, OnInit, Output, ViewEncapsulation } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -36,6 +36,8 @@ export class CreatePartnerFormComponent implements OnInit {
   showDetails = false;
 
   formGroup: FormGroup;
+
+  @Output() createdPartner = new EventEmitter<Partner>();
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -106,7 +108,8 @@ export class CreatePartnerFormComponent implements OnInit {
       })
       .subscribe((res) => {
         const createPartner: Partner = res.data.createPartner as unknown as Partner;
-        this.partnerService.upsertPartner(createPartner);
+        this.partnerService.updatePartnerStore(createPartner);
+        this.createdPartner.emit(createPartner);
         this.close();
       });
   }

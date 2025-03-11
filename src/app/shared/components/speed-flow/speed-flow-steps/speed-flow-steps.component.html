@@ -96,7 +96,7 @@
       [isEmptyValue]="true"
       [addNew]="true"
       [partnerType]="isDebtor ? partnerType.debtor : partnerType.creditor"
-      [selectedId]="this.data?.selectedUnit?.partnerId"
+      [selectedId]="selectedPartnerId"
       (selectPartnerObj)="setPartner($event)"
       (addNewPartner)="openPartnerModal()"
     >

@@ -86,6 +86,10 @@ export class PartnerService {
     this.store.dispatch(PartnersActions.DeletePartner({ id }));
   }
 
+  updatePartnerStore(partner: Partner) {
+    this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner }));
+  }
+
   createPartnerOnInfoUnitSaving(
     partner: Partial<Partner>,
     type: PartnerType.creditor | PartnerType.debtor,
