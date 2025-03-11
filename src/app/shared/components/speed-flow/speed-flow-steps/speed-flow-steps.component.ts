@@ -122,6 +122,12 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   paymentInstance: PaymentInstanceGraphql;
 
+  selectedPartnerId: number | number[];
+
+  protected readonly partnerType = PartnerType;
+
+  protected readonly assetCategoryEnum = AssetCategoryEnum;
+
   @ViewChild('stepper') stepper: MatStepper;
 
   @ViewChild('step3') step3: MatStep;
@@ -146,6 +152,7 @@ export class SpeedFlowStepsComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.selectedPartnerId = this.data?.selectedUnit?.partnerId;
     this.currentLocale.set(this.languageService.getCurrentLocale());
     const unitId = this.data?.selectedUnit.refObjectId;
     this.setValues(unitId);
@@ -194,10 +201,6 @@ export class SpeedFlowStepsComponent implements OnInit {
         this.financialAssets.update(() => res?.edges.map((edge) => edge.node));
       });
   }
-
-  protected readonly partnerType = PartnerType;
-
-  protected readonly assetCategoryEnum = AssetCategoryEnum;
 
   setPartner($event: Partner) {
     this.selectedPartner = $event;
@@ -310,7 +313,7 @@ export class SpeedFlowStepsComponent implements OnInit {
   }
 
   openPartnerModal() {
-    this.dialog.open(CreatePartnerFormComponent, {
+    const dialogRef = this.dialog.open(CreatePartnerFormComponent, {
       width: '528px',
       maxWidth: '528px',
       minHeight: '472px',
@@ -319,6 +322,11 @@ export class SpeedFlowStepsComponent implements OnInit {
       data: {
         isDebtor: this.isDebtor,
       },
+    });
+
+    dialogRef.componentInstance.createdPartner.pipe(untilDestroyed(this)).subscribe((partner: Partner) => {
+      this.formGroup.get('partnerId').setValue(partner.id);
+      this.selectedPartnerId = partner.id;
     });
   }
 
