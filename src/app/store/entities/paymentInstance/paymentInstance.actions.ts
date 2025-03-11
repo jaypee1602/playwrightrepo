@@ -219,12 +219,12 @@ export const RevokeValidatePaymentInstanceFail = createAction(
 
 export const ApprovePaymentInstance = createAction(
   '[PaymentInstance API] Approve PaymentInstance',
-  props<{ paymentInstanceId: number[] }>(),
+  props<{ paymentInstanceId: number[]; isLastInfoUnit?: boolean }>(),
 );
 
 export const ApprovePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Approve PaymentInstance Success',
-  props<{ successMessage?: string; paymentInstances: PaymentInstance[] }>(),
+  props<{ successMessage?: string; paymentInstances: PaymentInstance[]; isLastInfoUnit?: boolean }>(),
 );
 
 export const ApprovePaymentInstanceFail = createAction(

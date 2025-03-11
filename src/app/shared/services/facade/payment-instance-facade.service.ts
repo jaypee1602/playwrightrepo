@@ -181,8 +181,8 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.RevokeValidatePaymentInstance({ paymentInstanceId }));
   }
 
-  public approvePaymentInstance(paymentInstanceId: number[]): void {
-    this.store.dispatch(PaymentInstanceActions.ApprovePaymentInstance({ paymentInstanceId }));
+  public approvePaymentInstance(paymentInstanceId: number[], isLastInfoUnit?: boolean): void {
+    this.store.dispatch(PaymentInstanceActions.ApprovePaymentInstance({ paymentInstanceId, isLastInfoUnit }));
   }
 
   public notPayPaymentInstance(paymentInstanceId: number | string): void {

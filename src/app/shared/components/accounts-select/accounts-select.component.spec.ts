@@ -10,6 +10,10 @@ import { Account } from '@app/shared/models';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { AccountsSelectComponent } from './accounts-select.component';
+import { BankAccountsApiService } from '@app/shared/services/api';
+
+class MockBankAccountsApiService {
+}
 
 describe('AccountsSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -23,7 +27,11 @@ describe('AccountsSelectComponent', () => {
       TranslateModule.forRoot(),
       ScrollingModule,
     ],
-    providers: [FormBuilder, provideMockStore()],
+    providers: [
+      FormBuilder,
+      { provide: BankAccountsApiService, useClass: MockBankAccountsApiService },
+      provideMockStore()
+    ],
   });
 
   let spectator: Spectator<AccountsSelectComponent>;

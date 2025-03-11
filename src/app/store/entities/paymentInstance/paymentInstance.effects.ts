@@ -3,16 +3,17 @@ import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfoUnitStatusString, PaymentInstance, PaymentInstanceResponse } from '@app/shared/models';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
-import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade/payment-instance-facade.service';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
 import { RefObjectService } from '@app/shared/services/local';
 import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
+import { JournalEntriesActions } from '@app/store/entities/journalEntries';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
-import { catchError, map, switchMap, tap, withLatestFrom, concatMap } from 'rxjs/operators';
-import { JournalEntriesActions } from '@app/store/entities/journalEntries';
+import { catchError, concatMap, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import * as paymentInstanceAction from './paymentInstance.actions';
 
 @Injectable()
@@ -26,6 +27,7 @@ export class PaymentInstanceEffects {
     private route: ActivatedRoute,
     private router: Router,
     private translate: TranslateService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
   loadPaymentInstancesPagination$ = createEffect(() =>
@@ -309,12 +311,13 @@ export class PaymentInstanceEffects {
   approvePaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.ApprovePaymentInstance),
-      switchMap(({ paymentInstanceId }) =>
+      switchMap(({ paymentInstanceId, isLastInfoUnit }) =>
         this.paymentInstanceService.approvePaymentInstance(paymentInstanceId).pipe(
           map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.ApprovePaymentInstanceSuccess({
               successMessage: this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
               paymentInstances,
+              isLastInfoUnit,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.ApprovePaymentInstanceFail({ error }))),
@@ -356,20 +359,25 @@ export class PaymentInstanceEffects {
     ),
   );
 
-  loadInfoUnitsAfterApprovePaymentInstanceSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
-      map(() => InfoUnitsActions.InfoUnitUnSelect()),
-      tap(() => {
-        const currentParams = { ...this.route.snapshot.queryParams };
-        delete currentParams.infoUnitId;
-        delete currentParams.step;
-        this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: currentParams,
-        });
-      }),
-    ),
+  loadInfoUnitsAfterApprovePaymentInstanceSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(paymentInstanceAction.ApprovePaymentInstanceSuccess),
+        tap(({ isLastInfoUnit }) => {
+          this.infoUnitFacadeService.deleteInfoUnit();
+          const currentParams = { ...this.route.snapshot.queryParams };
+          if (isLastInfoUnit && parseInt(currentParams?.page, 10) > 0) {
+            currentParams.page = +currentParams.page - 1;
+          }
+          delete currentParams.infoUnitId;
+          delete currentParams.step;
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: currentParams,
+          });
+        }),
+      ),
+    { dispatch: false },
   );
 
   loadInfoPaymentInstanceAfterDeleteMatching$ = createEffect(() =>
