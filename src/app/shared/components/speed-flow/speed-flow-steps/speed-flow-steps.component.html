@@ -154,7 +154,9 @@
         <mat-datepicker #acquisitionDatePicker> </mat-datepicker>
       </mat-form-field>
 
-      <div class="marginTop16"  *ngIf="(formGroup.get('grossAmount').dirty || formGroup.get('dueDate').dirty) && formGroup.get('grossAmount').valid">
+      <div class="marginTop16"  *ngIf="(formGroup.get('grossAmount').dirty || formGroup.get('dueDate').dirty)
+      && formGroup.get('grossAmount').valid
+      && formGroup.get('dueDate').valid">
         <button class="btn btn--primary small-border-radius ng18-button"  (click)="updateUnitInfo(step3)">
           <span translate>actions.continue</span>
         </button>
