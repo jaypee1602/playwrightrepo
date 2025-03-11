@@ -217,7 +217,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     const dueDate = this.formGroup.get('dueDate').value
       ? this.utilsService.ensureDateIsInString(this.formGroup.get('dueDate').value)
       : undefined;
-    const amount = this.languageService.cleanUpCurrencyValue(this.formGroup.get('grossAmount').value);
+    const amount = this.languageService.cleanUpCurrencyValue(this.formGroup.get('grossAmount')?.value);
     const financialAsset = this.formGroup.get('financialAsset').value;
 
     if (this.stepper.selectedIndex !== STEPS.PAYMENT) {

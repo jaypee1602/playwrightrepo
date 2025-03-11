@@ -131,7 +131,8 @@
     <span translate>actions.cancel</span>
   </button>
 
-  <button class="btn btn--primary small-border-radius ng18-button" (click)="submit()">
+  <button class="btn btn--primary small-border-radius ng18-button" (click)="submit()"
+  [disabled]="!this.formGroup?.valid">
     <span translate>actions.save</span>
   </button>
 </div>
