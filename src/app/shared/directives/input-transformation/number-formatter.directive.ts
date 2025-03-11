@@ -73,7 +73,7 @@ export class NumberFormatterDirective implements OnInit, OnChanges {
   @HostListener('blur')
   onBlur() {
     if (this.el.nativeElement.value) {
-      this.formatValueWithCurrency();
+      this.formatValueWithCurrency(true);
     }
   }
 
