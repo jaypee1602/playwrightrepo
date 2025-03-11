@@ -1,7 +1,7 @@
 
 <div class="total_amount"
   *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
-  <div class="total_amount-edit-info_sucess" *ngIf="!sidesDifference">
+  <div class="total_amount-edit-info_sucess" *ngIf="!totalAmountDifference">
     <i class="mi-circle-information"></i>
     <p>
       {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoSuccess' | translate}}
@@ -10,7 +10,7 @@
 
   <hr>
 
-  <div class="total_amount-edit-info_warning" *ngIf="sidesDifference">
+  <div class="total_amount-edit-info_warning" *ngIf="totalAmountDifference">
     <i class="mi-warning"></i>
     <p>
       {{'views.bookingReview.editBookingDialog.totalAmountEditInfoWarning' | translate}}
@@ -20,24 +20,24 @@
   <div class="row no-gutters total_amount-info">
     <div class="col-sm-12 total_amount-info_haben">
       <p translate>views.bookingReview.originalAmount <span>:</span></p>
-      <p>{{totalAmount | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
+      <p>{{ totalAmount | localizedCurrency }}</p>
     </div>
     <div class="col-sm-12 total_amount-info_soll" [ngClass]="{
-      count_positive: !sidesDifference,
-      count_negative: sidesDifference,
-      count_diff: sidesDifference
+      count_positive: !totalAmountDifference,
+      count_negative: totalAmountDifference,
+      count_diff: totalAmountDifference
     }">
       <p translate>views.bookingReview.newAmount<span>:</span></p>
-      <p>{{paymentInstancesSum | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
+      <p>{{ updatedTotalAmount | localizedCurrency }}</p>
     </div>
     <hr/>
     <div class="col-sm-12 total_amount-info_count" [ngClass]="{
-      count_positive: !sidesDifference,
-      count_negative: sidesDifference,
-      count_diff: sidesDifference
+      count_positive: !totalAmountDifference,
+      count_negative: totalAmountDifference,
+      count_diff: totalAmountDifference
     }">
       <p translate>views.bookingReview.difference<span>:</span></p>
-      <p>{{ sidesDifference | localizedCurrency: editBookingDialogData?.paymentInstances[0]?.currency}}</p>
+      <p>{{ totalAmountDifference | localizedCurrency }}</p>
     </div>
   </div>
 </div>

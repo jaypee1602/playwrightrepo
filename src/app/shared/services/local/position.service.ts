@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { REVERSE_CHARGE_TAX_ACCOUNT_GROUPS } from '@app/shared/constants/tax-accounts.constants';
 import {
+  JournalEntry,
   JournalEntrySourceType,
   NodeTypeIds,
   TaxAccountGroup,
@@ -221,10 +222,13 @@ export class PositionService {
       documentDate: this.createFormControl(position?.documentDate, null),
       gegenKonto: this.createFormControl(position?.gegenKonto, ''),
       id: this.createFormControl(position?.id, null),
+      isBookingReviewRecurring: this.createFormControl(position?.isBookingReviewRecurring, false),
       isRecurring: this.createFormControl(position?.isRecurring, false),
       konto: this.createFormControl(position?.konto, ''),
       netto: this.createFormControl(position?.netto, isManualBooking ? null : 0),
       paymentInstanceId: this.createFormControl(position?.paymentInstanceId, null),
+      paymentInstanceGroupId: this.createFormControl(position?.paymentInstanceGroupId, null),
+      paymentInstance: this.createFormControl(position?.paymentInstance, null),
       paymentInstanceType: this.createFormControl(position?.paymentInstanceType, undefined),
       preliminaryVatReturnDate: this.formBuilder.group({
         year: this.createFormControl(position?.preliminaryVatReturnDate?.year, null),
@@ -273,9 +277,17 @@ export class PositionService {
     return this.canUseVATSubject.asObservable();
   }
 
-  public addPosition(formArray: FormArray): void {
-    const newPosition = this.createFormGroup();
-    formArray.push(newPosition);
+  public addPosition(formArray: FormArray, sourcePosition: JournalEntry, index: number): void {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { journalEntries, ...paymentInstance } = sourcePosition.paymentInstance;
+    const newPosition = this.createFormGroup({
+      isBookingReviewRecurring: sourcePosition.isRecurring,
+      isRecurring: sourcePosition.isRecurring,
+      preliminaryVatReturnDate: sourcePosition.preliminaryVatReturnDate,
+      paymentInstance,
+      paymentInstanceGroupId: sourcePosition.paymentInstanceGroupId,
+    });
+    formArray.insert(index + 1, newPosition);
 
     const currentTaxTypes = this.taxTypeSubject.value;
     currentTaxTypes.push({
