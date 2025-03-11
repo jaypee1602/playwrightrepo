@@ -131,11 +131,12 @@ export class PaymentInstanceFacadeService {
     );
   }
 
-  public updateScheduledPymentInstance(journalEntries, journalEntriesToDelete): void {
+  public updateScheduledPymentInstance(journalEntries, journalEntriesToDelete, journalEntriesToCreate): void {
     this.store.dispatch(
       PaymentInstanceActions.UpdateScheduledPaymentInstance({
         journalEntries,
         journalEntriesToDelete,
+        journalEntriesToCreate,
       }),
     );
   }

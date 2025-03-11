@@ -111,7 +111,11 @@ export const UpdatePaymentInstance = createAction(
 
 export const UpdateScheduledPaymentInstance = createAction(
   '[PaymentInstance API] Update Scheduled PaymentInstance',
-  props<{ journalEntries: JournalEntry[]; journalEntriesToDelete: JournalEntry[] }>(),
+  props<{
+    journalEntries: JournalEntry[];
+    journalEntriesToDelete: JournalEntry[];
+    journalEntriesToCreate: JournalEntry[];
+  }>(),
 );
 
 export const UpdateScheduledPaymentInstanceSuccess = createAction(

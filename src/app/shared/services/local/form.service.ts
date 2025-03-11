@@ -868,6 +868,7 @@ export class FormService {
     let position = {
       id,
       currency,
+      paymentInstance,
       serviceDateStart,
       serviceDateEnd,
       costCenter1Id,
@@ -877,6 +878,7 @@ export class FormService {
       belegfeld2,
       sourceType,
       paymentInstanceId,
+      paymentInstanceGroupId: paymentInstanceId,
       paymentInstanceType: paymentInstance?.type,
       vatType: entry.vatType,
       ust: entry?.lineItemValues?.taxAmount ?? target?.amount ?? null,

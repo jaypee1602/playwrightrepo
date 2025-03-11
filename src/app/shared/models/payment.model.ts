@@ -25,6 +25,7 @@ export interface PaymentInstance extends PaymentInstanceOenApi {
   partner?: components['schemas']['PartnerDTO'];
   period?: string;
   partnerId?: number;
+  journalEntries?: JournalEntry[];
 }
 
 export interface PaymentInstanceResponse {

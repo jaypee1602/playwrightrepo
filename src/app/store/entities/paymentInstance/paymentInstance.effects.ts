@@ -180,19 +180,20 @@ export class PaymentInstanceEffects {
   updateScheduledPaymentInstance = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdateScheduledPaymentInstance),
-      switchMap(({ journalEntries, journalEntriesToDelete }) => {
-        const observables = journalEntries.map((entry) =>
-          this.paymentInstanceService.updatePaymentInstance(entry?.paymentInstanceId, {
-            journalEntriesToCreate: [],
-            journalEntriesToUpdate: [entry],
+      switchMap(({ journalEntries, journalEntriesToDelete, journalEntriesToCreate }) => {
+        const observable = this.paymentInstanceService.updatePaymentInstance(
+          journalEntries[0]?.paymentInstanceId,
+          {
+            journalEntriesToCreate: [...journalEntriesToCreate],
+            journalEntriesToUpdate: [...journalEntries],
             journalEntriesToDelete: [...journalEntriesToDelete],
-          }),
+          },
         );
 
-        return forkJoin(observables).pipe(
-          map((paymentInstances: PaymentInstance[]) =>
+        return observable.pipe(
+          map((paymentInstances: PaymentInstance) =>
             paymentInstanceAction.UpdateScheduledPaymentInstanceSuccess({
-              paymentInstances,
+              paymentInstances: [paymentInstances],
               successMessage: this.translate.instant('views.notifications.paymentInstances.updatedScheduled'),
             }),
           ),
