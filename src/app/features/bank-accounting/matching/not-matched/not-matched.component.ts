@@ -103,7 +103,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
   }
 
   public fetchPaymentInstances(): void {
-    console.log('es xo sheicvleba kacoooo? ', this.matchingMediatorService?.selectedRefObject?.accountingBeginsAtDate);
     this.paymentInstanceGraphqlService
       .getPaymentInstancesPaginationGraphql(
         this.queryParams(),
