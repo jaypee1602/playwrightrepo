@@ -11,7 +11,6 @@ import {
 import { InfoUnitStatusString, PaymentsTableFilter } from '@app/shared/models';
 import { Apollo, QueryRef } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
-import { Sort } from '@angular/material/sort';
 import { PageOrderMate } from '@app/shared/grapql/graphql-types/general.type.type';
 import {
   CHANGE_REVIEW_STATUS_MUTATION,
@@ -25,7 +24,7 @@ import {
 export class PaymentInstanceGraphqlService {
   private paymentInstanceQueryRef: QueryRef<{ paymentInstances: PaymentInstanceConnection }>;
 
-  private saveRefObjectId: number = null;
+  private saveRefObjectId: string = null;
 
   private savedCursor: string = null;
 
@@ -34,8 +33,6 @@ export class PaymentInstanceGraphqlService {
   private pageSize = DEFAULT_PAGE_SIZE;
 
   private saveCursorsHistory = new Map();
-
-  private sortData: Sort;
 
   private paymentFilters: PaymentsTableFilter;
 
@@ -77,13 +74,13 @@ export class PaymentInstanceGraphqlService {
         unitId: this.saveRefObjectId,
         minStatus: InfoUnitStatusString.PAID,
         maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
-        category: this.paymentFilters?.categoryIds.length ? this.paymentFilters?.categoryIds : null,
-        partnerId: this.paymentFilters?.partnerIds.length ? this.paymentFilters?.partnerIds : null,
-        orderBy: this.sortData?.active,
+        category: this.paymentFilters?.piCategoryIds?.length ? this.paymentFilters?.piCategoryIds : null,
+        partnerId: this.paymentFilters?.piPartnerIds?.length ? this.paymentFilters?.piPartnerIds : null,
+        orderBy: this.paymentFilters?.piActive,
         pageContext: {
           cursor: this.savedCursor,
           pageType: PageType.Next,
-          pageOrder: PageOrderMate[this.sortData?.direction],
+          pageOrder: PageOrderMate[this.paymentFilters?.piDirection],
         },
       },
     });
@@ -99,14 +96,10 @@ export class PaymentInstanceGraphqlService {
   }
 
   public getPaymentInstancesPaginationGraphql(
-    unitId: number,
-    cursor: string = null,
-    pageType: PageType = PageType.Next,
-    sortData?: Sort,
     paymentFilters?: PaymentsTableFilter,
     minDueDate?: string,
   ): QueryRef<{ paymentInstances: PaymentInstanceConnection }> {
-    this.saveRefObjectId = unitId;
+    this.saveRefObjectId = paymentFilters.unitId;
 
     this.paymentInstanceQueryRef = this.apollo.watchQuery<{
       paymentInstances: PaymentInstanceConnection;
@@ -117,18 +110,21 @@ export class PaymentInstanceGraphqlService {
       query: PAYMENT_INSTANCES_QUERY,
       variables: {
         input: {
-          unitId,
+          unitId: this.saveRefObjectId,
           minDueDate,
           minStatus: InfoUnitStatusString.PAID,
           maxStatus: InfoUnitStatusString.PARTIALLY_MATCHED,
-          orderBy: sortData?.active,
-          category: paymentFilters?.categoryIds.length ? paymentFilters?.categoryIds : null,
-          partnerId: paymentFilters?.partnerIds.length ? paymentFilters?.partnerIds : null,
+          orderBy: paymentFilters?.piActive,
+          category: paymentFilters?.piCategoryIds?.length ? paymentFilters?.piCategoryIds : null,
+          partnerId: paymentFilters?.piPartnerIds?.length ? paymentFilters?.piPartnerIds : null,
+          documentInvoiceNumber: paymentFilters?.piDocumentInvoiceNumber || null,
+          totalDueMinAmount: +paymentFilters?.piTotalDueAmount || null,
+          totalDueMaxAmount: +paymentFilters?.piTotalDueAmount || null,
           pageContext: {
             pageSize: this.pageSize,
-            cursor,
-            pageType,
-            pageOrder: PageOrderMate[sortData?.direction],
+            cursor: paymentFilters?.piCursor,
+            pageType: paymentFilters.piPageType,
+            pageOrder: PageOrderMate[paymentFilters?.piDirection],
           },
         },
       },
@@ -209,10 +205,6 @@ export class PaymentInstanceGraphqlService {
 
   clearPaymentPageQueries(): void {
     this.paymentPageQueries = [];
-  }
-
-  updateSortData(sortData: Sort) {
-    this.sortData = sortData;
   }
 
   updatePaymentInstanceFilter(paymentFilters: PaymentsTableFilter) {

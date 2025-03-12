@@ -87,14 +87,14 @@
               <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
                 <a mat-menu-item
                   routerLink="/bank-accounting/{{routesList.transactions}}"
-                  [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}"
+                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}"
                   routerLinkActive="active"
                   #bankLinkRef1="routerLinkActive">
                   <span translate>navigation.transactions</span>
                 </a>
                 <a mat-menu-item
                   routerLink="/bank-accounting/{{routesList.notMatched}}"
-                  [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}"
+                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}"
                   routerLinkActive="active"
                   #bankLinkRef2="routerLinkActive">
                   <span translate>navigation.matching</span>
