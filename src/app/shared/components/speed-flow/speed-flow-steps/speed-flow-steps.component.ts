@@ -20,14 +20,14 @@ import {
 import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
 import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
-import { InfoUnitService, LanguageService, UtilsService } from '@app/shared/services/local';
-import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
 import {
-  MatDatepicker,
-  MatDatepickerInput,
-  MatDatepickerInputEvent,
-  MatDatepickerToggle,
-} from '@angular/material/datepicker';
+  InfoUnitService,
+  LanguageService,
+  NotificationService,
+  UtilsService,
+} from '@app/shared/services/local';
+import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
+import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
 import { FinancialAssetsSelectModule } from '@app/shared/components/financial-assets-select/financial-assets-select.module';
 import { MatIcon } from '@angular/material/icon';
 
@@ -130,7 +130,15 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   @ViewChild('stepper') stepper: MatStepper;
 
+  @ViewChild('step1') step1: MatStep;
+
+  @ViewChild('step2') step2: MatStep;
+
   @ViewChild('step3') step3: MatStep;
+
+  @ViewChild('step4') step4: MatStep;
+
+  @ViewChild('step5') step5: MatStep;
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -147,6 +155,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private router: Router,
+    private notificationService: NotificationService,
   ) {
     this.setActiveStep();
   }
@@ -279,6 +288,7 @@ export class SpeedFlowStepsComponent implements OnInit {
       })
       .pipe(untilDestroyed(this))
       .subscribe(() => {
+        this.data.selectedUnit.paid = paid;
         // to reset dirty values
         this.formGroup.reset(this.formGroup.value);
         // eslint-disable-next-line no-param-reassign
@@ -330,6 +340,16 @@ export class SpeedFlowStepsComponent implements OnInit {
     });
   }
 
+  getStepNumber(): number {
+    if (this.step5?.completed || this.step4?.completed || this.step3?.completed || this.step2?.completed) {
+      return 3;
+    }
+    if (this.step1?.completed) {
+      return 2;
+    }
+    return 1;
+  }
+
   approve() {
     this.documentGraphqlService
       .updateDocument({
@@ -340,6 +360,8 @@ export class SpeedFlowStepsComponent implements OnInit {
       .subscribe(() => {
         this.dialogRef.close();
         const currentParams = { ...this.route.snapshot.queryParams };
+
+        // this.notificationService.open('financialAssets.archivedSuccess');
         this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {

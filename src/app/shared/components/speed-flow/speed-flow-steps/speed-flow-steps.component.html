@@ -24,12 +24,12 @@
 
   <form [formGroup]="formGroup">
   <!--step 1 UNIT-->
-  <mat-step #step [completed]="data?.selectedUnit?.refObjectId">
+  <mat-step #step1 [completed]="data?.selectedUnit?.refObjectId">
       <ng-template matStepLabel>
-        @if (stepper.selected === step) {
+        @if (stepper.selected === step1) {
           <h1 class="step-header" translate>views.speedFlow.assignedDocument</h1>
         }
-        @if (step.completed && stepper.selected !== step) {
+        @if (step1.completed && stepper.selected !== step1) {
           <h2 class="step-header-label" translate>views.speedFlow.unitAndAsset</h2>
           <span class="step-header-value">
             {{ selectedUnit?.name || selectedUnit?.firstName + ' ' + selectedUnit?.lastName }}
@@ -68,7 +68,7 @@
 
       <div *ngIf="formGroup.get('refObjectId').dirty || formGroup.get('financialAsset').dirty">
         <button class="btn btn--primary small-border-radius ng18-button"
-                (click)="updateUnitInfo(step)">
+                (click)="updateUnitInfo(step1)">
           <span translate>actions.continue</span>
         </button>
       </div>
