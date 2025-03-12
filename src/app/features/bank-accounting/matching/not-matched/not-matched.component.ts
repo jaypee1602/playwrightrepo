@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDifferenceAction } from '@app/shared/constants';
 import {
@@ -7,18 +7,20 @@ import {
   Matching,
   PaymentInstance,
   PaymentsTableFilter,
-  RefObject,
-  State,
+  State
 } from '@app/shared/models';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { InfoUnitSummaryService, RefObjectService, UtilsService } from '@app/shared/services/local';
+import { InfoUnitSummaryService, UtilsService } from '@app/shared/services/local';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Observable, distinctUntilChanged, filter, map } from 'rxjs';
+import { Observable, ValueFromArray, distinctUntilChanged, map } from 'rxjs';
 
+import { Sort } from '@angular/material/sort';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import {
   BankTransaction,
   PageChangeEmit,
   PageInfo,
+  PageType,
   PaymentInstanceEdge,
 } from '@app/shared/grapql/graphql-types';
 import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
@@ -26,8 +28,7 @@ import { EntityActions } from '@app/store/entities';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { Actions, ofType } from '@ngrx/effects';
 import { Store } from '@ngrx/store';
-import { take, tap } from 'rxjs/operators';
-import { Sort } from '@angular/material/sort';
+import { startWith, take, tap } from 'rxjs/operators';
 import { MatchingFacadeService } from '../matching-facade.service';
 import { MatchingMediatorService } from '../matching-mediator.service';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
@@ -57,15 +58,19 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
 
   public paymentInstancesData: { paymentInstances: PaymentInstance[]; pageInfo: PageInfo };
 
-  public refObjectId: number;
-
   public graphqlPayementInstancesIsLoading = false;
 
   readonly categories = Categories;
 
-  private sortData: Sort;
+  public queryParams = signal<ValueFromArray<[Params]> | Params>(null);
 
-  private paymentFilters: PaymentsTableFilter;
+  /**
+   * Stores the shared filter properties that need to be hardcoded.
+   * These properties are used across components to maintain consistent filter behavior.
+   */
+  private readonly hardcodedFilters: Set<string> = new Set([
+    'unitId',
+  ]);
 
   constructor(
     private store: Store<State>,
@@ -77,32 +82,31 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
     public utilsService: UtilsService,
-    private refObjectService: RefObjectService,
     private actions$: Actions,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {}
 
   public ngOnInit(): void {
-    this.refObjectId = this.refObjectService.getLastStoredRefObjectId();
-    this.onChangeRefObject();
     this.matchingFacadeService.loadMatchings();
     this.matchings$ = this.matchingFacadeService.getMatchings();
-    this.fetchPaymentInstances();
+
+    this.route.queryParams.pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams),
+      map(params => Object.fromEntries(Object.entries(params).filter(([key]) => key.startsWith('pi') || this.hardcodedFilters.has(key)))),
+      distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))).subscribe((params) => {
+        this.queryParams.set(params);
+        this.paymentInstanceGraphqlService.updatePaymentInstanceFilter(params);
+        if (params?.unitId) {
+          this.fetchPaymentInstances();
+        }
+      });
   }
 
-  public fetchPaymentInstances(
-    pagingInfo?: PageChangeEmit,
-    refObjectId = this.refObjectId,
-    minDueDate = this.matchingMediatorService?.selectedRefObject?.accountingBeginsAtDate,
-  ): void {
-    let pageInfo = pagingInfo;
+  public fetchPaymentInstances(): void {
     this.paymentInstanceGraphqlService
       .getPaymentInstancesPaginationGraphql(
-        refObjectId,
-        pagingInfo?.cursor,
-        pagingInfo?.pageType,
-        this.sortData,
-        this.paymentFilters,
-        minDueDate,
+        this.queryParams(),
+        this.matchingMediatorService?.selectedRefObject?.accountingBeginsAtDate,
       )
       .valueChanges.pipe(untilDestroyed(this))
       .subscribe(({ data, loading }) => {
@@ -117,7 +121,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
         }
 
         this.paymentInstanceGraphqlService.processCursorState(
-          pageInfo?.pageType,
+          this.queryParams()?.piPageType,
           this.paymentInstancesData?.pageInfo?.endCursor,
         );
 
@@ -128,8 +132,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
           this.paymentInstanceGraphqlService.clearSavedCursorState();
           this.fetchPaymentInstances();
         }
-
-        pageInfo = null;
       });
   }
 
@@ -138,21 +140,6 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.clearTransactions();
     this.matchingFacadeService.clearMatchings();
     this.paymentInstanceFacadeService.clearPaymentInstance();
-  }
-
-  public onChangeRefObject(): void {
-    this.matchingMediatorService.selectedRefObject$
-      .pipe(
-        distinctUntilChanged(),
-        filter((refObject: RefObject) => !!refObject?.id),
-        untilDestroyed(this),
-      )
-      .subscribe((refObject: RefObject) => {
-        if (this.refObjectId !== refObject?.id) {
-          this.fetchPaymentInstances(null, refObject?.id, refObject?.accountingBeginsAtDate);
-        }
-        this.refObjectId = refObject?.id;
-      });
   }
 
   public onSelectPaymentInstances(paymentInstances: PaymentInstance[]): void {
@@ -277,15 +264,38 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.store.dispatch(EntityActions.TransactionsActions.ClearTransactionsState());
   }
 
-  onSortChange($event: Sort) {
-    this.sortData = $event;
-    this.paymentInstanceGraphqlService.updateSortData($event);
-    this.fetchPaymentInstances();
+  public onPaginate(pageChange: PageChangeEmit): void {
+    this.navigateQueryParams({
+      piCursor: pageChange.cursor,
+      piPageType: pageChange.pageType,
+    });
   }
 
-  changeFilter($event: PaymentsTableFilter) {
-    this.paymentFilters = $event;
-    this.paymentInstanceGraphqlService.updatePaymentInstanceFilter($event);
-    this.fetchPaymentInstances();
+  public onSortChange(sort: Sort): void {
+    this.navigateQueryParams(
+      {
+        piActive: sort?.active,
+        piDirection: sort?.direction,
+      },
+      true,
+    );
+  }
+
+  public changeFilter($event: PaymentsTableFilter): void {
+    this.navigateQueryParams($event, true);
+  }
+
+  private navigateQueryParams(params: PaymentsTableFilter, goFirstPage = false): void {
+    const restCursorParams = {
+      ...params,
+      piCursor: null,
+      piPageType: PageType.Next,
+    };
+
+    this.router.navigate([], {
+      queryParams: goFirstPage ? restCursorParams : params,
+      relativeTo: this.route,
+      queryParamsHandling: 'merge',
+    });
   }
 }
