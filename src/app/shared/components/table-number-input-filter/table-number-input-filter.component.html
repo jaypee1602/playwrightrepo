@@ -1,0 +1,20 @@
+<ng-template
+  cdkConnectedOverlay
+  [cdkConnectedOverlayOrigin]="trigger"
+  [cdkConnectedOverlayOpen]="isOpen"
+  (overlayOutsideClick)="isOpen = false"
+  (detach)="isOpen = false"
+>
+@if(form) {
+  <div class="filter-overlay" [formGroup]="form">
+    <input
+      type="text"
+      matInput
+      doNumberFormatter
+      formControlName="value"
+      [locale]="currentLocale()"
+      placeholder="{{placeHolder | translate}}"
+      />
+  </div>
+}
+</ng-template>

@@ -38,7 +38,7 @@ export class LanguageService {
   transformNumberBasedOnLang(value: string): number {
     let tempValue = value?.toString().replace(RegExp('\\' + this.getThousandSeparator(), 'g'), '') // eslint-disable-line
     if (this.getCurrentLocale() === 'de') {
-      tempValue = tempValue.replace(/,/g, '.');
+      tempValue = tempValue?.replace(/,/g, '.');
     }
 
     return +tempValue;
