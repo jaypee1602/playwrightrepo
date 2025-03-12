@@ -10,15 +10,16 @@
         [clearSelection]="matchingMediatorService?.clearSelection$"
         [paymentInstances]="paymentInstancesData?.paymentInstances"
         [isLoading]="graphqlPayementInstancesIsLoading"
+        [queryParams]="queryParams()"
         (selectPaymentInstances)="onSelectPaymentInstances($event)"
         (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)"
-        (pageChange)="fetchPaymentInstances($event)"
+        (pageChange)="onPaginate($event)"
         (sortChange)="onSortChange($event)"
         (filterChange)="changeFilter($event)"
         (displaySummary)="onDisplaySummary($event)">
       </do-payment-instances-grid>
       <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
-    </div>
+  </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <h5 translate>views.matching.transaction</h5>

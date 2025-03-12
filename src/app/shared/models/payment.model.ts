@@ -33,15 +33,22 @@ export interface PaymentInstanceResponse {
 }
 
 export interface PaymentsTableFilter {
-  page?: number;
-  size?: number;
-  status?: string | string[];
-  refObjectId?: number;
-  sortProperty?: string;
-  sortDirection?: string;
-  dueDateMonth?: string;
-  partnerIds?: string[];
-  categoryIds?: string[];
+  piPage?: number;
+  piSize?: number;
+  piStatus?: string | string[];
+  piRefObjectId?: number;
+  piSortProperty?: string;
+  piSortDirection?: string;
+  piDueDateMonth?: string;
+  piPartnerIds?: string[];
+  piCategoryIds?: string[];
+  piDocumentInvoiceNumber?: string;
+  piTotalDueAmount?: number;
+  piActive?: string;
+  piDirection?: string;
+  piCursor?: string;
+  piPageType?: string;
+  unitId?: string;
 }
 
 export enum PaymentInstanceTypes {

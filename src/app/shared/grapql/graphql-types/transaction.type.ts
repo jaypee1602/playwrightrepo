@@ -73,12 +73,15 @@ export enum BankTransactionStatus {
 }
 
 export interface TransactionQueryParams {
-  direction?: string;
-  purpose?: string;
-  active?: string;
-  counterpartName?: string;
+  tDirection?: string;
+  tPurpose?: string;
+  tActive?: string;
+  tCounterpartName?: string;
   unitId?: string;
   accountId?: string;
-  cursor?: string;
-  pageType?: string;
+  tCursor?: string;
+  tPageType?: string;
+  tAmount?: number;
+  tMinAmount?: number;
+  tMaxAmount?: number;
 }

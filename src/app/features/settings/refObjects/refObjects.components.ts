@@ -261,16 +261,12 @@ export class RefObjectsComponent implements OnInit {
   }
 
   private getDateFormattedRefObjects(): RefObject[] {
-    return this.refObjectsForSave.map((refObject) => {
-      const accountingBeginsAtDate = this.datePipe.transform(
-        new Date(refObject.accountingBeginsAtDate),
-        'yyyy-MM-dd',
-      );
-      return {
-        ...refObject,
-        accountingBeginsAtDate,
-      };
-    });
+    return this.refObjectsForSave.map(({ accountingBeginsAtDate, ...rest }) => ({
+      ...rest,
+      accountingBeginsAtDate: accountingBeginsAtDate 
+        ? this.datePipe.transform(new Date(accountingBeginsAtDate), 'yyyy-MM-dd') 
+        : null,
+    }));
   }
 
   saveRefObjects(): void {

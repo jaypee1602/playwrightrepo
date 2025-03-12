@@ -1,20 +1,7 @@
-import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Sort } from '@angular/material/sort';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import {
-  BankAccount,
-  PaymentAccountObj,
-  PaymentAccountType,
-  RefObject,
-  State,
-  TransactionStatus,
-} from '@app/shared/models';
-import { getPaymentsAll } from '@app/store/entities/payments';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Store } from '@ngrx/store';
-import { Subject, ValueFromArray } from 'rxjs';
-import { TransactionGraphqlService } from '@app/shared/services/graphql/transaction.graphql.service';
-import { startWith } from 'rxjs/operators';
 import {
   BankTransaction,
   BankTransactionEdge,
@@ -23,9 +10,22 @@ import {
   PageInfo,
   TransactionQueryParams,
 } from '@app/shared/grapql/graphql-types';
-import { Sort } from '@angular/material/sort';
 import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
+import {
+  BankAccount,
+  PaymentAccountObj,
+  PaymentAccountType,
+  RefObject,
+  State,
+  TransactionStatus,
+} from '@app/shared/models';
+import { TransactionGraphqlService } from '@app/shared/services/graphql/transaction.graphql.service';
 import { EntityActions } from '@app/store/entities';
+import { getPaymentsAll } from '@app/store/entities/payments';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Store } from '@ngrx/store';
+import { Subject, ValueFromArray } from 'rxjs';
+import { distinctUntilChanged, map, startWith } from 'rxjs/operators';
 import { SelectedRefObject } from '../../matching/matching-mediator.service';
 import { TransactionAssignDialogComponent } from '../transaction-assign-dialog/transaction-assign-dialog.component';
 import { ViewJournalEntryDialogComponent } from '../view-journal-entry-dialog/view-journal-entry-dialog.component';
@@ -72,6 +72,15 @@ export class TransactionsContainerComponent implements OnInit {
 
   @Output() selectTransactions = new EventEmitter<BankTransaction[]>();
 
+  /**
+   * Stores the shared filter properties that need to be hardcoded.
+   * These properties are used across components to maintain consistent filter behavior.
+   */
+  private readonly hardcodedFilters: Set<string> = new Set([
+    'unitId',
+    'accountId'
+  ]);
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
@@ -88,8 +97,11 @@ export class TransactionsContainerComponent implements OnInit {
         this.bankAccounts = [...bankAccounts];
       });
 
-    this.route.queryParams
-      .pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams))
+      this.route.queryParams
+        .pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams),
+        map(params => Object.fromEntries(Object.entries(params).filter(([key]) => key.startsWith('t') || this.hardcodedFilters.has(key)))),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+      )
       .subscribe((params) => {
         this.queryParams = params;
         this.selectedRefObjectId = params?.unitId ? params?.unitId : undefined;
@@ -106,21 +118,23 @@ export class TransactionsContainerComponent implements OnInit {
 
   loadTransactionsGraph(queryParams: TransactionQueryParams): void {
     // If any sorting parameter is invalid, remove it from the request.
-    const existSorting = BankTransactionOrderBy[queryParams?.active] && PageOrderMate[queryParams?.direction];
+    const existSorting = BankTransactionOrderBy[queryParams?.tActive] && PageOrderMate[queryParams?.tDirection];
     this.isLoading = true;
     this.transactions = [];
     const paramLoadTransactions = {
       matchingId: null,
       transactionAssignId: null,
       accountId: queryParams?.accountId,
-      counterpartName: queryParams?.counterpartName,
-      purpose: queryParams?.purpose,
+      counterpartName: queryParams?.tCounterpartName,
+      purpose: queryParams?.tPurpose,
       unitId: queryParams?.unitId,
-      orderBy: existSorting ? BankTransactionOrderBy[queryParams?.active] : undefined,
+      minAmount: +queryParams?.tAmount || null,
+      maxAmount: +queryParams?.tAmount || null,
+      orderBy: existSorting ? BankTransactionOrderBy[queryParams?.tActive] : undefined,
       pageContext: {
-        cursor: queryParams?.cursor,
-        pageType: queryParams?.pageType ? PageType[queryParams?.pageType] : undefined,
-        pageOrder: existSorting ? PageOrderMate[queryParams?.direction] : undefined,
+        cursor: queryParams?.tCursor,
+        pageType: queryParams?.tPageType ? PageType[queryParams?.tPageType] : undefined,
+        pageOrder: existSorting ? PageOrderMate[queryParams?.tDirection] : undefined,
       },
     };
     if (this.isViewMode) {
@@ -164,8 +178,8 @@ export class TransactionsContainerComponent implements OnInit {
     this.navigateQueryParams(
       {
         unitId: refObject?.id.toString(),
-        counterpartName: null,
-        purpose: null,
+        tCounterpartName: null,
+        tPurpose: null,
       },
       true,
     );
@@ -173,16 +187,16 @@ export class TransactionsContainerComponent implements OnInit {
 
   onPaginate(pageChange: PageChangeEmit): void {
     this.navigateQueryParams({
-      cursor: pageChange.cursor,
-      pageType: pageChange.pageType,
+      tCursor: pageChange.cursor,
+      tPageType: pageChange.pageType,
     });
   }
 
   sortChange(sort: Sort): void {
     this.navigateQueryParams(
       {
-        active: sort?.active,
-        direction: sort?.direction,
+        tActive: sort?.active,
+        tDirection: sort?.direction,
       },
       true,
     );
@@ -191,8 +205,8 @@ export class TransactionsContainerComponent implements OnInit {
   navigateQueryParams(params: TransactionQueryParams, goFirstPage = false) {
     const restCursorParams = {
       ...params,
-      cursor: null,
-      pageType: PageType.Next,
+      tCursor: null,
+      tPageType: PageType.Next,
     };
     this.router.navigate([], {
       queryParams: goFirstPage ? restCursorParams : params,
