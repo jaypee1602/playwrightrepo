@@ -1,0 +1,19 @@
+<div class="dialog-header-wrapper">
+  <h3 mat-dialog-title class="dialog-title" translate>labels.uploadDocument</h3>
+  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+</div>
+<div class="speed-flow-container">
+  <div><do-infounit-file-preview
+    class="file-preview"
+    [navigation]="false"
+    [informationUnit]="this.data.selectedUnit">
+  </do-infounit-file-preview></div>
+  <div>
+ <app-speed-flow-steps></app-speed-flow-steps>
+  </div>
+</div>
+<div class="expert-mode" (click)="close()" translate>views.speedFlow.expertMode</div>
+
+
+
+

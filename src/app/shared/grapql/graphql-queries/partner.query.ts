@@ -39,3 +39,32 @@ export const PARTNERS = gql`
     }
   }
 `;
+
+export const CREATE_PARTNER = gql`
+  mutation createPartner($input: CreatePartnerInput!) {
+    createPartner(input: $input) {
+      id
+      bookingAccountId
+      company
+      type
+      name
+      email
+      street
+      zip
+      city
+      country
+      phone1
+      phone2
+      taxNo
+      vatId
+      vatId2
+      notes
+      bankConnections {
+        id
+        iban
+        preferred
+        aliasName
+      }
+    }
+  }
+`;
