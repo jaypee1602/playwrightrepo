@@ -9,10 +9,10 @@
     [informationUnit]="this.data.selectedUnit">
   </do-infounit-file-preview></div>
   <div>
- <app-speed-flow-steps></app-speed-flow-steps>
+ <app-speed-flow-steps #speedFlorSteps></app-speed-flow-steps>
   </div>
 </div>
-<div class="expert-mode" (click)="close()" translate>views.speedFlow.expertMode</div>
+<div class="expert-mode" (click)="toExpertMode()" translate>views.speedFlow.expertMode</div>
 
 
 
