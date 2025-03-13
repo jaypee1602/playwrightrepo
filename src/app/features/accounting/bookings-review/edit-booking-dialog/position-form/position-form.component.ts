@@ -28,6 +28,7 @@ import {
   JournalEntrySourceType,
   Partner,
   PaymentInstance,
+  PaymentInstanceStatusNumber,
   PaymentInstanceStatusString,
   TaxAccountGroupType,
   TaxAccountType,
@@ -90,6 +91,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public positions: JournalEntry[];
 
+  public positionsOriginalValue: JournalEntry[] = [];
+
   public isReversed: boolean;
 
   public refObjectType: string;
@@ -150,8 +153,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
     // get positions for Edit form
     this.positions = this.getPositions(journalEntries);
+    this.positionsOriginalValue = this.getPositions(journalEntries);
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
-    this.setFormPostionForServie(this.form);
 
     this.form = this.formBuilder.group({
       positions: this.formBuilder.array(
@@ -167,6 +170,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         }),
       ),
     });
+    this.setFormPostionForServie(this.form);
 
     if (this.form && this.informationUnit) {
       this.positionService.setFormPositions(this.form);
@@ -211,11 +215,42 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       const { paymentInstances, journalEntry } = changes.editBookingDialogData.currentValue;
       const journalEntries = this.getJournalEntries(paymentInstances, journalEntry);
       this.positions = this.getPositions(journalEntries);
+      this.positionsOriginalValue = this.getPositions(journalEntries);
 
       if (this.form?.controls?.positions) {
         this.updatePositons(this.positions);
       }
     }
+  }
+
+  public getPositionsByPaymentInstanceId(paymentInstanceGroupId: number): JournalEntry[] {
+    return this.form?.controls?.positions?.value.filter(
+      (position) =>
+        position.sourceType !== this.sourceTypes.MATCHING &&
+        position.paymentInstanceGroupId === paymentInstanceGroupId,
+    );
+  }
+
+  public getOriginalPositionsWithPaymentInstanceId(paymentInstanceGroupId: number): JournalEntry[] {
+    return this.positionsOriginalValue.filter(
+      (position) =>
+        position.sourceType !== this.sourceTypes.MATCHING &&
+        position.paymentInstanceGroupId === paymentInstanceGroupId,
+    );
+  }
+
+  public isLastOccurrence(index: number, paymentInstanceGroupId: number): boolean {
+    let lastIndex = -1;
+
+    for (let i = index; i < this.positions.length; i += 1) {
+      if (this.positions[i].paymentInstanceGroupId === paymentInstanceGroupId) {
+        lastIndex = i;
+      } else {
+        break;
+      }
+    }
+
+    return index === lastIndex;
   }
 
   public isReversedChargeTaxAmount(id: string): boolean {
@@ -224,7 +259,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   public ngAfterViewInit(): void {
     this.setPositons(this.positions);
-    this.onPositionsChanges(this.form);
   }
 
   public showBruttoSumUpError(positionControls): boolean {
@@ -264,9 +298,9 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form.markAsPristine();
   }
 
-  public onAddPosition(): void {
-    this.positionService.addPosition(this.formPositions);
-    this.positions = this.formPositions.value;
+  public onAddPosition(sourcePosition: JournalEntry, index: number): void {
+    this.positionService.addPosition(this.formPositions, sourcePosition, index);
+    this.positions = this.formPositions.getRawValue();
   }
 
   public onRemovePosition(position, formIndex): void {
@@ -280,7 +314,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.deleteJournalEntries.emit(curentJournalEntries);
       this.positions.splice(formIndex, 1);
     } else {
-      this.positions = this.positions.filter((val) => val);
+      this.positions.splice(formIndex, 1);
     }
     const formArray = <FormArray>this.form.controls.positions;
     formArray.removeAt(formIndex);
@@ -367,16 +401,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         : [];
   }
 
-  private onPositionsChanges(form: FormGroup): void {
-    form.controls.positions.valueChanges.pipe(untilDestroyed(this)).subscribe((positions) => {
-      if (this.bookingCalculationComponent) {
-        this.bookingCalculationComponent.calculatePositionsSum(positions);
-        this.sidesDifferenceChange.emit(this.bookingCalculationComponent.sidesDifference);
-      }
-    });
-  }
-
-  isDeleteDisabled() {
-    return this.positions.some((position) => position.sourceType === JournalEntrySourceType.MATCHING);
+  isDeleteDisabled(sourceType: JournalEntrySourceType, status: string, positionsAmount) {
+    return (
+      sourceType === JournalEntrySourceType.MATCHING ||
+      (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID && positionsAmount === 1)
+    );
   }
 }
