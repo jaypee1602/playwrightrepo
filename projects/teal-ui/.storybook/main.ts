@@ -1,0 +1,19 @@
+import type { StorybookConfig } from '@storybook/angular';
+
+const config: StorybookConfig = {
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  addons: [
+    '@storybook/addon-essentials',
+    '@storybook/addon-actions',
+    '@storybook/addon-interactions',
+  ],
+  staticDirs: [{ from: '../src/assets', to: '/assets' }],
+  framework: {
+    name: '@storybook/angular',
+    options: {},
+  },
+  core: {
+    disableTelemetry: true,
+  },
+};
+export default config;

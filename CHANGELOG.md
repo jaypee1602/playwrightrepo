@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.56.0] - 2025-03-13
+### Added
+- feat: Story book [WEB-1282]
+
+
 ## [3.55.0] - 2025-02-26
 ### Fixed
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]

@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
+/**
+ * @deprecated please use `tealui-button` instead
+ */
 @Component({
   selector: 'teal-button',
   templateUrl: './button.component.html',
