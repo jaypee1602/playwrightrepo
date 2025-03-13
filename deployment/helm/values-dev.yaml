@@ -34,6 +34,7 @@ securityContext: {}
 # runAsGroup: 2000
 
 envVars:
+  ENVIRONMENT: dev
   KEYCLOAK_BASE_URL: https://auth.dev.do24.eu/auth
   KEYCLOAK_CLIENT_ID: backend
   KEYCLOAK_CLIENT_SECRET: 3af9b543-f0c8-483b-a5ea-88ad24de3db7

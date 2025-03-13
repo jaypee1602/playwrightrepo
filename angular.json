@@ -93,7 +93,6 @@
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false
-
             }
           }
         },
@@ -162,12 +161,34 @@
           },
           "defaultConfiguration": "production"
         },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
           "options": {
-            "main": "projects/teal-ui/src/test.ts",
-            "tsConfig": "projects/teal-ui/tsconfig.spec.json",
-            "karmaConfig": "projects/teal-ui/karma.conf.js"
+            "configDir": "projects/teal-ui/.storybook",
+            "browserTarget": "teal-ui:build",
+            "compodoc": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/teal-ui"
+            ],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/teal-ui/.storybook",
+            "browserTarget": "teal-ui:build",
+            "compodoc": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/teal-ui"
+            ],
+            "outputDir": "dist/storybook/teal-ui"
           }
         }
       }

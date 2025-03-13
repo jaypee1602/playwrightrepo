@@ -4,6 +4,7 @@
   (selectionChange)="partnerFilter($event.value)"
   (openedChange)="onOpenedChange($event, 'partnerSelect')"
   [multiple]="true"
+  [value]="selectedPartners()"
 >
   <mat-form-field appearance="outline" class="styled-field">
     <input type="text" matInput (keyup)="onKey($event.target.value)" placeholder="{{'basicEntities.partner' | translate}}"/>

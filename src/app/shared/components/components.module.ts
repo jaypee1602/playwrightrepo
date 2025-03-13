@@ -16,7 +16,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
-import { TealUIModule } from '@teal-ui';
+import { TealUIModule, TealUIButtonComponent } from '@teal-ui';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { NgChartsModule } from 'ng2-charts';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -78,10 +78,11 @@ const COMPONENTS_TO_EXPORT = [
     MatTableModule,
     MatSortModule,
     PipesModule,
-    TealUIModule,
     MatExpansionModule,
     MatPaginatorModule,
     MatSelect,
+    TealUIModule,
+    TealUIButtonComponent
   ],
 })
-export class ComponentsModule {}
+export class ComponentsModule { }

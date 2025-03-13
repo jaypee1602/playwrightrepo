@@ -9,6 +9,7 @@ import { InfoUnitGridModule } from '@app/shared/components/infoUnit/info-unit-gr
 import { TealUIModule } from '@teal-ui';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { TableInputFilterComponent } from '@app/shared/components/table-input-filter/table-input-filter.component';
+import { TableNumberInputFilterComponent } from '@app/shared/components/table-number-input-filter/table-number-input-filter.component';
 import { TransactionsGridComponent } from './transactions-grid/transactions-grid.component';
 import { TransactionsComponent } from './transactions.component';
 import { TransactionsContainerComponent } from './trancation-container/transactions-container.component';
@@ -36,6 +37,7 @@ import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matchin
     InfoUnitGridModule,
     TealUIModule,
     TableInputFilterComponent,
+    TableNumberInputFilterComponent,
   ],
   exports: [TransactionsContainerComponent, TransactionsGridComponent],
 })

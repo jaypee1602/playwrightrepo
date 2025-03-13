@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, signal, ViewChild } from '@angular/core';
+import { Component, EventEmitter, input, Output, signal, ViewChild } from '@angular/core';
 import { PageInfo, PartnerEdge } from '@app/shared/grapql/graphql-types';
 import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import { MatSelect } from '@angular/material/select';
@@ -23,6 +23,8 @@ export class PartnersSelectV2Component {
   @ViewChild('partnerSelect', { static: false }) partnerSelect: MatSelect;
 
   @Output() selectedPartner = new EventEmitter<string[]>();
+
+  public selectedPartners = input([]);
 
   constructor(private partnerGraphqlService: PartnerGraphqlService) {
     this.getPartners(null);

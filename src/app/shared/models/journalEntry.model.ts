@@ -14,6 +14,7 @@ export interface JournalEntry extends JournalEntryDTO {
   netAmount?: number;
   lineItemValues?: JournalEntryLineItems;
   paymentInstance?: PaymentInstance;
+  paymentInstanceGroupId?: number;
   paymentInstanceType?: string;
   taxType?: string;
   vatType?: string;

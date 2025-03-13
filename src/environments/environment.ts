@@ -12,6 +12,7 @@ const apiVersion2 = '${BACKEND_API_VERSION_V2}' || 'api/v2';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const wsBaseName = '${BACKEND_WS_BASE_NAME}';
 const telemetryUrl = '${TELEMETRY_URL}';
+const deployEnvironment = 'local';
 
 const getApiUrl = (isV1 = true)   => {
   const namespaceId = localStorage.getItem('tenant');
@@ -33,6 +34,7 @@ const getTelemetryUrl = () => {
 };
 
 export const environment = {
+  environment: deployEnvironment,
   production: false,
   // openTelemetryConfig: {
   //   commonConfig: {
@@ -80,7 +82,6 @@ export const environment = {
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 
@@ -91,4 +92,6 @@ export const environment = {
  * This import should be commented out in production mode because it will have a negative impact
  * on performance if an error is thrown.
  */
+// import 'zone.js/dist/zone-error';  // Included with Angular CLI.
+
 // import 'zone.js/dist/zone-error';  // Included with Angular CLI.

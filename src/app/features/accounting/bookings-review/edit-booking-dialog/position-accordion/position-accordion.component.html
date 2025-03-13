@@ -242,7 +242,12 @@
       </mat-accordion>
       <mat-panel-description *ngIf="paymentInstance">
         <div class="tag" [reviewTag]="paymentInstance?.journalEntries[0]?.status" isFullSize="true"></div>
-        @if(paymentInstance?.paid || paymentInstance?.status === paymentInstanceStatusString.PAID) {
+        @if(
+          paymentInstance?.paid
+          || paymentInstance?.status === paymentInstanceStatusString.PAID
+          || paymentInstance?.status === paymentInstanceStatusString.MATCHED
+          || paymentInstance?.journalEntries[0]?.status === journalEntryStatus.EXPORTED
+        ) {
           <p>
             <span translate>views.bookingReview.editBookingDialog.payedOn</span>
             {{ paymentInstance?.approvedDate | localizedDate }}

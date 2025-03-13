@@ -11,6 +11,8 @@
     "moduleResolution": "node",
     "importHelpers": true,
     "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
     "target": "es2021",
     "types": [
       "jest",
@@ -24,11 +26,18 @@
       "dom"
     ],
     "paths": {
-      "@app/*": ["src/app/*"],
+      "@app/*": [
+        "src/app/*"
+      ],
       "@teal-ui": [
-        // "dist/teal-ui",
         "projects/teal-ui/src/public-api"
       ]
     }
   },
+  "exclude": [
+    "./cypress.config.ts",
+    "node_modules",
+    "cypress",
+    "**/*.cy.tsx"
+  ],
 }

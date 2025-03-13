@@ -14,6 +14,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.56.0] - 2025-03-13
+### Added
+- feat: Story book [WEB-1282]
+- feat: Incomplete Initialization of Grafana Faro Web SDK [WEB-1279]
+- feat: Matching: Implement Filters for Receipt Number and Amounts in Matching Page [WEB-1243]
+
+### Fixed 
+- fix: colors after storybook [WEB-1308]
+- fix: Remove dispo note and the dispo limit from the transfer view [WEB-1296]
+- fix: Review: Fix status check so "Matched" & "Exported" also mark PIs as paid. [WEB-1253]
+- fix: Review: Cost center input does not display any options [WEB-1283]
+- fix: Matching: Searching for a partner in the Matching page ignores "Buchhaltung beginnen ab" [WEB-1232]
+- fix: Review: Unable to Update Scheduled Payments in Non-First Month [WEB-1165]
+
 ## [3.55.0] - 2025-02-26
 ### Fixed
 - fix: Workflow: 'Storin' / 'Ablegen' of Last Document in Workflow Table Causes Empty State [WEB-1189]

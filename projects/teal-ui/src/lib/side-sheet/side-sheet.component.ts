@@ -1,6 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { MatDrawerMode } from '@angular/material/sidenav';
 
+/**
+ * @deprecated
+ */
 @Component({
   selector: 'teal-side-sheet',
   templateUrl: './side-sheet.component.html',
