@@ -20,6 +20,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed 
 - fix colors after storybook [WEB-1308]
+- fix: Remove dispo note and the dispo limit from the transfer view [WEB-1296]
 
 ## [3.55.0] - 2025-02-26
 ### Fixed
