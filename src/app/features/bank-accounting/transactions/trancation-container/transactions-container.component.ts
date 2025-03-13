@@ -26,7 +26,7 @@ import {
 import { Sort } from '@angular/material/sort';
 import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
 import { EntityActions } from '@app/store/entities';
-import { SelectedRefObject } from '../../matching/matching-mediator.service';
+import { MatchingMediatorService, SelectedRefObject } from '../../matching/matching-mediator.service';
 import { TransactionAssignDialogComponent } from '../transaction-assign-dialog/transaction-assign-dialog.component';
 import { ViewJournalEntryDialogComponent } from '../view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { ViewMatchingDialogComponent } from '../view-matching-dialog/view-matching-dialog.component';
@@ -77,6 +77,7 @@ export class TransactionsContainerComponent implements OnInit {
     private route: ActivatedRoute,
     private dialogService: MatDialog,
     private router: Router,
+    private matchingMediatorService: MatchingMediatorService,
     private transactionGraphqlService: TransactionGraphqlService,
   ) {}
 
@@ -116,6 +117,7 @@ export class TransactionsContainerComponent implements OnInit {
       counterpartName: queryParams?.counterpartName,
       purpose: queryParams?.purpose,
       unitId: queryParams?.unitId,
+      minValueDate: this.matchingMediatorService?.selectedRefObject?.accountingBeginsAtDate,
       orderBy: existSorting ? BankTransactionOrderBy[queryParams?.active] : undefined,
       pageContext: {
         cursor: queryParams?.cursor,
@@ -161,6 +163,7 @@ export class TransactionsContainerComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: SelectedRefObject): void {
+    this.matchingMediatorService.selectRefObject(refObject);
     this.navigateQueryParams(
       {
         unitId: refObject?.id.toString(),

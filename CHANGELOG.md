@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Remove dispo note and the dispo limit from the transfer view [WEB-1296]
 - fix: Review: Fix status check so "Matched" & "Exported" also mark PIs as paid. [WEB-1253]
 - fix: Review: Cost center input does not display any options [WEB-1283]
+- fix: Matching: Searching for a partner in the Matching page ignores "Buchhaltung beginnen ab" [WEB-1232]
 
 ## [3.55.0] - 2025-02-26
 ### Fixed
