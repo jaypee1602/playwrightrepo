@@ -18,6 +18,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: Story book [WEB-1282]
 
+### Fixed 
+- fix colors after storybook [WEB-1308]
 
 ## [3.55.0] - 2025-02-26
 ### Fixed
