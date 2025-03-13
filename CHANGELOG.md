@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.56.0] - 2025-03-13
 ### Added
 - feat: Story book [WEB-1282]
+- feat: Incomplete Initialization of Grafana Faro Web SDK [WEB-1279]
 
 ### Fixed 
 - fix: colors after storybook [WEB-1308]
