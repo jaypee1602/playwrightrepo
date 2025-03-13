@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, computed, EventEmitter, input, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
@@ -77,12 +77,14 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-  public paymentFilters = {
-    categoryIds: [],
-    partnerIds: [],
-  };
 
   @ViewChild(MatSort) sort: MatSort;
+
+  public queryParams = input<PaymentsTableFilter>();
+
+  public queryParamCategoryIdsAsArray = computed(() =>  this.normalizeToArray(this.queryParams()?.piCategoryIds))
+
+  public queryParamPartnerIdsAsArray = computed(() => this.normalizeToArray(this.queryParams()?.piPartnerIds));
 
   constructor(
     private utilsService: UtilsService,
@@ -127,6 +129,11 @@ export class PaymentInstancesGridComponent implements OnInit {
     }
   }
 
+  private normalizeToArray(value: any): any[] {
+    if (Array.isArray(value)) return value;
+    return value !== undefined && value !== null ? [value] : [];
+  }
+
   public onNotPaidPaymentInstance(id: number | string): void {
     this.notPaidPaymentInstance.emit(id);
   }
@@ -158,13 +165,19 @@ export class PaymentInstancesGridComponent implements OnInit {
     this.sortChange.emit($event);
   }
 
-  categoryFilter(value: string[]) {
-    this.paymentFilters.categoryIds = value;
-    this.filterChange.emit(this.paymentFilters);
+  categoryFilter(piCategoryIds: string[]) {
+    this.filterChange.emit({ piCategoryIds });
   }
 
-  partnerFilter(value: string[]) {
-    this.paymentFilters.partnerIds = value;
-    this.filterChange.emit(this.paymentFilters);
+  partnerFilter(piPartnerIds: string[]) {
+    this.filterChange.emit({piPartnerIds});
+  }
+
+  documentInvoiceNumberFilter(piDocumentInvoiceNumber: string): void {
+    this.filterChange.emit({piDocumentInvoiceNumber});
+  }
+
+  totalDueAmountFilter(piTotalDueAmount: string): void {
+    this.filterChange.emit({ piTotalDueAmount: +piTotalDueAmount || null });
   }
 }

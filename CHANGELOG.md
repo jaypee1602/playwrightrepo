@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - feat: Story book [WEB-1282]
 - feat: Incomplete Initialization of Grafana Faro Web SDK [WEB-1279]
+- feat: Matching: Implement Filters for Receipt Number and Amounts in Matching Page [WEB-1243]
 
 ### Fixed 
 - fix: colors after storybook [WEB-1308]

@@ -27,25 +27,25 @@ export class PaymentInstanceApiService {
   ): Observable<PaymentInstanceResponse> {
     let httpParams = new HttpParams();
 
-    if (crudParams.dueDateMonth) {
-      httpParams = httpParams.append('dueDateMonth', crudParams.dueDateMonth);
+    if (crudParams.piDueDateMonth) {
+      httpParams = httpParams.append('dueDateMonth', crudParams.piDueDateMonth);
     }
 
-    if (crudParams.refObjectId) {
-      httpParams = httpParams.append('refObjectId', crudParams.refObjectId);
+    if (crudParams.piRefObjectId) {
+      httpParams = httpParams.append('refObjectId', crudParams.piRefObjectId);
     }
-    if (crudParams.sortProperty && crudParams.sortDirection) {
-      httpParams = httpParams.append('sort', `${crudParams.sortProperty},${crudParams.sortDirection}`);
+    if (crudParams.piSortProperty && crudParams.piSortDirection) {
+      httpParams = httpParams.append('sort', `${crudParams.piSortProperty},${crudParams.piSortDirection}`);
     }
-    if (Array.isArray(crudParams.status)) {
-      crudParams.status.forEach((s) => {
+    if (Array.isArray(crudParams.piStatus)) {
+      crudParams.piStatus.forEach((s) => {
         httpParams = httpParams.append('status', s);
       });
-    } else if (crudParams.status) {
-      httpParams = httpParams.append('status', crudParams.status);
+    } else if (crudParams.piStatus) {
+      httpParams = httpParams.append('status', crudParams.piStatus);
     }
-    httpParams = httpParams.append('page', crudParams.page ? crudParams.page : 0);
-    httpParams = httpParams.append('size', crudParams.size ? crudParams.size : 10);
+    httpParams = httpParams.append('page', crudParams.piPage ? crudParams.piPage : 0);
+    httpParams = httpParams.append('size', crudParams.piSize ? crudParams.piSize : 10);
     const httpOptions = { params: httpParams };
     return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
   }
