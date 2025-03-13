@@ -246,7 +246,7 @@
           paymentInstance?.paid
           || paymentInstance?.status === paymentInstanceStatusString.PAID
           || paymentInstance?.status === paymentInstanceStatusString.MATCHED
-          || paymentInstance?.journalEntries[0]?.status === "EXPORTED"
+          || paymentInstance?.journalEntries[0]?.status === journalEntryStatus.EXPORTED
         ) {
           <p>
             <span translate>views.bookingReview.editBookingDialog.payedOn</span>
