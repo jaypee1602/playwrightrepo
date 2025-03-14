@@ -1,0 +1,142 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Select Danger smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="danger down tealui-select">
+    <button>
+      <span class="text">
+        Select an option
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Disabled smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="disabled down primary tealui-select">
+    <button>
+      <span class="text">
+        Select an option
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Label smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary tealui-select">
+    <button>
+      <span class="text">
+        Select an option
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+    <label class="label">
+      Label
+    </label>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Multiple smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary tealui-select">
+    <button>
+      <span class="text">
+        Option 1, Option 3
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select OptionStates smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary tealui-select">
+    <button>
+      <span class="text">
+        Option 3
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Primary smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary tealui-select">
+    <button>
+      <span class="text">
+        Select an option
+      </span>
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </button>
+  </tealui-select>
+</storybook-root>
+`;

@@ -1,0 +1,37 @@
+@use '../../../scss/colors';
+@use '../../../scss/variables';
+
+:host {
+
+    overflow-y: auto;
+
+    tealui-button-group {
+        border-radius: 0;
+        border-bottom: 1px solid colors.$teal-grey-300;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+
+        tealui-button button {
+            min-width: none;
+        }
+
+        tealui-button[active=true] {
+            border-bottom: 1px solid colors.$teal-850;
+        }
+    }
+
+    &.fit-content {
+        width: fit-content;
+        tealui-button-group {
+            width: fit-content;
+        }
+    }
+
+    &.full-width {
+        width: 100%;
+        tealui-button-group {
+            width: 100%;
+        }
+    }
+}

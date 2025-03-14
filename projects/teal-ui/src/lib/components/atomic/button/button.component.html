@@ -1,5 +1,7 @@
-<button [type]="type" [ngClass]="classes" [disabled]="disabled" (click)="handleClick($event)">
+<button [attr.name]="name" [type]="type" [ngClass]="classes" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria" (click)="handleClick($event)" >
     <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
-    <span *ngIf="hasText">{{ text ?? "" }}</span>
+    <span class="content">
+        <ng-content></ng-content>
+    </span>
     <ng-icon *ngIf="!!trailingIcon" class="icon trailing-icon" [name]="trailingIcon" />
 </button>

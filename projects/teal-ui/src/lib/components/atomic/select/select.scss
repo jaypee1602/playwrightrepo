@@ -1,0 +1,211 @@
+@use '../../../scss/colors';
+@use '../../../scss/variables';
+
+@mixin select-variant($variant, $color, $hover, $active) {
+  &.#{$variant} {
+
+    button {
+      outline-color: $color;
+      color: $color;
+      fill: $color;
+    }
+
+    label {
+      color: $color;
+      fill: $color;
+    }
+
+    .tealui-select-item {
+      &:hover {
+        background-color: colors.$teal-grey-300 !important;
+      }
+
+      &:active,
+      &.active {
+        background-color: $active !important;
+        color: colors.$white !important;
+        fill: colors.$white !important;
+      }
+
+      &:focus {
+        background-color: colors.$teal-grey-300 !important;
+        outline: 0;
+      }
+    }
+
+  }
+}
+
+:host {
+
+  position: relative;
+
+  display: block;
+  width: fit-content;
+
+  background-color: inherit;
+
+  overflow: visible;
+
+  @include select-variant('primary', colors.$teal-850, colors.$teal-grey-200, colors.$teal-850);
+  @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
+  @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
+
+  min-width: 13rem;
+  max-width: 13rem;
+  
+  button {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    width: 100%;
+
+    appearance: none;
+
+    padding: 0.5rem 0.75rem;
+    margin: 0.25rem 0 0 0;
+
+    outline-style: solid;
+    outline-width: 1px;
+
+    border: 0;
+    border-radius: variables.$rounded;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: variables.$font-family;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.125;
+
+    &:hover:not(.disabled),
+    &:active:not(.disabled),
+    &:focus:not(.disabled),
+    &:hover:not(:disabled),
+    &:active:not(:disabled),
+    &:focus:not(:disabled) {
+      outline-width: 2px;
+    }
+
+    .text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none !important;
+      text-align: left;
+    }
+
+    .icon {
+      font-size: 1.125rem;
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+  }
+
+  label {
+    position: absolute;
+    top: -0.5rem;
+    left: 0.5rem;
+    padding: 0 0.25rem;
+    background-color: inherit;
+
+    font-family: variables.$font-family;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+
+  &.disabled,
+  &:disabled,
+  [disabled] {
+    button {
+      cursor: not-allowed;
+      opacity: 1;
+      outline-width: 1px !important;
+
+      outline-color: colors.$disabled;
+      color: colors.$disabled-text;
+      fill: colors.$disabled-text;
+    }
+  }
+
+  &.ghost button {
+    outline-color: transparent !important;
+  }
+
+  .dropdown {
+    display: inline-block;
+
+    position: absolute;
+    left: 0;
+    z-index: 1000;
+
+    padding: 0.5rem;
+
+    border-radius: variables.$rounded;
+
+    background: #FFFFFF;
+    box-shadow: 4px 10px 30px 0px rgba(0, 0, 0, 0.25);
+
+    max-height: 10rem;
+    min-width: calc(100% - 1rem);
+    width: fit-content;
+    overflow-y: auto;
+
+    .tealui-select-item {
+
+      list-style: none;
+      padding: 0.5rem 1rem;
+      margin: 0.1rem 0;
+
+      cursor: pointer;
+      user-select: none;
+
+      font-family: variables.$font-family;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.125;
+
+      border-radius: variables.$rounded;
+
+      background: #FFFFFF;
+
+      &.disabled,
+      &:disabled,
+      [disabled] {
+        cursor: not-allowed;
+        opacity: 1;
+
+        outline-color: colors.$disabled;
+        color: colors.$disabled-text;
+        fill: colors.$disabled-text;
+      }
+
+    }
+
+
+
+  }
+
+  &.down .dropdown {
+    top: 0;
+    margin: 3rem 0 0 0;
+  }
+
+  &.up .dropdown {
+    bottom: 0px;
+    margin: 0 0 3rem 0;
+  }
+
+}

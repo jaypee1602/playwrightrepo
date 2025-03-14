@@ -6,6 +6,15 @@ import docJson from '../documentation.json';
 setCompodocJson(docJson);
 
 const preview: Preview = {
+  // argTypes: {
+  //   theme: {
+  //     control: {
+  //       type: 'select',
+  //       options: ['light', 'dark'],
+  //     },
+  //   },
+  // },
+  // args: { theme: 'light' },
   parameters: {
     controls: {
       matchers: {

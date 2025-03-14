@@ -1,0 +1,12 @@
+<button (click)="toggle()">
+    <span class="text">{{ text }}</span>
+    <ng-icon class="icon" name="matKeyboardArrowDown" />
+</button>
+
+<label *ngIf="label && !ghost" class="label">{{ label }}</label>
+
+<ul *ngIf="isDropdownVisible" class="dropdown">
+    <li *ngFor="let option of options" [class]="itemClasses(option)" [attr.active]="active(option)" (click)="toggleOption(option)">
+        {{ option.label }}
+    </li>
+</ul>
