@@ -5,6 +5,7 @@ export const UPDATE_DOCUMENT = gql`
     updateDocument(input: $input) {
       id
       previouslyPaid
+      status
       partner {
         id
       }

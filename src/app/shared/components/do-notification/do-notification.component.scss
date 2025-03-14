@@ -1,0 +1,62 @@
+@import '../../../../../projects/teal-ui/src/lib/scss/colors';
+
+.do-notification {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-size: 16px;
+  z-index: 10;
+  width: 640px;
+  margin: auto;
+  background-color: $tial-900;
+  padding: 12px;
+  border-radius: 8px;
+  .do-notification-header {
+    text-align: left;
+    button {
+      float: right;
+      margin-right: 12px;
+      background: transparent;
+      border: 1px solid;
+    }
+    i {
+      font-size: 16px;
+      color: #00c580; //TODO:: replace it with variable
+    }
+    i.mi-close {
+      float: right;
+      color: white;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    h1 {
+      display: inline;
+      line-height: 24px;
+      font-size: 16px;
+      margin-left: 8px;
+      color: #00c580; //TODO:: replace it with variable
+    }
+  }
+  .do-notification-body {
+    text-align: left;
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #d2d9d9; //TODO:: replace it with variable
+  }
+}
+
+.success {
+  //TODO: styles for success
+}
+
+.error {
+  //TODO: styles for error
+}
+
+.info {
+  //TODO: styles for info
+}

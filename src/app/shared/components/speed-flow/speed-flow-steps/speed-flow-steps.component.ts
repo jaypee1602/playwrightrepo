@@ -7,8 +7,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { InformationUnit, Partner, PartnerType, RefObject } from '@app/shared/models';
-import { TranslateModule } from '@ngx-translate/core';
+import {
+  DoNotificationTypes,
+  InformationUnit,
+  Partner,
+  PartnerType,
+  RefObject
+} from '@app/shared/models';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { NgClass, NgForOf, NgIf } from '@angular/common';
 import { PageType, PaymentInstanceGraphql } from '@app/shared/grapql/graphql-types';
@@ -42,6 +48,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { ActivatedRoute, Router } from '@angular/router';
+import { UploadDialogComponent } from "@app/shared/components/file-upload/upload-dialog/upload-dialog.component";
 
 enum STEPS {
   UNIT,
@@ -156,6 +163,8 @@ export class SpeedFlowStepsComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private notificationService: NotificationService,
+    private translate: TranslateService,
+    private dialogService: MatDialog,
   ) {
     this.setActiveStep();
   }
@@ -361,7 +370,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         this.dialogRef.close();
         const currentParams = { ...this.route.snapshot.queryParams };
 
-        // this.notificationService.open('financialAssets.archivedSuccess');
+        this.showSuccessNotification();
         this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {
@@ -369,5 +378,22 @@ export class SpeedFlowStepsComponent implements OnInit {
           },
         });
       });
+  }
+
+
+  showSuccessNotification() {
+    this.notificationService.doNotification({
+      header: this.translate.instant('views.notifications.documentAdded'),
+      buttonLabel: this.translate.instant('labels.uploadNewDocument'),
+      message: this.data.selectedUnit.paid ? this.translate.instant('views.speedFlow.approveNotificationPayed') :
+        this.translate.instant('views.speedFlow.approveNotificationUnPayed'),
+      type: DoNotificationTypes.SUCCESS,
+      buttonClick: () => {
+        this.dialogService.open(UploadDialogComponent, {
+          width: '450px',
+          panelClass: 'dialog-centered',
+        });
+      }
+    });
   }
 }

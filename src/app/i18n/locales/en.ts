@@ -293,6 +293,7 @@ export const en = {
       sich in der Bankbuchhaltung.`,
     passwordManagement: 'Password Management',
     createNewPartner: 'Create new partner ',
+    uploadNewDocument: 'Upload new document',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
@@ -937,6 +938,7 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
       },
@@ -1173,6 +1175,8 @@ finances, and accounting straight away.`,
       },
     },
     speedFlow: {
+      approveNotificationPayed: 'You can allocate the invoice now or later in <u>bank accounting.</u>',
+      approveNotificationUnPayed: 'You can pay the invoice now or later on the <u>transfer page.</u>',
       expertMode: 'Switch to expert mode',
       assignedDocument: 'Assign the document to a unit',
       step1Description:
