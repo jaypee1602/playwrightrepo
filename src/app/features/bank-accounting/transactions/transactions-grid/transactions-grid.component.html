@@ -107,13 +107,13 @@
             cdkOverlayOrigin
             #trigger="cdkOverlayOrigin"
           ></do-button>
-          <do-table-input-filter
+          <do-table-number-input-filter
             [trigger]="trigger"
             name="tAmount"
             placeHolder="journalEntry.amount"
             [value]="queryParams?.tAmount"
             (filterEvent)="filterEvent.emit($event)"
-            #amountFilter></do-table-input-filter>
+            #amountFilter></do-table-number-input-filter>
         </div>
       </th>
       <td mat-cell *matCellDef="let transaction">
