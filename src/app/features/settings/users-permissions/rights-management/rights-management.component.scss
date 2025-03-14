@@ -10,7 +10,7 @@
 }
 
 .user-roles-title {
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
+  font-weight: 500;
   color: #022624;
   font-size: 16px;
   line-height: 16px;
@@ -19,7 +19,7 @@
 }
 
 .user-roles-text {
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   color: #364040;
   font-size: 12px;
   font-weight: 400;
@@ -133,7 +133,7 @@ do-ref-object-select-container::ng-deep {
 
 .users-title {
   color: #022624;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
+  font-weight: 500;
   font-size: 16px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -142,7 +142,7 @@ do-ref-object-select-container::ng-deep {
 
 .users-text {
   color: #364040;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 12px;
   font-style: normal;
   line-height: 20px;
@@ -174,7 +174,7 @@ do-ref-object-select-container::ng-deep {
   align-items: center;
 
   & > .initials-text {
-    font-family: 'EuclidSquareBoldWebS', sans-serif;
+    font-weight: 700;
     font-size: 11px;
     line-height: 20px;
     letter-spacing: 0.2px;
@@ -190,7 +190,7 @@ do-ref-object-select-container::ng-deep {
 
   & > p {
     margin-bottom: 0;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     font-size: 14px;
     line-height: 16px;
     letter-spacing: 0.2px;
@@ -249,7 +249,7 @@ do-ref-object-select-container::ng-deep {
 
 .permissions-title {
   color: #022624;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
+  font-weight: 500;
   font-size: 16px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -281,7 +281,7 @@ do-ref-object-select-container::ng-deep {
 
 .permission-item-title {
   color: #022624;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -290,7 +290,7 @@ do-ref-object-select-container::ng-deep {
 
 .permission-item-description {
   color: #657373;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 12px;
   line-height: 20px;
   letter-spacing: 0.2px;
@@ -299,7 +299,7 @@ do-ref-object-select-container::ng-deep {
 
 .permission-item-amount {
   color: #1a7157;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 14px;
   line-height: 16px;
   letter-spacing: 0.2px;
@@ -321,7 +321,7 @@ do-ref-object-select-container::ng-deep {
 .toggle-text {
   display: flex;
   width: 32px;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 14px;
   line-height: 24px;
   letter-spacing: 0.1px;
@@ -329,7 +329,7 @@ do-ref-object-select-container::ng-deep {
 
 .no-banks-text {
   color: #5c7372;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
@@ -338,7 +338,7 @@ do-ref-object-select-container::ng-deep {
   & > .no-banks-link {
     cursor: pointer;
     color: #5c7372;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     font-size: 14px;
     font-weight: 400;
     line-height: 22px;

@@ -22,7 +22,7 @@
       cursor: pointer;
       .depot-name {
         font-size: 14px;
-        font-family: 'EuclidSquareLightWebS', sans-serif;
+        font-weight: 300;
       }
       .depot-amount {
         line-height: 28px;
@@ -83,7 +83,7 @@
   padding: 0 11px;
   margin-bottom: 4px;
   .depot-name {
-    font-family: "EuclidSquareLightWebS", sans-serif;
+    font-weight: 300;
     color: #022624;
     font-size: 16px;
     line-height: 24px;

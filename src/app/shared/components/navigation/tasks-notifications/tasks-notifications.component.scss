@@ -69,7 +69,7 @@
       font-size: 14px;
       line-height: 20px;
       letter-spacing: 0.2px;
-      font-family: EuclidSquareRegularWebS, sans-serif;
+      font-weight: 400;
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
@@ -85,7 +85,7 @@
       font-size: 14px;
       line-height: 20px;
       letter-spacing: 0.2px;
-      font-family: EuclidSquareRegularWebS, sans-serif;
+      font-weight: 400;
       text-overflow: ellipsis;
       white-space: nowrap;
       overflow: hidden;
@@ -99,7 +99,7 @@
 }
 
 .mat-mdc-list-base .mat-mdc-list-item {
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   height: auto;
   color: #657373;
 
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
+  font-weight: 500;
 }
 
 // Medium devices (small tablet, less than 960px)

@@ -1,8 +1,6 @@
-// WebS is a reduced and lighter font file suitable for most common web usages, containing only the Latin alphabet
-// (no Cyrillic and Arabic)
-
 @font-face {
-  font-family: 'EuclidSquareRegularWebS';
+  font-family: EuclidSquare;
+  font-weight: 400;
   src: url('/assets/fonts/EuclidSquareRegularWebS.eot');
   src: url('/assets/fonts/EuclidSquareRegularWebS.eot') format('embedded-opentype'),
   url('/assets/fonts/EuclidSquareRegularWebS.woff2') format('woff2'),
@@ -12,7 +10,8 @@
 }
 
 @font-face {
-  font-family: 'EuclidSquareLightWebS';
+  font-family: EuclidSquare;
+  font-weight: 300;
   src: url('/assets/fonts/EuclidSquareLightWebS.eot');
   src: url('/assets/fonts/EuclidSquareLightWebS.eot') format('embedded-opentype'),
   url('/assets/fonts/EuclidSquareLightWebS.woff2') format('woff2'),
@@ -22,7 +21,8 @@
 }
 
 @font-face {
-  font-family: 'EuclidSquareMediumWebS';
+  font-family: EuclidSquare;
+  font-weight: 500;
   src: url('/assets/fonts/EuclidSquareMediumWebS.eot');
   src: url('/assets/fonts/EuclidSquareMediumWebS.eot') format('embedded-opentype'),
   url('/assets/fonts/EuclidSquareMediumWebS.woff2') format('woff2'),
@@ -32,7 +32,8 @@
 }
 
 @font-face {
-  font-family: 'EuclidSquareSemiboldWebS';
+  font-family: EuclidSquare;
+  font-weight: 600;
   src: url('/assets/fonts/EuclidSquareSemiboldWebS.eot');
   src: url('/assets/fonts/EuclidSquareSemiboldWebS.eot') format('embedded-opentype'),
   url('/assets/fonts/EuclidSquareSemiboldWebS.woff2') format('woff2'),
@@ -42,7 +43,8 @@
 }
 
 @font-face {
-  font-family: 'EuclidSquareBoldWebS';
+  font-family: EuclidSquare;
+  font-weight: 700;
   src: url('/assets/fonts/EuclidSquareBoldWebS.eot');
   src: url('/assets/fonts/EuclidSquareBoldWebS.eot') format('embedded-opentype'),
   url('/assets/fonts/EuclidSquareBoldWebS.woff2') format('woff2'),
