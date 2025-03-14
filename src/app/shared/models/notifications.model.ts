@@ -15,6 +15,7 @@ export interface DoNotification {
   duration?: number;
   showButton?: boolean;
   buttonLabel?: string;
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
   buttonClick?: Function;
 }
 
