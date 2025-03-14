@@ -107,9 +107,17 @@ export class InfoUnitService {
       }
 
       if (filteredJournalEntries.length) {
-        const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry?.isRecurring);
-        const regularJournalEntries = filteredJournalEntries.filter((entry) => !entry?.isRecurring);
-        this.actionForScheduledJournalEntries(scheduledJournalEntries, infoUnit);
+        const scheduledJournalEntries = filteredJournalEntries.filter(
+          (entry) => entry?.isRecurring || entry?.isBookingReviewRecurring,
+        );
+        const regularJournalEntries = filteredJournalEntries.filter(
+          (entry) => !entry?.isRecurring && !entry?.isBookingReviewRecurring,
+        );
+        this.actionForScheduledJournalEntries(
+          scheduledJournalEntries,
+          infoUnit,
+          filteredRemovedJournalEntries,
+        );
         this.actionForRegularJournalEntries(
           regularJournalEntries,
           infoUnit,
@@ -121,7 +129,7 @@ export class InfoUnitService {
     }
   }
 
-  actionForScheduledJournalEntries(scheduledJournalEntries, infoUnit) {
+  actionForScheduledJournalEntries(scheduledJournalEntries, infoUnit, filteredRemovedJournalEntries) {
     if (scheduledJournalEntries.length) {
       const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => {
         const { executionDate, scheduledServiceDateEnd, scheduledServiceDateStart, ...rest } = val;
@@ -137,12 +145,30 @@ export class InfoUnitService {
           recurrences: val?.recurrences,
         };
       });
-      const scheduledJournalEntriesToCreate = scheduledJournalEntriesData.filter(
-        (entry) => !entry.journalEntry.id,
-      );
+      const scheduledJournalEntriesToCreate = scheduledJournalEntriesData
+        .filter((entry) => !entry.journalEntry.id && !entry?.journalEntry?.isBookingReviewRecurring)
+        .map((item) => item.journalEntry);
+
+      const scheduledJournalEntriesToCreateFromBookingReview = scheduledJournalEntriesData
+        .filter((entry) => !entry.journalEntry.id && entry?.journalEntry?.isBookingReviewRecurring)
+        .map((item) => item.journalEntry);
+
       const scheduledJournalEntriesToUpdate = scheduledJournalEntriesData
         .filter((entry) => !!entry.journalEntry.id)
-        .map((item) => item.journalEntry);
+        .map((item) => {
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { paymentInstance, ...journalEntry } = item.journalEntry;
+          return journalEntry;
+        });
+
+      const filteredRemovedJournalEntriesWithoutPaymentInstances = filteredRemovedJournalEntries?.map(
+        (entry) => {
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
+          const { paymentInstance, ...journalEntry } = entry;
+          return journalEntry;
+        },
+      );
+
       if (scheduledJournalEntriesToCreate.length) {
         const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
         this.paymentInstanceFacadeService.createScheduledPaymentInstance(
@@ -150,8 +176,15 @@ export class InfoUnitService {
           createScheduledJournalEntries,
         );
       }
-      if (scheduledJournalEntriesToUpdate.length) {
-        this.paymentInstanceFacadeService.updateScheduledPymentInstance(scheduledJournalEntriesToUpdate, []);
+      if (
+        scheduledJournalEntriesToUpdate.length ||
+        scheduledJournalEntriesToCreateFromBookingReview?.length
+      ) {
+        this.paymentInstanceFacadeService.updateScheduledPymentInstance(
+          scheduledJournalEntriesToUpdate,
+          filteredRemovedJournalEntriesWithoutPaymentInstances,
+          scheduledJournalEntriesToCreateFromBookingReview,
+        );
       }
     }
   }

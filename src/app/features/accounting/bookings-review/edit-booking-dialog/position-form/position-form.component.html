@@ -14,7 +14,7 @@
         <div class="d-flex justify-content-end" *ngIf="!isSourceTypeMatching(i)">
           <button mat-raised-button
           type="button"
-          [disabled]="isDeleteDisabled()"
+          [disabled]="isDeleteDisabled(position?.sourceType, position?.paymentInstance?.status, positions?.length)"
           (click)="onRemovePosition(position, i)"
         >
             <i class="mi-delete"></i>
@@ -300,98 +300,24 @@
             </div>
           </div>
         </div>
-        <ng-container *ngIf="isRecurringToggle._checked && !position?.id">
-          <div class="row no-gutters">
-            <div class="col-sm-3">
-              <mat-form-field class="full-width-field" appearance="outline">
-                <mat-label translate>journalEntry.period</mat-label>
-                <mat-select
-                  libReactiveInput
-                  formControlName="period"
-                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                  <mat-option value="MONTH"><span translate>time.monthly</span></mat-option>
-                  <mat-option value="QUARTER"><span translate>time.quarterly</span></mat-option>
-                  <mat-option value="HALF_YEAR"><span translate>time.halfYearly</span></mat-option>
-                  <mat-option value="YEAR"><span translate>time.yearly</span></mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-3">
-              <do-number-input
-                libReactiveInput
-                class="full-width-field"
-                [label]="'journalEntry.recurrences'  | translate"
-                [decimal]="true"
-                formControlName="recurrences"
-                [removedFormGroup]="form?.controls?.positions?.controls[i]">
-              </do-number-input>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field
-            appearance="outline"
-            class="full-width-field">
-                <mat-label translate>journalEntry.dueDate</mat-label>
-                <input
-                  libReactiveInput
-                  matInput
-                  [matDatepicker]="executionDate"
-                  placeholder="tt.mm.jjjj"
-                  formControlName="executionDate"
-                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
-                <mat-datepicker #executionDate></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field appearance="outline" class="full-width-field">
-                <mat-label translate>journalEntry.serviceDateStart</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="scheduledServiceDateStart"
-                  placeholder="tt.mm.jjjj"
-                  libReactiveInput
-                  formControlName="scheduledServiceDateStart"
-                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
-                <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field appearance="outline" class="full-width-field">
-                <mat-label translate>journalEntry.serviceDateEnd</mat-label>
-                <input
-                  matInput
-                  [matDatepicker]="scheduledServiceDateEnd"
-                  placeholder="tt.mm.jjjj"
-                  formControlName="scheduledServiceDateEnd"
-                  libReactiveInput
-                  [removedFormGroup]="form?.controls?.positions?.controls[i]">
-                <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
-                <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
-              </mat-form-field>
-            </div>
-          </div>
-        </ng-container>
+        @if (isLastOccurrence(i, position?.paymentInstanceGroupId)) {
+          <button mat-raised-button type="button" (click)="onAddPosition(position, i)"
+            [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
+            <i class="mi-add"></i>
+            {{'views.bookingReview.editBookingDialog.addPosition' | translate }}
+          </button>
+
+          <do-calculation-component *ngIf="position?.paymentInstance?.status === PaymentInstanceStatusString.PAID ||
+              position?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT ||
+              position?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED ||
+              position?.paymentInstance?.status === PaymentInstanceStatusString.MATCHED" [sourceType]="sourceType"
+            [editBookingDialogData]="editBookingDialogData"
+            [positionsOriginalValue]="getOriginalPositionsWithPaymentInstanceId(position.paymentInstanceGroupId)"
+            [positions]="getPositionsByPaymentInstanceId(position.paymentInstanceGroupId)"
+            (totalAmountDifferenceChange)="sidesDifferenceChange.emit($event)">
+          </do-calculation-component>
+          }
       </form>
     </ng-container>
   </form>
-
-  <hr/>
-
-  <button mat-raised-button
-    type="button"
-    (click)="onAddPosition()"
-    [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
-    <i class="mi-add"></i>
-    {{'views.bookingReview.editBookingDialog.addPosition' | translate }}
-  </button>
-
-  <do-calculation-component
-    *ngIf="editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PAID ||
-          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT ||
-          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED ||
-          editBookingDialogData?.journalEntry?.paymentInstance?.status === PaymentInstanceStatusString.MATCHED"
-    [sourceType]="sourceType"
-    [editBookingDialogData]="editBookingDialogData">
-  </do-calculation-component>
 </div>
