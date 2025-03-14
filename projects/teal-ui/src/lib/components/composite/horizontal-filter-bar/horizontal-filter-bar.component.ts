@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
-import { TealUIButtonComponent, TealUIButtonGroupComponent } from '@teal-ui';
 import { cva } from "class-variance-authority";
+import { TealUIButtonComponent } from '../../atomic/button/button.component';
+import { TealUIButtonGroupComponent } from '../../atomic/button-group/button-group.component';
 
 const hfb = cva(["tealui-horizontal-filter-bar"], {
     variants: {
