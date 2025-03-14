@@ -273,7 +273,7 @@ export class SpeedFlowStepsComponent implements OnInit {
       })
       .subscribe((res: MutationResult<{ createPaymentInstance: PaymentInstanceGraphql }>) => {
         this.paymentInstance = res.data?.createPaymentInstance;
-        // eslint-disable-next-line no-param-reassign
+
         step.completed = true;
         this.stepper.next();
       });
@@ -297,10 +297,13 @@ export class SpeedFlowStepsComponent implements OnInit {
       })
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.data.selectedUnit.paid = paid;
+        this.data.selectedUnit = {
+          ...this.data.selectedUnit,
+          paid: paid
+        };
         // to reset dirty values
         this.formGroup.reset(this.formGroup.value);
-        // eslint-disable-next-line no-param-reassign
+
         step.completed = true;
         this.stepper.next();
       });
