@@ -292,6 +292,7 @@ export const de = {
       sich in der Bankbuchhaltung.`,
     passwordManagement: 'Passwortverwaltung',
     createNewPartner: 'Neuen Partner anlegen',
+    uploadNewDocument: 'Weiteres Dokument hochladen',
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
@@ -952,6 +953,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     notifications: {
+      documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',
       },
@@ -1191,6 +1193,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     speedFlow: {
+      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Prüfungsseite</u> freigeben.',
+      approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Überweisungsseite</u> überweisen.',
       expertMode: 'Zum Expertenmodus wechseln',
       assignedDocument: 'Dokument zuordnen',
       step1Description:

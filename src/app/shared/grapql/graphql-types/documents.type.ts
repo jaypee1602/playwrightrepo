@@ -58,7 +58,7 @@ export enum DocumentCategory {
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
-enum DocumentStatus {
+export enum DocumentStatus {
   MIN_STATUS = 'MIN_STATUS',
   CREATED = 'CREATED',
   UPLOADED = 'UPLOADED',

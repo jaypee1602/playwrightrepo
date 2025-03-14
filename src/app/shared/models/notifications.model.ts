@@ -7,3 +7,20 @@ export interface Task {
   warning?: boolean;
   action?: () => void;
 }
+
+export interface DoNotification {
+  header: string;
+  message: string;
+  type: DoNotificationTypes;
+  duration?: number;
+  showButton?: boolean;
+  buttonLabel?: string;
+  buttonClick?: Function;
+}
+
+export enum DoNotificationTypes {
+  SUCCESS = 'SUCCESS',
+  ERROR = 'ERROR',
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+}

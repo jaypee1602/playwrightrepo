@@ -28,6 +28,7 @@ import { TracingIDInterceptor } from './shared/interceptors/tracingid.intercepto
 import { FaroService } from './shared/services/local/faro-service';
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { CoreModule } from './store/core.module';
+import { DoNotificationComponent } from "@app/shared/components/do-notification/do-notification.component";
 
 @NgModule({
   declarations: [AppComponent],
@@ -45,6 +46,7 @@ import { CoreModule } from './store/core.module';
     OAuthModule.forRoot(),
     MatProgressSpinnerModule,
     FormWizardModule,
+    DoNotificationComponent,
   ],
   providers: [
     InitGuard,
