@@ -8,7 +8,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
-  selector: 'do-notification',
+  selector: 'teal-notification',
   templateUrl: './do-notification.component.html',
   styleUrls: ['./do-notification.component.scss'],
   standalone: true,
