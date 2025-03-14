@@ -18,12 +18,12 @@
     }
     > div {
       font-size: 14px;
-      font-family: "EuclidSquareLightWebS", sans-serif;
+      font-weight: 300;
       width: 100%;
     }
     h1 {
       font-size: 14px;
-      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-weight: 400;
       color: #663114;
     }
     span {
@@ -93,10 +93,10 @@ button {
   pre {
     font-size: 16px;
     color: #364040;
-    font-family: "EuclidSquareLightWebS", sans-serif;
+    font-weight: 300;
     margin-bottom: 0;
     ::ng-deep strong {
-      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-weight: 400;
       font-weight: normal;
     }
   }
