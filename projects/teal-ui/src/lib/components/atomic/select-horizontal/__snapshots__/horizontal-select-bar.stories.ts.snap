@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
+exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
 <storybook-root>
   <tealui-horizontal-select-bar class="fit-content tealui-horizontal-select-bar">
     <tealui-button-group ghost="true"

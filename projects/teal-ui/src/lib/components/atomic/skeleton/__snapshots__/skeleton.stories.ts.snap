@@ -2,7 +2,7 @@
 
 exports[`Atomic/Skeleton Animated smoke-test 1`] = `
 <storybook-root>
-  <tealui-skeleton class="animated height-medium light skeleton tealui-skeleton width-medium">
+  <tealui-skeleton class="animated height-medium skeleton tealui-skeleton width-medium">
     <div>
     </div>
   </tealui-skeleton>
@@ -11,7 +11,7 @@ exports[`Atomic/Skeleton Animated smoke-test 1`] = `
 
 exports[`Atomic/Skeleton Static smoke-test 1`] = `
 <storybook-root>
-  <tealui-skeleton class="height-medium light skeleton tealui-skeleton width-medium">
+  <tealui-skeleton class="height-medium skeleton tealui-skeleton width-medium">
     <div>
     </div>
   </tealui-skeleton>
