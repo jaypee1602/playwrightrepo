@@ -105,7 +105,6 @@
         color: var(--color-accent-teal-grey-teal-grey-700, #788282);
         font-variant-numeric: lining-nums tabular-nums;
         text-overflow: ellipsis;
-        font-weight: 400;
         margin-bottom: 0;
       }
     
@@ -119,7 +118,6 @@
         font-weight: 500;
         line-height: 28px; /* 140% */
         letter-spacing: 0.1px;
-        font-weight: 500;
         margin-bottom: 0;
       }
     }
@@ -167,7 +165,6 @@
     line-height: 20px; /* 142.857% */
     letter-spacing: 0.1px;
     color: var(--color-accent-teal-grey-teal-grey-800, #657373);
-    font-weight: 400;
   }
 
   .values {
@@ -188,7 +185,6 @@
       }
 
       .item-value {
-        font-weight: 500;
         color: #022624;
 
         &.color-danger {
@@ -228,7 +224,6 @@
       line-height: 28px; /* 140% */
       letter-spacing: 0.1px;
       color: var(--color-primary-teal-900, #022624);
-      font-weight: 500;
     }
   }
 }
@@ -264,7 +259,6 @@
       font-variant-numeric: lining-nums tabular-nums;
       font-size: 12px;
       font-style: normal;
-      font-weight: 400;
       line-height: 16px;
       letter-spacing: 0.2px;
     }
