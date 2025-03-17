@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
 import { cva } from "class-variance-authority";
-import { TealUIButtonComponent } from '../../atomic/button/button.component';
-import { TealUIButtonGroupComponent } from '../../atomic/button-group/button-group.component';
+import { TealUIButtonComponent } from '../button/button.component';
+import { TealUIButtonGroupComponent } from '../button-group/button-group.component';
 
-const hfb = cva(["tealui-horizontal-filter-bar"], {
+const hfb = cva(["tealui-horizontal-select-bar"], {
     variants: {
         disabled: {
             false: null,
@@ -21,7 +21,7 @@ const hfb = cva(["tealui-horizontal-filter-bar"], {
     },
 });
 
-const hfbItem = cva(["tealui-horizontal-filter-bar-item"], {
+const hfbItem = cva(["tealui-horizontal-select-bar-item"], {
     variants: {
         selected: {
             true: "active",
@@ -39,7 +39,7 @@ const hfbItem = cva(["tealui-horizontal-filter-bar-item"], {
     },
 });
 
-export type TealUIHorizontalFilterBarOption = {
+export type TealUIHorizontalSelectBarOption = {
     value: string;
     label: string;
     disabled?: boolean;
@@ -47,36 +47,36 @@ export type TealUIHorizontalFilterBarOption = {
 
 @Component({
     standalone: true,
-    selector: 'tealui-horizontal-filter-bar',
-    templateUrl: './horizontal-filter-bar.component.html',
-    styleUrls: ['./horizontal-filter-bar.component.scss'],
+    selector: 'tealui-horizontal-select-bar',
+    templateUrl: './horizontal-select-bar.component.html',
+    styleUrls: ['./horizontal-select-bar.component.scss'],
     imports: [
         CommonModule,
         TealUIButtonComponent,
         TealUIButtonGroupComponent,
     ],
 })
-export class TealUIHorizontalFilterBarComponent {
+export class TealUIHorizontalSelectBarComponent {
 
     /**
      * The options for the select.
      */
     @Input()
-    value: TealUIHorizontalFilterBarOption["value"];
+    value: TealUIHorizontalSelectBarOption["value"];
 
     /**
      * The options for the select.
      */
     @Input()
-    options: TealUIHorizontalFilterBarOption[] = [];
+    options: TealUIHorizontalSelectBarOption[] = [];
 
     /**
-     * Changes to width of the filter bar to 100% of the parent container and not content-fit.
+     * Changes to width of the select bar to 100% of the parent container and not content-fit.
      */
     @Input() fullWidth: boolean = false;
 
     /**
-     * Disables all options in the filter bar.
+     * Disables all options in the select bar.
      * @optional
      */
     @Input()
@@ -86,7 +86,7 @@ export class TealUIHorizontalFilterBarComponent {
      * Emits when the selection changes.
      */
     @Output()
-    onSelectionChanged = new EventEmitter<TealUIHorizontalFilterBarOption["value"]>();
+    onSelectionChanged = new EventEmitter<TealUIHorizontalSelectBarOption["value"]>();
 
     /**
      * Gets the classes
@@ -100,10 +100,10 @@ export class TealUIHorizontalFilterBarComponent {
 
     /**
      * Gets the classes for each item
-     * @param item {TealUIHorizontalFilterBarOption} The item to get the classes for.
+     * @param item {TealUIHorizontalSelectBarOption} The item to get the classes for.
      * @returns {string} The classes for the item.
      */
-    protected itemClasses(item: TealUIHorizontalFilterBarOption) {
+    protected itemClasses(item: TealUIHorizontalSelectBarOption) {
         return hfbItem({
             selected: this.active(item),
             disabled: this.disabled || item.disabled,
@@ -112,18 +112,18 @@ export class TealUIHorizontalFilterBarComponent {
 
     /**
      * Checks if the item is active.
-     * @param item {TealUIHorizontalFilterBarOption} The item to check.
+     * @param item {TealUIHorizontalSelectBarOption} The item to check.
      * @returns {boolean} `true` if the item is active; otherwise, `false`.
      */
-    protected active(item: TealUIHorizontalFilterBarOption) {
+    protected active(item: TealUIHorizontalSelectBarOption) {
         return item.value === this.value;
     }
 
     /**
      * Handles the click event for the item and emits the selection change.
-     * @param option {TealUIHorizontalFilterBarOption} The option that was clicked.
+     * @param option {TealUIHorizontalSelectBarOption} The option that was clicked.
      */
-    protected selectOption(option: TealUIHorizontalFilterBarOption) {
+    protected selectOption(option: TealUIHorizontalSelectBarOption) {
         this.onSelectionChanged.emit(option.value);
     }
 }

@@ -6,7 +6,9 @@
 <label *ngIf="label && !ghost" class="label">{{ label }}</label>
 
 <ul *ngIf="isDropdownVisible" class="dropdown">
-    <li *ngFor="let option of options" [class]="itemClasses(option)" [attr.active]="active(option)" (click)="toggleOption(option)">
-        {{ option.label }}
+    <li *ngFor="let option of options" [class]="itemClasses(option)" [attr.active]="active(option)"
+        (click)="toggleOption(option)">
+        <span class="highlight" [style]="highlightStyle(option)"></span>
+        <span>{{ option.label }}</span>
     </li>
 </ul>

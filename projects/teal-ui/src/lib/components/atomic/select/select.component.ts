@@ -1,10 +1,9 @@
 import { Component, ElementRef, EventEmitter, HostBinding, HostListener, inject, Input, Output } from '@angular/core';
-import { cva, VariantProps } from "class-variance-authority";
 import { NgIcon, provideIcons } from '@ng-icons/core';
+import { cva, VariantProps } from "class-variance-authority";
 
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import { CommonModule } from '@angular/common';
-import { dir } from 'console';
+import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
 const select = cva(["tealui-select"], {
   variants: {
@@ -43,6 +42,10 @@ const selectItem = cva(["tealui-select-item"], {
       false: null,
       true: "disabled",
     },
+    hasHighlight: {
+      false: null,
+      true: "has-highlight"
+    }
   },
   defaultVariants: {
     selected: false,
@@ -56,6 +59,7 @@ export type TealUISelectOption = {
   value: string;
   label: string;
   disabled?: boolean;
+  highlightColor?: string;
 }
 
 @Component({
@@ -178,7 +182,12 @@ export class TealUISelectComponent {
     return selectItem({
       selected: this.active(item),
       disabled: item.disabled,
+      hasHighlight: !!item.highlightColor
     });
+  }
+
+  protected highlightStyle(item: TealUISelectOption) {
+    return item.highlightColor ? `background-color: ${item.highlightColor}` : "";
   }
 
   /**

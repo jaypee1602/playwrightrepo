@@ -23,8 +23,8 @@
       &:active,
       &.active {
         background-color: $active !important;
-        color: colors.$white !important;
-        fill: colors.$white !important;
+        color: colors.$teal-900 !important;
+        fill: colors.$teal-900 !important;
       }
 
       &:focus {
@@ -47,7 +47,7 @@
 
   overflow: visible;
 
-  @include select-variant('primary', colors.$teal-850, colors.$teal-grey-200, colors.$teal-850);
+  @include select-variant('primary', colors.$teal-850, colors.$teal-grey-200, colors.$teal-grey-200);
   @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
   @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
 
@@ -164,9 +164,14 @@
 
     .tealui-select-item {
 
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 0.5rem;
+
       list-style: none;
-      padding: 0.5rem 1rem;
-      margin: 0.1rem 0;
+      padding: 0.625rem 1rem;
+      margin: 0.125rem 0;
 
       cursor: pointer;
       user-select: none;
@@ -175,7 +180,7 @@
       font-style: normal;
       font-weight: 400;
       font-size: 0.875rem;
-      line-height: 1.125;
+      line-height: 1.25rem;
 
       border-radius: variables.$rounded;
 
@@ -192,20 +197,30 @@
         fill: colors.$disabled-text;
       }
 
+      &:not(.has-highlight) .highlight {
+        display: none;
+      }
+
+      &.has-highlight .highlight {
+        display: block;
+        aspect-ratio: 1;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 50%;
+      }
+
     }
-
-
 
   }
 
   &.down .dropdown {
     top: 0;
-    margin: 3rem 0 0 0;
+    margin: 2.5rem 0 0 0;
   }
 
   &.up .dropdown {
     bottom: 0px;
-    margin: 0 0 3rem 0;
+    margin: 0 0 2.5rem 0;
   }
 
 }

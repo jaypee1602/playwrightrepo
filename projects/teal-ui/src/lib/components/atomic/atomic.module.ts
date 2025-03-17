@@ -8,6 +8,7 @@ import { TealUIInfoCardComponent } from './info-card/info-card.component';
 import { TealUISkeletonComponent } from './skeleton/skeleton.component';
 import { TealUIEmptyComponent } from './empty/empty.component';
 import { TealUISelectComponent } from './select/select.component';
+import { TealUIHorizontalSelectBarComponent } from './select-horizontal/horizontal-select-bar.component';
 
 const components = [
     TealUIButtonComponent,
@@ -17,6 +18,7 @@ const components = [
     TealUISkeletonComponent,
     TealUIEmptyComponent,
     TealUISelectComponent,
+    TealUIHorizontalSelectBarComponent,
 ];
 
 @NgModule({

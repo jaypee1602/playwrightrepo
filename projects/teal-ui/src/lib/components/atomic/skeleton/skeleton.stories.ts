@@ -7,12 +7,6 @@ const meta: Meta<TealUISkeletonComponent> = {
   component: TealUISkeletonComponent,
   tags: ['autodocs'],
   argTypes: {
-    color: {
-      options: ['light', 'dark'],
-      control: { type: 'select' },
-      defaultValue: 'light',
-      description: 'Color of the skeleton',
-    },
     width: {
       options: ['small', 'medium', 'large', 'full'],
       control: { type: 'select' },

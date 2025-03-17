@@ -19,12 +19,12 @@ export * from './lib/components/atomic/info-card/info-card.component';
 export * from './lib/components/atomic/skeleton/skeleton.component';
 export * from './lib/components/atomic/empty/empty.component';
 export * from './lib/components/atomic/select/select.component';
+export * from './lib/components/atomic/select-horizontal/horizontal-select-bar.component';
 
 /**
  * Composite Components
  */
 export * from './lib/components/composite/composite.module';
-export * from './lib/components/composite/horizontal-filter-bar/horizontal-filter-bar.component';
 export * from './lib/components/composite/cursor-paginator/cursor-paginator.component';
 export * from './lib/components/composite/limit-select/limit-select.component';
 export * from './lib/components/composite/order-select/order-select.component';

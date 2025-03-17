@@ -2,7 +2,7 @@
 
 exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
 <storybook-root>
-  <tealui-horizontal-filter-bar class="fit-content tealui-horizontal-filter-bar">
+  <tealui-horizontal-select-bar class="fit-content tealui-horizontal-select-bar">
     <tealui-button-group ghost="true"
                          spacing="medium"
                          class="button-group-border-ghost space-2 tealui-button-group"
@@ -12,7 +12,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             All
@@ -24,7 +24,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="1"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             January
@@ -36,7 +36,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="2"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             February
@@ -48,7 +48,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="3"
-                class="tealui-horizontal-filter-bar-item active btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item active btn tealui-button primary medium ghost"
         >
           <span class="content">
             March
@@ -60,7 +60,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="4"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             April
@@ -74,7 +74,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
                 name="5"
                 disabled="true"
                 aria-disabled="true"
-                class="tealui-horizontal-filter-bar-item disabled btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item disabled btn tealui-button primary medium ghost"
         >
           <span class="content">
             May
@@ -88,7 +88,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
                 name="6"
                 disabled="true"
                 aria-disabled="true"
-                class="tealui-horizontal-filter-bar-item disabled btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item disabled btn tealui-button primary medium ghost"
         >
           <span class="content">
             June
@@ -100,7 +100,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="7"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             July
@@ -112,7 +112,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="8"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             August
@@ -124,7 +124,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="9"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             September
@@ -136,7 +136,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="10"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             October
@@ -148,7 +148,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="11"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             November
@@ -160,7 +160,7 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
       >
         <button type="button"
                 name="12"
-                class="tealui-horizontal-filter-bar-item btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
         >
           <span class="content">
             December
@@ -168,6 +168,6 @@ exports[`Composite/Horizontal Filter Bar OptionStates smoke-test 1`] = `
         </button>
       </tealui-button>
     </tealui-button-group>
-  </tealui-horizontal-filter-bar>
+  </tealui-horizontal-select-bar>
 </storybook-root>
 `;

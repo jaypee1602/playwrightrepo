@@ -5,9 +5,14 @@ import { cva, VariantProps } from "class-variance-authority";
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import * as outlineIcons from '@ng-icons/material-icons/outline';
+import { act } from '@ngrx/effects';
 
 const button = cva(["btn", "tealui-button"], {
   variants: {
+    active: {
+      false: null,
+      true: ["active"],
+    },
     color: {
       primary: ["primary"],
       secondary: ["secondary"],
@@ -68,6 +73,13 @@ export class TealUIButtonComponent {
  */
   @Input()
   name: string;
+
+  /**
+* The name of the button.
+*/
+  @Input()
+  active?: boolean;
+
 
 
   /**
@@ -151,6 +163,7 @@ export class TealUIButtonComponent {
         round: this.round,
         size: this.size,
         disabled: this.disabled,
+        active: this.active,
         // iconOnly: this.iconOnly,
       })
     ];

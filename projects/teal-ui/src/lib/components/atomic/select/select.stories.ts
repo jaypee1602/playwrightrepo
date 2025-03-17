@@ -109,6 +109,18 @@ export const OptionStates: Story = {
   },
 };
 
+export const OptionWithHighliteStates: Story = {
+  args: {
+    value: ["3"],
+    options: [
+      { value: '1', label: 'Option 1', highlightColor: '#FF6633' },
+      { value: '2', label: 'Option 2', highlightColor: '#00C580' },
+      { value: '3', label: 'Option 3', highlightColor: '#0077FF' },
+    ],
+  },
+};
+
+
 export const Multiple: Story = {
   args: {
     value: ["1", "3"],

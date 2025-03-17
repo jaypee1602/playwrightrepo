@@ -1,11 +1,11 @@
 import { type Meta, type StoryObj } from '@storybook/angular';
 import { fn, userEvent, waitFor, expect } from '@storybook/test';
 
-import { TealUIHorizontalFilterBarComponent } from '@teal-ui';
+import { TealUIHorizontalSelectBarComponent } from '@teal-ui';
 
-const meta: Meta<TealUIHorizontalFilterBarComponent> = {
-    title: 'Composite/Horizontal Filter Bar',
-    component: TealUIHorizontalFilterBarComponent,
+const meta: Meta<TealUIHorizontalSelectBarComponent> = {
+    title: 'Atomic/Select Horizontal',
+    component: TealUIHorizontalSelectBarComponent,
     tags: ['autodocs'],
     argTypes: {
         options: {
@@ -50,7 +50,7 @@ const meta: Meta<TealUIHorizontalFilterBarComponent> = {
 
 export default meta;
 
-type Story = StoryObj<TealUIHorizontalFilterBarComponent>;
+type Story = StoryObj<TealUIHorizontalSelectBarComponent>;
 
 export const OptionStates: Story = {
     args: {

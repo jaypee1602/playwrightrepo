@@ -2,13 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from "class-variance-authority";
 
-
 const skeleton = cva(["skeleton", "tealui-skeleton"], {
   variants: {
-    color: {
-      light: ["light"],
-      dark: ["dark"],
-    },
     width: {
       small: ["width-small"],
       medium: ["width-medium"],
@@ -35,7 +30,6 @@ const skeleton = cva(["skeleton", "tealui-skeleton"], {
     }
   },
   defaultVariants: {
-    color: "light",
     width: "medium",
     height: "medium",
   },
@@ -51,14 +45,6 @@ export type SkeletonProps = VariantProps<typeof skeleton>;
   imports: [CommonModule]
 })
 export class TealUISkeletonComponent {
-
-  /**
-   * Display the skeleton in light or dark mode.
-   * @required
-   * @default "light"
-   */
-  @Input()
-  color: SkeletonProps["color"] = "light";
 
   /**
    *  The width of the skeleton.
@@ -95,7 +81,6 @@ export class TealUISkeletonComponent {
    */
   @HostBinding('class') protected get classes(): string {
     return skeleton({
-      color: this.color,
       width: this.width,
       height: this.height,
       animated: this.animated,
