@@ -1,1 +1,2 @@
-import 'jest-preset-angular/setup-jest'; // eslint-disable-line
+import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
+setupZoneTestEnv();
