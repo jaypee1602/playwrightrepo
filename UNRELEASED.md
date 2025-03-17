@@ -15,3 +15,5 @@
 - feat: FE - Review: Cost center input does not display any options [WEB-1283]
 - FE: fix colors after storybook [WEB-1308]
 - FE - Matching: Implement Filters for Receipt Number and Amounts in Matching Page [WEB-1243]
+
+- FE: new components for TealUI [WEB-1309]
