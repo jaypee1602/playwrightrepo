@@ -5,7 +5,6 @@ import { cva, VariantProps } from "class-variance-authority";
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import * as outlineIcons from '@ng-icons/material-icons/outline';
-import { act } from '@ngrx/effects';
 
 const button = cva(["btn", "tealui-button"], {
   variants: {
@@ -18,6 +17,7 @@ const button = cva(["btn", "tealui-button"], {
       secondary: ["secondary"],
       danger: ["danger"],
       warning: ["warning"],
+      outline: ["outline"],
     },
     size: {
       small: ["small"],

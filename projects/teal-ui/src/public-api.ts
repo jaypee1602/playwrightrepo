@@ -28,6 +28,12 @@ export * from './lib/components/composite/composite.module';
 export * from './lib/components/composite/cursor-paginator/cursor-paginator.component';
 export * from './lib/components/composite/limit-select/limit-select.component';
 export * from './lib/components/composite/order-select/order-select.component';
+export * from './lib/components/composite/toast-notification/toast-notification.component';
+
+/**
+ * Services
+ */
+export * from "./lib/services/toast-notifications";
 
 /**
  * Legacy
