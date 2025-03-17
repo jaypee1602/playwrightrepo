@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { TealUIToastComponent } from '@teal-ui';
+
+import { TealUIToastComponent } from '../../components/composite/toast-notification/toast-notification.component';
 import { AutoExpiringSubject } from '../../common/auto-expiring-subject';
 
 export type ToastNotification = Pick<TealUIToastComponent, 'type' | 'message' | "title">

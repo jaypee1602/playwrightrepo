@@ -1,24 +1,24 @@
 import { NgModule } from '@angular/core';
+
+import { TealUIToastComponent } from '../../components/composite/toast-notification/toast-notification.component';
+import { TealUIButtonComponent } from '../../components/atomic/button/button.component';
+
 import { ToastNotificationsService } from './toast-notifications.service';
 import { ToastNotificationsComponent } from './toast-notifications.component';
-import { TealUIButtonComponent } from '@teal-ui';
 
 @NgModule({
     imports: [
         TealUIButtonComponent,
-        ToastNotificationsService,
-        ToastNotificationsComponent,
-    ],
-    exports: [
-        ToastNotificationsService,
-        ToastNotificationsComponent
-    ],
-    declarations: [
-        ToastNotificationsService,
-        ToastNotificationsComponent
+        TealUIToastComponent,
     ],
     providers: [
         ToastNotificationsService
+    ],
+    declarations: [
+        ToastNotificationsComponent
+    ],
+    exports: [
+        ToastNotificationsComponent,
     ],
 })
 export class ToastNotificationsModule { }

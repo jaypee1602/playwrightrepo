@@ -1,12 +1,17 @@
 import { NgModule } from '@angular/core';
-import { ToastNotificationsModule } from './toast-notifications';
+
+// import { ToastNotificationsModule } from './toast-notifications/toast-notifications.module';
+
+const services = [
+    // ToastNotificationsModule
+];
 
 @NgModule({
     imports: [
-        ToastNotificationsModule
+        ...services,
     ],
     exports: [
-        ToastNotificationsModule
+        ...services,
     ],
 })
 export class TealUIServicesModule { }
