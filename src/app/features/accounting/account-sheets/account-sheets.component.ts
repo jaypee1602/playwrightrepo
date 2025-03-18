@@ -215,37 +215,7 @@ export class AccountSheetsComponent implements OnInit {
         this.queryParameter.setParams(q);
     }
 
-    // Start: Pagination Account Sheets
-    canBackward$ = this.accountId$.pipe(map(value => !!value));
-    canForward$ = this.accountId$.pipe(map(value => !!value));
-
-    fastbackward(): void {
-        const accountsIds = this.accountIds$.value;
-        this.updateQueryParameter("accountId", accountsIds[0].value);
-    }
-
-    backward(): void {
-        const accountsIds = this.accountIds$.value;
-        const accountId = this.queryParameter.getParam("accountId");
-        const index = accountsIds.findIndex((item) => item.value === accountId);
-        const next = Math.max(index - 1, 0);
-        this.updateQueryParameter("accountId", accountsIds[next].value);
-    }
-
-    forward(): void {
-        const accountsIds = this.accountIds$.value;
-        const accountId = this.queryParameter.getParam("accountId");
-        const index = accountsIds.findIndex((item) => item.value === accountId);
-        const next = Math.min(index + 1, accountsIds.length - 1);
-        this.updateQueryParameter("accountId", accountsIds[next].value);
-    }
-
-    fastforward(): void {
-        const accountsIds = this.accountIds$.value;
-        const next = accountsIds.length - 1;
-        this.updateQueryParameter("accountId", accountsIds[next].value);
-    }
-    // End: Pagination Account Sheets
+    
 
     onSelectionChange(ids: string[]): void {
         this.selection$.next(ids);

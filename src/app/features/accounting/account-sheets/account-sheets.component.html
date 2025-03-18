@@ -7,16 +7,8 @@
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
         <do-accounts-select class="flex-2" floatLabel="never" [label]="'journalEntry.account' | translate"
             (selectAccount)="selectAccount($event)" [accounts]="accountIds$ | async" />
-        <tealui-button-group color="ghost">
-            <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowLeft"
-                [disabled]="!(canBackward$ | async)" (onClick)="fastbackward()" />
-            <tealui-button ghost="true" size="medium" icon="matKeyboardArrowLeft" [disabled]="!(canBackward$ | async)"
-                (onClick)="backward()" />
-            <tealui-button ghost="true" size="medium" icon="matKeyboardArrowRight" [disabled]="!(canForward$ | async)"
-                (onClick)="forward()" />
-            <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowRight"
-                [disabled]="!(canForward$ | async)" (onClick)="fastforward()" />
-        </tealui-button-group>
+        <app-account-sheets-navigator [accountId]="accountId$ | async" [accountIds]="accountIds$ | async"
+            (onAccountChanged)="updateQueryParameter('accountId', $event)" />
         <tealui-select name="orderBy" [options]="orderBys$ | async" [value]="orderBy$ | async"
             (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
         <tealui-select name="year" [options]="years$ | async" [value]="year$ | async"
