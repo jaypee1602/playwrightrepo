@@ -2,8 +2,9 @@
   "name": "teal-ui",
   "version": "0.0.1",
   "scripts": {
-    "test-storybook": "test-storybook --url http://localhost:6006",
-    "test-storybook:ci": "test-storybook --ci --url http://localhost:6006"
+    "storybook": "echo 'Please run this command from the root of the frontend project'",
+    "test": "test-storybook --url http://localhost:6006",
+    "test:ci": "test-storybook --ci --url http://localhost:6006"
   },
   "devDependencies": {
     "@angular-builders/jest": "^18.0.0",

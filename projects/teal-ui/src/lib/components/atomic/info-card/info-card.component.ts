@@ -9,20 +9,15 @@ const infoCard = cva(["info-card", "tealui-info-card"], {
   variants: {
     color: {
       primary: ["primary"],
-      // secondary: ["secondary"],
-      // danger: ["danger"],
-      // warning: ["warning"],
-      // ghost: ["ghost"],
+      danger: ["danger"],
+      warning: ["warning"],
+      blueberry: ["blueberry"],
     },
     size: {
       small: ["small"],
       medium: ["medium"],
       large: ["large"],
     },
-    iconOnly: {
-      false: null,
-      true: ["icon-only"],
-    }
   },
   defaultVariants: {
     color: "primary",
@@ -43,7 +38,7 @@ export type InfoCardProps = VariantProps<typeof infoCard>;
 export class TealUIInfoCardComponent {
 
   /**
-   *
+   * Defines the color of the info card.
    * @required
    * @default "primary"
    */
@@ -51,7 +46,7 @@ export class TealUIInfoCardComponent {
   color: InfoCardProps["color"] = "primary";
 
   /**
-   * 
+   * Size of the info card.
    * @required
    * @default "medium"
    */
@@ -59,39 +54,21 @@ export class TealUIInfoCardComponent {
   size: InfoCardProps["size"] = "medium";
 
   /**
-   * 
-   * @optional
-   */
-  @Input()
-  disabled: boolean = false;
-
-  /**
-   * Button contents
-   *
-   * @required
-   */
-  @Input()
-  text?: string;
-
-  /**
-   * Button contents
-   *
+   * Label in front of the text
    * @optional
    */
   @Input()
   label?: string;
 
   /**
-   * Button icon leading
-   *
+   * Adds an icon to the card
    * @optional
    */
   @Input()
   icon?: string;
 
   /**
-   * Button icon trailing
-   *
+   * adds an icon to the end of the card
    * @optional
    */
   @Input()
@@ -104,24 +81,7 @@ export class TealUIInfoCardComponent {
     return infoCard({
       color: this.color,
       size: this.size,
-      iconOnly: this.iconOnly,
     });
-  }
-
-  /**
-   * Determines if the button is an icon-only button.
-   * 
-   * @returns `true` if the button has no text and either a leading or trailing icon; otherwise, `false`.
-   */
-  protected get iconOnly(): boolean {
-    return !this.text && !this.label && (!!this.icon || !!this.trailingIcon);
-  }
-
-  /**
-   * Determines if the button has text.
-   */
-  protected get hasText() {
-    return (this.text ?? "").length > 0
   }
 
   /**

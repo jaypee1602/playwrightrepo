@@ -7,7 +7,10 @@ const config: StorybookConfig = {
     '@storybook/addon-actions',
     '@storybook/addon-interactions',
   ],
-  staticDirs: [{ from: '../src/assets', to: '/assets' }],
+  staticDirs: [
+    { from: '../src/assets', to: '/assets' },
+    { from: '../src/stories/assets', to: '/stories/assets' },
+  ],
   framework: {
     name: '@storybook/angular',
     options: {},

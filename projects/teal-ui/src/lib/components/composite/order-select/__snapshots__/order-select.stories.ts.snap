@@ -1,0 +1,30 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Composite/Order Select Order smoke-test 1`] = `
+<storybook-root>
+  <tealui-order-select>
+    <tealui-select ghost="true"
+                   direction="up"
+                   name="order"
+                   class="ghost primary tealui-select up"
+    >
+      <button>
+        <span class="text">
+          Descending
+        </span>
+        <ng-icon name="matKeyboardArrowDown"
+                 class="icon"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+            </path>
+          </svg>
+        </ng-icon>
+      </button>
+    </tealui-select>
+  </tealui-order-select>
+</storybook-root>
+`;
