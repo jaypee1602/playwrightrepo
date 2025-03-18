@@ -18,3 +18,5 @@
 
 - FE: new components for TealUI [WEB-1309]
 - FE: Jest Config Deprecated Warning [WEB-1298]
+
+- FE: Account Sheets [WEB-795]
