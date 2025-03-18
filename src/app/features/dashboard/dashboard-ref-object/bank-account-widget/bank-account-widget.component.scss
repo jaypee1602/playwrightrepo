@@ -8,14 +8,14 @@
   .title-balance {
     font-size: 14px;
     color: #5c7372;
-    font-family: "EuclidSquareRegularWebS", sans-serif;
+    font-weight: 400;
   }
   .balance-amount {
     font-size: 18px;
     color: #022624;
     float: right;
     font-weight: 500;
-    font-family: "EuclidSquareMediumWebS", sans-serif;
+    font-weight: 500;
   }
 
 
@@ -35,7 +35,7 @@
         .bank-acc-name {
           font-size: 14px;
           color: #022624;
-          font-family: "EuclidSquareRegularWebS", sans-serif;
+          font-weight: 400;
         }
         .bank-acc-amount {
           font-size: 14px;
@@ -44,7 +44,7 @@
           position: absolute;
           top: 124px;
           right: 0;
-          font-family: "EuclidSquareMediumWebS", sans-serif;
+          font-weight: 500;
         }
         .bank-acc-date {
           font-size: 12px;
@@ -53,7 +53,7 @@
           right: 0;
           top: 143px;
           line-height: 18px;
-          font-family: "EuclidSquareRegularWebS", sans-serif;
+          font-weight: 400;
         }
       }
     }

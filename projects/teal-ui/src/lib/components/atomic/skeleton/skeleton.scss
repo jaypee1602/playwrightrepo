@@ -1,0 +1,83 @@
+@use '../../../scss/colors';
+@use '../../../scss/variables';
+
+@keyframes shine {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+:host {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #E1E5E5;
+
+  &.animated {
+    background: linear-gradient(90deg,
+        #E1E5E5 0%,
+        #E1E5E5 12.5%,
+        #F7F8F8 32.39%,
+        #E1E5E5 50%,
+        #E1E5E5 100%);
+    background-size: 200% 100%;
+    animation: 2s shine linear infinite;
+  }
+  
+  &.height-small {
+    height: 0.75rem;
+  }
+
+  &.height-medium {
+    height: 1.125rem;
+  }
+
+  &.height-large {
+    height: 3.0rem;
+  }
+
+  &.height-full {
+    height: 100%;
+  }
+
+  &.width-small {
+    min-width: 2rem;
+    width: 10%;
+  }
+
+  &.width-medium {
+    min-width: 6.5rem;
+    width: 25%;
+  }
+
+  &.width-large {
+    min-width: 10rem;
+    width: 50%;
+  }
+
+  &.width-full {
+    width: 100%;
+  }
+
+  &.delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  &.delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  &.delay-3 {
+    animation-delay: 0.3s;
+  }
+
+  &.delay-4 {
+    animation-delay: 0.4s;
+  }
+
+  &.delay-5 {
+    animation-delay: 0.5s;
+  }
+
+}
