@@ -226,6 +226,9 @@ export const de = {
     italian: 'Italienisch',
   },
   labels: {
+    yes: 'Ja',
+    no: 'Nein',
+    finish: 'Freigeben',
     na: 'n.v.',
     language: 'Sprache',
     none: 'Keine',
@@ -288,6 +291,8 @@ export const de = {
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
     passwordManagement: 'Passwortverwaltung',
+    createNewPartner: 'Neuen Partner anlegen',
+    uploadNewDocument: 'Weiteres Dokument hochladen',
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
@@ -948,6 +953,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     notifications: {
+      documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',
       },
@@ -992,6 +998,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       comment: 'Kommentieren',
       uploadDialogue: {
         upload: 'Hochladen',
+        speedFlow: 'Schnellerfassung',
         dragDrop: 'Drag & Drop oder',
         selectDoc: 'Datei auswählen',
         supportedFormats: 'Wir unterstützen PDF, JPEG, BMP, TIFF und PNG Formate.',
@@ -1184,6 +1191,29 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ariaLabels: {
         quotaInfo: 'Quoten-Konfiguration',
       },
+    },
+    speedFlow: {
+      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Prüfungsseite</u> freigeben.',
+      approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Überweisungsseite</u> überweisen.',
+      expertMode: 'Zum Expertenmodus wechseln',
+      assignedDocument: 'Dokument zuordnen',
+      step1Description:
+        'Wählen Sie die Einheit aus, zu der dieses Dokument gehört. \n' +
+        'Falls die Einheit mit einem Vermögenswert verknüpft ist, können Sie diesen zusätzlich auswählen.',
+      step2Description: 'Wählen Sie einen Partner aus oder legen Sie einen neuen an.',
+      step3Description: 'Geben Sie den in der Rechnung ausgewiesenen Bruttobetrag ein.',
+      step4Description:
+        '<b>Die Rechnung wird zur weiteren Verarbeitung freigegeben.</b>' +
+        '<br> LSEPSie können die Rechnung jetzt direkt in der Bankbuchhaltung matchen oder dies später erledigen.',
+      unitAndAsset: 'Einheit & Vermögenswert',
+      invoiceAmount: 'Rechnungsbetrag',
+      grossAmount: 'Bruttobetrag (€)',
+      documentDate: 'Rechnungsdatum',
+      paymentStatus: 'Zahlungsstatus',
+      isBillPaid: 'Wurde Ihre Rechnung bereits bezahlt?',
+      info: 'Im Experten Modus können Sie mehrere Positionen anlegen.',
+      invoiceDate: 'Rechnungsdatum',
+      reviewAndFinish: 'Freigabe',
     },
     depot: {
       title: 'Depotübersicht',

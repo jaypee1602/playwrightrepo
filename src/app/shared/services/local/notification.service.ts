@@ -9,8 +9,9 @@ import {
 
 import { WidgetNotificationComponent } from '@app/shared/components/notifications/widget-notification/widget-notification.component';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { LocalStoreService } from './local-store.service';
+import { DoNotification } from "@app/shared/models";
 
 @Injectable({
   providedIn: 'root',
@@ -20,12 +21,27 @@ export class NotificationService {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
+  private notificationsSource = new Subject<DoNotification>();
+
+  notifications$ = this.notificationsSource.asObservable();
+
   constructor(
     public snackBar: MatSnackBar,
     private zone: NgZone,
     private translateService: TranslateService,
     private storeService: LocalStoreService,
   ) {}
+
+  doNotification(notification: DoNotification) {
+    this.notificationsSource.next(notification);
+      setTimeout(() => {
+        this.clearNotification();
+      }, notification.duration || 3000);
+  }
+
+  clearNotification() {
+    this.notificationsSource.next(null);
+  }
 
   open(
     message: string,

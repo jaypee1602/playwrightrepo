@@ -7,3 +7,21 @@ export interface Task {
   warning?: boolean;
   action?: () => void;
 }
+
+export interface DoNotification {
+  header: string;
+  message: string;
+  type: DoNotificationTypes;
+  duration?: number;
+  showButton?: boolean;
+  buttonLabel?: string;
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
+  buttonClick?: Function;
+}
+
+export enum DoNotificationTypes {
+  SUCCESS = 'SUCCESS',
+  ERROR = 'ERROR',
+  INFO = 'INFO',
+  WARNING = 'WARNING',
+}

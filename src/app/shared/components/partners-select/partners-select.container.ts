@@ -28,6 +28,8 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() isEmptyValue: boolean;
 
+  @Input() addNew = false;
+
   @Input() requiresValidation: boolean;
 
   @Input() title: string;
@@ -48,6 +50,10 @@ export class PartnersSelectContainer implements AfterContentChecked {
   }
 
   @Output() selectPartner = new EventEmitter<Partner>();
+
+  @Output() addNewPartner = new EventEmitter();
+
+  @Output() selectPartnerObj = new EventEmitter<Partner>();
 
   @Output() changePartnerContainer = new EventEmitter<boolean>();
 

@@ -11,6 +11,29 @@ export interface PartnerEdge {
   cursor: string;
 }
 
+export interface CreatePartnerInput {
+  type: PartnerType;
+  company: string;
+  name: string;
+  email: string;
+  street: string;
+  zip: string;
+  city: string;
+  country: string;
+  phone1: string;
+  phone2: string;
+  taxNo: string;
+  vatId: string;
+  vatId2: string;
+  notes: string;
+  bankConnections: [CreateSimpleBankConnection];
+}
+
+interface CreateSimpleBankConnection {
+  iban: string;
+  aliasName: string;
+}
+
 export interface Partner {
   id: string;
   bookingAccountId: string;

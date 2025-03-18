@@ -1,0 +1,51 @@
+.speed-flow-container {
+  display: flex;
+  > div {
+    flex: 1;
+  }
+  justify-content: space-around;
+  > div:first-child {
+    margin-right: 1px;
+  }
+}
+
+.expert-mode {
+  color: var(--color-primary-teal-850, #04403D);
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  position: absolute;
+  bottom: 18px;
+  right: 23px;
+  cursor: pointer;
+}
+
+.dialog-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+}
+
+.close-dialog-btn {
+  z-index: 1;
+  font-size: 24px;
+  color: var(--color-primary-teal-900, #022624);
+  cursor: pointer;
+  text-align: end;
+}
+
+.dialog-title {
+  color: var(--color-primary-teal-900, #022624) !important;
+  font-family: 'EuclidSquareMediumWebS', sans-serif !important;
+  font-size: 24px !important;
+  line-height: 28px !important;
+}
+
+.file-preview {
+  min-height: 600px !important;
+}
+
+do-infounit-file-preview {
+  flex-direction: row !important;
+}
