@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input, OnInit } from '@angular/core';
+import { Directive, ElementRef, HostListener, input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { LanguageService } from '@app/shared/services/local';
 import { NgControl } from '@angular/forms';
 
@@ -6,7 +6,7 @@ import { NgControl } from '@angular/forms';
   selector: '[doNumberFormatter]',
   standalone: true,
 })
-export class NumberFormatterDirective implements OnInit {
+export class NumberFormatterDirective implements OnInit, OnChanges {
   public locale = input('de-DE', {
     transform: (value: string) => {
       if (value === 'de') {
@@ -19,6 +19,10 @@ export class NumberFormatterDirective implements OnInit {
     },
   });
 
+  public asyncValue = input<number>(null);
+
+  public asyncInit: boolean = false;
+
   constructor(
     private el: ElementRef<HTMLInputElement>,
     private languageService: LanguageService,
@@ -27,6 +31,16 @@ export class NumberFormatterDirective implements OnInit {
 
   ngOnInit() {
     if (this.el.nativeElement.value) {
+      this.formatValueWithCurrency(true);
+    }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    // Format only on first load of async value
+    if (changes.asyncValue && !this.asyncInit) {
+      if (!changes.asyncValue.firstChange) {
+        this.asyncInit = true;
+      }
       this.formatValueWithCurrency(true);
     }
   }
@@ -59,7 +73,7 @@ export class NumberFormatterDirective implements OnInit {
   @HostListener('blur')
   onBlur() {
     if (this.el.nativeElement.value) {
-      this.formatValueWithCurrency();
+      this.formatValueWithCurrency(true);
     }
   }
 
@@ -83,7 +97,9 @@ export class NumberFormatterDirective implements OnInit {
     const valueInput = this.el.nativeElement;
     valueInput.value = this.formatCurrency(valueInput.value, true, onInit);
     if (onInit) {
-      this.attachedForm.control.setValue(valueInput.value);
+      setTimeout(() => {
+        this.attachedForm.control.setValue(valueInput.value);
+      });
     }
   }
 

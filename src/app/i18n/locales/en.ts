@@ -227,6 +227,9 @@ export const en = {
     italian: 'Italian',
   },
   labels: {
+    yes: 'Yes',
+    no: 'No',
+    finish: 'Finish',
     na: 'n/a',
     language: 'Languages',
     none: 'None',
@@ -289,6 +292,8 @@ export const en = {
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
     passwordManagement: 'Password Management',
+    createNewPartner: 'Create new partner ',
+    uploadNewDocument: 'Upload new document',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
@@ -933,6 +938,7 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
       },
@@ -977,6 +983,7 @@ finances, and accounting straight away.`,
       comment: 'Comment',
       uploadDialogue: {
         upload: 'Upload',
+        speedFlow: 'Quick Upload',
         dragDrop: 'Drag & Drop or',
         selectDoc: 'Select file',
         supportedFormats: 'We support PDF, JPEG, BMP, TIFF and PNG formats.',
@@ -1166,6 +1173,29 @@ finances, and accounting straight away.`,
       ariaLabels: {
         quotaInfo: 'Quota configuration',
       },
+    },
+    speedFlow: {
+      approveNotificationPayed: 'You can allocate the invoice now or later in <u>bank accounting.</u>',
+      approveNotificationUnPayed: 'You can pay the invoice now or later on the <u>transfer page.</u>',
+      expertMode: 'Switch to expert mode',
+      assignedDocument: 'Assign the document to a unit',
+      step1Description:
+        'Select the unit to which this document belongs.' +
+        'If the unit is linked to an asset, you can also select this asset.',
+      step2Description: 'Select a partner or create a new one.',
+      step3Description: 'Enter the gross amount shown on the invoice.',
+      step4Description:
+        '<b>Your invoice will be available for payment after your approval.</b>' +
+        '<br>You can settle the outstanding invoice immediately via the transfer page or pay later.',
+      unitAndAsset: 'Unit & Asset',
+      invoiceAmount: 'Invoice amount',
+      grossAmount: 'Gross amount (€)',
+      documentDate: 'Invoice date',
+      paymentStatus: 'Payment status',
+      isBillPaid: 'Has your invoice already been paid?',
+      info: 'You can create several positions in expert mode.',
+      invoiceDate: 'Invoice Date',
+      reviewAndFinish: 'Review and finish',
     },
     depot: {
       title: 'Securities account overview',

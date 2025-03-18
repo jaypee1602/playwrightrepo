@@ -1,9 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, Observable } from 'rxjs';
-import { Partner, PartnerConnection } from '@app/shared/grapql/graphql-types/partner.type';
-import { PARTNERS } from '@app/shared/grapql/graphql-queries/partner.query';
+import {
+  CreatePartnerInput,
+  Partner,
+  PartnerConnection,
+} from '@app/shared/grapql/graphql-types/partner.type';
+import { CREATE_PARTNER, PARTNERS } from '@app/shared/grapql/graphql-queries/partner.query';
 import { SimpleBankConnection } from '@app/shared/grapql/graphql-types';
+import type { MutationResult } from 'apollo-angular/types';
 
 @Injectable({
   providedIn: 'root',
@@ -28,6 +33,17 @@ export class PartnerGraphqlService {
         },
       })
       .valueChanges.pipe(map((result) => result.data.partners));
+  }
+
+  createPartner(input: CreatePartnerInput): Observable<MutationResult<{ createPartner: Partner }>> {
+    return this.apollo.mutate<{
+      createPartner: Partner;
+    }>({
+      mutation: CREATE_PARTNER,
+      variables: {
+        input,
+      },
+    });
   }
 
   getPreferredIban(id: string) {

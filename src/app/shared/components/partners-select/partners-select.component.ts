@@ -38,6 +38,8 @@ export class PartnersSelectComponent {
     if (selectedId) {
       this._selectedId = selectedId;
       this.select?.updateErrorState();
+      const selectedPartner = this._partners.find((partner) => partner.id === selectedId);
+      this.selectPartnerObj.emit(selectedPartner);
     }
   }
 
@@ -56,6 +58,8 @@ export class PartnersSelectComponent {
   @Input() initialized: boolean;
 
   @Input() isEmptyValue: boolean;
+
+  @Input() addNew: boolean;
 
   @Input() multiple: boolean;
 
@@ -77,6 +81,10 @@ export class PartnersSelectComponent {
 
   @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
+  @Output() addNewPartner = new EventEmitter();
+
+  @Output() selectPartnerObj = new EventEmitter<Partner | Partner[]>();
+
   @Output() partnerChange = new EventEmitter<boolean>();
 
   @ViewChild('select') select: MatSelect;
@@ -94,7 +102,7 @@ export class PartnersSelectComponent {
   // @Debounce(5)
   onSelectPartner(partnerId: number | number[]): void {
     const selectedPartner = this.getSelectedPartner(partnerId);
-    this.selectPartner.emit(selectedPartner);
+    this.selectPartnerObj.emit(selectedPartner);
   }
 
   getSelectedPartner(partnerId: number | number[]): Partner[] | Partner {
