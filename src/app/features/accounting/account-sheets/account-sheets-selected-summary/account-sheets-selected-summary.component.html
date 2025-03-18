@@ -1,0 +1,12 @@
+<tealui-info-card color="blueberry" [label]="'Saldo'">
+    {{ (summaryTotal$ | async | localizedCurrency)}}
+</tealui-info-card>
+<tealui-info-card color="blueberry" [label]="'JVZ-Soll'">
+    {{ (summaryCredit$ | async | localizedCurrency)}}
+</tealui-info-card>
+<tealui-info-card color="blueberry" [label]="'JVZ-Haben'">
+    {{ (summaryDedit$ | async | localizedCurrency)}}
+</tealui-info-card>
+<tealui-info-card color="blueberry" [label]="'Anzahl'">
+    {{ (summaryCount$ | async)}}
+</tealui-info-card>

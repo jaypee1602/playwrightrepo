@@ -2,8 +2,13 @@ $border-color: rgba(120, 120, 120, 0.2);
 
 ::ng-deep {
   .mdc-list-item__primary-text {
+
+    display: flex;
+    width: 100%;
+
     .account-options-wrapper {
       display: flex !important;
+      flex: 1;
       min-width: 400px;
       max-width: 660px;
 

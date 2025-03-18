@@ -1,0 +1,67 @@
+<div class="column-head">
+    <h4 translate>views.accountSheets.pageTitle</h4>
+</div>
+<div class="column-body">
+    <div class="filter-row">
+        <tealui-select class="flex" name="unitId" [label]="'EINHEIT' | translate" [options]="unitIds$ | async"
+            [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
+        <do-accounts-select class="flex-2" floatLabel="never" [label]="'journalEntry.account' | translate"
+            (selectAccount)="selectAccount($event)" [accounts]="accountIds$ | async" />
+        <tealui-button-group color="ghost">
+            <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowLeft"
+                [disabled]="!(canBackward$ | async)" (onClick)="fastbackward()" />
+            <tealui-button ghost="true" size="medium" icon="matKeyboardArrowLeft" [disabled]="!(canBackward$ | async)"
+                (onClick)="backward()" />
+            <tealui-button ghost="true" size="medium" icon="matKeyboardArrowRight" [disabled]="!(canForward$ | async)"
+                (onClick)="forward()" />
+            <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowRight"
+                [disabled]="!(canForward$ | async)" (onClick)="fastforward()" />
+        </tealui-button-group>
+        <tealui-select name="orderBy" [options]="orderBys$ | async" [value]="orderBy$ | async"
+            (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
+        <tealui-select name="year" [options]="years$ | async" [value]="year$ | async"
+            (onSelectionChanged)="updateQueryParameter('year', $event)" />
+    </div>
+
+    <div class="account-row">
+        <ng-container *ngIf="!(parmatersMissing$ | async)">
+            <app-account-sheets-title [accountItem]="accountItem$" />
+            <app-account-sheets-summary />
+            <tealui-horizontal-select-bar color="ghost" fullWidth="true" [value]="(yearMonth$ | async)"
+                [options]="(yearMonths$ | async)" (onSelectionChanged)="updateQueryParameter('yearMonth', $event)" />
+        </ng-container>
+        <div class="account-content">
+            <!-- Loading -->
+            <ng-container *ngIf="(loading$ | async)">
+                <tealui-spinner></tealui-spinner>
+            </ng-container>
+            <!-- Error -->
+            <ng-container *ngIf="(hasError$ | async)">
+                Error
+            </ng-container>
+            <!-- Parmaeters Missing -->
+            <ng-container *ngIf="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)">
+                <img ngSrc="assets/images/accounting/parmaters-missing.png" alt="parmatersMissing" height="296"
+                    width="463" />
+                <p translate>views.accountSheets.parmatersMissing</p>
+            </ng-container>
+            <!-- No Data -->
+            <ng-container
+                *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)">
+                <img ngSrc="assets/images/accounting/account-sheet-empty.png" alt="empty" height="293" width="366" />
+                <p translate>views.accountSheets.empty</p>
+            </ng-container>
+            <!--  -->
+            <ng-container
+                *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && !(emtpyData$ | async)">
+                <app-account-sheets-selected-summary [selection]="selection$" />
+                <account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
+            </ng-container>
+        </div>
+        <ng-container *ngIf="!(parmatersMissing$ | async)">
+            <app-account-sheets-footer [limit]="limit$" (onLimitChange)="updateQueryParameter('limit', $event)"
+                [order]="order$" (onOrderChange)="updateQueryParameter('order', $event)" [pageInfo]="pageInfo$" />
+        </ng-container>
+    </div>
+
+</div>

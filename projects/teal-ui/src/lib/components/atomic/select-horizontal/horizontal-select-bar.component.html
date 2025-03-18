@@ -3,7 +3,7 @@
         *ngFor="let option of options" 
         ghost="true" 
         [class]="itemClasses(option)"
-        [attr.active]="active(option)" 
+        [active]="active(option)" 
         [name]="option.value" 
         [disabled]="option.disabled" 
         (click)="selectOption(option)">
