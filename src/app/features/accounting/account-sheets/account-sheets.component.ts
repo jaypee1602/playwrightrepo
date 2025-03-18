@@ -5,7 +5,7 @@ import { BookingAccountService } from '@app/shared/services/graphql/booking-acco
 import { RefObjectService } from "@app/shared/services/local";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { TranslateService } from "@ngx-translate/core";
-import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, map, mergeMap, of, skipWhile, tap } from "rxjs";
+import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, mergeMap, Observable, of, skipWhile, tap } from "rxjs";
 import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from "./account-sheets.interface";
 import { AccountSheetsService } from "./account-sheets.service";
 import { defaultParams } from "./default-parameters";
@@ -20,6 +20,27 @@ import { buildYearMonth, numberParameter, stringParameter } from "./utils";
 })
 export class AccountSheetsComponent implements OnInit {
 
+    // build orderby items
+    orderBys = [
+        { value: JournalEntryOrderBy.DOCUMENT_DATE, label: this.translate.instant('views.dateTypes.documentDate') },
+        { value: JournalEntryOrderBy.BOOKING_DATE, label: this.translate.instant('views.dateTypes.bookingDate') },
+        { value: JournalEntryOrderBy.SERVICE_DATE, label: this.translate.instant('views.dateTypes.serviceDate') },
+        { value: JournalEntryOrderBy.USTVA_DATE, label: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
+    ];
+
+    // build years for filter
+    years = Array.from({ length: 11 }, (_, i) => {
+        const year = new Date().getFullYear() - 10 + i;
+        return { value: year, label: year.toString() };
+    });
+
+
+    // build months for filter
+    yearMonths = Array.from({ length: 13 }, (_, i) => ({
+        value: i,
+        label: this.translate.instant(`months.${i === 0 ? 'total' : i}`)
+    }));
+
     constructor(
         private refObjectService: RefObjectService,
         private bookingAccountService: BookingAccountService,
@@ -29,9 +50,18 @@ export class AccountSheetsComponent implements OnInit {
     ) { }
 
     parmatersMissing$ = new BehaviorSubject(true);
-    loading$ = new BehaviorSubject<boolean>(true);
-    loadingSummary$ = new BehaviorSubject<boolean>(true);
-    hasError$ = new BehaviorSubject<boolean>(false);
+
+    // Use debouncing to prevent flickering for the user
+    _loading$ = new BehaviorSubject<boolean>(true);
+    loading$: Observable<boolean> =
+        this._loading$.pipe(
+            distinctUntilChanged(),
+            debounceTime(120),
+        );
+
+    error$ = new BehaviorSubject<Error | false>(false);
+    hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
+    errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ""; } else { debugger; return (e as Error).message ?? "Error" } }));
 
     data$ = new BehaviorSubject<JournalEntry[]>(null);
     pageInfo$ = new BehaviorSubject<PageInfo>(null);
@@ -44,35 +74,12 @@ export class AccountSheetsComponent implements OnInit {
     year$ = this.queryParameter.listen("year").pipe(untilDestroyed(this), map(value => Number(value.year ?? defaultParams.year)));
     yearMonth$ = this.queryParameter.listen("yearMonth").pipe(untilDestroyed(this), map(value => Number(value.yearMonth ?? defaultParams.yearMonth)));
 
-    hasAccountId$ = this.accountId$.pipe(map(value => !!value));
-
     emtpyData$ = this.data$.pipe(map(value => !value || value.length === 0));
 
     unitIds$ = new BehaviorSubject<any>(null);
-
     accountIds$ = new BehaviorSubject<AccountItem[]>(null);
 
-    orderBys$ = of([
-        { value: JournalEntryOrderBy.DOCUMENT_DATE, label: this.translate.instant('views.dateTypes.documentDate') },
-        { value: JournalEntryOrderBy.BOOKING_DATE, label: this.translate.instant('views.dateTypes.bookingDate') },
-        { value: JournalEntryOrderBy.SERVICE_DATE, label: this.translate.instant('views.dateTypes.serviceDate') },
-        { value: JournalEntryOrderBy.USTVA_DATE, label: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
-    ]);
-
-    years$ = of(
-        Array.from({ length: 11 }, (_, i) => {
-            const year = new Date().getFullYear() - 10 + i;
-            return { value: year, label: year.toString() };
-        })
-    );
-
-    yearMonths$ = of(
-        Array.from({ length: 13 }, (_, i) => ({
-            value: i,
-            label: this.translate.instant(`months.${i === 0 ? 'total' : i}`)
-        }))
-    );
-
+    // prepare all account items
     accountItem$ = combineLatest([this.accountId$, this.accountIds$])
         .pipe(
             untilDestroyed(this),
@@ -89,6 +96,7 @@ export class AccountSheetsComponent implements OnInit {
         );
 
     ngOnInit(): void {
+        // load all units
         this.refObjectService.refObjects$
             .pipe(
                 untilDestroyed(this),
@@ -103,15 +111,14 @@ export class AccountSheetsComponent implements OnInit {
             });
 
 
+        // load all accounts when user selects unit
         this.unitId$
             .pipe(
                 untilDestroyed(this),
                 map((id) => Number(id)),
                 skipWhile((id) => !id || isNaN(id)),
                 distinctUntilChanged(),
-                tap(() => console.log("unitId changed")),
                 mergeMap((id) => this.bookingAccountService.getAccountsForUnit(id)),
-                tap(() => console.log("getAccountsForUnit done")),
                 map((accounts) => accounts.filter((item) => item.isBookable)),
             ).subscribe((accounts) => {
 
@@ -124,23 +131,24 @@ export class AccountSheetsComponent implements OnInit {
                 this.accountIds$.next(items);
             });
 
+        // load data when one of the query paramters changed
         this.queryParameter
             .listen("unitId", "accountId", "cursor", "pageType", "limit", "orderBy", "order", "year", "yearMonth")
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
-                tap(() => this.loading$.next(true)), // always set loading to true
-                tap(() => this.hasError$.next(false)), // always set paramtersMissing to false
+                tap(() => this._loading$.next(true)), // always set loading to true
+                tap(() => this.error$.next(false)), // always set paramtersMissing to false
                 map((params) => {
                     const unitId = numberParameter(params.unitId);
                     const accountId = numberParameter(params.accountId);
                     const year = numberParameter(params.year);
                     const yearMonth = numberParameter(params.yearMonth);
-                    const cursor = stringParameter(params.cursor);
-                    const pageType = stringParameter(params.pageType);
-                    const limit = numberParameter(params.limit);
-                    const orderBy = stringParameter(params.orderBy);
-                    const order = stringParameter(params.order);
+                    const cursor = stringParameter(params.cursor, defaultParams.cursor);
+                    const pageType = stringParameter(params.pageType, defaultParams.pageType);
+                    const limit = numberParameter(params.limit, defaultParams.limit);
+                    const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                    const order = stringParameter(params.order, defaultParams.order);
                     return { unitId, accountId, year, yearMonth, cursor, pageType, limit, orderBy, order };
                 }),
                 mergeMap(({ unitId, accountId, year, yearMonth, cursor, limit, pageType, orderBy, order }) => {
@@ -150,18 +158,18 @@ export class AccountSheetsComponent implements OnInit {
                     if (paramtersMissing) {
                         return of({
                             paramtersMissing: true,
-                            hasError: false,
+                            error: false,
                         });
                     }
 
                     const fetchParams = {
                         unitId,
                         accountId,
-                        cursor: cursor ? cursor : defaultParams.cursor,
-                        pageType: pageType ? pageType : defaultParams.pageType,
-                        limit: limit ? limit : defaultParams.limit,
-                        orderBy: orderBy ? orderBy : defaultParams.orderBy,
-                        order: order ? order : defaultParams.order,
+                        cursor,
+                        pageType,
+                        limit,
+                        orderBy,
+                        order,
                         ...buildYearMonth(year, yearMonth),
                     } as AccountSheetParams;
 
@@ -170,14 +178,19 @@ export class AccountSheetsComponent implements OnInit {
                 catchError((error) => {
                     console.error(error);
                     return of({
-                        hasError: true,
+                        error: true,
                     })
                 }),
             )
-            .subscribe(({ data, paramtersMissing, hasError }) => {
+            .subscribe(({ data, paramtersMissing, errors, hasError }) => {
 
                 this.parmatersMissing$.next(paramtersMissing ?? false);
-                this.hasError$.next(hasError ?? false);
+
+                if (hasError) {
+                    this.error$.next(errors[0]);
+                } else {
+                    this.error$.next(false);
+                }
 
                 if (data?.journalEntries) {
                     this.pageInfo$.next(data.journalEntries.pageInfo);
@@ -186,16 +199,19 @@ export class AccountSheetsComponent implements OnInit {
                     this.data$.next([]);
                 }
 
-                this.loading$.next(false);
+                this._loading$.next(false);
             });
 
 
     }
 
+    // this is do-accounts-select 
     selectAccount(account: Account) {
         this.updateQueryParameter("accountId", account.value);
     }
 
+    // updates an query paramter in the url
+    // this can trigger loading data
     updateQueryParameter(key: any, value: any): void {
 
         const q = {
@@ -215,8 +231,7 @@ export class AccountSheetsComponent implements OnInit {
         this.queryParameter.setParams(q);
     }
 
-    
-
+    // user changed selected rows in table
     onSelectionChange(ids: string[]): void {
         this.selection$.next(ids);
     }

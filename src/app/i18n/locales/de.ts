@@ -597,13 +597,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         CREDIT: "Haben"
       },
       status: {
-        notApproved: 'nicht freigegeben',
-        approved: 'zu zahlen',
-        toBeReviewed: 'zu prüfen',
-        manual: 'manuell',
-        reviewed: 'überprüft',
-        exported: 'exportiert',
-        imported: 'importiert',
+        CREATED: "Zu prüfen",
+        REVIEWED: "Exportiert",
+        EXPORTED: "Exportiert",
       }
     },
     importDatev: {

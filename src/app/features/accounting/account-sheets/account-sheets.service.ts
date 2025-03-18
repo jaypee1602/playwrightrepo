@@ -99,6 +99,7 @@ export class AccountSheetsService {
             })
             .pipe(
                 map(({ data, errors }) => {
+
                     // handle errors and return no data
                     if (errors !== undefined) {
                         return {

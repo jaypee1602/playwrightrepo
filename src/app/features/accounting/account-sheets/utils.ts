@@ -20,7 +20,7 @@ export const buildYearMonth = (year: number | null, yearMonth?: number): { year:
 
 
 // Helper function to get the first item of an array or the item itself, or null if the array is empty
-export function numberParameter(value: QueryParameter | QueryParameter[]): number | null {
+export function numberParameter(value: QueryParameter | QueryParameter[], defaultValue: number = null): number | null {
     let _value: number;
 
     if (Array.isArray(value)) {
@@ -30,13 +30,13 @@ export function numberParameter(value: QueryParameter | QueryParameter[]): numbe
     }
 
     if (!_value || isNaN(_value)) {
-        return null;
+        _value = null;
     }
 
-    return _value;
+    return _value ?? defaultValue;
 }
 
-export function stringParameter(value: QueryParameter | QueryParameter[]): string | null {
+export function stringParameter(value: QueryParameter | QueryParameter[], defaultValue: string = null): string | null {
     let _value: string;
 
     if (Array.isArray(value)) {
@@ -46,8 +46,8 @@ export function stringParameter(value: QueryParameter | QueryParameter[]): strin
     }
 
     if (!_value || _value === null || _value === undefined || _value === "" || _value === "null" || _value === "undefined") {
-        return null;
+        _value = null;
     }
 
-    return _value;
+    return _value ?? defaultValue;
 }

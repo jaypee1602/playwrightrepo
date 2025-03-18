@@ -13,6 +13,7 @@ import { AccountSheetsTitleComponent } from './account-sheets-title/account-shee
 import { AccountSheetsSelectedSummaryComponent } from './account-sheets-selected-summary/account-sheets-selected-summary.component';
 import { AccountSheetsFooterComponent } from './account-sheets-footer/account-sheets-footer.component';
 import { AccountSheetsNavigatorComponent } from "./account-sheets-navigator/account-sheets-navigator.component";
+import { AccountSheetsStatusComponent } from './account-sheets-status/account-sheets-status.component';
 
 @NgModule({
     declarations: [
@@ -23,6 +24,7 @@ import { AccountSheetsNavigatorComponent } from "./account-sheets-navigator/acco
         AccountSheetsTitleComponent,
         AccountSheetsFooterComponent,
         AccountSheetsNavigatorComponent,
+        AccountSheetsStatusComponent,
     ],
     imports: [
         NgOptimizedImage,
@@ -39,6 +41,7 @@ import { AccountSheetsNavigatorComponent } from "./account-sheets-navigator/acco
         AccountSheetsTitleComponent,
         AccountSheetsFooterComponent,
         AccountSheetsNavigatorComponent,
+        AccountSheetsStatusComponent,
     ],
 })
 export class AccountSheetsModule { }

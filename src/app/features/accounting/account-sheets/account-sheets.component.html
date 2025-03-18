@@ -9,9 +9,9 @@
             (selectAccount)="selectAccount($event)" [accounts]="accountIds$ | async" />
         <app-account-sheets-navigator [accountId]="accountId$ | async" [accountIds]="accountIds$ | async"
             (onAccountChanged)="updateQueryParameter('accountId', $event)" />
-        <tealui-select name="orderBy" [options]="orderBys$ | async" [value]="orderBy$ | async"
+        <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
             (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
-        <tealui-select name="year" [options]="years$ | async" [value]="year$ | async"
+        <tealui-select name="year" [options]="years" [value]="year$ | async"
             (onSelectionChanged)="updateQueryParameter('year', $event)" />
     </div>
 
@@ -20,7 +20,7 @@
             <app-account-sheets-title [accountItem]="accountItem$" />
             <app-account-sheets-summary />
             <tealui-horizontal-select-bar color="ghost" fullWidth="true" [value]="(yearMonth$ | async)"
-                [options]="(yearMonths$ | async)" (onSelectionChanged)="updateQueryParameter('yearMonth', $event)" />
+                [options]="yearMonths" (onSelectionChanged)="updateQueryParameter('yearMonth', $event)" />
         </ng-container>
         <div class="account-content">
             <!-- Loading -->
@@ -28,21 +28,16 @@
                 <tealui-spinner></tealui-spinner>
             </ng-container>
             <!-- Error -->
-            <ng-container *ngIf="(hasError$ | async)">
-                Error
-            </ng-container>
+            <tealui-error [show]="(hasError$ | async)" [message]="errorMessage$ | async" />
             <!-- Parmaeters Missing -->
-            <ng-container *ngIf="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)">
-                <img ngSrc="assets/images/accounting/parmaters-missing.png" alt="parmatersMissing" height="296"
-                    width="463" />
-                <p translate>views.accountSheets.parmatersMissing</p>
-            </ng-container>
+            <tealui-error [show]="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)"
+                image="assets/images/accounting/parmaters-missing.png"
+                [message]="'views.accountSheets.parmatersMissing' | translate" />
             <!-- No Data -->
-            <ng-container
-                *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)">
-                <img ngSrc="assets/images/accounting/account-sheet-empty.png" alt="empty" height="293" width="366" />
-                <p translate>views.accountSheets.empty</p>
-            </ng-container>
+            <tealui-error
+                [show]="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)"
+                image="assets/images/accounting/account-sheet-empty.png"
+                [message]="'views.accountSheets.empty' | translate" />
             <!--  -->
             <ng-container
                 *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && !(emtpyData$ | async)">
