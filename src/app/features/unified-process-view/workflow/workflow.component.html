@@ -1,5 +1,6 @@
 <do-stepper #stepper [currentRouterList]="currentRouter">
 
+  <!--  STEP 1-->
   <cdk-step [label]="'infoUnit.preRegistration' | translate">
     <div class="scrollable-area">
       <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
@@ -42,6 +43,7 @@
     </div>
   </cdk-step>
 
+  <!--  STEP 2-->
   <cdk-step [label]="(isImportantDocument ? 'basicEntities.partner2' : 'basicEntities.partner') | translate">
     <ng-container *ngIf="workflowStep.PRE_ASCERTAINED_HAS_PARTNER === stepper.selectedIndex">
       <div class="scrollable-area">
@@ -113,6 +115,7 @@
     </ng-container>
   </cdk-step>
 
+  <!--  STEP 3-->
   <cdk-step *ngIf="hasAscertainmentRights" [label]="(isImportantDocument ? 'actions.store' : 'infoUnit.detailsRecording') | translate">
     <ng-container *ngIf="workflowStep.ASCERTAINED === stepper.selectedIndex">
       <div class="scrollable-area">
@@ -179,6 +182,7 @@
                 [scheduledJournalEntries]="scheduledJournalEntries"
                 [sourceType]="UPV_SOURCE_TYPE"
                 [accountFormName]="accountFormName"
+                [selectedPartner]="selectedPartner"
                 [formGroup]="formGroup200"
                 [costCenters1]="costCenters1"
                 [costCenters2]="costCenters2"

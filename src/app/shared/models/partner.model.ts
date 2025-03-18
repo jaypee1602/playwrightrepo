@@ -4,6 +4,7 @@ type PartnerDTO = components['schemas']['PartnerDTO'];
 
 export interface Partner extends PartnerDTO {
   type: PartnerType.creditor | PartnerType.debtor;
+  preferredBookingAccountId?: number;
 }
 
 export enum PartnerType {

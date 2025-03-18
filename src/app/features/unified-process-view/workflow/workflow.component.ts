@@ -178,7 +178,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   @Input() regularPaymentInstance: PaymentInstance[];
 
   // we need this input to know if selected info unit is last one in the list, so we can update 'page' info in url
-  @Input() isLastInfoUnit: boolean = false;
+  @Input() isLastInfoUnit = false;
 
   @Output() isChanged = new EventEmitter<boolean>();
 
@@ -363,7 +363,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     const journalEntries = this.getJournalEntries(formGroup);
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
-    // eslint-disable-next-line no-param-reassign
+
     journalEntries.value.forEach((item) => (item.isRecurring = true));
     this.infoUnitService.handleJournalEntries(
       {
@@ -584,6 +584,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
     this.formGroup200 = isFilledFromOCR
       ? this.formService.getPrePopulatedDetailsForm(lineItems, category)
       : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
+    if (this.selectedPartner?.preferredBookingAccountId) {
+      this.formPositions.controls[0].get(this.accountFormName).setValue(this.selectedPartner?.preferredBookingAccountId);
+    }
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.changeForm(this.formGroup200.dirty);
     });
