@@ -47,7 +47,7 @@
       .no-assets-title {
         color: var(--Primary-Teal-900, var(--color-primary-teal-900, #022624));
         text-align: center;
-        font-family: "EuclidSquareMediumWebS", sans-serif;
+        font-weight: 500;
         font-size: 28px;
         font-weight: 600;
         line-height: 32px; /* 114.286% */
@@ -60,7 +60,7 @@
       .no-assets-description {
         color: var(--color-accent-teal-grey-teal-grey-900, #475959);
         text-align: center;
-        font-family: "EuclidSquareRegularWebS", sans-serif;
+        font-weight: 400;
         font-size: 20px;
         font-weight: 400;
         line-height: 28px;
@@ -90,14 +90,14 @@
 
 .financial-assets-title {
   font-size: 24px;
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-weight: 400;
   margin-bottom: 32px;
   color: #022624;
 }
 
 .no-assets-title {
   color: #04403D;
-  font-family: "EuclidSquareMediumWebS", sans-serif;
+  font-weight: 500;
   font-size: 16px;
   line-height: 16px;
   letter-spacing: 0.2px;

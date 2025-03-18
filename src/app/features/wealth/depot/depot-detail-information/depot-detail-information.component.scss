@@ -4,19 +4,19 @@
   h1 {
     color: #022624;
     font-size: 16px;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     margin-bottom: 16px;
     display: inline-block;
   }
   .holding-number {
     color: #022624;
     font-size: 26px;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     margin-right: 48px;
   }
   .holding-percentage {
     font-size: 20px;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
   }
   .detail-container {
     display: flex;
@@ -28,7 +28,7 @@
     > div {
       flex: 1 1 calc(10% - 16px);
       box-sizing: border-box;
-      font-family: 'EuclidSquareRegularWebS', sans-serif;
+      font-weight: 400;
       color: #022624;
       font-size: 14px;
     }
@@ -38,7 +38,7 @@
         float: right;
         color: #022624 !important;
       }
-      font-family: 'EuclidSquareLightWebS', sans-serif;
+      font-weight: 300;
     }
     .label.label-date {
       flex: 1 1 calc(29% - 16px)

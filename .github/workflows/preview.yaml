@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: 'package-lock.json'
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm ci --no-audit --no-fund --silent
 
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production

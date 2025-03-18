@@ -1,0 +1,85 @@
+@use '../../../scss/colors';
+@use '../../../scss/variables';
+@use '../../../scss/fonts';
+
+@mixin toast-variant($variant, $color) {
+    &.#{$variant} {
+        .toast-title {
+            color: $color;
+        }
+
+        .toast-icon {
+            color: $color;
+        }
+    }
+}
+
+:host {
+    padding: 0.75rem 1rem;
+    background-color: colors.$teal-900;
+    border-radius: variables.$rounded;
+    border: 1px solid transparent;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    max-width: 496px;
+    min-width: 496px;
+    width: 496px;
+
+    .toast-header {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: space-between;
+
+        user-select: none;
+    }
+
+    .toast-title {
+        flex: 1;
+
+        font-size: 1rem;
+        font-weight: 400;
+
+        line-height: 1.5rem;
+    }
+
+    .toast-icon {
+        aspect-ratio: 1;
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .toast-body {
+        color: colors.$teal-grey-300;
+
+        font-size: 0.875rem;
+        font-weight: 400;
+
+        line-height: 1.25rem;
+    }
+
+    .close-button {
+        ::ng-deep button {
+            background-color: transparent !important;
+            padding-right: 0 !important;
+
+            svg {
+                fill: colors.$white !important;
+            }
+
+            &:hover svg {
+                fill: colors.$teal-grey-300 !important;
+            }
+
+        }
+    }
+
+    @include toast-variant('toast-success', colors.$kiwi-500);
+    @include toast-variant('toast-warning', colors.$banana-400);
+    @include toast-variant('toast-error', colors.$tomato-400);
+    @include toast-variant('toast-info', colors.$blueberry-300);
+
+}

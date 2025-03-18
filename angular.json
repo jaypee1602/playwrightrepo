@@ -173,7 +173,11 @@
               "-d",
               "projects/teal-ui"
             ],
-            "port": 6006
+            "port": 6006,
+            "styles": [
+              "projects/teal-ui/src/lib/scss/fonts.scss",
+              "projects/teal-ui/.storybook/global.css"
+            ]
           }
         },
         "build-storybook": {
@@ -187,6 +191,10 @@
               "json",
               "-d",
               "projects/teal-ui"
+            ],
+            "styles": [
+              "projects/teal-ui/src/lib/scss/fonts.scss",
+              "projects/teal-ui/.storybook/global.css"
             ],
             "outputDir": "dist/storybook/teal-ui"
           }
