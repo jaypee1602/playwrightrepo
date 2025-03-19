@@ -5,6 +5,8 @@
 @import '../scss/custom-fonts.scss';
 @import '../scss/variables.scss';
 
+@import './font-fix-1322.scss';
+
 :root {
   --mdc-checkbox-state-layer-size: 16px;
   --mat-datepicker-calendar-text-size: 13px;
