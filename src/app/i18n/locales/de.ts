@@ -475,10 +475,10 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       structureWidgetTooltip: {
         EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
         GROSS_PROFIT:
-          // eslint-disable-next-line max-len
+
           'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-          // eslint-disable-next-line max-len
+
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
       chartWidget: {
@@ -1204,7 +1204,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       step3Description: 'Geben Sie den in der Rechnung ausgewiesenen Bruttobetrag ein.',
       step4Description:
         '<b>Die Rechnung wird zur weiteren Verarbeitung freigegeben.</b>' +
-        '<br> LSEPSie können die Rechnung jetzt direkt in der Bankbuchhaltung matchen oder dies später erledigen.',
+        '<br> Sie können die Rechnung jetzt direkt in der Bankbuchhaltung matchen oder dies später erledigen.',
       unitAndAsset: 'Einheit & Vermögenswert',
       invoiceAmount: 'Rechnungsbetrag',
       grossAmount: 'Bruttobetrag (€)',
@@ -1566,7 +1566,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     yes: 'Ja',
     no: 'Nein',
     noBanksText:
-      // eslint-disable-next-line max-len
+
       'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,

@@ -61,6 +61,7 @@
   </button>
 
   <button class="btn btn--secondary small-border-radius ng18-button"
+          [ngClass]="{'marginLeftAuto': files?.length === 1 && isIncomingOrOutgoing()}"
           (click)="uploadFiles()"
           [disabled]="!files || filesState?.length">
     <span translate>views.dialogues.uploadDialogue.upload</span>
@@ -68,7 +69,8 @@
   @if (files?.length === 1 && isIncomingOrOutgoing()) {
   <button class="btn btn--primary small-border-radius ng18-button"
           (click)="uploadFiles(true)">
-    <i class="mi-chevron-double-right"></i>
+    <i *ngIf="!speedFlowLoader" class="mi-chevron-double-right" ></i>
+    <mat-spinner *ngIf="speedFlowLoader" [diameter]="15"></mat-spinner>
     <span translate>views.dialogues.uploadDialogue.speedFlow</span>
   </button>
   }

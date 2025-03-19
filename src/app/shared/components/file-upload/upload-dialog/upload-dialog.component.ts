@@ -48,6 +48,8 @@ export class UploadDialogComponent implements OnInit {
 
   public uploadForm: FormGroup;
 
+  public speedFlowLoader: boolean;
+
   get selectedRefObjectId() {
     return this.uploadForm.get('refObjectId').value;
   }
@@ -110,6 +112,7 @@ export class UploadDialogComponent implements OnInit {
   }
 
   public uploadFiles(speedFlow = false): void {
+    this.speedFlowLoader = speedFlow;
     this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {

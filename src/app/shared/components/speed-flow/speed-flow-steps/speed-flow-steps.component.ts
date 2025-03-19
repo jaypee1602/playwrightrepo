@@ -191,9 +191,6 @@ export class SpeedFlowStepsComponent implements OnInit {
     if (this.data.selectedUnit?.partnerId) {
       this.selectedIndex = STEPS.PAYMENT;
     }
-    if (this.data.selectedUnit?.paid) {
-      this.selectedIndex = STEPS.REVIEW;
-    }
   }
 
   selectRefObject(unit: RefObject) {
@@ -256,7 +253,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         dueDate,
       })
       .subscribe(() => {
-        // eslint-disable-next-line no-param-reassign
+
         step.completed = true;
         this.stepper.next();
       });

@@ -64,6 +64,7 @@ label {
   font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 16px;
   line-height: 24px;
+  margin-left: 8px;
 }
 
 .step-description {
@@ -125,6 +126,10 @@ label {
     height: 48px;
     right: 11px;
     margin-right: 16px !important;
+    .mat-step-icon-content {
+      font-family: "EuclidSquareRegularWebS", sans-serif;
+      font-size: 21px;
+    }
   }
 }
 .mat-step-header:hover:not([aria-disabled]),

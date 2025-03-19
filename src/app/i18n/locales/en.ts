@@ -467,9 +467,9 @@ finances, and accounting straight away.`,
       },
       structureWidgetTooltip: {
         EBIT: "EBIT is a company's profit excluding interest and taxes, highlighting operational performance.",
-        // eslint-disable-next-line max-len
+
         GROSS_PROFIT: `Gross profit indicates the total performance minus the cost of materials or goods used. It shows the portion of total output that remains to cover operational expenses beyond the cost of materials or goods consumed`,
-        // eslint-disable-next-line max-len
+
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Included Costs: Transportation, Food, Equipment, Clothing, Hygiene and Health, Postal and Telecommunication Services, Education, Travel, Sports and Leisure, Pets`,
       },
       chartWidget: {
@@ -1176,7 +1176,7 @@ finances, and accounting straight away.`,
     },
     speedFlow: {
       approveNotificationPayed: 'You can allocate the invoice now or later in <u>bank accounting.</u>',
-      approveNotificationUnPayed: 'You can pay the invoice now or later on the <u>transfer page.</u>',
+      approveNotificationUnPayed: 'You can match this invoice to a transaction now or do it later in <u>bank accounting.</u>',
       expertMode: 'Switch to expert mode',
       assignedDocument: 'Assign the document to a unit',
       step1Description:
@@ -1542,7 +1542,7 @@ finances, and accounting straight away.`,
     yes: 'Yes',
     no: 'No',
     noBanksText:
-      // eslint-disable-next-line max-len
+
       'No bank accounts have been assigned to this unit. You can import your bank accounts for this unit or assign already imported bank accounts to the unit',
     importNewBanksText: `Import your bank accounts for this entity now
       or assign already imported bank connections to the entity.`,
