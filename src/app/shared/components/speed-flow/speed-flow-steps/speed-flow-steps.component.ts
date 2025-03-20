@@ -1,4 +1,4 @@
-import { Component, Inject, inject, OnInit, signal, ViewChild, ViewEncapsulation } from '@angular/core';
+import {Component, EventEmitter, Inject, inject, OnInit, signal, ViewChild, ViewEncapsulation} from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatStep, MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import {
-  DoNotificationTypes,
+  Categories,
   InformationUnit,
   Partner,
   PartnerType,
@@ -29,7 +29,6 @@ import { PartnersSelectModule } from '@app/shared/components/partners-select/par
 import {
   InfoUnitService,
   LanguageService,
-  NotificationService,
   UtilsService,
 } from '@app/shared/services/local';
 import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
@@ -49,6 +48,7 @@ import { DATE_FORMATS } from '@app/shared/constants';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UploadDialogComponent } from "@app/shared/components/file-upload/upload-dialog/upload-dialog.component";
+import { ToastNotificationsService } from "@teal-ui";
 
 enum STEPS {
   UNIT,
@@ -162,9 +162,9 @@ export class SpeedFlowStepsComponent implements OnInit {
     private dialog: MatDialog,
     private route: ActivatedRoute,
     private router: Router,
-    private notificationService: NotificationService,
     private translate: TranslateService,
     private dialogService: MatDialog,
+    private toastNotificationsService: ToastNotificationsService,
   ) {
     this.setActiveStep();
   }
@@ -370,7 +370,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         this.dialogRef.close();
         const currentParams = { ...this.route.snapshot.queryParams };
 
-        this.showSuccessNotification();
+        this.addToast();
         this.router.navigate([], {
           relativeTo: this.route,
           queryParams: {
@@ -380,20 +380,26 @@ export class SpeedFlowStepsComponent implements OnInit {
       });
   }
 
+  addToast() {
+    const onAction = new EventEmitter<void>();
+    const message = this.data.selectedUnit.category === Categories.OUTGOING_INVOICE
+        ? this.translate.instant('views.speedFlow.approveNotificationPayed')
+        : this.translate.instant(this.data.selectedUnit.paid
+            ? 'views.speedFlow.approveNotificationPayed'
+            : 'views.speedFlow.approveNotificationUnPayed');
 
-  showSuccessNotification() {
-    this.notificationService.doNotification({
-      header: this.translate.instant('views.notifications.documentAdded'),
-      buttonLabel: this.translate.instant('labels.uploadNewDocument'),
-      message: this.data.selectedUnit.paid ? this.translate.instant('views.speedFlow.approveNotificationPayed') :
-        this.translate.instant('views.speedFlow.approveNotificationUnPayed'),
-      type: DoNotificationTypes.SUCCESS,
-      buttonClick: () => {
-        this.dialogService.open(UploadDialogComponent, {
-          width: '450px',
-          panelClass: 'dialog-centered',
-        });
-      }
+    this.toastNotificationsService.addToast({
+      type: 'success',
+      title: this.translate.instant('views.notifications.documentAdded'),
+      action: this.translate.instant('labels.uploadNewDocument'),
+      message,
+      onAction,
     });
+    onAction.subscribe(() => {
+      this.dialogService.open(UploadDialogComponent, {
+        width: '450px',
+        panelClass: 'dialog-centered',
+      });
+    })
   }
 }

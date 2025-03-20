@@ -1193,8 +1193,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     speedFlow: {
-      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Prüfungsseite</u> freigeben.',
-      approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Überweisungsseite</u> überweisen.',
+      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href="./bank-accounting/not-matched">Prüfungsseite</a> freigeben.',
+      approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href ="./bank-accounting/pay-info-unit">Überweisungsseite</a> überweisen.',
       expertMode: 'Zum Expertenmodus wechseln',
       assignedDocument: 'Dokument zuordnen',
       step1Description:
