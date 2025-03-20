@@ -1,4 +1,13 @@
-import {Component, EventEmitter, Inject, inject, OnInit, signal, ViewChild, ViewEncapsulation} from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  inject,
+  OnInit,
+  signal,
+  ViewChild,
+  ViewEncapsulation,
+} from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatStep, MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,13 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
-import {
-  Categories,
-  InformationUnit,
-  Partner,
-  PartnerType,
-  RefObject
-} from '@app/shared/models';
+import { Categories, InformationUnit, Partner, PartnerType, RefObject } from '@app/shared/models';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { NgClass, NgForOf, NgIf } from '@angular/common';
@@ -26,11 +29,7 @@ import {
 import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
 import { PartnersSelectModule } from '@app/shared/components/partners-select/partners-select.module';
-import {
-  InfoUnitService,
-  LanguageService,
-  UtilsService,
-} from '@app/shared/services/local';
+import { InfoUnitService, LanguageService, UtilsService } from '@app/shared/services/local';
 import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
 import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
 import { FinancialAssetsSelectModule } from '@app/shared/components/financial-assets-select/financial-assets-select.module';
@@ -47,8 +46,10 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS } from '@app/shared/constants';
 import { Iso8601DatePipe } from '@app/shared/pipes/iso8601-date.pipe';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UploadDialogComponent } from "@app/shared/components/file-upload/upload-dialog/upload-dialog.component";
-import { ToastNotificationsService } from "@teal-ui";
+import { UploadDialogComponent } from '@app/shared/components/file-upload/upload-dialog/upload-dialog.component';
+import { ToastNotificationsService } from '@teal-ui';
+import { map } from 'rxjs/operators';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 
 enum STEPS {
   UNIT,
@@ -135,6 +136,8 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   protected readonly assetCategoryEnum = AssetCategoryEnum;
 
+  isLastInfoUnit: boolean;
+
   @ViewChild('stepper') stepper: MatStepper;
 
   @ViewChild('step1') step1: MatStep;
@@ -165,6 +168,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     private translate: TranslateService,
     private dialogService: MatDialog,
     private toastNotificationsService: ToastNotificationsService,
+    private infoUnitFacadeService: InfoUnitFacadeService,
   ) {
     this.setActiveStep();
   }
@@ -176,6 +180,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     this.setValues(unitId);
     this.getPaymentInstance();
     this.getFinancialAssets(unitId);
+    this.countInfoUnits();
   }
 
   setValues(unitId: number) {
@@ -253,7 +258,6 @@ export class SpeedFlowStepsComponent implements OnInit {
         dueDate,
       })
       .subscribe(() => {
-
         step.completed = true;
         this.stepper.next();
       });
@@ -296,7 +300,7 @@ export class SpeedFlowStepsComponent implements OnInit {
       .subscribe(() => {
         this.data.selectedUnit = {
           ...this.data.selectedUnit,
-          paid: paid
+          paid: paid,
         };
         // to reset dirty values
         this.formGroup.reset(this.formGroup.value);
@@ -369,7 +373,9 @@ export class SpeedFlowStepsComponent implements OnInit {
       .subscribe(() => {
         this.dialogRef.close();
         const currentParams = { ...this.route.snapshot.queryParams };
-
+        if (this.isLastInfoUnit && parseInt(currentParams?.page, 10) > 0) {
+          currentParams.page = +currentParams.page - 1;
+        }
         this.addToast();
         this.router.navigate([], {
           relativeTo: this.route,
@@ -382,11 +388,14 @@ export class SpeedFlowStepsComponent implements OnInit {
 
   addToast() {
     const onAction = new EventEmitter<void>();
-    const message = this.data.selectedUnit.category === Categories.OUTGOING_INVOICE
+    const message =
+      this.data.selectedUnit.category === Categories.OUTGOING_INVOICE
         ? this.translate.instant('views.speedFlow.approveNotificationPayed')
-        : this.translate.instant(this.data.selectedUnit.paid
-            ? 'views.speedFlow.approveNotificationPayed'
-            : 'views.speedFlow.approveNotificationUnPayed');
+        : this.translate.instant(
+            this.data.selectedUnit.paid
+              ? 'views.speedFlow.approveNotificationPayed'
+              : 'views.speedFlow.approveNotificationUnPayed',
+          );
 
     this.toastNotificationsService.addToast({
       type: 'success',
@@ -400,6 +409,15 @@ export class SpeedFlowStepsComponent implements OnInit {
         width: '450px',
         panelClass: 'dialog-centered',
       });
-    })
+    });
+  }
+
+  private countInfoUnits() {
+    this.infoUnitFacadeService
+      .getInfoUnits()
+      .pipe(map((infoUnits: InformationUnit[]) => infoUnits?.length))
+      .subscribe((length) => {
+        this.isLastInfoUnit = length === 1;
+      });
   }
 }
