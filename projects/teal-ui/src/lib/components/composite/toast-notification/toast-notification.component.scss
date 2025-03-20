@@ -59,6 +59,11 @@
         font-weight: 400;
 
         line-height: 1.25rem;
+
+      ::ng-deep a {
+        color: colors.$teal-grey-300 !important;
+        text-decoration: underline;
+      }
     }
 
     .close-button {

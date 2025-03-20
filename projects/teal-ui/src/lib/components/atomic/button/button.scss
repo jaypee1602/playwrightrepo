@@ -10,6 +10,7 @@ $large-button-factor: 1.25;
     background-color: transparent;
     color: $color;
     fill: $color;
+    min-width: auto;
 
     &:hover:not(.disabled):not(:disabled):not([disabled]) {
       background-color: $hover;

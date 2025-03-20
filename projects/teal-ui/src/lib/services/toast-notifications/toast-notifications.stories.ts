@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 
-import { TealUIButtonComponent, TealUIToastComponent, ToastNotificationsComponent, ToastNotificationsModule, ToastNotificationsService } from '@teal-ui';
+import { TealUIButtonComponent, TealUIToastComponent, ToastNotificationsComponent, ToastNotificationsService } from '@teal-ui';
 
 @Component({
     selector: 'tealui-toast-notification-trigger',
@@ -48,7 +48,7 @@ const meta: Meta<ToastNotificationsComponent> = {
     render: ({ }) => ({
         template: `
             <div>
-                <tealui-toast-notifications />    
+                <tealui-toast-notifications />
                 <tealui-toast-notification-trigger />
             </div>
         `,
