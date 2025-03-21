@@ -132,6 +132,7 @@
           matInput
           formControlName="grossAmount"
           doNumberFormatter
+          [allowNegative]="false"
           [asyncValue]="formGroup.get('grossAmount').value"
           [locale]="currentLocale()"
           type="text"
