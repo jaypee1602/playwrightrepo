@@ -132,7 +132,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     if (this.infoUnitWasChanged) {
       $event.preventDefault();
       // for legacy browsers that supports customized message
-      // eslint-disable-next-line no-param-reassign
+
       $event.returnValue = this.translateService.instant('upv.unloadMessage');
     }
     return $event;
