@@ -13,7 +13,7 @@
         <span translate>labels.isEmptyValue</span>
       </mat-option>
       <mat-option *ngFor="let partner of _partners" [value]="partner.id">{{partner.company}}</mat-option>
-      <mat-option *ngIf="addNew"
+      <mat-option *ngIf="addNew" class="sticky"
       (click)="$event.stopPropagation();addNewPartner.emit()"> <i class="mi-add"></i> <span translate>labels.createNewPartner</span></mat-option>
     </mat-select>
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>

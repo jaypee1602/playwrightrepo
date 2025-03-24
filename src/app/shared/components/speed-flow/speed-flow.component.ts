@@ -28,8 +28,6 @@ export class SpeedFlowComponent {
     private infoUnitFacadeService: InfoUnitFacadeService,
   ) {}
 
-  isEditable = false;
-
   close() {
     this.dialogRef.close();
   }

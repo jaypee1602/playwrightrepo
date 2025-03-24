@@ -114,7 +114,8 @@ export class CreatePartnerFormComponent implements OnInit {
         ...this.formGroup.value,
       })
       .subscribe((res) => {
-        const createPartner: Partner = res.data.createPartner as unknown as Partner;
+        let createPartner: Partner = res.data.createPartner as unknown as Partner;
+        createPartner = { ...createPartner, id: Number(createPartner.id) };
         this.partnerService.updatePartnerStore(createPartner);
         this.createdPartner.emit(createPartner);
         this.close();

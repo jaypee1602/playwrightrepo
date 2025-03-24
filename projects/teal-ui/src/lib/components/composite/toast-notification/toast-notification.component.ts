@@ -58,11 +58,11 @@ export class TealUIToastComponent {
 
     @HostBinding('@enterLeaveAnimation') animate = true;
 
-    @Input() message: string = '';
+    @Input() message = '';
 
-    @Input() title: string = '';
+    @Input() title = '';
 
-    @Input() action: string = '';
+    @Input() action = '';
 
     @Input() type: ToastProps['type'] = 'success';
 

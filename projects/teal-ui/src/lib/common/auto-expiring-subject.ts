@@ -8,9 +8,9 @@ interface Entry {
 
 export class AutoExpiringSubject<T> {
     private entries$ = new BehaviorSubject<(Entry & T)[]>([]);
-    private timers: { [id: string]: Subject<string> } = {};
+    private timers: Record<string, Subject<string>> = {};
 
-    constructor(private expirationTimeMs: number = 5000) { }
+    constructor(private expirationTimeMs = 7000) { }
 
     add(value: T): void {
         const id = Math.random().toString(36).substring(2);
