@@ -1,13 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { BehaviorSubject, lastValueFrom, map, Observable, of } from 'rxjs';
-import { QueryParameterService } from '../query-parameter-service';
-import { AccountSheetParams } from '../account-sheets.interface';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { defaultParams } from '../default-parameters';
-import { debug } from 'console';
+import { Component, Input } from '@angular/core';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { QueryParameterService } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PageChangedEvent } from '@teal-ui';
+import { map, Observable, of } from 'rxjs';
+import { AccountSheetParams } from '../account-sheets.interface';
+import { defaultParams } from '../default-parameters';
 
 @UntilDestroy()
 @Component({

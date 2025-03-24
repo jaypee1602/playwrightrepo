@@ -3,7 +3,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, mergeMap, of, tap } from 'rxjs';
 import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
 import { numberParameter, stringParameter } from '../utils';
-import { QueryParameterService } from '../query-parameter-service';
+import { QueryParameterService } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
 

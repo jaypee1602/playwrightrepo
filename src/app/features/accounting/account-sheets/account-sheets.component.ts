@@ -3,13 +3,13 @@ import { PageInfo } from "@app/shared/grapql/graphql-types";
 import { Account, JournalEntry } from "@app/shared/models";
 import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { RefObjectService } from "@app/shared/services/local";
+import { QueryParameterService } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { TranslateService } from "@ngx-translate/core";
 import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, mergeMap, Observable, of, skipWhile, tap } from "rxjs";
 import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from "./account-sheets.interface";
 import { AccountSheetsService } from "./account-sheets.service";
 import { defaultParams } from "./default-parameters";
-import { QueryParameterService } from "./query-parameter-service";
 import { numberParameter, stringParameter } from "./utils";
 
 @UntilDestroy()
