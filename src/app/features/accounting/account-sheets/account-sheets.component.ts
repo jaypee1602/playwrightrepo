@@ -61,7 +61,7 @@ export class AccountSheetsComponent implements OnInit {
 
     error$ = new BehaviorSubject<Error | false>(false);
     hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
-    errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ""; } else { debugger; return (e as Error).message ?? "Error" } }));
+    errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ""; } else { return (e as Error).message ?? "Error" } }));
 
     data$ = new BehaviorSubject<JournalEntry[]>(null);
     pageInfo$ = new BehaviorSubject<PageInfo>(null);
