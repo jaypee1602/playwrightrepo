@@ -141,6 +141,7 @@ export class DepotComponent implements OnInit {
           this.existStockChart = false;
         }
         if (data) {
+          this.existStockChart = true;
           this.chartLoader = false;
           this.stockDataForSecurity.update(() => data.stockDataForSecurities);
         }
