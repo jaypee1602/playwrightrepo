@@ -72,13 +72,13 @@ do-graphql-paginator {
           margin: 0;
         }
 
-        &:nth-child(1) {
-          font-weight: bolder;
-        }
+        // &:nth-child(1) {
+        //   font-weight: bolder;
+        // }
 
-        &:nth-child(6) {
-          font-weight: bolder;
-        }
+        // &:nth-child(6) {
+        //   font-weight: bolder;
+        // }
 
         &:nth-child(7) {
           justify-content: center;
@@ -193,7 +193,7 @@ do-graphql-paginator {
 
 .transaction_grid_rows li:nth-child(5) {
   z-index: 2;
-  font-weight: bolder;
+  // font-weight: bolder;
 }
 
 .transaction_grid_rows li:nth-child(6) {
@@ -227,9 +227,7 @@ do-graphql-paginator {
   }
 }
 
-.transaction_grid_rows li:nth-child(1) {
-  font-weight: bolder;
-}
+// s
 
 .transaction_grid_rows.first {
   border-top-right-radius: 8px;

@@ -16,6 +16,7 @@
 - FE: fix colors after storybook [WEB-1308]
 - FE - Matching: Implement Filters for Receipt Number and Amounts in Matching Page [WEB-1243]
 
+- Fonts import [WEB-1322]
 - FE: new components for TealUI [WEB-1309]
 - FE: Jest Config Deprecated Warning [WEB-1298]
 
