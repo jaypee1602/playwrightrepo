@@ -16,19 +16,16 @@ import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detect
 })
 export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> implements OnDestroy {
   isNameExist = false;
+  isNewPartner = true;
 
   @Input() set partner(partner: Partner) {
     // calling the base class entry point method
     this.setInitialValue(partner);
+    this.isNewPartner = partner === null || partner === undefined;
   }
 
   @Input() set prefillPartner(partner: Partner) {
-    if (
-      this.partner === null ||
-      this.partner === undefined ||
-      this.partner.name === null ||
-      this.partner.name === undefined
-    ) {
+    if (this.partner?.name === null || this.partner.name === undefined) {
       this.setInitialValue(partner);
     }
   }

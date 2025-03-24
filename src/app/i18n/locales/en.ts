@@ -1147,6 +1147,7 @@ finances, and accounting straight away.`,
       alreadyExist: 'A partner with that company name already exists',
       newPartner: 'New partner',
       country: 'Country',
+      defaultAccount: 'Default account',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Customers',
@@ -1176,7 +1177,8 @@ finances, and accounting straight away.`,
     },
     speedFlow: {
       approveNotificationPayed: 'You can allocate the invoice now or later in <u>bank accounting.</u>',
-      approveNotificationUnPayed: 'You can match this invoice to a transaction now or do it later in <u>bank accounting.</u>',
+      approveNotificationUnPayed:
+        'You can match this invoice to a transaction now or do it later in <u>bank accounting.</u>',
       expertMode: 'Switch to expert mode',
       assignedDocument: 'Assign the document to a unit',
       step1Description:
@@ -1542,7 +1544,6 @@ finances, and accounting straight away.`,
     yes: 'Yes',
     no: 'No',
     noBanksText:
-
       'No bank accounts have been assigned to this unit. You can import your bank accounts for this unit or assign already imported bank accounts to the unit',
     importNewBanksText: `Import your bank accounts for this entity now
       or assign already imported bank connections to the entity.`,

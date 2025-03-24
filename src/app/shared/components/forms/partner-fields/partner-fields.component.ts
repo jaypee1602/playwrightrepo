@@ -1,15 +1,24 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { BankAccount } from '@app/shared/models';
+import { Account, BankAccount } from '@app/shared/models';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
+import { untilDestroyed } from '@ngneat/until-destroy';
+import { BookingAccountService } from '@app/shared/services/graphql';
+import { debug } from 'console';
 
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
   styleUrls: ['./partner-fields.component.scss'],
 })
-export class PartnerFieldsComponent {
+export class PartnerFieldsComponent implements OnInit {
   _formGroup: FormGroup;
+  accounts: Account[] = [];
+  _isCreateNewPartner: boolean = false;
+
+  @Input() set isCreateNewPartner(newPartner: boolean) {
+    this._isCreateNewPartner = newPartner;
+  }
 
   @Input() isNameExist: boolean;
 
@@ -24,7 +33,14 @@ export class PartnerFieldsComponent {
   constructor(
     private fb: FormBuilder,
     private infoUnitFacadeService: InfoUnitFacadeService,
-  ) {}
+    private bookingAccountService: BookingAccountService,
+  ) {
+    this.getBookingAccounts();
+  }
+
+  ngOnInit() {
+    this.getBookingAccounts();
+  }
 
   get formBankConnections(): FormArray {
     return this._formGroup.get('bankConnections') as FormArray;
@@ -38,6 +54,12 @@ export class PartnerFieldsComponent {
     return this.fb.group({
       iban: [null],
       aliasName: [null],
+    });
+  }
+
+  private getBookingAccounts() {
+    this.bookingAccountService.getAccountsForUnit(2).subscribe((accounts) => {
+      this.accounts = [...accounts.filter((item) => item.isBookable)];
     });
   }
 
