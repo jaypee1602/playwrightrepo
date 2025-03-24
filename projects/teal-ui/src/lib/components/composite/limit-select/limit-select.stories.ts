@@ -28,8 +28,8 @@ const meta: Meta<TealUILimitSelectComponent> = {
         expect(dropdown).toBeNull();
 
         // check displayed limit
-        const span = canvasElement.querySelector('tealui-select > button > span');
-        expect(span).toHaveTextContent('10');
+        const span: HTMLInputElement = canvasElement.querySelector('tealui-select > button > input');
+        expect(span.placeholder).toBe('10');
 
         // open the select
         await userEvent.click(canvasElement.querySelector('tealui-select > button'));
@@ -53,8 +53,8 @@ const meta: Meta<TealUILimitSelectComponent> = {
         expect(dropdownAfter).toBeNull();
 
         // check displayed limit
-        const spanAfter = canvasElement.querySelector('tealui-select > button > span');
-        expect(spanAfter).toHaveTextContent('20');
+        const spanAfter: HTMLInputElement = canvasElement.querySelector('tealui-select > button > input');
+        expect(spanAfter.placeholder).toBe('20');
 
     },
 };

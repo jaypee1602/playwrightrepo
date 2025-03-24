@@ -1,24 +1,5 @@
 import { QueryParameter } from "./query-parameter-service";
 
-export const buildYearMonth = (year: number | null, yearMonth?: number): { year: number } | { yearMonth: string } | {} => {
-
-    if (!year) {
-        return {}
-    }
-
-    if (!yearMonth || yearMonth === 0) {
-        return { year };
-    }
-
-    const _month = yearMonth.toString().padStart(2, "0");
-    const _year = year.toString();
-
-    return {
-        yearMonth: `${_year}-${_month}`,
-    }
-}
-
-
 // Helper function to get the first item of an array or the item itself, or null if the array is empty
 export function numberParameter(value: QueryParameter | QueryParameter[], defaultValue: number = null): number | null {
     let _value: number;
@@ -33,7 +14,11 @@ export function numberParameter(value: QueryParameter | QueryParameter[], defaul
         _value = null;
     }
 
-    return _value ?? defaultValue;
+    if (_value === null && defaultValue !== null) {
+        return defaultValue;
+    }
+
+    return _value;
 }
 
 export function stringParameter(value: QueryParameter | QueryParameter[], defaultValue: string = null): string | null {
@@ -49,5 +34,9 @@ export function stringParameter(value: QueryParameter | QueryParameter[], defaul
         _value = null;
     }
 
-    return _value ?? defaultValue;
+    if (_value === null && defaultValue !== null) {
+        return defaultValue;
+    }
+
+    return _value;
 }

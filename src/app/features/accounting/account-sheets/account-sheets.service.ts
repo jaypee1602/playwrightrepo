@@ -1,7 +1,24 @@
 import { Injectable } from '@angular/core';
 import { map, Observable, of } from 'rxjs';
-import { AccountSheetParams, AccountSheetSummeryParams } from './account-sheets.interface';
+import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy } from './account-sheets.interface';
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
+
+const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
+    [JournalEntryOrderBy["ID"]]: AccountingSheetHeadDateType.BOOKING_DATE,
+    [JournalEntryOrderBy["USTVA_DATE"]]: AccountingSheetHeadDateType.USTVA_DATE,
+    [JournalEntryOrderBy["SERVICE_DATE"]]: AccountingSheetHeadDateType.SERVICE_DATE,
+    [JournalEntryOrderBy["BOOKING_DATE"]]: AccountingSheetHeadDateType.BOOKING_DATE,
+    [JournalEntryOrderBy["DOCUMENT_DATE"]]: AccountingSheetHeadDateType.INVOICE_DATE,
+}
+
+const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
+    if (!year || !month) return undefined;
+
+    const _month = month.toString().padStart(2, "0");
+    const _year = year.toString();
+
+    return `${_year}-${_month}`;
+}
 
 const dataQuery: TypedDocumentNode = gql`
  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputAccountId: ID) {
@@ -85,10 +102,10 @@ export class AccountSheetsService {
                     searchInput: {
                         unitId: params.unitId,
                         accountId: params.accountId,
-                        year: params.year,
-                        yearMonth: params.yearMonth ? params.yearMonth : undefined,
+                        year: params.year ? params.year : undefined,
+                        yearMonth: buildYearMonth(params.year, params.month),
                         orderBy: params.orderBy,
-                        dateType: params.orderBy,
+                        dateType: DateTypeMap[params.orderBy],
                         pageContext: {
                             cursor: params.cursor ? params.cursor : undefined,
                             pageSize: params.limit,
@@ -129,11 +146,9 @@ export class AccountSheetsService {
                     input: {
                         unitId: params.unitId,
                         accountId: params.accountId,
-                        dateType: params.orderBy,
-                        // TODO: wait for alex b to fix this
-                        year: 2025,
-                        // year: params.year,
-                        // yearMonth: params.yearMonth ? params.yearMonth : undefined,
+                        dateType: DateTypeMap[params.orderBy],
+                        year: params.year ? params.year : undefined,
+                        month: params.month ? params.month : undefined,
                         journalEntryPositionIds: params.journalEntryPositionIds && params.journalEntryPositionIds.length > 0 ? params.journalEntryPositionIds : undefined
                     }
                 },

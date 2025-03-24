@@ -3,7 +3,7 @@ import { AccountSheetParams, JournalEntryOrderBy } from "./account-sheets.interf
 
 export const defaultParams: Omit<AccountSheetParams, "unitId" | "accountId"> = {
     year: new Date().getFullYear(),
-    yearMonth: 0,
+    month: 0,
     limit: 10,
     cursor: null,
     pageType: null,

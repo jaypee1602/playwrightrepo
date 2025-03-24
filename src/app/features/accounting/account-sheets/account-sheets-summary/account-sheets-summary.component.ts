@@ -2,9 +2,10 @@ import { Component, HostBinding, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, mergeMap, of, tap } from 'rxjs';
 import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
-import { numberParameter, buildYearMonth, stringParameter } from '../utils';
+import { numberParameter, stringParameter } from '../utils';
 import { QueryParameterService } from '../query-parameter-service';
 import { AccountSheetsService } from '../account-sheets.service';
+import { defaultParams } from '../default-parameters';
 
 @UntilDestroy()
 @Component({
@@ -25,7 +26,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
 
     ngOnInit(): void {
         this.queryParameter
-            .listen("unitId", "accountId", "orderBy", "year", "yearMonth")
+            .listen("unitId", "accountId", "orderBy", "year", "month")
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
@@ -33,13 +34,13 @@ export class AccountSheetsSummaryComponent implements OnInit {
                 tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
                 map((params) => {
                     const unitId = numberParameter(params.unitId);
-                    const accountId = numberParameter(params.accountId);
-                    const year = numberParameter(params.year);
-                    const yearMonth = numberParameter(params.yearMonth);
-                    const orderBy = stringParameter(params.orderBy);
-                    return { unitId, accountId, year, yearMonth, orderBy };
+                     const accountId = numberParameter(params.accountId);
+                     const year = numberParameter(params.year, defaultParams.year);
+                     const month = numberParameter(params.month, defaultParams.month);
+                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                    return { unitId, accountId, year, month, orderBy };
                 }),
-                mergeMap(({ unitId, accountId, year, yearMonth, orderBy }) => {
+                mergeMap(({ unitId, accountId, year, month, orderBy }) => {
 
                     // only fetch data if unit and sheet are set
                     const paramtersMissing = !unitId || !accountId;
@@ -54,7 +55,8 @@ export class AccountSheetsSummaryComponent implements OnInit {
                         unitId,
                         accountId,
                         orderBy,
-                        ...buildYearMonth(year, yearMonth),
+                        year,
+                        month,
                     } as AccountSheetSummeryParams;
 
                     return this.service.fetchSummery(fetchParams)

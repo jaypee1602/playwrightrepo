@@ -10,7 +10,7 @@ import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from "./account-
 import { AccountSheetsService } from "./account-sheets.service";
 import { defaultParams } from "./default-parameters";
 import { QueryParameterService } from "./query-parameter-service";
-import { buildYearMonth, numberParameter, stringParameter } from "./utils";
+import { numberParameter, stringParameter } from "./utils";
 
 @UntilDestroy()
 @Component({
@@ -22,23 +22,23 @@ export class AccountSheetsComponent implements OnInit {
 
     // build orderby items
     orderBys = [
-        { value: JournalEntryOrderBy.DOCUMENT_DATE, label: this.translate.instant('views.dateTypes.documentDate') },
-        { value: JournalEntryOrderBy.BOOKING_DATE, label: this.translate.instant('views.dateTypes.bookingDate') },
-        { value: JournalEntryOrderBy.SERVICE_DATE, label: this.translate.instant('views.dateTypes.serviceDate') },
-        { value: JournalEntryOrderBy.USTVA_DATE, label: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
+        { value: JournalEntryOrderBy.DOCUMENT_DATE, text: this.translate.instant('views.dateTypes.invoiceDate') },
+        { value: JournalEntryOrderBy.BOOKING_DATE, text: this.translate.instant('views.dateTypes.bookingDate') },
+        { value: JournalEntryOrderBy.SERVICE_DATE, text: this.translate.instant('views.dateTypes.serviceDate') },
+        { value: JournalEntryOrderBy.USTVA_DATE, text: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
     ];
 
     // build years for filter
     years = Array.from({ length: 11 }, (_, i) => {
         const year = new Date().getFullYear() - 10 + i;
-        return { value: year, label: year.toString() };
+        return { value: year, text: year.toString() };
     });
 
 
     // build months for filter
-    yearMonths = Array.from({ length: 13 }, (_, i) => ({
+    months = Array.from({ length: 13 }, (_, i) => ({
         value: i,
-        label: this.translate.instant(`months.${i === 0 ? 'total' : i}`)
+        text: this.translate.instant(`months.${i === 0 ? 'total' : i}`)
     }));
 
     constructor(
@@ -72,7 +72,7 @@ export class AccountSheetsComponent implements OnInit {
     unitId$ = this.queryParameter.listen("unitId").pipe(untilDestroyed(this), map(value => value.unitId));
     orderBy$ = this.queryParameter.listen("orderBy").pipe(untilDestroyed(this), map(value => value.orderBy ?? defaultParams.orderBy));
     year$ = this.queryParameter.listen("year").pipe(untilDestroyed(this), map(value => Number(value.year ?? defaultParams.year)));
-    yearMonth$ = this.queryParameter.listen("yearMonth").pipe(untilDestroyed(this), map(value => Number(value.yearMonth ?? defaultParams.yearMonth)));
+    month$ = this.queryParameter.listen("month").pipe(untilDestroyed(this), map(value => Number(value.month ?? defaultParams.month)));
 
     emtpyData$ = this.data$.pipe(map(value => !value || value.length === 0));
 
@@ -105,7 +105,7 @@ export class AccountSheetsComponent implements OnInit {
             .subscribe((refObjects) => {
                 const items = refObjects.map((refObject) => ({
                     value: refObject.id.toString(),
-                    label: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
+                    text: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
                 }));
                 this.unitIds$.next(items);
             });
@@ -126,14 +126,15 @@ export class AccountSheetsComponent implements OnInit {
                     value: account.id.toString(),
                     number: account.number,
                     name: account.name,
-                    label: `[${account.number.toString().padStart(4, "0")}] ${account.name}`,
+                    label: account.number.toString().padStart(4, "0"),
+                    text: account.name
                 }));
                 this.accountIds$.next(items);
             });
 
         // load data when one of the query paramters changed
         this.queryParameter
-            .listen("unitId", "accountId", "cursor", "pageType", "limit", "orderBy", "order", "year", "yearMonth")
+            .listen("unitId", "accountId", "cursor", "pageType", "limit", "orderBy", "order", "year", "month")
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
@@ -142,16 +143,16 @@ export class AccountSheetsComponent implements OnInit {
                 map((params) => {
                     const unitId = numberParameter(params.unitId);
                     const accountId = numberParameter(params.accountId);
-                    const year = numberParameter(params.year);
-                    const yearMonth = numberParameter(params.yearMonth);
+                    const year = numberParameter(params.year, defaultParams.year);
+                    const month = numberParameter(params.month, defaultParams.month);
                     const cursor = stringParameter(params.cursor, defaultParams.cursor);
                     const pageType = stringParameter(params.pageType, defaultParams.pageType);
                     const limit = numberParameter(params.limit, defaultParams.limit);
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     const order = stringParameter(params.order, defaultParams.order);
-                    return { unitId, accountId, year, yearMonth, cursor, pageType, limit, orderBy, order };
+                    return { unitId, accountId, year, month, cursor, pageType, limit, orderBy, order };
                 }),
-                mergeMap(({ unitId, accountId, year, yearMonth, cursor, limit, pageType, orderBy, order }) => {
+                mergeMap(({ unitId, accountId, year, month, cursor, limit, pageType, orderBy, order }) => {
 
                     // only fetch data if unit and sheet are set
                     const paramtersMissing = !unitId || !accountId;
@@ -170,7 +171,8 @@ export class AccountSheetsComponent implements OnInit {
                         limit,
                         orderBy,
                         order,
-                        ...buildYearMonth(year, yearMonth),
+                        year,
+                        month,
                     } as AccountSheetParams;
 
                     return this.service.fetchData(fetchParams)
@@ -219,7 +221,7 @@ export class AccountSheetsComponent implements OnInit {
         }
 
         // reset page if one of the following parameters is changed
-        if (["unitId", "accountId", "limit", "year", "yearMonth", "orderBy", "order"].includes(key)) {
+        if (["unitId", "accountId", "limit", "year", "month", "orderBy", "order"].includes(key)) {
             // jump to first page
             q["cursor"] = null;
             q["pageType"] = null;

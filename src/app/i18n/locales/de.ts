@@ -1,3 +1,5 @@
+import { select } from "@ngrx/store";
+
 export const de = {
   messages: {
     nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
@@ -577,6 +579,18 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       parmatersMissing: 'Kein Kontenblatt ausgewählt',
       empty: 'Keine Buchungen vorhanden',
       accountSheet: 'Kontenblatt',
+      unit: {
+        unit: 'Einheit',
+        select: 'Einheit auswählen',
+        search: 'Einheit suchen...',
+        notFound: 'Keine Einheit gefunden',
+      },
+      account: {
+        account: 'Konto',
+        select: 'Konto auswählen',
+        search: 'Konto suchen...',
+        notFound: 'Kein Konto gefunden',
+      },
       table: {
         status: "Status",
         amount: "Betrag",
@@ -593,8 +607,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         costCenter2Id: "Kost2"
       },
       debit_credit: {
-        DEBIT: "Soll",
-        CREDIT: "Haben"
+        CREDIT: "Soll",
+        DEBIT: "Haben"
       },
       status: {
         CREATED: "Zu prüfen",
@@ -969,6 +983,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
       documentDate: 'Dokumentdatum',
+      invoiceDate: 'Dokumentdatum',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Wiederkehrende Buchung entfernen',

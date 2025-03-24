@@ -3,10 +3,18 @@
 </div>
 <div class="column-body">
     <div class="filter-row">
-        <tealui-select class="flex" name="unitId" [label]="'EINHEIT' | translate" [options]="unitIds$ | async"
+        <tealui-select class="flex" name="unitId" searchable="true"
+            [label]="'views.accountSheets.unit.unit' | translate"
+            [placeholder]="'views.accountSheets.unit.select' | translate"
+            [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
+            [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="unitIds$ | async"
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
-        <do-accounts-select class="flex-2" floatLabel="never" [label]="'journalEntry.account' | translate"
-            (selectAccount)="selectAccount($event)" [accounts]="accountIds$ | async" />
+        <tealui-select class="flex-2" searchable="true" name="accountId"
+            [label]="'views.accountSheets.account.account' | translate"
+            [placeholder]="'views.accountSheets.account.select' | translate"
+            [searchPlaceholder]="'views.accountSheets.account.search' | translate"
+            [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountIds$ | async"
+            [value]="accountId$ | async" (onSelectionChanged)="updateQueryParameter('accountId', $event)" />
         <app-account-sheets-navigator [accountId]="accountId$ | async" [accountIds]="accountIds$ | async"
             (onAccountChanged)="updateQueryParameter('accountId', $event)" />
         <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
@@ -19,8 +27,8 @@
         <ng-container *ngIf="!(parmatersMissing$ | async)">
             <app-account-sheets-title [accountItem]="accountItem$" />
             <app-account-sheets-summary />
-            <tealui-horizontal-select-bar color="ghost" fullWidth="true" [value]="(yearMonth$ | async)"
-                [options]="yearMonths" (onSelectionChanged)="updateQueryParameter('yearMonth', $event)" />
+            <tealui-horizontal-select-bar color="ghost" fullWidth="true" [value]="(month$ | async)" [options]="months"
+                (onSelectionChanged)="updateQueryParameter('month', $event)" />
         </ng-container>
         <div class="account-content">
             <!-- Loading -->

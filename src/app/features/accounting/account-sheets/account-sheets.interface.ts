@@ -1,6 +1,13 @@
 import { PageOrder } from "@app/shared/grapql/graphql-types/general.type.type";
 import { PageChangedEvent } from "@teal-ui";
 
+export enum AccountingSheetHeadDateType {
+    "USTVA_DATE" = "USTVA_DATE",
+    "BOOKING_DATE" = "BOOKING_DATE",
+    "SERVICE_DATE" = "SERVICE_DATE",
+    "INVOICE_DATE" = "INVOICE_DATE",
+}
+
 export enum JournalEntryOrderBy {
     "ID" = "ID",
     "USTVA_DATE" = "USTVA_DATE",
@@ -13,13 +20,13 @@ export type AccountSheetParams = {
     unitId: number;
     accountId: number;
     year: number;
-    yearMonth: number;
+    month: number;
     limit: number;
     orderBy: JournalEntryOrderBy;
     order: PageOrder;
 } & PageChangedEvent;
 
-export type AccountSheetSummeryParams = Pick<AccountSheetParams, 'unitId' | 'accountId' | 'orderBy' | 'year' | 'yearMonth'> & {
+export type AccountSheetSummeryParams = Pick<AccountSheetParams, 'unitId' | 'accountId' | 'orderBy' | 'year' | 'month'> & {
     journalEntryPositionIds: string[];
 };
 

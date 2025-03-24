@@ -2,9 +2,10 @@ import { Component, HostBinding, Input, OnInit } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, mergeMap, Observable, of, skip, skipWhile, tap } from 'rxjs';
 import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
-import { numberParameter, buildYearMonth, stringParameter } from '../utils';
+import { numberParameter, stringParameter } from '../utils';
 import { QueryParameterService } from '../query-parameter-service';
 import { AccountSheetsService } from '../account-sheets.service';
+import { defaultParams } from '../default-parameters';
 
 @UntilDestroy()
 @Component({
@@ -37,7 +38,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             })
         );
 
-        combineLatest([this.selection, this.queryParameter.listen("unitId", "accountId", "orderBy", "year", "yearMonth")])
+        combineLatest([this.selection, this.queryParameter.listen("unitId", "accountId", "orderBy", "year", "month")])
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
@@ -48,14 +49,14 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
                     return journalEntryPositionIds.length > 0 // only fetch data if there are selected positions
                 }),
                 map(([journalEntryPositionIds, params]) => {
-                    const unitId = numberParameter(params.unitId);
+                   const unitId = numberParameter(params.unitId);
                     const accountId = numberParameter(params.accountId);
-                    const year = numberParameter(params.year);
-                    const yearMonth = numberParameter(params.yearMonth);
-                    const orderBy = stringParameter(params.orderBy);
-                    return { unitId, accountId, year, yearMonth, journalEntryPositionIds, orderBy };
+                    const year = numberParameter(params.year, defaultParams.year);
+                     const month = numberParameter(params.month, defaultParams.month);
+                    const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                    return { unitId, accountId, year, month, journalEntryPositionIds, orderBy };
                 }),
-                mergeMap(({ unitId, accountId, journalEntryPositionIds, year, yearMonth, orderBy }) => {
+                mergeMap(({ unitId, accountId, journalEntryPositionIds, year, month, orderBy }) => {
 
                     // only fetch data if unit and sheet are set
                     const paramtersMissing = !unitId || !accountId;
@@ -71,7 +72,8 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
                         accountId,
                         journalEntryPositionIds,
                         orderBy,
-                        ...buildYearMonth(year, yearMonth),
+                        year,
+                        month,
                     } as AccountSheetSummeryParams;
 
                     return this.service.fetchSummery(fetchParams)

@@ -21,7 +21,7 @@ exports[`Composite/Toast Error smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button btn tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ exports[`Composite/Toast Info smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button btn tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +109,7 @@ exports[`Composite/Toast Success smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button btn tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -153,7 +153,7 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button btn tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -196,7 +196,7 @@ exports[`Composite/Toast withAction play-test 1`] = `
                      class="action-button"
       >
         <button type="button"
-                class="action-button btn tealui-button outline medium"
+                class="action-button tealui-button outline medium"
         >
           <span class="content">
             Action
@@ -208,7 +208,7 @@ exports[`Composite/Toast withAction play-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button btn tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
