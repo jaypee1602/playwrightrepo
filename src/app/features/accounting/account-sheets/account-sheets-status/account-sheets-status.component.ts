@@ -1,10 +1,9 @@
-import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
-import { AccountItem } from '../account-sheets.interface';
 
 @UntilDestroy()
 @Component({
-    selector: 'app-account-sheets-status',
+    selector: 'do-account-sheets-status',
     templateUrl: './account-sheets-status.component.html',
     styleUrls: ['./account-sheets-status.component.scss']
 })

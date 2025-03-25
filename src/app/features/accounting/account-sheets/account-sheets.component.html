@@ -16,9 +16,9 @@
             [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountNumbers$ | async"
             [loading]="loadingAccounts$ | async" [value]="accountNumber$ | async"
             (onSelectionChanged)="updateQueryParameter('accountNumber', $event)" />
-        <app-account-sheets-navigator [accountNumber]="accountNumber$ | async"
+        <do-account-sheets-navigator [accountNumber]="accountNumber$ | async"
             [accountNumbers]="accountNumbers$ | async"
-            (onAccountChanged)="updateQueryParameter('accountNumber', $event)" />
+            (accountChanged)="updateQueryParameter('accountNumber', $event)" />
         <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
             (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
         <tealui-select name="year" [options]="years" [value]="year$ | async"
@@ -27,8 +27,8 @@
 
     <div class="account-row">
         <ng-container *ngIf="!(parmatersMissing$ | async)">
-            <app-account-sheets-title [accountItem]="accountItem$" />
-            <app-account-sheets-summary />
+            <do-account-sheets-title [accountItem]="accountItem$" />
+            <do-account-sheets-summary />
             <tealui-horizontal-select-bar color="ghost" fullWidth="true" [value]="(month$ | async)" [options]="months"
                 (onSelectionChanged)="updateQueryParameter('month', $event)" />
         </ng-container>
@@ -51,12 +51,12 @@
             <!--  -->
             <ng-container
                 *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && !(emtpyData$ | async)">
-                <app-account-sheets-selected-summary [selection]="selection$" />
+                <do-account-sheets-selected-summary [selection]="selection$" />
                 <account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
             </ng-container>
         </div>
         <ng-container *ngIf="!(parmatersMissing$ | async)">
-            <app-account-sheets-footer [limit]="limit$" (onLimitChange)="updateQueryParameter('limit', $event)"
+            <do-account-sheets-footer [limit]="limit$" (onLimitChange)="updateQueryParameter('limit', $event)"
                 [order]="order$" (onOrderChange)="updateQueryParameter('order', $event)" [pageInfo]="pageInfo$" />
         </ng-container>
     </div>

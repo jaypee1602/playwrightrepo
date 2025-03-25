@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { map, Observable, of } from 'rxjs';
-import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy } from './account-sheets.interface';
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
+import { map, Observable } from 'rxjs';
+import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy } from './account-sheets.interface';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
     [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,

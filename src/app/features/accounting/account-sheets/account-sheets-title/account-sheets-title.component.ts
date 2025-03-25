@@ -6,7 +6,7 @@ import { OnInit } from '@angular/core';
 
 @UntilDestroy()
 @Component({
-    selector: 'app-account-sheets-title',
+    selector: 'do-account-sheets-title',
     templateUrl: './account-sheets-title.component.html',
     styleUrls: ['./account-sheets-title.component.scss']
 })

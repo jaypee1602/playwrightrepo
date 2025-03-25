@@ -194,7 +194,6 @@ export class AccountSheetsComponent implements OnInit {
                     return this.service.fetchData(fetchParams)
                 }),
                 catchError((error) => {
-                    console.error(error);
                     return of({
                         error: true,
                     })

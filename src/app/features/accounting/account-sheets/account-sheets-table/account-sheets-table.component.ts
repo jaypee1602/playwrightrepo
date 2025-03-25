@@ -29,7 +29,7 @@ enum JournalEntryPositionType {
     DEBIT = 'DEBIT',
 }
 
-type JournalEntryPosition = {
+interface JournalEntryPosition {
     id: string | number;
     type: JournalEntryPositionType;
     journalEntryId: string | number;
@@ -41,7 +41,7 @@ const positionToLineItem = (entry: JournalEntry, position: JournalEntryPosition,
     return {
         index,
         type,
-        id: entry.id,
+        id: position.id,
         status: entry.status,
         amount: position.amount,
         taxType: entry.taxType,

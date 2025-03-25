@@ -10,7 +10,7 @@ import { defaultParams } from '../default-parameters';
 
 @UntilDestroy()
 @Component({
-    selector: 'app-account-sheets-footer',
+    selector: 'do-account-sheets-footer',
     templateUrl: './account-sheets-footer.component.html',
     styleUrls: ['./account-sheets-footer.component.scss']
 })

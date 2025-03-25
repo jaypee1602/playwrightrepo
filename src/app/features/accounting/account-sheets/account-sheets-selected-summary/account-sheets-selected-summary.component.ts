@@ -1,15 +1,15 @@
 import { Component, HostBinding, Input, OnInit } from '@angular/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, mergeMap, Observable, of, skip, skipWhile, tap } from 'rxjs';
-import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
-import { numberParameter, stringParameter } from '../utils';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, mergeMap, Observable, of, tap } from 'rxjs';
+import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
+import { numberParameter, stringParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
-    selector: 'app-account-sheets-selected-summary',
+    selector: 'do-account-sheets-selected-summary',
     templateUrl: './account-sheets-selected-summary.component.html',
     styleUrls: ['./account-sheets-selected-summary.component.scss']
 })

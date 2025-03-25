@@ -4,7 +4,7 @@ import { AccountItem } from '../account-sheets.interface';
 
 @UntilDestroy()
 @Component({
-    selector: 'app-account-sheets-navigator',
+    selector: 'do-account-sheets-navigator',
     templateUrl: './account-sheets-navigator.component.html',
     styleUrls: ['./account-sheets-navigator.component.scss']
 })
@@ -17,7 +17,7 @@ export class AccountSheetsNavigatorComponent {
     accountNumbers: AccountItem[];
 
     @Output()
-    onAccountChanged = new EventEmitter<number>();
+    accountChanged = new EventEmitter<number>();
 
     protected get canBackward() {
         return !!this.accountNumber;
@@ -29,7 +29,7 @@ export class AccountSheetsNavigatorComponent {
 
     fastbackward(): void {
         const accountsIds = this.accountNumbers;
-        this.onAccountChanged.emit(accountsIds[0].number);
+        this.accountChanged.emit(accountsIds[0].number);
     }
 
     backward(): void {
@@ -37,7 +37,7 @@ export class AccountSheetsNavigatorComponent {
         const accountNumber = this.accountNumber;
         const index = accountsIds.findIndex((item) => item.number === accountNumber);
         const next = Math.max(index - 1, 0);
-        this.onAccountChanged.emit(accountsIds[next].number);
+        this.accountChanged.emit(accountsIds[next].number);
     }
 
     forward(): void {
@@ -45,13 +45,13 @@ export class AccountSheetsNavigatorComponent {
         const accountNumber = this.accountNumber;
         const index = accountsIds.findIndex((item) => item.number === accountNumber);
         const next = Math.min(index + 1, accountsIds.length - 1);
-        this.onAccountChanged.emit(accountsIds[next].number);
+        this.accountChanged.emit(accountsIds[next].number);
     }
 
     fastforward(): void {
         const accountsIds = this.accountNumbers;
         const next = accountsIds.length - 1;
-        this.onAccountChanged.emit(accountsIds[next].number);
+        this.accountChanged.emit(accountsIds[next].number);
     }
 
 }
