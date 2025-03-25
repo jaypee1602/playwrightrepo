@@ -1,8 +1,17 @@
+import { select } from "@ngrx/store";
+
 export const de = {
   messages: {
     nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
   },
+  order: {
+    ascending: "Aufsteigend",
+    descending: "Absteigend",
+    old_to_new: "Älteste > Neuste",
+    new_to_old: "Neuste > Älteste"
+  },
   months: {
+    total: "Gesamt",
     1: 'Januar',
     2: 'Februar',
     3: 'März',
@@ -148,6 +157,7 @@ export const de = {
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
+    accountSheets: 'Kontenblätter',
     buhaReview: 'Buchhaltungsauswertungen',
     bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export',
@@ -562,6 +572,48 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
     },
+    accountSheets: {
+      pageTitle: 'Kontenblätter',
+      parmatersMissing: 'Kein Kontenblatt ausgewählt',
+      empty: 'Keine Buchungen vorhanden',
+      accountSheet: 'Kontenblatt',
+      unit: {
+        unit: 'Einheit',
+        select: 'Einheit auswählen',
+        search: 'Einheit suchen...',
+        notFound: 'Keine Einheit gefunden',
+      },
+      account: {
+        account: 'Konto',
+        select: 'Konto auswählen',
+        search: 'Konto suchen...',
+        notFound: 'Kein Konto gefunden',
+      },
+      table: {
+        status: "Status",
+        amount: "Betrag",
+        taxType: "USt%",
+        vatType: "VSt-Quote",
+        type: "Soll/Haben",
+        contraAccount: "Gegenkonto",
+        title: "Bezeichnung",
+        invoiceNumber: "Rechnungsnr.",
+        documentDate: "Dokumentdatum",
+        serviceDate: "Leistungsdatum",
+        preliminaryVatReturnDate: "UStVA-Dat.",
+        costCenter1Id: "Kost1",
+        costCenter2Id: "Kost2"
+      },
+      debit_credit: {
+        CREDIT: "Soll",
+        DEBIT: "Haben"
+      },
+      status: {
+        CREATED: "Zu prüfen",
+        REVIEWED: "Exportiert",
+        EXPORTED: "Exportiert",
+      }
+    },
     importDatev: {
       pageTitle: 'Import',
       mappingsLabel: 'Mapping auswählen',
@@ -929,6 +981,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
       documentDate: 'Dokumentdatum',
+      invoiceDate: 'Dokumentdatum',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Wiederkehrende Buchung entfernen',
@@ -1192,10 +1245,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     speedFlow: {
-      approveNotificationPayed:
-        'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Prüfungsseite</u> freigeben.',
-      approveNotificationUnPayed:
-        'Sie können die Rechnungsumsätze jetzt oder später auf der <u>Überweisungsseite</u> überweisen.',
+      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href="./bank-accounting/not-matched">Prüfungsseite</a> freigeben.',
+      approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href ="./bank-accounting/pay-info-unit">Überweisungsseite</a> überweisen.',
       expertMode: 'Zum Expertenmodus wechseln',
       assignedDocument: 'Dokument zuordnen',
       step1Description:

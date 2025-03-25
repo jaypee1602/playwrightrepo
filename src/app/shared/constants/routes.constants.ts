@@ -17,6 +17,7 @@ export const routesList = {
   transactions: 'transactions',
   manualBooking: 'manual-booking',
   accounting: 'accounting',
+  accountSheets: 'account-sheets',
   matching: 'matching',
   usersRights: 'users-rights',
   usersRoles: 'users-roles',

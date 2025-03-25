@@ -8,6 +8,7 @@ import { JournalEntriesExportComponent } from './journal-entries-export/journal-
 import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
+import { AccountSheetsComponent } from './account-sheets/account-sheets.component';
 
 const routes: Routes = [
   {
@@ -28,6 +29,11 @@ const routes: Routes = [
         path: routesList.susa,
         pathMatch: 'full',
         redirectTo: `${routesList.susa}/${routesList.susa}`,
+      },
+      {
+        path: routesList.accountSheets,
+        component: AccountSheetsComponent,
+        data: { titleKey: 'navigation.accountSheets' },
       },
       {
         path: routesList.bookingsReview,
@@ -56,4 +62,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class AccountingRoutingModule {}
+export class AccountingRoutingModule { }

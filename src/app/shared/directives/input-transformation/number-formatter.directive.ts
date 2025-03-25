@@ -21,7 +21,9 @@ export class NumberFormatterDirective implements OnInit, OnChanges {
 
   public asyncValue = input<number>(null);
 
-  public asyncInit: boolean = false;
+  public allowNegative= input<boolean>(true);
+
+  public asyncInit = false;
 
   constructor(
     private el: ElementRef<HTMLInputElement>,
@@ -53,7 +55,7 @@ export class NumberFormatterDirective implements OnInit, OnChanges {
   @HostListener('input', ['$event'])
   onInput(event: Event) {
     const valueInput = event.target as HTMLInputElement;
-    const rawValue = valueInput.value;
+    const rawValue = this.allowNegative() ? valueInput.value : valueInput.value.replace("-", "");
     const cursorPosition = valueInput.selectionStart;
     const formattedValue = this.formatCurrency(rawValue, false);
 

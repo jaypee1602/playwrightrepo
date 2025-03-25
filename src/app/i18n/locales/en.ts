@@ -1176,9 +1176,8 @@ finances, and accounting straight away.`,
       },
     },
     speedFlow: {
-      approveNotificationPayed: 'You can allocate the invoice now or later in <u>bank accounting.</u>',
-      approveNotificationUnPayed:
-        'You can match this invoice to a transaction now or do it later in <u>bank accounting.</u>',
+      approveNotificationPayed: 'You can match this invoice to a transaction now or do it later in <a href="./bank-accounting/not-matched">bank accounting.</a>',
+      approveNotificationUnPayed: 'You can pay the invoice now or later on the <a href ="./bank-accounting/pay-info-unit">payment page.</a>',
       expertMode: 'Switch to expert mode',
       assignedDocument: 'Assign the document to a unit',
       step1Description:
