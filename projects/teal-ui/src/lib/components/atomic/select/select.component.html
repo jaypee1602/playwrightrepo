@@ -1,14 +1,19 @@
-<button (click)="toggle()">
-    <span class="text">{{ text }}</span>
+<button (click)="open($event)" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria">
+    <input #searchInput id="search-input" type="text" role="combobox" [class]="inputClasses()"
+        [attr.readonly]="_inputReadonly" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria"
+        [placeholder]="text" (input)="handleSearch($event)" [value]="searchTerm" aria-autocomplete="list"
+        aria-controls="search-results" aria-expanded="false" />
     <ng-icon class="icon" name="matKeyboardArrowDown" />
 </button>
 
 <label *ngIf="label && !ghost" class="label">{{ label }}</label>
 
-<ul *ngIf="isDropdownVisible" class="dropdown">
-    <li *ngFor="let option of options" [class]="itemClasses(option)" [attr.active]="active(option)"
+<ul *ngIf="isDropdownVisible" class="dropdown" id="search-results" role="listbox">
+    <li *ngFor="let option of filteredOptions" [class]="itemClasses(option)" [attr.active]="active(option)"
         (click)="toggleOption(option)">
         <span class="highlight" [style]="highlightStyle(option)"></span>
-        <span>{{ option.label }}</span>
+        <span class="option-label">{{ option.label }}</span>
+        <span>{{ option.text }}</span>
     </li>
+    <li *ngIf="_noSearchResults" [class]="itemClassesEmpty()">{{ searchNoEntries }}</li>
 </ul>

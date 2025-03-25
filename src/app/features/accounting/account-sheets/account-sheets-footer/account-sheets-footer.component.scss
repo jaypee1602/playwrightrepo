@@ -1,0 +1,15 @@
+:host {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-direction: row;
+    align-items: center;
+
+    > div {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+}

@@ -1,7 +1,6 @@
-import { Component, ElementRef, EventEmitter, HostBinding, HostListener, inject, Input, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostBinding, HostListener, inject, Input, Output, ViewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
-
 import { CommonModule } from '@angular/common';
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
@@ -20,10 +19,18 @@ const select = cva(["tealui-select"], {
       up: "up",
       down: "down",
     },
+    searchable: {
+      false: null,
+      true: ["searchable"],
+    },
     ghost: {
       false: null,
       true: ["ghost"],
     },
+    dropdownVisible: {
+      false: null,
+      true: ["dropdown-visible"],
+    }
   },
   defaultVariants: {
     color: "primary",
@@ -45,19 +52,31 @@ const selectItem = cva(["tealui-select-item"], {
     hasHighlight: {
       false: null,
       true: "has-highlight"
+    },
+    hasLabel: {
+      false: null,
+      true: "has-label"
     }
   },
   defaultVariants: {
     selected: false,
     disabled: false,
+    hasHighlight: false,
+    hasLabel: false
   },
+});
+
+const input = cva(["tealui-select-input"], {
+  variants: {},
+  defaultVariants: {},
 });
 
 export type SelectProps = VariantProps<typeof select>;
 
 export type TealUISelectOption = {
   value: string;
-  label: string;
+  text: string;
+  label?: string;
   disabled?: boolean;
   highlightColor?: string;
 }
@@ -77,6 +96,31 @@ export class TealUISelectComponent {
   isDropdownVisible = false;
   selected: TealUISelectOption["value"][] = [];
   values: TealUISelectOption["value"][] = [];
+  searchTerm: string = '';
+
+  @ViewChild('searchInput', { static: false })
+  protected searchInput: ElementRef<HTMLInputElement>;
+
+  /**
+   * Enables the search input.
+   * @default false
+   */
+  @Input()
+  searchable: boolean = false;
+
+  /**
+   * The search placeholder.
+   * @default "Search..."
+   */
+  @Input()
+  searchPlaceholder: string = "Search...";
+
+  /**
+   * The message displayed when no entries are found.
+   * @default "No entries found"
+   */
+  @Input()
+  searchNoEntries: string = "No entries found";
 
   /**
     * The color of the select.
@@ -139,12 +183,12 @@ export class TealUISelectComponent {
   /**
    * Displays only the the cutted text instead of the selected options.
    * @example
-   * cut: items => items.map(item => item.label).join(', ');
+   * cut: items => items.map(item => item.text).join(', ');
    * @example
-   * cut: items => items.length > 1 ? items.length + ' selected' : items[0].label;
+   * cut: items => items.length > 1 ? items.length + ' selected' : items[0].text;
    */
   @Input()
-  cut: (items: TealUISelectOption[]) => string = items => items.map(item => item.label).join(', ');
+  cut: (items: TealUISelectOption[]) => string = items => items.map(item => item.text).join(', ');
 
   /**
    * Disables the select
@@ -173,6 +217,8 @@ export class TealUISelectComponent {
         disabled: this.disabled,
         direction: this.direction,
         ghost: this.ghost,
+        searchable: this.searchable,
+        dropdownVisible: this.isDropdownVisible
       }),
       this.class ?? ""
     ].join(" ");
@@ -182,7 +228,22 @@ export class TealUISelectComponent {
     return selectItem({
       selected: this.active(item),
       disabled: item.disabled,
-      hasHighlight: !!item.highlightColor
+      hasHighlight: !!item.highlightColor,
+      hasLabel: !!item.label
+    });
+  }
+
+  protected itemClassesEmpty() {
+    return selectItem({
+      selected: false,
+      disabled: true,
+      hasHighlight: false
+    });
+  }
+
+  protected inputClasses() {
+    return input({
+
     });
   }
 
@@ -213,12 +274,14 @@ export class TealUISelectComponent {
   /**
    * Toggles the dropdown.
    */
-  protected toggle() {
+  protected toggle(e: MouseEvent) {
+    e.stopPropagation();
+
     if (!this.disabled) {
       if (this.isDropdownVisible) {
         this.close()
       } else {
-        this.open()
+        this.open(e)
       }
     }
   }
@@ -228,6 +291,9 @@ export class TealUISelectComponent {
    */
   protected close() {
     this.isDropdownVisible = false;
+
+    // clean search
+    this.searchTerm = '';
 
     // Emit the selection change if the selection has changed
     const isEnabled = !this.disabled;
@@ -242,29 +308,70 @@ export class TealUISelectComponent {
   /**
    * Opens the dropdown.
    */
-  protected open() {
+  protected open(e: MouseEvent) {
+    e.stopPropagation();
+
+    if (this.disabled === true) {
+      return;
+    }
+
     this.isDropdownVisible = true;
 
-    // // detect the direction of the dropdown and adjust the position
-    // setTimeout(() => {
-    //   const dropdown = this.elementRef.nativeElement.querySelector('.dropdown');
-    //   if (dropdown) {
-    //     const rect = dropdown.getBoundingClientRect();
-    //     const top = rect.top;
-    //     const bottom = window.innerHeight - rect.bottom;
-    //     const isUp = top > bottom;
-    //     this.direction = isUp ? "up" : "down";
-    //   }
-    // }, 0);
+    if (this.searchable) {
+      setTimeout(() => {
+        this.searchInput?.nativeElement.focus();
+      });
+    }
   }
 
   /**
    * Gets the text to display in the select.
    */
   protected get text() {
-    const selectedOptions = (this.options ?? []).filter(option => this.selected.includes(option.value))
-    const _text = selectedOptions.map(option => option.label).join(', ')
-    return !_text || _text.length === 0 ? this.placeholder : _text
+    // | Searchable | Open | Search Term Empty | Options selected | Value                       |
+    // |------------|------|-------------------|------------------|-----------------------------|
+    // | Yes        | Yes  | Yes               | *                | this.searchablePlaceholder      |
+    // | Yes        | Yes  | No                | *                | this.searchableTerm             |
+    // | Yes        | No   | *                 | No               | this.placeholder            |
+    // | No         | Yes  | *                 | No               | this.placeholder            |
+    // | No         | No   | *                 | No               | this.placeholder            |
+    // | Yes        | No   | *                 | Yes              | this.selectedOptionsString  |
+    // | No         | *    | *                 | Yes              | this.selectedOptionsString  |
+    // | No         | *    | *                 | Yes              | this.selectedOptionsString  |
+
+    if (this.searchable && this.isDropdownVisible) {
+      const hasSearchTerm = this.searchTerm && this.searchTerm.trim().length > 0;
+      return hasSearchTerm ? this.searchTerm : this.searchPlaceholder;
+    }
+
+    if (this.selectedOptions?.length > 0) {
+      return this.selectedOptionsString;
+    }
+
+    return this.placeholder ?? "";
+
+
+
+
+    // const selectedOptions = (this.options ?? []).filter(option => this.selected.includes(option.value))
+    // const _text = selectedOptions.map(option => option.text).join(', ')
+    // return !_text || _text.length === 0 ? this.placeholder : _text
+  }
+
+  protected get selectedOptions() {
+    if (!this.selected || !this.options || this.options.length === 0) {
+      return [];
+    }
+
+    return this.options.filter(option => this.selected.includes(option.value));
+  }
+
+  /**
+   * Gets the selected options as a string unsing the cut function.
+   * @returns {string} The selected options as a string.
+   */
+  protected get selectedOptionsString() {
+    return this.cut(this.selectedOptions);
   }
 
   /**
@@ -272,6 +379,10 @@ export class TealUISelectComponent {
    * @param option {TealUISelectOption} The option to toggle.
    */
   protected toggleOption(option: TealUISelectOption) {
+    if (option.disabled) {
+      return;
+    }
+
     if (this.multiple) {
       if (this.selected.includes(option.value)) {
         this.selected = this.selected.filter(v => v !== option.value)
@@ -284,4 +395,50 @@ export class TealUISelectComponent {
     }
   }
 
+  /**
+   * Filters the options based on the search term.
+   */
+  protected get filteredOptions() {
+    if (!this.searchTerm) {
+      return this.options;
+    }
+
+    return this.options.filter(option =>
+      `${option.text} ${option.label}`.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
+  /**
+   * Handles the search input change.
+   * @param event {Event} The input event.
+   */
+  protected handleSearch(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.searchTerm = target.value;
+  }
+
+  /**
+* Returns the disabled attribute value if the button is disabled.
+* @returns {boolean} `true` if the button is disabled; otherwise, `null`.
+*/
+  protected get _disabledAria() {
+    return this.disabled ? true : null;
+  }
+
+  /**
+   * Returns the disabled attribute value if the button is disabled.
+   * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
+   */
+  protected get _disabledAttribute() {
+    return this.disabled ? true : null;
+  }
+
+  protected get _noSearchResults() {
+    return (this.filteredOptions ?? []).length === 0;
+  }
+
+  protected get _inputReadonly() {
+    console.log(this.searchable !== true || this.disabled)
+    return this.searchable !== true || this.disabled ? true : null;
+  }
 }
