@@ -8,12 +8,21 @@
 
 <label *ngIf="label && !ghost" class="label">{{ label }}</label>
 
-<ul *ngIf="isDropdownVisible" class="dropdown" id="search-results" role="listbox">
-    <li *ngFor="let option of filteredOptions" [class]="itemClasses(option)" [attr.active]="active(option)"
-        (click)="toggleOption(option)">
-        <span class="highlight" [style]="highlightStyle(option)"></span>
-        <span class="option-label">{{ option.label }}</span>
-        <span>{{ option.text }}</span>
-    </li>
-    <li *ngIf="_noSearchResults" [class]="itemClassesEmpty()">{{ searchNoEntries }}</li>
+<ul #dropdown *ngIf="isDropdownVisible" class="dropdown" id="search-results" role="listbox">
+    <ng-container *ngIf="loading">
+        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+    </ng-container>
+    <ng-container *ngIf="!loading">
+        <li *ngFor="let option of filteredOptions" [class]="itemClasses(option)" [attr.active]="active(option)"
+            (click)="toggleOption(option)">
+            <span class="highlight" [style]="highlightStyle(option)"></span>
+            <span class="option-label">{{ option.label }}</span>
+            <span>{{ option.text }}</span>
+        </li>
+        <li *ngIf="_noSearchResults" [class]="itemClassesEmpty()">{{ searchNoEntries }}</li>
+    </ng-container>
 </ul>

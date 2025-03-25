@@ -1,24 +1,24 @@
-import { PageOrder } from "@app/shared/grapql/graphql-types/general.type.type";
-import { PageChangedEvent } from "@teal-ui";
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { PageChangedEvent } from '@teal-ui';
 
 export enum AccountingSheetHeadDateType {
-    "USTVA_DATE" = "USTVA_DATE",
-    "BOOKING_DATE" = "BOOKING_DATE",
-    "SERVICE_DATE" = "SERVICE_DATE",
-    "INVOICE_DATE" = "INVOICE_DATE",
+    'USTVA_DATE' = 'USTVA_DATE',
+    'BOOKING_DATE' = 'BOOKING_DATE',
+    'SERVICE_DATE' = 'SERVICE_DATE',
+    'INVOICE_DATE' = 'INVOICE_DATE',
 }
 
 export enum JournalEntryOrderBy {
-    "ID" = "ID",
-    "USTVA_DATE" = "USTVA_DATE",
-    "SERVICE_DATE" = "SERVICE_DATE",
-    "BOOKING_DATE" = "BOOKING_DATE",
-    "DOCUMENT_DATE" = "DOCUMENT_DATE",
+    'ID' = 'ID',
+    'USTVA_DATE' = 'USTVA_DATE',
+    'SERVICE_DATE' = 'SERVICE_DATE',
+    'BOOKING_DATE' = 'BOOKING_DATE',
+    'DOCUMENT_DATE' = 'DOCUMENT_DATE',
 }
 
 export type AccountSheetParams = {
     unitId: number;
-    accountId: number;
+    accountNumber: number;
     year: number;
     month: number;
     limit: number;
@@ -26,7 +26,7 @@ export type AccountSheetParams = {
     order: PageOrder;
 } & PageChangedEvent;
 
-export type AccountSheetSummeryParams = Pick<AccountSheetParams, 'unitId' | 'accountId' | 'orderBy' | 'year' | 'month'> & {
+export type AccountSheetSummeryParams = Pick<AccountSheetParams, 'unitId' | 'accountNumber' | 'orderBy' | 'year' | 'month'> & {
     journalEntryPositionIds: string[];
 };
 
@@ -38,7 +38,7 @@ export interface AccountSheetSummery {
 }
 
 export interface AccountItem {
-    value: string;
+    // value: number;
     number: number;
     name: string;
     label: string;

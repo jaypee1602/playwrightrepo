@@ -3,20 +3,22 @@
 </div>
 <div class="column-body">
     <div class="filter-row">
-        <tealui-select class="flex" name="unitId" searchable="true"
+        <tealui-select class="flex" name="unitId" [searchable]="true"
             [label]="'views.accountSheets.unit.unit' | translate"
             [placeholder]="'views.accountSheets.unit.select' | translate"
             [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
             [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="unitIds$ | async"
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
-        <tealui-select class="flex-2" searchable="true" name="accountId"
+        <tealui-select class="flex-2" [searchable]="true" name="accountNumber"
             [label]="'views.accountSheets.account.account' | translate"
             [placeholder]="'views.accountSheets.account.select' | translate"
             [searchPlaceholder]="'views.accountSheets.account.search' | translate"
-            [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountIds$ | async"
-            [value]="accountId$ | async" (onSelectionChanged)="updateQueryParameter('accountId', $event)" />
-        <app-account-sheets-navigator [accountId]="accountId$ | async" [accountIds]="accountIds$ | async"
-            (onAccountChanged)="updateQueryParameter('accountId', $event)" />
+            [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountNumbers$ | async"
+            [loading]="loadingAccounts$ | async" [value]="accountNumber$ | async"
+            (onSelectionChanged)="updateQueryParameter('accountNumber', $event)" />
+        <app-account-sheets-navigator [accountNumber]="accountNumber$ | async"
+            [accountNumbers]="accountNumbers$ | async"
+            (onAccountChanged)="updateQueryParameter('accountNumber', $event)" />
         <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
             (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
         <tealui-select name="year" [options]="years" [value]="year$ | async"

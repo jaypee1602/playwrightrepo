@@ -4,24 +4,24 @@ import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryPar
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
-    [JournalEntryOrderBy["ID"]]: AccountingSheetHeadDateType.BOOKING_DATE,
-    [JournalEntryOrderBy["USTVA_DATE"]]: AccountingSheetHeadDateType.USTVA_DATE,
-    [JournalEntryOrderBy["SERVICE_DATE"]]: AccountingSheetHeadDateType.SERVICE_DATE,
-    [JournalEntryOrderBy["BOOKING_DATE"]]: AccountingSheetHeadDateType.BOOKING_DATE,
-    [JournalEntryOrderBy["DOCUMENT_DATE"]]: AccountingSheetHeadDateType.INVOICE_DATE,
+    [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,
+    [JournalEntryOrderBy['USTVA_DATE']]: AccountingSheetHeadDateType.USTVA_DATE,
+    [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.SERVICE_DATE,
+    [JournalEntryOrderBy['BOOKING_DATE']]: AccountingSheetHeadDateType.BOOKING_DATE,
+    [JournalEntryOrderBy['DOCUMENT_DATE']]: AccountingSheetHeadDateType.INVOICE_DATE,
 }
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
     if (!year || !month) return undefined;
 
-    const _month = month.toString().padStart(2, "0");
+    const _month = month.toString().padStart(2, '0');
     const _year = year.toString();
 
     return `${_year}-${_month}`;
 }
 
 const dataQuery: TypedDocumentNode = gql`
- query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputAccountId: ID) {
+ query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
         journalEntries(searchInput: $searchInput) {
             pageInfo {
                 hasNextPage
@@ -43,7 +43,7 @@ const dataQuery: TypedDocumentNode = gql`
                     preliminaryVatReturnDate
                     taxType
                     vatType
-                    contraAccount(accountId: $contraAccountInputAccountId) {
+                    contraAccount(accountNumber: $contraAccountInputaccountNumber) {
                         name
                     }
                     creditPositions {
@@ -98,10 +98,10 @@ export class AccountSheetsService {
                 query: dataQuery,
                 fetchPolicy: 'no-cache',
                 variables: {
-                    contraAccountInputAccountId: params.accountId,
+                    contraAccountInputaccountNumber: params.accountNumber,
                     searchInput: {
                         unitId: params.unitId,
-                        accountId: params.accountId,
+                        accountNumber: params.accountNumber,
                         year: params.year ? params.year : undefined,
                         yearMonth: buildYearMonth(params.year, params.month),
                         orderBy: params.orderBy,
@@ -145,7 +145,7 @@ export class AccountSheetsService {
                 variables: {
                     input: {
                         unitId: params.unitId,
-                        accountId: params.accountId,
+                        accountNumber: params.accountNumber,
                         dateType: DateTypeMap[params.orderBy],
                         year: params.year ? params.year : undefined,
                         month: params.month ? params.month : undefined,

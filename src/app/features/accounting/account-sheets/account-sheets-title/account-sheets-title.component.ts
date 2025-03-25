@@ -21,7 +21,7 @@ export class AccountSheetsTitleComponent implements OnInit {
         this.accountNumber$ = this.accountItem.pipe(
             untilDestroyed(this),
             map((account) => {
-                return account?.number.toString().padStart(4, "0");
+                return account?.number.toString().padStart(4, '0');
             })
         );
 

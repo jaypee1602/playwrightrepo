@@ -1,16 +1,17 @@
-import { Component, OnInit } from "@angular/core";
-import { PageInfo } from "@app/shared/grapql/graphql-types";
-import { Account, JournalEntry } from "@app/shared/models";
+import { Component, OnInit } from '@angular/core';
+import { PageInfo } from '@app/shared/grapql/graphql-types';
+import { Account, JournalEntry } from '@app/shared/models';
 import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
-import { RefObjectService } from "@app/shared/services/local";
-import { QueryParameterService } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
-import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
-import { TranslateService } from "@ngx-translate/core";
-import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, mergeMap, Observable, of, skipWhile, tap } from "rxjs";
-import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from "./account-sheets.interface";
-import { AccountSheetsService } from "./account-sheets.service";
-import { defaultParams } from "./default-parameters";
-import { numberParameter, stringParameter } from "./utils";
+import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateService } from '@ngx-translate/core';
+import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, mergeMap, Observable, of, skipWhile, tap } from 'rxjs';
+import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from './account-sheets.interface';
+import { AccountSheetsService } from './account-sheets.service';
+import { defaultParams } from './default-parameters';
+import { numberParameter, stringParameter } from './utils';
+import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 
 @UntilDestroy()
 @Component({
@@ -46,8 +47,10 @@ export class AccountSheetsComponent implements OnInit {
         private bookingAccountService: BookingAccountService,
         private service: AccountSheetsService,
         private queryParameter: QueryParameterService<AccountSheetParams>,
-        private translate: TranslateService
-    ) { }
+        private translate: TranslateService,
+        private storeService: LocalStoreService,
+    ) {
+    }
 
     parmatersMissing$ = new BehaviorSubject(true);
 
@@ -59,43 +62,53 @@ export class AccountSheetsComponent implements OnInit {
             debounceTime(120),
         );
 
+    loadingAccounts$ = new BehaviorSubject<boolean>(false);
+
     error$ = new BehaviorSubject<Error | false>(false);
     hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
-    errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ""; } else { return (e as Error).message ?? "Error" } }));
+    errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ''; } else { return (e as Error).message ?? 'Error' } }));
 
     data$ = new BehaviorSubject<JournalEntry[]>(null);
     pageInfo$ = new BehaviorSubject<PageInfo>(null);
 
     selection$ = new BehaviorSubject<(string | number)[]>([]);
 
-    accountId$ = this.queryParameter.listen("accountId").pipe(untilDestroyed(this), map(value => value.accountId));
-    unitId$ = this.queryParameter.listen("unitId").pipe(untilDestroyed(this), map(value => value.unitId));
-    orderBy$ = this.queryParameter.listen("orderBy").pipe(untilDestroyed(this), map(value => value.orderBy ?? defaultParams.orderBy));
-    year$ = this.queryParameter.listen("year").pipe(untilDestroyed(this), map(value => Number(value.year ?? defaultParams.year)));
-    month$ = this.queryParameter.listen("month").pipe(untilDestroyed(this), map(value => Number(value.month ?? defaultParams.month)));
+    accountNumber$ = this.queryParameter.listen('accountNumber').pipe(untilDestroyed(this), map(value => numberParameter(value.accountNumber)));
+    unitId$ = this.queryParameter.listen('unitId').pipe(untilDestroyed(this), map(value => numberParameter(value.unitId)));
+    orderBy$ = this.queryParameter.listen('orderBy').pipe(untilDestroyed(this), map(value => stringParameter(value.orderBy, defaultParams.orderBy)));
+    year$ = this.queryParameter.listen('year').pipe(untilDestroyed(this), map(value => numberParameter(value.year, defaultParams.year)));
+    month$ = this.queryParameter.listen('month').pipe(untilDestroyed(this), map(value => numberParameter(value.month, defaultParams.month)));
 
     emtpyData$ = this.data$.pipe(map(value => !value || value.length === 0));
 
     unitIds$ = new BehaviorSubject<any>(null);
-    accountIds$ = new BehaviorSubject<AccountItem[]>(null);
+    accountNumbers$ = new BehaviorSubject<AccountItem[]>(null);
 
     // prepare all account items
-    accountItem$ = combineLatest([this.accountId$, this.accountIds$])
+    accountItem$ = combineLatest([this.accountNumber$, this.accountNumbers$])
         .pipe(
             untilDestroyed(this),
             distinctUntilChanged(),
-            map(([accountId, accountIds]) => {
-                if (!accountId || !accountIds) {
+            map(([accountNumber, accountNumbers]) => {
+                if (!accountNumber || !accountNumbers) {
                     return null;
                 }
 
-                const accounts = accountIds ?? [];
-                const account = accounts.find((item) => item.value === accountId.toString());
+                const accounts = accountNumbers ?? [];
+
+                const account = accounts.find((item) => item.number === accountNumber);
                 return account;
             })
         );
 
     ngOnInit(): void {
+
+        // set unitid to last used when no unitid is provided by query params
+        const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
+        if (!this.queryParameter.getParam('unitId') && lastUsedUnitId) {
+            this.queryParameter.setParam('unitId', lastUsedUnitId)
+        }
+
         // load all units
         this.refObjectService.refObjects$
             .pipe(
@@ -104,7 +117,7 @@ export class AccountSheetsComponent implements OnInit {
             )
             .subscribe((refObjects) => {
                 const items = refObjects.map((refObject) => ({
-                    value: refObject.id.toString(),
+                    value: refObject.id,
                     text: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
                 }));
                 this.unitIds$.next(items);
@@ -115,26 +128,29 @@ export class AccountSheetsComponent implements OnInit {
         this.unitId$
             .pipe(
                 untilDestroyed(this),
+                tap(() => this.loadingAccounts$.next(true)), // always set loading to true
                 map((id) => Number(id)),
                 skipWhile((id) => !id || isNaN(id)),
                 distinctUntilChanged(),
                 mergeMap((id) => this.bookingAccountService.getAccountsForUnit(id)),
-                map((accounts) => accounts.filter((item) => item.isBookable)),
             ).subscribe((accounts) => {
 
                 const items = accounts.map((account) => ({
-                    value: account.id.toString(),
+                    value: account.number,
                     number: account.number,
                     name: account.name,
-                    label: account.number.toString().padStart(4, "0"),
+                    label: account.number.toString().padStart(4, '0'),
                     text: account.name
                 }));
-                this.accountIds$.next(items);
+
+                this.accountNumbers$.next(items);
+
+                this.loadingAccounts$.next(false);
             });
 
         // load data when one of the query paramters changed
         this.queryParameter
-            .listen("unitId", "accountId", "cursor", "pageType", "limit", "orderBy", "order", "year", "month")
+            .listen('unitId', 'accountNumber', 'cursor', 'pageType', 'limit', 'orderBy', 'order', 'year', 'month')
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
@@ -142,7 +158,7 @@ export class AccountSheetsComponent implements OnInit {
                 tap(() => this.error$.next(false)), // always set paramtersMissing to false
                 map((params) => {
                     const unitId = numberParameter(params.unitId);
-                    const accountId = numberParameter(params.accountId);
+                    const accountNumber = numberParameter(params.accountNumber);
                     const year = numberParameter(params.year, defaultParams.year);
                     const month = numberParameter(params.month, defaultParams.month);
                     const cursor = stringParameter(params.cursor, defaultParams.cursor);
@@ -150,12 +166,12 @@ export class AccountSheetsComponent implements OnInit {
                     const limit = numberParameter(params.limit, defaultParams.limit);
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     const order = stringParameter(params.order, defaultParams.order);
-                    return { unitId, accountId, year, month, cursor, pageType, limit, orderBy, order };
+                    return { unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order };
                 }),
-                mergeMap(({ unitId, accountId, year, month, cursor, limit, pageType, orderBy, order }) => {
+                mergeMap(({ unitId, accountNumber, year, month, cursor, limit, pageType, orderBy, order }) => {
 
                     // only fetch data if unit and sheet are set
-                    const paramtersMissing = !unitId || !accountId;
+                    const paramtersMissing = !unitId || !accountNumber;
                     if (paramtersMissing) {
                         return of({
                             paramtersMissing: true,
@@ -165,7 +181,7 @@ export class AccountSheetsComponent implements OnInit {
 
                     const fetchParams = {
                         unitId,
-                        accountId,
+                        accountNumber,
                         cursor,
                         pageType,
                         limit,
@@ -209,7 +225,7 @@ export class AccountSheetsComponent implements OnInit {
 
     // this is do-accounts-select 
     selectAccount(account: Account) {
-        this.updateQueryParameter("accountId", account.value);
+        this.updateQueryParameter('accountNumber', account.value);
     }
 
     // updates an query paramter in the url
@@ -221,10 +237,10 @@ export class AccountSheetsComponent implements OnInit {
         }
 
         // reset page if one of the following parameters is changed
-        if (["unitId", "accountId", "limit", "year", "month", "orderBy", "order"].includes(key)) {
+        if (['unitId', 'accountNumber', 'limit', 'year', 'month', 'orderBy', 'order'].includes(key)) {
             // jump to first page
-            q["cursor"] = null;
-            q["pageType"] = null;
+            q['cursor'] = null;
+            q['pageType'] = null;
 
             // clear selection
             this.selection$.next([]);

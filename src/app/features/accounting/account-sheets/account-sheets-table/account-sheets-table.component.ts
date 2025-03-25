@@ -25,15 +25,15 @@ export interface LineItem {
 }
 
 enum JournalEntryPositionType {
-    CREDIT = "CREDIT",
-    DEBIT = "DEBIT",
+    CREDIT = 'CREDIT',
+    DEBIT = 'DEBIT',
 }
 
 type JournalEntryPosition = {
     id: string | number;
     type: JournalEntryPositionType;
     journalEntryId: string | number;
-    bookingAccountId: string | number;
+    bookingaccountNumber: string | number;
     amount: number;
 }
 
@@ -78,19 +78,19 @@ export class AccountSheetsTableComponent {
 
     displayedColumns: string[] = [
         'select',
-        "status",
-        "amount",
-        "taxType",
-        "vatType",
-        "type",
-        "contraAccount",
-        "title",
-        "invoiceNumber",
-        "documentDate",
-        "serviceDate",
-        "preliminaryVatReturnDate",
-        "costCenter1Id",
-        "costCenter2Id",
+        'status',
+        'amount',
+        'taxType',
+        'vatType',
+        'type',
+        'contraAccount',
+        'title',
+        'invoiceNumber',
+        'documentDate',
+        'serviceDate',
+        'preliminaryVatReturnDate',
+        'costCenter1Id',
+        'costCenter2Id',
     ];
 
     selection = new SelectionModel<LineItem>(true, []);

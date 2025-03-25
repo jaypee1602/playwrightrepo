@@ -13,7 +13,7 @@ export class AccountSheetsStatusComponent {
     @Input()
     status: string;
 
-    @HostBinding("class")
+    @HostBinding('class')
     protected get classes() {
         return this.status.toLocaleLowerCase();
     }

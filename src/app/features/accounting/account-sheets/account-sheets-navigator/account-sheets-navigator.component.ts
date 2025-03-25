@@ -11,47 +11,47 @@ import { AccountItem } from '../account-sheets.interface';
 export class AccountSheetsNavigatorComponent {
 
     @Input()
-    accountId: string;
+    accountNumber: number;
 
     @Input()
-    accountIds: AccountItem[];
+    accountNumbers: AccountItem[];
 
     @Output()
-    onAccountChanged = new EventEmitter<string>();
+    onAccountChanged = new EventEmitter<number>();
 
     protected get canBackward() {
-        return !!this.accountId;
+        return !!this.accountNumber;
     }
 
     protected get canForward() {
-        return !!this.accountId;
+        return !!this.accountNumber;
     }
 
     fastbackward(): void {
-        const accountsIds = this.accountIds;
-        this.onAccountChanged.emit(accountsIds[0].value);
+        const accountsIds = this.accountNumbers;
+        this.onAccountChanged.emit(accountsIds[0].number);
     }
 
     backward(): void {
-        const accountsIds = this.accountIds;
-        const accountId = this.accountId;
-        const index = accountsIds.findIndex((item) => item.value === accountId);
+        const accountsIds = this.accountNumbers;
+        const accountNumber = this.accountNumber;
+        const index = accountsIds.findIndex((item) => item.number === accountNumber);
         const next = Math.max(index - 1, 0);
-        this.onAccountChanged.emit(accountsIds[next].value);
+        this.onAccountChanged.emit(accountsIds[next].number);
     }
 
     forward(): void {
-        const accountsIds = this.accountIds;
-        const accountId = this.accountId;
-        const index = accountsIds.findIndex((item) => item.value === accountId);
+        const accountsIds = this.accountNumbers;
+        const accountNumber = this.accountNumber;
+        const index = accountsIds.findIndex((item) => item.number === accountNumber);
         const next = Math.min(index + 1, accountsIds.length - 1);
-        this.onAccountChanged.emit(accountsIds[next].value);
+        this.onAccountChanged.emit(accountsIds[next].number);
     }
 
     fastforward(): void {
-        const accountsIds = this.accountIds;
+        const accountsIds = this.accountNumbers;
         const next = accountsIds.length - 1;
-        this.onAccountChanged.emit(accountsIds[next].value);
+        this.onAccountChanged.emit(accountsIds[next].number);
     }
 
 }

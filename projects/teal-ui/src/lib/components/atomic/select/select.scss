@@ -51,8 +51,8 @@
   @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
   @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
 
-  min-width: 13rem;
-  max-width: 13rem;
+  // min-width: 13rem;
+  // max-width: 13rem;
 
   button {
 
@@ -251,7 +251,7 @@
       display: flex;
       justify-content: start;
       align-items: center;
-      gap: 0.5rem;
+      gap: 1rem;
 
       list-style: none;
       padding: 0.625rem 1rem;
@@ -269,6 +269,10 @@
       border-radius: variables.$rounded;
 
       background: #FFFFFF;
+
+      tealui-skeleton {
+        width: 100%;
+      }
 
       &.disabled,
       &:disabled,
@@ -308,7 +312,7 @@
 
   &.down .dropdown {
     top: 0;
-    margin: 2.5rem 0 0 0;
+    margin: 3rem 0 0 0;
   }
 
   &.up .dropdown {

@@ -3,6 +3,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 import { CommonModule } from '@angular/common';
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
+import { TealUISkeletonComponent } from '../skeleton/skeleton.component';
 
 const select = cva(["tealui-select"], {
   variants: {
@@ -86,7 +87,7 @@ export type TealUISelectOption = {
   standalone: true,
   templateUrl: './select.component.html',
   styleUrls: ['./select.scss'],
-  imports: [CommonModule, NgIcon],
+  imports: [CommonModule, NgIcon, TealUISkeletonComponent],
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class TealUISelectComponent {
@@ -100,6 +101,9 @@ export class TealUISelectComponent {
 
   @ViewChild('searchInput', { static: false })
   protected searchInput: ElementRef<HTMLInputElement>;
+
+  @ViewChild('dropdown', { static: false })
+  protected dropdown: ElementRef<HTMLUListElement>;
 
   /**
    * Enables the search input.
@@ -206,6 +210,9 @@ export class TealUISelectComponent {
  */
   @Input()
   class?: string;
+
+  @Input()
+  loading?: boolean = false;
 
   /**
    * Gets the classes for the select.
@@ -316,6 +323,15 @@ export class TealUISelectComponent {
     }
 
     this.isDropdownVisible = true;
+
+    setTimeout(() => {
+      const items = this.dropdown?.nativeElement.querySelectorAll("[active=true]");
+      if (items.length > 0) {
+        const parentRect = this.dropdown?.nativeElement.getBoundingClientRect();
+        const elementRect = items[0].getBoundingClientRect();
+        this.dropdown?.nativeElement.scrollTo({ top: elementRect.top - parentRect.top - 10 });
+      }
+    });
 
     if (this.searchable) {
       setTimeout(() => {
@@ -438,7 +454,6 @@ export class TealUISelectComponent {
   }
 
   protected get _inputReadonly() {
-    console.log(this.searchable !== true || this.disabled)
     return this.searchable !== true || this.disabled ? true : null;
   }
 }

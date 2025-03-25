@@ -1,4 +1,4 @@
-import { QueryParameter } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
+import { QueryParameter } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 
 // Helper function to get the first item of an array or the item itself, or null if the array is empty
 export function numberParameter(value: QueryParameter | QueryParameter[], defaultValue: number = null): number | null {
@@ -30,7 +30,7 @@ export function stringParameter(value: QueryParameter | QueryParameter[], defaul
         _value = value?.toString();
     }
 
-    if (!_value || _value === null || _value === undefined || _value === "" || _value === "null" || _value === "undefined") {
+    if (!_value || _value === null || _value === undefined || _value === '' || _value === 'null' || _value === 'undefined') {
         _value = null;
     }
 

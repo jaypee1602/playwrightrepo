@@ -12,7 +12,7 @@ import { AccountSheetsSummaryComponent } from './account-sheets-summary/account-
 import { AccountSheetsTitleComponent } from './account-sheets-title/account-sheets-title.component';
 import { AccountSheetsSelectedSummaryComponent } from './account-sheets-selected-summary/account-sheets-selected-summary.component';
 import { AccountSheetsFooterComponent } from './account-sheets-footer/account-sheets-footer.component';
-import { AccountSheetsNavigatorComponent } from "./account-sheets-navigator/account-sheets-navigator.component";
+import { AccountSheetsNavigatorComponent } from './account-sheets-navigator/account-sheets-navigator.component';
 import { AccountSheetsStatusComponent } from './account-sheets-status/account-sheets-status.component';
 
 @NgModule({

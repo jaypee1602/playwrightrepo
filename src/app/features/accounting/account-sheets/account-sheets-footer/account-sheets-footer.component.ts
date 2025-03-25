@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { QueryParameterService } from "@app/shared/services/local/query-parameter-service/query-parameter-service";
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { PageChangedEvent } from '@teal-ui';
 import { map, Observable, of } from 'rxjs';
@@ -19,8 +19,8 @@ export class AccountSheetsFooterComponent {
     @Input()
     pageInfo: Observable<PageInfo>;
 
-    limit$ = this.queryParameter.listen("limit").pipe(untilDestroyed(this), map(value => Number(value.limit ?? defaultParams.limit)));
-    order$ = this.queryParameter.listen("order").pipe(untilDestroyed(this), map(value => value.order ?? defaultParams.order));
+    limit$ = this.queryParameter.listen('limit').pipe(untilDestroyed(this), map(value => Number(value.limit ?? defaultParams.limit)));
+    order$ = this.queryParameter.listen('order').pipe(untilDestroyed(this), map(value => value.order ?? defaultParams.order));
 
     orders$ = of([
         { value: PageOrder.Ascending, label: 'Älteste > Neuste' },
