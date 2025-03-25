@@ -553,10 +553,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   openSpeedFlowDialog(): void {
     this.speedFlowOpened = true;
     const dialogRef = this.dialog.open(SpeedFlowComponent, {
-      width: '1272px',
-      maxWidth: '1272px',
-      height: '700px',
-      maxHeight: '700px',
+      width: '120vw',
+      height: '90vh',
       disableClose: true,
       data: {
         selectedUnit: this.selectedInfoUnit,
