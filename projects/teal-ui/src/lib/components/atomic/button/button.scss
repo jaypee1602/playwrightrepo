@@ -47,6 +47,10 @@ $large-button-factor: 1.25;
 
     @if $border-color {
       border: 1px solid $border-color;
+
+      &:active {
+        border: 2px solid $border-color;
+      }
     }
 
     &:hover {
@@ -54,7 +58,7 @@ $large-button-factor: 1.25;
     }
 
     &:active {
-      background-color: $active;
+      // background-color: $active;
     }
 
     &:focus {
@@ -141,7 +145,7 @@ $large-button-factor: 1.25;
   @include button-variant('danger', colors.$tomato-700, colors.$white, null, colors.$tomato-600, colors.$tomato-600, colors.$disabled-background, colors.$disabled-text);
   @include button-variant('warning', colors.$banana-600, colors.$white, null, colors.$banana-500, colors.$banana-700, colors.$disabled-background, colors.$disabled-text);
 
-  @include button-variant('outline', transparent, colors.$white, colors.$white, colors.$teal-grey-800, colors.$teal-850,  transparent, colors.$white,);
+  @include button-variant('outline', transparent, colors.$white, colors.$white, colors.$teal-grey-800, colors.$teal-850, transparent, colors.$white, );
 
   @include button-ghost-variant('primary', colors.$teal-850, colors.$teal-light-50, colors.$teal-light-600, colors.$disabled-text);
   @include button-ghost-variant('secondary', colors.$teal-850, colors.$teal-light-50, colors.$teal-light-600, colors.$disabled-text);

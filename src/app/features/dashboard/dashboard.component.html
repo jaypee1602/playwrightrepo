@@ -1,43 +1,16 @@
-<div class="dashboard">
-    <div class="dashboard-actions">
-      <h1 class="dashboard-title" translate>views.dashBoard.dashBoard</h1>
+<div class="dashboard-header">
+  <h1 class="dashboard-title" translate>views.dashBoard.dashBoard</h1>
+  <div class="dashboard-actions">
+    <tealui-button color="secondary" *ngIf="!( editing$ | async)" icon="matEditOutline" size="small" (click)="setEditing()" />
+    <tealui-button *ngIf="(editing$ | async)" icon="matSaveOutline" size="small" (click)="saveWidgets()" />
+  </div>
+</div>
 
-      <div *ngIf="showWidgetsEditActions" class="action-buttons">
-        <button *ngIf="!isEditMode; else editModeActions" (click)="setWidgetsEditMode(true)">
-          <i class="mi-edit"></i>
-        </button>
+<do-dashboard-ref-object-tabs [refObjects]="(refObjects$ | async)" />
 
-        <ng-template #editModeActions>
-          <button *ngIf="showRestoreWidgetsButton" class="add-widget" (click)="openRemovedWidges()">
-            <i class="mi-add"></i>
-          </button>
-
-          <button (click)="saveWidgetsLayout()">
-            <i class="mi-save"></i>
-          </button>
-        </ng-template>
-      </div>
-
-      <div *ngIf="showWealthWidgetsEditActions()" class="action-buttons">
-        <button *ngIf="!isWealthWidgetsEditMode; else editModeActions" (click)="setWealthWidgetsEditMode(true)">
-          <i class="mi-edit"></i>
-        </button>
-
-        <ng-template #editModeActions>
-          <button (click)="saveWealthWidgetsLayout()">
-            <i class="mi-save"></i>
-          </button>
-        </ng-template>
-      </div>
-    </div>
-
-    <do-dashboard-ref-object-tabs
-      [refObjects]="refObjects()">
-    </do-dashboard-ref-object-tabs>
-    <div class="dashboard-wrapper">
-        <div class="dashboard-content">
-          <router-outlet></router-outlet>
-        </div>
-        <do-dashboard-sidebar></do-dashboard-sidebar>
-    </div>
+<div class="dashboard-wrapper">
+  <div class="dashboard-content">
+    <router-outlet />
+  </div>
+  <do-dashboard-sidebar />
 </div>
