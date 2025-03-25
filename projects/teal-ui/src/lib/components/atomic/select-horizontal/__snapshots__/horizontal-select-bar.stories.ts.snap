@@ -7,160 +7,147 @@ exports[`Atomic/Select Horizontal OptionStates smoke-test 1`] = `
                          spacing="medium"
                          class="button-group-border-ghost space-2 tealui-button-group"
     >
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             All
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="1"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             January
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="2"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             February
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="true"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="3"
-                class="tealui-horizontal-select-bar-item active btn tealui-button primary medium ghost"
+                active="true"
+                class="tealui-horizontal-select-bar-item active tealui-button primary medium ghost"
         >
           <span class="content">
             March
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="4"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             April
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="5"
+                active="false"
                 disabled="true"
                 aria-disabled="true"
-                class="tealui-horizontal-select-bar-item disabled btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item disabled tealui-button primary medium ghost"
         >
           <span class="content">
             May
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="6"
+                active="false"
                 disabled="true"
                 aria-disabled="true"
-                class="tealui-horizontal-select-bar-item disabled btn tealui-button primary medium ghost"
+                class="tealui-horizontal-select-bar-item disabled tealui-button primary medium ghost"
         >
           <span class="content">
             June
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="7"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             July
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="8"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             August
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="9"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             September
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="10"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             October
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="11"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             November
           </span>
         </button>
       </tealui-button>
-      <tealui-button ghost="true"
-                     active="false"
-      >
+      <tealui-button ghost="true">
         <button type="button"
                 name="12"
-                class="tealui-horizontal-select-bar-item btn tealui-button primary medium ghost"
+                active="false"
+                class="tealui-horizontal-select-bar-item tealui-button primary medium ghost"
         >
           <span class="content">
             December

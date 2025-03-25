@@ -8,7 +8,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    icon="matChevronLeft"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +28,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    icon="matChevronRight"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +55,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    icon="matKeyboardDoubleArrowLeft"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -77,7 +77,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    icon="matKeyboardArrowLeft"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
       <button type="button"
               disabled="true"
               aria-disabled="true"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -123,7 +123,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
       <button type="button"
               disabled="true"
               aria-disabled="true"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -152,7 +152,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    icon="matChevronLeft"
     >
       <button type="button"
-              class="btn tealui-button primary large ghost"
+              class="tealui-button primary large ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -172,7 +172,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    icon="matChevronRight"
     >
       <button type="button"
-              class="btn tealui-button primary large ghost"
+              class="tealui-button primary large ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -199,7 +199,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    icon="matChevronLeft"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -219,7 +219,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    icon="matChevronRight"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <ng-icon class="icon leading-icon">
           <svg xmlns="http://www.w3.org/2000/svg"
@@ -245,7 +245,7 @@ exports[`Atomic/Button Group Switch smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium"
+              class="tealui-button primary medium"
       >
         <span class="content">
           On
@@ -256,7 +256,7 @@ exports[`Atomic/Button Group Switch smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <span class="content">
           Off
@@ -274,7 +274,7 @@ exports[`Atomic/Button Group SwitchWithBorder smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium"
+              class="tealui-button primary medium"
       >
         <span class="content">
           On
@@ -285,7 +285,7 @@ exports[`Atomic/Button Group SwitchWithBorder smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <span class="content">
           Off
@@ -303,7 +303,7 @@ exports[`Atomic/Button Group TextNavigation smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <span class="content">
           A
@@ -314,7 +314,7 @@ exports[`Atomic/Button Group TextNavigation smoke-test 1`] = `
                    size="medium"
     >
       <button type="button"
-              class="btn tealui-button primary medium ghost"
+              class="tealui-button primary medium ghost"
       >
         <span class="content">
           B

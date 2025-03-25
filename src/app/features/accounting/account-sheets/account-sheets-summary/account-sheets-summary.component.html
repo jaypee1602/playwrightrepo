@@ -1,0 +1,4 @@
+<tealui-info-card [label]="'EB-Wert'" >{{ (summaryOpeningBalance$ | async | localizedCurrency)}}</tealui-info-card>
+<tealui-info-card [label]="'Saldo'" >{{ (summaryTotal$ | async | localizedCurrency)}}</tealui-info-card>
+<tealui-info-card [label]="'JVZ-Soll'" >{{ (summaryCredit$ | async | localizedCurrency)}}</tealui-info-card>
+<tealui-info-card [label]="'JVZ-Haben'" >{{ (summaryDedit$ | async | localizedCurrency)}}</tealui-info-card>

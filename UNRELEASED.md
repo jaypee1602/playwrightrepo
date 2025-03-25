@@ -19,3 +19,7 @@
 - Fonts import [WEB-1322]
 - FE: new components for TealUI [WEB-1309]
 - FE: Jest Config Deprecated Warning [WEB-1298]
+
+- FE: Account Sheets [WEB-795]
+- fix: booking review: positions can't be deleted and then replaced [WEB-95]
+
