@@ -281,7 +281,6 @@ export class FormService {
       bookingAccountId: [null],
       preferredIban: [null], // added custom control to handle preferred IBAN value
       bankConnections: this.fb.array([this.bankConnectionFormItem]),
-      preferredBookingAccountId: [null],
     });
   }
 

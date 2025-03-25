@@ -1147,7 +1147,6 @@ finances, and accounting straight away.`,
       alreadyExist: 'A partner with that company name already exists',
       newPartner: 'New partner',
       country: 'Country',
-      defaultAccount: 'Default account',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Customers',

@@ -196,20 +196,6 @@
       {{ _formGroup.controls.bookingAccountId.value | accountNumber | async }}
     </div>
   </div>
-  <div class="row" *ngIf="!_isCreateNewPartner">
-    <div class="col-sm-12">
-      <do-accounts-select
-        label="{{'views.partner.defaultAccount' | translate}}"
-        [formGroup]="_formGroup"
-        formControlName="preferredBookingAccountId"
-        [isLoading]="false"
-        [accounts]="accounts"
-        required="false"
-        >
-      </do-accounts-select>
-    </div>
-
-  </div>
 </div>
 
 <div class="error-msg" *ngIf="isNameExist && !(isInfoUnitUpdating$ | async)">

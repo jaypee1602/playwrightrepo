@@ -6,11 +6,7 @@ import {
   Partner,
   PartnerConnection,
 } from '@app/shared/grapql/graphql-types/partner.type';
-import {
-  CREATE_PARTNER,
-  PARTNERS,
-  ADD_PREFERRED_ACCOUNT_TO_PARTNER,
-} from '@app/shared/grapql/graphql-queries/partner.query';
+import { CREATE_PARTNER, PARTNERS } from '@app/shared/grapql/graphql-queries/partner.query';
 import { SimpleBankConnection } from '@app/shared/grapql/graphql-types';
 import type { MutationResult } from 'apollo-angular/types';
 
@@ -46,23 +42,6 @@ export class PartnerGraphqlService {
       mutation: CREATE_PARTNER,
       variables: {
         input,
-      },
-    });
-  }
-
-  addPreferredAccountToPartner(
-    partnerId: string,
-    bookingAccountId: string,
-  ): Observable<
-    MutationResult<{ upsertPartnerPreferredBookingAccount: { partnerId: string; bookingAccountId: string } }>
-  > {
-    return this.apollo.mutate<{
-      upsertPartnerPreferredBookingAccount: { partnerId: string; bookingAccountId: string };
-    }>({
-      mutation: ADD_PREFERRED_ACCOUNT_TO_PARTNER,
-      variables: {
-        partnerId,
-        bookingAccountId,
       },
     });
   }

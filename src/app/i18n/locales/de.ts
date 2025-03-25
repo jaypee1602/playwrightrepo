@@ -1216,7 +1216,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       alreadyExist: 'Vertragspartner - Name bereits angelegt',
       newPartner: 'Neuer Partner',
       country: 'Land',
-      defaultAccount: 'Standardkonto',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Kunden',
