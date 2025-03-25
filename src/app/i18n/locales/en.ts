@@ -1542,7 +1542,6 @@ finances, and accounting straight away.`,
     yes: 'Yes',
     no: 'No',
     noBanksText:
-
       'No bank accounts have been assigned to this unit. You can import your bank accounts for this unit or assign already imported bank accounts to the unit',
     importNewBanksText: `Import your bank accounts for this entity now
       or assign already imported bank connections to the entity.`,

@@ -485,10 +485,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       structureWidgetTooltip: {
         EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
         GROSS_PROFIT:
-
           'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
       chartWidget: {
@@ -1619,7 +1617,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     yes: 'Ja',
     no: 'Nein',
     noBanksText:
-
       'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,
