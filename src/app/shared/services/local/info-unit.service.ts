@@ -120,7 +120,6 @@ export class InfoUnitService {
         );
         this.actionForRegularJournalEntries(
           regularJournalEntries,
-          infoUnit,
           filteredRemovedJournalEntries,
           isBookingsReview,
           dontFetchPaymentInstances,
@@ -191,30 +190,25 @@ export class InfoUnitService {
 
   private actionForRegularJournalEntries(
     regularJournalEntries,
-    infoUnit: InformationUnit,
     filteredRemovedJournalEntries,
     isBookingsReview,
     dontFetchPaymentInstances,
   ) {
-    if (regularJournalEntries.length) {
-      const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
-      const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
-      const regularPaymentInstanceId = regularJournalEntries[0]?.paymentInstanceId;
-      const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-      if (regularPaymentInstanceId) {
-        this.paymentInstanceFacadeService.updatePymentInstance(
-          regularPaymentInstanceId,
-          {
-            journalEntriesToCreate,
-            journalEntriesToUpdate,
-            journalEntriesToDelete: filteredRemovedJournalEntries,
-          },
-          isBookingsReview,
-          dontFetchPaymentInstances,
-        );
-      } else {
-        this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
-      }
+    const journalEntriesToCreate = regularJournalEntries?.filter((entry) => !entry.id);
+    const journalEntriesToUpdate = regularJournalEntries?.filter((entry) => !!entry.id);
+    const regularPaymentInstanceId = regularJournalEntries?.[0]?.paymentInstanceId || filteredRemovedJournalEntries?.[0]?.paymentInstanceId;
+
+    if (regularPaymentInstanceId) {
+      this.paymentInstanceFacadeService.updatePymentInstance(
+        regularPaymentInstanceId,
+        {
+          journalEntriesToCreate,
+          journalEntriesToUpdate,
+          journalEntriesToDelete: filteredRemovedJournalEntries,
+        },
+        isBookingsReview,
+        dontFetchPaymentInstances,
+      );
     }
   }
 
