@@ -120,6 +120,7 @@ export class InfoUnitService {
         );
         this.actionForRegularJournalEntries(
           regularJournalEntries,
+          infoUnit,
           filteredRemovedJournalEntries,
           isBookingsReview,
           dontFetchPaymentInstances,
@@ -190,6 +191,7 @@ export class InfoUnitService {
 
   private actionForRegularJournalEntries(
     regularJournalEntries,
+    infoUnit: InformationUnit,
     filteredRemovedJournalEntries,
     isBookingsReview,
     dontFetchPaymentInstances,
@@ -197,6 +199,7 @@ export class InfoUnitService {
     const journalEntriesToCreate = regularJournalEntries?.filter((entry) => !entry.id);
     const journalEntriesToUpdate = regularJournalEntries?.filter((entry) => !!entry.id);
     const regularPaymentInstanceId = regularJournalEntries?.[0]?.paymentInstanceId || filteredRemovedJournalEntries?.[0]?.paymentInstanceId;
+    const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
 
     if (regularPaymentInstanceId) {
       this.paymentInstanceFacadeService.updatePymentInstance(
@@ -209,6 +212,8 @@ export class InfoUnitService {
         isBookingsReview,
         dontFetchPaymentInstances,
       );
+    } else {
+      this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
     }
   }
 
