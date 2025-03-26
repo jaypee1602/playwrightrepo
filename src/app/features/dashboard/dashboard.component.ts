@@ -33,6 +33,15 @@ export class DashboardComponent implements OnInit {
       .subscribe((refObjects) => {
         this.batchTotalAmountAccounts(refObjects);
       });
+
+     // force addWidgets to false when editing is false
+    this.service.editing$
+        .pipe(untilDestroyed(this))
+        .subscribe((editing) => {
+            if (!editing) {
+              this.service.next(false);
+            }
+        });
   }
 
   setEditing(): void {
