@@ -76,6 +76,12 @@ export class TealUIButtonComponent {
   name: string;
 
   /**
+* The tooltip of the button.
+*/
+  @Input()
+  tooltip?: string;
+
+  /**
 * The name of the button.
 */
   @Input()

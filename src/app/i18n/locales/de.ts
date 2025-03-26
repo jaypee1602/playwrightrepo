@@ -157,7 +157,7 @@ export const de = {
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
-    accountSheets: 'Kontenblätter',
+    accountSheets: 'Kontoblatt',
     buhaReview: 'Buchhaltungsauswertungen',
     bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export',
@@ -584,7 +584,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       pageTitle: 'Manuelle Buchung',
     },
     accountSheets: {
-      pageTitle: 'Kontenblätter',
+      pageTitle: 'Kontenblatt',
       parmatersMissing: 'Kein Kontenblatt ausgewählt',
       empty: 'Keine Buchungen vorhanden',
       accountSheet: 'Kontenblatt',
@@ -599,6 +599,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         select: 'Konto auswählen',
         search: 'Konto suchen...',
         notFound: 'Kein Konto gefunden',
+      },
+      year: {
+        account: 'Jahr',
+        select: 'Jahr auswählen',
+        notFound: 'Kein Jahr bebucht',
       },
       table: {
         status: "Status",
@@ -616,13 +621,26 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         costCenter2Id: "Kost2"
       },
       debit_credit: {
-        CREDIT: "Soll",
-        DEBIT: "Haben"
+        CREDIT: "Haben",
+        DEBIT: "Soll"
       },
       status: {
         CREATED: "Zu prüfen",
         REVIEWED: "Exportiert",
         EXPORTED: "Exportiert",
+      },
+      navigator: {
+        fastbackward: "Zum ersten bebuchten Konto springen",
+        backward: "Zum vorherigen bebuchten Konto springen",
+        forward: "Zum nächsten bebuchten Konto springen",
+        fastforward: "Zum letzten bebuchten Konto springen",
+      },
+      summary: {
+        balance: 'Saldo',
+        jvzDebit: 'JVZ-Soll',
+        jvzCredit: 'JVZ-Haben',
+        eb: 'EB-Wert',
+        count: 'Anzahl'
       }
     },
     importDatev: {

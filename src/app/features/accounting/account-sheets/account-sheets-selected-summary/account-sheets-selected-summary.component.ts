@@ -49,17 +49,17 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
                     return journalEntryPositionIds.length > 0 // only fetch data if there are selected positions
                 }),
                 map(([journalEntryPositionIds, params]) => {
-                   const unitId = numberParameter(params.unitId);
-                    const accountNumber = numberParameter(params.accountNumber);
+                    const unitId = numberParameter(params.unitId, 0);
+                    const accountNumber = numberParameter(params.accountNumber, 0);
                     const year = numberParameter(params.year, defaultParams.year);
-                     const month = numberParameter(params.month, defaultParams.month);
+                    const month = numberParameter(params.month, defaultParams.month);
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     return { unitId, accountNumber, year, month, journalEntryPositionIds, orderBy };
                 }),
                 mergeMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
 
                     // only fetch data if unit and sheet are set
-                    const paramtersMissing = !unitId || !accountNumber;
+                    const paramtersMissing = unitId === 0 || accountNumber === 0;
                     if (paramtersMissing) {
                         return of({
                             paramtersMissing: true,
@@ -78,8 +78,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
 
                     return this.service.fetchSummery(fetchParams)
                 }),
-                catchError((error) => {
-                    console.error(error);
+                catchError(() => {
                     return of({
                         hasError: true,
                     })

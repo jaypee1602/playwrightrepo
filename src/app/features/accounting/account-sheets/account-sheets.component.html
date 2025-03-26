@@ -7,7 +7,7 @@
             [label]="'views.accountSheets.unit.unit' | translate"
             [placeholder]="'views.accountSheets.unit.select' | translate"
             [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
-            [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="unitIds$ | async"
+            [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="units$ | async"
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
         <tealui-select class="flex-2" [searchable]="true" name="accountNumber"
             [label]="'views.accountSheets.account.account' | translate"
@@ -16,15 +16,13 @@
             [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountNumbers$ | async"
             [loading]="loadingAccounts$ | async" [value]="accountNumber$ | async"
             (onSelectionChanged)="updateQueryParameter('accountNumber', $event)" />
-        <do-account-sheets-navigator [accountNumber]="accountNumber$ | async"
-            [accountNumbers]="accountNumbers$ | async"
+        <do-account-sheets-navigator [accountNumber]="accountNumber$ | async" [accountNumbers]="accountNumbers$ | async"
             (accountChanged)="updateQueryParameter('accountNumber', $event)" />
         <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
             (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
-        <tealui-select name="year" [options]="years" [value]="year$ | async"
+        <tealui-select name="year" [options]="years$ | async" [value]="year$ | async" [loading]="loadingYears$ | async"
             (onSelectionChanged)="updateQueryParameter('year', $event)" />
     </div>
-
     <div class="account-row">
         <ng-container *ngIf="!(parmatersMissing$ | async)">
             <do-account-sheets-title [accountItem]="accountItem$" />
@@ -49,10 +47,11 @@
                 image="assets/images/accounting/account-sheet-empty.png"
                 [message]="'views.accountSheets.empty' | translate" />
             <!--  -->
+            <!-- if must start with emtpyData because its the inital loading trigger -->
             <ng-container
-                *ngIf="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && !(emtpyData$ | async)">
+                *ngIf="!(emtpyData$ | async) && !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)">
                 <do-account-sheets-selected-summary [selection]="selection$" />
-                <account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
+                <do-account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
             </ng-container>
         </div>
         <ng-container *ngIf="!(parmatersMissing$ | async)">

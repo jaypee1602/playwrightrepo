@@ -1,17 +1,16 @@
 import { Component, OnInit } from '@angular/core';
+import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
 import { Account, JournalEntry } from '@app/shared/models';
-import { BookingAccountService } from '@app/shared/services/graphql/booking-accounts.graphql.service';
 import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, map, mergeMap, Observable, of, skipWhile, tap } from 'rxjs';
-import { AccountItem, AccountSheetParams, JournalEntryOrderBy } from './account-sheets.interface';
+import { BehaviorSubject, combineLatest, debounceTime, distinctUntilChanged, filter, map, mergeMap, Observable, tap } from 'rxjs';
+import { AccountSheetParams, JournalEntryOrderBy, MonthsParams, YearsParams } from './account-sheets.interface';
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { numberParameter, stringParameter } from './utils';
-import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 
 @UntilDestroy()
 @Component({
@@ -21,7 +20,7 @@ import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 })
 export class AccountSheetsComponent implements OnInit {
 
-    // build orderby items
+    // build orderby items, these are static
     orderBys = [
         { value: JournalEntryOrderBy.DOCUMENT_DATE, text: this.translate.instant('views.dateTypes.invoiceDate') },
         { value: JournalEntryOrderBy.BOOKING_DATE, text: this.translate.instant('views.dateTypes.bookingDate') },
@@ -29,14 +28,7 @@ export class AccountSheetsComponent implements OnInit {
         { value: JournalEntryOrderBy.USTVA_DATE, text: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
     ];
 
-    // build years for filter
-    years = Array.from({ length: 11 }, (_, i) => {
-        const year = new Date().getFullYear() - 10 + i;
-        return { value: year, text: year.toString() };
-    });
-
-
-    // build months for filter
+    // build months for filter, these are static
     months = Array.from({ length: 13 }, (_, i) => ({
         value: i,
         text: this.translate.instant(`months.${i === 0 ? 'total' : i}`)
@@ -44,7 +36,6 @@ export class AccountSheetsComponent implements OnInit {
 
     constructor(
         private refObjectService: RefObjectService,
-        private bookingAccountService: BookingAccountService,
         private service: AccountSheetsService,
         private queryParameter: QueryParameterService<AccountSheetParams>,
         private translate: TranslateService,
@@ -52,39 +43,144 @@ export class AccountSheetsComponent implements OnInit {
     ) {
     }
 
-    parmatersMissing$ = new BehaviorSubject(true);
+    ngOnInit(): void {
+        // set unitid to last used when no unitid is provided by query params
+        const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
+        if (!this.queryParameter.getParam('unitId') && lastUsedUnitId) {
+            this.queryParameter.setParam('unitId', lastUsedUnitId)
+        }
+
+        // set
+        combineLatest([this.accountNumber$, this.accountNumbers$])
+            .pipe(
+                untilDestroyed(this),
+                distinctUntilChanged())
+            .subscribe(([accountNumber, accountNumbers]) => {
+                if ((accountNumbers && accountNumbers.length > 0) && (!accountNumber || accountNumber === 0)) {
+                    this.queryParameter.setParam('accountNumber', accountNumbers[0].value)
+                }
+            })
+    }
+
+    loadingAccounts$ = new BehaviorSubject<boolean>(false);
+    loadingYears$ = new BehaviorSubject<boolean>(false);
+    loadingMonths$ = new BehaviorSubject<boolean>(false);
+    _loading$ = new BehaviorSubject<boolean>(false);
 
     // Use debouncing to prevent flickering for the user
-    _loading$ = new BehaviorSubject<boolean>(true);
     loading$: Observable<boolean> =
         this._loading$.pipe(
             distinctUntilChanged(),
             debounceTime(120),
         );
 
-    loadingAccounts$ = new BehaviorSubject<boolean>(false);
-
     error$ = new BehaviorSubject<Error | false>(false);
     hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
     errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ''; } else { return (e as Error).message ?? 'Error' } }));
 
-    data$ = new BehaviorSubject<JournalEntry[]>(null);
     pageInfo$ = new BehaviorSubject<PageInfo>(null);
+    parmatersMissing$ = new BehaviorSubject(true);
 
     selection$ = new BehaviorSubject<(string | number)[]>([]);
 
+    unitId$ = this.queryParameter.listen('unitId').pipe(untilDestroyed(this), map(value => numberParameter(value.unitId, 0)));
     accountNumber$ = this.queryParameter.listen('accountNumber').pipe(untilDestroyed(this), map(value => numberParameter(value.accountNumber)));
-    unitId$ = this.queryParameter.listen('unitId').pipe(untilDestroyed(this), map(value => numberParameter(value.unitId)));
     orderBy$ = this.queryParameter.listen('orderBy').pipe(untilDestroyed(this), map(value => stringParameter(value.orderBy, defaultParams.orderBy)));
     year$ = this.queryParameter.listen('year').pipe(untilDestroyed(this), map(value => numberParameter(value.year, defaultParams.year)));
     month$ = this.queryParameter.listen('month').pipe(untilDestroyed(this), map(value => numberParameter(value.month, defaultParams.month)));
 
-    emtpyData$ = this.data$.pipe(map(value => !value || value.length === 0));
+    // prepare all unit items
+    units$ = this.refObjectService.refObjects$
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            map((refObjects) => refObjects.map((refObject) => ({
+                value: refObject.id,
+                text: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
+            })))
 
-    unitIds$ = new BehaviorSubject<any>(null);
-    accountNumbers$ = new BehaviorSubject<AccountItem[]>(null);
+        );
+
+    // prepare all year items
+    years$ = this.queryParameter
+        .listen('unitId', 'orderBy')
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            map((params) => {
+                const unitId = numberParameter(params.unitId, 0);
+                const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                return { unitId, orderBy };
+            }),
+            filter((params) => params.unitId > 0),
+            tap(() => this.loadingYears$.next(true)),
+            mergeMap(({ unitId, orderBy }) => {
+                const fetchParams = {
+                    unitId,
+                    field: orderBy,
+                    status: ["CREATED", "REVIEWED", "EXPORTED"]
+                } as YearsParams;
+
+                return this.service.fetchYears(fetchParams);
+            }),
+            map(({ data }) => data.map(year => ({ value: year, text: year.toString() }))),
+            tap(() => this.loadingYears$.next(false)),
+        );
+
+    // prepare all months items
+    months$ = this.queryParameter
+        .listen('unitId', 'orderBy', 'year')
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            map((params) => {
+                const unitId = numberParameter(params.unitId, 0);
+                const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                const year = numberParameter(params.year, defaultParams.year);
+                return { unitId, orderBy, year };
+            }),
+            filter((params) => params.unitId > 0),
+            tap(() => this.loadingMonths$.next(true)),
+            mergeMap(({ unitId, orderBy, year }) => {
+                const fetchParams = {
+                    unitId,
+                    field: orderBy,
+                    year,
+                    status: ["CREATED", "REVIEWED", "EXPORTED"]
+                } as MonthsParams;
+
+                return this.service.fetchMonths(fetchParams);
+            }),
+            map(({ data }) => data.map(month => Number(month.toString().split("-")[1]))),
+            tap(() => this.loadingMonths$.next(false)),
+        );
 
     // prepare all account items
+    accountNumbers$ = this.queryParameter
+        .listen('unitId')
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            map((params) => {
+                const unitId = numberParameter(params.unitId, 0);
+                return { unitId };
+            }),
+            filter((params) => params.unitId > 0),
+            tap(() => this.loadingAccounts$.next(true)),
+            mergeMap(({ unitId }) => {
+                return this.service.fetchAccounts(unitId)
+            }),
+            map(({ data }) => data.map((account) => ({
+                value: account.number,
+                number: account.number,
+                name: account.name,
+                label: account.number.toString().padStart(4, '0'),
+                text: account.name
+            })).sort((a, b) => a.value - b.value)),
+            tap(() => this.loadingAccounts$.next(false)),
+        );
+
+    // the current select account
     accountItem$ = combineLatest([this.accountNumber$, this.accountNumbers$])
         .pipe(
             untilDestroyed(this),
@@ -101,64 +197,16 @@ export class AccountSheetsComponent implements OnInit {
             })
         );
 
-    ngOnInit(): void {
-
-        // set unitid to last used when no unitid is provided by query params
-        const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
-        if (!this.queryParameter.getParam('unitId') && lastUsedUnitId) {
-            this.queryParameter.setParam('unitId', lastUsedUnitId)
-        }
-
-        // load all units
-        this.refObjectService.refObjects$
-            .pipe(
-                untilDestroyed(this),
-                distinctUntilChanged(),
-            )
-            .subscribe((refObjects) => {
-                const items = refObjects.map((refObject) => ({
-                    value: refObject.id,
-                    text: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
-                }));
-                this.unitIds$.next(items);
-            });
-
-
-        // load all accounts when user selects unit
-        this.unitId$
-            .pipe(
-                untilDestroyed(this),
-                tap(() => this.loadingAccounts$.next(true)), // always set loading to true
-                map((id) => Number(id)),
-                skipWhile((id) => !id || isNaN(id)),
-                distinctUntilChanged(),
-                mergeMap((id) => this.bookingAccountService.getAccountsForUnit(id)),
-            ).subscribe((accounts) => {
-
-                const items = accounts.map((account) => ({
-                    value: account.number,
-                    number: account.number,
-                    name: account.name,
-                    label: account.number.toString().padStart(4, '0'),
-                    text: account.name
-                }));
-
-                this.accountNumbers$.next(items);
-
-                this.loadingAccounts$.next(false);
-            });
-
-        // load data when one of the query paramters changed
+    // data
+    data$: Observable<JournalEntry[]> =
         this.queryParameter
             .listen('unitId', 'accountNumber', 'cursor', 'pageType', 'limit', 'orderBy', 'order', 'year', 'month')
             .pipe(
                 untilDestroyed(this),
                 distinctUntilChanged(),
-                tap(() => this._loading$.next(true)), // always set loading to true
-                tap(() => this.error$.next(false)), // always set paramtersMissing to false
                 map((params) => {
-                    const unitId = numberParameter(params.unitId);
-                    const accountNumber = numberParameter(params.accountNumber);
+                    const unitId = numberParameter(params.unitId, 0);
+                    const accountNumber = numberParameter(params.accountNumber, 0);
                     const year = numberParameter(params.year, defaultParams.year);
                     const month = numberParameter(params.month, defaultParams.month);
                     const cursor = stringParameter(params.cursor, defaultParams.cursor);
@@ -166,61 +214,40 @@ export class AccountSheetsComponent implements OnInit {
                     const limit = numberParameter(params.limit, defaultParams.limit);
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     const order = stringParameter(params.order, defaultParams.order);
-                    return { unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order };
+
+                    const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+
+                    return { unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order, paramtersMissing };
                 }),
-                mergeMap(({ unitId, accountNumber, year, month, cursor, limit, pageType, orderBy, order }) => {
-
-                    // only fetch data if unit and sheet are set
-                    const paramtersMissing = !unitId || !accountNumber;
-                    if (paramtersMissing) {
-                        return of({
-                            paramtersMissing: true,
-                            error: false,
-                        });
-                    }
-
-                    const fetchParams = {
-                        unitId,
-                        accountNumber,
-                        cursor,
-                        pageType,
-                        limit,
-                        orderBy,
-                        order,
-                        year,
-                        month,
-                    } as AccountSheetParams;
-
+                tap(({ paramtersMissing }) => {
+                    this.parmatersMissing$.next(paramtersMissing);
+                }),
+                filter(({ paramtersMissing }) => !paramtersMissing),
+                tap(() => this._loading$.next(true)),
+                mergeMap((params) => {
+                    const fetchParams = params as AccountSheetParams;
                     return this.service.fetchData(fetchParams)
                 }),
-                catchError((error) => {
-                    return of({
-                        error: true,
-                    })
+                map<any, JournalEntry[]>(({ data, errors, hasError }) => {
+                    if (hasError) this.error$.next(errors[0]);
+                    this.pageInfo$.next(data?.journalEntries?.pageInfo);
+                    return data?.journalEntries?.edges?.map((edge) => edge.node) ?? [];
                 }),
-            )
-            .subscribe(({ data, paramtersMissing, errors, hasError }) => {
+                // catchError((error) => {
+                //     debugger;
+                //     this.error$.next(error);
+                //     return of<JournalEntry[]>([]);
+                // }),
+                tap(() => this._loading$.next(false)),
+            );
 
-                this.parmatersMissing$.next(paramtersMissing ?? false);
-
-                if (hasError) {
-                    this.error$.next(errors[0]);
-                } else {
-                    this.error$.next(false);
-                }
-
-                if (data?.journalEntries) {
-                    this.pageInfo$.next(data.journalEntries.pageInfo);
-                    this.data$.next(data.journalEntries.edges.map((edge) => edge.node));
-                } else {
-                    this.data$.next([]);
-                }
-
-                this._loading$.next(false);
-            });
-
-
-    }
+    // is true when data contains no items
+    emtpyData$ = this.data$
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            map(data => data.length === 0)
+        );
 
     // this is do-accounts-select 
     selectAccount(account: Account) {
