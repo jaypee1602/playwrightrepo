@@ -39,7 +39,7 @@ export class DashboardComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .subscribe((editing) => {
             if (!editing) {
-              this.service.next(false);
+              this.service.addWidgets$.next(false);
             }
         });
   }
