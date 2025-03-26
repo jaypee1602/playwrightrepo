@@ -56,7 +56,7 @@ export type WidgetLineOptions = {
     ],
     viewProviders: [provideIcons({ ...baselineIcons })],
 })
-export class LineWidgetComponent implements OnInit, AfterViewInit {
+export class LineWidgetComponent implements OnInit {
 
     @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
     public lineChartType: ChartType = 'line';
@@ -99,10 +99,6 @@ export class LineWidgetComponent implements OnInit, AfterViewInit {
 
     ngOnInit(): void {
         this.init();
-    }
-
-    ngAfterViewInit(): void {
-        // console.log(this.chart);
     }
 
     init(): void {
