@@ -12,6 +12,7 @@ import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scro
 import { DndDropEvent } from 'ngx-drag-drop';
 import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dialog.component';
 import { MoveableWidgetsService } from './moveable-widgets.service';
+import { ActivatedRoute } from '@angular/router';
 
 @UntilDestroy()
 @Component({
@@ -38,11 +39,20 @@ export class MoveableWidgetsComponent {
 
   animationEnds = false;
 
+  unitId: number;
+
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
     private moveableWidgetsService: MoveableWidgetsService,
+    private activatedRoute: ActivatedRoute,
   ) {
+
+    this.activatedRoute.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
+      this.unitId = +params.get('id'); 
+      // console.log('unitId', this.unitId);
+    });
+
     this.moveableWidgetsService.onSaveTrigger.pipe(untilDestroyed(this)).subscribe(() => this.saveLayout());
 
     this.moveableWidgetsService.onRemovedWidgetsTrigger
@@ -77,7 +87,7 @@ export class MoveableWidgetsComponent {
 
     // workaround to make scroll prevent work in iOS Safari > 10
     try {
-      window.addEventListener('touchmove', () => {}, { passive: false });
+      window.addEventListener('touchmove', () => { }, { passive: false });
     } catch (e) { } // eslint-disable-line
   }
 

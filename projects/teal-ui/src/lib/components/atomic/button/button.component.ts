@@ -23,6 +23,7 @@ const button = cva(["tealui-button"], {
       small: ["small"],
       medium: ["medium"],
       large: ["large"],
+      fill: ["fill"],
     },
     disabled: {
       false: null,

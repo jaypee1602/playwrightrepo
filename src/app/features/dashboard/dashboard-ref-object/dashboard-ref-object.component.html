@@ -1,4 +1,33 @@
-<div class="widgets-wrapper">
-  <do-balance-widget></do-balance-widget>
-  <do-moveable-widgets></do-moveable-widgets>
-</div>
+<mat-spinner [diameter]="40" *ngIf="(loading$ | async)" class="centered-spinner"></mat-spinner>
+
+<ng-container *ngIf="!(loading$ | async) && (hasError$ | async)">
+    <tealui-error [message]="'views.errorMessages.errorLoadingData' | translate"></tealui-error>
+</ng-container>
+
+<ng-container *ngIf="!(loading$ | async) && !(hasError$ | async)">
+    <div class="dashboard-ref-object-grid">
+        <ng-container *ngFor="let widget of widgets$ | async; index as i">
+            <do-card-view [title]="widget.config.title | translate" [newWidget]="true">
+
+                <tealui-button *ngIf="widget.config.editable && (editing$ | async)" class="remove-widget-button"
+                    color="danger" ghost="true" icon="matRemoveCircleOutline" (onClick)="onRemoveWidget(widget.type)" />
+
+                <div class="widget-content">
+                    <ng-container *ngComponentOutlet="widget.create; injector: widget.injector"></ng-container>
+                    <tealui-button *ngIf="!!widget.config.readMore" [text]="widget.config.readMore.title | translate"
+                        color="secondary" (onClick)="onReadMore(widget.config.readMore.link)" />
+                    <p *ngIf="!!widget.config.timeRange" class="widget-time-range">
+                        <span>{{ widget.config.timeRange.start | localizedDate: 'MMMM yyyy' }}</span>
+                        <span> - </span>
+                        <span *ngIf="!!widget.config.timeRange.end">{{ widget.config.timeRange.end | localizedDate:
+                            'MMMM yyyy' }}</span>
+                        <span *ngIf="!widget.config.timeRange.end" translate>views.dashBoard.today</span>
+                    </p>
+                </div>
+            </do-card-view>
+
+        </ng-container>
+
+        <do-empty-widget *ngIf="editing$ | async" />
+    </div>
+</ng-container>

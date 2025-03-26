@@ -1,6 +1,50 @@
-.widgets-wrapper {
-  display: grid;
+:host {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+
+    tealui-error {
+        margin-top: 1rem;
+    }
+
+    .dashboard-ref-object-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 1rem;
+        width: 100%;
+    }
+
+    do-card-view {
+        max-height: 330px;
+        height: 290px;
+    }
+
+    .widget-content {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .widget-time-range {
+        text-align: end;
+        align-self: end;
+        font-size: 0.75rem;
+        color: #5c7372;
+        padding: 0;
+        margin: 0;
+    }
+
+    .remove-widget-button {
+        position: absolute;
+        top: 0.5rem;
+        right: 0;
+        cursor: pointer;
+    }
+
 }
-
-
-

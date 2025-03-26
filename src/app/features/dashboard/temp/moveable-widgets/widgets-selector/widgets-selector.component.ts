@@ -13,4 +13,6 @@ export class WidgetsSelectorComponent {
   widgetName = WidgetName;
 
   @Input() type: string;
+
+  @Input() unitId: number;
 }

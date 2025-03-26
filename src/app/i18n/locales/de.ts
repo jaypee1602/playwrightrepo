@@ -495,6 +495,17 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       moveableWidgets: {
         typeNS: 'Typ wird nicht unterstützt',
       },
+      widgets: {
+        profit: { title: "Gewinn", description: "Zeigt den Nettoertrag nach Abzug aller Kosten vom Umsatz, ein zentraler Indikator für die finanzielle Leistung des Unternehmens." },
+        salesVolume: { title: "Umsatz", description: "Stellt die Gesamteinnahmen aus verkauften Waren oder Dienstleistungen vor Abzug von Kosten dar." },
+        costs: { title: "Kosten", description: "Visualisiert alle Ausgaben und Aufwendungen, die bei der Geschäftstätigkeit entstehen, unterteilt in fixe und variable Kosten." },
+        bankAccountsOverview: { title: "Bankkonten", description: "Bietet einen Überblick über alle Unternehmenskonten mit aktuellen Salden und jüngsten Transaktionen." },
+        creditorsWidget: { title: "Lieferanten", description: " Fasst Informationen zu allen aktiven Lieferanten zusammen, einschließlich offener Verbindlichkeiten und Zahlungsfristen." },
+        debtorsWidget: { title: "Kunden", description: "Präsentiert Kundendaten mit offenen Forderungen, Zahlungshistorie und wichtigen Kundenmetriken." },
+        financialAssets: { title: "Vermögenswerte", description: " Zeigt eine Aufstellung aller materiellen und immateriellen Unternehmenswerte mit aktuellen Bewertungen." },
+        assets: { title: "Bilanz", description: "Stellt die finanzielle Gesamtsituation des Unternehmens dar, mit Gegenüberstellung von Vermögenswerten, Verbindlichkeiten und Eigenkapital." },
+        whatHaveIEarned: { title: "Operatives Ergebnis", description: "Visualisiert den Gewinn aus der Kerngeschäftstätigkeit vor Zinsen und Steuern (EBIT)." },
+      }
     },
     archive: {
       filterPartners: 'Nach Partner filtern',
