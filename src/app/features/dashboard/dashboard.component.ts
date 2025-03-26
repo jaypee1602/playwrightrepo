@@ -5,7 +5,10 @@ import * as actions from '@app/store/dashboard/dashboard.actions';
 import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
+import { firstValueFrom } from 'rxjs';
+import { DashboardRefObjectService } from './dashboard-ref-object/dashboard-ref-object.service';
 import { DashboardService } from './dashboard.service';
+import { UsersApiService } from '@app/shared/services/api';
 
 @UntilDestroy()
 @Component({
@@ -18,13 +21,13 @@ export class DashboardComponent implements OnInit {
   constructor(
     private store: Store<State>,
     private refObjectService: RefObjectService,
+    private dashboardRefObjectService: DashboardRefObjectService,
     private service: DashboardService,
     private utilsService: UtilsService,
+
   ) { }
 
   ngOnInit(): void {
-    this.store.dispatch(MyUserActions.MyUserSettingsLoad());
-
     this.refObjects$
       .pipe(untilDestroyed(this))
       .subscribe((refObjects) => {
@@ -36,7 +39,8 @@ export class DashboardComponent implements OnInit {
     this.service.editing$.next(true);
   }
 
-  saveWidgets(): void {
+  async saveWidgets() {
+    await this.dashboardRefObjectService.saveWidgets();
     this.service.editing$.next(false);
   }
 

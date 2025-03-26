@@ -2,7 +2,7 @@ import { Component, Injector, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PartnerType } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, map, mergeMap, of, tap } from 'rxjs';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, firstValueFrom, map, mergeMap, of, tap } from 'rxjs';
 import { DashboardWidgetType } from './dashboard-ref-object.interface';
 import { DashboardRefObjectService } from './dashboard-ref-object.service';
 
@@ -133,7 +133,9 @@ export class DashboardRefObjectComponent implements OnInit {
             .subscribe(() => this.openAddWidgets());
     }
 
-    openAddWidgets() {
+    async openAddWidgets() {
+        const { widgets } = await firstValueFrom(this.service.widgets$);
+
         const dialogRef = this.dialog.open<AddWidgetDialogComponent, {
             types: (DashboardWidgetType)[],
             used: (string)[],
@@ -142,7 +144,7 @@ export class DashboardRefObjectComponent implements OnInit {
             maxWidth: "480px",
             data: {
                 types: Object.values(DashboardWidgetType),
-                used: this.service.addedWidgets$.value,
+                used: widgets.map(({ type }) => type),
             }
         });
 

@@ -17,10 +17,12 @@ const query: TypedDocumentNode<OperatingResultWidgeResult, OperatingResultWidgeO
         unitWidgets(unitId: $unitId) {
             unitId
             operatingResult {
-                resultAfterTaxes
-                netIncome
-                profit
-                resultBeforeTaxes
+                entries {
+                    key
+                    name
+                    order
+                    value
+                }
             }
         }
     }
@@ -34,27 +36,17 @@ const resolveOptions = (options: WidgetListOptions): GetWidgetDataVariables => {
 
 const resolveData = (data: GetWidgetDataResult): WidgetListData => {
 
-    const operatingResult: OperatingResultWidgetData = data.unitWidgets.operatingResult;
+    const entries: OperatingResultWidgetData = data.unitWidgets.operatingResult.entries;
 
-    const total = operatingResult.resultAfterTaxes;
-    const items: WidgetDataListItem[] = [
-        {
-            name: "views.dashBoard.structureWidget.INCOME_FOR_ENTERPRISE",
-            value: operatingResult.netIncome
-        },
-        {
-            name: "views.dashBoard.structureWidget.GROSS_PROFIT",
-            value: operatingResult.profit
-        },
-        {
-            name: "views.dashBoard.structureWidget.EBIT",
-            value: operatingResult.resultBeforeTaxes
-        },
-    ];
+    const items: WidgetDataListItem[] = entries.slice(0, 6).map((entry) => {
+        return {
+            name: entry.key,
+            value: 0
+        }
+    });
 
     return {
         items,
-        total,
     }
 };
 

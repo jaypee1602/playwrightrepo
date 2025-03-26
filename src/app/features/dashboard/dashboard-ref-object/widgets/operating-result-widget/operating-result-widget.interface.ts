@@ -3,8 +3,8 @@ export type OperatingResultWidgetOptions = {
 }
 
 export type OperatingResultWidgetData = {
-    resultAfterTaxes: number;
-    netIncome: number;
-    profit: number;
-    resultBeforeTaxes: number;
-}
+    "key": string;
+    "name": string;
+    "order": number;
+    "value": number;
+}[]

@@ -14,7 +14,7 @@
             cursor: pointer;
 
             padding: 1rem;
-            margin: 0 1px 1rem 1px;
+            margin: 1px 1px 1rem 1px;
 
             background: #fff;
 
@@ -41,6 +41,17 @@
                 font-size: 0.75rem;
                 font-weight: 400;
                 line-height: 1.25;
+            }
+
+            &.disabled {
+                cursor: not-allowed;
+
+                border: 1px solid #788282;
+
+                .widget-title,
+                .widget-description {
+                    color: #788282;
+                }
             }
         }
 

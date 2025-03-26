@@ -32,6 +32,8 @@ export class AddWidgetDialogComponent {
   selectedTypes: DashboardWidgetType[] = [];
 
   onClickType(type): void {
+    if (this._disabled(type)) return;
+
     const contains = this.selectedTypes.includes(type);
     if (contains) {
       this.selectedTypes = this.selectedTypes.filter(t => t !== type);

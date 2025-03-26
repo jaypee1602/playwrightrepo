@@ -14,8 +14,8 @@ export enum DashboardWidgetType {
 
 export interface WidgetDescriptor {
     type: DashboardWidgetType;
-    width?: number;
-    orderIndex?: number;
+    width: number;
+    orderIndex: number;
     editable?: boolean;
 }
 

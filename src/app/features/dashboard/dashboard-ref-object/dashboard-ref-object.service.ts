@@ -2,8 +2,10 @@ import { Injectable } from '@angular/core';
 import { State } from '@app/shared/models';
 import { getMyUserSettings } from '@app/store/my-user';
 import { Store } from '@ngrx/store';
-import { BehaviorSubject, combineLatest, filter, map, Observable } from 'rxjs';
+import { BehaviorSubject, combineLatest, filter, firstValueFrom, lastValueFrom, map, Observable, of, share, shareReplay } from 'rxjs';
 import { DashboardWidgetType, GetWidgetsResponse, WidgetDescriptor } from './dashboard-ref-object.interface';
+import * as MyUserActions from '@app/store/my-user/my-user.actions';
+import { UsersApiService } from '@app/shared/services/api';
 
 @Injectable({
     providedIn: 'root'
@@ -14,72 +16,71 @@ export class DashboardRefObjectService {
     addedWidgets$ = new BehaviorSubject<string[]>([]);
 
     constructor(
-        private store: Store<State>
+        private userService: UsersApiService
     ) { }
 
-    /**
-     * Get the widgets for the dashboard
-     * The balance widget is always the first widget
-     */
-    private getWidgets(): Observable<GetWidgetsResponse> {
-        const alwaysWidgets: WidgetDescriptor[] = [
-            {
-                type: DashboardWidgetType.PROFIT,
-                orderIndex: -3,
-                editable: false
-            }, {
-                type: DashboardWidgetType.SALES_VOLUME,
-                orderIndex: -2,
-                editable: false
-            }, {
-                type: DashboardWidgetType.COSTS,
-                orderIndex: -1,
-                editable: false
-            }
-        ];
-
-        return this.store
-            .select(getMyUserSettings)
+    private getUserWidgets(): Observable<GetWidgetsResponse> {
+        return this.userService.getAllUserSettings()
             .pipe(
                 filter((userSettings) => !!userSettings),
                 map((userSettings) => {
 
                     // Map the user widgets to the widget descriptor because the store using another type
                     const userWidgets: WidgetDescriptor[] = (userSettings.widgets ?? []).map(w => ({
-                        ...w,
                         type: w.type as DashboardWidgetType,
-                        editable: true
+                        width: w.width ?? 1,
+                        editable: true,
+                        orderIndex: w.orderIndex,
                     }));
 
                     return {
-                        hasError: false,
+                        widgets: userWidgets,
                         loading: false,
-                        widgets: [
-                            ...alwaysWidgets,
-                            ...userWidgets,
-                        ]
-                    }
+                        hasError: false,
+                    };
                 }),
             );
-
     }
 
     widgets$: Observable<GetWidgetsResponse> = combineLatest([
-        this.getWidgets(),
+        this.getUserWidgets(),
         this.addedWidgets$,
         this.removedWidgets$,
     ]).pipe(
-        map(([widgets, added, removed]) => {
+        map(([userWidgets, added, removed]) => {
 
-            if (widgets.hasError || widgets.loading) {
-                return widgets;
+            if (userWidgets.hasError || userWidgets.loading) {
+                return userWidgets;
             }
 
-            const filteredWidgets = widgets.widgets.filter(({ type }) => !removed.includes(type));
+            if (userWidgets.widgets.length === 0) {
+                console.log("Use default widgets")
+                userWidgets.widgets = [
+                    {
+                        type: DashboardWidgetType.PROFIT,
+                        orderIndex: 0,
+                        width: 1,
+                        editable: false
+                    }, {
+                        type: DashboardWidgetType.SALES_VOLUME,
+                        orderIndex: 1,
+                        width: 1,
+                        editable: false
+                    }, {
+                        type: DashboardWidgetType.COSTS,
+                        orderIndex: 2,
+                        width: 1,
+                        editable: false
+                    }
+                ];
+            }
 
-            const addedWidgets = added.map(type => ({
+            const filteredWidgets = userWidgets.widgets.filter(({ type }) => !removed.includes(type));
+
+            const addedWidgets = added.map((type, index) => ({
                 type: type as DashboardWidgetType,
-                orderIndex: 0,
+                orderIndex: filteredWidgets.length + index,
+                width: 1,
                 editable: true
             }));
 
@@ -89,20 +90,23 @@ export class DashboardRefObjectService {
             ];
 
             return {
-                ...widgets,
+                loading: false,
+                hasError: false,
                 widgets: newWidgets
             }
 
-
-        })
+        }),
+        shareReplay(1)
     );
 
-    // addableWidgets$: Observable<DashboardWidgetType[]> = this.widgets$.pipe(
-    //     map(({ widgets }) => {
-            
-    //     }
-    //     )
-    // );
+    async saveWidgets() {
+        const userSettings = await lastValueFrom(this.userService.getAllUserSettings());
+        const { widgets } = await firstValueFrom(this.widgets$);
+
+        userSettings.widgets = widgets
+
+        await lastValueFrom(this.userService.setAllUserSettings(userSettings));
+    }
 
     removeWidget(type: string): void {
         this.removedWidgets$.next([...this.removedWidgets$.value, type]);
