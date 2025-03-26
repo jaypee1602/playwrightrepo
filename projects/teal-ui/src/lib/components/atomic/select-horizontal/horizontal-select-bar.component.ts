@@ -41,7 +41,7 @@ const hfbItem = cva(["tealui-horizontal-select-bar-item"], {
 
 export type TealUIHorizontalSelectBarOption = {
     value: string;
-    label: string;
+    text: string;
     disabled?: boolean;
 }
 

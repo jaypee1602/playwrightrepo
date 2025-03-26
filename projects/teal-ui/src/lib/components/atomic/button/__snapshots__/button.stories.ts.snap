@@ -4,7 +4,7 @@ exports[`Atomic/Button Danger smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button danger medium"
+            class="tealui-button danger medium"
     >
       <span class="content">
         Test
@@ -20,7 +20,7 @@ exports[`Atomic/Button Disabled play-test 1`] = `
     <button type="button"
             disabled="true"
             aria-disabled="true"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <span class="content">
         Test
@@ -34,7 +34,7 @@ exports[`Atomic/Button Ghost smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium ghost"
+            class="tealui-button primary medium ghost"
     >
       <span class="content">
         Test
@@ -48,7 +48,7 @@ exports[`Atomic/Button GhostDanger smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button danger medium ghost"
+            class="tealui-button danger medium ghost"
     >
       <span class="content">
         Test
@@ -62,7 +62,7 @@ exports[`Atomic/Button IconOnly smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium ghost"
+            class="tealui-button primary medium ghost"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -106,7 +106,7 @@ exports[`Atomic/Button Large smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary large"
+            class="tealui-button primary large"
     >
       <span class="content">
         Test
@@ -120,7 +120,7 @@ exports[`Atomic/Button Primary smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <span class="content">
         Test
@@ -134,7 +134,7 @@ exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium round"
+            class="tealui-button primary medium round"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -156,7 +156,7 @@ exports[`Atomic/Button Secondary smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button secondary medium"
+            class="tealui-button secondary medium"
     >
       <span class="content">
         Test
@@ -170,7 +170,7 @@ exports[`Atomic/Button Small smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary small"
+            class="tealui-button primary small"
     >
       <span class="content">
         Test
@@ -184,7 +184,7 @@ exports[`Atomic/Button Warning smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button warning medium"
+            class="tealui-button warning medium"
     >
       <span class="content">
         Test
@@ -198,7 +198,7 @@ exports[`Atomic/Button WithBothIcons smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +230,7 @@ exports[`Atomic/Button WithIcon smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -253,7 +253,7 @@ exports[`Atomic/Button WithTrailingIcon smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="btn tealui-button primary medium"
+            class="tealui-button primary medium"
     >
       <span class="content">
         Test

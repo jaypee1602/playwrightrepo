@@ -1,0 +1,138 @@
+import { SelectionModel } from '@angular/cdk/collections';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { map, Observable } from 'rxjs';
+
+type JournalEntry = any;
+
+export interface LineItem {
+    index: number,
+    id: string | number,
+    status?: string,
+    amount?: number,
+    taxType?: string,
+    vatType?: string,
+    type?: string,
+    contraAccount?: string,
+    title?: string,
+    invoiceNumber?: string,
+    documentDate?: string,
+    serviceDate?: string,
+    preliminaryVatReturnDate?: string,
+    costCenter1Id?: string,
+    costCenter2Id?: string,
+}
+
+enum JournalEntryPositionType {
+    CREDIT = 'CREDIT',
+    DEBIT = 'DEBIT',
+}
+
+interface JournalEntryPosition {
+    id: string | number;
+    type: JournalEntryPositionType;
+    journalEntryId: string | number;
+    bookingaccountNumber: string | number;
+    amount: number;
+}
+
+const positionToLineItem = (entry: JournalEntry, position: JournalEntryPosition, type: string, index: number) => {
+    return {
+        index,
+        type,
+        id: position.id,
+        status: entry.status,
+        amount: position.amount,
+        taxType: entry.taxType,
+        vatType: entry.vatType,
+        contraAccount: entry.contraAccount.name,
+        title: entry.paymentInstance.document.partner.company,
+        invoiceNumber: entry.paymentInstance.document.invoiceNumber,
+        documentDate: entry.documentDate,
+        serviceDate: {
+            start: entry.serviceDateStart,
+            end: entry.serviceDateStart !== entry.serviceDateEnd ? entry.serviceDateEnd : false,
+        },
+        preliminaryVatReturnDate: entry.preliminaryVatReturnDate,
+        costCenter1Id: entry.costCenter1Id,
+        costCenter2Id: entry.costCenter2Id,
+    };
+}
+
+@UntilDestroy()
+@Component({
+    selector: 'account-sheets-table',
+    styleUrl: 'account-sheets-table.component.scss',
+    templateUrl: 'account-sheets-table.component.html',
+})
+export class AccountSheetsTableComponent {
+
+    @Input()
+    data: Observable<JournalEntry[]>;
+
+    @Output()
+    onSelectionChange = new EventEmitter<(string | number)[]>();
+
+    dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
+
+    displayedColumns: string[] = [
+        'select',
+        'status',
+        'amount',
+        'taxType',
+        'vatType',
+        'type',
+        'contraAccount',
+        'title',
+        'invoiceNumber',
+        'documentDate',
+        'serviceDate',
+        'preliminaryVatReturnDate',
+        'costCenter1Id',
+        'costCenter2Id',
+    ];
+
+    selection = new SelectionModel<LineItem>(true, []);
+
+    ngOnInit(): void {
+        this.data
+            .pipe(
+                untilDestroyed(this),
+                map((data) => data.map((entry, index) => {
+                    const creditItems = entry.creditPositions.map((credit) => positionToLineItem(entry, credit, JournalEntryPositionType.CREDIT, index));
+                    const debitItems = entry.debitPositions.map((debit) => positionToLineItem(entry, debit, JournalEntryPositionType.DEBIT, index));
+                    return [...creditItems, ...debitItems].flat();
+                })))
+            .subscribe((data: []) => {
+                this.dataSource.data = data.flat();
+            });
+
+        this.selection.changed
+            .pipe(untilDestroyed(this))
+            .subscribe(() => {
+                const selected = this.selection.selected.map((item) => item.id);
+                this.onSelectionChange.emit(selected);
+            });
+    }
+
+    isAllSelected() {
+        const numSelected = this.selection.selected.length;
+        const numRows = this.dataSource.data.length;
+        return numSelected == numRows;
+    }
+
+    /** Selects all rows if they are not all selected; otherwise clear selection. */
+    toggleAllRows() {
+        if (this.isAllSelected()) {
+            this.selection.clear()
+        } else {
+            this.dataSource.data.forEach(row => this.selection.select(row));
+        }
+    }
+
+    handleLimitChange(limit: number) {
+        this.dataSource.paginator.pageSize = limit;
+    }
+
+}

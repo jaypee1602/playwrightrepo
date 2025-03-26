@@ -39,13 +39,12 @@
   <div class="page-content" *ngIf="selectedRefObjectId">
     <h5 translate>views.buhaReview.itemsAndAccounts</h5>
     @switch (activeRouteParam) {
-      @case(routesList.bpa) {
-    <button class="btn btn--primary small-border-radius bwa-download"
-            (click)="download(false)">
+    @case(routesList.bpa) {
+    <button class="btn btn--primary small-border-radius bwa-download" (click)="download(false)">
       <i class="mi-download action-icons"></i>
       <span translate>bpa.downloadAsPDF</span>
     </button>
-      }
+    }
     }
 
     @switch (activeRouteParam) {
@@ -55,8 +54,8 @@
         (displayedCategoriesListChange)="displayedAccountCategoriesGuv = $event"
         [accountCategories]="accountCategoriesGuv[selectedRefObjectId]">
       </do-categories-tree>
-      <do-buha-review-grid class="table-component sums" [hideNames]="true" [showObValues]="false" [totals]="displayedAccountCategoriesGuv"
-        [datesList]="datesList">
+      <do-buha-review-grid class="table-component sums" [refObjectId]="selectedRefObjectId" [hideNames]="true"
+        [showObValues]="false" [totals]="displayedAccountCategoriesGuv" [datesList]="datesList">
       </do-buha-review-grid>
     </div>
     }
@@ -66,7 +65,7 @@
         (displayedCategoriesListChange)="displayedAccountCategoriesBalance = $event"
         [accountCategories]="accountCategoriesBalance[selectedRefObjectId]">
       </do-categories-tree>
-      <do-buha-review-grid class="table-component sums" [hideNames]="true" [totals]="displayedAccountCategoriesBalance"
+      <do-buha-review-grid class="table-component sums" [refObjectId]="selectedRefObjectId" [hideNames]="true" [totals]="displayedAccountCategoriesBalance"
         [datesList]="datesList" [activeYear]="activeYear">
       </do-buha-review-grid>
     </div>
@@ -76,7 +75,7 @@
     </do-bpa-grid>
     }
     @default {
-    <do-buha-review-grid class="table-component columns-width" [totals]="accountTotals[selectedRefObjectId]"
+    <do-buha-review-grid class="table-component columns-width" [refObjectId]="selectedRefObjectId" [totals]="accountTotals[selectedRefObjectId]"
       [datesList]="datesList" [activeYear]="activeYear">
     </do-buha-review-grid>
     }

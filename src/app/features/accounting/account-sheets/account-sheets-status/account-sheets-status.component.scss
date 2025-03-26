@@ -1,0 +1,28 @@
+:host {
+
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+
+    padding: 0.25rem 0.5rem;
+
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    cursor: default;
+
+    &.created {
+        color: #991F00;
+        background-color: #FFDFCC;
+    }
+
+    &.reviewed {
+        color: #006141;
+        background-color: #BFF3E0;
+    }
+
+    &.exported {
+        color: #003D80;
+        background-color: #BFDFFF;
+    }
+
+}

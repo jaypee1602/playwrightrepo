@@ -1,0 +1,107 @@
+<table mat-table [dataSource]="dataSource">
+
+  <!--- Select Column -->
+  <ng-container matColumnDef="select">
+    <th mat-header-cell *matHeaderCellDef translate>
+      <mat-checkbox (change)="$event ? toggleAllRows() : null" [checked]="selection.hasValue() && isAllSelected()"
+        [indeterminate]="selection.hasValue() && !isAllSelected()">
+      </mat-checkbox>
+    </th>
+    <td mat-cell *matCellDef="let row">
+      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+        [checked]="selection.isSelected(row)">
+      </mat-checkbox>
+    </td>
+  </ng-container>
+
+  <!-- Status Column -->
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.status</th>
+    <td mat-cell *matCellDef="let element">
+      <do-account-sheets-status [status]="element.status" />
+    </td>
+  </ng-container>
+
+  <!-- Amount Column -->
+  <ng-container matColumnDef="amount">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.amount</th>
+    <td mat-cell *matCellDef="let element"> {{ element.amount | localizedCurrency }} </td>
+  </ng-container>
+
+  <!-- taxType Column -->
+  <ng-container matColumnDef="taxType">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.taxType</th>
+    <td mat-cell *matCellDef="let element"> {{ element.taxType | taxAccountLabel }} </td>
+  </ng-container>
+
+  <!-- vatType Column -->
+  <ng-container matColumnDef="vatType">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.vatType</th>
+    <td mat-cell *matCellDef="let element"> {{ element.vatType | vatAccountLabel }} </td>
+  </ng-container>
+
+  <!-- type Column -->
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.type</th>
+    <td mat-cell *matCellDef="let element">
+      <span translate>
+        views.accountSheets.debit_credit.{{ element.type }}
+      </span>
+    </td>
+  </ng-container>
+
+  <!-- contraAccount Column -->
+  <ng-container matColumnDef="contraAccount">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.contraAccount</th>
+    <td mat-cell *matCellDef="let element"> {{ element.contraAccount }} </td>
+  </ng-container>
+
+  <!-- title Column -->
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.title</th>
+    <td mat-cell *matCellDef="let element"> {{ element.title }} </td>
+  </ng-container>
+
+  <!-- invoiceNumber Column -->
+  <ng-container matColumnDef="invoiceNumber">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.invoiceNumber</th>
+    <td mat-cell *matCellDef="let element"> {{ element.invoiceNumber }} </td>
+  </ng-container>
+
+  <!-- documentDate Column -->
+  <ng-container matColumnDef="documentDate">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.documentDate</th>
+    <td mat-cell *matCellDef="let element"> {{ element.documentDate | localizedDate : 'dd.MM.yyyy' }} </td>
+  </ng-container>
+
+  <!-- serviceDate Column -->
+  <ng-container matColumnDef="serviceDate">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.serviceDate</th>
+    <td mat-cell *matCellDef="let element">
+      <span>{{ element.serviceDate.start | localizedDate : 'dd.MM.yyyy' }}</span>
+      <span *ngIf="element.serviceDate.end"> - {{ element.serviceDate.end | localizedDate : 'dd.MM.yyyy' }}</span>
+    </td>
+  </ng-container>
+
+  <!-- preliminaryVatReturnDate Column -->
+  <ng-container matColumnDef="preliminaryVatReturnDate">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.preliminaryVatReturnDate</th>
+    <td mat-cell *matCellDef="let element"> {{ element.preliminaryVatReturnDate | localizedDate : 'MM.yyyy' }} </td>
+  </ng-container>
+
+  <!-- costCenter1Id Column -->
+  <ng-container matColumnDef="costCenter1Id">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.costCenter1Id</th>
+    <td mat-cell *matCellDef="let element"> {{ element.costCenter1Id }} </td>
+  </ng-container>
+
+  <!-- costCenter2Id Column -->
+  <ng-container matColumnDef="costCenter2Id">
+    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.costCenter2Id</th>
+    <td mat-cell *matCellDef="let element"> {{ element.costCenter2Id }} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+</table>

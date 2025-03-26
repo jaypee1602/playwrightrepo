@@ -258,6 +258,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         dueDate,
       })
       .subscribe(() => {
+        this.infoUnitFacadeService.loadInfoUnitById(this.data.selectedUnit.id);
         step.completed = true;
         this.stepper.next();
       });
@@ -273,6 +274,7 @@ export class SpeedFlowStepsComponent implements OnInit {
         dueDate,
       })
       .subscribe((res: MutationResult<{ createPaymentInstance: PaymentInstanceGraphql }>) => {
+        this.infoUnitFacadeService.loadInfoUnitById(this.data.selectedUnit.id);
         this.paymentInstance = res.data?.createPaymentInstance;
 
         step.completed = true;
@@ -298,6 +300,7 @@ export class SpeedFlowStepsComponent implements OnInit {
       })
       .pipe(untilDestroyed(this))
       .subscribe(() => {
+        this.infoUnitFacadeService.loadInfoUnitById(this.data.selectedUnit.id);
         this.data.selectedUnit = {
           ...this.data.selectedUnit,
           paid: paid,

@@ -1,8 +1,17 @@
+import { select } from "@ngrx/store";
+
 export const de = {
   messages: {
     nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
   },
+  order: {
+    ascending: "Aufsteigend",
+    descending: "Absteigend",
+    old_to_new: "Älteste > Neuste",
+    new_to_old: "Neuste > Älteste"
+  },
   months: {
+    total: "Gesamt",
     1: 'Januar',
     2: 'Februar',
     3: 'März',
@@ -148,6 +157,7 @@ export const de = {
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
+    accountSheets: 'Kontenblätter',
     buhaReview: 'Buchhaltungsauswertungen',
     bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export',
@@ -475,10 +485,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       structureWidgetTooltip: {
         EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
         GROSS_PROFIT:
-
           'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
       chartWidget: {
@@ -574,6 +582,48 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
+    },
+    accountSheets: {
+      pageTitle: 'Kontenblätter',
+      parmatersMissing: 'Kein Kontenblatt ausgewählt',
+      empty: 'Keine Buchungen vorhanden',
+      accountSheet: 'Kontenblatt',
+      unit: {
+        unit: 'Einheit',
+        select: 'Einheit auswählen',
+        search: 'Einheit suchen...',
+        notFound: 'Keine Einheit gefunden',
+      },
+      account: {
+        account: 'Konto',
+        select: 'Konto auswählen',
+        search: 'Konto suchen...',
+        notFound: 'Kein Konto gefunden',
+      },
+      table: {
+        status: "Status",
+        amount: "Betrag",
+        taxType: "USt%",
+        vatType: "VSt-Quote",
+        type: "Soll/Haben",
+        contraAccount: "Gegenkonto",
+        title: "Bezeichnung",
+        invoiceNumber: "Rechnungsnr.",
+        documentDate: "Dokumentdatum",
+        serviceDate: "Leistungsdatum",
+        preliminaryVatReturnDate: "UStVA-Dat.",
+        costCenter1Id: "Kost1",
+        costCenter2Id: "Kost2"
+      },
+      debit_credit: {
+        CREDIT: "Soll",
+        DEBIT: "Haben"
+      },
+      status: {
+        CREATED: "Zu prüfen",
+        REVIEWED: "Exportiert",
+        EXPORTED: "Exportiert",
+      }
     },
     importDatev: {
       pageTitle: 'Import',
@@ -942,6 +992,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
       documentDate: 'Dokumentdatum',
+      invoiceDate: 'Dokumentdatum',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Wiederkehrende Buchung entfernen',
@@ -1577,7 +1628,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     yes: 'Ja',
     no: 'Nein',
     noBanksText:
-
       'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,

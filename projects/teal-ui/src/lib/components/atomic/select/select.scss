@@ -16,7 +16,7 @@
     }
 
     .tealui-select-item {
-      &:hover {
+      &:hover:not(.disabled):not([disabled]) {
         background-color: colors.$teal-grey-300 !important;
       }
 
@@ -51,22 +51,22 @@
   @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
   @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
 
-  min-width: 13rem;
-  max-width: 13rem;
-  
+  // min-width: 13rem;
+  // max-width: 13rem;
+
   button {
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    gap: 1rem;
+    gap: 0.25rem;
 
     width: 100%;
 
     appearance: none;
 
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.5rem;
     margin: 0.25rem 0 0 0;
 
     outline-style: solid;
@@ -94,14 +94,62 @@
       outline-width: 2px;
     }
 
-    .text {
+    input {
+      border: 0;
+      outline: 0;
+      background: transparent;
       flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      text-decoration: none !important;
-      text-align: left;
+
+      font-family: variables.$font-family;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+
+      &:focus {
+        outline: none;
+      }
     }
+
+
+
+
+
+    // .text {
+    //   flex: 1;
+    //   white-space: nowrap;
+    //   overflow: hidden;
+    //   text-overflow: ellipsis;
+    //   text-decoration: none !important;
+    //   text-align: left;
+
+    //   background-color: red;
+    //   display: flex;
+
+    //   input {
+    //     border: 0;
+    //   }
+
+    //   // .text {}
+
+    //   // input {
+    //   //   width: 100%;
+
+    //   //   border: none;
+    //   //   outline: none;
+    //   //   font-family: variables.$font-family;
+    //   // }
+
+    //   .text,
+    //   input {
+    //     flex: 1;
+    //     margin: 0;
+    //     padding: 0.25rem;
+    //     font-size: 0.875rem;
+    //     line-height: 1.125;
+    //   }
+
+    // }
 
     .icon {
       font-size: 1.125rem;
@@ -125,6 +173,33 @@
     line-height: 1rem;
   }
 
+  &:not(.searchable) {
+    button input {
+      cursor: pointer;
+
+      &::placeholder {
+        color: colors.$teal-900;
+      }
+
+    }
+  }
+
+  &.searchable:not(.dropdown-visible) button input {
+    cursor: pointer;
+
+    &::placeholder {
+      color: colors.$teal-900;
+    }
+  }
+
+  &.searchable.dropdown-visible button input {
+    cursor: default;
+
+    &::placeholder {
+      color: colors.$teal-grey-400;
+    }
+  }
+
   &.disabled,
   &:disabled,
   [disabled] {
@@ -133,9 +208,18 @@
       opacity: 1;
       outline-width: 1px !important;
 
-      outline-color: colors.$disabled;
-      color: colors.$disabled-text;
-      fill: colors.$disabled-text;
+      outline-color: colors.$disabled !important;
+      color: colors.$disabled-text !important;
+      fill: colors.$disabled-text !important;
+
+      input {
+        cursor: not-allowed;
+        color: colors.$disabled-text !important;
+
+        &::placeholder {
+          color: colors.$disabled-text !important;
+        }
+      }
     }
   }
 
@@ -157,7 +241,7 @@
     background: #FFFFFF;
     box-shadow: 4px 10px 30px 0px rgba(0, 0, 0, 0.25);
 
-    max-height: 10rem;
+    max-height: 14rem;
     min-width: calc(100% - 1rem);
     width: fit-content;
     overflow-y: auto;
@@ -167,7 +251,7 @@
       display: flex;
       justify-content: start;
       align-items: center;
-      gap: 0.5rem;
+      gap: 1rem;
 
       list-style: none;
       padding: 0.625rem 1rem;
@@ -186,6 +270,10 @@
 
       background: #FFFFFF;
 
+      tealui-skeleton {
+        width: 100%;
+      }
+
       &.disabled,
       &:disabled,
       [disabled] {
@@ -195,6 +283,16 @@
         outline-color: colors.$disabled;
         color: colors.$disabled-text;
         fill: colors.$disabled-text;
+      }
+
+      &:not(.has-label) .option-label {
+        display: none;
+      }
+
+      &.has-label .option-label {
+        display: block;
+        width: 2rem;
+        font-weight: 500;
       }
 
       &:not(.has-highlight) .highlight {
@@ -210,12 +308,11 @@
       }
 
     }
-
   }
 
   &.down .dropdown {
     top: 0;
-    margin: 2.5rem 0 0 0;
+    margin: 3rem 0 0 0;
   }
 
   &.up .dropdown {

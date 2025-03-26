@@ -1,4 +1,5 @@
 .speed-flow-container {
+  height: 80vh;
   display: flex;
   > div {
     flex: 1;
@@ -44,6 +45,7 @@
 
 .file-preview {
   min-height: 600px !important;
+  height: 100%;
 }
 
 do-infounit-file-preview {
