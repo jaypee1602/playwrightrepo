@@ -277,18 +277,16 @@ export class PositionService {
     return this.canUseVATSubject.asObservable();
   }
 
-  public addPosition(formArray: FormArray, sourcePosition: Partial<JournalEntry>, index: number): void {
+  public addPosition(formArray: FormArray, sourcePosition: JournalEntry, index: number): void {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-
-    const { journalEntries = [], ...paymentInstance } = sourcePosition?.paymentInstance || {};
+    const { journalEntries, ...paymentInstance } = sourcePosition.paymentInstance;
     const newPosition = this.createFormGroup({
-      isBookingReviewRecurring: sourcePosition?.isRecurring,
-      isRecurring: sourcePosition?.isRecurring,
-      preliminaryVatReturnDate: sourcePosition?.preliminaryVatReturnDate,
+      isBookingReviewRecurring: sourcePosition.isRecurring,
+      isRecurring: sourcePosition.isRecurring,
+      preliminaryVatReturnDate: sourcePosition.preliminaryVatReturnDate,
       paymentInstance,
-      paymentInstanceGroupId: sourcePosition?.paymentInstanceGroupId,
+      paymentInstanceGroupId: sourcePosition.paymentInstanceGroupId,
     });
-
     formArray.insert(index + 1, newPosition);
 
     const currentTaxTypes = this.taxTypeSubject.value;

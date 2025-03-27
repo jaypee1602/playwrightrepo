@@ -21,5 +21,3 @@
 - FE: Jest Config Deprecated Warning [WEB-1298]
 
 - FE: Account Sheets [WEB-795]
-- fix: booking review: positions can't be deleted and then replaced [WEB-95]
-
