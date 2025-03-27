@@ -67,13 +67,6 @@ export class AccountSheetsComponent implements OnInit {
     loadingMonths$ = new BehaviorSubject<boolean>(false);
     loading$ = new BehaviorSubject<boolean>(false);
 
-    // // Use debouncing to prevent flickering for the user
-    // loading$: Observable<boolean> =
-    //     this._loading$.pipe(
-    //         debounceTime(120),
-    //         distinctUntilChanged(),
-    //     );
-
     error$ = new BehaviorSubject<Error | false>(false);
     hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
     errorMessage$ = this.error$.pipe(untilDestroyed(this), map((e) => { if (e === false) { return ''; } else { return (e as Error).message ?? 'Error' } }));
@@ -225,7 +218,6 @@ export class AccountSheetsComponent implements OnInit {
                 filter(({ paramtersMissing }) => !paramtersMissing),
                 tap(() => this.loading$.next(true)),
                 mergeMap((params) => {
-                    console.log("A")
                     const fetchParams = params as AccountSheetParams;
                     return this.service.fetchData(fetchParams);
                 }),
