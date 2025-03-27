@@ -1294,7 +1294,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     speedFlow: {
-      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href="./bank-accounting/not-matched">Prüfungsseite</a> freigeben.',
+      approveNotificationPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href="./bank-accounting/not-matched">Bankbuchhaltung</a> zuweisen.',
       approveNotificationUnPayed: 'Sie können die Rechnungsumsätze jetzt oder später auf der <a href ="./bank-accounting/pay-info-unit">Überweisungsseite</a> überweisen.',
       expertMode: 'Zum Expertenmodus wechseln',
       assignedDocument: 'Dokument zuordnen',
