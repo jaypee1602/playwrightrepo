@@ -126,7 +126,17 @@ export class BoxesWidgetComponent implements OnInit {
     }
 
     get empty$() {
-        return this.limit$.pipe(map((limit) => Array.from({ length: limit }, (_, i) => i)));
+        return this.limit$.pipe(
+            untilDestroyed(this),
+            map((limit) => Array.from({ length: limit }, (_, i) => i)));
+    }
+
+    get isEmpty$() {
+        return this.data$.pipe(
+            untilDestroyed(this),
+            map((data) =>
+                data.items.length === 0
+            ));
     }
 
     get total$() {

@@ -54,7 +54,6 @@ export class DashboardRefObjectService {
             }
 
             if (userWidgets.widgets.length === 0) {
-                console.log("Use default widgets")
                 userWidgets.widgets = [
                     {
                         type: DashboardWidgetType.PROFIT,
@@ -99,9 +98,8 @@ export class DashboardRefObjectService {
         shareReplay(1)
     );
 
-    async saveWidgets() {
+    async saveWidgets(widgets: WidgetDescriptor[]) {
         const userSettings = await lastValueFrom(this.userService.getAllUserSettings());
-        const { widgets } = await firstValueFrom(this.widgets$);
 
         userSettings.widgets = widgets
 

@@ -43,7 +43,11 @@
     </ng-container>
   </ol>
 
-  <tealui-button-group color="ghost" spacing="medium">
+  <div class="boxes-widget-content-list-empty" *ngIf="!(loading$ | async) && (isEmpty$ | async)">
+    {{ 'views.dashBoard.empty' | translate }}
+  </div>
+
+  <tealui-button-group color="ghost" spacing="medium" *ngIf="!(loading$ | async) && !(isEmpty$ | async)">
     <tealui-button color="primary" ghost="true" size="medium" icon="matChevronLeft"
       [disabled]="!(canPreviousPage$ | async)" (onClick)="previousPage()" />
     <tealui-button color="primary" ghost="true" size="medium" icon="matChevronRight"
