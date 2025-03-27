@@ -54,9 +54,7 @@ export class OperatingResultWidgetFactory {
 
     meta(): WidgetMeta {
         return {
-            limit: 3,
             title: "views.dashBoard.widgets.whatHaveIEarned.title",
-            total: "views.dashBoard.widgets.whatHaveIEarned.total",
             timeRange: {
                 start: DateTime.local().startOf('year').toJSDate(),
             }
