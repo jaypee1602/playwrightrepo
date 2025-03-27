@@ -152,6 +152,7 @@ $large-button-factor: 1.25;
   @include button-ghost-variant('danger', colors.$tomato-700, colors.$teal-light-50, colors.$tomato-600, colors.$disabled-text);
   @include button-ghost-variant('warning', colors.$banana-600, colors.$teal-light-50, colors.$banana-700, colors.$disabled-text);
 
+  @include button-size('smallest', 0.5rem);
   @include button-size('small', 0.75rem);
   @include button-size('medium', 0.875rem);
   @include button-size('large', 1rem);

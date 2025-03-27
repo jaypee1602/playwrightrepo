@@ -20,6 +20,7 @@ const button = cva(["tealui-button"], {
       outline: ["outline"],
     },
     size: {
+      smallest: ["smallest"],
       small: ["small"],
       medium: ["medium"],
       large: ["large"],

@@ -29,7 +29,6 @@ export class DashboardRefObjectTabsComponent implements OnInit {
 
   protected disabled$ = this.service.editing$.pipe(
     untilDestroyed(this),
-    tap((active) => { console.log(active) }),
   );
 
   public ngOnInit(): void {

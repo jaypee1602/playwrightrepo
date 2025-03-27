@@ -61,7 +61,7 @@ export class FinancialAssetsWidgetFactory {
             total: "financialAssets.totalMarketValue",
             limit: 3,
             readMore: {
-                title: "financialAssets.moreInformation",
+                title: "views.dashBoard.widgets.financialAssets.moreInformation",
                 link: `/dashboard/${unitId}/financial-assets`
             }
         }

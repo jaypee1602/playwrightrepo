@@ -40,7 +40,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetListData => {
 
     const items: WidgetDataListItem[] = entries.slice(0, 6).map((entry) => {
         return {
-            name: entry.key,
+            name: `views.dashBoard.widgets.whatHaveIEarned.${entry.key}`,
             value: 0
         }
     });
@@ -55,8 +55,8 @@ export class OperatingResultWidgetFactory {
     meta(): WidgetMeta {
         return {
             limit: 3,
-            title: "views.dashBoard.guv",
-            total: "views.dashBoard.resultAfterTaxes",
+            title: "views.dashBoard.widgets.whatHaveIEarned.title",
+            total: "views.dashBoard.widgets.whatHaveIEarned.total",
             timeRange: {
                 start: DateTime.local().startOf('year').toJSDate(),
             }

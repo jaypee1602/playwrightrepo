@@ -1,12 +1,17 @@
-import { Component, Injector, OnInit } from '@angular/core';
+import { Component, HostBinding, Injector, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PartnerType } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, firstValueFrom, map, mergeMap, of, tap } from 'rxjs';
-import { DashboardWidgetType } from './dashboard-ref-object.interface';
+import { BehaviorSubject, combineLatest, distinctUntilChanged, filter, firstValueFrom, map, pairwise, shareReplay, tap } from 'rxjs';
+import { DashboardWidgetType, WidgetDescriptor } from './dashboard-ref-object.interface';
 import { DashboardRefObjectService } from './dashboard-ref-object.service';
 
+import { MatDialog } from '@angular/material/dialog';
+import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
+import { DashboardService } from '../dashboard.service';
+import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
 import { BalanceSheetWidgetFactory } from './widgets/balance-sheet-widget/balance-sheet-widget.component';
+import { BankAccountsOverviewWidgetFactory } from './widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.component';
 import { CostsWidgetFactory } from './widgets/costs-widget/costs-widget.component';
 import { FinancialAssetsWidgetFactory } from './widgets/financial-assets-widget/financial-assets-widget.component';
 import { OperatingResultWidgetFactory } from './widgets/operating-result-widget/operating-result-widget.component';
@@ -14,13 +19,6 @@ import { PartnerCreditorsWidgetFactory } from './widgets/partner-creditors-widge
 import { PartnerDebtorsWidgetFactory } from './widgets/partner-debtors-widget/partner-debtors-widget.component';
 import { ProfitWidgetFactory } from './widgets/profit-widget/profit-widget.component';
 import { SalesVolumeWidgetFactory } from './widgets/sales-volume-widget/sales-volume-widget.component';
-import { BankAccountsOverviewWidgetFactory } from './widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.component';
-import { DashboardService } from '../dashboard.service';
-import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
-import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
-import { MatDialog } from '@angular/material/dialog';
-import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
-import { types } from 'util';
 
 const WidgetsFactoryMap = {
     [DashboardWidgetType.CREDITORS]: PartnerCreditorsWidgetFactory,
@@ -46,7 +44,12 @@ export class DashboardRefObjectComponent implements OnInit {
 
     loading$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
     hasError$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
-    widgets$: BehaviorSubject<any[]> = new BehaviorSubject<any[]>([]);
+
+    // This list saves the widgets that are currently being moved
+    widgetsOnDrag$: BehaviorSubject<string[]> = new BehaviorSubject<string[]>([]);
+
+    // This list saves the order of the widgets so that they can be overwritten if the user rearranges the widgets.
+    widgetsOrder$: BehaviorSubject<string[]> = new BehaviorSubject<string[]>([]);
 
     constructor(
         private dashboardService: DashboardService,
@@ -64,7 +67,15 @@ export class DashboardRefObjectComponent implements OnInit {
         );
     }
 
+    // dashboard global editing state
+    editing$ = this.dashboardService.editing$;
+
+    @HostBinding('class') get classes(): string {
+        return this.editing$.value ? "editing" : "";
+    }
+
     ngOnInit(): void {
+        // legacy
         this.unitId
             .pipe(
                 untilDestroyed(this),
@@ -74,54 +85,85 @@ export class DashboardRefObjectComponent implements OnInit {
                 this.financialAssetsFacadeService.fetchFinancialAssets(id);
             });
 
-        combineLatest([
-            this.unitId,
-            this.service.widgets$,
-        ])
-            .pipe(
-                untilDestroyed(this),
-                distinctUntilChanged(),
-            )
-            .subscribe(([unitId, data]) => {
-                try {
-                    // create the widgets
-                    const widgets = data.widgets
-                        .map(({ type, ...config }) => {
-                            const factoryClass = WidgetsFactoryMap[type];
-                            if (!factoryClass) {
-                                console.log(`Widget factory for type ${type} not found`);
-                                return null;
-                            }
-
-                            const factory = new factoryClass();
-
-                            return ({
-                                create: factory.create(),
-                                injector: factory.injector(this.injector, unitId),
-                                type,
-                                config: {
-                                    ...config,
-                                    ...factory.meta(unitId),
-                                }
-                            })
-                        }).filter((widget) => widget !== null);
-
-                    // update the view
-                    this.loading$.next(data.loading);
-                    this.hasError$.next(data.hasError);
-                    this.widgets$.next(widgets);
-                } catch (error) {
-                    console.error(error);
-                    this.hasError$.next(true);
-                    this.loading$.next(false);
-                }
-
-            });
+        // loading trigger
+        // TODO: make this better
+        this._widgets$.subscribe(() => { })
 
         // listen to the query parameter addWidgets
         this.listenAddWidgets();
 
+        // listen to stop editing to save widgets
+        this.listenStopEditing();
+
     }
+
+    _widgets$ = combineLatest([
+        this.unitId,
+        this.service.widgets$,
+    ])
+        .pipe(
+            untilDestroyed(this),
+            distinctUntilChanged(),
+            tap(() => this.loading$.next(true)),
+            map(([unitId, data]) => {
+                const widgets = data.widgets
+                    .map(({ type, ...config }) => {
+                        // use a factory to create a widget dynmicly with type and config
+
+                        const factoryClass = WidgetsFactoryMap[type];
+                        if (!factoryClass) {
+                            console.log(`Widget factory for type ${type} not found`);
+                            return null;
+                        }
+
+                        const factory = new factoryClass();
+
+                        return ({
+                            create: factory.create(),
+                            injector: factory.injector(this.injector, unitId),
+                            type,
+                            dnd: {
+                                type: `${type}`,
+                                order: config.orderIndex,
+                            },
+                            config: {
+                                ...config,
+                                ...factory.meta(unitId),
+                            }
+                        })
+                    })
+                    .filter((widget) => widget !== null)
+                    .sort((a, b) => a.dnd.order - b.dnd.order);
+
+                return widgets;
+            }),
+            tap((widgets) => {
+                // store the current order
+                this.widgetsOrder$.next(
+                    Object.values(
+                        widgets.map((w) => w.type)
+                    )
+                );
+            }),
+            tap(() => this.loading$.next(false))
+        )
+
+    widgets$ = combineLatest([
+        this.widgetsOnDrag$,
+        this.widgetsOrder$,
+        this._widgets$
+    ]).pipe(
+        untilDestroyed(this),
+        map(([drag, order, widgets]) => {
+            return widgets
+                // overwrite order with local order
+                .map(w => ({ ...w, dnd: { type: w.dnd.type, order: order.indexOf(w.dnd.type) } }))
+                .sort((a, b) => a.dnd.order - b.dnd.order)
+            // remove dragging widgets
+            // .filter(w => !drag.includes(w.type));
+        }),
+        shareReplay(1) // this is required to load data at 
+    )
 
     listenAddWidgets() {
         this.dashboardService.addWidgets$
@@ -131,6 +173,25 @@ export class DashboardRefObjectComponent implements OnInit {
                 filter((addWidgets) => { return addWidgets }),
             )
             .subscribe(() => this.openAddWidgets());
+    }
+
+    listenStopEditing() {
+        // save widgets when editing is stopped
+        this.dashboardService.editing$.pipe(
+            untilDestroyed(this),
+            pairwise(),
+            filter(([previous, current]) => previous === true && current === false),
+        ).subscribe(async () => {
+            const _widgets = await firstValueFrom(this.widgets$);
+
+            const widgets: WidgetDescriptor[] = _widgets.map(w => ({
+                type: w.type,
+                width: w.config.width,
+                orderIndex: w.dnd.order,
+            }));
+
+            this.service.saveWidgets(widgets);
+        })
     }
 
     async openAddWidgets() {
@@ -166,5 +227,30 @@ export class DashboardRefObjectComponent implements OnInit {
         this.service.removeWidget(type);
     }
 
-    editing$ = this.dashboardService.editing$;
+    onDragged(dnd) {
+        const old = this.widgetsOnDrag$.value;
+        this.widgetsOnDrag$.next([
+            ...old,
+            dnd.type
+        ])
+    }
+
+    onDrop(dnd, widgets) {
+        // store dropped widget a the order overwrite list
+        let order = this.widgetsOrder$.value;
+        order = order.filter(t => t !== dnd.data.type);
+        order.splice(dnd.index, 0, dnd.data.type);
+        this.widgetsOrder$.next(order);
+    }
+
+    // only show add button when editing is active and widgets types left to add
+    canAdd$ = combineLatest([
+        this.editing$,
+        this.widgets$
+    ])
+        .pipe(untilDestroyed(this),
+            distinctUntilChanged(), map(([editing, widgets]) => {
+                const typesCount = Object.values(DashboardWidgetType).length;
+                return editing && widgets.length !== typesCount
+            }))
 }

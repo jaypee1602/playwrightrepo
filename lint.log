@@ -36,9 +36,9 @@ Linting "do24"...
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets.component.ts
    84:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  197:21  warning  Unexpected console statement              no-console
-  233:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  233:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  196:29  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  232:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  232:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets.service.ts
    94:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -188,10 +188,309 @@ Linting "do24"...
   1:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   1:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object-tabs/dashboard-ref-object-tabs.component.ts
-  41:5  warning  Unused eslint-disable directive (no problems were reported from 'no-plusplus' or 'no-param-reassign')
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-general/wealth-widgets-wrapper/wealth-widgets-wrapper.component.html
+  7:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  7:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.html
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object-tabs/dashboard-ref-object-tabs.component.ts
+   5:10  warning  'QueryParameterService' is defined but never used                                                      @typescript-eslint/no-unused-vars
+   7:27  warning  'tap' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  49:5   warning  Unused eslint-disable directive (no problems were reported from 'no-plusplus' or 'no-param-reassign')
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/add-widget-dialog/add-widget-dialog.component.html
+  4:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  4:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/add-widget-dialog/add-widget-dialog.component.ts
+   1:29  warning  'model' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   1:36  warning  'OnInit' is defined but never used                                                                        @typescript-eslint/no-unused-vars
+  23:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)  @angular-eslint/component-selector
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/boxes-widget/boxes-widget.component.html
+   5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  16:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  17:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+  17:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  18:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  32:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  46:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  50:62  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  50:85  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  52:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  54:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/boxes-widget/boxes-widget.component.ts
+    8:54   warning  'debounce' is defined but never used      @typescript-eslint/no-unused-vars
+    8:131  warning  'switchMap' is defined but never used     @typescript-eslint/no-unused-vars
+   14:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
+   21:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
+   27:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
+   96:45   warning  'limit' is defined but never used         @typescript-eslint/no-unused-vars
+  108:72   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/empty-widget/empty-widget.component.ts
+   2:21   warning  'inject' is defined but never used                         @typescript-eslint/no-unused-vars
+   2:29   warning  'OnInit' is defined but never used                         @typescript-eslint/no-unused-vars
+   4:10   warning  'PageOrder' is defined but never used                      @typescript-eslint/no-unused-vars
+   6:24   warning  'untilDestroyed' is defined but never used                 @typescript-eslint/no-unused-vars
+   8:10   warning  'BehaviorSubject' is defined but never used                @typescript-eslint/no-unused-vars
+   8:27   warning  'catchError' is defined but never used                     @typescript-eslint/no-unused-vars
+   8:39   warning  'combineLatest' is defined but never used                  @typescript-eslint/no-unused-vars
+   8:54   warning  'debounce' is defined but never used                       @typescript-eslint/no-unused-vars
+   8:64   warning  'debounceTime' is defined but never used                   @typescript-eslint/no-unused-vars
+   8:78   warning  'distinctUntilChanged' is defined but never used           @typescript-eslint/no-unused-vars
+   8:100  warning  'map' is defined but never used                            @typescript-eslint/no-unused-vars
+   8:105  warning  'mergeMap' is defined but never used                       @typescript-eslint/no-unused-vars
+   8:115  warning  'Observable' is defined but never used                     @typescript-eslint/no-unused-vars
+   8:127  warning  'of' is defined but never used                             @typescript-eslint/no-unused-vars
+   8:131  warning  'switchMap' is defined but never used                      @typescript-eslint/no-unused-vars
+   8:142  warning  'tap' is defined but never used                            @typescript-eslint/no-unused-vars
+   9:10   warning  'QUERY' is defined but never used                          @typescript-eslint/no-unused-vars
+   9:17   warning  'RESOLVE_DATA' is defined but never used                   @typescript-eslint/no-unused-vars
+   9:31   warning  'RESOLVE_OPTIONS' is defined but never used                @typescript-eslint/no-unused-vars
+   9:48   warning  'META' is defined but never used                           @typescript-eslint/no-unused-vars
+   9:54   warning  'UNIT_ID' is defined but never used                        @typescript-eslint/no-unused-vars
+   9:63   warning  'GET_DATA' is defined but never used                       @typescript-eslint/no-unused-vars
+  10:10   warning  'GetWidgetDataResponse' is defined but never used          @typescript-eslint/no-unused-vars
+  10:33   warning  'GetWidgetDataVariables' is defined but never used         @typescript-eslint/no-unused-vars
+  10:57   warning  'WidgetDataFetcher' is defined but never used              @typescript-eslint/no-unused-vars
+  10:76   warning  'WidgetDataResolver' is defined but never used             @typescript-eslint/no-unused-vars
+  10:96   warning  'WidgetOptionsResolver' is defined but never used          @typescript-eslint/no-unused-vars
+  11:10   warning  'DashboardRefObjectDataService' is defined but never used  @typescript-eslint/no-unused-vars
+  12:10   warning  'WidgetDataService' is defined but never used              @typescript-eslint/no-unused-vars
+  15:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
+  22:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
+  28:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/interface.ts
+  47:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  47:38  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  47:55  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  48:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  48:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  48:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/line-widget/line-widget.component.html
+   5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  15:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  27:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/line-widget/line-widget.component.ts
+    2:10  warning  'AfterViewInit' is defined but never used       @typescript-eslint/no-unused-vars
+    9:41  warning  'CoreChartOptions' is defined but never used    @typescript-eslint/no-unused-vars
+   10:10  warning  '_DeepPartialObject' is defined but never used  @typescript-eslint/no-unused-vars
+   26:13  warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
+   35:13  warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
+  152:21  warning  Unexpected console statement                    no-console
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/list-widget/list-widget.component.html
+   5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  16:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  22:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  23:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+  23:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  24:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  31:69  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  37:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  48:54  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/list-widget/list-widget.component.ts
+  14:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  20:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  26:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/tokens.ts
+   7:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   7:64  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   8:73  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   9:67  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  10:62  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  10:67  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.component.html
+   3:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   7:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   7:45  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  11:29  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  16:41  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.component.ts
+   90:40  warning  Unexpected empty arrow function      @typescript-eslint/no-empty-function
+  115:29  warning  Unexpected console statement         no-console
+  157:15  warning  'drag' is defined but never used     @typescript-eslint/no-unused-vars
+  238:17  warning  'widgets' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.module.ts
+  14:10  warning  'NgChartsModule' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.service.ts
+  2:10   warning  'State' is defined but never used              @typescript-eslint/no-unused-vars
+  3:10   warning  'getMyUserSettings' is defined but never used  @typescript-eslint/no-unused-vars
+  4:10   warning  'Store' is defined but never used              @typescript-eslint/no-unused-vars
+  5:50   warning  'firstValueFrom' is defined but never used     @typescript-eslint/no-unused-vars
+  5:98   warning  'of' is defined but never used                 @typescript-eslint/no-unused-vars
+  5:102  warning  'share' is defined but never used              @typescript-eslint/no-unused-vars
+  7:13   warning  'MyUserActions' is defined but never used      @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/balance-sheet-widget/balance-sheet-widget.component.ts
+   1:10  warning  'inject' is defined but never used                     @typescript-eslint/no-unused-vars
+  11:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
+  11:33  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
+  11:50  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  12:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
+  12:32  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
+  12:49  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  88:15  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  89:15  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/balance-sheet-widget/balance-sheet-widget.interface.ts
+  1:10  warning  'PageOrder' is defined but never used   @typescript-eslint/no-unused-vars
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  7:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.component.ts
+   9:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+   9:41  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+   9:58  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  10:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  10:40  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  10:57  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/costs-widget/costs-widget.component.ts
+   2:10  warning  'gql' is defined but never used                @typescript-eslint/no-unused-vars
+   2:15  warning  'TypedDocumentNode' is defined but never used  @typescript-eslint/no-unused-vars
+  10:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  10:6   warning  'CostsWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
+  10:26  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  10:43  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  11:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  11:6   warning  'CostsWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
+  11:25  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  11:42  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/costs-widget/costs-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/financial-assets-widget/financial-assets-widget.component.ts
+  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  7:36  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  7:53  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  8:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  8:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/financial-assets-widget/financial-assets-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/operating-result-widget/operating-result-widget.component.ts
+   1:10  warning  'inject' is defined but never used                     @typescript-eslint/no-unused-vars
+  12:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
+  12:36  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
+  12:53  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  13:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
+  13:35  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
+  13:52  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  72:15  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  73:15  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/operating-result-widget/operating-result-widget.interface.ts
+  1:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-creditors-widget/partner-creditors-widget.component.ts
+  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  7:37  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  7:54  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  8:36  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  8:53  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-creditors-widget/partner-creditors-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-debtors-widget/partner-debtors-widget.component.ts
+  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  7:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  7:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
+  8:34  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  8:51  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-debtors-widget/partner-debtors-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/profit-widget/profit-widget.component.ts
+   2:10  warning  'gql' is defined but never used                 @typescript-eslint/no-unused-vars
+   2:15  warning  'TypedDocumentNode' is defined but never used   @typescript-eslint/no-unused-vars
+   7:27  warning  'of' is defined but never used                  @typescript-eslint/no-unused-vars
+  10:6   warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
+  10:6   warning  'ProfitWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
+  10:27  warning  A record is preferred over an index signature   @typescript-eslint/consistent-indexed-object-style
+  10:44  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+  11:6   warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
+  11:6   warning  'ProfitWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
+  11:26  warning  A record is preferred over an index signature   @typescript-eslint/consistent-indexed-object-style
+  11:43  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/profit-widget/profit-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/sales-volume-widget/sales-volume-widget.component.ts
+   2:10  warning  'gql' is defined but never used                      @typescript-eslint/no-unused-vars
+   2:15  warning  'TypedDocumentNode' is defined but never used        @typescript-eslint/no-unused-vars
+  10:6   warning  Use an `interface` instead of a `type`               @typescript-eslint/consistent-type-definitions
+  10:6   warning  'SalesVolumeWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
+  10:32  warning  A record is preferred over an index signature        @typescript-eslint/consistent-indexed-object-style
+  10:49  warning  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+  11:6   warning  Use an `interface` instead of a `type`               @typescript-eslint/consistent-type-definitions
+  11:6   warning  'SalesVolumeWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
+  11:31  warning  A record is preferred over an index signature        @typescript-eslint/consistent-indexed-object-style
+  11:48  warning  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/sales-volume-widget/sales-volume-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-routing.module.ts
+   8:41  warning  'LDashboardRefObjectComponent' is defined but never used       @typescript-eslint/no-unused-vars
+  13:10  warning  'DashboardRefObjectDeactivateGuard' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.component.html
+  4:45  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.component.ts
+   5:13  warning  'MyUserActions' is defined but never used    @typescript-eslint/no-unused-vars
+   8:10  warning  'firstValueFrom' is defined but never used   @typescript-eslint/no-unused-vars
+  11:10  warning  'UsersApiService' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.module.ts
+  16:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.service.ts
+  2:27  warning  'distinct' is defined but never used              @typescript-eslint/no-unused-vars
+  2:37  warning  'distinctUntilChanged' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/dashboard-ref-object.interfaces.ts
+   9:14  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
+  23:90  warning  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
+- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
+- If you want a type meaning "any object", you probably want `object` instead.
+- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
+  27:13  warning  Use an `interface` instead of a `type`                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/consistent-type-definitions
+  30:9   warning  A record is preferred over an index signature                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/consistent-indexed-object-style
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.html
     1:1   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
     1:1   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
    27:15  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
@@ -205,29 +504,39 @@ Linting "do24"...
   203:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   203:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.ts
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.ts
    4:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
   38:3  warning  Type number trivially inferred from a number literal, remove type annotation  @typescript-eslint/no-inferrable-types
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component.html
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-wrapper.component.html
   3:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   3:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component.ts
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-wrapper.component.ts
   42:11  warning  Unexpected console statement  no-console
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/moveable-widgets/moveable-widgets.component.ts
-  80:50  warning  Unexpected empty arrow function  @typescript-eslint/no-empty-function
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/moveable-widgets/moveable-widgets.component.ts
+  90:50  warning  Unexpected empty arrow function  @typescript-eslint/no-empty-function
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/partners-widget/partners-widget.component.html
-  10:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  10:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.component.html
+   6:17  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  12:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  13:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+  13:11  warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  15:23  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  27:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.component.ts
-  132:20  warning  'event' is defined but never used  @typescript-eslint/no-unused-vars
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.component.ts
+  9:11  warning  'TotalAmountAccounts' is defined but never used  @typescript-eslint/no-unused-vars
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.module.ts
-  14:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.interface.ts
+  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.service.ts
+  4:10  warning  'DashboardWidgetError' is defined but never used    @typescript-eslint/no-unused-vars
+  4:32  warning  'DashboardWidgetLoaded' is defined but never used   @typescript-eslint/no-unused-vars
+  4:55  warning  'DashboardWidgetLoading' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/documents/documents-grid/documents-grid.component.ts
   47:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
@@ -1013,8 +1322,8 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/main.ts
   18:19  warning  Unexpected console statement  no-console
 
-✖ 548 problems (0 errors, 548 warnings)
-  0 errors and 185 warnings potentially fixable with the `--fix` option.
+✖ 772 problems (0 errors, 772 warnings)
+  0 errors and 257 warnings potentially fixable with the `--fix` option.
 
 Lint warnings found in the listed files.
 
