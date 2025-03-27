@@ -1,5 +1,5 @@
 <div class="dialog-header-wrapper">
-  <h3 mat-dialog-title class="dialog-title" translate>Vertrags-/Rechnungspartner anlegen</h3>
+  <h3 mat-dialog-title class="dialog-title" translate>views.partner.createPartner</h3>
   <i class="close-dialog-btn mi-close" (click)="close()"></i>
 </div>
 <div class="partner-form-container" [formGroup]="formGroup" [ngClass]="{'gap-16': !showDetails}">
@@ -123,7 +123,8 @@
     </mat-form-field>
   </div>
 
-  <div class="show-less" (click)="showDetails = !showDetails">{{!showDetails ? 'Mehr anzeigen' : 'Weniger anzeigen'}}</div>
+  <div class="show-less" (click)="showDetails = !showDetails">
+    {{!showDetails ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}</div>
 </div>
 
 <div class="action-buttons">
