@@ -1,5 +1,5 @@
 <ng-container *ngIf="(hasError$ | async)">
-  <tealui-error [message]="'views.errorMessages.errorLoadingData' | translate"></tealui-error>
+  <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
 </ng-container>
 
 <ng-container *ngIf="!(hasError$ | async)">
