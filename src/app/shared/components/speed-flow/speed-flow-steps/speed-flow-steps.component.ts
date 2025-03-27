@@ -228,7 +228,7 @@ export class SpeedFlowStepsComponent implements OnInit {
     this.formGroup.get('partnerId').markAsDirty();
   }
 
-  updateUnitInfo(step: MatStep, paid?: boolean) {
+  updateUnitInfo(step: MatStep, paid = this.data.selectedUnit.paid) {
     const id = this.data.selectedUnit.id.toString();
     const unitId = this.formGroup.get('refObjectId').value.toString();
     const partnerId = this.formGroup.get('partnerId').value
