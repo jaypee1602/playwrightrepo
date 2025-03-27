@@ -46,9 +46,9 @@ const positionToLineItem = (entry: JournalEntry, position: JournalEntryPosition,
         amount: position.amount,
         taxType: entry.taxType,
         vatType: entry.vatType,
-        contraAccount: entry.contraAccount.name,
-        title: entry.paymentInstance.document.partner.company,
-        invoiceNumber: entry.paymentInstance.document.invoiceNumber,
+        contraAccount: entry.contraAccount.number,
+        title: entry.contraAccount.name,
+        invoiceNumber: entry.paymentInstance?.document?.invoiceNumber,
         documentDate: entry.documentDate,
         serviceDate: {
             start: entry.serviceDateStart,
@@ -62,7 +62,7 @@ const positionToLineItem = (entry: JournalEntry, position: JournalEntryPosition,
 
 @UntilDestroy()
 @Component({
-    selector: 'account-sheets-table',
+    selector: 'do-account-sheets-table',
     styleUrl: 'account-sheets-table.component.scss',
     templateUrl: 'account-sheets-table.component.html',
 })

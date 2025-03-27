@@ -34,16 +34,16 @@ export class AccountSheetsSummaryComponent implements OnInit {
                 tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
                 map((params) => {
                     const unitId = numberParameter(params.unitId);
-                     const accountNumber = numberParameter(params.accountNumber);
-                     const year = numberParameter(params.year, defaultParams.year);
-                     const month = numberParameter(params.month, defaultParams.month);
-                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+                    const accountNumber = numberParameter(params.accountNumber);
+                    const year = numberParameter(params.year, defaultParams.year);
+                    const month = numberParameter(params.month, defaultParams.month);
+                    const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     return { unitId, accountNumber, year, month, orderBy };
                 }),
                 mergeMap(({ unitId, accountNumber, year, month, orderBy }) => {
-
+                    
                     // only fetch data if unit and sheet are set
-                    const paramtersMissing = !unitId || !accountNumber;
+                    const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
                     if (paramtersMissing) {
                         return of({
                             paramtersMissing: true,
@@ -61,8 +61,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
 
                     return this.service.fetchSummery(fetchParams)
                 }),
-                catchError((error) => {
-                    console.error(error);
+                catchError(() => {
                     return of({
                         hasError: true,
                     })

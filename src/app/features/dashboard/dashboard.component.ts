@@ -62,6 +62,7 @@ export class DashboardComponent implements OnInit {
     this.service.addWidgets$.next(true);
   }
 
+
   batchTotalAmountAccounts(refObjects: RefObject[]): void {
     if (refObjects?.length) {
       const refObjectIds = refObjects.map((item) => item.id);

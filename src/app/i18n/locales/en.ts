@@ -554,6 +554,61 @@ finances, and accounting straight away.`,
     manualBooking: {
       pageTitle: 'Manual booking',
     },
+    accountSheets: {
+      pageTitle: "Account sheet",
+      parmatersMissing: "No account sheet selected",
+      empty: "No postings available",
+      accountSheet: "Account sheet",
+      unit: {
+        unit: "Unit",
+        select: "Select unit",
+        search: "Search unit...",
+        notFound: "No unit found",
+      },
+      account: {
+        account: "Account",
+        select: "Select account",
+        search: "Search account...",
+        notFound: "No account found",
+      },
+      table: {
+        status: "Status",
+        amount: "Amount",
+        taxType: "VAT%",
+        vatType: "VAT rate",
+        type: "debit/credit",
+        contraAccount: "contra account",
+        title: "Description",
+        invoiceNumber: "Invoice no.",
+        documentDate: "Document date",
+        serviceDate: "Service date",
+        preliminaryVatReturnDate: "VAT date",
+        costCenter1Id: "cost1",
+        costCenter2Id: "cost2"
+      },
+      debit_credit: {
+        CREDIT: "Credit",
+        DEBIT: "Debit"
+      },
+      status: {
+        CREATED: "To be checked",
+        REVIEWED: "Exported",
+        EXPORTED: "Exported",
+      },
+      navigator: {
+        fastbackward: "Jump to the first booked account",
+        backward: "Jump to the previous booked account",
+        forward: "Jump to the next booked account",
+        fastforward: "Jump to the last booked account",
+      },
+      summary: {
+        balance: 'Balance',
+        jvzDebit: 'JVZ Debit',
+        jvzCredit: 'JVZ Credit',
+        eb: 'EB',
+        count: 'Count'
+      }
+    },
     importDatev: {
       pageTitle: 'Import',
       mappingsLabel: 'Select Mapping',

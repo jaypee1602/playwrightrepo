@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
-import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy } from './account-sheets.interface';
+import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy, MonthsParams, YearsParams } from './account-sheets.interface';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
     [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,
@@ -45,6 +45,7 @@ const dataQuery: TypedDocumentNode = gql`
                     vatType
                     contraAccount(accountNumber: $contraAccountInputaccountNumber) {
                         name
+                        number
                     }
                     creditPositions {
                         id
@@ -61,9 +62,6 @@ const dataQuery: TypedDocumentNode = gql`
                     paymentInstance {
                         document {
                             invoiceNumber
-                            partner {
-                                company
-                            }
                         }
                     }
                 }
@@ -84,6 +82,42 @@ const summeryQuery: TypedDocumentNode = gql`
     }
 `;
 
+const yearsQuery: TypedDocumentNode = gql`
+  query journalEntryYears($input: DistinctDateInputYears!) {
+    journalEntryYears(searchInput: $input)
+  }
+`;
+
+const monthsQuery: TypedDocumentNode = gql`
+  query journalEntryMonths($input: DistinctDateInputMonths!) {
+    journalEntryMonths(searchInput: $input)
+  }
+`;
+
+const accountsQuery: TypedDocumentNode = gql`
+  query getBookingAccountsWithJournalEntries($unitId: ID!) {
+    bookingAccountsWithJournalEntries(unitId: $unitId) {
+      id
+      name
+      number
+      type
+      categoryId
+      position
+      isBookable
+      isAutomatic
+      isCompatibleWithTxAssign
+      compatibleTaxScenarios {
+        possibleTaxTypes
+        possibleVatTypes
+      }
+      accountGroupForEnterpriseUnit
+      accountGroupForPersonUnit
+      accountGroupForRealEstateUnit
+    }
+  }
+`;
+
+
 @Injectable({
     providedIn: 'root'
 })
@@ -91,6 +125,129 @@ export class AccountSheetsService {
 
     constructor(private apollo: Apollo) { }
 
+    /**
+     * Fetches the booked accounts for a unit
+     * @param unitId {number} The ID of the unit to which the accounts should belong.
+     * @returns 
+     */
+    fetchAccounts(unitId: number): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: accountsQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    unitId
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
+
+                    // return data
+                    return {
+                        hasError: false,
+                        errors: undefined,
+                        data: data.bookingAccountsWithJournalEntries ?? []
+                    }
+                })
+            );
+    }
+
+    /**
+     * Loads the year in which accounts booked for a unit exist.
+     * @param params {YearsParams}
+     * @returns 
+     */
+    fetchYears(params: YearsParams): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: yearsQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    input: {
+                        unitId: params.unitId,
+                        field: params.field,
+                        status: params.status,
+                    }
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
+
+                    // return data
+                    return {
+                        hasError: false,
+                        errors: undefined,
+                        data: data.journalEntryYears
+                    }
+                })
+            );
+    }
+
+
+    /**
+     * Loads the month in a year in which accounts booked for a unit exist.
+     * @param params {YearsParams}
+     * @returns 
+     */
+    fetchMonths(params: MonthsParams): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: monthsQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    input: {
+                        unitId: params.unitId,
+                        field: params.field,
+                        status: params.status,
+                        year: params.year,
+                    }
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
+
+                    // return data
+                    return {
+                        hasError: false,
+                        errors: undefined,
+                        data: data.journalEntryMonths
+                    }
+                })
+            );
+    }
+
+    /**
+     * Loads the bookings for an account of a unit in one month
+     * @param params {AccountSheetParams}
+     * @returns 
+     */
     fetchData(params: AccountSheetParams): Observable<any> {
         return this
             .apollo
@@ -106,6 +263,8 @@ export class AccountSheetsService {
                         yearMonth: buildYearMonth(params.year, params.month),
                         orderBy: params.orderBy,
                         dateType: DateTypeMap[params.orderBy],
+                        // manual: true,
+                        // approved: true,
                         pageContext: {
                             cursor: params.cursor ? params.cursor : undefined,
                             pageSize: params.limit,
@@ -136,6 +295,11 @@ export class AccountSheetsService {
             );
     }
 
+    /**
+     * Loads the summary of transactions for an account of a unit in a month
+     * @param params {AccountSheetSummeryParams}
+     * @returns 
+     */
     fetchSummery(params: AccountSheetSummeryParams): Observable<any> {
         return this
             .apollo

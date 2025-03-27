@@ -9,7 +9,6 @@ export enum AccountingSheetHeadDateType {
 }
 
 export enum JournalEntryOrderBy {
-    'ID' = 'ID',
     'USTVA_DATE' = 'USTVA_DATE',
     'SERVICE_DATE' = 'SERVICE_DATE',
     'BOOKING_DATE' = 'BOOKING_DATE',
@@ -42,4 +41,17 @@ export interface AccountItem {
     number: number;
     name: string;
     label: string;
+}
+
+export interface YearsParams {
+    field: JournalEntryOrderBy
+    unitId: number;
+    status: string[];
+}
+
+export interface MonthsParams {
+    field: JournalEntryOrderBy
+    unitId: number;
+    status: string[];
+    year: number;
 }

@@ -45,6 +45,7 @@ export class QueryParameterService<T extends Params> {
                 map((queryParams) => filterObjectByKeys(queryParams, keys as string[])),
                 distinctUntilChanged(),
                 debounceTime(120),
+                shareReplay(1)
             );
     }
 
