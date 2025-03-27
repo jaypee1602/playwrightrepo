@@ -261,6 +261,10 @@ export class SpeedFlowStepsComponent implements OnInit {
         this.infoUnitFacadeService.loadInfoUnitById(this.data.selectedUnit.id);
         step.completed = true;
         this.stepper.next();
+        // if it is paid jump 1 more step
+        if (this.data.selectedUnit?.paid) {
+          this.stepper.next();
+        }
       });
   }
 
@@ -279,6 +283,10 @@ export class SpeedFlowStepsComponent implements OnInit {
 
         step.completed = true;
         this.stepper.next();
+        // if it is paid jump 1 more step
+        if (this.data.selectedUnit?.paid) {
+          this.stepper.next();
+        }
       });
   }
 
