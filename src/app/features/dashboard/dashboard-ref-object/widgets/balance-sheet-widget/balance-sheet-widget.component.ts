@@ -48,7 +48,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetListData => {
             value: balancesheetSheet.receivables
         },
         {
-            name: "views.dashBoard.structureWidget.CURRENT_RECEIVABLES",
+            name: "views.dashBoard.structureWidget.BANK_BALANCE_AND_CASH",
             value: balancesheetSheet.cashAndBankBalance
         },
         {
