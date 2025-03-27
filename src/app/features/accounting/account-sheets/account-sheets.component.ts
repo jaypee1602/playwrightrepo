@@ -217,8 +217,6 @@ export class AccountSheetsComponent implements OnInit {
 
                     const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
 
-                    console.log({ unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order, paramtersMissing })
-
                     return { unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order, paramtersMissing };
                 }),
                 tap(({ paramtersMissing }) => {
