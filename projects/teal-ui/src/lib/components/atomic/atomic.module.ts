@@ -9,6 +9,7 @@ import { TealUISkeletonComponent } from './skeleton/skeleton.component';
 import { TealUIEmptyComponent } from './empty/empty.component';
 import { TealUISelectComponent } from './select/select.component';
 import { TealUIHorizontalSelectBarComponent } from './select-horizontal/horizontal-select-bar.component';
+import { TealUISpinnerComponent } from './spinner/spinner.component';
 
 const components = [
     TealUIButtonComponent,
@@ -16,6 +17,7 @@ const components = [
     TealUIErrorComponent,
     TealUIInfoCardComponent,
     TealUISkeletonComponent,
+    TealUISpinnerComponent,
     TealUIEmptyComponent,
     TealUISelectComponent,
     TealUIHorizontalSelectBarComponent,
