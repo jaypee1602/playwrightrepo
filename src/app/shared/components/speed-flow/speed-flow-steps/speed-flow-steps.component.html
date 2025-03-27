@@ -179,13 +179,13 @@
     <p class="step-description" translate>views.speedFlow.isBillPaid</p>
     <div class="marginTop16 two-button">
       <button class="btn btn--secondary small-border-radius ng18-button"
-              [ngClass]="{'pressed': this.data.selectedUnit.paid}"
+              [ngClass]="{'pressed': data.selectedUnit.paid}"
               (click)="updateUnitInfo(step4, true)">
         <span translate>labels.yes</span>
       </button>
       <button class="btn btn--secondary small-border-radius ng18-button"
-              [ngClass]="{'pressed': !this.data.selectedUnit.paid}"
-              (click)="updateUnitInfo(step4)">
+              [ngClass]="{'pressed': !data.selectedUnit.paid}"
+              (click)="updateUnitInfo(step4, false)">
         <span translate>labels.no</span>
       </button>
     </div>
