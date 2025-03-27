@@ -17,6 +17,7 @@ export * from './lib/components/atomic/button-group/button-group.component';
 export * from './lib/components/atomic/error/error.component';
 export * from './lib/components/atomic/info-card/info-card.component';
 export * from './lib/components/atomic/skeleton/skeleton.component';
+export * from './lib/components/atomic/spinner/spinner.component';
 export * from './lib/components/atomic/empty/empty.component';
 export * from './lib/components/atomic/select/select.component';
 export * from './lib/components/atomic/select-horizontal/horizontal-select-bar.component';

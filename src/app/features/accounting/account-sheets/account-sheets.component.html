@@ -33,7 +33,7 @@
         <div class="account-content">
             <!-- Loading -->
             <ng-container *ngIf="(loading$ | async)">
-                <tealui-spinner></tealui-spinner>
+                <tealui-spinner />
             </ng-container>
             <!-- Error -->
             <tealui-error [show]="(hasError$ | async)" [message]="errorMessage$ | async" />
