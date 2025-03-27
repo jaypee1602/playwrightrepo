@@ -454,6 +454,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       balanceSheet: 'Bilanz',
       today: 'Heute',
       empty: "Keine Daten vorhanden.",
+      error: "Daten konnten nicht geladen werden.",
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Erträge',
         GROSS_PROFIT: 'Rohertrag',

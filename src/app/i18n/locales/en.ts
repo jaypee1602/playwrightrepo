@@ -436,6 +436,7 @@ finances, and accounting straight away.`,
       ownAssets: 'Personal Assets',
       assetStructure: 'Asset structure',
       today: 'Today',
+      error: "Data could not be loaded.",
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Revenues',
         GROSS_PROFIT: 'Gross profit',
