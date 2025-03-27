@@ -196,24 +196,25 @@ export class InfoUnitService {
     isBookingsReview,
     dontFetchPaymentInstances,
   ) {
-    const journalEntriesToCreate = regularJournalEntries?.filter((entry) => !entry.id);
-    const journalEntriesToUpdate = regularJournalEntries?.filter((entry) => !!entry.id);
-    const regularPaymentInstanceId = regularJournalEntries?.[0]?.paymentInstanceId || filteredRemovedJournalEntries?.[0]?.paymentInstanceId;
-    const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
-
-    if (regularPaymentInstanceId) {
-      this.paymentInstanceFacadeService.updatePymentInstance(
-        regularPaymentInstanceId,
-        {
-          journalEntriesToCreate,
-          journalEntriesToUpdate,
-          journalEntriesToDelete: filteredRemovedJournalEntries,
-        },
-        isBookingsReview,
-        dontFetchPaymentInstances,
-      );
-    } else {
-      this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
+    if (regularJournalEntries.length) {
+      const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
+      const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
+      const regularPaymentInstanceId = regularJournalEntries[0]?.paymentInstanceId;
+      const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
+      if (regularPaymentInstanceId) {
+        this.paymentInstanceFacadeService.updatePymentInstance(
+          regularPaymentInstanceId,
+          {
+            journalEntriesToCreate,
+            journalEntriesToUpdate,
+            journalEntriesToDelete: filteredRemovedJournalEntries,
+          },
+          isBookingsReview,
+          dontFetchPaymentInstances,
+        );
+      } else {
+        this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
+      }
     }
   }
 
