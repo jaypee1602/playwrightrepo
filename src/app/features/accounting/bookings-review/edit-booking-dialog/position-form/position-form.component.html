@@ -320,12 +320,4 @@
       </form>
     </ng-container>
   </form>
-  <hr/>
-  @if(positions?.length === 0) {
-  <button mat-raised-button type="button" (click)="onAddPosition({}, -1)"
-    [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING">
-    <i class="mi-add"></i>
-    {{'views.bookingReview.editBookingDialog.addPosition' | translate }}
-  </button>
-  }
 </div>

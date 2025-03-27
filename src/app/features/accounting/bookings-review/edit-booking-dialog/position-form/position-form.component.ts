@@ -298,7 +298,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     this.form.markAsPristine();
   }
 
-  public onAddPosition(sourcePosition: Partial<JournalEntry>, index: number): void {
+  public onAddPosition(sourcePosition: JournalEntry, index: number): void {
     this.positionService.addPosition(this.formPositions, sourcePosition, index);
     this.positions = this.formPositions.getRawValue();
   }
