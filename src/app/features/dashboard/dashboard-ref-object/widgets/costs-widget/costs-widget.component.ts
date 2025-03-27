@@ -47,7 +47,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
     let growthRate = 100 / lastMonthBefore.value * lastMonth.value;
     if (lastMonthBefore.value === 0 && lastMonth.value > 0) growthRate = 100;
     if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
-    if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
+    if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
 
     const total = chartData.reduce((curr, v) => curr + v, 0);
 
