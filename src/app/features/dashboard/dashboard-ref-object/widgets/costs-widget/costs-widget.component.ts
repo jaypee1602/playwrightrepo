@@ -1,14 +1,26 @@
 import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResponse, GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { DateTime } from 'luxon';
+import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import { LineWidgetComponent, WidgetLineData, WidgetLineOptions } from '../../common/line-widget/line-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
-import { DashboardRefObjectDataService } from '../../dashboard-ref-object-data.service';
-import { map, Observable } from 'rxjs';
-import { DateTime } from 'luxon';
 
 type CostsWidgeOptions = { [key: string]: any };
 type CostsWidgeResult = { [key: string]: any };
+
+const query: TypedDocumentNode<CostsWidgeResult, CostsWidgeOptions> = gql`
+    query unitWidgets($unitId: ID!) {
+        unitWidgets(unitId: $unitId) {
+            unitId,
+            profitAndLosses {
+                losses {
+                    month
+                    value
+                }
+            }
+        }
+    }
+`;
 
 const resolveOptions = (options: WidgetLineOptions): GetWidgetDataVariables => {
     return options;
@@ -23,14 +35,29 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
         };
     }
 
-    const firstLabel = data.yearRatePeriod.months[0];
+    const chartData = data.unitWidgets.profitAndLosses.losses.map(i => i.value);
+    const labels = data.unitWidgets.profitAndLosses.losses.map(i => i.month);
+
+    const firstLabel = data.unitWidgets.profitAndLosses.losses[0].month;
+
+    const monthCount = data.unitWidgets.profitAndLosses.losses.length;
+    const lastMonth = data.unitWidgets.profitAndLosses.losses[Math.max(0, monthCount - 1)];
+    const lastMonthBefore = data.unitWidgets.profitAndLosses.losses[Math.max(0, monthCount - 2)];
+
+    let growthRate = 100 / lastMonthBefore.value * lastMonth.value;
+    if (lastMonthBefore.value === 0 && lastMonth.value > 0) growthRate = 100;
+    if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
+    if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
+
+    const total = chartData.reduce((curr, v) => curr + v, 0);
+
     const year = DateTime.local().startOf('year').toFormat('yyyy');
 
     return {
-        total: data.totalAmount,
-        difference: data.growthRate,
-        labels: data.yearRatePeriod.months,
-        data: data.yearRatePeriod.amounts,
+        total,
+        difference: growthRate,
+        labels: labels,
+        data: chartData,
         xAxis: [
             [`months.${firstLabel}`, year],
             "views.dashBoard.today",
@@ -60,26 +87,14 @@ export class CostsWidgetFactory {
                 providers: [
                     { provide: META, useValue: this.meta() },
                     { provide: UNIT_ID, useValue: unitId },
-                    { provide: QUERY, useValue: null },
+                    { provide: QUERY, useValue: query },
                     { provide: RESOLVE_OPTIONS, useValue: resolveOptions },
                     { provide: RESOLVE_DATA, useValue: resolveData },
-                    // this is required to get the data from the service until the costs, profit, sales-volume api is ready
-                    { provide: GET_DATA, useValue: this.getData },
+                    // this is required to get the data from the service until the costs, costs, sales-volume api is ready
+                    { provide: GET_DATA, useValue: null },
                 ],
                 parent
             }
-        );
-    }
-
-    getData(options: GetWidgetDataVariables, dataService: DashboardRefObjectDataService): Observable<GetWidgetDataResponse<GetWidgetDataResult>> {
-        return dataService.refObjectCostAmount$.pipe(
-            map(costs => {
-                return {
-                    hasError: false,
-                    errors: undefined,
-                    data: costs
-                };
-            })
         );
     }
 
