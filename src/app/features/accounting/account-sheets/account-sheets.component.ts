@@ -6,7 +6,7 @@ import { LocalStoreService, RefObjectService } from '@app/shared/services/local'
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject, combineLatest, debounceTime, distinctUntilChanged, filter, map, mergeMap, Observable, tap } from 'rxjs';
+import { BehaviorSubject, catchError, combineLatest, debounceTime, distinctUntilChanged, filter, finalize, map, mergeMap, Observable, of, shareReplay, tap } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy, MonthsParams, YearsParams } from './account-sheets.interface';
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
@@ -65,14 +65,7 @@ export class AccountSheetsComponent implements OnInit {
     loadingAccounts$ = new BehaviorSubject<boolean>(false);
     loadingYears$ = new BehaviorSubject<boolean>(false);
     loadingMonths$ = new BehaviorSubject<boolean>(false);
-    _loading$ = new BehaviorSubject<boolean>(false);
-
-    // Use debouncing to prevent flickering for the user
-    loading$: Observable<boolean> =
-        this._loading$.pipe(
-            distinctUntilChanged(),
-            debounceTime(120),
-        );
+    loading$ = new BehaviorSubject<boolean>(false);
 
     error$ = new BehaviorSubject<Error | false>(false);
     hasError$ = this.error$.pipe(untilDestroyed(this), map((e) => e !== false));
@@ -198,7 +191,7 @@ export class AccountSheetsComponent implements OnInit {
         );
 
     // data
-    data$: Observable<JournalEntry[]> =
+    data$ =
         this.queryParameter
             .listen('unitId', 'accountNumber', 'cursor', 'pageType', 'limit', 'orderBy', 'order', 'year', 'month')
             .pipe(
@@ -223,22 +216,23 @@ export class AccountSheetsComponent implements OnInit {
                     this.parmatersMissing$.next(paramtersMissing);
                 }),
                 filter(({ paramtersMissing }) => !paramtersMissing),
-                tap(() => this._loading$.next(true)),
+                tap(() => this.loading$.next(true)),
                 mergeMap((params) => {
                     const fetchParams = params as AccountSheetParams;
-                    return this.service.fetchData(fetchParams)
+                    return this.service.fetchData(fetchParams);
                 }),
                 map<any, JournalEntry[]>(({ data, errors, hasError }) => {
                     if (hasError) this.error$.next(errors[0]);
                     this.pageInfo$.next(data?.journalEntries?.pageInfo);
                     return data?.journalEntries?.edges?.map((edge) => edge.node) ?? [];
                 }),
-                // catchError((error) => {
-                //     debugger;
-                //     this.error$.next(error);
-                //     return of<JournalEntry[]>([]);
-                // }),
-                tap(() => this._loading$.next(false)),
+                tap(() => this.loading$.next(false)),
+                catchError(error => {
+                    this.loading$.next(false);
+                    this.error$.next(error);
+                    return of([]);
+                }),
+                shareReplay(1)
             );
 
     // is true when data contains no items
@@ -246,7 +240,7 @@ export class AccountSheetsComponent implements OnInit {
         .pipe(
             untilDestroyed(this),
             distinctUntilChanged(),
-            map(data => data.length === 0)
+            map((data: []) => data.length === 0)
         );
 
     // this is do-accounts-select 
