@@ -15,7 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import * as paymentInstanceAction from './paymentInstance.actions';
-import {PartnersActions} from "@app/store/entities/partners";
+import { PartnersActions } from "@app/store/entities/partners";
 
 @Injectable()
 export class PaymentInstanceEffects {
