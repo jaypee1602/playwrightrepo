@@ -41,7 +41,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetListData => {
     const items: WidgetDataListItem[] = entries.slice(0, 6).map((entry) => {
         return {
             name: `views.dashBoard.widgets.whatHaveIEarned.${entry.key}`,
-            value: 0
+            value: entry.value
         }
     });
 
