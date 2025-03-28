@@ -77,7 +77,8 @@ export class AccountSheetsTableComponent {
     dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
     displayedColumns: string[] = [
-        'select',
+        // 'select', bring this back later
+        'index',
         'status',
         'amount',
         'taxType',
@@ -104,7 +105,7 @@ export class AccountSheetsTableComponent {
                     const debitItems = entry.debitPositions.map((debit) => positionToLineItem(entry, debit, JournalEntryPositionType.DEBIT, index));
                     return [...creditItems, ...debitItems].flat();
                 })))
-            .subscribe((data: []) => {
+            .subscribe((data: any[][]) => {
                 this.dataSource.data = data.flat();
             });
 
