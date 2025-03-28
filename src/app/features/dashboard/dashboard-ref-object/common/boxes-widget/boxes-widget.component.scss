@@ -75,8 +75,11 @@
     justify-content: space-between;
 
     gap: 0.5rem;
+
     .boxes-widget-content-boxes-item {
 
+      gap: 0.5rem;
+      
       &:not(.boxes-widget-content-boxes-item-skeleton) {
         padding: 1rem;
         background: #f7f9f9;

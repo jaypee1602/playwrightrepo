@@ -135,7 +135,7 @@ export class BoxesWidgetComponent implements OnInit {
         return this.data$.pipe(
             untilDestroyed(this),
             map((data) =>
-                data.items.length === 0
+                data?.items?.length === 0
             ));
     }
 
