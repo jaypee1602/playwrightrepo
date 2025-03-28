@@ -1,21 +1,20 @@
 import { AsyncPipe, NgIf } from "@angular/common";
-import { AfterViewInit, Component, inject, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, Directive, ElementRef, HostListener, inject, OnInit, ViewChild } from "@angular/core";
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LINE_CHART_OPTION } from "@app/shared/components/dashboard-chart-widget/chart-constants";
 import { PageOrder } from "@app/shared/grapql/graphql-types/general.type.type";
 import { SharedModule } from "@app/shared/shared.module";
+import { NgIcon, provideIcons } from "@ng-icons/core";
+import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import { UntilDestroy, untilDestroyed } from "@ngneat/until-destroy";
 import { TealUIErrorComponent, TealUISkeletonComponent } from "@teal-ui";
-import { ChartConfiguration, ChartType, CoreChartOptions } from "chart.js";
-import { _DeepPartialObject } from "chart.js/types/utils";
+import { ChartConfiguration, ChartType } from "chart.js";
 import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
 import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, mergeMap, Observable, of, tap } from "rxjs";
 import { DashboardRefObjectDataService } from "../../dashboard-ref-object-data.service";
 import { WidgetDataService } from "../dashboard-ref-object-widget.service";
 import { GetWidgetDataResult, GetWidgetDataVariables, WidgetDataFetcher, WidgetDataResolver, WidgetOptionsResolver } from "../interface";
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from "../tokens";
-import { NgIcon, provideIcons } from "@ng-icons/core";
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
 export type WidgetDataLineItem = {
     name: string;
@@ -38,6 +37,14 @@ export type WidgetLineOptions = {
 
 // extends WidgetBase<WidgetLineData, WidgetLineOptions>
 
+@Directive({
+    selector: '[chart-wrapper]',
+    standalone: true,
+})
+export class ChartWrapper {
+
+}
+
 @UntilDestroy()
 @Component({
     selector: 'do-line-widget',
@@ -53,12 +60,14 @@ export type WidgetLineOptions = {
         SharedModule,
         NgChartsModule,
         NgIcon,
+        // ChartWrapper
     ],
     viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
 
     @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
+    
     public lineChartType: ChartType = 'line';
     public lineChartData: ChartConfiguration['data'];
     public lineChartOptions: ChartConfiguration['options'] = LINE_CHART_OPTION;
@@ -71,7 +80,6 @@ export class LineWidgetComponent implements OnInit {
     hasError$ = new BehaviorSubject<boolean>(false);
     data$ = new BehaviorSubject<WidgetLineData>(null);
 
-
     private meta = inject(META);
     private unitId = inject(UNIT_ID);
     private query = inject(QUERY);
@@ -80,6 +88,8 @@ export class LineWidgetComponent implements OnInit {
     private getDataByWidget?: WidgetDataFetcher<GetWidgetDataResult, GetWidgetDataVariables> = inject(GET_DATA);
     private dataService: WidgetDataService = inject(WidgetDataService);
     private refObjectDataService: DashboardRefObjectDataService = inject(DashboardRefObjectDataService);
+
+    // constructor(private elementRef: ElementRef) { }
 
     firstLabels$ = this.data$.pipe(map((data) => {
         if ((data?.xAxis ?? []).length === 0) { return []; }
@@ -204,9 +214,8 @@ export class LineWidgetComponent implements OnInit {
         );
     }
 
-
-
 }
+
 
 // export type LineWidgetFactory<
 //     Result extends GetWidgetDataResult,

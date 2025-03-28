@@ -12,9 +12,10 @@
 
 :host {
 
+    flex: 1;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: start;
+    align-items: stretch;
     flex-direction: column;
 
     &.editing do-card-view {
@@ -26,10 +27,10 @@
     }
 
     .dashboard-ref-object-grid {
+        flex: 1;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
         grid-gap: 1rem;
-        width: 100%;
     }
 
     do-card-view {
@@ -95,5 +96,62 @@
             cursor: grab;
         }
     }
+
+
+    // Variablen definieren
+    $item-width: 480px;
+    $extra-width: 240px;
+    $gap: 16px;
+
+    @for $i from 1 through 6 {
+        $min-width: $i * ($item-width + $gap) + $extra-width;
+
+        @media (min-width: #{$min-width}) {
+            .dashboard-ref-object-grid {
+                grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
+
+                // .dashboard-ref-object-grid-item {
+                //     max-width: 600px;
+                // }
+            }
+        }
+    }
+
+    // // @media (min-width: 940px) {
+    // //     .dashboard-ref-object-grid {
+    // //         grid-template-columns: repeat(2, 1fr);
+    // //     }
+    // // }
+
+    // // /* Large devices (Desktops, 992px und höher) */
+    // @media (min-width: 1640px) {
+    //     .dashboard-ref-object-grid {
+    //         grid-template-columns: repeat(2, 1fr);
+    //     }
+    // }
+
+    // @media (min-width: 2340px) {
+    //     .dashboard-ref-object-grid {
+    //         grid-template-columns: repeat(2, 1fr);
+    //     }
+    // }
+
+    // @media (min-width: 2340px) {
+    //     .dashboard-ref-object-grid {
+    //         grid-template-columns: repeat(3, 1fr);
+    //     }
+    // }
+
+    // @media (min-width: 3040px) {
+    //     .dashboard-ref-object-grid {
+    //         grid-template-columns: repeat(4, 1fr);
+    //     }
+    // }
+
+    // @media (min-width: 3740px) {
+    //     .dashboard-ref-object-grid {
+    //         grid-template-columns: repeat(5, 1fr);
+    //     }
+    // }
 
 }
