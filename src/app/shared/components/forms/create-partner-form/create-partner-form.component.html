@@ -15,10 +15,12 @@
   <div formArrayName="bankConnections">
     <h1 [hidden]="!showDetails">Bankdetails</h1>
 
-    <div [ngClass]="{'iban-container': showDetails, 'short-iban': bankConnections.controls?.length > 1}"
+    <div [ngClass]="{'iban-container': showDetails, 'short-iban': bankConnections.controls?.length > 1 && showDetails}"
          *ngFor="let bankConnection of bankConnections.controls; let i = index"  [formGroupName]="i">
    <!-- Iban input-->
-    <mat-form-field appearance="outline" class="styled-field full-width-field" [ngClass]="{'margin-bottom-16': showDetails}">
+    <mat-form-field appearance="outline" class="styled-field full-width-field"
+                    [hidden]="!showDetails && i > 0"
+                    [ngClass]="{'margin-bottom-16': showDetails}">
       <mat-label translate>views.partner.iban</mat-label>
       <input formControlName="iban" matInput placeholder="{{ 'views.partner.iban' | translate }}" />
     </mat-form-field>
@@ -29,7 +31,10 @@
       <input formControlName="aliasName" matInput placeholder="{{ 'views.partner.aliasName' | translate }}" />
     </mat-form-field>
 
-      <i class="mi-delete" *ngIf="bankConnections.controls?.length > 1" (click)="removeConnection(i)"></i>
+      <i class="mi-delete"
+         *ngIf="bankConnections.controls?.length > 1"
+         [hidden]="!showDetails"
+         (click)="removeConnection(i)"></i>
     </div>
 
     <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()"><i class="mi-add"></i> <span>IBAN hinzufügen</span></div>
