@@ -1,54 +1,48 @@
 :host {
   height: 100%;
   width: 100%;
+}
 
-  padding-bottom: 1rem;
+.dashboard {
+  padding-bottom: 18px;
+}
 
-  .dashboard-header {
+.dashboard-title {
+  font-size: 24px;
+}
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .dashboard-title {
-      font-size: 1.5rem;
+.action-buttons {
+  & > button {
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    background-color: #04403d;
+    border-radius: 100%;
+    border: none;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #022624;
     }
 
-    .dashboard-actions {
-      display: flex;
-      gap: 1rem;
-    }
-
-  }
-
-  @media (max-width: 681px) {
-    do-dashboard-sidebar {
-      flex: 1;
-      max-width: unset !important;
-    }
-  }
-
-  .dashboard-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 1rem;
-
-    padding-bottom: 1rem;
-
-    flex-direction: row-reverse;
-    flex-wrap: wrap-reverse;
-
-    @media (min-width: 680px) {
-      flex-direction: row;
-      flex-wrap: nowrap;
-    }
-
-    .dashboard-content {
-      flex: 1;
-      display: flex;
+    &.add-widget {
+      margin-right: 8px;
     }
   }
+}
 
+.dashboard-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.dashboard-content {
+  margin-right: 16px;
+  width: 100%;
 }

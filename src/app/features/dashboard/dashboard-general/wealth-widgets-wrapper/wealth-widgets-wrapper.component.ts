@@ -5,8 +5,6 @@ import { DndDropEvent } from 'ngx-drag-drop';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RefObjectService } from '@app/shared/services/local';
 import { MoveableWealthWidgetsService } from './moveable-wealth-widgets.service';
-import { DashboardService } from '../../dashboard.service';
-import { filter, Observable, pairwise } from 'rxjs';
 
 @UntilDestroy()
 @Component({
@@ -19,13 +17,11 @@ export class WealthWidgetsWrapperComponent implements OnInit {
 
   public hasRefObjects = signal<boolean>(false);
 
-  get isEditMode(): Observable<boolean> {
-    return this.dashboardService.editing$;
-    // return this.moveableWealthWidgetsService.isWealthWidgetsEditMode;
+  get isEditMode(): boolean {
+    return this.moveableWealthWidgetsService.isWealthWidgetsEditMode;
   }
 
   constructor(
-    private dashboardService: DashboardService,
     private dashboardApiService: DashboardApiService,
     private refObjectService: RefObjectService,
     private moveableWealthWidgetsService: MoveableWealthWidgetsService,
@@ -44,20 +40,6 @@ export class WealthWidgetsWrapperComponent implements OnInit {
     this.refObjectService.refObjects$.pipe(untilDestroyed(this)).subscribe((refObjects) => {
       this.hasRefObjects.set(refObjects.length > 0);
     });
-
-    // listen to stop editing to save widgets
-    this.listenStopEditing();
-  }
-
-  private listenStopEditing() {
-    // save widgets when editing is stopped
-    this.dashboardService.editing$.pipe(
-      untilDestroyed(this),
-      pairwise(),
-      filter(([previous, current]) => previous === true && current === false),
-    ).subscribe(async () => {
-      this.saveLayout();
-    })
   }
 
   private fetchWealthWidgets(): void {
