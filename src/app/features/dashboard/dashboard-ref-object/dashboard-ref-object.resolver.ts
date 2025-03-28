@@ -12,16 +12,6 @@ function isDasboardRefObjectLoaded(refObjectFacadeService: RefObjectService): Ob
     refObjectFacadeService.getRefObjectErningsAmountsCalculationLoading().pipe(take(1)),
   ]).pipe(map((values) => values.every((value) => value)));
 }
-
-/**
- * 
- * @deprecated
- * @param route 
- * @param state 
- * @param refObjectFacadeService 
- * @param utilsService 
- * @returns 
- */
 export const DasboardRefObjectResolver: ResolveFn<boolean> = (
   route: ActivatedRouteSnapshot,
   state: RouterStateSnapshot,
