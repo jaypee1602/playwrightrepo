@@ -12,7 +12,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="first-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +33,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="previous-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="next-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       >
         <button type="button"
                 name="first-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +107,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       >
         <button type="button"
                 name="previous-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +130,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
                 name="next-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -164,7 +164,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
                 name="first-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -187,7 +187,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
                 name="previous-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -210,7 +210,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
                 name="next-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -244,7 +244,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
                 name="first-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -267,7 +267,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
                 name="previous-page"
                 disabled="true"
                 aria-disabled="true"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -288,7 +288,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
       >
         <button type="button"
                 name="next-page"
-                class="btn tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"

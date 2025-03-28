@@ -6,7 +6,7 @@ import { cva, VariantProps } from "class-variance-authority";
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import * as outlineIcons from '@ng-icons/material-icons/outline';
 
-const button = cva(["btn", "tealui-button"], {
+const button = cva(["tealui-button"], {
   variants: {
     active: {
       false: null,
@@ -20,9 +20,11 @@ const button = cva(["btn", "tealui-button"], {
       outline: ["outline"],
     },
     size: {
+      smallest: ["smallest"],
       small: ["small"],
       medium: ["medium"],
       large: ["large"],
+      fill: ["fill"],
     },
     disabled: {
       false: null,
@@ -75,12 +77,16 @@ export class TealUIButtonComponent {
   name: string;
 
   /**
+* The tooltip of the button.
+*/
+  @Input()
+  tooltip?: string;
+
+  /**
 * The name of the button.
 */
   @Input()
   active?: boolean;
-
-
 
   /**
    * Displays the button in a round shape as a circle

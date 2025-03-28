@@ -8,7 +8,7 @@ exports[`Services/Toasts ShowToast smoke-test 1`] = `
     <tealui-toast-notification-trigger>
       <tealui-button>
         <button type="button"
-                class="btn tealui-button primary medium"
+                class="tealui-button primary medium"
         >
           <span class="content">
             Add Toast

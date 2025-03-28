@@ -4,44 +4,62 @@ exports[`Atomic/Select Danger smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="danger down tealui-select">
     <button>
-      <span class="text">
-        Select an option
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Select an option"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
   </tealui-select>
 </storybook-root>
 `;
 
-exports[`Atomic/Select Disabled smoke-test 1`] = `
+exports[`Atomic/Select Disabled play-test 1`] = `
 <storybook-root>
   <tealui-select class="disabled down primary tealui-select">
-    <button>
-      <span class="text">
-        Select an option
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
+    <button disabled="true"
+            aria-disabled="true"
+    >
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Select an option"
+           readonly="true"
+           disabled="true"
+           aria-disabled="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
   </tealui-select>
 </storybook-root>
 `;
@@ -50,21 +68,28 @@ exports[`Atomic/Select Label smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="down primary tealui-select">
     <button>
-      <span class="text">
-        Select an option
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Select an option"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
     <label class="label">
       Label
     </label>
@@ -72,48 +97,100 @@ exports[`Atomic/Select Label smoke-test 1`] = `
 </storybook-root>
 `;
 
-exports[`Atomic/Select Multiple smoke-test 1`] = `
+exports[`Atomic/Select Multiple play-test 1`] = `
 <storybook-root>
-  <tealui-select class="down primary tealui-select">
+  <tealui-select class="down primary tealui-select dropdown-visible">
     <button>
-      <span class="text">
-        Option 1, Option 3
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Option 2, Option 3"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
+    <ul id="search-results"
+        role="listbox"
+        class="dropdown"
+    >
+      <li class="tealui-select-item"
+          active="false"
+      >
+        <span class="highlight">
+        </span>
+        <span class="option-label">
+        </span>
+        <span>
+          Option 1
+        </span>
+      </li>
+      <li class="tealui-select-item active"
+          active="true"
+      >
+        <span class="highlight">
+        </span>
+        <span class="option-label">
+        </span>
+        <span>
+          Option 2
+        </span>
+      </li>
+      <li class="active tealui-select-item"
+          active="true"
+      >
+        <span class="highlight">
+        </span>
+        <span class="option-label">
+        </span>
+        <span>
+          Option 3
+        </span>
+      </li>
+    </ul>
   </tealui-select>
 </storybook-root>
 `;
 
-exports[`Atomic/Select OptionStates smoke-test 1`] = `
+exports[`Atomic/Select OptionStates play-test 1`] = `
 <storybook-root>
   <tealui-select class="down primary tealui-select">
     <button>
-      <span class="text">
-        Option 3
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Option 1"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
   </tealui-select>
 </storybook-root>
 `;
@@ -122,44 +199,120 @@ exports[`Atomic/Select OptionWithHighliteStates smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="down primary tealui-select">
     <button>
-      <span class="text">
-        Option 3
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Option 3"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
   </tealui-select>
 </storybook-root>
 `;
 
-exports[`Atomic/Select Primary smoke-test 1`] = `
+exports[`Atomic/Select OptionWithLabel smoke-test 1`] = `
 <storybook-root>
   <tealui-select class="down primary tealui-select">
     <button>
-      <span class="text">
-        Select an option
-      </span>
-      <ng-icon name="matKeyboardArrowDown"
-               class="icon"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 24 24"
-             fill="currentColor"
-        >
-          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
-          </path>
-        </svg>
-      </ng-icon>
     </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Option 3"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Primary play-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary tealui-select">
+    <button>
+    </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Option 2"
+           readonly="true"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
+  </tealui-select>
+</storybook-root>
+`;
+
+exports[`Atomic/Select Search smoke-test 1`] = `
+<storybook-root>
+  <tealui-select class="down primary searchable tealui-select">
+    <button>
+    </button>
+    <input id="search-input"
+           type="text"
+           role="combobox"
+           aria-autocomplete="list"
+           aria-controls="search-results"
+           aria-expanded="false"
+           class="tealui-select-input"
+           placeholder="Select an option"
+    >
+    <ng-icon name="matKeyboardArrowDown"
+             class="icon"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 24 24"
+           fill="currentColor"
+      >
+        <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+        </path>
+      </svg>
+    </ng-icon>
+    <label class="label">
+      with search
+    </label>
   </tealui-select>
 </storybook-root>
 `;

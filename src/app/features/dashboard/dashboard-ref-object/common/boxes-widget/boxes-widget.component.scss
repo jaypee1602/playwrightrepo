@@ -1,0 +1,128 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  flex: 1;
+  gap: 0.5rem;
+
+  letter-spacing: .2px;
+
+  -webkit-user-select: none;
+  user-select: none;
+
+  tealui-button-group {
+    align-self: center;
+  }
+
+  .boxes-widget-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    line-height: 1.125rem;
+
+    .boxes-widget-total-title {
+      font-size: 0.875rem;
+      color: #5c7372;
+      font-weight: 400;
+      margin-bottom: 0;
+      font-family: EuclidSquareRegularWebS, sans-serif;
+    }
+
+    .boxes-widget-total-value {
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: #022624;
+      margin-bottom: 0;
+      font-family: EuclidSquareMediumWebS, sans-serif;
+    }
+  }
+
+  .boxes-widget-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-family: EuclidSquareRegularWebS, sans-serif;
+
+    .boxes-widget-filter-title {
+      font-size: 0.75rem;
+      color: #5c7372;
+      font-weight: 400;
+      font-family: EuclidSquareRegularWebS, sans-serif;
+    }
+
+    .boxes-widget-filter-action {
+      cursor: pointer;
+      font-size: 12px;
+      color: #5c7372;
+      font-weight: 400;
+      font-family: EuclidSquareRegularWebS, sans-serif;
+    }
+  }
+
+  .boxes-widget-content-boxes {
+
+    flex: 1;
+    padding: 0.5rem 0 0 0;
+    margin: 0;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 0.5rem;
+    .boxes-widget-content-boxes-item {
+
+      &:not(.boxes-widget-content-boxes-item-skeleton) {
+        padding: 1rem;
+        background: #f7f9f9;
+        border-radius: 0.5rem;
+      }
+
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+
+      tealui-skeleton {
+        min-height: 4.275rem;
+      }
+
+      .boxes-widget-content-boxes-item-name {
+        margin-bottom: 0;
+        color: #022624;
+        font-size: 0.875rem;
+        font-family: EuclidSquareRegularWebS, sans-serif;
+      }
+
+      .boxes-widget-content-boxes-item-value {
+        margin-bottom: 0;
+        color: #022624;
+        font-size: 0.875rem;
+        font-weight: 500;
+        font-family: EuclidSquareMediumWebS, sans-serif;
+      }
+
+      .boxes-widget-content-boxes-item-additional {
+        font-size: 0.75rem;
+        color: #5c7372;
+        padding: 0;
+        margin: 0;
+      }
+
+    }
+
+  }
+
+  .boxes-widget-content-list-empty {
+    font-size: 0.75rem;
+    color: #5c7372;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

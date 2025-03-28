@@ -18,6 +18,7 @@ import {
   CostCenter,
   JournalEntryAccounting,
   JournalEntrySourceType,
+  Partner,
   ScheduledPayment,
   TaxAccountGroup,
   TaxAccountGroupType,
@@ -137,6 +138,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   @Input() public accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
+  @Input() public selectedPartner: Partner;
+
   @Input() public isApplicableForReverseCharge = false;
 
   @Input() public costCenters2: CostCenter[] = [];
@@ -145,7 +148,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   @Input() public accounts: Account[];
 
-  @Input() public isPrefilled: boolean = false;
+  @Input() public isPrefilled = false;
 
   @Input() set selectedRefObjectId(selectedRefObjectId: number) {
     this._selectedRefObjectId = selectedRefObjectId;
@@ -192,9 +195,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(selectedCategoryName);
   }
 
-  hasScheduledJournalEntries: boolean = false;
+  hasScheduledJournalEntries = false;
 
-  accountWasClicked: boolean = false;
+  accountWasClicked = false;
 
   @Input() set scheduledJournalEntries(scheduledPayments: ScheduledPayment[]) {
     this.scheduledPaymentsGrossAmount = 0;
@@ -421,8 +424,18 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
     const index = this.formPositions.length - 1;
     this.addPositionRecurringHandlers(this.formPositions.at(index));
     this.setDefaultTaxValue(index);
+    this.setDefaultAccount(index);
     this.formPositions.at(index).patchValue({ ...this.accountingData, costCenter1Id, costCenter2Id });
     this.createOnlyScheduledPaymentInstancesIfRegularApproved(index);
+  }
+
+  public setDefaultAccount(i: number) {
+    if (this.selectedPartner?.preferredBookingAccountId) {
+      this.formPositions
+        .at(i)
+        .get(this.accountFormName)
+        .setValue(this.selectedPartner?.preferredBookingAccountId);
+    }
   }
 
   public setDefaultTaxValue(i: number) {

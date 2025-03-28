@@ -1,8 +1,17 @@
+import { select } from "@ngrx/store";
+
 export const de = {
   messages: {
     nameAlreadyExists: 'Der Name existiert bereits. Wählen Sie bitte einen anderen Namen.',
   },
+  order: {
+    ascending: "Aufsteigend",
+    descending: "Absteigend",
+    old_to_new: "Älteste > Neuste",
+    new_to_old: "Neuste > Älteste"
+  },
   months: {
+    total: "Gesamt",
     1: 'Januar',
     2: 'Februar',
     3: 'März',
@@ -148,6 +157,7 @@ export const de = {
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
     susa: 'SuSa',
+    accountSheets: 'Kontoblatt',
     buhaReview: 'Buchhaltungsauswertungen',
     bookingsReview: 'Prüfung',
     journalEntriesExport: 'Export',
@@ -443,6 +453,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       ownAssets: 'Eigenes Vermögen',
       balanceSheet: 'Bilanz',
       today: 'Heute',
+      empty: "Keine Daten vorhanden.",
+      error: "Daten konnten nicht geladen werden.",
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Erträge',
         GROSS_PROFIT: 'Rohertrag',
@@ -475,10 +487,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       structureWidgetTooltip: {
         EBIT: 'Als EBIT wird der Gewinn eines Unternehmens ohne Berücksichtigung von Steuern und Zinsen bezeichnet.',
         GROSS_PROFIT:
-
           'Der Rohertrag gibt die Höhe der Gesamtleistung abzüglich des Material- bzw. Warenverbrauchs an. Er zeigt an, welcher Teil der Gesamtleistung noch zur Deckung der beitrieblichen Kosten über den Material-/Warenverbrauch hinaus übrig bleibt.',
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE:
-
           'Enthaltene Kosten: Transport, Verpflegung, Ausstattung, Kleidung, Hygiene und Gesundheit, Post und Telekommunikation, Bildung, Reisen, Sport und Freiheit, Haustiere',
       },
       chartWidget: {
@@ -487,6 +497,42 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       moveableWidgets: {
         typeNS: 'Typ wird nicht unterstützt',
       },
+      widgets: {
+        profit: { title: "Gewinn", description: "Zeigt den Nettoertrag nach Abzug aller Kosten vom Umsatz, ein zentraler Indikator für die finanzielle Leistung des Unternehmens." },
+        salesVolume: { title: "Umsatz", description: "Stellt die Gesamteinnahmen aus verkauften Waren oder Dienstleistungen vor Abzug von Kosten dar." },
+        costs: { title: "Kosten", description: "Visualisiert alle Ausgaben und Aufwendungen, die bei der Geschäftstätigkeit entstehen, unterteilt in fixe und variable Kosten." },
+        bankAccountsOverview: { title: "Bankkonten", description: "Bietet einen Überblick über alle Unternehmenskonten mit aktuellen Salden und jüngsten Transaktionen." },
+        creditorsWidget: { title: "Lieferanten", description: " Fasst Informationen zu allen aktiven Lieferanten zusammen, einschließlich offener Verbindlichkeiten und Zahlungsfristen." },
+        debtorsWidget: { title: "Kunden", description: "Präsentiert Kundendaten mit offenen Forderungen, Zahlungshistorie und wichtigen Kundenmetriken." },
+        financialAssets: {
+          title: "Vermögenswerte",
+          description: " Zeigt eine Aufstellung aller materiellen und immateriellen Unternehmenswerte mit aktuellen Bewertungen.",
+          moreInformation: 'Mehr Informationen',
+        },
+        assets: { title: "Bilanz", description: "Stellt die finanzielle Gesamtsituation des Unternehmens dar, mit Gegenüberstellung von Vermögenswerten, Verbindlichkeiten und Eigenkapital." },
+        whatHaveIEarned: {
+          title: "Operatives Ergebnis",
+          description: "Visualisiert den Gewinn aus der Kerngeschäftstätigkeit vor Zinsen und Steuern (EBIT).",
+          total: 'Ergebnis nach Steuern',
+          "REVENUE": "Erträge",
+          "NET_CAPITAL": "Nettokapitalerträge",
+          "LIVING_COSTS": "Lebenshaltungskosten",
+          "TAX_SAVINGS": "Steuern & Vorsorge",
+          "TOTAL_INCOME": "Gesamteinkommen",
+          "RESULT": "Ergebnis",
+          "ENTERPRISE_REVENUE": "Erträge",
+          "ENTERPRISE_EXPENSES": "Aufwendungen",
+          "ENTERPRISE_EBITDA": "EBITDA",
+          "ENTERPRISE_DEPRECIATION": "Abschreibungen",
+          "ENTERPRISE_EBIT": "EBIT",
+          "ENTERPRISE_RESULT": "Ergebnis",
+          "IMMO_REVENUE": "Erträge",
+          "IMMO_COSTS": "Kosten",
+          "IMMO_EBIT": "EBIT",
+          "IMMO_DEPRECIATION": "Abschreibungen",
+          "IMMO_RESULT": "Ergebnis",
+        },
+      }
     },
     archive: {
       filterPartners: 'Nach Partner filtern',
@@ -563,6 +609,66 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
+    },
+    accountSheets: {
+      pageTitle: 'Kontenblatt',
+      parmatersMissing: 'Kein Kontenblatt ausgewählt',
+      empty: 'Keine Buchungen vorhanden',
+      accountSheet: 'Kontenblatt',
+      unit: {
+        unit: 'Einheit',
+        select: 'Einheit auswählen',
+        search: 'Einheit suchen...',
+        notFound: 'Keine Einheit gefunden',
+      },
+      account: {
+        account: 'Konto',
+        select: 'Konto auswählen',
+        search: 'Konto suchen...',
+        notFound: 'Kein Konto gefunden',
+      },
+      year: {
+        account: 'Jahr',
+        select: 'Jahr auswählen',
+        notFound: 'Kein Jahr bebucht',
+      },
+      table: {
+        status: "Status",
+        amount: "Betrag",
+        taxType: "USt%",
+        vatType: "VSt-Quote",
+        type: "Soll/Haben",
+        contraAccount: "Gegenkonto",
+        title: "Bezeichnung",
+        invoiceNumber: "Rechnungsnr.",
+        documentDate: "Dokumentdatum",
+        serviceDate: "Leistungsdatum",
+        preliminaryVatReturnDate: "UStVA-Dat.",
+        costCenter1Id: "Kost1",
+        costCenter2Id: "Kost2"
+      },
+      debit_credit: {
+        CREDIT: "Haben",
+        DEBIT: "Soll"
+      },
+      status: {
+        CREATED: "Zu prüfen",
+        REVIEWED: "Exportiert",
+        EXPORTED: "Exportiert",
+      },
+      navigator: {
+        fastbackward: "Zum ersten bebuchten Konto springen",
+        backward: "Zum vorherigen bebuchten Konto springen",
+        forward: "Zum nächsten bebuchten Konto springen",
+        fastforward: "Zum letzten bebuchten Konto springen",
+      },
+      summary: {
+        balance: 'Saldo',
+        jvzDebit: 'JVZ-Soll',
+        jvzCredit: 'JVZ-Haben',
+        eb: 'EB-Wert',
+        count: 'Anzahl'
+      }
     },
     importDatev: {
       pageTitle: 'Import',
@@ -931,6 +1037,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       preliminaryVatReturnDate: 'UStVA Datum',
       bookingDate: 'Buchungsdatum',
       documentDate: 'Dokumentdatum',
+      invoiceDate: 'Dokumentdatum',
     },
     scheduledPayments: {
       removeScheduledPayments: 'Wiederkehrende Buchung entfernen',
@@ -1569,7 +1676,6 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     yes: 'Ja',
     no: 'Nein',
     noBanksText:
-
       'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,

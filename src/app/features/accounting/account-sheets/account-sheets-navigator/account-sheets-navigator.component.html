@@ -1,0 +1,10 @@
+<tealui-button-group color="ghost">
+    <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowLeft" [disabled]="!(canBackward)"
+        (onClick)="fastbackward()" [tooltip]="'views.accountSheets.navigator.fastbackward' | translate" />
+    <tealui-button ghost="true" size="medium" icon="matKeyboardArrowLeft" [disabled]="!(canBackward)"
+        (onClick)="backward()" [tooltip]="'views.accountSheets.navigator.backward' | translate" />
+    <tealui-button ghost="true" size="medium" icon="matKeyboardArrowRight" [disabled]="!(canForward)"
+        (onClick)="forward()" [tooltip]="'views.accountSheets.navigator.forward' | translate" />
+    <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowRight" [disabled]="!(canForward)"
+        (onClick)="fastforward()" [tooltip]="'views.accountSheets.navigator.fastforward' | translate" />
+</tealui-button-group>

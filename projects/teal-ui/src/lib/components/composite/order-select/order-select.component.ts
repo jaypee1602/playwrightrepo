@@ -16,8 +16,8 @@ import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 export class TealUIOrderSelectComponent {
 
     orders = [
-        { value: PageOrder.Ascending, label: 'Ascending' },
-        { value: PageOrder.Descending, label: 'Descending' },
+        { value: PageOrder.Ascending, text: 'Ascending' },
+        { value: PageOrder.Descending, text: 'Descending' },
     ]
 
     _labelAscending: string = 'Ascending';
@@ -44,8 +44,8 @@ export class TealUIOrderSelectComponent {
         */
     private updateOrders(): void {
         this.orders = [
-            { value: PageOrder.Ascending, label: this._labelAscending },
-            { value: PageOrder.Descending, label: this._labelDescending },
+            { value: PageOrder.Ascending, text: this._labelAscending },
+            { value: PageOrder.Descending, text: this._labelDescending },
         ]
     }
 

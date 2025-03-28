@@ -436,6 +436,7 @@ finances, and accounting straight away.`,
       ownAssets: 'Personal Assets',
       assetStructure: 'Asset structure',
       today: 'Today',
+      error: "Data could not be loaded.",
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Revenues',
         GROSS_PROFIT: 'Gross profit',
@@ -478,6 +479,42 @@ finances, and accounting straight away.`,
       moveableWidgets: {
         typeNS: 'Type not supported',
       },
+      widgets: {
+        profit: { title: "Profit", description: "Shows the net income after deducting all costs from revenue, a key indicator of the company's financial performance." },
+        salesVolume: { title: "Revenue", description: "Represents the total income from sold goods or services before deduction of costs." },
+        costs: { title: "Costs", description: "Visualizes all expenses and expenditures that arise during business operations, divided into fixed and variable costs." },
+        bankAccountsOverview: { title: "Bank Accounts", description: "Provides an overview of all company accounts with current balances and recent transactions." },
+        creditorsWidget: { title: "Suppliers", description: "Summarizes information on all active suppliers, including outstanding liabilities and payment terms." },
+        debtorsWidget: { title: "Customers", description: "Presents customer data with accounts receivable, payment history, and key customer metrics." },
+        financialAssets: {
+          title: "Assets",
+          description: "Shows a list of all tangible and intangible company assets with current valuations.",
+          moreInformation: 'More Information',
+        },
+        assets: { title: "Balance Sheet", description: "Represents the overall financial situation of the company, comparing assets, liabilities, and equity." },
+        whatHaveIEarned: {
+          title: "Operating Result",
+          description: "Visualizes the profit from core business activities before interest and taxes (EBIT).",
+          total: 'Result After Taxes',
+          "REVENUE": "Revenue",
+          "NET_CAPITAL": "Net Capital Gains",
+          "LIVING_COSTS": "Living Costs",
+          "TAX_SAVINGS": "Taxes & Provisions",
+          "TOTAL_INCOME": "Total Income",
+          "RESULT": "Result",
+          "ENTERPRISE_REVENUE": "Revenue",
+          "ENTERPRISE_EXPENSES": "Expenses",
+          "ENTERPRISE_EBITDA": "EBITDA",
+          "ENTERPRISE_DEPRECIATION": "Depreciation",
+          "ENTERPRISE_EBIT": "EBIT",
+          "ENTERPRISE_RESULT": "Result",
+          "IMMO_REVENUE": "Revenue",
+          "IMMO_COSTS": "Costs",
+          "IMMO_EBITDA": "EBITDA",
+          "IMMO_DEPRECIATION": "Depreciation",
+          "IMMO_RESULT": "Result",
+        },
+      }
     },
     archive: {
       filterPartners: 'Filter by partner',
@@ -553,6 +590,61 @@ finances, and accounting straight away.`,
     },
     manualBooking: {
       pageTitle: 'Manual booking',
+    },
+    accountSheets: {
+      pageTitle: "Account sheet",
+      parmatersMissing: "No account sheet selected",
+      empty: "No postings available",
+      accountSheet: "Account sheet",
+      unit: {
+        unit: "Unit",
+        select: "Select unit",
+        search: "Search unit...",
+        notFound: "No unit found",
+      },
+      account: {
+        account: "Account",
+        select: "Select account",
+        search: "Search account...",
+        notFound: "No account found",
+      },
+      table: {
+        status: "Status",
+        amount: "Amount",
+        taxType: "VAT%",
+        vatType: "VAT rate",
+        type: "debit/credit",
+        contraAccount: "contra account",
+        title: "Description",
+        invoiceNumber: "Invoice no.",
+        documentDate: "Document date",
+        serviceDate: "Service date",
+        preliminaryVatReturnDate: "VAT date",
+        costCenter1Id: "cost1",
+        costCenter2Id: "cost2"
+      },
+      debit_credit: {
+        CREDIT: "Credit",
+        DEBIT: "Debit"
+      },
+      status: {
+        CREATED: "To be checked",
+        REVIEWED: "Exported",
+        EXPORTED: "Exported",
+      },
+      navigator: {
+        fastbackward: "Jump to the first booked account",
+        backward: "Jump to the previous booked account",
+        forward: "Jump to the next booked account",
+        fastforward: "Jump to the last booked account",
+      },
+      summary: {
+        balance: 'Balance',
+        jvzDebit: 'JVZ Debit',
+        jvzCredit: 'JVZ Credit',
+        eb: 'EB',
+        count: 'Count'
+      }
     },
     importDatev: {
       pageTitle: 'Import',
@@ -1545,7 +1637,6 @@ finances, and accounting straight away.`,
     yes: 'Yes',
     no: 'No',
     noBanksText:
-
       'No bank accounts have been assigned to this unit. You can import your bank accounts for this unit or assign already imported bank accounts to the unit',
     importNewBanksText: `Import your bank accounts for this entity now
       or assign already imported bank connections to the entity.`,

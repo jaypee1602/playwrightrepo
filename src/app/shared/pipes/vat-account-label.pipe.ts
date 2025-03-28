@@ -6,7 +6,7 @@ import { TAX_TYPES } from '@app/shared/constants';
 })
 export class VatAccountLabelPipe implements PipeTransform {
   transform(vatAccountNumber: string): string {
-    const tax = TAX_TYPES.find((item) => item.id === vatAccountNumber).label;
+    const tax = TAX_TYPES.find((item) => item.id === vatAccountNumber)?.label;
     return tax || '';
   }
 }
