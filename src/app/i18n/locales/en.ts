@@ -629,7 +629,7 @@ finances, and accounting straight away.`,
       },
       status: {
         CREATED: "To be checked",
-        REVIEWED: "Exported",
+        REVIEWED: "Reviewed",
         EXPORTED: "Exported",
       },
       navigator: {

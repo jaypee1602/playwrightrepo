@@ -653,7 +653,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
       status: {
         CREATED: "Zu prüfen",
-        REVIEWED: "Exportiert",
+        REVIEWED: "Geprüft",
         EXPORTED: "Exportiert",
       },
       navigator: {
