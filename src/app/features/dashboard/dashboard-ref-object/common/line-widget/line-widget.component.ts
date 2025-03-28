@@ -35,16 +35,6 @@ export type WidgetLineOptions = {
     unitId: number,
 }
 
-// extends WidgetBase<WidgetLineData, WidgetLineOptions>
-
-@Directive({
-    selector: '[chart-wrapper]',
-    standalone: true,
-})
-export class ChartWrapper {
-
-}
-
 @UntilDestroy()
 @Component({
     selector: 'do-line-widget',
@@ -60,14 +50,13 @@ export class ChartWrapper {
         SharedModule,
         NgChartsModule,
         NgIcon,
-        // ChartWrapper
     ],
     viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
 
     @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
-    
+
     public lineChartType: ChartType = 'line';
     public lineChartData: ChartConfiguration['data'];
     public lineChartOptions: ChartConfiguration['options'] = LINE_CHART_OPTION;
