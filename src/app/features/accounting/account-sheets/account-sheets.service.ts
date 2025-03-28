@@ -263,8 +263,7 @@ export class AccountSheetsService {
                         yearMonth: buildYearMonth(params.year, params.month),
                         orderBy: params.orderBy,
                         dateType: DateTypeMap[params.orderBy],
-                        // manual: true,
-                        // approved: true,
+                        approved: true, // Filter for approved entries
                         pageContext: {
                             cursor: params.cursor ? params.cursor : undefined,
                             pageSize: params.limit,
