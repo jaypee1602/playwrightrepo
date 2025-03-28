@@ -50,7 +50,8 @@
             <!-- if must start with emtpyData because its the inital loading trigger -->
             <ng-container
                 *ngIf="!(emtpyData$ | async) && !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)">
-                <do-account-sheets-selected-summary [selection]="selection$" />
+                <!-- Bring this back later again -->
+                <!-- <do-account-sheets-selected-summary [selection]="selection$" /> -->
                 <do-account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
             </ng-container>
         </div>
