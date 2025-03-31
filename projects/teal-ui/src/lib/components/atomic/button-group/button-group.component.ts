@@ -4,11 +4,11 @@ import { cva, VariantProps } from "class-variance-authority";
 
 const buttonGroup = cva(["tealui-button-group"], {
   variants: {
-    color: {
-      primary: ["border-primary"],
-      danger: ["border-danger"],
-      warning: ["border-warning"],
-      ghost: ["border-ghost"],
+    borderColor: {
+      primary: ["button-group-border-primary"],
+      danger: ["button-group-border-danger"],
+      warning: ["button-group-border-warning"],
+      ghost: ["button-group-border-ghost"],
     },
     spacing: {
       none: ["space-0"],
@@ -18,7 +18,7 @@ const buttonGroup = cva(["tealui-button-group"], {
     },
   },
   defaultVariants: {
-    color: "ghost"
+    borderColor: "ghost"
   },
 });
 
@@ -34,15 +34,15 @@ export type ButtonGroupProps = VariantProps<typeof buttonGroup>;
 export class TealUIButtonGroupComponent {
 
   /**
-   *
+   * The color of the border around the button group.
    * @required
-   * @default "primary"
+   * @default "ghost"
    */
   @Input()
-  color: ButtonGroupProps["color"] = "primary";
+  borderColor: ButtonGroupProps["borderColor"] = "ghost";
 
   /**
-   *
+   * The spacing between the buttons.
    * @required
    * @default "none"
    */
@@ -54,7 +54,7 @@ export class TealUIButtonGroupComponent {
    */
   @HostBinding('class') get classes(): string {
     return buttonGroup({
-      color: this.color,
+      borderColor: this.borderColor,
       spacing: this.spacing,
     });
   }

@@ -2,7 +2,7 @@
 @use '../../../scss/variables';
 
 @mixin border-variant($variant, $border-color: transparent) {
-  &.border-#{$variant} {
+  &.button-group-border-#{$variant} {
     border: 1px solid $border-color;
   }
 }

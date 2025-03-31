@@ -1,0 +1,232 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Composite/Toast Error smoke-test 1`] = `
+<storybook-root>
+  <tealui-toast class="toast toast-error">
+    <div class="toast-header">
+      <ng-icon class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M11 15h2v2h-2v-2zm0-8h2v6h-2V7zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8s8 3.58 8 8s-3.58 8-8 8z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="toast-title">
+        Notification Title
+      </span>
+      <tealui-button ghost="true"
+                     icon="matClose"
+                     class="close-button"
+      >
+        <button type="button"
+                class="close-button tealui-button primary medium ghost"
+        >
+          <ng-icon class="icon leading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="content">
+          </span>
+        </button>
+      </tealui-button>
+    </div>
+    <div class="toast-body">
+      Notification message
+    </div>
+  </tealui-toast>
+</storybook-root>
+`;
+
+exports[`Composite/Toast Info smoke-test 1`] = `
+<storybook-root>
+  <tealui-toast class="toast toast-info">
+    <div class="toast-header">
+      <ng-icon class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="toast-title">
+        Notification Title
+      </span>
+      <tealui-button ghost="true"
+                     icon="matClose"
+                     class="close-button"
+      >
+        <button type="button"
+                class="close-button tealui-button primary medium ghost"
+        >
+          <ng-icon class="icon leading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="content">
+          </span>
+        </button>
+      </tealui-button>
+    </div>
+    <div class="toast-body">
+      Notification message
+    </div>
+  </tealui-toast>
+</storybook-root>
+`;
+
+exports[`Composite/Toast Success smoke-test 1`] = `
+<storybook-root>
+  <tealui-toast class="toast toast-success">
+    <div class="toast-header">
+      <ng-icon class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4l8-8z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="toast-title">
+        Notification Title
+      </span>
+      <tealui-button ghost="true"
+                     icon="matClose"
+                     class="close-button"
+      >
+        <button type="button"
+                class="close-button tealui-button primary medium ghost"
+        >
+          <ng-icon class="icon leading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="content">
+          </span>
+        </button>
+      </tealui-button>
+    </div>
+    <div class="toast-body">
+      Notification message
+    </div>
+  </tealui-toast>
+</storybook-root>
+`;
+
+exports[`Composite/Toast Warning smoke-test 1`] = `
+<storybook-root>
+  <tealui-toast class="toast toast-warning">
+    <div class="toast-header">
+      <ng-icon class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="toast-title">
+        Notification Title
+      </span>
+      <tealui-button ghost="true"
+                     icon="matClose"
+                     class="close-button"
+      >
+        <button type="button"
+                class="close-button tealui-button primary medium ghost"
+        >
+          <ng-icon class="icon leading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="content">
+          </span>
+        </button>
+      </tealui-button>
+    </div>
+    <div class="toast-body">
+      Notification message
+    </div>
+  </tealui-toast>
+</storybook-root>
+`;
+
+exports[`Composite/Toast withAction play-test 1`] = `
+<storybook-root>
+  <tealui-toast class="toast toast-success">
+    <div class="toast-header">
+      <ng-icon class="toast-icon">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8s8 3.59 8 8s-3.59 8-8 8zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4l8-8z">
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="toast-title">
+        Notification Title
+      </span>
+      <tealui-button color="outline"
+                     class="action-button"
+      >
+        <button type="button"
+                class="action-button tealui-button outline medium"
+        >
+          <span class="content">
+            Action
+          </span>
+        </button>
+      </tealui-button>
+      <tealui-button ghost="true"
+                     icon="matClose"
+                     class="close-button"
+      >
+        <button type="button"
+                class="close-button tealui-button primary medium ghost"
+        >
+          <ng-icon class="icon leading-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 24 24"
+                 fill="currentColor"
+            >
+              <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12z">
+              </path>
+            </svg>
+          </ng-icon>
+          <span class="content">
+          </span>
+        </button>
+      </tealui-button>
+    </div>
+    <div class="toast-body">
+      Notification message
+    </div>
+  </tealui-toast>
+</storybook-root>
+`;

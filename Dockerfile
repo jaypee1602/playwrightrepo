@@ -1,4 +1,4 @@
-FROM nginx:1.27.3-alpine
+FROM nginx:1.27.4-alpine3.21-slim
 
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY entrypoint.sh /usr/local/sbin/

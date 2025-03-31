@@ -12,7 +12,7 @@ import { AdminGuard, AuthGuard, InitGuard, TenantGuard } from '@app/shared/guard
 import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
 import { ErrorsInterceptor } from '@app/shared/interceptors/errors.interceptor';
 import { OAuthModule, OAuthService } from 'angular-oauth2-oidc';
-import { APOLLO_OPTIONS, provideApollo } from 'apollo-angular';
+import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from 'src/environments/environment';
 import { faroInitializer } from './faro-initializer';
@@ -28,6 +28,7 @@ import { TracingIDInterceptor } from './shared/interceptors/tracingid.intercepto
 import { FaroService } from './shared/services/local/faro-service';
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { CoreModule } from './store/core.module';
+import { ToastNotificationsComponent } from "@teal-ui";
 
 @NgModule({
   declarations: [AppComponent],
@@ -45,6 +46,7 @@ import { CoreModule } from './store/core.module';
     OAuthModule.forRoot(),
     MatProgressSpinnerModule,
     FormWizardModule,
+    ToastNotificationsComponent,
   ],
   providers: [
     InitGuard,

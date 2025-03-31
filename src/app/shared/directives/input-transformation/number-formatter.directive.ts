@@ -1,4 +1,4 @@
-import { Directive, ElementRef, HostListener, input, OnInit } from '@angular/core';
+import { Directive, ElementRef, HostListener, input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { LanguageService } from '@app/shared/services/local';
 import { NgControl } from '@angular/forms';
 
@@ -6,7 +6,7 @@ import { NgControl } from '@angular/forms';
   selector: '[doNumberFormatter]',
   standalone: true,
 })
-export class NumberFormatterDirective implements OnInit {
+export class NumberFormatterDirective implements OnInit, OnChanges {
   public locale = input('de-DE', {
     transform: (value: string) => {
       if (value === 'de') {
@@ -18,6 +18,12 @@ export class NumberFormatterDirective implements OnInit {
       return value;
     },
   });
+
+  public asyncValue = input<number>(null);
+
+  public allowNegative= input<boolean>(true);
+
+  public asyncInit = false;
 
   constructor(
     private el: ElementRef<HTMLInputElement>,
@@ -31,6 +37,16 @@ export class NumberFormatterDirective implements OnInit {
     }
   }
 
+  ngOnChanges(changes: SimpleChanges) {
+    // Format only on first load of async value
+    if (changes.asyncValue && !this.asyncInit) {
+      if (!changes.asyncValue.firstChange) {
+        this.asyncInit = true;
+      }
+      this.formatValueWithCurrency(true);
+    }
+  }
+
   public transformAndSetValue() {
     const { value } = this.el.nativeElement;
     this.attachedForm.control.setValue(this.formatCurrency(value, true));
@@ -39,7 +55,7 @@ export class NumberFormatterDirective implements OnInit {
   @HostListener('input', ['$event'])
   onInput(event: Event) {
     const valueInput = event.target as HTMLInputElement;
-    const rawValue = valueInput.value;
+    const rawValue = this.allowNegative() ? valueInput.value : valueInput.value.replace("-", "");
     const cursorPosition = valueInput.selectionStart;
     const formattedValue = this.formatCurrency(rawValue, false);
 
@@ -59,7 +75,7 @@ export class NumberFormatterDirective implements OnInit {
   @HostListener('blur')
   onBlur() {
     if (this.el.nativeElement.value) {
-      this.formatValueWithCurrency();
+      this.formatValueWithCurrency(true);
     }
   }
 
@@ -83,7 +99,9 @@ export class NumberFormatterDirective implements OnInit {
     const valueInput = this.el.nativeElement;
     valueInput.value = this.formatCurrency(valueInput.value, true, onInit);
     if (onInit) {
-      this.attachedForm.control.setValue(valueInput.value);
+      setTimeout(() => {
+        this.attachedForm.control.setValue(valueInput.value);
+      });
     }
   }
 

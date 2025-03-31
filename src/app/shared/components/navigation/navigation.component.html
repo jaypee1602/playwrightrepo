@@ -1,22 +1,14 @@
 <div class="wrap-container">
   <mat-sidenav-container class="sidenav-container" [hasBackdrop]="false">
-    <mat-sidenav #drawer class="sidenav" fixedInViewport fixedTopGap="60" position="end"
-                 [autoFocus]="false"
-                 [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
-                 [mode]="(isHandset$ | async) ? 'over' : 'side'">
+    <mat-sidenav #drawer class="sidenav" fixedInViewport fixedTopGap="60" position="end" [autoFocus]="false"
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'" [mode]="(isHandset$ | async) ? 'over' : 'side'">
 
       <div class="sidenav-upload">
-        <do-file-upload-container
-          class="file-upload file-upload-md"
-          [isButtonView]="true"
-          [isButtonIcon]="true">
+        <do-file-upload-container class="file-upload file-upload-md" [isButtonView]="true" [isButtonIcon]="true">
         </do-file-upload-container>
       </div>
 
-      <do-sidenav-menu
-        [selectedTenant]="selectedTenant"
-        [tenants]="tenantList"
-        (selectTenant)="onSelectTenant($event)"
+      <do-sidenav-menu [selectedTenant]="selectedTenant" [tenants]="tenantList" (selectTenant)="onSelectTenant($event)"
         [isUserAdmin]="isUserAdmin$ | async">
       </do-sidenav-menu>
 
@@ -37,46 +29,31 @@
               </a>
 
               <a mat-button disableRipple routerLink="/{{routesList.unifiedProcessView}}"
-                 [queryParams]="{page: 0, size: 10}"
-                 routerLinkActive="active">
+                [queryParams]="{page: 0, size: 10}" routerLinkActive="active">
                 <span translate>navigation.upv</span>
               </a>
 
-              <button
-                mat-button disableRipple
-                [matMenuTriggerFor]="wealth"
-                [class.active]="t3.menuOpen"
-                #t3="matMenuTrigger"
-                [class.active]=" wealth1.isActive || wealth2.isActive || wealth3.isActive ">
+              <button mat-button disableRipple [matMenuTriggerFor]="wealth" [class.active]="t3.menuOpen"
+                #t3="matMenuTrigger" [class.active]=" wealth1.isActive || wealth2.isActive || wealth3.isActive ">
                 <span translate>navigation.wealth</span>
               </button>
               <mat-menu #wealth="matMenu" class="styled-mat-menu">
-                <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.depot]"
-                  routerLinkActive="active"
+                <a mat-menu-item [routerLink]="['/', routesList.wealth, routesList.depot]" routerLinkActive="active"
                   #wealth1="routerLinkActive">
                   <span translate>navigation.depot</span>
                 </a>
-                <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
-                  routerLinkActive="active"
-                  #wealth2="routerLinkActive">
+                <a mat-menu-item [routerLink]="['/', routesList.wealth, routesList.financialAssets]"
+                  routerLinkActive="active" #wealth2="routerLinkActive">
                   <span translate>financialAssets.financialAssetsName</span>
                 </a>
-                <a mat-menu-item
-                  [routerLink]="['/', routesList.wealth, routesList.reporting]"
-                  routerLinkActive="active"
+                <a mat-menu-item [routerLink]="['/', routesList.wealth, routesList.reporting]" routerLinkActive="active"
                   #wealth3="routerLinkActive">
                   <span translate>navigation.reporting</span>
                 </a>
               </mat-menu>
 
-              <button
-                mat-button disableRipple
-                [matMenuTriggerFor]="bankAccounting"
-                [class.active]="t2.menuOpen"
-                #t2="matMenuTrigger"
-                [class.active]="
+              <button mat-button disableRipple [matMenuTriggerFor]="bankAccounting" [class.active]="t2.menuOpen"
+                #t2="matMenuTrigger" [class.active]="
                 bankLinkRef1.isActive ||
                 bankLinkRef2.isActive ||
                 bankLinkRef3.isActive ||
@@ -85,47 +62,32 @@
                 <span translate>navigation.bankAccounting</span>
               </button>
               <mat-menu #bankAccounting="matMenu" class="styled-mat-menu">
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.transactions}}"
-                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/bank-accounting/{{routesList.transactions}}"
+                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}" routerLinkActive="active"
                   #bankLinkRef1="routerLinkActive">
                   <span translate>navigation.transactions</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.notMatched}}"
-                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/bank-accounting/{{routesList.notMatched}}"
+                  [queryParams]="{tActive: 'VALUE_DATE', tDirection: 'desc'}" routerLinkActive="active"
                   #bankLinkRef2="routerLinkActive">
                   <span translate>navigation.matching</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payInfoUnit}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/bank-accounting/{{routesList.payInfoUnit}}" routerLinkActive="active"
                   #bankLinkRef3="routerLinkActive">
                   <span translate>navigation.payInfoUnit</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.payments}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/bank-accounting/{{routesList.payments}}" routerLinkActive="active"
                   #bankLinkRef4="routerLinkActive">
                   <span translate>navigation.payments</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/bank-accounting/{{routesList.cashBooks}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/bank-accounting/{{routesList.cashBooks}}" routerLinkActive="active"
                   #bankLinkRef5="routerLinkActive">
                   <span translate>navigation.cashBooks</span>
                 </a>
               </mat-menu>
 
-              <button
-                mat-button
-                disableRipple
-                [matMenuTriggerFor]="accounting"
-                [class.active]="t1.menuOpen"
-                #t1="matMenuTrigger"
-                [class.active]="
+              <button mat-button disableRipple [matMenuTriggerFor]="accounting" [class.active]="t1.menuOpen"
+                #t1="matMenuTrigger" [class.active]="
                 accountingLinkRef1.isActive ||
                 accountingLinkRef2.isActive ||
                 accountingLinkRef3.isActive ||
@@ -134,36 +96,27 @@
                 <span translate>navigation.accounting</span>
               </button>
               <mat-menu #accounting="matMenu" class="styled-mat-menu">
-                <a
-                  mat-menu-item
-                  routerLink="/accounting/{{routesList.manualBooking}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/accounting/{{routesList.manualBooking}}" routerLinkActive="active"
                   #accountingLinkRef1="routerLinkActive">
                   <span translate>navigation.manualBooking</span>
                 </a>
-                <a
-                  mat-menu-item
-                  routerLink="/accounting/{{routesList.susa}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/accounting/{{routesList.susa}}" routerLinkActive="active"
                   #accountingLinkRef2="routerLinkActive">
                   <span translate>navigation.buhaReview</span>
                 </a>
-                <a
-                  mat-menu-item
-                  routerLink="/accounting/{{routesList.bookingsReview}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/accounting/{{routesList.bookingsReview}}" routerLinkActive="active"
                   #accountingLinkRef3="routerLinkActive">
                   <span translate>navigation.bookingsReview</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/accounting/{{routesList.journalEntriesExport}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/accounting/{{routesList.accountSheets}}" routerLinkActive="active"
+                  #accountingLinkRef2="routerLinkActive">
+                  <span translate>navigation.accountSheets</span>
+                </a>
+                <a mat-menu-item routerLink="/accounting/{{routesList.journalEntriesExport}}" routerLinkActive="active"
                   #accountingLinkRef4="routerLinkActive">
                   <span translate>navigation.journalEntriesExport</span>
                 </a>
-                <a mat-menu-item
-                  routerLink="/accounting/{{routesList.importDatev}}"
-                  routerLinkActive="active"
+                <a mat-menu-item routerLink="/accounting/{{routesList.importDatev}}" routerLinkActive="active"
                   #accountingLinkRef5="routerLinkActive">
                   <span translate>navigation.importDatev</span>
                 </a>
@@ -176,29 +129,16 @@
           </div>
 
           <div class="nav-right">
-            <button
-              *ngIf="(isUserAdmin$ | async)"
-              class="btn medium btn--light wizard-button-margin"
-              (click)="openWizardComponent()" translate
-            >wizard.createStructure</button>
-            <button
-              *ngIf="(isUserAdmin$ | async)"
-              class="btn medium btn--light wizard-button-margin-rounded"
-              (click)="openWizardComponent()"
-            ><i class="icon-assets-structure"></i></button>
+            <button *ngIf="(isUserAdmin$ | async)" class="btn medium btn--light wizard-button-margin"
+              (click)="openWizardComponent()" translate>wizard.createStructure</button>
+            <button *ngIf="(isUserAdmin$ | async)" class="btn medium btn--light wizard-button-margin-rounded"
+              (click)="openWizardComponent()"><i class="icon-assets-structure"></i></button>
 
-            <do-file-upload-container
-              class="file-upload"
-              [header]="true"
-              [isButtonView]="true">
+            <do-file-upload-container class="file-upload" [header]="true" [isButtonView]="true">
             </do-file-upload-container>
 
-            <do-tasks-notifications
-              #tasksNotificationsComponent
-              *ngIf="isUserAdmin$ | async"
-              doClickOutside
-              [showNotificationBadge]="isHandset$ | async"
-              (toggleTask)="drawer ? drawer.close() : null"
+            <do-tasks-notifications #tasksNotificationsComponent *ngIf="isUserAdmin$ | async" doClickOutside
+              [showNotificationBadge]="isHandset$ | async" (toggleTask)="drawer ? drawer.close() : null"
               (clickOutside)="closeTaskNotification(tasksNotificationsComponent)">
             </do-tasks-notifications>
             <ng-container *ngIf="!(isHandset$ | async)">
@@ -208,7 +148,7 @@
                   <span translate>navigation.refObjects</span>
                 </a>
                 <a mat-menu-item routerLink="/settings/{{routesList.permissions}}" routerLinkActive="active"
-                   *ngIf="isUserAdmin$ | async">
+                  *ngIf="isUserAdmin$ | async">
                   <span translate>navigation.usersRights</span>
                 </a>
                 <a mat-menu-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active">
@@ -218,22 +158,13 @@
                   <span translate>navigation.costCenters</span>
                 </a>
               </mat-menu>
-              <do-tenant-select
-                *ngIf="tenantList?.length > 1"
-                [isMenuView]="true"
-                [tenants]="tenantList"
-                [selectedTenantKey]="selectedTenant"
-                (selectTenant)="onSelectTenant($event)">
+              <do-tenant-select *ngIf="tenantList?.length > 1" [isMenuView]="true" [tenants]="tenantList"
+                [selectedTenantKey]="selectedTenant" (selectTenant)="onSelectTenant($event)">
               </do-tenant-select>
               <do-profile [user]="user$ | async" (logout)="onLogout()" class="profile"></do-profile>
             </ng-container>
-            <button
-              class="sidenav-btn"
-              *ngIf="isHandset$ | async"
-              type="button"
-              aria-label="Toggle sidenav"
-              mat-icon-button
-              (click)="drawer.toggle()">
+            <button class="sidenav-btn" *ngIf="isHandset$ | async" type="button" aria-label="Toggle sidenav"
+              mat-icon-button (click)="drawer.toggle()">
               <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
             </button>
           </div>

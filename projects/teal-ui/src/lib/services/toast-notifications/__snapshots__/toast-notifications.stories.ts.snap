@@ -1,0 +1,21 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Services/Toasts ShowToast smoke-test 1`] = `
+<storybook-root>
+  <div>
+    <tealui-toast-notifications>
+    </tealui-toast-notifications>
+    <tealui-toast-notification-trigger>
+      <tealui-button>
+        <button type="button"
+                class="tealui-button primary medium"
+        >
+          <span class="content">
+            Add Toast
+          </span>
+        </button>
+      </tealui-button>
+    </tealui-toast-notification-trigger>
+  </div>
+</storybook-root>
+`;

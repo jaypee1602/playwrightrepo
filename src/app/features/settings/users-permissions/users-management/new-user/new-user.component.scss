@@ -13,7 +13,7 @@
       align-items: center;
 
       & > .initials-text {
-        font-family: 'EuclidSquareBoldWebS', sans-serif;
+        font-weight: 700;
         font-size: 11px;
         line-height: 20px;
         letter-spacing: 0.2px;
@@ -25,9 +25,8 @@
 
 .add-user-title {
   color: #022624;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
-  font-size: 18px;
   font-weight: 500;
+  font-size: 18px;
   line-height: 23px;
   letter-spacing: 0.1px;
 }
@@ -40,9 +39,8 @@
 
 .edit-user-name {
   color: #022624;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
-  font-size: 20px;
   font-weight: 500;
+  font-size: 20px;
   line-height: 30px;
   letter-spacing: 0.1px;
   margin-bottom: 0;

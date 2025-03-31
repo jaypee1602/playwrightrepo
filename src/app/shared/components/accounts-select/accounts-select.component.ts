@@ -259,7 +259,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   calculateScrollHeight(): void {
-    if (this.filteredOptionsSubject$.value.length < 5) {
+    if (this.filteredOptionsSubject$?.value?.length < 5) {
       this.scrollViewportHeight = `${this.filteredOptionsSubject$.value.length * 48}px`;
     } else {
       this.scrollViewportHeight = '240px';

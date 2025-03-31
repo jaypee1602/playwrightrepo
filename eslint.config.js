@@ -45,7 +45,7 @@ module.exports = tseslint.config(
         "warn",
         {
           type: "attribute",
-          prefix: "app",
+          prefix: "do",
           style: "camelCase",
         },
       ],
@@ -53,7 +53,7 @@ module.exports = tseslint.config(
         "warn",
         {
           type: "element",
-          prefix: "app",
+          prefix: "do",
           style: "kebab-case",
         },
       ],

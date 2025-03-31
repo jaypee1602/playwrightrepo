@@ -1,0 +1,17 @@
+:host {
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+
+    margin: 0 auto;
+    width: fit-content;
+
+    gap: 1rem;
+
+    z-index: 1000;
+}

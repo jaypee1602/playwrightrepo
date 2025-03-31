@@ -1,27 +1,42 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
+import * as outlineIcons from '@ng-icons/material-icons/outline';
 
-const button = cva(["btn", "tealui-button"], {
+const button = cva(["tealui-button"], {
   variants: {
+    active: {
+      false: null,
+      true: ["active"],
+    },
     color: {
       primary: ["primary"],
       secondary: ["secondary"],
       danger: ["danger"],
       warning: ["warning"],
-      ghost: ["ghost"],
+      outline: ["outline"],
     },
     size: {
+      smallest: ["smallest"],
       small: ["small"],
       medium: ["medium"],
       large: ["large"],
+      fill: ["fill"],
     },
     disabled: {
       false: null,
       true: [],
+    },
+    ghost: {
+      false: null,
+      true: ["ghost"],
+    },
+    round: {
+      false: null,
+      true: ["round"],
     },
     iconOnly: {
       false: null,
@@ -38,17 +53,50 @@ const button = cva(["btn", "tealui-button"], {
 export type ButtonProps = VariantProps<typeof button>;
 
 @Component({
-  selector: 'tealui-button',
   standalone: true,
+  selector: 'tealui-button',
   templateUrl: 'button.component.html',
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
-  viewProviders: [provideIcons({ ...baselineIcons })],
+  viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons })],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TealUIButtonComponent {
 
   /**
-   *
+   * Displays the button in a ghost style with a transparent background and no border
+   * @optional
+   */
+  @Input()
+  ghost: boolean = false;
+
+  /**
+ * The name of the button.
+ */
+  @Input()
+  name: string;
+
+  /**
+* The tooltip of the button.
+*/
+  @Input()
+  tooltip?: string;
+
+  /**
+* The name of the button.
+*/
+  @Input()
+  active?: boolean;
+
+  /**
+   * Displays the button in a round shape as a circle
+   * @optional
+   */
+  @Input()
+  round: boolean = false;
+
+  /**
+   * Color of the button
    * @required
    * @default "primary"
    */
@@ -56,7 +104,7 @@ export class TealUIButtonComponent {
   color: ButtonProps["color"] = "primary";
 
   /**
-   * 
+   * Size of the button
    * @required
    * @default "medium"
    */
@@ -64,14 +112,14 @@ export class TealUIButtonComponent {
   size: ButtonProps["size"] = "medium";
 
   /**
-   * 
+   * Disables the button
    * @optional
    */
   @Input()
   disabled: boolean = false;
 
   /**
-   * 
+   * Type of the button
    * @required
    * @default "button"
    */
@@ -79,16 +127,9 @@ export class TealUIButtonComponent {
   type: "button" | "submit" | "reset" = "button";
 
   /**
-   * Button contents
-   *
-   * @required
-   */
-  @Input()
-  text: string;
-
-  /**
    * Button icon leading
-   *
+   * Name of the icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered
+   * Use the icon name from the icon library (https://ng-icons.github.io/ng-icons/#/browse-icons)
    * @optional
    */
   @Input()
@@ -96,41 +137,58 @@ export class TealUIButtonComponent {
 
   /**
    * Button icon trailing
-   *
+   * Name of the icon to be displayed on the button as trailing icon
+   * Use the icon name from the icon library (https://ng-icons.github.io/ng-icons/#/browse-icons)
    * @optional
    */
   @Input()
   trailingIcon?: string;
 
+  /**
+   * Additional classes to apply to the button.
+   * @optional
+   */
+  @Input()
+  class?: string;
+
+  /**
+   * Emits when the button is clicked.
+   */
   @Output()
   onClick = new EventEmitter<Event>();
 
   /**
    * Gets the classes for the button.
    */
-  get classes(): string {
-    return button({
-      color: this.color,
-      size: this.size,
-      disabled: this.disabled,
-      iconOnly: this.iconOnly,
-    });
+  get classes(): string[] {
+    return [
+      this.class ?? "",
+      button({
+        color: this.color,
+        ghost: this.ghost,
+        round: this.round,
+        size: this.size,
+        disabled: this.disabled,
+        active: this.active,
+        // iconOnly: this.iconOnly,
+      })
+    ];
   }
 
   /**
-   * Determines if the button is an icon-only button.
-   * 
-   * @returns `true` if the button has no text and either a leading or trailing icon; otherwise, `false`.
-   */
-  protected get iconOnly(): boolean {
-    return !this.text && (!!this.icon || !!this.trailingIcon);
+ * Returns the disabled attribute value if the button is disabled.
+ * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
+ */
+  protected get _disabledAria() {
+    return this.disabled ? true : null;
   }
 
   /**
-   * Determines if the button has text.
+   * Returns the disabled attribute value if the button is disabled.
+   * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
    */
-  protected get hasText() {
-    return (this.text ?? "").length > 0
+  protected get _disabledAttribute() {
+    return this.disabled ? true : null;
   }
 
   /**

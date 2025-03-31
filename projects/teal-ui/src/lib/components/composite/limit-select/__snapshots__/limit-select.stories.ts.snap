@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Composite/Limit Select Limit smoke-test 1`] = `
+<storybook-root>
+  <tealui-limit-select>
+    <span>
+      Positionen pro Seite
+    </span>
+    <tealui-select direction="up"
+                   ghost="true"
+                   name="limit"
+                   class="ghost primary tealui-select up"
+    >
+      <button>
+      </button>
+      <input id="search-input"
+             type="text"
+             role="combobox"
+             aria-autocomplete="list"
+             aria-controls="search-results"
+             aria-expanded="false"
+             class="tealui-select-input"
+             placeholder="20"
+             readonly="true"
+      >
+      <ng-icon name="matKeyboardArrowDown"
+               class="icon"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 24 24"
+             fill="currentColor"
+        >
+          <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6l-6-6l1.41-1.41z">
+          </path>
+        </svg>
+      </ng-icon>
+    </tealui-select>
+  </tealui-limit-select>
+</storybook-root>
+`;

@@ -1,6 +1,5 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta, StoryObj } from '@storybook/angular';
-import { userEvent, within, expect, waitFor, fn } from '@storybook/test';
+import { argsToTemplate, type Meta, type StoryObj } from '@storybook/angular';
+import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
 
 import { TealUIButtonComponent } from '@teal-ui';
 
@@ -10,7 +9,7 @@ const meta: Meta<TealUIButtonComponent> = {
   tags: ['autodocs'],
   argTypes: {
     color: {
-      options: ['primary', 'secondary', 'danger', 'warning', 'ghost'],
+      options: ['primary', 'secondary', 'danger', 'warning'],
       control: { type: 'select' },
       defaultValue: 'primary',
       description: 'Color of the button',
@@ -26,9 +25,15 @@ const meta: Meta<TealUIButtonComponent> = {
       defaultValue: false,
       description: 'If the button is disabled',
     },
-    text: {
-      control: { type: 'text' },
-      description: 'Text content of the button',
+    ghost: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is ghost mode',
+    },
+    round: {
+      control: { type: 'boolean' },
+      defaultValue: false,
+      description: 'If the button is round',
     },
     type: {
       options: ['button', 'submit', 'reset'],
@@ -47,8 +52,24 @@ const meta: Meta<TealUIButtonComponent> = {
     onClick: { action: 'onClick' },
   },
   args: {
+    ghost: false,
+    color: 'primary',
+    size: 'medium',
+    disabled: false,
+    round: false,
+    type: 'button',
+    icon: '',
+    trailingIcon: '',
     onClick: fn(),
   },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)}>
+        Test
+      </tealui-button>
+    `,
+  }),
   play: async ({ args, canvasElement }) => {
 
     const canvas = within(canvasElement);
@@ -70,7 +91,6 @@ export const Primary: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: 'Primary',
   },
 };
 
@@ -78,7 +98,6 @@ export const Secondary: Story = {
   args: {
     color: 'secondary',
     size: 'medium',
-    text: 'Secondary',
   },
 };
 
@@ -86,7 +105,6 @@ export const Danger: Story = {
   args: {
     color: 'danger',
     size: 'medium',
-    text: 'Danger',
   },
 };
 
@@ -94,15 +112,22 @@ export const Warning: Story = {
   args: {
     color: 'warning',
     size: 'medium',
-    text: 'Warning',
   },
 };
 
 export const Ghost: Story = {
   args: {
-    color: 'ghost',
+    color: 'primary',
+    ghost: true,
     size: 'medium',
-    text: 'Ghost',
+  },
+};
+
+export const GhostDanger: Story = {
+  args: {
+    color: 'danger',
+    ghost: true,
+    size: 'medium',
   },
 };
 
@@ -110,7 +135,6 @@ export const Small: Story = {
   args: {
     color: 'primary',
     size: 'small',
-    text: 'Small',
   },
 };
 
@@ -118,7 +142,6 @@ export const Large: Story = {
   args: {
     color: 'primary',
     size: 'large',
-    text: 'Large',
   },
 };
 
@@ -126,7 +149,6 @@ export const Disabled: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: 'Disabled',
     disabled: true,
   },
   play: async ({ args, canvasElement }) => {
@@ -143,7 +165,6 @@ export const WithIcon: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: 'With Leading Icon',
     icon: 'matPlus',
   },
 };
@@ -153,16 +174,34 @@ export const IconOnly: Story = {
     color: 'primary',
     size: 'medium',
     icon: 'matPlus',
-    text: undefined,
   },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)} />
+    `,
+  }),
 };
 
+export const IconOnlyGhost: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    ghost: true,
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)} />
+    `,
+  }),
+};
 
 export const WithTrailingIcon: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: 'With Trailing Icon',
     trailingIcon: 'matChevronRight',
   },
 };
@@ -171,8 +210,22 @@ export const WithBothIcons: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: 'With both Icons',
     icon: 'matPlus',
     trailingIcon: 'matHelp',
   },
+};
+
+export const Round: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    icon: 'matPlus',
+    round: true,
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-button ${argsToTemplate(args)} />
+    `,
+  }),
 };

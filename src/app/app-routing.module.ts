@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { NavigationComponent } from '@app/shared/components/navigation/navigation.component';
 import { AuthGuard, InitGuard, TenantGuard } from '@app/shared/guards';
-import { LocalTenantGuard } from '@app/shared/guards/local-tenant.guard';
 import { routesList } from './shared/constants';
 import { UnifiedProcessViewComponent } from './features/unified-process-view/unifiedProcessView.component';
 import { DocumentsComponent } from './features/documents/documents.component';
@@ -69,7 +68,6 @@ const routes: Routes = [
   },
   {
     path: routesList.tenants,
-    canActivate: [LocalTenantGuard],
     component: TenantsComponent,
   },
   { path: '**', redirectTo: routesList.dashboard },

@@ -20,7 +20,6 @@
   color: #5c7372;
   font-weight: 400;
   margin-bottom: 0;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .total-amount-value {
@@ -28,7 +27,6 @@
   font-weight: 500;
   color: #022624;
   margin-bottom: 0;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
 }
 
 .content-filter {
@@ -38,7 +36,7 @@
   margin-bottom: 16px;
   letter-spacing: 0.2px;
   user-select: none;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
 }
 
 .filter-title,
@@ -75,10 +73,9 @@
   color: #022624;
   font-size: 14px;
   letter-spacing: 0.2;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
 }
 
 .li-item-value {
   font-weight: 500;
-  font-family: 'EuclidSquareMediumWebS', sans-serif;
 }

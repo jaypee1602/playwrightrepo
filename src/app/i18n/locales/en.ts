@@ -227,6 +227,9 @@ export const en = {
     italian: 'Italian',
   },
   labels: {
+    yes: 'Yes',
+    no: 'No',
+    finish: 'Finish',
     na: 'n/a',
     language: 'Languages',
     none: 'None',
@@ -289,6 +292,8 @@ export const en = {
       wird der Beleg hier nicht mehr angezeigt und befindet
       sich in der Bankbuchhaltung.`,
     passwordManagement: 'Password Management',
+    createNewPartner: 'Create new partner ',
+    uploadNewDocument: 'Upload new document',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
@@ -431,6 +436,7 @@ finances, and accounting straight away.`,
       ownAssets: 'Personal Assets',
       assetStructure: 'Asset structure',
       today: 'Today',
+      error: "Data could not be loaded.",
       structureWidget: {
         INCOME_FOR_ENTERPRISE: 'Revenues',
         GROSS_PROFIT: 'Gross profit',
@@ -462,9 +468,9 @@ finances, and accounting straight away.`,
       },
       structureWidgetTooltip: {
         EBIT: "EBIT is a company's profit excluding interest and taxes, highlighting operational performance.",
-        // eslint-disable-next-line max-len
+
         GROSS_PROFIT: `Gross profit indicates the total performance minus the cost of materials or goods used. It shows the portion of total output that remains to cover operational expenses beyond the cost of materials or goods consumed`,
-        // eslint-disable-next-line max-len
+
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Included Costs: Transportation, Food, Equipment, Clothing, Hygiene and Health, Postal and Telecommunication Services, Education, Travel, Sports and Leisure, Pets`,
       },
       chartWidget: {
@@ -473,6 +479,42 @@ finances, and accounting straight away.`,
       moveableWidgets: {
         typeNS: 'Type not supported',
       },
+      widgets: {
+        profit: { title: "Profit", description: "Shows the net income after deducting all costs from revenue, a key indicator of the company's financial performance." },
+        salesVolume: { title: "Revenue", description: "Represents the total income from sold goods or services before deduction of costs." },
+        costs: { title: "Costs", description: "Visualizes all expenses and expenditures that arise during business operations, divided into fixed and variable costs." },
+        bankAccountsOverview: { title: "Bank Accounts", description: "Provides an overview of all company accounts with current balances and recent transactions." },
+        creditorsWidget: { title: "Suppliers", description: "Summarizes information on all active suppliers, including outstanding liabilities and payment terms." },
+        debtorsWidget: { title: "Customers", description: "Presents customer data with accounts receivable, payment history, and key customer metrics." },
+        financialAssets: {
+          title: "Assets",
+          description: "Shows a list of all tangible and intangible company assets with current valuations.",
+          moreInformation: 'More Information',
+        },
+        assets: { title: "Balance Sheet", description: "Represents the overall financial situation of the company, comparing assets, liabilities, and equity." },
+        whatHaveIEarned: {
+          title: "Operating Result",
+          description: "Visualizes the profit from core business activities before interest and taxes (EBIT).",
+          total: 'Result After Taxes',
+          "REVENUE": "Revenue",
+          "NET_CAPITAL": "Net Capital Gains",
+          "LIVING_COSTS": "Living Costs",
+          "TAX_SAVINGS": "Taxes & Provisions",
+          "TOTAL_INCOME": "Total Income",
+          "RESULT": "Result",
+          "ENTERPRISE_REVENUE": "Revenue",
+          "ENTERPRISE_EXPENSES": "Expenses",
+          "ENTERPRISE_EBITDA": "EBITDA",
+          "ENTERPRISE_DEPRECIATION": "Depreciation",
+          "ENTERPRISE_EBIT": "EBIT",
+          "ENTERPRISE_RESULT": "Result",
+          "IMMO_REVENUE": "Revenue",
+          "IMMO_COSTS": "Costs",
+          "IMMO_EBITDA": "EBITDA",
+          "IMMO_DEPRECIATION": "Depreciation",
+          "IMMO_RESULT": "Result",
+        },
+      }
     },
     archive: {
       filterPartners: 'Filter by partner',
@@ -548,6 +590,61 @@ finances, and accounting straight away.`,
     },
     manualBooking: {
       pageTitle: 'Manual booking',
+    },
+    accountSheets: {
+      pageTitle: "Account sheet",
+      parmatersMissing: "No account sheet selected",
+      empty: "No postings available",
+      accountSheet: "Account sheet",
+      unit: {
+        unit: "Unit",
+        select: "Select unit",
+        search: "Search unit...",
+        notFound: "No unit found",
+      },
+      account: {
+        account: "Account",
+        select: "Select account",
+        search: "Search account...",
+        notFound: "No account found",
+      },
+      table: {
+        status: "Status",
+        amount: "Amount",
+        taxType: "VAT%",
+        vatType: "VAT rate",
+        type: "debit/credit",
+        contraAccount: "contra account",
+        title: "Description",
+        invoiceNumber: "Invoice no.",
+        documentDate: "Document date",
+        serviceDate: "Service date",
+        preliminaryVatReturnDate: "VAT date",
+        costCenter1Id: "cost1",
+        costCenter2Id: "cost2"
+      },
+      debit_credit: {
+        CREDIT: "Credit",
+        DEBIT: "Debit"
+      },
+      status: {
+        CREATED: "To be checked",
+        REVIEWED: "Reviewed",
+        EXPORTED: "Exported",
+      },
+      navigator: {
+        fastbackward: "Jump to the first booked account",
+        backward: "Jump to the previous booked account",
+        forward: "Jump to the next booked account",
+        fastforward: "Jump to the last booked account",
+      },
+      summary: {
+        balance: 'Balance',
+        jvzDebit: 'JVZ Debit',
+        jvzCredit: 'JVZ Credit',
+        eb: 'EB',
+        count: 'Count'
+      }
     },
     importDatev: {
       pageTitle: 'Import',
@@ -933,6 +1030,7 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
       },
@@ -977,6 +1075,7 @@ finances, and accounting straight away.`,
       comment: 'Comment',
       uploadDialogue: {
         upload: 'Upload',
+        speedFlow: 'Quick Upload',
         dragDrop: 'Drag & Drop or',
         selectDoc: 'Select file',
         supportedFormats: 'We support PDF, JPEG, BMP, TIFF and PNG formats.',
@@ -1140,6 +1239,7 @@ finances, and accounting straight away.`,
       alreadyExist: 'A partner with that company name already exists',
       newPartner: 'New partner',
       country: 'Country',
+      createPartner: 'Create contract/invoice partner',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Customers',
@@ -1166,6 +1266,29 @@ finances, and accounting straight away.`,
       ariaLabels: {
         quotaInfo: 'Quota configuration',
       },
+    },
+    speedFlow: {
+      approveNotificationPayed: 'You can match this invoice to a transaction now or do it later in <a href="./bank-accounting/not-matched">bank accounting.</a>',
+      approveNotificationUnPayed: 'You can pay the invoice now or later on the <a href ="./bank-accounting/pay-info-unit">payment page.</a>',
+      expertMode: 'Switch to expert mode',
+      assignedDocument: 'Assign the document to a unit',
+      step1Description:
+        'Select the unit to which this document belongs.' +
+        'If the unit is linked to an asset, you can also select this asset.',
+      step2Description: 'Select a partner or create a new one.',
+      step3Description: 'Enter the gross amount shown on the invoice.',
+      step4Description:
+        '<b>Your invoice will be available for payment after your approval.</b>' +
+        '<br>You can settle the outstanding invoice immediately via the transfer page or pay later.',
+      unitAndAsset: 'Unit & Asset',
+      invoiceAmount: 'Invoice amount',
+      grossAmount: 'Gross amount (€)',
+      documentDate: 'Invoice date',
+      paymentStatus: 'Payment status',
+      isBillPaid: 'Has your invoice already been paid?',
+      info: 'You can create several positions in expert mode.',
+      invoiceDate: 'Invoice Date',
+      reviewAndFinish: 'Review and finish',
     },
     depot: {
       title: 'Securities account overview',
@@ -1264,6 +1387,8 @@ finances, and accounting straight away.`,
     extendBooking: 'Extend bookings',
     generateProposals: 'Generate proposals',
     contactSupport: 'Contact Support',
+    showMore: 'Show more',
+    showLess: 'Show less',
   },
   journalEntry: {
     year: 'Year',
@@ -1512,7 +1637,6 @@ finances, and accounting straight away.`,
     yes: 'Yes',
     no: 'No',
     noBanksText:
-      // eslint-disable-next-line max-len
       'No bank accounts have been assigned to this unit. You can import your bank accounts for this unit or assign already imported bank accounts to the unit',
     importNewBanksText: `Import your bank accounts for this entity now
       or assign already imported bank connections to the entity.`,

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/angular';
+import { argsToTemplate, type Meta, type StoryObj } from '@storybook/angular';
 
 import { TealUIInfoCardComponent } from '@teal-ui';
 
@@ -8,7 +8,7 @@ const meta: Meta<TealUIInfoCardComponent> = {
   tags: ['autodocs'],
   argTypes: {
     color: {
-      options: ['primary', 'secondary', 'danger', 'warning', 'ghost'],
+      options: ['primary', 'danger', 'warning', 'blueberry'],
       control: { type: 'select' },
       defaultValue: 'primary',
       description: 'Color of the button',
@@ -23,10 +23,6 @@ const meta: Meta<TealUIInfoCardComponent> = {
       control: { type: 'text' },
       description: 'Label of the info card',
     },
-    text: {
-      control: { type: 'text' },
-      description: 'Text content of the button',
-    },
     icon: {
       control: { type: 'text' },
       description: 'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
@@ -36,6 +32,14 @@ const meta: Meta<TealUIInfoCardComponent> = {
       description: 'Icon to be displayed on the button as trailing icon',
     },
   },
+  render: (args) => ({
+    props: args,
+    template: `
+      <tealui-info-card ${argsToTemplate(args)}>
+        235.236,98 €
+      </tealui-info-card>
+    `,
+  }),
 };
 
 export default meta;
@@ -46,7 +50,28 @@ export const Primary: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    text: '235.236,98 €',
+
+  },
+};
+
+export const Danger: Story = {
+  args: {
+    color: 'danger',
+    size: 'medium',
+  },
+};
+
+export const Warning: Story = {
+  args: {
+    color: 'warning',
+    size: 'medium',
+  },
+};
+
+export const Blueberry: Story = {
+  args: {
+    color: 'blueberry',
+    size: 'medium',
   },
 };
 
@@ -55,7 +80,6 @@ export const WithLabel: Story = {
     color: 'primary',
     size: 'medium',
     label: 'Saldo',
-    text: '235.236,98 €',
   },
 };
 
@@ -64,6 +88,13 @@ export const WithIcon: Story = {
     color: 'primary',
     size: 'medium',
     icon: 'matLock',
-    text: '235.236,98 €',
+  },
+};
+
+export const WithTrailingIcon: Story = {
+  args: {
+    color: 'primary',
+    size: 'medium',
+    trailingIcon: 'matLock',
   },
 };

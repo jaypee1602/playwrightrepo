@@ -55,19 +55,23 @@
   </do-payment-method-select-container>
 </div>
 <div mat-dialog-actions>
-  <teal-button
-    type="button"
-    size="medium"
-    buttonClass="secondary"
-    [text]="'views.dialogues.cancelButtonLabel' | translate"
-    (buttonClickHandler)="dialogRef.close()">
-  </teal-button>
-  <teal-button
-    type="button"
-    size="medium"
-    buttonClass="primary"
-    [text]="'views.dialogues.uploadDialogue.upload' | translate"
-    (buttonClickHandler)="uploadFiles()"
-    [disabled]="!files || filesState?.length">
-  </teal-button>
+  <button class="btn btn--secondary small-border-radius ng18-button"
+          (click)="dialogRef.close()">
+    <span translate>views.dialogues.cancelButtonLabel</span>
+  </button>
+
+  <button class="btn btn--secondary small-border-radius ng18-button"
+          [ngClass]="{'marginLeftAuto': files?.length === 1 && isIncomingOrOutgoing()}"
+          (click)="uploadFiles()"
+          [disabled]="!files || filesState?.length">
+    <span translate>views.dialogues.uploadDialogue.upload</span>
+  </button>
+  @if (files?.length === 1 && isIncomingOrOutgoing()) {
+  <button class="btn btn--primary small-border-radius ng18-button"
+          (click)="uploadFiles(true)">
+    <i *ngIf="!speedFlowLoader" class="mi-chevron-double-right" ></i>
+    <mat-spinner *ngIf="speedFlowLoader" [diameter]="15"></mat-spinner>
+    <span translate>views.dialogues.uploadDialogue.speedFlow</span>
+  </button>
+  }
 </div>

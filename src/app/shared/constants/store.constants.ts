@@ -15,3 +15,4 @@ export const STORED_WIZARD_BANKS_AMOUNT = 'banks_amount';
 export const STORED_WIZARD_SELECTED_USER_IDS = 'wizard_selected_user_ids';
 export const STORED_WIZARD_REMOVED_USER_IDS = 'wizard_removed_user_ids';
 export const STORED_LANGUAGE = 'language';
+export const SPEED_FLOW = 'speed_flow';

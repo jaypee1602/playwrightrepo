@@ -5,9 +5,10 @@
 @import '../scss/custom-fonts.scss';
 @import '../scss/variables.scss';
 
+@import './font-fix-1322.scss';
+
 :root {
   --mdc-checkbox-state-layer-size: 16px;
-  --mat-datepicker-calendar-text-font: 'EuclidSquareRegularWebS', sans-serif;
   --mat-datepicker-calendar-text-size: 13px;
   --mat-table-header-headline-size: 12px;
 }
@@ -20,7 +21,7 @@ body {
 
 body {
   color: $text-color;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.4;
   letter-spacing: 0.2px;
@@ -214,8 +215,7 @@ do-documents {
 .mat-mdc-table {
   width: 100%;
   border-collapse: separate;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
-  --mat-table-header-headline-font: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
 
   .mat-column-viewMatchingColumn,
   .mat-column-viewJournalEntryColumn,
@@ -282,7 +282,7 @@ do-documents {
   z-index: 1;
   h6 {
     margin-bottom: 12px;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
   }
   tr.mat-mdc-header-row {
     height: 50px;
@@ -423,7 +423,7 @@ do-documents {
 .fake-label {
   color: #364040;
   font-size: 14px;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
 }
 
 .flex-h-center {
@@ -875,7 +875,7 @@ button.button-ml {
 .file-upload .open-upload-dialog-btn {
   border: 1px solid #fff;
   background: transparent;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   border-radius: 35px;
   line-height: 33px;
   padding: 0 15px;
@@ -953,7 +953,7 @@ button.button-ml {
       text-decoration: none;
       line-height: 52px;
       height: 52px;
-      font-family: 'EuclidSquareRegularWebS', sans-serif;
+      font-weight: 400;
       padding: 0 24px;
       border-radius: 4px;
       display: flex;
@@ -972,7 +972,7 @@ button.button-ml {
       }
       &.active {
         .mat-mdc-menu-item-text {
-          font-family: 'EuclidSquareSemiboldWebS', sans-serif;
+          font-weight: 600;
         }
       }
       &.profile-link {
@@ -1075,7 +1075,7 @@ button.button-ml {
     color: #0000008a;
   }
   &.mat-mdc-table {
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     background-color: transparent;
 
     thead {
@@ -1095,7 +1095,7 @@ button.button-ml {
     color: $text-color;
     font-size: 12px;
     line-height: 1;
-    font-family: EuclidSquareRegularWebS, sans-serif;
+    font-weight: 400;
   }
 
   .mat-row,
@@ -1116,7 +1116,6 @@ button.button-ml {
   }
 
   tr.mat-mdc-header-row {
-    --mat-table-header-headline-font: 'EuclidSquareRegularWebS';
     height: 48px;
     th.mat-sort-header {
       &.mat-mdc-header-cell {
@@ -1124,7 +1123,7 @@ button.button-ml {
           .mat-sort-header-content {
             font-size: 12px;
             color: #657373;
-            font-family: 'EuclidSquareRegularWebS', sans-serif;
+            font-weight: 400;
           }
         }
       }
@@ -1324,12 +1323,12 @@ do-import-containers-grid {
 
 .scheduled-payments-table {
   &.mat-mdc-table {
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     background-color: transparent;
   }
 
   th.mat-mdc-header-cell {
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     font-size: 12px;
     color: #0000008a;
   }
@@ -1376,7 +1375,7 @@ do-import-containers-grid {
   }
 
   td.mat-mdc-cell {
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     font-size: 12px;
     color: #212626;
     border-bottom-width: 0;
@@ -1479,14 +1478,14 @@ do-import-containers-grid {
 .file-name-date {
   color: #04403d;
   font-size: 14px;
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
   display: flex;
   align-items: baseline;
 
   span {
     font-size: 18px;
     margin-right: 12px;
-    font-family: 'EuclidSquareMediumWebS', sans-serif;
+    font-weight: 500;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -1615,7 +1614,7 @@ do-import-containers-grid {
   }
 
   & > p {
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-weight: 400;
     font-size: 14px;
     line-height: 16px;
     letter-spacing: 0.2px;
@@ -1763,7 +1762,7 @@ do-import-containers-grid {
     .mat-mdc-button {
       .mdc-button__label {
         span {
-          font-family: 'EuclidSquareRegularWebS', sans-serif;
+          font-weight: 400;
           font-size: 14px;
         }
       }
@@ -1811,7 +1810,7 @@ do-import-containers-grid {
                   .mdc-tab__text-label {
                     color: #022624;
                     font-size: 16px;
-                    font-family: 'EuclidSquareRegularWebS', sans-serif;
+                    font-weight: 400;
                   }
                 }
               }
@@ -1910,7 +1909,6 @@ mat-form-field.styled-field {
     }
   }
   &.mat-mdc-form-field {
-    --mat-select-trigger-text-font: 'EuclidSquareRegularWebS', sans-serif;
 
     &.full-width {
       width: 100%;
@@ -2062,7 +2060,7 @@ mat-form-field.styled-field {
         display: flex;
         align-items: flex-end;
         font-size: 14px;
-        font-family: 'EuclidSquareRegularWebS', sans-serif;
+        font-weight: 400;
       }
       .mat-mdc-select-arrow-wrapper {
         padding-bottom: 8px;

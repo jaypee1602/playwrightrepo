@@ -43,6 +43,8 @@ export class BuhaReviewGridComponent {
 
   routesList = routesList;
 
+  @Input() refObjectId: string | number;
+
   @Input() hideNames = false;
 
   @Input() showObValues = true;
@@ -70,12 +72,12 @@ export class BuhaReviewGridComponent {
       this.displayedColumns = this.hideNames
         ? [...showObColumn, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
         : [
-            BuhaRewviewGridColumnNames.ACCOUNT_NUMBER,
-            BuhaRewviewGridColumnNames.NAME,
-            ...showObColumn,
-            ...keysList,
-            BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
-          ];
+          BuhaRewviewGridColumnNames.ACCOUNT_NUMBER,
+          BuhaRewviewGridColumnNames.NAME,
+          ...showObColumn,
+          ...keysList,
+          BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
+        ];
       this.processTotals();
     }
   }
@@ -90,7 +92,7 @@ export class BuhaReviewGridComponent {
     return new Date(this.activeYear, 11, 31);
   }
 
-  constructor(protected utilsService: UtilsService) {}
+  constructor(protected utilsService: UtilsService) { }
 
   private processTotals(totals = this._totals) {
     if (totals && this._datesList) {
@@ -101,11 +103,11 @@ export class BuhaReviewGridComponent {
             index > -1
               ? { ...this.valuesList[index] }
               : {
-                  name: total.displayName,
-                  accountNumber: total.accountNumber,
-                  obValue: total.obValue,
-                  yearEndBalance: total.yearEndBalance,
-                };
+                name: total.displayName,
+                accountNumber: total.accountNumber,
+                obValue: total.obValue,
+                yearEndBalance: total.yearEndBalance,
+              };
           targetObject[listItem.monthKey] = total.monthlyAmounts[listItem.monthKey];
           if (index > -1) {
             this.valuesList[index] = targetObject;
@@ -121,4 +123,9 @@ export class BuhaReviewGridComponent {
   initTable(data: TableValue[]): void {
     this.dataSource = new MatTableDataSource<TableValue>(data);
   }
+
+  buildAccountSheetLink(unitId: number, accountId: number, month: number) {
+    return `/accounting/account-sheets?unitId=${unitId}&accountId=${accountId}&month=${month}`
+  }
+
 }

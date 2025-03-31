@@ -46,7 +46,6 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
-/package-lock.json
 
 # sonar scan
 .scannerwork
@@ -55,4 +54,6 @@ src/environments/environment.ts
 # doc
 /docs/teal-ui/compodoc
 
+# local env
+/src/environments/environment.local.ts
 

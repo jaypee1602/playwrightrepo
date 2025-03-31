@@ -1,4 +1,4 @@
-import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
+import { argsToTemplate, moduleMetadata, type Meta, type StoryObj } from '@storybook/angular';
 
 import { TealUIButtonComponent, TealUIButtonGroupComponent } from '@teal-ui';
 
@@ -14,7 +14,7 @@ const meta: Meta<TealUIButtonGroupComponent> = {
   ],
   tags: ['autodocs'],
   argTypes: {
-    color: {
+    borderColor: {
       options: ['primary', 'danger', 'warning', 'ghost'],
       control: { type: 'select' },
       defaultValue: 'ghost',
@@ -31,9 +31,9 @@ const meta: Meta<TealUIButtonGroupComponent> = {
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="ghost" size="medium" icon="matChevronLeft" />
-        <tealui-button color="ghost" size="medium" icon="matChevronRight" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button ghost="true" size="medium" icon="matChevronLeft" />
+        <tealui-button ghost="true" size="medium" icon="matChevronRight" />
       </tealui-button-group>
   `,
   }),
@@ -45,20 +45,20 @@ type Story = StoryObj<TealUIButtonGroupComponent>;
 
 export const SimpleIconNavigation: Story = {
   args: {
-    color: 'ghost',
+    borderColor: 'ghost',
   },
 };
 
 export const TextNavigation: Story = {
   args: {
-    color: 'ghost',
+    borderColor: 'ghost',
   },
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="ghost" size="medium" text="Back" />
-        <tealui-button color="ghost" size="medium" text="Next" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button ghost="true" size="medium">A</tealui-button>
+        <tealui-button ghost="true" size="medium">B</tealui-button>
       </tealui-button-group>
   `,
   }),
@@ -66,14 +66,14 @@ export const TextNavigation: Story = {
 
 export const Switch: Story = {
   args: {
-    color: 'ghost',
+    borderColor: 'ghost',
   },
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="primary" size="medium" text="On" />
-        <tealui-button color="ghost" size="medium" text="Off" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button color="primary" size="medium">On</tealui-button>
+        <tealui-button ghost="true" size="medium">Off</tealui-button>
       </tealui-button-group>
   `,
   }),
@@ -81,14 +81,14 @@ export const Switch: Story = {
 
 export const SwitchWithBorder: Story = {
   args: {
-    color: 'primary',
+    borderColor: 'primary',
   },
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="primary" size="medium" text="On" />
-        <tealui-button color="ghost" size="medium" text="Off" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button color="primary" size="medium">On</tealui-button>
+        <tealui-button ghost="true" size="medium">Off</tealui-button>
       </tealui-button-group>
   `,
   }),
@@ -96,16 +96,16 @@ export const SwitchWithBorder: Story = {
 
 export const ExtendedIconNavigation: Story = {
   args: {
-    color: 'ghost',
+    borderColor: 'ghost',
   },
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="ghost" size="medium" icon="matKeyboardDoubleArrowLeft" />
-        <tealui-button color="ghost" size="medium" icon="matKeyboardArrowLeft" />
-        <tealui-button disabled="true" color="ghost" size="medium" icon="matKeyboardArrowRight" />
-        <tealui-button disabled="true" color="ghost" size="medium" icon="matKeyboardDoubleArrowRight" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button ghost="true" size="medium" icon="matKeyboardDoubleArrowLeft" />
+        <tealui-button ghost="true" size="medium" icon="matKeyboardArrowLeft" />
+        <tealui-button disabled="true" ghost="true" size="medium" icon="matKeyboardArrowRight" />
+        <tealui-button disabled="true" ghost="true" size="medium" icon="matKeyboardDoubleArrowRight" />
       </tealui-button-group>
   `,
   }),
@@ -113,20 +113,20 @@ export const ExtendedIconNavigation: Story = {
 
 export const BorderedIconNavigation: Story = {
   args: {
-    color: 'primary',
+    borderColor: 'primary',
   },
 };
 
 export const LargeIconNavigation: Story = {
   args: {
-    color: 'ghost',
+    borderColor: 'ghost',
   },
   render: (args) => ({
     props: args,
     template: `
-      <tealui-button-group color="${args.color}" spacing="${args.spacing}">
-        <tealui-button color="ghost" size="large" icon="matChevronLeft" />
-        <tealui-button color="ghost" size="large" icon="matChevronRight" />
+      <tealui-button-group ${argsToTemplate(args)}>
+        <tealui-button ghost="true" size="large" icon="matChevronLeft" />
+        <tealui-button ghost="true" size="large" icon="matChevronRight" />
       </tealui-button-group>
   `,
   }),

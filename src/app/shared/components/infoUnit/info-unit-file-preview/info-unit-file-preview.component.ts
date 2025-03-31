@@ -15,6 +15,8 @@ export class InfoUnitFilePreviewComponent {
 
   _informationUnit: InformationUnit;
 
+  @Input() navigation = true;
+
   @Input() set informationUnit(informationUnit: InformationUnit) {
     this._informationUnit = informationUnit;
     if (informationUnit) {

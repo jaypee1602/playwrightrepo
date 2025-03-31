@@ -1,4 +1,4 @@
-<div class="preview-controls">
+<div class="preview-controls" *ngIf="navigation">
   <h3 class="file-name-date">
     <span [title]="informationUnit?.fileData?.originalFileName">{{informationUnit?.fileData?.originalFileName}}</span>
     {{informationUnit?.created | localizedDate}}

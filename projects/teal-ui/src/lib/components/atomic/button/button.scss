@@ -5,14 +5,52 @@ $small-button-factor: 0.75;
 $medium-button-factor: 1;
 $large-button-factor: 1.25;
 
+@mixin button-ghost-variant($variant, $color, $hover, $active, $disabled-color) {
+  &.#{$variant}.ghost {
+    background-color: transparent;
+    color: $color;
+    fill: $color;
+    min-width: auto;
+
+    &:hover:not(.disabled):not(:disabled):not([disabled]) {
+      background-color: $hover;
+    }
+
+    &:active {
+      color: $active;
+      fill: $active;
+    }
+
+    &:focus {
+      color: $active;
+      fill: $active;
+      outline: 0;
+    }
+
+    @if $disabled-color {
+
+      &.disabled,
+      &:disabled,
+      [disabled] {
+        color: $disabled-color;
+        fill: $disabled-color;
+      }
+    }
+  }
+}
+
 @mixin button-variant($variant, $background, $color, $border-color, $hover, $active, $disabled-background, $disabled-color) {
-  &.#{$variant} {
+  &.#{$variant}:not(.ghost) {
     background-color: $background;
     color: $color;
     fill: $color;
 
     @if $border-color {
       border: 1px solid $border-color;
+
+      &:active {
+        outline: 1px solid $border-color;
+      }
     }
 
     &:hover {
@@ -44,26 +82,27 @@ $large-button-factor: 1.25;
       [disabled] {
         color: $disabled-color;
         fill: $disabled-color;
+        border-color: $disabled-color;
       }
     }
   }
 }
 
-@mixin button-size($size, $font-size, $line-height, $gap, $padding, $icon-size, $min-width: null) {
+@mixin button-size($size, $font-size) {
   &.#{$size} {
     font-size: $font-size;
-    line-height: $line-height;
-    gap: $gap;
-    padding: $padding;
+    line-height: 1.4;
 
-    @if $min-width {
-      &:not(.icon-only) {
-        min-width: $min-width;
+    padding: $font-size * 0.425 $font-size;
+
+    $icon-size: $font-size * 1.4;
+
+    gap: $font-size * 0.5;
+
+    .content {
+      &:empty {
+        display: none;
       }
-    }
-
-    &.icon-only {
-      padding: $padding;
     }
 
     .icon {
@@ -98,17 +137,34 @@ $large-button-factor: 1.25;
     opacity: 1;
   }
 
-  @include button-variant('primary', colors.$teal-850, colors.$white, null, colors.$teal-light-700, colors.$teal-light-600, colors.$disabled-background, colors.$disabled-text);
-  @include button-variant('secondary', colors.$white, colors.$teal-850, colors.$teal-850, colors.$teal-grey-300, colors.$teal-grey-300, null, colors.$disabled-text);
-  @include button-variant('danger', colors.$tomato-700, colors.$white, null, colors.$tomato-600, colors.$tomato-600, colors.$disabled-background, colors.$disabled-text);
-  @include button-variant('warning', colors.$banana-600, colors.$white, null, colors.$banana-500, colors.$banana-700, colors.$disabled-background, colors.$disabled-text);
-  @include button-variant('ghost', transparent, colors.$teal-850, null, colors.$teal-grey-300, colors.$teal-grey-300, null, colors.$disabled-text);
-
   width: fit-content;
   height: fit-content;
-  
-  @include button-size('small', 0.65rem, 1.15, 0.15rem, 0.5rem 0.75rem, 0.75rem);
-  @include button-size('medium', 0.875rem, 1.25, 0.25rem, 0.5rem 1rem, 1.1rem, 4.875rem);
-  @include button-size('large', 1rem, 1.5, 0.5rem, 0.5rem 1rem, 1.5rem);
+
+  @include button-variant('primary', colors.$teal-850, colors.$white, null, colors.$teal-light-700, colors.$teal-light-500, colors.$disabled-background, colors.$disabled-text);
+  @include button-variant('secondary', transparent, colors.$teal-850, colors.$teal-850, colors.$teal-grey-300, colors.$teal-grey-300, null, colors.$disabled-text);
+  @include button-variant('danger', colors.$tomato-700, colors.$white, null, colors.$tomato-600, colors.$tomato-600, colors.$disabled-background, colors.$disabled-text);
+  @include button-variant('warning', colors.$banana-600, colors.$white, null, colors.$banana-500, colors.$banana-700, colors.$disabled-background, colors.$disabled-text);
+
+  @include button-variant('outline', transparent, colors.$white, colors.$white, colors.$teal-grey-800, colors.$teal-850, transparent, colors.$white, );
+
+  @include button-ghost-variant('primary', colors.$teal-850, colors.$teal-light-50, colors.$teal-light-600, colors.$disabled-text);
+  @include button-ghost-variant('secondary', colors.$teal-850, colors.$teal-light-50, colors.$teal-light-600, colors.$disabled-text);
+  @include button-ghost-variant('danger', colors.$tomato-700, colors.$teal-light-50, colors.$tomato-600, colors.$disabled-text);
+  @include button-ghost-variant('warning', colors.$banana-600, colors.$teal-light-50, colors.$banana-700, colors.$disabled-text);
+
+  @include button-size('smallest', 0.5rem);
+  @include button-size('small', 0.75rem);
+  @include button-size('medium', 0.875rem);
+  @include button-size('large', 1rem);
+
+  &.fill {
+    width: 100%;
+    height: 100%;
+  }
+
+  &.round {
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
 
 }

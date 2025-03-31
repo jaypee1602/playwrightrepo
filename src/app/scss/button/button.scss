@@ -12,7 +12,7 @@
   justify-content: center;
   align-items: center;
   gap: to-rem(6.67px);
-  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  font-weight: 400;
 
   &.icon-only {
     border-radius: to-rem(30px);
@@ -173,6 +173,14 @@
   background-color: #DDDFDF;
 }
 
+.ng18-button.btn--secondary.pressed {
+  background: #D2D9D9 !important;
+  border-color: #04403d;
+}
+.ng18-button.btn--secondary:hover:enabled {
+  background: #DDDFDF !important;
+  border-color: #04403d;
+}
 
 .btn--primary {
   color: white;
