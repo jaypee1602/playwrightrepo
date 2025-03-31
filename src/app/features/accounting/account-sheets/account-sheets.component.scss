@@ -13,23 +13,75 @@
 
     .filter-row {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
         flex-wrap: wrap;
-        gap: 2rem;
+        width: 100%;
+        align-items: stretch;
+
+        gap: 0.75rem;
 
         padding-top: 0.5rem;
         background-color: var(--mat-sidenav-content-background-color, var(--mat-app-background));
 
-        .flex {
-            flex: 1;
-            max-width: unset;
+        .filter-row-col {
+            flex-grow: 1;
+            flex-basis: 10rem;
         }
 
-        .flex-2 {
-            flex: 2;
-            max-width: unset;
+        .filter-row-col-1 {
+            max-width: 14rem;
         }
+
+        .filter-row-col-2 {
+            max-width: 36rem;
+            flex-grow: 2;
+        }
+
+        .filter-row-spacer {
+            flex-grow: 1;
+            flex-basis: 0;
+            min-width: 0;
+        }
+
+        .filter-row-col-3 {
+            max-width: 12rem;
+            margin-top: 4px;
+        }
+
+        .filter-row-col-4 {
+            max-width: 12rem;
+        }
+
+        .filter-row-col-5 {
+            max-width: 10rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .filter-row-col {
+                max-width: 100% !important;
+            }
+
+            .filter-row-col-2 {
+                flex-basis: 36rem; /* Behält die Größe bei */
+            }
+
+            .filter-row-spacer {
+                display: none;
+            }
+        }
+
+        // .flex {
+        //     flex: 1;
+        //     max-width: unset;
+        // }
+
+        // .flex-2 {
+        //     flex: 2;
+        //     max-width: unset;
+        // }
     }
 
     .account-row {
