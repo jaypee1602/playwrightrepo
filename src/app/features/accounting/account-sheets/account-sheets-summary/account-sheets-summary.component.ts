@@ -36,11 +36,10 @@ export class AccountSheetsSummaryComponent implements OnInit {
                     const unitId = numberParameter(params.unitId);
                     const accountNumber = numberParameter(params.accountNumber);
                     const year = numberParameter(params.year, defaultParams.year);
-                    const month = numberParameter(params.month, defaultParams.month);
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-                    return { unitId, accountNumber, year, month, orderBy };
+                    return { unitId, accountNumber, year, orderBy };
                 }),
-                switchMap(({ unitId, accountNumber, year, month, orderBy }) => {
+                switchMap(({ unitId, accountNumber, year, orderBy }) => {
                     
                     // only fetch data if unit and sheet are set
                     const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
@@ -56,7 +55,6 @@ export class AccountSheetsSummaryComponent implements OnInit {
                         accountNumber,
                         orderBy,
                         year,
-                        month,
                     } as AccountSheetSummeryParams;
 
                     return this.service.fetchSummery(fetchParams)

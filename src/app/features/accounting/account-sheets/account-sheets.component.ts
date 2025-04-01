@@ -22,10 +22,9 @@ export class AccountSheetsComponent {
 
     // build orderby items, these are static
     orderBys = [
-        { value: JournalEntryOrderBy.DOCUMENT_DATE, text: this.translate.instant('views.dateTypes.invoiceDate') },
-        { value: JournalEntryOrderBy.BOOKING_DATE, text: this.translate.instant('views.dateTypes.bookingDate') },
-        { value: JournalEntryOrderBy.SERVICE_DATE, text: this.translate.instant('views.dateTypes.serviceDate') },
-        { value: JournalEntryOrderBy.USTVA_DATE, text: this.translate.instant('views.dateTypes.preliminaryVatReturnDate') },
+        { value: JournalEntryOrderBy.DOCUMENT_DATE, text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate') },
+        { value: JournalEntryOrderBy.SERVICE_DATE, text: this.translate.instant('views.accountSheets.dateTypes.serviceDate') },
+        { value: JournalEntryOrderBy.USTVA_DATE, text: this.translate.instant('views.accountSheets.dateTypes.preliminaryVatReturnDate') },
     ];
 
     // build months for filter, these are static
