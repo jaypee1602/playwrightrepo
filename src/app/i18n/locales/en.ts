@@ -149,6 +149,7 @@ export const en = {
     accounting: 'Accounting',
     manualBooking: 'Manual Booking',
     susa: 'SuSa',
+    accountSheets: 'Account sheet',
     buhaReview: 'Accounting analyses',
     bookingsReview: 'Audit',
     journalEntriesExport: 'Export Journal Entries',

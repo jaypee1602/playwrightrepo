@@ -45,21 +45,27 @@ export class AccountSheetsComponent implements OnInit {
 
     ngOnInit(): void {
         // set unitid to last used when no unitid is provided by query params
-        const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
-        if (!this.queryParameter.getParam('unitId') && lastUsedUnitId) {
-            this.queryParameter.setParam('unitId', lastUsedUnitId)
-        }
+        const lastUsedUnitId$ = of(this.storeService.getPersisted(STORED_REFOBJECT_KEY));
 
-        // set
-        combineLatest([this.accountNumber$, this.accountNumbers$])
-            .pipe(
-                untilDestroyed(this),
-                distinctUntilChanged())
-            .subscribe(([accountNumber, accountNumbers]) => {
-                if ((accountNumbers && accountNumbers.length > 0) && (!accountNumber || accountNumber === 0)) {
-                    this.queryParameter.setParam('accountNumber', accountNumbers[0].value)
-                }
-            })
+        // combineLatest([this.unitId$, this.units$, lastUsedUnitId$, this.accountNumber$, this.accountNumbers$])
+        //     .pipe(
+        //         untilDestroyed(this),
+        //         distinctUntilChanged())
+        //     .subscribe(([unitId, units, lastUsedUnitId, accountNumber, accountNumbers]) => {
+        //         const n = {};
+
+        //         if (!unitId && lastUsedUnitId) {
+        //             n["unitId"] = lastUsedUnitId;
+        //         } else if (!unitId && units.length > 0) {
+        //             n["unitId"] = units[0].value;
+        //         } else if (unitId && (accountNumbers && accountNumbers.length > 0) && (!accountNumber || accountNumber === 0)) {
+        //             n["accountNumber"] = accountNumbers[0].value;
+        //         }
+
+        //         if (Object.keys(n).length > 0) { this.queryParameter.setParams(n); }
+        //     })
+
+
     }
 
     loadingAccounts$ = new BehaviorSubject<boolean>(false);
