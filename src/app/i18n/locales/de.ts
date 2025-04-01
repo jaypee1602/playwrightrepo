@@ -618,7 +618,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       dateTypes: {
         serviceDate: 'Leistungsdatum',
         preliminaryVatReturnDate: 'UStVA Datum',
-        invoiceDate: 'Dokumentdatum',
+        invoiceDate: 'Rechnungsdatum',
       },
       unit: {
         unit: 'Einheit',
