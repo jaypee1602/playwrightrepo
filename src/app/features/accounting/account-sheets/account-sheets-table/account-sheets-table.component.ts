@@ -77,8 +77,7 @@ export class AccountSheetsTableComponent {
     dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
     displayedColumns: string[] = [
-        // 'select', bring this back later
-        'index',
+        'select',
         'status',
         'amount',
         'taxType',
