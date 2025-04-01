@@ -193,7 +193,6 @@ export class PaymentInstanceGraphqlService {
         query,
       });
     }
-    console.warn(this.paymentPageQueries);
     return query.valueChanges.pipe(map((result) => result.data));
   }
 
