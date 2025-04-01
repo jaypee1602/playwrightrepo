@@ -170,11 +170,13 @@
     ></tr>
   </table>
 
-  <do-graphql-paginator
-    [hidden]="!dataSource?.filteredData?.length"
-    [pageInfo]="pageInfo"
-    (pageChange)="pageChange.emit($event)"
-  ></do-graphql-paginator>
+  <div class="sticky-graphql-paginator">
+    <do-graphql-paginator
+      [hidden]="!dataSource?.filteredData?.length"
+      [pageInfo]="pageInfo"
+      (pageChange)="pageChange.emit($event)"
+    ></do-graphql-paginator>
+  </div>
 
   <div class="empty-table-msg" *ngIf="!dataSource?.filteredData?.length">
     <span translate>labels.noRecords</span>

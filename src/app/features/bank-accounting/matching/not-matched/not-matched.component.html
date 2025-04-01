@@ -25,6 +25,7 @@
     <h5 translate>views.matching.transaction</h5>
     <div class="has-table x-scroll table-component">
       <do-transactions-container
+        class="table-component"
         [selectedRefObject]="matchingMediatorService?.selectedRefObject"
         [refIdFromInfoUnits]="matchingMediatorService?.selectedRefObject?.id"
         [isFilteredByStatus]="true"
