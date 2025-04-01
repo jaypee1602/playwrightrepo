@@ -102,7 +102,7 @@ export class AccountSheetsComponent {
             }))),
             tap((units) => {
                 // set first unit or last used unit as default
-                if (units.length > 0) {
+                if (units.length > 0 && !this.queryParameter.getParam('unitId')) {
                     const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
                     this.updateQueryParameter('unitId', lastUsedUnitId ?? units[0].value);
                 }
@@ -187,7 +187,7 @@ export class AccountSheetsComponent {
             })).sort((a, b) => a.value - b.value)),
             tap((accounts) => {
                 // set first account as default
-                if (accounts.length > 0) {
+                if (accounts.length > 0 && !this.queryParameter.getParam('accountNumber')) {
                     this.queryParameter.setParam("accountNumber", accounts[0].value);
                 }
             }),
