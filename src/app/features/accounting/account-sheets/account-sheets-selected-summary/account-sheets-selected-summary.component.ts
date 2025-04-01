@@ -1,7 +1,7 @@
 import { Component, HostBinding, Input, OnInit } from '@angular/core';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, mergeMap, Observable, of, tap } from 'rxjs';
+import { BehaviorSubject, catchError, combineLatest, distinctUntilChanged, filter, map, Observable, of, switchMap, tap } from 'rxjs';
 import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
@@ -56,7 +56,9 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
                     const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
                     return { unitId, accountNumber, year, month, journalEntryPositionIds, orderBy };
                 }),
-                mergeMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
+                switchMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
+
+                    console.log('fetch selected summary', journalEntryPositionIds);
 
                     // only fetch data if unit and sheet are set
                     const paramtersMissing = unitId === 0 || accountNumber === 0;
