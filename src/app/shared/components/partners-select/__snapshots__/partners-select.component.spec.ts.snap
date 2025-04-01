@@ -3,6 +3,7 @@
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
   _partners={[Function Array]}
+  addNewPartner={[Function EventEmitter_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
@@ -10,6 +11,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
   partnerChange={[Function EventEmitter_]}
   select={[Function _MatSelect]}
   selectPartner={[Function EventEmitter_]}
+  selectPartnerObj={[Function EventEmitter_]}
 >
   <div
     class="panel-select"
@@ -197,11 +199,13 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
   _partners={[Function Array]}
+  addNewPartner={[Function EventEmitter_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
   partnerChange={[Function EventEmitter_]}
   selectPartner={[Function EventEmitter_]}
+  selectPartnerObj={[Function EventEmitter_]}
 >
 </do-partners-select>
 `;
@@ -210,12 +214,14 @@ exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
   _partners={[Function Array]}
   _selectedId={[Function Number]}
+  addNewPartner={[Function EventEmitter_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
   partnerChange={[Function EventEmitter_]}
   select={[Function _MatSelect]}
   selectPartner={[Function EventEmitter_]}
+  selectPartnerObj={[Function EventEmitter_]}
 >
   <div
     class="panel-select"

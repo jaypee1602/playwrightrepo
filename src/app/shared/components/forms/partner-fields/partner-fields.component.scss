@@ -7,7 +7,6 @@
 
 .iban-col {
   display: flex;
-  align-items: center;
   padding-bottom: 0 !important;
 }
 
@@ -17,7 +16,7 @@
 
 .remove-btn {
   font-size: 16px;
-  margin: 0px -5px 0 10px;
+  margin: 9px -5px 0 10px;
 }
 
 .add-label {
@@ -35,6 +34,7 @@
 
 .btn-add-iban {
   margin-top: 4px;
+  margin-bottom: 18px;
 }
 
 .label-payments {
@@ -43,4 +43,16 @@
   line-height: 16px;
   color: #022624;
   padding-left: 8px;
+}
+
+.show-details-btn {
+  cursor: pointer;
+  color: #022624;
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  width: max-content;
+  user-select: none;
 }
