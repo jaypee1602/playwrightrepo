@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { BankAccount } from '@app/shared/models';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
@@ -20,6 +20,8 @@ export class PartnerFieldsComponent {
   }
 
   public isInfoUnitUpdating$ = this.infoUnitFacadeService.getInfoUnitIsUpdating();
+
+  public hideFullForm = signal<boolean>(true);
 
   constructor(
     private fb: FormBuilder,
