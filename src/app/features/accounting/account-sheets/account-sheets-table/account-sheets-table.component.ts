@@ -1,7 +1,9 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateService } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 
 type JournalEntry = any;
@@ -95,6 +97,8 @@ export class AccountSheetsTableComponent {
 
     selection = new SelectionModel<LineItem>(true, []);
 
+    constructor(private router: Router, private route: ActivatedRoute, private translate: TranslateService) { }
+
     ngOnInit(): void {
         this.data
             .pipe(
@@ -131,8 +135,23 @@ export class AccountSheetsTableComponent {
         }
     }
 
-    handleLimitChange(limit: number) {
-        this.dataSource.paginator.pageSize = limit;
+    /**
+     * Opens the bookings modal for the line item
+     * @param e {LineItem} the line item to display
+     */
+    onClick(e: LineItem) {
+        return;
+        this.router.navigate(
+            [{ outlets: { modal: ['bookings', e.id] } }],
+            {
+                relativeTo: this.route,
+                queryParamsHandling: 'preserve',
+                state: {
+                    title: this.translate.instant("basicEntities.booking"),
+                    close: this.translate.instant("actions.close"),
+                }
+            }
+        );
     }
 
 }

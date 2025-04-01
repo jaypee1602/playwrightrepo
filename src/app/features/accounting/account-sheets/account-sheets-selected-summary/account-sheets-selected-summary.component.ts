@@ -23,6 +23,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
     loadingSummary$ = new BehaviorSubject<boolean>(false);
 
     visible$ = new BehaviorSubject<boolean>(false);
+    countVisible$ = new BehaviorSubject<boolean>(false);
     summaryCount$: Observable<string>;
 
     constructor(
@@ -44,9 +45,9 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
                 distinctUntilChanged(),
                 tap(() => this.loadingSummary$.next(true)), // always set loading to true
                 tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
-                filter(([journalEntryPositionIds]) => {
-                    this.visible$.next(journalEntryPositionIds.length > 0); // only show if there are selected positions
-                    return journalEntryPositionIds.length > 0 // only fetch data if there are selected positions
+                tap(([journalEntryPositionIds, params]) => {
+                    this.visible$.next(journalEntryPositionIds.length > 0 || params.month > 0);
+                    this.countVisible$.next(journalEntryPositionIds.length > 0);
                 }),
                 map(([journalEntryPositionIds, params]) => {
                     const unitId = numberParameter(params.unitId, 0);
