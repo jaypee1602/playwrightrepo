@@ -16,14 +16,15 @@
             [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountNumbers$ | async"
             [loading]="loadingAccounts$ | async" [value]="accountNumber$ | async"
             (onSelectionChanged)="updateQueryParameter('accountNumber', $event)" />
-        <div class="filter-row-spacer"></div>
         <do-account-sheets-navigator class="filter-row-col filter-row-col-3" [accountNumber]="accountNumber$ | async"
             [accountNumbers]="accountNumbers$ | async"
             (accountChanged)="updateQueryParameter('accountNumber', $event)" />
-        <tealui-select class="filter-row-col filter-row-col-4" name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
-            (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
-        <tealui-select class="filter-row-col filter-row-col-5" name="year" [options]="years$ | async" [value]="year$ | async"
-            [loading]="loadingYears$ | async" (onSelectionChanged)="updateQueryParameter('year', $event)" />
+        <div class="filter-row-spacer"></div>
+        <tealui-select class="filter-row-col filter-row-col-4" name="orderBy" [options]="orderBys"
+            [value]="orderBy$ | async" (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
+        <tealui-select class="filter-row-col filter-row-col-5" name="year" [options]="years$ | async"
+            [value]="year$ | async" [loading]="loadingYears$ | async"
+            (onSelectionChanged)="updateQueryParameter('year', $event)" />
     </div>
     <div class="account-row">
         <ng-container *ngIf="!(parmatersMissing$ | async)">
@@ -41,12 +42,12 @@
             <tealui-error [show]="(hasError$ | async)" [message]="errorMessage$ | async" />
             <!-- Parmaeters Missing -->
             <tealui-error [show]="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)"
-                image="assets/images/accounting/parmaters-missing.png"
+                image="assets/images/accounting/parmaters-missing.svg"
                 [message]="'views.accountSheets.parmatersMissing' | translate" />
             <!-- No Data -->
             <tealui-error
                 [show]="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)"
-                image="assets/images/accounting/account-sheet-empty.png"
+                image="assets/images/accounting/account-sheet-empty.svg"
                 [message]="'views.accountSheets.empty' | translate" />
             <!--  -->
             <!-- if must start with emtpyData because its the inital loading trigger -->
