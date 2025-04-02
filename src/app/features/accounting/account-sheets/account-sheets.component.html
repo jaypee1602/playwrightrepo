@@ -3,13 +3,13 @@
 </div>
 <div class="column-body">
     <div class="filter-row">
-        <tealui-select class="filter-row-col filter-row-col-1" name="unitId" [searchable]="true"
+        <tealui-select class="filter-row-col filter-row-col-1" name="unitId" [searchable]="true" width="full"
             [label]="'views.accountSheets.unit.unit' | translate"
             [placeholder]="'views.accountSheets.unit.select' | translate"
             [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
             [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="units$ | async"
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
-        <tealui-select class="filter-row-col filter-row-col-2" [searchable]="true" name="accountNumber"
+        <tealui-select class="filter-row-col filter-row-col-2" [searchable]="true" name="accountNumber" width="full"
             [label]="'views.accountSheets.account.account' | translate"
             [placeholder]="'views.accountSheets.account.select' | translate"
             [searchPlaceholder]="'views.accountSheets.account.search' | translate"
@@ -20,9 +20,9 @@
             [accountNumbers]="accountNumbers$ | async"
             (accountChanged)="updateQueryParameter('accountNumber', $event)" />
         <div class="filter-row-spacer"></div>
-        <tealui-select class="filter-row-col filter-row-col-4" name="orderBy" [options]="orderBys"
+        <tealui-select class="filter-row-col filter-row-col-4" name="orderBy" width="full" [options]="orderBys"
             [value]="orderBy$ | async" (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
-        <tealui-select class="filter-row-col filter-row-col-5" name="year" [options]="years$ | async"
+        <tealui-select class="filter-row-col filter-row-col-5" name="year" width="full" [options]="years$ | async"
             [value]="year$ | async" [loading]="loadingYears$ | async"
             (onSelectionChanged)="updateQueryParameter('year', $event)" />
     </div>

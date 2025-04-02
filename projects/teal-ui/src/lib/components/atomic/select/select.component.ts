@@ -31,12 +31,17 @@ const select = cva(["tealui-select"], {
     dropdownVisible: {
       false: null,
       true: ["dropdown-visible"],
+    },
+    width: {
+      "auto": ["width-auto"],
+      "full": ["width-full"],
     }
   },
   defaultVariants: {
     color: "primary",
     disabled: false,
     direction: "down",
+    width: "auto",
   },
 });
 
@@ -104,6 +109,9 @@ export class TealUISelectComponent {
 
   @ViewChild('dropdown', { static: false })
   protected dropdown: ElementRef<HTMLUListElement>;
+
+  @Input()
+  width: SelectProps["width"] = "auto";
 
   /**
    * Enables the search input.
@@ -225,7 +233,8 @@ export class TealUISelectComponent {
         direction: this.direction,
         ghost: this.ghost,
         searchable: this.searchable,
-        dropdownVisible: this.isDropdownVisible
+        dropdownVisible: this.isDropdownVisible,
+        width: this.width
       }),
       this.class ?? ""
     ].join(" ");
@@ -250,10 +259,9 @@ export class TealUISelectComponent {
 
   protected inputClasses() {
     return input({
-
     });
   }
-
+  s
   protected highlightStyle(item: TealUISelectOption) {
     return item.highlightColor ? `background-color: ${item.highlightColor}` : "";
   }
@@ -267,7 +275,7 @@ export class TealUISelectComponent {
     return this.selected.includes(item.value);
   }
 
-  
+
   @HostListener('document:mousedown', ['$event'])
   protected onWindowClick(event: MouseEvent) {
     const isOutsideClick = !this.elementRef.nativeElement.contains(event.target);

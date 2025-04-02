@@ -2,7 +2,14 @@ export const en = {
   messages: {
     nameAlreadyExists: 'The name already exists. Please choose a different name.',
   },
+  order: {
+    ascending: "Ascending",
+    descending: "Descending",
+    old_to_new: "Old  >  New",
+    new_to_old: "New  >  Old"
+  },
   months: {
+    total: 'All',
     1: 'January',
     2: 'February',
     3: 'March',
