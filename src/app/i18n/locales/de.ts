@@ -7,8 +7,8 @@ export const de = {
   order: {
     ascending: "Aufsteigend",
     descending: "Absteigend",
-    old_to_new: "Älteste > Neuste",
-    new_to_old: "Neuste > Älteste"
+    old_to_new: "Älteste  >  Neuste",
+    new_to_old: "Neuste  >  Älteste"
   },
   months: {
     total: "Gesamt",
