@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Host, HostBinding, Input, Output, ViewChild } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from "class-variance-authority";
 
@@ -37,10 +37,6 @@ const button = cva(["tealui-button"], {
     round: {
       false: null,
       true: ["round"],
-    },
-    iconOnly: {
-      false: null,
-      true: ["icon-only"],
     }
   },
   defaultVariants: {
@@ -159,6 +155,20 @@ export class TealUIButtonComponent {
   @Output()
   onClick = new EventEmitter<Event>();
 
+  get iconOnly(): boolean {
+    return (this.content?.nativeElement?.innerText ?? "").trim() === "" && this.content?.nativeElement?.childElementCount === 0;
+  }
+
+  @HostBinding("class")
+  get hostClasses(): string {
+    // if the content is empty, the button is icon only and should have a different style
+    if (this.iconOnly) {
+      return "icon-only";
+    }
+
+    return "";
+  }
+
   /**
    * Gets the classes for the button.
    */
@@ -172,7 +182,6 @@ export class TealUIButtonComponent {
         size: this.size,
         disabled: this.disabled,
         active: this.active,
-        iconOnly: (this.content?.nativeElement?.innerText ?? "").trim() === "" && this.content?.nativeElement?.childElementCount === 0, // if the content is empty, the button is icon only and should have a different style
       })
     ];
   }

@@ -167,9 +167,17 @@ $large-button-factor: 1.25;
     border-radius: 50%;
   }
 
-  &.icon-only {
-    aspect-ratio: 1;
-    padding: 0.371875rem !important
-  }
+}
 
+:host {
+  &.icon-only {
+    min-height: 100%;    
+    aspect-ratio: 1;
+
+    button {
+      height: 100%;
+      width: 100%;
+      padding: 0.371875rem !important;
+    }
+  }
 }
