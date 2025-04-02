@@ -6,7 +6,7 @@
             aria-controls="search-results" aria-expanded="false" />
     </ng-container>
     <ng-container *ngIf="!searchable">
-        <div class="content">{{ selectedOptionsString }} </div>
+        <div class="content" role="content">{{ selectedOptionsString || text }} </div>
     </ng-container>
     <ng-icon class="icon" name="matKeyboardArrowDown" />
 </button>

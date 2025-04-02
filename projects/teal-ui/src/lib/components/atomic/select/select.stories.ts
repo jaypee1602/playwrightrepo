@@ -86,11 +86,12 @@ export const Primary: Story = {
 
     const canvas = within(canvasElement);
 
-    const combobox: HTMLInputElement = canvas.queryByRole('combobox');
+    // const combobox: HTMLInputElement = canvas.queryByRole('combobox');
+    const combobox: HTMLDivElement = canvas.queryByRole('content');
     expect(combobox).toBeDefined();
 
     // should display the placeholder
-    expect(combobox.placeholder).toBe(args.placeholder);
+    expect(combobox.innerText).toBe(args.placeholder);
 
     // ul.dropdown should not be visible
     expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
@@ -101,13 +102,13 @@ export const Primary: Story = {
     expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
 
     // should display the placeholder
-    expect(combobox.placeholder).toBe(args.placeholder);
+    expect(combobox.innerText).toBe(args.placeholder);
 
     // click an option
     await userEvent.click(canvas.queryByText('Option 2')!);
 
     // should display the option
-    expect(combobox.placeholder).toBe('Option 2');
+    expect(combobox.innerText).toBe('Option 2');
 
     // ul.dropdown should auto close
     expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
@@ -157,11 +158,11 @@ export const OptionStates: Story = {
 
     const canvas = within(canvasElement);
 
-    const combobox: HTMLInputElement = canvas.queryByRole('combobox');
+    const combobox: HTMLDivElement = canvas.queryByRole('content');
     expect(combobox).toBeDefined();
 
     // should display the options
-    expect(combobox.placeholder).toBe('Option 3');
+    expect(combobox.innerText).toBe('Option 3');
 
     // ul.dropdown should not be visible
     expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
@@ -172,13 +173,13 @@ export const OptionStates: Story = {
     expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
 
     // should display the options
-    expect(combobox.placeholder).toBe('Option 3');
+    expect(combobox.innerText).toBe('Option 3');
 
     // click an disabled option
     await userEvent.click(canvas.queryByText('Option 2')!);
 
     // should display the option
-    expect(combobox.placeholder).toBe('Option 3');
+    expect(combobox.innerText).toBe('Option 3');
 
     // ul.dropdown should not auto close
     expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
@@ -187,7 +188,7 @@ export const OptionStates: Story = {
     await userEvent.click(canvas.queryByText('Option 1')!);
 
     // should display the option
-    expect(combobox.placeholder).toBe('Option 1');
+    expect(combobox.innerText).toBe('Option 1');
 
     // ul.dropdown should auto close
     expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
@@ -232,11 +233,11 @@ export const Multiple: Story = {
 
     const canvas = within(canvasElement);
 
-    const combobox: HTMLInputElement = canvas.queryByRole('combobox');
+    const combobox: HTMLDivElement = canvas.queryByRole('content');
     expect(combobox).toBeDefined();
 
     // should display the options
-    expect(combobox.placeholder).toBe('Option 1, Option 3');
+    expect(combobox.innerText).toBe('Option 1, Option 3');
 
     // ul.dropdown should not be visible
     expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
@@ -247,13 +248,13 @@ export const Multiple: Story = {
     expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
 
     // should display the options
-    expect(combobox.placeholder).toBe('Option 1, Option 3');
+    expect(combobox.innerText).toBe('Option 1, Option 3');
 
     // click an option
     await userEvent.click(canvas.queryByText('Option 2')!);
 
     // should display the option
-    expect(combobox.placeholder).toBe('Option 1, Option 2, Option 3');
+    expect(combobox.innerText).toBe('Option 1, Option 2, Option 3');
 
     // ul.dropdown should not auto close
     expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
@@ -262,7 +263,7 @@ export const Multiple: Story = {
     await userEvent.click(canvas.queryByText('Option 1')!);
 
     // should display the option
-    expect(combobox.placeholder).toBe('Option 2, Option 3');
+    expect(combobox.innerText).toBe('Option 2, Option 3');
   },
 };
 
@@ -273,5 +274,35 @@ export const Search: Story = {
     searchPlaceholder: 'Search...',
     // generate 100 options
     options: new Array(100).fill(0).map((_, i) => ({ value: i.toString(), text: `Option ${i + 1}` })),
+  },
+  play: async ({ args, canvasElement }) => {
+
+    const canvas = within(canvasElement);
+
+    const combobox: HTMLInputElement = canvas.queryByRole('combobox');
+    expect(combobox).toBeDefined();
+
+    // should display the placeholder
+    expect(combobox.placeholder).toBe('Select an option');
+
+    // ul.dropdown should not be visible
+    expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
+
+    await userEvent.click(canvasElement.querySelector('tealui-select button')!);
+
+    // ul.dropdown should be visible
+    expect(canvas.queryAllByRole('listbox')).toHaveLength(1);
+
+    // should display the placeholder
+    expect(combobox.placeholder).toBe('Search...');
+
+    // click an option
+    await userEvent.click(canvas.queryByText('Option 2')!);
+
+    // should display the option
+    expect(combobox.placeholder).toBe('Option 2');
+
+    // ul.dropdown should auto close
+    expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
   },
 };

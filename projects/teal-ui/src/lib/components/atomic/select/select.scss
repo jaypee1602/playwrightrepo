@@ -55,6 +55,7 @@
 
   &.width-auto button {
     width: fit-content;
+    min-width: 8rem;
   }
 
   button {
