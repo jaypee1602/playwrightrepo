@@ -14,6 +14,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.57.0] - 2025-03-31
+### Added
+- feat:  Workflow: Pre-fill Default Booking Account for Selected Partner in Workflow (Step 3) [WEB-1317]
+- feat:  Workflow: Implement Speedflow for Invoice Processing [WEB-823]
+- feat:  Workflow: Speedflow: Implement partner creation modal flow [WEB-1267]
+- feat:  Account Sheet: Implement Account Sheets Feature [WEB-795]
+- feat:  Create Account Sheet Service [WEB-1294]
+- feat:  Create Account Sheet View [WEB-1295]
+- feat:  TealUI
+
+### ADDED
+- fix: Depot:Security Chart Data Error Handling [WEB-1299]
+
 ## [3.56.0] - 2025-03-13
 ### Added
 - feat: Story book [WEB-1282]

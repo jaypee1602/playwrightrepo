@@ -37,7 +37,9 @@
          (click)="removeConnection(i)"></i>
     </div>
 
-    <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()"><i class="mi-add"></i> <span>IBAN hinzufügen</span></div>
+    <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()"><i class="mi-add"></i>
+      <span>{{ 'views.partner.addIban' | translate }}</span>
+    </div>
   </div>
 
   <div class="divider" [hidden]="!showDetails"></div>
