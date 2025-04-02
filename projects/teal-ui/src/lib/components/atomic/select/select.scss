@@ -17,7 +17,7 @@
 
     .tealui-select-item {
       &:hover:not(.disabled):not([disabled]) {
-        background-color: colors.$teal-grey-300 !important;
+        background-color: colors.$teal-grey-100 !important;
       }
 
       &:active,
@@ -28,7 +28,7 @@
       }
 
       &:focus {
-        background-color: colors.$teal-grey-300 !important;
+        background-color: colors.$teal-grey-200 !important;
         outline: 0;
       }
     }
