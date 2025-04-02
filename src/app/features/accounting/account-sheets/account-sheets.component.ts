@@ -42,35 +42,6 @@ export class AccountSheetsComponent {
     ) {
     }
 
-    // ngOnInit(): void {
-    //     // set unitid to last used when no unitid is provided by query params
-    //     const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
-
-    //     combineLatest([this.unitId$, this.units$, this.accountNumber$, this.accountNumbers$])
-    //         .pipe(
-    //             untilDestroyed(this),
-    //             distinctUntilChanged(),
-    //             filter(([unitId, units, accountNumber, accountNumbers]) => {
-    //                 console.log(unitId, units, lastUsedUnitId, accountNumber, accountNumbers);
-    //                 return true;
-    //             }),
-    //         )
-    //         .subscribe(([unitId, units, accountNumber, accountNumbers]) => {
-    //             const n = {};
-
-    //             if (!unitId && lastUsedUnitId) {
-    //                 n["unitId"] = lastUsedUnitId;
-    //             } else if (!unitId && units.length > 0) {
-    //                 n["unitId"] = units[0].value;
-    //             } else if (unitId && (accountNumbers && accountNumbers.length > 0) && (!accountNumber || accountNumber === 0)) {
-    //                 n["accountNumber"] = accountNumbers[0].value;
-    //             }
-
-    //             if (Object.keys(n).length > 0) { this.queryParameter.setParams(n); }
-    //         })
-
-    // }
-
     loadingAccounts$ = new BehaviorSubject<boolean>(false);
     loadingYears$ = new BehaviorSubject<boolean>(false);
     loadingMonths$ = new BehaviorSubject<boolean>(false);
