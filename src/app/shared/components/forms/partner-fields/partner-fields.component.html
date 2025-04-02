@@ -99,9 +99,11 @@
   }
 
   <div class="row">
-    <div class="show-details-btn col-sm-2" (click)="hideFullForm.set(!hideFullForm())">
-      {{ hideFullForm() ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}
-      <i class="mi-chevron-{{ hideFullForm() ? 'down' : 'up' }}"></i>
+    <div class="show-details-btn col-sm-12" >
+      <span (click)="hideFullForm.set(!hideFullForm())">
+        {{ (hideFullForm() ? 'actions.showMore' : 'actions.showLess') | translate }}
+        <i class="mi-chevron-{{ hideFullForm() ? 'down' : 'up' }}"></i>
+      </span>
     </div>
   </div>
 
