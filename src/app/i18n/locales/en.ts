@@ -597,6 +597,11 @@ finances, and accounting straight away.`,
       parmatersMissing: "No account sheet selected",
       empty: "No postings available",
       accountSheet: "Account sheet",
+      dateTypes: {
+        serviceDate: "Service date",
+        preliminaryVatReturnDate: "VAT date",
+        invoiceDate: "Document date",
+      },
       unit: {
         unit: "Unit",
         select: "Select unit",
