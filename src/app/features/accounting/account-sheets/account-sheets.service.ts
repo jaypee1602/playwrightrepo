@@ -312,6 +312,7 @@ export class AccountSheetsService {
                         manual: true,
                         pageContext: {
                             cursor: params.cursor ? params.cursor : undefined,
+                            pageType: params.pageType ? params.pageType : undefined,
                             pageSize: params.limit,
                             pageOrder: params.order ? params.order : undefined,
                         }
