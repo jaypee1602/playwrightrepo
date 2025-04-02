@@ -57,3 +57,4 @@ src/environments/environment.ts
 # local env
 /src/environments/environment.local.ts
 
+/.vscode

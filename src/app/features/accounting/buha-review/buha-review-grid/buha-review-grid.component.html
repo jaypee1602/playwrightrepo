@@ -8,7 +8,7 @@
     </th>
     <td mat-cell *matCellDef="let element" style="width: 5%">
       <a class="link" routerLink="/accounting/account-sheets"
-        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear }">
+        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear, orderBy: 'SERVICE_DATE' }">
         {{element?.accountNumber}}
       </a>
     </td>
@@ -19,7 +19,7 @@
     <th mat-header-cell id="name" *matHeaderCellDef>
     </th>
     <td mat-cell *matCellDef="let element" style="width: 15%"><a class="link" routerLink="/accounting/account-sheets"
-        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear }">
+        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear, orderBy: 'SERVICE_DATE' }">
         {{element?.name}} </a></td>
   </ng-container>
 
@@ -51,7 +51,7 @@
     <td mat-cell *matCellDef="let element"
       [ngStyle]="{ width: (hideNames ? 100 / _datesList?.length : 75 / _datesList?.length) + '%' }">
       <a class="link" routerLink="/accounting/account-sheets"
-        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, month: item.monthKey.slice(5, 7), year: item.monthKey.slice(0, 4) }">
+        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, month: item.monthKey.slice(5, 7), year: item.monthKey.slice(0, 4), orderBy: 'SERVICE_DATE' }">
         <ng-container *ngIf="element[item.monthKey]">
           {{element[item.monthKey] | localizedCurrency}}
         </ng-container>

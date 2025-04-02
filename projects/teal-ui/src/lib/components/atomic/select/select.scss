@@ -37,36 +37,28 @@
 }
 
 :host {
-
   position: relative;
-
   display: block;
-  width: fit-content;
+  
+  width: 100%;
 
   background-color: inherit;
-
   overflow: visible;
 
   @include select-variant('primary', colors.$teal-850, colors.$teal-grey-200, colors.$teal-grey-200);
   @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
   @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
 
-  // min-width: 13rem;
-  // max-width: 13rem;
-
   button {
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 0.25rem;
 
     width: 100%;
 
+    position: relative;
+    display: block;
+
     appearance: none;
 
-    padding: 0.5rem 0.5rem;
+    padding: 0.5rem 2rem 0.5rem 0.5rem;
     margin: 0.25rem 0 0 0;
 
     outline-style: solid;
@@ -98,7 +90,7 @@
       border: 0;
       outline: 0;
       background: transparent;
-      flex: 1;
+      width: 100%;
 
       font-family: variables.$font-family;
       font-style: normal;
@@ -111,45 +103,11 @@
       }
     }
 
-
-
-
-
-    // .text {
-    //   flex: 1;
-    //   white-space: nowrap;
-    //   overflow: hidden;
-    //   text-overflow: ellipsis;
-    //   text-decoration: none !important;
-    //   text-align: left;
-
-    //   background-color: red;
-    //   display: flex;
-
-    //   input {
-    //     border: 0;
-    //   }
-
-    //   // .text {}
-
-    //   // input {
-    //   //   width: 100%;
-
-    //   //   border: none;
-    //   //   outline: none;
-    //   //   font-family: variables.$font-family;
-    //   // }
-
-    //   .text,
-    //   input {
-    //     flex: 1;
-    //     margin: 0;
-    //     padding: 0.25rem;
-    //     font-size: 0.875rem;
-    //     line-height: 1.125;
-    //   }
-
-    // }
+    .icon {
+      position: absolute;
+      right: 0.5rem;
+      top: calc(50% - (1.125rem / 2));
+    }
 
     .icon {
       font-size: 1.125rem;
