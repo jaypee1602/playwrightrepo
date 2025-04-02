@@ -18,10 +18,10 @@ exports[`Composite/Toast Error smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost icon-only"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -62,10 +62,10 @@ exports[`Composite/Toast Info smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost icon-only"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -106,10 +106,10 @@ exports[`Composite/Toast Success smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost icon-only"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -150,10 +150,10 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost icon-only"
+                class="close-button tealui-button primary medium ghost"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -205,7 +205,7 @@ exports[`Composite/Toast withAction play-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"

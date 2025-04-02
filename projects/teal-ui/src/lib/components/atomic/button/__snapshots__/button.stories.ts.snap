@@ -60,9 +60,9 @@ exports[`Atomic/Button GhostDanger smoke-test 1`] = `
 
 exports[`Atomic/Button IconOnly smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
-            class="tealui-button primary medium icon-only"
+            class="tealui-button primary medium"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -82,9 +82,9 @@ exports[`Atomic/Button IconOnly smoke-test 1`] = `
 
 exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
-            class="tealui-button primary medium ghost icon-only"
+            class="tealui-button primary medium ghost"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -132,9 +132,9 @@ exports[`Atomic/Button Primary smoke-test 1`] = `
 
 exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
-            class="tealui-button primary medium round icon-only"
+            class="tealui-button primary medium round"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
