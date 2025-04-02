@@ -62,7 +62,7 @@ exports[`Atomic/Button IconOnly smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="tealui-button primary medium"
+            class="tealui-button primary medium icon-only"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -84,7 +84,7 @@ exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="tealui-button primary medium ghost"
+            class="tealui-button primary medium ghost icon-only"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +134,7 @@ exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
   <tealui-button>
     <button type="button"
-            class="tealui-button primary medium round"
+            class="tealui-button primary medium round icon-only"
     >
       <ng-icon class="icon leading-icon">
         <svg xmlns="http://www.w3.org/2000/svg"

@@ -21,7 +21,7 @@ exports[`Composite/Toast Error smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ exports[`Composite/Toast Info smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +109,7 @@ exports[`Composite/Toast Success smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -153,7 +153,7 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
                      class="close-button"
       >
         <button type="button"
-                class="close-button tealui-button primary medium ghost"
+                class="close-button tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"

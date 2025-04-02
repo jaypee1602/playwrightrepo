@@ -12,7 +12,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="first-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -33,7 +33,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="previous-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -54,7 +54,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       >
         <button type="button"
                 name="next-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       >
         <button type="button"
                 name="first-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -107,7 +107,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       >
         <button type="button"
                 name="previous-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -288,7 +288,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
       >
         <button type="button"
                 name="next-page"
-                class="tealui-button primary medium ghost"
+                class="tealui-button primary medium ghost icon-only"
         >
           <ng-icon class="icon leading-icon">
             <svg xmlns="http://www.w3.org/2000/svg"
