@@ -55,7 +55,7 @@ export class AccountSheetsNavigatorComponent {
     }
 
     get isFirst() {
-        if (!this.accountNumbers) {
+        if (!this.accountNumbers || this.accountNumbers.length === 0) {
             return false;
         }
 
@@ -63,11 +63,11 @@ export class AccountSheetsNavigatorComponent {
     }
 
     get isLast() {
-        if (!this.accountNumbers) {
+        if (!this.accountNumbers || this.accountNumbers.length === 0) {
             return false;
         }
 
-        return this.accountNumber === this.accountNumbers[this.accountNumbers.length - 1].number;
+        return this.accountNumber === this.accountNumbers[this.accountNumbers?.length - 1]?.number;
     }
 
 }

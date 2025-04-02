@@ -267,8 +267,9 @@ export class TealUISelectComponent {
     return this.selected.includes(item.value);
   }
 
-  @HostListener('document:click', ['$event'])
-  protected onDocumentClick(event: MouseEvent) {
+  
+  @HostListener('document:mousedown', ['$event'])
+  protected onWindowClick(event: MouseEvent) {
     const isOutsideClick = !this.elementRef.nativeElement.contains(event.target);
     const isDropdownVisible = this.isDropdownVisible;
 
