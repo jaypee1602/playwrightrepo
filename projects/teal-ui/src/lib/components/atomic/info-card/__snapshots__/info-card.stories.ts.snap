@@ -2,7 +2,7 @@
 
 exports[`Atomic/Info Card Blueberry smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="blueberry info-card medium tealui-info-card">
+  <tealui-info-card class="blueberry medium tealui-info-card">
     <span class="text">
       235.236,98 €
     </span>
@@ -12,7 +12,7 @@ exports[`Atomic/Info Card Blueberry smoke-test 1`] = `
 
 exports[`Atomic/Info Card Danger smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="danger info-card medium tealui-info-card">
+  <tealui-info-card class="danger medium tealui-info-card">
     <span class="text">
       235.236,98 €
     </span>
@@ -22,7 +22,7 @@ exports[`Atomic/Info Card Danger smoke-test 1`] = `
 
 exports[`Atomic/Info Card Primary smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="info-card medium primary tealui-info-card">
+  <tealui-info-card class="medium primary tealui-info-card">
     <span class="text">
       235.236,98 €
     </span>
@@ -32,7 +32,7 @@ exports[`Atomic/Info Card Primary smoke-test 1`] = `
 
 exports[`Atomic/Info Card Warning smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="info-card medium tealui-info-card warning">
+  <tealui-info-card class="medium tealui-info-card warning">
     <span class="text">
       235.236,98 €
     </span>
@@ -42,7 +42,7 @@ exports[`Atomic/Info Card Warning smoke-test 1`] = `
 
 exports[`Atomic/Info Card WithIcon smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="info-card medium primary tealui-info-card">
+  <tealui-info-card class="medium primary tealui-info-card">
     <ng-icon class="icon leading-icon">
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
@@ -61,7 +61,7 @@ exports[`Atomic/Info Card WithIcon smoke-test 1`] = `
 
 exports[`Atomic/Info Card WithLabel smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="info-card medium primary tealui-info-card">
+  <tealui-info-card class="medium primary tealui-info-card">
     <span class="label">
       Saldo
     </span>
@@ -74,7 +74,7 @@ exports[`Atomic/Info Card WithLabel smoke-test 1`] = `
 
 exports[`Atomic/Info Card WithTrailingIcon smoke-test 1`] = `
 <storybook-root>
-  <tealui-info-card class="info-card medium primary tealui-info-card">
+  <tealui-info-card class="medium primary tealui-info-card">
     <span class="text">
       235.236,98 €
     </span>

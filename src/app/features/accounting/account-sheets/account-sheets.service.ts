@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import { AccountingSheetHeadDateType, AccountSheetParams, AccountSheetSummeryParams, JournalEntryOrderBy, MonthsParams, YearsParams } from './account-sheets.interface';
+import { JournalEntry } from '@app/shared/models';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
     [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,
@@ -117,6 +118,50 @@ const accountsQuery: TypedDocumentNode = gql`
   }
 `;
 
+const journalEntryQuery: TypedDocumentNode = gql`
+ query journalEntryById($id: ID!) {
+        journalEntryById(id: $id) {
+            id
+            sourceType
+            status
+            imported
+            unitId
+            paymentInstanceId
+            paymentInstance {
+                id
+                dueDate
+                statusNote
+                validatedByUserId
+                validatedDate
+                approvedByUserId
+                approvedDate
+                reviewedByUserId
+                reviewed
+                paid
+                currency
+                type
+                status
+                period
+            }
+            costCenter1Id
+            costCenter2Id
+            bookingDate
+            documentDate
+            serviceDateStart
+            serviceDateEnd
+            currency
+            preliminaryVatReturnDate
+            importContainerId
+            exportContainerId
+            bookingNote
+            belegfeld1
+            belegfeld2
+            taxDeductionQuota
+            taxType
+            vatType
+        }
+    }
+`;
 
 @Injectable({
     providedIn: 'root'
@@ -334,6 +379,34 @@ export class AccountSheetsService {
                         errors: undefined,
                         data
                     }
+                })
+            );
+    }
+
+    /**
+     * Fetches a journal entry by ID
+     * Todo: move to journal entry service
+     * @param journalEntryId 
+     */
+    getJournalEntryById(id: number): Observable<JournalEntry> {
+        return this
+            .apollo
+            .query({
+                query: journalEntryQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    id
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return null;
+                    }
+
+                    // return data
+                    return data.journalEntryById as JournalEntry
                 })
             );
     }
