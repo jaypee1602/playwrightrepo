@@ -10,6 +10,7 @@ type JournalEntry = any;
 
 export interface LineItem {
     index: number,
+    entryId: string | number,
     id: string | number,
     status?: string,
     amount?: number,
@@ -43,6 +44,7 @@ const positionToLineItem = (entry: JournalEntry, position: JournalEntryPosition,
     return {
         index,
         type,
+        entryId: entry.id,
         id: position.id,
         status: entry.status,
         amount: position.amount,
@@ -140,9 +142,8 @@ export class AccountSheetsTableComponent {
      * @param e {LineItem} the line item to display
      */
     onClick(e: LineItem) {
-        return;
         this.router.navigate(
-            [{ outlets: { modal: ['bookings', e.id] } }],
+            [{ outlets: { modal: ['bookings', e.entryId] } }],
             {
                 relativeTo: this.route,
                 queryParamsHandling: 'preserve',

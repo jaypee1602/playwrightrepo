@@ -7,6 +7,7 @@ import { JournalEntryOrderBy } from '../account-sheets.interface';
 import { privateDecrypt } from 'crypto';
 import { JournalEntryService } from '@app/shared/services/local';
 import { numberParameter, stringParameter } from '../utils';
+import { AccountSheetsService } from '../account-sheets.service';
 
 @Component({
     selector: 'app-account-sheets-dialog',
@@ -25,7 +26,7 @@ export class AccountSheetsDialogComponent implements OnInit {
         private dialog: MatDialog,
         private route: ActivatedRoute,
         private router: Router,
-        private journalEntryService: JournalEntryService
+        private service: AccountSheetsService
     ) {
         this.refObjectId = numberParameter(this.route.snapshot.queryParams.unitId, 0);
         this.journalEntryId = numberParameter(this.route.snapshot.params.id, 0)
@@ -33,11 +34,7 @@ export class AccountSheetsDialogComponent implements OnInit {
     }
 
     ngOnInit(): void {
-
-        this.journalEntryService.getJournalEntryById(this.journalEntryId).subscribe((journalEntry) => {
-
-            debugger;
-
+        this.service.getJournalEntryById(this.journalEntryId).subscribe((journalEntry) => {
             this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
                 width: '95vw',
                 maxWidth: '95vw',
