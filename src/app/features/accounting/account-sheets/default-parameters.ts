@@ -7,6 +7,6 @@ export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'>
     limit: 10,
     cursor: null,
     pageType: null,
-    orderBy: JournalEntryOrderBy.BOOKING_DATE,
+    orderBy: JournalEntryOrderBy.DOCUMENT_DATE,
     order: PageOrder.Ascending,
 };
