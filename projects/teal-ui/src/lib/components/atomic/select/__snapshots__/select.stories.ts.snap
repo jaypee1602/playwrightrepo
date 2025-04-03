@@ -82,7 +82,7 @@ exports[`Atomic/Select Label smoke-test 1`] = `
 
 exports[`Atomic/Select Multiple play-test 1`] = `
 <storybook-root>
-  <tealui-select class="down primary tealui-select width-auto dropdown-visible">
+  <tealui-select class="down primary tealui-select width-auto">
     <button>
       <div role="content"
            class="content"
@@ -101,44 +101,6 @@ exports[`Atomic/Select Multiple play-test 1`] = `
         </svg>
       </ng-icon>
     </button>
-    <ul id="search-results"
-        role="listbox"
-        class="dropdown"
-    >
-      <li class="tealui-select-item"
-          active="false"
-      >
-        <span class="highlight">
-        </span>
-        <span class="option-label">
-        </span>
-        <span>
-          Option 1
-        </span>
-      </li>
-      <li class="tealui-select-item active"
-          active="true"
-      >
-        <span class="highlight">
-        </span>
-        <span class="option-label">
-        </span>
-        <span>
-          Option 2
-        </span>
-      </li>
-      <li class="active tealui-select-item"
-          active="true"
-      >
-        <span class="highlight">
-        </span>
-        <span class="option-label">
-        </span>
-        <span>
-          Option 3
-        </span>
-      </li>
-    </ul>
   </tealui-select>
 </storybook-root>
 `;
