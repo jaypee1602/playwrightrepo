@@ -39,7 +39,7 @@
 :host {
   position: relative;
   display: block;
-  
+
   width: 100%;
 
   background-color: inherit;
@@ -49,10 +49,16 @@
   @include select-variant('danger', colors.$tomato-700, colors.$teal-grey-200, colors.$tomato-700);
   @include select-variant('warning', colors.$banana-600, colors.$teal-grey-200, colors.$banana-600);
 
-  button {
-
+  &.width-full button {
     width: 100%;
+  }
 
+  &.width-auto button {
+    width: fit-content;
+    // min-width: 8rem;
+  }
+
+  button {
     position: relative;
     display: block;
 
@@ -84,6 +90,10 @@
     &:active:not(:disabled),
     &:focus:not(:disabled) {
       outline-width: 2px;
+    }
+
+    .content {
+      width: fit-content;
     }
 
     input {
