@@ -264,6 +264,12 @@ export const Multiple: Story = {
 
     // should display the option
     expect(combobox.innerText).toBe('Option 2, Option 3');
+
+    // click outside
+    await userEvent.click(canvasElement.parentElement);
+
+    // ul.dropdown should close
+    expect(canvas.queryAllByRole('listbox')).toHaveLength(0);
   },
 };
 
