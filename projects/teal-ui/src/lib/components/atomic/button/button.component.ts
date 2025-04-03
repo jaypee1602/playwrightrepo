@@ -203,7 +203,7 @@ export class TealUIButtonComponent {
   }
 
   /**
-   * Handles the click event 
+   * Handles the click event
    * @param event {Event} The click event
    */
   protected handleClick(event: Event): void {

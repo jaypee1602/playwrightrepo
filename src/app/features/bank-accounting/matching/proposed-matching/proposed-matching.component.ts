@@ -1,4 +1,4 @@
-import { NgClass, NgIf } from '@angular/common';
+import { NgIf, PercentPipe } from '@angular/common';
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -27,6 +27,10 @@ import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatchingMediatorService } from '../matching-mediator.service';
+import { Sort, SortDirection } from '@angular/material/sort';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { TealUISort, TealUISortComponent } from 'teal-ui/src/lib/components/atomic/sort/sort.component';
+import { TealUIButtonComponent } from '@teal-ui';
 
 @UntilDestroy()
 @Component({
@@ -36,14 +40,13 @@ import { MatchingMediatorService } from '../matching-mediator.service';
   standalone: true,
   imports: [
     MatCheckboxModule,
-    NgClass,
     PipesModule,
     TranslateModule,
     MatProgressSpinnerModule,
     ComponentsModule,
-    MatButton,
-    MatIcon,
-    NgIf,
+    PercentPipe,
+    TealUISortComponent,
+    TealUIButtonComponent,
   ],
 })
 export class ProposedMatchingComponent implements OnInit {
@@ -76,6 +79,8 @@ export class ProposedMatchingComponent implements OnInit {
   public readonly paymentInstanceTypes = PaymentInstanceTypes;
 
   private refObjectId = signal<number>(null);
+
+  private sortValue = signal<Sort>({ active: 'CONFIDENCE', direction: 'desc' });
 
   constructor(
     private proposedMatchingGraphqlService: ProposedMatchingGraphqlService,
@@ -139,9 +144,11 @@ export class ProposedMatchingComponent implements OnInit {
       .getProposedMatching({
         rejected: false,
         unitId: this.refObjectId(),
+        orderBy: this.sortValue().active,
         pageContext: {
           pageType: pageInfo?.pageType,
           cursor: pageInfo?.cursor,
+          pageOrder: this.sortValue().direction === 'asc' ? PageOrder.Ascending : PageOrder.Descending,
           pageSize: 10,
         },
       })
@@ -212,5 +219,11 @@ export class ProposedMatchingComponent implements OnInit {
     this.proposedMatchings.update((matchings) =>
       matchings.map((matching, i) => (i === index ? { ...matching, completed } : matching)),
     );
+  }
+
+  public sort($event: TealUISort) {
+    const direction = $event.sortDirection;
+    this.sortValue.set({ active: 'CONFIDENCE', direction: direction as SortDirection });
+    this.fetchProposedMatchings();
   }
 }
