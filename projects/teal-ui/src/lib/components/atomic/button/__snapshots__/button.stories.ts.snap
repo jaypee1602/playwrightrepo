@@ -60,7 +60,7 @@ exports[`Atomic/Button GhostDanger smoke-test 1`] = `
 
 exports[`Atomic/Button IconOnly smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
             class="tealui-button primary medium"
     >
@@ -82,7 +82,7 @@ exports[`Atomic/Button IconOnly smoke-test 1`] = `
 
 exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
             class="tealui-button primary medium ghost"
     >
@@ -132,7 +132,7 @@ exports[`Atomic/Button Primary smoke-test 1`] = `
 
 exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
-  <tealui-button>
+  <tealui-button class="icon-only">
     <button type="button"
             class="tealui-button primary medium round"
     >

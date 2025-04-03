@@ -3,24 +3,27 @@
 </div>
 <div class="column-body">
     <div class="filter-row">
-        <tealui-select class="flex" name="unitId" [searchable]="true"
+        <tealui-select class="filter-row-col filter-row-col-1" name="unitId" [searchable]="true" width="full"
             [label]="'views.accountSheets.unit.unit' | translate"
             [placeholder]="'views.accountSheets.unit.select' | translate"
             [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
             [searchNoEntries]="'views.accountSheets.unit.notFound' | translate" [options]="units$ | async"
             [value]="unitId$ | async" (onSelectionChanged)="updateQueryParameter('unitId', $event)" />
-        <tealui-select class="flex-2" [searchable]="true" name="accountNumber"
+        <tealui-select class="filter-row-col filter-row-col-2" [searchable]="true" name="accountNumber" width="full"
             [label]="'views.accountSheets.account.account' | translate"
             [placeholder]="'views.accountSheets.account.select' | translate"
             [searchPlaceholder]="'views.accountSheets.account.search' | translate"
             [searchNoEntries]="'views.accountSheets.account.notFound' | translate" [options]="accountNumbers$ | async"
             [loading]="loadingAccounts$ | async" [value]="accountNumber$ | async"
             (onSelectionChanged)="updateQueryParameter('accountNumber', $event)" />
-        <do-account-sheets-navigator [accountNumber]="accountNumber$ | async" [accountNumbers]="accountNumbers$ | async"
+        <do-account-sheets-navigator class="filter-row-col filter-row-col-3" [accountNumber]="accountNumber$ | async"
+            [accountNumbers]="accountNumbers$ | async"
             (accountChanged)="updateQueryParameter('accountNumber', $event)" />
-        <tealui-select name="orderBy" [options]="orderBys" [value]="orderBy$ | async"
-            (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
-        <tealui-select name="year" [options]="years$ | async" [value]="year$ | async" [loading]="loadingYears$ | async"
+        <div class="filter-row-spacer"></div>
+        <tealui-select class="filter-row-col filter-row-col-4" name="orderBy" width="full" [options]="orderBys"
+            [value]="orderBy$ | async" (onSelectionChanged)="updateQueryParameter('orderBy', $event)" />
+        <tealui-select class="filter-row-col filter-row-col-5" name="year" width="full" [options]="years$ | async"
+            [value]="year$ | async" [loading]="loadingYears$ | async"
             (onSelectionChanged)="updateQueryParameter('year', $event)" />
     </div>
     <div class="account-row">
@@ -39,19 +42,18 @@
             <tealui-error [show]="(hasError$ | async)" [message]="errorMessage$ | async" />
             <!-- Parmaeters Missing -->
             <tealui-error [show]="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)"
-                image="assets/images/accounting/parmaters-missing.png"
+                image="assets/images/accounting/parmaters-missing.svg"
                 [message]="'views.accountSheets.parmatersMissing' | translate" />
             <!-- No Data -->
             <tealui-error
                 [show]="!(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)"
-                image="assets/images/accounting/account-sheet-empty.png"
+                image="assets/images/accounting/account-sheet-empty.svg"
                 [message]="'views.accountSheets.empty' | translate" />
             <!--  -->
             <!-- if must start with emtpyData because its the inital loading trigger -->
             <ng-container
                 *ngIf="!(emtpyData$ | async) && !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)">
-                <!-- Bring this back later again -->
-                <!-- <do-account-sheets-selected-summary [selection]="selection$" /> -->
+                <do-account-sheets-selected-summary [selection]="selection$" />
                 <do-account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
             </ng-container>
         </div>
@@ -62,3 +64,5 @@
     </div>
 
 </div>
+
+<router-outlet name="modal" />

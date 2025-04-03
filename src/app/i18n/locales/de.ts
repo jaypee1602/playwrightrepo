@@ -7,8 +7,8 @@ export const de = {
   order: {
     ascending: "Aufsteigend",
     descending: "Absteigend",
-    old_to_new: "Älteste > Neuste",
-    new_to_old: "Neuste > Älteste"
+    old_to_new: "Älteste  >  Neuste",
+    new_to_old: "Neuste  >  Älteste"
   },
   months: {
     total: "Gesamt",
@@ -616,6 +616,11 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       parmatersMissing: 'Kein Kontenblatt ausgewählt',
       empty: 'Keine Buchungen vorhanden',
       accountSheet: 'Kontenblatt',
+      dateTypes: {
+        serviceDate: 'Leistungsdatum',
+        preliminaryVatReturnDate: 'UStVA Datum',
+        invoiceDate: 'Rechnungsdatum',
+      },
       unit: {
         unit: 'Einheit',
         select: 'Einheit auswählen',
@@ -642,7 +647,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         contraAccount: "Gegenkonto",
         title: "Bezeichnung",
         invoiceNumber: "Rechnungsnr.",
-        documentDate: "Dokumentdatum",
+        documentDate: "Rechnungsdatum",
         serviceDate: "Leistungsdatum",
         preliminaryVatReturnDate: "UStVA-Dat.",
         costCenter1Id: "Kost1",

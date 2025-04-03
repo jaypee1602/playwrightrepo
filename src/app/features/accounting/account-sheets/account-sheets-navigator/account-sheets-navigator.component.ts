@@ -20,11 +20,11 @@ export class AccountSheetsNavigatorComponent {
     accountChanged = new EventEmitter<number>();
 
     protected get canBackward() {
-        return !!this.accountNumber;
+        return !!this.accountNumber && !this.isFirst;
     }
 
     protected get canForward() {
-        return !!this.accountNumber;
+        return !!this.accountNumber && !this.isLast;
     }
 
     fastbackward(): void {
@@ -52,6 +52,22 @@ export class AccountSheetsNavigatorComponent {
         const accountsIds = this.accountNumbers;
         const next = accountsIds.length - 1;
         this.accountChanged.emit(accountsIds[next].number);
+    }
+
+    get isFirst() {
+        if (!this.accountNumbers || this.accountNumbers.length === 0) {
+            return false;
+        }
+
+        return this.accountNumber === this.accountNumbers[0].number;
+    }
+
+    get isLast() {
+        if (!this.accountNumbers || this.accountNumbers.length === 0) {
+            return false;
+        }
+
+        return this.accountNumber === this.accountNumbers[this.accountNumbers?.length - 1]?.number;
     }
 
 }

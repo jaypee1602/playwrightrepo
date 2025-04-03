@@ -13,10 +13,16 @@ const error = cva(["tealui-error"], {
       danger: ["danger"],
       warning: ["warning"],
     },
+    size: {
+      "small": ["small"],
+      "medium": ["medium"],
+      "large": ["large"],
+    }
   },
   defaultVariants: {
     show: true,
     color: "default",
+    size: "medium",
   },
 });
 

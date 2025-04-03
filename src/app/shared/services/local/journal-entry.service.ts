@@ -39,6 +39,10 @@ export class JournalEntryService {
     });
   }
 
+  getJournalEntryById(journalEntryId: number): Observable<JournalEntry> {
+    throw Error('Not implemented');
+  }
+
   loadJournalEntriesByRefObjectId(refObjectId: number): void {
     return this.loadJournalEntries({ refObjectId });
   }

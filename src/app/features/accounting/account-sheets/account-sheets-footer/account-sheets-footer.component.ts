@@ -23,8 +23,8 @@ export class AccountSheetsFooterComponent {
     order$ = this.queryParameter.listen('order').pipe(untilDestroyed(this), map(value => value.order ?? defaultParams.order));
 
     orders$ = of([
-        { value: PageOrder.Ascending, label: 'Älteste > Neuste' },
-        { value: PageOrder.Descending, label: 'Neuste > Älteste' }
+        { value: PageOrder.Ascending, label: 'Älteste&nbsp;&nbsp;>&nbsp;&nbsp;Neuste' },
+        { value: PageOrder.Descending, label: 'Neuste&nbsp;&nbsp;>&nbsp;&nbsp;Älteste' }
     ])
 
     constructor(

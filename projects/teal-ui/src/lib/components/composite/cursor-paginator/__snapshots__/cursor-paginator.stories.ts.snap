@@ -9,6 +9,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
+                     class="icon-only"
       >
         <button type="button"
                 name="first-page"
@@ -30,6 +31,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
+                     class="icon-only"
       >
         <button type="button"
                 name="previous-page"
@@ -51,6 +53,7 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
       <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
+                     class="icon-only"
       >
         <button type="button"
                 name="next-page"
@@ -83,6 +86,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
+                     class="icon-only"
       >
         <button type="button"
                 name="first-page"
@@ -104,6 +108,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
+                     class="icon-only"
       >
         <button type="button"
                 name="previous-page"
@@ -125,6 +130,7 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
       <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
+                     class="icon-only"
       >
         <button type="button"
                 name="next-page"
@@ -159,6 +165,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
       <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
+                     class="icon-only"
       >
         <button type="button"
                 name="first-page"
@@ -182,6 +189,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
       <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
+                     class="icon-only"
       >
         <button type="button"
                 name="previous-page"
@@ -205,6 +213,7 @@ exports[`Composite/CursorPaginator NoPages play-test 1`] = `
       <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
+                     class="icon-only"
       >
         <button type="button"
                 name="next-page"
@@ -239,6 +248,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
       <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
+                     class="icon-only"
       >
         <button type="button"
                 name="first-page"
@@ -262,6 +272,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
       <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
+                     class="icon-only"
       >
         <button type="button"
                 name="previous-page"
@@ -285,6 +296,7 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
       <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
+                     class="icon-only"
       >
         <button type="button"
                 name="next-page"
