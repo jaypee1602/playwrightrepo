@@ -12,12 +12,10 @@ import {
 import { JournalEntry } from '@app/shared/models';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
-  [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,
-  [JournalEntryOrderBy['USTVA_DATE']]: AccountingSheetHeadDateType.USTVA_DATE,
-  [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.SERVICE_DATE,
-  [JournalEntryOrderBy['BOOKING_DATE']]: AccountingSheetHeadDateType.BOOKING_DATE,
-  [JournalEntryOrderBy['DOCUMENT_DATE']]: AccountingSheetHeadDateType.INVOICE_DATE,
-};
+    [JournalEntryOrderBy['USTVA_DATE']]: AccountingSheetHeadDateType.USTVA_DATE,
+    [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
+    [JournalEntryOrderBy['INVOICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
+}
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
   if (!year || !month) return undefined;
@@ -29,55 +27,101 @@ const buildYearMonth = (year: number | undefined | null, month: number | undefin
 };
 
 const dataQuery: TypedDocumentNode = gql`
-  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
-    journalEntries(searchInput: $searchInput) {
-      pageInfo {
-        hasNextPage
-        hasPreviousPage
-        startCursor
-        endCursor
-      }
-      edges {
-        node {
-          id
-          status
-          currency
-          costCenter1Id
-          costCenter2Id
-          bookingDate
-          documentDate
-          serviceDateStart
-          serviceDateEnd
-          preliminaryVatReturnDate
-          taxType
-          vatType
-          contraAccount(accountNumber: $contraAccountInputaccountNumber) {
-            name
-            number
-          }
-          creditPositions {
-            id
-            journalEntryId
-            bookingAccountId
-            amount
-          }
-          debitPositions {
-            id
-            journalEntryId
-            bookingAccountId
-            amount
-          }
-          paymentInstance {
-            document {
-              invoiceNumber
+ query journalEntryPositions($searchInput: JournalEntryPositionSearchInput!, $contraAccountInputaccountNumber: Int) {
+        journalEntryPositions(searchInput: $searchInput) {
+            pageInfo {
+                hasNextPage
+                hasPreviousPage
+                startCursor
+                endCursor
             }
-          }
+            edges {
+                node {
+                    id
+                    type
+                    journalEntryId
+                    bookingAccountId
+                    amount
+                    journalEntry {
+                        id
+                        status
+                        currency
+                        costCenter1Id
+                        costCenter2Id
+                        bookingDate
+                        documentDate
+                        serviceDateStart
+                        serviceDateEnd
+                        preliminaryVatReturnDate
+                        taxType
+                        vatType
+                        contraAccount(accountNumber: $contraAccountInputaccountNumber) {
+                            name
+                            number
+                        }
+                        paymentInstance {
+                            document {
+                                invoiceNumber
+                            }
+                        }
+                    }
+                }
+                cursor
+            }
         }
-        cursor
-      }
     }
-  }
 `;
+
+// const dataQuery: TypedDocumentNode = gql`
+//  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
+//         journalEntries(searchInput: $searchInput) {
+//             pageInfo {
+//                 hasNextPage
+//                 hasPreviousPage
+//                 startCursor
+//                 endCursor
+//             }
+//             edges {
+//                 node {
+//                     id
+//                     status
+//                     currency
+//                     costCenter1Id
+//                     costCenter2Id
+//                     bookingDate
+//                     documentDate
+//                     serviceDateStart
+//                     serviceDateEnd
+//                     preliminaryVatReturnDate
+//                     taxType
+//                     vatType
+//                     contraAccount(accountNumber: $contraAccountInputaccountNumber) {
+//                         name
+//                         number
+//                     }
+//                     creditPositions {
+//                         id
+//                         journalEntryId
+//                         bookingAccountId
+//                         amount
+//                     }
+//                     debitPositions {
+//                         id
+//                         journalEntryId
+//                         bookingAccountId
+//                         amount
+//                     }
+//                     paymentInstance {
+//                         document {
+//                             invoiceNumber
+//                         }
+//                     }
+//                 }
+//                 cursor
+//             }
+//         }
+//     }
+// `;
 
 const summeryQuery: TypedDocumentNode = gql`
   query accountingSheetHead($input: AccountingSheetHeadInput!) {
@@ -211,44 +255,47 @@ export class AccountSheetsService {
       );
   }
 
-  /**
-   * Loads the year in which accounts booked for a unit exist.
-   * @param params {YearsParams}
-   * @returns
-   */
-  fetchYears(params: YearsParams): Observable<any> {
-    return this.apollo
-      .query({
-        query: yearsQuery,
-        fetchPolicy: 'no-cache',
-        variables: {
-          input: {
-            unitId: params.unitId,
-            field: params.field,
-            status: params.status,
-          },
-        },
-      })
-      .pipe(
-        map(({ data, errors }) => {
-          // handle errors and return no data
-          if (errors !== undefined) {
-            return {
-              hasError: true,
-              errors,
-              data: null,
-            };
-          }
+    /**
+     * Loads the year in which accounts booked for a unit exist.
+     * @param params {YearsParams}
+     * @returns 
+     */
+    fetchYears(params: YearsParams): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: yearsQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    input: {
+                        unitId: params.unitId,
+                        field: DateTypeMap[params.field],
+                        status: params.status,
+                    }
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
 
-          // return data
-          return {
-            hasError: false,
-            errors: undefined,
-            data: data.journalEntryYears,
-          };
-        }),
-      );
-  }
+                    // return data
+                    return {
+                        hasError: false,
+                        errors: undefined,
+                        data: data.journalEntryYears
+                    }
+                })
+            );
+
+    }
+
 
   /**
    * Loads the month in a year in which accounts booked for a unit exist.
@@ -290,91 +337,91 @@ export class AccountSheetsService {
       );
   }
 
-  /**
-   * Loads the bookings for an account of a unit in one month
-   * @param params {AccountSheetParams}
-   * @returns
-   */
-  fetchData(params: AccountSheetParams): Observable<any> {
-    return this.apollo
-      .query({
-        query: dataQuery,
-        fetchPolicy: 'no-cache',
-        variables: {
-          contraAccountInputaccountNumber: params.accountNumber,
-          searchInput: {
-            unitId: params.unitId,
-            accountNumber: params.accountNumber,
-            year: params.year ? params.year : undefined,
-            yearMonth: buildYearMonth(params.year, params.month),
-            orderBy: params.orderBy,
-            dateType: DateTypeMap[params.orderBy],
-            approved: true,
-            manual: true,
-            pageContext: {
-              cursor: params.cursor ? params.cursor : undefined,
-              pageType: params.pageType ? params.pageType : undefined,
-              pageSize: params.limit,
-              pageOrder: params.order ? params.order : undefined,
-            },
-          },
-        },
-      })
-      .pipe(
-        map(({ data, errors }) => {
-          // handle errors and return no data
-          if (errors !== undefined) {
-            return {
-              hasError: true,
-              errors,
-              data: null,
-            };
-          }
+    /**
+     * Loads the bookings for an account of a unit in one month
+     * @param params {AccountSheetParams}
+     * @returns 
+     */
+    fetchData(params: AccountSheetParams): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: dataQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    contraAccountInputaccountNumber: params.accountNumber,
+                    searchInput: {
+                        unitId: params.unitId,
+                        accountNumber: params.accountNumber,
+                        year: params.year ? params.year : undefined,
+                        yearMonth: buildYearMonth(params.year, params.month),
+                        orderBy: params.orderBy,
+                        dateType: params.orderBy, // DateTypeMap[params.orderBy],
+                        approved: true,
+                        manual: true,
+                        pageContext: {
+                            cursor: params.cursor ? params.cursor : undefined,
+                            pageType: params.pageType ? params.pageType : undefined,
+                            pageSize: params.limit,
+                            pageOrder: params.order ? params.order : undefined,
+                        }
+                    }
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
 
-          // return data
-          return {
-            hasError: false,
-            errors: undefined,
-            data,
-          };
-        }),
-      );
-  }
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
 
-  /**
-   * Loads the summary of transactions for an account of a unit in a month
-   * @param params {AccountSheetSummeryParams}
-   * @returns
-   */
-  fetchSummery(params: AccountSheetSummeryParams): Observable<any> {
-    return this.apollo
-      .query({
-        query: summeryQuery,
-        fetchPolicy: 'no-cache',
-        variables: {
-          input: {
-            unitId: params.unitId,
-            accountNumber: params.accountNumber,
-            dateType: DateTypeMap[params.orderBy],
-            year: params.year ? params.year : undefined,
-            month: params.month ? params.month : undefined,
-            journalEntryPositionIds:
-              params.journalEntryPositionIds && params.journalEntryPositionIds.length > 0
-                ? params.journalEntryPositionIds
-                : undefined,
-          },
-        },
-      })
-      .pipe(
-        map(({ data, errors }) => {
-          // handle errors and return no data
-          if (errors !== undefined) {
-            return {
-              hasError: true,
-              errors,
-              data: null,
-            };
-          }
+                    // return data
+                    return {
+                        hasError: false,
+                        errors: undefined,
+                        data: data.journalEntryPositions
+                    }
+                })
+            );
+    }
+
+    /**
+     * Loads the summary of transactions for an account of a unit in a month
+     * @param params {AccountSheetSummeryParams}
+     * @returns 
+     */
+    fetchSummery(params: AccountSheetSummeryParams): Observable<any> {
+        return this
+            .apollo
+            .query({
+                query: summeryQuery,
+                fetchPolicy: 'no-cache',
+                variables: {
+                    input: {
+                        unitId: params.unitId,
+                        accountNumber: params.accountNumber,
+                        dateType: params.orderBy,
+                        year: params.year ? params.year : undefined,
+                        month: params.month ? params.month : undefined,
+                        journalEntryPositionIds: params.journalEntryPositionIds && params.journalEntryPositionIds.length > 0 ? params.journalEntryPositionIds : undefined
+                    }
+                },
+            })
+            .pipe(
+                map(({ data, errors }) => {
+                    // handle errors and return no data
+                    if (errors !== undefined) {
+                        return {
+                            hasError: true,
+                            errors,
+                            data: null
+                        }
+                    }
 
           // return data
           return {
@@ -407,9 +454,9 @@ export class AccountSheetsService {
             return null;
           }
 
-          // return data
-          return data.journalEntryById as JournalEntry;
-        }),
-      );
-  }
-}
+                    // return data
+                    return data.journalEntryById as JournalEntry
+                })
+            );
+    }
+}   

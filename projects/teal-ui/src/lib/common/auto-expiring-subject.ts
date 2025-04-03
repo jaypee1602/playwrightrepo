@@ -10,7 +10,7 @@ export class AutoExpiringSubject<T> {
   private entries$ = new BehaviorSubject<(Entry & T)[]>([]);
   private timers: Record<string, Subject<string>> = {};
 
-  constructor(private expirationTimeMs = 7000) {}
+  constructor(private expirationTimeMs = 7000) { }
 
   add(value: T): void {
     const id = Math.random().toString(36).substring(2);
@@ -19,16 +19,15 @@ export class AutoExpiringSubject<T> {
 
     const currentEntries = this.entries$.getValue();
     const updatedEntries = [
-      ...currentEntries.filter((entry) => entry.id !== id),
+      ...currentEntries.filter(entry => entry.id !== id),
       {
         id,
         expiresAt,
         early: () => {
-          debugger;
           this.remove(id);
         },
         ...value,
-      },
+      }
     ];
 
     this.entries$.next(updatedEntries);

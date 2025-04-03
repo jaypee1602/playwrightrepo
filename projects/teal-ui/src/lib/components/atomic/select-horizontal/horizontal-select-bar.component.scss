@@ -36,6 +36,10 @@
                     background-color: transparent !important;
                     outline: 1px solid transparent !important;
                     border-bottom: 1px solid colors.$teal-grey-500 !important;
+                    span {
+                        color: colors.$teal-800 !important;
+                        fill: colors.$teal-800 !important;
+                    }
                 }
 
                 &[active=true],
@@ -43,7 +47,7 @@
                     border-bottom: 1px solid colors.$teal-850 !important;
 
                     span {
-                        color: colors.$teal-850 !important;
+                        color: colors.$teal-800 !important;
                     }
                 }
 

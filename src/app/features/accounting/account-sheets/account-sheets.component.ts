@@ -35,21 +35,13 @@ import { numberParameter, stringParameter } from './utils';
   styleUrls: ['./account-sheets.component.scss'],
 })
 export class AccountSheetsComponent {
-  // build orderby items, these are static
-  orderBys = [
-    {
-      value: JournalEntryOrderBy.DOCUMENT_DATE,
-      text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate'),
-    },
-    {
-      value: JournalEntryOrderBy.SERVICE_DATE,
-      text: this.translate.instant('views.accountSheets.dateTypes.serviceDate'),
-    },
-    {
-      value: JournalEntryOrderBy.USTVA_DATE,
-      text: this.translate.instant('views.accountSheets.dateTypes.preliminaryVatReturnDate'),
-    },
-  ];
+
+    // build orderby items, these are static
+    orderBys = [
+        { value: JournalEntryOrderBy.INVOICE_DATE, text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate') },
+        { value: JournalEntryOrderBy.SERVICE_DATE, text: this.translate.instant('views.accountSheets.dateTypes.serviceDate') },
+        { value: JournalEntryOrderBy.USTVA_DATE, text: this.translate.instant('views.accountSheets.dateTypes.preliminaryVatReturnDate') },
+    ];
 
   // build months for filter, these are static
   months = Array.from({ length: 13 }, (_, i) => ({
@@ -249,41 +241,31 @@ export class AccountSheetsComponent {
 
         const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
 
-        return {
-          unitId,
-          accountNumber,
-          year,
-          month,
-          cursor,
-          pageType,
-          limit,
-          orderBy,
-          order,
-          paramtersMissing,
-        };
-      }),
-      tap(({ paramtersMissing }) => {
-        this.parmatersMissing$.next(paramtersMissing);
-      }),
-      filter(({ paramtersMissing }) => !paramtersMissing),
-      tap(() => this.loading$.next(true)),
-      switchMap((params) => {
-        const fetchParams = params as AccountSheetParams;
-        return this.service.fetchData(fetchParams);
-      }),
-      map<any, JournalEntry[]>(({ data, errors, hasError }) => {
-        if (hasError) this.error$.next(errors[0]);
-        this.pageInfo$.next(data?.journalEntries?.pageInfo);
-        return data?.journalEntries?.edges?.map((edge) => edge.node) ?? [];
-      }),
-      tap(() => this.loading$.next(false)),
-      catchError((error) => {
-        this.loading$.next(false);
-        this.error$.next(error);
-        return of([]);
-      }),
-      shareReplay(1),
-    );
+                    return { unitId, accountNumber, year, month, cursor, pageType, limit, orderBy, order, paramtersMissing };
+                }),
+                tap(({ paramtersMissing }) => {
+                    this.parmatersMissing$.next(paramtersMissing);
+                }),
+                filter(({ paramtersMissing }) => !paramtersMissing),
+                tap(() => this.loading$.next(true)),
+                switchMap((params) => {
+                    const fetchParams = params as AccountSheetParams;
+                    return this.service.fetchData(fetchParams);
+                }),
+                map<any, JournalEntry[]>(({ data, errors, hasError }) => {
+                    if (hasError) this.error$.next(errors[0]);
+                    this.pageInfo$.next(data?.pageInfo);
+                    const n = data?.edges?.map((edge) => edge.node);
+                    return n ?? [];
+                }),
+                tap(() => this.loading$.next(false)),
+                catchError(error => {
+                    this.loading$.next(false);
+                    this.error$.next(error);
+                    return of([]);
+                }),
+                shareReplay(1)
+            );
 
   // is true when data contains no items
   emtpyData$ = this.data$.pipe(
