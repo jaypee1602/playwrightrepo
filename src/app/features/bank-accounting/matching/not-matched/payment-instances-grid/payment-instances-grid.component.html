@@ -111,6 +111,17 @@
       </td>
     </ng-container>
 
+
+    <!-- Bank Column -->
+    <ng-container matColumnDef="BANK_ACCOUNT">
+      <th mat-header-cell id="bankAccountName" *matHeaderCellDef>
+        <span translate>labels.paidWith</span>
+      </th>
+      <td mat-cell *matCellDef="let element">
+        {{{ id: element.document?.bankAccountId, type: PaymentAccountType.BANK_ACCOUNT } | paymentAccountName | async}}
+      </td>
+    </ng-container>
+
     <ng-container matColumnDef="AMOUNT">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>
         <div class="filter-head">

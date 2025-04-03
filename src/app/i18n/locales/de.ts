@@ -303,6 +303,7 @@ export const de = {
     passwordManagement: 'Passwortverwaltung',
     createNewPartner: 'Neuen Partner anlegen',
     uploadNewDocument: 'Weiteres Dokument hochladen',
+    paidWith: 'Bezahlt mit',
   },
   wizard: {
     initialPageTitle: 'Behalten Sie immer den Überblick und machen Sie es sich einfach.',
