@@ -302,6 +302,7 @@ export const en = {
     passwordManagement: 'Password Management',
     createNewPartner: 'Create new partner ',
     uploadNewDocument: 'Upload new document',
+    paidWith: 'Paid with',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
