@@ -483,8 +483,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   setPartner(partner: number | Partner): void {
     if (partner) {
+      this.selectedPartnerId = typeof partner === 'object' ? partner.id : partner
       this.selectedPartner = {
-        ...this.partnerService.getPartnerByID(typeof partner === 'object' ? partner.id : partner),
+        ...this.partnerService.getPartnerByID(this.selectedPartnerId),
       };
     } else {
       this.selectedPartner = null;
