@@ -1,12 +1,12 @@
 <tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.balance' | translate">
-    {{ (summaryTotal$ | async | localizedCurrency)}}
+  {{ summaryTotal$ | async | localizedCurrency }}
 </tealui-info-card>
 <tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.jvzDebit' | translate">
-    {{ (summaryDedit$ | async | localizedCurrency)}}
+  {{ summaryDedit$ | async | localizedCurrency }}
 </tealui-info-card>
 <tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.jvzCredit' | translate">
-    {{ (summaryCredit$ | async | localizedCurrency)}}
+  {{ summaryCredit$ | async | localizedCurrency }}
 </tealui-info-card>
 <tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.count' | translate">
-    {{ (summaryCount$ | async)}}
+  {{ summaryCount$ | async }}
 </tealui-info-card>

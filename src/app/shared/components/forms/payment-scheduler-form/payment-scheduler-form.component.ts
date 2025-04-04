@@ -31,7 +31,7 @@ export class PaymentSchedulerFormComponent {
 
   _documentDate;
 
-  schedule: Array<{ executionDate: Date; bookingDate: Date }> = null;
+  schedule: { executionDate: Date; bookingDate: Date }[] = null;
 
   minDate: Date = new Date();
 

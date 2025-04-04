@@ -26,15 +26,15 @@ import { getMyUser, getMyUserIsLoading } from '@app/store/my-user';
 export class UserService {
   users: User[] = null;
 
-  user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
+  user$ = new BehaviorSubject<User[]>(null);
 
   myUser: User = null;
 
-  myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
+  myUser$ = new BehaviorSubject<User>(null);
 
-  isLoadingMyUser$: BehaviorSubject<boolean> = new BehaviorSubject(null);
+  isLoadingMyUser$ = new BehaviorSubject<boolean>(null);
 
-  isLoadingUsers$: BehaviorSubject<boolean> = new BehaviorSubject(null);
+  isLoadingUsers$ = new BehaviorSubject<boolean>(null);
 
   isLoading: boolean = null;
 
@@ -152,19 +152,16 @@ export class UserService {
       ?.map((userRight) => {
         if (selectedUserIds?.includes(userRight.userId)) {
           if (!userRight.refObjectRights.some((item) => item.refObjectId === refObjectId)) {
-            // eslint-disable-next-line no-param-reassign
             userRight.refObjectRights = [...userRight.refObjectRights, { permissions: [], refObjectId }];
           }
 
-          userRight.refObjectRights = userRight.refObjectRights // eslint-disable-line no-param-reassign
-            .map((refObjectRight) => {
-              if (refObjectRight.refObjectId === refObjectId) {
-                refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST]; // eslint-disable-line no-param-reassign
-              }
-              return refObjectRight;
-            });
+          userRight.refObjectRights = userRight.refObjectRights.map((refObjectRight) => {
+            if (refObjectRight.refObjectId === refObjectId) {
+              refObjectRight.permissions = [...REF_OBJECT_PERMISSIONS_LIST];
+            }
+            return refObjectRight;
+          });
         } else if (removedUserIds?.includes(userRight.userId)) {
-          // eslint-disable-next-line no-param-reassign
           userRight.refObjectRights =
             userRight.refObjectRights?.filter((right) => right.refObjectId !== refObjectId) || [];
         }
@@ -183,7 +180,6 @@ export class UserService {
         if (userIds.includes(userRight.userId)) {
           const userPermissions = usersWithPermissions[userRight.userId];
           if (userPermissions) {
-            // eslint-disable-next-line no-param-reassign
             userRight.paymentAccountRights = userPermissions.map((bankAccount) => {
               return {
                 paymentAccountId: bankAccount.id,
@@ -192,7 +188,6 @@ export class UserService {
               };
             });
           } else {
-            // eslint-disable-next-line no-param-reassign
             userRight.paymentAccountRights = [];
           }
         }

@@ -39,9 +39,7 @@ import {
 } from '@app/store/entities/refObjects';
 import { Store } from '@ngrx/store';
 
-import {
-  BankAccountsApiService
-} from '@app/shared/services/api';
+import { BankAccountsApiService } from '@app/shared/services/api';
 
 @Injectable({
   providedIn: 'root',
@@ -55,7 +53,7 @@ export class AccountService {
 
   accountsDict: Dictionary<Account> = {};
 
-  accountsDict$: BehaviorSubject<Dictionary<Account>> = new BehaviorSubject({});
+  accountsDict$ = new BehaviorSubject<Dictionary<Account>>({});
 
   bookingAccounts: Dictionary<BehaviorSubject<Account[]>> = {};
 
@@ -227,7 +225,7 @@ export class AccountService {
 
   getBookingAccounts(id: number): Observable<Account[]> {
     if (!this.bookingAccounts[id]) {
-      const subject: BehaviorSubject<Account[]> = new BehaviorSubject(null);
+      const subject = new BehaviorSubject<Account[]>(null);
       this.store
         .select(getBookingAccounts({ id }))
         .pipe(filter((x) => !!x))
@@ -273,19 +271,20 @@ export class AccountService {
     const account = this.accountsDict[id];
 
     if (!account) {
-      return of("");
+      return of('');
     }
 
     // only bank accounts have alias names
-    if (account.accountType === "BANK_ACCOUNT") {
-
-      return this.bankAccountService.getPaymentAccountsOfRefObject(refId).pipe(map((bankAccounts) => {
-        const matchingBankAccount = bankAccounts.find((acc) => acc.bookingAccountId == id);
-        return matchingBankAccount?.aliasName ?? "";
-      }));
+    if (account.accountType === 'BANK_ACCOUNT') {
+      return this.bankAccountService.getPaymentAccountsOfRefObject(refId).pipe(
+        map((bankAccounts) => {
+          const matchingBankAccount = bankAccounts.find((acc) => acc.bookingAccountId == id);
+          return matchingBankAccount?.aliasName ?? '';
+        }),
+      );
     }
 
-    return of("");
+    return of('');
   }
 
   /**
@@ -300,7 +299,7 @@ export class AccountService {
       mergeMap((r: string | null) => {
         // failover: display account name if alias name is not available
         return r && r.length > 0 ? of(r) : this.getAllAccountsNameById(refId, id);
-      })
+      }),
     );
   }
 

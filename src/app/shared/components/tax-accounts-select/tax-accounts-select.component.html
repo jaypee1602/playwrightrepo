@@ -5,9 +5,10 @@
     [required]="required"
     (blur)="onTouched()"
     [errorStateMatcher]="errorMatcher"
-    [(ngModel)]="val">
+    [(ngModel)]="val"
+  >
     <mat-option *ngFor="let account of taxAccounts" [value]="account.id">
-      {{account.label}}
+      {{ account.label }}
     </mat-option>
   </mat-select>
 </mat-form-field>

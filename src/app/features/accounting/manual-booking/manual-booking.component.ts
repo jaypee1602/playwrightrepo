@@ -96,7 +96,6 @@ export class ManualBookingComponent {
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   handleSelectRefObject(refObject): void {
     const { id } = refObject;
     if (this.selectedRefObjectId !== id) {
@@ -137,7 +136,6 @@ export class ManualBookingComponent {
     this.selectedJournalEntry = null;
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   checkDeletedJournalEntry(journalEntry): void {
     if (this.selectedJournalEntry && this.selectedJournalEntry.id === journalEntry) {
       this.selectedJournalEntry = null;
@@ -149,7 +147,6 @@ export class ManualBookingComponent {
     headEl.scrollIntoView({ behavior: 'smooth' });
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   onFilter(filterValue): void {
     const { statusId } = this.filterValues;
     this.filterValues = { ...filterValue, statusId };

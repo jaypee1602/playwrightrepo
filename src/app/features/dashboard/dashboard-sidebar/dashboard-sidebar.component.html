@@ -1,76 +1,95 @@
 <div class="dashboard-sidebar">
-    <h3 class="sidebar-title" translate>views.dashBoard.myTasks</h3>
-    <div class="tasks">
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: preAscertainedStatuses?.join(','),
-        page: 0, size: 10}"
-            class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.preAscertainedCount === 0}">
-            <div class="task-item-number">
-                <span>{{ countedInformationUnits?.preAscertainedCount }}</span>
-            </div>
-            <span class="task-item-text" translate>views.dashBoard.preRegistration</span>
-        </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: ascertainedStatus,
-        page: 0, size: 10}"
-            class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.ascertainedCount === 0}">
-            <div class="task-item-number">
-                <span>{{ countedInformationUnits?.ascertainedCount }}</span>
-            </div>
-            <span class="task-item-text" translate>views.dashBoard.detailsRecording</span>
-        </a>
-        <a [routerLink]="['/', routesList.unifiedProcessView]" [queryParams]="{status: toBeApprovedStatus,
-        page: 0, size: 10}"
-            class="tasks-item" [ngClass]="{'disabled': countedInformationUnits?.toBeApprovedCount === 0}">
-            <div class="task-item-number">
-                <span>{{ countedInformationUnits?.toBeApprovedCount }}</span>
-            </div>
-            <span class="task-item-text" translate>basicEntities.release</span>
-        </a>
-        <a [routerLink]="['/', routesList.bankAccounting, routesList.payInfoUnit]" class="tasks-item"
-            [ngClass]="{'disabled': countedInformationUnits?.approvedCount === 0}">
-            <div class="task-item-number">
-                <span>{{ countedInformationUnits?.approvedCount }}</span>
-            </div>
-            <span class="task-item-text" translate>navigation.payInfoUnit</span>
-        </a>
-        <a [routerLink]="['/', routesList.bankAccounting, routesList.matching, routesList.notMatched]"
-           [queryParams]="{active: 'VALUE_DATE', direction: 'desc'}" class="tasks-item"
-            [ngClass]="{'disabled': countedInformationUnits?.paidCount === 0}">
-            <div class="task-item-number">
-                <span>{{ countedInformationUnits?.paidCount }}</span>
-            </div>
-            <span class="task-item-text" translate>navigation.matching</span>
-        </a>
+  <h3 class="sidebar-title" translate>views.dashBoard.myTasks</h3>
+  <div class="tasks">
+    <a
+      [routerLink]="['/', routesList.unifiedProcessView]"
+      [queryParams]="{ status: preAscertainedStatuses?.join(','), page: 0, size: 10 }"
+      class="tasks-item"
+      [ngClass]="{ disabled: countedInformationUnits?.preAscertainedCount === 0 }"
+    >
+      <div class="task-item-number">
+        <span>{{ countedInformationUnits?.preAscertainedCount }}</span>
+      </div>
+      <span class="task-item-text" translate>views.dashBoard.preRegistration</span>
+    </a>
+    <a
+      [routerLink]="['/', routesList.unifiedProcessView]"
+      [queryParams]="{ status: ascertainedStatus, page: 0, size: 10 }"
+      class="tasks-item"
+      [ngClass]="{ disabled: countedInformationUnits?.ascertainedCount === 0 }"
+    >
+      <div class="task-item-number">
+        <span>{{ countedInformationUnits?.ascertainedCount }}</span>
+      </div>
+      <span class="task-item-text" translate>views.dashBoard.detailsRecording</span>
+    </a>
+    <a
+      [routerLink]="['/', routesList.unifiedProcessView]"
+      [queryParams]="{ status: toBeApprovedStatus, page: 0, size: 10 }"
+      class="tasks-item"
+      [ngClass]="{ disabled: countedInformationUnits?.toBeApprovedCount === 0 }"
+    >
+      <div class="task-item-number">
+        <span>{{ countedInformationUnits?.toBeApprovedCount }}</span>
+      </div>
+      <span class="task-item-text" translate>basicEntities.release</span>
+    </a>
+    <a
+      [routerLink]="['/', routesList.bankAccounting, routesList.payInfoUnit]"
+      class="tasks-item"
+      [ngClass]="{ disabled: countedInformationUnits?.approvedCount === 0 }"
+    >
+      <div class="task-item-number">
+        <span>{{ countedInformationUnits?.approvedCount }}</span>
+      </div>
+      <span class="task-item-text" translate>navigation.payInfoUnit</span>
+    </a>
+    <a
+      [routerLink]="['/', routesList.bankAccounting, routesList.matching, routesList.notMatched]"
+      [queryParams]="{ active: 'VALUE_DATE', direction: 'desc' }"
+      class="tasks-item"
+      [ngClass]="{ disabled: countedInformationUnits?.paidCount === 0 }"
+    >
+      <div class="task-item-number">
+        <span>{{ countedInformationUnits?.paidCount }}</span>
+      </div>
+      <span class="task-item-text" translate>navigation.matching</span>
+    </a>
+  </div>
+  <hr />
+  <div class="open-invoices">
+    <h3 class="sidebar-title" translate>views.dashBoard.openPositions</h3>
+    <div class="invoice-item">
+      <h4 class="invoice-item-title" translate>views.dashBoard.demands</h4>
+      <p class="invoice-item-price">
+        {{ unpaidAmountsByBookingAccountType?.debtorsTotalAmount | localizedCurrency }}
+      </p>
     </div>
-    <hr>
-    <div class="open-invoices">
-        <h3 class="sidebar-title" translate>views.dashBoard.openPositions</h3>
-        <div class="invoice-item">
-            <h4 class="invoice-item-title" translate>views.dashBoard.demands</h4>
-            <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.debtorsTotalAmount | localizedCurrency }}</p>
-        </div>
-        <div class="invoice-item">
-            <h4 class="invoice-item-title" translate>views.dashBoard.liabilities</h4>
-            <p class="invoice-item-price">{{ unpaidAmountsByBookingAccountType?.creditorsTotalAmount | localizedCurrency }}</p>
-        </div>
+    <div class="invoice-item">
+      <h4 class="invoice-item-title" translate>views.dashBoard.liabilities</h4>
+      <p class="invoice-item-price">
+        {{ unpaidAmountsByBookingAccountType?.creditorsTotalAmount | localizedCurrency }}
+      </p>
     </div>
-    <hr>
-    <div class="banks-overview">
-        <h3 class="sidebar-title" translate>views.dashBoard.bankAccountSummary</h3>
-        <div class="overview-item">
-            <h4 class="overview-item-title" translate>views.dashBoard.totalBalance</h4>
-            <p class="overview-item-amount">{{ bankAccountsBalanceSum | localizedCurrency }}</p>
-            <button
-                *ngIf="isUserAdmin$ | async"
-                class="btn btn--primary small"
-                [disabled]="isRefreshAllConnectionsLoading$ | async"
-                (click)="refreshAllBanksConnections()"
-            >
-                <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
-                    <mat-spinner diameter="16"></mat-spinner>
-                </mat-icon>
-                {{ 'actions.refresh' | translate }}
-            </button>
-        </div>
+  </div>
+  <hr />
+  <div class="banks-overview">
+    <h3 class="sidebar-title" translate>views.dashBoard.bankAccountSummary</h3>
+    <div class="overview-item">
+      <h4 class="overview-item-title" translate>views.dashBoard.totalBalance</h4>
+      <p class="overview-item-amount">{{ bankAccountsBalanceSum | localizedCurrency }}</p>
+      <button
+        *ngIf="isUserAdmin$ | async"
+        class="btn btn--primary small"
+        [disabled]="isRefreshAllConnectionsLoading$ | async"
+        (click)="refreshAllBanksConnections()"
+      >
+        <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
+          <mat-spinner diameter="16"></mat-spinner>
+        </mat-icon>
+        {{ 'actions.refresh' | translate }}
+      </button>
     </div>
-    <hr>
+  </div>
+  <hr />
 </div>

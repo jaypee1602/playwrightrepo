@@ -7,8 +7,8 @@ import { InformationUnit, InfoUnitStatusString } from '@app/shared/models';
 import { SpeedFlowStepsComponent } from '@app/shared/components/speed-flow/speed-flow-steps/speed-flow-steps.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
-import {routesList} from "@app/shared/constants";
-import {ActivatedRoute, Router} from "@angular/router";
+import { routesList } from '@app/shared/constants';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @UntilDestroy()
 @Component({
@@ -37,7 +37,7 @@ export class SpeedFlowComponent {
 
   toExpertMode() {
     this.close();
-    const currentParams = { ...this.route.snapshot.queryParams }
+    const currentParams = { ...this.route.snapshot.queryParams };
     this.router.navigate([routesList.unifiedProcessView], {
       queryParams: {
         page: currentParams.page,

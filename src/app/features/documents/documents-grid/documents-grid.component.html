@@ -5,8 +5,8 @@
     [dataSource]="dataSource"
     matSort
     multiTemplateDataRows
-    matSortActive="{{this.sortProperty}}"
-    matSortDirection="{{this.sortDirection}}"
+    matSortActive="{{ this.sortProperty }}"
+    matSortDirection="{{ this.sortDirection }}"
     [attr.aria-label]="'views.archive.ariaLabels.docList' | translate"
   >
     <!-- Status Column -->
@@ -18,11 +18,7 @@
           </div>
           <do-button
             [class.filtering]="infoUnitsFilterValues?.status?.length"
-            [color]="
-              infoUnitsFilterValues?.status?.length
-                ? 'primary'
-                : null
-            "
+            [color]="infoUnitsFilterValues?.status?.length ? 'primary' : null"
             type="filter-alt"
             (click)="openSelect(filterSelectNames.status)"
           >
@@ -41,11 +37,10 @@
         <span class="status-img">
           <img
             src="assets/images/icons/status/{{
-              element?.refObjectId
-                | statusIconName: element?.category:element?.status
-                | async
+              element?.refObjectId | statusIconName: element?.category : element?.status | async
             }}.svg"
-            alt="Status Image">
+            alt="Status Image"
+          />
         </span>
       </td>
     </ng-container>
@@ -55,7 +50,7 @@
       <th mat-header-cell id="created" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
-            <span translate>labels.date</span>  <i class="mi-calendar"></i> - <i class="mi-calendar"></i>
+            <span translate>labels.date</span> <i class="mi-calendar"></i> - <i class="mi-calendar"></i>
           </div>
         </div>
       </th>
@@ -82,14 +77,8 @@
             <span translate>views.partner.company</span>
           </div>
           <do-button
-            [class.filtering]="
-              infoUnitsFilterValues?.partnerId?.length
-            "
-            [color]="
-              infoUnitsFilterValues?.partnerId?.length
-                ? 'primary'
-                : null
-            "
+            [class.filtering]="infoUnitsFilterValues?.partnerId?.length"
+            [color]="infoUnitsFilterValues?.partnerId?.length ? 'primary' : null"
             type="filter-alt"
             (click)="openSelect(filterSelectNames.partner)"
           >
@@ -121,11 +110,7 @@
           </div>
           <do-button
             [class.filtering]="infoUnitsFilterValues?.refObjectId?.length"
-            [color]="
-                infoUnitsFilterValues?.refObjectId?.length
-                ? 'primary'
-                : null
-            "
+            [color]="infoUnitsFilterValues?.refObjectId?.length ? 'primary' : null"
             type="filter-alt"
             (click)="openSelect(filterSelectNames.refObject)"
           >
@@ -139,8 +124,10 @@
             [filter]="true"
             [filterClass]="true"
             [selectedIds]="infoUnitsFilterValues?.refObjectId"
-            (selectRefObject)="onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.refObjectId)"
-            >
+            (selectRefObject)="
+              onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.refObjectId)
+            "
+          >
           </do-ref-object-select-container>
         </div>
       </th>
@@ -158,11 +145,7 @@
           </div>
           <do-button
             [class.filtering]="infoUnitsFilterValues?.financialAssetId?.length"
-            [color]="
-                infoUnitsFilterValues?.financialAssetId?.length
-                ? 'primary'
-                : null
-            "
+            [color]="infoUnitsFilterValues?.financialAssetId?.length ? 'primary' : null"
             type="filter-alt"
             (click)="openSelect(filterSelectNames.financialAsset)"
           >
@@ -177,8 +160,10 @@
             [multiple]="true"
             [filter]="true"
             [selectedIds]="infoUnitsFilterValues?.financialAssetId"
-            (selectFinancialAsset)="onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.financialAssetId)"
-            >
+            (selectFinancialAsset)="
+              onFilterChange(returnIdsArrayFromObjectArrays($event), filterNames.financialAssetId)
+            "
+          >
           </do-financial-assets-select>
         </div>
       </th>
@@ -207,7 +192,10 @@
       <td mat-cell *matCellDef="let infoUnit">
         <div
           class="edit-button-wrapper"
-          [ngClass]="{'cursor-not-allowed': infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED }"
+          [ngClass]="{
+            'cursor-not-allowed':
+              infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED,
+          }"
         >
           <button
             mat-icon-button
@@ -216,25 +204,14 @@
           >
             <i class="mi-edit"></i>
           </button>
-      </div>
-
+        </div>
       </td>
     </ng-container>
 
-    <tr
-      mat-header-row
-      *matHeaderRowDef="displayedColumns; sticky: true"
-    ></tr>
-    <tr
-      mat-row
-      *matRowDef="let infoUnit; columns: displayedColumns"
-      class="table-row"
-    ></tr>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+    <tr mat-row *matRowDef="let infoUnit; columns: displayedColumns" class="table-row"></tr>
   </table>
-  <div
-    class="empty-table-msg"
-    *ngIf="!dataSource?.filteredData.length"
-  >
+  <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
     <span translate>labels.noRecords</span>
   </div>
   <mat-paginator
@@ -243,6 +220,7 @@
     [pageIndex]="currentPageNumber"
     [pageSize]="pageSize"
     [length]="totalElements"
-    showFirstLastButtons>
+    showFirstLastButtons
+  >
   </mat-paginator>
 </div>

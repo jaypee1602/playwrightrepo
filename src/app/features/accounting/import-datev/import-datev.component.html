@@ -7,7 +7,8 @@
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
         [forceFloatLabel]="true"
-        (selectRefObject)="onSelectRefObject($event.id)">
+        (selectRefObject)="onSelectRefObject($event.id)"
+      >
       </do-ref-object-select-container>
     </div>
     <div class="col-sm-3">
@@ -16,7 +17,8 @@
         [mappings]="importMappings$ | async"
         [selectedValue]="selectedMapping"
         [disabled]="!selectedRefObjectId"
-        (selectMapping)="onSelectMapping($event)">
+        (selectMapping)="onSelectMapping($event)"
+      >
       </do-mapping-select>
     </div>
     <div class="col-sm-6 buttons-holder">
@@ -26,27 +28,40 @@
     </div>
   </div>
 
-  <mat-spinner *ngIf="importDataIsLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+  <mat-spinner
+    *ngIf="importDataIsLoading$ | async"
+    [diameter]="40"
+    class="centered-spinner spinner-mt"
+  ></mat-spinner>
 
   <div class="row row-mt" *ngIf="importData && selectedRefObjectId && !(importDataIsLoading$ | async)">
     <div class="col-sm-6">
       <div class="row">
         <div class="col-sm-12 table-header">
           <h5 translate>views.importDatev.accountsTitle</h5>
-          <button mat-raised-button color="primary" (click)="autoPopulate()"
-                  matTooltip="{{'views.importDatev.autoPopulateBtnTip' | translate}}">
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="autoPopulate()"
+            matTooltip="{{ 'views.importDatev.autoPopulateBtnTip' | translate }}"
+          >
             <span translate>views.importDatev.autoPopulateBtn</span>
           </button>
         </div>
         <div class="col-sm-12">
           <div [formGroup]="tablesForm" class="table-component">
-            <table mat-table formArrayName="accounts" [dataSource]="accountsDataSource"
-                   class="columns-padding-md styled-table" [attr.aria-label]="'views.importDatev.ariaLabels.accList' | translate">
+            <table
+              mat-table
+              formArrayName="accounts"
+              [dataSource]="accountsDataSource"
+              class="columns-padding-md styled-table"
+              [attr.aria-label]="'views.importDatev.ariaLabels.accList' | translate"
+            >
               <ng-container matColumnDef="externalAccountNumber">
                 <th mat-header-cell id="externalAccountNumber" *matHeaderCellDef>
                   <span translate>views.importDatev.externalNumber</span>
                 </th>
-                <td mat-cell *matCellDef="let row">{{row?.externalAccountNumber}}</td>
+                <td mat-cell *matCellDef="let row">{{ row?.externalAccountNumber }}</td>
               </ng-container>
 
               <ng-container matColumnDef="externalAccountDescription">
@@ -55,8 +70,11 @@
                 </th>
                 <td mat-cell *matCellDef="let row; let rowIndex = index" [formGroupName]="rowIndex">
                   <mat-form-field class="styled-field full-width" floatLabel="never">
-                    <input matInput formControlName="externalAccountDescription"
-                           placeholder="{{'views.importDatev.descriptionLabel' | translate}}">
+                    <input
+                      matInput
+                      formControlName="externalAccountDescription"
+                      placeholder="{{ 'views.importDatev.descriptionLabel' | translate }}"
+                    />
                   </mat-form-field>
                 </td>
               </ng-container>
@@ -72,7 +90,8 @@
                     [label]="'journalEntry.account' | translate"
                     formControlName="bookingAccountId"
                     [formGroup]="accountsFormArray.at(rowIndex)"
-                    [accounts]="allAccounts">
+                    [accounts]="allAccounts"
+                  >
                   </do-accounts-select>
                 </td>
               </ng-container>
@@ -82,15 +101,20 @@
                   <span translate>views.importDatev.internalNumber</span>
                 </th>
                 <td mat-cell *matCellDef="let row; let rowIndex = index">
-                  {{accountsFormArray.at(rowIndex).get('bookingAccountId').value | accountNumber | async}}
+                  {{ accountsFormArray.at(rowIndex).get('bookingAccountId').value | accountNumber | async }}
                 </td>
               </ng-container>
 
               <tr mat-header-row *matHeaderRowDef="accountsDisplayedColumns"></tr>
-              <tr mat-row *matRowDef="let row; columns: accountsDisplayedColumns;"></tr>
+              <tr mat-row *matRowDef="let row; columns: accountsDisplayedColumns"></tr>
             </table>
-            <div class="empty-table-msg"
-                 *ngIf="accountsDataSource?.filter && !accountsDataSource?.filteredData.length || !accountsDataSource?.data.length">
+            <div
+              class="empty-table-msg"
+              *ngIf="
+                (accountsDataSource?.filter && !accountsDataSource?.filteredData.length) ||
+                !accountsDataSource?.data.length
+              "
+            >
               <span translate>labels.noRecords</span>
             </div>
           </div>
@@ -107,14 +131,19 @@
         </div>
         <div class="col-sm-12">
           <div [formGroup]="tablesForm" class="table-component">
-            <table mat-table formArrayName="costCenters1" [dataSource]="costCenters1DataSource"
-                   class="columns-padding-md styled-table" aria-label="Cost centers 1 list">
+            <table
+              mat-table
+              formArrayName="costCenters1"
+              [dataSource]="costCenters1DataSource"
+              class="columns-padding-md styled-table"
+              aria-label="Cost centers 1 list"
+            >
               <ng-container matColumnDef="externalCostCenterName">
                 <th mat-header-cell id="externalCostCenter1Name" *matHeaderCellDef>
                   <span translate>views.importDatev.externalCostName</span>
                 </th>
                 <td mat-cell *matCellDef="let row">
-                  {{row?.externalCostCenterName}}
+                  {{ row?.externalCostCenterName }}
                 </td>
               </ng-container>
 
@@ -124,8 +153,11 @@
                 </th>
                 <td mat-cell *matCellDef="let row; let rowIndex = index" [formGroupName]="rowIndex">
                   <mat-form-field class="styled-field" floatLabel="never">
-                    <input matInput formControlName="externalCostCenterDescription"
-                           placeholder="{{'views.importDatev.descriptionLabel' | translate}}">
+                    <input
+                      matInput
+                      formControlName="externalCostCenterDescription"
+                      placeholder="{{ 'views.importDatev.descriptionLabel' | translate }}"
+                    />
                   </mat-form-field>
                 </td>
               </ng-container>
@@ -139,8 +171,8 @@
                     <mat-label translate>views.importDatev.costCentersLabel</mat-label>
                     <mat-select formControlName="costCenterId">
                       <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
-                      <mat-option *ngFor="let costCenter of (costCenters1$ | async)" [value]="costCenter.id">
-                        {{costCenter.name}}
+                      <mat-option *ngFor="let costCenter of costCenters1$ | async" [value]="costCenter.id">
+                        {{ costCenter.name }}
                       </mat-option>
                     </mat-select>
                   </mat-form-field>
@@ -148,10 +180,15 @@
               </ng-container>
 
               <tr mat-header-row *matHeaderRowDef="costCenters1DisplayedColumns"></tr>
-              <tr mat-row *matRowDef="let row; columns: costCenters1DisplayedColumns;"></tr>
+              <tr mat-row *matRowDef="let row; columns: costCenters1DisplayedColumns"></tr>
             </table>
-            <div class="empty-table-msg"
-                 *ngIf="costCenters1DataSource?.filter && !costCenters1DataSource?.filteredData.length || !costCenters1DataSource?.data.length">
+            <div
+              class="empty-table-msg"
+              *ngIf="
+                (costCenters1DataSource?.filter && !costCenters1DataSource?.filteredData.length) ||
+                !costCenters1DataSource?.data.length
+              "
+            >
               <span translate>labels.noRecords</span>
             </div>
           </div>
@@ -163,14 +200,19 @@
         </div>
         <div class="col-sm-12">
           <div [formGroup]="tablesForm" class="table-component">
-            <table mat-table formArrayName="costCenters2" [dataSource]="costCenters2DataSource"
-                   class="columns-padding-md" aria-label="Cost centers 2 list">
+            <table
+              mat-table
+              formArrayName="costCenters2"
+              [dataSource]="costCenters2DataSource"
+              class="columns-padding-md"
+              aria-label="Cost centers 2 list"
+            >
               <ng-container matColumnDef="externalCostCenterName">
                 <th mat-header-cell id="externalCostCenter2Name" *matHeaderCellDef>
                   <span translate>views.importDatev.externalCostName</span>
                 </th>
                 <td mat-cell *matCellDef="let row">
-                  {{row?.externalCostCenterName}}
+                  {{ row?.externalCostCenterName }}
                 </td>
               </ng-container>
 
@@ -181,7 +223,7 @@
                 <td mat-cell *matCellDef="let row; let rowIndex = index" [formGroupName]="rowIndex">
                   <mat-form-field class="styled-field" floatLabel="never">
                     <mat-label translate>views.importDatev.descriptionLabel</mat-label>
-                    <input matInput formControlName="externalCostCenterDescription">
+                    <input matInput formControlName="externalCostCenterDescription" />
                   </mat-form-field>
                 </td>
               </ng-container>
@@ -195,8 +237,8 @@
                     <mat-label translate>views.importDatev.costCentersLabel</mat-label>
                     <mat-select formControlName="costCenterId">
                       <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
-                      <mat-option *ngFor="let costCenter of (costCenters2$ | async)" [value]="costCenter.id">
-                        {{costCenter.name}}
+                      <mat-option *ngFor="let costCenter of costCenters2$ | async" [value]="costCenter.id">
+                        {{ costCenter.name }}
                       </mat-option>
                     </mat-select>
                   </mat-form-field>
@@ -204,10 +246,15 @@
               </ng-container>
 
               <tr mat-header-row *matHeaderRowDef="costCenters2DisplayedColumns"></tr>
-              <tr mat-row *matRowDef="let row; columns: costCenters2DisplayedColumns;"></tr>
+              <tr mat-row *matRowDef="let row; columns: costCenters2DisplayedColumns"></tr>
             </table>
-            <div class="empty-table-msg"
-                 *ngIf="costCenters2DataSource?.filter && !costCenters2DataSource?.filteredData.length || !costCenters2DataSource?.data.length">
+            <div
+              class="empty-table-msg"
+              *ngIf="
+                (costCenters2DataSource?.filter && !costCenters2DataSource?.filteredData.length) ||
+                !costCenters2DataSource?.data.length
+              "
+            >
               <span translate>labels.noRecords</span>
             </div>
           </div>
@@ -216,17 +263,24 @@
     </div>
     <div class="col-sm-12">
       <div class="bottom-button text-center">
-        <button mat-raised-button
-                color="primary"
-                (click)="create()"
-                [disabled]="tablesForm.invalid || (importDataIsCreating$ | async)">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="create()"
+          [disabled]="tablesForm.invalid || (importDataIsCreating$ | async)"
+        >
           <span translate>views.importDatev.createBtn</span>
         </button>
       </div>
     </div>
   </div>
 
-  <div class="row row-mt" *ngIf="selectedRefObjectId && !(importMappingsIsLoading$ | async) && !(importContainersIsLoading$ | async)">
+  <div
+    class="row row-mt"
+    *ngIf="
+      selectedRefObjectId && !(importMappingsIsLoading$ | async) && !(importContainersIsLoading$ | async)
+    "
+  >
     <div class="col-md-6">
       <div class="table-header">
         <h5 translate>views.importDatev.mappingsTitle</h5>
@@ -234,7 +288,8 @@
       <do-import-mappings-grid
         class="table-component"
         [mappings]="importMappings$ | async"
-        (selectMappingForDelete)="onDeleteMapping($event?.id)">
+        (selectMappingForDelete)="onDeleteMapping($event?.id)"
+      >
       </do-import-mappings-grid>
     </div>
     <div class="col-md-6">
@@ -245,10 +300,14 @@
         class="table-component"
         [containers]="importContainers$ | async"
         (selectContainerForDownload)="onDownloadContainer($event?.id)"
-        (selectContainerForDelete)="onDeleteContainer($event?.id)">
+        (selectContainerForDelete)="onDeleteContainer($event?.id)"
+      >
       </do-import-containers-grid>
     </div>
   </div>
-  <mat-spinner *ngIf="(importMappingsIsLoading$ | async) || (importContainersIsLoading$ | async)"
-               [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+  <mat-spinner
+    *ngIf="(importMappingsIsLoading$ | async) || (importContainersIsLoading$ | async)"
+    [diameter]="40"
+    class="centered-spinner spinner-mt"
+  ></mat-spinner>
 </div>

@@ -3,13 +3,13 @@
     <div class="col-sm-5" *ngIf="formGroup.controls.invoiceNumber">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>journalEntry.invoiceNumber</mat-label>
-        <input matInput formControlName="invoiceNumber">
+        <input matInput formControlName="invoiceNumber" />
       </mat-form-field>
     </div>
     <div class="col-sm-5" formGroupName="contract" *ngIf="formContract">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.contractNumber</mat-label>
-        <input matInput formControlName="contractNumber">
+        <input matInput formControlName="contractNumber" />
       </mat-form-field>
     </div>
 
@@ -18,7 +18,7 @@
         <mat-label><span translate>journalEntry.currency</span>*</mat-label>
         <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
           <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
-            {{currency.name}}
+            {{ currency.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
@@ -27,18 +27,17 @@
     <div class="col-sm-5" formGroupName="accounting">
       <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
         <mat-label>
-          {{(formContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}*
+          {{ (formContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate }}*
         </mat-label>
         <input
           matInput
           [matDatepicker]="acquisitionDatePicker"
           placeholder="tt.mm.jjjj"
           (dateChange)="changeDocumentDate($event.value)"
-          formControlName="documentDate">
+          formControlName="documentDate"
+        />
         <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker
-          [startAt]="formAccounting.controls.documentDate.value"
-          #acquisitionDatePicker>
+        <mat-datepicker [startAt]="formAccounting.controls.documentDate.value" #acquisitionDatePicker>
         </mat-datepicker>
       </mat-form-field>
     </div>
@@ -47,14 +46,14 @@
   <div *ngIf="!isScheduledPaymentInstance" class="row" formGroupName="accounting">
     <div class="col-sm-4">
       <mat-form-field appearance="outline" class="styled-field full-width">
-        <mat-label translate>
-          <span translate>journalEntry.dueDate</span>*</mat-label>
+        <mat-label translate> <span translate>journalEntry.dueDate</span>*</mat-label>
         <input
           matInput
           [matDatepicker]="dueDatePicker"
           placeholder="tt.mm.jjjj"
           formControlName="dueDate"
-          (dateChange)="changeDueDate($event.value)">
+          (dateChange)="changeDueDate($event.value)"
+        />
         <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
         <mat-datepicker #dueDatePicker></mat-datepicker>
       </mat-form-field>
@@ -62,7 +61,8 @@
     <div class="col-sm-8">
       <do-month-select
         [isEmptyValue]="!!formContract"
-        [formGroup]="formAccounting.controls.preliminaryVatReturnDate">
+        [formGroup]="formAccounting.controls.preliminaryVatReturnDate"
+      >
       </do-month-select>
     </div>
   </div>
@@ -76,11 +76,10 @@
           [matDatepicker]="latestTerminationDatePicker"
           placeholder="tt.mm.jjjj"
           (dateChange)="changeTerminationDate()"
-          formControlName="latestTerminationDate">
+          formControlName="latestTerminationDate"
+        />
         <mat-datepicker-toggle matSuffix [for]="latestTerminationDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker
-          #latestTerminationDatePicker>
-        </mat-datepicker>
+        <mat-datepicker #latestTerminationDatePicker> </mat-datepicker>
       </mat-form-field>
     </div>
     <div class="col-sm-4" formGroupName="contract">
@@ -92,7 +91,8 @@
           placeholder="tt.mm.jjjj"
           [max]="setMaxResubmissionDate(formContract.controls.latestTerminationDate.value)"
           (dateChange)="resubmissionDate = $event.value"
-          formControlName="resubmissionDate">
+          formControlName="resubmissionDate"
+        />
         <mat-datepicker-toggle matSuffix [for]="resubmissionDatePicker"></mat-datepicker-toggle>
         <mat-datepicker #resubmissionDatePicker></mat-datepicker>
       </mat-form-field>
@@ -100,22 +100,20 @@
     <div class="col-sm-4">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.notes</mat-label>
-        <input matInput formControlName="notes">
+        <input matInput formControlName="notes" />
       </mat-form-field>
     </div>
   </div>
 
   <div class="row centered-row" formGroupName="accounting">
     <div class="col-sm-4">
-        <span class="fake-label">
-          {{(formContract ? 'infoUnit.contractServiceDates' : 'journalEntry.serviceDates') | translate}}
-        </span>
+      <span class="fake-label">
+        {{ (formContract ? 'infoUnit.contractServiceDates' : 'journalEntry.serviceDates') | translate }}
+      </span>
     </div>
     <div class="col-sm-4">
       <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
-        <mat-label>
-          <span translate>journalEntry.serviceDateStart</span>*
-        </mat-label>
+        <mat-label> <span translate>journalEntry.serviceDateStart</span>* </mat-label>
         <input
           matInput
           [matDatepicker]="serviceDateStartPicker"
@@ -123,7 +121,8 @@
           [min]="yearRange?.min"
           [max]="formAccounting.controls.serviceDateEnd.value || yearRange?.max"
           placeholder="tt.mm.jjjj"
-          formControlName="serviceDateStart">
+          formControlName="serviceDateStart"
+        />
         <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateStartPicker></mat-datepicker>
       </mat-form-field>
@@ -137,7 +136,8 @@
           (dateChange)="onServiceDateEndChange($event.value)"
           [min]="formAccounting.controls.serviceDateStart.value"
           placeholder="tt.mm.jjjj"
-          formControlName="serviceDateEnd">
+          formControlName="serviceDateEnd"
+        />
         <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateEndPicker></mat-datepicker>
       </mat-form-field>

@@ -25,11 +25,11 @@ export class PartnerService {
 
   partners: Partner[] = [];
 
-  partners$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  partners$ = new BehaviorSubject<Partner[]>([]);
 
-  debtors$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  debtors$ = new BehaviorSubject<Partner[]>([]);
 
-  creditors$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  creditors$ = new BehaviorSubject<Partner[]>([]);
 
   constructor(
     private utilsService: UtilsService,

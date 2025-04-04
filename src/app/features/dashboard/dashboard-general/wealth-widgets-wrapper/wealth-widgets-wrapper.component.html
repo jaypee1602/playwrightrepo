@@ -12,7 +12,7 @@
     *ngFor="let wealthWidget of wealthWidgets; let i = index"
     [id]="'widget-' + wealthWidget.unit.id"
     class="widget-wrapper"
-    [ngClass]="{'wiggle': isEditMode}"
+    [ngClass]="{ wiggle: isEditMode }"
     dndEffectAllowed="move"
     [dndDraggable]="wealthWidget"
     [dndDisableDragIf]="!isEditMode"

@@ -13,7 +13,7 @@ import {
   providedIn: 'root',
 })
 export class JournalEntryExportService {
-  exportContainers$: BehaviorSubject<JournalEntryExportContainer[]> = new BehaviorSubject(null);
+  exportContainers$ = new BehaviorSubject<JournalEntryExportContainer[]>(null);
 
   isLoading$: Observable<boolean> = null;
 

@@ -419,9 +419,9 @@ finanzas y contabilidad inmediatamente.`,
 
       structureWidgetTooltip: {
         EBIT: 'El EBIT es el beneficio de una empresa sin impuestos ni intereses.',
-        // eslint-disable-next-line max-len
+
         GROSS_PROFIT: `El beneficio bruto indica el importe de los ingresos de explotación totales menos el consumo de materiales o mercancías. Muestra qué parte del rendimiento total de explotación queda para cubrir los costes de explotación por encima del consumo de materiales/bienes.`,
-        // eslint-disable-next-line max-len
+
         OTHER_PRIVATE_CONSUMPTION_EXPENDITURE: `Gastos incluidos: transporte, alimentación, equipamiento, ropa, higiene y salud, correos y telecomunicaciones, educación, viajes, deporte y ocio, animales de compañía`,
       },
       chartWidget: {
@@ -1259,7 +1259,6 @@ Los cambios solo se pueden guardar si el importe total sigue siendo el mismo`,
     yes: 'Sí',
     no: 'No',
     noBanksText:
-      // eslint-disable-next-line max-len
       'A Aún no se han asignado cuentas bancarias a esta unidad. Importe ahora sus cuentas bancarias para esta unidad o asigne a la unidad los datos bancarios ya importados.',
     importNewBanksText: `Importa ahora tus cuentas bancarias para esta entidad
       o asigna conexiones bancarias ya importadas a la entidad.`,

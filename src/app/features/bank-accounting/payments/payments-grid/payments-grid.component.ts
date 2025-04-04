@@ -45,7 +45,7 @@ export class PaymentsGridComponent implements OnChanges {
 
   filterNames = FilterNames;
 
-  openChanges: Subject<string> = new Subject();
+  openChanges = new Subject<string>();
 
   filterValues = {
     [FilterNames.refObjectId]: [],

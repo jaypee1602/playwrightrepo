@@ -39,7 +39,7 @@ export class FileUploadContainer {
     }
   }
 
-  private openUploadDialog(): void {
+  protected openUploadDialog(): void {
     if (this.disabled) {
       return;
     }

@@ -2,16 +2,12 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UtilsService } from '@app/shared/services/local';
 import { TranslateService } from '@ngx-translate/core';
 
-interface Quota {
-  [yearMonth: string]: number;
-}
-interface QuotaItems {
-  [year: string]: QuotaItem;
-}
+type Quota = Record<string, number>;
+type QuotaItems = Record<string, QuotaItem>;
 interface QuotaItem {
   year: number;
   yearQuota: string | number;
-  monthsQuota: { [key: string]: number };
+  monthsQuota: Record<string, number>;
 }
 
 @Component({
@@ -77,8 +73,8 @@ export class UnitQuotasComponent {
     };
   }
 
-  private setQuotas(quotas: { [date: string]: number }) {
-    const obj: { [year: string]: QuotaItem } = {};
+  private setQuotas(quotas: Record<string, number>) {
+    const obj: Record<string, QuotaItem> = {};
     // Group quotas into ngModel structure
     Object.entries(quotas).forEach(([date, quota]) => {
       const [year, month] = date.split('-');

@@ -3,7 +3,12 @@
 </div>
 
 <div *ngIf="!(infoUnitLoadingState$ | async)" class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!informationUnits?.length && !(isLoading$ | async) && !(isInfoUnitUpdating$ | async) && !isFiltered">
+  <div
+    class="col-sm-12 column"
+    *ngIf="
+      !informationUnits?.length && !(isLoading$ | async) && !(isInfoUnitUpdating$ | async) && !isFiltered
+    "
+  >
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
@@ -11,9 +16,7 @@
         </ng-container>
         <ng-template #uploadText>
           <span translate>infoUnit.uploadText</span>
-          <do-file-upload-container
-            [hasDropzone]="true"
-          ></do-file-upload-container>
+          <do-file-upload-container [hasDropzone]="true"></do-file-upload-container>
         </ng-template>
       </div>
     </div>
@@ -21,13 +24,14 @@
 
   <div class="col-lg-12 col-xl-6 column">
     <div class="column-head">
-      @if(selectedInfoUnit?.fileData?.originalFileName) {
+      @if (selectedInfoUnit?.fileData?.originalFileName) {
         <h1 class="nav-title">
           <button
             mat-icon-button
             color="primary"
             (click)="togglePreviewMode()"
-            *ngIf="!showGrid && selectedInfoUnit">
+            *ngIf="!showGrid && selectedInfoUnit"
+          >
             <i class="mi-arrow-left"></i>
           </button>
           <span [title]="selectedInfoUnit?.fileData?.originalFileName">
@@ -71,10 +75,7 @@
         <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
         <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
         <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
-        <do-button
-          class="delete-info-units-btn"
-          type="delete"
-          (click)="deleteInfoUnits([selectedInfoUnit])">
+        <do-button class="delete-info-units-btn" type="delete" (click)="deleteInfoUnits([selectedInfoUnit])">
         </do-button>
       </div>
     </div>
@@ -93,7 +94,8 @@
         (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts$ | async"
         (infoUnitWasShared)="handleInfoUnitWasShared()"
-        (postApprovePaginate)="handlePostApprovePaginate($event)">
+        (postApprovePaginate)="handlePostApprovePaginate($event)"
+      >
       </do-workflow>
 
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">

@@ -2,43 +2,37 @@
   <div class="row">
     <div class="col-sm-6" *ngIf="cashBooks && cashBooks.length">
       <mat-form-field class="styled-field full-width" appearance="outline">
-        <mat-label translate>
-          basicEntities.cashbooks
-        </mat-label>
+        <mat-label translate> basicEntities.cashbooks </mat-label>
         <mat-select (selectionChange)="selectCashBook.emit($event.value)" formControlName="cashBookId">
           <mat-option *ngFor="let cashBook of cashBooks" [value]="cashBook.id">
-            {{cashBook.name}}
+            {{ cashBook.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="styled-field full-width" appearance="outline">
-        <mat-label translate>
-          journalEntry.bookingText
-        </mat-label>
-        <input matInput formControlName="bookingText">
+        <mat-label translate> journalEntry.bookingText </mat-label>
+        <input matInput formControlName="bookingText" />
       </mat-form-field>
     </div>
     <div class="col-sm-3">
       <do-number-input
         class="styled-field full-width"
-        label="{{'journalEntry.amount' | translate}}"
+        label="{{ 'journalEntry.amount' | translate }}"
         [decimal]="true"
         [allowNegativeNumbers]="true"
-        formControlName="amount">
+        formControlName="amount"
+      >
       </do-number-input>
     </div>
     <div class="col-sm-3">
       <mat-form-field class="styled-field full-width" appearance="outline">
-        <mat-label translate>
-          labels.date
-        </mat-label>
-        <input matInput [matDatepicker]="datePicker" placeholder="tt.mm.jjjj" formControlName="valueDate">
+        <mat-label translate> labels.date </mat-label>
+        <input matInput [matDatepicker]="datePicker" placeholder="tt.mm.jjjj" formControlName="valueDate" />
         <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
       </mat-form-field>
     </div>
   </div>
 </div>
-

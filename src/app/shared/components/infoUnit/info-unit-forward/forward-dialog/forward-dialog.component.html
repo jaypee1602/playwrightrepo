@@ -6,19 +6,22 @@
   <do-users-select-container
     class="in-dialog"
     appearance="outline"
-    title="{{'views.user.user' | translate}}"
+    title="{{ 'views.user.user' | translate }}"
     [multiple]="true"
     [selectedUserIds]="selectedProcessingUserIds"
-    (selectUsers)="onSelectUsers($event)">
+    (selectUsers)="onSelectUsers($event)"
+  >
   </do-users-select-container>
   <div class="forward-form">
-    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">
+      {{ myUser$ | async | userInitials }}
+    </div>
     <do-textarea-field
-      title="{{'views.dialogues.annotation' | translate}}"
-      (commentChange)="onCommentChange($event.target.value)">
+      title="{{ 'views.dialogues.annotation' | translate }}"
+      (commentChange)="onCommentChange($event.target.value)"
+    >
     </do-textarea-field>
   </div>
-
 </div>
 <div mat-dialog-actions>
   <teal-button
@@ -26,14 +29,16 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'actions.cancel' | translate">
+    [text]="'actions.cancel' | translate"
+  >
   </teal-button>
   <teal-button
     type="button"
     size="medium"
     buttonClass="primary"
     [disabled]="!commentText"
-    [text]="'infoUnit.forward' | translate "
-    (buttonClickHandler)="onSave()">
+    [text]="'infoUnit.forward' | translate"
+    (buttonClickHandler)="onSave()"
+  >
   </teal-button>
 </div>

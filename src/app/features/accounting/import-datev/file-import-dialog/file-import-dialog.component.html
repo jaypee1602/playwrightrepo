@@ -3,8 +3,7 @@
     {{ 'views.importDatev.importFile' | translate }}
   </h3>
 
-  <do-upload-zone class="file-import-upload-zone" accept=".csv"
-  (changeFiles)="onSelectFiles($event)">
+  <do-upload-zone class="file-import-upload-zone" accept=".csv" (changeFiles)="onSelectFiles($event)">
     {{ 'views.importDatev.importFileSupportedFormats' | translate }}
   </do-upload-zone>
 
@@ -50,11 +49,7 @@
     </div>
 
     <div class="file-import-actions">
-      <button
-        type="button"
-        class="btn btn--secondary"
-        (click)="closeModal()"
-        >
+      <button type="button" class="btn btn--secondary" (click)="closeModal()">
         {{ 'actions.cancel' | translate }}
       </button>
 
@@ -63,10 +58,9 @@
         class="btn btn--primary submit-button"
         [disabled]="mappingInputForm?.invalid || !files?.length"
         (click)="process()"
-        >
+      >
         {{ 'views.importDatev.importFile' | translate }}
       </button>
     </div>
-
   </form>
 </div>

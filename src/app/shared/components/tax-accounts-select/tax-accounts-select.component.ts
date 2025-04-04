@@ -31,7 +31,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   @Input() formControlName: string;
 
-  @Input() hasScheduledPaymentInstances: boolean = false;
+  @Input() hasScheduledPaymentInstances = false;
 
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;

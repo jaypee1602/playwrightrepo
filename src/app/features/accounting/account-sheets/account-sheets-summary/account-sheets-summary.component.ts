@@ -9,109 +9,105 @@ import { numberParameter, stringParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
-    selector: 'do-account-sheets-summary',
-    templateUrl: './account-sheets-summary.component.html',
-    styleUrls: ['./account-sheets-summary.component.scss']
+  selector: 'do-account-sheets-summary',
+  templateUrl: './account-sheets-summary.component.html',
+  styleUrls: ['./account-sheets-summary.component.scss'],
 })
 export class AccountSheetsSummaryComponent implements OnInit {
+  hasSummaryError$ = new BehaviorSubject<boolean>(false);
+  summary$ = new BehaviorSubject<AccountSheetSummery>(null);
+  loadingSummary$ = new BehaviorSubject<boolean>(false);
 
-    hasSummaryError$ = new BehaviorSubject<boolean>(false);
-    summary$ = new BehaviorSubject<AccountSheetSummery>(null);
-    loadingSummary$ = new BehaviorSubject<boolean>(false);
+  constructor(
+    private queryParameter: QueryParameterService<AccountSheetSummeryParams>,
+    private service: AccountSheetsService,
+  ) {}
 
-    constructor(
-        private queryParameter: QueryParameterService<AccountSheetSummeryParams>,
-        private service: AccountSheetsService,
-    ) { }
-
-    ngOnInit(): void {
-        this.queryParameter
-            .listen('unitId', 'accountNumber', 'orderBy', 'year', 'month')
-            .pipe(
-                untilDestroyed(this),
-                distinctUntilChanged(),
-                tap(() => this.loadingSummary$.next(true)), // always set loading to true
-                tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
-                map((params) => {
-                    const unitId = numberParameter(params.unitId);
-                    const accountNumber = numberParameter(params.accountNumber);
-                    const year = numberParameter(params.year, defaultParams.year);
-                    const month = numberParameter(params.month, defaultParams.month);
-                    const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-                    return { unitId, accountNumber, year, month, orderBy };
-                }),
-                mergeMap(({ unitId, accountNumber, year, month, orderBy }) => {
-                    
-                    // only fetch data if unit and sheet are set
-                    const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
-                    if (paramtersMissing) {
-                        return of({
-                            paramtersMissing: true,
-                            hasError: false,
-                        });
-                    }
-
-                    const fetchParams = {
-                        unitId,
-                        accountNumber,
-                        orderBy,
-                        year,
-                        month,
-                    } as AccountSheetSummeryParams;
-
-                    return this.service.fetchSummery(fetchParams)
-                }),
-                catchError(() => {
-                    return of({
-                        hasError: true,
-                    })
-                }),
-            )
-            .subscribe(({ data, hasError }) => {
-                this.hasSummaryError$.next(hasError ?? false);
-
-                if (data?.accountingSheetHead) {
-                    this.summary$.next({
-                        total: data.accountingSheetHead.total ?? 0,
-                        credit: data.accountingSheetHead.credit ?? 0,
-                        debit: data.accountingSheetHead.debit ?? 0,
-                        openingBalance: data.accountingSheetHead.openingBalance ?? 0,
-                    });
-                } else {
-                    this.summary$.next(null);
-                }
-
-                this.loadingSummary$.next(false);
+  ngOnInit(): void {
+    this.queryParameter
+      .listen('unitId', 'accountNumber', 'orderBy', 'year', 'month')
+      .pipe(
+        untilDestroyed(this),
+        distinctUntilChanged(),
+        tap(() => this.loadingSummary$.next(true)), // always set loading to true
+        tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
+        map((params) => {
+          const unitId = numberParameter(params.unitId);
+          const accountNumber = numberParameter(params.accountNumber);
+          const year = numberParameter(params.year, defaultParams.year);
+          const month = numberParameter(params.month, defaultParams.month);
+          const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+          return { unitId, accountNumber, year, month, orderBy };
+        }),
+        mergeMap(({ unitId, accountNumber, year, month, orderBy }) => {
+          // only fetch data if unit and sheet are set
+          const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+          if (paramtersMissing) {
+            return of({
+              paramtersMissing: true,
+              hasError: false,
             });
-    }
+          }
 
-    summaryTotal$ = this.summary$.pipe(
-        untilDestroyed(this),
-        map((summary) => {
-            return summary?.total ?? 0;
-        })
-    );
+          const fetchParams = {
+            unitId,
+            accountNumber,
+            orderBy,
+            year,
+            month,
+          } as AccountSheetSummeryParams;
 
-    summaryCredit$ = this.summary$.pipe(
-        untilDestroyed(this),
-        map((summary) => {
-            return summary?.credit ?? 0;
-        })
-    );
+          return this.service.fetchSummery(fetchParams);
+        }),
+        catchError(() => {
+          return of({
+            hasError: true,
+          });
+        }),
+      )
+      .subscribe(({ data, hasError }) => {
+        this.hasSummaryError$.next(hasError ?? false);
 
-    summaryDedit$ = this.summary$.pipe(
-        untilDestroyed(this),
-        map((summary) => {
-            return summary?.debit ?? 0;
-        })
-    );
+        if (data?.accountingSheetHead) {
+          this.summary$.next({
+            total: data.accountingSheetHead.total ?? 0,
+            credit: data.accountingSheetHead.credit ?? 0,
+            debit: data.accountingSheetHead.debit ?? 0,
+            openingBalance: data.accountingSheetHead.openingBalance ?? 0,
+          });
+        } else {
+          this.summary$.next(null);
+        }
 
-    summaryOpeningBalance$ = this.summary$.pipe(
-        untilDestroyed(this),
-        map((summary) => {
-            return summary?.openingBalance ?? 0;
-        })
-    );
+        this.loadingSummary$.next(false);
+      });
+  }
 
+  summaryTotal$ = this.summary$.pipe(
+    untilDestroyed(this),
+    map((summary) => {
+      return summary?.total ?? 0;
+    }),
+  );
 
+  summaryCredit$ = this.summary$.pipe(
+    untilDestroyed(this),
+    map((summary) => {
+      return summary?.credit ?? 0;
+    }),
+  );
+
+  summaryDedit$ = this.summary$.pipe(
+    untilDestroyed(this),
+    map((summary) => {
+      return summary?.debit ?? 0;
+    }),
+  );
+
+  summaryOpeningBalance$ = this.summary$.pipe(
+    untilDestroyed(this),
+    map((summary) => {
+      return summary?.openingBalance ?? 0;
+    }),
+  );
 }

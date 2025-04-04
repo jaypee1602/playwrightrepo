@@ -28,7 +28,6 @@ export class BookingInformationComponent extends ReactiveFormComponent implement
 
   @Input() public isEditJornalEntries: boolean;
 
-  // eslint-disable-next-line @typescript-eslint/no-useless-constructor
   constructor(formBuilder: FormBuilder) {
     super(formBuilder);
   }

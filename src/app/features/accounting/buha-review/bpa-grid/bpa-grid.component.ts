@@ -58,7 +58,7 @@ export class BpaGridComponent {
         if (bpaCategory.accountDetails?.length) {
           this.namesColumn[index].allAccounts.push(...bpaCategory.accountDetails);
         }
-        // eslint-disable-next-line no-param-reassign
+
         bpaCategory.allAccounts = this.namesColumn[index].allAccounts;
       });
     });

@@ -1,4 +1,10 @@
-<teal-side-sheet class="pay-info-unit" [isOpen]="true" [sideSheetWidth]="25" [sideSheetMinWidth]="320" sideMode="side">
+<teal-side-sheet
+  class="pay-info-unit"
+  [isOpen]="true"
+  [sideSheetWidth]="25"
+  [sideSheetMinWidth]="320"
+  sideMode="side"
+>
   <ng-container class="teal-content">
     <div class="column-head column-head-md">
       <h4 translate>views.payInfoUnit.title</h4>
@@ -86,11 +92,11 @@
           <span translate>views.payInfoUnit.addBank</span>
         </button>
 
-
         <div class="divider"></div>
-        <p class="desc" translate *ngIf="selectedPartner.length">views.payInfoUnit.partnerIbanCards.receipt</p>
-        <do-partner-card  *ngFor="let partner of selectedPartner"
-                         [partner]="partner"></do-partner-card>
+        <p class="desc" translate *ngIf="selectedPartner.length">
+          views.payInfoUnit.partnerIbanCards.receipt
+        </p>
+        <do-partner-card *ngFor="let partner of selectedPartner" [partner]="partner"></do-partner-card>
 
         <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
           <h1><spam translate>labels.purpose</spam>:</h1>
@@ -106,25 +112,27 @@
     <div class="total">
       <div class="total-title" *ngIf="totalDueAmount">
         <p translate>journalEntry.total<span>:</span></p>
-        <p>{{ totalDueAmount | localizedCurrency : selectedPaymentInstances[0]?.currency }}</p>
+        <p>{{ totalDueAmount | localizedCurrency: selectedPaymentInstances[0]?.currency }}</p>
       </div>
 
       <div class="total-action">
-      <button
-        *ngIf="bankAccounts.length"
-        mat-raised-button
-        color="primary"
-        class="primary-btn_spinner"
-        [disabled]="
-          !(selectedBankAccount?.balance !== null && totalDueAmount) || isLoadingBankData || !allPartnerHasIBAN()
-        "
-        (click)="pay()"
-      >
-        <mat-icon *ngIf="isLoadingPaymentProcess$ | async">
-          <mat-spinner diameter="20"></mat-spinner>
-        </mat-icon>
-        {{ 'actions.transfer' | translate }}
-      </button>
+        <button
+          *ngIf="bankAccounts.length"
+          mat-raised-button
+          color="primary"
+          class="primary-btn_spinner"
+          [disabled]="
+            !(selectedBankAccount?.balance !== null && totalDueAmount) ||
+            isLoadingBankData ||
+            !allPartnerHasIBAN()
+          "
+          (click)="pay()"
+        >
+          <mat-icon *ngIf="isLoadingPaymentProcess$ | async">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-icon>
+          {{ 'actions.transfer' | translate }}
+        </button>
       </div>
     </div>
   </ng-container>

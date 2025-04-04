@@ -11,7 +11,7 @@ import { WidgetNotificationComponent } from '@app/shared/components/notification
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { Observable, Subject } from 'rxjs';
 import { LocalStoreService } from './local-store.service';
-import { DoNotification } from "@app/shared/models";
+import { DoNotification } from '@app/shared/models';
 
 @Injectable({
   providedIn: 'root',
@@ -34,9 +34,9 @@ export class NotificationService {
 
   doNotification(notification: DoNotification) {
     this.notificationsSource.next(notification);
-      setTimeout(() => {
-        this.clearNotification();
-      }, notification.duration || 3000);
+    setTimeout(() => {
+      this.clearNotification();
+    }, notification.duration || 3000);
   }
 
   clearNotification() {

@@ -1,8 +1,22 @@
 module.exports = {
-  trailingComma: "all",
   tabWidth: 2,
   semi: true,
   singleQuote: true,
   bracketSpacing: true,
-  printWidth: 110
+  printWidth: 110,
+
+  overrides: [
+    {
+      files: '*.html',
+      options: {
+        parser: 'html',
+      },
+    },
+    {
+      files: '*.component.html',
+      options: {
+        parser: 'angular',
+      },
+    },
+  ],
 };

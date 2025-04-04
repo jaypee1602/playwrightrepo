@@ -153,8 +153,8 @@ export class EditBookingDialogComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((costCenters) => {
         this.costCenters = costCenters;
-        this.costCenters1 = costCenters.filter(item => item.isCostCenter1)
-        this.costCenters2 = costCenters.filter(item => !item.isCostCenter1)
+        this.costCenters1 = costCenters.filter((item) => item.isCostCenter1);
+        this.costCenters2 = costCenters.filter((item) => !item.isCostCenter1);
       });
 
     const { refObjectId } = this.editBookingDialogData;

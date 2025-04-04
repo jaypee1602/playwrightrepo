@@ -102,7 +102,6 @@ export class DetailsRegistrationDatesComponent
     this.formContract.controls.resubmissionDate.patchValue(null);
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   public setMaxResubmissionDate(date): Date {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days

@@ -1,50 +1,62 @@
 <div *ngIf="_formGroup">
-  <mat-form-field 
-    [appearance]="appearance" 
-    class="styled-field full-width" 
-    [floatLabel]="floatLabel" 
+  <mat-form-field
+    [appearance]="appearance"
+    class="styled-field full-width"
+    [floatLabel]="floatLabel"
     (click)="onInputClick()"
-    (onKeyDown)="onInputClick()">
-    <mat-label *ngIf="appearance !== 'legacy' ">{{ label }}</mat-label>
+    (onKeyDown)="onInputClick()"
+  >
+    <mat-label *ngIf="appearance !== 'legacy'">{{ label }}</mat-label>
     <input
       class="accounts-input"
       matInput
       type="text"
       autocomplete="off"
-      placeholder="{{(placeholder || 'actions.pickOne') | translate}}"
+      placeholder="{{ placeholder || 'actions.pickOne' | translate }}"
       [disabled]="disabled || isDisabled"
       [(ngModel)]="searchString"
       [errorStateMatcher]="errorMatcher"
       (ngModelChange)="filter()"
       [required]="required"
       (blur)="onTouched()"
-      [matAutocomplete]="auto">
+      [matAutocomplete]="auto"
+    />
     <mat-autocomplete
       class="account-panel"
       [displayWith]="displayFn"
       panelWidth="30"
       (optionSelected)="onSelectAccount($event.option.value)"
       (opened)="openedAutocomplete()"
-      #auto="matAutocomplete">
+      #auto="matAutocomplete"
+    >
       <ng-container *ngIf="areAccountsGrouped; else notGrouped">
-        <mat-optgroup *ngFor="let group of groupedAccounts$ | async" [label]="group.category" class="opt-group"
-                      [ngClass]="{'opened': !group.$collapsed}" (click)="group.$collapsed = !group.$collapsed">
+        <mat-optgroup
+          *ngFor="let group of groupedAccounts$ | async"
+          [label]="group.category"
+          class="opt-group"
+          [ngClass]="{ opened: !group.$collapsed }"
+          (click)="group.$collapsed = !group.$collapsed"
+        >
           <mat-option *ngFor="let account of group.accounts" [value]="account" [hidden]="group.$collapsed">
             <div class="account-options-wrapper">
-              <div class="option-account-name">{{account.name}}</div>
-              <div class="option-account-number">{{account.number}}</div>
+              <div class="option-account-name">{{ account.name }}</div>
+              <div class="option-account-number">{{ account.number }}</div>
             </div>
           </mat-option>
         </mat-optgroup>
       </ng-container>
       <ng-template #notGrouped>
-        <cdk-virtual-scroll-viewport class="virtual-scroll-viewport"
-                                     [ngStyle]="{'height': scrollViewportHeight}"
-                                     itemSize="48" minBufferPx="300" maxBufferPx="600">
+        <cdk-virtual-scroll-viewport
+          class="virtual-scroll-viewport"
+          [ngStyle]="{ height: scrollViewportHeight }"
+          itemSize="48"
+          minBufferPx="300"
+          maxBufferPx="600"
+        >
           <mat-option *cdkVirtualFor="let account of filteredOptions$ | async" [value]="account">
             <div class="account-options-wrapper">
-              <div class="option-account-name">{{account.name}}</div>
-              <div class="option-account-number">{{account.number}}</div>
+              <div class="option-account-name">{{ account.name }}</div>
+              <div class="option-account-number">{{ account.number }}</div>
             </div>
           </mat-option>
         </cdk-virtual-scroll-viewport>

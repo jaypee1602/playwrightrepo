@@ -18,7 +18,7 @@ import { WizardStep } from '@app/shared/constants/wizard.constants';
 import { RefObject } from '@app/shared/models';
 import { LocalStoreService } from '@app/shared/services/local';
 import { BehaviorSubject } from 'rxjs';
-import { FormWizardComponent } from './form-wizard.component'; // eslint-disable-line
+import { FormWizardComponent } from './form-wizard.component';
 
 @Injectable({
   providedIn: 'root',

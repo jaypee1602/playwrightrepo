@@ -1,111 +1,117 @@
 @if (isWarningVisible()) {
-<div class="bank-notification">
-<i class="mi-warning"></i>
-  <div>
-    @if(warningItem().actionItemType === actionItemsEnum.SAVE_BANK_LOGIN) {
-      <h1>{{ 'views.payment.warnings.permissionTitle' | translate: { bankName: warningItem()?.bankName || '' } }}</h1>
-      <span translate>views.payment.warnings.permissionText</span>
-    } @else if (warningItem().actionItemType === actionItemsEnum.RENEW_BANK_LOGIN) {
-      <h1>{{ 'views.payment.warnings.expiredTitle' | translate: { bankName: warningItem()?.bankName || '' } }}</h1>
-      <span translate>views.payment.warnings.expiredText</span>
-    }
+  <div class="bank-notification">
+    <i class="mi-warning"></i>
+    <div>
+      @if (warningItem().actionItemType === actionItemsEnum.SAVE_BANK_LOGIN) {
+        <h1>
+          {{
+            'views.payment.warnings.permissionTitle' | translate: { bankName: warningItem()?.bankName || '' }
+          }}
+        </h1>
+        <span translate>views.payment.warnings.permissionText</span>
+      } @else if (warningItem().actionItemType === actionItemsEnum.RENEW_BANK_LOGIN) {
+        <h1>
+          {{ 'views.payment.warnings.expiredTitle' | translate: { bankName: warningItem()?.bankName || '' } }}
+        </h1>
+        <span translate>views.payment.warnings.expiredText</span>
+      }
+    </div>
+    <!-- TODO add loading state here -->
+    <button class="btn btn--secondary bank-login" [disabled]="isTriggerLoginLoading()" (click)="logInBank()">
+      <mat-spinner *ngIf="isTriggerLoginLoading()" diameter="20"></mat-spinner>
+      {{ 'actions.loginBank' | translate }}
+    </button>
   </div>
-  <!-- TODO add loading state here -->
-  <button class="btn btn--secondary bank-login" [disabled]="isTriggerLoginLoading()" (click)="logInBank()">
-    <mat-spinner *ngIf="isTriggerLoginLoading()" diameter="20"></mat-spinner>
-    {{ 'actions.loginBank' | translate }}
-  </button>
-</div>
 }
 <div class="payment-wrap">
-@if (bankConnections().length > 0) {
-  <div class="row full-height">
-    <div class="col-sm-12 column">
-      <div class="column-body has-table">
-        <div class="column-head flex-h-center">
-          <h4 translate>views.importBank.pageTitle</h4>
+  @if (bankConnections().length > 0) {
+    <div class="row full-height">
+      <div class="col-sm-12 column">
+        <div class="column-body has-table">
+          <div class="column-head flex-h-center">
+            <h4 translate>views.importBank.pageTitle</h4>
 
-          <button
-            class="btn btn--primary ml-3"
-            *ngIf="isUserAdmin$ | async"
-            [openModal]="true"
-            importBank
-            [importedBanksAmount]="bankConnections().length"
-            #bank="importBank"
-            [disabled]="bank?.isBankImporting"
+            <button
+              class="btn btn--primary ml-3"
+              *ngIf="isUserAdmin$ | async"
+              [openModal]="true"
+              importBank
+              [importedBanksAmount]="bankConnections().length"
+              #bank="importBank"
+              [disabled]="bank?.isBankImporting"
+            >
+              <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
+              <mat-icon *ngIf="bank?.isBankImporting">
+                <mat-spinner diameter="20"></mat-spinner>
+              </mat-icon>
+              <span translate>views.importBank.importBank</span>
+            </button>
+          </div>
+
+          <ul class="nav-bar">
+            <li
+              *ngFor="let connection of bankConnections()"
+              [ngClass]="{ active: +connection.id === selectedBankId }"
+              (click)="redirectToBank(connection.id)"
+            >
+              <span>{{ connection.bank.name }}</span>
+            </li>
+          </ul>
+          <do-payments-grid
+            #gridComponent
+            [bankConnections]="bankConnections()"
+            [refObjects]="refObjects()"
+            [selectedBankId]="selectedBankId"
+            [selectedBankConnection]="selectedBankConnection"
+            [isUserAdmin$]="isUserAdmin$"
           >
-            <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
-            <mat-icon *ngIf="bank?.isBankImporting">
-              <mat-spinner diameter="20"></mat-spinner>
-            </mat-icon>
-            <span translate>views.importBank.importBank</span>
-          </button>
+          </do-payments-grid>
         </div>
-
-        <ul class="nav-bar">
-          <li
-            *ngFor="let connection of bankConnections()"
-            [ngClass]="{ active: +connection.id === selectedBankId }"
-            (click)="redirectToBank(connection.id)"
-          >
-            <span>{{ connection.bank.name }}</span>
-          </li>
-        </ul>
-        <do-payments-grid
-          #gridComponent
-          [bankConnections]="bankConnections()"
-          [refObjects]="refObjects()"
-          [selectedBankId]="selectedBankId"
-          [selectedBankConnection]="selectedBankConnection"
-          [isUserAdmin$]="isUserAdmin$"
-        >
-        </do-payments-grid>
       </div>
     </div>
-  </div>
-  <div class="actions-bottom" *ngIf="gridComponent?.tableForm?.dirty">
-    <span translate>views.payment.confirmOnSave</span>
-    <button class="btn btn--secondary ml-3" (click)="this.gridComponent.resetForm()">
-      {{ 'actions.cancel' | translate }}
-    </button>
-
-    <teal-button
-      class="mr-3"
-      type="button"
-      size="medium"
-      buttonClass="primary"
-      [text]="'actions.save' | translate"
-      (buttonClickHandler)="gridComponent.isUnitChanged ? warningBeforeSave() : saveBankAccounts()"
-    >
-    </teal-button>
-  </div>
-} @else {
-  @if (isLoading === false) {
-    <div class="empty-container">
-      <img ngSrc="assets/images/bank-import/empty-banks.png" alt="empty" height="330" width="364" />
-      <p translate>views.payment.emptyPageTitle</p>
-      <pre [innerHTML]="'views.payment.emptyPageDescription' | translate"></pre>
-
-      <button
-        class="btn btn--primary ml-3"
-        *ngIf="isUserAdmin$ | async"
-        [openModal]="true"
-        importBank
-        [importedBanksAmount]="bankConnections().length"
-        #bank="importBank"
-        [disabled]="bank?.isBankImporting"
-      >
-        <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
-        <mat-icon *ngIf="bank?.isBankImporting">
-          <mat-spinner diameter="20"></mat-spinner>
-        </mat-icon>
-        <span translate>views.importBank.importBank</span>
+    <div class="actions-bottom" *ngIf="gridComponent?.tableForm?.dirty">
+      <span translate>views.payment.confirmOnSave</span>
+      <button class="btn btn--secondary ml-3" (click)="this.gridComponent.resetForm()">
+        {{ 'actions.cancel' | translate }}
       </button>
+
+      <teal-button
+        class="mr-3"
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'actions.save' | translate"
+        (buttonClickHandler)="gridComponent.isUnitChanged ? warningBeforeSave() : saveBankAccounts()"
+      >
+      </teal-button>
     </div>
   } @else {
-  <div class="loader-wrapper">
-  <mat-spinner [diameter]="40"></mat-spinner>
-</div>
+    @if (isLoading === false) {
+      <div class="empty-container">
+        <img ngSrc="assets/images/bank-import/empty-banks.png" alt="empty" height="330" width="364" />
+        <p translate>views.payment.emptyPageTitle</p>
+        <pre [innerHTML]="'views.payment.emptyPageDescription' | translate"></pre>
+
+        <button
+          class="btn btn--primary ml-3"
+          *ngIf="isUserAdmin$ | async"
+          [openModal]="true"
+          importBank
+          [importedBanksAmount]="bankConnections().length"
+          #bank="importBank"
+          [disabled]="bank?.isBankImporting"
+        >
+          <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
+          <mat-icon *ngIf="bank?.isBankImporting">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-icon>
+          <span translate>views.importBank.importBank</span>
+        </button>
+      </div>
+    } @else {
+      <div class="loader-wrapper">
+        <mat-spinner [diameter]="40"></mat-spinner>
+      </div>
+    }
   }
-}
 </div>

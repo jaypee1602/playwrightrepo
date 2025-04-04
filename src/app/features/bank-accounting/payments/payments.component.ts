@@ -35,9 +35,7 @@ export interface PartialPaymentAccount {
   name?: string;
 }
 
-interface PaymentsEntity {
-  [id: number]: PartialPaymentAccount;
-}
+type PaymentsEntity = Record<number, PartialPaymentAccount>;
 
 interface CustomEvent {
   returnValue: string;
@@ -136,7 +134,7 @@ export class PaymentsComponent {
     if (this.paymentsForSave.length) {
       $event.preventDefault();
       // for legacy browsers that supports customized message
-      // eslint-disable-next-line no-param-reassign
+
       $event.returnValue = this.translateService.instant('views.payment.unloadMessage');
     }
     return $event;

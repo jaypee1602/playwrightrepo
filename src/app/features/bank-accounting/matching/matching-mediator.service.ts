@@ -10,7 +10,7 @@ export interface SelectedRefObject extends RefObject {
   providedIn: 'root',
 })
 export class MatchingMediatorService {
-  public clearSelection$: Subject<void> = new Subject();
+  public clearSelection$ = new Subject<void>();
 
   public selectedRefObject: SelectedRefObject;
 

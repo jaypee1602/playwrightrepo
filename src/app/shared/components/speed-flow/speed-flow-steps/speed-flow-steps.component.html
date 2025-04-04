@@ -15,16 +15,15 @@
   <!-- change icon for completed step-->
   <ng-template matStepperIcon="done" let-index="index">
     @if (index < 4) {
-      {{index + 1}}
+      {{ index + 1 }}
     } @else {
       <mat-icon *ngIf="index === 4">check</mat-icon>
     }
   </ng-template>
 
-
   <form [formGroup]="formGroup">
-  <!--step 1 UNIT-->
-  <mat-step #step1 [completed]="data?.selectedUnit?.refObjectId">
+    <!--step 1 UNIT-->
+    <mat-step #step1 [completed]="data?.selectedUnit?.refObjectId">
       <ng-template matStepLabel>
         @if (stepper.selected === step1) {
           <h1 class="step-header" translate>views.speedFlow.assignedDocument</h1>
@@ -67,145 +66,153 @@
       </mat-form-field>
 
       <div *ngIf="formGroup.get('refObjectId').dirty || formGroup.get('financialAsset').dirty">
-        <button class="btn btn--primary small-border-radius ng18-button"
-                (click)="updateUnitInfo(step1)">
+        <button class="btn btn--primary small-border-radius ng18-button" (click)="updateUnitInfo(step1)">
           <span translate>actions.continue</span>
         </button>
       </div>
-  </mat-step>
+    </mat-step>
 
-  <!--step 2. Partner-->
-  <mat-step #step2  [completed]="data?.selectedUnit?.partnerId">
-    <ng-template matStepLabel>
-      @if (stepper.selected === step2) {
-        <h1 class="step-header" translate>basicEntities.partner</h1>
-      }
-      @if (step2.completed && stepper.selected !== step2) {
-        <h2 class="step-header-label" translate>basicEntities.partner</h2>
-        <span class="step-header-value">
-          {{ selectedPartner?.company || selectedPartner?.name }}
-        </span>
-      }
-    </ng-template>
-    <p class="step-description step2-desc" translate>views.speedFlow.step2Description</p>
-    <do-partners-select-container
-      #partnerSelect
-      class="partner-select"
-      appearance="outline"
-      [requiresValidation]="true"
-      [isEmptyValue]="true"
-      [addNew]="true"
-      [partnerType]="isDebtor ? partnerType.debtor : partnerType.creditor"
-      [selectedId]="selectedPartnerId"
-      (selectPartnerObj)="setPartner($event)"
-      (addNewPartner)="openPartnerModal()"
-    >
-    </do-partners-select-container>
+    <!--step 2. Partner-->
+    <mat-step #step2 [completed]="data?.selectedUnit?.partnerId">
+      <ng-template matStepLabel>
+        @if (stepper.selected === step2) {
+          <h1 class="step-header" translate>basicEntities.partner</h1>
+        }
+        @if (step2.completed && stepper.selected !== step2) {
+          <h2 class="step-header-label" translate>basicEntities.partner</h2>
+          <span class="step-header-value">
+            {{ selectedPartner?.company || selectedPartner?.name }}
+          </span>
+        }
+      </ng-template>
+      <p class="step-description step2-desc" translate>views.speedFlow.step2Description</p>
+      <do-partners-select-container
+        #partnerSelect
+        class="partner-select"
+        appearance="outline"
+        [requiresValidation]="true"
+        [isEmptyValue]="true"
+        [addNew]="true"
+        [partnerType]="isDebtor ? partnerType.debtor : partnerType.creditor"
+        [selectedId]="selectedPartnerId"
+        (selectPartnerObj)="setPartner($event)"
+        (addNewPartner)="openPartnerModal()"
+      >
+      </do-partners-select-container>
 
-    <div class="marginTop23" *ngIf="formGroup.get('partnerId').dirty && selectedPartner">
-      <button class="btn btn--primary small-border-radius ng18-button" (click)="updateUnitInfo(step2)">
-        <span translate>actions.continue</span>
-      </button>
-    </div>
-  </mat-step>
-
-  <!--step 3 paymentInstance-->
-  <mat-step #step3   [completed]="paymentInstance">
-    <ng-template matStepLabel>
-      @if (stepper.selected === step3) {
-        <h1 class="step-header" translate>views.speedFlow.invoiceAmount</h1>
-      }
-      @if (step3.completed && stepper.selected !== step3) {
-        <h2 class="step-header-label" translate>views.speedFlow.invoiceAmount</h2>
-        <span class="step-header-value">
-          {{formGroup.get('grossAmount').value}} </span>
-      }
-    </ng-template>
-    <div class="incoming-invoice">
-      <p class="step-description" translate>views.speedFlow.step3Description</p>
-      <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
-        <mat-label>
-          <span translate>views.speedFlow.grossAmount</span>
-          <span>*</span>
-        </mat-label>
-        <input
-          matInput
-          formControlName="grossAmount"
-          doNumberFormatter
-          [allowNegative]="false"
-          [asyncValue]="formGroup.get('grossAmount').value"
-          [locale]="currentLocale()"
-          type="text"
-        />
-      </mat-form-field>
-      <p class="step-info">
-        <i class="mi-circle-information"></i>
-        <span translate>views.speedFlow.info</span>
-      </p>
-
-      <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
-        <mat-label translate>views.speedFlow.invoiceDate</mat-label>
-        <input
-          matInput
-          [matDatepicker]="acquisitionDatePicker"
-          placeholder="tt.mm.jjjj"
-          formControlName="dueDate"
-        />
-        <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker #acquisitionDatePicker> </mat-datepicker>
-      </mat-form-field>
-
-      <div class="marginTop16"  *ngIf="(formGroup.get('grossAmount').dirty || formGroup.get('dueDate').dirty)
-      && formGroup.get('grossAmount').valid
-      && formGroup.get('dueDate').valid">
-        <button class="btn btn--primary small-border-radius ng18-button"  (click)="updateUnitInfo(step3)">
+      <div class="marginTop23" *ngIf="formGroup.get('partnerId').dirty && selectedPartner">
+        <button class="btn btn--primary small-border-radius ng18-button" (click)="updateUnitInfo(step2)">
           <span translate>actions.continue</span>
         </button>
       </div>
-    </div>
-  </mat-step>
+    </mat-step>
 
-  <!--step 4 isPaid -->
-  <mat-step #step4>
-    <ng-template matStepLabel>
-      @if (stepper.selected === step4) {
-        <h1 class="step-header" translate>views.speedFlow.paymentStatus</h1>
-      }
-      @if (step4.completed && stepper.selected !== step4) {
-        <h2 class="step-header-label" translate>views.speedFlow.paymentStatus</h2>
-        <span class="step-header-value"> {{(this.data.selectedUnit.paid ? 'labels.yes' : 'labels.no') | translate }}</span>
-      }
-    </ng-template>
-    <p class="step-description" translate>views.speedFlow.isBillPaid</p>
-    <div class="marginTop16 two-button">
-      <button class="btn btn--secondary small-border-radius ng18-button"
-              [ngClass]="{'pressed': data.selectedUnit.paid}"
-              (click)="updateUnitInfo(step4, true)">
-        <span translate>labels.yes</span>
-      </button>
-      <button class="btn btn--secondary small-border-radius ng18-button"
-              [ngClass]="{'pressed': !data.selectedUnit.paid}"
-              (click)="updateUnitInfo(step4, false)">
-        <span translate>labels.no</span>
-      </button>
-    </div>
-  </mat-step>
+    <!--step 3 paymentInstance-->
+    <mat-step #step3 [completed]="paymentInstance">
+      <ng-template matStepLabel>
+        @if (stepper.selected === step3) {
+          <h1 class="step-header" translate>views.speedFlow.invoiceAmount</h1>
+        }
+        @if (step3.completed && stepper.selected !== step3) {
+          <h2 class="step-header-label" translate>views.speedFlow.invoiceAmount</h2>
+          <span class="step-header-value"> {{ formGroup.get('grossAmount').value }} </span>
+        }
+      </ng-template>
+      <div class="incoming-invoice">
+        <p class="step-description" translate>views.speedFlow.step3Description</p>
+        <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
+          <mat-label>
+            <span translate>views.speedFlow.grossAmount</span>
+            <span>*</span>
+          </mat-label>
+          <input
+            matInput
+            formControlName="grossAmount"
+            doNumberFormatter
+            [allowNegative]="false"
+            [asyncValue]="formGroup.get('grossAmount').value"
+            [locale]="currentLocale()"
+            type="text"
+          />
+        </mat-form-field>
+        <p class="step-info">
+          <i class="mi-circle-information"></i>
+          <span translate>views.speedFlow.info</span>
+        </p>
 
-  <!--step 5 review and finish -->
-  <mat-step #step5 state="last" >
-    <ng-template matStepLabel>
-      @if (stepper.selected === step5) {
-        <h1 class="step-header" translate>views.speedFlow.reviewAndFinish</h1>
-      }
-    </ng-template>
-    <p class="step-description" [innerHTML]="'views.speedFlow.step4Description' | translate"></p>
+        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+          <mat-label translate>views.speedFlow.invoiceDate</mat-label>
+          <input
+            matInput
+            [matDatepicker]="acquisitionDatePicker"
+            placeholder="tt.mm.jjjj"
+            formControlName="dueDate"
+          />
+          <mat-datepicker-toggle matSuffix [for]="acquisitionDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #acquisitionDatePicker> </mat-datepicker>
+        </mat-form-field>
 
-    <div class="marginTop16">
-      <button class="btn btn--primary small-border-radius ng18-button" (click)="approve()">
-        <span translate>labels.finish</span>
-      </button>
-    </div>
-  </mat-step>
+        <div
+          class="marginTop16"
+          *ngIf="
+            (formGroup.get('grossAmount').dirty || formGroup.get('dueDate').dirty) &&
+            formGroup.get('grossAmount').valid &&
+            formGroup.get('dueDate').valid
+          "
+        >
+          <button class="btn btn--primary small-border-radius ng18-button" (click)="updateUnitInfo(step3)">
+            <span translate>actions.continue</span>
+          </button>
+        </div>
+      </div>
+    </mat-step>
 
+    <!--step 4 isPaid -->
+    <mat-step #step4>
+      <ng-template matStepLabel>
+        @if (stepper.selected === step4) {
+          <h1 class="step-header" translate>views.speedFlow.paymentStatus</h1>
+        }
+        @if (step4.completed && stepper.selected !== step4) {
+          <h2 class="step-header-label" translate>views.speedFlow.paymentStatus</h2>
+          <span class="step-header-value">
+            {{ (this.data.selectedUnit.paid ? 'labels.yes' : 'labels.no') | translate }}</span
+          >
+        }
+      </ng-template>
+      <p class="step-description" translate>views.speedFlow.isBillPaid</p>
+      <div class="marginTop16 two-button">
+        <button
+          class="btn btn--secondary small-border-radius ng18-button"
+          [ngClass]="{ pressed: data.selectedUnit.paid }"
+          (click)="updateUnitInfo(step4, true)"
+        >
+          <span translate>labels.yes</span>
+        </button>
+        <button
+          class="btn btn--secondary small-border-radius ng18-button"
+          [ngClass]="{ pressed: !data.selectedUnit.paid }"
+          (click)="updateUnitInfo(step4, false)"
+        >
+          <span translate>labels.no</span>
+        </button>
+      </div>
+    </mat-step>
+
+    <!--step 5 review and finish -->
+    <mat-step #step5 state="last">
+      <ng-template matStepLabel>
+        @if (stepper.selected === step5) {
+          <h1 class="step-header" translate>views.speedFlow.reviewAndFinish</h1>
+        }
+      </ng-template>
+      <p class="step-description" [innerHTML]="'views.speedFlow.step4Description' | translate"></p>
+
+      <div class="marginTop16">
+        <button class="btn btn--primary small-border-radius ng18-button" (click)="approve()">
+          <span translate>labels.finish</span>
+        </button>
+      </div>
+    </mat-step>
   </form>
 </mat-vertical-stepper>

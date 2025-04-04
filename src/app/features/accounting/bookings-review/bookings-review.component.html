@@ -3,52 +3,57 @@
     <h4 translate>views.bookingReview.bookingReview</h4>
   </div>
   <div class="column-body">
-    <div class="filter d-flex ">
-        <do-ref-object-select-container
-          #refObject
-          class="inline-select"
-          [autoSelectLastUsed]="true"
-          appearance="outline"
-          (selectRefObject)="onSelectRefObject($event.id)">
-        </do-ref-object-select-container>
+    <div class="filter d-flex">
+      <do-ref-object-select-container
+        #refObject
+        class="inline-select"
+        [autoSelectLastUsed]="true"
+        appearance="outline"
+        (selectRefObject)="onSelectRefObject($event.id)"
+      >
+      </do-ref-object-select-container>
 
-        <do-bookings-review-filter (filterStatus)="onFilterStatus($event, refObject?._selectedId)"></do-bookings-review-filter>
+      <do-bookings-review-filter
+        (filterStatus)="onFilterStatus($event, refObject?._selectedId)"
+      ></do-bookings-review-filter>
 
       <div class="filter-select-holder">
-      <do-date-types
-        [selectedDate]="paramDate"
-        (filterChange)="selectDateRange($event, refObject?._selectedId)"
-        (dateTypeChange)="selectDateType($event)">
-      </do-date-types>
+        <do-date-types
+          [selectedDate]="paramDate"
+          (filterChange)="selectDateRange($event, refObject?._selectedId)"
+          (dateTypeChange)="selectDateType($event)"
+        >
+        </do-date-types>
         <do-year-slider
           [activeYear]="selectedYear"
           [isPrevBtnDisabled]="this.YearsDropDown[0] >= selectedYear"
           [isNextBtnDisabled]="this.YearsDropDown[this.YearsDropDown?.length - 1] <= selectedYear"
-          (changeYear)="onChangeYear($event)">
+          (changeYear)="onChangeYear($event)"
+        >
         </do-year-slider>
       </div>
     </div>
 
-      <div class="journals-group">
-        <div *ngFor="let bookingReviewTableData of filteredJournalEntries; let i = index">
-          <do-booking-review-grid
-            *ngIf="bookingReviewTableData?.journalEntries?.length > 0"
-            [dateType]="dateType"
-            [isFirstRun]="i === 0"
-            [bookingReviewTableData]="bookingReviewTableData"
-            [costCenters]="costCenters1"
-            [refObjectId]="refObjectId"
-            (pageChange)="onPaginate($event, bookingReviewTableData?.date)"
-            (review)="onReview($event)"
-            (editBooking)="onEditBooking($event, refObject?._selectedId, bookingReviewTableData?.date)"
-            (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?._selectedId)">
-          </do-booking-review-grid>
-        </div>
-
-        <div class="loader-wrapper" *ngIf="lazyLoader">
-          <mat-spinner [diameter]="40"></mat-spinner>
-        </div>
+    <div class="journals-group">
+      <div *ngFor="let bookingReviewTableData of filteredJournalEntries; let i = index">
+        <do-booking-review-grid
+          *ngIf="bookingReviewTableData?.journalEntries?.length > 0"
+          [dateType]="dateType"
+          [isFirstRun]="i === 0"
+          [bookingReviewTableData]="bookingReviewTableData"
+          [costCenters]="costCenters1"
+          [refObjectId]="refObjectId"
+          (pageChange)="onPaginate($event, bookingReviewTableData?.date)"
+          (review)="onReview($event)"
+          (editBooking)="onEditBooking($event, refObject?._selectedId, bookingReviewTableData?.date)"
+          (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?._selectedId)"
+        >
+        </do-booking-review-grid>
       </div>
+
+      <div class="loader-wrapper" *ngIf="lazyLoader">
+        <mat-spinner [diameter]="40"></mat-spinner>
+      </div>
+    </div>
   </div>
 </div>
-

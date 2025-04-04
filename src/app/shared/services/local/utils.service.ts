@@ -125,7 +125,6 @@ export class UtilsService {
     return decimalCount >= 2 ? Number(value.toFixed(2)) : value;
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   ensureDateIsInString(date): string {
     if (date === null) {
       return null;
@@ -237,7 +236,7 @@ export class UtilsService {
   /**
    * Check date type and converts a date to the string representation and sets time and zone to zero
    */
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+
   stringifyDate(date): string {
     if (date === null) {
       return null;
@@ -328,7 +327,6 @@ export class UtilsService {
     return usersArr.join(', ');
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   filterByStatus(infoUnit: InformationUnit, filterStatuses): void {
     const { status } = infoUnit;
     if (InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER) {
@@ -400,7 +398,6 @@ export class UtilsService {
   }
 
   getCategory(category: string): string | null {
-    // eslint-disable-next-line
     if (category) {
       return category === Categories.REVENUE_CONTRACT || category === Categories.COST_CONTRACT
         ? 'CONTRACTS'
@@ -444,7 +441,6 @@ export class UtilsService {
     window.open(url, '_self');
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   sortCategoryAccounts(arr): unknown[] {
     return [...arr]
       .sort((a, b) => a.position - b.position)

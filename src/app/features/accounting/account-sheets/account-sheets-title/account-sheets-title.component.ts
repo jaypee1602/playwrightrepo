@@ -6,30 +6,30 @@ import { OnInit } from '@angular/core';
 
 @UntilDestroy()
 @Component({
-    selector: 'do-account-sheets-title',
-    templateUrl: './account-sheets-title.component.html',
-    styleUrls: ['./account-sheets-title.component.scss']
+  selector: 'do-account-sheets-title',
+  templateUrl: './account-sheets-title.component.html',
+  styleUrls: ['./account-sheets-title.component.scss'],
 })
 export class AccountSheetsTitleComponent implements OnInit {
-    @Input()
-    accountItem: Observable<AccountItem>;
+  @Input()
+  accountItem: Observable<AccountItem>;
 
-    accountNumber$: Observable<string>;
-    accountName$: Observable<string>;
+  accountNumber$: Observable<string>;
+  accountName$: Observable<string>;
 
-    ngOnInit(): void {
-        this.accountNumber$ = this.accountItem.pipe(
-            untilDestroyed(this),
-            map((account) => {
-                return account?.number.toString().padStart(4, '0');
-            })
-        );
+  ngOnInit(): void {
+    this.accountNumber$ = this.accountItem.pipe(
+      untilDestroyed(this),
+      map((account) => {
+        return account?.number.toString().padStart(4, '0');
+      }),
+    );
 
-        this.accountName$ = this.accountItem.pipe(
-            untilDestroyed(this),
-            map((account) => {
-                return account?.name;
-            })
-        );
-    }
+    this.accountName$ = this.accountItem.pipe(
+      untilDestroyed(this),
+      map((account) => {
+        return account?.name;
+      }),
+    );
+  }
 }

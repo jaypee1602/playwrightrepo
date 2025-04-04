@@ -1,4 +1,12 @@
-<tealui-info-card [label]="'views.accountSheets.summary.eb' | translate" >{{ (summaryOpeningBalance$ | async | localizedCurrency)}}</tealui-info-card>
-<tealui-info-card [label]="'views.accountSheets.summary.balance' | translate" >{{ (summaryTotal$ | async | localizedCurrency)}}</tealui-info-card>
-<tealui-info-card [label]="'views.accountSheets.summary.jvzDebit' | translate" >{{ (summaryDedit$ | async | localizedCurrency)}}</tealui-info-card>
-<tealui-info-card [label]="'views.accountSheets.summary.jvzCredit' | translate" >{{ (summaryCredit$ | async | localizedCurrency)}}</tealui-info-card>
+<tealui-info-card [label]="'views.accountSheets.summary.eb' | translate">{{
+  summaryOpeningBalance$ | async | localizedCurrency
+}}</tealui-info-card>
+<tealui-info-card [label]="'views.accountSheets.summary.balance' | translate">{{
+  summaryTotal$ | async | localizedCurrency
+}}</tealui-info-card>
+<tealui-info-card [label]="'views.accountSheets.summary.jvzDebit' | translate">{{
+  summaryDedit$ | async | localizedCurrency
+}}</tealui-info-card>
+<tealui-info-card [label]="'views.accountSheets.summary.jvzCredit' | translate">{{
+  summaryCredit$ | async | localizedCurrency
+}}</tealui-info-card>

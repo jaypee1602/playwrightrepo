@@ -63,9 +63,9 @@ export class PaymentsForApproveGridComponent {
     return this._payments;
   }
 
-  @Output() selectPaymentsForValidate: EventEmitter<PaymentInstance[]> = new EventEmitter();
+  @Output() selectPaymentsForValidate = new EventEmitter<PaymentInstance[]>();
 
-  @Output() selectPaymentsForApprove: EventEmitter<PaymentInstance[]> = new EventEmitter();
+  @Output() selectPaymentsForApprove = new EventEmitter<PaymentInstance[]>();
 
   @Input() viewMode = false;
 

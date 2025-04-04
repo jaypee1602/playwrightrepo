@@ -24,7 +24,7 @@ const E_INVOICE_PROCESS_ERROR = 'notifications.eInvoiceProcessError';
   providedIn: 'root',
 })
 export class UploadService {
-  closeUpload: Subject<boolean> = new Subject();
+  closeUpload = new Subject<boolean>();
 
   constructor(
     private http: HttpClient,

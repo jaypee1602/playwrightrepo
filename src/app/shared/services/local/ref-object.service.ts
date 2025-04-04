@@ -44,7 +44,7 @@ export class RefObjectService {
 
   refObjects: RefObject[] = [];
 
-  refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject([]);
+  refObjects$ = new BehaviorSubject<RefObject[]>([]);
 
   refObjectTypes = NodeTypeIds;
 
@@ -100,7 +100,7 @@ export class RefObjectService {
     return this.refObjects.find((refObject) => refObject.id === id);
   }
 
-  getRefObjectTaxDeductionQuotas(id: number): { [key: string]: number } {
+  getRefObjectTaxDeductionQuotas(id: number): Record<string, number> {
     return this.getRefObjectByID(id)?.inputTaxDeductionQuotas || null;
   }
 

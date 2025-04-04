@@ -6,22 +6,16 @@
     <mat-label translate>views.matching.diffDialogPlaceholder</mat-label>
     <mat-select (selectionChange)="selectAction($event.value)">
       <mat-option *ngFor="let action of differenceActions" [value]="action.id">
-        {{matchingDifferenceName[action.id] | translate}}
+        {{ matchingDifferenceName[action.id] | translate }}
       </mat-option>
     </mat-select>
   </mat-form-field>
 </div>
 <div mat-dialog-actions>
-  <button
-    mat-stroked-button
-    mat-dialog-close
-    color="primary">
-    {{'actions.cancel' | translate }}
+  <button mat-stroked-button mat-dialog-close color="primary">
+    {{ 'actions.cancel' | translate }}
   </button>
-  <button mat-raised-button
-    color="primary"
-    (click)="onSave()"
-    [disabled]="!selectedAction">
-    {{'actions.saveChanges' | translate }}
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="!selectedAction">
+    {{ 'actions.saveChanges' | translate }}
   </button>
 </div>

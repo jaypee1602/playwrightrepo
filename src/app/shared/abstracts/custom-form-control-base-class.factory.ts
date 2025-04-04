@@ -11,7 +11,6 @@ export interface FormControlBaseClassFactoryArgument<T> {
   valueTransformer?: (val) => T;
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFactoryArgument<T>) {
   const { selector, valueTransformer } = arg;
   let nextId = 0;

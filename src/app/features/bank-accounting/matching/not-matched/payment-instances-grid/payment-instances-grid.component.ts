@@ -77,14 +77,17 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-
   @ViewChild(MatSort) sort: MatSort;
 
   public queryParams = input<PaymentsTableFilter>();
 
-  public queryParamCategoryIdsAsArray = computed(() =>  this.normalizeToArray(this.queryParams()?.piCategoryIds))
+  public queryParamCategoryIdsAsArray = computed(() =>
+    this.normalizeToArray(this.queryParams()?.piCategoryIds),
+  );
 
-  public queryParamPartnerIdsAsArray = computed(() => this.normalizeToArray(this.queryParams()?.piPartnerIds));
+  public queryParamPartnerIdsAsArray = computed(() =>
+    this.normalizeToArray(this.queryParams()?.piPartnerIds),
+  );
 
   constructor(
     private utilsService: UtilsService,
@@ -170,11 +173,11 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   partnerFilter(piPartnerIds: string[]) {
-    this.filterChange.emit({piPartnerIds});
+    this.filterChange.emit({ piPartnerIds });
   }
 
   documentInvoiceNumberFilter(piDocumentInvoiceNumber: string): void {
-    this.filterChange.emit({piDocumentInvoiceNumber});
+    this.filterChange.emit({ piDocumentInvoiceNumber });
   }
 
   totalDueAmountFilter(piTotalDueAmount: string): void {

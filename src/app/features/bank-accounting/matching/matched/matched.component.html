@@ -1,14 +1,12 @@
 <div class="matched-wrapper">
-
   <mat-tab-group
     class="styled-tabs"
     (selectedTabChange)="selectMonth(this.dates[$event.index])"
     [selectedIndex]="selectedTabIndex"
-    animationDuration="0ms">
-    <mat-tab *ngFor="let date of dates"
-             [label]="date | localizedDate: 'MMMM yyyy'"></mat-tab>
+    animationDuration="0ms"
+  >
+    <mat-tab *ngFor="let date of dates" [label]="date | localizedDate: 'MMMM yyyy'"></mat-tab>
   </mat-tab-group>
-
 
   <ng-container *ngIf="dates?.length">
     <h5 translate>views.matching.matchingTab</h5>
@@ -23,6 +21,7 @@
     [pageInfo]="pageInfo"
     [isMatchingsLoading]="isMatchingsLoading"
     (deleteMatching)="deleteMatching($event)"
-    (displaySummary)="displaySummary($event)">
+    (displaySummary)="displaySummary($event)"
+  >
   </do-matched-table>
 </div>
