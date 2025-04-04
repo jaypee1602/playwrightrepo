@@ -1,8 +1,11 @@
 :host {
-  height: 100%;
   display: flex;
   flex-direction: column;
   .column-head {
     padding: 8px 3px;
   }
+}
+
+.table-component {
+  overflow-x: auto;
 }
