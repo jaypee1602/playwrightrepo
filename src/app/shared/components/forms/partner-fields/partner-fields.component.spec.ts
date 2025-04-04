@@ -7,6 +7,8 @@ import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PartnerFieldsComponent } from './partner-fields.component';
+import { BookingAccountService } from '@app/shared/services/graphql';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('PartnerFieldsComponent', () => {
   let component: PartnerFieldsComponent;
@@ -15,10 +17,11 @@ describe('PartnerFieldsComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [PartnerFieldsComponent],
-      imports: [ReactiveFormsModule, SharedTestModule],
+      imports: [ReactiveFormsModule, SharedTestModule, ApolloTestingModule],
       providers: [
         { provide: APP_BASE_HREF, useValue: '/' },
         InfoUnitFacadeService,
+        BookingAccountService,
         provideHttpClient(),
         provideHttpClientTesting(),
       ],

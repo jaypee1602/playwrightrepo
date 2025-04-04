@@ -95,7 +95,7 @@
     iconBefore="add"
     [text]="'views.partner.addIban' | translate"
     (buttonClickHandler)="addIbanFormItem()"
-  ></teal-button> 
+  ></teal-button>
   }
 
   <div class="row">
@@ -201,6 +201,18 @@
        [placeholder]="'views.partner.notes' | translate"
       />
     </mat-form-field>
+
+        <do-accounts-select
+          *ngIf="!_isCreateNewPartner && showDefaultAccount"
+          class="styled-field full-width col-sm-12"
+          label="{{'views.partner.defaultAccount' | translate}}"
+          [formGroup]="_formGroup"
+          formControlName="preferredBookingAccountId"
+          [isLoading]="false"
+          [accounts]="accounts"
+          required="false"
+        >
+        </do-accounts-select>
 
     <div class="col-text-field py-0" *ngIf="_formGroup.controls.bookingAccountId.value | accountNumber | async">
       <span translate class="fake-label">views.partner.bookingAccountId</span>:&nbsp;

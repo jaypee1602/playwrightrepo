@@ -21,7 +21,10 @@ export class UpsertPartnerComponent {
   @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
 
   @Input() set partner(partner: Partner) {
-    this.localPartner = partner;
+    this.localPartner = {
+      ...partner,
+      preferredBookingAccountId: partner?.preferredBookingAccountId?.toString(),
+    };
     this.isRadioDisabled = !!partner;
     if (partner) {
       this.selectedPartnerType = partner.type;

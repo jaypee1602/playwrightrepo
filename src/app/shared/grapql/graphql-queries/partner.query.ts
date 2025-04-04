@@ -68,3 +68,14 @@ export const CREATE_PARTNER = gql`
     }
   }
 `;
+
+export const ADD_PREFERRED_ACCOUNT_TO_PARTNER = gql`
+  mutation UpsertPartnerPreferredBookingAccount($partnerId: ID!, $bookingAccountId: ID!) {
+    upsertPartnerPreferredBookingAccount(
+      input: { partnerId: $partnerId, bookingAccountId: $bookingAccountId }
+    ) {
+      partnerId
+      bookingAccountId
+    }
+  }
+`;

@@ -310,6 +310,10 @@ do-documents {
 }
 
 .form-buttons {
+  teal-button:first-child {
+    float:left
+  }
+
   margin-top: 10px;
 
   .mat-raised-button {
