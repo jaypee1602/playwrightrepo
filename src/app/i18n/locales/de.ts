@@ -1309,6 +1309,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       alreadyExist: 'Vertragspartner - Name bereits angelegt',
       newPartner: 'Neuer Partner',
       country: 'Land',
+      defaultAccount: 'Standardkonto',
       createPartner: 'Vertrags-/Rechnungspartner anlegen',
     },
     partnerPanelNames: {
@@ -1715,6 +1716,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     yes: 'Ja',
     no: 'Nein',
     noBanksText:
+
       'Bisher wurden dieser Einheit noch keine Bankkonten zugeordnet. Importiere jetzt deine Bankkonten für diese Einheit oder ordne der Einheit bereits importierte Bankverbindungen zu.',
     importNewBanksText: `Importiere jetzt deine Bankkonten für diese Einheit
       oder ordne der Einheit beireits importierte Bankverbindungen zu.`,

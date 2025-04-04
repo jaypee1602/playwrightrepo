@@ -1254,6 +1254,7 @@ finances, and accounting straight away.`,
       alreadyExist: 'A partner with that company name already exists',
       newPartner: 'New partner',
       country: 'Country',
+      defaultAccount: 'Default account',
       createPartner: 'Create contract/invoice partner',
     },
     partnerPanelNames: {
