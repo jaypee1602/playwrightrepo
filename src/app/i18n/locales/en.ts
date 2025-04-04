@@ -523,7 +523,7 @@ finances, and accounting straight away.`,
           "IMMO_DEPRECIATION": "Depreciation",
           "IMMO_RESULT": "Result",
         },
-      }
+      },
     },
     archive: {
       filterPartners: 'Filter by partner',
@@ -852,6 +852,7 @@ finances, and accounting straight away.`,
       noSuggestionsText: 'No records found',
       approveSuggestionsText: 'Accept Selected',
       rejectSuggestionsText: 'Reject Selected',
+      confidenceScore: 'Score',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',

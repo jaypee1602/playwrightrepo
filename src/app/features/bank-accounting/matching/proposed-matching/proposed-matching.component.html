@@ -1,28 +1,14 @@
 @if(proposedMatchings()?.length) {
 
 <div class="multiple-action-buttons">
-  <button class="accept-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
-    (click)="approveProposedMatchings(getSelectedMatchings())"><i class="mi-check"></i>
-    <span translate>views.matching.approveSuggestionsText</span></button>
-  <button class="reject-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
-    (click)="rejectProposedMatchings(getSelectedMatchings())"><i class="mi-close"></i>
-    <span translate>views.matching.rejectSuggestionsText</span></button>
   <div class="action-button-right">
-    <button mat-raised-button color="primary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
-      <mat-icon *ngIf="(generateButtonLoading())">
-        <mat-spinner diameter="20"></mat-spinner>
-      </mat-icon>
+    <tealui-button icon="matRefresh" color="secondary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
       {{'actions.generateProposals' | translate }}
-    </button>
+    </tealui-button>
   </div>
 </div>
 
 <div class="table-header">
-  <div class="table-checbox">
-    <mat-checkbox class="example-margin" [checked]="fullyComplete()" [indeterminate]="partiallyComplete()"
-      (change)="updateAllCheckboxes($event.checked)">
-    </mat-checkbox>
-  </div>
   <div class="table-titles">
     <ul class="payment-instances">
       <li translate>
@@ -58,9 +44,12 @@
       <li translate>
         journalEntry.amount
       </li>
-
     </ul>
+
   </div>
+  <tealui-sort sortDirection="desc" active="true" class="table-header-text card-score card-score-link"
+               (sortChanged)="sort($event)">{{ 'views.matching.confidenceScore' | translate }}
+  </tealui-sort>
   <div class="table-actions">
   </div>
 </div>
@@ -69,8 +58,6 @@
 
   @for(matching of proposedMatchings(); track matching.node.id; let idx = $index) {
   <div class="matchings-wrapper">
-    <mat-checkbox class="example-margin" [checked]="matching.completed" (change)="updateCheckbox($event.checked, idx)">
-    </mat-checkbox>
     <div class="payment-instance-and-transactions-wrapper">
       <div class="cards-wrapper">
         @for(paymentInstance of matching.node.paymentInstances; track paymentInstance.id) {
@@ -108,6 +95,7 @@
         }
       </div>
     </div>
+    <div class="card-score card-score-center card-score-percentage">{{ matching.node.confidence | percent }}</div>
     <div class="card-actions">
       <i class="mi-close reject" (click)="rejectProposedMatchings([matching?.node?.id])"></i>
       <i class="mi-check accept" (click)="approveProposedMatchings([matching?.node?.id])"></i>
@@ -129,12 +117,9 @@
 <div class="empty-state">
   <img class="empty-state-image"
     src="../../../../../assets/images/proposed-matchings/proposed-matchings-empty-state.svg" alt="empty state">
-  <button mat-raised-button color="primary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
-    <mat-icon *ngIf="(generateButtonLoading())">
-      <mat-spinner diameter="20"></mat-spinner>
-    </mat-icon>
+  <tealui-button color="secondary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
     {{'actions.generateProposals' | translate }}
-  </button>
+  </tealui-button>
   <h3 class="empty-state-text" translate>views.matching.noSuggestionsText</h3>
 </div>
 }
