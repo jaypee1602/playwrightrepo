@@ -23,6 +23,7 @@ import { HistoryInformationComponent } from './history-information/history-infor
 
 import { GrossPipe } from './pipes/gross.pipe';
 import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
+import { TaxQuotaPipe } from './pipes/tax-quota.pipe';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
     RefObjectSelectModule,
     CostCentersSelectModule,
     TaxAccountsSelectModule,
+    TaxQuotaPipe,
   ],
   exports: [
     GrossPipe,

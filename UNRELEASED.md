@@ -8,3 +8,4 @@ UNRELEASED
 - workflow: Simplify Partner Step in Workflow by Collapsing Less Important Fields [WEB-1326]
 - Matching: Make Table Paginators Sticky [WEB-1321]
 - Matching: introduce a column "paid with" on matching page [WEB-1246]
+- feat: booking review modal: display percentage of Eigene input tax [WEB-31]
