@@ -204,12 +204,10 @@ export class FormService {
       (acc, { lineItemList }) => [...acc, ...lineItemList],
       [],
     );
-
     const positions = flattedArray?.map((lineItemList) => this.prePopulatePosition(lineItemList, category));
     const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions?.length);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
-
     return form;
   }
 
