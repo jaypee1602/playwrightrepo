@@ -151,7 +151,10 @@ export class FormService {
   }
 
   private getTaxAccountPercentage(category: string, vatPercentage: number) {
-    if (category === Categories.INCOMING_INVOICE.toString()) {
+    if (
+      category === Categories.INCOMING_INVOICE.toString() ||
+      category === Categories.COST_CONTRACT.toString()
+    ) {
       return this.getTaxAccountTypeByPercentageIncoming(vatPercentage);
     }
     if (category === Categories.OUTGOING_INVOICE.toString()) {
@@ -201,10 +204,14 @@ export class FormService {
       (acc, { lineItemList }) => [...acc, ...lineItemList],
       [],
     );
+
+    console.log('mushniko , ra aris data', 1111111, flattedArray, lineItems, category);
     const positions = flattedArray?.map((lineItemList) => this.prePopulatePosition(lineItemList, category));
     const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions?.length);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
+
+    console.log('value? ', form);
     return form;
   }
 
