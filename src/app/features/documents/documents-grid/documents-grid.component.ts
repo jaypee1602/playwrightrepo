@@ -44,7 +44,7 @@ export class DocumentsGridComponent implements AfterViewInit {
 
   partnerType = PartnerType;
 
-  openChanges: Subject<string> = new Subject();
+  openChanges = new Subject<string>();
 
   filterNames = FilterNames;
 

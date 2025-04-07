@@ -1,6 +1,7 @@
-<div *ngIf="financialAsset"
+<div
+  *ngIf="financialAsset"
   class="financial-asset-card"
-  [ngClass]="{'selected': isSelected, 'active-cards': !financialAsset.archived}"
+  [ngClass]="{ selected: isSelected, 'active-cards': !financialAsset.archived }"
   (click)="onEditClick()"
 >
   <div *ngIf="financialAsset.archived" class="asset-card-bg"></div>
@@ -17,7 +18,8 @@
     <div class="actions">
       <button
         *ngIf="!financialAsset?.archived"
-        mat-icon-button class="btn icon-only"
+        mat-icon-button
+        class="btn icon-only"
         (click)="archiveFinancialAsset()"
       >
         <i class="mi-archive"></i>
@@ -28,13 +30,12 @@
       </button>
     </div>
   </div>
-    <div
-      *ngIf="financialAsset.imageURL"
-      class="financial-avatar"
-      [style.background-image]="'url('+financialAsset.imageURL+')'">
-    </div>
   <div
-    *ngIf="!financialAsset.imageURL" class="avatar-placeholder">
+    *ngIf="financialAsset.imageURL"
+    class="financial-avatar"
+    [style.background-image]="'url(' + financialAsset.imageURL + ')'"
+  ></div>
+  <div *ngIf="!financialAsset.imageURL" class="avatar-placeholder">
     <i class="mi-image"></i>
     <p translate>financialAssets.imagePlaceHolder</p>
   </div>

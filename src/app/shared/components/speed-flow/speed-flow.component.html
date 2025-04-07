@@ -3,17 +3,16 @@
   <i class="close-dialog-btn mi-close" (click)="close()"></i>
 </div>
 <div class="speed-flow-container">
-  <div><do-infounit-file-preview
-    class="file-preview"
-    [navigation]="false"
-    [informationUnit]="this.data.selectedUnit">
-  </do-infounit-file-preview></div>
   <div>
- <app-speed-flow-steps #speedFlorSteps></app-speed-flow-steps>
+    <do-infounit-file-preview
+      class="file-preview"
+      [navigation]="false"
+      [informationUnit]="this.data.selectedUnit"
+    >
+    </do-infounit-file-preview>
+  </div>
+  <div>
+    <app-speed-flow-steps #speedFlorSteps></app-speed-flow-steps>
   </div>
 </div>
 <div class="expert-mode" (click)="toExpertMode()" translate>views.speedFlow.expertMode</div>
-
-
-
-

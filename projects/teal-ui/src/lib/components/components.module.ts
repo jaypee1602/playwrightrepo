@@ -4,13 +4,7 @@ import { TealUIAtomicComponentsModule } from './atomic/atomic.module';
 import { TealUICompositeComponentsModule } from './composite/composite.module';
 
 @NgModule({
-    imports: [
-        TealUIAtomicComponentsModule,
-        TealUICompositeComponentsModule,
-    ],
-    exports: [
-        TealUIAtomicComponentsModule,
-        TealUICompositeComponentsModule,
-    ],
+  imports: [TealUIAtomicComponentsModule, TealUICompositeComponentsModule],
+  exports: [TealUIAtomicComponentsModule, TealUICompositeComponentsModule],
 })
-export class TealUIComponentsModule { }
+export class TealUIComponentsModule {}

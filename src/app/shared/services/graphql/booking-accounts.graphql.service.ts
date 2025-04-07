@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { GET_BOOKING_ACCOUNTS_FOR_UNIT, GET_GENERAL_BOOKING_ACCOUNTS } from '@app/shared/grapql/graphql-queries/booking-accounts.query';
+import {
+  GET_BOOKING_ACCOUNTS_FOR_UNIT,
+  GET_GENERAL_BOOKING_ACCOUNTS,
+} from '@app/shared/grapql/graphql-queries/booking-accounts.query';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { Account } from '@app/shared/models';
@@ -27,8 +30,10 @@ export class BookingAccountService {
       .watchQuery({
         query: GET_GENERAL_BOOKING_ACCOUNTS,
       })
-      .valueChanges.pipe(map((result: any) => {
-        return result.data.generalBookingAccounts || []
-      }));
+      .valueChanges.pipe(
+        map((result: any) => {
+          return result.data.generalBookingAccounts || [];
+        }),
+      );
   }
 }

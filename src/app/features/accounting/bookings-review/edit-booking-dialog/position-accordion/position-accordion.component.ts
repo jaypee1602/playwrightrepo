@@ -26,7 +26,6 @@ export class PositionAccordionComponent implements OnInit {
 
   @Input() costCenters: CostCenter[] = [];
 
-
   public isRefObjectTypePerson: boolean;
 
   public paymentInstanceStatusString = PaymentInstanceStatusString;
@@ -34,13 +33,15 @@ export class PositionAccordionComponent implements OnInit {
   public journalEntryStatus = JournalEntryStatus;
 
   get isIncomingInvoice(): boolean {
-    return this.accountService.isIncomingInvoiceOrCostContract(this.editBookingDialogData?.informationUnit?.category);
+    return this.accountService.isIncomingInvoiceOrCostContract(
+      this.editBookingDialogData?.informationUnit?.category,
+    );
   }
 
   constructor(
     private refObjectService: RefObjectService,
     private accountService: AccountService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     const { refObjectId } = this.editBookingDialogData;

@@ -4,7 +4,7 @@ import { JournalEntry } from '@app/shared/models';
 
 @Pipe({
   name: 'taxQuota',
-  standalone: true
+  standalone: true,
 })
 export class TaxQuotaPipe implements PipeTransform {
   public transform(journalEntry: JournalEntry): string {

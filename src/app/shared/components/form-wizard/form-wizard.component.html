@@ -2,30 +2,51 @@
   <div class="wizard-bg"></div>
   <div class="wizard-content">
     <div *ngIf="formWizardService.getStep() !== wizardStep.end" class="state-action-buttons">
-      <button class="btn btn--secondary" type="button" (click)="closeFormWizard()" translate>actions.cancel</button>
+      <button class="btn btn--secondary" type="button" (click)="closeFormWizard()" translate>
+        actions.cancel
+      </button>
 
-      <button class="btn btn--secondary"
-              data-cy="button_wizard-continue-later"
-              *ngIf="formWizardService.getStep() !== wizardStep.init"
-              type="button" (click)="closeFormWizard(false)" translate>wizard.continueLater</button>
+      <button
+        class="btn btn--secondary"
+        data-cy="button_wizard-continue-later"
+        *ngIf="formWizardService.getStep() !== wizardStep.init"
+        type="button"
+        (click)="closeFormWizard(false)"
+        translate
+      >
+        wizard.continueLater
+      </button>
     </div>
 
     <do-initial-step *ngIf="formWizardService.getStep() === wizardStep.init"></do-initial-step>
-    <do-progressbar #stepper [style]="{ width: '622px' }" selectedIndex="{{formWizardService.getProgress()}}"
-      (selectionChange)="onChangeProgress($event)" *ngIf="formWizardService.getStep() === wizardStep.progressbar">
+    <do-progressbar
+      #stepper
+      [style]="{ width: '622px' }"
+      selectedIndex="{{ formWizardService.getProgress() }}"
+      (selectionChange)="onChangeProgress($event)"
+      *ngIf="formWizardService.getStep() === wizardStep.progressbar"
+    >
       <cdk-step [label]="'wizard.step1.title' | translate">
         <ng-container>
           <do-create-ref-object #createRefObjectComponent></do-create-ref-object>
           <div class="buttons-wrapper">
-            <button type="button" class="btn btn--secondary" (click)="this.formWizardService.setStep(wizardStep.init)"
-              translate>
+            <button
+              type="button"
+              class="btn btn--secondary"
+              (click)="this.formWizardService.setStep(wizardStep.init)"
+              translate
+            >
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary"
-                    data-cy="button_wizard-continue"
-                    [disabled]="!createRefObjectComponent.form.valid"
-                    (click)="onSaveRefObject()" translate>
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-cy="button_wizard-continue"
+              [disabled]="!createRefObjectComponent.form.valid"
+              (click)="onSaveRefObject()"
+              translate
+            >
               actions.continue
             </button>
           </div>
@@ -64,9 +85,13 @@
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary"
-                    [disabled]="!bankAssignComponent.accountsForm.valid"
-                    (click)="formatPaymentsData()" translate>
+            <button
+              type="button"
+              class="btn btn--primary"
+              [disabled]="!bankAssignComponent.accountsForm.valid"
+              (click)="formatPaymentsData()"
+              translate
+            >
               actions.continue
             </button>
           </div>
@@ -104,8 +129,13 @@
               actions.back
             </button>
 
-            <button type="button" class="btn btn--primary" [disabled]="getRightsIsLoading$ | async" (click)="onBankAccessForUser()"
-              translate>
+            <button
+              type="button"
+              class="btn btn--primary"
+              [disabled]="getRightsIsLoading$ | async"
+              (click)="onBankAccessForUser()"
+              translate
+            >
               <mat-icon *ngIf="getRightsIsLoading$ | async">
                 <mat-spinner diameter="20"></mat-spinner>
               </mat-icon>
@@ -120,8 +150,12 @@
       <do-complete-step></do-complete-step>
 
       <div class="buttons-wrapper">
-        <button type="button" class="btn btn--secondary" (click)="formWizardService.setStep(wizardStep.progressbar)"
-          translate>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          (click)="formWizardService.setStep(wizardStep.progressbar)"
+          translate
+        >
           actions.back
         </button>
 

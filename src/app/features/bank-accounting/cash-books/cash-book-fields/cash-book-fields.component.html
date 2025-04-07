@@ -1,5 +1,5 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
-  <div [ngClass]="{ 'row': isHorizontalFields }">
+  <div [ngClass]="{ row: isHorizontalFields }">
     <div [ngClass]="{ 'col-sm-4': isHorizontalFields }">
       <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
         <mat-label translate>basicEntities.name</mat-label>
@@ -17,8 +17,12 @@
       </mat-form-field>
     </div>
     <div [ngClass]="{ 'col-sm-4': isHorizontalFields }" *ngIf="!isEditMode">
-      <do-ref-object-select-container appearance="outline" [title]="('basicEntities.referenceObject' | translate) + '*'"
-        [filterRefObjectType]="nodeTypeIds.RefEstate" [formGroup]="formGroup">
+      <do-ref-object-select-container
+        appearance="outline"
+        [title]="('basicEntities.referenceObject' | translate) + '*'"
+        [filterRefObjectType]="nodeTypeIds.RefEstate"
+        [formGroup]="formGroup"
+      >
       </do-ref-object-select-container>
     </div>
   </div>

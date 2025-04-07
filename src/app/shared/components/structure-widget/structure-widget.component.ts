@@ -5,9 +5,7 @@ import { STRUCTURE_TOOLTIP_KEYS } from './structure.constants';
 
 export interface StructureWidgetData {
   winAmount: number;
-  categories: {
-    [key: string]: number;
-  };
+  categories: Record<string, number>;
 }
 
 @Component({

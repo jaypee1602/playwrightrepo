@@ -27,11 +27,11 @@ export class RestrictInputDirective {
 
     // clean up entered value to prepare for formatting
     value = value
-      .replace(RegExp('\\' + this.thousandSeparator(), 'g'), '') // eslint-disable-line
-      .replace(RegExp('[^0-9' + this.decimalSeparator() + '-]+', 'g'), ''); // eslint-disable-line
+      .replace(RegExp('\\' + this.thousandSeparator(), 'g'), '')
+      .replace(RegExp('[^0-9' + this.decimalSeparator() + '-]+', 'g'), '');
 
     const dashCount = (value.match(/-/g) || []).length;
-    const decimalSeparatorCount = (value.match(RegExp('\\' + this.decimalSeparator(), 'g')) || []).length; // eslint-disable-line
+    const decimalSeparatorCount = (value.match(RegExp('\\' + this.decimalSeparator(), 'g')) || []).length;
 
     // Restrict starting with a dot/comma (based on locale)
     if (value.startsWith(this.decimalSeparator())) {

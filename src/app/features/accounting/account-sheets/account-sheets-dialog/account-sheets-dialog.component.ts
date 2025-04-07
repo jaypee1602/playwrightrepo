@@ -10,62 +10,57 @@ import { numberParameter, stringParameter } from '../utils';
 import { AccountSheetsService } from '../account-sheets.service';
 
 @Component({
-    selector: 'app-account-sheets-dialog',
-    template: `<div></div>`,
+  selector: 'app-account-sheets-dialog',
+  template: `<div></div>`,
 })
 export class AccountSheetsDialogComponent implements OnInit {
+  private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
+  private refObjectId: number;
+  private journalEntryId: number;
+  private dateType: string;
+  private journalEntry: any;
 
-    private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
-    private refObjectId: number;
-    private journalEntryId: number;
-    private dateType: string;
-    private journalEntry: any;
+  constructor(
+    private queryParameter: QueryParameterService<{ orderBy: string }>,
+    private dialog: MatDialog,
+    private route: ActivatedRoute,
+    private router: Router,
+    private service: AccountSheetsService,
+  ) {
+    this.refObjectId = numberParameter(this.route.snapshot.queryParams.unitId, 0);
+    this.journalEntryId = numberParameter(this.route.snapshot.params.id, 0);
+    this.dateType = stringParameter(
+      this.queryParameter.getParam('orderBy'),
+      JournalEntryOrderBy.DOCUMENT_DATE,
+    );
+  }
 
-    constructor(
-        private queryParameter: QueryParameterService<{ orderBy: string; }>,
-        private dialog: MatDialog,
-        private route: ActivatedRoute,
-        private router: Router,
-        private service: AccountSheetsService
-    ) {
-        this.refObjectId = numberParameter(this.route.snapshot.queryParams.unitId, 0);
-        this.journalEntryId = numberParameter(this.route.snapshot.params.id, 0)
-        this.dateType = stringParameter(this.queryParameter.getParam('orderBy'), JournalEntryOrderBy.DOCUMENT_DATE);
-    }
+  ngOnInit(): void {
+    this.service.getJournalEntryById(this.journalEntryId).subscribe((journalEntry) => {
+      this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
+        width: '95vw',
+        maxWidth: '95vw',
+        height: '95vh',
+        maxHeight: '95vh',
+        panelClass: [''],
+        data: {
+          refObjectId: this.refObjectId,
+          journalEntry,
+          disableNextNavigation: true,
+          disablePrevNavigation: true,
+          dateType: this.dateType,
+          paymentInstances: [],
+        },
+      });
 
-    ngOnInit(): void {
-        this.service.getJournalEntryById(this.journalEntryId).subscribe((journalEntry) => {
-            this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
-                width: '95vw',
-                maxWidth: '95vw',
-                height: '95vh',
-                maxHeight: '95vh',
-                panelClass: [''],
-                data: {
-                    refObjectId: this.refObjectId,
-                    journalEntry,
-                    disableNextNavigation: true,
-                    disablePrevNavigation: true,
-                    dateType: this.dateType,
-                    paymentInstances: [],
-                },
-            });
-
-            this.editBookingDialogRef.afterClosed().subscribe(() => {
-                this.router.navigate(
-                    [{ outlets: { modal: null } }],
-                    {
-                        relativeTo: this.route.parent,
-                        queryParamsHandling: 'preserve'
-                    }
-                );
-            });
-
+      this.editBookingDialogRef.afterClosed().subscribe(() => {
+        this.router.navigate([{ outlets: { modal: null } }], {
+          relativeTo: this.route.parent,
+          queryParamsHandling: 'preserve',
         });
+      });
+    });
 
-
-        // this.editBookingDialogRefCallbacks(refObjectId, date, paginator);
-
-    }
-
+    // this.editBookingDialogRefCallbacks(refObjectId, date, paginator);
+  }
 }

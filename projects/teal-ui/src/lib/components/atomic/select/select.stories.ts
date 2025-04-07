@@ -68,10 +68,9 @@ const meta: Meta<TealUISelectComponent> = {
           background-color: #fff; /* This is necessary so that the label is displayed correctly. If the component is used, it should get the color from the parent element */
           margin-bottom: 120px; /* This is necessary so that the select is not hidden by the controls */
         }
-      `
+      `,
     ],
   }),
-
 };
 
 export default meta;
@@ -83,7 +82,6 @@ export const Primary: Story = {
     color: 'primary',
   },
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     // const combobox: HTMLInputElement = canvas.queryByRole('combobox');
@@ -144,10 +142,9 @@ export const Disabled: Story = {
   },
 };
 
-
 export const OptionStates: Story = {
   args: {
-    value: ["3"],
+    value: ['3'],
     options: [
       { value: '1', text: 'Option 1' },
       { value: '2', text: 'Option 2', disabled: true },
@@ -155,7 +152,6 @@ export const OptionStates: Story = {
     ],
   },
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     const combobox: HTMLDivElement = canvas.queryByRole('content');
@@ -197,7 +193,7 @@ export const OptionStates: Story = {
 
 export const OptionWithHighliteStates: Story = {
   args: {
-    value: ["3"],
+    value: ['3'],
     options: [
       { value: '1', text: 'Option 1', highlightColor: '#FF6633' },
       { value: '2', text: 'Option 2', highlightColor: '#00C580' },
@@ -208,7 +204,7 @@ export const OptionWithHighliteStates: Story = {
 
 export const OptionWithLabel: Story = {
   args: {
-    value: ["3"],
+    value: ['3'],
     options: [
       { value: '1', text: 'Option 1', label: '1247' },
       { value: '2', text: 'Option 2', label: '1874' },
@@ -217,11 +213,9 @@ export const OptionWithLabel: Story = {
   },
 };
 
-
-
 export const Multiple: Story = {
   args: {
-    value: ["1", "3"],
+    value: ['1', '3'],
     multiple: true,
     options: [
       { value: '1', text: 'Option 1' },
@@ -230,7 +224,6 @@ export const Multiple: Story = {
     ],
   },
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     const combobox: HTMLDivElement = canvas.queryByRole('content');
@@ -282,7 +275,6 @@ export const Search: Story = {
     options: new Array(100).fill(0).map((_, i) => ({ value: i.toString(), text: `Option ${i + 1}` })),
   },
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     const combobox: HTMLInputElement = canvas.queryByRole('combobox');

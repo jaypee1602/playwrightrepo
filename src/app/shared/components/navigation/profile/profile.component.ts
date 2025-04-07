@@ -45,7 +45,7 @@ export class ProfileComponent implements OnInit {
       );
     } else {
       this.storeService.persist(STORED_LANGUAGE, this.languages[0].code);
-      // eslint-disable-next-line prefer-destructuring
+
       this.selectedLanguage = this.languages[0];
     }
   }

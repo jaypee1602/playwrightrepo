@@ -483,7 +483,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   setPartner(partner: number | Partner): void {
     if (partner) {
-      this.selectedPartnerId = typeof partner === 'object' ? partner.id : partner
+      this.selectedPartnerId = typeof partner === 'object' ? partner.id : partner;
       this.selectedPartner = {
         ...this.partnerService.getPartnerByID(this.selectedPartnerId),
       };
@@ -586,7 +586,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       ? this.formService.getPrePopulatedDetailsForm(lineItems, category)
       : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     if (this.selectedPartner?.preferredBookingAccountId) {
-      this.formPositions.controls[0].get(this.accountFormName).setValue(this.selectedPartner?.preferredBookingAccountId);
+      this.formPositions.controls[0]
+        .get(this.accountFormName)
+        .setValue(this.selectedPartner?.preferredBookingAccountId);
     }
     this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.changeForm(this.formGroup200.dirty);

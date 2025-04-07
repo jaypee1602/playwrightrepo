@@ -147,9 +147,9 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
 
   public assetCategoryEnum = AssetCategoryEnum; // For use in template
 
-  public financialAssetTypes: Array<FinancialAssetTypeObject> = [];
+  public financialAssetTypes: FinancialAssetTypeObject[] = [];
 
-  public financialAssetTypePairs: Array<[FinancialAssetTypeObject, FinancialAssetTypeObject | null]> = [];
+  public financialAssetTypePairs: [FinancialAssetTypeObject, FinancialAssetTypeObject | null][] = [];
 
   private profilePictureName: string;
 
@@ -172,7 +172,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   }
 
   get nameControl(): FormControl {
-    return <FormControl<string>>this.financialAssetsForm().get('name');
+    return this.financialAssetsForm().get('name') as FormControl<string>;
   }
 
   public selectedAsset = input<FinancialAsset | null>(null);
@@ -895,7 +895,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.saveEditedAsset();
   }
 
-  public onSelectFiles(files: File[], fromViewMode: boolean = false): void {
+  public onSelectFiles(files: File[], fromViewMode = false): void {
     if (files?.length) {
       this.financialAssetsForm().markAsDirty();
       this.financialAssetsForm().markAsTouched();

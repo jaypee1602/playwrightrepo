@@ -3,12 +3,13 @@
   [disabled]="isRadioDisabled"
   class="radio-group"
   [attr.aria-label]="'settings.ariaLabels.selectoption' | translate"
-  color="primary">
+  color="primary"
+>
   <mat-radio-button [value]="partnerType.creditor">
-      <span translate>views.partner.creditor</span>
+    <span translate>views.partner.creditor</span>
   </mat-radio-button>
   <mat-radio-button [value]="partnerType.debtor">
-      <span translate>views.partner.debtor</span>
+    <span translate>views.partner.debtor</span>
   </mat-radio-button>
 </mat-radio-group>
 
@@ -16,7 +17,8 @@
   #partnerFieldsContainer
   [partner]="partner"
   showDefaultAccount="false"
-  (isNameExistChange)="isPartnerNameExist($event)">
+  (isNameExistChange)="isPartnerNameExist($event)"
+>
 </do-partner-fields-container>
 
 <div class="form-buttons">
@@ -25,26 +27,33 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'actions.create' | translate "
+    [text]="'actions.create' | translate"
     [disabled]="!partnerFieldsContainer.isValid || isNameExist"
-    (buttonClickHandler)="onUpsertPartner()">
+    (buttonClickHandler)="onUpsertPartner()"
+  >
   </teal-button>
   <ng-container *ngIf="partnerFieldsContainer.value?.id">
     <teal-button
       type="button"
       size="medium"
       buttonClass="primary"
-      [text]="'actions.save' | translate "
-      [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist
-       || (!partnerFieldsContainer?.value.preferredIban && countIbans(partnerFieldsContainer?.formGroup))"
-      (buttonClickHandler)="onUpsertPartner()">
+      [text]="'actions.save' | translate"
+      [disabled]="
+        !partnerFieldsContainer.isChanged ||
+        !partnerFieldsContainer.isValid ||
+        isNameExist ||
+        (!partnerFieldsContainer?.value.preferredIban && countIbans(partnerFieldsContainer?.formGroup))
+      "
+      (buttonClickHandler)="onUpsertPartner()"
+    >
     </teal-button>
     <teal-button
       type="button"
       size="medium"
       buttonClass="negative"
-      [text]="'actions.cancel' | translate "
-      (buttonClickHandler)="reset()">
+      [text]="'actions.cancel' | translate"
+      (buttonClickHandler)="reset()"
+    >
     </teal-button>
   </ng-container>
 </div>

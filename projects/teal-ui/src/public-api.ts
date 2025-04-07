@@ -34,11 +34,11 @@ export * from './lib/components/composite/order-select/order-select.component';
  * Toast Notifications
  */
 export * from './lib/components/composite/toast-notification/toast-notification.component';
-export * from "./lib/services/toast-notifications/toast-notifications.service";
-export * from "./lib/services/toast-notifications/toast-notifications.component";
+export * from './lib/services/toast-notifications/toast-notifications.service';
+export * from './lib/services/toast-notifications/toast-notifications.component';
 
 /**
  * Legacy
  */
-export * from "./lib/button/button.component";
-export * from "./lib/side-sheet/side-sheet.component";
+export * from './lib/button/button.component';
+export * from './lib/side-sheet/side-sheet.component';

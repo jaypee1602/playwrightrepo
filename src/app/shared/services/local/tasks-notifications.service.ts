@@ -10,7 +10,7 @@ import { BankUpdateWizardService } from './bank-update-wizard.service';
   providedIn: 'root',
 })
 export class TasksNotificationsService {
-  tasks$: BehaviorSubject<Task[]> = new BehaviorSubject([]);
+  tasks$ = new BehaviorSubject<Task[]>([]);
 
   private get tasks() {
     return this.tasks$.getValue();

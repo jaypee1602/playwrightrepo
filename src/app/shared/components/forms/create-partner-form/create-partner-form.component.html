@@ -2,7 +2,7 @@
   <h3 mat-dialog-title class="dialog-title" translate>views.partner.createPartner</h3>
   <i class="close-dialog-btn mi-close" (click)="close()"></i>
 </div>
-<div class="partner-form-container" [formGroup]="formGroup" [ngClass]="{'gap-16': !showDetails}">
+<div class="partner-form-container" [formGroup]="formGroup" [ngClass]="{ 'gap-16': !showDetails }">
   <!--  name Section-->
   <div>
     <mat-form-field appearance="outline" class="styled-field full-width">
@@ -15,29 +15,45 @@
   <div formArrayName="bankConnections">
     <h1 [hidden]="!showDetails">Bankdetails</h1>
 
-    <div [ngClass]="{'iban-container': showDetails, 'short-iban': bankConnections.controls?.length > 1 && showDetails}"
-         *ngFor="let bankConnection of bankConnections.controls; let i = index"  [formGroupName]="i">
-   <!-- Iban input-->
-    <mat-form-field appearance="outline" class="styled-field full-width-field"
-                    [hidden]="!showDetails && i > 0"
-                    [ngClass]="{'margin-bottom-16': showDetails}">
-      <mat-label translate>views.partner.iban</mat-label>
-      <input formControlName="iban" matInput placeholder="{{ 'views.partner.iban' | translate }}" />
-    </mat-form-field>
+    <div
+      [ngClass]="{
+        'iban-container': showDetails,
+        'short-iban': bankConnections.controls?.length > 1 && showDetails,
+      }"
+      *ngFor="let bankConnection of bankConnections.controls; let i = index"
+      [formGroupName]="i"
+    >
+      <!-- Iban input-->
+      <mat-form-field
+        appearance="outline"
+        class="styled-field full-width-field"
+        [hidden]="!showDetails && i > 0"
+        [ngClass]="{ 'margin-bottom-16': showDetails }"
+      >
+        <mat-label translate>views.partner.iban</mat-label>
+        <input formControlName="iban" matInput placeholder="{{ 'views.partner.iban' | translate }}" />
+      </mat-form-field>
 
       <!-- aliasName input-->
-    <mat-form-field [hidden]="!showDetails" class="styled-field full-width" appearance="outline">
-      <mat-label translate>views.partner.aliasName</mat-label>
-      <input formControlName="aliasName" matInput placeholder="{{ 'views.partner.aliasName' | translate }}" />
-    </mat-form-field>
+      <mat-form-field [hidden]="!showDetails" class="styled-field full-width" appearance="outline">
+        <mat-label translate>views.partner.aliasName</mat-label>
+        <input
+          formControlName="aliasName"
+          matInput
+          placeholder="{{ 'views.partner.aliasName' | translate }}"
+        />
+      </mat-form-field>
 
-      <i class="mi-delete"
-         *ngIf="bankConnections.controls?.length > 1"
-         [hidden]="!showDetails"
-         (click)="removeConnection(i)"></i>
+      <i
+        class="mi-delete"
+        *ngIf="bankConnections.controls?.length > 1"
+        [hidden]="!showDetails"
+        (click)="removeConnection(i)"
+      ></i>
     </div>
 
-    <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()"><i class="mi-add"></i>
+    <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()">
+      <i class="mi-add"></i>
       <span>{{ 'views.partner.addIban' | translate }}</span>
     </div>
   </div>
@@ -52,22 +68,26 @@
       <input formControlName="vatId" matInput [placeholder]="'views.partner.vatId' | translate" />
     </mat-form-field>
 
-    <mat-form-field  [hidden]="!showDetails" appearance="outline" class="styled-field full-width margin-bottom-16">
+    <mat-form-field
+      [hidden]="!showDetails"
+      appearance="outline"
+      class="styled-field full-width margin-bottom-16"
+    >
       <mat-label translate>views.partner.vatId2</mat-label>
       <input formControlName="vatId2" matInput [placeholder]="'views.partner.vatId2' | translate" />
     </mat-form-field>
 
-    <mat-form-field  appearance="outline" class="styled-field full-width margin-bottom-16">
+    <mat-form-field appearance="outline" class="styled-field full-width margin-bottom-16">
       <mat-label translate>views.partner.taxNo</mat-label>
       <input formControlName="taxNo" matInput [placeholder]="'views.partner.taxNo' | translate" />
     </mat-form-field>
   </div>
 
-  <div class="divider"  [hidden]="!showDetails"></div>
+  <div class="divider" [hidden]="!showDetails"></div>
 
   <!--  details Section-->
   <div [hidden]="!showDetails">
-    <h1> Details</h1>
+    <h1>Details</h1>
 
     <mat-form-field appearance="outline" class="styled-field full-width margin-bottom-16">
       <mat-label translate>views.partner.name</mat-label>
@@ -121,17 +141,20 @@
 
     <mat-form-field class="styled-field full-width textarea" appearance="outline">
       <mat-label>Notizen</mat-label>
-      <textarea matInput
-                cdkTextareaAutosize
-                formControlName="notes"
-                #autosize="cdkTextareaAutosize"
-                cdkAutosizeMinRows="4"
-                cdkAutosizeMaxRows="4"></textarea>
+      <textarea
+        matInput
+        cdkTextareaAutosize
+        formControlName="notes"
+        #autosize="cdkTextareaAutosize"
+        cdkAutosizeMinRows="4"
+        cdkAutosizeMaxRows="4"
+      ></textarea>
     </mat-form-field>
   </div>
 
   <div class="show-less" (click)="showDetails = !showDetails">
-    {{!showDetails ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}</div>
+    {{ !showDetails ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}
+  </div>
 </div>
 
 <div class="action-buttons">
@@ -139,8 +162,11 @@
     <span translate>actions.cancel</span>
   </button>
 
-  <button class="btn btn--primary small-border-radius ng18-button" (click)="submit()"
-  [disabled]="!this.formGroup?.valid">
+  <button
+    class="btn btn--primary small-border-radius ng18-button"
+    (click)="submit()"
+    [disabled]="!this.formGroup?.valid"
+  >
     <span translate>actions.save</span>
   </button>
 </div>

@@ -54,15 +54,16 @@ export class TransactionAssignDialogComponent implements OnInit {
     },
   ];
 
-  public canUseVAT: boolean = false;
+  public canUseVAT = false;
 
   public taxPercentageAmount?: number = null;
 
-  private taxTypesSubject: BehaviorSubject<{ taxRate: string | TaxAccountType; vatType: string | null }> =
-    new BehaviorSubject({
+  private taxTypesSubject = new BehaviorSubject<{ taxRate: string | TaxAccountType; vatType: string | null }>(
+    {
       taxRate: null,
       vatType: null,
-    });
+    },
+  );
 
   public taxTypesSubject$: Observable<{ taxRate: string | TaxAccountType; vatType: string }> =
     this.taxTypesSubject.asObservable();

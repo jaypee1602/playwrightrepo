@@ -3,10 +3,11 @@
   <span translate>views.dialogues.pauseDialog.title</span>
 </h1>
 <div mat-dialog-content class="text-left">
-  <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+  <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{ myUser$ | async | userInitials }}</div>
   <do-textarea-field
-    title="{{'views.dialogues.annotation' | translate}}"
-    (commentChange)="onCommentChange($event.target.value)">
+    title="{{ 'views.dialogues.annotation' | translate }}"
+    (commentChange)="onCommentChange($event.target.value)"
+  >
   </do-textarea-field>
 </div>
 <div mat-dialog-actions>
@@ -15,7 +16,8 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'views.dialogues.cancelButtonLabel' | translate">
+    [text]="'views.dialogues.cancelButtonLabel' | translate"
+  >
   </teal-button>
   <teal-button
     type="button"
@@ -23,6 +25,7 @@
     buttonClass="primary"
     [text]="'views.dialogues.pauseDialog.confirmButtonLabel' | translate"
     [disabled]="!commentText.length"
-    (buttonClickHandler)="onSave()">
+    (buttonClickHandler)="onSave()"
+  >
   </teal-button>
 </div>

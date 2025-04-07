@@ -53,7 +53,6 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateR
       return journalEntries.reduce((groups, journalEntrie) => {
         const date = (journalEntrie[dateType] as string).slice(0, 7);
         if (!groups[date]) {
-          // eslint-disable-next-line no-param-reassign
           groups[date] = [];
         }
         groups[date].push(journalEntrie);

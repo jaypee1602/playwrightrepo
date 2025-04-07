@@ -2,7 +2,8 @@
   <img
     class="heading-image"
     src="/assets/images/bank-wizard/heading-image.svg"
-    alt="{{ 'bankUpdateWizard.mainTitle' | translate }}">
+    alt="{{ 'bankUpdateWizard.mainTitle' | translate }}"
+  />
 
   <div class="bank-wizard-spinner" *ngIf="isBankUpdateProcessing$ | async">
     <mat-spinner [diameter]="28"></mat-spinner>
@@ -36,7 +37,8 @@
       class="btn btn--secondary"
       translate
       [disabled]="manuallyEnableCancelButton() && (isBankUpdateProcessing$ | async)"
-      (click)="closeModal()">
+      (click)="closeModal()"
+    >
       actions.cancel
     </button>
 

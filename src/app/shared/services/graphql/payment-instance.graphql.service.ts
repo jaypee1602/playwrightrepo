@@ -182,7 +182,7 @@ export class PaymentInstanceGraphqlService {
         input: params,
       },
     });
-    const existingQueryIndex = this.paymentPageQueries.findIndex(item => item.dueDate === params.dueDate);
+    const existingQueryIndex = this.paymentPageQueries.findIndex((item) => item.dueDate === params.dueDate);
     if (existingQueryIndex !== -1) {
       // Update the existing entry
       this.paymentPageQueries[existingQueryIndex].query = query;

@@ -58,7 +58,6 @@ export class DocumentActivitiesComponent {
       };
     }
 
-    // eslint-disable-next-line no-plusplus
     for (let i = statusChanges.length - 1; i >= 0; i--) {
       const curr: StatusChanges = statusChanges[i];
       const { executingUserId, created } = curr;

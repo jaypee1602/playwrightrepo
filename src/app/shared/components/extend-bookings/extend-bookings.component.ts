@@ -38,9 +38,7 @@ export enum ExtendsSteps {
   SCHEDULED,
 }
 
-type GroupedByPaymentInstance = {
-  [key: number]: PaymentInstance[];
-};
+type GroupedByPaymentInstance = Record<number, PaymentInstance[]>;
 
 @UntilDestroy()
 @Component({
@@ -320,7 +318,6 @@ export class ExtendBookingsComponent implements OnInit {
         const groupedByBookingAccoun: GroupedByPaymentInstance = data.paymentInstances.reduce(
           (result, item) => {
             if (!result[item.journalEntries[0].debitPositions[0].bookingAccountId]) {
-              // eslint-disable-next-line no-param-reassign
               result[item.journalEntries[0].debitPositions[0].bookingAccountId] = [];
             }
             result[item.journalEntries[0].debitPositions[0].bookingAccountId].push(item);
@@ -429,9 +426,8 @@ export class ExtendBookingsComponent implements OnInit {
   updateTaxPosition = (positions, accountNumber, amount) => {
     const index = positions.findIndex((item) => item.bookingAccountId === accountNumber);
     if (index !== -1) {
-      // eslint-disable-next-line no-param-reassign
       positions[index].amount = amount;
-      // eslint-disable-next-line no-param-reassign
+
       positions[index].isUst = true;
     }
   };

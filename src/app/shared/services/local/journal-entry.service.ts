@@ -24,9 +24,9 @@ declare interface JournalEntryQueryDescriptor {
 export class JournalEntryService {
   isLoadingJournalEntries$: Observable<boolean>;
 
-  eventScroll: Subject<boolean> = new Subject();
+  eventScroll = new Subject<boolean>();
 
-  journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
+  journalEntries$ = new BehaviorSubject<JournalEntry[]>([]);
 
   constructor(
     private store: Store<State>,

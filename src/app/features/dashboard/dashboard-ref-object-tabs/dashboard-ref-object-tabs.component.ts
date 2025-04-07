@@ -38,7 +38,6 @@ export class DashboardRefObjectTabsComponent implements OnInit {
   }
 
   public onRefObjectChange(event): void {
-    // eslint-disable-next-line no-plusplus, no-param-reassign
     const index = --event.index;
     const refObject = this.refObjects[index];
     const isFinAssets = this.router.url.includes(this.routesList.financialAssets);

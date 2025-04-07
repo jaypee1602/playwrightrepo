@@ -76,7 +76,7 @@ export class InfoUnitGridComponent implements OnInit, AfterViewInit {
 
   filterSelectNames = FilterSelectNames;
 
-  openChanges: Subject<string> = new Subject();
+  openChanges = new Subject<string>();
 
   filterNames = FilterNames;
 

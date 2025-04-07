@@ -8,19 +8,23 @@
         appearance="outline"
         class="outline-rounded-mat-mdc-form-field"
         [autoSelectLastUsed]="true"
-        (selectRefObject)="handleSelectRefObject($event.id)">
+        (selectRefObject)="handleSelectRefObject($event.id)"
+      >
       </do-ref-object-select-container>
     </div>
   </div>
   <div *ngIf="!(isLoading$ | async)" class="tab-content-wrap">
-
     <ul class="nav-bar">
-      <li [routerLink]="['/',routesList.settings, routesList.costCenters, routesList.costCenter1]"
-      routerLinkActive="active">
+      <li
+        [routerLink]="['/', routesList.settings, routesList.costCenters, routesList.costCenter1]"
+        routerLinkActive="active"
+      >
         <span translate>views.costCenter.costCenter</span> 1
       </li>
-      <li [routerLink]="['/',routesList.settings, routesList.costCenters, routesList.costCenter2]"
-      routerLinkActive="active">
+      <li
+        [routerLink]="['/', routesList.settings, routesList.costCenters, routesList.costCenter2]"
+        routerLinkActive="active"
+      >
         <span translate="">views.costCenter.costCenter</span> 2
       </li>
     </ul>

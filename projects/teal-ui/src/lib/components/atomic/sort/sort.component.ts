@@ -14,9 +14,9 @@ const sortCva = cva('tealui-sort__arrow', {
 
 export type SortProps = VariantProps<typeof sortCva>;
 
-export type TealUISort = {
+export interface TealUISort {
   sortDirection: string;
-};
+}
 
 @Component({
   selector: 'tealui-sort',

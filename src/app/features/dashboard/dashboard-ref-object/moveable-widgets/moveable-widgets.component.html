@@ -1,6 +1,6 @@
 <div
   class="dropzone custom-grid-row"
-  [ngClass]="{'animation-ends': animationEnds}"
+  [ngClass]="{ 'animation-ends': animationEnds }"
   dndDropzone
   [dndHorizontal]="layout.dndHorizontal"
   [dndDisableIf]="!isEditMode"
@@ -22,7 +22,6 @@
   >
     <do-widgets-selector [type]="item.type">
       <ng-container *ngIf="isEditMode">
-
         <do-button
           type="circle-remove"
           class="remove-widget-button"

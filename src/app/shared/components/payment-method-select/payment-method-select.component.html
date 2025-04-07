@@ -3,23 +3,31 @@
     class="styled-field filled-select full-width-field"
     [appearance]="appearance"
     [floatLabel]="floatLabel"
-    [appearance]="appearance">
-    <mat-label *ngIf="appearance !== outline || forceFloatLabel" translate>views.payment.selectPaymentAccounts</mat-label>
+    [appearance]="appearance"
+  >
+    <mat-label *ngIf="appearance !== outline || forceFloatLabel" translate
+      >views.payment.selectPaymentAccounts</mat-label
+    >
     <mat-select
       (selectionChange)="selectPaymentMethod($event.value)"
       matTooltipPosition="above"
       [matTooltip]="_disabled ? null : tooltip"
       formControlName="paymentAccount"
-      [placeholder]="appearance === outline ? ('views.payment.selectPaymentAccounts' | translate) : ''">
+      [placeholder]="appearance === outline ? ('views.payment.selectPaymentAccounts' | translate) : ''"
+    >
       <mat-option [value]="null">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
       <ng-container *ngFor="let account of _paymentAccounts">
         <div
-          *ngIf="account?.accountType === paymentAccountType.BANK_ACCOUNT && account?.status !== accountStatus.ACTIVATED; else standartOption"
+          *ngIf="
+            account?.accountType === paymentAccountType.BANK_ACCOUNT &&
+              account?.status !== accountStatus.ACTIVATED;
+            else standartOption
+          "
           class="option-wrapper"
         >
-          <mat-icon matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
+          <mat-icon matTooltip="{{ 'views.payment.pleaseAssignRefObject' | translate }}" color="primary">
             help
           </mat-icon>
           <mat-option [value]="account" disabled>

@@ -37,7 +37,6 @@ export class TenantsService {
     const tenantList = (decoded.workspace_permissions.workspaces as unknown as WorkspaceModel[]) || [];
     this.tenantList$.next(tenantList);
 
-    // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
       const tenantFromStore = this.storeService.getPersisted('tenant');
       if (tenantList?.length > 1) {

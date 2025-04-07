@@ -1,9 +1,7 @@
 <div class="tealui-sort" (click)="onSort()">
   <ng-content></ng-content>
   <span class="tealui-sort__icon">
-      <ng-icon
-        [className]="arrowCss"
-        [name]="sortDirection === 'asc' ? 'matArrowUpward' : 'matArrowDownward'">
-  </ng-icon>
+    <ng-icon [className]="arrowCss" [name]="sortDirection === 'asc' ? 'matArrowUpward' : 'matArrowDownward'">
+    </ng-icon>
   </span>
 </div>

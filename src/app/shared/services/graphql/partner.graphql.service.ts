@@ -20,7 +20,7 @@ import type { MutationResult } from 'apollo-angular/types';
 export class PartnerGraphqlService {
   private partners: Partner[];
 
-  partners$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  partners$ = new BehaviorSubject<Partner[]>([]);
 
   constructor(private apollo: Apollo) {}
 

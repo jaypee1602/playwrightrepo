@@ -40,7 +40,7 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
     }
   }
 
-  @Input() showDefaultAccount: boolean = false;
+  @Input() showDefaultAccount = false;
 
   @Input() onlyIban: boolean;
 

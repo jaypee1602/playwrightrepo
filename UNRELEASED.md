@@ -3,6 +3,7 @@ UNRELEASED
 ### Fixed
 - fix: Payments: the list on payment page doesnt update some times [WEB-1418]
 - Matching: Clicking on 'Unallocated revenue' causes empty transactions table [WEB-1427]
+- Configure es lint to throw errors for important rules [WEB-1429]
 
 ### Added
 - workflow: Simplify Partner Step in Workflow by Collapsing Less Important Fields [WEB-1326]

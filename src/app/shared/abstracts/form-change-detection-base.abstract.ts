@@ -18,7 +18,7 @@ export abstract class FormChangeDetectorBase<T> {
 
   isValid: boolean = null;
 
-  value$: BehaviorSubject<Partial<T>> = new BehaviorSubject(null);
+  value$ = new BehaviorSubject<Partial<T>>(null);
 
   get value(): Partial<T> {
     return this.value$.getValue();
@@ -100,7 +100,7 @@ export abstract class FormChangeDetectorBase<T> {
     // It's a best place to fire onChange event if needed
   }
 
-  patchValue(value: { [key: string]: unknown }): void {
+  patchValue(value: Record<string, unknown>): void {
     this.formGroup.patchValue(value);
     this.storeFormHash();
   }

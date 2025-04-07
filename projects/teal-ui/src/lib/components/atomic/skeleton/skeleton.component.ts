@@ -1,37 +1,37 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostBinding, Input } from '@angular/core';
-import { cva, VariantProps } from "class-variance-authority";
+import { cva, VariantProps } from 'class-variance-authority';
 
-const skeleton = cva(["skeleton", "tealui-skeleton"], {
+const skeleton = cva(['skeleton', 'tealui-skeleton'], {
   variants: {
     width: {
-      small: ["width-small"],
-      medium: ["width-medium"],
-      large: ["width-large"],
-      full: ["width-full"],
+      small: ['width-small'],
+      medium: ['width-medium'],
+      large: ['width-large'],
+      full: ['width-full'],
     },
     height: {
-      small: ["height-small"],
-      medium: ["height-medium"],
-      large: ["height-large"],
-      full: ["height-full"],
+      small: ['height-small'],
+      medium: ['height-medium'],
+      large: ['height-large'],
+      full: ['height-full'],
     },
     animated: {
       false: null,
-      true: ["animated"],
+      true: ['animated'],
     },
     delay: {
       0: null,
-      1: ["delay-1"],
-      2: ["delay-2"],
-      3: ["delay-3"],
-      4: ["delay-4"],
-      5: ["delay-5"],
-    }
+      1: ['delay-1'],
+      2: ['delay-2'],
+      3: ['delay-3'],
+      4: ['delay-4'],
+      5: ['delay-5'],
+    },
   },
   defaultVariants: {
-    width: "medium",
-    height: "medium",
+    width: 'medium',
+    height: 'medium',
   },
 });
 
@@ -42,32 +42,31 @@ export type SkeletonProps = VariantProps<typeof skeleton>;
   standalone: true,
   template: `<div></div>`,
   styleUrls: ['./skeleton.scss'],
-  imports: [CommonModule]
+  imports: [CommonModule],
 })
 export class TealUISkeletonComponent {
-
   /**
    *  The width of the skeleton.
    * @required
    * @default "medium"
    */
   @Input()
-  width: SkeletonProps["width"] = "medium";
+  width: SkeletonProps['width'] = 'medium';
 
   /**
- * The height of the skeleton.
- * @required
- * @default "medium"
- */
+   * The height of the skeleton.
+   * @required
+   * @default "medium"
+   */
   @Input()
-  height: SkeletonProps["width"] = "medium";
+  height: SkeletonProps['width'] = 'medium';
 
   /**
    * Animate the skeleton.
    * @optional
    */
   @Input()
-  animated: boolean = true;
+  animated = true;
 
   /*
    * Delay the animation
@@ -87,5 +86,4 @@ export class TealUISkeletonComponent {
       delay: this.delay,
     });
   }
-
 }

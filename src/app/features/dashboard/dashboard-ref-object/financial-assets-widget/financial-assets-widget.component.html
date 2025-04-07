@@ -2,7 +2,7 @@
   <do-card-view [title]="'financialAssets.financialAssetsName' | translate" [newWidget]="true">
     <div class="total-amount">
       <h4 class="total-amount-title" translate>financialAssets.totalMarketValue</h4>
-      
+
       <p class="total-amount-value">{{ marketValue | localizedCurrency }}</p>
     </div>
     <ul class="widget-content">
@@ -19,11 +19,9 @@
         <span class="li-item-value">{{ increaseInValue | localizedCurrency }}</span>
       </li>
       <li class="li-item">
-        <button
-          class="btn btn--secondary widget-custom-button"
-          (click)="navigateToFinAssets()"
-          translate
-        >financialAssets.moreInformation</button>
+        <button class="btn btn--secondary widget-custom-button" (click)="navigateToFinAssets()" translate>
+          financialAssets.moreInformation
+        </button>
       </li>
     </ul>
   </do-card-view>

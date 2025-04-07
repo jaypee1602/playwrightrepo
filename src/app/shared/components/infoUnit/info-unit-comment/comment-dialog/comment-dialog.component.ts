@@ -23,7 +23,7 @@ export class CommentDialogComponent {
 
   users: User[] = [];
 
-  usersById: { [key: number]: User } = {};
+  usersById: Record<number, User> = {};
 
   myUser$: Observable<User>;
 

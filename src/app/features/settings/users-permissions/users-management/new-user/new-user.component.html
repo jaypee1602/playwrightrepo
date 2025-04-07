@@ -4,7 +4,7 @@
       <span class="initials-text">{{ userInfo | userInitials }}</span>
     </div>
 
-    <h3 class="edit-user-name">{{ userInfo.firstName }} {{ userInfo.lastName}}</h3>
+    <h3 class="edit-user-name">{{ userInfo.firstName }} {{ userInfo.lastName }}</h3>
   </div>
   <ng-template #addNewUser>
     <h3 mat-dialog-title class="add-user-title" translate>userRights.addNewUser</h3>
@@ -14,19 +14,19 @@
     <div class="user-name-wrapper">
       <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.firstName</span>*</mat-label>
-        <input matInput formControlName="firstName">
+        <input matInput formControlName="firstName" />
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.lastName</span>*</mat-label>
-        <input matInput formControlName="lastName">
+        <input matInput formControlName="lastName" />
       </mat-form-field>
     </div>
 
     <div class="user-mail-wrapper">
       <mat-form-field appearance="outline" class="styled-field full-width" [hideRequiredMarker]="true">
         <mat-label><span translate>userRights.emailAddress</span>*</mat-label>
-        <input matInput formControlName="email">
+        <input matInput formControlName="email" />
       </mat-form-field>
       <mat-error class="error-msg" *ngIf="isEmailExist">
         <span translate class="custom-error">views.user.alreadyExist</span>
@@ -38,9 +38,16 @@
       </mat-error>
     </div>
 
-    <do-users-select-container *ngIf="!userInfo" class="custom-margin"
-      appearance="outline" title="{{'views.user.cloneUserRights' | translate}}" [isEmptyValue]="true"
-      [selectedUserIds]="selectedUserIdForRightsClone" [exceptionUserIds]="[userForm?.get('id').value]" (selectUsers)="selectUser($event?.id)">
+    <do-users-select-container
+      *ngIf="!userInfo"
+      class="custom-margin"
+      appearance="outline"
+      title="{{ 'views.user.cloneUserRights' | translate }}"
+      [isEmptyValue]="true"
+      [selectedUserIds]="selectedUserIdForRightsClone"
+      [exceptionUserIds]="[userForm?.get('id').value]"
+      (selectUsers)="selectUser($event?.id)"
+    >
     </do-users-select-container>
 
     <div class="admin-checkbox-wrapper">
@@ -59,16 +66,19 @@
 
   <div mat-dialog-actions class="new-user-actions">
     <button mat-dialog-close type="button" class="btn btn--secondary">
-      {{'actions.cancel' | translate }}
+      {{ 'actions.cancel' | translate }}
     </button>
     <button
       mat-raised-button
       color="primary"
-      [disabled]="((!userForm.dirty || userForm.invalid || emailExists) && (!userInfo || adminRoleNotChanged)) ||
-        (userService.isUserUpdateLoading$ | async) || (userRightsLoadingState$ | async)"
+      [disabled]="
+        ((!userForm.dirty || userForm.invalid || emailExists) && (!userInfo || adminRoleNotChanged)) ||
+        (userService.isUserUpdateLoading$ | async) ||
+        (userRightsLoadingState$ | async)
+      "
       (click)="confirmSave()"
     >
-      <mat-icon *ngIf="(userService.isUserUpdateLoading$ | async)">
+      <mat-icon *ngIf="userService.isUserUpdateLoading$ | async">
         <mat-spinner diameter="18"></mat-spinner>
       </mat-icon>
       {{ (userInfo ? 'actions.saveChanges' : 'userRights.sendInvitation') | translate }}

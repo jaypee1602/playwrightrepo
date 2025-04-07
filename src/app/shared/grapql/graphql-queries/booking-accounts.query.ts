@@ -24,11 +24,12 @@ export const GET_BOOKING_ACCOUNTS_FOR_UNIT = gql`
 `;
 
 export const GET_GENERAL_BOOKING_ACCOUNTS = gql`
-query generalBookingAccounts {
-	generalBookingAccounts {
-		id
-		number
-    name
-    isBookable
-	}
-}`;
+  query generalBookingAccounts {
+    generalBookingAccounts {
+      id
+      number
+      name
+      isBookable
+    }
+  }
+`;

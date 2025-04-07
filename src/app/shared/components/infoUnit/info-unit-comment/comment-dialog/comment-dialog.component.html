@@ -6,26 +6,36 @@
   <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
     <li *ngFor="let comment of comments">
       <div class="comment-details">
-        <div [avatar]="usersById[comment.userId]?.email" class="avatar avatar-sm">{{usersById[comment.userId] | userInitials}}</div>
-        <div class="name">{{usersById[comment.userId]?.email}}</div>
-        <span class="date">{{comment.created | localizedDate:'dd.MM.yyyy'}}</span>
+        <div [avatar]="usersById[comment.userId]?.email" class="avatar avatar-sm">
+          {{ usersById[comment.userId] | userInitials }}
+        </div>
+        <div class="name">{{ usersById[comment.userId]?.email }}</div>
+        <span class="date">{{ comment.created | localizedDate: 'dd.MM.yyyy' }}</span>
       </div>
-      <div class="comment">{{comment.comment}}</div>
+      <div class="comment">{{ comment.comment }}</div>
     </li>
   </ul>
   <div class="comment-form">
-    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">
+      {{ myUser$ | async | userInitials }}
+    </div>
     <mat-form-field class="styled-field full-width" appearance="outline">
       <mat-label>
-        {{comments.length ? ('views.dialogues.commentDialog.addComent'  | translate ): 'views.dialogues.commentDialog.title' | translate}}
+        {{
+          comments.length
+            ? ('views.dialogues.commentDialog.addComent' | translate)
+            : ('views.dialogues.commentDialog.title' | translate)
+        }}
       </mat-label>
-      <textarea matInput
-                cdkTextareaAutosize
-                #autosize="cdkTextareaAutosize"
-                cdkAutosizeMinRows="1"
-                cdkAutosizeMaxRows="5"
-                [disabled]="isBusy$ | async"
-                [(ngModel)]="note">
+      <textarea
+        matInput
+        cdkTextareaAutosize
+        #autosize="cdkTextareaAutosize"
+        cdkAutosizeMinRows="1"
+        cdkAutosizeMaxRows="5"
+        [disabled]="isBusy$ | async"
+        [(ngModel)]="note"
+      >
       </textarea>
     </mat-form-field>
   </div>
@@ -36,14 +46,16 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'views.dialogues.commentDialog.cancelButtonLabel' | translate">
+    [text]="'views.dialogues.commentDialog.cancelButtonLabel' | translate"
+  >
   </teal-button>
   <teal-button
-      type="button"
-      size="medium"
-      [disabled]="!note"
-      buttonClass="primary"
-      [text]="'views.dialogues.commentDialog.confirmButtonLabel' | translate"
-      (buttonClickHandler)="saveComment()">
-    </teal-button>
+    type="button"
+    size="medium"
+    [disabled]="!note"
+    buttonClass="primary"
+    [text]="'views.dialogues.commentDialog.confirmButtonLabel' | translate"
+    (buttonClickHandler)="saveComment()"
+  >
+  </teal-button>
 </div>

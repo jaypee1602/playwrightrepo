@@ -29,7 +29,7 @@ import { MatchingMediatorService, SelectedRefObject } from '../matching-mediator
 export class MatchedComponent implements OnInit {
   public selectedMatchedTab: string;
 
-  public selectedTabIndex: number = 1;
+  public selectedTabIndex = 1;
 
   public selectedBankAccountId: number;
 

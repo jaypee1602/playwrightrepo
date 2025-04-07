@@ -28,7 +28,7 @@ import { TracingIDInterceptor } from './shared/interceptors/tracingid.intercepto
 import { FaroService } from './shared/services/local/faro-service';
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { CoreModule } from './store/core.module';
-import { ToastNotificationsComponent } from "@teal-ui";
+import { ToastNotificationsComponent } from '@teal-ui';
 
 @NgModule({
   declarations: [AppComponent],
@@ -92,4 +92,4 @@ import { ToastNotificationsComponent } from "@teal-ui";
   ],
   bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
