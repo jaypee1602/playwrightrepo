@@ -205,13 +205,11 @@ export class FormService {
       [],
     );
 
-    console.log('mushniko , ra aris data', 1111111, flattedArray, lineItems, category);
     const positions = flattedArray?.map((lineItemList) => this.prePopulatePosition(lineItemList, category));
     const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions?.length);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
 
-    console.log('value? ', form);
     return form;
   }
 
