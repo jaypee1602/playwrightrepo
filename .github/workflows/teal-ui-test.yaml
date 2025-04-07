@@ -27,7 +27,7 @@ jobs:
       - name: Install Dependencies
         run: |
           npm ci --no-audit --no-fund --silent
-          npm install --no-audit --no-fund --silent @rollup/rollup-linux-x64-gnu
+          npm install --no-audit --no-fund --silent @rollup/rollup-linux-x64-gnu concurrently http-server wait-on
 
       - name: Install Playwright
         run: npx playwright install --with-deps
