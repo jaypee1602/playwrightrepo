@@ -4,9 +4,10 @@
 <div class="column-body">
   <div class="filter-row">
     <tealui-select
-      class="flex"
+      class="filter-row-col filter-row-col-1"
       name="unitId"
       [searchable]="true"
+      width="full"
       [label]="'views.accountSheets.unit.unit' | translate"
       [placeholder]="'views.accountSheets.unit.select' | translate"
       [searchPlaceholder]="'views.accountSheets.unit.search' | translate"
@@ -16,9 +17,10 @@
       (onSelectionChanged)="updateQueryParameter('unitId', $event)"
     />
     <tealui-select
-      class="flex-2"
+      class="filter-row-col filter-row-col-2"
       [searchable]="true"
       name="accountNumber"
+      width="full"
       [label]="'views.accountSheets.account.account' | translate"
       [placeholder]="'views.accountSheets.account.select' | translate"
       [searchPlaceholder]="'views.accountSheets.account.search' | translate"
@@ -29,18 +31,24 @@
       (onSelectionChanged)="updateQueryParameter('accountNumber', $event)"
     />
     <do-account-sheets-navigator
+      class="filter-row-col filter-row-col-3"
       [accountNumber]="accountNumber$ | async"
       [accountNumbers]="accountNumbers$ | async"
       (accountChanged)="updateQueryParameter('accountNumber', $event)"
     />
+    <div class="filter-row-spacer"></div>
     <tealui-select
+      class="filter-row-col filter-row-col-4"
       name="orderBy"
+      width="full"
       [options]="orderBys"
       [value]="orderBy$ | async"
       (onSelectionChanged)="updateQueryParameter('orderBy', $event)"
     />
     <tealui-select
+      class="filter-row-col filter-row-col-5"
       name="year"
+      width="full"
       [options]="years$ | async"
       [value]="year$ | async"
       [loading]="loadingYears$ | async"
@@ -69,7 +77,7 @@
       <!-- Parmaeters Missing -->
       <tealui-error
         [show]="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)"
-        image="assets/images/accounting/parmaters-missing.png"
+        image="assets/images/accounting/parmaters-missing.svg"
         [message]="'views.accountSheets.parmatersMissing' | translate"
       />
       <!-- No Data -->
@@ -77,7 +85,7 @@
         [show]="
           !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)
         "
-        image="assets/images/accounting/account-sheet-empty.png"
+        image="assets/images/accounting/account-sheet-empty.svg"
         [message]="'views.accountSheets.empty' | translate"
       />
       <!--  -->
@@ -87,9 +95,8 @@
           !(emtpyData$ | async) && !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)
         "
       >
-        <!-- Bring this back later again -->
-        <!-- <do-account-sheets-selected-summary [selection]="selection$" /> -->
-        <do-account-sheets-table [data]="data$" (SelectionChangeEmit)="onSelectionChange($event)" />
+        <do-account-sheets-selected-summary [selection]="selection$" />
+        <do-account-sheets-table [data]="data$" (selectionChangeEmit)="onSelectionChange($event)" />
       </ng-container>
     </div>
     <ng-container *ngIf="!(parmatersMissing$ | async)">
@@ -103,3 +110,5 @@
     </ng-container>
   </div>
 </div>
+
+<router-outlet name="modal" />

@@ -18,7 +18,7 @@ const meta: Meta<TealUISkeletonComponent> = {
       control: { type: 'select' },
       defaultValue: 'medium',
       description: 'Height of the skeleton',
-    }
+    },
   },
 };
 

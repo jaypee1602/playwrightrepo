@@ -6,19 +6,14 @@ import { TealUIOrderSelectComponent } from './order-select/order-select.componen
 import { TealUIToastComponent } from './toast-notification/toast-notification.component';
 
 const components = [
-    TealUICursorPaginatorComponent,
-    TealUILimitSelectComponent,
-    TealUIOrderSelectComponent,
-    TealUIToastComponent,
+  TealUICursorPaginatorComponent,
+  TealUILimitSelectComponent,
+  TealUIOrderSelectComponent,
+  TealUIToastComponent,
 ];
 
 @NgModule({
-    imports: [
-        CommonModule,
-        ...components
-    ],
-    exports: [
-        ...components
-    ],
+  imports: [CommonModule, ...components],
+  exports: [...components],
 })
-export class TealUICompositeComponentsModule { }
+export class TealUICompositeComponentsModule {}

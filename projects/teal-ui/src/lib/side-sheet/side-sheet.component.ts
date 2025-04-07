@@ -26,7 +26,7 @@ export class SideSheetComponent {
   /**
    * Minimum width of the side sheet in pixels.
    */
-  @Input() public sideSheetMinWidth: number = 0;
+  @Input() public sideSheetMinWidth = 0;
 
   /**
    * Mode of the side sheet, which determines its behavior.

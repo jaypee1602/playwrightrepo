@@ -26,13 +26,17 @@ export class PositionAccordionComponent implements OnInit {
 
   @Input() costCenters: CostCenter[] = [];
 
-  public isIncomingInvoice: boolean;
-
   public isRefObjectTypePerson: boolean;
 
   public paymentInstanceStatusString = PaymentInstanceStatusString;
 
   public journalEntryStatus = JournalEntryStatus;
+
+  get isIncomingInvoice(): boolean {
+    return this.accountService.isIncomingInvoiceOrCostContract(
+      this.editBookingDialogData?.informationUnit?.category,
+    );
+  }
 
   constructor(
     private refObjectService: RefObjectService,
@@ -40,18 +44,11 @@ export class PositionAccordionComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const { informationUnit, refObjectId } = this.editBookingDialogData;
-    if (informationUnit?.category) {
-      this.isIncomingInvoice = this.accountService.isIncomingInvoiceOrCostContract(informationUnit.category);
-    }
+    const { refObjectId } = this.editBookingDialogData;
 
     if (refObjectId) {
       this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(refObjectId);
     }
-  }
-
-  public getVatTypeLabelById(id: string): string {
-    return TAX_TYPES.find((item) => item.id === id)?.label || '-';
   }
 
   getSelectedDatePayments(paymentInstances: PaymentInstance[] | undefined) {

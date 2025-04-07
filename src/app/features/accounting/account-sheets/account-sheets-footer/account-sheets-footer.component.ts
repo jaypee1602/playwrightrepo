@@ -28,8 +28,8 @@ export class AccountSheetsFooterComponent {
   );
 
   orders$ = of([
-    { value: PageOrder.Ascending, label: 'Älteste > Neuste' },
-    { value: PageOrder.Descending, label: 'Neuste > Älteste' },
+    { value: PageOrder.Ascending, label: 'Älteste&nbsp;&nbsp;>&nbsp;&nbsp;Neuste' },
+    { value: PageOrder.Descending, label: 'Neuste&nbsp;&nbsp;>&nbsp;&nbsp;Älteste' },
   ]);
 
   constructor(

@@ -1,0 +1,24 @@
+.tealui-sort {
+  display: flex;
+  cursor: pointer;
+  &:hover &__arrow {
+    opacity: 1;
+  }
+  &__icon {
+    width: 18px;
+    padding: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__arrow {
+    opacity: 0;
+    width: 16px;
+    height: 16px;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    &--active {
+      opacity: 1;
+    }
+  }
+}

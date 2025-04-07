@@ -2,7 +2,7 @@
 
 exports[`Atomic/Error Danger smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="danger show tealui-error">
+  <tealui-error class="danger medium show tealui-error">
     <p class="message">
       This is an error message
     </p>
@@ -12,7 +12,7 @@ exports[`Atomic/Error Danger smoke-test 1`] = `
 
 exports[`Atomic/Error Hidden smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="hide tealui-error">
+  <tealui-error class="hide medium tealui-error">
     <p class="message">
       This is an error message
     </p>
@@ -22,7 +22,7 @@ exports[`Atomic/Error Hidden smoke-test 1`] = `
 
 exports[`Atomic/Error ImageOnly smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="show tealui-error">
+  <tealui-error class="medium show tealui-error">
     <img class="image"
          src="https://place-hold.it/463x296/f0f0f0"
     >
@@ -32,7 +32,7 @@ exports[`Atomic/Error ImageOnly smoke-test 1`] = `
 
 exports[`Atomic/Error MessageAndImageOnly smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="show tealui-error">
+  <tealui-error class="medium show tealui-error">
     <img class="image"
          src="https://place-hold.it/463x296/f0f0f0"
     >
@@ -45,7 +45,7 @@ exports[`Atomic/Error MessageAndImageOnly smoke-test 1`] = `
 
 exports[`Atomic/Error MessageOnly smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="show tealui-error">
+  <tealui-error class="medium show tealui-error">
     <p class="message">
       Oppps! Something went wrong
     </p>
@@ -55,7 +55,7 @@ exports[`Atomic/Error MessageOnly smoke-test 1`] = `
 
 exports[`Atomic/Error Warning smoke-test 1`] = `
 <storybook-root>
-  <tealui-error class="show tealui-error warning">
+  <tealui-error class="medium show tealui-error warning">
     <p class="message">
       This is an error message
     </p>

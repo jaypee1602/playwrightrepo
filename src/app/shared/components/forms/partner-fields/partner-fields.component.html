@@ -10,68 +10,68 @@
         <input formControlName="vatId" matInput [placeholder]="'views.partner.vatId' | translate" />
       </mat-form-field>
     </div>
-    <div class="row">
-      @let getBankConnectionControls = _formGroup.controls.bankConnections.controls;
-      <div class="col-sm-12 pb-0" *ngIf="getBankConnectionControls">
-        @if (!checkConnections(_formGroup.controls.bankConnections.value)) {
-          <div class="row" formArrayName="bankConnections">
-            <div [formGroupName]="0" class="col-sm-12 iban-col">
-              <div class="row iban-fields">
-                <div class="col-sm-6">
-                  <mat-form-field appearance="outline" class="styled-field full-width-field">
-                    <mat-label translate>views.partner.iban</mat-label>
-                    <input
-                      formControlName="iban"
-                      matInput
-                      placeholder="{{ 'views.partner.iban' | translate }}"
-                      [value]="getBankConnectionControls?.[0]?.controls.iban.value"
-                    />
-                  </mat-form-field>
-                </div>
-                <div class="col-sm-6">
-                  <mat-form-field class="styled-field full-width" appearance="outline">
-                    <mat-label translate>views.partner.aliasName</mat-label>
-                    <input
-                      formControlName="aliasName"
-                      matInput
-                      placeholder="{{ 'views.partner.aliasName' | translate }}"
-                      [value]="getBankConnectionControls?.[0]?.controls.aliasName.value"
-                    />
-                  </mat-form-field>
-                </div>
-              </div>
+
+    @if (checkConnections(_formGroup.controls.bankConnections.value)) {
+      <div class="row">
+        <mat-form-field class="styled-field full-width col-sm-12" appearance="outline">
+          <mat-label translate>views.partner.preferredIban</mat-label>
+          <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
+            <mat-option
+              *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)"
+              [value]="connection.iban"
+            >
+              {{ connection.aliasName }}
+              <ng-container *ngIf="connection.aliasName">/</ng-container>
+              {{ connection.iban }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    }
+
+    @if (_formGroup.controls.bankConnections) {
+      <div
+        class="row"
+        formArrayName="bankConnections"
+        *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i"
+      >
+        <div [formGroupName]="i" class="col-sm-12 iban-col">
+          <div class="row iban-fields">
+            <div class="col-sm-6">
+              <mat-form-field appearance="outline" class="styled-field full-width-field">
+                <mat-label translate>views.partner.iban</mat-label>
+                <input
+                  formControlName="iban"
+                  matInput
+                  placeholder="{{ 'views.partner.iban' | translate }}"
+                  [value]="bankConnection.controls.iban.value"
+                />
+              </mat-form-field>
+            </div>
+            <div class="col-sm-6">
+              <mat-form-field class="styled-field full-width" appearance="outline">
+                <mat-label translate>views.partner.aliasName</mat-label>
+                <input
+                  formControlName="aliasName"
+                  matInput
+                  placeholder="{{ 'views.partner.aliasName' | translate }}"
+                  [value]="bankConnection.controls.aliasName.value"
+                />
+              </mat-form-field>
             </div>
           </div>
-        } @else {
-          <div class="row">
-            <mat-form-field class="styled-field full-width col-sm-12" appearance="outline">
-              <mat-label translate>views.partner.preferredIban</mat-label>
-              <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
-                <mat-option
-                  *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)"
-                  [value]="connection.iban"
-                >
-                  {{ connection.aliasName }}
-                  <ng-container *ngIf="connection.aliasName">/</ng-container>
-                  {{ connection.iban }}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
-          </div>
-        }
+          <mat-icon
+            *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
+            (click)="removeIbanFormItem(i)"
+            class="icon-btn remove-btn"
+            matTooltip="{{ 'actions.remove' | translate }}"
+          >
+            close
+          </mat-icon>
+        </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="show-details-btn col-sm-2" (click)="hideFullForm.set(!hideFullForm())">
-        {{ hideFullForm() ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}
-        <i class="mi-chevron-{{ hideFullForm() ? 'down' : 'up' }}"></i>
-      </div>
-    </div>
-
-    <div class="row" [hidden]="hideFullForm()">
       <teal-button
-        [hidden]="hideFullForm()"
         class="btn-add-iban"
         type="button"
         size="medium"
@@ -79,53 +79,19 @@
         iconBefore="add"
         [text]="'views.partner.addIban' | translate"
         (buttonClickHandler)="addIbanFormItem()"
-      >
-      </teal-button>
+      ></teal-button>
+    }
 
-      <div class="col-sm-12" *ngIf="_formGroup.controls.bankConnections">
-        <div
-          class="row"
-          formArrayName="bankConnections"
-          *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i"
-        >
-          @if (i !== 0 || checkConnections(_formGroup.controls.bankConnections.value)) {
-            <div [formGroupName]="i" class="col-sm-12 iban-col">
-              <div class="row iban-fields">
-                <div class="col-sm-6">
-                  <mat-form-field appearance="outline" class="styled-field full-width-field">
-                    <mat-label translate>views.partner.iban</mat-label>
-                    <input
-                      formControlName="iban"
-                      matInput
-                      placeholder="{{ 'views.partner.iban' | translate }}"
-                      [value]="bankConnection.controls.iban.value"
-                    />
-                  </mat-form-field>
-                </div>
-                <div class="col-sm-6">
-                  <mat-form-field class="styled-field full-width" appearance="outline">
-                    <mat-label translate>views.partner.aliasName</mat-label>
-                    <input
-                      formControlName="aliasName"
-                      matInput
-                      placeholder="{{ 'views.partner.aliasName' | translate }}"
-                      [value]="bankConnection.controls.aliasName.value"
-                    />
-                  </mat-form-field>
-                </div>
-              </div>
-              <mat-icon
-                *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
-                (click)="removeIbanFormItem(i)"
-                class="icon-btn remove-btn"
-                matTooltip="{{ 'actions.remove' | translate }}"
-              >
-                close
-              </mat-icon>
-            </div>
-          }
-        </div>
+    <div class="row">
+      <div class="show-details-btn col-sm-12">
+        <span (click)="hideFullForm.set(!hideFullForm())">
+          {{ (hideFullForm() ? 'actions.showMore' : 'actions.showLess') | translate }}
+          <i class="mi-chevron-{{ hideFullForm() ? 'down' : 'up' }}"></i>
+        </span>
       </div>
+    </div>
+
+    <div class="row" [hidden]="hideFullForm()">
       <mat-form-field appearance="outline" class="styled-field full-width col-sm-12">
         <mat-label translate>views.partner.name</mat-label>
         <input formControlName="name" matInput [placeholder]="'views.partner.name' | translate" />
@@ -177,11 +143,6 @@
       </mat-form-field>
 
       <mat-form-field appearance="outline" class="styled-field full-width col-sm-4">
-        <mat-label translate>views.partner.vatId</mat-label>
-        <input formControlName="vatId" matInput [placeholder]="'views.partner.vatId' | translate" />
-      </mat-form-field>
-
-      <mat-form-field appearance="outline" class="styled-field full-width col-sm-4">
         <mat-label translate>views.partner.vatId2</mat-label>
         <input formControlName="vatId2" matInput [placeholder]="'views.partner.vatId2' | translate" />
       </mat-form-field>
@@ -191,17 +152,30 @@
         <input formControlName="taxNo" matInput [placeholder]="'views.partner.taxNo' | translate" />
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="styled-field full-width col-sm-12">
+      <mat-form-field appearance="outline" class="styled-field full-width col-sm-4">
         <mat-label translate>views.partner.notes</mat-label>
         <input formControlName="notes" matInput [placeholder]="'views.partner.notes' | translate" />
       </mat-form-field>
-    </div>
-    <div
-      class="col-text-field pl-0"
-      *ngIf="_formGroup.controls.bookingAccountId.value | accountNumber | async"
-    >
-      <span translate class="fake-label">views.partner.bookingAccountId</span>:&nbsp;
-      {{ _formGroup.controls.bookingAccountId.value | accountNumber | async }}
+
+      <do-accounts-select
+        *ngIf="!_isCreateNewPartner && showDefaultAccount"
+        class="styled-field full-width col-sm-12"
+        label="{{ 'views.partner.defaultAccount' | translate }}"
+        [formGroup]="_formGroup"
+        formControlName="preferredBookingAccountId"
+        [isLoading]="false"
+        [accounts]="accounts"
+        required="false"
+      >
+      </do-accounts-select>
+
+      <div
+        class="col-text-field py-0"
+        *ngIf="_formGroup.controls.bookingAccountId.value | accountNumber | async"
+      >
+        <span translate class="fake-label">views.partner.bookingAccountId</span>:&nbsp;
+        {{ _formGroup.controls.bookingAccountId.value | accountNumber | async }}
+      </div>
     </div>
   } @else {
     <div class="row">

@@ -14,7 +14,12 @@
       <a
         class="link"
         routerLink="/accounting/account-sheets"
-        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear }"
+        [queryParams]="{
+          unitId: refObjectId,
+          accountNumber: element?.accountNumber,
+          year: activeYear,
+          orderBy: 'SERVICE_DATE',
+        }"
       >
         {{ element?.accountNumber }}
       </a>
@@ -28,7 +33,12 @@
       <a
         class="link"
         routerLink="/accounting/account-sheets"
-        [queryParams]="{ unitId: refObjectId, accountNumber: element?.accountNumber, year: activeYear }"
+        [queryParams]="{
+          unitId: refObjectId,
+          accountNumber: element?.accountNumber,
+          year: activeYear,
+          orderBy: 'SERVICE_DATE',
+        }"
       >
         {{ element?.name }}
       </a>
@@ -75,6 +85,7 @@
           accountNumber: element?.accountNumber,
           month: item.monthKey.slice(5, 7),
           year: item.monthKey.slice(0, 4),
+          orderBy: 'SERVICE_DATE',
         }"
       >
         <ng-container *ngIf="element[item.monthKey]">

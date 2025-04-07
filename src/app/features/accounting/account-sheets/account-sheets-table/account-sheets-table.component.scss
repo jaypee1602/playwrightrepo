@@ -7,6 +7,26 @@
     table {
         width: 100%;
         border-collapse: collapse;
+
+        // .mat-mdc-row {
+        //     cursor: pointer;
+            
+        //     &:hover {
+        //         background-color: #F0F2F2;
+        //     }
+        // }
+        td,
+        th,
+        tr {
+            font-family: 'EuclidSquare', sans-serif !important;
+        }
+        th {
+            font-size: 0.875rem;
+        }
+
+        td {
+            font-size: 0.875rem;
+        }
     }
 
 }

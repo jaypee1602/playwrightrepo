@@ -1,12 +1,29 @@
-<tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.balance' | translate">
+<tealui-info-card
+  color="blueberry"
+  [label]="'views.accountSheets.summary.balance' | translate"
+  [loading]="loadingSummary$ | async"
+>
   {{ summaryTotal$ | async | localizedCurrency }}
 </tealui-info-card>
-<tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.jvzDebit' | translate">
+<tealui-info-card
+  color="blueberry"
+  [label]="'views.accountSheets.summary.jvzDebit' | translate"
+  [loading]="loadingSummary$ | async"
+>
   {{ summaryDedit$ | async | localizedCurrency }}
 </tealui-info-card>
-<tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.jvzCredit' | translate">
+<tealui-info-card
+  color="blueberry"
+  [label]="'views.accountSheets.summary.jvzCredit' | translate"
+  [loading]="loadingSummary$ | async"
+>
   {{ summaryCredit$ | async | localizedCurrency }}
 </tealui-info-card>
-<tealui-info-card color="blueberry" [label]="'views.accountSheets.summary.count' | translate">
+<tealui-info-card
+  *ngIf="countVisible$ | async"
+  color="blueberry"
+  [label]="'views.accountSheets.summary.count' | translate"
+  [loading]="loadingSummary$ | async"
+>
   {{ summaryCount$ | async }}
 </tealui-info-card>

@@ -10,6 +10,7 @@ import { Apollo } from 'apollo-angular';
 import { InMemoryCache } from '@apollo/client/core';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from '../../../../environments/environment';
+import { routesList } from '@app/shared/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -75,13 +76,13 @@ export class TenantsService {
   setTenant(tenant: WorkspaceModel, reload = true): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant.dnsName);
     if (reload) {
-      location.reload();
+      this.router.navigate([routesList.dashboard]);
     }
   }
 
   setTenantAndNavigate(tenant: string): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant);
-    location.reload();
+    this.router.navigate([routesList.dashboard]);
   }
 
   getTenant(): string {

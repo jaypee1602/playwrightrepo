@@ -1,11 +1,11 @@
 <div class="toast-header">
-    <ng-icon class="toast-icon" [name]="_icon" />
-    <span class="toast-title">
-        {{ title }}
-    </span>
-    <tealui-button *ngIf="!!action" color="outline" class="action-button" (click)="handleAction()">
-        {{ action }}
-    </tealui-button>
-    <tealui-button ghost="true" class="close-button" icon="matClose" (click)="handleClose()" />
+  <ng-icon class="toast-icon" [name]="_icon" />
+  <span class="toast-title">
+    {{ title }}
+  </span>
+  <tealui-button *ngIf="!!action" color="outline" class="action-button" (click)="handleAction()">
+    {{ action }}
+  </tealui-button>
+  <tealui-button ghost="true" class="close-button" icon="matClose" (click)="handleClose()" />
 </div>
 <div class="toast-body" [innerHTML]="message"></div>

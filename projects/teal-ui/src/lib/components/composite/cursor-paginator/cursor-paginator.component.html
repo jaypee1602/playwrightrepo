@@ -1,5 +1,23 @@
 <tealui-button-group color="ghost">
-    <tealui-button name="first-page" ghost="true" icon="matFirstPage" [disabled]="!canPageBackward" (onClick)="handleFastBackward()" />
-    <tealui-button name="previous-page" ghost="true" icon="matChevronLeft" [disabled]="!canPageBackward" (onClick)="handleBackward()" />
-    <tealui-button name="next-page" ghost="true" icon="matChevronRight" [disabled]="!canPageForward" (onClick)="handleForward()" />
+  <tealui-button
+    name="first-page"
+    ghost="true"
+    icon="matFirstPage"
+    [disabled]="!canPageBackward"
+    (onClick)="handleFastBackward()"
+  />
+  <tealui-button
+    name="previous-page"
+    ghost="true"
+    icon="matChevronLeft"
+    [disabled]="!canPageBackward"
+    (onClick)="handleBackward()"
+  />
+  <tealui-button
+    name="next-page"
+    ghost="true"
+    icon="matChevronRight"
+    [disabled]="!canPageForward"
+    (onClick)="handleForward()"
+  />
 </tealui-button-group>

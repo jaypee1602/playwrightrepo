@@ -92,7 +92,7 @@
               <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
                 <i class="mi-percentage"></i>
                 <p translate>views.bookingReview.preTax<span>:</span></p>
-                <p class="text-capitalize">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
+                <p class="text-capitalize">{{ journalEntry | taxQuota }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-archive"></i>
@@ -231,17 +231,17 @@
             <div class="info_content-left">
               <div class="info_content-category">
                 <i class="mi-calendar"></i>
-                <p>UStVA:</p>
+                <p translate>views.bookingReview.preliminaryVat<span>:</span></p>
                 <p>{{ journalEntry?.preliminaryVatReturnDate || '-' }}</p>
               </div>
               <div [hidden]="isRefObjectTypePerson || !isIncomingInvoice" class="info_content-category">
                 <i class="mi-percentage"></i>
-                <p>Vorsteuer<span>:</span></p>
-                <p class="text-capitalize">{{ getVatTypeLabelById(journalEntry.vatType) }}</p>
+                <p translate>views.bookingReview.preTax<span>:</span></p>
+                <p class="text-capitalize">{{ journalEntry | taxQuota }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-archive"></i>
-                <p>Kost 1<span>:</span></p>
+                <p translate>views.bookingReview.costCenter<span> 1:</span></p>
                 <p>{{ (journalEntry?.costCenter1Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">
@@ -253,17 +253,17 @@
             <div class="info_content-right">
               <div class="info_content-category">
                 <i class="mi-calendar"></i>
-                <p>Leistungsdatum<span>:</span></p>
+                <p translate>views.bookingReview.serviceDate<span>:</span></p>
                 <p>{{ (journalEntry?.serviceDateStart | localizedDate) || '-' }}</p>
               </div>
               <div class="info_content-category" *ngIf="paymentInstance">
                 <i class="mi-flag"></i>
-                <p>Buchungstyp<span>:</span></p>
+                <p translate>views.bookingReview.bookingType<span>:</span></p>
                 <p>{{ paymentInstance?.type | lowercase }}</p>
               </div>
               <div class="info_content-category">
                 <i class="mi-archive"></i>
-                <p>Kost2<span>:</span></p>
+                <p translate>views.bookingReview.costCenter<span> 2:</span></p>
                 <p>{{ (journalEntry?.costCenter2Id | costCenterName: costCenters) || '-' }}</p>
               </div>
               <div class="info_content-category">

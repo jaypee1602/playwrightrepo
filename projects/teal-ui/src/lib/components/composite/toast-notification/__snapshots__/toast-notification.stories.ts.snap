@@ -18,7 +18,7 @@ exports[`Composite/Toast Error smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"
@@ -62,7 +62,7 @@ exports[`Composite/Toast Info smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"
@@ -106,7 +106,7 @@ exports[`Composite/Toast Success smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"
@@ -150,7 +150,7 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
       </span>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"
@@ -205,7 +205,7 @@ exports[`Composite/Toast withAction play-test 1`] = `
       </tealui-button>
       <tealui-button ghost="true"
                      icon="matClose"
-                     class="close-button"
+                     class="close-button icon-only"
       >
         <button type="button"
                 class="close-button tealui-button primary medium ghost"

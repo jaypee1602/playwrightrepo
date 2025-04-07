@@ -5,6 +5,7 @@ import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
   Categories,
   CategoriesToTranslate,
+  PaymentAccountType,
   PaymentInstance,
   PaymentInstanceTypes,
   PaymentsTableFilter,
@@ -64,6 +65,8 @@ export class PaymentInstancesGridComponent implements OnInit {
     Categories.REVENUE_CONTRACT,
     Categories.IMPORTANT_DOCUMENT,
   ];
+
+  protected readonly PaymentAccountType = PaymentAccountType;
 
   protected categoriesToTranslate = CategoriesToTranslate;
 
@@ -142,7 +145,17 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   private getDisplayedColumns(): string[] {
-    return ['select', 'PARTNER', 'DOCUMENT_ID', 'DUE_DATE', 'category', 'type', 'AMOUNT', 'action'];
+    return [
+      'select',
+      'PARTNER',
+      'DOCUMENT_ID',
+      'DUE_DATE',
+      'category',
+      'type',
+      'BANK_ACCOUNT',
+      'AMOUNT',
+      'action',
+    ];
   }
 
   public onDisplaySummary(documentId: string): void {

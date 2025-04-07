@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
 import { Account, JournalEntry } from '@app/shared/models';
@@ -10,15 +10,12 @@ import {
   BehaviorSubject,
   catchError,
   combineLatest,
-  debounceTime,
   distinctUntilChanged,
   filter,
-  finalize,
   map,
-  mergeMap,
-  Observable,
   of,
   shareReplay,
+  switchMap,
   tap,
 } from 'rxjs';
 import {
@@ -37,15 +34,20 @@ import { numberParameter, stringParameter } from './utils';
   templateUrl: './account-sheets.component.html',
   styleUrls: ['./account-sheets.component.scss'],
 })
-export class AccountSheetsComponent implements OnInit {
+export class AccountSheetsComponent {
   // build orderby items, these are static
   orderBys = [
-    { value: JournalEntryOrderBy.DOCUMENT_DATE, text: this.translate.instant('views.dateTypes.invoiceDate') },
-    { value: JournalEntryOrderBy.BOOKING_DATE, text: this.translate.instant('views.dateTypes.bookingDate') },
-    { value: JournalEntryOrderBy.SERVICE_DATE, text: this.translate.instant('views.dateTypes.serviceDate') },
+    {
+      value: JournalEntryOrderBy.DOCUMENT_DATE,
+      text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate'),
+    },
+    {
+      value: JournalEntryOrderBy.SERVICE_DATE,
+      text: this.translate.instant('views.accountSheets.dateTypes.serviceDate'),
+    },
     {
       value: JournalEntryOrderBy.USTVA_DATE,
-      text: this.translate.instant('views.dateTypes.preliminaryVatReturnDate'),
+      text: this.translate.instant('views.accountSheets.dateTypes.preliminaryVatReturnDate'),
     },
   ];
 
@@ -62,23 +64,6 @@ export class AccountSheetsComponent implements OnInit {
     private translate: TranslateService,
     private storeService: LocalStoreService,
   ) {}
-
-  ngOnInit(): void {
-    // set unitid to last used when no unitid is provided by query params
-    const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
-    if (!this.queryParameter.getParam('unitId') && lastUsedUnitId) {
-      this.queryParameter.setParam('unitId', lastUsedUnitId);
-    }
-
-    // set
-    combineLatest([this.accountNumber$, this.accountNumbers$])
-      .pipe(untilDestroyed(this), distinctUntilChanged())
-      .subscribe(([accountNumber, accountNumbers]) => {
-        if (accountNumbers && accountNumbers.length > 0 && (!accountNumber || accountNumber === 0)) {
-          this.queryParameter.setParam('accountNumber', accountNumbers[0].value);
-        }
-      });
-  }
 
   loadingAccounts$ = new BehaviorSubject<boolean>(false);
   loadingYears$ = new BehaviorSubject<boolean>(false);
@@ -137,6 +122,13 @@ export class AccountSheetsComponent implements OnInit {
         text: refObject.name ?? `${refObject.firstName} ${refObject.lastName}`,
       })),
     ),
+    tap((units) => {
+      // set first unit or last used unit as default
+      if (units.length > 0 && !this.queryParameter.getParam('unitId')) {
+        const lastUsedUnitId = this.storeService.getPersisted(STORED_REFOBJECT_KEY);
+        this.updateQueryParameter('unitId', lastUsedUnitId ?? units[0].value);
+      }
+    }),
   );
 
   // prepare all year items
@@ -150,7 +142,7 @@ export class AccountSheetsComponent implements OnInit {
     }),
     filter((params) => params.unitId > 0),
     tap(() => this.loadingYears$.next(true)),
-    mergeMap(({ unitId, orderBy }) => {
+    switchMap(({ unitId, orderBy }) => {
       const fetchParams = {
         unitId,
         field: orderBy,
@@ -175,7 +167,7 @@ export class AccountSheetsComponent implements OnInit {
     }),
     filter((params) => params.unitId > 0),
     tap(() => this.loadingMonths$.next(true)),
-    mergeMap(({ unitId, orderBy, year }) => {
+    switchMap(({ unitId, orderBy, year }) => {
       const fetchParams = {
         unitId,
         field: orderBy,
@@ -199,7 +191,7 @@ export class AccountSheetsComponent implements OnInit {
     }),
     filter((params) => params.unitId > 0),
     tap(() => this.loadingAccounts$.next(true)),
-    mergeMap(({ unitId }) => {
+    switchMap(({ unitId }) => {
       return this.service.fetchAccounts(unitId);
     }),
     map(({ data }) =>
@@ -213,6 +205,12 @@ export class AccountSheetsComponent implements OnInit {
         }))
         .sort((a, b) => a.value - b.value),
     ),
+    tap((accounts) => {
+      // set first account as default
+      if (accounts.length > 0 && !this.queryParameter.getParam('accountNumber')) {
+        this.queryParameter.setParam('accountNumber', accounts[0].value);
+      }
+    }),
     tap(() => this.loadingAccounts$.next(false)),
   );
 
@@ -269,7 +267,7 @@ export class AccountSheetsComponent implements OnInit {
       }),
       filter(({ paramtersMissing }) => !paramtersMissing),
       tap(() => this.loading$.next(true)),
-      mergeMap((params) => {
+      switchMap((params) => {
         const fetchParams = params as AccountSheetParams;
         return this.service.fetchData(fetchParams);
       }),

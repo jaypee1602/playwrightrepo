@@ -2,7 +2,14 @@ export const en = {
   messages: {
     nameAlreadyExists: 'The name already exists. Please choose a different name.',
   },
+  order: {
+    ascending: 'Ascending',
+    descending: 'Descending',
+    old_to_new: 'Old  >  New',
+    new_to_old: 'New  >  Old',
+  },
   months: {
+    total: 'All',
     1: 'January',
     2: 'February',
     3: 'March',
@@ -149,6 +156,7 @@ export const en = {
     accounting: 'Accounting',
     manualBooking: 'Manual Booking',
     susa: 'SuSa',
+    accountSheets: 'Account sheet',
     buhaReview: 'Accounting analyses',
     bookingsReview: 'Audit',
     journalEntriesExport: 'Export Journal Entries',
@@ -294,6 +302,7 @@ export const en = {
     passwordManagement: 'Password Management',
     createNewPartner: 'Create new partner ',
     uploadNewDocument: 'Upload new document',
+    paidWith: 'Paid with',
   },
   wizard: {
     initialPageTitle: 'Always maintain an overview and make it easy for yourself.',
@@ -624,6 +633,11 @@ finances, and accounting straight away.`,
       parmatersMissing: 'No account sheet selected',
       empty: 'No postings available',
       accountSheet: 'Account sheet',
+      dateTypes: {
+        serviceDate: 'Service date',
+        preliminaryVatReturnDate: 'VAT date',
+        invoiceDate: 'Document date',
+      },
       unit: {
         unit: 'Unit',
         select: 'Select unit',
@@ -866,6 +880,7 @@ finances, and accounting straight away.`,
       noSuggestionsText: 'No records found',
       approveSuggestionsText: 'Accept Selected',
       rejectSuggestionsText: 'Reject Selected',
+      confidenceScore: 'Score',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -1267,6 +1282,7 @@ finances, and accounting straight away.`,
       alreadyExist: 'A partner with that company name already exists',
       newPartner: 'New partner',
       country: 'Country',
+      defaultAccount: 'Default account',
       createPartner: 'Create contract/invoice partner',
     },
     partnerPanelNames: {
