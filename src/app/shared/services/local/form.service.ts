@@ -151,7 +151,10 @@ export class FormService {
   }
 
   private getTaxAccountPercentage(category: string, vatPercentage: number) {
-    if (category === Categories.INCOMING_INVOICE.toString()) {
+    if (
+      category === Categories.INCOMING_INVOICE.toString() ||
+      category === Categories.COST_CONTRACT.toString()
+    ) {
       return this.getTaxAccountTypeByPercentageIncoming(vatPercentage);
     }
     if (category === Categories.OUTGOING_INVOICE.toString()) {
