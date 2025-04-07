@@ -24,7 +24,9 @@ jobs:
           node-version: '20.11'
 
       - name: Install Dependencies
-        run: npm ci --no-audit --no-fund --silent
+        run: |
+          npm ci --no-audit --no-fund --silent
+          npm install --no-audit --no-fund --silent @rollup/rollup-linux-x64-gnu
 
       - name: Build Storybook
         run: npx ng run teal-ui:build-storybook 
