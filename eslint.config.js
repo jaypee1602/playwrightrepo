@@ -29,17 +29,9 @@ module.exports = tseslint.config(
       // forced to warn to prevent breaking changes when upgrading to eslint 9
       'no-console': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/consistent-type-definitions': 'warn',
-      '@typescript-eslint/consistent-generic-constructors': 'warn',
       '@typescript-eslint/no-empty-function': 'warn',
-      '@typescript-eslint/consistent-indexed-object-style': 'warn',
-      '@typescript-eslint/array-type': 'warn',
-      '@typescript-eslint/no-inferrable-types': 'warn',
       '@angular-eslint/component-class-suffix': 'warn',
-      '@typescript-eslint/no-empty-object-type': 'warn',
       '@typescript-eslint/no-unused-vars': 'warn',
-      '@angular-eslint/no-output-on-prefix': 'warn',
-      '@typescript-eslint/consistent-type-assertions': 'warn',
       // new rules
       '@angular-eslint/directive-selector': [
         'warn',

@@ -89,7 +89,7 @@
       >
         <!-- Bring this back later again -->
         <!-- <do-account-sheets-selected-summary [selection]="selection$" /> -->
-        <do-account-sheets-table [data]="data$" (onSelectionChange)="onSelectionChange($event)" />
+        <do-account-sheets-table [data]="data$" (SelectionChangeEmit)="onSelectionChange($event)" />
       </ng-container>
     </div>
     <ng-container *ngIf="!(parmatersMissing$ | async)">

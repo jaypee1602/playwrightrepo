@@ -76,7 +76,7 @@ export class AccountSheetsTableComponent implements OnInit {
   data: Observable<JournalEntry[]>;
 
   @Output()
-  onSelectionChange = new EventEmitter<(string | number)[]>();
+  SelectionChangeEmit = new EventEmitter<(string | number)[]>();
 
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
@@ -122,7 +122,7 @@ export class AccountSheetsTableComponent implements OnInit {
 
     this.selection.changed.pipe(untilDestroyed(this)).subscribe(() => {
       const selected = this.selection.selected.map((item) => item.id);
-      this.onSelectionChange.emit(selected);
+      this.SelectionChangeEmit.emit(selected);
     });
   }
 

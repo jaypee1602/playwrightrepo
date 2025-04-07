@@ -123,7 +123,7 @@
                     [stockChart]="stockDataForSecurity()?.values"
                     [metaData]="stockDataForSecurity()?.metadata"
                     [bankAccountsChart]="bankAccountsChart()"
-                    (onChangePeriod)="onChangePeriod($event)"
+                    (changePeriodOutput)="onChangePeriod($event)"
                   ></do-depot-chart>
                 }
                 @if (activeTab) {
