@@ -5,6 +5,7 @@ UNRELEASED
 - Matching: Clicking on 'Unallocated revenue' causes empty transactions table [WEB-1427]
 - Configure es lint to throw errors for important rules [WEB-1429]
 - Workflow: Missing Default Empty Position on Step 3 for Incoming Invoices and Contracts [WEB-1442]
+- Account Sheet UI/UX [WEB-1412, WEB-1416]
 
 ### Added
 - workflow: Simplify Partner Step in Workflow by Collapsing Less Important Fields [WEB-1326]
