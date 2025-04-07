@@ -38,7 +38,7 @@ export class AccountSheetsComponent {
   // build orderby items, these are static
   orderBys = [
     {
-      value: JournalEntryOrderBy.DOCUMENT_DATE,
+      value: JournalEntryOrderBy.INVOICE_DATE,
       text: this.translate.instant('views.accountSheets.dateTypes.invoiceDate'),
     },
     {
@@ -273,8 +273,9 @@ export class AccountSheetsComponent {
       }),
       map<any, JournalEntry[]>(({ data, errors, hasError }) => {
         if (hasError) this.error$.next(errors[0]);
-        this.pageInfo$.next(data?.journalEntries?.pageInfo);
-        return data?.journalEntries?.edges?.map((edge) => edge.node) ?? [];
+        this.pageInfo$.next(data?.pageInfo);
+        const n = data?.edges?.map((edge) => edge.node);
+        return n ?? [];
       }),
       tap(() => this.loading$.next(false)),
       catchError((error) => {

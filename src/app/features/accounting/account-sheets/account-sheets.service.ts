@@ -12,11 +12,9 @@ import {
 import { JournalEntry } from '@app/shared/models';
 
 const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
-  [JournalEntryOrderBy['ID']]: AccountingSheetHeadDateType.BOOKING_DATE,
   [JournalEntryOrderBy['USTVA_DATE']]: AccountingSheetHeadDateType.USTVA_DATE,
-  [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.SERVICE_DATE,
-  [JournalEntryOrderBy['BOOKING_DATE']]: AccountingSheetHeadDateType.BOOKING_DATE,
-  [JournalEntryOrderBy['DOCUMENT_DATE']]: AccountingSheetHeadDateType.INVOICE_DATE,
+  [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
+  [JournalEntryOrderBy['INVOICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
 };
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
@@ -29,8 +27,11 @@ const buildYearMonth = (year: number | undefined | null, month: number | undefin
 };
 
 const dataQuery: TypedDocumentNode = gql`
-  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
-    journalEntries(searchInput: $searchInput) {
+  query journalEntryPositions(
+    $searchInput: JournalEntryPositionSearchInput!
+    $contraAccountInputaccountNumber: Int
+  ) {
+    journalEntryPositions(searchInput: $searchInput) {
       pageInfo {
         hasNextPage
         hasPreviousPage
@@ -40,36 +41,31 @@ const dataQuery: TypedDocumentNode = gql`
       edges {
         node {
           id
-          status
-          currency
-          costCenter1Id
-          costCenter2Id
-          bookingDate
-          documentDate
-          serviceDateStart
-          serviceDateEnd
-          preliminaryVatReturnDate
-          taxType
-          vatType
-          contraAccount(accountNumber: $contraAccountInputaccountNumber) {
-            name
-            number
-          }
-          creditPositions {
+          type
+          journalEntryId
+          bookingAccountId
+          amount
+          journalEntry {
             id
-            journalEntryId
-            bookingAccountId
-            amount
-          }
-          debitPositions {
-            id
-            journalEntryId
-            bookingAccountId
-            amount
-          }
-          paymentInstance {
-            document {
-              invoiceNumber
+            status
+            currency
+            costCenter1Id
+            costCenter2Id
+            bookingDate
+            documentDate
+            serviceDateStart
+            serviceDateEnd
+            preliminaryVatReturnDate
+            taxType
+            vatType
+            contraAccount(accountNumber: $contraAccountInputaccountNumber) {
+              name
+              number
+            }
+            paymentInstance {
+              document {
+                invoiceNumber
+              }
             }
           }
         }
@@ -78,6 +74,57 @@ const dataQuery: TypedDocumentNode = gql`
     }
   }
 `;
+
+// const dataQuery: TypedDocumentNode = gql`
+//  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
+//         journalEntries(searchInput: $searchInput) {
+//             pageInfo {
+//                 hasNextPage
+//                 hasPreviousPage
+//                 startCursor
+//                 endCursor
+//             }
+//             edges {
+//                 node {
+//                     id
+//                     status
+//                     currency
+//                     costCenter1Id
+//                     costCenter2Id
+//                     bookingDate
+//                     documentDate
+//                     serviceDateStart
+//                     serviceDateEnd
+//                     preliminaryVatReturnDate
+//                     taxType
+//                     vatType
+//                     contraAccount(accountNumber: $contraAccountInputaccountNumber) {
+//                         name
+//                         number
+//                     }
+//                     creditPositions {
+//                         id
+//                         journalEntryId
+//                         bookingAccountId
+//                         amount
+//                     }
+//                     debitPositions {
+//                         id
+//                         journalEntryId
+//                         bookingAccountId
+//                         amount
+//                     }
+//                     paymentInstance {
+//                         document {
+//                             invoiceNumber
+//                         }
+//                     }
+//                 }
+//                 cursor
+//             }
+//         }
+//     }
+// `;
 
 const summeryQuery: TypedDocumentNode = gql`
   query accountingSheetHead($input: AccountingSheetHeadInput!) {
@@ -224,7 +271,7 @@ export class AccountSheetsService {
         variables: {
           input: {
             unitId: params.unitId,
-            field: params.field,
+            field: DateTypeMap[params.field],
             status: params.status,
           },
         },
@@ -308,7 +355,7 @@ export class AccountSheetsService {
             year: params.year ? params.year : undefined,
             yearMonth: buildYearMonth(params.year, params.month),
             orderBy: params.orderBy,
-            dateType: DateTypeMap[params.orderBy],
+            dateType: params.orderBy, // DateTypeMap[params.orderBy],
             approved: true,
             manual: true,
             pageContext: {
@@ -335,7 +382,7 @@ export class AccountSheetsService {
           return {
             hasError: false,
             errors: undefined,
-            data,
+            data: data.journalEntryPositions,
           };
         }),
       );
@@ -355,7 +402,7 @@ export class AccountSheetsService {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: DateTypeMap[params.orderBy],
+            dateType: params.orderBy,
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

@@ -24,36 +24,42 @@
 
         .filter-row-col {
             flex-grow: 1;
-            flex-shrink: 1;        
+            flex-shrink: 1;
             flex-basis: 10rem;
         }
 
         .filter-row-col-1 {
             max-width: 14rem;
+            order: 1;
         }
 
         .filter-row-col-2 {
             max-width: 36rem;
             flex-grow: 2;
+            order: 2;
         }
 
         .filter-row-spacer {
             flex-grow: 1;
             flex-basis: 0;
             min-width: 0;
+            order: 3;
         }
 
         .filter-row-col-3 {
             max-width: 12rem;
             margin-top: 4px;
+            order: 4;
         }
 
         .filter-row-col-4 {
             max-width: 12rem;
+            order: 5;
         }
 
         .filter-row-col-5 {
             max-width: 10rem;
+            order: 6;
         }
 
         @media (max-width: 600px) {
@@ -66,12 +72,42 @@
             }
 
             .filter-row-col-2 {
-                flex-basis: 36rem; /* Behält die Größe bei */
+                flex-basis: 36rem;
+                /* Behält die Größe bei */
             }
 
             .filter-row-spacer {
                 display: none;
             }
+
+
+            .filter-row-col-1 {
+                order: 1;
+            }
+    
+            .filter-row-col-2 {
+                order: 2;
+            }
+    
+            .filter-row-spacer {
+                order: 3;
+            }
+    
+            .filter-row-col-3 {
+                order: 6;
+            }
+    
+            .filter-row-col-4 {
+                order: 4;
+            }
+    
+            .filter-row-col-5 {
+                order: 5;
+            }
+        }
+
+        >tealui-select {
+            min-height: 2.625rem;
         }
     }
 
