@@ -18,17 +18,20 @@ export class AccountSheetsDialogComponent implements OnInit {
   private dateType: string;
   private journalEntry: any;
 
-    constructor(
-        private queryParameter: QueryParameterService<{ orderBy: string; }>,
-        private dialog: MatDialog,
-        private route: ActivatedRoute,
-        private router: Router,
-        private service: AccountSheetsService
-    ) {
-        this.refObjectId = numberParameter(this.route.snapshot.queryParams.unitId, 0);
-        this.journalEntryId = numberParameter(this.route.snapshot.params.id, 0)
-        this.dateType = stringParameter(this.queryParameter.getParam('orderBy'), JournalEntryOrderBy.INVOICE_DATE);
-    }
+  constructor(
+    private queryParameter: QueryParameterService<{ orderBy: string }>,
+    private dialog: MatDialog,
+    private route: ActivatedRoute,
+    private router: Router,
+    private service: AccountSheetsService,
+  ) {
+    this.refObjectId = numberParameter(this.route.snapshot.queryParams.unitId, 0);
+    this.journalEntryId = numberParameter(this.route.snapshot.params.id, 0);
+    this.dateType = stringParameter(
+      this.queryParameter.getParam('orderBy'),
+      JournalEntryOrderBy.INVOICE_DATE,
+    );
+  }
 
   ngOnInit(): void {
     this.service.getJournalEntryById(this.journalEntryId).subscribe((journalEntry) => {

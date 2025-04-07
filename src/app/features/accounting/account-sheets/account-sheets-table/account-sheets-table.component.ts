@@ -41,28 +41,31 @@ interface JournalEntryPosition {
 }
 
 const positionToLineItem = (entry: JournalEntry, index: number) => {
-    return {
-        index,
-        type: entry.type,
-        entryId: entry.journalEntry.id,
-        id: entry.id,
-        status: entry.journalEntry?.status,
-        amount: entry.amount,
-        taxType: entry.journalEntry?.taxType,
-        vatType: entry.journalEntry?.vatType,
-        contraAccount: entry.journalEntry?.contraAccount?.number,
-        title: entry.journalEntry?.contraAccount?.name,
-        invoiceNumber: entry.journalEntry?.paymentInstance?.document?.invoiceNumber,
-        documentDate: entry.journalEntry?.documentDate,
-        serviceDate: {
-            start: entry.journalEntry?.serviceDateStart,
-            end: entry.journalEntry?.serviceDateStart !== entry.journalEntry?.serviceDateEnd ? entry.journalEntry?.serviceDateEnd : false,
-        },
-        preliminaryVatReturnDate: entry.journalEntry?.preliminaryVatReturnDate,
-        costCenter1Id: entry.journalEntry?.costCenter1Id,
-        costCenter2Id: entry.journalEntry?.costCenter2Id,
-    };
-}
+  return {
+    index,
+    type: entry.type,
+    entryId: entry.journalEntry.id,
+    id: entry.id,
+    status: entry.journalEntry?.status,
+    amount: entry.amount,
+    taxType: entry.journalEntry?.taxType,
+    vatType: entry.journalEntry?.vatType,
+    contraAccount: entry.journalEntry?.contraAccount?.number,
+    title: entry.journalEntry?.contraAccount?.name,
+    invoiceNumber: entry.journalEntry?.paymentInstance?.document?.invoiceNumber,
+    documentDate: entry.journalEntry?.documentDate,
+    serviceDate: {
+      start: entry.journalEntry?.serviceDateStart,
+      end:
+        entry.journalEntry?.serviceDateStart !== entry.journalEntry?.serviceDateEnd
+          ? entry.journalEntry?.serviceDateEnd
+          : false,
+    },
+    preliminaryVatReturnDate: entry.journalEntry?.preliminaryVatReturnDate,
+    costCenter1Id: entry.journalEntry?.costCenter1Id,
+    costCenter2Id: entry.journalEntry?.costCenter2Id,
+  };
+};
 
 @UntilDestroy()
 @Component({
@@ -104,19 +107,22 @@ export class AccountSheetsTableComponent implements OnInit {
     private translate: TranslateService,
   ) {}
 
-    ngOnInit(): void {
-        this.data
-            .pipe(
-                untilDestroyed(this),
-                map((data) => data.map((entry, index) => {
-                    return positionToLineItem(entry, index);
-                    // const creditItems = entry.creditPositions.map((credit) => positionToLineItem(entry, credit, JournalEntryPositionType.CREDIT, index));
-                    // const debitItems = entry.debitPositions.map((debit) => positionToLineItem(entry, debit, JournalEntryPositionType.DEBIT, index));
-                    // return [...creditItems, ...debitItems].flat();
-                })))
-            .subscribe((data: any[]) => {
-                this.dataSource.data = data;
-            });
+  ngOnInit(): void {
+    this.data
+      .pipe(
+        untilDestroyed(this),
+        map((data) =>
+          data.map((entry, index) => {
+            return positionToLineItem(entry, index);
+            // const creditItems = entry.creditPositions.map((credit) => positionToLineItem(entry, credit, JournalEntryPositionType.CREDIT, index));
+            // const debitItems = entry.debitPositions.map((debit) => positionToLineItem(entry, debit, JournalEntryPositionType.DEBIT, index));
+            // return [...creditItems, ...debitItems].flat();
+          }),
+        ),
+      )
+      .subscribe((data: any[]) => {
+        this.dataSource.data = data;
+      });
 
     this.selection.changed.pipe(untilDestroyed(this)).subscribe(() => {
       const selected = this.selection.selected.map((item) => item.id);

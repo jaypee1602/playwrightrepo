@@ -3,11 +3,11 @@ import { AccountSheetParams, JournalEntryOrderBy } from './account-sheets.interf
 import { PageType } from '@app/shared/grapql/graphql-types';
 
 export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'> = {
-    year: new Date().getFullYear(),
-    month: 0,
-    limit: 10,
-    cursor: null,
-    pageType: PageType.Next,
-    orderBy: JournalEntryOrderBy.INVOICE_DATE,
-    order: PageOrder.Ascending,
+  year: new Date().getFullYear(),
+  month: 0,
+  limit: 10,
+  cursor: null,
+  pageType: PageType.Next,
+  orderBy: JournalEntryOrderBy.INVOICE_DATE,
+  order: PageOrder.Ascending,
 };
