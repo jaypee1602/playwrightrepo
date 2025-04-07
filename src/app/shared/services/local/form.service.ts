@@ -197,15 +197,12 @@ export class FormService {
   }
 
   getPrePopulatedDetailsForm(lineItems: LineItem[], category: string = null): FormGroup {
-    const flattedArray: LineItemList[] = lineItems.reduce(
+    const flattedArray: LineItemList[] = lineItems?.reduce(
       (acc, { lineItemList }) => [...acc, ...lineItemList],
       [],
     );
-    const flattedFilteredArray = flattedArray.filter((x) => x.amountExVat !== 0);
-    const positions = flattedFilteredArray.map((lineItemList) =>
-      this.prePopulatePosition(lineItemList, category),
-    );
-    const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions.length);
+    const positions = flattedArray?.map((lineItemList) => this.prePopulatePosition(lineItemList, category));
+    const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV, false, positions?.length);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
     return form;

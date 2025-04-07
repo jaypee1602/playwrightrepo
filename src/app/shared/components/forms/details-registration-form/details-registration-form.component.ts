@@ -246,7 +246,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       setTimeout(() => {
         this.setFormGroupValidation();
         this.onChangePositions();
-        this.prefillAccountingData(this.accountingData, formGroup?.currentValue.value.positions[0].id);
+        this.prefillAccountingData(this.accountingData, formGroup?.currentValue?.value?.positions?.[0]?.id);
         if (this.formPositions.at(0)) {
           this.addPositionRecurringHandlers(this.formPositions.at(0));
         }
