@@ -287,7 +287,7 @@
                     <div *ngIf="position.controls.netto.value && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
                       <span class="no-wrap">
-                        {{ position.controls.netto.value | localizedCurrency : accountingData?.currency }}
+                        {{ position.controls.netto.value | localizedCurrency: accountingData?.currency }}
                       </span>
                     </div>
                     <div *ngIf="position.controls.taxBookingAccountId.value">
@@ -296,7 +296,7 @@
                     </div>
                     <div *ngIf="!isReverseChargeTaxGroupType && position.controls.ust.value">
                       <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
-                      {{ position.controls.ust.value | localizedCurrency : accountingData?.currency }}
+                      {{ position.controls.ust.value | localizedCurrency: accountingData?.currency }}
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">
@@ -311,16 +311,16 @@
                         -
                       </span>
                       <span class="no-wrap">
-                        {{ position.controls.betrag.value | localizedCurrency : accountingData?.currency }}
+                        {{ position.controls.betrag.value | localizedCurrency: accountingData?.currency }}
                       </span>
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
-                      {{ position.controls.costCenter1Id.value | costCenterName : costCenters1 }}
+                      {{ position.controls.costCenter1Id.value | costCenterName: costCenters1 }}
                     </div>
                     <div *ngIf="position.controls.costCenter2Id.value">
                       <span class="fake-label"><span translate>journalEntry.cost2</span> - </span>
-                      {{ position.controls.costCenter2Id.value | costCenterName : costCenters2 }}
+                      {{ position.controls.costCenter2Id.value | costCenterName: costCenters2 }}
                     </div>
                   </div>
                 </div>
@@ -442,7 +442,7 @@
           <strong>
             {{ [statusChange300?.executingUserId] | usersNames }}
           </strong>
-          | {{ statusChange300?.created | localizedDate : 'dd.MM.yyyy HH:mm' }}
+          | {{ statusChange300?.created | localizedDate: 'dd.MM.yyyy HH:mm' }}
           <br />
         </ng-container>
         <ng-container
@@ -455,7 +455,7 @@
           <strong>
             {{ [statusChange400?.executingUserId] | usersNames }}
           </strong>
-          | {{ statusChange400?.created | localizedDate : 'dd.MM.yyyy HH:mm' }}
+          | {{ statusChange400?.created | localizedDate: 'dd.MM.yyyy HH:mm' }}
         </ng-container>
       </div>
       <teal-button
@@ -515,7 +515,7 @@
                   (isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto')
                     | translate
                 }} </span
-              >: {{ totalAmount | localizedCurrency : accountingData?.currency }}
+              >: {{ totalAmount | localizedCurrency: accountingData?.currency }}
             </div>
             <div *ngIf="isPaid">
               <span translate>infoUnit.paymentAccount</span>:

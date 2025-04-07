@@ -1,15 +1,17 @@
 <div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
   <div class="row">
-    <div [ngClass]="{'col-sm-12 padding-b-0': !financialAssets?.length,
-    'col-sm-6': financialAssets?.length}">
+    <div
+      [ngClass]="{ 'col-sm-12 padding-b-0': !financialAssets?.length, 'col-sm-6': financialAssets?.length }"
+    >
       <do-ref-object-select-container
         appearance="outline"
         [forceFloatLabel]="true"
         floatLabel="auto"
-        title="{{'views.refObject.select' | translate}} *"
+        title="{{ 'views.refObject.select' | translate }} *"
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
-        [formGroup]="formGroup">
+        [formGroup]="formGroup"
+      >
       </do-ref-object-select-container>
     </div>
     <div class="col-sm-6" *ngIf="financialAssets?.length">
@@ -20,12 +22,13 @@
         [isEmptyValue]="true"
         (selectFinancialAsset)="onSelectFinancialAsset($event)"
         [selectedId]="formGroup.controls.financialAssetId.value"
-        [formGroup]="formGroup">
+        [formGroup]="formGroup"
+      >
       </do-financial-assets-select>
     </div>
     <div class="col-sm-12">
       <do-categories-select-container
-        title="{{'views.categorySelect.categoryLabel' | translate}} *"
+        title="{{ 'views.categorySelect.categoryLabel' | translate }} *"
         [workflow]="true"
         [categoryId]="formGroup.controls.category.value"
         [subCategoryId]="formGroup.controls.subCategory.value"
@@ -33,7 +36,8 @@
         (selectCategory)="categoryChange.emit($event)"
         (selectSubCategory)="subCategoryChange.emit($event)"
         [onlyCategory]="isImportantDocument"
-        [formGroup]="formGroup">
+        [formGroup]="formGroup"
+      >
       </do-categories-select-container>
     </div>
   </div>
@@ -42,7 +46,7 @@
     <div class="col-sm-12">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>infoUnit.documentTitle</mat-label>
-        <input matInput formControlName="documentTitle">
+        <input matInput formControlName="documentTitle" />
       </mat-form-field>
     </div>
   </div>
@@ -57,19 +61,22 @@
         [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
         [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
         (cost1Change)="cost1Change.emit($event)"
-        (cost2Change)="cost2Change.emit($event)">
+        (cost2Change)="cost2Change.emit($event)"
+      >
       </do-cost-centers-select>
     </div>
     <div class="col-sm-12">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>labels.description</mat-label>
-        <textarea matInput
-                  class="textarea-height"
-                  cdkTextareaAutosize
-                  #autosize="cdkTextareaAutosize"
-                  cdkAutosizeMinRows="1"
-                  cdkAutosizeMaxRows="5"
-                  formControlName="description">
+        <textarea
+          matInput
+          class="textarea-height"
+          cdkTextareaAutosize
+          #autosize="cdkTextareaAutosize"
+          cdkAutosizeMinRows="1"
+          cdkAutosizeMaxRows="5"
+          formControlName="description"
+        >
         </textarea>
       </mat-form-field>
     </div>
@@ -77,10 +84,7 @@
 
   <ng-container *ngIf="!isImportantDocument">
     <div class="no-label-mt" *ngIf="isRefObjectTypePerson">
-      <mat-checkbox
-        disableRipple
-        color="primary"
-        formControlName="relevantForTaxes">
+      <mat-checkbox disableRipple color="primary" formControlName="relevantForTaxes">
         <span translate>labels.relevantForTaxes</span>
       </mat-checkbox>
     </div>
@@ -90,7 +94,8 @@
         disableRipple
         color="primary"
         formControlName="paid"
-        (change)="changePaid($event.checked)">
+        (change)="changePaid($event.checked)"
+      >
         <span translate>labels.paid</span>
       </mat-checkbox>
     </div>
@@ -104,7 +109,8 @@
       [filterPaymentAccountsBy]="[bankAccountType.CHECKING, bankAccountType.CREDIT_CARD]"
       [displayCashBooks]="true"
       [formGroup]="formGroup"
-      [limitByRefObject]="formGroup.controls.refObjectId.value">
+      [limitByRefObject]="formGroup.controls.refObjectId.value"
+    >
     </do-payment-method-select-container>
   </ng-container>
 </div>

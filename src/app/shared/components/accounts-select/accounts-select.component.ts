@@ -90,7 +90,10 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
         // timeout is required because the disabled state is updated after value change is triggered
         setTimeout(() => {
+          if (value) value = value.toString();
+
           if (!value && !this.disabled) {
+            this.resetFilteredOptions();
             this.searchString = '';
             this.calculateScrollHeight();
           } else {

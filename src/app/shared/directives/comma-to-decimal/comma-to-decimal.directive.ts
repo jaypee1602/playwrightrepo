@@ -80,7 +80,6 @@ export class CommaToDecimalDirective {
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @HostListener('paste', ['$event']) onPaste(event): void {
     const pastedInput = event.clipboardData.getData('text/plain');
     this.handleInputReplacing(pastedInput, event);
@@ -93,7 +92,6 @@ export class CommaToDecimalDirective {
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @HostListener('drop', ['$event']) onDrop(event): void {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();

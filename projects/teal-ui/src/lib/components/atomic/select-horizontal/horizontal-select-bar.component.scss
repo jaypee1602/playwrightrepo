@@ -34,6 +34,7 @@
 
                 &:hover:not(.disabled):not(:disabled):not([disabled]) {
                     background-color: transparent !important;
+                    outline: 1px solid transparent !important;
                     border-bottom: 1px solid colors.$teal-grey-500 !important;
                 }
 

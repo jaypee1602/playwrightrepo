@@ -20,7 +20,7 @@ const legayComponents = [ButtonComponent, SideSheetComponent];
     TealUIServicesModule,
   ],
   declarations: [
-    legayComponents // LEGACY
+    legayComponents, // LEGACY
   ],
   exports: [
     TealUIComponentsModule,
@@ -28,4 +28,4 @@ const legayComponents = [ButtonComponent, SideSheetComponent];
     legayComponents, // LEGACY
   ],
 })
-export class TealUIModule { }
+export class TealUIModule {}

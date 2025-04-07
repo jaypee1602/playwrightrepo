@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, input, Input, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
-// eslint-disable-next-line max-len
+
 import { FinAssetSidebarField } from '@app/features/wealth/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component';
 import { routesList } from '@app/shared/constants';
 import {
@@ -35,7 +35,7 @@ export class FinancialAssetsDashboardCardComponent {
 
   public assetCategoryEnum = AssetCategoryEnum;
 
-  public growthRate: number = 0;
+  public growthRate = 0;
 
   public currentRoute = input<string>('');
 

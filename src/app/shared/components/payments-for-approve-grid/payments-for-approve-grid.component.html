@@ -1,22 +1,31 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
-       class="ng18-table" [ngClass]="{'table-row-pointer': isAllApproved(), 'padding-0': viewMode}">
-
+<table
+  mat-table
+  [dataSource]="dataSource"
+  multiTemplateDataRows
+  [attr.aria-label]="'upv.ariaLabels.payApproveList' | translate"
+  class="ng18-table"
+  [ngClass]="{ 'table-row-pointer': isAllApproved(), 'padding-0': viewMode }"
+>
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select">
     <th mat-header-cell id="select" *matHeaderCellDef>
-      <mat-checkbox *ngIf="!isAllApproved()"
-                    (change)="$event ? masterToggle() : null"
-                    [checked]="selection.hasValue() && isAllSelected()"
-                    [indeterminate]="selection.hasValue() && !isAllSelected()"
-                    color="primary">
+      <mat-checkbox
+        *ngIf="!isAllApproved()"
+        (change)="$event ? masterToggle() : null"
+        [checked]="selection.hasValue() && isAllSelected()"
+        [indeterminate]="selection.hasValue() && !isAllSelected()"
+        color="primary"
+      >
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let payment">
-      <mat-checkbox *ngIf="!payment?.approvedDate"
-                    (click)="$event.stopPropagation()"
-                    (change)="$event ? toggle(payment) : null"
-                    [checked]="selection.isSelected(payment)"
-                    color="primary">
+      <mat-checkbox
+        *ngIf="!payment?.approvedDate"
+        (click)="$event.stopPropagation()"
+        (change)="$event ? toggle(payment) : null"
+        [checked]="selection.isSelected(payment)"
+        color="primary"
+      >
       </mat-checkbox>
     </td>
   </ng-container>
@@ -26,8 +35,8 @@
     <th mat-header-cell id="dueDate" *matHeaderCellDef>
       <mat-label translate>journalEntry.dueDate</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
-      {{ (element?.executionDateTime ? element?.executionDateTime : element?.dueDate) | localizedDate}}
+    <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+      {{ (element?.executionDateTime ? element?.executionDateTime : element?.dueDate) | localizedDate }}
     </td>
   </ng-container>
 
@@ -36,12 +45,12 @@
     <th mat-header-cell id="accountName" *matHeaderCellDef>
       <mat-label translate>labels.bookingAccount</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
+    <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
       @if (!isDebit(element?.informationUnitCategory)) {
-        {{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async}}
+        {{ element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async }}
       }
       @if (isDebit(element?.informationUnitCategory)) {
-        {{element?.journalEntries[0].creditPositions[0].bookingAccountId | accountName | async}}
+        {{ element?.journalEntries[0].creditPositions[0].bookingAccountId | accountName | async }}
       }
     </td>
   </ng-container>
@@ -51,10 +60,10 @@
     <th mat-header-cell id="serviceDates" *matHeaderCellDef>
       <span translate>journalEntry.serviceDates</span>
     </th>
-    <td mat-cell *matCellDef="let element" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
-      {{element?.journalEntries[0].serviceDateStart | localizedDate}}
+    <td mat-cell *matCellDef="let element" [ngClass]="{ 'cursor-pointer': !element?.approvedDate }">
+      {{ element?.journalEntries[0].serviceDateStart | localizedDate }}
       <ng-container *ngIf="element?.journalEntries[0].serviceDateEnd">-</ng-container>
-      {{element?.journalEntries[0].serviceDateEnd | localizedDate}}
+      {{ element?.journalEntries[0].serviceDateEnd | localizedDate }}
     </td>
   </ng-container>
 
@@ -63,8 +72,15 @@
     <th mat-header-cell id="amount" *matHeaderCellDef class="no-wrap text-right">
       <mat-label translate>journalEntry.amountGross</mat-label>&nbsp;
     </th>
-    <td mat-cell *matCellDef="let element" class="text-right" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
-      {{element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : ''}}
+    <td
+      mat-cell
+      *matCellDef="let element"
+      class="text-right"
+      [ngClass]="{ 'cursor-pointer': !element?.approvedDate }"
+    >
+      {{
+        element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : ''
+      }}
     </td>
   </ng-container>
 
@@ -73,36 +89,58 @@
     <th mat-header-cell id="validated" *matHeaderCellDef class="text-center">
       <mat-icon class="status-icon">check</mat-icon>
     </th>
-    <td mat-cell *matCellDef="let element" class="text-center" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
+    <td
+      mat-cell
+      *matCellDef="let element"
+      class="text-center"
+      [ngClass]="{ 'cursor-pointer': !element?.approvedDate }"
+    >
       <mat-icon *ngIf="element?.validatedDate" class="status-icon active">check</mat-icon>
     </td>
   </ng-container>
 
   <!-- Approved Column -->
   <ng-container matColumnDef="approved">
-    <th mat-header-cell id="approved" *matHeaderCellDef class="text-center" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
+    <th
+      mat-header-cell
+      id="approved"
+      *matHeaderCellDef
+      class="text-center"
+      [ngClass]="{ 'cursor-pointer': !element?.approvedDate }"
+    >
       <mat-icon class="icon-check-circle status-icon">check_circle_outline</mat-icon>
     </th>
-    <td mat-cell *matCellDef="let element" class="text-center" [ngClass]="{'cursor-pointer': !element?.approvedDate}">
-      <mat-icon *ngIf="element?.approvedDate" class="icon-check-circle status-icon active">check_circle_outline</mat-icon>
+    <td
+      mat-cell
+      *matCellDef="let element"
+      class="text-center"
+      [ngClass]="{ 'cursor-pointer': !element?.approvedDate }"
+    >
+      <mat-icon *ngIf="element?.approvedDate" class="icon-check-circle status-icon active"
+        >check_circle_outline</mat-icon
+      >
     </td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let payment; columns: displayedColumns"
-      (click)="toggle(payment)"
-      [class.regularPayment]="!payment?.executionDateTime"
-      [class.disabled]="payment?.approved"
-      [class.selected]="payment?.approved ? false : selection.isSelected(payment)"></tr>
+  <tr
+    mat-row
+    *matRowDef="let payment; columns: displayedColumns"
+    (click)="toggle(payment)"
+    [class.regularPayment]="!payment?.executionDateTime"
+    [class.disabled]="payment?.approved"
+    [class.selected]="payment?.approved ? false : selection.isSelected(payment)"
+  ></tr>
 </table>
-<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
+<div
+  class="empty-table-msg"
+  *ngIf="(dataSource?.filter && !dataSource?.filteredData.length) || !dataSource?.data.length"
+>
   <span translate>labels.noRecords</span>
 </div>
 <div class="total-amount" *ngIf="dataSource?.data.length && !viewMode">
   <div class="summary-block">
-    <span class="summary-title">
-      <span translate>journalEntry.total</span>:&nbsp;
-    </span>
-    {{totalAmount | localizedCurrency}}
+    <span class="summary-title"> <span translate>journalEntry.total</span>:&nbsp; </span>
+    {{ totalAmount | localizedCurrency }}
   </div>
 </div>

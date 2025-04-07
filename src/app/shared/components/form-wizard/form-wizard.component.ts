@@ -19,7 +19,7 @@ import { Observable, combineLatest } from 'rxjs';
 import { first, take } from 'rxjs/operators';
 import { BankAssignComponent } from './bank-assign/bank-assign.component';
 import { BankImportComponent } from './bank-import/bank-import.component';
-import { FormWizardService } from './form-wizard.service'; // eslint-disable-line
+import { FormWizardService } from './form-wizard.service';
 
 @UntilDestroy()
 @Component({
@@ -57,7 +57,7 @@ export class FormWizardComponent implements OnInit, AfterViewInit {
   }
 
   constructor(
-    public formWizardService: FormWizardService, // eslint-disable-line
+    public formWizardService: FormWizardService,
     private refObjectService: RefObjectService,
     private userService: UserService,
     private store: Store<UsersState>,

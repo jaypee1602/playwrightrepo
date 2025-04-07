@@ -9,5 +9,5 @@ import { BankAccount } from '@app/shared/models/paymentAccount.model';
 export class BankAccountCardsComponent {
   @Input() public bankAccounts: BankAccount[];
 
-  @Output() public selectPayment: EventEmitter<BankAccount> = new EventEmitter();
+  @Output() public selectPayment = new EventEmitter<BankAccount>();
 }

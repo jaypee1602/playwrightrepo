@@ -14,33 +14,47 @@
       'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
       'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
       'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
-    }">
-    {{ (selectedSecurity()?.profitOrLossPercentage * 100)?.toFixed(0) }}%</span>
+    }"
+  >
+    {{ (selectedSecurity()?.profitOrLossPercentage * 100)?.toFixed(0) }}%</span
+  >
   <div class="detail-container">
-    <div class="label" translate>views.depot.purchaseQuantity
-    <span>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</span>
+    <div class="label" translate>
+      views.depot.purchaseQuantity
+      <span>{{ selectedSecurity()?.quantityNominal?.toFixed(2) }} Stk.</span>
     </div>
     <div></div>
-    <div class="label" translate>views.depot.purchasePrice
-    <span>{{ selectedSecurity()?.entryQuote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</span>
+    <div class="label" translate>
+      views.depot.purchasePrice
+      <span>{{ selectedSecurity()?.entryQuote | localizedCurrency: selectedSecurity()?.quoteCurrency }}</span>
     </div>
     <div></div>
 
-    <div class="label" translate>views.depot.purchaseValue
-    <span>{{ selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency}}</span>
-    </div>
-        <div></div>
-    <div class="label" translate>views.depot.change
-      <span
-        [ngClass]="{
-      'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
-      'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
-      'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
-    }"> {{ selectedSecurity()?.profitOrLossValue | localizedCurrency: selectedSecurity()?.marketValueCurrency}}</span>
+    <div class="label" translate>
+      views.depot.purchaseValue
+      <span>{{
+        selectedSecurity()?.entryMarketValue | localizedCurrency: selectedSecurity()?.entryMarketValueCurrency
+      }}</span>
     </div>
     <div></div>
-    <div class="label label-date" translate>views.depot.dateOfLastTransaction
-    <span>{{selectedSecurity()?.quoteDate | localizedDate}}</span>
+    <div class="label" translate>
+      views.depot.change
+      <span
+        [ngClass]="{
+          'negative-amount-color': selectedSecurity()?.profitOrLossValue < 0,
+          'positive-amount-color': selectedSecurity()?.profitOrLossValue > 0,
+          'zero-amount-color': selectedSecurity()?.profitOrLossValue === 0,
+        }"
+      >
+        {{
+          selectedSecurity()?.profitOrLossValue | localizedCurrency: selectedSecurity()?.marketValueCurrency
+        }}</span
+      >
+    </div>
+    <div></div>
+    <div class="label label-date" translate>
+      views.depot.dateOfLastTransaction
+      <span>{{ selectedSecurity()?.quoteDate | localizedDate }}</span>
     </div>
     <div></div>
     <div class="label"></div>

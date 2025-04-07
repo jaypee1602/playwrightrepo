@@ -10,48 +10,54 @@ import { defaultParams } from '../default-parameters';
 
 @UntilDestroy()
 @Component({
-    selector: 'do-account-sheets-footer',
-    templateUrl: './account-sheets-footer.component.html',
-    styleUrls: ['./account-sheets-footer.component.scss']
+  selector: 'do-account-sheets-footer',
+  templateUrl: './account-sheets-footer.component.html',
+  styleUrls: ['./account-sheets-footer.component.scss'],
 })
 export class AccountSheetsFooterComponent {
+  @Input()
+  pageInfo: Observable<PageInfo>;
 
-    @Input()
-    pageInfo: Observable<PageInfo>;
+  limit$ = this.queryParameter.listen('limit').pipe(
+    untilDestroyed(this),
+    map((value) => Number(value.limit ?? defaultParams.limit)),
+  );
+  order$ = this.queryParameter.listen('order').pipe(
+    untilDestroyed(this),
+    map((value) => value.order ?? defaultParams.order),
+  );
 
-    limit$ = this.queryParameter.listen('limit').pipe(untilDestroyed(this), map(value => Number(value.limit ?? defaultParams.limit)));
-    order$ = this.queryParameter.listen('order').pipe(untilDestroyed(this), map(value => value.order ?? defaultParams.order));
+  orders$ = of([
+    { value: PageOrder.Ascending, label: 'Älteste&nbsp;&nbsp;>&nbsp;&nbsp;Neuste' },
+    { value: PageOrder.Descending, label: 'Neuste&nbsp;&nbsp;>&nbsp;&nbsp;Älteste' },
+  ]);
 
-    orders$ = of([
-        { value: PageOrder.Ascending, label: 'Älteste&nbsp;&nbsp;>&nbsp;&nbsp;Neuste' },
-        { value: PageOrder.Descending, label: 'Neuste&nbsp;&nbsp;>&nbsp;&nbsp;Älteste' }
-    ])
+  constructor(
+    private queryParameter: QueryParameterService<
+      Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'order'>
+    >,
+  ) {}
 
-    constructor(
-        private queryParameter: QueryParameterService<Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'order'>>,
-    ) { }
+  handleLimitChange(limit: number) {
+    this.queryParameter.setParams({
+      limit: limit,
+      cursor: null,
+      pageType: null,
+    });
+  }
 
-    handleLimitChange(limit: number) {
-        this.queryParameter.setParams({
-            limit: limit,
-            cursor: null,
-            pageType: null,
-        });
-    }
+  handleOrderChange(order: PageOrder) {
+    this.queryParameter.setParams({
+      order: order,
+      cursor: null,
+      pageType: null,
+    });
+  }
 
-    handleOrderChange(order: PageOrder) {
-        this.queryParameter.setParams({
-            order: order,
-            cursor: null,
-            pageType: null,
-        });
-    }
-
-    handlePageChanged(e: PageChangedEvent) {
-        this.queryParameter.setParams({
-            cursor: e.cursor,
-            pageType: e.pageType,
-        });
-    }
-
+  handlePageChanged(e: PageChangedEvent) {
+    this.queryParameter.setParams({
+      cursor: e.cursor,
+      pageType: e.pageType,
+    });
+  }
 }

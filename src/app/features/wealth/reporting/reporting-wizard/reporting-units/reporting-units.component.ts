@@ -29,7 +29,7 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
   ],
 })
 export class ReportingUnitsComponent implements OnInit {
-  refObjects = input<Array<RefObject & { level: number }>>();
+  refObjects = input<(RefObject & { level: number })[]>();
 
   wealthReportForEdit = input<WealthReport>();
 
@@ -182,7 +182,7 @@ export class ReportingUnitsComponent implements OnInit {
     }
     const selectedMap = new Map(selected.map((unit) => [unit.id, unit]));
 
-    const levelMap: Map<number, RefObject[]> = new Map();
+    const levelMap = new Map<number, RefObject[]>();
     this.buildLevelMap(units, selectedMap, levelMap, 1, 0);
 
     const lowestKey = Math.min(...levelMap.keys());
@@ -195,7 +195,7 @@ export class ReportingUnitsComponent implements OnInit {
 
   public hasChild = (_: number, node: RefObject & { level: number; expandable?: boolean }) => node.expandable;
 
-  generateTree(data: Array<RefObject & { level: number }>) {
+  generateTree(data: (RefObject & { level: number })[]) {
     const generatedTree = [];
 
     const setLevelForRefObject = (refObject, parentNodeLevel = -1) => {

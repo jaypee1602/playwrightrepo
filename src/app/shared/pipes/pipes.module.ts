@@ -103,4 +103,4 @@ import 'moment/locale/es';
     IbanFormatPipe,
   ],
 })
-export class PipesModule { }
+export class PipesModule {}

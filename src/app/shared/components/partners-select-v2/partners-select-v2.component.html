@@ -7,7 +7,12 @@
   [value]="selectedPartners()"
 >
   <mat-form-field appearance="outline" class="styled-field">
-    <input type="text" matInput (keyup)="onKey($event.target.value)" placeholder="{{'basicEntities.partner' | translate}}"/>
+    <input
+      type="text"
+      matInput
+      (keyup)="onKey($event.target.value)"
+      placeholder="{{ 'basicEntities.partner' | translate }}"
+    />
   </mat-form-field>
   <mat-option *ngFor="let partner of partnersEdges()" [value]="partner?.node?.id">
     <span translate>{{ partner?.node?.company }}</span></mat-option

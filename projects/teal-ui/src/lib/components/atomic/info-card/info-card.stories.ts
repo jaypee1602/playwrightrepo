@@ -25,7 +25,8 @@ const meta: Meta<TealUIInfoCardComponent> = {
     },
     icon: {
       control: { type: 'text' },
-      description: 'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
+      description:
+        'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
     },
     trailingIcon: {
       control: { type: 'text' },
@@ -50,7 +51,6 @@ export const Primary: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-
   },
 };
 

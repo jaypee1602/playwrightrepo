@@ -1,4 +1,3 @@
-// eslint-disable-next-line max-classes-per-file
 import { Directive, forwardRef, Host, OnInit, Optional, SkipSelf, Input } from '@angular/core';
 import { AbstractControl, FormArray, FormBuilder, FormGroup, FormGroupDirective } from '@angular/forms';
 
@@ -8,7 +7,7 @@ export abstract class ReactiveControlContainer {
 
 const reactiveFormGroupDirectiveProvider = {
   provide: ReactiveControlContainer,
-  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
   useExisting: forwardRef(() => ReactiveFormGroupDirective),
 };
 

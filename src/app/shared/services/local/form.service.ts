@@ -47,7 +47,7 @@ export class FormService {
       konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
       gegenKonto: [
         null,
-        // eslint-disable-next-line
+
         isManualBooking
           ? Validators.required
           : isUPV
@@ -84,11 +84,7 @@ export class FormService {
     };
   }
 
-  getBlankDetailsForm(
-    sourceType: JournalEntrySourceType,
-    flatMode = false,
-    lineItemCount: number = 1,
-  ): FormGroup {
+  getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false, lineItemCount = 1): FormGroup {
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const accounting = this.fb.group({
       documentDate: [null, isManualBooking ? Validators.required : null],
@@ -110,7 +106,7 @@ export class FormService {
         });
   }
 
-  private getPositionArray(sourceType: JournalEntrySourceType, lineItemCount: number = 1) {
+  private getPositionArray(sourceType: JournalEntrySourceType, lineItemCount = 1) {
     const arr = Array(lineItemCount);
     for (let i = 0; i < lineItemCount; i += 1) {
       arr[i] = this.getPaymentPosition(sourceType);
@@ -118,7 +114,6 @@ export class FormService {
     return arr;
   }
 
-  // eslint-disable-next-line max-len
   private prePopulatePosition(
     { amount, amountExVat, title, vatAmount, vatCode, vatPercentage, accountId }: LineItemList,
     category: string,
@@ -281,6 +276,7 @@ export class FormService {
       bookingAccountId: [null],
       preferredIban: [null], // added custom control to handle preferred IBAN value
       bankConnections: this.fb.array([this.bankConnectionFormItem]),
+      preferredBookingAccountId: [null],
     });
   }
 
@@ -658,7 +654,6 @@ export class FormService {
     return { year: null, month: null };
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   getPreliminaryVatReturnDate(preliminaryVatReturnDate): string {
     if (!preliminaryVatReturnDate) {
       return null;
@@ -916,7 +911,7 @@ export class FormService {
     infonUnit: InformationUnit,
   ): JournalEntry {
     let taxType;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
     const { konto, gegenKonto, sourceType, taxBookingAccountId, ust, netto, betrag, ...newPostion } =
       position;
     const isReversed =
@@ -930,7 +925,7 @@ export class FormService {
         ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
         : this.accountService.getTaxTypeById(position.vatType)?.value;
     const taxQuotaIsExist = currentVat !== 0;
-    // eslint-disable-next-line no-nested-ternary
+
     const ustNumber = this.calculateUStNumber(ust, betrag, netto);
     const ustFinal =
       position?.vatType && taxQuotaIsExist ? +((+currentVat / 100) * ust).toFixed(2) : ustNumber;

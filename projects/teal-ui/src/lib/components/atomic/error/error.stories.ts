@@ -30,7 +30,7 @@ const meta: Meta<TealUIErrorComponent> = {
     message: 'This is an error message',
     show: true,
     color: 'default',
-  }
+  },
 };
 
 export default meta;
@@ -60,7 +60,7 @@ export const MessageAndImageOnly: Story = {
 
 export const Hidden: Story = {
   args: {
-    show: false
+    show: false,
   },
 };
 

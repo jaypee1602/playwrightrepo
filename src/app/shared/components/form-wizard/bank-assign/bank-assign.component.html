@@ -3,18 +3,26 @@
     <do-messages
       *ngIf="bankImportNotificationState"
       [messageType]="filteredPaymentAccounts?.length > 0 ? messageTypes.Success : messageTypes.Warning"
-      [withIcon]="true">
-      <div description [innerHTML]="
-        (filteredPaymentAccounts?.length > 0
-          ? 'wizard.step3.successDescription'
-          : 'wizard.step3.warningDescription'
-        ) | translate"></div>
+      [withIcon]="true"
+    >
+      <div
+        description
+        [innerHTML]="
+          (filteredPaymentAccounts?.length > 0
+            ? 'wizard.step3.successDescription'
+            : 'wizard.step3.warningDescription'
+          ) | translate
+        "
+      ></div>
     </do-messages>
   </div>
 
   <div class="text-wrapper">
     <h4 class="title">
-      {{ (filteredPaymentAccounts?.length > 0 ? 'wizard.step3.successTitle' : 'wizard.step3.warningTitle') | translate }}
+      {{
+        (filteredPaymentAccounts?.length > 0 ? 'wizard.step3.successTitle' : 'wizard.step3.warningTitle')
+          | translate
+      }}
     </h4>
     <p class="description" translate>wizard.step3.description</p>
   </div>
@@ -33,7 +41,7 @@
             <p class="title">{{ account.name }}</p>
             <p class="description">{{ account.iban }}</p>
             <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
-              {{ account.balance | localizedCurrency : account?.currency }}
+              {{ account.balance | localizedCurrency: account?.currency }}
             </p>
           </div>
         </mat-option>
@@ -47,7 +55,7 @@
           <p class="title">{{ account.name }}</p>
           <p class="description">{{ account.iban }}</p>
           <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
-            {{ account.balance | localizedCurrency : account?.currency }}
+            {{ account.balance | localizedCurrency: account?.currency }}
           </p>
         </div>
       </div>

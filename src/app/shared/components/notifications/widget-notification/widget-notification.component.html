@@ -4,13 +4,9 @@
 <div class="notification-content">
   <div class="notification-text" (click)="dismissWithAction()">
     <span translate>labels.undoFrom</span>
-    <ng-container *ngIf="action"> '{{action}}'</ng-container>
+    <ng-container *ngIf="action"> '{{ action }}'</ng-container>
   </div>
   <do-button color="none" type="close" (click)="dismissWithAction()"></do-button>
 </div>
-<mat-progress-bar
-  class="bottom-progress"
-  color="accent"
-  mode="determinate"
-  [value]="value">
+<mat-progress-bar class="bottom-progress" color="accent" mode="determinate" [value]="value">
 </mat-progress-bar>

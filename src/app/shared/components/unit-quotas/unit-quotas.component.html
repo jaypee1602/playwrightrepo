@@ -1,6 +1,6 @@
 <div class="quotas-title">
   <mat-slide-toggle class="quotas-toggle" [(ngModel)]="isChecked" color="primary">
-    {{'views.quotas.title' | translate}}
+    {{ 'views.quotas.title' | translate }}
   </mat-slide-toggle>
 </div>
 
@@ -11,30 +11,35 @@
     </div>
     <div class="col-sm-6">
       <mat-form-field floatLabel="never" appearance="outline" class="styled-field">
-        <mat-label>{{'views.quotas.perYearLabel' | translate}}</mat-label>
+        <mat-label>{{ 'views.quotas.perYearLabel' | translate }}</mat-label>
         <mat-select
           (selectionChange)="selectYearQuota($event.value, items[selectedYear].year)"
-          [(ngModel)]="items[selectedYear].yearQuota">
+          [(ngModel)]="items[selectedYear].yearQuota"
+        >
           <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
           <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
-            {{quota.name}}
+            {{ quota.name }}
           </mat-option>
         </mat-select>
       </mat-form-field>
     </div>
   </div>
 
-  <table class="quotas-table" *ngIf="items[selectedYear].yearQuota === 'custom'" [attr.aria-label]="'views.quotas.ariaLabels.quotaInfo' | translate">
+  <table
+    class="quotas-table"
+    *ngIf="items[selectedYear].yearQuota === 'custom'"
+    [attr.aria-label]="'views.quotas.ariaLabels.quotaInfo' | translate"
+  >
     <thead>
       <tr>
         <th id="year" translate>time.year</th>
-        <th id="month" translate> time.month</th>
+        <th id="month" translate>time.month</th>
         <th id="quota"><span translate>views.quotas.quota</span>, %</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.1</td>
         <td>
           <do-number-input
@@ -43,12 +48,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['01']">
+            [(ngModel)]="items[selectedYear].monthsQuota['01']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.2</td>
         <td>
           <do-number-input
@@ -57,12 +63,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['02']">
+            [(ngModel)]="items[selectedYear].monthsQuota['02']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.3</td>
         <td>
           <do-number-input
@@ -71,12 +78,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['03']">
+            [(ngModel)]="items[selectedYear].monthsQuota['03']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.4</td>
         <td>
           <do-number-input
@@ -85,12 +93,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['04']">
+            [(ngModel)]="items[selectedYear].monthsQuota['04']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.5</td>
         <td>
           <do-number-input
@@ -99,12 +108,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['05']">
+            [(ngModel)]="items[selectedYear].monthsQuota['05']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.6</td>
         <td>
           <do-number-input
@@ -113,12 +123,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['06']">
+            [(ngModel)]="items[selectedYear].monthsQuota['06']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.7</td>
         <td>
           <do-number-input
@@ -127,12 +138,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['07']">
+            [(ngModel)]="items[selectedYear].monthsQuota['07']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.8</td>
         <td>
           <do-number-input
@@ -141,12 +153,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['08']">
+            [(ngModel)]="items[selectedYear].monthsQuota['08']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.9</td>
         <td>
           <do-number-input
@@ -155,12 +168,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['09']">
+            [(ngModel)]="items[selectedYear].monthsQuota['09']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.10</td>
         <td>
           <do-number-input
@@ -169,12 +183,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['10']">
+            [(ngModel)]="items[selectedYear].monthsQuota['10']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.11</td>
         <td>
           <do-number-input
@@ -183,12 +198,13 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['11']">
+            [(ngModel)]="items[selectedYear].monthsQuota['11']"
+          >
           </do-number-input>
         </td>
       </tr>
       <tr>
-        <td>{{items[selectedYear].year}}</td>
+        <td>{{ items[selectedYear].year }}</td>
         <td translate>months.12</td>
         <td>
           <do-number-input
@@ -197,7 +213,8 @@
             [decimal]="true"
             [maxValue]="100"
             (ngModelChange)="changeCustomMonthQuota()"
-            [(ngModel)]="items[selectedYear].monthsQuota['12']">
+            [(ngModel)]="items[selectedYear].monthsQuota['12']"
+          >
           </do-number-input>
         </td>
       </tr>

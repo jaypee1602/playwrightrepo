@@ -178,7 +178,7 @@ export interface FinancialAssetArchiveInput {
   id: string;
 }
 
-type FinancialAssetCreateResponseMap = {
+interface FinancialAssetCreateResponseMap {
   [FinancialAssetTypeEnum.VEHICLE]: 'createFinancialAssetVehicle';
   [FinancialAssetTypeEnum.YACHT]: 'createFinancialAssetYacht';
   [FinancialAssetTypeEnum.JEWELRY]: 'createFinancialAssetJewelry';
@@ -192,16 +192,17 @@ type FinancialAssetCreateResponseMap = {
   [FinancialAssetTypeEnum.CRYPTO_CURRENCY]: 'createFinancialAssetCryptoCurrency';
   [FinancialAssetTypeEnum.RETIREMENT_PROVISION]: 'createFinancialAssetRetirementProvision';
   [FinancialAssetTypeEnum.PRIVATE_EQUITY]: 'createFinancialAssetPrivateEquity';
-};
+}
 
-export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = {
-  [K in FinancialAssetCreateResponseMap[T]]: FinancialAsset;
-};
+export type FinancialAssetCreateResponse<T extends FinancialAssetTypeEnum> = Record<
+  FinancialAssetCreateResponseMap[T],
+  FinancialAsset
+>;
 
-export type FinancialAssetUpdateResponse = {
+export interface FinancialAssetUpdateResponse {
   updateFinancialAsset: FinancialAsset;
-};
+}
 
-export type FinancialAssetArchiveResponse = {
+export interface FinancialAssetArchiveResponse {
   archiveFinancialAsset: StandardFinancialAssetOutput;
-};
+}

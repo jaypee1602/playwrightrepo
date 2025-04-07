@@ -3,7 +3,7 @@
     <mat-form-field class="date-field styled-field filter" appearance="outline">
       <mat-select (selectionChange)="selectDateType($event.value)" formControlName="dateType">
         <mat-option *ngFor="let date of dateTypes" [value]="date.id">
-           <span translate>{{date.name}}</span>
+          <span translate>{{ date.name }}</span>
         </mat-option>
       </mat-select>
     </mat-form-field>
@@ -16,19 +16,20 @@
           matInput
           placeholder="{{ 'views.infoUnitGrid.date' | translate }}"
           formControlName="fromDate"
-          (dateChange)="startDateChange($event)">
-          <input
-            matEndDate
-            matInput
-            [min]="dateForm.controls.fromDate.value"
-            formControlName="toDate"
-            (dateChange)="endDateChange($event)">
+          (dateChange)="startDateChange($event)"
+        />
+        <input
+          matEndDate
+          matInput
+          [min]="dateForm.controls.fromDate.value"
+          formControlName="toDate"
+          (dateChange)="endDateChange($event)"
+        />
       </mat-date-range-input>
       <mat-datepicker-toggle matSuffix [for]="picker">
         <i matDatepickerToggleIcon class="mi-calendar"></i>
       </mat-datepicker-toggle>
-      <mat-date-range-picker #picker>
-      </mat-date-range-picker>
+      <mat-date-range-picker #picker> </mat-date-range-picker>
     </mat-form-field>
   </span>
 </form>

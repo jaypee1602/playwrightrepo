@@ -4,10 +4,11 @@
     panelClass="status-select"
     (selectionChange)="onSelectStatuses($event.value)"
     [multiple]="true"
-    [(value)]="selectedStatusIds">
+    [(value)]="selectedStatusIds"
+  >
     <mat-option *ngFor="let status of statuses" [value]="status.id">
       <span class="status-img">
-        <img matSuffix src="assets/images/icons/status/{{status.name}}.svg" alt="Status image">
+        <img matSuffix src="assets/images/icons/status/{{ status.name }}.svg" alt="Status image" />
       </span>
     </mat-option>
   </mat-select>

@@ -2,10 +2,12 @@
   <h3>{{ 'labels.recurringBookings' | translate }}</h3>
   <h4>
     {{ 'upv.scheduledPaymentDescription.part1' | translate }}
-    <a class="underline" [routerLink]="['/', routesList.documents]">{{ 'upv.scheduledPaymentDescription.part2' | translate }}</a>
+    <a class="underline" [routerLink]="['/', routesList.documents]">{{
+      'upv.scheduledPaymentDescription.part2' | translate
+    }}</a>
     {{ 'upv.scheduledPaymentDescription.part3' | translate }}
   </h4>
-  
+
   <do-schedule-grid
     *ngIf="scheduledPayments.length && accounts && accounts.length"
     [accounts]="accounts"
@@ -26,7 +28,7 @@
     [selectedCategoryName]="selectedCategoryName"
     (isScheduledPaymentChanged)="isScheduledPaymentChanged.emit($event)"
     (updateScheduledPaymentInstances)="updateScheduledPaymentInstances.emit($event)"
-    (deleteScheduledPayments)="onDeleteScheduledPayments($event)">
+    (deleteScheduledPayments)="onDeleteScheduledPayments($event)"
+  >
   </do-schedule-grid>
 </ng-container>
-

@@ -76,10 +76,7 @@ export class TransactionsContainerComponent implements OnInit {
    * Stores the shared filter properties that need to be hardcoded.
    * These properties are used across components to maintain consistent filter behavior.
    */
-  private readonly hardcodedFilters: Set<string> = new Set([
-    'unitId',
-    'accountId'
-  ]);
+  private readonly hardcodedFilters = new Set<string>(['unitId', 'accountId']);
 
   constructor(
     private store: Store<State>,
@@ -98,10 +95,16 @@ export class TransactionsContainerComponent implements OnInit {
         this.bankAccounts = [...bankAccounts];
       });
 
-      this.route.queryParams
-        .pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams),
-        map(params => Object.fromEntries(Object.entries(params).filter(([key]) => key.startsWith('t') || this.hardcodedFilters.has(key)))),
-        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))
+    this.route.queryParams
+      .pipe(
+        untilDestroyed(this),
+        startWith(this.route.snapshot.queryParams),
+        map((params) =>
+          Object.fromEntries(
+            Object.entries(params).filter(([key]) => key.startsWith('t') || this.hardcodedFilters.has(key)),
+          ),
+        ),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
       )
       .subscribe((params) => {
         this.queryParams = params;
@@ -119,7 +122,8 @@ export class TransactionsContainerComponent implements OnInit {
 
   loadTransactionsGraph(queryParams: TransactionQueryParams): void {
     // If any sorting parameter is invalid, remove it from the request.
-    const existSorting = BankTransactionOrderBy[queryParams?.tActive] && PageOrderMate[queryParams?.tDirection];
+    const existSorting =
+      BankTransactionOrderBy[queryParams?.tActive] && PageOrderMate[queryParams?.tDirection];
     this.isLoading = true;
     this.transactions = [];
     const paramLoadTransactions = {

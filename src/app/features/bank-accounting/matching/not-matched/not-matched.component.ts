@@ -7,7 +7,7 @@ import {
   Matching,
   PaymentInstance,
   PaymentsTableFilter,
-  State
+  State,
 } from '@app/shared/models';
 import { InfoUnitFacadeService, PaymentInstanceFacadeService } from '@app/shared/services/facade';
 import { InfoUnitSummaryService, UtilsService } from '@app/shared/services/local';
@@ -68,9 +68,7 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
    * Stores the shared filter properties that need to be hardcoded.
    * These properties are used across components to maintain consistent filter behavior.
    */
-  private readonly hardcodedFilters: Set<string> = new Set([
-    'unitId',
-  ]);
+  private readonly hardcodedFilters = new Set<string>(['unitId']);
 
   constructor(
     private store: Store<State>,
@@ -91,9 +89,18 @@ export class NotMatchedComponent implements OnInit, OnDestroy {
     this.matchingFacadeService.loadMatchings();
     this.matchings$ = this.matchingFacadeService.getMatchings();
 
-    this.route.queryParams.pipe(untilDestroyed(this), startWith(this.route.snapshot.queryParams),
-      map(params => Object.fromEntries(Object.entries(params).filter(([key]) => key.startsWith('pi') || this.hardcodedFilters.has(key)))),
-      distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr))).subscribe((params) => {
+    this.route.queryParams
+      .pipe(
+        untilDestroyed(this),
+        startWith(this.route.snapshot.queryParams),
+        map((params) =>
+          Object.fromEntries(
+            Object.entries(params).filter(([key]) => key.startsWith('pi') || this.hardcodedFilters.has(key)),
+          ),
+        ),
+        distinctUntilChanged((prev, curr) => JSON.stringify(prev) === JSON.stringify(curr)),
+      )
+      .subscribe((params) => {
         this.queryParams.set(params);
         this.paymentInstanceGraphqlService.updatePaymentInstanceFilter(params);
         if (params?.unitId) {

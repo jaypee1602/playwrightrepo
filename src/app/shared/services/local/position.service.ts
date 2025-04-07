@@ -208,7 +208,7 @@ export class PositionService {
 
   public createFormGroup(
     position?: any,
-    isManualBooking: boolean = false,
+    isManualBooking = false,
     taxGroupType?: TaxAccountGroupType,
   ): FormGroup {
     return this.formBuilder.group({

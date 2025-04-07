@@ -14,7 +14,7 @@ export class FinApiService {
   }
 
   private generateRedirectUrlQueryParams(currentUrl: string, bankImportType: BankImport): string {
-    return (currentUrl?.includes('?') ? '&' : '?') + 'bankImport=' + bankImportType; // eslint-disable-line
+    return (currentUrl?.includes('?') ? '&' : '?') + 'bankImport=' + bankImportType;
   }
 
   private generateReredirectUrl(webFormUri: string, withParams?: boolean): string {

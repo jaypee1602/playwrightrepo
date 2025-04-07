@@ -13,7 +13,10 @@ import {
 import { map } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 
-type DeleteResponse = { message: string; errors: string[] };
+interface DeleteResponse {
+  message: string;
+  errors: string[];
+}
 @Injectable({
   providedIn: 'root',
 })

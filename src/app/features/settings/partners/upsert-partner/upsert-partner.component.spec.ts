@@ -10,6 +10,7 @@ import { TealUIModule } from '@teal-ui';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UpsertPartnerComponent } from './upsert-partner.component';
+import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('UpsertPartnerComponent', () => {
   const createComponent = createComponentFactory({
@@ -26,6 +27,7 @@ describe('UpsertPartnerComponent', () => {
       }),
       PartnerFieldsModule,
       TealUIModule,
+      ApolloTestingModule,
     ],
     providers: [provideHttpClient(), provideHttpClientTesting()],
   });

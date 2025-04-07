@@ -15,7 +15,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, concatMap, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
 import * as paymentInstanceAction from './paymentInstance.actions';
-import { PartnersActions } from "@app/store/entities/partners";
+import { PartnersActions } from '@app/store/entities/partners';
 
 @Injectable()
 export class PaymentInstanceEffects {
@@ -265,9 +265,8 @@ export class PaymentInstanceEffects {
     this.actions$.pipe(
       ofType(paymentInstanceAction.CreateRegularPaymentInstanceSuccess),
       switchMap(({ infoUnitId }) =>
-        of(
-        InfoUnitsActions.loadInfoUnitById({ infoUnitId }),
-        PartnersActions.PartnersLoad())),
+        of(InfoUnitsActions.loadInfoUnitById({ infoUnitId }), PartnersActions.PartnersLoad()),
+      ),
     ),
   );
 
@@ -275,9 +274,8 @@ export class PaymentInstanceEffects {
     this.actions$.pipe(
       ofType(paymentInstanceAction.CreateScheduledPaymentInstanceSuccess),
       switchMap(({ infoUnitId }) =>
-        of(
-          InfoUnitsActions.loadInfoUnitById({ infoUnitId }),
-          PartnersActions.PartnersLoad())),
+        of(InfoUnitsActions.loadInfoUnitById({ infoUnitId }), PartnersActions.PartnersLoad()),
+      ),
     ),
   );
 

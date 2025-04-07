@@ -19,7 +19,6 @@ export interface TransactionAssign {
   updated?: string;
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function generateMockTransactions() {
   return [
     {

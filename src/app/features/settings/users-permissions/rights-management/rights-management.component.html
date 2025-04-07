@@ -1,9 +1,7 @@
 <div class="users-roles-container">
   <div class="heading-wrapper">
     <h2 class="user-roles-title" translate>userRights.rightsManagement</h2>
-    <p class="user-roles-text mb-0" translate>
-      userRights.rightsManagementDescription
-    </p>
+    <p class="user-roles-text mb-0" translate>userRights.rightsManagementDescription</p>
   </div>
 
   <div class="user-roles-content">
@@ -22,21 +20,27 @@
     </div>
 
     <div class="users-info">
-
-      <div class="users" [ngClass]="{'disabled-border': !selectedRefObjectId}">
+      <div class="users" [ngClass]="{ 'disabled-border': !selectedRefObjectId }">
         <div *ngIf="!selectedRefObjectId" class="disabled-bg"></div>
 
         <h3 class="users-title" translate>userRights.user</h3>
         <p *ngIf="!users?.length" class="users-text" translate>userRights.addUserText</p>
 
         <div class="users-list">
-          <div *ngFor="let user of users" class="user-item" [ngClass]="{'selected': user.id === selectedUserId}" (click)="selectUser(user.id)">
+          <div
+            *ngFor="let user of users"
+            class="user-item"
+            [ngClass]="{ selected: user.id === selectedUserId }"
+            (click)="selectUser(user.id)"
+          >
             <div class="item-info">
               <div class="user-initials" [avatar]="user.email">
                 <span class="initials-text">{{ user | userInitials }}</span>
               </div>
               <div class="user-texts">
-                <p *ngIf="user.firstName || user.lastName" class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
+                <p *ngIf="user.firstName || user.lastName" class="user-name">
+                  {{ user.firstName }} {{ user.lastName }}
+                </p>
                 <p class="user-email">{{ user.email }}</p>
               </div>
             </div>
@@ -64,10 +68,12 @@
 
       <div class="roles">
         <div
-          *ngIf="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin || (getRightsIsLoading$ | async) "
+          *ngIf="
+            !selectedUserId || !selectedRefObjectId || isSelectedUserAdmin || (getRightsIsLoading$ | async)
+          "
           class="disabled-bg with-spinner"
         >
-          <mat-spinner *ngIf="(getRightsIsLoading$ | async)" diameter="30"></mat-spinner>
+          <mat-spinner *ngIf="getRightsIsLoading$ | async" diameter="30"></mat-spinner>
         </div>
 
         <div class="access-rights">
@@ -88,7 +94,12 @@
                   (change)="refObjectPermissionChange(refObjectPermisssion?.id, $event?.checked)"
                 >
                   <span class="toggle-text">
-                    {{ (checkRefObjectPermission(refObjectPermisssion?.id) ? 'userRights.yes' : 'userRights.no') | translate }}
+                    {{
+                      (checkRefObjectPermission(refObjectPermisssion?.id)
+                        ? 'userRights.yes'
+                        : 'userRights.no'
+                      ) | translate
+                    }}
                   </span>
                 </mat-slide-toggle>
               </div>
@@ -106,17 +117,27 @@
               <div *ngFor="let account of filterPaymentAccounts" class="permission-item">
                 <div class="permission-item-texts">
                   <h4 class="permission-item-title">{{ account.name }}</h4>
-                  <p class="permission-item-description">({{account.iban}})</p>
+                  <p class="permission-item-description">({{ account.iban }})</p>
                   <p class="permission-item-amount">{{ account.balance | localizedCurrency }}</p>
                 </div>
 
                 <div class="permission-item-switcher">
-                  <mat-slide-toggle color="primary"
-                    [disabled]="!selectedUserId || !selectedRefObjectId || isSelectedUserAdmin || refObjectPermissionsAreEmpty"
+                  <mat-slide-toggle
+                    color="primary"
+                    [disabled]="
+                      !selectedUserId ||
+                      !selectedRefObjectId ||
+                      isSelectedUserAdmin ||
+                      refObjectPermissionsAreEmpty
+                    "
                     [checked]="checkPaymentAccountPermission(account.id)"
-                    (change)="paymentPermissionChange(account.id, account.accountType)">
+                    (change)="paymentPermissionChange(account.id, account.accountType)"
+                  >
                     <span class="toggle-text">
-                      {{ (checkPaymentAccountPermission(account.id) ? 'userRights.yes' : 'userRights.no') | translate }}
+                      {{
+                        (checkPaymentAccountPermission(account.id) ? 'userRights.yes' : 'userRights.no')
+                          | translate
+                      }}
                     </span>
                   </mat-slide-toggle>
                 </div>
@@ -130,7 +151,8 @@
                   [routerLink]="['/', routesList.bankAccounting, routesList.payments]"
                   class="no-banks-link"
                   translate
-                >userRights.importNewBanksText</a>
+                  >userRights.importNewBanksText</a
+                >
               </p>
             </ng-template>
           </div>
@@ -140,15 +162,15 @@
             class="btn btn--primary permissions-save-button"
             [disabled]="(getRightsIsLoading$ | async) || !changedPermissionsUserIds?.length"
             translate
-            (click)="savePermissions()">
-            <mat-icon *ngIf="(getRightsIsLoading$ | async)">
+            (click)="savePermissions()"
+          >
+            <mat-icon *ngIf="getRightsIsLoading$ | async">
               <mat-spinner diameter="20"></mat-spinner>
             </mat-icon>
-            actions.save</button>
+            actions.save
+          </button>
         </div>
-
       </div>
-
     </div>
   </div>
 </div>

@@ -9,9 +9,9 @@ export interface WealthReport {
   multipleUnits: boolean;
   createdByUserId: string;
   completed: boolean;
-  unitIds: Array<string | number>;
-  accountIds: Array<string | number>;
-  assetIds: Array<string | number>;
+  unitIds: (string | number)[];
+  accountIds: (string | number)[];
+  assetIds: (string | number)[];
 }
 
 export interface WealthReportSearchInput {

@@ -1,32 +1,32 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostBinding, Input } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { cva, VariantProps } from "class-variance-authority";
+import { cva, VariantProps } from 'class-variance-authority';
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
-const infoCard = cva(["tealui-info-card"], {
+const infoCard = cva(['tealui-info-card'], {
   variants: {
     color: {
-      primary: ["primary"],
-      danger: ["danger"],
-      warning: ["warning"],
-      blueberry: ["blueberry"],
+      primary: ['primary'],
+      danger: ['danger'],
+      warning: ['warning'],
+      blueberry: ['blueberry'],
     },
     size: {
-      small: ["small"],
-      medium: ["medium"],
-      large: ["large"],
+      small: ['small'],
+      medium: ['medium'],
+      large: ['large'],
     },
     loading: {
-      true: ["loading"],
+      true: ['loading'],
       false: [],
-    }
+    },
   },
   defaultVariants: {
-    color: "primary",
-    size: "medium",
-    loading: false
+    color: 'primary',
+    size: 'medium',
+    loading: false,
   },
 });
 
@@ -41,9 +41,8 @@ export type InfoCardProps = VariantProps<typeof infoCard>;
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class TealUIInfoCardComponent {
-
   @Input()
-  loading: InfoCardProps["loading"] = false;
+  loading: InfoCardProps['loading'] = false;
 
   /**
    * Defines the color of the info card.
@@ -51,7 +50,7 @@ export class TealUIInfoCardComponent {
    * @default "primary"
    */
   @Input()
-  color: InfoCardProps["color"] = "primary";
+  color: InfoCardProps['color'] = 'primary';
 
   /**
    * Size of the info card.
@@ -59,7 +58,7 @@ export class TealUIInfoCardComponent {
    * @default "medium"
    */
   @Input()
-  size: InfoCardProps["size"] = "medium";
+  size: InfoCardProps['size'] = 'medium';
 
   /**
    * Label in front of the text
@@ -94,10 +93,9 @@ export class TealUIInfoCardComponent {
   }
 
   /**
- * Determines if the button has text.
- */
+   * Determines if the button has text.
+   */
   protected get hasLabel() {
-    return (this.label ?? "").length > 0
+    return (this.label ?? '').length > 0;
   }
-
 }

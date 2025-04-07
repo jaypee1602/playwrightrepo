@@ -1,11 +1,15 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows [attr.aria-label]="'positionsGrid.ariaLabels.accountsAmounts' | translate">
-
+<table
+  mat-table
+  [dataSource]="dataSource"
+  multiTemplateDataRows
+  [attr.aria-label]="'positionsGrid.ariaLabels.accountsAmounts' | translate"
+>
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
     <th mat-header-cell id="amount" *matHeaderCellDef>
       <span translate>labels.amount</span>
     </th>
-    <td mat-cell *matCellDef="let position"> {{position?.amount | localizedCurrency: currency}} </td>
+    <td mat-cell *matCellDef="let position">{{ position?.amount | localizedCurrency: currency }}</td>
   </ng-container>
 
   <!-- Account Column -->
@@ -14,9 +18,9 @@
       <span translate>journalEntry.account</span>
     </th>
     <td mat-cell *matCellDef="let position">
-      {{position?.bookingAccountId | accountName: refObjectId | async }}
+      {{ position?.bookingAccountId | accountName: refObjectId | async }}
       <ng-container *ngIf="position?.bookingAccountId | accountNumber | async as bookingAccountNumber">
-        / {{bookingAccountNumber}}
+        / {{ bookingAccountNumber }}
       </ng-container>
     </td>
   </ng-container>

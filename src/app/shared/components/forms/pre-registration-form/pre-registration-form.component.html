@@ -6,7 +6,8 @@
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
         [formGroup]="formGroup"
-        [disabled]="infoUnitStatusNumber[initialValue?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED">
+        [disabled]="infoUnitStatusNumber[initialValue?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
+      >
       </do-ref-object-select-container>
     </div>
     <div class="col-sm-6">
@@ -16,7 +17,8 @@
         [isHorizontalFields]="true"
         (selectCategory)="categoryChange.emit($event)"
         (selectSubCategory)="subCategoryChange.emit($event)"
-        [formGroup]="formGroup">
+        [formGroup]="formGroup"
+      >
       </do-categories-select-container>
     </div>
 
@@ -28,7 +30,8 @@
         [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
         [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
         (cost1Change)="cost1Change.emit($event)"
-        (cost2Change)="cost2Change.emit($event)">
+        (cost2Change)="cost2Change.emit($event)"
+      >
       </do-cost-centers-select>
     </div>
   </div>
@@ -36,12 +39,14 @@
     <div class="col-sm-4">
       <mat-form-field appearance="outline" class="styled-field full-width">
         <mat-label translate>labels.description</mat-label>
-        <textarea matInput
+        <textarea
+          matInput
           cdkTextareaAutosize
           #autosize="cdkTextareaAutosize"
           cdkAutosizeMinRows="1"
           cdkAutosizeMaxRows="5"
-          formControlName="description">
+          formControlName="description"
+        >
         </textarea>
       </mat-form-field>
     </div>
@@ -50,9 +55,7 @@
       <div class="row">
         <div class="col-sm-7 text-center">
           <div class="no-label-mt">
-            <mat-checkbox
-              color="primary"
-              formControlName="relevantForTaxes">
+            <mat-checkbox color="primary" formControlName="relevantForTaxes">
               <span translate>labels.relevantForTaxes</span>
             </mat-checkbox>
           </div>
@@ -63,7 +66,8 @@
               (focusout)="focusOutPaidCheckbox()"
               color="primary"
               formControlName="paid"
-              (change)="changePaid($event.checked)">
+              (change)="changePaid($event.checked)"
+            >
               <span translate>labels.paid</span>
             </mat-checkbox>
           </div>
@@ -80,7 +84,8 @@
         [displayCashBooks]="true"
         [formGroup]="formGroup"
         [disabled]="!formGroup.controls.paid.value"
-        [limitByRefObject]="formGroup.controls.refObjectId.value">
+        [limitByRefObject]="formGroup.controls.refObjectId.value"
+      >
       </do-payment-method-select-container>
     </div>
   </div>

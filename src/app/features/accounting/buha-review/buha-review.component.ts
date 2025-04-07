@@ -34,21 +34,21 @@ import { saveAs } from 'file-saver';
   styleUrls: ['./buha-review.component.scss'],
 })
 export class BuhaReviewComponent implements OnInit {
-  displayedAccountCategoriesGuv: Array<TotalsDescriptor>;
+  displayedAccountCategoriesGuv: TotalsDescriptor[];
 
-  displayedAccountCategoriesBalance: Array<TotalsDescriptor>;
+  displayedAccountCategoriesBalance: TotalsDescriptor[];
 
-  accountCategoriesGuv: Dictionary<Array<TotalsDescriptor>> = {};
+  accountCategoriesGuv: Dictionary<TotalsDescriptor[]> = {};
 
-  accountCategoriesBalance: Dictionary<Array<TotalsDescriptor>> = {};
+  accountCategoriesBalance: Dictionary<TotalsDescriptor[]> = {};
 
-  accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
+  accountTotals: Dictionary<AccountTotalsDescriptor[]> = {};
 
-  datesList: Array<{
+  datesList: {
     startDate: string;
     endDate: string;
     monthKey: string;
-  }> = [];
+  }[] = [];
 
   datesRange: { startDate: string; endDate: string } = {
     startDate: null,
@@ -198,7 +198,7 @@ export class BuhaReviewComponent implements OnInit {
   }
 
   private setAccountCategoriesValues(data: TotalsDescriptor[], refObjectId: number): void {
-    const accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+    const accountCategories: Dictionary<TotalsDescriptor[]> = {};
     accountCategories[refObjectId] = data.map((item) => ({
       ...item,
       displayName: item.categoryName,

@@ -15,7 +15,7 @@
   [costCenters2]="costCenters2"
   [selectedCategoryName]="selectedCategoryName"
   (deleteJournalEntry)="onDeleteJournalEntry($event)"
-  (savePaymentInstances)="this.updateScheduledPaymentInstances.emit(entryFormGroup)">
-  [selectedCategoryName]="selectedCategoryName"
-  [isLoading]="!accounts">
+  (savePaymentInstances)="this.updateScheduledPaymentInstances.emit(entryFormGroup)"
+>
+  [selectedCategoryName]="selectedCategoryName" [isLoading]="!accounts">
 </do-details-registration-form>

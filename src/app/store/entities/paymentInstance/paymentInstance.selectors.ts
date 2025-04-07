@@ -117,7 +117,6 @@ export const getPaymentInstancesSortedByDueDate = () =>
         const dueDate = paymentInstance.executionDate || paymentInstance.dueDate;
         const date = dueDate.slice(0, 7);
         if (!groups[date]) {
-          // eslint-disable-next-line no-param-reassign
           groups[date] = [];
         }
         groups[date].push(paymentInstance);

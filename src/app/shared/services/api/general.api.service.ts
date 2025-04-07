@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, Subject } from 'rxjs';
@@ -14,7 +13,7 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class GeneralApiService {
-  closeCostCenterPopUp: Subject<boolean> = new Subject();
+  closeCostCenterPopUp = new Subject<boolean>();
 
   constructor(
     private http: HttpClient,

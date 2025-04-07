@@ -12,8 +12,11 @@ $large-button-factor: 1.25;
     fill: $color;
     min-width: auto;
 
+    outline: 1px solid transparent;
+
     &:hover:not(.disabled):not(:disabled):not([disabled]) {
       background-color: $hover;
+      outline: 1px solid $hover;
     }
 
     &:active {
@@ -171,7 +174,7 @@ $large-button-factor: 1.25;
 
 :host {
   &.icon-only {
-    min-height: 100%;    
+    min-height: 100%;
     aspect-ratio: 1;
 
     button {

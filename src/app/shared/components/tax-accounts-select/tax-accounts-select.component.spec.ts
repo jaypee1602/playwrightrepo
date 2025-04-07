@@ -6,17 +6,14 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TaxAccountsSelectComponent } from './tax-accounts-select.component';
 import { BankAccountsApiService } from '@app/shared/services/api';
 
-class MockBankAccountsApiService {
-}
+class MockBankAccountsApiService {}
 
 describe('TaxAccountsSelectComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [TaxAccountsSelectComponent],
       imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
-      providers: [
-        { provide: BankAccountsApiService, useClass: MockBankAccountsApiService },
-      ],
+      providers: [{ provide: BankAccountsApiService, useClass: MockBankAccountsApiService }],
     }).compileComponents();
   }));
 

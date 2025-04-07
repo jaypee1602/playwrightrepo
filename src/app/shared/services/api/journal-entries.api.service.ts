@@ -52,7 +52,7 @@ export class JournalEntriesApiService {
     if (approved) {
       params = params.append('approved', approved);
     }
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+
     params = params.append('refObjectId', `${refObjectId}`);
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
     page && (params = params.append('page', `${page}`));

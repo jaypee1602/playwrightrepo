@@ -24,7 +24,7 @@ const meta: Meta<TealUIEmptyComponent> = {
     image: 'https://place-hold.it/463x296/f0f0f0',
     message: 'This is an empty message',
     show: true,
-  }
+  },
 };
 
 export default meta;
@@ -54,6 +54,6 @@ export const MessageAndImageOnly: Story = {
 
 export const Hidden: Story = {
   args: {
-    show: false
+    show: false,
   },
 };

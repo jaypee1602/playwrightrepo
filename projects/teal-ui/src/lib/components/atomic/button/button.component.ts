@@ -1,30 +1,40 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Host, HostBinding, Input, Output, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Host,
+  HostBinding,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { cva, VariantProps } from "class-variance-authority";
+import { cva, VariantProps } from 'class-variance-authority';
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import * as outlineIcons from '@ng-icons/material-icons/outline';
 
-const button = cva(["tealui-button"], {
+const button = cva(['tealui-button'], {
   variants: {
     active: {
       false: null,
-      true: ["active"],
+      true: ['active'],
     },
     color: {
-      primary: ["primary"],
-      secondary: ["secondary"],
-      danger: ["danger"],
-      warning: ["warning"],
-      outline: ["outline"],
+      primary: ['primary'],
+      secondary: ['secondary'],
+      danger: ['danger'],
+      warning: ['warning'],
+      outline: ['outline'],
     },
     size: {
-      smallest: ["smallest"],
-      small: ["small"],
-      medium: ["medium"],
-      large: ["large"],
-      fill: ["fill"],
+      smallest: ['smallest'],
+      small: ['small'],
+      medium: ['medium'],
+      large: ['large'],
+      fill: ['fill'],
     },
     disabled: {
       false: null,
@@ -32,16 +42,16 @@ const button = cva(["tealui-button"], {
     },
     ghost: {
       false: null,
-      true: ["ghost"],
+      true: ['ghost'],
     },
     round: {
       false: null,
-      true: ["round"],
-    }
+      true: ['round'],
+    },
   },
   defaultVariants: {
-    color: "primary",
-    size: "medium",
+    color: 'primary',
+    size: 'medium',
     disabled: false,
   },
 });
@@ -58,31 +68,30 @@ export type ButtonProps = VariantProps<typeof button>;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TealUIButtonComponent {
-
-  @ViewChild("ref") content: ElementRef<HTMLSpanElement>;
+  @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
 
   /**
    * Displays the button in a ghost style with a transparent background and no border
    * @optional
    */
   @Input()
-  ghost: boolean = false;
+  ghost = false;
 
   /**
- * The name of the button.
- */
+   * The name of the button.
+   */
   @Input()
   name: string;
 
   /**
-* The tooltip of the button.
-*/
+   * The tooltip of the button.
+   */
   @Input()
   tooltip?: string;
 
   /**
-* The name of the button.
-*/
+   * The name of the button.
+   */
   @Input()
   active?: boolean;
 
@@ -91,7 +100,7 @@ export class TealUIButtonComponent {
    * @optional
    */
   @Input()
-  round: boolean = false;
+  round = false;
 
   /**
    * Color of the button
@@ -99,7 +108,7 @@ export class TealUIButtonComponent {
    * @default "primary"
    */
   @Input()
-  color: ButtonProps["color"] = "primary";
+  color: ButtonProps['color'] = 'primary';
 
   /**
    * Size of the button
@@ -107,14 +116,14 @@ export class TealUIButtonComponent {
    * @default "medium"
    */
   @Input()
-  size: ButtonProps["size"] = "medium";
+  size: ButtonProps['size'] = 'medium';
 
   /**
    * Disables the button
    * @optional
    */
   @Input()
-  disabled: boolean = false;
+  disabled = false;
 
   /**
    * Type of the button
@@ -122,7 +131,7 @@ export class TealUIButtonComponent {
    * @default "button"
    */
   @Input()
-  type: "button" | "submit" | "reset" = "button";
+  type: 'button' | 'submit' | 'reset' = 'button';
 
   /**
    * Button icon leading
@@ -156,17 +165,20 @@ export class TealUIButtonComponent {
   onClick = new EventEmitter<Event>();
 
   get iconOnly(): boolean {
-    return (this.content?.nativeElement?.innerText ?? "").trim() === "" && this.content?.nativeElement?.childElementCount === 0;
+    return (
+      (this.content?.nativeElement?.innerText ?? '').trim() === '' &&
+      this.content?.nativeElement?.childElementCount === 0
+    );
   }
 
-  @HostBinding("class")
+  @HostBinding('class')
   get hostClasses(): string {
     // if the content is empty, the button is icon only and should have a different style
     if (this.iconOnly) {
-      return "icon-only";
+      return 'icon-only';
     }
 
-    return "";
+    return '';
   }
 
   /**
@@ -174,7 +186,7 @@ export class TealUIButtonComponent {
    */
   get classes(): string[] {
     return [
-      this.class ?? "",
+      this.class ?? '',
       button({
         color: this.color,
         ghost: this.ghost,
@@ -182,14 +194,14 @@ export class TealUIButtonComponent {
         size: this.size,
         disabled: this.disabled,
         active: this.active,
-      })
+      }),
     ];
   }
 
   /**
- * Returns the disabled attribute value if the button is disabled.
- * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
- */
+   * Returns the disabled attribute value if the button is disabled.
+   * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
+   */
   protected get _disabledAria() {
     return this.disabled ? true : null;
   }
@@ -203,7 +215,7 @@ export class TealUIButtonComponent {
   }
 
   /**
-   * Handles the click event 
+   * Handles the click event
    * @param event {Event} The click event
    */
   protected handleClick(event: Event): void {
@@ -211,5 +223,4 @@ export class TealUIButtonComponent {
       this.onClick.emit(event);
     }
   }
-
 }

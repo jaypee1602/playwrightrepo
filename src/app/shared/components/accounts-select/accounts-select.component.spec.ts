@@ -12,8 +12,7 @@ import { ScrollingModule } from '@angular/cdk/scrolling';
 import { AccountsSelectComponent } from './accounts-select.component';
 import { BankAccountsApiService } from '@app/shared/services/api';
 
-class MockBankAccountsApiService {
-}
+class MockBankAccountsApiService {}
 
 describe('AccountsSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -30,7 +29,7 @@ describe('AccountsSelectComponent', () => {
     providers: [
       FormBuilder,
       { provide: BankAccountsApiService, useClass: MockBankAccountsApiService },
-      provideMockStore()
+      provideMockStore(),
     ],
   });
 

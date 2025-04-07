@@ -4,10 +4,11 @@
 
     <mat-tab-group
       class="financial-asset-tabs styled-tabs"
-      [ngClass]="{'with-sidebar': sidebarIsVisible()}"
+      [ngClass]="{ 'with-sidebar': sidebarIsVisible() }"
       animationDuration="0ms"
       (selectedTabChange)="tabChange($event)"
-      [selectedIndex]="activeTabIndex()">
+      [selectedIndex]="activeTabIndex()"
+    >
       <mat-tab *ngFor="let asset of financialAssetTabs" [label]="asset.label"></mat-tab>
     </mat-tab-group>
 
@@ -15,21 +16,19 @@
       @if (financialAssets().length > 0) {
         <div
           class="financial-assets-cards"
-          [ngClass]="
-            {
-              'apply-custom-grid-for-3-items': financialAssets().length === 3,
-              'apply-custom-grid-for-few-items': financialAssets().length < 3
-            }
-          "
+          [ngClass]="{
+            'apply-custom-grid-for-3-items': financialAssets().length === 3,
+            'apply-custom-grid-for-few-items': financialAssets().length < 3,
+          }"
         >
-        @for (asset of financialAssets(); track asset.name) {
-          <do-financial-assets-dashboard-card
-            [financialAsset]="asset"
-            [isSelected]="activeFinancialAsset()?.id === asset.id"
-            (selectAsset)="selectAsset($event)"
-            (archiveAttempt)="archiveFinancialAsset($event)"
-            (focusField)="focusField.set($event)"
-            [currentRoute]="router.url"
+          @for (asset of financialAssets(); track asset.name) {
+            <do-financial-assets-dashboard-card
+              [financialAsset]="asset"
+              [isSelected]="activeFinancialAsset()?.id === asset.id"
+              (selectAsset)="selectAsset($event)"
+              (archiveAttempt)="archiveFinancialAsset($event)"
+              (focusField)="focusField.set($event)"
+              [currentRoute]="router.url"
             ></do-financial-assets-dashboard-card>
           }
         </div>
@@ -38,10 +37,12 @@
           <div class="empty-page">
             <img src="assets/images/financial-assets/EMPTY.png" alt="no-assets" />
             <h5 class="no-assets-title" translate>financialAssets.noAssetsTitle</h5>
-            <span class="no-assets-description" translate>
-              financialAssets.noAssetsDescription
-            </span>
-            <button class="ng18-button btn--primary" (click)="openCreateAssetFlow() " data-cy="button_add-asset-start">
+            <span class="no-assets-description" translate> financialAssets.noAssetsDescription </span>
+            <button
+              class="ng18-button btn--primary"
+              (click)="openCreateAssetFlow()"
+              data-cy="button_add-asset-start"
+            >
               <i class="mi-add"></i>
               <span translate>financialAssets.addAsset</span>
             </button>
@@ -62,7 +63,7 @@
   </div>
 
   <do-financial-assets-sidebar-ng
-    [ngClass]="{'hidden-sidebar': !sidebarIsVisible() && financialAssets().length === 0}"
+    [ngClass]="{ 'hidden-sidebar': !sidebarIsVisible() && financialAssets().length === 0 }"
     (sidebarIsVisible)="setSidebarIsVisible($event)"
     (savedAsset)="selectSavedAsset($event)"
     (selectPreviousAsset)="selectAsset($event)"
@@ -76,4 +77,3 @@
     (clearFocusField)="clearFocusField()"
   ></do-financial-assets-sidebar-ng>
 </div>
-

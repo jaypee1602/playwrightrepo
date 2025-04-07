@@ -310,19 +310,33 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   public onRevokePaymentInstanceApproval(id: number, group: GroupedPaymentInstance): void {
-    this.paymentInstanceService.revokePaymentInstanceApproval([id])
-      .pipe(untilDestroyed(this)).subscribe(() => {
-      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
-    });
+    this.paymentInstanceService
+      .revokePaymentInstanceApproval([id])
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.notificationService.open(
+          this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
+        );
+        this.paymentInstanceGraphqlService.fetchPaymentPageQueries(
+          group,
+          group.paymentInstances.length === 1,
+        );
+      });
   }
 
   public onPayPaymentInstance(id: number, group: GroupedPaymentInstance): void {
-    this.paymentInstanceService.payPaymentInstance(id)
-      .pipe(untilDestroyed(this)).subscribe(() => {
-      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
-    });
+    this.paymentInstanceService
+      .payPaymentInstance(id)
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.notificationService.open(
+          this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
+        );
+        this.paymentInstanceGraphqlService.fetchPaymentPageQueries(
+          group,
+          group.paymentInstances.length === 1,
+        );
+      });
   }
 
   allPartnerHasIBAN() {

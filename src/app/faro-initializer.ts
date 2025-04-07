@@ -10,7 +10,7 @@ import pckg from '../../package.json';
 
 const webInstrumentationsOptions: GetWebInstrumentationsOptions = {
   captureConsole: true,
-  captureConsoleDisabledLevels: []
+  captureConsoleDisabledLevels: [],
 };
 
 const instrumentationOptions: TracingInstrumentationOptions = {
@@ -18,20 +18,18 @@ const instrumentationOptions: TracingInstrumentationOptions = {
     propagateTraceHeaderCorsUrls: [
       /\.(app|stag)\.do24\.eu/, // activate trace headers for app and stag environments
     ],
-  }
+  },
 };
 
 export function faroInitializer(oAuthService: OAuthService, faroService: FaroService) {
   return async () => {
     if (!environment.api().telemetry) {
-      return
+      return;
     }
 
     faroService.setTransportRef(oAuthService.getAccessToken());
 
-    const instrumentations = [
-      ...getWebInstrumentations(webInstrumentationsOptions)
-    ];
+    const instrumentations = [...getWebInstrumentations(webInstrumentationsOptions)];
 
     // Only activate tracing for staging environment
     if (environment.environment === 'stag') {
@@ -44,9 +42,7 @@ export function faroInitializer(oAuthService: OAuthService, faroService: FaroSer
         version: pckg.version,
       },
       instrumentations,
-      transports: [
-        faroService.saveTransportsRef,
-      ],
+      transports: [faroService.saveTransportsRef],
     });
   };
 }

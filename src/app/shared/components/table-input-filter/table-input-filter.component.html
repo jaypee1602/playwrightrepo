@@ -6,9 +6,12 @@
   (detach)="isOpen = false"
 >
   <div class="filter-overlay">
-    <input type="text" matInput
-           (keyup)="searchSubject.next($event.target.value)"
-           [value]="value ? value : ''"
-           placeholder="{{placeHolder | translate}}"/>
+    <input
+      type="text"
+      matInput
+      (keyup)="searchSubject.next($event.target.value)"
+      [value]="value ? value : ''"
+      placeholder="{{ placeHolder | translate }}"
+    />
   </div>
 </ng-template>

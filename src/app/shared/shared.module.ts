@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import { getUsersAll, getUsersIsLoading } from '@app/store/entities/users';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { CommonModule, APP_BASE_HREF } from '@angular/common';

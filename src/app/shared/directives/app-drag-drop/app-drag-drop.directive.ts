@@ -24,7 +24,6 @@ export class AppDragDropDirective {
     this.opacity = '1';
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @HostListener('drop', ['$event']) ondrop(evt): void {
     evt.preventDefault();
     evt.stopPropagation();

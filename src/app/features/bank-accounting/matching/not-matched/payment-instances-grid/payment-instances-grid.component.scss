@@ -33,13 +33,13 @@ th.mat-mdc-header-cell {
 }
 
 th.mat-mdc-header-cell {
-  &:nth-child(7) {
+  &:nth-child(8) {
     ::ng-deep .mat-sort-header-container {
       justify-content: end !important;
     }
   }
 
-  &:nth-child(8) {
+  &:nth-child(9) {
     text-align: end;
   }
 }
@@ -48,11 +48,11 @@ td.mat-mdc-cell {
   .mat-mdc-icon-button.mat-mdc-button-base {
     --mdc-icon-button-state-layer-size: 40px !important;
   }
-  &:nth-child(7) {
+  &:nth-child(8) {
     text-align: right;
   }
 
-  &:nth-child(8) {
+  &:nth-child(9) {
     button:nth-child(1) {
       text-align: end;
     }

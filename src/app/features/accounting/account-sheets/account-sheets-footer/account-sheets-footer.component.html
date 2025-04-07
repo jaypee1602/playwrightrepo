@@ -1,11 +1,12 @@
 <div>
-    <tealui-limit-select [limit]="limit$ | async" (onLimitChange)="handleLimitChange($event)" />
-    <tealui-order-select
-        [labelAscending]="'order.old_to_new' | translate"
-        [labelDescending]="'order.new_to_old' | translate"
-        [order]="order$ | async"
-        (onOrderChange)="handleOrderChange($event)" />
+  <tealui-limit-select [limit]="limit$ | async" (onLimitChange)="handleLimitChange($event)" />
+  <tealui-order-select
+    [labelAscending]="'order.old_to_new' | translate"
+    [labelDescending]="'order.new_to_old' | translate"
+    [order]="order$ | async"
+    (onOrderChange)="handleOrderChange($event)"
+  />
 </div>
 <div>
-    <tealui-cursor-paginator [pageInfo]="pageInfo | async" (onPageChange)="handlePageChanged($event)" />
+  <tealui-cursor-paginator [pageInfo]="pageInfo | async" (onPageChange)="handlePageChanged($event)" />
 </div>
