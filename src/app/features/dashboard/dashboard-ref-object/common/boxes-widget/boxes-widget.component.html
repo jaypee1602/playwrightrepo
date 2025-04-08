@@ -1,0 +1,74 @@
+<ng-container *ngIf="hasError$ | async">
+  <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
+</ng-container>
+
+<ng-container *ngIf="!(hasError$ | async)">
+  <hgroup class="boxes-widget-total" *ngIf="hasTotal">
+    <h4 class="boxes-widget-total-title" *ngIf="hasTotalTitle">{{ meta.total | translate }}</h4>
+    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
+    <p *ngIf="!(loading$ | async)" class="boxes-widget-total-value">
+      {{ total$ | async | localizedCurrency }}
+    </p>
+  </hgroup>
+
+  <hgroup class="boxes-widget-filter" *ngIf="!!meta.subtitle">
+    <div *ngIf="!meta.canOrder"></div>
+    <!-- Push title to right if can't order -->
+    <h6 class="boxes-widget-filter-title">{{ meta.subtitle | translate }}</h6>
+    <ng-container *ngIf="!(loading$ | async) && meta.canOrder">
+      <div class="boxes-widget-filter-action" (click)="toggleOrderBy()">
+        <i *ngIf="!(orderByDesc$ | async)" class="mi-caret-up"></i>
+        <i *ngIf="orderByDesc$ | async" class="mi-caret-down"></i>
+        {{ meta.description | translate }}
+      </div>
+    </ng-container>
+  </hgroup>
+
+  <ol class="boxes-widget-content-boxes">
+    <ng-container *ngIf="loading$ | async">
+      <li
+        *ngFor="let i of empty$ | async"
+        class="boxes-widget-content-boxes-item boxes-widget-content-boxes-item-skeleton"
+      >
+        <tealui-skeleton width="full" [delay]="i"></tealui-skeleton>
+      </li>
+    </ng-container>
+    <ng-container *ngIf="!(loading$ | async)">
+      <li *ngFor="let item of items$ | async" class="boxes-widget-content-boxes-item">
+        <div>
+          <p class="boxes-widget-content-boxes-item-name">{{ item.name | translate }}</p>
+          <p class="boxes-widget-content-boxes-item-additional">
+            {{ meta.additional | translate }}
+            {{ item.additional | dateTime }}
+          </p>
+        </div>
+        <p class="boxes-widget-content-boxes-item-value">
+          {{ item.value | localizedCurrency: item.currency }}
+        </p>
+      </li>
+    </ng-container>
+  </ol>
+
+  <div class="boxes-widget-content-list-empty" *ngIf="!(loading$ | async) && (isEmpty$ | async)">
+    {{ 'views.dashBoard.empty' | translate }}
+  </div>
+
+  <tealui-button-group color="ghost" spacing="medium" *ngIf="!(loading$ | async) && !(isEmpty$ | async)">
+    <tealui-button
+      color="primary"
+      ghost="true"
+      size="medium"
+      icon="matChevronLeft"
+      [disabled]="!(canPreviousPage$ | async)"
+      (onClick)="previousPage()"
+    />
+    <tealui-button
+      color="primary"
+      ghost="true"
+      size="medium"
+      icon="matChevronRight"
+      [disabled]="!(canNextPage$ | async)"
+      (onClick)="nextPage()"
+    />
+  </tealui-button-group>
+</ng-container>

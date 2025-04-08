@@ -1,4 +1,68 @@
-<div class="widgets-wrapper">
-  <do-balance-widget></do-balance-widget>
-  <do-moveable-widgets></do-moveable-widgets>
-</div>
+<mat-spinner [diameter]="40" *ngIf="loading$ | async" class="centered-spinner"></mat-spinner>
+
+<ng-container *ngIf="!(loading$ | async) && (hasError$ | async)">
+  <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
+</ng-container>
+
+<ng-container *ngIf="!(loading$ | async) && !(hasError$ | async)">
+  <ng-container *ngIf="widgets$ | async as widgets">
+    <div
+      class="dashboard-ref-object-grid dropzone"
+      dndDropzone
+      [dndHorizontal]="true"
+      [dndDisableIf]="!(editing$ | async)"
+      dndEffectAllowed="copyMove"
+      (dndDrop)="onDrop($event, widgets)"
+    >
+      <div dndPlaceholderRef class="dnd-placeholder"></div>
+
+      <ng-container *ngFor="let widget of widgets; index as i">
+        <div
+          [id]="widget.dnd.type"
+          dndEffectAllowed="move"
+          [dndDraggable]="widget.dnd"
+          [dndDisableDragIf]="!(editing$ | async)"
+          (dndCopied)="onDragged(widget.dnd)"
+          (dndLinked)="onDragged(widget.dnd)"
+          (dndMoved)="onDragged(widget.dnd)"
+          class="dashboard-ref-object-grid-item"
+        >
+          <do-card-view [title]="widget.config.title | translate" [newWidget]="true">
+            <tealui-button
+              *ngIf="widget.config.editable && (editing$ | async)"
+              class="remove-widget-button"
+              color="danger"
+              ghost="true"
+              icon="matRemoveCircleOutline"
+              (onClick)="onRemoveWidget(widget.type)"
+            />
+
+            <div class="widget-content">
+              <ng-container *ngComponentOutlet="widget.create; injector: widget.injector"></ng-container>
+
+              <tealui-button
+                *ngIf="!!widget.config.readMore"
+                class="widget-read-more"
+                color="secondary"
+                (onClick)="onReadMore(widget.config.readMore.link)"
+              >
+                <span translate>{{ widget.config.readMore.title }}</span>
+              </tealui-button>
+
+              <p *ngIf="!!widget.config.timeRange" class="widget-time-range">
+                <span>{{ widget.config.timeRange.start | localizedDate: 'MMMM yyyy' }}</span>
+                <span> - </span>
+                <span *ngIf="!!widget.config.timeRange.end">{{
+                  widget.config.timeRange.end | localizedDate: 'MMMM yyyy'
+                }}</span>
+                <span *ngIf="!widget.config.timeRange.end" translate>views.dashBoard.today</span>
+              </p>
+            </div>
+          </do-card-view>
+        </div>
+      </ng-container>
+
+      <do-empty-widget *ngIf="canAdd$ | async" />
+    </div>
+  </ng-container>
+</ng-container>

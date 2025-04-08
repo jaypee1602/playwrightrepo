@@ -3,6 +3,8 @@ import { RefObjectService } from '@app/shared/services/local';
 import { StructureWidgetData } from '@app/shared/components/structure-widget/structure-widget.component';
 import { map, Observable } from 'rxjs';
 
+// TODO: Move to graphql
+
 @Component({
   selector: 'do-ref-object-earn-widget',
   templateUrl: './ref-object-earn-widget.component.html',

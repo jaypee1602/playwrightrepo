@@ -6,14 +6,19 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardGeneralModule } from './dashboard-general/dashboard-general.module';
 import { DashboardRefObjectModule } from './dashboard-ref-object/dashboard-ref-object.module';
 
+import { DashboardRefObjectModule as LDashboardRefObjectModule } from './temp/dashboard-ref-object.module';
+
 import { DashboardComponent } from './dashboard.component';
 import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar.component';
 import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/dashboard-ref-object-tabs.component';
-import { MoveableWidgetsService } from './dashboard-ref-object/moveable-widgets/moveable-widgets.service';
-import { FinancialAssetsWrapperComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-wrapper.component';
+import { MoveableWidgetsService } from './temp/moveable-widgets/moveable-widgets.service';
+import { FinancialAssetsWrapperComponent } from './temp/financial-assets-wrapper/financial-assets-wrapper.component';
 
-import { FinancialAssetsDashboardCardComponent } from './dashboard-ref-object/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
+import { FinancialAssetsDashboardCardComponent } from './temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets-wrapper/moveable-wealth-widgets.service';
+
+import { DashboardService } from './dashboard.service';
+import { TealUIButtonComponent } from '@teal-ui';
 
 @NgModule({
   declarations: [
@@ -29,7 +34,9 @@ import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets
     FinancialAssetsDashboardCardComponent,
     DashboardRoutingModule,
     DashboardRefObjectModule,
+    LDashboardRefObjectModule,
+    TealUIButtonComponent,
   ],
-  providers: [MoveableWidgetsService, MoveableWealthWidgetsService],
+  providers: [DashboardService, MoveableWidgetsService, MoveableWealthWidgetsService],
 })
 export class DashboardModule {}

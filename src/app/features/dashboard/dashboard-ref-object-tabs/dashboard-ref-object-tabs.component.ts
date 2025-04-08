@@ -2,8 +2,10 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { routesList } from '@app/shared/constants';
 import { RefObject } from '@app/shared/models';
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Observable, map } from 'rxjs';
+import { Observable, map, tap } from 'rxjs';
+import { DashboardService } from '../dashboard.service';
 
 @UntilDestroy()
 @Component({
@@ -21,7 +23,10 @@ export class DashboardRefObjectTabsComponent implements OnInit {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
+    private service: DashboardService,
   ) {}
+
+  protected disabled$ = this.service.editing$.pipe(untilDestroyed(this));
 
   public ngOnInit(): void {
     this.setSelectedTabIndex();
