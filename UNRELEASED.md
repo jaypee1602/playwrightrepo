@@ -6,6 +6,7 @@ UNRELEASED
 - Configure es lint to throw errors for important rules [WEB-1429]
 - Workflow: Missing Default Empty Position on Step 3 for Incoming Invoices and Contracts [WEB-1442]
 - Account Sheet UI/UX [WEB-1412, WEB-1416]
+- FE - Booking Review: Unable to Edit Total Amount for "Already Paid" Payment Instances [WEB-1192]
 
 ### Added
 - workflow: Simplify Partner Step in Workflow by Collapsing Less Important Fields [WEB-1326]
