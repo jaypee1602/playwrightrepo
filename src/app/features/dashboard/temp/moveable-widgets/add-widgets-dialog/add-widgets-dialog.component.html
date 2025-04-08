@@ -1,0 +1,29 @@
+<h1 mat-dialog-title>
+  <span translate>views.dashBoard.addWidgets</span>
+</h1>
+<div mat-dialog-content class="text-left">
+  <ul class="widgets-list">
+    <li *ngFor="let widget of localWidgets">
+      <mat-checkbox [(ngModel)]="widget.selected">
+        <div class="ml-3"><strong>{{widget.name}}</strong></div>
+        <div class="image-wrap">
+          <img src="assets/images/widgets/{{widget.type}}.png" alt="Preview">
+        </div>
+      </mat-checkbox>
+    </li>
+  </ul>
+</div>
+<div mat-dialog-actions>
+  <button
+    mat-dialog-close
+    mat-stroked-button
+    color="secondary"
+  >{{ 'actions.cancel' | translate }}</button>
+  <button 
+    mat-dialog-close
+    mat-raised-button
+    color="primary"
+    [disabled]="checkWidgetSelection()"
+    (click)="onSelectWidgets()"
+  >{{ 'actions.save' | translate }}</button>
+</div>
