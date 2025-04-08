@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
-import { Account, JournalEntry } from '@app/shared/models';
+import { Account, JournalEntry, LineItem } from '@app/shared/models';
 import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -89,7 +89,7 @@ export class AccountSheetsComponent {
   pageInfo$ = new BehaviorSubject<PageInfo>(null);
   parmatersMissing$ = new BehaviorSubject(true);
 
-  selection$ = new BehaviorSubject<(string | number)[]>([]);
+  selection$ = new BehaviorSubject<number[]>([]);
 
   unitId$ = this.queryParameter.listen('unitId').pipe(
     untilDestroyed(this),
@@ -318,8 +318,13 @@ export class AccountSheetsComponent {
     this.queryParameter.setParams(q);
   }
 
-  // user changed selected rows in table
-  onSelectionChange(ids: string[]): void {
+  onItemSelected(e: LineItem[]) {
+    const ids = [...e.map((item) => item.id), ...this.selection$.getValue()];
+    this.selection$.next(ids);
+  }
+
+  onItemDeselect(e: LineItem[]) {
+    const ids = this.selection$.getValue().filter((id) => !e.map((item) => item.id).includes(id));
     this.selection$.next(ids);
   }
 }

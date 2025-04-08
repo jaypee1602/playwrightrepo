@@ -1,5 +1,4 @@
-import { SelectionModel } from '@angular/cdk/collections';
-import { Component, EventEmitter, Input, Output, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -25,19 +24,6 @@ export interface LineItem {
   preliminaryVatReturnDate?: string;
   costCenter1Id?: string;
   costCenter2Id?: string;
-}
-
-enum JournalEntryPositionType {
-  CREDIT = 'CREDIT',
-  DEBIT = 'DEBIT',
-}
-
-interface JournalEntryPosition {
-  id: string | number;
-  type: JournalEntryPositionType;
-  journalEntryId: string | number;
-  bookingaccountNumber: string | number;
-  amount: number;
 }
 
 const positionToLineItem = (entry: JournalEntry, index: number) => {
@@ -75,10 +61,16 @@ const positionToLineItem = (entry: JournalEntry, index: number) => {
 })
 export class AccountSheetsTableComponent implements OnInit {
   @Input()
+  selection: (string | number)[];
+
+  @Input()
   data: Observable<JournalEntry[]>;
 
   @Output()
-  selectionChangeEmit = new EventEmitter<(string | number)[]>();
+  itemSelected = new EventEmitter<LineItem[]>();
+
+  @Output()
+  itemDeselect = new EventEmitter<LineItem[]>();
 
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
@@ -99,8 +91,6 @@ export class AccountSheetsTableComponent implements OnInit {
     'costCenter2Id',
   ];
 
-  selection = new SelectionModel<LineItem>(true, []);
-
   constructor(
     private router: Router,
     private route: ActivatedRoute,
@@ -111,37 +101,43 @@ export class AccountSheetsTableComponent implements OnInit {
     this.data
       .pipe(
         untilDestroyed(this),
-        map((data) =>
-          data.map((entry, index) => {
-            return positionToLineItem(entry, index);
-            // const creditItems = entry.creditPositions.map((credit) => positionToLineItem(entry, credit, JournalEntryPositionType.CREDIT, index));
-            // const debitItems = entry.debitPositions.map((debit) => positionToLineItem(entry, debit, JournalEntryPositionType.DEBIT, index));
-            // return [...creditItems, ...debitItems].flat();
-          }),
-        ),
+        map((data) => data.map((entry, index) => positionToLineItem(entry, index))),
       )
       .subscribe((data: any[]) => {
         this.dataSource.data = data;
       });
-
-    this.selection.changed.pipe(untilDestroyed(this)).subscribe(() => {
-      const selected = this.selection.selected.map((item) => item.id);
-      this.selectionChangeEmit.emit(selected);
-    });
   }
 
-  isAllSelected() {
-    const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
-    return numSelected == numRows;
+  isSelected(e: LineItem) {
+    return this.selection.some((id) => id === e.id);
+  }
+
+  isAllOnPageSelected() {
+    const idsOnPage = this.dataSource.data.map((item) => item.id);
+    return idsOnPage.every((id) => this.selection.includes(id));
+  }
+
+  isOnOtherPageSelected() {
+    const idsOnPage = this.dataSource.data.map((item) => item.id);
+    const idsOnOtherPage = this.selection.filter((id) => !idsOnPage.includes(id));
+    return idsOnOtherPage.length > 0;
+  }
+
+  toggleRow(e: LineItem) {
+    const selected = this.isSelected(e);
+    if (selected) {
+      this.itemDeselect.emit([e]);
+    } else {
+      this.itemSelected.emit([e]);
+    }
   }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
   toggleAllRows() {
-    if (this.isAllSelected()) {
-      this.selection.clear();
+    if (this.isAllOnPageSelected()) {
+      this.itemDeselect.emit(this.dataSource.data);
     } else {
-      this.dataSource.data.forEach((row) => this.selection.select(row));
+      this.itemSelected.emit(this.dataSource.data);
     }
   }
 
