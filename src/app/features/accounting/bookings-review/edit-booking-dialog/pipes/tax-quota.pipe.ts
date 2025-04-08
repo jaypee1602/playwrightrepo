@@ -15,7 +15,7 @@ export class TaxQuotaPipe implements PipeTransform {
     const taxType = TAX_TYPES.find((item) => item.id === journalEntry.vatType);
 
     if (taxType?.label === 'eigene' && typeof journalEntry?.taxDeductionQuota === 'number') {
-      return `${journalEntry.taxDeductionQuota * 100}%`;
+      return `${(journalEntry.taxDeductionQuota * 100).toFixed(2)}%`;
     }
 
     return taxType?.label || '-';
