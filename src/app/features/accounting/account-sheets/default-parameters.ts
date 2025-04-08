@@ -5,7 +5,7 @@ import { PageType } from '@app/shared/grapql/graphql-types';
 export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'> = {
   year: new Date().getFullYear(),
   month: 0,
-  limit: 10,
+  limit: 20,
   cursor: null,
   pageType: PageType.Next,
   orderBy: JournalEntryOrderBy.INVOICE_DATE,
