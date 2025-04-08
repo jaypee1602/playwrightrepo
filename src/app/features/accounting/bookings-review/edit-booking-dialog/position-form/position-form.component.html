@@ -377,7 +377,7 @@
           <do-calculation-component
             *ngIf="
               (position?.paymentInstance?.status === PaymentInstanceStatusString.PAID &&
-                position?.paymentInstance?.paid) ||
+                !position?.paymentInstance?.paid) ||
               position?.paymentInstance?.status === PaymentInstanceStatusString.IN_PAYMENT ||
               position?.paymentInstance?.status === PaymentInstanceStatusString.PARTIALLY_MATCHED ||
               position?.paymentInstance?.status === PaymentInstanceStatusString.MATCHED
