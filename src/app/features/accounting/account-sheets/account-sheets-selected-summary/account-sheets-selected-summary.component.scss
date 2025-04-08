@@ -4,6 +4,9 @@
     align-items: center;
     gap: 1rem;
 
+    max-width: 100%;
+    flex-wrap: wrap;
+
     align-self: flex-start;
 
     &.hidden {
