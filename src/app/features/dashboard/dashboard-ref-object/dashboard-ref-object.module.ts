@@ -17,32 +17,23 @@ import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.
 import { EmptyWidgetComponent } from './common/empty-widget/empty-widget.component';
 
 @NgModule({
-    imports: [
-        CommonModule,
-        SharedModule,
-        TranslateModule,
-        CardViewModule,
-        DashboardGeneralModule,
-        DndModule,
-        StructureWidgetModule,
-        TealUISkeletonComponent,
-        TealUIErrorComponent,
-        TealUIButtonComponent,
-        MatProgressSpinnerModule,
-        MatDialogModule,
-        EmptyWidgetComponent,
-    ],
-    declarations: [
-        DashboardRefObjectComponent,
-        AddWidgetDialogComponent,
-    ],
-    exports: [
-        DashboardRefObjectComponent
-    ],
-    providers: [
-        DashboardRefObjectService,
-        DashboardRefObjectDataService,
-    ],
-
+  imports: [
+    CommonModule,
+    SharedModule,
+    TranslateModule,
+    CardViewModule,
+    DashboardGeneralModule,
+    DndModule,
+    StructureWidgetModule,
+    TealUISkeletonComponent,
+    TealUIErrorComponent,
+    TealUIButtonComponent,
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    EmptyWidgetComponent,
+  ],
+  declarations: [DashboardRefObjectComponent, AddWidgetDialogComponent],
+  exports: [DashboardRefObjectComponent],
+  providers: [DashboardRefObjectService, DashboardRefObjectDataService],
 })
-export class DashboardRefObjectModule { }
+export class DashboardRefObjectModule {}

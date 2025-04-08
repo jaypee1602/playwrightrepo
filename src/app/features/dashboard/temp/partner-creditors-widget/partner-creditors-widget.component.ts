@@ -3,7 +3,10 @@ import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { AccountTotalsDescriptor } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, combineLatest, map, mergeMap, Observable, Subject } from 'rxjs';
-import { PartnerCreditorsWidgetData, PartnerCreditorsWidgetDataBreakdown } from './partner-creditors-widget.interface';
+import {
+  PartnerCreditorsWidgetData,
+  PartnerCreditorsWidgetDataBreakdown,
+} from './partner-creditors-widget.interface';
 import { PartnerCreditorsWidgetService } from './partner-creditors-widget.service';
 
 interface TotalAmountAccounts {
@@ -18,7 +21,6 @@ interface TotalAmountAccounts {
   styleUrls: ['./partner-creditors-widget.component.scss'],
 })
 export class PartnerCreditorsWidgetComponent implements OnInit {
-
   unitId$: Subject<number> = new BehaviorSubject<number>(null);
   orderBy$: BehaviorSubject<PageOrder> = new BehaviorSubject<PageOrder>(PageOrder.Descending);
   limit$: Subject<number> = new BehaviorSubject<number>(6);
@@ -36,7 +38,7 @@ export class PartnerCreditorsWidgetComponent implements OnInit {
     this.unitId$.next(value);
   }
 
-  constructor(private service: PartnerCreditorsWidgetService) { }
+  constructor(private service: PartnerCreditorsWidgetService) {}
 
   ngOnInit(): void {
     combineLatest([this.unitId$, this.orderBy$, this.limit$])
@@ -44,8 +46,8 @@ export class PartnerCreditorsWidgetComponent implements OnInit {
         untilDestroyed(this),
         mergeMap(([unitId, orderBy, limit]) => {
           this.loading$.next(true);
-          return this.service.getData({ unitId, orderBy, limit })
-        })
+          return this.service.getData({ unitId, orderBy, limit });
+        }),
       )
       .subscribe((data) => {
         this.loading$.next(data.loading);
@@ -58,6 +60,4 @@ export class PartnerCreditorsWidgetComponent implements OnInit {
     const currentDesc = this.orderBy$.value === PageOrder.Descending;
     this.orderBy$.next(currentDesc ? PageOrder.Ascending : PageOrder.Descending);
   }
-
 }
-

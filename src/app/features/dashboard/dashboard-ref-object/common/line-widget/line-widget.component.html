@@ -1,18 +1,19 @@
-<ng-container *ngIf="(hasError$ | async)">
+<ng-container *ngIf="hasError$ | async">
   <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
 </ng-container>
 
 <ng-container *ngIf="!(hasError$ | async)">
-
   <hgroup class="line-widget-total" *ngIf="hasTotal">
     <h4 class="line-widget-total-title" *ngIf="hasTotalTitle">{{ meta.total | translate }}</h4>
-    <tealui-skeleton *ngIf="(loading$ | async)"></tealui-skeleton>
-    <p *ngIf="!(loading$ | async)" class="line-widget-total-value">{{ total$ | async | localizedCurrency }}</p>
+    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
+    <p *ngIf="!(loading$ | async)" class="line-widget-total-value">
+      {{ total$ | async | localizedCurrency }}
+    </p>
   </hgroup>
 
   <div class="line-widget-difference" *ngIf="hasDifference">
-    <tealui-skeleton *ngIf="(loading$ | async)"></tealui-skeleton>
-    <p *ngIf="!(loading$ | async)" [class]="(differenceClasses$ | async)">
+    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
+    <p *ngIf="!(loading$ | async)" [class]="differenceClasses$ | async">
       <ng-icon class="arrow arrow-up" name="matArrowUpward" />
       <ng-icon class="arrow arrow-down" name="matArrowDownward" />
       <ng-icon class="arrow arrow-right" name="matArrowForward" />
@@ -22,7 +23,7 @@
   </div>
 
   <div class="line-widget-content">
-    <mat-spinner [diameter]="20" *ngIf="(loading$ | async)" class="centered-spinner"></mat-spinner>
+    <mat-spinner [diameter]="20" *ngIf="loading$ | async" class="centered-spinner"></mat-spinner>
 
     <ng-container *ngIf="!(loading$ | async)">
       <div class="chart">
@@ -40,16 +41,15 @@
       <div class="axis-x-labels">
         <p>
           <ng-container *ngFor="let label of firstLabels$ | async">
-            <span>{{label | translate }} </span>
+            <span>{{ label | translate }} </span>
           </ng-container>
         </p>
         <p>
           <ng-container *ngFor="let label of lastLabels$ | async">
-            <span>{{label | translate }} </span>
+            <span>{{ label | translate }} </span>
           </ng-container>
         </p>
       </div>
     </ng-container>
   </div>
-
 </ng-container>

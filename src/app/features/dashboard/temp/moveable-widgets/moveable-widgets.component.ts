@@ -47,9 +47,8 @@ export class MoveableWidgetsComponent {
     private moveableWidgetsService: MoveableWidgetsService,
     private activatedRoute: ActivatedRoute,
   ) {
-
     this.activatedRoute.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
-      this.unitId = +params.get('id'); 
+      this.unitId = +params.get('id');
       // console.log('unitId', this.unitId);
     });
 
@@ -87,7 +86,7 @@ export class MoveableWidgetsComponent {
 
     // workaround to make scroll prevent work in iOS Safari > 10
     try {
-      window.addEventListener('touchmove', () => { }, { passive: false });
+      window.addEventListener('touchmove', () => {}, { passive: false });
     } catch (e) { } // eslint-disable-line
   }
 

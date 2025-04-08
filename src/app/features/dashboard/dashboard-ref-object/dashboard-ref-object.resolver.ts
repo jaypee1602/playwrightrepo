@@ -14,13 +14,13 @@ function isDasboardRefObjectLoaded(refObjectFacadeService: RefObjectService): Ob
 }
 
 /**
- * 
+ *
  * @deprecated
- * @param route 
- * @param state 
- * @param refObjectFacadeService 
- * @param utilsService 
- * @returns 
+ * @param route
+ * @param state
+ * @param refObjectFacadeService
+ * @param utilsService
+ * @returns
  */
 export const DasboardRefObjectResolver: ResolveFn<boolean> = (
   route: ActivatedRouteSnapshot,

@@ -17,31 +17,25 @@ import { UsersApiService } from '@app/shared/services/api';
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-
   constructor(
     private store: Store<State>,
     private refObjectService: RefObjectService,
     private dashboardRefObjectService: DashboardRefObjectService,
     private service: DashboardService,
     private utilsService: UtilsService,
-
-  ) { }
+  ) {}
 
   ngOnInit(): void {
-    this.refObjects$
-      .pipe(untilDestroyed(this))
-      .subscribe((refObjects) => {
-        this.batchTotalAmountAccounts(refObjects);
-      });
+    this.refObjects$.pipe(untilDestroyed(this)).subscribe((refObjects) => {
+      this.batchTotalAmountAccounts(refObjects);
+    });
 
-     // force close add widget modal when stop editing
-    this.service.editing$
-        .pipe(untilDestroyed(this))
-        .subscribe((editing) => {
-            if (!editing) {
-              this.service.addWidgets$.next(false);
-            }
-        });
+    // force close add widget modal when stop editing
+    this.service.editing$.pipe(untilDestroyed(this)).subscribe((editing) => {
+      if (!editing) {
+        this.service.addWidgets$.next(false);
+      }
+    });
   }
 
   setEditing(): void {
@@ -54,14 +48,11 @@ export class DashboardComponent implements OnInit {
 
   editing$ = this.service.editing$;
 
-  refObjects$ = this.refObjectService
-    .getAllRefObjects()
-    .pipe(untilDestroyed(this));
+  refObjects$ = this.refObjectService.getAllRefObjects().pipe(untilDestroyed(this));
 
   protected addWidget(): void {
     this.service.addWidgets$.next(true);
   }
-
 
   batchTotalAmountAccounts(refObjects: RefObject[]): void {
     if (refObjects?.length) {

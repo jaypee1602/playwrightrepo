@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, distinct, distinctUntilChanged } from 'rxjs';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
 export class DashboardService {
-    editing$ = new BehaviorSubject<boolean>(false);
-    addWidgets$ = new BehaviorSubject<boolean>(false);
+  editing$ = new BehaviorSubject<boolean>(false);
+  addWidgets$ = new BehaviorSubject<boolean>(false);
 }

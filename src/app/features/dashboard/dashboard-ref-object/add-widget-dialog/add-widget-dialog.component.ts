@@ -1,10 +1,10 @@
-import { Component, inject, model, OnInit } from "@angular/core";
-import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
-import { DashboardWidgetType } from "../dashboard-ref-object.interface";
+import { Component, inject, model, OnInit } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { DashboardWidgetType } from '../dashboard-ref-object.interface';
 
 interface DialogData {
-  types: (DashboardWidgetType)[],
-  used: (string)[],
+  types: DashboardWidgetType[];
+  used: string[];
 }
 
 // const TypeImageMap: { [key: string]: string } = {
@@ -25,7 +25,6 @@ interface DialogData {
   styleUrls: ['add-widget-dialog.component.scss'],
 })
 export class AddWidgetDialogComponent {
-
   readonly dialogRef = inject(MatDialogRef<AddWidgetDialogComponent>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
 
@@ -36,7 +35,7 @@ export class AddWidgetDialogComponent {
 
     const contains = this.selectedTypes.includes(type);
     if (contains) {
-      this.selectedTypes = this.selectedTypes.filter(t => t !== type);
+      this.selectedTypes = this.selectedTypes.filter((t) => t !== type);
     } else {
       this.selectedTypes = [...this.selectedTypes, type];
     }
@@ -52,10 +51,9 @@ export class AddWidgetDialogComponent {
 
   protected itemClasses(type) {
     return [
-      "widgets-list-item",
-      this._disabled(type) ? "disabled" : "",
-      this._active(type) ? "active" : "",
-    ].join(" ");
+      'widgets-list-item',
+      this._disabled(type) ? 'disabled' : '',
+      this._active(type) ? 'active' : '',
+    ].join(' ');
   }
-
 }

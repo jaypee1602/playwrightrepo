@@ -33,4 +33,4 @@ import { FinancialAssetsDashboardCardComponent } from '@app/features/dashboard/t
   ],
   providers: [provideHttpClient()],
 })
-export class FinancialAssetsModule { }
+export class FinancialAssetsModule {}

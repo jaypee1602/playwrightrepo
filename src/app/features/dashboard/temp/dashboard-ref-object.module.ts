@@ -19,7 +19,6 @@ import { PartnerCreditorsWidgetService } from './partner-creditors-widget/partne
 
 import { TealUISkeletonComponent } from '@teal-ui';
 
-
 @NgModule({
   declarations: [
     BalanceWidgetComponent,
@@ -42,16 +41,14 @@ import { TealUISkeletonComponent } from '@teal-ui';
     AssetsStructureWidgeDataComponent,
     FinancialAssetsWidgetComponent,
   ],
-  providers: [
-    PartnerCreditorsWidgetService,
-  ],
+  providers: [PartnerCreditorsWidgetService],
   imports: [
     SharedModule,
     CardViewModule,
     DashboardGeneralModule,
     DndModule,
     StructureWidgetModule,
-    TealUISkeletonComponent
+    TealUISkeletonComponent,
   ],
 })
-export class DashboardRefObjectModule { }
+export class DashboardRefObjectModule {}

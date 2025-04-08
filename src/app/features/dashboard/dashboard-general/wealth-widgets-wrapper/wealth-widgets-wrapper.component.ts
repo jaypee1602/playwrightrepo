@@ -51,13 +51,15 @@ export class WealthWidgetsWrapperComponent implements OnInit {
 
   private listenStopEditing() {
     // save widgets when editing is stopped
-    this.dashboardService.editing$.pipe(
-      untilDestroyed(this),
-      pairwise(),
-      filter(([previous, current]) => previous === true && current === false),
-    ).subscribe(async () => {
-      this.saveLayout();
-    })
+    this.dashboardService.editing$
+      .pipe(
+        untilDestroyed(this),
+        pairwise(),
+        filter(([previous, current]) => previous === true && current === false),
+      )
+      .subscribe(async () => {
+        this.saveLayout();
+      });
   }
 
   private fetchWealthWidgets(): void {

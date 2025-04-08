@@ -1,17 +1,17 @@
-import { PageOrder } from "@app/shared/grapql/graphql-types/general.type.type";
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
-export type PartnerDebtorsWidgetOptions = {
-    unitId: number,
-    limit: number,
-    orderBy: PageOrder
+export interface PartnerDebtorsWidgetOptions {
+  unitId: number;
+  limit: number;
+  orderBy: PageOrder;
 }
 
-export type PartnerDebtorsWidgetData = {
-    total: number;
-    breakdown: PartnerDebtorsWidgetDataBreakdown[]
+export interface PartnerDebtorsWidgetData {
+  total: number;
+  breakdown: PartnerDebtorsWidgetDataBreakdown[];
 }
 
 export interface PartnerDebtorsWidgetDataBreakdown {
-    partner: string;
-    total: number;
+  partner: string;
+  total: number;
 }

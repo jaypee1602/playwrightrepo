@@ -13,13 +13,12 @@ import { DashboardSidebarComponent } from './dashboard-sidebar/dashboard-sidebar
 import { DashboardRefObjectTabsComponent } from './dashboard-ref-object-tabs/dashboard-ref-object-tabs.component';
 import { MoveableWidgetsService } from './temp/moveable-widgets/moveable-widgets.service';
 import { FinancialAssetsWrapperComponent } from './temp/financial-assets-wrapper/financial-assets-wrapper.component';
-// eslint-disable-next-line max-len
+
 import { FinancialAssetsDashboardCardComponent } from './temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component';
 import { MoveableWealthWidgetsService } from './dashboard-general/wealth-widgets-wrapper/moveable-wealth-widgets.service';
 
 import { DashboardService } from './dashboard.service';
 import { TealUIButtonComponent } from '@teal-ui';
-
 
 @NgModule({
   declarations: [
@@ -38,10 +37,6 @@ import { TealUIButtonComponent } from '@teal-ui';
     LDashboardRefObjectModule,
     TealUIButtonComponent,
   ],
-  providers: [
-    DashboardService,
-    MoveableWidgetsService,
-    MoveableWealthWidgetsService
-  ],
+  providers: [DashboardService, MoveableWidgetsService, MoveableWealthWidgetsService],
 })
-export class DashboardModule { }
+export class DashboardModule {}

@@ -24,12 +24,9 @@ export class DashboardRefObjectTabsComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private service: DashboardService,
+  ) {}
 
-  ) { }
-
-  protected disabled$ = this.service.editing$.pipe(
-    untilDestroyed(this),
-  );
+  protected disabled$ = this.service.editing$.pipe(untilDestroyed(this));
 
   public ngOnInit(): void {
     this.setSelectedTabIndex();
@@ -46,7 +43,6 @@ export class DashboardRefObjectTabsComponent implements OnInit {
   }
 
   public onRefObjectChange(event): void {
-    // eslint-disable-next-line no-plusplus, no-param-reassign
     const index = --event.index;
     const refObject = this.refObjects[index];
     const isFinAssets = this.router.url.includes(this.routesList.financialAssets);

@@ -9,15 +9,13 @@
   @if (!isLoadingFinancialAssets() && financialAssets().length > 0) {
     <div
       class="financial-assets-cards"
-      [ngClass]="
-            {
-              'apply-custom-grid-for-3-items': financialAssets().length === 3,
-              'apply-custom-grid-for-few-items': financialAssets().length < 3
-            }
-          "
-        >
-        @for (asset of financialAssets(); track asset.id) {
-          <do-financial-assets-dashboard-card
+      [ngClass]="{
+        'apply-custom-grid-for-3-items': financialAssets().length === 3,
+        'apply-custom-grid-for-few-items': financialAssets().length < 3,
+      }"
+    >
+      @for (asset of financialAssets(); track asset.id) {
+        <do-financial-assets-dashboard-card
           [financialAsset]="asset"
           [currentRoute]="router.url"
           [isSelected]="false"

@@ -1,7 +1,7 @@
 <div
   *ngIf="_financialAsset"
   class="financial-asset-dashboard-card"
-  [ngClass]="{'selected': isSelected(), 'archived': _financialAsset.archived}"
+  [ngClass]="{ selected: isSelected(), archived: _financialAsset.archived }"
   (click)="onSelectAsset()"
 >
   <div class="asset-header">
@@ -53,14 +53,19 @@
       mat-button
       disableRipple
       [routerLink]="['/', routesList.documents, 'all_categories']"
-      [queryParams]="{financialAssetId: _financialAsset.id}"
+      [queryParams]="{ financialAssetId: _financialAsset.id }"
       class="open-upload-dialog-btn open-upload-dialog-btn-rounded"
-      [ngClass]="{'archived': _financialAsset.archived}">
+      [ngClass]="{ archived: _financialAsset.archived }"
+    >
       <i class="mi-document"></i>
     </button>
   </div>
 
-  <div *ngIf="_financialAsset.imageUrl" class="financial-avatar" [style.background-image]="'url(' + _financialAsset.imageUrl + ')'"></div>
+  <div
+    *ngIf="_financialAsset.imageUrl"
+    class="financial-avatar"
+    [style.background-image]="'url(' + _financialAsset.imageUrl + ')'"
+  ></div>
   <div *ngIf="!_financialAsset.imageUrl" class="avatar-placeholder">
     <img src="assets/images/financial-assets/IMG_PLACEHOLDER.svg" alt="financial-asset-placeholder" />
   </div>
@@ -80,8 +85,8 @@
         <span class="market-name" translate>
           {{
             _financialAsset.type === financialAssetTypeEnum.INVESTMENT_ACCOUNT
-            ? 'financialAssets.portfolioValue'
-            : 'financialAssets.currentMarketValue'
+              ? 'financialAssets.portfolioValue'
+              : 'financialAssets.currentMarketValue'
           }}
         </span>
       }

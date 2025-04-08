@@ -14,7 +14,7 @@ export class RefObjectEarnWidgetComponent implements OnInit {
 
   public earnWidgeData$: Observable<StructureWidgetData>;
 
-  constructor(private refObjectService: RefObjectService) { }
+  constructor(private refObjectService: RefObjectService) {}
 
   public ngOnInit(): void {
     this.isEarnWidgetLoading$ = this.refObjectService.getRefObjectErningsAmountsCalculationLoading();
