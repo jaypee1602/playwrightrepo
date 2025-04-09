@@ -5,10 +5,10 @@ import * as actions from '@app/store/dashboard/dashboard.actions';
 import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { firstValueFrom } from 'rxjs';
+import { combineLatest, firstValueFrom, map } from 'rxjs';
 import { DashboardRefObjectService } from './dashboard-ref-object/dashboard-ref-object.service';
 import { DashboardService } from './dashboard.service';
-import { UsersApiService } from '@app/shared/services/api';
+import { DashboardApiService, UsersApiService } from '@app/shared/services/api';
 
 @UntilDestroy()
 @Component({
@@ -23,6 +23,7 @@ export class DashboardComponent implements OnInit {
     private dashboardRefObjectService: DashboardRefObjectService,
     private service: DashboardService,
     private utilsService: UtilsService,
+    private dashboardApiService: DashboardApiService,
   ) {}
 
   ngOnInit(): void {
@@ -48,7 +49,25 @@ export class DashboardComponent implements OnInit {
 
   editing$ = this.service.editing$;
 
-  refObjects$ = this.refObjectService.getAllRefObjects().pipe(untilDestroyed(this));
+  refObjects$ = combineLatest([
+    this.refObjectService.getAllRefObjects(),
+    this.dashboardApiService.getWealthWidgets().valueChanges,
+  ]).pipe(
+    untilDestroyed(this),
+    map(([refObjects, ww]) => {
+      return refObjects
+        .map((refObject) => {
+          const sortIndex = ww.data.wealthWidgets.findIndex(
+            (widget) => widget.unit.id === refObject.id.toString(),
+          );
+          return {
+            ...refObject,
+            sortIndex: sortIndex !== -1 ? sortIndex : 0,
+          };
+        })
+        .sort((a, b) => a.sortIndex - b.sortIndex);
+    }),
+  );
 
   protected addWidget(): void {
     this.service.addWidgets$.next(true);
