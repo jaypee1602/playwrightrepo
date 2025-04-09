@@ -1,14 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import {
-  AfterViewInit,
-  Component,
-  Directive,
-  ElementRef,
-  HostListener,
-  inject,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LINE_CHART_OPTION } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -102,8 +93,6 @@ export class LineWidgetComponent implements OnInit {
   private getDataByWidget?: WidgetDataFetcher<GetWidgetDataResult, GetWidgetDataVariables> = inject(GET_DATA);
   private dataService: WidgetDataService = inject(WidgetDataService);
   private refObjectDataService: DashboardRefObjectDataService = inject(DashboardRefObjectDataService);
-
-  // constructor(private elementRef: ElementRef) { }
 
   firstLabels$ = this.data$.pipe(
     map((data) => {
@@ -240,8 +229,3 @@ export class LineWidgetComponent implements OnInit {
     );
   }
 }
-
-// export type LineWidgetFactory<
-//     Result extends GetWidgetDataResult,
-//     Variables extends GetWidgetDataVariables,
-// > = WidgetFactory<Result, Variables, WidgetLineData, WidgetLineOptions, any>;
