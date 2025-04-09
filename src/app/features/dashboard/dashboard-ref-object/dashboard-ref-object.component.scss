@@ -40,8 +40,8 @@
     }
 
     do-card-view {
-        max-height: 330px;
-        height: 290px;
+        min-height: 330px;
+        height: 100%;
     }
 
     .widget-content {
@@ -109,7 +109,7 @@
     $extra-width: 240px;
     $gap: 16px;
 
-    @for $i from 1 through 6 {
+    @for $i from 1 through 4 {
         $min-width: $i * ($item-width + $gap) + $extra-width;
 
         @media (min-width: #{$min-width}) {

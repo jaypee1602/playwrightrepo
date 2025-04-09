@@ -2,13 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { RefObject, State } from '@app/shared/models';
 import { RefObjectService, UtilsService } from '@app/shared/services/local';
 import * as actions from '@app/store/dashboard/dashboard.actions';
-import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
-import { combineLatest, firstValueFrom, map } from 'rxjs';
-import { DashboardRefObjectService } from './dashboard-ref-object/dashboard-ref-object.service';
+import { combineLatest, map } from 'rxjs';
 import { DashboardService } from './dashboard.service';
-import { DashboardApiService, UsersApiService } from '@app/shared/services/api';
+import { DashboardApiService } from '@app/shared/services/api';
 
 @UntilDestroy()
 @Component({
@@ -20,7 +18,6 @@ export class DashboardComponent implements OnInit {
   constructor(
     private store: Store<State>,
     private refObjectService: RefObjectService,
-    private dashboardRefObjectService: DashboardRefObjectService,
     private service: DashboardService,
     private utilsService: UtilsService,
     private dashboardApiService: DashboardApiService,
