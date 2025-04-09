@@ -341,7 +341,7 @@
                     <span translate>actions.extendBooking</span>
                   </button>
                 }
-                <div class="approve"> 
+                <div class="approve">
                   <teal-button
                     type="button"
                     size="small"
@@ -358,7 +358,12 @@
                     "
                   >
                   </teal-button>
-                  <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+                  <mat-icon
+                    fontSet="far"
+                    fontIcon="fa-question-circle"
+                    class="tooltip-icon"
+                    matTooltip="{{ 'infoUnit.approveToolTip' | translate }}"
+                  ></mat-icon>
                 </div>
               </div>
             </ng-containe>
