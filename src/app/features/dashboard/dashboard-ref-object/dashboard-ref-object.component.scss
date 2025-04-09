@@ -18,6 +18,12 @@
     align-items: stretch;
     flex-direction: column;
 
+    ::ng-deep {
+        .mat-mdc-card-content {
+            flex: 1;
+        }
+    }
+
     &.editing do-card-view {
         animation: wiggle 0.3s infinite;
     }
