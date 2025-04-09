@@ -198,6 +198,7 @@ export const en = {
     ascertainmentValidated: 'Entry checked',
     ascertainmentToolTip:
       'Information accuracy is verified and confirmed according to the Four-Eyes Principle',
+    approveToolTip: 'Approval by responsible party: Service has been delivered.',
     serviceValidated: 'Service validated',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Confirmation of service',

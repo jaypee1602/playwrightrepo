@@ -197,6 +197,7 @@ export const de = {
     ascertainmentValidated: 'Erfassung geprüft',
     ascertainmentToolTip:
       'Nach dem "Vier-Augen-Prinzip" wird die korrekte Erfassung der Informationen geprüft und bestätigt.',
+    approveToolTip: 'Freigabe durch Fachverantwortliche: Leistung wurde erbracht.',
     serviceValidated: 'Leistung geprüft',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
