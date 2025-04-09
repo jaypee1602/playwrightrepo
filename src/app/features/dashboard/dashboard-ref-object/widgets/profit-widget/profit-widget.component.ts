@@ -53,13 +53,14 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
   if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
   if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
 
-  const total = chartData.reduce((curr, v) => curr + v, 0);
+  // const total = chartData.reduce((curr, v) => curr + v, 0);
+  const total = chartData[chartData.length - 1];
 
   const year = DateTime.local().startOf('year').toFormat('yyyy');
 
   return {
     total,
-    difference: growthRate,
+    difference: Math.round(growthRate),
     labels: labels,
     data: chartData,
     xAxis: [[`months.${firstLabel}`, year], 'views.dashBoard.today'],
