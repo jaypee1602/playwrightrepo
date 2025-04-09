@@ -568,7 +568,7 @@ finances, and accounting straight away.`,
           ENTERPRISE_EBIT: 'EBIT',
           ENTERPRISE_FINANCIAL_RESULT: 'Financial result',
           ENTERPRISE_TAXES: 'Taxes',
-          ENTERPRISE_RESULT: 'Result'
+          ENTERPRISE_RESULT: 'Result',
         },
       },
     },
