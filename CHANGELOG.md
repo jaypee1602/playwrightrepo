@@ -17,6 +17,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## [3.58.1] - 2025-04-10
 ### Fixed
 - fix: workflow: stepper titles font [WEB-100]
+- FE - Refreshing Unit Dashboard resets active tab to “General” [WEB-1456]
+- FE - Dashboard: Improve performance arrow colors of widget graphs [WEB-1458]
+- FE - Dashboard: Sorting and removing does not work [WEB-1452]
 
 
 ## [3.58.0] - 2025-04-10
