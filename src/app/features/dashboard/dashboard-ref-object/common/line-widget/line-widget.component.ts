@@ -1,5 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LINE_CHART_OPTION } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -73,7 +73,7 @@ export interface WidgetLineOptions {
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
-  @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
+  @ViewChild("canvasChart", { static: false }) chart?: ElementRef;
 
   public lineChartType: ChartType = 'line';
   public lineChartData: ChartConfiguration['data'];
@@ -125,6 +125,8 @@ export class LineWidgetComponent implements OnInit {
     this.init();
   }
 
+  chartColors = [];
+
   init(): void {
     this.data$
       .pipe(
@@ -136,6 +138,8 @@ export class LineWidgetComponent implements OnInit {
             datasets: [
               {
                 fill: true,
+                // borderColor: "#657373",
+                // backgroundColor: "rgba(101, 115, 115, 0.25)",
                 borderColor: this.meta.borderColor,
                 backgroundColor: this.meta.backgroundColor,
                 data: data.data,
@@ -146,7 +150,7 @@ export class LineWidgetComponent implements OnInit {
       )
       .subscribe((chartData) => {
         this.lineChartData = chartData;
-        this.chart?.update();
+        // this.chart?.update();
       });
 
     combineLatest([this.unitId$, this.options$])

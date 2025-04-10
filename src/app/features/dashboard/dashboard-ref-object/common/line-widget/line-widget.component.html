@@ -27,7 +27,7 @@
 
     <ng-container *ngIf="!(loading$ | async)">
       <div class="chart">
-        <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="lineChartType"></canvas>
+        <canvas #canvasChart baseChart [data]="lineChartData" [options]="lineChartOptions" [colors]="chartColors" [type]="lineChartType"></canvas>
       </div>
 
       <ng-template #ghost_content>

@@ -80,6 +80,42 @@ export class DashboardRefObjectService {
             width: 1,
             editable: false,
           },
+          {
+            type: DashboardWidgetType.CREDITORS,
+            orderIndex: 3,
+            width: 1,
+            editable: false,
+          },
+          {
+            type: DashboardWidgetType.DEBTORS,
+            orderIndex: 4,
+            width: 1,
+            editable: false,
+          },
+          {
+            type: DashboardWidgetType.BANK_ACCOUNTS_OVERVIEW,
+            orderIndex: 5,
+            width: 1,
+            editable: false,
+          },
+          {
+            type: DashboardWidgetType.WHAT_HAVE_I_EARNED,
+            orderIndex: 6,
+            width: 1,
+            editable: false,
+          },
+          {
+            type: DashboardWidgetType.FINANCIAL_ASSETS,
+            orderIndex: 7,
+            width: 1,
+            editable: false,
+          },
+          {
+            type: DashboardWidgetType.ASSETS,
+            orderIndex: 8,
+            width: 1,
+            editable: false,
+          },
         ];
       }
 

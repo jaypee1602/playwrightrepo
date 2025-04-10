@@ -47,7 +47,7 @@ export class DashboardRefObjectTabsComponent implements OnInit {
 
   public setSelectedTabIndex(): void {
     this.selectedTabIndex$ = this.route?.firstChild?.params?.pipe(
-      map((params) => this.refObjects.findIndex((refObject) => refObject.id === +params.id)),
+      map((params) => this.refObjects?.findIndex((refObject) => refObject.id === +params.id) ?? 0),
       map((index) => index + 1),
     );
   }
