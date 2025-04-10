@@ -71,7 +71,6 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
           return { unitId, accountNumber, year, month, journalEntryPositionIds, orderBy };
         }),
         switchMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
-
           // only fetch data if unit and sheet are set
           const paramtersMissing = unitId === 0 || accountNumber === 0;
           if (paramtersMissing) {
