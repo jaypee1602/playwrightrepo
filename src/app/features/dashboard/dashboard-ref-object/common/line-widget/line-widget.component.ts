@@ -1,5 +1,13 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LINE_CHART_OPTION } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -73,7 +81,7 @@ export interface WidgetLineOptions {
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
-  @ViewChild("canvasChart", { static: false }) chart?: ElementRef;
+  @ViewChild('canvasChart', { static: false }) chart?: ElementRef;
 
   public lineChartType: ChartType = 'line';
   public lineChartData: ChartConfiguration['data'];
