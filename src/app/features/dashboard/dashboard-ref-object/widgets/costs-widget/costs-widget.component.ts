@@ -73,6 +73,7 @@ export class CostsWidgetFactory {
       title: 'views.dashBoard.costs',
       total: true,
       difference: 'views.dashBoard.chartWidget.difference',
+      differenceDirection: 'down',
       backgroundColor: '#FFCDB3',
       borderColor: '#FFAC80',
     };

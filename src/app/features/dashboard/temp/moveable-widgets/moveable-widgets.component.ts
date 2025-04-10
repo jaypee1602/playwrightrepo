@@ -49,7 +49,6 @@ export class MoveableWidgetsComponent {
   ) {
     this.activatedRoute.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
       this.unitId = +params.get('id');
-      // console.log('unitId', this.unitId);
     });
 
     this.moveableWidgetsService.onSaveTrigger.pipe(untilDestroyed(this)).subscribe(() => this.saveLayout());
