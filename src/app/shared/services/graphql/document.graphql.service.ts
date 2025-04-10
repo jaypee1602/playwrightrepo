@@ -1,10 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Apollo, QueryRef } from 'apollo-angular';
 import { DocumentCounts } from '@app/shared/models';
-import { DOCUMENT_COUNTS, UPDATE_DOCUMENT } from '@app/shared/grapql/graphql-queries';
+import {
+  DOCUMENT_COUNTS,
+  EN_INVOICE_FROM_DOCUMENT,
+  UPDATE_DOCUMENT,
+} from '@app/shared/grapql/graphql-queries';
 import { DocumentInterface, UpdateDocumentInput } from '@app/shared/grapql/graphql-types';
 import type { MutationResult } from 'apollo-angular/types';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -31,5 +36,18 @@ export class DocumentGraphqlService {
         input,
       },
     });
+  }
+
+  getXMDocument(documentId: number): Observable<DocumentInterface> {
+    return this.apollo
+      .watchQuery<{
+        document: DocumentInterface;
+      }>({
+        query: EN_INVOICE_FROM_DOCUMENT,
+        variables: {
+          documentId,
+        },
+      })
+      .valueChanges.pipe(map((result) => result.data.document));
   }
 }

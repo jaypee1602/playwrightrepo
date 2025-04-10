@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FileXmlPreviewComponent should match snapshot with url param 1`] = `
+<do-file-preview
+  cleanUrl={[Function SafeResourceUrlImpl]}
+  sanitizer={[Function _DomSanitizerImpl]}
+>
+  <object
+    aria-label="PDF document"
+    class="file-object"
+    data="testUrl.com"
+  />
+</do-file-preview>
+`;

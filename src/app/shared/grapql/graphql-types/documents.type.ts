@@ -58,6 +58,66 @@ export enum DocumentCategory {
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
+export interface EN16931Invoice {
+  seller: EN16931Party;
+  buyer: EN16931Party;
+  details: EN16931InvoiceDetails;
+  lineItems: EN16931InvoiceLineItem[];
+  totals: EN16931InvoiceTotals;
+  notes: string[];
+  taxExemptionNotes: string[];
+}
+export interface EN16931InvoiceTotals {
+  netTotal: number;
+  tax19PercentTotal: number;
+  tax7PercentTotal: number;
+  grandTotal: number;
+}
+
+export interface EN16931InvoiceLineItem {
+  name: string;
+  description: string;
+  quantity: number;
+  unit: string;
+  netUnitPrice: number;
+  netTotalAmount: number;
+  taxRate: number;
+  taxTotalAmount: number;
+}
+
+export interface EN16931InvoiceDetails {
+  invoiceNumber: string;
+  invoiceDate: string;
+  deliveryDate: string;
+  dueDate: string;
+  currency: string;
+}
+
+export interface EN16931Party {
+  companyName: string;
+  personName: string;
+  address: EN16931Address;
+  phone1: string;
+  phone2: string;
+  email: string;
+  ustId1: string;
+  ustId2: string;
+  taxNumber: string;
+  bankDetails: EN16931BankAccount;
+}
+
+export interface EN16931Address {
+  street: string;
+  postalCode: string;
+  city: string;
+}
+
+export interface EN16931BankAccount {
+  name: string;
+  iban: string;
+  bic: string;
+}
+
 export enum DocumentStatus {
   MIN_STATUS = 'MIN_STATUS',
   CREATED = 'CREATED',

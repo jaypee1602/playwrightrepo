@@ -3,6 +3,7 @@ import { InformationUnit, Paging } from '@app/shared/models';
 import { InfoUnitService } from '@app/shared/services/local';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { DocumentGraphqlService } from '@app/shared/services/graphql';
 
 @UntilDestroy()
 @Component({
@@ -22,10 +23,17 @@ export class InfoUnitFilePreviewComponent {
     if (informationUnit) {
       this.isLoading = false;
     }
+    console.warn(informationUnit?.fileData?.contentType);
     if (informationUnit?.fileData?.id) {
-      this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
-        this.previewFileUrl = url.fileURL;
-      });
+      if (informationUnit?.fileData?.contentType === 'text/xml') {
+        this.documentGraphqlService.getXMDocument(informationUnit?.fileData?.id).subscribe((res) => {
+          console.warn(res);
+        });
+      } else {
+        this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
+          this.previewFileUrl = url.fileURL;
+        });
+      }
     }
 
     this.infoUnitFacadeService
@@ -58,6 +66,7 @@ export class InfoUnitFilePreviewComponent {
   constructor(
     private infoUnitService: InfoUnitService,
     private infoUnitFacadeService: InfoUnitFacadeService,
+    private documentGraphqlService: DocumentGraphqlService,
   ) {
     this.infoUnitFacadeService
       .getInfoUnitsPagination()
