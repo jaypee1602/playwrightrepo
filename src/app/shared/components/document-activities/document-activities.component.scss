@@ -23,9 +23,9 @@
     &.active {
       color: #212626;
       .circle {
-        background-color: #18ed77;
+        background-color: #4CA2A2;
         &:before {
-          background-image: linear-gradient(to bottom, #18ed77 40%, rgba(255, 255, 255, 0) 20%);
+          background-image: linear-gradient(to bottom, #4CA2A2 40%, rgba(255, 255, 255, 0) 20%);
         }
       }
     }
