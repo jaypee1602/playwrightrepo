@@ -39,7 +39,7 @@
     </li>
   </ol>
 
-  <div class="boxes-widget-content-list-empty" *ngIf="(loading$ | async)">
+  <div class="boxes-widget-content-list-empty" *ngIf="loading$ | async">
     <mat-spinner [diameter]="20" *ngIf="loading$ | async" class="centered-spinner"></mat-spinner>
   </div>
 
@@ -48,9 +48,21 @@
   </div>
 
   <tealui-button-group color="ghost" spacing="medium" *ngIf="!(loading$ | async) && !(isEmpty$ | async)">
-    <tealui-button color="primary" ghost="true" size="medium" icon="matChevronLeft"
-      [disabled]="!(canPreviousPage$ | async)" (onClick)="previousPage()" />
-    <tealui-button color="primary" ghost="true" size="medium" icon="matChevronRight"
-      [disabled]="!(canNextPage$ | async)" (onClick)="nextPage()" />
+    <tealui-button
+      color="primary"
+      ghost="true"
+      size="medium"
+      icon="matChevronLeft"
+      [disabled]="!(canPreviousPage$ | async)"
+      (onClick)="previousPage()"
+    />
+    <tealui-button
+      color="primary"
+      ghost="true"
+      size="medium"
+      icon="matChevronRight"
+      [disabled]="!(canNextPage$ | async)"
+      (onClick)="nextPage()"
+    />
   </tealui-button-group>
 </ng-container>
