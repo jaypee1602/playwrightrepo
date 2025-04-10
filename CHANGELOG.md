@@ -22,6 +22,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - Account Sheet UI/UX [WEB-1412] [WEB-1416]
 - Matching: introduce a column "paid with" on matching page [WEB-1246]
 - Unit Dashboard: Implement updated widgets [WEB-1445]
+- Auto-Matching: Show and sort by confidence [WEB-1280]
+- Partner: Users need to be able to edit the default booking account for debitors and creditors [WEB-1284]
 
 ### Fixed
 - Booking Review: Unable to Edit Total Amount for 'Already Paid' Payment Instances [WEB-1192]
