@@ -7,16 +7,22 @@
     *ngIf="!(isInfoUnitsLoading$ | async)"
     [isPreview]="false"
     [noTableFilter]="true"
-    [informationUnits]="filteredInfoUnits">
+    [informationUnits]="filteredInfoUnits"
+  >
   </do-infounit-grid>
   <mat-spinner *ngIf="isInfoUnitsLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-  <br>
+  <br />
   <h6 translate>basicEntities.transactions</h6>
   <do-matching-transactions-grid
     *ngIf="!(isLoadingMatchingTransactions | async)"
-    [transactions]="matchingTransactions$ | async">
+    [transactions]="matchingTransactions$ | async"
+  >
   </do-matching-transactions-grid>
-  <mat-spinner *ngIf="isLoadingMatchingTransactions | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+  <mat-spinner
+    *ngIf="isLoadingMatchingTransactions | async"
+    [diameter]="40"
+    class="centered-spinner"
+  ></mat-spinner>
 </div>
 <div mat-dialog-actions>
   <teal-button
@@ -24,6 +30,7 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'actions.cancel' | translate">
+    [text]="'actions.cancel' | translate"
+  >
   </teal-button>
 </div>

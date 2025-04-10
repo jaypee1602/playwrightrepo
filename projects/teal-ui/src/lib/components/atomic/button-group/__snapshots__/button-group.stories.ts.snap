@@ -6,6 +6,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronLeft"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"
@@ -26,6 +27,7 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronRight"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"
@@ -53,6 +55,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matKeyboardDoubleArrowLeft"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"
@@ -75,6 +78,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matKeyboardArrowLeft"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"
@@ -96,6 +100,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    ghost="true"
                    size="medium"
                    icon="matKeyboardArrowRight"
+                   class="icon-only"
     >
       <button type="button"
               disabled="true"
@@ -119,6 +124,7 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    ghost="true"
                    size="medium"
                    icon="matKeyboardDoubleArrowRight"
+                   class="icon-only"
     >
       <button type="button"
               disabled="true"
@@ -150,6 +156,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="large"
                    icon="matChevronLeft"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary large ghost"
@@ -170,6 +177,7 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="large"
                    icon="matChevronRight"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary large ghost"
@@ -197,6 +205,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronLeft"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"
@@ -217,6 +226,7 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
     <tealui-button ghost="true"
                    size="medium"
                    icon="matChevronRight"
+                   class="icon-only"
     >
       <button type="button"
               class="tealui-button primary medium ghost"

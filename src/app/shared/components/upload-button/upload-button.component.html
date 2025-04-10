@@ -4,7 +4,8 @@
   [text]="label"
   iconBefore="cloud_upload"
   buttonClass="primary"
-  (buttonClickHandler)="fileInput.click()">
+  (buttonClickHandler)="fileInput.click()"
+>
 </teal-button>
 <input
   type="file"
@@ -12,11 +13,9 @@
   [multiple]="multiple"
   [accept]="accept"
   (change)="onSelectFiles($event.target.files)"
->
+/>
 <div class="file-names">
-  <div *ngFor="let file of files" title="{{file.name}}">
-    <p>{{file.name}}</p>
+  <div *ngFor="let file of files" title="{{ file.name }}">
+    <p>{{ file.name }}</p>
   </div>
 </div>
-
-

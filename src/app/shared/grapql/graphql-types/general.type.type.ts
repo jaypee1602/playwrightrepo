@@ -18,6 +18,7 @@ export interface PageContext {
   pageType?: PageType;
   pageOrder?: PageOrder;
   cursor?: string;
+  pageSort?: string;
 }
 
 export interface PageInfo {

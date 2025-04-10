@@ -316,7 +316,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     } else {
       this.positions.splice(formIndex, 1);
     }
-    const formArray = <FormArray>this.form.controls.positions;
+    const formArray = this.form.controls.positions as FormArray;
     formArray.removeAt(formIndex);
     this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== formIndex);
   }
@@ -393,7 +393,6 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   private getJournalEntries(paymentInstances: PaymentInstance[], journalEntry: JournalEntry): JournalEntry[] {
-    // eslint-disable-next-line no-nested-ternary
     return paymentInstances.length
       ? paymentInstances.reduce((acc, paymentInstance) => [...acc, ...paymentInstance.journalEntries], [])
       : journalEntry

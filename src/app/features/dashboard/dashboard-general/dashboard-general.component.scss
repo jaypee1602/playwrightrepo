@@ -8,3 +8,7 @@
   display: grid;
   width: 100%;
 }
+
+:host {
+  flex: 1
+}

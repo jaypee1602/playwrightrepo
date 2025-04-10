@@ -54,7 +54,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   public totalDueAmount: number = null;
 
-  public clearSelection: Subject<void> = new Subject();
+  public clearSelection = new Subject<void>();
 
   public bankAccountsByRefObject: BankAccount[];
 
@@ -105,7 +105,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     // check if it work
     this.checkForCallbackAfterAuth();
 
-    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess)).subscribe(() => {
+    this.actions$.pipe(ofType(PartnersActions.UpsertPartnerSuccess), untilDestroyed(this)).subscribe(() => {
       this.paymentInstanceGraphqlService.fetchPaymentPageQueries();
     });
   }
@@ -194,6 +194,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   getMonthYears() {
     this.paymentInstanceGraphqlService
       .getYearsMonth({ unitId: this.selectedRefObject.id.toString() })
+      .pipe(untilDestroyed(this))
       .subscribe((result) => {
         this.getPaymentInstances(result);
       });
@@ -215,6 +216,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
             pageOrder: sortData ? PageOrderMate[sortData?.direction] : undefined,
           },
         })
+        .pipe(untilDestroyed(this))
         .subscribe((res) => {
           if (res?.paymentInstances) {
             this.generatePaymentInstancesArr(res?.paymentInstances, month, sortData);
@@ -308,17 +310,33 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   public onRevokePaymentInstanceApproval(id: number, group: GroupedPaymentInstance): void {
-    this.paymentInstanceService.revokePaymentInstanceApproval([id]).subscribe(() => {
-      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
-    });
+    this.paymentInstanceService
+      .revokePaymentInstanceApproval([id])
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.notificationService.open(
+          this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
+        );
+        this.paymentInstanceGraphqlService.fetchPaymentPageQueries(
+          group,
+          group.paymentInstances.length === 1,
+        );
+      });
   }
 
   public onPayPaymentInstance(id: number, group: GroupedPaymentInstance): void {
-    this.paymentInstanceService.payPaymentInstance(id).subscribe(() => {
-      this.notificationService.open(this.translate.instant('views.notifications.journalEntryDeleteSuccess'));
-      this.paymentInstanceGraphqlService.fetchPaymentPageQueries(group, group.paymentInstances.length === 1);
-    });
+    this.paymentInstanceService
+      .payPaymentInstance(id)
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.notificationService.open(
+          this.translate.instant('views.notifications.journalEntryDeleteSuccess'),
+        );
+        this.paymentInstanceGraphqlService.fetchPaymentPageQueries(
+          group,
+          group.paymentInstances.length === 1,
+        );
+      });
   }
 
   allPartnerHasIBAN() {
@@ -332,7 +350,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   onPageChange(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
     this.paymentInstanceGraphqlService.clearPaymentPageQueries();
-    // eslint-disable-next-line no-param-reassign
+
     group.historyCursor.push(group.pageInfo.endCursor);
     this.getPaymentInstances([group.date], pageEmit, group.sortData);
   }

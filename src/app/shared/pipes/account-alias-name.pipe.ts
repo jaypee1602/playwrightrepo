@@ -6,7 +6,7 @@ import { map, Observable, of } from 'rxjs';
   name: 'accountAliasName',
 })
 export class AccountAliasNamePipe implements PipeTransform {
-  constructor(private accountService: AccountService) { }
+  constructor(private accountService: AccountService) {}
 
   transform(id: number, refId?: number): Observable<string> {
     if (refId && id) return this.accountService.getAllAccountsAliasNameByIdBankAccounts(refId, id);
@@ -14,5 +14,4 @@ export class AccountAliasNamePipe implements PipeTransform {
     // failover: display account name if alias name is not available
     return id ? of(this.accountService.getAccountNameString(id)) : of('');
   }
-
 }

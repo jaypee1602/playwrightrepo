@@ -1,69 +1,65 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { TealUISelectComponent } from "../../atomic/select/select.component";
+import { TealUISelectComponent } from '../../atomic/select/select.component';
 import { CommonModule } from '@angular/common';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @Component({
-    standalone: true,
-    selector: 'tealui-order-select',
-    templateUrl: './order-select.component.html',
-    styleUrls: ['./order-select.component.scss'],
-    imports: [
-        CommonModule,
-        TealUISelectComponent
-    ],
+  standalone: true,
+  selector: 'tealui-order-select',
+  templateUrl: './order-select.component.html',
+  styleUrls: ['./order-select.component.scss'],
+  imports: [CommonModule, TealUISelectComponent],
 })
 export class TealUIOrderSelectComponent {
+  orders = [
+    { value: PageOrder.Ascending, text: 'Ascending' },
+    { value: PageOrder.Descending, text: 'Descending' },
+  ];
 
-    orders = [
-        { value: PageOrder.Ascending, text: 'Ascending' },
-        { value: PageOrder.Descending, text: 'Descending' },
-    ]
+  _labelAscending = 'Ascending';
+  _labelDescending = 'Descending';
 
-    _labelAscending: string = 'Ascending';
-    _labelDescending: string = 'Descending';
+  /*
+   * The label for the ascending order.
+   */
+  @Input() set labelAscending(value: string) {
+    this._labelAscending = value;
+    this.updateOrders();
+  }
 
-    /*
-     * The label for the ascending order.
-     */
-    @Input() set labelAscending(value: string) {
-        this._labelAscending = value;
-        this.updateOrders();
-    }
+  /*
+   * The label for the descending
+   */
+  @Input() set labelDescending(value: string) {
+    this._labelDescending = value;
+    this.updateOrders();
+  }
 
-    /*
-     * The label for the descending
-     */
-    @Input() set labelDescending(value: string) {
-        this._labelDescending = value;
-        this.updateOrders();
-    }
+  /*
+   * Updates the orders with the current labels.
+   */
+  private updateOrders(): void {
+    this.orders = [
+      { value: PageOrder.Ascending, text: this._labelAscending },
+      { value: PageOrder.Descending, text: this._labelDescending },
+    ];
+  }
 
-    /*
-        * Updates the orders with the current labels.
-        */
-    private updateOrders(): void {
-        this.orders = [
-            { value: PageOrder.Ascending, text: this._labelAscending },
-            { value: PageOrder.Descending, text: this._labelDescending },
-        ]
-    }
+  /**
+   * The current order.
+   */
+  @Input() order: PageOrder;
 
-    /**
-     * The current order.
-     */
-    @Input() order: PageOrder;
+  /**
+   * The event emitter for when the order changes.
+   */
+  @Output() onOrderChange = new EventEmitter<PageOrder>();
 
-    /**
-     * The event emitter for when the order changes.
-     */
-    @Output() onOrderChange = new EventEmitter<PageOrder>();
-
-    /**
-     * Handles the change event.
-     * @param param0 {PageOrder} The new order.
-     */
-    protected handleChange([value]: [PageOrder]): void {
-        this.onOrderChange.emit(value);
-    }
+  /**
+   * Handles the change event.
+   * @param param0 {PageOrder} The new order.
+   */
+  protected handleChange([value]: [PageOrder]): void {
+    this.onOrderChange.emit(value);
+  }
 }

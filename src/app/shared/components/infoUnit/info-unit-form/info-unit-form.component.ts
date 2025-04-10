@@ -510,7 +510,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   private checkDetailsPanelState(status: string = this._infoUnit?.status) {
     const detailsPanelState =
-      // eslint-disable-next-line no-nested-ternary
       InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
         ? true
         : this._infoUnit?.refObjectId !== this.selectedRefObjectId;

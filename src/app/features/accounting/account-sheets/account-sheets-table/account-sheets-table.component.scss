@@ -7,6 +7,28 @@
     table {
         width: 100%;
         border-collapse: collapse;
+
+        td,
+        th,
+        tr {
+            font-family: 'EuclidSquare', sans-serif !important;
+        }
+        th {
+            font-size: 0.875rem;
+            color: #657373;
+        }
+
+        td {
+            font-size: 0.875rem;
+
+            span.text-truncate {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
     }
 
 }

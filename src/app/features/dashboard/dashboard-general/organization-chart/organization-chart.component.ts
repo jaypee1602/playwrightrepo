@@ -61,7 +61,7 @@ export class OrganizationChartComponent implements OnInit {
         .filter((item) => item.parentIds[0] === parent)
         .map((child) => ({ ...child, children: arrayToTree(arr, child.id) }));
     this.tree.children = arrayToTree(refObjArr);
-    // eslint-disable-next-line no-param-reassign
+
     this.tree.children.forEach((item) => ({ ...item, cssClass: 'remove-stroke node-block' }));
   }
 

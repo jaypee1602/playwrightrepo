@@ -1,32 +1,39 @@
 <div class="row" *ngIf="_formGroup" libReactiveFormGroup [formGroup]="_formGroup">
-  <div class="col-sm-6"
-       *ngIf="!financialAsset">
+  <div class="col-sm-6" *ngIf="!financialAsset">
     <mat-form-field class="styled-field full-width" appearance="outline">
       <mat-label translate>journalEntry.cost1</mat-label>
-      <mat-select libReactiveInput (selectionChange)="selectCost1($event.value)" [(value)]="selectedCost1Id" formControlName="costCenter1Id"
-      [disableControl]="disabled">
+      <mat-select
+        libReactiveInput
+        (selectionChange)="selectCost1($event.value)"
+        [(value)]="selectedCost1Id"
+        formControlName="costCenter1Id"
+        [disableControl]="disabled"
+      >
         <mat-option [value]="null">
           <span translate>labels.isEmptyValue</span>
         </mat-option>
         <mat-option *ngFor="let cost of _costCenters1" [value]="cost.id">
-          {{cost.name}}
+          {{ cost.name }}
         </mat-option>
       </mat-select>
     </mat-form-field>
   </div>
 
-  <div [ngClass]="{'col-sm-12': financialAsset, 'col-sm-6': !financialAsset}">
+  <div [ngClass]="{ 'col-sm-12': financialAsset, 'col-sm-6': !financialAsset }">
     <mat-form-field class="styled-field full-width" appearance="outline">
       <mat-label translate>journalEntry.cost2</mat-label>
-      <mat-select libReactiveInput (selectionChange)="selectCost2($event.value)"
+      <mat-select
+        libReactiveInput
+        (selectionChange)="selectCost2($event.value)"
         [(value)]="selectedCost2Id"
         formControlName="costCenter2Id"
-        [disableControl]="disabled">
+        [disableControl]="disabled"
+      >
         <mat-option [value]="null">
           <span translate>labels.isEmptyValue</span>
         </mat-option>
         <mat-option *ngFor="let cost of _costCenters2" [value]="cost.id">
-          {{cost.name}}
+          {{ cost.name }}
         </mat-option>
       </mat-select>
     </mat-form-field>

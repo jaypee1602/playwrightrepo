@@ -35,7 +35,7 @@ import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 export class DepotChartComponent implements OnInit {
   @ViewChild(BaseChartDirective) chart: BaseChartDirective;
 
-  onChangePeriod = output<BankAccountHistoryAggregationInterval>();
+  changePeriodOutput = output<BankAccountHistoryAggregationInterval>();
 
   selectedDepot = input<string>();
 
@@ -183,7 +183,7 @@ export class DepotChartComponent implements OnInit {
 
   setActivePeriod(period: BankAccountHistoryAggregationInterval) {
     this.activePeriod = period;
-    this.onChangePeriod.emit(period);
+    this.changePeriodOutput.emit(period);
     this.changeTimeUnit(this.lineChartOptions, GraphqlIntervalToChart[period]);
   }
 

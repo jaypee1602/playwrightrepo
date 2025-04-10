@@ -39,6 +39,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
   _formGroup: FormGroup;
 
+  _selectedAccount: Account;
+
   searchString: string | Account = '';
 
   filteredOptionsSubject$: BehaviorSubject<Account[]> = new BehaviorSubject<Account[]>([]);
@@ -90,7 +92,10 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
         // timeout is required because the disabled state is updated after value change is triggered
         setTimeout(() => {
+          if (value) value = value.toString();
+
           if (!value && !this.disabled) {
+            this.resetFilteredOptions();
             this.searchString = '';
             this.calculateScrollHeight();
           } else {
@@ -304,9 +309,11 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber.toString());
       if (selectedAccount) {
         this.searchString = selectedAccount;
+        this._selectedAccount = selectedAccount;
         this.selectAccount.emit(selectedAccount);
       } else {
         this.searchString = '';
+        this._selectedAccount = selectedAccount;
         this.selectAccount.emit(null);
       }
     }
@@ -327,6 +334,25 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     if (selectedAccount && emit) {
       this.searchString = selectedAccount;
       this.selectAccount.emit(selectedAccount);
+    }
+  }
+
+  // this method is required to ensure that the selected account is not lost when the input is blurred
+  // and the account is not valid
+  blur() {
+    const val = this._formGroup.getRawValue();
+    const accountNumber = val[this.formControlName] !== null ? val[this.formControlName] : '';
+    const accounts = this._accounts.find((acc) => acc.id === accountNumber.toString());
+    if (accounts === null || accounts === undefined) {
+      if (accountNumber === null || accountNumber === '') {
+        this.searchString = '';
+        this._selectedAccount = null;
+      } else {
+        this.searchString = this._selectedAccount;
+        this.onSelectAccount(this._selectedAccount);
+      }
+    } else {
+      this.searchString = accounts;
     }
   }
 }

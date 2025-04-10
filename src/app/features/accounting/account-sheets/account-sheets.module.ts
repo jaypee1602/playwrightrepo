@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { MatTableModule } from '@angular/material/table'
+import { MatTableModule } from '@angular/material/table';
 
 import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';
 import { SharedModule } from '@app/shared/shared.module';
@@ -16,32 +16,26 @@ import { AccountSheetsNavigatorComponent } from './account-sheets-navigator/acco
 import { AccountSheetsStatusComponent } from './account-sheets-status/account-sheets-status.component';
 
 @NgModule({
-    declarations: [
-        AccountSheetsComponent,
-        AccountSheetsTableComponent,
-        AccountSheetsSummaryComponent,
-        AccountSheetsSelectedSummaryComponent,
-        AccountSheetsTitleComponent,
-        AccountSheetsFooterComponent,
-        AccountSheetsNavigatorComponent,
-        AccountSheetsStatusComponent,
-    ],
-    imports: [
-        NgOptimizedImage,
-        SharedModule,
-        DateTypesModule,
-        TealUIModule,
-        MatTableModule,
-    ],
-    exports: [
-        AccountSheetsComponent,
-        AccountSheetsTableComponent,
-        AccountSheetsSummaryComponent,
-        AccountSheetsSelectedSummaryComponent,
-        AccountSheetsTitleComponent,
-        AccountSheetsFooterComponent,
-        AccountSheetsNavigatorComponent,
-        AccountSheetsStatusComponent,
-    ],
+  declarations: [
+    AccountSheetsComponent,
+    AccountSheetsTableComponent,
+    AccountSheetsSummaryComponent,
+    AccountSheetsSelectedSummaryComponent,
+    AccountSheetsTitleComponent,
+    AccountSheetsFooterComponent,
+    AccountSheetsNavigatorComponent,
+    AccountSheetsStatusComponent,
+  ],
+  imports: [NgOptimizedImage, SharedModule, DateTypesModule, TealUIModule, MatTableModule],
+  exports: [
+    AccountSheetsComponent,
+    AccountSheetsTableComponent,
+    AccountSheetsSummaryComponent,
+    AccountSheetsSelectedSummaryComponent,
+    AccountSheetsTitleComponent,
+    AccountSheetsFooterComponent,
+    AccountSheetsNavigatorComponent,
+    AccountSheetsStatusComponent,
+  ],
 })
-export class AccountSheetsModule { }
+export class AccountSheetsModule {}

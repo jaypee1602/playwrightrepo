@@ -1,3 +1,5 @@
+@import '../../../../../../projects/teal-ui/src/lib/scss/colors';
+
 :host {
   height: fit-content;
   background-color: #FFFFFF;
@@ -44,6 +46,11 @@
   align-items: center;
   gap: 52px;
   width: 100%;
+}
+.table-header-text {
+  color: #657373;
+  font-size: 14px;
+  padding-right: 16px
 }
 
 ul {
@@ -289,6 +296,20 @@ ul {
     &:hover {
       background-color: #DDDFDF;
     }
+  }
+}
+
+.card-score {
+  min-width: 80px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &-link {
+    cursor: pointer;
+  }
+  &-percentage {
+    color: $grape-600;
   }
 }
 

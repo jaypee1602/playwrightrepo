@@ -5,44 +5,56 @@
 
     <form>
       <ng-container>
-      <div class="form-wrap" *ngFor="let user of filteredUsersList; let i = index">
-        <div class="user-container">
-          <i class="mi-user"></i>
-          <span>{{user.firstName}} {{user.lastName}}</span>
-        </div>
-        <mat-form-field class="selector styled-field full-width" hideRequiredMarker [floatLabel]="true" appearance="outline">
-          <mat-label translate>wizard.step3.selectLabel</mat-label>
-          <mat-select multiple [(value)]="listedData[i]" (selectionChange)="setPaymentAccountsToUser($event?.value, user.id)">
-            <mat-option
-              *ngFor="let account of filteredPaymentAccounts"
-              [value]="account"
-              class="mat-option-custom wizard-data-select"
+        <div class="form-wrap" *ngFor="let user of filteredUsersList; let i = index">
+          <div class="user-container">
+            <i class="mi-user"></i>
+            <span>{{ user.firstName }} {{ user.lastName }}</span>
+          </div>
+          <mat-form-field
+            class="selector styled-field full-width"
+            hideRequiredMarker
+            [floatLabel]="true"
+            appearance="outline"
+          >
+            <mat-label translate>wizard.step3.selectLabel</mat-label>
+            <mat-select
+              multiple
+              [(value)]="listedData[i]"
+              (selectionChange)="setPaymentAccountsToUser($event?.value, user.id)"
             >
-              <div class="wizard-data-list with-p-top">
-                <p class="title">{{ account.name }}</p>
-                <p class="description">{{ account.iban }}</p>
-                <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">{{ account.balance | localizedCurrency: account?.currency }}</p>
+              <mat-option
+                *ngFor="let account of filteredPaymentAccounts"
+                [value]="account"
+                class="mat-option-custom wizard-data-select"
+              >
+                <div class="wizard-data-list with-p-top">
+                  <p class="title">{{ account.name }}</p>
+                  <p class="description">{{ account.iban }}</p>
+                  <p class="amount" [ngClass]="[account.balance < 0 ? 'red' : 'green']">
+                    {{ account.balance | localizedCurrency: account?.currency }}
+                  </p>
+                </div>
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <div *ngIf="listedData[i]?.length" class="wizard-selected-items">
+            <div *ngFor="let account of listedData[i]; let index = index" class="data-wrapper">
+              <i
+                class="mi-circle-remove remove-icon"
+                (click)="removeSelectedValue(i, index); removePaymentAccount(user.id, account?.id)"
+              ></i>
+              <div class="wizard-data-list">
+                <p class="title">{{ account?.name }}</p>
+                <p class="description">{{ account?.iban }}</p>
+                <p class="amount" [ngClass]="[account?.balance < 0 ? 'red' : 'green']">
+                  {{ account?.balance | localizedCurrency: account?.currency }}
+                </p>
               </div>
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-        <div *ngIf="listedData[i]?.length" class="wizard-selected-items">
-          <div *ngFor="let account of listedData[i];let index = index" class="data-wrapper">
-            <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(i, index); removePaymentAccount(user.id, account?.id)"></i>
-            <div class="wizard-data-list">
-              <p class="title">{{ account?.name }}</p>
-              <p class="description">{{ account?.iban }}</p>
-              <p class="amount" [ngClass]="[account?.balance < 0 ? 'red' : 'green']">
-                {{ account?.balance | localizedCurrency: account?.currency }}
-              </p>
             </div>
           </div>
+          <div class="form-divider"></div>
         </div>
-        <div class="form-divider"></div>
-      </div>
       </ng-container>
     </form>
-
-
   </div>
 </div>

@@ -16,7 +16,7 @@ export class PartnersSelectV2Component {
 
   private pageInfo: PageInfo;
 
-  private searchSubject: Subject<string> = new Subject();
+  private searchSubject = new Subject<string>();
 
   private filter: string;
 

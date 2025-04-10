@@ -14,7 +14,13 @@ import { LanguageService } from '@app/shared/services/local';
   templateUrl: './table-number-input-filter.component.html',
   styleUrls: ['./table-number-input-filter.component.scss'],
   standalone: true,
-  imports: [CdkConnectedOverlay, TranslateModule, MatFormField, NumberFormatterDirective, ReactiveFormsModule],
+  imports: [
+    CdkConnectedOverlay,
+    TranslateModule,
+    MatFormField,
+    NumberFormatterDirective,
+    ReactiveFormsModule,
+  ],
 })
 export class TableNumberInputFilterComponent implements OnInit {
   @Input() trigger: CdkOverlayOrigin;
@@ -25,7 +31,7 @@ export class TableNumberInputFilterComponent implements OnInit {
 
   @Input() placeHolder: string;
 
-  @Output() filterEvent = new EventEmitter<{ [key: string]: string }>();
+  @Output() filterEvent = new EventEmitter<Record<string, string>>();
 
   public isOpen: boolean;
 
@@ -33,7 +39,10 @@ export class TableNumberInputFilterComponent implements OnInit {
 
   public currentLocale = signal<string>('de-DE');
 
-  constructor(private fb: FormBuilder, private languageService: LanguageService) {
+  constructor(
+    private fb: FormBuilder,
+    private languageService: LanguageService,
+  ) {
     this.form = this.fb.group({
       value: [null],
     });
@@ -47,16 +56,19 @@ export class TableNumberInputFilterComponent implements OnInit {
   }
 
   private formatAndEmitValueOnFormChange(): void {
-    this.form.get('value').valueChanges.pipe(untilDestroyed(this), debounceTime(700), distinctUntilChanged()).subscribe((value) => {
-      const obj = {};
-      if (value?.toString()?.includes('€')) {
-        obj[this.name] = this.languageService.cleanUpCurrencyValue(value);
-      } else if (value) {
-        obj[this.name] = this.languageService.transformNumberBasedOnLang(value);
-      } else {
-        obj[this.name] = null;
-      }
-      this.filterEvent.emit(obj);
-    });
+    this.form
+      .get('value')
+      .valueChanges.pipe(untilDestroyed(this), debounceTime(700), distinctUntilChanged())
+      .subscribe((value) => {
+        const obj = {};
+        if (value?.toString()?.includes('€')) {
+          obj[this.name] = this.languageService.cleanUpCurrencyValue(value);
+        } else if (value) {
+          obj[this.name] = this.languageService.transformNumberBasedOnLang(value);
+        } else {
+          obj[this.name] = null;
+        }
+        this.filterEvent.emit(obj);
+      });
   }
 }

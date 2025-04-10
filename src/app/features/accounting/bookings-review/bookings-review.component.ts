@@ -447,7 +447,6 @@ export class BookingsReviewComponent implements OnInit {
     const selectJournalEntry = pageInfo?.selectJournalEntry;
     const pageType = pageInfo?.pageType;
     if (currentPageNumber === 2 && pageType === PageType.Previous) {
-      // eslint-disable-next-line no-param-reassign
       pageInfo = undefined;
     }
     this.journalEntriesGraphqlService

@@ -10,26 +10,23 @@ import { TealUIEmptyComponent } from './empty/empty.component';
 import { TealUISelectComponent } from './select/select.component';
 import { TealUIHorizontalSelectBarComponent } from './select-horizontal/horizontal-select-bar.component';
 import { TealUISpinnerComponent } from './spinner/spinner.component';
+import { TealUISortComponent } from './sort/sort.component';
 
 const components = [
-    TealUIButtonComponent,
-    TealUIButtonGroupComponent,
-    TealUIErrorComponent,
-    TealUIInfoCardComponent,
-    TealUISkeletonComponent,
-    TealUISpinnerComponent,
-    TealUIEmptyComponent,
-    TealUISelectComponent,
-    TealUIHorizontalSelectBarComponent,
+  TealUIButtonComponent,
+  TealUIButtonGroupComponent,
+  TealUIErrorComponent,
+  TealUIInfoCardComponent,
+  TealUISkeletonComponent,
+  TealUISpinnerComponent,
+  TealUIEmptyComponent,
+  TealUISelectComponent,
+  TealUIHorizontalSelectBarComponent,
+  TealUISortComponent,
 ];
 
 @NgModule({
-    imports: [
-        CommonModule,
-        ...components
-    ],
-    exports: [
-        ...components
-    ],
+  imports: [CommonModule, ...components],
+  exports: [...components],
 })
-export class TealUIAtomicComponentsModule { }
+export class TealUIAtomicComponentsModule {}

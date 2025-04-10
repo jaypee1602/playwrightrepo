@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import { isPlatformBrowser } from '@angular/common';
 import { ClassProvider, FactoryProvider, InjectionToken, PLATFORM_ID } from '@angular/core';
 
@@ -11,7 +10,6 @@ export abstract class WindowRef {
 }
 
 export class BrowserWindowRef extends WindowRef {
-  // eslint-disable-next-line @typescript-eslint/no-useless-constructor
   constructor() {
     super();
   }
@@ -25,7 +23,7 @@ export function windowFactory(browserWindowRef: BrowserWindowRef, platformId: un
   if (isPlatformBrowser(platformId)) {
     return browserWindowRef.nativeWindow;
   }
-  // eslint-disable-next-line no-new-object
+
   return new Object();
 }
 

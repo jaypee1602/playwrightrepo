@@ -19,7 +19,7 @@ export interface ProposedMatching {
 }
 
 export interface ProposedMatchingSearchInput {
-  orderBy: ProposedMatchingOrderBy;
+  orderBy: string;
   pageContext: PageContext;
   unitId: string | number;
   rejected: boolean;

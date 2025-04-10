@@ -5,6 +5,7 @@ import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
   Categories,
   CategoriesToTranslate,
+  PaymentAccountType,
   PaymentInstance,
   PaymentInstanceTypes,
   PaymentsTableFilter,
@@ -65,6 +66,8 @@ export class PaymentInstancesGridComponent implements OnInit {
     Categories.IMPORTANT_DOCUMENT,
   ];
 
+  protected readonly PaymentAccountType = PaymentAccountType;
+
   protected categoriesToTranslate = CategoriesToTranslate;
 
   public displayedColumns: string[];
@@ -77,14 +80,17 @@ export class PaymentInstancesGridComponent implements OnInit {
 
   public positiveAmount: boolean;
 
-
   @ViewChild(MatSort) sort: MatSort;
 
   public queryParams = input<PaymentsTableFilter>();
 
-  public queryParamCategoryIdsAsArray = computed(() =>  this.normalizeToArray(this.queryParams()?.piCategoryIds))
+  public queryParamCategoryIdsAsArray = computed(() =>
+    this.normalizeToArray(this.queryParams()?.piCategoryIds),
+  );
 
-  public queryParamPartnerIdsAsArray = computed(() => this.normalizeToArray(this.queryParams()?.piPartnerIds));
+  public queryParamPartnerIdsAsArray = computed(() =>
+    this.normalizeToArray(this.queryParams()?.piPartnerIds),
+  );
 
   constructor(
     private utilsService: UtilsService,
@@ -139,7 +145,17 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   private getDisplayedColumns(): string[] {
-    return ['select', 'PARTNER', 'DOCUMENT_ID', 'DUE_DATE', 'category', 'type', 'AMOUNT', 'action'];
+    return [
+      'select',
+      'PARTNER',
+      'DOCUMENT_ID',
+      'DUE_DATE',
+      'category',
+      'type',
+      'BANK_ACCOUNT',
+      'AMOUNT',
+      'action',
+    ];
   }
 
   public onDisplaySummary(documentId: string): void {
@@ -170,11 +186,11 @@ export class PaymentInstancesGridComponent implements OnInit {
   }
 
   partnerFilter(piPartnerIds: string[]) {
-    this.filterChange.emit({piPartnerIds});
+    this.filterChange.emit({ piPartnerIds });
   }
 
   documentInvoiceNumberFilter(piDocumentInvoiceNumber: string): void {
-    this.filterChange.emit({piDocumentInvoiceNumber});
+    this.filterChange.emit({ piDocumentInvoiceNumber });
   }
 
   totalDueAmountFilter(piTotalDueAmount: string): void {

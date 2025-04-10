@@ -22,9 +22,9 @@ export class TableInputFilterComponent {
 
   @Input() placeHolder: string;
 
-  @Output() filterEvent = new EventEmitter<{ [key: string]: string }>();
+  @Output() filterEvent = new EventEmitter<Record<string, string>>();
 
-  searchSubject: Subject<string> = new Subject();
+  searchSubject = new Subject<string>();
 
   isOpen: boolean;
 

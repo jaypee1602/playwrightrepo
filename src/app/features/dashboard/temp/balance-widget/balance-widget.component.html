@@ -1,0 +1,26 @@
+<div class="balance-widgets">
+  <do-dashboard-chart-widget
+    title="{{ 'views.dashBoard.netIncome' | translate }}"
+    [chartData]="refObjectWinAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#065955"
+    backgroundColor="rgba(6, 89, 85, 0.25)"
+  >
+  </do-dashboard-chart-widget>
+  <do-dashboard-chart-widget
+    title="{{ 'views.dashBoard.salesVolume' | translate }}"
+    [chartData]="refObjectRevenueAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#065955"
+    backgroundColor="rgba(6, 89, 85, 0.25)"
+  >
+  </do-dashboard-chart-widget>
+  <do-dashboard-chart-widget
+    title="{{ 'views.dashBoard.costs' | translate }}"
+    [chartData]="refObjectCostAmount$ | async"
+    [isLoading]="isRefObjectAmountLoading$ | async"
+    borderColor="#FFAC80"
+    backgroundColor="#FFCDB3"
+  >
+  </do-dashboard-chart-widget>
+</div>

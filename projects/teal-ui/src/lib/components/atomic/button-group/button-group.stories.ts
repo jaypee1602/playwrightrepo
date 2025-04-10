@@ -7,9 +7,7 @@ const meta: Meta<TealUIButtonGroupComponent> = {
   component: TealUIButtonGroupComponent,
   decorators: [
     moduleMetadata({
-      imports: [
-        TealUIButtonComponent
-      ],
+      imports: [TealUIButtonComponent],
     }),
   ],
   tags: ['autodocs'],

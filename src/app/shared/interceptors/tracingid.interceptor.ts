@@ -12,7 +12,6 @@ export class TracingIDInterceptor implements HttpInterceptor {
 
   intercept<T>(request: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     if (request.url.includes(this.keycloakRequestsChunk) && request.headers.has(this.traceHeader)) {
-      // eslint-disable-next-line no-param-reassign
       request = request.clone({ headers: request.headers.delete(this.traceHeader) });
     }
 

@@ -1,7 +1,6 @@
 import { CdkAccordion, CdkAccordionItem } from '@angular/cdk/accordion';
 import { CdkStepperModule } from '@angular/cdk/stepper';
 import { NgModule } from '@angular/core';
-import { EditBookingDialogModule } from '@app/features/accounting/bookings-review/edit-booking-dialog/edit-booking-dialog.module';
 import { CategoriesSelectModule } from '@app/shared/components/categories-select/categories-select.module';
 import { CostCentersSelectModule } from '@app/shared/components/cost-center-select/cost-centers-select.module';
 import { ExtendBookingsComponent } from '@app/shared/components/extend-bookings/extend-bookings.component';
@@ -64,7 +63,6 @@ import { WorkflowComponent } from './workflow/workflow.component';
     CdkAccordionItem,
     CdkAccordion,
     ScheduleGridModule,
-    EditBookingDialogModule,
     ExtendBookingsComponent,
     PaymentsForApproveGridComponent,
   ],

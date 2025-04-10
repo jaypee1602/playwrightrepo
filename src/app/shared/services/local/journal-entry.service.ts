@@ -24,9 +24,9 @@ declare interface JournalEntryQueryDescriptor {
 export class JournalEntryService {
   isLoadingJournalEntries$: Observable<boolean>;
 
-  eventScroll: Subject<boolean> = new Subject();
+  eventScroll = new Subject<boolean>();
 
-  journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
+  journalEntries$ = new BehaviorSubject<JournalEntry[]>([]);
 
   constructor(
     private store: Store<State>,
@@ -37,6 +37,10 @@ export class JournalEntryService {
     this.store.select(getJournalEntriesAll).subscribe((journalEntries) => {
       this.journalEntries$.next(Array.from(new Set([...journalEntries])));
     });
+  }
+
+  getJournalEntryById(journalEntryId: number): Observable<JournalEntry> {
+    throw Error('Not implemented');
   }
 
   loadJournalEntriesByRefObjectId(refObjectId: number): void {

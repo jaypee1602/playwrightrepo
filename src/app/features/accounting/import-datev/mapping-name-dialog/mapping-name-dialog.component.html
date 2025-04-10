@@ -3,10 +3,12 @@
 </h1>
 <div mat-dialog-content class="text-left">
   <mat-form-field class="styled-field full-width">
-    <input matInput
-           [(ngModel)]="mappingName"
-           (ngModelChange)="checkIfNameExistOnTyping()"
-           placeholder="{{'basicEntities.name' | translate}}">
+    <input
+      matInput
+      [(ngModel)]="mappingName"
+      (ngModelChange)="checkIfNameExistOnTyping()"
+      placeholder="{{ 'basicEntities.name' | translate }}"
+    />
   </mat-form-field>
 </div>
 <div class="error-msg text-left" *ngIf="isNameExist">
@@ -18,15 +20,17 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'actions.cancel' | translate">
+    [text]="'actions.cancel' | translate"
+  >
   </teal-button>
   <teal-button
     mat-dialog-close
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'actions.save' | translate "
+    [text]="'actions.save' | translate"
     [disabled]="!mappingName || isNameExist"
-    (buttonClickHandler)="onSave()">
- </teal-button>
+    (buttonClickHandler)="onSave()"
+  >
+  </teal-button>
 </div>

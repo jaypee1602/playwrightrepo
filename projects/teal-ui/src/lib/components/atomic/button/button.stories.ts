@@ -43,7 +43,8 @@ const meta: Meta<TealUIButtonComponent> = {
     },
     icon: {
       control: { type: 'text' },
-      description: 'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
+      description:
+        'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
     },
     trailingIcon: {
       control: { type: 'text' },
@@ -71,7 +72,6 @@ const meta: Meta<TealUIButtonComponent> = {
     `,
   }),
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     await userEvent.click(canvas.getByRole('button'));
@@ -79,7 +79,6 @@ const meta: Meta<TealUIButtonComponent> = {
 
     // jump away from the button to avoid focus on preview
     await userEvent.tab();
-
   },
 };
 
@@ -152,12 +151,10 @@ export const Disabled: Story = {
     disabled: true,
   },
   play: async ({ args, canvasElement }) => {
-
     const canvas = within(canvasElement);
 
     await userEvent.click(canvas.getByRole('button'));
     await waitFor(() => expect(args.onClick).not.toHaveBeenCalled());
-
   },
 };
 

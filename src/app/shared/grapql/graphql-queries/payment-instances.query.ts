@@ -58,6 +58,7 @@ export const PAYMENT_INSTANCES_QUERY = gql`
             partnerId
             invoiceNumber
             contractNumber
+            bankAccountId
             partner {
               id
               name

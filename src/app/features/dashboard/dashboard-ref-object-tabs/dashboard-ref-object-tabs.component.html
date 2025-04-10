@@ -3,10 +3,12 @@
   animationDuration="0ms"
   mat-stretch-tabs="false"
   (selectedTabChange)="onRefObjectChange($event)"
-  [selectedIndex]="selectedTabIndex$ | async">
-  <mat-tab label="General"></mat-tab>
+  [selectedIndex]="selectedTabIndex$ | async"
+>
+  <mat-tab label="General" [disabled]="disabled$ | async"></mat-tab>
   <mat-tab
     *ngFor="let refObject of refObjects"
-    [label]="refObject?.name || (refObject?.firstName + ' ' + refObject?.lastName)">
-  </mat-tab>
+    [label]="refObject?.name || refObject?.firstName + ' ' + refObject?.lastName"
+    [disabled]="disabled$ | async"
+  />
 </mat-tab-group>

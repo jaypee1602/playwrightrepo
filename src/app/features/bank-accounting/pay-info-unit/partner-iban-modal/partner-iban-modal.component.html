@@ -5,7 +5,8 @@
 <div class="divider"></div>
 
 <div class="info-section">
-  <h2 translate>basicEntities.partner</h2>: <span>{{dialogData?.selectedPartner?.company}}</span>
+  <h2 translate>basicEntities.partner</h2>
+  : <span>{{ dialogData?.selectedPartner?.company }}</span>
 </div>
 <div class="info-section">
   <h2 translate>views.payInfoUnit.partnerIbanCards.accountInformation</h2>
@@ -14,7 +15,8 @@
   #partnerFieldsContainer
   [partner]="dialogData.selectedPartner"
   [onlyIban]="true"
-  (isNameExistChange)="false">
+  (isNameExistChange)="(false)"
+>
 </do-partner-fields-container>
 
 <div class="actions-wrapper">
@@ -23,7 +25,8 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'actions.cancel' | translate">
+    [text]="'actions.cancel' | translate"
+  >
   </teal-button>
   <teal-button
     type="button"
@@ -31,6 +34,7 @@
     buttonClass="primary"
     (click)="onUpsertPartner()"
     [disabled]="!partnerFieldsContainer.value.preferredIban && countIbans(partnerFieldsContainer?.formGroup)"
-    [text]="'actions.save' | translate ">
+    [text]="'actions.save' | translate"
+  >
   </teal-button>
 </div>

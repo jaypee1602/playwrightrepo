@@ -45,7 +45,7 @@ export class CategoriesTreeComponent implements OnInit {
     return this.localAccountCategories;
   }
 
-  @Output() displayedCategoriesListChange: EventEmitter<TotalsDescriptor[]> = new EventEmitter();
+  @Output() displayedCategoriesListChange = new EventEmitter<TotalsDescriptor[]>();
 
   ngOnInit() {
     if (this.localAccountCategories.length === 0 && this.accountCategories) {
@@ -91,7 +91,6 @@ export class CategoriesTreeComponent implements OnInit {
     this.displayedCategoriesListChange.emit([...this.displayedList]);
   }
 
-  // eslint-disable-next-line consistent-return
   private recursiveMarkItemsInTheFlatListByNode(node: TotalsDescriptorAugmented, val: boolean) {
     this.markItemInTheFlatList(node.value, val);
 

@@ -131,9 +131,9 @@ export class ScheduleGridComponent {
     }
   }
 
-  @Output() updateScheduleItem: EventEmitter<ScheduledPayment> = new EventEmitter();
+  @Output() updateScheduleItem = new EventEmitter<ScheduledPayment>();
 
-  @Output() deleteScheduledPayments: EventEmitter<PaymentInstance[]> = new EventEmitter();
+  @Output() deleteScheduledPayments = new EventEmitter<PaymentInstance[]>();
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -145,7 +145,6 @@ export class ScheduleGridComponent {
   ) {}
 
   handleEntryDateChange(schedule: ScheduledPayment, event: { value: Date }): void {
-    // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
   }
@@ -156,7 +155,7 @@ export class ScheduleGridComponent {
       journalEntries: schedule.$newValue ? schedule.$newValue : schedule.journalEntries,
     };
     this.updateScheduleItem.emit(newSchedule);
-    // eslint-disable-next-line no-param-reassign
+
     schedule.$isChanged = false;
   }
 
@@ -210,15 +209,15 @@ export class ScheduleGridComponent {
   private detectChanges(schedule: ScheduledPayment) {
     const currJournalEntries = (schedule.journalEntries || []).map(this.cleanUpJournalEntry);
     const newJournalEntries = (schedule.$newValue || []).map(this.cleanUpJournalEntry);
-    // eslint-disable-next-line prefer-destructuring
+
     this.journalEntryToUpsert = newJournalEntries;
-    // eslint-disable-next-line no-param-reassign
+
     schedule.$isChanged = !isEqual(currJournalEntries, newJournalEntries);
 
     if (schedule.$newDate) {
       const oldDate = this.utilsService.fullDateStringToISODate(schedule.executionDateTime);
       const newDate = this.utilsService.fullDateStringToISODate(schedule.$newDate);
-      // eslint-disable-next-line no-param-reassign
+
       schedule.$isChanged = schedule.$isChanged || oldDate !== newDate;
     }
     this.isScheduledPaymentChanged.emit(schedule.$isChanged);
@@ -233,7 +232,6 @@ export class ScheduleGridComponent {
 
   journalEntryChangeHandler(newEntries: JournalEntry[], schedule: ScheduledPayment): void {
     if (newEntries) {
-      // eslint-disable-next-line no-param-reassign
       schedule.$newValue = newEntries;
       this.detectChanges(schedule);
     }

@@ -4,7 +4,7 @@ import { DateTypesModule } from '@app/shared/components/date-types/date-types.mo
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { JournalEntriesExportReviewGridComponent } from './journal-entries-export-review-grid/journal-entries-export-review-grid.component';
 import { JournalEntriesGridModule } from '../journal-entries-grid/journalEntries-grid.component.module';
-import { JournalEntriesExportContainersGridComponent } from './journal-entries-export-containers-grid/journal-entries-export-containers-grid.component'; // eslint-disable-line
+import { JournalEntriesExportContainersGridComponent } from './journal-entries-export-containers-grid/journal-entries-export-containers-grid.component';
 import { JournalEntriesExportComponent } from './journal-entries-export.component';
 
 @NgModule({

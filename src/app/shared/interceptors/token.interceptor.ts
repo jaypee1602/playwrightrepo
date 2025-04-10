@@ -62,7 +62,7 @@ export class TokenInterceptor implements HttpInterceptor {
             // do stuff with response
           }
         },
-        // eslint-disable-next-line consistent-return
+
         (err) => {
           if (err instanceof HttpErrorResponse) {
             if (err?.status === 401) {

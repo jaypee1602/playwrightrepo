@@ -6,7 +6,7 @@ const meta: Meta<TealUISpinnerComponent> = {
   title: 'Atomic/Spinner',
   component: TealUISpinnerComponent,
   tags: ['autodocs'],
-  argTypes: {  },
+  argTypes: {},
 };
 
 export default meta;

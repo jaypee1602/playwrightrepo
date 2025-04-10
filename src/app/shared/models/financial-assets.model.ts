@@ -49,11 +49,11 @@ export enum FinancialAssetTypeEnum {
   PRIVATE_EQUITY = 'PRIVATE_EQUITY',
 }
 
-export type FinancialAssetTypeObject = {
+export interface FinancialAssetTypeObject {
   type: FinancialAssetType;
   label: string;
   image: string;
-};
+}
 
 export type FinancialAssetType =
   | 'VEHICLE'

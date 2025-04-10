@@ -1,215 +1,250 @@
-<div class="table-component">
-    <table mat-table
-         [hidden]="isLoading"
-         matSort
-         [dataSource]="dataSource"
-         [ngClass]="{'table-row-pointer': _isSelection, 'styled-table': true}"
-         [attr.aria-label]="'views.transactions.ariaLabels.txList' | translate"
-         (matSortChange)="sortChange.emit($event)"
-           matSortActive="{{queryParams?.tActive}}"
-           matSortDirection="{{queryParams?.tDirection}}"
-         matSortDisableClear>
+<table
+  mat-table
+  [hidden]="isLoading"
+  matSort
+  [dataSource]="dataSource"
+  [ngClass]="{ 'table-row-pointer': _isSelection, 'styled-table': true }"
+  [attr.aria-label]="'views.transactions.ariaLabels.txList' | translate"
+  (matSortChange)="sortChange.emit($event)"
+  matSortActive="{{ queryParams?.tActive }}"
+  matSortDirection="{{ queryParams?.tDirection }}"
+  matSortDisableClear
+>
+  <!-- Checkbox Column -->
+  <ng-container matColumnDef="select" *ngIf="_isSelection">
+    <th mat-header-cell id="select" *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let row; let i = index">
+      <mat-checkbox
+        (click)="$event.stopPropagation()"
+        (change)="$event ? toggle(row) : null"
+        [checked]="selection.isSelected(row)"
+        [disabled]="
+          (selectedRefObjectId || _refIdFromInfoUnits
+            ? row.node.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits)
+            : null) || this.disableCheckbox(row)
+        "
+        [aria-label]="checkboxLabel(row, i)"
+        color="primary"
+      >
+      </mat-checkbox>
+    </td>
+  </ng-container>
 
-    <!-- Checkbox Column -->
-    <ng-container matColumnDef="select" *ngIf="_isSelection">
-      <th mat-header-cell id="select" *matHeaderCellDef></th>
-      <td mat-cell *matCellDef="let row; let i = index;">
-        <mat-checkbox (click)="$event.stopPropagation()"
-                      (change)="$event ? toggle(row) : null"
-                      [checked]="selection.isSelected(row)"
-                      [disabled]="(selectedRefObjectId || _refIdFromInfoUnits ?
-                        row.node.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null) || this.disableCheckbox(row)"
-                      [aria-label]="checkboxLabel(row, i)"
-                      color="primary">
-        </mat-checkbox>
-      </td>
-    </ng-container>
-
-    <!-- Name Column -->
-    <ng-container matColumnDef="counterpart.name">
-      <th mat-header-cell id="name" *matHeaderCellDef>
-        <div  class="filter-head">
+  <!-- Name Column -->
+  <ng-container matColumnDef="counterpart.name">
+    <th mat-header-cell id="name" *matHeaderCellDef>
+      <div class="filter-head">
         <span translate>basicEntities.name</span>
         <do-button
           [class.filtering]="true"
           [color]="queryParams?.tCounterpartName ? 'primary' : null"
-          (click)="$event.stopPropagation();nameFilter.isOpen = !nameFilter.isOpen"
+          (click)="$event.stopPropagation(); nameFilter.isOpen = !nameFilter.isOpen"
           type="filter-alt"
           cdkOverlayOrigin
           #trigger="cdkOverlayOrigin"
         >
         </do-button>
-      <do-table-input-filter [trigger]="trigger"
-                             [name]="'tCounterpartName'"
-                             [placeHolder]="'basicEntities.name'"
-                             [value]="queryParams?.tCounterpartName"
-                             (filterEvent)="filterEvent.emit($event)"
-                             #nameFilter></do-table-input-filter>
+        <do-table-input-filter
+          [trigger]="trigger"
+          [name]="'tCounterpartName'"
+          [placeHolder]="'basicEntities.name'"
+          [value]="queryParams?.tCounterpartName"
+          (filterEvent)="filterEvent.emit($event)"
+          #nameFilter
+        ></do-table-input-filter>
+      </div>
+    </th>
+    <td mat-cell *matCellDef="let transaction">{{ transaction?.node?.counterpart?.name }}</td>
+  </ng-container>
 
-        </div>
-      </th>
-      <td mat-cell *matCellDef="let transaction"> {{transaction?.node?.counterpart?.name}} </td>
-    </ng-container>
+  <!-- Bank Column -->
+  <ng-container matColumnDef="account.name">
+    <th mat-header-cell id="bankAccountName" *matHeaderCellDef>
+      <span translate>views.transactions.bankAccountName</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      {{ { id: transaction?.node?.accountId, type: bankAccountType } | paymentAccountName | async }}
+    </td>
+  </ng-container>
 
-    <!-- Bank Column -->
-    <ng-container matColumnDef="account.name">
-      <th mat-header-cell id="bankAccountName" *matHeaderCellDef>
-        <span translate>views.transactions.bankAccountName</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        {{{ id: transaction?.node?.accountId, type: bankAccountType } | paymentAccountName | async}}
-      </td>
-    </ng-container>
-
-    <!-- Purpose Column -->
-    <ng-container matColumnDef="purpose">
-      <th mat-header-cell id="purpose" *matHeaderCellDef>
-        <div  class="filter-head">
+  <!-- Purpose Column -->
+  <ng-container matColumnDef="purpose">
+    <th mat-header-cell id="purpose" *matHeaderCellDef>
+      <div class="filter-head">
         <span translate>views.transactions.purpose</span>
         <do-button
           [class.filtering]="true"
           [color]="queryParams?.tPurpose ? 'primary' : null"
-          (click)="$event.stopPropagation();nameFilter.isOpen = !nameFilter.isOpen"
+          (click)="$event.stopPropagation(); nameFilter.isOpen = !nameFilter.isOpen"
           type="filter-alt"
           cdkOverlayOrigin
           #trigger="cdkOverlayOrigin"
         >
         </do-button>
-        <do-table-input-filter [trigger]="trigger"
-                               [name]="'tPurpose'"
-                               [placeHolder]="'views.transactions.purpose'"
-                               [value]="queryParams?.tPurpose"
-                               (filterEvent)="filterEvent.emit($event)"
-                               #nameFilter></do-table-input-filter>
-        </div>
-      </th>
-      <td mat-cell *matCellDef="let transaction"> {{transaction?.node?.purpose}} </td>
-    </ng-container>
+        <do-table-input-filter
+          [trigger]="trigger"
+          [name]="'tPurpose'"
+          [placeHolder]="'views.transactions.purpose'"
+          [value]="queryParams?.tPurpose"
+          (filterEvent)="filterEvent.emit($event)"
+          #nameFilter
+        ></do-table-input-filter>
+      </div>
+    </th>
+    <td mat-cell *matCellDef="let transaction">{{ transaction?.node?.purpose }}</td>
+  </ng-container>
 
-    <!-- Date Column -->
-    <ng-container matColumnDef="VALUE_DATE">
-      <th mat-header-cell id="VALUE_DATE" *matHeaderCellDef mat-sort-header>
-        <span translate>views.transactions.date</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">{{transaction?.node?.valueDate | localizedDate}}</td>
-    </ng-container>
+  <!-- Date Column -->
+  <ng-container matColumnDef="VALUE_DATE">
+    <th mat-header-cell id="VALUE_DATE" *matHeaderCellDef mat-sort-header>
+      <span translate>views.transactions.date</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">{{ transaction?.node?.valueDate | localizedDate }}</td>
+  </ng-container>
 
-    <!-- Amount Column -->
-    <ng-container matColumnDef="AMOUNT">
-      <th mat-header-cell id="AMOUNT" *matHeaderCellDef mat-sort-header>
-        <div  class="filter-head">
-          <span translate>journalEntry.amount</span>
-          <do-button
-            [class.filtering]="true"
-            [color]="queryParams?.tAmount ? 'primary' : null"
-            (click)="$event.stopPropagation();amountFilter.isOpen = !amountFilter.isOpen"
-            type="filter-alt"
-            cdkOverlayOrigin
-            #trigger="cdkOverlayOrigin"
-          ></do-button>
-          <do-table-number-input-filter
-            [trigger]="trigger"
-            name="tAmount"
-            placeHolder="journalEntry.amount"
-            [value]="queryParams?.tAmount"
-            (filterEvent)="filterEvent.emit($event)"
-            #amountFilter></do-table-number-input-filter>
-        </div>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        <span [ngClass]="{'negative-amount': transaction?.node?.amount < 0}">
-          {{transaction?.node?.amount | localizedCurrency: (transaction?.node?.accountId | bankAccountCurrency | async)}}
-        </span>
-      </td>
-    </ng-container>
+  <!-- Amount Column -->
+  <ng-container matColumnDef="AMOUNT">
+    <th mat-header-cell id="AMOUNT" *matHeaderCellDef mat-sort-header>
+      <div class="filter-head">
+        <span translate>journalEntry.amount</span>
+        <do-button
+          [class.filtering]="true"
+          [color]="queryParams?.tAmount ? 'primary' : null"
+          (click)="$event.stopPropagation(); amountFilter.isOpen = !amountFilter.isOpen"
+          type="filter-alt"
+          cdkOverlayOrigin
+          #trigger="cdkOverlayOrigin"
+        ></do-button>
+        <do-table-number-input-filter
+          [trigger]="trigger"
+          name="tAmount"
+          placeHolder="journalEntry.amount"
+          [value]="queryParams?.tAmount"
+          (filterEvent)="filterEvent.emit($event)"
+          #amountFilter
+        ></do-table-number-input-filter>
+      </div>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <span [ngClass]="{ 'negative-amount': transaction?.node?.amount < 0 }">
+        {{
+          transaction?.node?.amount
+            | localizedCurrency: (transaction?.node?.accountId | bankAccountCurrency | async)
+        }}
+      </span>
+    </td>
+  </ng-container>
 
-   <!-- RefObject Column -->
-    <ng-container matColumnDef="refObject" *ngIf="!hideRefObj">
-      <th mat-header-cell id="refObject" *matHeaderCellDef>
-        <span translate>basicEntities.refObject</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        {{transaction?.node?.accountId | refObjectNameByBankAccountId | async}}
-      </td>
-    </ng-container>
+  <!-- RefObject Column -->
+  <ng-container matColumnDef="refObject" *ngIf="!hideRefObj">
+    <th mat-header-cell id="refObject" *matHeaderCellDef>
+      <span translate>basicEntities.refObject</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      {{ transaction?.node?.accountId | refObjectNameByBankAccountId | async }}
+    </td>
+  </ng-container>
 
-    <!-- Assign Column -->
-    <ng-container matColumnDef="assignColumn">
-      <th mat-header-cell id="assign" *matHeaderCellDef>
-        <span translate>views.transactions.assignColumn</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        <div
-          [ngClass]="{'cursor-not-allowed': (!transaction?.node?.amount || transaction?.node?.status === bankTransactionStatus.MATCHED)
-            || !transaction?.node?.refObjectId$}"
+  <!-- Assign Column -->
+  <ng-container matColumnDef="assignColumn">
+    <th mat-header-cell id="assign" *matHeaderCellDef>
+      <span translate>views.transactions.assignColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <div
+        [ngClass]="{
+          'cursor-not-allowed':
+            !transaction?.node?.amount ||
+            transaction?.node?.status === bankTransactionStatus.MATCHED ||
+            !transaction?.node?.refObjectId$,
+        }"
+      >
+        <button
+          id="assign-btn"
+          mat-icon-button
+          (click)="assign.emit(transaction?.node); $event.stopPropagation()"
+          [disabled]="
+            !transaction?.node?.amount ||
+            transaction?.node?.status === bankTransactionStatus.MATCHED ||
+            !transaction?.node?.refObjectId$
+          "
         >
-          <button
-            id="assign-btn"
-            mat-icon-button
-            (click)="assign.emit(transaction?.node); $event.stopPropagation()"
-            [disabled]="(!transaction?.node?.amount || transaction?.node?.status === bankTransactionStatus.MATCHED)
-             || !transaction?.node?.refObjectId$" >
-            <div class="cursor-not-allowed">
-              <i
-                class="mi-link cursor-not-allowed"
-                matTooltip="{{!transaction?.node?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"
-              ></i>
-              </div>
-          </button>
-        </div>
-      </td>
-    </ng-container>
-
-    <!-- View Matching Column -->
-    <ng-container matColumnDef="viewMatchingColumn" *ngIf="_isViewMode">
-      <th mat-header-cell id="viewMatchingColumn" *matHeaderCellDef>
-        <span translate>views.transactions.viewMatchingColumn</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        <button
-          id="view-matching-btn"
-          mat-icon-button
-          *ngIf="transaction?.node?.status === bankTransactionStatus.MATCHED && transaction?.node?.matchingId"
-          (click)="viewMatching.emit(transaction?.node)">
-          <i class="mi-switch"></i>
+          <div class="cursor-not-allowed">
+            <i
+              class="mi-link cursor-not-allowed"
+              matTooltip="{{
+                !transaction?.node?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''
+              }}"
+            ></i>
+          </div>
         </button>
-      </td>
-    </ng-container>
+      </div>
+    </td>
+  </ng-container>
 
-    <!-- View Journal Entry Column -->
-    <ng-container matColumnDef="viewJournalEntryColumn" *ngIf="_isViewMode">
-      <th mat-header-cell id="viewJournalEntryColumn" *matHeaderCellDef>
-        <span translate>views.transactions.viewJournalEntryColumn</span>
-      </th>
-      <td mat-cell *matCellDef="let transaction">
-        <button
-          id="view-journal-entry-btn"
-          mat-icon-button
-          *ngIf="transaction?.node?.status === bankTransactionStatus.MATCHED && transaction?.node?.transactionAssignId"
-          (click)="viewJournalEntry.emit(transaction?.node)">
-          <i class="mi-document"></i>
-        </button>
-      </td>
-    </ng-container>
+  <!-- View Matching Column -->
+  <ng-container matColumnDef="viewMatchingColumn" *ngIf="_isViewMode">
+    <th mat-header-cell id="viewMatchingColumn" *matHeaderCellDef>
+      <span translate>views.transactions.viewMatchingColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <button
+        id="view-matching-btn"
+        mat-icon-button
+        *ngIf="transaction?.node?.status === bankTransactionStatus.MATCHED && transaction?.node?.matchingId"
+        (click)="viewMatching.emit(transaction?.node)"
+      >
+        <i class="mi-switch"></i>
+      </button>
+    </td>
+  </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns"
-        (click)="toggle(row)"
-        [class.selected]="_isSelection && selection.isSelected(row)"
-        [ngClass]="!(selectedRefObjectId || _refIdFromInfoUnits ?
-          row.node?.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null) ? 'table-row' : 'disabled'">
-    </tr>
-  </table>
-  <mat-card *ngIf="isLoading" style="display: flex; justify-content: center; align-items: center">
-    <mat-spinner [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
-  </mat-card>
+  <!-- View Journal Entry Column -->
+  <ng-container matColumnDef="viewJournalEntryColumn" *ngIf="_isViewMode">
+    <th mat-header-cell id="viewJournalEntryColumn" *matHeaderCellDef>
+      <span translate>views.transactions.viewJournalEntryColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <button
+        id="view-journal-entry-btn"
+        mat-icon-button
+        *ngIf="
+          transaction?.node?.status === bankTransactionStatus.MATCHED &&
+          transaction?.node?.transactionAssignId
+        "
+        (click)="viewJournalEntry.emit(transaction?.node)"
+      >
+        <i class="mi-document"></i>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr
+    mat-row
+    *matRowDef="let row; columns: displayedColumns"
+    (click)="toggle(row)"
+    [class.selected]="_isSelection && selection.isSelected(row)"
+    [ngClass]="
+      !(selectedRefObjectId || _refIdFromInfoUnits
+        ? row.node?.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits)
+        : null)
+        ? 'table-row'
+        : 'disabled'
+    "
+  ></tr>
+</table>
+<mat-card *ngIf="isLoading" style="display: flex; justify-content: center; align-items: center">
+  <mat-spinner [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>
+</mat-card>
 
 <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length && !isLoading">
   <span translate>labels.noRecords</span>
 </div>
-  <do-graphql-paginator
-    #paginator
-    [pageInfo]="pageInfo"
-    (pageChange)="pageChange.emit($event)">
-  </do-graphql-paginator>
-</div>
+
+@if (dataSource?.filteredData.length) {
+  <div class="sticky-graphql-paginator">
+    <do-graphql-paginator #paginator [pageInfo]="pageInfo" (pageChange)="pageChange.emit($event)">
+    </do-graphql-paginator>
+  </div>
+}

@@ -1,140 +1,128 @@
-@if(proposedMatchings()?.length) {
-
-<div class="multiple-action-buttons">
-  <button class="accept-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
-    (click)="approveProposedMatchings(getSelectedMatchings())"><i class="mi-check"></i>
-    <span translate>views.matching.approveSuggestionsText</span></button>
-  <button class="reject-all" [ngClass]="{'disabled': !fullyComplete() && !partiallyComplete()}"
-    (click)="rejectProposedMatchings(getSelectedMatchings())"><i class="mi-close"></i>
-    <span translate>views.matching.rejectSuggestionsText</span></button>
-  <div class="action-button-right">
-    <button mat-raised-button color="primary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
-      <mat-icon *ngIf="(generateButtonLoading())">
-        <mat-spinner diameter="20"></mat-spinner>
-      </mat-icon>
-      {{'actions.generateProposals' | translate }}
-    </button>
+@if (proposedMatchings()?.length) {
+  <div class="multiple-action-buttons">
+    <div class="action-button-right">
+      <tealui-button
+        icon="matRefresh"
+        color="secondary"
+        [disabled]="generateButtonLoading()"
+        (click)="generateNewProposals()"
+      >
+        {{ 'actions.generateProposals' | translate }}
+      </tealui-button>
+    </div>
   </div>
-</div>
 
-<div class="table-header">
-  <div class="table-checbox">
-    <mat-checkbox class="example-margin" [checked]="fullyComplete()" [indeterminate]="partiallyComplete()"
-      (change)="updateAllCheckboxes($event.checked)">
-    </mat-checkbox>
+  <div class="table-header">
+    <div class="table-titles">
+      <ul class="payment-instances">
+        <li translate>basicEntities.partner</li>
+        <li translate>views.matching.documentNumber</li>
+        <li translate>views.scheduledPayments.dueDateDay</li>
+        <li translate>basicEntities.category</li>
+        <li translate>labels.amount</li>
+      </ul>
+
+      <ul class="transactions">
+        <li translate>basicEntities.name</li>
+        <li translate>views.transactions.purpose</li>
+        <li translate>views.transactions.date</li>
+        <li translate>views.transactions.bankAccountName</li>
+        <li translate>journalEntry.amount</li>
+      </ul>
+    </div>
+    <tealui-sort
+      sortDirection="desc"
+      active="true"
+      class="table-header-text card-score card-score-link"
+      (sortChanged)="sort($event)"
+      >{{ 'views.matching.confidenceScore' | translate }}
+    </tealui-sort>
+    <div class="table-actions"></div>
   </div>
-  <div class="table-titles">
-    <ul class="payment-instances">
-      <li translate>
-        basicEntities.partner
-      </li>
-      <li translate>
-        views.matching.documentNumber
-      </li>
-      <li translate>
-        views.scheduledPayments.dueDateDay
-      </li>
-      <li translate>
-        basicEntities.category
-      </li>
-      <li translate>
-        labels.amount
-      </li>
-    </ul>
 
-    <ul class="transactions">
-      <li translate>
-        basicEntities.name
-      </li>
-      <li translate>
-        views.transactions.purpose
-      </li>
-      <li translate>
-        views.transactions.date
-      </li>
-      <li translate>
-        views.transactions.bankAccountName
-      </li>
-      <li translate>
-        journalEntry.amount
-      </li>
-
-    </ul>
-  </div>
-  <div class="table-actions">
-  </div>
-</div>
-
-<div class="content-wrapper">
-
-  @for(matching of proposedMatchings(); track matching.node.id; let idx = $index) {
-  <div class="matchings-wrapper">
-    <mat-checkbox class="example-margin" [checked]="matching.completed" (change)="updateCheckbox($event.checked, idx)">
-    </mat-checkbox>
-    <div class="payment-instance-and-transactions-wrapper">
-      <div class="cards-wrapper">
-        @for(paymentInstance of matching.node.paymentInstances; track paymentInstance.id) {
-        <ul class="payment-instance-card" (click)="displaySummary(paymentInstance?.document?.id)">
-          <li class="card-texts">{{ paymentInstance.document?.partner?.company || '-' }}</li>
-          <li class="card-texts">{{ getCategoryNumber(paymentInstance.document) || '-' }}</li>
-          <li class="card-texts payment-instance-type">
-            @if(paymentInstance?.type === paymentInstanceTypes?.SCHEDULED) {
-            <img class="scheduled-icon" src="../../../../../assets/images/icons/scheduled-payment-instance.svg"
-              alt="schedule payment instance">
+  <div class="content-wrapper">
+    @for (matching of proposedMatchings(); track matching.node.id; let idx = $index) {
+      <div class="matchings-wrapper">
+        <div class="payment-instance-and-transactions-wrapper">
+          <div class="cards-wrapper">
+            @for (paymentInstance of matching.node.paymentInstances; track paymentInstance.id) {
+              <ul class="payment-instance-card" (click)="displaySummary(paymentInstance?.document?.id)">
+                <li class="card-texts">{{ paymentInstance.document?.partner?.company || '-' }}</li>
+                <li class="card-texts">{{ getCategoryNumber(paymentInstance.document) || '-' }}</li>
+                <li class="card-texts payment-instance-type">
+                  @if (paymentInstance?.type === paymentInstanceTypes?.SCHEDULED) {
+                    <img
+                      class="scheduled-icon"
+                      src="../../../../../assets/images/icons/scheduled-payment-instance.svg"
+                      alt="schedule payment instance"
+                    />
+                  }
+                  {{ paymentInstance.dueDate | localizedDate }}
+                </li>
+                <li class="card-texts" translate>
+                  {{ categoriesToTranslate[paymentInstance?.document?.category] }}
+                </li>
+                <li class="card-texts">
+                  @if (isNegativeAmount(paymentInstance?.document?.category)) {
+                    -
+                  }
+                  {{
+                    paymentInstance?.financialAccounting?.unmatchedAmount
+                      | localizedCurrency: paymentInstance?.currency
+                  }}
+                </li>
+              </ul>
             }
-            {{ paymentInstance.dueDate | localizedDate }}
-          </li>
-          <li class="card-texts" translate>{{categoriesToTranslate[paymentInstance?.document?.category]}}</li>
-          <li class="card-texts">
-            @if(isNegativeAmount(paymentInstance?.document?.category)) {-}{{
-            paymentInstance?.financialAccounting?.unmatchedAmount | localizedCurrency :
-            paymentInstance?.currency }}</li>
-        </ul>
-        }
-      </div>
-      <div class="matching-link">
-        <img src="../../../../../assets/images/icons/link.svg" alt="link">
-      </div>
+          </div>
+          <div class="matching-link">
+            <img src="../../../../../assets/images/icons/link.svg" alt="link" />
+          </div>
 
-      <div class="cards-wrapper">
-        @for(bankTransaction of matching.node.bankTransactions; track bankTransaction.id) {
-        <ul class="transactions-card">
-          <li class="card-texts">{{ bankTransaction?.counterpart?.name }}</li>
-          <li class="card-texts">{{ bankTransaction?.purpose }}</li>
-          <li class="card-texts">{{ bankTransaction?.valueDate | localizedDate }}</li>
-          <li class="card-texts">{{ bankTransaction?.account?.aliasName || bankTransaction?.account?.name }}</li>
-          <li class="card-texts">{{ bankTransaction?.amount | localizedCurrency }}</li>
-        </ul>
-        }
+          <div class="cards-wrapper">
+            @for (bankTransaction of matching.node.bankTransactions; track bankTransaction.id) {
+              <ul class="transactions-card">
+                <li class="card-texts">{{ bankTransaction?.counterpart?.name }}</li>
+                <li class="card-texts">{{ bankTransaction?.purpose }}</li>
+                <li class="card-texts">{{ bankTransaction?.valueDate | localizedDate }}</li>
+                <li class="card-texts">
+                  {{ bankTransaction?.account?.aliasName || bankTransaction?.account?.name }}
+                </li>
+                <li class="card-texts">{{ bankTransaction?.amount | localizedCurrency }}</li>
+              </ul>
+            }
+          </div>
+        </div>
+        <div class="card-score card-score-center card-score-percentage">
+          {{ matching.node.confidence | percent }}
+        </div>
+        <div class="card-actions">
+          <i class="mi-close reject" (click)="rejectProposedMatchings([matching?.node?.id])"></i>
+          <i class="mi-check accept" (click)="approveProposedMatchings([matching?.node?.id])"></i>
+        </div>
       </div>
-    </div>
-    <div class="card-actions">
-      <i class="mi-close reject" (click)="rejectProposedMatchings([matching?.node?.id])"></i>
-      <i class="mi-check accept" (click)="approveProposedMatchings([matching?.node?.id])"></i>
-    </div>
+    }
   </div>
-  }
-</div>
 
-<div class="paginator">
-  <do-graphql-paginator [pageInfo]="proposedMatchingsPageInfo()"
-    (pageChange)="pageChange($event)"></do-graphql-paginator>
-</div>
-} @else if(proposedMatchingsLoading()) {
-<div class="loader-wrapper">
-  <mat-spinner [diameter]="40"></mat-spinner>
-</div>
+  <div class="paginator">
+    <do-graphql-paginator
+      [pageInfo]="proposedMatchingsPageInfo()"
+      (pageChange)="pageChange($event)"
+    ></do-graphql-paginator>
+  </div>
+} @else if (proposedMatchingsLoading()) {
+  <div class="loader-wrapper">
+    <mat-spinner [diameter]="40"></mat-spinner>
+  </div>
 } @else {
-
-<div class="empty-state">
-  <img class="empty-state-image"
-    src="../../../../../assets/images/proposed-matchings/proposed-matchings-empty-state.svg" alt="empty state">
-  <button mat-raised-button color="primary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
-    <mat-icon *ngIf="(generateButtonLoading())">
-      <mat-spinner diameter="20"></mat-spinner>
-    </mat-icon>
-    {{'actions.generateProposals' | translate }}
-  </button>
-  <h3 class="empty-state-text" translate>views.matching.noSuggestionsText</h3>
-</div>
+  <div class="empty-state">
+    <img
+      class="empty-state-image"
+      src="../../../../../assets/images/proposed-matchings/proposed-matchings-empty-state.svg"
+      alt="empty state"
+    />
+    <tealui-button color="secondary" [disabled]="generateButtonLoading()" (click)="generateNewProposals()">
+      {{ 'actions.generateProposals' | translate }}
+    </tealui-button>
+    <h3 class="empty-state-text" translate>views.matching.noSuggestionsText</h3>
+  </div>
 }

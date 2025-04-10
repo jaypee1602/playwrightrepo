@@ -1,10 +1,10 @@
-<a 
+<a
   [routerLink]="['/', routesList.settings, routesList.permissions, routesList.usersRoles]"
   class="user-info"
-  title="{{user?.email}}"
+  title="{{ user?.email }}"
 >
-  <span class="avatar">{{user | userInitials}}</span>
-  <span>{{user?.email}}</span>
+  <span class="avatar">{{ user | userInitials }}</span>
+  <span>{{ user?.email }}</span>
 </a>
 
 <button mat-icon-button disableRipple (click)="onLogout()" class="logout-link">

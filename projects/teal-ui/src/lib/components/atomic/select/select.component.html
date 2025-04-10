@@ -1,28 +1,49 @@
-<button (click)="open($event)" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria">
-    <input #searchInput id="search-input" type="text" role="combobox" [class]="inputClasses()"
-        [attr.readonly]="_inputReadonly" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria"
-        [placeholder]="text" (input)="handleSearch($event)" [value]="searchTerm" aria-autocomplete="list"
-        aria-controls="search-results" aria-expanded="false" />
-    <ng-icon class="icon" name="matKeyboardArrowDown" />
+<button (click)="toggle($event)" [attr.disabled]="_disabledAttribute" [attr.aria-disabled]="_disabledAria">
+  <ng-container *ngIf="searchable">
+    <input
+      #searchInput
+      id="search-input"
+      type="text"
+      role="combobox"
+      [class]="inputClasses()"
+      [attr.readonly]="_inputReadonly"
+      [attr.disabled]="_disabledAttribute"
+      [attr.aria-disabled]="_disabledAria"
+      [placeholder]="text"
+      (input)="handleSearch($event)"
+      [value]="searchTerm"
+      aria-autocomplete="list"
+      aria-controls="search-results"
+      aria-expanded="false"
+    />
+  </ng-container>
+  <ng-container *ngIf="!searchable">
+    <div class="content" role="content">{{ selectedOptionsString || text }}</div>
+  </ng-container>
+  <ng-icon class="icon" name="matKeyboardArrowDown" />
 </button>
 
 <label *ngIf="label && !ghost" class="label">{{ label }}</label>
 
 <ul #dropdown *ngIf="isDropdownVisible" class="dropdown" id="search-results" role="listbox">
-    <ng-container *ngIf="loading">
-        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
-        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
-        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
-        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
-        <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
-    </ng-container>
-    <ng-container *ngIf="!loading">
-        <li *ngFor="let option of filteredOptions" [class]="itemClasses(option)" [attr.active]="active(option)"
-            (click)="toggleOption(option)">
-            <span class="highlight" [style]="highlightStyle(option)"></span>
-            <span class="option-label">{{ option.label }}</span>
-            <span>{{ option.text }}</span>
-        </li>
-        <li *ngIf="_noSearchResults" [class]="itemClassesEmpty()">{{ searchNoEntries }}</li>
-    </ng-container>
+  <ng-container *ngIf="loading">
+    <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+    <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+    <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+    <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+    <li [class]="itemClassesEmpty()"><tealui-skeleton /></li>
+  </ng-container>
+  <ng-container *ngIf="!loading">
+    <li
+      *ngFor="let option of filteredOptions"
+      [class]="itemClasses(option)"
+      [attr.active]="active(option)"
+      (click)="toggleOption(option)"
+    >
+      <span class="highlight" [style]="highlightStyle(option)"></span>
+      <span class="option-label">{{ option.label }}</span>
+      <span>{{ option.text }}</span>
+    </li>
+    <li *ngIf="_noSearchResults" [class]="itemClassesEmpty()">{{ searchNoEntries }}</li>
+  </ng-container>
 </ul>

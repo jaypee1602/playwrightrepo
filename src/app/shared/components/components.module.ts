@@ -82,7 +82,7 @@ const COMPONENTS_TO_EXPORT = [
     MatPaginatorModule,
     MatSelect,
     TealUIModule,
-    TealUIButtonComponent
+    TealUIButtonComponent,
   ],
 })
-export class ComponentsModule { }
+export class ComponentsModule {}

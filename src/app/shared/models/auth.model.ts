@@ -21,9 +21,7 @@ export interface TokenDecoded {
     };
   };
   scope?: string;
-  workspace_permissions?: {
-    [key: string]: string[];
-  };
+  workspace_permissions?: Record<string, string[]>;
   email_verified?: boolean;
   preferred_username?: string;
   email?: string;

@@ -5,7 +5,8 @@
       <do-payment-method-select-container
         class="inline-select select-margin"
         [selectedValue]="selectedPaymentValue"
-        (selectOnlyPaymentAccount)="onSelectPaymentAccount($event)">
+        (selectOnlyPaymentAccount)="onSelectPaymentAccount($event)"
+      >
       </do-payment-method-select-container>
       <span translate>labels.or</span>
       <do-ref-object-select-container
@@ -18,26 +19,30 @@
       </do-ref-object-select-container>
     </div>
   </div>
-    <do-transactions-grid
-      [isLoading]="isLoading"
-      [refIdFromInfoUnits]="refIdFromInfoUnits"
-      [transactions]="transactions"
-      [hideRefObj]="hideRefObj"
-      [isSelection]="isSelection"
-      [pageInfo]="pageInfo"
-      [clearSelection]="clearSelection"
-      [isViewMode]="isViewMode"
-      [queryParams]="queryParams"
-      (pageChange)="onPaginate($event)"
-      (sortChange)="sortChange($event)"
-      (selectTransactions)="selectTransactions.emit($event)"
-      (viewMatching)="openViewMatchingDialog($event)"
-      (viewJournalEntry)="openViewJournalEntryDialog($event)"
-      (filterEvent)="navigateQueryParams($event, true)"
-      (assign)="openAssignDialog($event)">
-    </do-transactions-grid>
+  <do-transactions-grid
+    class="table-component"
+    [isLoading]="isLoading"
+    [refIdFromInfoUnits]="refIdFromInfoUnits"
+    [transactions]="transactions"
+    [hideRefObj]="hideRefObj"
+    [isSelection]="isSelection"
+    [pageInfo]="pageInfo"
+    [clearSelection]="clearSelection"
+    [isViewMode]="isViewMode"
+    [queryParams]="queryParams"
+    (pageChange)="onPaginate($event)"
+    (sortChange)="sortChange($event)"
+    (selectTransactions)="selectTransactions.emit($event)"
+    (viewMatching)="openViewMatchingDialog($event)"
+    (viewJournalEntry)="openViewJournalEntryDialog($event)"
+    (filterEvent)="navigateQueryParams($event, true)"
+    (assign)="openAssignDialog($event)"
+  >
+  </do-transactions-grid>
 </ng-container>
 <div *ngIf="!bankAccounts.length && !isLoading">
   <span translate>views.transactions.goTo&ensp;</span>
-  <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
+  <a routerLink="/settings/payment-methods" class="link"
+    ><span translate>views.transactions.paymentMethodsPage</span></a
+  >
 </div>

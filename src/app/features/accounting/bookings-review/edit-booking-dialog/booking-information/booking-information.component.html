@@ -1,35 +1,38 @@
 <div class="general-info">
   <div class="general-info_title">
     <h5 translate>views.bookingReview.editBookingDialog.generalInformation</h5>
-    <button mat-raised-button
-      disabled="true">
+    <button mat-raised-button disabled="true">
       <i class="mi-edit"></i>
     </button>
   </div>
   <div class="info_content">
     <div class="info_content-left">
       <div class="info_content-category">
-        <i [ngClass]="editBookingDialogData?.journalEntry?.refObjectId | refObjectType:true"></i>
+        <i [ngClass]="editBookingDialogData?.journalEntry?.refObjectId | refObjectType: true"></i>
         <p translate>basicEntities.referenceObject<span>:</span></p>
-        <p>{{((editBookingDialogData?.informationUnit?.refObjectId
-          || editBookingDialogData?.journalEntry?.refObjectId) | refObjectName) || '-'}}</p>
+        <p>
+          {{
+            (editBookingDialogData?.informationUnit?.refObjectId ||
+              editBookingDialogData?.journalEntry?.refObjectId | refObjectName) || '-'
+          }}
+        </p>
       </div>
       <div class="info_content-category">
         <i class="mi-document"></i>
         <p translate>basicEntities.category<span>:</span></p>
-        <p> {{(editBookingDialogData?.informationUnit?.category | categoryName) || '-'}}</p>
+        <p>{{ (editBookingDialogData?.informationUnit?.category | categoryName) || '-' }}</p>
       </div>
     </div>
     <div class="info_content-right">
       <div class="info_content-category">
         <i class="icon-company"></i>
         <p translate>basicEntities.partner<span>:</span></p>
-        <p> {{(editBookingDialogData?.informationUnit?.partnerId| partnerName | async) || '-'}}</p>
+        <p>{{ (editBookingDialogData?.informationUnit?.partnerId | partnerName | async) || '-' }}</p>
       </div>
       <div class="info_content-category">
         <i class="mi-document"></i>
         <p translate>basicEntities.subCategory<span>:</span></p>
-        <p>{{(editBookingDialogData?.informationUnit?.subCategory | categoryName) || '-'}}</p>
+        <p>{{ (editBookingDialogData?.informationUnit?.subCategory | categoryName) || '-' }}</p>
       </div>
     </div>
   </div>
@@ -38,35 +41,43 @@
   <div class="booking-info_title">
     <div class="booking-info_title-label">
       <h5 translate>views.bookingReview.editBookingDialog.bookingInformation</h5>
-        <div class="booking-info_title-badge" translate>
-          views.bookingReview.editBookingDialog.changeInformationMsg
-        </div>
+      <div class="booking-info_title-badge" translate>
+        views.bookingReview.editBookingDialog.changeInformationMsg
       </div>
-      <button mat-raised-button
-        (click)="isEditBookingInformation = !isEditBookingInformation"
-        [disabled]="isEditJornalEntries">
-        <i class="mi-edit"></i>
-      </button>
+    </div>
+    <button
+      mat-raised-button
+      (click)="isEditBookingInformation = !isEditBookingInformation"
+      [disabled]="isEditJornalEntries"
+    >
+      <i class="mi-edit"></i>
+    </button>
   </div>
   <div class="info_content" *ngIf="!isEditBookingInformation">
     <div class="info_content-left">
       <div class="info_content-category">
         <i class="mi-document"></i>
         <p translate>views.bookingReview.editBookingDialog.invoiceNum</p>
-        <p>{{(editBookingDialogData?.informationUnit?.invoiceNumber) || '-'}}</p>
+        <p>{{ editBookingDialogData?.informationUnit?.invoiceNumber || '-' }}</p>
       </div>
       <div class="info_content-category">
         <i class="mi-database"></i>
-        <p translate>journalEntry.currency<span>:</span> </p>
-        <p>{{(editBookingDialogData?.informationUnit &&
-          editBookingDialogData?.paymentInstances[0]?.journalEntries[0]?.currency) || editBookingDialogData?.journalEntry?.currency || '-'}}</p>
+        <p translate>journalEntry.currency<span>:</span></p>
+        <p>
+          {{
+            (editBookingDialogData?.informationUnit &&
+              editBookingDialogData?.paymentInstances[0]?.journalEntries[0]?.currency) ||
+              editBookingDialogData?.journalEntry?.currency ||
+              '-'
+          }}
+        </p>
       </div>
     </div>
     <div class="info_content-right">
       <div class="info_content-category">
         <i class="mi-calendar"></i>
         <p translate>journalEntry.documentDate<span>:</span></p>
-        <p>{{(editBookingDialogData?.informationUnit?.accounting?.documentDate | localizedDate)  || '-'}}</p>
+        <p>{{ (editBookingDialogData?.informationUnit?.accounting?.documentDate | localizedDate) || '-' }}</p>
       </div>
     </div>
   </div>
@@ -74,23 +85,23 @@
     libReactiveFormGroup
     [formGroup]="form"
     (ngSubmit)="onFormSubmit()"
-    [hidden]="!isEditBookingInformation">
+    [hidden]="!isEditBookingInformation"
+  >
     <div class="row no-gutters">
       <div class="col-sm-4">
         <mat-form-field appearance="outline" class="styled-field">
           <mat-label>Rechnungsnummer</mat-label>
-          <input libReactiveInput
+          <input
+            libReactiveInput
             matInput
             formControlName="invoiceNumber"
-            [disableControl]="!editBookingDialogData?.informationUnit">
+            [disableControl]="!editBookingDialogData?.informationUnit"
+          />
         </mat-form-field>
       </div>
       <div class="col-sm-4">
-        <mat-form-field
-          appearance="outline"
-          class="styled-field full-width"
-          hideRequiredMarker>
-          <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
+        <mat-form-field appearance="outline" class="styled-field full-width" hideRequiredMarker>
+          <mat-label>{{ 'journalEntry.documentDate' | translate }}*</mat-label>
           <input
             matInput
             placeholder="tt.mm.jjjj"
@@ -98,7 +109,8 @@
             formControlName="documentDate"
             [matDatepicker]="documentDatePicker"
             [disableControl]="!editBookingDialogData?.informationUnit"
-            required>
+            required
+          />
           <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
           <mat-datepicker #documentDatePicker></mat-datepicker>
         </mat-form-field>
@@ -106,13 +118,9 @@
       <div class="col-sm-4">
         <mat-form-field class="styled-field full-width" appearance="outline">
           <mat-label translate>journalEntry.currency</mat-label>
-          <mat-select
-            libReactiveInput
-            formControlName="currency"
-            required>
-            <mat-option *ngFor="let currency of currencyList"
-              [value]="currency.value">
-              {{currency.name}}
+          <mat-select libReactiveInput formControlName="currency" required>
+            <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+              {{ currency.name }}
             </mat-option>
           </mat-select>
         </mat-form-field>
@@ -120,4 +128,3 @@
     </div>
   </form>
 </div>
-

@@ -35,9 +35,7 @@ export interface CompatibleTaxScenarios {
   possibleVatTypes: string[];
 }
 
-export interface AccountsObject {
-  [key: string]: Account[];
-}
+export type AccountsObject = Record<string, Account[]>;
 
 export enum TaxAccountType {
   '19%' = '19%',

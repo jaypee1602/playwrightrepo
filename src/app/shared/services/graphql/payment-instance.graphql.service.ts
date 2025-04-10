@@ -182,10 +182,17 @@ export class PaymentInstanceGraphqlService {
         input: params,
       },
     });
-    this.paymentPageQueries.push({
-      dueDate: params.dueDate,
-      query,
-    });
+    const existingQueryIndex = this.paymentPageQueries.findIndex((item) => item.dueDate === params.dueDate);
+    if (existingQueryIndex !== -1) {
+      // Update the existing entry
+      this.paymentPageQueries[existingQueryIndex].query = query;
+    } else {
+      // Push the new entry if no existing one is found
+      this.paymentPageQueries.push({
+        dueDate: params.dueDate,
+        query,
+      });
+    }
     return query.valueChanges.pipe(map((result) => result.data));
   }
 

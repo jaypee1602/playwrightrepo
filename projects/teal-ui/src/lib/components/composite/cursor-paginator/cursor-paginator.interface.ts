@@ -1,4 +1,3 @@
-
 export interface CursorPageInfo {
   hasNextPage: boolean;
   hasPreviousPage: boolean;
