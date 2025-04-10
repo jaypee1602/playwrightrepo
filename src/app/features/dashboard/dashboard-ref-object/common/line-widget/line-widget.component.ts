@@ -174,7 +174,6 @@ export class LineWidgetComponent implements OnInit {
           };
         }),
         catchError((error) => {
-          console.log(error);
           return of({
             hasError: true,
             loading: false,

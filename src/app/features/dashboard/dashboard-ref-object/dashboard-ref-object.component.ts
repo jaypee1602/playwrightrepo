@@ -109,7 +109,6 @@ export class DashboardRefObjectComponent implements OnInit {
 
           const factoryClass = WidgetsFactoryMap[type];
           if (!factoryClass) {
-            console.log(`Widget factory for type ${type} not found`);
             return null;
           }
 
