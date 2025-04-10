@@ -10,6 +10,10 @@
   -webkit-user-select: none;
   user-select: none;
 
+  .centered-spinner {
+    margin: auto;
+  }
+  
   .list-widget-total {
     display: flex;
     justify-content: space-between;

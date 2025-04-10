@@ -78,7 +78,8 @@ export class BoxesWidgetComponent implements OnInit {
 
   page$ = new BehaviorSubject<number>(0);
 
-  _loading$ = new BehaviorSubject<boolean>(true);
+  loading$ = new BehaviorSubject<boolean>(true);
+
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetBoxesData>(null);
 
@@ -99,9 +100,6 @@ export class BoxesWidgetComponent implements OnInit {
     return new BehaviorSubject(2);
   }
 
-  // if loading is faster then 120ms, don't show the skeleton
-  loading$: Observable<boolean> = this._loading$.pipe(distinctUntilChanged(), debounceTime(120));
-
   ngOnInit(): void {
     this.init();
   }
@@ -111,7 +109,7 @@ export class BoxesWidgetComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         distinctUntilChanged(),
-        tap(() => this._loading$.next(true)), // always set loading to true
+        tap(() => this.loading$.next(true)), // always set loading to true
         mergeMap(([unitId, options, limit]) => {
           // build the options depending on the widget
           const resolvedOptions = this.resolveOptions({ ...options, unitId });
@@ -142,7 +140,7 @@ export class BoxesWidgetComponent implements OnInit {
       .subscribe(({ data, hasError }) => {
         this.hasError$.next(hasError);
         this.data$.next(data as WidgetBoxesData);
-        this._loading$.next(false);
+        this.loading$.next(false);
       });
   }
 

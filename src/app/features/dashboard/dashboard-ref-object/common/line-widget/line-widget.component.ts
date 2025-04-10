@@ -14,6 +14,8 @@ import {
   BehaviorSubject,
   catchError,
   combineLatest,
+  debounce,
+  debounceTime,
   distinctUntilChanged,
   filter,
   map,
@@ -82,6 +84,7 @@ export class LineWidgetComponent implements OnInit {
   });
 
   loading$ = new BehaviorSubject<boolean>(true);
+
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetLineData>(null);
 
@@ -174,7 +177,6 @@ export class LineWidgetComponent implements OnInit {
           };
         }),
         catchError((error) => {
-          console.log(error);
           return of({
             hasError: true,
             loading: false,
@@ -218,10 +220,15 @@ export class LineWidgetComponent implements OnInit {
       map((difference) => {
         const base = ['line-widget-difference-value'];
 
+        const upClass = this.meta.differenceDirection !== 'down' ? ['positive', 'trend-up'] : ['negative', 'trend-up'];
+        const downClass = this.meta.differenceDirection === 'down' ? ['positive', 'trend-down'] : ['negative', 'trend-down'];
+
         if (difference && difference > 0) {
-          base.push('positive');
+          base.push(...upClass);
         } else if (difference && difference < 0) {
-          base.push('negative');
+          base.push(...downClass);
+        } else {
+          base.push('arrow-neutral');
         }
 
         return base;

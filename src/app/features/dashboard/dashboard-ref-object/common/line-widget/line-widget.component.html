@@ -12,7 +12,7 @@
   </hgroup>
 
   <div class="line-widget-difference" *ngIf="hasDifference">
-    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
+    <tealui-skeleton width="small" *ngIf="loading$ | async"></tealui-skeleton>
     <p *ngIf="!(loading$ | async)" [class]="differenceClasses$ | async">
       <ng-icon class="arrow arrow-up" name="matArrowUpward" />
       <ng-icon class="arrow arrow-down" name="matArrowDownward" />

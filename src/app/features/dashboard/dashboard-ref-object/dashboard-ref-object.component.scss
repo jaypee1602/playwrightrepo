@@ -33,14 +33,12 @@
     }
 
     .dashboard-ref-object-grid {
-        flex: 1;
         display: grid;
         gap: 1rem;
         grid-gap: 1rem;
     }
 
     do-card-view {
-        min-height: 330px;
         height: 100%;
     }
 
@@ -67,7 +65,7 @@
     .remove-widget-button {
         position: absolute;
         top: 0.5rem;
-        right: 0;
+        right: 0.5rem;
         cursor: pointer;
     }
 
@@ -103,8 +101,6 @@
         }
     }
 
-
-    // Variablen definieren
     $item-width: 480px;
     $extra-width: 240px;
     $gap: 16px;
@@ -115,49 +111,13 @@
         @media (min-width: #{$min-width}) {
             .dashboard-ref-object-grid {
                 grid-template-columns: repeat(#{$i}, minmax(0, 1fr));
-
-                // .dashboard-ref-object-grid-item {
-                //     max-width: 600px;
-                // }
             }
         }
     }
 
-    // // @media (min-width: 940px) {
-    // //     .dashboard-ref-object-grid {
-    // //         grid-template-columns: repeat(2, 1fr);
-    // //     }
-    // // }
-
-    // // /* Large devices (Desktops, 992px und höher) */
-    // @media (min-width: 1640px) {
-    //     .dashboard-ref-object-grid {
-    //         grid-template-columns: repeat(2, 1fr);
-    //     }
-    // }
-
-    // @media (min-width: 2340px) {
-    //     .dashboard-ref-object-grid {
-    //         grid-template-columns: repeat(2, 1fr);
-    //     }
-    // }
-
-    // @media (min-width: 2340px) {
-    //     .dashboard-ref-object-grid {
-    //         grid-template-columns: repeat(3, 1fr);
-    //     }
-    // }
-
-    // @media (min-width: 3040px) {
-    //     .dashboard-ref-object-grid {
-    //         grid-template-columns: repeat(4, 1fr);
-    //     }
-    // }
-
-    // @media (min-width: 3740px) {
-    //     .dashboard-ref-object-grid {
-    //         grid-template-columns: repeat(5, 1fr);
-    //     }
-    // }
+    .dashboard-ref-object-grid-item {
+        min-height: 20rem;
+        max-height: 20rem;
+    }
 
 }

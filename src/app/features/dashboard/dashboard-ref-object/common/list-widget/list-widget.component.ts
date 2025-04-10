@@ -67,7 +67,8 @@ export class ListWidgetComponent implements OnInit {
     orderBy: PageOrder.Descending,
   });
 
-  _loading$ = new BehaviorSubject<boolean>(true);
+  loading$ = new BehaviorSubject<boolean>(true);
+
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetListData>(null);
 
@@ -90,9 +91,7 @@ export class ListWidgetComponent implements OnInit {
     return of(Math.min(this.meta.limit ?? 5, 5));
   }
 
-  // debounce the loading to avoid flickering and unnecessary loading skeletons
-  loading$: Observable<boolean> = this._loading$.pipe(distinctUntilChanged(), debounceTime(220));
-
+  
   ngOnInit(): void {
     this.init();
   }
@@ -102,7 +101,7 @@ export class ListWidgetComponent implements OnInit {
       .pipe(
         untilDestroyed(this),
         distinctUntilChanged(),
-        tap(() => this._loading$.next(true)), // always set loading to true
+        tap(() => this.loading$.next(true)), // always set loading to true
         mergeMap(([unitId, options, limit]) => {
           // build the options depending on the widget
           const resolvedOptions = this.resolveOptions({ ...options, unitId, limit });
@@ -133,7 +132,7 @@ export class ListWidgetComponent implements OnInit {
       .subscribe(({ data, hasError }) => {
         this.hasError$.next(hasError);
         this.data$.next(data as WidgetListData);
-        this._loading$.next(false);
+        this.loading$.next(false);
       });
   }
 

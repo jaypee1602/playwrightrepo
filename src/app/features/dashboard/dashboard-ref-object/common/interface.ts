@@ -77,6 +77,7 @@ export interface WidgetMeta {
   description?: string;
   canOrder?: boolean;
   difference?: string | true;
+  differenceDirection?: 'up' | 'down'; // Describes whether the difference is positively valued if it rises or falls
   additional?: string;
   limit?: number;
   borderColor?: string;

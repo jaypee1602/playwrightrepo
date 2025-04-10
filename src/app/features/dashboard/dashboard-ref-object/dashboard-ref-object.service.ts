@@ -25,7 +25,7 @@ export class DashboardRefObjectService {
   removedWidgets$ = new BehaviorSubject<string[]>([]);
   addedWidgets$ = new BehaviorSubject<string[]>([]);
 
-  constructor(private userService: UsersApiService) {}
+  constructor(private userService: UsersApiService) { }
 
   private getUserWidgets(): Observable<GetWidgetsResponse> {
     return this.userService.getAllUserSettings().pipe(
@@ -54,6 +54,8 @@ export class DashboardRefObjectService {
     this.removedWidgets$,
   ]).pipe(
     map(([userWidgets, added, removed]) => {
+      console.log("NOW")
+
       if (userWidgets.hasError || userWidgets.loading) {
         return userWidgets;
       }
@@ -81,21 +83,26 @@ export class DashboardRefObjectService {
         ];
       }
 
-      const filteredWidgets = userWidgets.widgets.filter(({ type }) => !removed.includes(type));
-
       const addedWidgets = added.map((type, index) => ({
         type: type as DashboardWidgetType,
-        orderIndex: filteredWidgets.length + index,
+        orderIndex: 0,
         width: 1,
         editable: true,
       }));
 
-      const newWidgets = [...filteredWidgets, ...addedWidgets];
+      const withAddedWidgets = [...userWidgets.widgets, ...addedWidgets];
+
+      let filteredWidgets = withAddedWidgets.filter(({ type }) => !removed.includes(type));
+
+      filteredWidgets = filteredWidgets.map((widget, index) => ({
+        ...widget,
+        orderIndex: index,
+      }));
 
       return {
         loading: false,
         hasError: false,
-        widgets: newWidgets,
+        widgets: filteredWidgets,
       };
     }),
     shareReplay(1),
