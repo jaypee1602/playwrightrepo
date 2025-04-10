@@ -39,7 +39,6 @@
       margin: 0 auto 7px;
       color: #D2D9D9;
       background-color: white;
-      font-weight: 500;
     }
 
     &::after {
@@ -67,11 +66,7 @@
     }
 
     &.selected {
-      color: #065955;
-      &::before, &::after {
-        background-color: #065955;
-        border-color: #065955;
-      }
+      color: #04403d;
     }
 
     &:not(.completed) {
@@ -80,8 +75,8 @@
 
     &.completed:before, &.edit:before {
       content: "";
-      border-color: #4CA2A2;
-      background-color: #4CA2A2;
+      border-color: #7FB7B7;
+      background-color: #7FB7B7;
     }
 
     &.completed:not(.selected):before {
@@ -89,7 +84,7 @@
     }
 
     &.completed:after, &.edit:after {
-      background-color: #4CA2A2;
+      background-color: #7FB7B7;
     }
 
     &.selected:before {
