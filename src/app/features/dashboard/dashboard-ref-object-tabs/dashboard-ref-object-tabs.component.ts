@@ -19,8 +19,8 @@ export class DashboardRefObjectTabsComponent implements OnInit {
   public selectedTabIndex$: Observable<number>;
 
   private _refObjects: RefObject[];
-  
-  @Input() 
+
+  @Input()
   public set refObjects(value: RefObject[]) {
     this._refObjects = value;
     this.setSelectedTabIndex();

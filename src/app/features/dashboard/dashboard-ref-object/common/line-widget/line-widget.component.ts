@@ -220,8 +220,10 @@ export class LineWidgetComponent implements OnInit {
       map((difference) => {
         const base = ['line-widget-difference-value'];
 
-        const upClass = this.meta.differenceDirection !== 'down' ? ['positive', 'trend-up'] : ['negative', 'trend-up'];
-        const downClass = this.meta.differenceDirection === 'down' ? ['positive', 'trend-down'] : ['negative', 'trend-down'];
+        const upClass =
+          this.meta.differenceDirection !== 'down' ? ['positive', 'trend-up'] : ['negative', 'trend-up'];
+        const downClass =
+          this.meta.differenceDirection === 'down' ? ['positive', 'trend-down'] : ['negative', 'trend-down'];
 
         if (difference && difference > 0) {
           base.push(...upClass);

@@ -25,7 +25,7 @@ export class DashboardRefObjectService {
   removedWidgets$ = new BehaviorSubject<string[]>([]);
   addedWidgets$ = new BehaviorSubject<string[]>([]);
 
-  constructor(private userService: UsersApiService) { }
+  constructor(private userService: UsersApiService) {}
 
   private getUserWidgets(): Observable<GetWidgetsResponse> {
     return this.userService.getAllUserSettings().pipe(
@@ -54,7 +54,7 @@ export class DashboardRefObjectService {
     this.removedWidgets$,
   ]).pipe(
     map(([userWidgets, added, removed]) => {
-      console.log("NOW")
+      console.log('NOW');
 
       if (userWidgets.hasError || userWidgets.loading) {
         return userWidgets;

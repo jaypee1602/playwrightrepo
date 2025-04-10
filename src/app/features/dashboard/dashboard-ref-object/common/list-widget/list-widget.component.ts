@@ -91,7 +91,6 @@ export class ListWidgetComponent implements OnInit {
     return of(Math.min(this.meta.limit ?? 5, 5));
   }
 
-  
   ngOnInit(): void {
     this.init();
   }
