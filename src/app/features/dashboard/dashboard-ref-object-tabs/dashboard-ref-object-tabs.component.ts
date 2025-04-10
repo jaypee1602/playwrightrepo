@@ -18,7 +18,17 @@ export class DashboardRefObjectTabsComponent implements OnInit {
 
   public selectedTabIndex$: Observable<number>;
 
-  @Input() public refObjects: RefObject[];
+  private _refObjects: RefObject[];
+
+  @Input()
+  public set refObjects(value: RefObject[]) {
+    this._refObjects = value;
+    this.setSelectedTabIndex();
+  }
+
+  public get refObjects(): RefObject[] {
+    return this._refObjects;
+  }
 
   constructor(
     private router: Router,
@@ -37,7 +47,7 @@ export class DashboardRefObjectTabsComponent implements OnInit {
 
   public setSelectedTabIndex(): void {
     this.selectedTabIndex$ = this.route?.firstChild?.params?.pipe(
-      map((params) => this.refObjects.findIndex((refObject) => refObject.id === +params.id)),
+      map((params) => this.refObjects?.findIndex((refObject) => refObject.id === +params.id) ?? 0),
       map((index) => index + 1),
     );
   }

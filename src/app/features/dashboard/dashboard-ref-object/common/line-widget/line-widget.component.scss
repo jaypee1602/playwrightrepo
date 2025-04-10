@@ -10,6 +10,10 @@
   -webkit-user-select: none;
   user-select: none;
 
+  .centered-spinner {
+    margin: auto;
+  }
+
   .line-widget-difference {
     display: flex;
     justify-content: start;
@@ -38,11 +42,9 @@
       display: flex;
       align-items: center;
 
-      &:not(.positive):not(.negative) {
-        color: #6686cc;
-
+      &:not(.trend-up):not(.trend-down) {
         .arrow-up {
-          display: none
+          display: none;
         }
 
         .arrow-down {
@@ -52,40 +54,88 @@
         .arrow-right {
           display: inline-block;
         }
+      }
+
+      &.trend-up {
+
+        .arrow-up {
+          display: inline-block;
+        }
+
+        .arrow-down {
+          display: none;
+        }
+
+        .arrow-right {
+          display: none;
+        }
+
+      }
+
+      &.trend-down {
+
+        .arrow-up {
+          display: none;
+        }
+
+        .arrow-down {
+          display: inline-block;
+        }
+
+        .arrow-right {
+          display: none;
+        }
+
+      }
+
+      &:not(.positive):not(.negative) {
+        color: #6686cc;
+
+        // .arrow-up {
+        //   display: none
+        // }
+
+        // .arrow-down {
+        //   display: none;
+        // }
+
+        // .arrow-right {
+        //   display: inline-block;
+        // }
 
       }
 
       &.positive {
         color: #00A86B;
 
-        .arrow-up {
-          display: inline-block;
-        }
+        // .arrow-up {
+        //   display: inline-block;
+        // }
 
-        .arrow-down {
-          display: none;
-        }
+        // .arrow-down {
+        //   display: none;
+        // }
 
-        .arrow-right {
-          display: none;
-        }
+        // .arrow-right {
+        //   display: none;
+        // }
 
       }
 
       &.negative {
         color: #FF5A5A;
 
-        .arrow-up {
-          display: none;
-        }
+        // .arrow-up {
+        //   display: none;
+        // }
 
-        .arrow-down {
-          display: inline-block;
-        }
+        // .arrow-down {
+        //   display: inline-block;
+        // }
 
-        .arrow-right {
-          display: none;
-        }
+        // .arrow-right {
+        //   display: none;
+        // }
 
       }
 

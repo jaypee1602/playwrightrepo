@@ -8,8 +8,6 @@ export enum DashboardWidgetType {
   FINANCIAL_ASSETS = 'financialAssets',
   ASSETS = 'assets',
   WHAT_HAVE_I_EARNED = 'whatHaveIEarned',
-  // BALANCE = 'balance',
-  // BALANCE_SHEET = 'balance_sheet',
 }
 
 export interface WidgetDescriptor {

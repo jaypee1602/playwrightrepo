@@ -12,7 +12,7 @@
   </hgroup>
 
   <div class="line-widget-difference" *ngIf="hasDifference">
-    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
+    <tealui-skeleton width="small" *ngIf="loading$ | async"></tealui-skeleton>
     <p *ngIf="!(loading$ | async)" [class]="differenceClasses$ | async">
       <ng-icon class="arrow arrow-up" name="matArrowUpward" />
       <ng-icon class="arrow arrow-down" name="matArrowDownward" />
@@ -27,7 +27,14 @@
 
     <ng-container *ngIf="!(loading$ | async)">
       <div class="chart">
-        <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="lineChartType"></canvas>
+        <canvas
+          #canvasChart
+          baseChart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [colors]="chartColors"
+          [type]="lineChartType"
+        ></canvas>
       </div>
 
       <ng-template #ghost_content>

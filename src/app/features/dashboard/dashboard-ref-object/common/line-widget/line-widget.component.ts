@@ -1,5 +1,13 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, inject, OnInit, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LINE_CHART_OPTION } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -14,6 +22,8 @@ import {
   BehaviorSubject,
   catchError,
   combineLatest,
+  debounce,
+  debounceTime,
   distinctUntilChanged,
   filter,
   map,
@@ -71,7 +81,7 @@ export interface WidgetLineOptions {
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
-  @ViewChild(BaseChartDirective) chart?: BaseChartDirective;
+  @ViewChild('canvasChart', { static: false }) chart?: ElementRef;
 
   public lineChartType: ChartType = 'line';
   public lineChartData: ChartConfiguration['data'];
@@ -82,6 +92,7 @@ export class LineWidgetComponent implements OnInit {
   });
 
   loading$ = new BehaviorSubject<boolean>(true);
+
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetLineData>(null);
 
@@ -122,6 +133,8 @@ export class LineWidgetComponent implements OnInit {
     this.init();
   }
 
+  chartColors = [];
+
   init(): void {
     this.data$
       .pipe(
@@ -133,6 +146,8 @@ export class LineWidgetComponent implements OnInit {
             datasets: [
               {
                 fill: true,
+                // borderColor: "#657373",
+                // backgroundColor: "rgba(101, 115, 115, 0.25)",
                 borderColor: this.meta.borderColor,
                 backgroundColor: this.meta.backgroundColor,
                 data: data.data,
@@ -143,7 +158,7 @@ export class LineWidgetComponent implements OnInit {
       )
       .subscribe((chartData) => {
         this.lineChartData = chartData;
-        this.chart?.update();
+        // this.chart?.update();
       });
 
     combineLatest([this.unitId$, this.options$])
@@ -217,10 +232,17 @@ export class LineWidgetComponent implements OnInit {
       map((difference) => {
         const base = ['line-widget-difference-value'];
 
+        const upClass =
+          this.meta.differenceDirection !== 'down' ? ['positive', 'trend-up'] : ['negative', 'trend-up'];
+        const downClass =
+          this.meta.differenceDirection === 'down' ? ['positive', 'trend-down'] : ['negative', 'trend-down'];
+
         if (difference && difference > 0) {
-          base.push('positive');
+          base.push(...upClass);
         } else if (difference && difference < 0) {
-          base.push('negative');
+          base.push(...downClass);
+        } else {
+          base.push('arrow-neutral');
         }
 
         return base;
