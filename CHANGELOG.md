@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.58.2] - 2025-04-11
+### Fixed
+- fix: Changing tenant does not cause refresh [WEB-1463]
+ 
 ## [3.58.1] - 2025-04-10
 ### Fixed
 - fix: workflow: stepper titles font [WEB-100]
