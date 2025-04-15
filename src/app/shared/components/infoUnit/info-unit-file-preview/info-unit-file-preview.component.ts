@@ -26,19 +26,23 @@ export class InfoUnitFilePreviewComponent {
   @Input() navigation = true;
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
-    this.isContentTypeXML = false;
     this._informationUnit = informationUnit;
     if (informationUnit) {
       this.isLoading = false;
     }
     if (informationUnit?.fileData?.id) {
       if (informationUnit?.fileData?.contentType === 'text/xml') {
-        this.isContentTypeXML = true;
         this.documentGraphqlService
           .getXMDocument(informationUnit?.fileData?.id)
           .pipe(untilDestroyed(this))
-          .subscribe((res) => {
-            this.fileXML = res;
+          .subscribe({
+            next: (value) => {
+              this.isContentTypeXML = true;
+              this.fileXML = value;
+            },
+            error: () => {
+              this.isContentTypeXML = true;
+            },
           });
       } else {
         this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
