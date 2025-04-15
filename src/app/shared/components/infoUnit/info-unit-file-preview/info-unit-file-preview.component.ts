@@ -21,6 +21,8 @@ export class InfoUnitFilePreviewComponent {
 
   _informationUnit: InformationUnit;
 
+  isContentTypeXML: boolean;
+
   @Input() navigation = true;
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
@@ -33,8 +35,14 @@ export class InfoUnitFilePreviewComponent {
         this.documentGraphqlService
           .getXMDocument(informationUnit?.fileData?.id)
           .pipe(untilDestroyed(this))
-          .subscribe((res) => {
-            this.fileXML = res;
+          .subscribe({
+            next: (value) => {
+              this.isContentTypeXML = true;
+              this.fileXML = value;
+            },
+            error: () => {
+              this.isContentTypeXML = true;
+            },
           });
       } else {
         this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {

@@ -5,7 +5,7 @@
     }}</span>
     {{ informationUnit?.created | localizedDate }}
   </h3>
-  @if (fileXML) {
+  @if (isContentTypeXML) {
     <button mat-icon-button color="primary" (click)="downloadXML()">
       <i class="mi-download"></i>
     </button>
@@ -31,7 +31,17 @@
 </div>
 
 @if (fileXML) {
-  <do-file-xml-preview [fileXML]="fileXML" [category]="_informationUnit.category"></do-file-xml-preview>
-} @else {
+  <do-file-xml-preview [fileXML]="fileXML"></do-file-xml-preview>
+}
+@if (previewFileUrl) {
   <do-file-preview [url]="previewFileUrl"></do-file-preview>
+}
+
+<!-- when load is failed-->
+@if (isContentTypeXML && !fileXML) {
+  <div class="empty-file-view">
+    <img ngSrc="assets/images/workflow/files.png" alt="empty-file" width="254" height="248" />
+    <h1 translate>views.xmlDocument.emptyTitle</h1>
+    <p translate>views.xmlDocument.emptyDescription</p>
+  </div>
 }

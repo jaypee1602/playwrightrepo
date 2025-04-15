@@ -407,6 +407,9 @@ finances, and accounting straight away.`,
       invoiceNote: 'Invoice Note',
       prepaidAmount: 'Prepaid Amount',
       exemption: 'VAT exemption',
+      emptyTitle: 'E-Invoice Cannot Be Displayed',
+      emptyDescription:
+        'This e-invoice could not be processed and displayed. Please check the file for any issues.',
     },
     permissions: {
       general: 'General',
