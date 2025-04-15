@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## unreleased
+### Added
+feat - Workflow: Display XML-only E-Invoices [WEB-1038]
+
 ## [3.58.1] - 2025-04-10
 ### Fixed
 - fix: workflow: stepper titles font [WEB-100]
