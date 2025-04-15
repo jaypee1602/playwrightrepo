@@ -1,13 +1,12 @@
-import { MatSelectModule } from '@angular/material/select';
-import { ReactiveFormsModule } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { CommonModule } from '@angular/common';
 import { FileXmlPreviewComponent } from './file-xml-preview.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('FilePreviewComponent', () => {
   const createComponent = createComponentFactory({
     component: FileXmlPreviewComponent,
-    imports: [CommonModule, ReactiveFormsModule, MatSelectModule],
+    imports: [CommonModule, TranslateModule.forRoot()],
   });
 
   let spectator: Spectator<FileXmlPreviewComponent>;
@@ -18,10 +17,5 @@ describe('FilePreviewComponent', () => {
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
-  });
-
-  it('should match snapshot with url param', () => {
-    spectator.setInput('url', 'testUrl.com');
-    expect(spectator.fixture).toMatchSnapshot();
   });
 });

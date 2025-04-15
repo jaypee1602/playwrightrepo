@@ -94,7 +94,7 @@
         <th translate class="align-right">views.xmlDocument.ust</th>
         <th translate class="align-right">views.xmlDocument.total</th>
       </tr>
-      @for (item of fileXML.lineItems; track item.name) {
+      @for (item of fileXML?.lineItems; track item.name) {
         <tr>
           <td>{{ item.description }}</td>
           <td>{{ item.quantity }} Stk.</td>
@@ -109,19 +109,19 @@
     <div class="total-info">
       <div class="total-label" translate>views.xmlDocument.netTotal</div>
       <div class="total-value">
-        {{ fileXML.totals.netTotal | localizedCurrency: fileXML?.details.currency }}
+        {{ fileXML?.totals.netTotal | localizedCurrency: fileXML?.details.currency }}
       </div>
       <div class="total-label" translate>views.xmlDocument.ust19</div>
       <div class="total-value">
-        {{ fileXML.totals.tax19PercentTotal | localizedCurrency: fileXML?.details.currency }}
+        {{ fileXML?.totals.tax19PercentTotal | localizedCurrency: fileXML?.details.currency }}
       </div>
       <div class="total-label" translate>views.xmlDocument.ust7</div>
       <div class="total-value">
-        {{ fileXML.totals.tax7PercentTotal | localizedCurrency: fileXML?.details.currency }}
+        {{ fileXML?.totals.tax7PercentTotal | localizedCurrency: fileXML?.details.currency }}
       </div>
       <div class="total-label total-color" translate>views.xmlDocument.total</div>
       <div class="total-value">
-        {{ fileXML.totals.grandTotal | localizedCurrency: fileXML?.details.currency }}
+        {{ fileXML?.totals.grandTotal | localizedCurrency: fileXML?.details.currency }}
       </div>
     </div>
   </div>
@@ -129,7 +129,7 @@
 <section>
   <h1 translate>views.xmlDocument.additionalInfo</h1>
   <div class="xml-container">
-    @for (note of fileXML.notes; let i = $index; track i) {
+    @for (note of fileXML?.notes; let i = $index; track i) {
       <div class="item item-label" translate>
         @if (i === 0) {
           views.xmlDocument.invoiceNote
@@ -141,13 +141,13 @@
     <div class="item item-label" translate>views.xmlDocument.prepaidAmount</div>
     <div class="item item-value">
       {{
-        fileXML.totals.prePaidTotal
-          ? (fileXML.totals.prePaidTotal | localizedCurrency: fileXML?.details.currency)
+        fileXML?.totals.prePaidTotal
+          ? (fileXML?.totals.prePaidTotal | localizedCurrency: fileXML?.details.currency)
           : '-'
       }}
     </div>
 
-    @for (note of fileXML.taxExemptionNotes; let i = $index; track i) {
+    @for (note of fileXML?.taxExemptionNotes; let i = $index; track i) {
       <div class="item item-label" translate>
         @if (i === 0) {
           views.xmlDocument.exemption
