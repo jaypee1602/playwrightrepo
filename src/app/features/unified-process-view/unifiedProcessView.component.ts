@@ -66,7 +66,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   selectedInfoUnit: InformationUnit;
 
-  showGrid = false;
+  showGrid = true;
 
   isPartnerNameExist = false;
 

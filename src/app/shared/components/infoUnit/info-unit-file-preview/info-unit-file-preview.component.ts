@@ -30,9 +30,12 @@ export class InfoUnitFilePreviewComponent {
     }
     if (informationUnit?.fileData?.id) {
       if (informationUnit?.fileData?.contentType === 'text/xml') {
-        this.documentGraphqlService.getXMDocument(informationUnit?.fileData?.id).subscribe((res) => {
-          this.fileXML = res;
-        });
+        this.documentGraphqlService
+          .getXMDocument(informationUnit?.fileData?.id)
+          .pipe(untilDestroyed(this))
+          .subscribe((res) => {
+            this.fileXML = res;
+          });
       } else {
         this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
           this.previewFileUrl = url.fileURL;
