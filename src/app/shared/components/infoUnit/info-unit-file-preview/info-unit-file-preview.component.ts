@@ -21,15 +21,19 @@ export class InfoUnitFilePreviewComponent {
 
   _informationUnit: InformationUnit;
 
+  isContentTypeXML: boolean;
+
   @Input() navigation = true;
 
   @Input() set informationUnit(informationUnit: InformationUnit) {
+    this.isContentTypeXML = false;
     this._informationUnit = informationUnit;
     if (informationUnit) {
       this.isLoading = false;
     }
     if (informationUnit?.fileData?.id) {
       if (informationUnit?.fileData?.contentType === 'text/xml') {
+        this.isContentTypeXML = true;
         this.documentGraphqlService
           .getXMDocument(informationUnit?.fileData?.id)
           .pipe(untilDestroyed(this))
