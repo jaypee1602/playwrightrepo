@@ -46,7 +46,7 @@
     </a>
     <a
       [routerLink]="['/', routesList.bankAccounting, routesList.matching, routesList.notMatched]"
-      [queryParams]="{ tActive: 'VALUE_DATE', tDirection: 'desc' }"
+      [queryParams]="{ active: 'VALUE_DATE', direction: 'desc' }"
       class="tasks-item"
       [ngClass]="{ disabled: countedInformationUnits?.paidCount === 0 }"
     >
@@ -91,5 +91,4 @@
       </button>
     </div>
   </div>
-  <hr />
 </div>

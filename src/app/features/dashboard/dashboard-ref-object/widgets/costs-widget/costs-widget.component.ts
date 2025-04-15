@@ -1,0 +1,100 @@
+import { Injector } from '@angular/core';
+import { gql, TypedDocumentNode } from 'apollo-angular';
+import { DateTime } from 'luxon';
+import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import {
+  LineWidgetComponent,
+  WidgetLineData,
+  WidgetLineOptions,
+} from '../../common/line-widget/line-widget.component';
+import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
+
+type CostsWidgeOptions = Record<string, any>;
+type CostsWidgeResult = Record<string, any>;
+
+const query: TypedDocumentNode<CostsWidgeResult, CostsWidgeOptions> = gql`
+  query unitWidgets($unitId: ID!) {
+    unitWidgets(unitId: $unitId) {
+      unitId
+      profitAndLosses {
+        losses {
+          month
+          value
+        }
+      }
+    }
+  }
+`;
+
+const resolveOptions = (options: WidgetLineOptions): GetWidgetDataVariables => {
+  return options;
+};
+
+const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
+  if (!data) {
+    return {
+      total: 0,
+      labels: [],
+      data: [],
+    };
+  }
+
+  const chartData = data.unitWidgets.profitAndLosses.losses.map((i) => i.value);
+  const labels = data.unitWidgets.profitAndLosses.losses.map((i) => i.month);
+
+  const firstLabel = data.unitWidgets.profitAndLosses.losses[0].month;
+
+  const monthCount = data.unitWidgets.profitAndLosses.losses.length;
+  const lastMonth = data.unitWidgets.profitAndLosses.losses[Math.max(0, monthCount - 1)];
+  const lastMonthBefore = data.unitWidgets.profitAndLosses.losses[Math.max(0, monthCount - 2)];
+
+  let growthRate = (100 / lastMonthBefore.value) * lastMonth.value;
+  if (lastMonthBefore.value === 0 && lastMonth.value > 0) growthRate = 100;
+  if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
+  if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
+
+  // const total = chartData.reduce((curr, v) => curr + v, 0);
+  const total = chartData[chartData.length - 1];
+
+  const year = DateTime.local().startOf('year').toFormat('yyyy');
+
+  return {
+    total,
+    difference: Math.round(growthRate),
+    labels: labels,
+    data: chartData,
+    xAxis: [[`months.${firstLabel}`, year], 'views.dashBoard.today'],
+  };
+};
+
+export class CostsWidgetFactory {
+  meta(): WidgetMeta {
+    return {
+      title: 'views.dashBoard.costs',
+      total: true,
+      difference: 'views.dashBoard.chartWidget.difference',
+      differenceDirection: 'down',
+      backgroundColor: '#FFCDB3',
+      borderColor: '#FFAC80',
+    };
+  }
+
+  create(): new () => LineWidgetComponent {
+    return LineWidgetComponent;
+  }
+
+  injector(parent: Injector, unitId: number) {
+    return Injector.create({
+      providers: [
+        { provide: META, useValue: this.meta() },
+        { provide: UNIT_ID, useValue: unitId },
+        { provide: QUERY, useValue: query },
+        { provide: RESOLVE_OPTIONS, useValue: resolveOptions },
+        { provide: RESOLVE_DATA, useValue: resolveData },
+        // this is required to get the data from the service until the costs, costs, sales-volume api is ready
+        { provide: GET_DATA, useValue: null },
+      ],
+      parent,
+    });
+  }
+}

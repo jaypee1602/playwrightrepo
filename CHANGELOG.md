@@ -14,6 +14,34 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.58.1] - 2025-04-10
+### Fixed
+- fix: workflow: stepper titles font [WEB-100]
+- FE - Refreshing Unit Dashboard resets active tab to “General” [WEB-1456]
+- FE - Dashboard: Improve performance arrow colors of widget graphs [WEB-1458]
+- FE - Dashboard: Sorting and removing does not work [WEB-1452]
+
+
+## [3.58.0] - 2025-04-10
+### Added
+- workflow: Simplify Partner Step in Workflow by Collapsing Less Important Fields [WEB-1326]
+- feat: booking review modal: display percentage of Eigene input tax [WEB-31]
+- Matching: Make Table Paginators Sticky [WEB-1321]
+- Account Sheet UI/UX [WEB-1412] [WEB-1416]
+- Matching: introduce a column "paid with" on matching page [WEB-1246]
+- Unit Dashboard: Implement updated widgets [WEB-1445]
+- Auto-Matching: Show and sort by confidence [WEB-1280]
+- Partner: Users need to be able to edit the default booking account for debitors and creditors [WEB-1284]
+
+### Fixed
+- Booking Review: Unable to Edit Total Amount for 'Already Paid' Payment Instances [WEB-1192]
+- Matching: Clicking on 'Unallocated revenue' causes empty transactions table [WEB-1427]
+- Workflow: Missing Default Empty Position on Step 3 for Incoming Invoices and Contracts [WEB-1442]
+- Payments: the list on payment page doesnt update some times [WEB-1418]
+- Configure es lint to throw errors for important rules [WEB-1429]
+- workflow: 'Leistung bestätigen' tooltip has no popup [WEB-1451]
+
+
 ## [3.57.0] - 2025-03-31
 ### Added
 - feat:  Workflow: Pre-fill Default Booking Account for Selected Partner in Workflow (Step 3) [WEB-1317]
