@@ -6,7 +6,7 @@ import {
   EN_INVOICE_FROM_DOCUMENT,
   UPDATE_DOCUMENT,
 } from '@app/shared/grapql/graphql-queries';
-import { DocumentInterface, UpdateDocumentInput } from '@app/shared/grapql/graphql-types';
+import { DocumentInterface, EN16931Invoice, UpdateDocumentInput } from '@app/shared/grapql/graphql-types';
 import type { MutationResult } from 'apollo-angular/types';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -38,16 +38,16 @@ export class DocumentGraphqlService {
     });
   }
 
-  getXMDocument(documentId: number): Observable<DocumentInterface> {
+  getXMDocument(documentId: number): Observable<EN16931Invoice> {
     return this.apollo
       .watchQuery<{
-        document: DocumentInterface;
+        en16931InvoiceDataFromDocument: EN16931Invoice;
       }>({
         query: EN_INVOICE_FROM_DOCUMENT,
         variables: {
           documentId,
         },
       })
-      .valueChanges.pipe(map((result) => result.data.document));
+      .valueChanges.pipe(map((result) => result.data.en16931InvoiceDataFromDocument));
   }
 }

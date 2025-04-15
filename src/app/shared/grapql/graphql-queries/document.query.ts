@@ -18,18 +18,62 @@ export const EN_INVOICE_FROM_DOCUMENT = gql`
     en16931InvoiceDataFromDocument(documentId: $documentId) {
       seller {
         companyName
+        personName
+        phone1
+        phone2
+        email
+        ustId1
+        ustId2
+        taxNumber
+        address {
+          street
+          postalCode
+          city
+        }
       }
       buyer {
         companyName
+        personName
+        phone1
+        phone2
+        email
+        ustId1
+        ustId2
+        taxNumber
+        address {
+          street
+          postalCode
+          city
+        }
       }
       details {
         invoiceNumber
+        invoiceDate
+        deliveryDate
+        dueDate
+        currency
       }
       lineItems {
         name
+        description
+        quantity
+        netUnitPrice
+        taxRate
+        taxTotalAmount
+      }
+      totals {
+        netTotal
+        tax19PercentTotal
+        tax7PercentTotal
+        grandTotal
+        prePaidTotal
       }
       notes
-      taxExemptionNotes
+      taxExemptionNotes {
+        productName
+        taxExemptionReason
+        taxExemptionCode
+      }
     }
   }
 `;

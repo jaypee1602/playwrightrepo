@@ -5,6 +5,11 @@
     }}</span>
     {{ informationUnit?.created | localizedDate }}
   </h3>
+  @if (fileXML) {
+    <button mat-icon-button color="primary" (click)="downloadXML()">
+      <i class="mi-download"></i>
+    </button>
+  }
   <div class="nav-controls">
     <button
       mat-icon-button
@@ -25,6 +30,8 @@
   </div>
 </div>
 
-<!--<do-file-preview [url]="previewFileUrl"></do-file-preview>-->
-
-<do-file-xml-preview></do-file-xml-preview>
+@if (fileXML) {
+  <do-file-xml-preview [fileXML]="fileXML" [category]="_informationUnit.category"></do-file-xml-preview>
+} @else {
+  <do-file-preview [url]="previewFileUrl"></do-file-preview>
+}

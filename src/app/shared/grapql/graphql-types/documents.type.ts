@@ -65,13 +65,21 @@ export interface EN16931Invoice {
   lineItems: EN16931InvoiceLineItem[];
   totals: EN16931InvoiceTotals;
   notes: string[];
-  taxExemptionNotes: string[];
+  taxExemptionNotes: EN16931TaxExemptionNotes[];
 }
+
+export interface EN16931TaxExemptionNotes {
+  productName: string;
+  taxExemptionReason: string;
+  taxExemptionCode: string;
+}
+
 export interface EN16931InvoiceTotals {
   netTotal: number;
   tax19PercentTotal: number;
   tax7PercentTotal: number;
   grandTotal: number;
+  prePaidTotal: number;
 }
 
 export interface EN16931InvoiceLineItem {

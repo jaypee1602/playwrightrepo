@@ -4,6 +4,9 @@ import { InfoUnitService } from '@app/shared/services/local';
 import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DocumentGraphqlService } from '@app/shared/services/graphql';
+import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
+import { GeneralApiService } from '@app/shared/services/api';
+import { saveAs } from 'file-saver';
 
 @UntilDestroy()
 @Component({
@@ -14,6 +17,8 @@ import { DocumentGraphqlService } from '@app/shared/services/graphql';
 export class InfoUnitFilePreviewComponent {
   previewFileUrl: string;
 
+  fileXML: EN16931Invoice;
+
   _informationUnit: InformationUnit;
 
   @Input() navigation = true;
@@ -23,11 +28,10 @@ export class InfoUnitFilePreviewComponent {
     if (informationUnit) {
       this.isLoading = false;
     }
-    console.warn(informationUnit?.fileData?.contentType);
     if (informationUnit?.fileData?.id) {
       if (informationUnit?.fileData?.contentType === 'text/xml') {
         this.documentGraphqlService.getXMDocument(informationUnit?.fileData?.id).subscribe((res) => {
-          console.warn(res);
+          this.fileXML = res;
         });
       } else {
         this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
@@ -67,6 +71,7 @@ export class InfoUnitFilePreviewComponent {
     private infoUnitService: InfoUnitService,
     private infoUnitFacadeService: InfoUnitFacadeService,
     private documentGraphqlService: DocumentGraphqlService,
+    private generalApiService: GeneralApiService,
   ) {
     this.infoUnitFacadeService
       .getInfoUnitsPagination()
@@ -85,5 +90,12 @@ export class InfoUnitFilePreviewComponent {
 
   public disablePrevButton() {
     return !this.paginationData.isHasPreviousPage && this.isFirstElementSelected;
+  }
+
+  downloadXML() {
+    this.generalApiService.getFilePreviewUrl(this._informationUnit.fileData.id).subscribe((data) => {
+      const thefile = new Blob([data.fileURL]);
+      saveAs(thefile, this._informationUnit.fileData.originalFileName);
+    });
   }
 }
