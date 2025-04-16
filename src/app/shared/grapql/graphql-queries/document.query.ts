@@ -30,6 +30,10 @@ export const EN_INVOICE_FROM_DOCUMENT = gql`
           postalCode
           city
         }
+        bankDetails {
+          name
+          iban
+        }
       }
       buyer {
         companyName
