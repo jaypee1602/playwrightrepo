@@ -16,14 +16,14 @@
   <tealui-button-group>
     <tealui-button
       ghost="true"
-      size="medium"
+      size="large"
       icon="matChevronLeft"
       (click)="isLoading = true; previous.emit()"
       [disabled]="disablePrevButton() || isLoading"
     />
     <tealui-button
       ghost="true"
-      size="medium"
+      size="large"
       icon="matChevronRight"
       (click)="isLoading = true; next.emit()"
       [disabled]="disableNextButton() || isLoading"
