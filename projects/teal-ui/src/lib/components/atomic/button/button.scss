@@ -20,8 +20,7 @@ $large-button-factor: 1.25;
     }
 
     &.selected {
-      color: colors.$teal-grey-200;
-      fill: colors.$teal-grey-200;
+      background-color: colors.$teal-grey-200;
     }
 
     &:active {
