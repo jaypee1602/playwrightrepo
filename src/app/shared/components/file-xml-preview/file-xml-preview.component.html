@@ -36,10 +36,12 @@
     <div class="item item-value">{{ fileXML?.seller?.taxNumber || '-' }}</div>
 
     <div class="item item-label" translate>views.xmlDocument.bankDetails</div>
-    <div class="item item-value">-</div>
+    <div class="item item-value">
+      {{ fileXML?.seller?.bankDetails?.bic }} - {{ fileXML?.seller?.bankDetails?.iban }}
+    </div>
 
     <div class="item item-label" translate>views.xmlDocument.accountHolder</div>
-    <div class="item item-value">-</div>
+    <div class="item item-value">{{ fileXML?.seller?.bankDetails?.name || '-' }}</div>
   </div>
 </section>
 
