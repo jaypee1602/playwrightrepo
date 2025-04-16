@@ -74,7 +74,6 @@
       font-weight: 400 !important;
       line-height: 20px;
       letter-spacing: 0.1px;
-      margin: 0 8px;
 
       .align-right {
         text-align: right;
@@ -84,6 +83,9 @@
         font-weight: 400 !important;
         border-bottom: 1px solid #d2d9d9;
         padding: 14px 0;
+      }
+      th:nth-child(4) {
+        min-width: 50px;
       }
       td {
         color: #022624;
