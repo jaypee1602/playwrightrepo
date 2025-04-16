@@ -19,6 +19,11 @@ $large-button-factor: 1.25;
       outline: 1px solid $hover;
     }
 
+    &.selected {
+      color: colors.$teal-grey-200;
+      fill: colors.$teal-grey-200;
+    }
+
     &:active {
       color: $active;
       fill: $active;
@@ -115,7 +120,7 @@ $large-button-factor: 1.25;
   }
 }
 
-.tealui-button {
+:host {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -133,10 +138,14 @@ $large-button-factor: 1.25;
   text-align: center;
   text-decoration: none !important;
 
+  white-space: nowrap;
+
   &.disabled,
   &:disabled,
-  [disabled] {
+  [disabled],
+  [disabled="true"] {
     cursor: not-allowed;
+    pointer-events: none;
     opacity: 1;
   }
 

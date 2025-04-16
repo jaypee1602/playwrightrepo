@@ -4,7 +4,7 @@
     size="medium"
     icon="matKeyboardDoubleArrowLeft"
     [disabled]="!canBackward"
-    (onClick)="fastbackward()"
+    (click)="fastbackward()"
     [tooltip]="'views.accountSheets.navigator.fastbackward' | translate"
   />
   <tealui-button
@@ -12,7 +12,7 @@
     size="medium"
     icon="matKeyboardArrowLeft"
     [disabled]="!canBackward"
-    (onClick)="backward()"
+    (click)="backward()"
     [tooltip]="'views.accountSheets.navigator.backward' | translate"
   />
   <tealui-button
@@ -20,7 +20,7 @@
     size="medium"
     icon="matKeyboardArrowRight"
     [disabled]="!canForward"
-    (onClick)="forward()"
+    (click)="forward()"
     [tooltip]="'views.accountSheets.navigator.forward' | translate"
   />
   <tealui-button
@@ -28,7 +28,7 @@
     size="medium"
     icon="matKeyboardDoubleArrowRight"
     [disabled]="!canForward"
-    (onClick)="fastforward()"
+    (click)="fastforward()"
     [tooltip]="'views.accountSheets.navigator.fastforward' | translate"
   />
 </tealui-button-group>

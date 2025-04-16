@@ -54,7 +54,7 @@
       size="medium"
       icon="matChevronLeft"
       [disabled]="!(canPreviousPage$ | async)"
-      (onClick)="previousPage()"
+      (click)="previousPage()"
     />
     <tealui-button
       color="primary"
@@ -62,7 +62,7 @@
       size="medium"
       icon="matChevronRight"
       [disabled]="!(canNextPage$ | async)"
-      (onClick)="nextPage()"
+      (click)="nextPage()"
     />
   </tealui-button-group>
 </ng-container>
