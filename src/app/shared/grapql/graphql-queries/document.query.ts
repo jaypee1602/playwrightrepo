@@ -33,6 +33,7 @@ export const EN_INVOICE_FROM_DOCUMENT = gql`
         bankDetails {
           name
           iban
+          bic
         }
       }
       buyer {
