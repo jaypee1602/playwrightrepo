@@ -60,6 +60,7 @@ export const EN_INVOICE_FROM_DOCUMENT = gql`
         netUnitPrice
         taxRate
         taxTotalAmount
+        netTotalAmount
       }
       totals {
         netTotal
