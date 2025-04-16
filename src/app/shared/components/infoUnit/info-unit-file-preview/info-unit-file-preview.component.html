@@ -3,31 +3,32 @@
     <span [title]="informationUnit?.fileData?.originalFileName">{{
       informationUnit?.fileData?.originalFileName
     }}</span>
-    {{ informationUnit?.created | localizedDate }}
+    <span>
+      {{ informationUnit?.created | localizedDate }}
+    </span>
   </h3>
   @if (isContentTypeXML) {
-    <button mat-icon-button color="primary" (click)="downloadXML()">
-      <i class="mi-download"></i>
-    </button>
+    <tealui-button ghost="true" size="medium" (click)="downloadXML()"
+      ><i class="mi-download"></i
+    ></tealui-button>
   }
-  <div class="nav-controls">
-    <button
-      mat-icon-button
-      color="primary"
+
+  <tealui-button-group>
+    <tealui-button
+      ghost="true"
+      size="medium"
+      icon="matChevronLeft"
       (click)="isLoading = true; previous.emit()"
       [disabled]="disablePrevButton() || isLoading"
-    >
-      <i class="mi-chevron-left"></i>
-    </button>
-    <button
-      mat-icon-button
-      color="primary"
+    />
+    <tealui-button
+      ghost="true"
+      size="medium"
+      icon="matChevronRight"
       (click)="isLoading = true; next.emit()"
       [disabled]="disableNextButton() || isLoading"
-    >
-      <i class="mi-chevron-right"></i>
-    </button>
-  </div>
+    />
+  </tealui-button-group>
 </div>
 
 @if (fileXML) {
