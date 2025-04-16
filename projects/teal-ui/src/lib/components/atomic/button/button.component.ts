@@ -73,7 +73,13 @@ export type ButtonProps = VariantProps<typeof button>;
 @Component({
   standalone: true,
   selector: 'tealui-button',
-  templateUrl: 'button.component.html',
+  template: `
+    <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
+    <span #ref class="content">
+      <ng-content></ng-content>
+    </span>
+    <ng-icon *ngIf="!!trailingIcon" class="icon trailing-icon" [name]="trailingIcon" />
+  `,
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
   viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons, ...heroOutlineIcons, ...heroSolidIcons, ...bootstrapIcons })],
