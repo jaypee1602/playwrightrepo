@@ -96,7 +96,7 @@
       </tr>
       @for (item of fileXML?.lineItems; track item.name) {
         <tr>
-          <td>{{ item.description }}</td>
+          <td>{{ item.name }}</td>
           <td>{{ item.quantity }} Stk.</td>
           <td class="align-right">{{ item.netUnitPrice | localizedCurrency: fileXML?.details.currency }}</td>
           <td class="align-right">{{ item.taxRate }} %</td>
