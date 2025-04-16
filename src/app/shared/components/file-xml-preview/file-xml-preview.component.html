@@ -101,7 +101,7 @@
           <td class="align-right">{{ item.netUnitPrice | localizedCurrency: fileXML?.details.currency }}</td>
           <td class="align-right">{{ item.taxRate }} %</td>
           <td class="align-right">
-            {{ item.taxTotalAmount | localizedCurrency: fileXML?.details.currency }}
+            {{ item.netTotalAmount | localizedCurrency: fileXML?.details.currency }}
           </td>
         </tr>
       }
