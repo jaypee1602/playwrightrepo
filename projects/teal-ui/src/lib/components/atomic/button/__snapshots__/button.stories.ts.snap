@@ -60,12 +60,17 @@ exports[`Atomic/Button IconOnly smoke-test 1`] = `
                  type="button"
                  class="medium primary tealui-button icon-only"
   >
-    <ng-icon class="icon leading-icon">
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
+      <svg viewbox="0 0 24 24"
+           fill="none"
+           xmlns="http://www.w3.org/2000/svg"
       >
-        <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
+        <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
+              fill="currentColor"
+        >
         </path>
       </svg>
     </ng-icon>
@@ -81,7 +86,10 @@ exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
                  type="button"
                  class="ghost medium primary tealui-button icon-only"
   >
-    <ng-icon class="icon leading-icon">
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -128,7 +136,10 @@ exports[`Atomic/Button Round smoke-test 1`] = `
                  type="button"
                  class="medium primary round tealui-button icon-only"
   >
-    <ng-icon class="icon leading-icon">
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -188,7 +199,10 @@ exports[`Atomic/Button WithBothIcons smoke-test 1`] = `
                  type="button"
                  class="medium primary tealui-button"
   >
-    <ng-icon class="icon leading-icon">
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -200,7 +214,10 @@ exports[`Atomic/Button WithBothIcons smoke-test 1`] = `
     <span class="content">
       Test
     </span>
-    <ng-icon class="icon trailing-icon">
+    <ng-icon role="img"
+             class="icon trailing-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -219,7 +236,10 @@ exports[`Atomic/Button WithIcon smoke-test 1`] = `
                  type="button"
                  class="medium primary tealui-button"
   >
-    <ng-icon class="icon leading-icon">
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -244,7 +264,10 @@ exports[`Atomic/Button WithTrailingIcon smoke-test 1`] = `
     <span class="content">
       Test
     </span>
-    <ng-icon class="icon trailing-icon">
+    <ng-icon role="img"
+             class="icon trailing-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"

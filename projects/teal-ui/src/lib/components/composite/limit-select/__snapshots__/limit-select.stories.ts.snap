@@ -17,8 +17,10 @@ exports[`Composite/Limit Select Limit smoke-test 1`] = `
         >
           20
         </div>
-        <ng-icon name="matKeyboardArrowDown"
+        <ng-icon role="img"
+                 name="matKeyboardArrowDown"
                  class="icon"
+                 aria-hidden="true"
         >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"

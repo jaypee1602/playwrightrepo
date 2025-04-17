@@ -10,7 +10,10 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -29,7 +32,10 @@ exports[`Atomic/Button Group BorderedIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -55,7 +61,10 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -76,7 +85,10 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -97,7 +109,10 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    aria-disabled="true"
                    class="disabled ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -118,7 +133,10 @@ exports[`Atomic/Button Group ExtendedIconNavigation smoke-test 1`] = `
                    aria-disabled="true"
                    class="disabled ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -146,7 +164,10 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost large primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -165,7 +186,10 @@ exports[`Atomic/Button Group LargeIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost large primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -191,7 +215,10 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -210,7 +237,10 @@ exports[`Atomic/Button Group SimpleIconNavigation smoke-test 1`] = `
                    type="button"
                    class="ghost medium primary tealui-button icon-only"
     >
-      <ng-icon class="icon leading-icon">
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
