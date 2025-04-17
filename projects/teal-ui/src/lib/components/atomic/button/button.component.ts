@@ -11,14 +11,9 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
-
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
-import * as outlineIcons from '@ng-icons/material-icons/outline';
-import * as heroOutlineIcons from '@ng-icons/heroicons/outline';
-import * as heroSolidIcons from '@ng-icons/heroicons/solid';
-import * as bootstrapIcons from '@ng-icons/bootstrap-icons';
+import { provideIcons } from '../../../common/provide-icons';
 
 const button = cva(['tealui-button'], {
   variants: {
@@ -82,7 +77,9 @@ export type ButtonProps = VariantProps<typeof button>;
   `,
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
-  viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons, ...heroOutlineIcons, ...heroSolidIcons, ...bootstrapIcons })],
+  viewProviders: [
+    provideIcons()
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'button',
@@ -164,6 +161,11 @@ export class TealUIButtonComponent {
    * Button icon leading
    * Name of the icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered
    * Use the icon name from the icon library (https://ng-icons.github.io/ng-icons/#/browse-icons)
+   * These icon libraries are supported:
+   * - Bootstrap
+   * - Heroicons (baseline, solid)
+   * - Material (baseline, outline)
+   * - Mono
    * @optional
    */
   @Input()
