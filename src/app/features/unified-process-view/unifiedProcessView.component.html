@@ -75,7 +75,13 @@
         <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
         <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
         <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
-        <do-button class="delete-info-units-btn" type="delete" (click)="deleteInfoUnits([selectedInfoUnit])">
+        <do-button
+          class="delete-info-units-btn"
+          type="delete"
+          [tooltip]="'actions.deleteDocumentReason' | translate"
+          [disabled]="infoUnitStatusNumber[selectedInfoUnit.status] > infoUnitStatusNumber.ASCERTAINED_OCR"
+          (click)="deleteInfoUnits([selectedInfoUnit])"
+        >
         </do-button>
       </div>
     </div>

@@ -100,6 +100,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public infoUnitLoadingState$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
 
+  protected readonly infoUnitStatusNumber = InfoUnitStatusNumber;
+
   infoUnitRequestsLoadings$ = [
     this.infoUnitFacadeService.getInfoUnitIsUpdating(),
     this.journalEntryService.isLoadingJournalEntries$,
