@@ -17,6 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## unreleased
 ### Added
 feat - Workflow: Display XML-only E-Invoices [WEB-1038]
+feat - Setup tailwind
 
 ## [3.58.1] - 2025-04-10
 ### Fixed
