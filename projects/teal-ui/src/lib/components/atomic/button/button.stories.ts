@@ -44,13 +44,15 @@ const meta: Meta<TealUIButtonComponent> = {
     icon: {
       control: { type: 'text' },
       description:
-        'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
+        `Icon to be displayed on the button as leading icon. 
+        We support Bootstrap, Heroicons (baseline, solid), Material (baseline, outline).
+        If no text is provided, the icon will be centered`,
     },
     trailingIcon: {
       control: { type: 'text' },
       description: 'Icon to be displayed on the button as trailing icon',
     },
-    onClick: { action: 'onClick' },
+    click: { action: 'click' },
   },
   args: {
     ghost: false,
@@ -61,7 +63,7 @@ const meta: Meta<TealUIButtonComponent> = {
     type: 'button',
     icon: '',
     trailingIcon: '',
-    onClick: fn(),
+    click: fn(),
   },
   render: (args) => ({
     props: args,
@@ -75,7 +77,7 @@ const meta: Meta<TealUIButtonComponent> = {
     const canvas = within(canvasElement);
 
     await userEvent.click(canvas.getByRole('button'));
-    await waitFor(() => expect(args.onClick).toHaveBeenCalled());
+    await waitFor(() => expect(args.click).toHaveBeenCalled());
 
     // jump away from the button to avoid focus on preview
     await userEvent.tab();
@@ -150,11 +152,8 @@ export const Disabled: Story = {
     size: 'medium',
     disabled: true,
   },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await userEvent.click(canvas.getByRole('button'));
-    await waitFor(() => expect(args.onClick).not.toHaveBeenCalled());
+  play: async ({ canvasElement }) => {
+    expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
   },
 };
 

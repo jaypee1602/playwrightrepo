@@ -6,6 +6,7 @@ import {
   EventEmitter,
   Host,
   HostBinding,
+  HostListener,
   Input,
   Output,
   ViewChild,
@@ -15,12 +16,19 @@ import { cva, VariantProps } from 'class-variance-authority';
 
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import * as outlineIcons from '@ng-icons/material-icons/outline';
+import * as heroOutlineIcons from '@ng-icons/heroicons/outline';
+import * as heroSolidIcons from '@ng-icons/heroicons/solid';
+import * as bootstrapIcons from '@ng-icons/bootstrap-icons';
 
 const button = cva(['tealui-button'], {
   variants: {
     active: {
       false: null,
       true: ['active'],
+    },
+    selected: {
+      false: null,
+      true: ['selected'],
     },
     color: {
       primary: ['primary'],
@@ -38,7 +46,7 @@ const button = cva(['tealui-button'], {
     },
     disabled: {
       false: null,
-      true: [],
+      true: ["disabled"],
     },
     ghost: {
       false: null,
@@ -48,6 +56,10 @@ const button = cva(['tealui-button'], {
       false: null,
       true: ['round'],
     },
+    iconOnly: {
+      true: ['icon-only'],
+      false: null,
+    }
   },
   defaultVariants: {
     color: 'primary',
@@ -61,11 +73,20 @@ export type ButtonProps = VariantProps<typeof button>;
 @Component({
   standalone: true,
   selector: 'tealui-button',
-  templateUrl: 'button.component.html',
+  template: `
+    <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
+    <span #ref class="content">
+      <ng-content></ng-content>
+    </span>
+    <ng-icon *ngIf="!!trailingIcon" class="icon trailing-icon" [name]="trailingIcon" />
+  `,
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
-  viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons })],
+  viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons, ...heroOutlineIcons, ...heroSolidIcons, ...bootstrapIcons })],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    role: 'button',
+  }
 })
 export class TealUIButtonComponent {
   @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
@@ -90,10 +111,16 @@ export class TealUIButtonComponent {
   tooltip?: string;
 
   /**
-   * The name of the button.
+   * 
    */
   @Input()
   active?: boolean;
+
+  /**
+ * 
+ */
+  @Input()
+  selected?: boolean;
 
   /**
    * Displays the button in a round shape as a circle
@@ -158,12 +185,6 @@ export class TealUIButtonComponent {
   @Input()
   class?: string;
 
-  /**
-   * Emits when the button is clicked.
-   */
-  @Output()
-  onClick = new EventEmitter<Event>();
-
   get iconOnly(): boolean {
     return (
       (this.content?.nativeElement?.innerText ?? '').trim() === '' &&
@@ -171,20 +192,11 @@ export class TealUIButtonComponent {
     );
   }
 
-  @HostBinding('class')
-  get hostClasses(): string {
-    // if the content is empty, the button is icon only and should have a different style
-    if (this.iconOnly) {
-      return 'icon-only';
-    }
-
-    return '';
-  }
-
   /**
    * Gets the classes for the button.
    */
-  get classes(): string[] {
+  @HostBinding('class')
+  get classes(): string {
     return [
       this.class ?? '',
       button({
@@ -194,33 +206,47 @@ export class TealUIButtonComponent {
         size: this.size,
         disabled: this.disabled,
         active: this.active,
+        selected: this.selected,
+        iconOnly: this.iconOnly
       }),
-    ];
+    ].join(' ');
   }
 
-  /**
-   * Returns the disabled attribute value if the button is disabled.
-   * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
-   */
-  protected get _disabledAria() {
+
+  @HostBinding('attr.aria-label')
+  get ariaLabel() {
+    return this.tooltip ?? this.name;
+  }
+
+  @HostBinding('attr.name')
+  get attrName() {
+    return this.name;
+  }
+
+  @HostBinding('attr.active')
+  get attrActive() {
+    return this.active;
+  }
+
+  @HostBinding('attr.type')
+  get attrType() {
+    return this.type;
+  }
+
+  @HostBinding('attr.disabled')
+  get attrDisabled() {
+    return this.disabled ? true : null;
+  }
+
+  @HostBinding('attr.aria-disabled')
+  get attrAriaDisabled() {
     return this.disabled ? true : null;
   }
 
   /**
-   * Returns the disabled attribute value if the button is disabled.
-   * @returns {boolean} `true` if the button is disabled; otherwise, `null`.
+   * Emits when the button is clicked.
    */
-  protected get _disabledAttribute() {
-    return this.disabled ? true : null;
-  }
+  @Output()
+  click = new EventEmitter<Event>();
 
-  /**
-   * Handles the click event
-   * @param event {Event} The click event
-   */
-  protected handleClick(event: Event): void {
-    if (this.disabled !== true) {
-      this.onClick.emit(event);
-    }
-  }
 }
