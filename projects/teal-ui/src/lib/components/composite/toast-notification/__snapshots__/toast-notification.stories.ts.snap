@@ -4,7 +4,10 @@ exports[`Composite/Toast Error smoke-test 1`] = `
 <storybook-root>
   <tealui-toast class="toast toast-error">
     <div class="toast-header">
-      <ng-icon class="toast-icon">
+      <ng-icon role="img"
+               class="toast-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -22,7 +25,10 @@ exports[`Composite/Toast Error smoke-test 1`] = `
                      class="close-button ghost medium primary tealui-button icon-only"
                      type="button"
       >
-        <ng-icon class="icon leading-icon">
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"
@@ -46,7 +52,10 @@ exports[`Composite/Toast Info smoke-test 1`] = `
 <storybook-root>
   <tealui-toast class="toast toast-info">
     <div class="toast-header">
-      <ng-icon class="toast-icon">
+      <ng-icon role="img"
+               class="toast-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -64,7 +73,10 @@ exports[`Composite/Toast Info smoke-test 1`] = `
                      class="close-button ghost medium primary tealui-button icon-only"
                      type="button"
       >
-        <ng-icon class="icon leading-icon">
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"
@@ -88,7 +100,10 @@ exports[`Composite/Toast Success smoke-test 1`] = `
 <storybook-root>
   <tealui-toast class="toast toast-success">
     <div class="toast-header">
-      <ng-icon class="toast-icon">
+      <ng-icon role="img"
+               class="toast-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -106,7 +121,10 @@ exports[`Composite/Toast Success smoke-test 1`] = `
                      class="close-button ghost medium primary tealui-button icon-only"
                      type="button"
       >
-        <ng-icon class="icon leading-icon">
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"
@@ -130,7 +148,10 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
 <storybook-root>
   <tealui-toast class="toast toast-warning">
     <div class="toast-header">
-      <ng-icon class="toast-icon">
+      <ng-icon role="img"
+               class="toast-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -148,7 +169,10 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
                      class="close-button ghost medium primary tealui-button icon-only"
                      type="button"
       >
-        <ng-icon class="icon leading-icon">
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"
@@ -172,7 +196,10 @@ exports[`Composite/Toast withAction play-test 1`] = `
 <storybook-root>
   <tealui-toast class="toast toast-success">
     <div class="toast-header">
-      <ng-icon class="toast-icon">
+      <ng-icon role="img"
+               class="toast-icon"
+               aria-hidden="true"
+      >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
              fill="currentColor"
@@ -199,7 +226,10 @@ exports[`Composite/Toast withAction play-test 1`] = `
                      class="close-button ghost medium primary tealui-button icon-only"
                      type="button"
       >
-        <ng-icon class="icon leading-icon">
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"

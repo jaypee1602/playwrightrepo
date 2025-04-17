@@ -45,7 +45,7 @@ const meta: Meta<TealUIButtonComponent> = {
       control: { type: 'text' },
       description:
         `Icon to be displayed on the button as leading icon. 
-        We support Bootstrap, Heroicons (baseline, solid), Material (baseline, outline).
+        These icon libraries are supported: Bootstrap, Heroicons (baseline, solid), Material (baseline, outline) and Mono.
         If no text is provided, the icon will be centered`,
     },
     trailingIcon: {
@@ -169,7 +169,7 @@ export const IconOnly: Story = {
   args: {
     color: 'primary',
     size: 'medium',
-    icon: 'matPlus',
+    icon: 'monoAdd',
   },
   render: (args) => ({
     props: args,

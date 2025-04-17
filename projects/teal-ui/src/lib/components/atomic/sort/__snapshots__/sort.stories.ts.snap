@@ -6,7 +6,10 @@ exports[`Atomic/Sort Default smoke-test 1`] = `
     <div class="tealui-sort">
       Test
       <span class="tealui-sort__icon">
-        <ng-icon class="tealui-sort__arrow">
+        <ng-icon role="img"
+                 aria-hidden="true"
+                 class="tealui-sort__arrow"
+        >
           <svg xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 24 24"
                fill="currentColor"
