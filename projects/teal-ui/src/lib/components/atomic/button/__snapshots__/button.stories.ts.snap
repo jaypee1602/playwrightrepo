@@ -1,10 +1,67 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Atomic/Button Danger smoke-test 1`] = `
+exports[`Atomic/Button Colors smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-flex tw-gap-4">
+    <tealui-button role="button"
+                   color="primary"
+                   size="medium"
+                   type="button"
+                   class="medium primary tealui-button"
+    >
+      <span class="content">
+        Primary
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="secondary"
+                   size="medium"
+                   type="button"
+                   class="medium secondary tealui-button"
+    >
+      <span class="content">
+        Secondary
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="danger"
+                   size="medium"
+                   type="button"
+                   class="danger medium tealui-button"
+    >
+      <span class="content">
+        Danger
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="warning"
+                   size="medium"
+                   type="button"
+                   class="medium tealui-button warning"
+    >
+      <span class="content">
+        Warning
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="grey"
+                   size="medium"
+                   type="button"
+                   class="grey medium tealui-button"
+    >
+      <span class="content">
+        Grey
+      </span>
+    </tealui-button>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Default play-test 1`] = `
 <storybook-root>
   <tealui-button role="button"
                  type="button"
-                 class="danger medium tealui-button"
+                 class="medium primary tealui-button"
   >
     <span class="content">
       Test
@@ -30,103 +87,207 @@ exports[`Atomic/Button Disabled play-test 1`] = `
 
 exports[`Atomic/Button Ghost smoke-test 1`] = `
 <storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="ghost medium primary tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button GhostDanger smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="danger ghost medium tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button IconOnly smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium primary tealui-button icon-only"
-  >
-    <ng-icon role="img"
-             class="icon leading-icon"
-             aria-hidden="true"
+  <div class="tw-flex tw-gap-4">
+    <tealui-button role="button"
+                   ghost="true"
+                   color="primary"
+                   size="medium"
+                   type="button"
+                   class="ghost medium primary tealui-button"
     >
-      <svg viewbox="0 0 24 24"
-           fill="none"
-           xmlns="http://www.w3.org/2000/svg"
+      <span class="content">
+        Primary
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   ghost="true"
+                   color="secondary"
+                   size="medium"
+                   type="button"
+                   class="ghost medium secondary tealui-button"
+    >
+      <span class="content">
+        Secondary
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   ghost="true"
+                   color="danger"
+                   size="medium"
+                   type="button"
+                   class="danger ghost medium tealui-button"
+    >
+      <span class="content">
+        Danger
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   ghost="true"
+                   color="warning"
+                   size="medium"
+                   type="button"
+                   class="ghost medium tealui-button warning"
+    >
+      <span class="content">
+        Warning
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   ghost="true"
+                   color="grey"
+                   size="medium"
+                   type="button"
+                   class="ghost grey medium tealui-button"
+    >
+      <span class="content">
+        Grey
+      </span>
+    </tealui-button>
+  </div>
+</storybook-root>
+`;
+
+exports[`Atomic/Button Icon smoke-test 1`] = `
+<storybook-root>
+  <div class="tw-flex tw-gap-4">
+    <tealui-button role="button"
+                   icon="monoAdd"
+                   ghost="true"
+                   type="button"
+                   class="ghost medium primary tealui-button icon-only"
+    >
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
       >
-        <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
-              fill="currentColor"
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
         >
-        </path>
-      </svg>
-    </ng-icon>
-    <span class="content">
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button IconOnlyGhost smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="ghost medium primary tealui-button icon-only"
-  >
-    <ng-icon role="img"
-             class="icon leading-icon"
-             aria-hidden="true"
+          <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="content">
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   icon="monoAdd"
+                   type="button"
+                   class="medium primary tealui-button icon-only"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
       >
-        <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
-        </path>
-      </svg>
-    </ng-icon>
-    <span class="content">
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button Large smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="large primary tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button Primary smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium primary tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="content">
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   icon="monoAdd"
+                   type="button"
+                   class="medium primary tealui-button"
+    >
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="content">
+        Text
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   trailingicon="monoCircleInformation"
+                   type="button"
+                   class="medium primary tealui-button"
+    >
+      <span class="content">
+        Text
+      </span>
+      <ng-icon role="img"
+               class="icon trailing-icon"
+               aria-hidden="true"
+      >
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z"
+                fill="currentColor"
+          >
+          </path>
+          <path d="M12 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm1.5-2.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+    </tealui-button>
+    <tealui-button role="button"
+                   icon="monoAdd"
+                   trailingicon="monoCircleInformation"
+                   type="button"
+                   class="medium primary tealui-button"
+    >
+      <ng-icon role="img"
+               class="icon leading-icon"
+               aria-hidden="true"
+      >
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 4a1 1 0 0 1 1 1v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5a1 1 0 0 1 1-1z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+      <span class="content">
+        Text
+      </span>
+      <ng-icon role="img"
+               class="icon trailing-icon"
+               aria-hidden="true"
+      >
+        <svg viewbox="0 0 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12z"
+                fill="currentColor"
+          >
+          </path>
+          <path d="M12 10a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1zm1.5-2.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"
+                fill="currentColor"
+          >
+          </path>
+        </svg>
+      </ng-icon>
+    </tealui-button>
+  </div>
 </storybook-root>
 `;
 
@@ -154,128 +315,39 @@ exports[`Atomic/Button Round smoke-test 1`] = `
 </storybook-root>
 `;
 
-exports[`Atomic/Button Secondary smoke-test 1`] = `
+exports[`Atomic/Button Sizes smoke-test 1`] = `
 <storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium secondary tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button Small smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="primary small tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button Warning smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium tealui-button warning"
-  >
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button WithBothIcons smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium primary tealui-button"
-  >
-    <ng-icon role="img"
-             class="icon leading-icon"
-             aria-hidden="true"
+  <div class="tw-flex tw-gap-4">
+    <tealui-button role="button"
+                   color="primary"
+                   size="small"
+                   type="button"
+                   class="primary small tealui-button"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
-      >
-        <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
-        </path>
-      </svg>
-    </ng-icon>
-    <span class="content">
-      Test
-    </span>
-    <ng-icon role="img"
-             class="icon trailing-icon"
-             aria-hidden="true"
+      <span class="content">
+        Small
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="primary"
+                   size="medium"
+                   type="button"
+                   class="medium primary tealui-button"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
-      >
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10s10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41c0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z">
-        </path>
-      </svg>
-    </ng-icon>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button WithIcon smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium primary tealui-button"
-  >
-    <ng-icon role="img"
-             class="icon leading-icon"
-             aria-hidden="true"
+      <span class="content">
+        Medium
+      </span>
+    </tealui-button>
+    <tealui-button role="button"
+                   color="primary"
+                   size="large"
+                   type="button"
+                   class="large primary tealui-button"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
-      >
-        <path d="M19 12.998h-6v6h-2v-6H5v-2h6v-6h2v6h6z">
-        </path>
-      </svg>
-    </ng-icon>
-    <span class="content">
-      Test
-    </span>
-  </tealui-button>
-</storybook-root>
-`;
-
-exports[`Atomic/Button WithTrailingIcon smoke-test 1`] = `
-<storybook-root>
-  <tealui-button role="button"
-                 type="button"
-                 class="medium primary tealui-button"
-  >
-    <span class="content">
-      Test
-    </span>
-    <ng-icon role="img"
-             class="icon trailing-icon"
-             aria-hidden="true"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 24 24"
-           fill="currentColor"
-      >
-        <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-        </path>
-      </svg>
-    </ng-icon>
-  </tealui-button>
+      <span class="content">
+        Large
+      </span>
+    </tealui-button>
+  </div>
 </storybook-root>
 `;

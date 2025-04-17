@@ -31,6 +31,7 @@ const button = cva(['tealui-button'], {
       danger: ['danger'],
       warning: ['warning'],
       outline: ['outline'],
+      grey: ['grey'],
     },
     size: {
       smallest: ['smallest'],
