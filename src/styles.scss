@@ -10,3 +10,7 @@
 html, body {
     font-family: 'EuclidSquare', sans-serif !important;
 }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
