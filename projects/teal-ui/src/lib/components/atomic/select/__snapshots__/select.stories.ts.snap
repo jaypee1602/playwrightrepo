@@ -9,8 +9,10 @@ exports[`Atomic/Select Danger smoke-test 1`] = `
       >
         Select an option
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -36,8 +38,10 @@ exports[`Atomic/Select Disabled play-test 1`] = `
       >
         Select an option
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -61,8 +65,10 @@ exports[`Atomic/Select Label smoke-test 1`] = `
       >
         Select an option
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -89,8 +95,10 @@ exports[`Atomic/Select Multiple play-test 1`] = `
       >
         Option 2, Option 3
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -114,8 +122,10 @@ exports[`Atomic/Select OptionStates play-test 1`] = `
       >
         Option 1
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -139,8 +149,10 @@ exports[`Atomic/Select OptionWithHighliteStates smoke-test 1`] = `
       >
         Option 3
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -164,8 +176,10 @@ exports[`Atomic/Select OptionWithLabel smoke-test 1`] = `
       >
         Option 3
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -189,8 +203,10 @@ exports[`Atomic/Select Primary play-test 1`] = `
       >
         Option 2
       </div>
-      <ng-icon name="matKeyboardArrowDown"
+      <ng-icon role="img"
+               name="matKeyboardArrowDown"
                class="icon"
+               aria-hidden="true"
       >
         <svg xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 24 24"
@@ -219,8 +235,10 @@ exports[`Atomic/Select Search play-test 1`] = `
            class="tealui-select-input"
            placeholder="Option 2"
     >
-    <ng-icon name="matKeyboardArrowDown"
+    <ng-icon role="img"
+             name="matKeyboardArrowDown"
              class="icon"
+             aria-hidden="true"
     >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
