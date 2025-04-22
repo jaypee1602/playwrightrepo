@@ -26,7 +26,14 @@ import { AccountSheetsStatusComponent } from './account-sheets-status/account-sh
     AccountSheetsNavigatorComponent,
     AccountSheetsStatusComponent,
   ],
-  imports: [NgOptimizedImage, SharedModule, DateTypesModule, MatTableModule, TealUIModule, TealUIFilterMenuComponent],
+  imports: [
+    NgOptimizedImage,
+    SharedModule,
+    DateTypesModule,
+    MatTableModule,
+    TealUIModule,
+    TealUIFilterMenuComponent,
+  ],
   exports: [
     AccountSheetsComponent,
     AccountSheetsTableComponent,
@@ -38,4 +45,4 @@ import { AccountSheetsStatusComponent } from './account-sheets-status/account-sh
     AccountSheetsStatusComponent,
   ],
 })
-export class AccountSheetsModule { }
+export class AccountSheetsModule {}

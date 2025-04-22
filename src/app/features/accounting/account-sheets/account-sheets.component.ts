@@ -64,7 +64,7 @@ export class AccountSheetsComponent {
     private queryParameter: QueryParameterService<AccountSheetParams>,
     private translate: TranslateService,
     private storeService: LocalStoreService,
-  ) { }
+  ) {}
 
   loadingAccounts$ = new BehaviorSubject<boolean>(false);
   loadingYears$ = new BehaviorSubject<boolean>(false);
@@ -243,15 +243,15 @@ export class AccountSheetsComponent {
       'order',
       'year',
       'month',
-      "taxType",
-      "minAmount",
-      "maxAmount",
-      "minTaxQuota",
-      "maxTaxQuota",
-      "credit",
-      "invoiceName",
-      "sortBy",
-      "sortDirection",
+      'taxType',
+      'minAmount',
+      'maxAmount',
+      'minTaxQuota',
+      'maxTaxQuota',
+      'credit',
+      'invoiceName',
+      'sortBy',
+      'sortDirection',
     )
     .pipe(
       untilDestroyed(this),
@@ -296,28 +296,28 @@ export class AccountSheetsComponent {
         }
 
         if (_taxType) {
-          if (_taxType.includes("NONE")) {
+          if (_taxType.includes('NONE')) {
             taxType.push(TaxAccountType.I_NONE, TaxAccountType.O_NONE);
           }
-          if (_taxType.includes("0")) {
+          if (_taxType.includes('0')) {
             taxType.push(TaxAccountType.O0, TaxAccountType.IO);
           }
-          if (_taxType.includes("7")) {
+          if (_taxType.includes('7')) {
             taxType.push(TaxAccountType.O7, TaxAccountType.I7);
           }
-          if (_taxType.includes("19")) {
+          if (_taxType.includes('19')) {
             taxType.push(TaxAccountType.O19, TaxAccountType.I19);
           }
-          if (_taxType.includes("RC19")) {
+          if (_taxType.includes('RC19')) {
             taxType.push(TaxAccountType.RC19);
           }
-          if (_taxType.includes("RC7")) {
+          if (_taxType.includes('RC7')) {
             taxType.push(TaxAccountType.RC7);
           }
-          if (_taxType.includes("IG19")) {
+          if (_taxType.includes('IG19')) {
             taxType.push(TaxAccountType.IG19);
           }
-          if (_taxType.includes("IG7")) {
+          if (_taxType.includes('IG7')) {
             taxType.push(TaxAccountType.IG7);
           }
         }
@@ -420,5 +420,4 @@ export class AccountSheetsComponent {
   resetFilters() {
     this.queryParameter.setParams(defaultParams);
   }
-
 }

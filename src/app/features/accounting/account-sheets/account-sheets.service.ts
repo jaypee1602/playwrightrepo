@@ -10,12 +10,19 @@ import {
   MonthsParams,
   YearsParams,
 } from './account-sheets.interface';
-import { accountsQuery, dataQuery, journalEntryQuery, monthsQuery, summeryQuery, yearsQuery } from './account-sheets.queries';
+import {
+  accountsQuery,
+  dataQuery,
+  journalEntryQuery,
+  monthsQuery,
+  summeryQuery,
+  yearsQuery,
+} from './account-sheets.queries';
 
 const DateTypeMap: Partial<Record<JournalEntryOrderBy, string>> = {
-  [JournalEntryOrderBy['USTVA_DATE']]: "USTVA_DATE",
-  [JournalEntryOrderBy['SERVICE_DATE']]: "SERVICE_DATE",
-  [JournalEntryOrderBy['INVOICE_DATE']]: "BOOKING_DATE",
+  [JournalEntryOrderBy['USTVA_DATE']]: 'USTVA_DATE',
+  [JournalEntryOrderBy['SERVICE_DATE']]: 'SERVICE_DATE',
+  [JournalEntryOrderBy['INVOICE_DATE']]: 'BOOKING_DATE',
 };
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
@@ -31,7 +38,7 @@ const buildYearMonth = (year: number | undefined | null, month: number | undefin
   providedIn: 'root',
 })
 export class AccountSheetsService {
-  constructor(private apollo: Apollo) { }
+  constructor(private apollo: Apollo) {}
 
   /**
    * Fetches the booked accounts for a unit
@@ -167,7 +174,7 @@ export class AccountSheetsService {
                 year: params.year ? params.year : undefined,
                 yearMonth: buildYearMonth(params.year, params.month),
                 type: params.orderBy,
-              }
+              },
             ],
             approved: true,
             manual: true,

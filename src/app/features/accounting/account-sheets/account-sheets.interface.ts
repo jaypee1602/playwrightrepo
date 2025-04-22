@@ -2,13 +2,13 @@ import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { PageChangedEvent } from '@teal-ui';
 
 export enum AccountingSheetHeadDateType {
-  "INVOICE_DATE" = "INVOICE_DATE",
-  "SERVICE_DATE" = "SERVICE_DATE",
-  "USTVA_DATE" = "USTVA_DATE",
-  "AMOUNT" = "AMOUNT",
-  "TAX_TYPE" = "TAX_TYPE",
-  "TAX_QUOTE" = "TAX_QUOTE",
-  "CREDIT_SIDE" = "CREDIT_SIDE",
+  'INVOICE_DATE' = 'INVOICE_DATE',
+  'SERVICE_DATE' = 'SERVICE_DATE',
+  'USTVA_DATE' = 'USTVA_DATE',
+  'AMOUNT' = 'AMOUNT',
+  'TAX_TYPE' = 'TAX_TYPE',
+  'TAX_QUOTE' = 'TAX_QUOTE',
+  'CREDIT_SIDE' = 'CREDIT_SIDE',
 }
 
 export enum JournalEntryOrderBy {
@@ -29,9 +29,9 @@ export type AccountSheetParams = {
   limit: number;
   orderBy: JournalEntryOrderBy;
   order: PageOrder;
-  // 
-  sortBy: JournalEntryOrderBy,
-  sortDirection: PageOrder,
+  //
+  sortBy: JournalEntryOrderBy;
+  sortDirection: PageOrder;
   //
   taxType?: string[] | null;
   minAmount?: number | null;

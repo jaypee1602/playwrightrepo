@@ -6,49 +6,43 @@ import { AccountSheetParams } from '../../account-sheets.interface';
 import { defaultParams } from '../../default-parameters';
 
 export const AmountFilterConfig = (
-    translate: TranslateService,
-    queryParameter: QueryParameterService<AccountSheetParams>,
-) => new NumberFilterMenuConfig({
+  translate: TranslateService,
+  queryParameter: QueryParameterService<AccountSheetParams>,
+) =>
+  new NumberFilterMenuConfig({
     reset: translate.instant('views.accountSheets.reset'),
     placeholder: translate.instant('views.accountSheets.amount.amount'),
     minPlaceholder: translate.instant('views.accountSheets.amount.min'),
     maxPlaceholder: translate.instant('views.accountSheets.amount.max'),
-    unit: "€",
+    unit: '€',
     onReset: () => {
-        queryParameter.setParams({
-            minAmount: defaultParams.minAmount,
-            maxAmount: defaultParams.maxAmount,
-        })
-    }
-});
+      queryParameter.setParams({
+        minAmount: defaultParams.minAmount,
+        maxAmount: defaultParams.maxAmount,
+      });
+    },
+  });
 
 export class AmountFilter<T> extends CanUseQueryParameter<T> {
+  get amount() {
+    return [this.queryParameter.getParam('minAmount'), this.queryParameter.getParam('maxAmount')];
+  }
 
-    get amount() {
-        return [
-            this.queryParameter.getParam("minAmount"),
-            this.queryParameter.getParam("maxAmount"),
-        ]
+  updateAmount(value: number[]) {
+    if (value.length === 2) {
+      this.queryParameter.setParams({
+        minAmount: value[0],
+        maxAmount: value[1],
+      });
     }
 
-    updateAmount(value: number[]) {
-        if (value.length === 2) {
-            this.queryParameter.setParams({
-                minAmount: value[0],
-                maxAmount: value[1],
-            });
-        }
-
-        if (value.length === 1) {
-            this.queryParameter.setParam("maxAmount", value[0]);
-        }
-
-        if (value.length === 0) {
-            this.queryParameter.setParam("minAmount", undefined);
-            this.queryParameter.setParam("maxAmount", undefined);
-        }
+    if (value.length === 1) {
+      this.queryParameter.setParam('maxAmount', value[0]);
     }
 
+    if (value.length === 0) {
+      this.queryParameter.setParam('minAmount', undefined);
+      this.queryParameter.setParam('maxAmount', undefined);
+    }
+  }
 }
-
-

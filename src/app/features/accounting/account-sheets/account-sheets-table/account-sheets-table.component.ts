@@ -37,7 +37,6 @@ export interface LineItem {
   costCenter2Id?: string;
 }
 
-
 @UntilDestroy()
 @Component({
   selector: 'do-account-sheets-table',
@@ -45,7 +44,6 @@ export interface LineItem {
   templateUrl: 'account-sheets-table.component.html',
 })
 export class AccountSheetsTableComponent implements OnInit {
-
   @Input()
   selection: (string | number)[];
 
@@ -88,18 +86,19 @@ export class AccountSheetsTableComponent implements OnInit {
     this.setQueryParameter(queryParameter);
 
     this.sortedKey = queryParameter.getParam('sortBy');
-    this.sortedDirection = queryParameter.getParam('sortDirection') === PageOrder.Ascending ? TealUISort.Ascending : TealUISort.Descending;
+    this.sortedDirection =
+      queryParameter.getParam('sortDirection') === PageOrder.Ascending
+        ? TealUISort.Ascending
+        : TealUISort.Descending;
 
-    queryParameter
-      .listen('sortBy', 'sortDirection')
-      .pipe(
-        untilDestroyed(this),
-        map((params) => {
-          debugger;
-          this.sortedKey = params.sortBy
-          this.sortedDirection = params.sortDirection === PageOrder.Ascending ? TealUISort.Ascending : TealUISort.Descending;
-        })
-      );
+    queryParameter.listen('sortBy', 'sortDirection').pipe(
+      untilDestroyed(this),
+      map((params) => {
+        this.sortedKey = params.sortBy;
+        this.sortedDirection =
+          params.sortDirection === PageOrder.Ascending ? TealUISort.Ascending : TealUISort.Descending;
+      }),
+    );
   }
 
   filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
@@ -108,7 +107,7 @@ export class AccountSheetsTableComponent implements OnInit {
   filterType = TypeFilterConfig(this.translate, this.queryParameter);
   filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
 
-  setQueryParameter(_: QueryParameterService<any>) { }
+  setQueryParameter(_: QueryParameterService<any>) {}
 
   ngOnInit(): void {
     this.data

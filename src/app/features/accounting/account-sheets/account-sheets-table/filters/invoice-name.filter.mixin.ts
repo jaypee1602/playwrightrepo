@@ -6,29 +6,28 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { AccountSheetParams } from '../../account-sheets.interface';
 
 export const InvoiceNameFilterConfig = (
-    translate: TranslateService,
-    queryParameter: QueryParameterService<AccountSheetParams>,
-) => new StringFilterMenuConfig({
+  translate: TranslateService,
+  queryParameter: QueryParameterService<AccountSheetParams>,
+) =>
+  new StringFilterMenuConfig({
     reset: translate.instant('views.accountSheets.reset'),
     onReset: () => {
-        queryParameter.setParams({
-            invoiceName: defaultParams.invoiceName,
-        });
-    }
-});
+      queryParameter.setParams({
+        invoiceName: defaultParams.invoiceName,
+      });
+    },
+  });
 
 export class InvoiceNameFilter<T> extends CanUseQueryParameter<T> {
+  get invoiceName() {
+    return this.queryParameter.getParam('invoiceName');
+  }
 
-    get invoiceName() {
-        return this.queryParameter.getParam("invoiceName");
+  updateInvoiceName(value: string) {
+    if (value.length > 0) {
+      this.queryParameter.setParam('invoiceName', value);
+    } else {
+      this.queryParameter.setParam('invoiceName', undefined);
     }
-
-    updateInvoiceName(value: string) {
-        if (value.length > 0) {
-            this.queryParameter.setParam("invoiceName", value);
-        } else {
-            this.queryParameter.setParam("invoiceName", undefined);
-        }
-    }
-
-};
+  }
+}

@@ -69,7 +69,7 @@ export function booleanParameter<T = boolean | boolean[]>(
     _value = true;
   } else if (_value === 'false') {
     _value = false;
-  } 
+  }
 
   if (_value === null && defaultValue !== null) {
     return defaultValue;
