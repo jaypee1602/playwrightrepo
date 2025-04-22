@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { Component, Inject } from "@angular/core";
-import { TealUIButtonComponent, TealUIPopoverComponent } from "@teal-ui";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
+import { TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
+import { TealUIButtonComponent } from "../../../atomic/button/button.component";
 
 export enum DateFilterMenuLevel {
     Day = 'day',

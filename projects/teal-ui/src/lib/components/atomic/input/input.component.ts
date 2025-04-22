@@ -17,8 +17,9 @@ import { TealUIButtonComponent } from '../button/button.component';
 
 const host = cva([
     'tealui-input',
-    'tw-border tw-border-solid tw-rounded-lg tw-bg-transparent tw-p-1',
-    'tw-flex'
+    'tw-border tw-border-solid tw-border-teal-900 tw-rounded-lg tw-bg-transparent tw-p-2',
+    'tw-flex tw-gap-2 tw-items-center',
+    'tw-text-sm',
 ], {
     variants: {
         disabled: {
@@ -33,22 +34,22 @@ const host = cva([
     compoundVariants: [
         {
             disabled: true,
-            ghost:  true,
+            ghost: true,
             class: "tw-border-transparent",
         },
         {
             disabled: false,
-            ghost:  true,
+            ghost: true,
             class: "tw-border-transparent",
         },
         {
             disabled: false,
-            ghost:  false,
+            ghost: false,
             class: "tw-border-red-100",
         },
         {
             disabled: true,
-            ghost:  false,
+            ghost: false,
             class: "tw-border-red-100",
         },
     ],
@@ -58,7 +59,7 @@ const host = cva([
 });
 
 const input = cva([
-    'bg-transparent tw-inline tw-rounded-lg focus:tw-outline-none'
+    'tw-bg-transparent tw-inline !tw-outline-none !tw-border-none',
 ], {
     variants: {
     },
@@ -76,11 +77,6 @@ export type InputProps = VariantProps<typeof host>;
     viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class TealUIInputComponent {
-
-    constructor() {
-        throw new Error("DO NOT USE");
-    }
-    
 
     @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
 
@@ -114,6 +110,30 @@ export class TealUIInputComponent {
      */
     @Input()
     placeholder?: string;
+
+    /**
+     * The leading text of the input.
+     */
+    @Input()
+    leading?: string;
+
+    /**
+    * The trailing text of the input.
+    */
+    @Input()
+    trailing?: string;
+
+    /**
+     * The type of the input.
+     */
+    @Input()
+    type: 'text' | 'number' | 'email' | 'password' = 'text';
+
+    @Input()
+    min?: number;
+
+    @Input()
+    max?: number;
 
     /**
      * Disables the input

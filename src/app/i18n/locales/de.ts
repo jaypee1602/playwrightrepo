@@ -691,6 +691,18 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       parmatersMissing: 'Kein Kontenblatt ausgewählt',
       empty: 'Keine Buchungen vorhanden',
       accountSheet: 'Kontenblatt',
+      resetAll: 'Tabellen-Filter zurücksetzen',
+      reset: 'Filter zurücksetzen',
+      amount: {
+        amount: 'Suche nach Betrag',
+        min: 'Min',
+        max: 'Max',
+      },
+      taxQuota: {
+        taxQuota: 'Suche nach Quote',
+        min: 'Min',
+        max: 'Max',
+      },
       dateTypes: {
         serviceDate: 'Leistungsdatum',
         preliminaryVatReturnDate: 'UStVA Datum',

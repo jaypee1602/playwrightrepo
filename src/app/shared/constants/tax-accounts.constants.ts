@@ -228,10 +228,12 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
 ]);
 
 export const TAX_ACCOUNT_GROUP_ID_TO_LABEL = {
-  [TaxAccountType.IO]: 'keine',
+  [TaxAccountType.I_NONE]: 'keine',
+  [TaxAccountType.IO]: '0%',
   [TaxAccountType.I7]: '7%',
   [TaxAccountType.I19]: '19%',
-  [TaxAccountType.O0]: 'keine',
+  [TaxAccountType.O_NONE]: 'keine',
+  [TaxAccountType.O0]: '0%',
   [TaxAccountType.O7]: '7%',
   [TaxAccountType.O19]: '19%',
   [TaxAccountType.RC19]: 'RC 19%',

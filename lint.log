@@ -1,5 +1,5 @@
 
-> do24@3.54.0 lint
+> do24@3.58.1 lint
 > ng lint
 
 Workspace extension with invalid name (defaultProject) found.
@@ -9,102 +9,102 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/auth/services/global-error-handler.ts
   8:7  warning  Unexpected console statement  no-console
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-selected-summary/account-sheets-selected-summary.component.ts
-  82:21  warning  Unexpected console statement  no-console
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-dialog/account-sheets-dialog.component.ts
+  11:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)  @angular-eslint/component-selector
+  19:25  warning  Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-summary/account-sheets-summary.component.ts
-  65:21  warning  Unexpected console statement  no-console
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-selected-summary/account-sheets-selected-summary.component.ts
+  9:3  warning  'filter' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-table/account-sheets-table.component.ts
-   7:21  warning  Unexpected any. Specify a different type                                                                                          @typescript-eslint/no-explicit-any
-  65:15  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)                          @angular-eslint/component-selector
-  75:5   warning  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/style-guide#style-05-16)  @angular-eslint/no-output-on-prefix
-  98:5   warning  Lifecycle interface 'OnInit' should be implemented for method 'ngOnInit'. (https://angular.dev/style-guide#style-09-01)           @angular-eslint/use-lifecycle-interface
+    7:10  warning  'NumberFilterMenuConfig' is defined but never used  @typescript-eslint/no-unused-vars
+    7:34  warning  'SelectFilterMenuConfig' is defined but never used  @typescript-eslint/no-unused-vars
+   19:21  warning  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+   97:9   error    Unexpected 'debugger' statement                     no-debugger
+  111:21  warning  '_' is defined but never used                       @typescript-eslint/no-unused-vars
+  111:46  warning  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+  111:52  warning  Unexpected empty method 'setQueryParameter'         @typescript-eslint/no-empty-function
+  119:25  warning  Unexpected any. Specify a different type            @typescript-eslint/no-explicit-any
+  182:5   warning  Unexpected console statement                        no-console
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-table/filters/can-query-parameter.mixin.ts
+  4:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-table/filters/tax-type.filter.mixin.ts
+  1:10  warning  'TAX_ACCOUNT_GROUP_ID_TO_LABEL' is defined but never used  @typescript-eslint/no-unused-vars
+  2:10  warning  'TaxAccountType' is defined but never used                 @typescript-eslint/no-unused-vars
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-table/utils/mix.ts
+  1:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  1:60  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets-table/utils/position-to-line-item.ts
+  1:21  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets.component.html
-  29:30   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  43:66   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  43:89   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  48:25   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  48:57   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  48:80   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  53:24   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  53:56   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  53:79   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  53:103  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  58:30   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   59:26   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   84:48   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   84:71   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   91:22   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   91:54   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   91:77   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  100:22   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  100:47   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  100:79   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  100:102  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  112:26   warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets.component.ts
-   84:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  196:29  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
-  232:31  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  232:43  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   30:10  warning  'sort' is defined but never used          @typescript-eslint/no-unused-vars
+  363:11  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  392:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  392:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/account-sheets.service.ts
-   94:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  139:65  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+    6:3   warning  'AccountingSheetHeadDateType' is defined but never used  @typescript-eslint/no-unused-vars
+   48:45  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+   83:47  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  122:49  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  162:53  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+  224:63  warning  Unexpected any. Specify a different type                 @typescript-eslint/no-explicit-any
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/account-sheets/utils.ts
+  31:15  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  55:15  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/bookings-review/bookings-review.component.ts
-  153:71  warning  'refObjectId' is defined but never used                                               @typescript-eslint/no-unused-vars
-  161:45  warning  'refObjectId' is defined but never used                                               @typescript-eslint/no-unused-vars
-  341:33  warning  'journalEntry' is defined but never used                                              @typescript-eslint/no-unused-vars
-  351:25  warning  'isNext' is defined but never used                                                    @typescript-eslint/no-unused-vars
-  450:7   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+  153:71  warning  'refObjectId' is defined but never used   @typescript-eslint/no-unused-vars
+  161:45  warning  'refObjectId' is defined but never used   @typescript-eslint/no-unused-vars
+  341:33  warning  'journalEntry' is defined but never used  @typescript-eslint/no-unused-vars
+  351:25  warning  'isNext' is defined but never used        @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/bookings-review/edit-booking-dialog/booking-information/booking-information.component.ts
-  31:3   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-useless-constructor')
-  43:31  warning  Unexpected empty method 'onFormSubmit'                                                                        @typescript-eslint/no-empty-function
+  42:31  warning  Unexpected empty method 'onFormSubmit'  @typescript-eslint/no-empty-function
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/bookings-review/edit-booking-dialog/month-tabs/month-tabs.component.ts
   52:40  warning  'paymentInstances' is defined but never used  @typescript-eslint/no-unused-vars
 
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/bookings-review/edit-booking-dialog/position-accordion/position-accordion.component.ts
+  2:10  warning  'TAX_TYPES' is defined but never used  @typescript-eslint/no-unused-vars
+
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/bookings-review/edit-booking-dialog/position-form/position-form.component.ts
-  181:21  warning  'taxTypes' is defined but never used                                                  @typescript-eslint/no-unused-vars
-  319:23  warning  Use 'as FormArray' instead of '<FormArray>'                                           @typescript-eslint/consistent-type-assertions
-  396:5   warning  Unused eslint-disable directive (no problems were reported from 'no-nested-ternary')
+  181:21  warning  'taxTypes' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/buha-review/bpa-grid/bpa-grid.component.ts
-   37:29  warning  Unexpected any. Specify a different type                                              @typescript-eslint/no-explicit-any
-   61:9   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  114:54  warning  'namesCol' is defined but never used                                                  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/buha-review/buha-review-grid/buha-review-grid.component.ts
-  42:20  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
-  52:31  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
-  60:32  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
+   37:29  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  114:54  warning  'namesCol' is defined but never used      @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/buha-review/buha-review.component.ts
-   37:34  warning  Array type using 'Array<TotalsDescriptor>' is forbidden. Use 'TotalsDescriptor[]' instead                @typescript-eslint/array-type
-   39:38  warning  Array type using 'Array<TotalsDescriptor>' is forbidden. Use 'TotalsDescriptor[]' instead                @typescript-eslint/array-type
-   41:36  warning  Array type using 'Array<TotalsDescriptor>' is forbidden. Use 'TotalsDescriptor[]' instead                @typescript-eslint/array-type
-   43:40  warning  Array type using 'Array<TotalsDescriptor>' is forbidden. Use 'TotalsDescriptor[]' instead                @typescript-eslint/array-type
-   45:29  warning  Array type using 'Array<AccountTotalsDescriptor>' is forbidden. Use 'AccountTotalsDescriptor[]' instead  @typescript-eslint/array-type
-   47:14  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                              @typescript-eslint/array-type
-  201:41  warning  Array type using 'Array<TotalsDescriptor>' is forbidden. Use 'TotalsDescriptor[]' instead                @typescript-eslint/array-type
-  267:12  warning  'b' is defined but never used                                                                            @typescript-eslint/no-unused-vars
+  267:12  warning  'b' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/import-datev/import-datev.component.html
-   31:71  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  229:57  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  229:96  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/import-datev/import-mappings-grid/import-mappings-grid.component.ts
-  25:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
+   37:71  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  281:37  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  281:76  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/journal-entries-export/journal-entries-download/journal-entries-download.component.html
   3:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   3:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/journal-entries-export/journal-entries-export.module.ts
-  7:154  warning  Unused eslint-disable directive (no problems were reported)
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/accounting/manual-booking/manual-booking.component.ts
-   99:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  140:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  152:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/bank-account-cards/bank-account-cards.component.ts
-  12:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/cash-books/cash-book-details/cash-book-details.component.html
   9:16  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
@@ -113,93 +113,73 @@ Linting "do24"...
   5:45  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/matched/matched-table/matched-table.component.html
-  83:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  83:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  146:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  146:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/matched/matched.component.ts
-   32:3   warning  Type number trivially inferred from a number literal, remove type annotation  @typescript-eslint/no-inferrable-types
-  156:25  warning  'selectedbankAccountIds' is defined but never used                            @typescript-eslint/no-unused-vars
+  156:25  warning  'selectedbankAccountIds' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/matching-facade.service.ts
   94:37  warning  'refObjectId' is defined but never used  @typescript-eslint/no-unused-vars
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/matching-mediator.service.ts
-  13:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/not-matched/not-matched.component.ts
-  71:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/not-matched/payment-instances-grid/payment-instances-grid.component.ts
-  132:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-  132:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:35  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  138:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/proposed-matching/proposed-matching.component.html
-   77:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-   77:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  112:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  112:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  113:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  113:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   49:15  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   49:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   99:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   99:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  100:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  100:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/matching/proposed-matching/proposed-matching.component.ts
+   1:10  warning  'NgIf' is defined but never used       @typescript-eslint/no-unused-vars
+  27:10  warning  'MatButton' is defined but never used  @typescript-eslint/no-unused-vars
+  28:10  warning  'MatIcon' is defined but never used    @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/pay-info-unit/partner-card/partner-card.component.html
-  5:72  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  5:72  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  8:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  8:7   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   6:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   6:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  11:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  11:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/pay-info-unit/pay-info-unit.component.ts
-   57:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  264:15  warning  'id' is defined but never used                                                            @typescript-eslint/no-unused-vars
-  335:5   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+  266:15  warning  'id' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/payments/payments-grid/payments-grid.component.html
-  17:36  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/payments/payments-grid/payments-grid.component.ts
-  48:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  20:36  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/payments/payments.component.html
-  46:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  46:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  52:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  52:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/payments/payments.component.ts
-   38:1   warning  A record is preferred over an index signature                                         @typescript-eslint/consistent-indexed-object-style
-  139:7   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  182:42  warning  Unexpected any. Specify a different type                                              @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/transactions/trancation-container/transactions-container.component.ts
-  79:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/transactions/transaction-assign-dialog/transaction-assign-dialog.component.ts
-  57:3  warning  Type boolean trivially inferred from a boolean literal, remove type annotation            @typescript-eslint/no-inferrable-types
-  61:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  180:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/transactions/view-journal-entry-dialog/view-journal-entry-dialog.component.html
   7:12  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/bank-accounting/transactions/view-matching-dialog/view-matching-dialog.component.html
    7:12  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  16:12  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-general/organization-chart/organization-chart.component.ts
-  64:5  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+  17:12  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-general/wealth-widgets-wrapper/wealth-widget/wealth-widget.component.html
   1:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   1:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-general/wealth-widgets-wrapper/wealth-widgets-wrapper.component.html
-  7:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  7:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  18:25  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  18:25  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object-tabs/dashboard-ref-object-tabs.component.ts
-   5:10  warning  'QueryParameterService' is defined but never used                                                      @typescript-eslint/no-unused-vars
-   7:27  warning  'tap' is defined but never used                                                                        @typescript-eslint/no-unused-vars
-  49:5   warning  Unused eslint-disable directive (no problems were reported from 'no-plusplus' or 'no-param-reassign')
+  5:10  warning  'QueryParameterService' is defined but never used  @typescript-eslint/no-unused-vars
+  7:27  warning  'tap' is defined but never used                    @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/add-widget-dialog/add-widget-dialog.component.html
-  4:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  4:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  4:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  4:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/add-widget-dialog/add-widget-dialog.component.ts
    1:29  warning  'model' is defined but never used                                                                         @typescript-eslint/no-unused-vars
@@ -208,99 +188,89 @@ Linting "do24"...
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/boxes-widget/boxes-widget.component.html
    5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  16:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  17:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
-  17:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
-  18:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  32:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   9:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  18:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  19:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+  19:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  20:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  27:49  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  27:72  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
   46:55  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
   50:62  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
   50:85  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  52:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  54:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  56:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  64:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/boxes-widget/boxes-widget.component.ts
-    8:54   warning  'debounce' is defined but never used      @typescript-eslint/no-unused-vars
-    8:131  warning  'switchMap' is defined but never used     @typescript-eslint/no-unused-vars
-   14:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
-   21:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
-   27:13   warning  Use an `interface` instead of a `type`    @typescript-eslint/consistent-type-definitions
-   96:45   warning  'limit' is defined but never used         @typescript-eslint/no-unused-vars
-  108:72   warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   17:3   warning  'debounce' is defined but never used      @typescript-eslint/no-unused-vars
+   18:3   warning  'debounceTime' is defined but never used  @typescript-eslint/no-unused-vars
+   24:3   warning  'switchMap' is defined but never used     @typescript-eslint/no-unused-vars
+  113:37  warning  'limit' is defined but never used         @typescript-eslint/no-unused-vars
+  125:64  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/empty-widget/empty-widget.component.ts
-   2:21   warning  'inject' is defined but never used                         @typescript-eslint/no-unused-vars
-   2:29   warning  'OnInit' is defined but never used                         @typescript-eslint/no-unused-vars
-   4:10   warning  'PageOrder' is defined but never used                      @typescript-eslint/no-unused-vars
-   6:24   warning  'untilDestroyed' is defined but never used                 @typescript-eslint/no-unused-vars
-   8:10   warning  'BehaviorSubject' is defined but never used                @typescript-eslint/no-unused-vars
-   8:27   warning  'catchError' is defined but never used                     @typescript-eslint/no-unused-vars
-   8:39   warning  'combineLatest' is defined but never used                  @typescript-eslint/no-unused-vars
-   8:54   warning  'debounce' is defined but never used                       @typescript-eslint/no-unused-vars
-   8:64   warning  'debounceTime' is defined but never used                   @typescript-eslint/no-unused-vars
-   8:78   warning  'distinctUntilChanged' is defined but never used           @typescript-eslint/no-unused-vars
-   8:100  warning  'map' is defined but never used                            @typescript-eslint/no-unused-vars
-   8:105  warning  'mergeMap' is defined but never used                       @typescript-eslint/no-unused-vars
-   8:115  warning  'Observable' is defined but never used                     @typescript-eslint/no-unused-vars
-   8:127  warning  'of' is defined but never used                             @typescript-eslint/no-unused-vars
-   8:131  warning  'switchMap' is defined but never used                      @typescript-eslint/no-unused-vars
-   8:142  warning  'tap' is defined but never used                            @typescript-eslint/no-unused-vars
-   9:10   warning  'QUERY' is defined but never used                          @typescript-eslint/no-unused-vars
-   9:17   warning  'RESOLVE_DATA' is defined but never used                   @typescript-eslint/no-unused-vars
-   9:31   warning  'RESOLVE_OPTIONS' is defined but never used                @typescript-eslint/no-unused-vars
-   9:48   warning  'META' is defined but never used                           @typescript-eslint/no-unused-vars
-   9:54   warning  'UNIT_ID' is defined but never used                        @typescript-eslint/no-unused-vars
-   9:63   warning  'GET_DATA' is defined but never used                       @typescript-eslint/no-unused-vars
-  10:10   warning  'GetWidgetDataResponse' is defined but never used          @typescript-eslint/no-unused-vars
-  10:33   warning  'GetWidgetDataVariables' is defined but never used         @typescript-eslint/no-unused-vars
-  10:57   warning  'WidgetDataFetcher' is defined but never used              @typescript-eslint/no-unused-vars
-  10:76   warning  'WidgetDataResolver' is defined but never used             @typescript-eslint/no-unused-vars
-  10:96   warning  'WidgetOptionsResolver' is defined but never used          @typescript-eslint/no-unused-vars
-  11:10   warning  'DashboardRefObjectDataService' is defined but never used  @typescript-eslint/no-unused-vars
-  12:10   warning  'WidgetDataService' is defined but never used              @typescript-eslint/no-unused-vars
-  15:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
-  22:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
-  28:13   warning  Use an `interface` instead of a `type`                     @typescript-eslint/consistent-type-definitions
+   2:21  warning  'inject' is defined but never used                         @typescript-eslint/no-unused-vars
+   2:29  warning  'OnInit' is defined but never used                         @typescript-eslint/no-unused-vars
+   4:10  warning  'PageOrder' is defined but never used                      @typescript-eslint/no-unused-vars
+   6:24  warning  'untilDestroyed' is defined but never used                 @typescript-eslint/no-unused-vars
+  14:3   warning  'BehaviorSubject' is defined but never used                @typescript-eslint/no-unused-vars
+  15:3   warning  'catchError' is defined but never used                     @typescript-eslint/no-unused-vars
+  16:3   warning  'combineLatest' is defined but never used                  @typescript-eslint/no-unused-vars
+  17:3   warning  'debounce' is defined but never used                       @typescript-eslint/no-unused-vars
+  18:3   warning  'debounceTime' is defined but never used                   @typescript-eslint/no-unused-vars
+  19:3   warning  'distinctUntilChanged' is defined but never used           @typescript-eslint/no-unused-vars
+  20:3   warning  'map' is defined but never used                            @typescript-eslint/no-unused-vars
+  21:3   warning  'mergeMap' is defined but never used                       @typescript-eslint/no-unused-vars
+  22:3   warning  'Observable' is defined but never used                     @typescript-eslint/no-unused-vars
+  23:3   warning  'of' is defined but never used                             @typescript-eslint/no-unused-vars
+  24:3   warning  'switchMap' is defined but never used                      @typescript-eslint/no-unused-vars
+  25:3   warning  'tap' is defined but never used                            @typescript-eslint/no-unused-vars
+  27:10  warning  'QUERY' is defined but never used                          @typescript-eslint/no-unused-vars
+  27:17  warning  'RESOLVE_DATA' is defined but never used                   @typescript-eslint/no-unused-vars
+  27:31  warning  'RESOLVE_OPTIONS' is defined but never used                @typescript-eslint/no-unused-vars
+  27:48  warning  'META' is defined but never used                           @typescript-eslint/no-unused-vars
+  27:54  warning  'UNIT_ID' is defined but never used                        @typescript-eslint/no-unused-vars
+  27:63  warning  'GET_DATA' is defined but never used                       @typescript-eslint/no-unused-vars
+  29:3   warning  'GetWidgetDataResponse' is defined but never used          @typescript-eslint/no-unused-vars
+  30:3   warning  'GetWidgetDataVariables' is defined but never used         @typescript-eslint/no-unused-vars
+  31:3   warning  'WidgetDataFetcher' is defined but never used              @typescript-eslint/no-unused-vars
+  32:3   warning  'WidgetDataResolver' is defined but never used             @typescript-eslint/no-unused-vars
+  33:3   warning  'WidgetOptionsResolver' is defined but never used          @typescript-eslint/no-unused-vars
+  35:10  warning  'DashboardRefObjectDataService' is defined but never used  @typescript-eslint/no-unused-vars
+  36:10  warning  'WidgetDataService' is defined but never used              @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/interface.ts
-  47:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  47:38  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  47:55  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  48:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  48:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  48:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
+  47:53  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  48:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/line-widget/line-widget.component.html
    5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  15:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  27:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   9:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  16:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  28:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/line-widget/line-widget.component.ts
-    2:10  warning  'AfterViewInit' is defined but never used       @typescript-eslint/no-unused-vars
-    9:41  warning  'CoreChartOptions' is defined but never used    @typescript-eslint/no-unused-vars
-   10:10  warning  '_DeepPartialObject' is defined but never used  @typescript-eslint/no-unused-vars
-   26:13  warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
-   35:13  warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
-  152:21  warning  Unexpected console statement                    no-console
+    3:3   warning  'AfterViewInit' is defined but never used       @typescript-eslint/no-unused-vars
+    4:3   warning  'ChangeDetectorRef' is defined but never used   @typescript-eslint/no-unused-vars
+   20:10  warning  'BaseChartDirective' is defined but never used  @typescript-eslint/no-unused-vars
+   25:3   warning  'debounce' is defined but never used            @typescript-eslint/no-unused-vars
+   26:3   warning  'debounceTime' is defined but never used        @typescript-eslint/no-unused-vars
+  191:21  warning  'error' is defined but never used               @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/list-widget/list-widget.component.html
    5:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  10:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  16:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  22:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  23:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
-  23:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
-  24:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  31:69  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  37:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  48:54  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   9:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  17:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  26:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  27:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+  27:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  28:19  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  35:69  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  41:26  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  52:54  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/list-widget/list-widget.component.ts
-  14:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  20:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  26:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:3  warning  'debounceTime' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/common/tokens.ts
    7:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
@@ -314,181 +284,86 @@ Linting "do24"...
    3:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
    7:22  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
    7:45  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  11:29  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  16:41  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  13:23  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  24:31  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.component.ts
-   90:40  warning  Unexpected empty arrow function      @typescript-eslint/no-empty-function
-  115:29  warning  Unexpected console statement         no-console
-  157:15  warning  'drag' is defined but never used     @typescript-eslint/no-unused-vars
-  238:17  warning  'widgets' is defined but never used  @typescript-eslint/no-unused-vars
+   92:36  warning  Unexpected empty arrow function      @typescript-eslint/no-empty-function
+  145:11  warning  'drag' is defined but never used     @typescript-eslint/no-unused-vars
+  232:15  warning  'widgets' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.module.ts
   14:10  warning  'NgChartsModule' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/dashboard-ref-object.service.ts
-  2:10   warning  'State' is defined but never used              @typescript-eslint/no-unused-vars
-  3:10   warning  'getMyUserSettings' is defined but never used  @typescript-eslint/no-unused-vars
-  4:10   warning  'Store' is defined but never used              @typescript-eslint/no-unused-vars
-  5:50   warning  'firstValueFrom' is defined but never used     @typescript-eslint/no-unused-vars
-  5:98   warning  'of' is defined but never used                 @typescript-eslint/no-unused-vars
-  5:102  warning  'share' is defined but never used              @typescript-eslint/no-unused-vars
-  7:13   warning  'MyUserActions' is defined but never used      @typescript-eslint/no-unused-vars
+    2:10  warning  'State' is defined but never used              @typescript-eslint/no-unused-vars
+    3:10  warning  'getMyUserSettings' is defined but never used  @typescript-eslint/no-unused-vars
+    4:10  warning  'Store' is defined but never used              @typescript-eslint/no-unused-vars
+    9:3   warning  'firstValueFrom' is defined but never used     @typescript-eslint/no-unused-vars
+   13:3   warning  'of' is defined but never used                 @typescript-eslint/no-unused-vars
+   14:3   warning  'share' is defined but never used              @typescript-eslint/no-unused-vars
+   18:13  warning  'MyUserActions' is defined but never used      @typescript-eslint/no-unused-vars
+   57:7   warning  Unexpected console statement                   no-console
+  122:45  warning  'index' is defined but never used              @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/balance-sheet-widget/balance-sheet-widget.component.ts
    1:10  warning  'inject' is defined but never used                     @typescript-eslint/no-unused-vars
-  11:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
-  11:33  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
-  11:50  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
-  12:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
-  12:32  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
-  12:49  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
-  88:15  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
-  89:15  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  16:48  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  17:47  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  90:11  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  91:11  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/balance-sheet-widget/balance-sheet-widget.interface.ts
-  1:10  warning  'PageOrder' is defined but never used   @typescript-eslint/no-unused-vars
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  7:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  1:10  warning  'PageOrder' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.component.ts
-   9:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-   9:41  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-   9:58  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  10:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  10:40  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  10:57  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/bank-accounts-overview-widget/bank-accounts-overview-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  13:56  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  14:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/costs-widget/costs-widget.component.ts
-   2:10  warning  'gql' is defined but never used                @typescript-eslint/no-unused-vars
-   2:15  warning  'TypedDocumentNode' is defined but never used  @typescript-eslint/no-unused-vars
-  10:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  10:6   warning  'CostsWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
-  10:26  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  10:43  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  11:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  11:6   warning  'CostsWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
-  11:25  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  11:42  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/costs-widget/costs-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:40  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/financial-assets-widget/financial-assets-widget.component.ts
-  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  7:36  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  7:53  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  8:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  8:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/financial-assets-widget/financial-assets-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:51  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/operating-result-widget/operating-result-widget.component.ts
    1:10  warning  'inject' is defined but never used                     @typescript-eslint/no-unused-vars
-  12:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
-  12:36  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
-  12:53  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
-  13:6   warning  Use an `interface` instead of a `type`                 @typescript-eslint/consistent-type-definitions
-  13:35  warning  A record is preferred over an index signature          @typescript-eslint/consistent-indexed-object-style
-  13:52  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
-  72:15  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
-  73:15  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/operating-result-widget/operating-result-widget.interface.ts
-  1:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  17:51  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  18:50  warning  Unexpected any. Specify a different type               @typescript-eslint/no-explicit-any
+  81:11  warning  'utilsService' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  82:11  warning  'translateService' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-creditors-widget/partner-creditors-widget.component.ts
-  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  7:37  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  7:54  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  8:36  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  8:53  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-creditors-widget/partner-creditors-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:52  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:51  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-debtors-widget/partner-debtors-widget.component.ts
-  7:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  7:35  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  7:52  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-  8:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  8:34  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  8:51  warning  Unexpected any. Specify a different type       @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/partner-debtors-widget/partner-debtors-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  11:50  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  12:49  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/profit-widget/profit-widget.component.ts
-   2:10  warning  'gql' is defined but never used                 @typescript-eslint/no-unused-vars
-   2:15  warning  'TypedDocumentNode' is defined but never used   @typescript-eslint/no-unused-vars
-   7:27  warning  'of' is defined but never used                  @typescript-eslint/no-unused-vars
-  10:6   warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
-  10:6   warning  'ProfitWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
-  10:27  warning  A record is preferred over an index signature   @typescript-eslint/consistent-indexed-object-style
-  10:44  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
-  11:6   warning  Use an `interface` instead of a `type`          @typescript-eslint/consistent-type-definitions
-  11:6   warning  'ProfitWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
-  11:26  warning  A record is preferred over an index signature   @typescript-eslint/consistent-indexed-object-style
-  11:43  warning  Unexpected any. Specify a different type        @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/profit-widget/profit-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:42  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:41  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/sales-volume-widget/sales-volume-widget.component.ts
-   2:10  warning  'gql' is defined but never used                      @typescript-eslint/no-unused-vars
-   2:15  warning  'TypedDocumentNode' is defined but never used        @typescript-eslint/no-unused-vars
-  10:6   warning  Use an `interface` instead of a `type`               @typescript-eslint/consistent-type-definitions
-  10:6   warning  'SalesVolumeWidgeOptions' is defined but never used  @typescript-eslint/no-unused-vars
-  10:32  warning  A record is preferred over an index signature        @typescript-eslint/consistent-indexed-object-style
-  10:49  warning  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
-  11:6   warning  Use an `interface` instead of a `type`               @typescript-eslint/consistent-type-definitions
-  11:6   warning  'SalesVolumeWidgeResult' is defined but never used   @typescript-eslint/no-unused-vars
-  11:31  warning  A record is preferred over an index signature        @typescript-eslint/consistent-indexed-object-style
-  11:48  warning  Unexpected any. Specify a different type             @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-ref-object/widgets/sales-volume-widget/sales-volume-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:47  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  13:46  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard-routing.module.ts
    8:41  warning  'LDashboardRefObjectComponent' is defined but never used       @typescript-eslint/no-unused-vars
   13:10  warning  'DashboardRefObjectDeactivateGuard' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.component.html
-  4:45  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.component.ts
-   5:13  warning  'MyUserActions' is defined but never used    @typescript-eslint/no-unused-vars
-   8:10  warning  'firstValueFrom' is defined but never used   @typescript-eslint/no-unused-vars
-  11:10  warning  'UsersApiService' is defined but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.module.ts
-  16:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
+  6:14  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/dashboard.service.ts
   2:27  warning  'distinct' is defined but never used              @typescript-eslint/no-unused-vars
   2:37  warning  'distinctUntilChanged' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/dashboard-ref-object.interfaces.ts
-   9:14  warning  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-explicit-any
-  23:90  warning  The `{}` ("empty object") type allows any non-nullish value, including literals like `0` and `""`.
-- If that's what you want, disable this lint rule with an inline comment or configure the 'allowObjectTypes' rule option.
-- If you want a type meaning "any object", you probably want `object` instead.
-- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
-  27:13  warning  Use an `interface` instead of a `type`                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/consistent-type-definitions
-  30:9   warning  A record is preferred over an index signature                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/consistent-indexed-object-style
+  11:12  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.html
     1:1   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
@@ -499,14 +374,10 @@ Linting "do24"...
    38:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
    46:15  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
    46:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  178:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  178:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  203:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  203:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-dashboard-card/financial-assets-dashboard-card.component.ts
-   4:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-  38:3  warning  Type number trivially inferred from a number literal, remove type annotation  @typescript-eslint/no-inferrable-types
+  183:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  183:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  208:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  208:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/financial-assets-wrapper/financial-assets-wrapper.component.html
   3:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
@@ -516,7 +387,7 @@ Linting "do24"...
   42:11  warning  Unexpected console statement  no-console
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/moveable-widgets/moveable-widgets.component.ts
-  90:50  warning  Unexpected empty arrow function  @typescript-eslint/no-empty-function
+  88:50  warning  Unexpected empty arrow function  @typescript-eslint/no-empty-function
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.component.html
    6:17  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
@@ -527,141 +398,123 @@ Linting "do24"...
   27:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.component.ts
-  9:11  warning  'TotalAmountAccounts' is defined but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.interface.ts
-  3:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-  9:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
+  12:11  warning  'TotalAmountAccounts' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/dashboard/temp/partner-creditors-widget/partner-creditors-widget.service.ts
-  4:10  warning  'DashboardWidgetError' is defined but never used    @typescript-eslint/no-unused-vars
-  4:32  warning  'DashboardWidgetLoaded' is defined but never used   @typescript-eslint/no-unused-vars
-  4:55  warning  'DashboardWidgetLoading' is defined but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/documents/documents-grid/documents-grid.component.ts
-  47:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  5:3  warning  'DashboardWidgetError' is defined but never used    @typescript-eslint/no-unused-vars
+  6:3  warning  'DashboardWidgetLoaded' is defined but never used   @typescript-eslint/no-unused-vars
+  7:3  warning  'DashboardWidgetLoading' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/documents/documents.component.html
    7:7   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
    7:7   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
-  20:16  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  18:14  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/settings/cost-centers/cost-centers-grid/cost-centers-grid.component.html
-  29:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  29:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  30:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  30:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  36:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  36:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  37:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  37:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/settings/cost-centers/cost-centers.component.html
-  15:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  16:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/settings/partners/partners.component.html
-  11:50  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  11:49  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/settings/refObjects/refObject-distribution/ref-object-distribution.component.ts
   103:71  warning  'res' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/settings/users-permissions/rights-management/rights-management.component.html
-  33:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  33:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  30:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  30:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/unified-process-view/pre-ascertained-form/pre-ascertained-form.component.ts
   173:33  warning  '$event' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/unified-process-view/unifiedProcessView.component.html
   5:13  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  6:69  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  6:94  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  9:43  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  9:68  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/unified-process-view/workflow/workflow.component.html
-    7:28  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-   51:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-   87:40  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  124:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  266:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+    6:28  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   53:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   92:40  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  137:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  314:30  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/depot/depot-chart/depot-chart.component.html
-  11:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  11:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/depot/depot-chart/depot-chart.component.ts
-  38:3  warning  Output bindings, including aliases, should not be named "on", nor prefixed with it (https://angular.dev/style-guide#style-05-16)  @angular-eslint/no-output-on-prefix
+  13:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  13:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/depot/depot-sidebar/depot-sidebar.component.html
-  55:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  55:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  75:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  75:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/depot/depot.component.html
-  10:9   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  10:9   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  14:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  14:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  10:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  10:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  14:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  14:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets-card/financial-assets-card.component.html
   1:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   1:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component.html
-   17:25  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-   17:25  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-   26:29  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-   26:29  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  342:53  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  342:53  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  353:53  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  353:53  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  406:41  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  406:41  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   14:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   14:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   25:15  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   25:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  470:27  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  470:27  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  485:27  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  485:27  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  542:21  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  542:21  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets-sidebar-ng/financial-assets-sidebar-ng.component.ts
-   150:31  warning  Array type using 'Array<FinancialAssetTypeObject>' is forbidden. Use 'FinancialAssetTypeObject[]' instead  @typescript-eslint/array-type
-   152:35  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                                @typescript-eslint/array-type
-   175:12  warning  Use 'as FormControl<string>' instead of '<FormControl<string>>'                                            @typescript-eslint/consistent-type-assertions
-   466:11  warning  Unexpected console statement                                                                               no-console
-   713:55  warning  'file' is defined but never used                                                                           @typescript-eslint/no-unused-vars
-   752:25  warning  Unexpected console statement                                                                               no-console
-   791:23  warning  Unexpected console statement                                                                               no-console
-   804:25  warning  Unexpected console statement                                                                               no-console
-   817:25  warning  Unexpected console statement                                                                               no-console
-   832:25  warning  Unexpected console statement                                                                               no-console
-   845:23  warning  Unexpected console statement                                                                               no-console
-   898:39  warning  Type boolean trivially inferred from a boolean literal, remove type annotation                             @typescript-eslint/no-inferrable-types
-   933:13  warning  Unexpected console statement                                                                               no-console
-   949:27  warning  Unexpected console statement                                                                               no-console
-   957:27  warning  Unexpected console statement                                                                               no-console
-   965:27  warning  Unexpected console statement                                                                               no-console
-   973:27  warning  Unexpected console statement                                                                               no-console
-   981:27  warning  Unexpected console statement                                                                               no-console
-   991:27  warning  Unexpected console statement                                                                               no-console
-  1551:22  warning  '_event' is defined but never used                                                                         @typescript-eslint/no-unused-vars
+   466:11  warning  Unexpected console statement        no-console
+   713:55  warning  'file' is defined but never used    @typescript-eslint/no-unused-vars
+   752:25  warning  Unexpected console statement        no-console
+   791:23  warning  Unexpected console statement        no-console
+   804:25  warning  Unexpected console statement        no-console
+   817:25  warning  Unexpected console statement        no-console
+   832:25  warning  Unexpected console statement        no-console
+   845:23  warning  Unexpected console statement        no-console
+   933:13  warning  Unexpected console statement        no-console
+   949:27  warning  Unexpected console statement        no-console
+   957:27  warning  Unexpected console statement        no-console
+   965:27  warning  Unexpected console statement        no-console
+   973:27  warning  Unexpected console statement        no-console
+   981:27  warning  Unexpected console statement        no-console
+   991:27  warning  Unexpected console statement        no-console
+  1551:22  warning  '_event' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets-sidebar/financial-assets-sidebar.component.html
    26:9   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
    26:9   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  128:17  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  128:17  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  172:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  172:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  135:17  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  135:17  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  185:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  185:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets-sidebar/financial-assets-sidebar.component.ts
-   29:1   warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-  192:27  warning  'res' is defined but never used                                             @typescript-eslint/no-unused-vars
-  213:55  warning  'file' is defined but never used                                            @typescript-eslint/no-unused-vars
-  354:22  warning  '_event' is defined but never used                                          @typescript-eslint/no-unused-vars
+  192:27  warning  'res' is defined but never used     @typescript-eslint/no-unused-vars
+  213:55  warning  'file' is defined but never used    @typescript-eslint/no-unused-vars
+  354:22  warning  '_event' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets.component.ts
   192:11  warning  Unexpected console statement  no-console
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/financial-assets/financial-assets.module.ts
-  3:1  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting-grid/reporting-grid.component.html
-  32:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  32:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  34:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  34:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  36:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  36:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  33:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  33:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  39:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  39:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  45:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  45:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting-grid/reporting-grid.component.ts
   16:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)  @angular-eslint/component-selector
@@ -706,18 +559,15 @@ Linting "do24"...
   58:23  warning  'step' is defined but never used                                                                          @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting-wizard/reporting-units/reporting-units.component.html
-   6:3   warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
-  17:7   warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
-  26:7   warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
-  46:11  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
-  54:11  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
+   5:7   warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
+  18:11  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
+  35:11  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
+  56:15  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
+  64:15  warning  A label component must be associated with a form element  @angular-eslint/template/label-has-associated-control
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting-wizard/reporting-units/reporting-units.component.ts
    17:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)  @angular-eslint/component-selector
-   32:22  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                               @typescript-eslint/array-type
   177:67  warning  '_' is defined but never used                                                                             @typescript-eslint/no-unused-vars
-  185:11  warning  The generic type arguments should be specified as part of the constructor type arguments                  @typescript-eslint/consistent-generic-constructors
-  198:22  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead                                               @typescript-eslint/array-type
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting-wizard/reporting-wizard.component.html
   3:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
@@ -731,25 +581,14 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/features/wealth/reporting/reporting.component.ts
   19:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-07)  @angular-eslint/component-selector
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/i18n/locales/de.ts
-  1:10  warning  'select' is defined but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/i18n/locales/es.ts
-   422:9  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-   424:9  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-  1262:7  warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/abstracts/custom-form-control-base-class.factory.ts
-   14:1   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-   23:18  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
-  100:35  warning  Unexpected empty method 'onTouched'                                                                                     @typescript-eslint/no-empty-function
-  102:31  warning  '_' is defined but never used                                                                                           @typescript-eslint/no-unused-vars
-  102:37  warning  Unexpected empty method 'onChanged'                                                                                     @typescript-eslint/no-empty-function
+   22:18  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
+   99:35  warning  Unexpected empty method 'onTouched'                                                                                     @typescript-eslint/no-empty-function
+  101:31  warning  '_' is defined but never used                                                                                           @typescript-eslint/no-unused-vars
+  101:37  warning  Unexpected empty method 'onChanged'                                                                                     @typescript-eslint/no-empty-function
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/abstracts/form-change-detection-base.abstract.ts
-   21:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-   97:26  warning  'value' is defined but never used                                                         @typescript-eslint/no-unused-vars
-  103:21  warning  A record is preferred over an index signature                                             @typescript-eslint/consistent-indexed-object-style
+  97:26  warning  'value' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/abstracts/reactive-form.component.ts
   38:26  warning  Unexpected empty method 'onFormCreated'  @typescript-eslint/no-empty-function
@@ -761,10 +600,6 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/categories-select/categories-select.container.ts
   13:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/categories-tree/categories-tree.component.ts
-  48:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  94:3  warning  Unused eslint-disable directive (no problems were reported from 'consistent-return')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/confirm-dialog/confirm-dialog.component.spec.ts
   18:19  warning  Unexpected empty method 'close'  @typescript-eslint/no-empty-function
   45:19  warning  Unexpected empty method 'close'  @typescript-eslint/no-empty-function
@@ -774,23 +609,13 @@ Linting "do24"...
   1:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   1:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/document-activities/document-activities.component.ts
-  61:5  warning  Unused eslint-disable directive (no problems were reported from 'no-plusplus')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/extend-bookings/extend-bookings.component.html
   11:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   11:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/extend-bookings/extend-bookings.component.ts
-   41:6   warning  Use an `interface` instead of a `type`                                                @typescript-eslint/consistent-type-definitions
-   41:33  warning  A record is preferred over an index signature                                         @typescript-eslint/consistent-indexed-object-style
-  323:15  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  432:7   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  434:7   warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/file-upload/file-upload.container.html
-  37:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  37:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  43:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  43:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/file-upload/file-upload.container.ts
   12:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
@@ -799,26 +624,29 @@ Linting "do24"...
   4:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/file-upload/upload-zone/upload-zone.component.html
-  24:27  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  34:15  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  26:27  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  43:17  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/file-xml-preview/file-xml-preview.component.ts
+  3:27  warning  'TranslatePipe' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/bank-access/bank-access.component.html
-  31:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  31:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  42:15  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  42:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/bank-assign/bank-assign.component.html
-  45:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  45:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  53:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  53:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/complete-step/complete-step.component.html
-  15:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  15:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  19:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  19:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  23:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  23:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  27:13  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  27:13  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  15:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  15:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  19:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  19:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  23:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  23:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  27:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  27:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/create-ref-object/create-ref-object.component.html
    6:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
@@ -833,35 +661,25 @@ Linting "do24"...
   22:15  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
   34:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   34:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  66:9   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  66:9   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/form-wizard.component.ts
-  22:60  warning  Unused eslint-disable directive (no problems were reported)
-  60:50  warning  Unused eslint-disable directive (no problems were reported)
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/form-wizard/form-wizard.service.ts
-  21:64  warning  Unused eslint-disable directive (no problems were reported)
+  69:9   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  69:9   warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/create-partner-form/create-partner-form.component.html
     3:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
     3:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-   32:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-   32:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-   35:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-   35:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  126:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  126:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/details-registration-dates/details-registration-dates.component.ts
-  105:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
+   47:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   47:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+   55:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+   55:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  155:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  155:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/details-registration-form/details-registration-form.component.html
     1:1   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
-  328:3   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
-  329:5   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
-  339:9   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
-  346:11  warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
+  380:3   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
+  381:5   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
+  391:9   warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
+  398:11  warning  `mouseover` must be accompanied by `focus` for accessibility (https://www.w3.org/WAI/WCAG21/Understanding/keyboard)  @angular-eslint/template/mouse-events-have-key-events
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/details-registration-form/details-registration-form.component.ts
   259:64  warning  'index' is defined but never used            @typescript-eslint/no-unused-vars
@@ -871,30 +689,22 @@ Linting "do24"...
   112:78  warning  'value' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/partner-fields/partner-fields.component.html
-  201:46  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+   87:9   warning  click must be accompanied by either keyup, keydown or keypress event for accessibility                                                                                               @angular-eslint/template/click-events-have-key-events
+   87:9   warning  Elements with interaction handlers must be focusable                                                                                                                                 @angular-eslint/template/interactive-supports-focus
+  256:46  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+
+/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/partner-fields/partner-fields.component.ts
+  5:10  warning  'untilDestroyed' is defined but never used  @typescript-eslint/no-unused-vars
+  7:10  warning  'debug' is defined but never used           @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/partner-fields/partner-fields.container.ts
   17:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/payment-scheduler-form/payment-scheduler-form.component.ts
-  34:13  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.component.ts
-  134:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  136:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  148:5  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  159:5  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  213:5  warning  Unused eslint-disable directive (no problems were reported from 'prefer-destructuring')
-  215:5  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  221:7  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  236:7  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-comment/comment-dialog/comment-dialog.component.html
   6:56  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-comment/comment-dialog/comment-dialog.component.ts
-  26:14  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  70:70  warning  'user' is defined but never used               @typescript-eslint/no-unused-vars
+  70:70  warning  'user' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-comment/info-unit-comment.container.ts
   17:13  warning  The selector should be kebab-case (https://angular.dev/style-guide#style-05-02)                                         @angular-eslint/component-selector
@@ -909,15 +719,11 @@ Linting "do24"...
   235:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-form/info-unit-form.component.ts
-  268:101  warning  'res' is defined but never used                                                       @typescript-eslint/no-unused-vars
-  513:7    warning  Unused eslint-disable directive (no problems were reported from 'no-nested-ternary')
+  268:101  warning  'res' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-forward/info-unit-forward.container.ts
   13:13  warning  The selector should be kebab-case (https://angular.dev/style-guide#style-05-02)                                         @angular-eslint/component-selector
   17:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-grid/info-unit-grid.component.ts
-  79:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/infoUnit/info-unit-pause/info-unit-pause.container.ts
   13:13  warning  The selector should be kebab-case (https://angular.dev/style-guide#style-05-02)                                         @angular-eslint/component-selector
@@ -925,46 +731,30 @@ Linting "do24"...
   44:17  warning  Unexpected empty arrow function                                                                                         @typescript-eslint/no-empty-function
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/navigation/navigation.component.html
-   26:38  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-  144:34  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/navigation/navigation.component.ts
-  113:7  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+   45:38  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
+  260:34  warning  Async pipe results should not be negated. Use `(observable | async) === false`, `(observable | async) === null`, or `(observable | async) === undefined` to check its value instead  @angular-eslint/template/no-negated-async
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/navigation/profile/profile.component.html
   48:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   48:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/navigation/profile/profile.component.ts
-  48:7  warning  Unused eslint-disable directive (no problems were reported from 'prefer-destructuring')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/navigation/tasks-notifications/tasks-notifications.component.html
-  38:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  38:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  47:11  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  47:11  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/notifications/request-notification/request-notification.component.html
-  9:9  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  9:9  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  7:5  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  7:5  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/notifications/widget-notification/widget-notification.component.html
   5:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
   5:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/partners-select-v2/partners-select-v2.component.ts
-  19:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/partners-select/partners-select.container.ts
   14:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/payment-method-select/payment-method-select.component.ts
-  71:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/payment-method-select/payment-method-select.container.ts
   17:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/payments-for-approve-grid/payments-for-approve-grid.component.ts
-  66:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  68:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/ref-object-select/ref-object-select.container.ts
   16:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
@@ -975,8 +765,8 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/speed-flow/speed-flow.component.html
    3:3  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
    3:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  15:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  15:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  18:1  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  18:1  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/speed-flow/speed-flow.component.ts
   6:27  warning  'InfoUnitStatusString' is defined but never used   @typescript-eslint/no-unused-vars
@@ -987,50 +777,25 @@ Linting "do24"...
   2:3  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/structure-widget/structure-widget.component.ts
-   8:15  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  38:28  warning  'value' is defined but never used              @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/table-input-filter/table-input-filter.component.ts
-  25:44  warning  A record is preferred over an index signature                                             @typescript-eslint/consistent-indexed-object-style
-  27:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  36:28  warning  'value' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/table-number-input-filter/table-number-input-filter.component.ts
-   2:46  warning  'Subject' is defined but never used            @typescript-eslint/no-unused-vars
-  28:44  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/tax-accounts-select/tax-accounts-select.component.ts
-  34:3  warning  Type boolean trivially inferred from a boolean literal, remove type annotation  @typescript-eslint/no-inferrable-types
+  2:46  warning  'Subject' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/tenant-select/tenant-select.component.html
-  18:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  18:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-  29:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
-  29:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/unit-quotas/unit-quotas.component.ts
-   5:1   warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-   8:1   warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  14:16  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  80:29  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  81:16  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
+  19:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  19:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
+  30:7  warning  click must be accompanied by either keyup, keydown or keypress event for accessibility  @angular-eslint/template/click-events-have-key-events
+  30:7  warning  Elements with interaction handlers must be focusable                                    @angular-eslint/template/interactive-supports-focus
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/components/users-select/users-select.container.ts
   11:14  warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/app-drag-drop/app-drag-drop.directive.ts
-  27:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/avatar-color/avatar-color.directive.ts
-   4:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
-  38:7   warning  Unused eslint-disable directive (no problems were reported from 'no-bitwise')
-  40:7   warning  Unused eslint-disable directive (no problems were reported from 'no-bitwise')
+  4:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/booking-review-tag/booking-review-tag.directive.ts
   5:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/comma-to-decimal/comma-to-decimal.directive.ts
-  83:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  96:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/disable-control/disable-control.directive.ts
   5:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
@@ -1045,18 +810,13 @@ Linting "do24"...
   5:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/reactive-form/reactive-form-group.directive.ts
-   1:1   warning  Unused eslint-disable directive (no problems were reported from 'max-classes-per-file')
-  11:3   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-use-before-define')
-  16:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)    @angular-eslint/directive-selector
+  15:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/reactive-form/reactive-input.directive.ts
   6:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/restrict-input/restrict-input.directive.ts
-  24:59   warning  Unexpected any. Specify a different type                     @typescript-eslint/no-explicit-any
-  30:66   warning  Unused eslint-disable directive (no problems were reported)
-  31:77   warning  Unused eslint-disable directive (no problems were reported)
-  34:108  warning  Unused eslint-disable directive (no problems were reported)
+  24:59  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/scroll-lazy-load/scroll.directive.ts
   4:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
@@ -1064,17 +824,6 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/directives/tooltip/tooltip.directive.ts
   15:13  warning  The selector should start with one of these prefixes: "do" (https://angular.dev/style-guide#style-02-08)  @angular-eslint/directive-selector
   28:38  warning  Unexpected any. Specify a different type                                                                  @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/grapql/graphql-types/financial-assets.graphql-type.ts
-  181:6   warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  197:78  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  201:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  205:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/grapql/graphql-types/reporting.graphql-type.ts
-  12:12  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
-  13:15  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
-  14:13  warning  Array type using 'Array<T>' is forbidden. Use 'T[]' instead  @typescript-eslint/array-type
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/guards/tenant.guard.ts
   15:15  warning  'route' is defined but never used  @typescript-eslint/no-unused-vars
@@ -1085,40 +834,7 @@ Linting "do24"...
   54:20  warning  'e' is defined but never used             @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/interceptors/token.interceptor.ts
-  65:9   warning  Unused eslint-disable directive (no problems were reported from 'consistent-return')
-  71:13  warning  Unexpected console statement                                                          no-console
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/interceptors/tracingid.interceptor.ts
-  15:7  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/account.model.ts
-  38:8  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/auth.model.ts
-  24:27  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/financial-assets.model.ts
-  52:13  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/openapi.ts
-   305:15  warning  A record is preferred over an index signature                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/consistent-indexed-object-style
-   326:33  warning  A record is preferred over an index signature                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/consistent-indexed-object-style
-   338:33  warning  A record is preferred over an index signature                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/consistent-indexed-object-style
-  3929:18  warning  An empty interface declaration allows any non-nullish value, including literals like `0` and `""`.
-- If that's what you want, disable this lint rule with an inline comment or configure the 'allowInterfaces' rule option.
-- If you want a type meaning "any object", you probably want `object` instead.
-- If you want a type meaning "any value", you probably want `unknown` instead  @typescript-eslint/no-empty-object-type
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/refObject.model.ts
-   23:19  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-   47:19  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  118:13  warning  Use an `interface` instead of a `type`         @typescript-eslint/consistent-type-definitions
-  122:19  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  131:18  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-  136:23  warning  A record is preferred over an index signature  @typescript-eslint/consistent-indexed-object-style
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/models/transaction.model.ts
-  22:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
+  71:13  warning  Unexpected console statement  no-console
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/pipes/account-alias-name.pipe.ts
   3:10  warning  'map' is defined but never used  @typescript-eslint/no-unused-vars
@@ -1133,159 +849,60 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/pipes/localized-currency.pipe.ts
   14:5  warning  'display' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/pipes/truncate.pipe.ts
-  8:28  warning  Type number trivially inferred from a number literal, remove type annotation  @typescript-eslint/no-inferrable-types
-  8:48  warning  Type string trivially inferred from a string literal, remove type annotation  @typescript-eslint/no-inferrable-types
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/api/bank-accounts.api.service.ts
-  16:6  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/api/bank.api.service.ts
-  24:5  warning  Type boolean trivially inferred from a boolean literal, remove type annotation  @typescript-eslint/no-inferrable-types
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/api/general.api.service.ts
-   1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-expressions')
-  17:3  warning  The generic type arguments should be specified as part of the constructor type arguments                     @typescript-eslint/consistent-generic-constructors
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/api/journal-entries.api.service.ts
-  55:5  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-expressions')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/api/ref-objects.api.service.ts
-  24:6  warning  Use an `interface` instead of a `type`  @typescript-eslint/consistent-type-definitions
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/facade/journal-entry-facade.service.ts
   135:25  warning  'resolve' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/graphql/booking-accounts.graphql.service.ts
-  22:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/graphql/partner.graphql.service.ts
-  19:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  25:39  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  34:22  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/graphql/ref-object.graphql.service.ts
   28:76  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/accounts.service.spec.ts
   13:33  warning  'refId' is defined but never used           @typescript-eslint/no-unused-vars
-  26:7   warning  'store' is assigned a value but never used  @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/accounts.service.ts
-   58:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  230:13  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  23:7   warning  'store' is assigned a value but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/action-items.service.ts
   37:13  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/fin-api.service.ts
-  17:86  warning  Unused eslint-disable directive (no problems were reported)
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/form.service.ts
-   50:9   warning  Unused eslint-disable directive (no problems were reported)
-   90:5   warning  Type number trivially inferred from a number literal, remove type annotation                                          @typescript-eslint/no-inferrable-types
-  113:64  warning  Type number trivially inferred from a number literal, remove type annotation                                          @typescript-eslint/no-inferrable-types
-  121:3   warning  Unused eslint-disable directive (no problems were reported from 'max-len')
-  123:15  warning  'amountExVat' is defined but never used                                                                               @typescript-eslint/no-unused-vars
-  123:35  warning  'vatAmount' is defined but never used                                                                                 @typescript-eslint/no-unused-vars
-  123:46  warning  'vatCode' is defined but never used                                                                                   @typescript-eslint/no-unused-vars
-  661:3   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  919:5   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-vars')
-  933:5   warning  Unused eslint-disable directive (no problems were reported from 'no-nested-ternary')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/info-unit.service.ts
-  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/journal-entry-export.service.ts
-  16:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  118:15  warning  'amountExVat' is defined but never used  @typescript-eslint/no-unused-vars
+  118:35  warning  'vatAmount' is defined but never used    @typescript-eslint/no-unused-vars
+  118:46  warning  'vatCode' is defined but never used      @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/journal-entry.service.ts
-  27:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  29:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  29:36  warning  Array type using 'Array<JournalEntry>' is forbidden. Use 'JournalEntry[]' instead         @typescript-eslint/array-type
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/language.service.ts
-  39:100  warning  Unused eslint-disable directive (no problems were reported)
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/local-store.service.ts
-  10:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/partner.service.ts
-  28:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  30:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  32:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
+  42:23  warning  'journalEntryId' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/position.service.ts
-  198:57  warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
-  205:36  warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
-  205:55  warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
-  205:61  warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
-  210:16  warning  Unexpected any. Specify a different type                                                              @typescript-eslint/no-explicit-any
-  211:5   warning  Type boolean trivially inferred from a boolean literal, remove type annotation                        @typescript-eslint/no-inferrable-types
-  281:5   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-vars')
-  283:13  warning  'journalEntries' is assigned a value but never used                                                   @typescript-eslint/no-unused-vars
+  198:57  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  205:36  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  205:55  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  205:61  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  210:16  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/query-parameter-service/query-parameter-service.spec.ts
    8:7   warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
   11:7   warning  Component class names should end with one of these suffixes: "Component" (https://angular.dev/style-guide#style-02-03)  @angular-eslint/component-class-suffix
-  20:9   warning  'route' is assigned a value but never used                                                                              @typescript-eslint/no-unused-vars
-  22:37  warning  Unexpected any. Specify a different type                                                                                @typescript-eslint/no-explicit-any
+  20:7   warning  'route' is assigned a value but never used                                                                              @typescript-eslint/no-unused-vars
+  22:35  warning  Unexpected any. Specify a different type                                                                                @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/query-parameter-service/query-parameter-service.ts
-  2:80  warning  'shareReplay' is defined but never used  @typescript-eslint/no-unused-vars
-  2:93  warning  'tap' is defined but never used          @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/ref-object.service.ts
-   47:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  103:47  warning  A record is preferred over an index signature                                             @typescript-eslint/consistent-indexed-object-style
+  2:93  warning  'tap' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/socket.service.ts
   37:62  warning  Unexpected empty arrow function  @typescript-eslint/no-empty-function
 
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/tasks-notifications.service.ts
-  13:3  warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/tenants.service.ts
-  39:5  warning  Unused eslint-disable directive (no problems were reported from 'consistent-return')
-
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/upload.service.ts
-  27:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  78:34  warning  'index' is defined but never used                                                         @typescript-eslint/no-unused-vars
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/user.service.ts
-   29:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-   33:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-   35:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-   37:3   warning  The generic type arguments should be specified as part of the constructor type arguments  @typescript-eslint/consistent-generic-constructors
-  155:13  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  159:65  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  162:80  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  167:11  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  186:13  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-  195:13  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/utils.service.ts
-  128:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  240:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  331:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-  403:5  warning  Unused eslint-disable directive (no problems were reported)
-  447:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/explicit-module-boundary-types')
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/local/window.service.ts
-   1:1  warning  Unused eslint-disable directive (no problems were reported from 'max-classes-per-file')
-  14:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-useless-constructor')
-  28:3  warning  Unused eslint-disable directive (no problems were reported from 'no-new-object')
+  78:34  warning  'index' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/services/socket/my-rx-stomp.config.ts
   26:11  warning  'msg' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/shared/shared.module.ts
-    1:1   warning  Unused eslint-disable directive (no problems were reported from 'max-classes-per-file')
-  142:54  warning  Unexpected empty method 'useValue'                                                       @typescript-eslint/no-empty-function
-  143:47  warning  Unexpected empty method 'useValue'                                                       @typescript-eslint/no-empty-function
-  144:48  warning  Unexpected empty method 'useValue'                                                       @typescript-eslint/no-empty-function
-
-/Users/alex/Documents/GitHub/web-frontend/src/app/store/dashboard/dashboard.selectors.ts
-   9:56  warning  Unused eslint-disable directive (no problems were reported)
-  26:56  warning  Unused eslint-disable directive (no problems were reported)
+  141:54  warning  Unexpected empty method 'useValue'  @typescript-eslint/no-empty-function
+  142:47  warning  Unexpected empty method 'useValue'  @typescript-eslint/no-empty-function
+  143:48  warning  Unexpected empty method 'useValue'  @typescript-eslint/no-empty-function
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/store/entities/infoUnits/infoUnits.effects.ts
   25:19  warning  'type' is defined but never used  @typescript-eslint/no-unused-vars
@@ -1299,17 +916,15 @@ Linting "do24"...
   154:65  warning  'clearGroup' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/store/entities/journalEntries/journalEntries.selectors.ts
-  47:66  warning  'statuses' is defined but never used                                                  @typescript-eslint/no-unused-vars
-  47:76  warning  'dateRange' is defined but never used                                                 @typescript-eslint/no-unused-vars
-  56:11  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+  47:66  warning  'statuses' is defined but never used   @typescript-eslint/no-unused-vars
+  47:76  warning  'dateRange' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/store/entities/partners/partners.effects.spec.ts
   25:18  warning  'lang' is defined but never used          @typescript-eslint/no-unused-vars
   25:44  warning  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/store/entities/paymentInstance/paymentInstance.selectors.ts
-   34:88  warning  'journalEntryId' is defined but never used                                            @typescript-eslint/no-unused-vars
-  120:11  warning  Unused eslint-disable directive (no problems were reported from 'no-param-reassign')
+  34:88  warning  'journalEntryId' is defined but never used  @typescript-eslint/no-unused-vars
 
 /Users/alex/Documents/GitHub/web-frontend/src/app/store/entities/refObjects/refObjects.selectors.ts
   30:44  warning  'refObjectsAccountsLoading' is defined but never used  @typescript-eslint/no-unused-vars
@@ -1322,8 +937,9 @@ Linting "do24"...
 /Users/alex/Documents/GitHub/web-frontend/src/main.ts
   18:19  warning  Unexpected console statement  no-console
 
-✖ 772 problems (0 errors, 772 warnings)
-  0 errors and 257 warnings potentially fixable with the `--fix` option.
+✖ 529 problems (1 error, 528 warnings)
 
 Lint warnings found in the listed files.
+
+Lint errors found in the listed files.
 

@@ -1,0 +1,85 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Input Clearable play-test 1`] = `
+<storybook-root>
+  <tealui-input>
+    <div class="tealui-input tw-bg-transparent tw-border tw-border-red-100 tw-border-solid tw-border-teal-900 tw-flex tw-gap-2 tw-items-center tw-p-2 tw-rounded-lg tw-text-sm">
+      <input class="!tw-border-none !tw-outline-none tw-bg-transparent tw-inline"
+             name="undefined"
+             type="text"
+             min="undefined"
+             max="undefined"
+             placeholder
+      >
+    </div>
+  </tealui-input>
+</storybook-root>
+`;
+
+exports[`Atomic/Input Default smoke-test 1`] = `
+<storybook-root>
+  <tealui-input>
+    <div class="tealui-input tw-bg-transparent tw-border tw-border-red-100 tw-border-solid tw-border-teal-900 tw-flex tw-gap-2 tw-items-center tw-p-2 tw-rounded-lg tw-text-sm">
+      <input class="!tw-border-none !tw-outline-none tw-bg-transparent tw-inline"
+             name="undefined"
+             type="text"
+             min="undefined"
+             max="undefined"
+             placeholder
+      >
+    </div>
+  </tealui-input>
+</storybook-root>
+`;
+
+exports[`Atomic/Input Disabled play-test 1`] = `
+<storybook-root>
+  <tealui-input>
+    <div class="disabled tealui-input tw-bg-transparent tw-border tw-border-red-100 tw-border-solid tw-border-teal-900 tw-flex tw-gap-2 tw-items-center tw-p-2 tw-rounded-lg tw-text-sm">
+      <input class="!tw-border-none !tw-outline-none tw-bg-transparent tw-inline"
+             name="undefined"
+             type="text"
+             min="undefined"
+             max="undefined"
+             placeholder
+             disabled="true"
+             aria-disabled="true"
+      >
+    </div>
+  </tealui-input>
+</storybook-root>
+`;
+
+exports[`Atomic/Input DisabledGhost play-test 1`] = `
+<storybook-root>
+  <tealui-input>
+    <div class="disabled tealui-input tw-bg-transparent tw-border tw-border-solid tw-border-teal-900 tw-border-transparent tw-flex tw-gap-2 tw-items-center tw-p-2 tw-rounded-lg tw-text-sm">
+      <input class="!tw-border-none !tw-outline-none tw-bg-transparent tw-inline"
+             name="undefined"
+             type="text"
+             min="undefined"
+             max="undefined"
+             placeholder
+             disabled="true"
+             aria-disabled="true"
+      >
+    </div>
+  </tealui-input>
+</storybook-root>
+`;
+
+exports[`Atomic/Input Ghost play-test 1`] = `
+<storybook-root>
+  <tealui-input>
+    <div class="tealui-input tw-bg-transparent tw-border tw-border-solid tw-border-teal-900 tw-border-transparent tw-flex tw-gap-2 tw-items-center tw-p-2 tw-rounded-lg tw-text-sm">
+      <input class="!tw-border-none !tw-outline-none tw-bg-transparent tw-inline"
+             name="undefined"
+             type="text"
+             min="undefined"
+             max="undefined"
+             placeholder
+      >
+    </div>
+  </tealui-input>
+</storybook-root>
+`;

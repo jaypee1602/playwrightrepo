@@ -1,9 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, computed, EventEmitter, HostListener, input, Input, output, Output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { matArrowDownward, matArrowUpward } from '@ng-icons/material-icons/baseline';
+import { monoArrowDown, monoArrowUp, monoSort } from '@ng-icons/mono-icons';
 import { cva, VariantProps } from 'class-variance-authority';
 
-const sortCva = cva('tealui-sort__arrow', {
+const sortCva = cva('', {
   variants: {
     active: {
       false: [],
@@ -14,43 +14,44 @@ const sortCva = cva('tealui-sort__arrow', {
 
 export type SortProps = VariantProps<typeof sortCva>;
 
-export interface TealUISort {
-  sortDirection: string;
+export enum TealUISort {
+  Ascending = 'Ascending',
+  Descending = 'Descending',
 }
 
 @Component({
   selector: 'tealui-sort',
   standalone: true,
   imports: [NgIcon],
-  viewProviders: [provideIcons({ matArrowUpward, matArrowDownward })],
-  templateUrl: 'sort.component.html',
-  styleUrl: './sort.component.scss',
+  viewProviders: [provideIcons({ monoSort, monoArrowUp, monoArrowDown })],
+  host: {
+    class: 'tw-cursor-pointer tw-flex tw-items-center tw-justify-center tw-gap-1',
+  },
+  template: `
+      <ng-content></ng-content>
+      <ng-icon [class]="arrowCss" [name]="iconName" />
+  `
 })
 export class TealUISortComponent {
-  @Input()
-  public sortDirection = 'asc';
 
-  @Input()
-  public active: SortProps['active'] = false;
+  public sortDirection = input<TealUISort | undefined | null>(TealUISort.Ascending);
+  public active = input<SortProps['active']>(false);
+  public sortChanged = output<TealUISort>();
 
-  @Output()
-  public sortChanged = new EventEmitter<TealUISort>();
-
+  @HostListener('click', ['$event'])
   onSort() {
-    if (!this.active) {
-      this.active = true;
-    } else {
-      this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc';
-    }
+    const dir = this.sortDirection() === TealUISort.Ascending ? TealUISort.Descending : TealUISort.Ascending;
+    this.sortChanged.emit(dir);
+  }
 
-    this.sortChanged.emit({
-      sortDirection: this.sortDirection,
-    });
+  get iconName() {
+    if (!this.active()) return 'monoSort';
+    return this.sortDirection() === TealUISort.Ascending ? 'monoArrowUp' : 'monoArrowDown'
   }
 
   get arrowCss() {
     return sortCva({
-      active: this.active,
+      active: this.active(),
     });
   }
 }

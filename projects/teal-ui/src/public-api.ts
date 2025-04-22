@@ -23,6 +23,8 @@ export * from './lib/components/atomic/select/select.component';
 export * from './lib/components/atomic/select-horizontal/horizontal-select-bar.component';
 export * from './lib/components/atomic/popover/popover.component';
 export * from './lib/components/atomic/tooltip/tooltip.component';
+export * from './lib/components/atomic/input/input.component';
+export * from './lib/components/atomic/sort/sort.component';
 
 /**
  * Composite Components

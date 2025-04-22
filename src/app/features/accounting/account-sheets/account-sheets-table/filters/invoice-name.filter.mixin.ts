@@ -1,0 +1,33 @@
+import { StringFilterMenuConfig } from '@teal-ui';
+import { CanUseQueryParameter } from './can-query-parameter.mixin';
+import { TranslateService } from '@ngx-translate/core';
+import { defaultParams } from '../../default-parameters';
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
+import { AccountSheetParams } from '../../account-sheets.interface';
+
+export const InvoiceNameFilterConfig = (
+  translate: TranslateService,
+  queryParameter: QueryParameterService<AccountSheetParams>,
+) =>
+  new StringFilterMenuConfig({
+    reset: translate.instant('views.accountSheets.reset'),
+    onReset: () => {
+      queryParameter.setParams({
+        invoiceName: defaultParams.invoiceName,
+      });
+    },
+  });
+
+export class InvoiceNameFilter<T> extends CanUseQueryParameter<T> {
+  get invoiceName() {
+    return this.queryParameter.getParam('invoiceName');
+  }
+
+  updateInvoiceName(value: string) {
+    if (value.length > 0) {
+      this.queryParameter.setParam('invoiceName', value);
+    } else {
+      this.queryParameter.setParam('invoiceName', undefined);
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { argsToTemplate, Meta, StoryObj } from '@storybook/angular';
-import { TealUISortComponent } from './sort.component';
+import { TealUISortComponent, TealUISort } from './sort.component';
 
 const meta: Meta<TealUISortComponent> = {
   title: 'Atomic/Sort',
@@ -33,7 +33,7 @@ type Story = StoryObj<TealUISortComponent>;
 
 export const Default: Story = {
   args: {
-    sortDirection: 'asc',
+    sortDirection: TealUISort.Ascending,
     active: false,
   },
 };

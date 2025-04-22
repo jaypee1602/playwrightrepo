@@ -58,7 +58,12 @@
   <div class="account-row">
     <ng-container *ngIf="!(parmatersMissing$ | async)">
       <do-account-sheets-title [accountItem]="accountItem$" />
-      <do-account-sheets-summary />
+      <div class="account-row-col">
+        <do-account-sheets-summary />
+        <tealui-button (click)="resetFilters()" ghost="true" color="secondary" trailingIcon="matClose">{{
+          'views.accountSheets.resetAll' | translate
+        }}</tealui-button>
+      </div>
       <tealui-horizontal-select-bar
         color="ghost"
         fullWidth="true"
