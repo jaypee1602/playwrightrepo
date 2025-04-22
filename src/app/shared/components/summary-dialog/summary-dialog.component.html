@@ -11,7 +11,20 @@
 <div mat-dialog-content [@.disabled]="disableAnimation">
   <div class="summary-content">
     <div class="preview-content">
-      <do-file-preview [url]="previewFileUrl"></do-file-preview>
+      @if (fileXML) {
+        <do-file-xml-preview [fileXML]="fileXML"></do-file-xml-preview>
+      }
+      @if (previewFileUrl) {
+        <do-file-preview [url]="previewFileUrl"></do-file-preview>
+      }
+      <!-- when load is failed-->
+      @if (isContentTypeXML && !fileXML) {
+        <div class="empty-file-view">
+          <img ngSrc="assets/images/workflow/files.png" alt="empty-file" width="254" height="248" />
+          <h1 translate>views.xmlDocument.emptyTitle</h1>
+          <p translate>views.xmlDocument.emptyDescription</p>
+        </div>
+      }
     </div>
     <div class="scrollable-content">
       <mat-expansion-panel class="summary-panel">

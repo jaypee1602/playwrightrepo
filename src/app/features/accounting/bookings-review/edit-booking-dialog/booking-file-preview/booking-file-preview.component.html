@@ -4,7 +4,6 @@
 @if (filePreviewUrl) {
   <do-file-preview [url]="filePreviewUrl"></do-file-preview>
 }
-
 <!-- when load is failed-->
 @if (isContentTypeXML && !fileXML) {
   <div class="empty-file-view">
