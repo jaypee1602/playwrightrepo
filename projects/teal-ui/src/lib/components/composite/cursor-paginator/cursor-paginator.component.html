@@ -4,20 +4,20 @@
     ghost="true"
     icon="matFirstPage"
     [disabled]="!canPageBackward"
-    (onClick)="handleFastBackward()"
+    (click)="handleFastBackward()"
   />
   <tealui-button
     name="previous-page"
     ghost="true"
     icon="matChevronLeft"
     [disabled]="!canPageBackward"
-    (onClick)="handleBackward()"
+    (click)="handleBackward()"
   />
   <tealui-button
     name="next-page"
     ghost="true"
     icon="matChevronRight"
     [disabled]="!canPageForward"
-    (onClick)="handleForward()"
+    (click)="handleForward()"
   />
 </tealui-button-group>

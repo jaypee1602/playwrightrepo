@@ -27,17 +27,16 @@ const meta: Meta<TealUIHorizontalSelectBarComponent> = {
     onSelectionChanged: fn(),
   },
   play: async ({ args, canvasElement }) => {
-    await userEvent.click(canvasElement.querySelector('button[name="1"]'));
+    await userEvent.click(canvasElement.querySelector('tealui-button[name="1"]'));
     await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(1, '1'));
 
-    await userEvent.click(canvasElement.querySelector('button[name=""]'));
+    await userEvent.click(canvasElement.querySelector('tealui-button[name=""]'));
     await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(2, ''));
 
     // check that disabled options do not trigger the event
-    await userEvent.click(canvasElement.querySelector('button[name="5"]'));
-    await waitFor(() => expect(args.onSelectionChanged).toHaveBeenCalledTimes(2));
+    expect(getComputedStyle(canvasElement.querySelector('tealui-button[name="5"]')).pointerEvents).toBe('none');
 
-    await userEvent.click(canvasElement.querySelector('button[name="2"]'));
+    await userEvent.click(canvasElement.querySelector('tealui-button[name="2"]'));
     await waitFor(() => expect(args.onSelectionChanged).toHaveBeenNthCalledWith(3, '2'));
 
     // jump away from the button to avoid focus on preview

@@ -6,71 +6,74 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button name="first-page"
+      <tealui-button role="button"
+                     name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     class="icon-only"
+                     aria-label="first-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="first-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="previous-page"
+      <tealui-button role="button"
+                     name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     class="icon-only"
+                     aria-label="previous-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="previous-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="next-page"
+      <tealui-button role="button"
+                     name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     class="icon-only"
+                     aria-label="next-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="next-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
@@ -83,156 +86,162 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button name="first-page"
+      <tealui-button role="button"
+                     name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     class="icon-only"
+                     aria-label="first-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="first-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="previous-page"
+      <tealui-button role="button"
+                     name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     class="icon-only"
+                     aria-label="previous-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="previous-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="next-page"
+      <tealui-button role="button"
+                     name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     class="icon-only"
+                     aria-label="next-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="next-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
 </storybook-root>
 `;
 
-exports[`Composite/CursorPaginator NoPages play-test 1`] = `
+exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
 <storybook-root>
   <tealui-cursor-paginator>
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button name="first-page"
+      <tealui-button role="button"
+                     name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     class="icon-only"
+                     aria-label="first-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="first-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="previous-page"
+      <tealui-button role="button"
+                     name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     class="icon-only"
+                     aria-label="previous-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="previous-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="next-page"
+      <tealui-button role="button"
+                     name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     class="icon-only"
+                     aria-label="next-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="next-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
@@ -245,75 +254,78 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button name="first-page"
+      <tealui-button role="button"
+                     name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     class="icon-only"
+                     aria-label="first-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="first-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M18.41 16.59L13.82 12l4.59-4.59L17 6l-6 6l6 6zM6 6h2v12H6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="previous-page"
+      <tealui-button role="button"
+                     name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     class="icon-only"
+                     aria-label="previous-page"
+                     type="button"
+                     disabled="true"
+                     aria-disabled="true"
+                     class="disabled ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="previous-page"
-                disabled="true"
-                aria-disabled="true"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M15.41 7.41L14 6l-6 6l6 6l1.41-1.41L10.83 12z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
-      <tealui-button name="next-page"
+      <tealui-button role="button"
+                     name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     class="icon-only"
+                     aria-label="next-page"
+                     type="button"
+                     class="ghost medium primary tealui-button icon-only"
       >
-        <button type="button"
-                name="next-page"
-                class="tealui-button primary medium ghost"
+        <ng-icon role="img"
+                 class="icon leading-icon"
+                 aria-hidden="true"
         >
-          <ng-icon class="icon leading-icon">
-            <svg xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 24 24"
-                 fill="currentColor"
-            >
-              <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
-              </path>
-            </svg>
-          </ng-icon>
-          <span class="content">
-          </span>
-        </button>
+          <svg xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 24 24"
+               fill="currentColor"
+          >
+            <path d="M10 6L8.59 7.41L13.17 12l-4.58 4.59L10 18l6-6z">
+            </path>
+          </svg>
+        </ng-icon>
+        <span class="content">
+        </span>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>

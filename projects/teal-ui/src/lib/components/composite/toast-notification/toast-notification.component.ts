@@ -1,11 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 import { animate, style, transition, trigger } from '@angular/animations';
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
-import * as outlineIcons from '@ng-icons/material-icons/outline';
+import { provideIcons } from '../../../common/provide-icons';
 import { TealUIButtonComponent } from '../../atomic/button/button.component';
 
 const toast = cva('toast', {
@@ -37,7 +36,7 @@ const iconMap: Record<ToastProps['type'], string> = {
   templateUrl: './toast-notification.component.html',
   styleUrls: ['./toast-notification.component.scss'],
   imports: [CommonModule, NgIcon, TealUIButtonComponent],
-  viewProviders: [provideIcons({ ...baselineIcons, ...outlineIcons })],
+  viewProviders: [provideIcons()],
   changeDetection: ChangeDetectionStrategy.OnPush,
   animations: [
     trigger('enterLeaveAnimation', [
@@ -62,6 +61,16 @@ export class TealUIToastComponent {
 
   @Input() type: ToastProps['type'] = 'success';
 
+  /**
+   * Name of the icon to be displayed on the toast.
+   * Use the icon name from the icon library (https://ng-icons.github.io/ng-icons/#/browse-icons)
+   * These icon libraries are supported:
+   * - Bootstrap
+   * - Heroicons (baseline, solid)
+   * - Material (baseline, outline)
+   * - Mono
+   * @optional
+   */
   @Input() icon?: string;
 
   @Output() onAction = new EventEmitter<void>();

@@ -36,7 +36,8 @@
             ],
             "styles": [
               "src/styles.scss",
-              "./node_modules/o-ngx-tree/styles.css"
+              "./node_modules/o-ngx-tree/styles.css",
+              "projects/teal-ui/src/lib/scss/tailwind.css"
             ],
             "scripts": [],
             "allowedCommonJsDependencies": [
@@ -176,6 +177,7 @@
             "port": 6006,
             "styles": [
               "projects/teal-ui/src/lib/scss/fonts.scss",
+              "projects/teal-ui/src/lib/scss/tailwind.css",
               "projects/teal-ui/.storybook/global.css"
             ]
           }
@@ -194,6 +196,7 @@
             ],
             "styles": [
               "projects/teal-ui/src/lib/scss/fonts.scss",
+              "projects/teal-ui/src/lib/scss/tailwind.css",
               "projects/teal-ui/.storybook/global.css"
             ],
             "outputDir": "dist/storybook/teal-ui"

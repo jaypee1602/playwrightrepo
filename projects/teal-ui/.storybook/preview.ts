@@ -6,23 +6,14 @@ import docJson from '../documentation.json';
 setCompodocJson(docJson);
 
 const preview: Preview = {
-  // argTypes: {
-  //   theme: {
-  //     control: {
-  //       type: 'select',
-  //       options: ['light', 'dark'],
-  //     },
-  //   },
-  // },
-  // args: { theme: 'light' },
   parameters: {
-    controls: {
-      matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
-      },
-    },
-  },
+    darkMode: {
+      darkClass: 'tw-dark',
+      lightClass: 'tw-light',
+      classTarget: 'body',
+      stylePreview: true,
+    }
+  }
 };
 
 export default preview;
