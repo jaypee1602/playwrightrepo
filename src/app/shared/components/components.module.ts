@@ -3,7 +3,7 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -37,6 +37,7 @@ import { DashboardChartWidgetComponent } from './dashboard-chart-widget/dashboar
 import { TooltipComponent } from './tooltip/tooltip.component';
 import { MessagesComponent } from './messages/messages.component';
 import { GraphqlPaginatorComponent } from './graphql-paginator/graphql-paginator.component';
+import { FileXmlPreviewComponent } from '@app/shared/components/file-xml-preview/file-xml-preview.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -83,6 +84,8 @@ const COMPONENTS_TO_EXPORT = [
     MatSelect,
     TealUIModule,
     TealUIButtonComponent,
+    FileXmlPreviewComponent,
+    NgOptimizedImage,
   ],
 })
 export class ComponentsModule {}
