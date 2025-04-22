@@ -221,8 +221,8 @@ export class ProposedMatchingComponent implements OnInit {
     );
   }
 
-  public sort($event: TealUISort) {
-    const direction = $event.sortDirection;
+  public sort(e: TealUISort) {
+    const direction = e === TealUISort.Ascending ? 'asc' : 'desc';
     this.sortValue.set({ active: 'CONFIDENCE', direction: direction as SortDirection });
     this.fetchProposedMatchings();
   }

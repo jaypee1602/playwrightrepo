@@ -4,9 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { NumberFilterMenuConfig, SelectFilterMenuConfig } from '@teal-ui';
+import { NumberFilterMenuConfig, SelectFilterMenuConfig, TealUISort } from '@teal-ui';
 import { map, Observable } from 'rxjs';
-import { AccountSheetParams } from '../account-sheets.interface';
+import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
 import { applyMixins } from './utils/mix';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
 import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
@@ -14,6 +14,7 @@ import { positionToLineItem } from './utils/position-to-line-item';
 import { VatTypeFilter, VatTypeFilterConfig } from './filters/vat-type.filter.mixin';
 import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
 type JournalEntry = any;
 
@@ -59,6 +60,9 @@ export class AccountSheetsTableComponent implements OnInit {
 
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
+  sortedDirection = TealUISort.Ascending;
+  sortedKey = '';
+
   displayedColumns: string[] = [
     'select',
     'status',
@@ -67,7 +71,6 @@ export class AccountSheetsTableComponent implements OnInit {
     'vatType',
     'type',
     'contraAccount',
-    'title',
     'invoiceNumber',
     'documentDate',
     'serviceDate',
@@ -83,6 +86,20 @@ export class AccountSheetsTableComponent implements OnInit {
     private queryParameter: QueryParameterService<AccountSheetParams>,
   ) {
     this.setQueryParameter(queryParameter);
+
+    this.sortedKey = queryParameter.getParam('sortBy');
+    this.sortedDirection = queryParameter.getParam('sortDirection') === PageOrder.Ascending ? TealUISort.Ascending : TealUISort.Descending;
+
+    queryParameter
+      .listen('sortBy', 'sortDirection')
+      .pipe(
+        untilDestroyed(this),
+        map((params) => {
+          debugger;
+          this.sortedKey = params.sortBy
+          this.sortedDirection = params.sortDirection === PageOrder.Ascending ? TealUISort.Ascending : TealUISort.Descending;
+        })
+      );
   }
 
   filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
@@ -159,6 +176,14 @@ export class AccountSheetsTableComponent implements OnInit {
     })
       ? 'filtered'
       : '';
+  }
+
+  sortBy(value: JournalEntryOrderBy, direction: TealUISort) {
+    console.log('sortBy', value, direction);
+    this.queryParameter.setParams({
+      sortBy: value,
+      sortDirection: direction === TealUISort.Ascending ? PageOrder.Ascending : PageOrder.Descending,
+    });
   }
 }
 

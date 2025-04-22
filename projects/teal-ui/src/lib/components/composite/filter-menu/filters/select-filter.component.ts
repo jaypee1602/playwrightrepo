@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
 import { Component, Inject } from "@angular/core";
-import { PopoverPanelProps, TealUIButtonComponent, TealUIPopoverComponent } from "@teal-ui";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
+import { PopoverPanelProps, TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
+import { TealUIButtonComponent } from "../../../atomic/button/button.component";
 
 export class SelectFilterMenuConfig extends FilterMenuConfig {
     type = 'select';

@@ -1,9 +1,10 @@
 import { CommonModule } from "@angular/common";
 import { Component, Inject } from "@angular/core";
-import { PopoverPanelProps, TealUIButtonComponent, TealUIPopoverComponent } from "@teal-ui";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
 import { TealUIInputComponent } from "../../../atomic/input/input.component";
+import { PopoverPanelProps, TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
+import { TealUIButtonComponent } from "../../../atomic/button/button.component";
 
 export class NumberFilterMenuConfig extends FilterMenuConfig {
     type = 'number';
@@ -33,24 +34,15 @@ export class NumberFilterMenuConfig extends FilterMenuConfig {
 
 @Component({
     standalone: true,
-    imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
+    imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent, TealUIInputComponent],
     selector: 'tealui-filter-menu-number',
     template: `
         <div class="tw-gap-2 tw-flex tw-flex-col">
-            <div class="tw-gap-1 tw-flex tw-flex-col">
-                <div class="tw-flex tw-flex-1 tw-flex-row tw-gap-1 tw-justify-stretch">    
-                    <input type="number" [min]="filter.min" [max]="filter.max" class="tw-flex-1" [placeholder]="placeholder" [value]="single" (change)="onChangeAll($event)" />
-                    <span>{{filter.unit}}</span>
-                </div>
-                <div class="tw-flex tw-flex-1 tw-flex-col tw-gap-1 tw-justify-between tw-border-solid tw-border-0 tw-border-t tw-border-teal-grey-200 tw-pt-1">
-                    <div class="tw-flex tw-flex-1 tw-flex-row tw-gap-1 tw-justify-stretch">    
-                        <input type="number" [min]="filter.min" [max]="filter.max" class="tw-flex-1" [placeholder]="minPlaceholder" [value]="min" (change)="onChangeMin($event)" />
-                        <span>{{filter.unit}}</span>
-                    </div>
-                    <div class="tw-flex tw-flex-1 tw-flex-row tw-gap-1 tw-justify-stretch">    
-                        <input type="number" [min]="filter.min" [max]="filter.max" class="tw-flex-1" [placeholder]="maxPlaceholder" [value]="max" (change)="onChangeMax($event)" />
-                        <span>{{filter.unit}}</span>
-                    </div>
+            <div class="tw-gap-4 tw-flex tw-flex-col">
+                <tealui-input type="number" [min]="filter.min" [max]="filter.max" [clearable]="false" class="tw-flex-1" [placeholder]="placeholder" [trailing]="filter.unit" [value]="single" (change)="onChangeAll($event)" />
+                <div class="tw-flex tw-flex-1 tw-flex-col tw-gap-3 tw-justify-between tw-border-solid tw-border-0 tw-border-t tw-border-teal-grey-200 tw-pt-4">
+                    <tealui-input type="number" [min]="filter.min" [max]="filter.max" [clearable]="false" class="tw-flex-1" [placeholder]="minPlaceholder" [trailing]="filter.unit" [value]="min" (change)="onChangeMin($event)" />
+                    <tealui-input type="number" [min]="filter.min" [max]="filter.max" [clearable]="false" class="tw-flex-1" [placeholder]="maxPlaceholder" [trailing]="filter.unit" [value]="max" (change)="onChangeMax($event)" />
                 </div>
             </div>
             <div class="tw-flex tw-justify-end tw-mt-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-1">

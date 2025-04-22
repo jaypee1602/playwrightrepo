@@ -11,6 +11,9 @@ export const defaultParams: Omit<AccountSheetParams, 'unitId' | 'accountNumber'>
   orderBy: JournalEntryOrderBy.INVOICE_DATE,
   order: PageOrder.Ascending,
   //
+  sortBy: JournalEntryOrderBy.INVOICE_DATE,
+  sortDirection: PageOrder.Ascending,
+  //
   taxType: null,
   minAmount: null,
   maxAmount: null,

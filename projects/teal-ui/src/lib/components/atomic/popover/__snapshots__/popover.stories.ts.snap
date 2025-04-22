@@ -1,0 +1,20 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Popover Default smoke-test 1`] = `
+<storybook-root>
+  <storybook-popover-button>
+    <tealui-popover>
+      <div class="popover-trigger">
+        <tealui-button role="button"
+                       type="button"
+                       class="medium primary tealui-button"
+        >
+          <span class="content">
+            Click Me!
+          </span>
+        </tealui-button>
+      </div>
+    </tealui-popover>
+  </storybook-popover-button>
+</storybook-root>
+`;

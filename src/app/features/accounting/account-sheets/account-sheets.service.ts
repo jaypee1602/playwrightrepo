@@ -12,7 +12,7 @@ import {
 } from './account-sheets.interface';
 import { accountsQuery, dataQuery, journalEntryQuery, monthsQuery, summeryQuery, yearsQuery } from './account-sheets.queries';
 
-const DateTypeMap: Record<JournalEntryOrderBy, string> = {
+const DateTypeMap: Partial<Record<JournalEntryOrderBy, string>> = {
   [JournalEntryOrderBy['USTVA_DATE']]: "USTVA_DATE",
   [JournalEntryOrderBy['SERVICE_DATE']]: "SERVICE_DATE",
   [JournalEntryOrderBy['INVOICE_DATE']]: "BOOKING_DATE",
@@ -178,12 +178,12 @@ export class AccountSheetsService {
             maxTaxQuota: params.maxTaxQuota ? params.maxTaxQuota : undefined,
             credit: params.credit !== null ? params.credit : undefined,
             invoiceName: params.invoiceName ? params.invoiceName : undefined,
-            orderBy: params.orderBy,
+            orderBy: params.sortBy,
             pageContext: {
               cursor: params.cursor ? params.cursor : undefined,
               pageType: params.pageType ? params.pageType : undefined,
               pageSize: params.limit,
-              pageOrder: params.order ? params.order : undefined,
+              pageOrder: params.sortDirection ? params.sortDirection : undefined,
             },
           },
         },

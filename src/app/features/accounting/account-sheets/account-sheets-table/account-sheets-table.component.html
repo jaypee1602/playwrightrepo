@@ -28,8 +28,14 @@
   <ng-container matColumnDef="amount">
     <th mat-header-cell *matHeaderCellDef translate>
       <div [class]="filteredBy('minAmount', 'maxAmount')">
-        <span translate>views.accountSheets.table.amount</span>
+        <tealui-sort 
+          [active]="sortedKey === 'AMOUNT'" 
+          [sortDirection]="sortedDirection"
+          (sortChanged)="sortBy('AMOUNT', $event)">
+          <span translate>views.accountSheets.table.amount</span>
+        </tealui-sort>
         <tealui-filter-menu [filter]="filterAmount" [value]="amount" (change)="updateAmount($event)" />
+
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.amount | localizedCurrency }}</td>
@@ -39,7 +45,9 @@
   <ng-container matColumnDef="taxType">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('taxType')">
-        <span translate>views.accountSheets.table.taxType</span>
+        <tealui-sort [active]="sortedKey === 'TAX_TYPE'"  [sortDirection]="sortedDirection" (sortChanged)="sortBy('TAX_TYPE', $event)">
+          <span translate>views.accountSheets.table.taxType</span>
+        </tealui-sort>
         <tealui-filter-menu [filter]="filterTaxType" [value]="taxType" (change)="updateTaxType($event)" />
       </div>
     </th>
@@ -50,7 +58,9 @@
   <ng-container matColumnDef="vatType">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('vatType')">
-        <span translate>views.accountSheets.table.vatType</span>
+        <tealui-sort [active]="sortedKey === 'TAX_QUOTE'"  [sortDirection]="sortedDirection" (sortChanged)="sortBy('TAX_QUOTE', $event)">
+          <span translate>views.accountSheets.table.vatType</span>
+        </tealui-sort>
         <tealui-filter-menu [filter]="filterVatType" [value]="vatType" (change)="updateVatType($event)" />
       </div>
     </th>
@@ -61,7 +71,9 @@
   <ng-container matColumnDef="type">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('type')">
-        <span translate>views.accountSheets.table.type</span>
+        <tealui-sort [active]="sortedKey === 'CREDIT_SIDE'"  [sortDirection]="sortedDirection" (sortChanged)="sortBy('CREDIT_SIDE', $event)">
+          <span translate>views.accountSheets.table.type</span>
+        </tealui-sort>
         <tealui-filter-menu [filter]="filterType" [value]="type" (change)="updateType($event)" />
       </div>
     </th>
@@ -73,14 +85,12 @@
   <!-- contraAccount Column -->
   <ng-container matColumnDef="contraAccount">
     <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.contraAccount</th>
-    <td mat-cell *matCellDef="let element">{{ element.contraAccount }}</td>
-  </ng-container>
-
-  <!-- contraAccount title Column -->
-  <ng-container matColumnDef="title">
-    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.title</th>
-    <td mat-cell *matCellDef="let element">{{ element.title }}</td>
-    <!-- <td mat-cell *matCellDef="let element"> ABCD </td> -->
+    <td mat-cell *matCellDef="let element">
+      <div class="tw-flex tw-gap-1 tw-justify-start tw-items-center text-sm">
+        <span class="tw-w-10 tw-min-w-10 tw-max-w-10 tw-font-medium">{{ element.contraAccount }}</span>
+        <span class="tw-flex-1">{{ element.title }}</span>
+      </div>
+    </td>
   </ng-container>
 
   <!-- invoiceNumber Column -->

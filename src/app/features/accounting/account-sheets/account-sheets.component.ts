@@ -27,6 +27,7 @@ import {
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { numberParameter, stringParameter } from './utils';
+import { sort } from 'rrule/dist/esm/dateutil';
 
 @UntilDestroy()
 @Component({
@@ -249,6 +250,8 @@ export class AccountSheetsComponent {
       "maxTaxQuota",
       "credit",
       "invoiceName",
+      "sortBy",
+      "sortDirection",
     )
     .pipe(
       untilDestroyed(this),
@@ -263,6 +266,10 @@ export class AccountSheetsComponent {
         const limit = numberParameter(params.limit, defaultParams.limit);
         const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
         const order = stringParameter(params.order, defaultParams.order);
+
+        // TODO: Edit this, when moving date filters to the filter menu
+        const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+        const sortDirection = stringParameter(params.sortDirection, defaultParams.sortDirection);
 
         // new filters
         const _credit = stringParameter(params.credit);
@@ -287,8 +294,6 @@ export class AccountSheetsComponent {
             credit = true;
           }
         }
-
-        debugger;
 
         if (_taxType) {
           if (_taxType.includes("NONE")) {
@@ -332,6 +337,9 @@ export class AccountSheetsComponent {
           orderBy,
           order,
           paramtersMissing,
+          //
+          sortBy,
+          sortDirection,
           //
           type: credit,
           taxType,
@@ -412,4 +420,5 @@ export class AccountSheetsComponent {
   resetFilters() {
     this.queryParameter.setParams(defaultParams);
   }
+
 }

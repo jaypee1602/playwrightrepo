@@ -15,6 +15,10 @@ export enum JournalEntryOrderBy {
   'USTVA_DATE' = 'USTVA_DATE',
   'SERVICE_DATE' = 'SERVICE_DATE',
   'INVOICE_DATE' = 'INVOICE_DATE',
+  'AMOUNT' = 'AMOUNT',
+  'TAX_TYPE' = 'TAX_TYPE',
+  'TAX_QUOTE' = 'TAX_QUOTE',
+  'CREDIT_SIDE' = 'CREDIT_SIDE',
 }
 
 export type AccountSheetParams = {
@@ -25,6 +29,9 @@ export type AccountSheetParams = {
   limit: number;
   orderBy: JournalEntryOrderBy;
   order: PageOrder;
+  // 
+  sortBy: JournalEntryOrderBy,
+  sortDirection: PageOrder,
   //
   taxType?: string[] | null;
   minAmount?: number | null;

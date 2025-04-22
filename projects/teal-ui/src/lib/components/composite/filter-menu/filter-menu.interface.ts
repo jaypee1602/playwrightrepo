@@ -1,4 +1,4 @@
-import { PopoverPanelProps } from "@teal-ui";
+import { PopoverPanelProps } from "../../atomic/popover/popover.component";
 
 export class FilterMenuConfig {
     type: string;
