@@ -1,5 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { InfoUnitService } from '@app/shared/services/local';
+import { FileData } from '@app/shared/models';
+import { untilDestroyed } from '@ngneat/until-destroy';
+import { DocumentGraphqlService } from '@app/shared/services/graphql';
+import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
 
 @Component({
   selector: 'do-booking-file-preview',
@@ -8,15 +12,42 @@ import { InfoUnitService } from '@app/shared/services/local';
 export class BookingFilePreviewComponent {
   public filePreviewUrl: string;
 
-  @Input() set fileDataId(id: number) {
-    if (id) {
-      this.infoUnitService.getFilePreviewUrl(id).subscribe((url) => {
-        this.filePreviewUrl = url.fileURL;
-      });
-    } else {
+  fileXML: EN16931Invoice;
+
+  protected isContentTypeXML: boolean;
+
+  @Input() set fileData(fileData: FileData) {
+    if (fileData?.contentType === 'text/xml') {
       this.filePreviewUrl = null;
+      this.documentGraphqlService
+        .getXMDocument(fileData?.id)
+        .pipe(untilDestroyed(this))
+        .subscribe({
+          next: (value) => {
+            this.isContentTypeXML = true;
+            this.fileXML = value;
+          },
+          error: () => {
+            this.isContentTypeXML = true;
+          },
+        });
+    } else {
+      this.isContentTypeXML = false;
+      this.fileXML = undefined;
+      if (fileData.id) {
+        this.infoUnitService.getFilePreviewUrl(fileData.id).subscribe((url) => {
+          this.filePreviewUrl = url.fileURL;
+        });
+      } else {
+        this.filePreviewUrl = null;
+      }
     }
   }
 
-  constructor(private infoUnitService: InfoUnitService) {}
+  @Input() set fileDataId(id: number) {}
+
+  constructor(
+    private infoUnitService: InfoUnitService,
+    private documentGraphqlService: DocumentGraphqlService,
+  ) {}
 }

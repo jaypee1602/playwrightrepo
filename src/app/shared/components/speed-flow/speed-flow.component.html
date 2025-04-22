@@ -4,6 +4,20 @@
 </div>
 <div class="speed-flow-container">
   <div>
+    <div class="file-name-date">
+      <span class="truncate" [title]="this.data.selectedUnit?.fileData?.originalFileName">{{
+        this.data.selectedUnit?.fileData?.originalFileName
+      }}</span>
+      <span>
+        {{ this.data.selectedUnit?.created | localizedDate }}
+      </span>
+      @if (isContentTypeXML) {
+        <tealui-button ghost="true" size="medium" (click)="downloadXML()"
+          ><i class="mi-download"></i
+        ></tealui-button>
+      }
+    </div>
+
     <do-infounit-file-preview
       class="file-preview"
       [navigation]="false"

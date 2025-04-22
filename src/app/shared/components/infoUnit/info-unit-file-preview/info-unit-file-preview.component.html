@@ -1,6 +1,6 @@
 <div class="preview-controls" *ngIf="navigation">
   <h3 class="file-name-date">
-    <span [title]="informationUnit?.fileData?.originalFileName">{{
+    <span class="truncate" [title]="informationUnit?.fileData?.originalFileName">{{
       informationUnit?.fileData?.originalFileName
     }}</span>
     <span>
