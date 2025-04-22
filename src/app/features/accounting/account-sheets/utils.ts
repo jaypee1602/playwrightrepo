@@ -24,17 +24,11 @@ export function numberParameter(
   return _value;
 }
 
-export function stringParameter(
+export function stringParameter<T = string | string[]>(
   value: QueryParameter | QueryParameter[],
-  defaultValue: string = null,
-): string | null {
-  let _value: string;
-
-  if (Array.isArray(value)) {
-    _value = value.length > 0 ? value[0]?.toString() : null;
-  } else {
-    _value = value?.toString();
-  }
+  defaultValue: T = null,
+): T | null {
+  let _value: any = value;
 
   if (
     !_value ||
@@ -46,6 +40,36 @@ export function stringParameter(
   ) {
     _value = null;
   }
+
+  if (_value === null && defaultValue !== null) {
+    return defaultValue;
+  }
+
+  return _value;
+}
+
+export function booleanParameter<T = boolean | boolean[]>(
+  value: QueryParameter | QueryParameter[],
+  defaultValue: T = null,
+): T | null {
+  let _value: any = value;
+
+  if (
+    !_value ||
+    _value === null ||
+    _value === undefined ||
+    _value === '' ||
+    _value === 'null' ||
+    _value === 'undefined'
+  ) {
+    _value = null;
+  }
+
+  if (_value === 'true') {
+    _value = true;
+  } else if (_value === 'false') {
+    _value = false;
+  } 
 
   if (_value === null && defaultValue !== null) {
     return defaultValue;

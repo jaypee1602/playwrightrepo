@@ -1,9 +1,19 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
+import { NumberFilterMenuConfig, SelectFilterMenuConfig } from '@teal-ui';
 import { map, Observable } from 'rxjs';
+import { AccountSheetParams } from '../account-sheets.interface';
+import { applyMixins } from './utils/mix';
+import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
+import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
+import { positionToLineItem } from './utils/position-to-line-item';
+import { VatTypeFilter, VatTypeFilterConfig } from './filters/vat-type.filter.mixin';
+import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
+import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
 
 type JournalEntry = any;
 
@@ -26,32 +36,6 @@ export interface LineItem {
   costCenter2Id?: string;
 }
 
-const positionToLineItem = (entry: JournalEntry, index: number) => {
-  return {
-    index,
-    type: entry.type,
-    entryId: entry.journalEntry.id,
-    id: entry.id,
-    status: entry.journalEntry?.status,
-    amount: entry.amount,
-    taxType: entry.journalEntry?.taxType,
-    vatType: entry.journalEntry?.vatType,
-    contraAccount: entry.journalEntry?.contraAccount?.number,
-    title: entry.journalEntry?.contraAccount?.name,
-    invoiceNumber: entry.journalEntry?.paymentInstance?.document?.invoiceNumber,
-    documentDate: entry.journalEntry?.documentDate,
-    serviceDate: {
-      start: entry.journalEntry?.serviceDateStart,
-      end:
-        entry.journalEntry?.serviceDateStart !== entry.journalEntry?.serviceDateEnd
-          ? entry.journalEntry?.serviceDateEnd
-          : false,
-    },
-    preliminaryVatReturnDate: entry.journalEntry?.preliminaryVatReturnDate,
-    costCenter1Id: entry.journalEntry?.costCenter1Id,
-    costCenter2Id: entry.journalEntry?.costCenter2Id,
-  };
-};
 
 @UntilDestroy()
 @Component({
@@ -60,6 +44,7 @@ const positionToLineItem = (entry: JournalEntry, index: number) => {
   templateUrl: 'account-sheets-table.component.html',
 })
 export class AccountSheetsTableComponent implements OnInit {
+
   @Input()
   selection: (string | number)[];
 
@@ -95,7 +80,18 @@ export class AccountSheetsTableComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private translate: TranslateService,
-  ) {}
+    private queryParameter: QueryParameterService<AccountSheetParams>,
+  ) {
+    this.setQueryParameter(queryParameter);
+  }
+
+  filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
+  filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
+  filterVatType = VatTypeFilterConfig(this.translate, this.queryParameter);
+  filterType = TypeFilterConfig(this.translate, this.queryParameter);
+  filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
+
+  setQueryParameter(_: QueryParameterService<any>) { }
 
   ngOnInit(): void {
     this.data
@@ -155,4 +151,21 @@ export class AccountSheetsTableComponent implements OnInit {
       },
     });
   }
+
+  filteredBy(...names: (keyof AccountSheetParams)[]) {
+    return names.some((name) => {
+      const p = this.queryParameter.getParam(name);
+      return p !== undefined && p !== null && p !== '';
+    })
+      ? 'filtered'
+      : '';
+  }
 }
+
+applyMixins(AccountSheetsTableComponent, [
+  AmountFilter<AccountSheetParams>,
+  TaxTypeFilter<AccountSheetParams>,
+  VatTypeFilter<AccountSheetParams>,
+  TypeFilter<AccountSheetParams>,
+  InvoiceNameFilter<AccountSheetParams>,
+]);

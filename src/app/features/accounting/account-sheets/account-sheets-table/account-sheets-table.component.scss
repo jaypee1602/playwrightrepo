@@ -13,9 +13,23 @@
         tr {
             font-family: 'EuclidSquare', sans-serif !important;
         }
+
         th {
             font-size: 0.875rem;
             color: #657373;
+            overflow: visible;
+            
+            > div {
+                gap: 0.25rem;
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                
+                &.filtered {
+                    color: #0E6964;
+                    font-weight: 500;
+                }
+            }
         }
 
         td {

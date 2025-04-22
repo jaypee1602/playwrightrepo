@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
+import { JournalEntry } from '@app/shared/models';
+import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import {
   AccountingSheetHeadDateType,
@@ -9,12 +10,12 @@ import {
   MonthsParams,
   YearsParams,
 } from './account-sheets.interface';
-import { JournalEntry } from '@app/shared/models';
+import { accountsQuery, dataQuery, journalEntryQuery, monthsQuery, summeryQuery, yearsQuery } from './account-sheets.queries';
 
-const DateTypeMap: Record<JournalEntryOrderBy, AccountingSheetHeadDateType> = {
-  [JournalEntryOrderBy['USTVA_DATE']]: AccountingSheetHeadDateType.USTVA_DATE,
-  [JournalEntryOrderBy['SERVICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
-  [JournalEntryOrderBy['INVOICE_DATE']]: AccountingSheetHeadDateType.DOCUMENT_DATE,
+const DateTypeMap: Record<JournalEntryOrderBy, string> = {
+  [JournalEntryOrderBy['USTVA_DATE']]: "USTVA_DATE",
+  [JournalEntryOrderBy['SERVICE_DATE']]: "SERVICE_DATE",
+  [JournalEntryOrderBy['INVOICE_DATE']]: "BOOKING_DATE",
 };
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
@@ -26,202 +27,11 @@ const buildYearMonth = (year: number | undefined | null, month: number | undefin
   return `${_year}-${_month}`;
 };
 
-const dataQuery: TypedDocumentNode = gql`
-  query journalEntryPositions(
-    $searchInput: JournalEntryPositionSearchInput!
-    $contraAccountInputaccountNumber: Int
-  ) {
-    journalEntryPositions(searchInput: $searchInput) {
-      pageInfo {
-        hasNextPage
-        hasPreviousPage
-        startCursor
-        endCursor
-      }
-      edges {
-        node {
-          id
-          type
-          journalEntryId
-          bookingAccountId
-          amount
-          journalEntry {
-            id
-            status
-            currency
-            costCenter1Id
-            costCenter2Id
-            bookingDate
-            documentDate
-            serviceDateStart
-            serviceDateEnd
-            preliminaryVatReturnDate
-            taxType
-            vatType
-            contraAccount(accountNumber: $contraAccountInputaccountNumber) {
-              name
-              number
-            }
-            paymentInstance {
-              document {
-                invoiceNumber
-              }
-            }
-          }
-        }
-        cursor
-      }
-    }
-  }
-`;
-
-// const dataQuery: TypedDocumentNode = gql`
-//  query journalEntries($searchInput: JournalEntrySearchInput, $contraAccountInputaccountNumber: Int) {
-//         journalEntries(searchInput: $searchInput) {
-//             pageInfo {
-//                 hasNextPage
-//                 hasPreviousPage
-//                 startCursor
-//                 endCursor
-//             }
-//             edges {
-//                 node {
-//                     id
-//                     status
-//                     currency
-//                     costCenter1Id
-//                     costCenter2Id
-//                     bookingDate
-//                     documentDate
-//                     serviceDateStart
-//                     serviceDateEnd
-//                     preliminaryVatReturnDate
-//                     taxType
-//                     vatType
-//                     contraAccount(accountNumber: $contraAccountInputaccountNumber) {
-//                         name
-//                         number
-//                     }
-//                     creditPositions {
-//                         id
-//                         journalEntryId
-//                         bookingAccountId
-//                         amount
-//                     }
-//                     debitPositions {
-//                         id
-//                         journalEntryId
-//                         bookingAccountId
-//                         amount
-//                     }
-//                     paymentInstance {
-//                         document {
-//                             invoiceNumber
-//                         }
-//                     }
-//                 }
-//                 cursor
-//             }
-//         }
-//     }
-// `;
-
-const summeryQuery: TypedDocumentNode = gql`
-  query accountingSheetHead($input: AccountingSheetHeadInput!) {
-    accountingSheetHead(input: $input) {
-      openingBalance
-      total
-      credit
-      debit
-    }
-  }
-`;
-
-const yearsQuery: TypedDocumentNode = gql`
-  query journalEntryYears($input: DistinctDateInputYears!) {
-    journalEntryYears(searchInput: $input)
-  }
-`;
-
-const monthsQuery: TypedDocumentNode = gql`
-  query journalEntryMonths($input: DistinctDateInputMonths!) {
-    journalEntryMonths(searchInput: $input)
-  }
-`;
-
-const accountsQuery: TypedDocumentNode = gql`
-  query getBookingAccountsWithJournalEntries($unitId: ID!) {
-    bookingAccountsWithJournalEntries(unitId: $unitId) {
-      id
-      name
-      number
-      type
-      categoryId
-      position
-      isBookable
-      isAutomatic
-      isCompatibleWithTxAssign
-      compatibleTaxScenarios {
-        possibleTaxTypes
-        possibleVatTypes
-      }
-      accountGroupForEnterpriseUnit
-      accountGroupForPersonUnit
-      accountGroupForRealEstateUnit
-    }
-  }
-`;
-
-const journalEntryQuery: TypedDocumentNode = gql`
-  query journalEntryById($id: ID!) {
-    journalEntryById(id: $id) {
-      id
-      sourceType
-      status
-      imported
-      unitId
-      paymentInstanceId
-      paymentInstance {
-        id
-        dueDate
-        statusNote
-        validatedByUserId
-        validatedDate
-        approvedByUserId
-        approvedDate
-        reviewedByUserId
-        reviewed
-        paid
-        currency
-        type
-        status
-        period
-      }
-      costCenter1Id
-      costCenter2Id
-      bookingDate
-      documentDate
-      serviceDateStart
-      serviceDateEnd
-      currency
-      preliminaryVatReturnDate
-      importContainerId
-      exportContainerId
-      bookingNote
-      belegfeld1
-      belegfeld2
-      taxDeductionQuota
-      taxType
-      vatType
-    }
-  }
-`;
-
 @Injectable({
   providedIn: 'root',
 })
 export class AccountSheetsService {
-  constructor(private apollo: Apollo) {}
+  constructor(private apollo: Apollo) { }
 
   /**
    * Fetches the booked accounts for a unit
@@ -352,12 +162,23 @@ export class AccountSheetsService {
           searchInput: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            year: params.year ? params.year : undefined,
-            yearMonth: buildYearMonth(params.year, params.month),
-            orderBy: params.orderBy,
-            dateType: params.orderBy, // DateTypeMap[params.orderBy],
+            dateFilters: [
+              {
+                year: params.year ? params.year : undefined,
+                yearMonth: buildYearMonth(params.year, params.month),
+                type: params.orderBy,
+              }
+            ],
             approved: true,
             manual: true,
+            minAmount: params.minAmount ? params.minAmount : undefined,
+            maxAmount: params.maxAmount ? params.maxAmount : undefined,
+            taxType: params.taxType ? params.taxType : undefined,
+            minTaxQuota: params.minTaxQuota ? params.minTaxQuota : undefined,
+            maxTaxQuota: params.maxTaxQuota ? params.maxTaxQuota : undefined,
+            credit: params.credit !== null ? params.credit : undefined,
+            invoiceName: params.invoiceName ? params.invoiceName : undefined,
+            orderBy: params.orderBy,
             pageContext: {
               cursor: params.cursor ? params.cursor : undefined,
               pageType: params.pageType ? params.pageType : undefined,

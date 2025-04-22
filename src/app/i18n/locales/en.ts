@@ -680,6 +680,18 @@ finances, and accounting straight away.`,
       parmatersMissing: 'No account sheet selected',
       empty: 'No postings available',
       accountSheet: 'Account sheet',
+      resetAll: 'Reset filters',
+      reset: 'Reset filter',
+      amount: {
+        amount: 'Search by amount',
+        min: 'Min',
+        max: 'Max',
+      }, 
+      vatType: {
+        vatType: 'Search by rate',
+        min: 'Min',
+        max: 'Max',
+      }, 
       dateTypes: {
         serviceDate: 'Service date',
         preliminaryVatReturnDate: 'VAT date',
