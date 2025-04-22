@@ -2489,3 +2489,35 @@ do-cash-books, do-partners {
   bottom: 0;
   left: 0;
 }
+
+.empty-file-view {
+  text-align: center;
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+  align-items: center;
+  width: 456px;
+  margin: auto;
+
+  h1 {
+    color: #022624;
+    text-align: center;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: 0.2px;
+  }
+
+  p {
+    color: #364040;
+    text-align: center;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0.1px;
+  }
+}

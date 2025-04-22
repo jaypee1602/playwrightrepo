@@ -24,6 +24,8 @@ import { HistoryInformationComponent } from './history-information/history-infor
 import { GrossPipe } from './pipes/gross.pipe';
 import { NoTaxAccountPipe } from './pipes/no-tax-account.pipe';
 import { TaxQuotaPipe } from './pipes/tax-quota.pipe';
+import { FileXmlPreviewComponent } from '@app/shared/components/file-xml-preview/file-xml-preview.component';
+import { NgOptimizedImage } from '@angular/common';
 
 @NgModule({
   declarations: [
@@ -48,6 +50,8 @@ import { TaxQuotaPipe } from './pipes/tax-quota.pipe';
     CostCentersSelectModule,
     TaxAccountsSelectModule,
     TaxQuotaPipe,
+    FileXmlPreviewComponent,
+    NgOptimizedImage,
   ],
   exports: [
     GrossPipe,
