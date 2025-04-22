@@ -687,8 +687,8 @@ finances, and accounting straight away.`,
         min: 'Min',
         max: 'Max',
       }, 
-      vatType: {
-        vatType: 'Search by rate',
+      taxQuota: {
+        taxQuota: 'Search by rate',
         min: 'Min',
         max: 'Max',
       }, 

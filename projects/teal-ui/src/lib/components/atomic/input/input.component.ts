@@ -19,6 +19,7 @@ const host = cva([
     'tealui-input',
     'tw-border tw-border-solid tw-border-teal-900 tw-rounded-lg tw-bg-transparent tw-p-2',
     'tw-flex tw-gap-2 tw-items-center',
+    'tw-text-sm',
 ], {
     variants: {
         disabled: {
@@ -58,7 +59,7 @@ const host = cva([
 });
 
 const input = cva([
-    'bg-transparent tw-inline !tw-outline-none !tw-border-none'
+    'tw-bg-transparent tw-inline !tw-outline-none !tw-border-none',
 ], {
     variants: {
     },

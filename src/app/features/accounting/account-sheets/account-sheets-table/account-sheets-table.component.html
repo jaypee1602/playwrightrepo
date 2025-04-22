@@ -57,11 +57,11 @@
   <!-- vatType Column -->
   <ng-container matColumnDef="vatType">
     <th mat-header-cell *matHeaderCellDef>
-      <div [class]="filteredBy('vatType')">
-        <tealui-sort [active]="sortedKey === 'TAX_QUOTE'"  [sortDirection]="sortedDirection" (sortChanged)="sortBy('TAX_QUOTE', $event)">
+      <div [class]="filteredBy('minTaxQuota', 'maxTaxQuota')">
+        <tealui-sort [active]="sortedKey === 'TAX_QUOTE'"  [sortDirection]="sortedDirection" (sortChanged)="sortBy('TAX_QUOTA', $event)">
           <span translate>views.accountSheets.table.vatType</span>
         </tealui-sort>
-        <tealui-filter-menu [filter]="filterVatType" [value]="vatType" (change)="updateVatType($event)" />
+        <tealui-filter-menu [filter]="filterTaxQuota" [value]="taxQuota" (change)="updateTaxQuota($event)" />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.vatType | vatAccountLabel }}</td>

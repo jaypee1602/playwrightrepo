@@ -698,8 +698,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         min: 'Min',
         max: 'Max',
       }, 
-      vatType: {
-        vatType: 'Suche nach Quote',
+      taxQuota: {
+        taxQuota: 'Suche nach Quote',
         min: 'Min',
         max: 'Max',
       }, 

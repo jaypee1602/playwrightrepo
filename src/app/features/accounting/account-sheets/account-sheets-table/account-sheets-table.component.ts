@@ -11,10 +11,10 @@ import { applyMixins } from './utils/mix';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
 import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
 import { positionToLineItem } from './utils/position-to-line-item';
-import { VatTypeFilter, VatTypeFilterConfig } from './filters/vat-type.filter.mixin';
 import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { TaxQuotaFilter, TaxQuotaFilterConfig } from './filters/tax-quota.filter.mixin';
 
 type JournalEntry = any;
 
@@ -104,7 +104,7 @@ export class AccountSheetsTableComponent implements OnInit {
 
   filterAmount = AmountFilterConfig(this.translate, this.queryParameter);
   filterTaxType = TaxTypeFilterConfig(this.translate, this.queryParameter);
-  filterVatType = VatTypeFilterConfig(this.translate, this.queryParameter);
+  filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
   filterType = TypeFilterConfig(this.translate, this.queryParameter);
   filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
 
@@ -190,7 +190,7 @@ export class AccountSheetsTableComponent implements OnInit {
 applyMixins(AccountSheetsTableComponent, [
   AmountFilter<AccountSheetParams>,
   TaxTypeFilter<AccountSheetParams>,
-  VatTypeFilter<AccountSheetParams>,
+  TaxQuotaFilter<AccountSheetParams>,
   TypeFilter<AccountSheetParams>,
   InvoiceNameFilter<AccountSheetParams>,
 ]);
