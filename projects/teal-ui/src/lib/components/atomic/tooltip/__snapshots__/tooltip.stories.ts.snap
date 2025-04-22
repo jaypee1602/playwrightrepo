@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Tooltip Default smoke-test 1`] = `
+<storybook-root>
+  <tealui-tooltip class="tealui-tooltip tw-relative">
+    <div data-testid="tooltip-trigger"
+         class="tooltip-trigger"
+         id="tealui-tooltip-trigger"
+         aria-describedby="tealui-tooltip-panel"
+    >
+      <p>
+        Hover me
+      </p>
+    </div>
+  </tealui-tooltip>
+</storybook-root>
+`;

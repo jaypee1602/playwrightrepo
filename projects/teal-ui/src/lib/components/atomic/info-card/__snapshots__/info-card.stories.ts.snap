@@ -43,7 +43,10 @@ exports[`Atomic/Info Card Warning smoke-test 1`] = `
 exports[`Atomic/Info Card WithIcon smoke-test 1`] = `
 <storybook-root>
   <tealui-info-card class="medium primary tealui-info-card">
-    <ng-icon class="icon leading-icon">
+    <ng-icon role="img"
+             class="icon leading-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"
@@ -78,7 +81,10 @@ exports[`Atomic/Info Card WithTrailingIcon smoke-test 1`] = `
     <span class="text">
       235.236,98 €
     </span>
-    <ng-icon class="icon trailing-icon">
+    <ng-icon role="img"
+             class="icon trailing-icon"
+             aria-hidden="true"
+    >
       <svg xmlns="http://www.w3.org/2000/svg"
            viewbox="0 0 24 24"
            fill="currentColor"

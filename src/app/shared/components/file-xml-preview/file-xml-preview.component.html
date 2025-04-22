@@ -1,0 +1,161 @@
+<section>
+  <h1 translate>views.xmlDocument.Issuer</h1>
+  <div class="xml-container">
+    <div class="item item-label" translate>views.infoUnitGrid.partner</div>
+    <div class="item item-value">{{ fileXML?.seller.companyName || '-' }}</div>
+
+    <div class="item item-label">Name</div>
+    <div class="item item-value">{{ fileXML?.seller.personName || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.address</div>
+    <div class="item item-value">
+      {{ fileXML?.seller?.address.street || '-' }} <br />
+      {{ fileXML?.seller?.address.postalCode || '-' }} {{ fileXML?.seller?.address.city }}
+    </div>
+  </div>
+
+  <div class="xml-container">
+    <div class="item item-label" translate>views.partner.phone1</div>
+    <div class="item item-value">{{ fileXML?.seller?.phone1 || '-' }}</div>
+
+    <div class="item item-label" translate>views.partner.phone2</div>
+    <div class="item item-value">{{ fileXML?.seller?.phone2 || '-' }}</div>
+
+    <div class="item item-label">E-Mail</div>
+    <div class="item item-value">{{ fileXML?.seller?.email || '-' }}</div>
+  </div>
+
+  <div class="xml-container">
+    <div class="item item-label" translate>views.partner.vatId</div>
+    <div class="item item-value">{{ fileXML?.seller?.ustId1 || '-' }}</div>
+
+    <div class="item item-label" translate>views.partner.vatId2</div>
+    <div class="item item-value">{{ fileXML?.seller?.ustId2 || '-' }}</div>
+
+    <div class="item item-label" translate>views.partner.taxNo</div>
+    <div class="item item-value">{{ fileXML?.seller?.taxNumber || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.bankDetails</div>
+    <div class="item item-value">
+      {{ fileXML?.seller?.bankDetails?.bic }} - {{ fileXML?.seller?.bankDetails?.iban }}
+    </div>
+
+    <div class="item item-label" translate>views.xmlDocument.accountHolder</div>
+    <div class="item item-value">{{ fileXML?.seller?.bankDetails?.name || '-' }}</div>
+  </div>
+</section>
+
+<section>
+  <h1 translate>views.xmlDocument.recipient</h1>
+  <div class="xml-container">
+    <div class="item item-label" translate>views.infoUnitGrid.partner</div>
+    <div class="item item-value">{{ fileXML?.buyer.companyName || '-' }}</div>
+
+    <div class="item item-label">Name</div>
+    <div class="item item-value">{{ fileXML?.buyer.personName || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.address</div>
+    <div class="item item-value">
+      {{ fileXML?.buyer?.address.street || '-' }} <br />
+      {{ fileXML?.buyer?.address.postalCode || '-' }} {{ fileXML?.buyer?.address.city }}
+    </div>
+
+    <div class="item item-label">E-Mail</div>
+    <div class="item item-value">{{ fileXML?.buyer.email || '-' }}</div>
+  </div>
+</section>
+
+<section>
+  <h1>Details</h1>
+  <div class="xml-container">
+    <div class="item item-label" translate>views.xmlDocument.invoiceNo</div>
+    <div class="item item-value">{{ fileXML?.details.invoiceNumber || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.invoiceDate</div>
+    <div class="item item-value">{{ fileXML?.details.invoiceDate | date: 'dd.MM.yyyy' || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.deliveryService</div>
+    <div class="item item-value">{{ fileXML?.details.deliveryDate | date: 'dd.MM.yyyy' || '-' }}</div>
+
+    <div class="item item-label" translate>views.xmlDocument.dueDate</div>
+    <div class="item item-value">{{ fileXML?.details.dueDate | date: 'dd.MM.yyyy' || '-' }}</div>
+
+    <div class="item item-label" translate>views.cashBook.currency</div>
+    <div class="item item-value">{{ fileXML?.details.currency || '-' }}</div>
+  </div>
+</section>
+
+<section>
+  <h1 translate>views.xmlDocument.items</h1>
+  <div class="table-wrapper">
+    <table>
+      <tr>
+        <th translate>views.xmlDocument.description</th>
+        <th translate>views.xmlDocument.quantity</th>
+        <th translate class="align-right">views.xmlDocument.unitPrice</th>
+        <th translate class="align-right">views.xmlDocument.ust</th>
+        <th translate class="align-right">views.xmlDocument.total</th>
+      </tr>
+      @for (item of fileXML?.lineItems; track item.name) {
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }} Stk.</td>
+          <td class="align-right">{{ item.netUnitPrice | localizedCurrency: fileXML?.details.currency }}</td>
+          <td class="align-right">{{ item.taxRate }} %</td>
+          <td class="align-right">
+            {{ item.netTotalAmount | localizedCurrency: fileXML?.details.currency }}
+          </td>
+        </tr>
+      }
+    </table>
+    <div class="total-info">
+      <div class="total-label" translate>views.xmlDocument.netTotal</div>
+      <div class="total-value">
+        {{ fileXML?.totals.netTotal | localizedCurrency: fileXML?.details.currency }}
+      </div>
+      <div class="total-label" translate>views.xmlDocument.ust19</div>
+      <div class="total-value">
+        {{ fileXML?.totals.tax19PercentTotal | localizedCurrency: fileXML?.details.currency }}
+      </div>
+      <div class="total-label" translate>views.xmlDocument.ust7</div>
+      <div class="total-value">
+        {{ fileXML?.totals.tax7PercentTotal | localizedCurrency: fileXML?.details.currency }}
+      </div>
+      <div class="total-label total-color" translate>views.xmlDocument.total</div>
+      <div class="total-value">
+        {{ fileXML?.totals.grandTotal | localizedCurrency: fileXML?.details.currency }}
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <h1 translate>views.xmlDocument.additionalInfo</h1>
+  <div class="xml-container">
+    @for (note of fileXML?.notes; let i = $index; track i) {
+      <div class="item item-label" translate>
+        @if (i === 0) {
+          views.xmlDocument.invoiceNote
+        }
+      </div>
+      <div class="item item-value">{{ note }}</div>
+    }
+
+    <div class="item item-label" translate>views.xmlDocument.prepaidAmount</div>
+    <div class="item item-value">
+      {{
+        fileXML?.totals.prePaidTotal
+          ? (fileXML?.totals.prePaidTotal | localizedCurrency: fileXML?.details.currency)
+          : '-'
+      }}
+    </div>
+
+    @for (note of fileXML?.taxExemptionNotes; let i = $index; track i) {
+      <div class="item item-label" translate>
+        @if (i === 0) {
+          views.xmlDocument.exemption
+        }
+      </div>
+      <div class="item item-value">{{ note.taxExemptionCode }} - {{ note.taxExemptionReason }}</div>
+    }
+  </div>
+</section>

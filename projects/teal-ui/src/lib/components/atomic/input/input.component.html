@@ -1,0 +1,9 @@
+<div [class]="classes">
+    <input [class]="inputClasses" [name]="name" [value]="value" [attr.disabled]="attrAriaDisabled"
+        [attr.aria-disabled]="attrAriaDisabled" [placeholder]="_placeholder" (input)="inputChange($event)" />
+    @if (canClear) {
+    <div class="tw-inline">
+        <tealui-button icon="matClose" ghost="true" (click)="clear()"></tealui-button>
+    </div>
+    }
+</div>

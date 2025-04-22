@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostBinding, Input } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
+import { NgIcon } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
+import { provideIcons } from '../../../common/provide-icons';
 
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
 
 const infoCard = cva(['tealui-info-card'], {
   variants: {
@@ -38,7 +38,7 @@ export type InfoCardProps = VariantProps<typeof infoCard>;
   templateUrl: 'info-card.component.html',
   styleUrls: ['./info-card.scss'],
   imports: [CommonModule, NgIcon],
-  viewProviders: [provideIcons({ ...baselineIcons })],
+  viewProviders: [provideIcons()],
 })
 export class TealUIInfoCardComponent {
   @Input()

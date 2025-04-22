@@ -5,10 +5,10 @@
   (selectedTabChange)="onRefObjectChange($event)"
   [selectedIndex]="selectedTabIndex$ | async"
 >
-  <mat-tab label="General"></mat-tab>
+  <mat-tab label="General" [disabled]="disabled$ | async"></mat-tab>
   <mat-tab
     *ngFor="let refObject of refObjects"
     [label]="refObject?.name || refObject?.firstName + ' ' + refObject?.lastName"
-  >
-  </mat-tab>
+    [disabled]="disabled$ | async"
+  />
 </mat-tab-group>

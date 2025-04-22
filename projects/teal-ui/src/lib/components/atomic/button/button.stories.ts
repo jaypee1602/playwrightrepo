@@ -9,7 +9,7 @@ const meta: Meta<TealUIButtonComponent> = {
   tags: ['autodocs'],
   argTypes: {
     color: {
-      options: ['primary', 'secondary', 'danger', 'warning'],
+      options: ['primary', 'secondary', 'danger', 'warning', 'grey'],
       control: { type: 'select' },
       defaultValue: 'primary',
       description: 'Color of the button',
@@ -44,13 +44,15 @@ const meta: Meta<TealUIButtonComponent> = {
     icon: {
       control: { type: 'text' },
       description:
-        'Icon to be displayed on the button as leading icon. if no text is provided, the icon will be centered',
+        `Icon to be displayed on the button as leading icon. 
+        These icon libraries are supported: Bootstrap, Heroicons (baseline, solid), Material (baseline, outline) and Mono.
+        If no text is provided, the icon will be centered`,
     },
     trailingIcon: {
       control: { type: 'text' },
       description: 'Icon to be displayed on the button as trailing icon',
     },
-    onClick: { action: 'onClick' },
+    click: { action: 'click' },
   },
   args: {
     ghost: false,
@@ -61,7 +63,7 @@ const meta: Meta<TealUIButtonComponent> = {
     type: 'button',
     icon: '',
     trailingIcon: '',
-    onClick: fn(),
+    click: fn(),
   },
   render: (args) => ({
     props: args,
@@ -71,77 +73,86 @@ const meta: Meta<TealUIButtonComponent> = {
       </tealui-button>
     `,
   }),
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await userEvent.click(canvas.getByRole('button'));
-    await waitFor(() => expect(args.onClick).toHaveBeenCalled());
-
-    // jump away from the button to avoid focus on preview
-    await userEvent.tab();
-  },
 };
 
 export default meta;
 
 type Story = StoryObj<TealUIButtonComponent>;
 
-export const Primary: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
+export const Default: Story = {
+  args: {},
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button'));
+    await waitFor(() => expect(args.click).toHaveBeenCalled());
+
+    // jump away from the button to avoid focus on preview
+    await userEvent.tab();
   },
 };
 
-export const Secondary: Story = {
-  args: {
-    color: 'secondary',
-    size: 'medium',
-  },
-};
-
-export const Danger: Story = {
-  args: {
-    color: 'danger',
-    size: 'medium',
-  },
-};
-
-export const Warning: Story = {
-  args: {
-    color: 'warning',
-    size: 'medium',
-  },
+export const Colors: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div class="tw-flex tw-gap-4">
+        <tealui-button color="primary" size="medium">Primary</tealui-button>
+        <tealui-button color="secondary" size="medium">Secondary</tealui-button>
+        <tealui-button color="danger" size="medium">Danger</tealui-button>
+        <tealui-button color="warning" size="medium">Warning</tealui-button>
+        <tealui-button color="grey" size="medium">Grey</tealui-button>
+      </div>
+    `,
+  }),
 };
 
 export const Ghost: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div class="tw-flex tw-gap-4">
+        <tealui-button ghost="true" color="primary" size="medium">Primary</tealui-button>
+        <tealui-button ghost="true" color="secondary" size="medium">Secondary</tealui-button>
+        <tealui-button ghost="true" color="danger" size="medium">Danger</tealui-button>
+        <tealui-button ghost="true" color="warning" size="medium">Warning</tealui-button>
+        <tealui-button ghost="true" color="grey" size="medium">Grey</tealui-button>
+      </div>
+    `,
+  }),
+};
+
+export const Sizes: Story = {
+  render: (args) => ({
+    props: args,
+    template: `
+      <div class="tw-flex tw-gap-4">
+        <tealui-button color="primary" size="small">Small</tealui-button>
+        <tealui-button color="primary" size="medium">Medium</tealui-button>
+        <tealui-button color="primary" size="large">Large</tealui-button>
+      </div>
+    `,
+  }),
+};
+
+export const Icon: Story = {
   args: {
     color: 'primary',
-    ghost: true,
     size: 'medium',
+    icon: 'matPlus',
   },
-};
-
-export const GhostDanger: Story = {
-  args: {
-    color: 'danger',
-    ghost: true,
-    size: 'medium',
-  },
-};
-
-export const Small: Story = {
-  args: {
-    color: 'primary',
-    size: 'small',
-  },
-};
-
-export const Large: Story = {
-  args: {
-    color: 'primary',
-    size: 'large',
-  },
+  render: (args) => ({
+    props: args,
+    template: `
+     <div class="tw-flex tw-gap-4">
+        <tealui-button icon="monoAdd" ghost="true"></tealui-button>
+        <tealui-button icon="monoAdd"></tealui-button>
+        <tealui-button icon="monoAdd">Text</tealui-button>
+        <tealui-button trailingIcon="monoCircleInformation">Text</tealui-button>
+        <tealui-button icon="monoAdd" trailingIcon="monoCircleInformation">Text</tealui-button>
+      </div>
+    `,
+  }),
 };
 
 export const Disabled: Story = {
@@ -150,65 +161,8 @@ export const Disabled: Story = {
     size: 'medium',
     disabled: true,
   },
-  play: async ({ args, canvasElement }) => {
-    const canvas = within(canvasElement);
-
-    await userEvent.click(canvas.getByRole('button'));
-    await waitFor(() => expect(args.onClick).not.toHaveBeenCalled());
-  },
-};
-
-export const WithIcon: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
-    icon: 'matPlus',
-  },
-};
-
-export const IconOnly: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
-    icon: 'matPlus',
-  },
-  render: (args) => ({
-    props: args,
-    template: `
-      <tealui-button ${argsToTemplate(args)} />
-    `,
-  }),
-};
-
-export const IconOnlyGhost: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
-    icon: 'matPlus',
-    ghost: true,
-  },
-  render: (args) => ({
-    props: args,
-    template: `
-      <tealui-button ${argsToTemplate(args)} />
-    `,
-  }),
-};
-
-export const WithTrailingIcon: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
-    trailingIcon: 'matChevronRight',
-  },
-};
-
-export const WithBothIcons: Story = {
-  args: {
-    color: 'primary',
-    size: 'medium',
-    icon: 'matPlus',
-    trailingIcon: 'matHelp',
+  play: async ({ canvasElement }) => {
+    expect(getComputedStyle(canvasElement.querySelector('tealui-button')).pointerEvents).toBe('none');
   },
 };
 

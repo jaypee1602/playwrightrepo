@@ -1,0 +1,65 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Atomic/Popover Default play-test 1`] = `
+<storybook-root>
+  <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
+    <div role="button"
+         aria-expanded="true"
+         aria-haspopup="menu"
+         data-testid="popover-trigger"
+         class="popover-trigger"
+         id="tealui-popover-trigger"
+         aria-controls="tealui-popover-panel"
+    >
+      <tealui-button role="button"
+                     type="button"
+                     class="medium primary tealui-button"
+      >
+        <span class="content">
+          Click Me!
+        </span>
+      </tealui-button>
+    </div>
+  </tealui-popover>
+</storybook-root>
+`;
+
+exports[`Atomic/Popover FilterMenu smoke-test 1`] = `
+<storybook-root>
+  <a href="/?path=/docs/composite-filter--docs">
+    To see an example, take a look at the FilterMenu component. Click here for the component.
+  </a>
+</storybook-root>
+`;
+
+exports[`Atomic/Popover Menu smoke-test 1`] = `
+<storybook-root>
+  <a href="/?path=/docs/composite-menu--docs">
+    To see an example, take a look at the Menu component. Click here for the component.
+  </a>
+</storybook-root>
+`;
+
+exports[`Atomic/Popover Modal smoke-test 1`] = `
+<storybook-root>
+  <a href="/?path=/docs/services-modal--docs">
+    To see an example, take a look at the Modal component. Click here for the service.
+  </a>
+</storybook-root>
+`;
+
+exports[`Atomic/Popover Select smoke-test 1`] = `
+<storybook-root>
+  <a href="/?path=/docs/atomic-select--docs">
+    To see an example, take a look at the Select component. Click here for the component.
+  </a>
+</storybook-root>
+`;
+
+exports[`Atomic/Popover Tooltip smoke-test 1`] = `
+<storybook-root>
+  <a href="/?path=/docs/atomic-tooltip--docs">
+    To see an example, take a look at the Select component. Click here for the component.
+  </a>
+</storybook-root>
+`;

@@ -3,12 +3,14 @@ import { UntilDestroy } from '@ngneat/until-destroy';
 
 import { InfoUnitFilePreviewModule } from '@app/shared/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
-import { InformationUnit, InfoUnitStatusString } from '@app/shared/models';
+import { InformationUnit } from '@app/shared/models';
 import { SpeedFlowStepsComponent } from '@app/shared/components/speed-flow/speed-flow-steps/speed-flow-steps.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { routesList } from '@app/shared/constants';
 import { ActivatedRoute, Router } from '@angular/router';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { TealUIButtonComponent } from '@teal-ui';
+import { GeneralApiService } from '@app/shared/services/api';
 
 @UntilDestroy()
 @Component({
@@ -16,10 +18,19 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./speed-flow.component.scss'],
   standalone: true,
   encapsulation: ViewEncapsulation.None,
-  imports: [InfoUnitFilePreviewModule, SpeedFlowStepsComponent, MatDialogTitle, TranslateModule],
+  imports: [
+    InfoUnitFilePreviewModule,
+    SpeedFlowStepsComponent,
+    MatDialogTitle,
+    TranslateModule,
+    PipesModule,
+    TealUIButtonComponent,
+  ],
 })
 export class SpeedFlowComponent {
   @ViewChild('speedFlorSteps') speedFlorSteps: SpeedFlowStepsComponent;
+
+  isContentTypeXML: boolean;
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -29,10 +40,19 @@ export class SpeedFlowComponent {
     private dialogRef: MatDialogRef<SpeedFlowComponent>,
     private route: ActivatedRoute,
     private router: Router,
-  ) {}
+    private generalApiService: GeneralApiService,
+  ) {
+    this.isContentTypeXML = this.data.selectedUnit?.fileData?.contentType === 'text/xml';
+  }
 
   close() {
     this.dialogRef.close();
+  }
+
+  downloadXML() {
+    this.generalApiService.getFilePreviewUrl(this.data.selectedUnit.fileData.id).subscribe((data) => {
+      this.generalApiService.downloadXml(data.fileURL, this.data.selectedUnit.fileData.originalFileName);
+    });
   }
 
   toExpertMode() {
