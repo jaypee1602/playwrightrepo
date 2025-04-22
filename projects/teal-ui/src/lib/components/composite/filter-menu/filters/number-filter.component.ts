@@ -11,12 +11,21 @@ export class NumberFilterMenuConfig extends FilterMenuConfig {
     min?: number;
     max?: number;
 
-    constructor({ min, max, reset, onReset }: Partial<Omit<{
+    unit?: string;
+    placeholder?: string;
+    minPlaceholder?: string;
+    maxPlaceholder?: string;
+
+    constructor({ min, max,unit, placeholder, minPlaceholder, maxPlaceholder, reset, onReset }: Partial<Omit<{
         [K in keyof NumberFilterMenuConfig]: NumberFilterMenuConfig[K];
     }, "type" | "searchable" | "reset" | "onReset"> & { reset?: string, onReset?: () => void }>) {
         super({ reset, onReset });
         this.min = min;
         this.max = max;
+        this.unit = unit;
+        this.placeholder = placeholder;
+        this.minPlaceholder = minPlaceholder;
+        this.maxPlaceholder = maxPlaceholder;
     }
 }
 
