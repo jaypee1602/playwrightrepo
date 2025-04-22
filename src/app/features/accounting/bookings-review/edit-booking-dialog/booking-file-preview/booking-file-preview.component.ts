@@ -19,7 +19,7 @@ export class BookingFilePreviewComponent {
 
   @Input() set fileData(fileData: FileData) {
     if (fileData?.contentType === 'text/xml') {
-      this.filePreviewUrl = null;
+      this.filePreviewUrl = undefined;
       this.documentGraphqlService
         .getXMDocument(fileData?.id)
         .pipe(untilDestroyed(this))
@@ -35,7 +35,7 @@ export class BookingFilePreviewComponent {
     } else {
       this.isContentTypeXML = false;
       this.fileXML = undefined;
-      if (fileData.id) {
+      if (fileData?.id) {
         this.infoUnitService.getFilePreviewUrl(fileData.id).subscribe((url) => {
           this.filePreviewUrl = url.fileURL;
         });
