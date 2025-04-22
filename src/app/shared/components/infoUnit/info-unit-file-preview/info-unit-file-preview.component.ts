@@ -105,8 +105,7 @@ export class InfoUnitFilePreviewComponent {
 
   downloadXML() {
     this.generalApiService.getFilePreviewUrl(this._informationUnit.fileData.id).subscribe((data) => {
-      const thefile = new Blob([data.fileURL]);
-      saveAs(thefile, this._informationUnit.fileData.originalFileName);
+      this.generalApiService.downloadXml(data.fileURL, this._informationUnit.fileData.originalFileName);
     });
   }
 }
