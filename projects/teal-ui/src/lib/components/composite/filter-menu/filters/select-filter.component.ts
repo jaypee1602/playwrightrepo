@@ -27,14 +27,14 @@ export class SelectFilterMenuConfig extends FilterMenuConfig {
     selector: 'tealui-filter-menu-select',
     template: `
         <div class="tw-gap-2 tw-flex tw-flex-col">
-            <div class="tw-gap-1 tw-flex tw-flex-col tw-max-h-52 tw-overflow-y-auto">
+            <div class="tw-gap-1 tw-flex tw-flex-col">
                 @for (option of options; track option.key) {    
                     <tealui-button class="!tw-w-full !tw-justify-start" color="primary" ghost="true" [icon]="icon(option.key)" [selected]="selected(option.key)" (click)="onChange(option.key)">{{ option.value }}</tealui-button>
                 } @empty {
                     <div>There are no options.</div>
                 }
             </div>
-            <div class="tw-flex tw-justify-end tw-mt-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-1">
+            <div class="tw-flex tw-justify-end tw-my-2">
                 <tealui-button class="!tw-w-full" (click)="filter.onReset()" ghost="true" color="secondary">{{ reset }}</tealui-button>
             </div>
         </div>
@@ -47,10 +47,8 @@ export class TealUISelectFilterComponent extends TealUIFilterComponent<string[],
     query: string = '';
 
     constructor(
-        @Inject("data") { filter, value }: {
-            filter: SelectFilterMenuConfig;
-            value: string[];
-        }
+        @Inject("filter") filter: SelectFilterMenuConfig,
+        @Inject("value") value: string[]
     ) {
         super(filter, value);
         this.options = Object.entries(filter.options).map(([key, value]) => ({ key, value }));
@@ -80,10 +78,6 @@ export class TealUISelectFilterComponent extends TealUIFilterComponent<string[],
         } else {
             this.value = [value];
         }
-    }
-
-    get data() {
-        return this.value;
     }
 
 }

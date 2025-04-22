@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, Type } from '@angular/core';
-import { TealUIButtonComponent } from '../../atomic/button/button.component';
-import { TealUIPopoverComponent } from '../../atomic/popover/popover.component';
+import { Component, ComponentRef, EventEmitter, Injector, Input, Output, TemplateRef, Type, ViewChild, ViewContainerRef } from '@angular/core';
+import { PopoverPanelProps, TealUIPopoverComponent } from '../../atomic/popover/popover.component';
 import { FilterMenuConfig } from './filter-menu.interface';
 import { TealUIDateFilterComponent } from './filters/date-filter.component';
 import { TealUIFilterComponent } from './filters/filter.component';
@@ -9,6 +8,7 @@ import { TealUIMultiFilterComponent } from './filters/multi-filter.component';
 import { TealUINumberFilterComponent } from './filters/number-filter.component';
 import { TealUISelectFilterComponent } from './filters/select-filter.component';
 import { TealUIStringFilterComponent } from './filters/string-filter.component';
+import { TealUIButtonComponent } from '../../atomic/button/button.component';
 
 const ComponentMap = {
     'date': TealUIDateFilterComponent,
@@ -23,18 +23,21 @@ const ComponentMap = {
     imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
     selector: 'tealui-filter-menu',
     template: `
-        <tealui-popover 
-            [contentClass]="content" 
-            [contentData]="data"
-            (close)="handlePopoverClose($event)"
-        >
-            <tealui-button size="small" [color]="color" ghost="true" icon="monoFilterAlt" />
+        <tealui-popover [trigger]="triggerTemplate" [width]="popoverWidth" (onClose)="onClose()">
+            <ng-template #triggerTemplate>
+                <tealui-button size="small" [color]="color" ghost="true" icon="monoFilterAlt" />
+            </ng-template>
+            <ng-template #content></ng-template>
         </tealui-popover>
-    `
+    `,
 })
 export class TealUIFilterMenuComponent<C extends FilterMenuConfig, T = string | number[] | boolean[] | Date[] | string[]> {
 
-    content!: Type<TealUIFilterComponent<T, C>>;
+    @ViewChild('content', { read: ViewContainerRef }) contentRef!: ViewContainerRef;
+
+    private componentInstance?: TealUIFilterComponent<T, C>;
+
+    popoverWidth: PopoverPanelProps['width'];
 
     @Input()
     filter: FilterMenuConfig;
@@ -45,31 +48,52 @@ export class TealUIFilterMenuComponent<C extends FilterMenuConfig, T = string | 
     /**
      * 
      */
-    @Output() change = new EventEmitter<T>();
+    @Output() onChange = new EventEmitter<T>();
+
+    /**
+     * The trigger element that will open the popover when clicked.
+     */
+    @Input() trigger: TemplateRef<any>;
 
     get color() {
         return this.active ? "secondary" : "grey";
     }
 
     get active() {
+        debugger;
         return this.value !== undefined && this.value !== null;
     }
 
-    get data() {
-        return {
-            filter: this.filter,
-            value: this.value,
-        }
-    }
-
     ngAfterViewInit() {
+        this.popoverWidth = this.filter.width;
+
+        const injector = Injector.create({
+            providers: [
+                { provide: 'filter', useValue: this.filter },
+                { provide: 'value', useValue: this.value }
+            ]
+        });
+
         const component: Type<TealUIFilterComponent<T, C>> = ComponentMap[this.filter.type];
-        this.content = component;
+        const componentRef: ComponentRef<TealUIFilterComponent<T, C>> =
+            this.contentRef.createComponent(component, { injector });
+
+        this.componentInstance = componentRef.instance;
     }
 
-    handlePopoverClose(value: any): void {
+    onClose() {
+        const value = this.componentInstance.value;
+
         if (JSON.stringify(value) !== JSON.stringify(this.value)) {
-            this.change.emit(value);
+            this.onChange.emit(value);
+        }
+
+    }
+
+    ngOnDestroy() {
+        if (this.componentInstance) {
+            this.contentRef.clear();
+            this.componentInstance = undefined;
         }
     }
 

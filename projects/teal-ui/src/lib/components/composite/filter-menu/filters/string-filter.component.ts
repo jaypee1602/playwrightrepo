@@ -1,60 +1,39 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject } from "@angular/core";
-import { PopoverPanelProps, TealUIButtonComponent, TealUIPopoverComponent } from "@teal-ui";
-import { FilterMenuConfig } from "../filter-menu.interface";
+import { Component, Inject, inject } from "@angular/core";
 import { TealUIFilterComponent } from "./filter.component";
+import { FilterMenuConfig } from "../filter-menu.interface";
+import { TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
+import { TealUIButtonComponent } from "../../../atomic/button/button.component";
+import { TealUIInputComponent } from "../../../atomic/input/input.component";
 
 export class StringFilterMenuConfig extends FilterMenuConfig {
     type = 'string';
-    width: PopoverPanelProps["width"] = "xxs";
-    height: PopoverPanelProps["height"] = "xxs";
+    searchable = false;
 
-    constructor({ searchable = false, reset, onReset }: Partial<Omit<{
+    constructor({ reset, onReset }: Partial<Omit<{
         [K in keyof StringFilterMenuConfig]: StringFilterMenuConfig[K];
-    }, "type" | "width" | "height" | "searchable" | "reset" | "onReset"> & { reset?: string, onReset: () => void, searchable?: boolean }>) {
-        super({ reset, onReset, searchable });
+    }, "type" | "searchable" | "reset" | "onReset"> & { reset?: string, onReset: () => void }>) {
+        super({ reset, onReset });
     }
 }
 
 @Component({
     standalone: true,
-    imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
+    imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent, TealUIInputComponent],
     selector: 'tealui-filter-menu-string',
     template: `
         <div class="tw-gap-2 tw-flex tw-flex-col">
-            <div class="tw-gap-1 tw-flex tw-flex-col tw-max-h-52 tw-overflow-y-auto">
-                <input type="text" class="tw-flex-1" [placeholder]="" [value]="_value" (change)="onChange($event)" />
-            </div>
-            <div class="tw-flex tw-justify-end tw-mt-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-1">
-                <tealui-button class="!tw-w-full" (click)="filter.onReset()" ghost="true" color="secondary">{{ reset }}</tealui-button>
-            </div>
+            <tealui-input value="" change="" />
         </div>
     `,
 })
 export class TealUIStringFilterComponent extends TealUIFilterComponent<string, StringFilterMenuConfig> {
 
-    query: string = '';
-
     constructor(
-        @Inject("data") { filter, value }: {
-            filter: StringFilterMenuConfig;
-            value: string;
-        }
+        @Inject("filter") filter: StringFilterMenuConfig,
+        @Inject("value") value: string
     ) {
         super(filter, value);
-    }
-
-    onChange(e) {
-        const value = e.target.value;
-        this.value = value ?? "";
-    }
-
-    get _value() {
-        return this.value ?? "";
-    }
-
-    get data() {
-        return this.value;
     }
 
 }

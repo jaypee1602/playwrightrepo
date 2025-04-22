@@ -1,24 +1,40 @@
-import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
-import { ComponentPortal } from '@angular/cdk/portal';
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Input,
-  OnDestroy,
-  Output,
-  ViewChild,
-  ViewContainerRef,
-  ElementRef,
-  Type,
-  Injector,
-} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, EventEmitter, HostBinding, HostListener, inject, Input, Output, TemplateRef } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
-import { normalizeClassInput } from '../../../services/modal/utils';
+
+const popover = cva([
+  'tealui-popover',
+  'tw-block tw-relative tw-w-min tw-h-min',
+], {
+  variants: {
+    open: {
+      true: ['open']
+    },
+  },
+  defaultVariants: {
+  },
+});
+
+const popoverPanel = cva([
+  'tealui-popover-panel',
+  'tw-block tw-absolute tw-z-[500] tw-w-screen tw-transform tw-px-4 sm:tw-px-0 tw-opacity-100',
+], {
+  variants: {
+    orientation: {
+      'left-top': ['tw-left-1/2 tw-top-full tw-mt-1'],
+      'left-bottom': ['tw-left-1/2 tw-bottom-0 tw-mb-1'],
+      'right-top': ['tw-right-1/2 tw-top-full tw-mt-1'],
+      'right-bottom': ['tw-right-1/2 tw-bottom-0 tw-mb-1'],
+    },
+  },
+  defaultVariants: {
+    orientation: 'left-top',
+  },
+});
 
 const popoverContent = cva([
-  'tealui-popover-content',
-  'tw-absolute tw-bg-white tw-overflow-x-hidden tw-overflow-y-auto tw-rounded-lg tw-shadow tw-ring-1 tw-ring-black/5 tw-p-2',
+  'tealui-popover-conent',
+  'tw-overflow-x-hidden tw-overflow-y-auto tw-rounded-lg tw-shadow tw-ring-1 tw-ring-black/5 tw-p-2',
 ], {
   variants: {
     width: {
@@ -48,106 +64,139 @@ const popoverContent = cva([
   },
 });
 
-export type PopoverPanelProps = VariantProps<typeof popoverContent>;
+export type PopoverPanelProps = VariantProps<typeof popoverPanel> & VariantProps<typeof popoverContent>;
 
+/**
+ * TealUIPopoverComponent is a component that displays a popover when the trigger element is clicked.
+ * It can be used to display additional information or actions related to the trigger element.
+ * It also can be used to display a menu or a list of options.
+ */
 @Component({
   selector: 'tealui-popover',
+  templateUrl: './popover.component.html',
   standalone: true,
-  template: `
-    <div #trigger class="popover-trigger" (click)="togglePopover($event)">
-      <ng-content></ng-content>
-    </div>
-  `,
+  imports: [CommonModule]
 })
-export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
-  @Input() contentClass!: Type<any>; // The class of the content to render
-  @Input() contentData?: T; // Data to pass to the content class
-  @Output() close = new EventEmitter<any>(); // Emits the value when the popover closes
+export class TealUIPopoverComponent {
 
-  @ViewChild('trigger', { static: true }) trigger!: ElementRef;
+  private elementRef = inject(ElementRef);
 
-  private overlayRef!: OverlayRef;
-  private componentRef;
+  // Generate a unique ID for the popover
+  id = `:${Math.random().toString(36).substring(2, 9)}:`;
+  triggerID: string = `tealui-popover-trigger-${this.id}`;
+  panelID: string = `tealui-popover-panel-${this.id}`;
 
-  constructor(private overlay: Overlay, private viewContainerRef: ViewContainerRef) { }
+  /**
+   * The trigger element that will open the popover when clicked.
+   */
+  @Input() trigger: TemplateRef<any>;
 
-  ngAfterViewInit(): void {
-    const positionStrategy = this.overlay
-      .position()
-      .flexibleConnectedTo(this.trigger)
-      .withFlexibleDimensions(false)
-      .withPositions([
-        {
-          originX: 'start',
-          originY: 'bottom',
-          overlayX: 'start',
-          overlayY: 'top',
-          offsetY: 8,
-          offsetX: 8,
-        },
-        {
-          originX: 'end',
-          originY: 'bottom',
-          overlayX: 'end',
-          overlayY: 'top',
-          offsetY: 8,
-          offsetX: 8,
-        },
-      ]);
+  /**
+   * The content of the popover.
+   */
+  @Input() orientation?: PopoverPanelProps["orientation"];
 
-    const overlayConfig = new OverlayConfig({
-      hasBackdrop: true,
-      backdropClass: ['tw-fixed', 'tw-inset-0', 'tw-bg-transparent', 'tw-opacity-100'],
-      panelClass: normalizeClassInput(popoverContent({})),
-      positionStrategy,
-    });
+  /**
+   * The width of the popover panel.
+   */
+  @Input() width?: PopoverPanelProps["width"];
 
-    this.overlayRef = this.overlay.create(overlayConfig);
+  /**
+ * The height of the popover panel.
+ */
+  @Input() height?: PopoverPanelProps["height"];
 
-    this.overlayRef.backdropClick().subscribe(() => this.closePopover());
-  }
+  /**
+   * 
+   */
+  @Output() onClose = new EventEmitter();
 
-  togglePopover(event: Event): void {
-    event.stopPropagation();
-    if (this.overlayRef.hasAttached()) {
+
+  // is the popover open
+  open: boolean = false;
+
+  // the panel´s corner facing to the trigger
+  triggerOrientation: PopoverPanelProps["orientation"] = "left-top";
+
+  /**
+   * Toggle the popover visibility
+   * @param e {PointerEvent} - The click event
+   */
+  togglePopover(e?: PointerEvent): void {
+    e?.preventDefault();
+    e?.stopPropagation();
+
+    if (this.open) {
       this.closePopover();
     } else {
-      this.openPopover();
+      this.openPopover(e);
     }
   }
 
-  openPopover(): void {
-    if (!this.contentClass) {
-      throw new Error('Content class is required to open the popover.');
-    }
-
-    const injector = Injector.create({
-      providers: [
-        { provide: 'data', useValue: this.contentData },
-        // { provide: 'value', useValue: this.value }
-      ]
-    });
-
-    const portal = new ComponentPortal(this.contentClass, this.viewContainerRef, injector);
-    this.componentRef = this.overlayRef.attach(portal);
-
-    // Listen for a value when the popover closes
-    if (this.componentRef.instance['onClose']) {
-      this.componentRef.instance['onClose'].subscribe(() => {
-        this.closePopover();
-      });
-    }
-  }
-
+  /**
+   * Close the popover
+   */
   closePopover(): void {
-    if (this.overlayRef.hasAttached()) {
-      const value = this.componentRef.instance.data
-      this.overlayRef.detach();
-      this.close.emit(value);
-    }
+    this.onClose.emit();
+    this.open = false;
   }
 
-  ngOnDestroy(): void {
-    this.overlayRef.dispose();
+  /**
+   * Open the popover and set the orientation based on the click position
+   * @param e {PointerEvent} - The click event
+   */
+  openPopover(e?: PointerEvent): void {
+
+    if (this.orientation) {
+      this.triggerOrientation = this.orientation;
+    } else if (e) {
+
+      this.trigger.elementRef.nativeElement.posi
+
+      // const clickPositionX = e.clientX / window.innerWidth;
+      // const clickPositionY = e.clientY / window.innerHeight;
+
+      // if (clickPositionX > 0.5 && clickPositionY > 0.5) {
+      //   this.triggerOrientation = "right-bottom";
+      // } else if (clickPositionX > 0.5 && clickPositionY < 0.5) {
+      //   this.triggerOrientation = "right-top";
+      // } else if (clickPositionX < 0.5 && clickPositionY > 0.5) {
+      //   this.triggerOrientation = "left-bottom";
+      // } else if (clickPositionX < 0.5 && clickPositionY < 0.5) {
+      //   this.triggerOrientation = "left-top";
+      // }
+    }
+
+    this.open = true;
+  }
+
+  @HostBinding("class")
+  get classes(): string {
+    return popover({
+      open: this.open
+    })
+  }
+
+  get panelClasses(): string {
+    return popoverPanel({
+      orientation: this.triggerOrientation,
+    });
+  }
+
+  get panelContentClasses(): string {
+    return popoverContent({
+      height: this.height,
+      width: this.width,
+    });
+  }
+
+  @HostListener('document:mousedown', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    const isOutsideClick = !this.elementRef.nativeElement.contains(event.target);
+
+    // close the panel if the user clicks outside of the panel and the panel is visible
+    if (isOutsideClick && this.open) {
+      this.closePopover();
+    }
   }
 }
