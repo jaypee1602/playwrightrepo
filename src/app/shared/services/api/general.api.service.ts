@@ -45,6 +45,17 @@ export class GeneralApiService {
     }>(`${environment.api().filesApi}/${id}/url`);
   }
 
+  downloadXml(url: string, filename: string) {
+    this.http.get(url, { responseType: 'text' }).subscribe((data) => {
+      const blob = new Blob([data], { type: 'application/xml' });
+      const link = document.createElement('a');
+      link.href = window.URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      window.URL.revokeObjectURL(link.href);
+    });
+  }
+
   getCommonBookingAccounts(): Observable<{ accounts: Account[] }> {
     return this.http
       .get(`${environment.api().accountsApi}`)
