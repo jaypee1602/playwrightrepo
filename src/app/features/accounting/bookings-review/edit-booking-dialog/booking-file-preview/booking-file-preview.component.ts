@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { InfoUnitService } from '@app/shared/services/local';
 import { FileData } from '@app/shared/models';
-import { untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DocumentGraphqlService } from '@app/shared/services/graphql';
 import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
 
+@UntilDestroy()
 @Component({
   selector: 'do-booking-file-preview',
   templateUrl: './booking-file-preview.component.html',
