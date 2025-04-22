@@ -178,7 +178,6 @@ export class AccountSheetsTableComponent implements OnInit {
   }
 
   sortBy(value: JournalEntryOrderBy, direction: TealUISort) {
-    console.log('sortBy', value, direction);
     this.queryParameter.setParams({
       sortBy: value,
       sortDirection: direction === TealUISort.Ascending ? PageOrder.Ascending : PageOrder.Descending,
