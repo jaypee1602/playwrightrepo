@@ -984,6 +984,8 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
         totalAmountEditInfoWarning:
           'Der neue Betrag stimmt nicht mit dem ursprünglichen Betrag überein. Änderungen können nur gespeichert werden, ' +
           'solange der Gesamtbetrag gleich bleibt',
+        totalAmountEditInfoMached: `Diese Buchung ist bereits mit einer Transaktion verknüpft und kann deshalb nur eingeschränkt
+          bearbeitet werden. Um die Buchung vollständig bearbeiten zu können, lösen Sie die Zuordnung bitte auf der Bankbuchhaltungsseite.`,
         payedOn: 'Bezahlt am',
         notPayed: 'Nicht bezahlt.',
         historyTitle: 'Historie',

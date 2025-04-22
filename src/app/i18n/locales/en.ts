@@ -961,6 +961,8 @@ finances, and accounting straight away.`,
           'The booking information can be changed freely as long as the total amount of the booking remains the same.',
         totalAmountEditInfoWarning:
           'The new amount does not match the original amount. Changes can only be saved if the total amount remains the same',
+        totalAmountEditInfoMached: `This booking is already linked to a transaction and can only be partially edited. To enable
+          full editing, please remove the link on the Bank Accounting page.`,
         payedOn: 'Paid on',
         notPayed: 'Not paid.',
         historyTitle: 'History',

@@ -12,7 +12,8 @@
             mat-raised-button
             type="button"
             [disabled]="
-              isDeleteDisabled(position?.sourceType, position?.paymentInstance?.status, positions?.length)
+              isDeleteDisabled(position?.sourceType, position?.paymentInstance?.status, positions?.length) ||
+              isMatched()
             "
             (click)="onRemovePosition(position, i)"
           >
@@ -113,6 +114,7 @@
                   "
                   formControlName="betrag"
                   [decimal]="true"
+                  [disableControl]="isMatched()"
                   (drop)="changeBetrag($event.target.value, i, refObjectType)"
                   (paste)="changeBetrag($event.target.value, i, refObjectType)"
                   (input)="
@@ -145,6 +147,7 @@
                       form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===
                         taxAccountsType.O0
                     "
+                    [disableControl]="isMatched()"
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)"
                   >
                   </do-number-input>
@@ -170,6 +173,7 @@
                     formControlName="netto"
                     [decimal]="true"
                     required
+                    [disableControl]="isMatched()"
                     [disabled]="isSourceTypeMatching(i)"
                   >
                   </do-number-input>
@@ -368,7 +372,7 @@
             mat-raised-button
             type="button"
             (click)="onAddPosition(position, i)"
-            [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING"
+            [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING || isMatched()"
           >
             <i class="mi-add"></i>
             {{ 'views.bookingReview.editBookingDialog.addPosition' | translate }}
@@ -388,6 +392,7 @@
               getOriginalPositionsWithPaymentInstanceId(position.paymentInstanceGroupId)
             "
             [positions]="getPositionsByPaymentInstanceId(position.paymentInstanceGroupId)"
+            [isMatched]="isMatched()"
             (totalAmountDifferenceChange)="sidesDifferenceChange.emit($event)"
           >
           </do-calculation-component>
