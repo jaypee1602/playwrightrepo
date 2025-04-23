@@ -11,18 +11,32 @@ import {
   YearsParams,
 } from './account-sheets.interface';
 import {
+  AccountingSheetHeadInput,
   accountsQuery,
   dataQuery,
+  DataQueryInput,
+  DateType,
+  DistinctDateField,
+  DistinctDateInputMonths,
+  DistinctDateInputYears,
   journalEntryQuery,
+  JournalEntryStatus,
   monthsQuery,
   summeryQuery,
   yearsQuery,
 } from './account-sheets.queries';
 
-const DateTypeMap: Partial<Record<JournalEntryOrderBy, string>> = {
-  [JournalEntryOrderBy['USTVA_DATE']]: 'USTVA_DATE',
-  [JournalEntryOrderBy['SERVICE_DATE']]: 'SERVICE_DATE',
-  [JournalEntryOrderBy['INVOICE_DATE']]: 'BOOKING_DATE',
+const DateTypeMapSummery: Partial<Record<JournalEntryOrderBy, DateType>> = {
+  [JournalEntryOrderBy['USTVA_DATE']]: DateType.USTVA_DATE,
+  [JournalEntryOrderBy['SERVICE_DATE']]: DateType.SERVICE_DATE,
+  [JournalEntryOrderBy['INVOICE_DATE']]: DateType.INVOICE_DATE,
+};
+
+const DateTypeMapYear: Partial<Record<JournalEntryOrderBy, DistinctDateField>> = {
+  [JournalEntryOrderBy['USTVA_DATE']]: DistinctDateField.USTVA_DATE,
+  [JournalEntryOrderBy['BOOKING_DATE']]: DistinctDateField.BOOKING_DATE,
+  [JournalEntryOrderBy['SERVICE_DATE']]: DistinctDateField.SERVICE_DATE,
+  [JournalEntryOrderBy['INVOICE_DATE']]: DistinctDateField.DOCUMENT_DATE,
 };
 
 const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
@@ -82,14 +96,16 @@ export class AccountSheetsService {
    */
   fetchYears(params: YearsParams): Observable<any> {
     return this.apollo
-      .query({
+      .query<any, DistinctDateInputYears>({
         query: yearsQuery,
         fetchPolicy: 'no-cache',
         variables: {
           input: {
             unitId: params.unitId,
-            field: DateTypeMap[params.field],
-            status: params.status,
+            field: DateTypeMapYear[params.field],
+            status: params.status as unknown as JournalEntryStatus[],
+            approved: true,
+            manual: true,
           },
         },
       })
@@ -121,15 +137,17 @@ export class AccountSheetsService {
    */
   fetchMonths(params: MonthsParams): Observable<any> {
     return this.apollo
-      .query({
+      .query<any, DistinctDateInputMonths>({
         query: monthsQuery,
         fetchPolicy: 'no-cache',
         variables: {
           input: {
             unitId: params.unitId,
-            field: params.field,
-            status: params.status,
+            field: DateTypeMapYear[params.field],
+            status: params.status as unknown as JournalEntryStatus[],
             year: params.year,
+            approved: true,
+            manual: true,
           },
         },
       })
@@ -161,7 +179,7 @@ export class AccountSheetsService {
    */
   fetchData(params: AccountSheetParams): Observable<any> {
     return this.apollo
-      .query({
+      .query<any, DataQueryInput>({
         query: dataQuery,
         fetchPolicy: 'no-cache',
         variables: {
@@ -223,14 +241,14 @@ export class AccountSheetsService {
    */
   fetchSummery(params: AccountSheetSummeryParams): Observable<any> {
     return this.apollo
-      .query({
+      .query<any, AccountingSheetHeadInput>({
         query: summeryQuery,
         fetchPolicy: 'no-cache',
         variables: {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: params.orderBy,
+            dateType: DateTypeMapSummery[params.orderBy],
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

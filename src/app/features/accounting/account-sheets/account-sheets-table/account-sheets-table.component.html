@@ -128,13 +128,29 @@
 
   <!-- documentDate Column -->
   <ng-container matColumnDef="documentDate">
-    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.documentDate</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <tealui-sort
+        [active]="sortedKey === 'INVOICE_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('INVOICE_DATE', $event)"
+      >
+        <span translate>views.accountSheets.table.documentDate</span>
+      </tealui-sort>
+    </th>
     <td mat-cell *matCellDef="let element">{{ element.documentDate | localizedDate: 'dd.MM.yyyy' }}</td>
   </ng-container>
 
   <!-- serviceDate Column -->
   <ng-container matColumnDef="serviceDate">
-    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.serviceDate</th>
+    <th mat-header-cell *matHeaderCellDef translate>
+      <tealui-sort
+        [active]="sortedKey === 'SERVICE_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('SERVICE_DATE', $event)"
+      >
+        <span translate>views.accountSheets.table.serviceDate</span>
+      </tealui-sort>
+    </th>
     <td mat-cell *matCellDef="let element">
       <span>{{ element.serviceDate.start | localizedDate: 'dd.MM.yyyy' }}</span>
       <span *ngIf="element.serviceDate.end">
@@ -145,7 +161,15 @@
 
   <!-- preliminaryVatReturnDate Column -->
   <ng-container matColumnDef="preliminaryVatReturnDate">
-    <th mat-header-cell *matHeaderCellDef translate>views.accountSheets.table.preliminaryVatReturnDate</th>
+    <th mat-header-cell *matHeaderCellDef translate>
+      <tealui-sort
+        [active]="sortedKey === 'USTVA_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('USTVA_DATE', $event)"
+      >
+        <span translate>views.accountSheets.table.preliminaryVatReturnDate</span>
+      </tealui-sort>
+    </th>
     <td mat-cell *matCellDef="let element">
       {{ element.preliminaryVatReturnDate | localizedDate: 'MM.yyyy' }}
     </td>

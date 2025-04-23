@@ -2,13 +2,20 @@ import { FilterMenuConfig } from "../filter-menu.interface";
 
 export abstract class TealUIFilterComponent<T, C extends FilterMenuConfig> {
 
-    reset: string;
+    resetLabel: string;
+    submitLabel: string;
+
     value: T;
     filter: C;
 
-    constructor(filter: C, value: T) {
+    submit: (value: T) => void;
+
+    constructor(filter: C, value: T, submit: (value: T) => void) {
         this.filter = filter;
-        this.reset = filter?.reset ?? "Reset";
         this.value = value;
+        this.submit = submit;
+
+        this.submitLabel = filter.submitLabel ?? "Submit";
+        this.resetLabel = filter.resetLabel ?? "Reset";
     }
 }

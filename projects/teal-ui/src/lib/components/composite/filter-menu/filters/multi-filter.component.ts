@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject } from "@angular/core";
+import { Component, Inject, output } from "@angular/core";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
 import { TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
@@ -18,10 +18,10 @@ export class MultiFilterMenuConfig extends FilterMenuConfig {
         filter: FilterMenuConfig;
     }[]
 
-    constructor({ filters, reset, onReset }: Partial<Omit<{
+    constructor({ filters, submitLabel, resetLabel, onReset }: Partial<Omit<{
         [K in keyof MultiFilterMenuConfig]: MultiFilterMenuConfig[K];
-    }, "type" | "searchable" | "reset"> & { reset?: string, onReset: () => void }>) {
-        super({ reset, onReset });
+    }, "type" | "searchable" | "submitLabel" | "resetLabel" | "reset"> & { submitLabel?: string, resetLabel?: string, onReset: () => void }>) {
+        super({ submitLabel, resetLabel, onReset });
         this.filters = filters;
     }
 }
@@ -34,15 +34,19 @@ export class MultiFilterMenuConfig extends FilterMenuConfig {
 })
 export class TealUIMultiFilterComponent extends TealUIFilterComponent<MultiFilterValue, MultiFilterMenuConfig> {
 
+    onClose = output();
+    
     filters!: MultiFilterMenuConfig['filters'];
 
     constructor(
-        @Inject("filter") filter: MultiFilterMenuConfig,
-        @Inject("value") value: MultiFilterValue
+        @Inject("data") { filter, value, submit }: {
+            filter: MultiFilterMenuConfig;
+            value: MultiFilterValue;
+            submit: (value: MultiFilterValue) => void;
+        }
     ) {
-        super(filter, value);
+        super(filter, value, submit);
         this.filters = filter.filters;
     }
-
 
 }
