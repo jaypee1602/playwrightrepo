@@ -10,11 +10,14 @@ export const TaxQuotaFilterConfig = (
   queryParameter: QueryParameterService<AccountSheetParams>,
 ) =>
   new NumberFilterMenuConfig({
-    reset: translate.instant('views.accountSheets.reset'),
+    resetLabel: translate.instant('views.accountSheets.reset'),
+    submitLabel: translate.instant('views.accountSheets.submit'),
     placeholder: translate.instant('views.accountSheets.taxQuota.taxQuota'),
     minPlaceholder: translate.instant('views.accountSheets.taxQuota.min'),
     maxPlaceholder: translate.instant('views.accountSheets.taxQuota.max'),
-    unit: '€',
+    unit: '%',
+    min: 0,
+    max: 100,
     onReset: () => {
       queryParameter.setParams({
         minTaxQuota: defaultParams.minTaxQuota,

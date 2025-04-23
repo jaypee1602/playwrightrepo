@@ -10,11 +10,13 @@ export const AmountFilterConfig = (
   queryParameter: QueryParameterService<AccountSheetParams>,
 ) =>
   new NumberFilterMenuConfig({
-    reset: translate.instant('views.accountSheets.reset'),
+    resetLabel: translate.instant('views.accountSheets.reset'),
+    submitLabel: translate.instant('views.accountSheets.submit'),
     placeholder: translate.instant('views.accountSheets.amount.amount'),
     minPlaceholder: translate.instant('views.accountSheets.amount.min'),
     maxPlaceholder: translate.instant('views.accountSheets.amount.max'),
     unit: '€',
+    min: 0,
     onReset: () => {
       queryParameter.setParams({
         minAmount: defaultParams.minAmount,

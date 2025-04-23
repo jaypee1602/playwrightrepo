@@ -15,6 +15,7 @@ import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { TaxQuotaFilter, TaxQuotaFilterConfig } from './filters/tax-quota.filter.mixin';
+import { defaultParams } from '../default-parameters';
 
 type JournalEntry = any;
 
@@ -59,7 +60,7 @@ export class AccountSheetsTableComponent implements OnInit {
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
   sortedDirection = TealUISort.Ascending;
-  sortedKey = '';
+  sortedKey = defaultParams.sortBy;
 
   displayedColumns: string[] = [
     'select',
@@ -85,7 +86,7 @@ export class AccountSheetsTableComponent implements OnInit {
   ) {
     this.setQueryParameter(queryParameter);
 
-    this.sortedKey = queryParameter.getParam('sortBy');
+    this.sortedKey = queryParameter.getParam('sortBy') ?? defaultParams.sortBy;
     this.sortedDirection =
       queryParameter.getParam('sortDirection') === PageOrder.Ascending
         ? TealUISort.Ascending

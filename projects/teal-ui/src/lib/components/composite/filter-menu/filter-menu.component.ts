@@ -19,12 +19,8 @@ const ComponentMap = {
     imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
     selector: 'tealui-filter-menu',
     template: `
-        <tealui-popover 
-            [contentClass]="content" 
-            [contentData]="data"
-            (close)="handlePopoverClose($event)"
-        >
-            <tealui-button size="small" [color]="color" ghost="true" icon="monoFilterAlt" />
+        <tealui-popover [contentClass]="content" [contentData]="data">
+            <tealui-button class="tw-ml-1" size="small" [active]="active" [color]="color" ghost="true" icon="monoFilterAlt" />
         </tealui-popover>
     `
 })
@@ -48,13 +44,16 @@ export class TealUIFilterMenuComponent<C extends FilterMenuConfig, T = string | 
     }
 
     get active() {
-        return this.value !== undefined && this.value !== null;
+        let _value = Array.isArray(this.value) ? this.value : [this.value];
+        _value = _value.filter((v) => v !== undefined && v !== null);
+        return _value.length > 0;
     }
 
     get data() {
         return {
             filter: this.filter,
             value: this.value,
+            submit: this.handleSubmit.bind(this)
         }
     }
 
@@ -63,10 +62,8 @@ export class TealUIFilterMenuComponent<C extends FilterMenuConfig, T = string | 
         this.content = component;
     }
 
-    handlePopoverClose(value: any): void {
-        if (JSON.stringify(value) !== JSON.stringify(this.value)) {
-            this.change.emit(value);
-        }
+    handleSubmit(value: any) {
+        this.change.emit(value);
     }
 
 }
