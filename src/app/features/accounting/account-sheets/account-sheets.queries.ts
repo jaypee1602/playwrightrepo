@@ -1,35 +1,35 @@
 import { gql, TypedDocumentNode } from 'apollo-angular';
 
 export enum DateType {
-  USTVA_DATE = "USTVA_DATE",
-  BOOKING_DATE = "BOOKING_DATE",
-  SERVICE_DATE = "SERVICE_DATE",
-  INVOICE_DATE = "INVOICE_DATE",
+  USTVA_DATE = 'USTVA_DATE',
+  BOOKING_DATE = 'BOOKING_DATE',
+  SERVICE_DATE = 'SERVICE_DATE',
+  INVOICE_DATE = 'INVOICE_DATE',
 }
 
 export enum JournalEntryPositionOrderBy {
-  ID = "ID",
-  INVOICE_DATE = "INVOICE_DATE",
-  SERVICE_DATE = "SERVICE_DATE",
-  USTVA_DATE = "USTVA_DATE",
-  AMOUNT = "AMOUNT",
-  TAX_TYPE = "TAX_TYPE",
-  TAX_QUOTA = "TAX_QUOTA",
-  CREDIT_SIDE = "CREDIT_SIDE",
+  ID = 'ID',
+  INVOICE_DATE = 'INVOICE_DATE',
+  SERVICE_DATE = 'SERVICE_DATE',
+  USTVA_DATE = 'USTVA_DATE',
+  AMOUNT = 'AMOUNT',
+  TAX_TYPE = 'TAX_TYPE',
+  TAX_QUOTA = 'TAX_QUOTA',
+  CREDIT_SIDE = 'CREDIT_SIDE',
 }
 
 export type DataQueryInput = any & {
   $searchInput: any & {
     dateFilters: {
-      type: DateType,
+      type: DateType;
       year?: number;
       yearMonth?: string;
-      minDate?: Date
-      maxDate?: Date
+      minDate?: Date;
+      maxDate?: Date;
     }[];
-    orderBy?: JournalEntryPositionOrderBy
-  }
-}
+    orderBy?: JournalEntryPositionOrderBy;
+  };
+};
 
 export const dataQuery: TypedDocumentNode = gql<any, DataQueryInput>`
   query journalEntryPositions(
@@ -80,16 +80,16 @@ export const dataQuery: TypedDocumentNode = gql<any, DataQueryInput>`
   }
 `;
 
-export type AccountingSheetHeadInput = {
+export interface AccountingSheetHeadInput {
   input: {
     unitId: number;
     accountId?: number;
     accountNumber?: number;
-    dateType: DateType,
+    dateType: DateType;
     year: number;
-    month?: number
-    journalEntryPositionIds: string[]
-  }
+    month?: number;
+    journalEntryPositionIds: string[];
+  };
 }
 
 export const summeryQuery: TypedDocumentNode = gql<any, AccountingSheetHeadInput>`
@@ -104,26 +104,26 @@ export const summeryQuery: TypedDocumentNode = gql<any, AccountingSheetHeadInput
 `;
 
 export enum DistinctDateField {
-  USTVA_DATE = "USTVA_DATE",
-  SERVICE_DATE = "SERVICE_DATE",
-  BOOKING_DATE = "BOOKING_DATE",
-  DOCUMENT_DATE = "DOCUMENT_DATE",
+  USTVA_DATE = 'USTVA_DATE',
+  SERVICE_DATE = 'SERVICE_DATE',
+  BOOKING_DATE = 'BOOKING_DATE',
+  DOCUMENT_DATE = 'DOCUMENT_DATE',
 }
 
 export enum JournalEntryStatus {
-  CREATED = "CREATED",
-  REVIEWED = "REVIEWED",
-  EXPORTED = "EXPORTED",
+  CREATED = 'CREATED',
+  REVIEWED = 'REVIEWED',
+  EXPORTED = 'EXPORTED',
 }
 
-export type DistinctDateInputYears = {
+export interface DistinctDateInputYears {
   input: {
-    field: DistinctDateField,
+    field: DistinctDateField;
     unitId: number;
     status: JournalEntryStatus[];
-    approved: boolean
-    manual: boolean
-  }
+    approved: boolean;
+    manual: boolean;
+  };
 }
 
 export const yearsQuery: TypedDocumentNode = gql<any, DistinctDateInputYears>`
@@ -132,15 +132,15 @@ export const yearsQuery: TypedDocumentNode = gql<any, DistinctDateInputYears>`
   }
 `;
 
-export type DistinctDateInputMonths = {
+export interface DistinctDateInputMonths {
   input: {
-    field: DistinctDateField,
+    field: DistinctDateField;
     unitId: number;
     year: number;
     status: JournalEntryStatus[];
-    approved: boolean
-    manual: boolean
-  }
+    approved: boolean;
+    manual: boolean;
+  };
 }
 
 export const monthsQuery: TypedDocumentNode = gql<any, DistinctDateInputMonths>`

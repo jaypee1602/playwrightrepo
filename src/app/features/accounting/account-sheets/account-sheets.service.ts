@@ -52,7 +52,7 @@ const buildYearMonth = (year: number | undefined | null, month: number | undefin
   providedIn: 'root',
 })
 export class AccountSheetsService {
-  constructor(private apollo: Apollo) { }
+  constructor(private apollo: Apollo) {}
 
   /**
    * Fetches the booked accounts for a unit

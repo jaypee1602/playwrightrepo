@@ -64,7 +64,7 @@ export class AccountSheetsComponent {
     private queryParameter: QueryParameterService<AccountSheetParams>,
     private translate: TranslateService,
     private storeService: LocalStoreService,
-  ) { }
+  ) {}
 
   loadingAccounts$ = new BehaviorSubject<boolean>(false);
   loadingYears$ = new BehaviorSubject<boolean>(false);
