@@ -14,11 +14,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## unreleased
+## [3.59.1] - 2025-04-24
 ### Added
 - feat: Workflow: Display XML-only E-Invoices [WEB-1038]
 - feat: Setup tailwind
 - feat: Add Mono Icons to TealUI
+- feat: Account Sheet: Implement missing filters for Account Sheets [WEB-1409]
+- feat: Account-Sheets: Columns have a filter component [WEB-1410]
+- feat: Account-Sheets: Implement range filter (e.g. amount) [WEB-1436]
+- feat: Account-Sheets: Implement multiselect filter [WEB-1437]
+- feat: Account-Sheets: Implement FTS [WEB-1438]
+- feat: Teal UI: Create Modal component [WEB-1441]
+- feat: Teal UI: Create Popover component [WEB-1455]
 
 ## [3.58.1] - 2025-04-10
 ### Fixed
