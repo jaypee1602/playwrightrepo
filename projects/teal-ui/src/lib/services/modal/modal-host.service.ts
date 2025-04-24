@@ -1,11 +1,5 @@
-import {
-  Overlay,
-  OverlayConfig,
-  OverlayRef
-} from '@angular/cdk/overlay';
-import {
-  ComponentPortal
-} from '@angular/cdk/portal';
+import { Overlay, OverlayConfig, OverlayRef } from '@angular/cdk/overlay';
+import { ComponentPortal } from '@angular/cdk/portal';
 import { Injectable, Type } from '@angular/core';
 import { TealUIModalWrapperComponent } from './modal-wrapper.component';
 import { TealUIModalContentComponent, TealUIModalOptions } from './modal.service';
@@ -15,11 +9,11 @@ import { normalizeClassInput } from './utils';
 export class TealUIModalHostService {
   private currentOverlayRef: OverlayRef | null = null;
 
-  constructor(private overlay: Overlay) { }
+  constructor(private overlay: Overlay) {}
 
   openModal<Data, Return>(
     component: Type<TealUIModalContentComponent<Return>>,
-    options: TealUIModalOptions<Data>
+    options: TealUIModalOptions<Data>,
   ): Promise<Return> {
     if (this.currentOverlayRef) {
       throw new Error('A modal is already open. Please close it before opening a new one.');
@@ -34,15 +28,10 @@ export class TealUIModalHostService {
 
       wrapperRef.instance.overlayRef = overlayRef;
 
-      wrapperRef.instance.initInjection(
-        component,
-        options,
-        (result: Return) => {
-          resolve(result);
-          this.disposeOverlay();
-        }
-      );
-
+      wrapperRef.instance.initInjection(component, options, (result: Return) => {
+        resolve(result);
+        this.disposeOverlay();
+      });
     });
   }
 
@@ -53,19 +42,17 @@ export class TealUIModalHostService {
     }
   }
 
-
   private createOverlay(options: TealUIModalOptions<any>): OverlayRef {
-    const positionStrategy = this.overlay.position()
-      .global()
-      .centerHorizontally()
-      .centerVertically();
+    const positionStrategy = this.overlay.position().global().centerHorizontally().centerVertically();
 
     const overlayConfig = new OverlayConfig({
       hasBackdrop: options.hasBackdrop ?? true,
-      backdropClass: normalizeClassInput(options.backdropClass ?? 'tw-fixed tw-inset-0 tw-bg-black/25 tw-opacity-100'),
+      backdropClass: normalizeClassInput(
+        options.backdropClass ?? 'tw-fixed tw-inset-0 tw-bg-black/25 tw-opacity-100',
+      ),
       panelClass: normalizeClassInput(options.panelClass),
       scrollStrategy: this.overlay.scrollStrategies.block(),
-      positionStrategy
+      positionStrategy,
     });
 
     return this.overlay.create(overlayConfig);
