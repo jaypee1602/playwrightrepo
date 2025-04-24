@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
-import { Account, JournalEntry, LineItem } from '@app/shared/models';
+import { Account, JournalEntry, LineItem, TaxAccountType } from '@app/shared/models';
 import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -27,6 +27,7 @@ import {
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { numberParameter, stringParameter } from './utils';
+import { sort } from 'rrule/dist/esm/dateutil';
 
 @UntilDestroy()
 @Component({
@@ -232,7 +233,26 @@ export class AccountSheetsComponent {
 
   // data
   data$ = this.queryParameter
-    .listen('unitId', 'accountNumber', 'cursor', 'pageType', 'limit', 'orderBy', 'order', 'year', 'month')
+    .listen(
+      'unitId',
+      'accountNumber',
+      'cursor',
+      'pageType',
+      'limit',
+      'orderBy',
+      'order',
+      'year',
+      'month',
+      'taxType',
+      'minAmount',
+      'maxAmount',
+      'minTaxQuota',
+      'maxTaxQuota',
+      'credit',
+      'invoiceName',
+      'sortBy',
+      'sortDirection',
+    )
     .pipe(
       untilDestroyed(this),
       distinctUntilChanged(),
@@ -244,10 +264,69 @@ export class AccountSheetsComponent {
         const cursor = stringParameter(params.cursor, defaultParams.cursor);
         const pageType = stringParameter(params.pageType, defaultParams.pageType);
         const limit = numberParameter(params.limit, defaultParams.limit);
-        const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+        const _orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
         const order = stringParameter(params.order, defaultParams.order);
 
+        const orderBy = Array.isArray(_orderBy) ? _orderBy[0] : _orderBy;
+
+        // TODO: Edit this, when moving date filters to the filter menu
+        const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+        const sortDirection = stringParameter(params.sortDirection, defaultParams.sortDirection);
+
+        // new filters
+        const _credit = stringParameter(params.credit);
+        const _taxType = stringParameter(params.taxType);
+        const minAmount = numberParameter(params.minAmount);
+        const maxAmount = numberParameter(params.maxAmount);
+        const minTaxQuota = numberParameter(params.minTaxQuota);
+        const maxTaxQuota = numberParameter(params.maxTaxQuota);
+        const invoiceName = stringParameter(params.invoiceName);
+
         const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+
+        let credit = null;
+        let taxType = [];
+
+        if (_credit) {
+          if (_credit.includes('DEBIT') && _credit.includes('CREDIT')) {
+            credit = null;
+          } else if (_credit.includes('DEBIT')) {
+            credit = false;
+          } else if (_credit.includes('CREDIT')) {
+            credit = true;
+          }
+        }
+
+        if (_taxType) {
+          if (_taxType.includes('NONE')) {
+            taxType.push(TaxAccountType.I_NONE, TaxAccountType.O_NONE);
+          }
+          if (_taxType.includes('0')) {
+            taxType.push(TaxAccountType.O0, TaxAccountType.IO);
+          }
+          if (_taxType.includes('7')) {
+            taxType.push(TaxAccountType.O7, TaxAccountType.I7);
+          }
+          if (_taxType.includes('19')) {
+            taxType.push(TaxAccountType.O19, TaxAccountType.I19);
+          }
+          if (_taxType.includes('RC19')) {
+            taxType.push(TaxAccountType.RC19);
+          }
+          if (_taxType.includes('RC7')) {
+            taxType.push(TaxAccountType.RC7);
+          }
+          if (_taxType.includes('IG19')) {
+            taxType.push(TaxAccountType.IG19);
+          }
+          if (_taxType.includes('IG7')) {
+            taxType.push(TaxAccountType.IG7);
+          }
+        }
+
+        if (taxType.length === 0) {
+          taxType = null;
+        }
 
         return {
           unitId,
@@ -260,6 +339,18 @@ export class AccountSheetsComponent {
           orderBy,
           order,
           paramtersMissing,
+          //
+          sortBy,
+          sortDirection,
+          //
+          type: credit,
+          taxType,
+          minAmount,
+          maxAmount,
+          minTaxQuota,
+          maxTaxQuota,
+          credit,
+          invoiceName,
         };
       }),
       tap(({ paramtersMissing }) => {
@@ -326,5 +417,9 @@ export class AccountSheetsComponent {
   onItemDeselect(e: LineItem[]) {
     const ids = this.selection$.getValue().filter((id) => !e.map((item) => item.id).includes(id));
     this.selection$.next(ids);
+  }
+
+  resetFilters() {
+    this.queryParameter.setParams(defaultParams);
   }
 }

@@ -15,6 +15,8 @@ import { AccountService, FormService, InfoUnitService } from '@app/shared/servic
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Observable } from 'rxjs';
 import { ExtendBookingsComponent } from '../extend-bookings/extend-bookings.component';
+import { DocumentGraphqlService } from '@app/shared/services/graphql';
+import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -55,6 +57,10 @@ export class SummaryDialogComponent implements AfterViewInit {
 
   isContract: boolean;
 
+  fileXML: EN16931Invoice;
+
+  isContentTypeXML: boolean;
+
   // flag to fix problem when expansion panels are all temporarily expanded, even though the "expanded"
   // attribute is set to false.
   disableAnimation = true;
@@ -71,6 +77,7 @@ export class SummaryDialogComponent implements AfterViewInit {
     private accountService: AccountService,
     private infoUnitService: InfoUnitService,
     private dialog: MatDialog,
+    private documentGraphqlService: DocumentGraphqlService,
   ) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
@@ -121,12 +128,27 @@ export class SummaryDialogComponent implements AfterViewInit {
     }
 
     if (this.infoUnit?.fileData?.id) {
-      this.infoUnitService
-        .getFilePreviewUrl(this.infoUnit?.fileData?.id)
-        .pipe(untilDestroyed(this))
-        .subscribe((url) => {
-          this.previewFileUrl = url.fileURL;
-        });
+      if (this.infoUnit?.fileData?.contentType === 'text/xml') {
+        this.documentGraphqlService
+          .getXMLDocument(this.infoUnit?.id)
+          .pipe(untilDestroyed(this))
+          .subscribe({
+            next: (value) => {
+              this.isContentTypeXML = true;
+              this.fileXML = value;
+            },
+            error: () => {
+              this.isContentTypeXML = true;
+            },
+          });
+      } else {
+        this.infoUnitService
+          .getFilePreviewUrl(this.infoUnit?.fileData?.id)
+          .pipe(untilDestroyed(this))
+          .subscribe((url) => {
+            this.previewFileUrl = url.fileURL;
+          });
+      }
     }
   }
 

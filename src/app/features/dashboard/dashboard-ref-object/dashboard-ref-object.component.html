@@ -34,7 +34,7 @@
               color="danger"
               ghost="true"
               icon="matRemoveCircleOutline"
-              (onClick)="onRemoveWidget(widget.type)"
+              (click)="onRemoveWidget(widget.type)"
             />
 
             <div class="widget-content">
@@ -44,7 +44,7 @@
                 *ngIf="!!widget.config.readMore"
                 class="widget-read-more"
                 color="secondary"
-                (onClick)="onReadMore(widget.config.readMore.link)"
+                (click)="onReadMore(widget.config.readMore.link)"
               >
                 <span translate>{{ widget.config.readMore.title }}</span>
               </tealui-button>

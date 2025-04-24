@@ -1,0 +1,21 @@
+<div [class]="classes">
+    @if (leading) {<span class="">{{leading}}</span>}
+    <input 
+        [class]="inputClasses" 
+        [name]="name"
+        [type]="type"
+        [value]="value" 
+        [min]="min" 
+        [max]="max" 
+        [attr.disabled]="attrAriaDisabled"
+        [attr.aria-disabled]="attrAriaDisabled" 
+        [placeholder]="_placeholder" 
+        (input)="inputChange($event)"
+    />
+    @if (canClear) {
+    <div class="tw-inline">
+        <tealui-button size="small" icon="matClose" ghost="true" (click)="clear()"></tealui-button>
+    </div>
+    }
+    @if (trailing) {<span class="tw-text-teal-grey-900 tw-mr-2 tw-pr-1">{{trailing}}</span>}
+</div>

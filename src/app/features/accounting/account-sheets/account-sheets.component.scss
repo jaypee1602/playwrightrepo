@@ -78,7 +78,7 @@
             .filter-row-spacer {
                 display: none;
             }
-    
+
             .filter-row-col-3 {
                 max-width: 100% !important;
             }
@@ -101,6 +101,13 @@
 
         background: #fff;
         border-radius: 0.5rem;
+
+        .account-row-col {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+        }
     }
 
     .account-content {

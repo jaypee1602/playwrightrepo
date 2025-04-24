@@ -12,7 +12,7 @@ import {
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { cva, VariantProps } from 'class-variance-authority';
 import { CommonModule } from '@angular/common';
-import * as baselineIcons from '@ng-icons/material-icons/baseline';
+import { matKeyboardArrowDown } from '@ng-icons/material-icons/baseline';
 import { TealUISkeletonComponent } from '../skeleton/skeleton.component';
 
 const select = cva(['tealui-select'], {
@@ -103,7 +103,7 @@ export interface TealUISelectOption {
   templateUrl: './select.component.html',
   styleUrls: ['./select.scss'],
   imports: [CommonModule, NgIcon, TealUISkeletonComponent],
-  viewProviders: [provideIcons({ ...baselineIcons })],
+  viewProviders: [provideIcons({ matKeyboardArrowDown })],
 })
 export class TealUISelectComponent {
   private elementRef = inject(ElementRef);

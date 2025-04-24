@@ -1478,25 +1478,6 @@ do-import-containers-grid {
   }
 }
 
-// summary
-.file-name-date {
-  color: #04403d;
-  font-size: 14px;
-  font-weight: 400;
-  display: flex;
-  align-items: baseline;
-
-  span {
-    font-size: 18px;
-    margin-right: 12px;
-    font-weight: 500;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    display: block;
-  }
-}
-
 .summary-list {
   margin: 15px 0 28px;
   font-size: 12px;
@@ -2507,4 +2488,37 @@ do-cash-books, do-partners {
   position: sticky;
   bottom: 0;
   left: 0;
+}
+
+.empty-file-view {
+  text-align: center;
+  display: flex;
+  gap: 24px;
+  flex-direction: column;
+  align-items: center;
+  width: 456px;
+  margin: auto;
+  margin-top: 60px !important;
+
+  h1 {
+    color: #022624;
+    text-align: center;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 28px !important;
+    font-style: normal;
+    font-weight: 600 !important;
+    line-height: 32px;
+    letter-spacing: 0.2px;
+  }
+
+  p {
+    color: #364040;
+    text-align: center;
+    font-family: 'EuclidSquare', sans-serif;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0.1px;
+  }
 }

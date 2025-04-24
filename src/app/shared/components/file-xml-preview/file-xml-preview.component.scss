@@ -1,0 +1,111 @@
+:host {
+  section {
+    h1 {
+      border-radius: 4px;
+      background: #afcbcb;
+      color: #022624;
+      font-family: 'EuclidSquare', sans-serif;
+      font-size: 16px;
+      font-weight: 500 !important;
+      line-height: 24px;
+      letter-spacing: 0.1px;
+      margin-bottom: 24px;
+      padding: 4px 8px 4px 16px;
+    }
+
+    .table-wrapper {
+      padding: 0 8px;
+      .total-info {
+        display: grid;
+        grid-template-columns: 80% 20%;
+        margin-top: 16px;
+        font-size: 14px;
+        font-family: 'EuclidSquare', sans-serif;
+        font-weight: 400 !important;
+        > div {
+          text-align: right;
+          margin-bottom: 8px;
+        }
+      }
+
+      .total-label {
+        color: #788282;
+      }
+      .total-color {
+        color: #475959;
+      }
+      .total-value {
+        padding-right: 8px;
+      }
+    }
+
+    .xml-container {
+      padding: 0 8px;
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 8px 32px;
+
+      .item {
+        font-family: 'EuclidSquare', sans-serif;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.1px;
+      }
+
+      .item-label {
+        color: #788282;
+      }
+
+      .item-value {
+        color: #022624;
+      }
+    }
+
+    .xml-container:not(:last-child) {
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      font-size: 14px;
+      font-family: 'EuclidSquare', sans-serif;
+      font-weight: 400 !important;
+      line-height: 20px;
+      letter-spacing: 0.1px;
+
+      .align-right {
+        text-align: right;
+      }
+      th {
+        color: #788282;
+        font-weight: 400 !important;
+        border-bottom: 1px solid #d2d9d9;
+        padding: 14px 0;
+      }
+      th:nth-child(4) {
+        min-width: 50px;
+      }
+      td {
+        color: #022624;
+        border-top: 1px solid #d2d9d9;
+        padding: 14px 0;
+      }
+
+      td:first-child,
+      th:first-child {
+        padding-left: 16px;
+      }
+
+      td:last-child,
+      th:last-child {
+        padding-right: 16px;
+      }
+    }
+  }
+
+  section:not(:first-child) {
+    margin-top: 32px;
+  }
+}
