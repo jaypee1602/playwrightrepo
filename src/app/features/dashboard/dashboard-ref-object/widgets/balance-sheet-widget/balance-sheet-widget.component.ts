@@ -12,6 +12,8 @@ import { BalanceSheetWidgetData } from './balance-sheet-widget.interface';
 import { UtilsService } from '@app/shared/services/local';
 import { TranslateService } from '@ngx-translate/core';
 import { DateTime } from 'luxon';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 
 type BalanceSheetWidgeOptions = Record<string, any>;
 type BalanceSheetWidgeResult = Record<string, any>;
@@ -87,9 +89,6 @@ export class BalanceSheetWidgetFactory {
   }
 
   injector(parent: Injector, unitId: number) {
-    const utilsService = parent.get(UtilsService);
-    const translateService = parent.get(TranslateService);
-
     return Injector.create({
       providers: [
         { provide: META, useValue: this.meta() },
