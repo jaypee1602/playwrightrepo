@@ -46,9 +46,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
   const year = _year.toFormat('yyyy');
 
   const chartData = data.unitWidgets.profitAndLosses.income.map((i) => i.value);
-  const labels = data.unitWidgets.profitAndLosses.income.map((i) =>
-    _year.set({ month: i.month }).toJSDate(),
-  );
+  const labels = data.unitWidgets.profitAndLosses.income.map((i) => _year.set({ month: i.month }).toJSDate());
 
   const firstLabel = data.unitWidgets.profitAndLosses.income[0].month;
 

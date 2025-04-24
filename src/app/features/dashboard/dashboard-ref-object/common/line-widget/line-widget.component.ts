@@ -1,9 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import {
-  Component,
-  inject,
-  OnInit
-} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DEPOT_CHART_OPTIONS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -24,7 +20,7 @@ import {
   mergeMap,
   Observable,
   of,
-  tap
+  tap,
 } from 'rxjs';
 import { DashboardRefObjectDataService } from '../../dashboard-ref-object-data.service';
 import { WidgetDataService } from '../dashboard-ref-object-widget.service';
@@ -105,7 +101,7 @@ export class LineWidgetComponent implements OnInit {
         ...DEPOT_CHART_OPTIONS.plugins.tooltip,
         callbacks: {
           label: (context) => {
-            return this.localizedDatePipe.transform(context.label, "MMM yyyy");
+            return this.localizedDatePipe.transform(context.label, 'MMM yyyy');
           },
           title: (tooltipItems) => {
             return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
@@ -115,7 +111,7 @@ export class LineWidgetComponent implements OnInit {
     },
     interaction: {
       mode: 'index',
-      intersect: false
+      intersect: false,
     },
   };
 
@@ -128,7 +124,10 @@ export class LineWidgetComponent implements OnInit {
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetLineData>(null);
 
-  private hovered$ = new BehaviorSubject<Pick<TooltipItem<keyof ChartTypeRegistry>, "dataIndex" | "datasetIndex" | "raw" | "label" | "formattedValue"> | null>(null);
+  private hovered$ = new BehaviorSubject<Pick<
+    TooltipItem<keyof ChartTypeRegistry>,
+    'dataIndex' | 'datasetIndex' | 'raw' | 'label' | 'formattedValue'
+  > | null>(null);
 
   private meta = inject(META);
   private unitId = inject(UNIT_ID);
@@ -287,5 +286,4 @@ export class LineWidgetComponent implements OnInit {
       }),
     );
   }
-
 }

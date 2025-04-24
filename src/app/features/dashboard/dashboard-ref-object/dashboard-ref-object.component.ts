@@ -75,12 +75,7 @@ const WidgetsFactoryMap = {
     MatDialogModule,
     EmptyWidgetComponent,
   ],
-  providers: [
-    LanguageService,
-    LocalizedCurrencyPipe,
-    LocalizedDatePipe,
-    DashboardRefObjectService,
-  ],
+  providers: [LanguageService, LocalizedCurrencyPipe, LocalizedDatePipe, DashboardRefObjectService],
   templateUrl: './dashboard-ref-object.component.html',
   styleUrls: ['./dashboard-ref-object.component.scss'],
 })
@@ -107,7 +102,7 @@ export class DashboardRefObjectComponent implements OnInit {
     private dialog: MatDialog,
     private localizedCurrencyPipe: LocalizedCurrencyPipe,
     private localizedDatePipe: LocalizedDatePipe,
-  ) { }
+  ) {}
 
   get unitId() {
     return this.activatedRoute.paramMap.pipe(map((params) => +params.get('id')));
@@ -128,7 +123,7 @@ export class DashboardRefObjectComponent implements OnInit {
 
     // loading trigger
     // TODO: make this better
-    this._widgets$.subscribe(() => { });
+    this._widgets$.subscribe(() => {});
 
     // listen to the query parameter addWidgets
     this.listenAddWidgets();
