@@ -14,8 +14,8 @@
     />
     @if (canClear) {
     <div class="tw-inline">
-        <tealui-button icon="matClose" ghost="true" (click)="clear()"></tealui-button>
+        <tealui-button size="small" icon="matClose" ghost="true" (click)="clear()"></tealui-button>
     </div>
     }
-    @if (trailing) {<span class="">{{trailing}}</span>}
+    @if (trailing) {<span class="tw-text-teal-grey-900 tw-mr-2 tw-pr-1">{{trailing}}</span>}
 </div>

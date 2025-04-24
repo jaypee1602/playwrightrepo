@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject } from "@angular/core";
+import { Component, Inject, output } from "@angular/core";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
 import { TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
@@ -10,7 +10,8 @@ export enum DateFilterMenuLevel {
     Week = 'week',
     Month = 'month',
     Quarter = 'quarter',
-    Year = 'year',}
+    Year = 'year',
+}
 
 
 export class DateFilterMenuConfig extends FilterMenuConfig {
@@ -23,10 +24,10 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
     minDate: Date;
     maxDate: Date;
 
-    constructor({ coarseLevel, fineLevel, range, minDate, maxDate, reset, onReset }: Partial<Omit<{
+    constructor({ coarseLevel, fineLevel, range, minDate, maxDate, submitLabel, resetLabel, onReset }: Partial<Omit<{
         [K in keyof DateFilterMenuConfig]: DateFilterMenuConfig[K];
-    }, "type" | "searchable" | "reset"> & { reset?: string, onReset: () => void }>) {
-        super({ reset, onReset });
+    }, "type" | "searchable" | "submitLabel" | "resetLabel" | "reset"> & { submitLabel?: string, resetLabel?: string, onReset: () => void }>) {
+        super({ submitLabel, resetLabel, onReset });
         this.coarseLevel = coarseLevel;
         this.fineLevel = fineLevel;
         this.range = range;
@@ -44,11 +45,16 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
 })
 export class TealUIDateFilterComponent extends TealUIFilterComponent<Date[], DateFilterMenuConfig> {
 
+    onClose = output();
+    
     constructor(
-        @Inject("filter") filter: DateFilterMenuConfig,
-        @Inject("value") value: Date[]
+        @Inject("data") { filter, value, submit }: {
+            filter: DateFilterMenuConfig;
+            value: Date[];
+            submit: (value: Date[]) => void;
+        }
     ) {
-        super(filter, value);
+        super(filter, value, submit);
     }
 
 }

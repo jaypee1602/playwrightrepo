@@ -17,7 +17,7 @@ import { TealUIButtonComponent } from '../button/button.component';
 
 const host = cva([
     'tealui-input',
-    'tw-border tw-border-solid tw-border-teal-900 tw-rounded-lg tw-bg-transparent tw-p-2',
+    'tw-border tw-border-solid tw-border-teal-900 tw-rounded-lg tw-bg-transparent tw-p-0',
     'tw-flex tw-gap-2 tw-items-center',
     'tw-text-sm',
 ], {
@@ -59,7 +59,7 @@ const host = cva([
 });
 
 const input = cva([
-    'tw-bg-transparent tw-inline !tw-outline-none !tw-border-none',
+    'tw-flex-1 tw-bg-transparent tw-inline !tw-outline-none !tw-border-none tw-p-2',
 ], {
     variants: {
     },

@@ -10,7 +10,8 @@ export const InvoiceNameFilterConfig = (
   queryParameter: QueryParameterService<AccountSheetParams>,
 ) =>
   new StringFilterMenuConfig({
-    reset: translate.instant('views.accountSheets.reset'),
+    resetLabel: translate.instant('views.accountSheets.reset'),
+    submitLabel: translate.instant('views.accountSheets.submit'),
     onReset: () => {
       queryParameter.setParams({
         invoiceName: defaultParams.invoiceName,
