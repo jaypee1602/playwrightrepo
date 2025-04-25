@@ -35,7 +35,7 @@ type Return = unknown;
       aria-describedby="modal-description"
     >
       <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
-        <h2 id="modal-title" class="tw-text-base !tw-font-medium">{{ (options$ | async)?.title }}</h2>
+        <h2 id="modal-title" class="tw-text-base mt-1 !tw-font-medium">{{ (options$ | async)?.title }}</h2>
         <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
       </div>
       @if ((options$ | async)?.description) {
