@@ -1155,6 +1155,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     notifications: {
+      deletionNotPossible: 'Löschen nicht möglich',
+      documentCantDelete:
+        'Dieses Dokument kann nicht gelöscht werden, da es eine Buchung enthält. Entfernen Sie die Buchung, um das Dokument zu löschen.',
       documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',
@@ -1473,6 +1476,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
   },
   actions: {
+    dismiss: 'Schließen',
     action: 'Aktion',
     pickOne: 'Auswahl',
     create: 'Erstellen',

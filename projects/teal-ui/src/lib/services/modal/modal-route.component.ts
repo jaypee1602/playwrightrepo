@@ -22,33 +22,35 @@ import { TealUIModalContentComponent } from './modal-content.interface';
  * ```
  */
 @Component({
-    standalone: true,
-    selector: 'tealui-modal-route',
-    template: ''
+  standalone: true,
+  selector: 'tealui-modal-route',
+  template: '',
 })
-export class ModalRouteComponent<ContentComponent extends TealUIModalContentComponent<any>> implements OnInit, OnDestroy {
-    private hasOpened = false;
+export class ModalRouteComponent<ContentComponent extends TealUIModalContentComponent<any>>
+  implements OnInit, OnDestroy
+{
+  private hasOpened = false;
 
-    constructor(
-        private route: ActivatedRoute,
-        private router: Router,
-        private modalService: TealUIModalService
-    ) { }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private modalService: TealUIModalService,
+  ) {}
 
-    ngOnInit(): void {
-        if (this.hasOpened) return;
+  ngOnInit(): void {
+    if (this.hasOpened) return;
 
-        const component = this.route.snapshot.data['component'] as Type<ContentComponent>;
-        const modalData = this.route.snapshot.data['modalData'] || {};
+    const component = this.route.snapshot.data['component'] as Type<ContentComponent>;
+    const modalData = this.route.snapshot.data['modalData'] || {};
 
-        this.hasOpened = true;
+    this.hasOpened = true;
 
-        this.modalService.open(component, modalData).finally(() => {
-            this.router.navigate(['../'], { relativeTo: this.route });
-        });
-    }
+    this.modalService.open(component, modalData).finally(() => {
+      this.router.navigate(['../'], { relativeTo: this.route });
+    });
+  }
 
-    ngOnDestroy(): void {
-        this.hasOpened = false;
-    }
+  ngOnDestroy(): void {
+    this.hasOpened = false;
+  }
 }
