@@ -1,169 +1,194 @@
 import { OverlayRef } from '@angular/cdk/overlay';
 import { CommonModule } from '@angular/common';
 import {
-    Component,
-    ComponentRef,
-    ElementRef,
-    HostListener,
-    Injector,
-    Input,
-    Type,
-    ViewChild,
-    ViewContainerRef,
-    ViewEncapsulation
+  Component,
+  ComponentRef,
+  ElementRef,
+  HostListener,
+  Injector,
+  Input,
+  Type,
+  ViewChild,
+  ViewContainerRef,
+  ViewEncapsulation,
+  AfterViewInit,
 } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { TealUIModalContentComponent, TealUIModalOptions } from './modal.service';
 import { modalVariance } from './modal.variance';
 import { normalizeClassInput } from './utils';
-import { ButtonProps, TealUIButtonComponent } from '../../components/atomic/button/button.component';
+import { TealUIButtonComponent } from '../../components/atomic/button/button.component';
+
+type Data = unknown;
+type Return = unknown;
 
 @Component({
-    selector: 'tealui-modal-wrapper',
-    standalone: true,
-    imports: [CommonModule, TealUIButtonComponent],
-    encapsulation: ViewEncapsulation.None, // use this to make tailwind styles work
-    template: `
-        <div [class]="modalClass" role="document" aria-labelledby="modal-title" aria-describedby="modal-description">
-            <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
-                <h2 id="modal-title" class="tw-text-base tw-font-medium">{{ (options$ | async)?.title }}</h2>
-                <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
-            </div>
-          <ng-template #modalContent></ng-template>
-          <div class="tw-mt-6 tw-flex tw-justify-end tw-gap-2">
-            <tealui-button color="secondary" ghost="true" (click)="onCancel()">{{ (options$ | async)?.closeLabel || 'Close' }}</tealui-button>
-            <tealui-button [color]="(options$ | async)?.color" *ngIf="showSubmit" [disabled]="(isSubmitEnabled$ | async) !== true" (click)="onSubmit()">
-              {{ (options$ | async)?.submitLabel || 'Save' }}
-            </tealui-button>
-          </div>
-        </div>
-    `,
-    host: {
-        class: 'tealui-modal-wrapper tw-fixed tw-inset-0 tw-flex tw-justify-center tw-items-center tw-z-50',
-        role: 'dialog',
-        tabindex: '-1',
-        'aria-modal': 'true',
-        'aria-labelledby': 'modal-title',
-        'aria-describedby': 'modal-description'
-    },
+  selector: 'tealui-modal-wrapper',
+  standalone: true,
+  imports: [CommonModule, TealUIButtonComponent],
+  encapsulation: ViewEncapsulation.None, // use this to make tailwind styles work
+  template: `
+    <div
+      [class]="modalClass"
+      role="document"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+    >
+      <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
+        <h2 id="modal-title" class="tw-text-base !tw-font-medium">{{ (options$ | async)?.title }}</h2>
+        <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
+      </div>
+      @if ((options$ | async)?.description) {
+        <p class="tw-text-sm tw-font-normal">{{ (options$ | async)?.description }}</p>
+      } @else {
+        <ng-template #modalContent></ng-template>
+      }
+      <div class="tw-mt-6 tw-flex tw-justify-end tw-gap-2">
+        <tealui-button
+          color="secondary"
+          ghost="true"
+          *ngIf="!(options$ | async)?.hideCloseButton"
+          (click)="onCancel()"
+          >{{ (options$ | async)?.closeLabel || 'Close' }}
+        </tealui-button>
+        <tealui-button
+          [color]="(options$ | async)?.color"
+          *ngIf="showSubmit"
+          [disabled]="(isSubmitEnabled$ | async) !== true"
+          (click)="onSubmit()"
+        >
+          {{ (options$ | async)?.submitLabel || 'Save' }}
+        </tealui-button>
+      </div>
+    </div>
+  `,
+  host: {
+    class: 'tealui-modal-wrapper tw-fixed tw-inset-0 tw-flex tw-justify-center tw-items-center tw-z-50',
+    role: 'dialog',
+    tabindex: '-1',
+    'aria-modal': 'true',
+    'aria-labelledby': 'modal-title',
+    'aria-describedby': 'modal-description',
+  },
 })
-export class TealUIModalWrapperComponent<Data = unknown, Return = unknown> {
-    @ViewChild('modalContent', { read: ViewContainerRef }) contentRef!: ViewContainerRef;
-    @Input() overlayRef?: OverlayRef;
+export class TealUIModalWrapperComponent implements AfterViewInit {
+  @ViewChild('modalContent', { read: ViewContainerRef }) contentRef!: ViewContainerRef;
+  @Input() overlayRef?: OverlayRef;
 
-    options$ = new BehaviorSubject<TealUIModalOptions<Data> | null>(null);
+  options$ = new BehaviorSubject<TealUIModalOptions<Data> | null>(null);
 
-    private componentInstance?: TealUIModalContentComponent<any>;
-    private resolve!: (value: Return | undefined) => void;
-    protected isSubmitEnabled$ = of(true);
-    protected showSubmit = true;
+  private componentInstance?: TealUIModalContentComponent<any>;
+  private resolve!: (value: Return | undefined) => void;
+  protected isSubmitEnabled$ = of(true);
+  protected showCancel$ = of(true);
+  protected showSubmit = true;
 
-    private pendingInit: {
-        component: Type<any>;
-        options: TealUIModalOptions<any>;
-        resolve: (value: Return | undefined) => void;
-    } | null = null;
+  private pendingInit: {
+    component: Type<any>;
+    options: TealUIModalOptions<any>;
+    resolve: (value: Return | undefined) => void;
+  } | null = null;
 
-    constructor(
-        private hostRef: ElementRef<HTMLElement>,
-    ) { }
+  constructor(private hostRef: ElementRef<HTMLElement>) {}
 
-    get modalClass(): string {
-        const options = this.options$.getValue();
-        return [
-            modalVariance({ 
-                size: options?.size ?? 'md',
-                color: options?.color ?? 'primary',
-            }),
-            normalizeClassInput(options?.panelClass),
-        ].join(' ');
+  get modalClass(): string {
+    const options = this.options$.getValue();
+    return [
+      modalVariance({
+        size: options?.size ?? 'md',
+        color: options?.color ?? 'primary',
+      }),
+      normalizeClassInput(options?.panelClass),
+    ].join(' ');
+  }
+
+  initInjection(
+    component: Type<TealUIModalContentComponent<Return>>,
+    options: TealUIModalOptions<Data>,
+    resolve: (value: Return) => void,
+  ) {
+    this.pendingInit = { component, options, resolve };
+  }
+
+  ngAfterViewInit(): void {
+    queueMicrotask(() => {
+      this.hostRef.nativeElement.focus();
+    });
+
+    if (!this.pendingInit) return;
+    const { component, options, resolve } = this.pendingInit;
+
+    this.options$.next({
+      closeLabel: 'Close',
+      submitLabel: 'Save',
+      hasBackdrop: true,
+      backdropClass: '',
+      panelClass: '',
+      size: 'md',
+      disableClose: false,
+      ...options,
+    });
+
+    this.injectContent(component, options, resolve);
+    this.pendingInit = null;
+  }
+
+  private async injectContent(
+    component: Type<TealUIModalContentComponent<Return>>,
+    options: TealUIModalOptions<Data>,
+    resolve: (value: Return | undefined) => void,
+  ) {
+    this.resolve = resolve;
+
+    const injector = Injector.create({
+      providers: [{ provide: 'initialData', useValue: options.data }],
+    });
+
+    const componentRef: ComponentRef<TealUIModalContentComponent<Return>> = this.contentRef.createComponent(
+      component,
+      { injector },
+    );
+
+    this.componentInstance = componentRef.instance;
+
+    // allow the submit button to be disabled
+    if (this.componentInstance.canSubmit === undefined) {
+      // hide the submit button if canSubmit is undefined
+      this.showSubmit = false;
+    } else if (typeof this.componentInstance.canSubmit === 'boolean') {
+      this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
+    } else if (this.componentInstance.canSubmit instanceof Observable) {
+      this.isSubmitEnabled$ = this.componentInstance.canSubmit;
     }
 
-    initInjection(
-        component: Type<TealUIModalContentComponent<Return>>,
-        options: TealUIModalOptions<Data>,
-        resolve: (value: Return) => void,
-    ) {
-        this.pendingInit = { component, options, resolve };
+    this.overlayRef?.backdropClick().subscribe(() => {
+      if (!this.options$.getValue()?.disableClose) this.onCancel();
+    });
+  }
+
+  // make sure the modal is closed when the user presses the escape key
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscape(event: KeyboardEvent) {
+    if (!this.options$.getValue()?.disableClose) this.onCancel();
+  }
+
+  async onSubmit() {
+    if (!this.componentInstance) {
+      this.cleanup();
+      return;
     }
+    const result = await this.componentInstance.submit();
+    this.resolve(result);
+    this.cleanup();
+  }
 
-    ngAfterViewInit(): void {
-        queueMicrotask(() => {
-            this.hostRef.nativeElement.focus();
-        });
+  onCancel() {
+    if (this.options$.getValue()?.disableClose) return;
+    this.resolve(undefined);
+    this.cleanup();
+  }
 
-        if (!this.pendingInit) return;
-        const { component, options, resolve } = this.pendingInit;
-
-        this.options$.next({
-            closeLabel: 'Close',
-            submitLabel: 'Save',
-            hasBackdrop: true,
-            backdropClass: '',
-            panelClass: '',
-            size: 'md',
-            disableClose: false,
-            ...options
-        });
-
-        this.injectContent(component, options, resolve);
-        this.pendingInit = null;
-
-    }
-
-    private async injectContent(
-        component: Type<TealUIModalContentComponent<Return>>,
-        options: TealUIModalOptions<Data>,
-        resolve: (value: Return | undefined) => void,
-    ) {
-        this.resolve = resolve;
-
-        const injector = Injector.create({
-            providers: [
-                { provide: 'initialData', useValue: options.data }
-            ]
-        });
-
-        const componentRef: ComponentRef<TealUIModalContentComponent<Return>> =
-            this.contentRef.createComponent(component, { injector });
-
-        this.componentInstance = componentRef.instance;
-
-        // allow the submit button to be disabled
-        if (this.componentInstance.canSubmit === undefined) {
-            // hide the submit button if canSubmit is undefined
-            this.showSubmit = false;
-        } else if (typeof this.componentInstance.canSubmit === "boolean") {
-            this.isSubmitEnabled$ = of(this.componentInstance.canSubmit);
-        } else if (this.componentInstance.canSubmit instanceof Observable) {
-            this.isSubmitEnabled$ = this.componentInstance.canSubmit;
-        }
-
-        this.overlayRef?.backdropClick().subscribe(() => {
-            if (!(this.options$.getValue()?.disableClose)) this.onCancel();
-        });
-    }
-
-    // make sure the modal is closed when the user presses the escape key
-    @HostListener('document:keydown.escape', ['$event'])
-    onEscape(event: KeyboardEvent) {
-        if (!(this.options$.getValue()?.disableClose)) this.onCancel();
-    }
-
-    async onSubmit() {
-        if (!this.componentInstance) return;
-        const result = await this.componentInstance.submit();
-        this.resolve(result);
-        this.cleanup();
-    }
-
-    onCancel() {
-        if (this.options$.getValue()?.disableClose) return;
-        this.resolve(undefined);
-        this.cleanup();
-    }
-
-    private cleanup() {
-        this.overlayRef?.dispose();
-    }
+  private cleanup() {
+    this.overlayRef?.dispose();
+  }
 }
