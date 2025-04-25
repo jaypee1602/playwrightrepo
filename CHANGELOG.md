@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## unreleased
+### Added 
+FE - Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
+
 ## [3.59.1] - 2025-04-24
 ### Added
 - feat: Workflow: Display XML-only E-Invoices [WEB-1038]
