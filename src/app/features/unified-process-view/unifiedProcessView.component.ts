@@ -404,7 +404,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
     if (this.infoUnitStatusNumber[this.selectedInfoUnit.status] > this.infoUnitStatusNumber.ASCERTAINED_OCR) {
-      const modal = this.modalService.open(undefined, {
+      this.modalService.open(undefined, {
         title: this.translateService.instant('views.notifications.deletionNotPossible'),
         description: this.translateService.instant('views.notifications.documentCantDelete'),
         submitLabel: this.translateService.instant('actions.dismiss'),
@@ -412,11 +412,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         hideCloseButton: true,
         disableClose: false,
       });
-      modal.then((result) => {
-        return true;
-        console.log('Modal result:', result);
-      });
-      console.warn(modal);
     } else {
       const isLast = this.informationUnits.length === 1;
       this.confirmDialogService
