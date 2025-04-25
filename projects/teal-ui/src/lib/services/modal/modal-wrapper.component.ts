@@ -174,7 +174,8 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.componentInstance) {
-      this.cleanup();
+      // When there is only a description, the modal should close on the primary button
+      this.onCancel();
       return;
     }
     const result = await this.componentInstance.submit();
