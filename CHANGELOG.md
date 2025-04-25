@@ -31,6 +31,10 @@ FE - Documents: Prevent users from deleting documents that have linked Payment I
 - feat: Teal UI: Create Modal component [WEB-1441]
 - feat: Teal UI: Create Popover component [WEB-1455]
 
+## [3.58.2] - 2025-04-11
+### Fixed
+- fix: Changing tenant does not cause refresh [WEB-1463]
+
 ## [3.58.1] - 2025-04-10
 ### Fixed
 - fix: workflow: stepper titles font [WEB-100]
