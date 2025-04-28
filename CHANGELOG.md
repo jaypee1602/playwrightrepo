@@ -19,9 +19,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
 ### Fixed
 - fix: Reporting: list default sorting: creation date (newest first) [WEB-868]
-
-### Fixed
 FE - Dashboard Widgets: Change Sums to display total values from Jan 01 until the current date [WEB-1471]
+- Booking Review: Allow changing USTVA Month, USTVA Year, Booking Account of matched PIs [WEB-95]
+
 
 ## [3.59.1] - 2025-04-24
 ### Added
