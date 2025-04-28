@@ -23,9 +23,10 @@ $large-button-factor: 1.25;
       background-color: colors.$teal-grey-200;
     }
 
-    &:active {
+    &:active, &.active {
       color: $active;
       fill: $active;
+      background-color: colors.$teal-grey-100;
     }
 
     &:focus {
@@ -138,6 +139,10 @@ $large-button-factor: 1.25;
   text-decoration: none !important;
 
   white-space: nowrap;
+
+  &.icon-only {
+    padding: 0.371875rem !important;
+  }
 
   &.disabled,
   &:disabled,

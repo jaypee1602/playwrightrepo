@@ -264,8 +264,10 @@ export class AccountSheetsComponent {
         const cursor = stringParameter(params.cursor, defaultParams.cursor);
         const pageType = stringParameter(params.pageType, defaultParams.pageType);
         const limit = numberParameter(params.limit, defaultParams.limit);
-        const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
+        const _orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
         const order = stringParameter(params.order, defaultParams.order);
+
+        const orderBy = Array.isArray(_orderBy) ? _orderBy[0] : _orderBy;
 
         // TODO: Edit this, when moving date filters to the filter menu
         const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);

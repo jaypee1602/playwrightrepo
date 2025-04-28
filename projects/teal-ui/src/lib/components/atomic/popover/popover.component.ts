@@ -43,7 +43,7 @@ const popoverContent = cva([
     }
   },
   defaultVariants: {
-    width: 'xs',
+    width: 'sm',
     height: 'md',
   },
 });
@@ -78,17 +78,17 @@ export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
       .withFlexibleDimensions(false)
       .withPositions([
         {
-          originX: 'start',
+          originX: 'center',
           originY: 'bottom',
-          overlayX: 'start',
+          overlayX: 'center',
           overlayY: 'top',
           offsetY: 8,
           offsetX: 8,
         },
         {
-          originX: 'end',
+          originX: 'center',
           originY: 'bottom',
-          overlayX: 'end',
+          overlayX: 'center',
           overlayY: 'top',
           offsetY: 8,
           offsetX: 8,
@@ -134,16 +134,16 @@ export class TealUIPopoverComponent<T> implements AfterViewInit, OnDestroy {
     // Listen for a value when the popover closes
     if (this.componentRef.instance['onClose']) {
       this.componentRef.instance['onClose'].subscribe(() => {
-        this.closePopover();
+        this.closePopover(true);
       });
     }
   }
 
-  closePopover(): void {
+  closePopover(emit = false): void {
     if (this.overlayRef.hasAttached()) {
       const value = this.componentRef.instance.data
       this.overlayRef.detach();
-      this.close.emit(value);
+      if (emit) this.close.emit(value);
     }
   }
 

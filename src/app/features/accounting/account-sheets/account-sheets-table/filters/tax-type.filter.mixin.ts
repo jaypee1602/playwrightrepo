@@ -23,7 +23,8 @@ export const TaxTypeFilterConfig = (
   queryParameter: QueryParameterService<AccountSheetParams>,
 ) =>
   new SelectFilterMenuConfig({
-    reset: translate.instant('views.accountSheets.reset'),
+    resetLabel: translate.instant('views.accountSheets.reset'),
+    submitLabel: translate.instant('views.accountSheets.submit'),
     searchable: true,
     multiple: true,
     options,

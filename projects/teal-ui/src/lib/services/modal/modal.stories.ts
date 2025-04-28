@@ -19,9 +19,16 @@ const meta: Meta<TealUIModalService> = {
   }),
   decorators: [
     moduleMetadata({
-      imports: [CommonModule, OverlayModule, PortalModule, StorybookModalButton, StorybookModalComponent, TealUIButtonComponent],
-      providers: [TealUIModalService]
-    })
+      imports: [
+        CommonModule,
+        OverlayModule,
+        PortalModule,
+        StorybookModalButton,
+        StorybookModalComponent,
+        TealUIButtonComponent,
+      ],
+      providers: [TealUIModalService],
+    }),
   ],
 };
 
@@ -34,9 +41,16 @@ export const Default: StoryObj<StorybookModalButton> = {
   }),
   decorators: [
     moduleMetadata({
-      imports: [CommonModule, OverlayModule, PortalModule, StorybookModalButton, StorybookModalComponent, TealUIButtonComponent],
-      providers: [TealUIModalService]
-    })
+      imports: [
+        CommonModule,
+        OverlayModule,
+        PortalModule,
+        StorybookModalButton,
+        StorybookModalComponent,
+        TealUIButtonComponent,
+      ],
+      providers: [TealUIModalService],
+    }),
   ],
 };
 
@@ -47,9 +61,16 @@ export const Danger: StoryObj<StorybookModalButton> = {
   }),
   decorators: [
     moduleMetadata({
-      imports: [CommonModule, OverlayModule, PortalModule, StorybookDangerModalButton, StorybookDangerModalComponent, TealUIButtonComponent],
-      providers: [TealUIModalService]
-    })
+      imports: [
+        CommonModule,
+        OverlayModule,
+        PortalModule,
+        StorybookDangerModalButton,
+        StorybookDangerModalComponent,
+        TealUIButtonComponent,
+      ],
+      providers: [TealUIModalService],
+    }),
   ],
 };
 
@@ -60,8 +81,15 @@ export const Form: StoryObj<StorybookFormModalButton> = {
   }),
   decorators: [
     moduleMetadata({
-      imports: [CommonModule, OverlayModule, PortalModule, StorybookFormModalButton, StorybookFormModalComponent, TealUIButtonComponent],
-      providers: [TealUIModalService]
-    })
+      imports: [
+        CommonModule,
+        OverlayModule,
+        PortalModule,
+        StorybookFormModalButton,
+        StorybookFormModalComponent,
+        TealUIButtonComponent,
+      ],
+      providers: [TealUIModalService],
+    }),
   ],
 };

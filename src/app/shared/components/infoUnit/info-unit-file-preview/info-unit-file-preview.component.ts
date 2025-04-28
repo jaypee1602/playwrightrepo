@@ -33,7 +33,7 @@ export class InfoUnitFilePreviewComponent {
     if (informationUnit?.fileData?.id) {
       if (informationUnit?.fileData?.contentType === 'text/xml') {
         this.documentGraphqlService
-          .getXMDocument(informationUnit?.fileData?.id)
+          .getXMLDocument(informationUnit?.id)
           .pipe(untilDestroyed(this))
           .subscribe({
             next: (value) => {

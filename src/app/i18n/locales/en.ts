@@ -681,7 +681,8 @@ finances, and accounting straight away.`,
       empty: 'No postings available',
       accountSheet: 'Account sheet',
       resetAll: 'Reset filters',
-      reset: 'Reset filter',
+      reset: 'Reset',
+      submit: 'Submit',
       amount: {
         amount: 'Search by amount',
         min: 'Min',
@@ -1132,6 +1133,9 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      deletionNotPossible: 'Deletion not possible',
+      documentCantDelete:
+        'This document cannot be deleted because it contains a booking. To delete this document, please remove the booking first.',
       documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
@@ -1446,6 +1450,7 @@ finances, and accounting straight away.`,
     },
   },
   actions: {
+    dismiss: 'Dismiss',
     action: 'Action',
     pickOne: 'Pick one',
     create: 'Create',

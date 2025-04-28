@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, Inject } from "@angular/core";
+import { Component, Inject, output } from "@angular/core";
 import { TealUIFilterComponent } from "./filter.component";
 import { FilterMenuConfig } from "../filter-menu.interface";
 import { PopoverPanelProps, TealUIPopoverComponent } from "../../../atomic/popover/popover.component";
@@ -13,10 +13,10 @@ export class SelectFilterMenuConfig extends FilterMenuConfig {
     multiple: boolean = false;
     options: { [key: string]: string }
 
-    constructor({ multiple, options, searchable = false, reset, onReset }: Partial<Omit<{
+    constructor({ multiple, options, searchable = false, submitLabel, resetLabel, onReset }: Partial<Omit<{
         [K in keyof SelectFilterMenuConfig]: SelectFilterMenuConfig[K];
-    }, "type" | "width" | "height" | "searchable" | "reset" | "onReset"> & { reset?: string, onReset: () => void, searchable?: boolean }>) {
-        super({ reset, onReset, searchable });
+    }, "type" | "width" | "height" | "searchable" | "submitLabel" | "resetLabel" | "onReset"> & { submitLabel?: string, resetLabel?: string, onReset: () => void, searchable?: boolean }>) {
+        super({ submitLabel, resetLabel, onReset, searchable });
         this.multiple = multiple;
         this.options = options;
     }
@@ -27,33 +27,37 @@ export class SelectFilterMenuConfig extends FilterMenuConfig {
     imports: [CommonModule, TealUIPopoverComponent, TealUIButtonComponent],
     selector: 'tealui-filter-menu-select',
     template: `
-        <div class="tw-gap-2 tw-flex tw-flex-col">
-            <div class="tw-gap-1 tw-flex tw-flex-col tw-max-h-52 tw-overflow-y-auto">
+        <div class="tw-gap-2 tw-flex tw-flex-col tw-max-h-64 tw-min-w-48">
+            <div class="tw-gap-1 tw-flex tw-flex-col tw-max-h-44 tw-overflow-y-auto">
                 @for (option of options; track option.key) {    
                     <tealui-button class="!tw-w-full !tw-justify-start" color="primary" ghost="true" [icon]="icon(option.key)" [selected]="selected(option.key)" (click)="onChange(option.key)">{{ option.value }}</tealui-button>
                 } @empty {
                     <div>There are no options.</div>
                 }
             </div>
-            <div class="tw-flex tw-justify-end tw-mt-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-1">
-                <tealui-button class="!tw-w-full" (click)="filter.onReset()" ghost="true" color="secondary">{{ reset }}</tealui-button>
+            <div class="shrink-0 tw-flex tw-flex-col tw-gap-2 tw-justify-end tw-my-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-4">
+                <tealui-button class="!tw-w-full" (click)="submit(value); onClose.emit();" ghost="false" color="primary">{{ submitLabel }}</tealui-button>    
+                <tealui-button class="!tw-w-full" (click)="filter.onReset()" ghost="false" color="secondary">{{ resetLabel }}</tealui-button>
             </div>
         </div>
     `,
 })
 export class TealUISelectFilterComponent extends TealUIFilterComponent<string[], SelectFilterMenuConfig> {
 
+    onClose = output();
+
     options!: { key: string; value: string }[];
 
     query: string = '';
 
     constructor(
-        @Inject("data") { filter, value }: {
+        @Inject("data") { filter, value, submit }: {
             filter: SelectFilterMenuConfig;
             value: string[];
+            submit: (value: string[]) => void;
         }
     ) {
-        super(filter, value);
+        super(filter, value, submit);
         this.options = Object.entries(filter.options).map(([key, value]) => ({ key, value }));
     }
 
