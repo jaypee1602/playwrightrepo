@@ -4,7 +4,7 @@ import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import {
   AccountSheetParams,
-  AccountSheetSummeryParams,
+  AccountSheetSummaryParams,
   JournalEntryOrderBy,
   MonthsParams,
   YearsParams,
@@ -17,11 +17,11 @@ import {
   journalEntryQuery,
   JournalEntryStatus,
   monthsQuery,
-  summeryQuery,
+  summaryQuery,
   yearsQuery,
 } from './account-sheets.queries';
 
-const DateTypeMapSummery: Partial<Record<JournalEntryOrderBy, DateType>> = {
+const DateTypeMapSummary: Partial<Record<JournalEntryOrderBy, DateType>> = {
   [JournalEntryOrderBy['USTVA_DATE']]: DateType.USTVA_DATE,
   [JournalEntryOrderBy['SERVICE_DATE']]: DateType.SERVICE_DATE,
   [JournalEntryOrderBy['INVOICE_DATE']]: DateType.INVOICE_DATE,
@@ -231,19 +231,19 @@ export class AccountSheetsService {
 
   /**
    * Loads the summary of transactions for an account of a unit in a month
-   * @param params {AccountSheetSummeryParams}
+   * @param params {AccountSheetSummaryParams}
    * @returns
    */
-  fetchSummery(params: AccountSheetSummeryParams) {
+  fetchSummary(params: AccountSheetSummaryParams) {
     return this.apollo
       .query({
-        query: summeryQuery,
+        query: summaryQuery,
         fetchPolicy: 'no-cache',
         variables: {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: DateTypeMapSummery[params.orderBy],
+            dateType: DateTypeMapSummary[params.orderBy],
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

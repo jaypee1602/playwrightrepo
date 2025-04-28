@@ -12,7 +12,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
+import { AccountSheetSummary, AccountSheetSummaryParams } from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
 import { numberParameter, stringParameter } from '../utils';
@@ -28,7 +28,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
   selection: Observable<string[]> = new BehaviorSubject<string[]>([]);
 
   hasSummaryError$ = new BehaviorSubject<boolean>(false);
-  summary$ = new BehaviorSubject<AccountSheetSummery>(null);
+  summary$ = new BehaviorSubject<AccountSheetSummary>(null);
   loadingSummary$ = new BehaviorSubject<boolean>(false);
 
   visible$ = new BehaviorSubject<boolean>(false);
@@ -36,7 +36,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
   summaryCount$: Observable<string>;
 
   constructor(
-    private queryParameter: QueryParameterService<AccountSheetSummeryParams>,
+    private queryParameter: QueryParameterService<AccountSheetSummaryParams>,
     private service: AccountSheetsService,
   ) {}
 
@@ -87,9 +87,9 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             orderBy,
             year,
             month,
-          } as AccountSheetSummeryParams;
+          } as AccountSheetSummaryParams;
 
-          return this.service.fetchSummery(fetchParams);
+          return this.service.fetchSummary(fetchParams);
         }),
         catchError(() => {
           return of({

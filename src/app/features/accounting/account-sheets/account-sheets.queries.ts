@@ -134,7 +134,7 @@ export interface AccountingSheetHeadResponse {
   debit: number;
 }
 
-export const summeryQuery: TypedDocumentNode = gql<AccountingSheetHeadResponse, AccountingSheetHeadInput>`
+export const summaryQuery: TypedDocumentNode = gql<AccountingSheetHeadResponse, AccountingSheetHeadInput>`
   query accountingSheetHead($input: AccountingSheetHeadInput!) {
     accountingSheetHead(input: $input) {
       openingBalance
