@@ -54,8 +54,6 @@ export class DashboardRefObjectService {
     this.removedWidgets$,
   ]).pipe(
     map(([userWidgets, added, removed]) => {
-      console.log('NOW');
-
       if (userWidgets.hasError || userWidgets.loading) {
         return userWidgets;
       }
