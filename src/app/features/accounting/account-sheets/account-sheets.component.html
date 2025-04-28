@@ -56,7 +56,7 @@
     />
   </div>
   <div class="account-row">
-    <ng-container *ngIf="(parmatersMissing$ | async) === false">
+    <ng-container *ngIf="(parametersMissing$ | async) === false">
       <do-account-sheets-title [accountItem]="accountItem$" />
       <div class="account-row-col">
         <do-account-sheets-summary />
@@ -82,7 +82,7 @@
       <!-- Parmaeters Missing -->
       <tealui-error
         [show]="
-          (parmatersMissing$ | async) === true &&
+          (parametersMissing$ | async) === true &&
           (loading$ | async) === false &&
           (hasError$ | async) === false
         "
@@ -92,10 +92,10 @@
       <!-- No Data -->
       <tealui-error
         [show]="
-          (parmatersMissing$ | async) === false &&
+          (parametersMissing$ | async) === false &&
           (loading$ | async) === false &&
           (hasError$ | async) === false &&
-          (emtpyData$ | async) === true
+          (emptyData$ | async) === true
         "
         image="assets/images/accounting/account-sheet-empty.svg"
         [message]="'views.accountSheets.empty' | translate"
@@ -104,8 +104,8 @@
       <!-- if must start with emtpyData because its the inital loading trigger -->
       <ng-container
         *ngIf="
-          (emtpyData$ | async) === false &&
-          (parmatersMissing$ | async) === false &&
+          (emptyData$ | async) === false &&
+          (parametersMissing$ | async) === false &&
           (loading$ | async) === false &&
           (hasError$ | async) === false
         "
@@ -119,7 +119,7 @@
         />
       </ng-container>
     </div>
-    <ng-container *ngIf="(parmatersMissing$ | async) === false">
+    <ng-container *ngIf="(parametersMissing$ | async) === false">
       <do-account-sheets-footer
         [limit]="limit$"
         (onLimitChange)="updateQueryParameter('limit', $event)"

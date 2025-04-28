@@ -87,7 +87,7 @@ export class AccountSheetsComponent {
   );
 
   pageInfo$ = new BehaviorSubject<PageInfo>(null);
-  parmatersMissing$ = new BehaviorSubject(true);
+  parametersMissing$ = new BehaviorSubject(true);
 
   selection$ = new BehaviorSubject<number[]>([]);
 
@@ -353,7 +353,7 @@ export class AccountSheetsComponent {
         };
       }),
       tap(({ paramtersMissing }) => {
-        this.parmatersMissing$.next(paramtersMissing);
+        this.parametersMissing$.next(paramtersMissing);
       }),
       filter(({ paramtersMissing }) => !paramtersMissing),
       tap(() => this.loading$.next(true)),
@@ -377,7 +377,7 @@ export class AccountSheetsComponent {
     );
 
   // is true when data contains no items
-  emtpyData$ = this.data$.pipe(
+  emptyData$ = this.data$.pipe(
     untilDestroyed(this),
     distinctUntilChanged(),
     map((data: []) => data.length === 0),
