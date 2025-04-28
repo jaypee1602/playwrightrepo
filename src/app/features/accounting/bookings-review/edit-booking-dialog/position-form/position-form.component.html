@@ -170,7 +170,7 @@
                     formControlName="netto"
                     [decimal]="true"
                     required
-                    [disabled]="isSourceTypeMatching(i)"
+                    [disableControl]="isSourceTypeMatching(i)"
                   >
                   </do-number-input>
                 </div>
@@ -388,6 +388,7 @@
               getOriginalPositionsWithPaymentInstanceId(position.paymentInstanceGroupId)
             "
             [positions]="getPositionsByPaymentInstanceId(position.paymentInstanceGroupId)"
+            [isMatched]="isMatched()"
             (totalAmountDifferenceChange)="sidesDifferenceChange.emit($event)"
           >
           </do-calculation-component>
