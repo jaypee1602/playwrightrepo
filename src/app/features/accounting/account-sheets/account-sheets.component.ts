@@ -281,7 +281,7 @@ export class AccountSheetsComponent {
         const maxTaxQuota = numberParameter(params.maxTaxQuota);
         const invoiceName = stringParameter(params.invoiceName);
 
-        const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+        const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
 
         let credit = null;
         let taxType = [];
@@ -337,7 +337,7 @@ export class AccountSheetsComponent {
           limit,
           orderBy,
           order,
-          paramtersMissing,
+          parametersMissing,
           //
           sortBy,
           sortDirection,
@@ -352,10 +352,10 @@ export class AccountSheetsComponent {
           invoiceName,
         };
       }),
-      tap(({ paramtersMissing }) => {
-        this.parametersMissing$.next(paramtersMissing);
+      tap(({ parametersMissing }) => {
+        this.parametersMissing$.next(parametersMissing);
       }),
-      filter(({ paramtersMissing }) => !paramtersMissing),
+      filter(({ parametersMissing }) => !parametersMissing),
       tap(() => this.loading$.next(true)),
       switchMap((params) => {
         const fetchParams = params as AccountSheetParams;

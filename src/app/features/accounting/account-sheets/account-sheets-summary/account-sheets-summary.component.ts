@@ -30,7 +30,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
         untilDestroyed(this),
         distinctUntilChanged(),
         tap(() => this.loadingSummary$.next(true)), // always set loading to true
-        tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
+        tap(() => this.hasSummaryError$.next(false)), // always set parametersMissing to false
         map((params) => {
           const unitId = numberParameter(params.unitId);
           const accountNumber = numberParameter(params.accountNumber);
@@ -40,10 +40,10 @@ export class AccountSheetsSummaryComponent implements OnInit {
         }),
         switchMap(({ unitId, accountNumber, year, orderBy }) => {
           // only fetch data if unit and sheet are set
-          const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
-          if (paramtersMissing) {
+          const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+          if (parametersMissing) {
             return of({
-              paramtersMissing: true,
+              parametersMissing: true,
               hasError: false,
               data: null,
             });

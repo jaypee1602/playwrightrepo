@@ -56,7 +56,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
         untilDestroyed(this),
         distinctUntilChanged(),
         tap(() => this.loadingSummary$.next(true)), // always set loading to true
-        tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
+        tap(() => this.hasSummaryError$.next(false)), // always set parametersMissing to false
         tap(([journalEntryPositionIds, params]) => {
           this.visible$.next(journalEntryPositionIds.length > 0 || params.month > 0);
           this.countVisible$.next(journalEntryPositionIds.length > 0);
@@ -71,10 +71,10 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
         }),
         switchMap(({ unitId, accountNumber, journalEntryPositionIds, year, month, orderBy }) => {
           // only fetch data if unit and sheet are set
-          const paramtersMissing = unitId === 0 || accountNumber === 0;
-          if (paramtersMissing) {
+          const parametersMissing = unitId === 0 || accountNumber === 0;
+          if (parametersMissing) {
             return of({
-              paramtersMissing: true,
+              parametersMissing: true,
               hasError: false,
               data: null,
             });
