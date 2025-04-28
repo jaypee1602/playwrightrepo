@@ -6,6 +6,7 @@ import { PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
 import {
   WealthReport,
   WealthReportConnection,
+  WealthReportOrderBy,
 } from '@app/shared/grapql/graphql-types/reporting.graphql-type';
 import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.graphql.service';
 import { ConfirmDialogService } from '@app/shared/services/local';
@@ -13,6 +14,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ReportingGridComponent } from './reporting-grid/reporting-grid.component';
 import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.component';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @UntilDestroy()
 @Component({
@@ -20,14 +22,7 @@ import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.co
   templateUrl: './reporting.component.html',
   styleUrls: ['./reporting.component.scss'],
   standalone: true,
-  imports: [
-    TranslateModule,
-    MatIconModule,
-    ReportingGridComponent,
-    MatDialogModule,
-    ReportingWizardComponent,
-    ComponentsModule,
-  ],
+  imports: [TranslateModule, MatIconModule, ReportingGridComponent, MatDialogModule, ComponentsModule],
 })
 export class ReportingComponent {
   public wealthReports = signal<WealthReport[]>([]);
@@ -52,7 +47,9 @@ export class ReportingComponent {
           pageType: pageInfo?.pageType,
           cursor: pageInfo?.cursor,
           pageSize: 10,
+          pageOrder: PageOrder.Descending,
         },
+        orderBy: WealthReportOrderBy.CREATED_AT,
       })
       .pipe(untilDestroyed(this))
       .subscribe((wealthReportsConnection: WealthReportConnection) => {
