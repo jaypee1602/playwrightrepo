@@ -41,6 +41,7 @@ import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { SpeedFlowComponent } from '@app/shared/components/speed-flow/speed-flow.component';
 import { MatDialog } from '@angular/material/dialog';
 import { SPEED_FLOW } from '@app/shared/constants/store.constants';
+import { TealUIModalService } from '@teal-ui';
 
 interface CustomEvent {
   returnValue: string;
@@ -100,6 +101,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public infoUnitLoadingState$ = this.infoUnitFacadeService.getInfoUnitsIsLoading();
 
+  protected readonly infoUnitStatusNumber = InfoUnitStatusNumber;
+
   infoUnitRequestsLoadings$ = [
     this.infoUnitFacadeService.getInfoUnitIsUpdating(),
     this.journalEntryService.isLoadingJournalEntries$,
@@ -124,6 +127,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private translateService: TranslateService,
     private bookingAccountService: BookingAccountService,
     private dialog: MatDialog,
+    private modalService: TealUIModalService,
   ) {}
 
   @HostListener('window:beforeunload', ['$event'])
@@ -399,23 +403,34 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   public deleteInfoUnits(infoUnits: InformationUnit[]): void {
-    const isLast = this.informationUnits.length === 1;
-    this.confirmDialogService
-      .afterConfirm(
-        'views.dialogues.deleteInfoUnits',
-        () => this.infoUnitService.deleteInfoUnits(infoUnits, isLast),
-        'dialog-danger',
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
-        this.store.dispatch(
-          actions.selectInformationUnit({
-            id: this.informationUnits.length ? this.informationUnits[0].id : null,
-          }),
-        );
-        return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
+    if (this.infoUnitStatusNumber[this.selectedInfoUnit.status] > this.infoUnitStatusNumber.ASCERTAINED_OCR) {
+      this.modalService.open(undefined, {
+        title: this.translateService.instant('views.notifications.deletionNotPossible'),
+        description: this.translateService.instant('views.notifications.documentCantDelete'),
+        submitLabel: this.translateService.instant('actions.dismiss'),
+        size: 'md',
+        hideCloseButton: true,
+        disableClose: false,
       });
+    } else {
+      const isLast = this.informationUnits.length === 1;
+      this.confirmDialogService
+        .afterConfirm(
+          'views.dialogues.deleteInfoUnits',
+          () => this.infoUnitService.deleteInfoUnits(infoUnits, isLast),
+          'dialog-danger',
+        )
+        .pipe(untilDestroyed(this))
+        .subscribe(() => {
+          // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
+          this.store.dispatch(
+            actions.selectInformationUnit({
+              id: this.informationUnits.length ? this.informationUnits[0].id : null,
+            }),
+          );
+          return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
+        });
+    }
   }
 
   public handleInfoUnitChangedState(isChanged: boolean): void {

@@ -691,6 +691,19 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       parmatersMissing: 'Kein Kontenblatt ausgewählt',
       empty: 'Keine Buchungen vorhanden',
       accountSheet: 'Kontenblatt',
+      resetAll: 'Tabellen-Filter zurücksetzen',
+      reset: 'Zurücksetzen',
+      submit: 'Übernehmen',
+      amount: {
+        amount: 'Suche nach Betrag',
+        min: 'Min',
+        max: 'Max',
+      },
+      taxQuota: {
+        taxQuota: 'Suche nach Quote',
+        min: 'Min',
+        max: 'Max',
+      },
       dateTypes: {
         serviceDate: 'Leistungsdatum',
         preliminaryVatReturnDate: 'UStVA Datum',
@@ -1144,6 +1157,9 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
       },
     },
     notifications: {
+      deletionNotPossible: 'Löschen nicht möglich',
+      documentCantDelete:
+        'Dieses Dokument kann nicht gelöscht werden, da es eine Buchung enthält. Entfernen Sie die Buchung, um das Dokument zu löschen.',
       documentAdded: 'Dokument angelegt',
       unitPage: {
         updateShares: 'Änderungen gespeichert',
@@ -1462,6 +1478,7 @@ richten alles in wenigen Schritten  mit Ihnen zusammen ein.`,
     },
   },
   actions: {
+    dismiss: 'Schließen',
     action: 'Aktion',
     pickOne: 'Auswahl',
     create: 'Erstellen',

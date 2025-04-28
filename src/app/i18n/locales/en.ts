@@ -680,6 +680,19 @@ finances, and accounting straight away.`,
       parmatersMissing: 'No account sheet selected',
       empty: 'No postings available',
       accountSheet: 'Account sheet',
+      resetAll: 'Reset filters',
+      reset: 'Reset',
+      submit: 'Submit',
+      amount: {
+        amount: 'Search by amount',
+        min: 'Min',
+        max: 'Max',
+      },
+      taxQuota: {
+        taxQuota: 'Search by rate',
+        min: 'Min',
+        max: 'Max',
+      },
       dateTypes: {
         serviceDate: 'Service date',
         preliminaryVatReturnDate: 'VAT date',
@@ -1122,6 +1135,9 @@ finances, and accounting straight away.`,
       },
     },
     notifications: {
+      deletionNotPossible: 'Deletion not possible',
+      documentCantDelete:
+        'This document cannot be deleted because it contains a booking. To delete this document, please remove the booking first.',
       documentAdded: 'Document added',
       unitPage: {
         updateShares: 'shares are updated successfully',
@@ -1436,6 +1452,7 @@ finances, and accounting straight away.`,
     },
   },
   actions: {
+    dismiss: 'Dismiss',
     action: 'Action',
     pickOne: 'Pick one',
     create: 'Create',

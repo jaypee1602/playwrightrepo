@@ -16,7 +16,7 @@ import {
 import { DashboardWidgetType, WidgetDescriptor } from './dashboard-ref-object.interface';
 import { DashboardRefObjectService } from './dashboard-ref-object.service';
 
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { FinancialAssetsFacadeService } from '@app/shared/services/facade/financial-assets-facade.service';
 import { DashboardService } from '../dashboard.service';
 import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
@@ -29,6 +29,20 @@ import { PartnerCreditorsWidgetFactory } from './widgets/partner-creditors-widge
 import { PartnerDebtorsWidgetFactory } from './widgets/partner-debtors-widget/partner-debtors-widget.component';
 import { ProfitWidgetFactory } from './widgets/profit-widget/profit-widget.component';
 import { SalesVolumeWidgetFactory } from './widgets/sales-volume-widget/sales-volume-widget.component';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
+import { LanguageService } from '@app/shared/services/local';
+import { CommonModule } from '@angular/common';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { DndModule } from 'ngx-drag-drop';
+import { TealUIButtonComponent, TealUIErrorComponent, TealUISkeletonComponent } from '@teal-ui';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { EmptyWidgetComponent } from './common/empty-widget/empty-widget.component';
+import { SharedModule } from '@app/shared/shared.module';
+import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
+import { DashboardGeneralModule } from '../dashboard-general/dashboard-general.module';
+import { StructureWidgetModule } from '@app/shared/components/structure-widget/structure-widget.module';
 
 const WidgetsFactoryMap = {
   [DashboardWidgetType.CREDITORS]: PartnerCreditorsWidgetFactory,
@@ -44,6 +58,24 @@ const WidgetsFactoryMap = {
 
 @Component({
   selector: 'do-dashboard-ref-object',
+  standalone: true,
+  imports: [
+    CommonModule,
+    SharedModule,
+    TranslateModule,
+    PipesModule,
+    CardViewModule,
+    DashboardGeneralModule,
+    DndModule,
+    StructureWidgetModule,
+    TealUISkeletonComponent,
+    TealUIErrorComponent,
+    TealUIButtonComponent,
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    EmptyWidgetComponent,
+  ],
+  providers: [LanguageService, LocalizedCurrencyPipe, LocalizedDatePipe, DashboardRefObjectService],
   templateUrl: './dashboard-ref-object.component.html',
   styleUrls: ['./dashboard-ref-object.component.scss'],
 })
@@ -68,6 +100,8 @@ export class DashboardRefObjectComponent implements OnInit {
     private injector: Injector,
     private financialAssetsFacadeService: FinancialAssetsFacadeService,
     private dialog: MatDialog,
+    private localizedCurrencyPipe: LocalizedCurrencyPipe,
+    private localizedDatePipe: LocalizedDatePipe,
   ) {}
 
   get unitId() {
@@ -150,7 +184,6 @@ export class DashboardRefObjectComponent implements OnInit {
           .sort((a, b) => a.dnd.order - b.dnd.order)
       );
       // remove dragging widgets
-      // .filter(w => !drag.includes(w.type));
     }),
     shareReplay(1), // this is required to load data at
   );

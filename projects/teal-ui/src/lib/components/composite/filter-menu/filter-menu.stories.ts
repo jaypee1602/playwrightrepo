@@ -6,11 +6,23 @@ import { SelectFilterMenuConfig } from './filters/select-filter.component';
 const NumberConfig = new NumberFilterMenuConfig({
     min: 0,
     max: 100,
+    onReset: () => {
+        console.log('reset');
+    }
 });
 
-const TextConfig = new StringFilterMenuConfig({});
+const StringConfig = new StringFilterMenuConfig({
+    onReset: () => {
+        console.log('reset');
+    }
+});
 
-const DateConfig = new DateFilterMenuConfig({});
+const DateConfig = new DateFilterMenuConfig({
+    onReset: () => {
+        console.log('reset');
+    }
+});
+
 
 const SelectConfig = new SelectFilterMenuConfig({
     searchable: true,
@@ -44,8 +56,8 @@ const MultiConfig = new MultiFilterMenuConfig({
             filter: NumberConfig
         },
         {
-            title: 'Text',
-            filter: TextConfig
+            title: 'String',
+            filter: StringConfig
         },
         {
             title: 'Date',
@@ -76,9 +88,10 @@ const meta: Meta<TealUIFilterMenuComponent<MultiFilterMenuConfig>> = {
             },
             description: 'The configuration object for the filter menu.',
         },
+        change: { action: 'change' },
     },
     args: {
-        filter: MultiConfig
+        filter: MultiConfig,
     },
     render: (args) => {
         return ({
@@ -96,6 +109,9 @@ export default meta;
 type Story = StoryObj<TealUIFilterMenuComponent<MultiFilterMenuConfig>>;
 
 export const Multi: Story = {
+    args: {
+        filter: MultiConfig,
+    },
 };
 
 export const Number: Story = {
@@ -106,7 +122,7 @@ export const Number: Story = {
 
 export const Text: Story = {
     args: {
-        filter: TextConfig,
+        filter: StringConfig,
     },
 };
 

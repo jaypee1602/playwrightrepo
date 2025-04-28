@@ -4,7 +4,7 @@ import { MatTableModule } from '@angular/material/table';
 
 import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';
 import { SharedModule } from '@app/shared/shared.module';
-import { TealUIModule } from '@teal-ui';
+import { TealUIModule, TealUIFilterMenuComponent } from '@teal-ui';
 
 import { AccountSheetsTableComponent } from './account-sheets-table/account-sheets-table.component';
 import { AccountSheetsComponent } from './account-sheets.component';
@@ -26,7 +26,14 @@ import { AccountSheetsStatusComponent } from './account-sheets-status/account-sh
     AccountSheetsNavigatorComponent,
     AccountSheetsStatusComponent,
   ],
-  imports: [NgOptimizedImage, SharedModule, DateTypesModule, TealUIModule, MatTableModule],
+  imports: [
+    NgOptimizedImage,
+    SharedModule,
+    DateTypesModule,
+    MatTableModule,
+    TealUIModule,
+    TealUIFilterMenuComponent,
+  ],
   exports: [
     AccountSheetsComponent,
     AccountSheetsTableComponent,

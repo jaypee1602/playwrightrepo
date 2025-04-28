@@ -8,6 +8,8 @@ import {
   WidgetLineOptions,
 } from '../../common/line-widget/line-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
 
 type CostsWidgeOptions = Record<string, any>;
 type CostsWidgeResult = Record<string, any>;
@@ -39,8 +41,11 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
     };
   }
 
+  const _year = DateTime.local().startOf('year');
+  const year = _year.toFormat('yyyy');
+
   const chartData = data.unitWidgets.profitAndLosses.losses.map((i) => i.value);
-  const labels = data.unitWidgets.profitAndLosses.losses.map((i) => i.month);
+  const labels = data.unitWidgets.profitAndLosses.losses.map((i) => _year.set({ month: i.month }).toJSDate());
 
   const firstLabel = data.unitWidgets.profitAndLosses.losses[0].month;
 
@@ -53,10 +58,7 @@ const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
   if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
   if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
 
-  // const total = chartData.reduce((curr, v) => curr + v, 0);
-  const total = chartData[chartData.length - 1];
-
-  const year = DateTime.local().startOf('year').toFormat('yyyy');
+  const total = chartData.reduce((curr, v) => curr + v, 0);
 
   return {
     total,
@@ -91,6 +93,9 @@ export class CostsWidgetFactory {
         { provide: QUERY, useValue: query },
         { provide: RESOLVE_OPTIONS, useValue: resolveOptions },
         { provide: RESOLVE_DATA, useValue: resolveData },
+        //
+        { provide: LocalizedCurrencyPipe, useValue: parent.get(LocalizedCurrencyPipe) },
+        { provide: LocalizedDatePipe, useValue: parent.get(LocalizedDatePipe) },
         // this is required to get the data from the service until the costs, costs, sales-volume api is ready
         { provide: GET_DATA, useValue: null },
       ],

@@ -2498,14 +2498,15 @@ do-cash-books, do-partners {
   align-items: center;
   width: 456px;
   margin: auto;
+  margin-top: 60px !important;
 
   h1 {
     color: #022624;
     text-align: center;
     font-family: 'EuclidSquare', sans-serif;
-    font-size: 28px;
+    font-size: 28px !important;
     font-style: normal;
-    font-weight: 600;
+    font-weight: 600 !important;
     line-height: 32px;
     letter-spacing: 0.2px;
   }

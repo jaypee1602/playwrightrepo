@@ -38,7 +38,7 @@ export class DocumentGraphqlService {
     });
   }
 
-  getXMDocument(documentId: number): Observable<EN16931Invoice> {
+  getXMLDocument(documentId: number): Observable<EN16931Invoice> {
     return this.apollo
       .watchQuery<{
         en16931InvoiceDataFromDocument: EN16931Invoice;

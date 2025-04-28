@@ -3,21 +3,15 @@
 exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -45,21 +39,15 @@ exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 exports[`Composite/Filter Menu Date smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -87,21 +75,15 @@ exports[`Composite/Filter Menu Date smoke-test 1`] = `
 exports[`Composite/Filter Menu Multi smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -129,21 +111,15 @@ exports[`Composite/Filter Menu Multi smoke-test 1`] = `
 exports[`Composite/Filter Menu Number smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -171,21 +147,15 @@ exports[`Composite/Filter Menu Number smoke-test 1`] = `
 exports[`Composite/Filter Menu Select smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"
@@ -213,21 +183,15 @@ exports[`Composite/Filter Menu Select smoke-test 1`] = `
 exports[`Composite/Filter Menu Text smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
-    <tealui-popover class="tealui-popover tw-block tw-h-min tw-relative tw-w-min">
-      <div role="button"
-           aria-expanded="true"
-           aria-haspopup="menu"
-           data-testid="popover-trigger"
-           class="popover-trigger"
-           id="tealui-popover-trigger"
-           aria-controls="tealui-popover-panel"
-      >
+    <tealui-popover>
+      <div class="popover-trigger">
         <tealui-button role="button"
                        size="small"
                        ghost="true"
                        icon="monoFilterAlt"
+                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       active="false"
                        type="button"
-                       class="ghost grey small tealui-button icon-only"
         >
           <ng-icon role="img"
                    class="icon leading-icon"

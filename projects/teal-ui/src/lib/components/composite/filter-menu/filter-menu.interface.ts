@@ -1,25 +1,29 @@
-import { PopoverPanelProps } from "@teal-ui";
+import { PopoverPanelProps } from "../../atomic/popover/popover.component";
 
 export class FilterMenuConfig {
     type: string;
     width: PopoverPanelProps["width"];
 
-    reset: string = "Reset";
+    resetLabel: string = "Reset";
+    submitLabel: string = "Submit";
     searchable: boolean = false;
 
     onReset: () => void | undefined;
 
     constructor({
-        reset = "Reset",
+        resetLabel = "Reset",
+        submitLabel = "Submit",
         searchable = false,
         onReset = undefined,
     }: {
-        reset?: string;
+        submitLabel?: string;
+        resetLabel?: string;
         searchable?: boolean;
         onReset: () => void;
     }) {
         this.onReset = onReset;
-        this.reset = reset;
+        this.resetLabel = resetLabel;
+        this.submitLabel = submitLabel;
         this.searchable = searchable;
     }
 }

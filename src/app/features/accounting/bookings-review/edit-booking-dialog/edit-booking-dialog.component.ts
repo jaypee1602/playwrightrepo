@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Inject, OnInit, Output, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { forkJoin, Observable } from 'rxjs';
+import { forkJoin, Observable, skip } from 'rxjs';
 
 import {
   Account,
@@ -135,7 +135,7 @@ export class EditBookingDialogComponent implements OnInit {
 
       this.infoUnitFacadeService
         .getSelectedInfoUnit()
-        .pipe(untilDestroyed(this))
+        .pipe(skip(1), untilDestroyed(this))
         .subscribe((informationUnit) => {
           this.editBookingDialogData = {
             ...this.editBookingDialogData,
