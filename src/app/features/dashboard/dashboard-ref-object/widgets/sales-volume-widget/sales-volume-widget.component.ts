@@ -21,7 +21,7 @@ interface SalesVolumeWidgeResult {
     unitId: number;
     profitAndLosses: {
       income: {
-        month: string;
+        month: number;
         value: number;
       }[];
     };

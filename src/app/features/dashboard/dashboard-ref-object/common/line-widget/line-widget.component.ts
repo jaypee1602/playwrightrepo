@@ -8,7 +8,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TealUIErrorComponent, TealUISkeletonComponent } from '@teal-ui';
-import { ChartConfiguration, ChartType } from 'chart.js';
+import { ChartConfiguration, ChartType, ChartTypeRegistry, ScriptableContext, TooltipItem } from 'chart.js';
 import { NgChartsModule } from 'ng2-charts';
 import {
   BehaviorSubject,

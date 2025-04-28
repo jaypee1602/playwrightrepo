@@ -20,7 +20,7 @@ interface CostsWidgeResult {
     unitId: number;
     profitAndLosses: {
       losses: {
-        month: string;
+        month: number;
         value: number;
       }[];
     };
