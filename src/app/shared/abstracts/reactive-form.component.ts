@@ -35,6 +35,7 @@ export abstract class ReactiveFormComponent<T = { form: FormGroup }> implements 
     this.form = this.formBuilder.group({});
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   public onFormCreated() {}
 
   abstract onFormSubmit(event?): void;

@@ -2,9 +2,6 @@ import { Injectable } from '@angular/core';
 import { Apollo, gql, TypedDocumentNode } from 'apollo-angular';
 import { delay, map, Observable } from 'rxjs';
 import {
-  DashboardWidgetError,
-  DashboardWidgetLoaded,
-  DashboardWidgetLoading,
   DashboardWidgetService,
   GenericUnitWealthWidgetsResponse,
   GetDataResponse,

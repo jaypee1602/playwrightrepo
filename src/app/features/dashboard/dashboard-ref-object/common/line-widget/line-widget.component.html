@@ -1,19 +1,19 @@
-<ng-container *ngIf="hasError$ | async">
+<ng-container *ngIf="(hasError$ | async) === true">
   <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
 </ng-container>
 
-<ng-container *ngIf="!(hasError$ | async)">
+<ng-container *ngIf="(hasError$ | async) === false">
   <hgroup class="line-widget-total" *ngIf="hasTotal">
     <h4 class="line-widget-total-title" *ngIf="hasTotalTitle">{{ meta.total | translate }}</h4>
-    <tealui-skeleton *ngIf="loading$ | async"></tealui-skeleton>
-    <p *ngIf="!(loading$ | async)" class="line-widget-total-value">
+    <tealui-skeleton *ngIf="(loading$ | async) === true"></tealui-skeleton>
+    <p *ngIf="(loading$ | async) === false" class="line-widget-total-value">
       {{ total$ | async | localizedCurrency }}
     </p>
   </hgroup>
 
   <div class="line-widget-difference" *ngIf="hasDifference">
-    <tealui-skeleton width="small" *ngIf="loading$ | async"></tealui-skeleton>
-    <p *ngIf="!(loading$ | async)" [class]="differenceClasses$ | async">
+    <tealui-skeleton width="small" *ngIf="(loading$ | async) === true"></tealui-skeleton>
+    <p *ngIf="(loading$ | async) === false" [class]="differenceClasses$ | async">
       <ng-icon class="arrow arrow-up" name="matArrowUpward" />
       <ng-icon class="arrow arrow-down" name="matArrowDownward" />
       <ng-icon class="arrow arrow-right" name="matArrowForward" />
@@ -23,9 +23,9 @@
   </div>
 
   <div class="line-widget-content">
-    <mat-spinner [diameter]="20" *ngIf="loading$ | async" class="centered-spinner"></mat-spinner>
+    <mat-spinner [diameter]="20" *ngIf="(loading$ | async) === true" class="centered-spinner"></mat-spinner>
 
-    <ng-container *ngIf="!(loading$ | async)">
+    <ng-container *ngIf="(loading$ | async) === false">
       <div class="chart">
         <canvas
           #canvasChart

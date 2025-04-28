@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
-import { Account, JournalEntry, LineItem, TaxAccountType } from '@app/shared/models';
+import { Account, LineItem, TaxAccountType } from '@app/shared/models';
 import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -27,7 +27,6 @@ import {
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { numberParameter, stringParameter } from './utils';
-import { sort } from 'rrule/dist/esm/dateutil';
 
 @UntilDestroy()
 @Component({
@@ -362,7 +361,7 @@ export class AccountSheetsComponent {
         const fetchParams = params as AccountSheetParams;
         return this.service.fetchData(fetchParams);
       }),
-      map<any, JournalEntry[]>(({ data, errors, hasError }) => {
+      map(({ data, errors, hasError }) => {
         if (hasError) this.error$.next(errors[0]);
         this.pageInfo$.next(data?.pageInfo);
         const n = data?.edges?.map((edge) => edge.node);
@@ -391,7 +390,10 @@ export class AccountSheetsComponent {
 
   // updates an query paramter in the url
   // this can trigger loading data
-  updateQueryParameter(key: any, value: any): void {
+  updateQueryParameter(
+    key: keyof AccountSheetParams,
+    value: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+  ): void {
     const q = {
       [key]: value,
     };

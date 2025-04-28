@@ -34,7 +34,7 @@ export class BpaGridComponent {
     });
   }
 
-  public isValidNumber(num: any): boolean {
+  public isValidNumber(num: number): boolean {
     return !isNaN(num);
   }
 
@@ -111,7 +111,7 @@ export class BpaGridComponent {
     return [...new Map(allAccounts.map((item) => [item.account, item])).values()];
   }
 
-  sumUpSubAccounts(allAccounts: BpaAccountDetails[], namesCol) {
+  sumUpSubAccounts(allAccounts: BpaAccountDetails[]) {
     return allAccounts.reduce((acc, curr) => acc + curr.amount, 0);
   }
 }

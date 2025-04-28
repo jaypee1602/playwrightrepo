@@ -2,22 +2,13 @@
   <span translate>views.transactions.journalEntryDialogTitle</span>
 </h1>
 <div mat-dialog-content class="text-left default-table-rows">
-  <do-journal-entries-grid
-    class="no-shadow"
-    *ngIf="!(isLoadingJournalEntry$ | async)"
-    [hideControls]="true"
-    [journalEntries]="[journalEntry$ | async]"
-  >
+  <do-journal-entries-grid class="no-shadow" *ngIf="(isLoadingJournalEntry$ | async) === false" [hideControls]="true"
+    [journalEntries]="[journalEntry$ | async]">
   </do-journal-entries-grid>
-  <mat-spinner *ngIf="isLoadingJournalEntry$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+  <mat-spinner *ngIf="(isLoadingJournalEntry$ | async) === true" [diameter]="40" class="centered-spinner"></mat-spinner>
 </div>
 <div mat-dialog-actions>
-  <teal-button
-    mat-dialog-close
-    type="button"
-    size="medium"
-    buttonClass="secondary"
-    [text]="'actions.cancel' | translate"
-  >
+  <teal-button mat-dialog-close type="button" size="medium" buttonClass="secondary">
+    <span>actions.cancel</span>
   </teal-button>
 </div>

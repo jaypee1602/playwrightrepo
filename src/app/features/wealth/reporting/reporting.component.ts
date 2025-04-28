@@ -16,7 +16,7 @@ import { ReportingWizardComponent } from './reporting-wizard/reporting-wizard.co
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting',
+  selector: 'do-reporting',
   templateUrl: './reporting.component.html',
   styleUrls: ['./reporting.component.scss'],
   standalone: true,

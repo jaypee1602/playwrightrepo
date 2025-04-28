@@ -1,4 +1,4 @@
-import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+import { PartnerFieldsContainerComponent } from '@app/shared/components/forms/partner-fields/partner-fields.container';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Partner, PartnerType } from '@app/shared/models';
 import { FormGroup } from '@angular/forms';
@@ -18,7 +18,7 @@ export class UpsertPartnerComponent {
 
   private localPartner: Partner;
 
-  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainerComponent;
 
   @Input() set partner(partner: Partner) {
     this.localPartner = {

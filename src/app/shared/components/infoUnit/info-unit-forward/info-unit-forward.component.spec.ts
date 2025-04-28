@@ -4,16 +4,16 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { HttpClientModule } from '@angular/common/http';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { InfoUnitForwardContainer } from '@app/shared/components/infoUnit/info-unit-forward/info-unit-forward.container';
+import { InfoUnitForwardContainerComponent } from '@app/shared/components/infoUnit/info-unit-forward/info-unit-forward.container';
 import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
 import { UsersSelectModule } from '@app/shared/components/users-select/users-select.module';
 import { generateMockInfoUnit } from '@app/shared/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { ApolloTestingModule } from 'apollo-angular/testing';
 
-describe('InfoUnitForwardContainer', () => {
+describe('InfoUnitForwardContainerComponent', () => {
   const createComponent = createComponentFactory({
-    component: InfoUnitForwardContainer,
+    component: InfoUnitForwardContainerComponent,
     imports: [
       TextareaFieldModule,
       UsersSelectModule,
@@ -37,7 +37,7 @@ describe('InfoUnitForwardContainer', () => {
     ],
   });
 
-  let spectator: Spectator<InfoUnitForwardContainer>;
+  let spectator: Spectator<InfoUnitForwardContainerComponent>;
   beforeEach(() => {
     spectator = createComponent();
   });

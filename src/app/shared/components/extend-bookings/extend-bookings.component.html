@@ -8,7 +8,14 @@
   <h3 mat-dialog-title class="dialog-title" *ngIf="currentStep() === ExtendsSteps.SCHEDULED" translate>
     extendBookings.summary
   </h3>
-  <i class="close-dialog-btn mi-close" *ngIf="currentStep() !== ExtendsSteps.SCHEDULED" (click)="close()"></i>
+  <i
+    class="close-dialog-btn mi-close"
+    *ngIf="currentStep() !== ExtendsSteps.SCHEDULED"
+    role="button"
+    tabindex="0"
+    (click)="close()"
+    (keydown.enter)="close()"
+  ></i>
 </div>
 <div class="extend-booking-wrapper">
   @if (currentStep() === ExtendsSteps.INIT || currentStep() === ExtendsSteps.EDIT) {
@@ -34,6 +41,7 @@
           </th>
           <td mat-cell *matCellDef="let payment">
             <mat-checkbox
+              tabindex="0"
               (click)="$event.stopPropagation()"
               (change)="$event ? toggle(payment) : null"
               [checked]="selection.isSelected(payment)"

@@ -52,7 +52,10 @@
             <li
               *ngFor="let connection of bankConnections()"
               [ngClass]="{ active: +connection.id === selectedBankId }"
+              role="button"
+              tabindex="0"
               (click)="redirectToBank(connection.id)"
+              (keydown.enter)="redirectToBank(connection.id)"
             >
               <span>{{ connection.bank.name }}</span>
             </li>

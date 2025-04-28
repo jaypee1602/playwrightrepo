@@ -56,7 +56,7 @@
     />
   </div>
   <div class="account-row">
-    <ng-container *ngIf="!(parmatersMissing$ | async)">
+    <ng-container *ngIf="(parmatersMissing$ | async) === false">
       <do-account-sheets-title [accountItem]="accountItem$" />
       <div class="account-row-col">
         <do-account-sheets-summary />
@@ -74,21 +74,28 @@
     </ng-container>
     <div class="account-content">
       <!-- Loading -->
-      <ng-container *ngIf="loading$ | async">
+      <ng-container *ngIf="(loading$ | async) === true">
         <tealui-spinner />
       </ng-container>
       <!-- Error -->
-      <tealui-error [show]="hasError$ | async" [message]="errorMessage$ | async" />
+      <tealui-error [show]="(hasError$ | async) === true" [message]="errorMessage$ | async" />
       <!-- Parmaeters Missing -->
       <tealui-error
-        [show]="(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)"
+        [show]="
+          (parmatersMissing$ | async) === true &&
+          (loading$ | async) === false &&
+          (hasError$ | async) === false
+        "
         image="assets/images/accounting/parmaters-missing.svg"
         [message]="'views.accountSheets.parmatersMissing' | translate"
       />
       <!-- No Data -->
       <tealui-error
         [show]="
-          !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async) && (emtpyData$ | async)
+          (parmatersMissing$ | async) === false &&
+          (loading$ | async) === false &&
+          (hasError$ | async) === false &&
+          (emtpyData$ | async) === true
         "
         image="assets/images/accounting/account-sheet-empty.svg"
         [message]="'views.accountSheets.empty' | translate"
@@ -97,7 +104,10 @@
       <!-- if must start with emtpyData because its the inital loading trigger -->
       <ng-container
         *ngIf="
-          !(emtpyData$ | async) && !(parmatersMissing$ | async) && !(loading$ | async) && !(hasError$ | async)
+          (emtpyData$ | async) === false &&
+          (parmatersMissing$ | async) === false &&
+          (loading$ | async) === false &&
+          (hasError$ | async) === false
         "
       >
         <do-account-sheets-selected-summary [selection]="selection$" />
@@ -109,7 +119,7 @@
         />
       </ng-container>
     </div>
-    <ng-container *ngIf="!(parmatersMissing$ | async)">
+    <ng-container *ngIf="(parmatersMissing$ | async) === false">
       <do-account-sheets-footer
         [limit]="limit$"
         (onLimitChange)="updateQueryParameter('limit', $event)"

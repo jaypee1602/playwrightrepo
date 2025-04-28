@@ -100,7 +100,7 @@ export class RefObjectDistributionComponent implements OnInit {
         share: amount.amount,
       })),
     };
-    this.refObjectGraphqlService.upsertOrgUnitShare(param).subscribe((res) => {
+    this.refObjectGraphqlService.upsertOrgUnitShare(param).subscribe(() => {
       this.notificationService.open('views.notifications.unitPage.updateShares');
       this.dialogRef.close();
     });

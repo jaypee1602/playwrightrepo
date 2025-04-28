@@ -18,11 +18,11 @@ import { AccountService } from '@app/shared/services/local';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
+import { CustomFormControlBaseClassComponentFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
 const selector = 'do-accounts-select';
 
-const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
+const CustomFormControlBaseClassComponent = CustomFormControlBaseClassComponentFactory<number>({
   selector,
   valueTransformer: (val) => Number(val),
 });
@@ -32,7 +32,10 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   templateUrl: './accounts-select.component.html',
   styleUrls: ['./accounts-select.component.scss'],
 })
-export class AccountsSelectComponent extends CustomFormControlBaseClass implements OnInit, OnChanges {
+export class AccountsSelectComponent
+  extends CustomFormControlBaseClassComponent
+  implements OnInit, OnChanges
+{
   _accounts: Account[] = [];
 
   _initAccounts: Account[] = [];

@@ -5,62 +5,89 @@ import {
   HttpHandler,
   HttpRequest,
   HttpErrorResponse,
-  HttpEventType,
-  HttpResponse,
 } from '@angular/common/http';
-import { catchError, take } from 'rxjs/operators';
-import { Observable, tap, timer } from 'rxjs';
-import { NotificationService } from '@app/shared/services/local';
-import { HIDDEN_ERROR_MESSAGES, HIDDEN_WORD_ERROR_MESSAGES } from '@app/shared/constants';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
+import { ToastNotificationsService } from '@teal-ui';
+import { faro } from '@grafana/faro-web-sdk';
 
-@Injectable()
+const HIDDEN_ERROR_MESSAGES: string[] = [];
+const HIDDEN_WORD_ERROR_MESSAGES: string[] = [];
+
+@Injectable({
+  providedIn: 'root',
+})
 export class ErrorsInterceptor implements HttpInterceptor {
   constructor(
-    private notificationService: NotificationService,
-    private translate: TranslateService,
+    private toastNotificationsService: ToastNotificationsService,
+    private translateService: TranslateService,
   ) {}
 
-  intercept<T>(req: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
+  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     return next.handle(req).pipe(
-      tap((data: HttpResponse<any>) => {
-        if (data?.body?.errors) {
-          const mes = data?.body?.errors;
-          const snackTimer = timer(0, 3000).pipe(take(mes.length));
+      catchError((error: unknown) => {
+        faro.api?.pushError(error as Error);
 
-          const sub = snackTimer.subscribe((i) => {
-            this.notificationService.open('views.notifications.error', mes[i]?.message, 'snackbar-fail');
-            if (i === mes[i].length) {
-              sub.unsubscribe();
-            }
-          });
+        if (error instanceof HttpErrorResponse) {
+          this.handleHttpError(error);
+        } else {
+          this.handleUnknownError();
         }
-      }),
-      catchError((err) => {
-        if (
-          err instanceof HttpErrorResponse &&
-          err.status !== 418 &&
-          err.error &&
-          err.error.message &&
-          !HIDDEN_ERROR_MESSAGES.includes(err.error.message) &&
-          !HIDDEN_WORD_ERROR_MESSAGES.some((word) => err.error.message.includes(word))
-        ) {
-          try {
-            this.notificationService.open(
-              err?.error?.message || err.message || err,
-              this.translate.instant('notifications.fail'),
-              'snackbar-fail',
-            );
-          } catch (e) {
-            this.notificationService.open(
-              'views.notifications.error',
-              this.translate.instant('notifications.fail'),
-              'snackbar-fail',
-            );
-          }
-        }
-        throw err;
+        return throwError(() => error);
       }),
     );
+  }
+
+  private handleHttpError(error: HttpErrorResponse): void {
+    const title = this.translateService.instant('notifications.fail');
+    const message = this.extractErrorMessage(error);
+
+    if (this.shouldShowMessage(error)) {
+      this.toastNotificationsService.addToast({
+        type: 'error',
+        title,
+        message,
+      });
+    }
+  }
+
+  private handleUnknownError(): void {
+    const title = this.translateService.instant('notifications.fail');
+    this.toastNotificationsService.addToast({
+      type: 'error',
+      title,
+      message: 'An unexpected error occurred.',
+    });
+  }
+
+  private extractErrorMessage(error: HttpErrorResponse): string {
+    if (typeof error.error === 'string') {
+      return error.error;
+    } else if (error.error?.message) {
+      return error.error.message;
+    } else if (error.message) {
+      return error.message;
+    } else {
+      return 'An error occurred while processing your request.';
+    }
+  }
+
+  private shouldShowMessage(error: HttpErrorResponse): boolean {
+    const message = error.error?.message;
+
+    if (!message) {
+      return true;
+    }
+
+    if (HIDDEN_ERROR_MESSAGES.includes(message)) {
+      return false;
+    }
+
+    if (HIDDEN_WORD_ERROR_MESSAGES.some((word) => message.includes(word))) {
+      return false;
+    }
+
+    return true;
   }
 }

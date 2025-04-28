@@ -1,12 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
-import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
-import { TranslateModule } from '@ngx-translate/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatFormField } from '@angular/material/form-field';
 import { NumberFormatterDirective } from '@app/shared/directives/input-transformation/number-formatter.directive';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { LanguageService } from '@app/shared/services/local';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { TranslateModule } from '@ngx-translate/core';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @UntilDestroy()
 @Component({

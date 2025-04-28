@@ -7,13 +7,18 @@ import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { MatStepperNext } from '@angular/material/stepper';
 import { FinancialAssetsSelectModule } from '../financial-assets-select/financial-assets-select.module';
-import { FileUploadContainer } from './file-upload.container';
+import { FileUploadContainerComponent } from './file-upload.container';
 import { DragAndDropDirective } from './upload-dialog/directives/drag-and-drop.directive';
 import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 import { UploadZoneComponent } from './upload-zone/upload-zone.component';
 
 @NgModule({
-  declarations: [FileUploadContainer, UploadDialogComponent, UploadZoneComponent, DragAndDropDirective],
+  declarations: [
+    FileUploadContainerComponent,
+    UploadDialogComponent,
+    UploadZoneComponent,
+    DragAndDropDirective,
+  ],
   imports: [
     SharedModule,
     CategoriesSelectModule,
@@ -24,6 +29,6 @@ import { UploadZoneComponent } from './upload-zone/upload-zone.component';
     FinancialAssetsSelectModule,
     MatStepperNext,
   ],
-  exports: [FileUploadContainer, UploadZoneComponent, DragAndDropDirective],
+  exports: [FileUploadContainerComponent, UploadZoneComponent, DragAndDropDirective],
 })
 export class FileUploadModule {}

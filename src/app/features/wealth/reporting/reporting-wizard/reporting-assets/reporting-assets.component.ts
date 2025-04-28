@@ -13,7 +13,7 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-assets',
+  selector: 'do-reporting-assets',
   templateUrl: './reporting-assets.component.html',
   styleUrls: ['./reporting-assets.component.scss'],
   standalone: true,

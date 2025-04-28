@@ -2,7 +2,10 @@
   <li
     *ngFor="let step of steps; let i = index"
     [ngClass]="{ selected: selectedIndex === i, completed: step.completed, edit: isEdit }"
+    role="button"
+    tabindex="0"
     (click)="selectStep(i)"
+    (keydown.enter)="selectStep(i)"
   >
     {{ step?.label }}
   </li>

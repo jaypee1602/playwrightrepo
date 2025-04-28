@@ -6,7 +6,7 @@ import { CategoriesTreeComponent } from './categories-tree.component';
 
 @NgModule({
   declarations: [CategoriesTreeComponent],
-  imports: [CommonModule, MatTreeModule, MatIconModule],
+  imports: [CommonModule, MatTreeModule, MatIconModule, MatTreeModule],
   exports: [CategoriesTreeComponent],
 })
-export class CategoriesTreeModule {}
+export class CategoriesTreeModule { }

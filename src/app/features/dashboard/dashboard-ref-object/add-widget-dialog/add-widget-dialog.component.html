@@ -3,9 +3,11 @@
   <ul class="widgets-list">
     <div
       role="button"
+      tabindex="0"
       *ngFor="let type of data.types"
       [class]="itemClasses(type)"
       (click)="onClickType(type)"
+      (keydown.enter)="onClickType(type)"
     >
       <p class="widget-title" translate>views.dashBoard.widgets.{{ type }}.title</p>
       <p class="widget-description" translate>views.dashBoard.widgets.{{ type }}.description</p>

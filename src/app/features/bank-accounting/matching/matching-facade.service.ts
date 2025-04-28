@@ -91,7 +91,7 @@ export class MatchingFacadeService {
     return this.store.select(getFilteredMatching, { month, accountId, refObjectId });
   }
 
-  public deleteMatching(id: number, refObjectId: number): Observable<Matching> {
+  public deleteMatching(id: number): Observable<Matching> {
     return this.matchingApiService.deleteMatching(id);
   }
 

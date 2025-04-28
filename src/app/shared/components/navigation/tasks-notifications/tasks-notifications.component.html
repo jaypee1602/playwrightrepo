@@ -44,7 +44,13 @@
       </a>
       <ng-template #action>
         <a mat-list-item>
-          <div class="task-content" (click)="taskAction(task)">
+          <div
+            class="task-content"
+            role="button"
+            tabindex="0"
+            (click)="taskAction(task)"
+            (keydown.enter)="taskAction(task)"
+          >
             <i
               *ngIf="task.iconName"
               class="task-icon {{ task.iconName }}"

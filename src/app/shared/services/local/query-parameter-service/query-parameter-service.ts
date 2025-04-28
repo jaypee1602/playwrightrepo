@@ -1,7 +1,7 @@
-import { ActivatedRoute, Params, Router } from '@angular/router';
-import { BehaviorSubject, debounceTime, distinctUntilChanged, map, Observable, shareReplay, tap } from 'rxjs';
 import { Injectable } from '@angular/core';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BehaviorSubject, debounceTime, distinctUntilChanged, map, Observable, shareReplay } from 'rxjs';
 
 export type QueryParameter = string | number | boolean | null;
 

@@ -2,7 +2,10 @@
   *ngIf="_financialAsset"
   class="financial-asset-dashboard-card"
   [ngClass]="{ selected: isSelected(), archived: _financialAsset.archived }"
+  role="button"
+  tabindex="0"
   (click)="onSelectAsset()"
+  (keydown.enter)="onSelectAsset()"
 >
   <div class="asset-header">
     <div class="asset-header-left">
@@ -24,7 +27,14 @@
             @if (_financialAsset.location !== null && _financialAsset.location !== '') {
               {{ _financialAsset.location }}
             } @else {
-              <a (click)="onSetLocation()" translate>financialAssets.addLocation</a>
+              <a
+                role="link"
+                tabindex="0"
+                (click)="onSetLocation()"
+                (keydown.enter)="onSetLocation()"
+                translate
+                >financialAssets.addLocation</a
+              >
             }
           </h5>
         } @else if (
@@ -35,7 +45,14 @@
             @if (_financialAsset.provider !== null && _financialAsset.provider !== '') {
               {{ _financialAsset.provider }}
             } @else {
-              <a (click)="onSetProvider()" translate>financialAssets.addProvider</a>
+              <a
+                role="link"
+                tabindex="0"
+                (click)="onSetProvider()"
+                (keydown.enter)="onSetProvider()"
+                translate
+                >financialAssets.addProvider</a
+              >
             }
           </h5>
         } @else if (assetCategory() === assetCategoryEnum.CRYPTO_CURRENCY) {
@@ -43,7 +60,9 @@
             @if (_financialAsset.wallet !== null && _financialAsset.wallet !== '') {
               {{ _financialAsset.wallet }}
             } @else {
-              <a (click)="onSetWallet()" translate>financialAssets.addWallet</a>
+              <a role="link" tabindex="0" (click)="onSetWallet()" (keydown.enter)="onSetWallet()" translate
+                >financialAssets.addWallet</a
+              >
             }
           </h5>
         }
@@ -180,7 +199,7 @@
           </span>
         } @else {
           <span class="item-sub">
-            <a (click)="onSetDate()" translate>
+            <a role="link" tabindex="0" (click)="onSetDate()" (keydown.enter)="onSetDate()" translate>
               {{
                 assetCategory() === assetCategoryEnum.STANDARD ||
                 assetCategory() === assetCategoryEnum.REAL_ESTATE
@@ -205,7 +224,14 @@
         </div>
       } @else {
         <span class="item-sub">
-          <a (click)="onSetTokenAmount()" translate>financialAssets.addTokenAmount</a>
+          <a
+            role="link"
+            tabindex="0"
+            (click)="onSetTokenAmount()"
+            (keydown.enter)="onSetTokenAmount()"
+            translate
+            >financialAssets.addTokenAmount</a
+          >
         </span>
       }
     </div>

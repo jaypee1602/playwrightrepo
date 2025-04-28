@@ -2,12 +2,12 @@ import { Component, Input, Optional, Self, ElementRef } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { MatFormFieldAppearance } from '@angular/material/form-field';
-import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
+import { CustomFormControlBaseClassComponentFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { LIMIT_INPUT_MAX_VALUE } from '@app/shared/constants';
 
 const selector = 'do-number-input';
 
-const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
+const CustomFormControlBaseClassComponent = CustomFormControlBaseClassComponentFactory<number>({
   selector,
   valueTransformer: (val) => (val === null || val === '' ? null : Number(val)),
 });
@@ -17,8 +17,8 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   templateUrl: './number-input.component.html',
   styleUrls: ['./number-input.component.scss'],
 })
-export class NumberInputComponent extends CustomFormControlBaseClass {
-  // abstract getter from CustomFormControlBaseClass
+export class NumberInputComponent extends CustomFormControlBaseClassComponent {
+  // abstract getter from CustomFormControlBaseClassComponent
   get empty(): boolean {
     return this._value === null || isNaN(this._value) || (!this.allowNegativeNumbers && !(this._value > -1));
   }

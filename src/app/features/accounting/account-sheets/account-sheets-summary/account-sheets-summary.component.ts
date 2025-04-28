@@ -45,6 +45,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
             return of({
               paramtersMissing: true,
               hasError: false,
+              data: null,
             });
           }
 
@@ -60,6 +61,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
         catchError(() => {
           return of({
             hasError: true,
+            data: null,
           });
         }),
       )

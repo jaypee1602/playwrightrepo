@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { AccountTotalsDescriptor } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, combineLatest, map, mergeMap, Observable, Subject } from 'rxjs';
 import {
@@ -8,11 +7,6 @@ import {
   PartnerCreditorsWidgetDataBreakdown,
 } from './partner-creditors-widget.interface';
 import { PartnerCreditorsWidgetService } from './partner-creditors-widget.service';
-
-interface TotalAmountAccounts {
-  refObjectId: number;
-  amountCalculations: AccountTotalsDescriptor[];
-}
 
 @UntilDestroy()
 @Component({

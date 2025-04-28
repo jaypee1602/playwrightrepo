@@ -1,5 +1,3 @@
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-
 export interface BalanceSheetWidgetOptions {
   unitId: number;
 }

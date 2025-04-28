@@ -1,22 +1,23 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { NumberFilterMenuConfig, SelectFilterMenuConfig, TealUISort } from '@teal-ui';
+import { TealUISort } from '@teal-ui';
 import { map, Observable } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
-import { applyMixins } from './utils/mix';
-import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
-import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
-import { positionToLineItem } from './utils/position-to-line-item';
-import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
-import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { TaxQuotaFilter, TaxQuotaFilterConfig } from './filters/tax-quota.filter.mixin';
 import { defaultParams } from '../default-parameters';
+import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
+import { InvoiceNameFilter, InvoiceNameFilterConfig } from './filters/invoice-name.filter.mixin';
+import { TaxQuotaFilter, TaxQuotaFilterConfig } from './filters/tax-quota.filter.mixin';
+import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mixin';
+import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
+import { applyMixins } from './utils/mix';
+import { positionToLineItem } from './utils/position-to-line-item';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
 
 export interface LineItem {
@@ -32,7 +33,10 @@ export interface LineItem {
   title?: string;
   invoiceNumber?: string;
   documentDate?: string;
-  serviceDate?: string;
+  serviceDate?: {
+    end: string | boolean;
+    start: string;
+  };
   preliminaryVatReturnDate?: string;
   costCenter1Id?: string;
   costCenter2Id?: string;
@@ -108,6 +112,8 @@ export class AccountSheetsTableComponent implements OnInit {
   filterType = TypeFilterConfig(this.translate, this.queryParameter);
   filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
 
+  // setQueryParameter is required for the mixin to work
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any
   setQueryParameter(_: QueryParameterService<any>) {}
 
   ngOnInit(): void {
@@ -116,7 +122,7 @@ export class AccountSheetsTableComponent implements OnInit {
         untilDestroyed(this),
         map((data) => data.map((entry, index) => positionToLineItem(entry, index))),
       )
-      .subscribe((data: any[]) => {
+      .subscribe((data: LineItem[]) => {
         this.dataSource.data = data;
       });
   }
@@ -187,9 +193,9 @@ export class AccountSheetsTableComponent implements OnInit {
 }
 
 applyMixins(AccountSheetsTableComponent, [
-  AmountFilter<AccountSheetParams>,
-  TaxTypeFilter<AccountSheetParams>,
-  TaxQuotaFilter<AccountSheetParams>,
-  TypeFilter<AccountSheetParams>,
-  InvoiceNameFilter<AccountSheetParams>,
+  AmountFilter,
+  TaxTypeFilter,
+  TaxQuotaFilter,
+  TypeFilter,
+  InvoiceNameFilter,
 ]);

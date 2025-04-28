@@ -7,12 +7,12 @@ import * as fromStore from '@app/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PaymentMethodSelectModule } from '@app/shared/components/payment-method-select/payment-method-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { FileUploadContainer } from '@app/shared/components/file-upload/file-upload.container';
+import { FileUploadContainerComponent } from '@app/shared/components/file-upload/file-upload.container';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 
 describe('UploadDialogComponent', () => {
   const createComponent = createComponentFactory({
-    component: FileUploadContainer,
+    component: FileUploadContainerComponent,
     imports: [
       HttpClientModule,
       BrowserAnimationsModule,
@@ -27,7 +27,7 @@ describe('UploadDialogComponent', () => {
     ],
   });
 
-  let spectator: Spectator<FileUploadContainer>;
+  let spectator: Spectator<FileUploadContainerComponent>;
 
   beforeEach(() => {
     spectator = createComponent();

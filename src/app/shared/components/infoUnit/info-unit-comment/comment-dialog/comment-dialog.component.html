@@ -3,7 +3,10 @@
   <span translate>views.dialogues.commentDialog.title</span>
 </h1>
 <div #inner mat-dialog-content class="text-left">
-  <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
+  <ul
+    *ngIf="users.length && (this.myUser$ | async) && (isBusy$ | async) === false"
+    class="comments-container"
+  >
     <li *ngFor="let comment of comments">
       <div class="comment-details">
         <div [avatar]="usersById[comment.userId]?.email" class="avatar avatar-sm">
@@ -46,8 +49,8 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [text]="'views.dialogues.commentDialog.cancelButtonLabel' | translate"
   >
+    <span translate>views.dialogues.commentDialog.cancelButtonLabel</span>
   </teal-button>
   <teal-button
     type="button"

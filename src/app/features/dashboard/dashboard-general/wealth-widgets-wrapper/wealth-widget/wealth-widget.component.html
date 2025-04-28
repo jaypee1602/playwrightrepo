@@ -1,4 +1,10 @@
-<div class="wealth-widget" (click)="navigateToTab()">
+<div
+  class="wealth-widget"
+  role="button"
+  tabindex="0"
+  (click)="navigateToTab()"
+  (keydown.enter)="navigateToTab()"
+>
   <button
     mat-button
     disableRipple

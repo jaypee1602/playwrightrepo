@@ -11,7 +11,7 @@ import { MatFormFieldAppearance } from '@angular/material/form-field';
   selector: 'do-partners-select-container',
   templateUrl: './partners-select.container.html',
 })
-export class PartnersSelectContainer implements AfterContentChecked {
+export class PartnersSelectContainerComponent implements AfterContentChecked {
   partners$: Observable<Partner[]>;
 
   isLoading$: Observable<boolean>;

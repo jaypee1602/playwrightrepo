@@ -1,6 +1,9 @@
+import { LineItem } from '../account-sheets-table.component';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
 
-export const positionToLineItem = (entry: JournalEntry, index: number) => {
+export const positionToLineItem = (entry: JournalEntry, index: number): LineItem => {
   return {
     index,
     type: entry.type,

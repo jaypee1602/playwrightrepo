@@ -1,28 +1,20 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
-import { Store } from '@ngrx/store';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BankAccount, RefObject, State } from '@app/shared/models';
 import {
-  NotificationService,
   InfoUnitSummaryService,
   LocalStoreService,
+  NotificationService,
   PartnerService,
 } from '@app/shared/services/local';
 import { getPaymentsAll } from '@app/store/entities/payments';
-import { RefObject, BankAccount, State } from '@app/shared/models';
+import { Store } from '@ngrx/store';
+import { Observable, Subject } from 'rxjs';
 
-import { Partner } from '@app/shared/grapql/graphql-types/partner.type';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
+import { Sort } from '@angular/material/sort';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/shared/constants/store.constants';
-import { isMyUserAdmin } from '@app/store/my-user';
-import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
-import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
-import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
-import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
-import { PartnerGraphqlService } from '@app/shared/services/graphql/partner.graphql.service';
 import {
   GroupedPaymentInstance,
   PageChangeEmit,
@@ -32,11 +24,18 @@ import {
   PaymentInstanceStatus,
 } from '@app/shared/grapql/graphql-types';
 import { PageOrderMate, PageType } from '@app/shared/grapql/graphql-types/general.type.type';
-import { Sort } from '@angular/material/sort';
+import { Partner } from '@app/shared/grapql/graphql-types/partner.type';
 import { PaymentInstanceApiService } from '@app/shared/services/api';
-import { TranslateService } from '@ngx-translate/core';
-import { Actions, ofType } from '@ngrx/effects';
+import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
+import { PaymentInstanceGraphqlService } from '@app/shared/services/graphql/payment-instance.graphql.service';
+import * as actions from '@app/store/bank-accounting/bank-accounting.actions';
+import { getIsLoadingPaymentProcess } from '@app/store/bank-accounting/bank-accounting.selectors';
+import { getIsLoadingBankData } from '@app/store/banks/banks.selectors';
 import { PartnersActions } from '@app/store/entities/partners';
+import { isMyUserAdmin } from '@app/store/my-user';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Actions, ofType } from '@ngrx/effects';
+import { TranslateService } from '@ngx-translate/core';
 import { environment } from '../../../../environments/environment';
 
 @UntilDestroy()
@@ -84,7 +83,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private paymentInstanceService: PaymentInstanceApiService,
     private paymentInstanceGraphqlService: PaymentInstanceGraphqlService,
-    private partnerGraphqlService: PartnerGraphqlService,
     private partnerService: PartnerService,
     private translate: TranslateService,
     private actions$: Actions,
@@ -99,7 +97,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     // check if it work
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
-        this.getBankData(params.callbackUuid);
+        this.getBankData();
       }
     });
     // check if it work
@@ -263,7 +261,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     });
   }
 
-  getBankData(id: number | string): void {
+  getBankData(): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {},
@@ -283,7 +281,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   checkForCallbackAfterAuth(): void {
     const callbackUuid = this.storeService.getPersisted(STORED_CALLBACK_UUID_KEY);
     if (callbackUuid) {
-      this.getBankData(callbackUuid);
+      this.getBankData();
     }
   }
 

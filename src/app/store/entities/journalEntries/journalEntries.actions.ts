@@ -197,7 +197,7 @@ export const UpdateJournalEntries = createAction(
 export const UpdateJournalEntriesSuccess = createAction(
   '[Journal Entries API] Update Journal Entries Success',
   props<{
-    journalEntries: JournalEntry[] | any[];
+    journalEntries: JournalEntry[];
     successMessage?: string;
     dontFetchPaymentInstances?: boolean;
   }>(),

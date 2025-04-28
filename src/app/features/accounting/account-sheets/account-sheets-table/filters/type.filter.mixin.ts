@@ -1,13 +1,12 @@
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
+import { TranslateService } from '@ngx-translate/core';
 import { SelectFilterMenuConfig } from '@teal-ui';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
-import { TranslateService } from '@ngx-translate/core';
-import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { AccountSheetParams } from '../../account-sheets.interface';
 
-export const TypeFilterConfig = (
-  translate: TranslateService,
-  queryParameter: QueryParameterService<AccountSheetParams>,
-) =>
+type F = Pick<AccountSheetParams, 'credit'>;
+
+export const TypeFilterConfig = (translate: TranslateService, queryParameter: QueryParameterService<F>) =>
   new SelectFilterMenuConfig({
     resetLabel: translate.instant('views.accountSheets.reset'),
     submitLabel: translate.instant('views.accountSheets.submit'),
@@ -22,7 +21,7 @@ export const TypeFilterConfig = (
     },
   });
 
-export class TypeFilter<T> extends CanUseQueryParameter<T> {
+export class TypeFilter extends CanUseQueryParameter<F> {
   get type() {
     return this.queryParameter.getParam('credit');
   }

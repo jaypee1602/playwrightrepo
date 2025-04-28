@@ -3,7 +3,7 @@
   <cdk-step [label]="'infoUnit.preRegistration' | translate">
     <div class="scrollable-area">
       <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-      <ng-container *ngIf="!(isUpdating$ | async)">
+      <ng-container *ngIf="(isUpdating$ | async) === false">
         <div class="step-head"></div>
         <div class="step-body">
           <do-pre-ascertained-form
@@ -50,7 +50,7 @@
     <ng-container *ngIf="workflowStep.PRE_ASCERTAINED_HAS_PARTNER === stepper.selectedIndex">
       <div class="scrollable-area">
         <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        <ng-container *ngIf="!(isUpdating$ | async)">
+        <ng-container *ngIf="(isUpdating$ | async) === false">
           <div class="step-head">
             <do-summary
               [isImportantDocument]="isImportantDocument"
@@ -89,7 +89,7 @@
           </div>
         </ng-container>
       </div>
-      <div class="step-buttons" *ngIf="!(isUpdating$ | async)">
+      <div class="step-buttons" *ngIf="(isUpdating$ | async) === false">
         <teal-button
           type="button"
           size="medium"
@@ -134,7 +134,7 @@
     <ng-container *ngIf="workflowStep.ASCERTAINED === stepper.selectedIndex">
       <div class="scrollable-area">
         <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        <ng-container *ngIf="!(isUpdating$ | async)">
+        <ng-container *ngIf="(isUpdating$ | async) === false">
           <div class="step-head">
             <do-summary
               [isImportantDocument]="isImportantDocument"
@@ -311,7 +311,7 @@
     <ng-container *ngIf="workflowStep.PAYMENT_APPROVED === stepper.selectedIndex">
       <div class="scrollable-area">
         <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        <ng-container *ngIf="!(isUpdating$ | async)">
+        <ng-container *ngIf="(isUpdating$ | async) === false">
           <div class="step-head step-head-mb">
             <do-summary
               [isImportantDocument]="isImportantDocument"

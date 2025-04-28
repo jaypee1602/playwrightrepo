@@ -6,7 +6,6 @@ import {
   catchError,
   combineLatest,
   distinctUntilChanged,
-  filter,
   map,
   Observable,
   of,
@@ -77,6 +76,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
             return of({
               paramtersMissing: true,
               hasError: false,
+              data: null,
             });
           }
 
@@ -94,6 +94,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
         catchError(() => {
           return of({
             hasError: true,
+            data: null,
           });
         }),
       )

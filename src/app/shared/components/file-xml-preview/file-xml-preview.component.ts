@@ -1,9 +1,9 @@
+import { DatePipe } from '@angular/common';
 import { Component, Input, SecurityContext } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { TranslateModule, TranslatePipe } from '@ngx-translate/core';
 import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
-import { DatePipe } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'do-file-xml-preview',

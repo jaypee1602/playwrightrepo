@@ -1,6 +1,12 @@
 <div>
   <div class="title-wrapper">
-    <div class="title" (click)="returnBackToRefObjectInfo()">
+    <div
+      class="title"
+      role="button"
+      tabindex="0"
+      (click)="returnBackToRefObjectInfo()"
+      (keydown.enter)="returnBackToRefObjectInfo()"
+    >
       <i class="mi-arrow-left arrow-left-icon"></i>
       <h2 translate>financialAssets.financialAssetsName</h2>
     </div>

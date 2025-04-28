@@ -29,12 +29,15 @@
   </div>
 
   <mat-spinner
-    *ngIf="importDataIsLoading$ | async"
+    *ngIf="(importDataIsLoading$ | async) === true"
     [diameter]="40"
     class="centered-spinner spinner-mt"
   ></mat-spinner>
 
-  <div class="row row-mt" *ngIf="importData && selectedRefObjectId && !(importDataIsLoading$ | async)">
+  <div
+    class="row row-mt"
+    *ngIf="importData && selectedRefObjectId && (importDataIsLoading$ | async) !== true"
+  >
     <div class="col-sm-6">
       <div class="row">
         <div class="col-sm-12 table-header">
@@ -267,7 +270,7 @@
           mat-raised-button
           color="primary"
           (click)="create()"
-          [disabled]="tablesForm.invalid || (importDataIsCreating$ | async)"
+          [disabled]="tablesForm.invalid || (importDataIsCreating$ | async) === true"
         >
           <span translate>views.importDatev.createBtn</span>
         </button>
@@ -278,7 +281,9 @@
   <div
     class="row row-mt"
     *ngIf="
-      selectedRefObjectId && !(importMappingsIsLoading$ | async) && !(importContainersIsLoading$ | async)
+      selectedRefObjectId &&
+      (importMappingsIsLoading$ | async) === false &&
+      (importContainersIsLoading$ | async) === false
     "
   >
     <div class="col-md-6">

@@ -1,7 +1,7 @@
 import { Directive, Output, EventEmitter, HostBinding, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[dragAndDrop]',
+  selector: '[doDragAndDrop]',
 })
 export class DragAndDropDirective {
   @HostBinding('class.fileover') fileOver: boolean;

@@ -17,7 +17,7 @@
       [disabled]="isRefreshAllConnectionsLoading$ | async"
       (click)="refreshBankConnection()"
     >
-      <i class="mi-refresh" *ngIf="!(isRefreshAllConnectionsLoading$ | async)"></i>
+      <i class="mi-refresh" *ngIf="(isRefreshAllConnectionsLoading$ | async) === false"></i>
       <mat-icon *ngIf="isRefreshAllConnectionsLoading$ | async">
         <mat-spinner diameter="18"></mat-spinner>
       </mat-icon>

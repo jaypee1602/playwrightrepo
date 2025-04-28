@@ -18,8 +18,8 @@ export enum JournalEntryPositionOrderBy {
   CREDIT_SIDE = 'CREDIT_SIDE',
 }
 
-export type DataQueryInput = any & {
-  $searchInput: any & {
+export interface DataQueryInput {
+  $searchInput: {
     dateFilters: {
       type: DateType;
       year?: number;
@@ -29,9 +29,44 @@ export type DataQueryInput = any & {
     }[];
     orderBy?: JournalEntryPositionOrderBy;
   };
-};
+}
 
-export const dataQuery: TypedDocumentNode = gql<any, DataQueryInput>`
+export interface DataQueryResponse {
+  journalEntryPositions: {
+    pageInfo: {
+      hasNextPage: boolean;
+      hasPreviousPage: boolean;
+      startCursor: string;
+      endCursor: string;
+    };
+    edges: {
+      node: {
+        id: string;
+        type: string;
+        journalEntryId: string;
+        bookingAccountId: number;
+        amount: number;
+        journalEntry: {
+          id: string;
+          status: string;
+          currency: string;
+          costCenter1Id?: number | null;
+          costCenter2Id?: number | null;
+          bookingDate?: Date | null;
+          documentDate?: Date | null;
+          serviceDateStart?: Date | null;
+          serviceDateEnd?: Date | null;
+          preliminaryVatReturnDate?: Date | null;
+          taxType?: string | null;
+          vatType?: string | null;
+        };
+      };
+      cursor: string;
+    }[];
+  };
+}
+
+export const dataQuery: TypedDocumentNode = gql<DataQueryResponse, DataQueryInput>`
   query journalEntryPositions(
     $searchInput: JournalEntryPositionSearchInput!
     $contraAccountInputaccountNumber: Int
@@ -92,7 +127,14 @@ export interface AccountingSheetHeadInput {
   };
 }
 
-export const summeryQuery: TypedDocumentNode = gql<any, AccountingSheetHeadInput>`
+export interface AccountingSheetHeadResponse {
+  openingBalance: number;
+  total: number;
+  credit: number;
+  debit: number;
+}
+
+export const summeryQuery: TypedDocumentNode = gql<AccountingSheetHeadResponse, AccountingSheetHeadInput>`
   query accountingSheetHead($input: AccountingSheetHeadInput!) {
     accountingSheetHead(input: $input) {
       openingBalance
@@ -126,7 +168,11 @@ export interface DistinctDateInputYears {
   };
 }
 
-export const yearsQuery: TypedDocumentNode = gql<any, DistinctDateInputYears>`
+export interface DistinctDateYearsResponse {
+  journalEntryYears: number[];
+}
+
+export const yearsQuery: TypedDocumentNode = gql<DistinctDateYearsResponse, DistinctDateInputYears>`
   query journalEntryYears($input: DistinctDateInputYears!) {
     journalEntryYears(searchInput: $input)
   }
@@ -143,7 +189,11 @@ export interface DistinctDateInputMonths {
   };
 }
 
-export const monthsQuery: TypedDocumentNode = gql<any, DistinctDateInputMonths>`
+export interface DistinctDateMonthsResponse {
+  journalEntryMonths: string[];
+}
+
+export const monthsQuery: TypedDocumentNode = gql<DistinctDateMonthsResponse, DistinctDateInputMonths>`
   query journalEntryMonths($input: DistinctDateInputMonths!) {
     journalEntryMonths(searchInput: $input)
   }

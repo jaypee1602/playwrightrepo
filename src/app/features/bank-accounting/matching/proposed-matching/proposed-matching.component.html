@@ -46,7 +46,13 @@
         <div class="payment-instance-and-transactions-wrapper">
           <div class="cards-wrapper">
             @for (paymentInstance of matching.node.paymentInstances; track paymentInstance.id) {
-              <ul class="payment-instance-card" (click)="displaySummary(paymentInstance?.document?.id)">
+              <ul
+                class="payment-instance-card"
+                role="button"
+                tabindex="0"
+                (click)="displaySummary(paymentInstance?.document?.id)"
+                (keydown.enter)="displaySummary(paymentInstance?.document?.id)"
+              >
                 <li class="card-texts">{{ paymentInstance.document?.partner?.company || '-' }}</li>
                 <li class="card-texts">{{ getCategoryNumber(paymentInstance.document) || '-' }}</li>
                 <li class="card-texts payment-instance-type">
@@ -96,8 +102,20 @@
           {{ matching.node.confidence | percent }}
         </div>
         <div class="card-actions">
-          <i class="mi-close reject" (click)="rejectProposedMatchings([matching?.node?.id])"></i>
-          <i class="mi-check accept" (click)="approveProposedMatchings([matching?.node?.id])"></i>
+          <i
+            class="mi-close reject"
+            role="button"
+            tabindex="0"
+            (click)="rejectProposedMatchings([matching?.node?.id])"
+            (keydown.enter)="rejectProposedMatchings([matching?.node?.id])"
+          ></i>
+          <i
+            class="mi-check accept"
+            role="button"
+            tabindex="0"
+            (click)="approveProposedMatchings([matching?.node?.id])"
+            (keydown.enter)="approveProposedMatchings([matching?.node?.id])"
+          ></i>
         </div>
       </div>
     }

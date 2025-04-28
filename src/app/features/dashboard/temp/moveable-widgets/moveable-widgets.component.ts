@@ -85,6 +85,7 @@ export class MoveableWidgetsComponent {
 
     // workaround to make scroll prevent work in iOS Safari > 10
     try {
+      // eslint-disable-next-line @typescript-eslint/no-empty-function
       window.addEventListener('touchmove', () => {}, { passive: false });
     } catch (e) { } // eslint-disable-line
   }

@@ -5,21 +5,24 @@ import { Subject } from 'rxjs';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ErrorStateMatcher } from '@angular/material/core';
+import { v4 as uuid } from 'uuid';
 
 export interface FormControlBaseClassFactoryArgument<T> {
   selector: string;
   valueTransformer?: (val) => T;
 }
 
-export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFactoryArgument<T>) {
+export function CustomFormControlBaseClassComponentFactory<T>(arg: FormControlBaseClassFactoryArgument<T>) {
   const { selector, valueTransformer } = arg;
   let nextId = 0;
 
   @Component({
     template: '',
-    providers: [{ provide: MatFormFieldControl, useExisting: CustomFormControlBaseClass }],
+    providers: [{ provide: MatFormFieldControl, useExisting: CustomFormControlBaseClassComponent }],
+    host: { 'hostID': uuid() }
+
   })
-  abstract class CustomFormControlBaseClass
+  abstract class CustomFormControlBaseClassComponent
     implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy
   {
     static nextId = nextId;
@@ -96,9 +99,11 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
       this.stateChanges.next();
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
     onTouched: () => void = () => {};
 
-    onChanged: (_) => void = (_) => {};
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    onChanged: (_) => void = () => {};
 
     // FormFieldControl methods
     writeValue(val) {
@@ -168,5 +173,5 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
     }
   }
 
-  return CustomFormControlBaseClass;
+  return CustomFormControlBaseClassComponent;
 }

@@ -89,6 +89,7 @@ export class DashboardRefObjectComponent implements OnInit {
 
     // loading trigger
     // TODO: make this better
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
     this._widgets$.subscribe(() => {});
 
     // listen to the query parameter addWidgets
@@ -142,15 +143,13 @@ export class DashboardRefObjectComponent implements OnInit {
 
   widgets$ = combineLatest([this.widgetsOnDrag$, this.widgetsOrder$, this._widgets$]).pipe(
     untilDestroyed(this),
-    map(([drag, order, widgets]) => {
+    map(([, order, widgets]) => {
       return (
         widgets
           // overwrite order with local order
           .map((w) => ({ ...w, dnd: { type: w.dnd.type, order: order.indexOf(w.dnd.type) } }))
           .sort((a, b) => a.dnd.order - b.dnd.order)
       );
-      // remove dragging widgets
-      // .filter(w => !drag.includes(w.type));
     }),
     shareReplay(1), // this is required to load data at
   );
@@ -229,7 +228,7 @@ export class DashboardRefObjectComponent implements OnInit {
     this.widgetsOnDrag$.next([...old, dnd.type]);
   }
 
-  onDrop(dnd, widgets) {
+  onDrop(dnd) {
     // store dropped widget a the order overwrite list
     let order = this.widgetsOrder$.value;
     order = order.filter((t) => t !== dnd.data.type);

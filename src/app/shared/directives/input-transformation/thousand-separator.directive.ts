@@ -20,7 +20,7 @@ export class ThousandSeparatorDirective {
   }
 
   @HostListener('input', ['$event.target.value'])
-  onInput(value: string): void {
+  onInput(): void {
     const valueInput = this.el.nativeElement as HTMLInputElement;
     const rawValue = valueInput.value;
     const cursorPosition = valueInput.selectionStart;

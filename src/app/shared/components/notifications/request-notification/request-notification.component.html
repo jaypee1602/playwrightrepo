@@ -4,7 +4,13 @@
       <mat-spinner [diameter]="22" color="primary"></mat-spinner>
       <h3 class="notification-message" translate>views.importBank.notification.title</h3>
     </div>
-    <i class="mi-close notification-close" (click)="closeNotification()"></i>
+    <i
+      class="mi-close notification-close"
+      role="button"
+      tabindex="0"
+      (click)="closeNotification()"
+      (keydown.enter)="closeNotification()"
+    ></i>
   </div>
   <p class="notification-description" translate>views.importBank.notification.description</p>
 </div>

@@ -178,7 +178,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.positionService
         .getTaxTypeSubject()
         .pipe(untilDestroyed(this))
-        .subscribe((taxTypes) => {
+        .subscribe(() => {
           this.taxTypes$ = this.positionService.getTaxTypeSubject();
           this.canUseVAT$ = this.positionService.getCanUseVATSubject();
         });

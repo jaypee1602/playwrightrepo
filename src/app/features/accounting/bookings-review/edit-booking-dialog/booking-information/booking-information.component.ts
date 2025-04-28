@@ -39,6 +39,7 @@ export class BookingInformationComponent extends ReactiveFormComponent implement
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-empty-function
   public onFormSubmit(): void {}
 
   public ngAfterViewInit(): void {

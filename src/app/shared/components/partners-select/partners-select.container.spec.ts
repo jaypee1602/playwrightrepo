@@ -8,15 +8,15 @@ import { ApolloTestingModule } from 'apollo-angular/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { PartnersSelectComponent } from './partners-select.component';
-import { PartnersSelectContainer } from './partners-select.container';
+import { PartnersSelectContainerComponent } from './partners-select.container';
 
-describe('PartnersSelectContainer', () => {
-  let fixture: ComponentFixture<PartnersSelectContainer>;
-  let instance: PartnersSelectContainer;
+describe('PartnersSelectContainerComponent', () => {
+  let fixture: ComponentFixture<PartnersSelectContainerComponent>;
+  let instance: PartnersSelectContainerComponent;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [PartnersSelectContainer, PartnersSelectComponent],
+      declarations: [PartnersSelectContainerComponent, PartnersSelectComponent],
       imports: [
         BrowserAnimationsModule,
         ApolloTestingModule,
@@ -28,7 +28,7 @@ describe('PartnersSelectContainer', () => {
       providers: [PartnerService, provideHttpClient(), provideHttpClientTesting()],
     });
 
-    fixture = TestBed.createComponent(PartnersSelectContainer);
+    fixture = TestBed.createComponent(PartnersSelectContainerComponent);
     instance = fixture.componentInstance;
   }));
 

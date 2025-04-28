@@ -21,6 +21,8 @@ export class RestrictInputDirective {
     private languageService: LanguageService,
   ) {}
 
+  // i dont know why but this is the only way to make it work
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   @HostListener('input', ['$event']) onInputChange(event: any) {
     const initialValue = this.ngControl.value;
     let { value } = event.target;

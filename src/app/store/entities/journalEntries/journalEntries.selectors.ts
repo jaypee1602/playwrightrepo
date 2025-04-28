@@ -44,7 +44,7 @@ export const getJournalEntryGroupedByDate = (date, dateType) =>
     });
   });
 
-export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
+export const getFilteredJournalEntry = ({ refObjectId, dateType }) =>
   createSelector(getJournalEntriesAll, (journalEntries: JournalEntry[]) => {
     const isJournalEntries = journalEntries.some(
       (journalEntrie) => journalEntrie?.refObjectId === refObjectId,

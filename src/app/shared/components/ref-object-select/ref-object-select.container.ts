@@ -13,7 +13,7 @@ import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
   selector: 'do-ref-object-select-container',
   templateUrl: './ref-object-select.container.html',
 })
-export class RefObjectSelectContainer implements OnInit {
+export class RefObjectSelectContainerComponent implements OnInit {
   _formGroup: FormGroup;
 
   _refObjects: RefObject[] = [];
