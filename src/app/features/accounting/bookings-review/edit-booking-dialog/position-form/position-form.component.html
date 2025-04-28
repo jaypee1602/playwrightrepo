@@ -12,8 +12,7 @@
             mat-raised-button
             type="button"
             [disabled]="
-              isDeleteDisabled(position?.sourceType, position?.paymentInstance?.status, positions?.length) ||
-              isMatched()
+              isDeleteDisabled(position?.sourceType, position?.paymentInstance?.status, positions?.length)
             "
             (click)="onRemovePosition(position, i)"
           >
@@ -114,7 +113,6 @@
                   "
                   formControlName="betrag"
                   [decimal]="true"
-                  [disableControl]="isMatched()"
                   (drop)="changeBetrag($event.target.value, i, refObjectType)"
                   (paste)="changeBetrag($event.target.value, i, refObjectType)"
                   (input)="
@@ -147,7 +145,6 @@
                       form?.controls?.positions?.controls[i].controls?.taxBookingAccountId.value ===
                         taxAccountsType.O0
                     "
-                    [disableControl]="isMatched()"
                     (input)="checkNettoAndUstSum(form?.controls?.positions?.controls[i]?.controls)"
                   >
                   </do-number-input>
@@ -173,8 +170,7 @@
                     formControlName="netto"
                     [decimal]="true"
                     required
-                    [disableControl]="isMatched()"
-                    [disabled]="isSourceTypeMatching(i)"
+                    [disableControl]="isSourceTypeMatching(i)"
                   >
                   </do-number-input>
                 </div>
@@ -372,7 +368,7 @@
             mat-raised-button
             type="button"
             (click)="onAddPosition(position, i)"
-            [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING || isMatched()"
+            [disabled]="positions.includes(null) || sourceType === sourceTypes.MANUAL_BOOKING"
           >
             <i class="mi-add"></i>
             {{ 'views.bookingReview.editBookingDialog.addPosition' | translate }}

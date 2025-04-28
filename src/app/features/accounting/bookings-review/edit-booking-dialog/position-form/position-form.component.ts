@@ -357,6 +357,10 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     );
   }
 
+  public positionsWithoutMatched(): JournalEntry[] {
+    return this.positions?.filter((_, i) => !this.isSourceTypeMatching(i));
+  }
+
   public isSourceTypeMatching(i: number) {
     return this.form?.controls?.positions?.value?.[i]?.sourceType === JournalEntrySourceType.MATCHING;
   }
@@ -419,7 +423,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   isDeleteDisabled(sourceType: JournalEntrySourceType, status: string, positionsAmount) {
     return (
       sourceType === JournalEntrySourceType.MATCHING ||
-      (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID && positionsAmount === 1)
+      (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID &&
+        this.positionsWithoutMatched()?.length === 1)
     );
   }
 }

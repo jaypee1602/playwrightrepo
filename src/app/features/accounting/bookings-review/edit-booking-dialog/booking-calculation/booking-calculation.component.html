@@ -1,31 +1,19 @@
 <div class="total_amount" *ngIf="sourceType !== sourceTypes.MANUAL_BOOKING">
-  @if (isMatched()) {
-    <hr />
-    <div class="total_amount-edit-info_matched" *ngIf="isMatched()">
-      <i class="mi-circle-information"></i>
-      <p>
-        {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoMached' | translate }}
-      </p>
-    </div>
-    <hr />
-  } @else {
-    <hr />
+  <hr />
+  <div class="total_amount-edit-info_sucess" *ngIf="!totalAmountDifference">
+    <i class="mi-circle-information"></i>
+    <p>
+      {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoSuccess' | translate }}
+    </p>
+  </div>
 
-    <div class="total_amount-edit-info_sucess" *ngIf="!totalAmountDifference">
-      <i class="mi-circle-information"></i>
-      <p>
-        {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoSuccess' | translate }}
-      </p>
-    </div>
-
-    <div class="total_amount-edit-info_warning" *ngIf="totalAmountDifference">
-      <i class="mi-warning"></i>
-      <p>
-        {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoWarning' | translate }}
-      </p>
-    </div>
-    <hr />
-  }
+  <div class="total_amount-edit-info_warning" *ngIf="totalAmountDifference">
+    <i class="mi-warning"></i>
+    <p>
+      {{ 'views.bookingReview.editBookingDialog.totalAmountEditInfoWarning' | translate }}
+    </p>
+  </div>
+  <hr />
 
   <div class="row no-gutters total_amount-info">
     <div class="col-sm-12 total_amount-info_haben">
