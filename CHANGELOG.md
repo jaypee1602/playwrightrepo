@@ -16,7 +16,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## unreleased
 ### Added 
-FE - Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
+- feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
+### Fixed
+- fix: Reporting: list default sorting: creation date (newest first) [WEB-868]
 
 ## [3.59.1] - 2025-04-24
 ### Added
