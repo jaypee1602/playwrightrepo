@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 
 import * as fromStore from '@app/store';
 import { StoreModule } from '@ngrx/store';

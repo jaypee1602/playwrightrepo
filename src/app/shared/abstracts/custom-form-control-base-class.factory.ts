@@ -19,8 +19,7 @@ export function CustomFormControlBaseClassComponentFactory<T>(arg: FormControlBa
   @Component({
     template: '',
     providers: [{ provide: MatFormFieldControl, useExisting: CustomFormControlBaseClassComponent }],
-    host: { 'hostID': uuid() }
-
+    host: { hostID: uuid() },
   })
   abstract class CustomFormControlBaseClassComponent
     implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy

@@ -9,4 +9,4 @@ import { CategoriesTreeComponent } from './categories-tree.component';
   imports: [CommonModule, MatTreeModule, MatIconModule, MatTreeModule],
   exports: [CategoriesTreeComponent],
 })
-export class CategoriesTreeModule { }
+export class CategoriesTreeModule {}

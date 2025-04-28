@@ -20,7 +20,12 @@ describe('AppComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
-      imports: [SharedTestModule.forRoot(), AuthConfigModule, ApolloTestingModule, ToastNotificationsComponent],
+      imports: [
+        SharedTestModule.forRoot(),
+        AuthConfigModule,
+        ApolloTestingModule,
+        ToastNotificationsComponent,
+      ],
       declarations: [AppComponent],
     }).compileComponents();
   }));
