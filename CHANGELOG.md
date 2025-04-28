@@ -15,10 +15,30 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Dependency updates` for any dependency changes
 
 ## unreleased
+### Added 
+- feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
+### Fixed
+- fix: Reporting: list default sorting: creation date (newest first) [WEB-868]
+
+### Fixed
+FE - Dashboard Widgets: Change Sums to display total values from Jan 01 until the current date [WEB-1471]
+
+## [3.59.1] - 2025-04-24
 ### Added
 - feat: Workflow: Display XML-only E-Invoices [WEB-1038]
 - feat: Setup tailwind
 - feat: Add Mono Icons to TealUI
+- feat: Account Sheet: Implement missing filters for Account Sheets [WEB-1409]
+- feat: Account-Sheets: Columns have a filter component [WEB-1410]
+- feat: Account-Sheets: Implement range filter (e.g. amount) [WEB-1436]
+- feat: Account-Sheets: Implement multiselect filter [WEB-1437]
+- feat: Account-Sheets: Implement FTS [WEB-1438]
+- feat: Teal UI: Create Modal component [WEB-1441]
+- feat: Teal UI: Create Popover component [WEB-1455]
+
+## [3.58.2] - 2025-04-11
+### Fixed
+- fix: Changing tenant does not cause refresh [WEB-1463]
 
 ## [3.58.1] - 2025-04-10
 ### Fixed

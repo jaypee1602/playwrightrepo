@@ -130,7 +130,7 @@ export class SummaryDialogComponent implements AfterViewInit {
     if (this.infoUnit?.fileData?.id) {
       if (this.infoUnit?.fileData?.contentType === 'text/xml') {
         this.documentGraphqlService
-          .getXMDocument(this.infoUnit?.fileData?.id)
+          .getXMLDocument(this.infoUnit?.id)
           .pipe(untilDestroyed(this))
           .subscribe({
             next: (value) => {

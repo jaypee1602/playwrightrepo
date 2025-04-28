@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { InfoUnitService } from '@app/shared/services/local';
-import { FileData } from '@app/shared/models';
+import { InformationUnit } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DocumentGraphqlService } from '@app/shared/services/graphql';
 import { EN16931Invoice } from '@app/shared/grapql/graphql-types';
@@ -17,11 +17,11 @@ export class BookingFilePreviewComponent {
 
   protected isContentTypeXML: boolean;
 
-  @Input() set fileData(fileData: FileData) {
-    if (fileData?.contentType === 'text/xml') {
+  @Input() set informationUnit(informationUnit: InformationUnit) {
+    if (informationUnit?.fileData?.contentType === 'text/xml') {
       this.filePreviewUrl = undefined;
       this.documentGraphqlService
-        .getXMDocument(fileData?.id)
+        .getXMLDocument(informationUnit?.id)
         .pipe(untilDestroyed(this))
         .subscribe({
           next: (value) => {
@@ -35,8 +35,8 @@ export class BookingFilePreviewComponent {
     } else {
       this.isContentTypeXML = false;
       this.fileXML = undefined;
-      if (fileData?.id) {
-        this.infoUnitService.getFilePreviewUrl(fileData.id).subscribe((url) => {
+      if (informationUnit?.fileData?.id) {
+        this.infoUnitService.getFilePreviewUrl(informationUnit?.fileData?.id).subscribe((url) => {
           this.filePreviewUrl = url.fileURL;
         });
       } else {

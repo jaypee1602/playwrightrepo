@@ -4,6 +4,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CardViewModule } from '@app/shared/components/card-view/card-view.module';
 import { StructureWidgetModule } from '@app/shared/components/structure-widget/structure-widget.module';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIButtonComponent, TealUIErrorComponent, TealUISkeletonComponent } from '@teal-ui';
@@ -20,6 +21,7 @@ import { DashboardRefObjectService } from './dashboard-ref-object.service';
     CommonModule,
     SharedModule,
     TranslateModule,
+    PipesModule,
     CardViewModule,
     DashboardGeneralModule,
     DndModule,
@@ -31,8 +33,8 @@ import { DashboardRefObjectService } from './dashboard-ref-object.service';
     MatDialogModule,
     EmptyWidgetComponent,
   ],
-  declarations: [DashboardRefObjectComponent, AddWidgetDialogComponent],
-  exports: [DashboardRefObjectComponent],
+  declarations: [AddWidgetDialogComponent],
+  exports: [],
   providers: [DashboardRefObjectService, DashboardRefObjectDataService],
 })
 export class DashboardRefObjectModule {}

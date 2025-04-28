@@ -8,6 +8,9 @@ import {
   WidgetLineOptions,
 } from '../../common/line-widget/line-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
+import { LanguageService } from '@app/shared/services/local';
 
 interface SalesVolumeWidgeOptions {
   unitId: number;
@@ -52,8 +55,11 @@ const resolveData = (data: SalesVolumeWidgeResult): WidgetLineData => {
     };
   }
 
+  const _year = DateTime.local().startOf('year');
+  const year = _year.toFormat('yyyy');
+
   const chartData = data.unitWidgets.profitAndLosses.income.map((i) => i.value);
-  const labels = data.unitWidgets.profitAndLosses.income.map((i) => i.month);
+  const labels = data.unitWidgets.profitAndLosses.income.map((i) => _year.set({ month: i.month }).toJSDate());
 
   const firstLabel = data.unitWidgets.profitAndLosses.income[0].month;
 
@@ -66,10 +72,7 @@ const resolveData = (data: SalesVolumeWidgeResult): WidgetLineData => {
   if (lastMonthBefore.value === 0 && lastMonth.value < 0) growthRate = -100;
   if (isNaN(growthRate) || !isFinite(growthRate)) growthRate = 0;
 
-  // const total = chartData.reduce((curr, v) => curr + v, 0);
-  const total = chartData[chartData.length - 1];
-
-  const year = DateTime.local().startOf('year').toFormat('yyyy');
+  const total = chartData.reduce((curr, v) => curr + v, 0);
 
   return {
     total,
@@ -103,6 +106,9 @@ export class SalesVolumeWidgetFactory {
         { provide: QUERY, useValue: query },
         { provide: RESOLVE_OPTIONS, useValue: resolveOptions },
         { provide: RESOLVE_DATA, useValue: resolveData },
+        //
+        { provide: LocalizedCurrencyPipe, useValue: parent.get(LocalizedCurrencyPipe) },
+        { provide: LocalizedDatePipe, useValue: parent.get(LocalizedDatePipe) },
         // this is required to get the data from the service until the costs, profit, sales-volume api is ready
         { provide: GET_DATA, useValue: null },
       ],

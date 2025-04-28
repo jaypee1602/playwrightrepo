@@ -75,14 +75,12 @@ export class TenantsService {
 
   setTenant(tenant: WorkspaceModel, reload = true): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant.dnsName);
-    if (reload) {
-      this.router.navigate([routesList.dashboard]);
-    }
+    if (reload) this.navigateOrReload();
   }
 
   setTenantAndNavigate(tenant: string): void {
     this.storeService.persist(STORED_TENANT_KEY, tenant);
-    this.router.navigate([routesList.dashboard]);
+    this.navigateOrReload();
   }
 
   getTenant(): string {
@@ -91,5 +89,19 @@ export class TenantsService {
 
   removeTenant(): void {
     this.storeService.removePersisted(STORED_TENANT_KEY);
+  }
+
+  navigateOrReload() {
+    setTimeout(() => {
+      // if the current route is the dashboard reload the page
+      if (
+        this.router.url.startsWith(routesList.dashboard) ||
+        this.router.url.startsWith(`/${routesList.dashboard}`)
+      ) {
+        window.location.reload();
+      } else {
+        window.location.href = window.location.origin + '/' + routesList.dashboard;
+      }
+    }, 100);
   }
 }
