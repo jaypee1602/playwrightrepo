@@ -35,7 +35,7 @@ type Return = unknown;
       aria-describedby="modal-description"
     >
       <div class="tw-flex tw-flex-row tw-justify-between tw-items-center tw-mb-6">
-        <h2 id="modal-title" class="tw-text-base !tw-font-medium">{{ (options$ | async)?.title }}</h2>
+        <h2 id="modal-title" class="tw-text-base tw-mt-1 !tw-font-medium">{{ (options$ | async)?.title }}</h2>
         <tealui-button class="-tw-mr-1" color="secondary" ghost="true" (click)="onCancel()" icon="matClose" />
       </div>
       @if ((options$ | async)?.description) {
@@ -174,7 +174,8 @@ export class TealUIModalWrapperComponent implements AfterViewInit {
 
   async onSubmit() {
     if (!this.componentInstance) {
-      this.cleanup();
+      // When there is only a description, the modal should close on the primary button
+      this.onCancel();
       return;
     }
     const result = await this.componentInstance.submit();
