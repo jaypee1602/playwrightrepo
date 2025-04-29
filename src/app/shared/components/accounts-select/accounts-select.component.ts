@@ -12,7 +12,7 @@ import {
   Self,
   ViewChild,
 } from '@angular/core';
-import { Account, AccountsGroup, TaxAccountType } from '@app/shared/models';
+import { Account, AccountsGroup, NodeTypeIds, TaxAccountType } from '@app/shared/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
 import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
@@ -208,9 +208,14 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
 
     if (filteredAccounts) {
-      this.filteredOptionsSubject$.next(filteredAccounts);
+      this.filteredOptionsSubject$.next(
+        this.refObjectType === NodeTypeIds.RefPerson ? this._initAccounts : filteredAccounts,
+      );
       this.groupedAccountsSubject$.next(
-        this.accountService.groupAccounts(this.refObjectType, filteredAccounts),
+        this.accountService.groupAccounts(
+          this.refObjectType,
+          this.refObjectType === NodeTypeIds.RefPerson ? this._initAccounts : filteredAccounts,
+        ),
       );
     }
   }
