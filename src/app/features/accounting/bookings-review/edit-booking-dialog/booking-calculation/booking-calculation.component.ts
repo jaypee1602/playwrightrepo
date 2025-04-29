@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, input, Input, Output } from '@angular/core';
 import { JournalEntry, JournalEntrySourceType } from '@app/shared/models';
 import { UtilsService } from '@app/shared/services/local';
 
@@ -38,6 +38,8 @@ export class BookingCalculationComponent {
   }
 
   @Output() totalAmountDifferenceChange = new EventEmitter<number>(null);
+
+  public isMatched = input<boolean>(false);
 
   constructor(private utilsService: UtilsService) {}
 

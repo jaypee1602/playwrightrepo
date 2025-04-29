@@ -3,7 +3,6 @@
   bottom: 0;
   background-color: white;
 
-
   &-edit-info_sucess, &-edit-info_warning {
     font-size: 12px;
     color: #022624;
@@ -14,7 +13,7 @@
   &-edit-info_sucess {
     background-color: #D8E5E5;
     i {
-      float: left
+      float: left;
     }
     p {
       padding-left: 20px;
@@ -24,7 +23,7 @@
   &-edit-info_warning {
     background-color: #E5B545;
     i {
-      float: left
+      float: left;
     }
     p {
       padding-left: 20px;
