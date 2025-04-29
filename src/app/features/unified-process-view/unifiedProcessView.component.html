@@ -47,7 +47,7 @@
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-        [hidden]="!(informationUnits?.length && showGrid) && !isFiltered"
+        [hidden]="!showGrid || (!informationUnits?.length && !isFiltered)"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
         [isPaused]="true"
