@@ -14,7 +14,7 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-liabilities',
+  selector: 'do-reporting-liabilities',
   templateUrl: './reporting-liabilities.component.html',
   styleUrls: ['./reporting-liabilities.component.scss'],
   standalone: true,

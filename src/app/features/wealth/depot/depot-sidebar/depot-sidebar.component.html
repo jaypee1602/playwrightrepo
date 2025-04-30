@@ -72,7 +72,12 @@
 
   <ul class="depot-list">
     @for (securities of securities(); track securities.id) {
-      <li (click)="selectSecurity.emit(securities)">
+      <li
+        role="button"
+        tabindex="0"
+        (click)="selectSecurity.emit(securities)"
+        (keydown.enter)="selectSecurity.emit(securities)"
+      >
         <div class="li-wrapper hover-effect" [ngClass]="{ selected: selectedSecurity() === securities }">
           <div>
             <span class="depot-name">{{ securities.name | truncate: 40 }}</span>

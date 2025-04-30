@@ -9,6 +9,7 @@ import { UserService } from '@app/shared/services/local/user.service';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { CommentDialogComponent } from './comment-dialog.component';
+import { TealUIButtonComponent } from '@teal-ui';
 
 const dialogData = {
   comments$: of([]),
@@ -34,6 +35,7 @@ describe('CommentDialogComponent', () => {
         BrowserAnimationsModule,
         SharedTestModule.forRoot(),
         TranslateModule.forRoot(),
+        TealUIButtonComponent,
       ],
       providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }, UserService],
     }).compileComponents();

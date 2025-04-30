@@ -14,7 +14,7 @@ import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detect
   selector: 'do-partner-fields-container',
   templateUrl: './partner-fields.container.html',
 })
-export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> implements OnDestroy {
+export class PartnerFieldsContainerComponent extends FormChangeDetectorBase<Partner> implements OnDestroy {
   isNameExist = false;
   isNewPartner = true;
 

@@ -60,7 +60,7 @@ enum STEPS {
 }
 @UntilDestroy()
 @Component({
-  selector: 'app-speed-flow-steps',
+  selector: 'do-speed-flow-steps',
   templateUrl: './speed-flow-steps.component.html',
   styleUrls: ['./speed-flow-steps.component.scss'],
   standalone: true,

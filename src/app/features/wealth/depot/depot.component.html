@@ -7,11 +7,23 @@
         </div>
         <!-- TABS-->
         <ul class="nav-bar">
-          <li [ngClass]="{ active: activeTab === undefined }" (click)="changeTab()">
+          <li
+            [ngClass]="{ active: activeTab === undefined }"
+            tabindex="0"
+            role="button"
+            (click)="changeTab()"
+            (keydown.enter)="changeTab()"
+          >
             <span translate>views.depot.generalTab</span>
           </li>
           @for (depot of depots(); track depot.id) {
-            <li (click)="changeTab(depot.id)" [ngClass]="{ active: activeTab === depot.id }">
+            <li
+              [ngClass]="{ active: activeTab === depot.id }"
+              tabindex="0"
+              role="button"
+              (click)="changeTab(depot.id)"
+              (keydown.enter)="changeTab(depot.id)"
+            >
               <span>{{ depot.aliasName || depot.name }}</span>
             </li>
           }

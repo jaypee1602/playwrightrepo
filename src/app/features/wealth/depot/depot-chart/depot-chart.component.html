@@ -10,7 +10,13 @@
 </div>
 <ul class="chart-filter">
   @for (time of period; track time.value) {
-    <li [ngClass]="{ active: activePeriod === time.value }" (click)="setActivePeriod(time.value)">
+    <li
+      [ngClass]="{ active: activePeriod === time.value }"
+      role="button"
+      tabindex="0"
+      (click)="setActivePeriod(time.value)"
+      (keydown.enter)="setActivePeriod(time.value)"
+    >
       {{ time.label }}
     </li>
   }

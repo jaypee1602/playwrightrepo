@@ -11,6 +11,7 @@ export class LocalizedCurrencyPipe implements PipeTransform {
   transform(
     value: number,
     paramCurrencyCode?: string,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     display: 'code' | 'symbol' | 'symbol-narrow' | string | boolean = 'symbol',
     digitsInfo = '0.2-2',
     paramLocale?: string,

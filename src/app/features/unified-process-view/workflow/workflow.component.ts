@@ -47,8 +47,8 @@ import Debounce from 'debounce-decorator';
 import { Store } from '@ngrx/store';
 import { Observable, of } from 'rxjs';
 import { InfoUnitsActions } from '@app/store/entities/infoUnits';
-import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
-import { PartnersSelectContainer } from '@app/shared/components/partners-select/partners-select.container';
+import { PartnerFieldsContainerComponent } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+import { PartnersSelectContainerComponent } from '@app/shared/components/partners-select/partners-select.container';
 import { DetailsRegistrationDatesComponent } from '@app/shared/components/forms';
 import { FormArray, FormGroup } from '@angular/forms';
 import { PaymentInstanceFacadeService } from '@app/shared/services/facade';
@@ -190,9 +190,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
 
   @ViewChild('preAscertainedForm') preAscertainedForm: PreAscertainedFormComponent;
 
-  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainer;
+  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainerComponent;
 
-  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainerComponent;
 
   @ViewChild('detailsRegistrationDates') detailsRegistrationDates: DetailsRegistrationDatesComponent;
 

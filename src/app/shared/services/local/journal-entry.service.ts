@@ -39,7 +39,7 @@ export class JournalEntryService {
     });
   }
 
-  getJournalEntryById(journalEntryId: number): Observable<JournalEntry> {
+  getJournalEntryById(): Observable<JournalEntry> {
     throw Error('Not implemented');
   }
 

@@ -1,7 +1,7 @@
 import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
 import { DateTime } from 'luxon';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   LineWidgetComponent,
   WidgetLineData,
@@ -11,8 +11,21 @@ import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '.
 import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
 import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 
-type ProfitWidgeOptions = Record<string, any>;
-type ProfitWidgeResult = Record<string, any>;
+interface ProfitWidgeOptions {
+  unitId: number;
+}
+
+interface ProfitWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    profitAndLosses: {
+      profit: {
+        month: number;
+        value: number;
+      }[];
+    };
+  };
+}
 
 const query: TypedDocumentNode<ProfitWidgeResult, ProfitWidgeOptions> = gql`
   query unitWidgets($unitId: ID!) {
@@ -32,7 +45,7 @@ const resolveOptions = (options: WidgetLineOptions): GetWidgetDataVariables => {
   return options;
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetLineData => {
+const resolveData = (data: ProfitWidgeResult): WidgetLineData => {
   if (!data) {
     return {
       total: 0,

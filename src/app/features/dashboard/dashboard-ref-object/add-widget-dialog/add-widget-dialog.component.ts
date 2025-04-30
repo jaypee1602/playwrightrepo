@@ -1,4 +1,4 @@
-import { Component, inject, model, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { DashboardWidgetType } from '../dashboard-ref-object.interface';
 
@@ -7,20 +7,8 @@ interface DialogData {
   used: string[];
 }
 
-// const TypeImageMap: { [key: string]: string } = {
-//   [DashboardWidgetType.ASSETS]: 'assets',
-//   [DashboardWidgetType.BANK_ACCOUNTS_OVERVIEW]: 'bank-accounts-overview',
-//   [DashboardWidgetType.COSTS]: 'costs',
-//   [DashboardWidgetType.CREDITORS]: 'creditorsWidget',
-//   [DashboardWidgetType.DEBTORS]: 'debtorsWidget',
-//   [DashboardWidgetType.FINANCIAL_ASSETS]: 'financial-assets',
-//   [DashboardWidgetType.PROFIT]: 'profit',
-//   [DashboardWidgetType.SALES_VOLUME]: 'sales-volume',
-//   [DashboardWidgetType.WHAT_HAVE_I_EARNED]: 'what-have-i-earned',
-// }
-
 @Component({
-  selector: 'dashboard-ref-object-add-widget-dialog',
+  selector: 'do-dashboard-ref-object-add-widget-dialog',
   templateUrl: 'add-widget-dialog.component.html',
   styleUrls: ['add-widget-dialog.component.scss'],
 })

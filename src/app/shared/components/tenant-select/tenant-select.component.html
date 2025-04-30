@@ -16,7 +16,14 @@
   </span>
   <mat-menu #settings="matMenu" class="styled-mat-menu">
     <ng-container *ngFor="let tenant of tenants">
-      <a mat-menu-item (click)="onSelectTenant(tenant)" [ngClass]="{ active: selectedTenant === tenant }">
+      <a
+        mat-menu-item
+        role="link"
+        tabindex="0"
+        (click)="onSelectTenant(tenant)"
+        (keydown.enter)="onSelectTenant(tenant)"
+        [ngClass]="{ active: selectedTenant === tenant }"
+      >
         {{ tenant.displayName }}
       </a>
     </ng-container>
@@ -27,7 +34,14 @@
   <mat-expansion-panel-header>{{ selectedTenant.displayName }}</mat-expansion-panel-header>
   <mat-nav-list>
     <ng-container *ngFor="let tenant of tenants">
-      <a mat-list-item (click)="onSelectTenant(tenant)" [ngClass]="{ active: selectedTenant === tenant }">
+      <a
+        mat-list-item
+        role="link"
+        tabindex="0"
+        (click)="onSelectTenant(tenant)"
+        (keydown.enter)="onSelectTenant(tenant)"
+        [ngClass]="{ active: selectedTenant === tenant }"
+      >
         {{ tenant.displayName }}
       </a>
     </ng-container>

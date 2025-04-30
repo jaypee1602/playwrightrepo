@@ -8,7 +8,7 @@
       </h4>
     </div>
     <div class="column-body has-table no-hidden">
-      <mat-tab-group class="styled-tabs" *ngIf="!(isLoadingPartners$ | async)">
+      <mat-tab-group class="styled-tabs" *ngIf="(isLoadingPartners$ | async) === false">
         <mat-tab label="{{ 'labels.all' | translate }}">
           <do-partners-grid
             class="table-component"
@@ -40,7 +40,8 @@
           </do-partners-grid>
         </mat-tab>
       </mat-tab-group>
-      <mat-spinner *ngIf="isLoadingPartners$ | async" [diameter]="40" class="centered-spinner"> </mat-spinner>
+      <mat-spinner *ngIf="(isLoadingPartners$ | async) === true" [diameter]="40" class="centered-spinner">
+      </mat-spinner>
     </div>
   </div>
 

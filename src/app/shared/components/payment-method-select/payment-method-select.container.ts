@@ -14,7 +14,7 @@ import { PaymentMethodSelectComponent } from './payment-method-select.component'
   selector: 'do-payment-method-select-container',
   templateUrl: './payment-method-select.container.html',
 })
-export class PaymentMethodSelectContainer {
+export class PaymentMethodSelectContainerComponent {
   _formGroup: FormGroup;
 
   paymentAccounts$: Observable<[BankAccount[], CashBook[]] | BankAccount[] | CashBook[]>;

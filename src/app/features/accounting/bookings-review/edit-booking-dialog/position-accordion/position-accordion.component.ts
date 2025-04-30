@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { TAX_TYPES } from '@app/shared/constants';
 import {
   CostCenter,
   EditBookingDialogData,

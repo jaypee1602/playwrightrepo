@@ -18,7 +18,7 @@ import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting',
+  selector: 'do-reporting',
   templateUrl: './reporting.component.html',
   styleUrls: ['./reporting.component.scss'],
   standalone: true,

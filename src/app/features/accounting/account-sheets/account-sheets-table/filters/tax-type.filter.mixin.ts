@@ -1,11 +1,11 @@
-import { TAX_ACCOUNT_GROUP_ID_TO_LABEL } from '@app/shared/constants';
-import { TaxAccountType } from '@app/shared/models';
+import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { TranslateService } from '@ngx-translate/core';
 import { SelectFilterMenuConfig } from '@teal-ui';
-import { CanUseQueryParameter } from './can-query-parameter.mixin';
-import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { AccountSheetParams } from '../../account-sheets.interface';
 import { defaultParams } from '../../default-parameters';
+import { CanUseQueryParameter } from './can-query-parameter.mixin';
+
+type F = Pick<AccountSheetParams, 'taxType'>;
 
 const options = {
   NONE: 'keine',
@@ -18,10 +18,7 @@ const options = {
   IG7: 'IG Erw 7%',
 };
 
-export const TaxTypeFilterConfig = (
-  translate: TranslateService,
-  queryParameter: QueryParameterService<AccountSheetParams>,
-) =>
+export const TaxTypeFilterConfig = (translate: TranslateService, queryParameter: QueryParameterService<F>) =>
   new SelectFilterMenuConfig({
     resetLabel: translate.instant('views.accountSheets.reset'),
     submitLabel: translate.instant('views.accountSheets.submit'),
@@ -33,7 +30,7 @@ export const TaxTypeFilterConfig = (
     },
   });
 
-export class TaxTypeFilter<T> extends CanUseQueryParameter<T> {
+export class TaxTypeFilter extends CanUseQueryParameter<F> {
   get taxType() {
     return this.queryParameter.getParam('taxType');
   }

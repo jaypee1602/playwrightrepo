@@ -188,8 +188,7 @@ export class FinancialAssetsComponent implements OnInit {
     this.getAllFinancialAssets()
       .valueChanges.pipe(
         untilDestroyed(this),
-        catchError((error) => {
-          console.error(error);
+        catchError(() => {
           this.isLoadingFinancialAssets.set(false);
           return of({ data: { financialAssets: { edges: [] } } });
         }),

@@ -49,7 +49,7 @@ export class MonthTabsComponent {
 
   @Output() public selectDateTab = new EventEmitter<{ date: string }>();
 
-  public onTabChange(tabIndex: number, paymentInstances?: PaymentInstance[]): void {
+  public onTabChange(tabIndex: number): void {
     this.selectDateTab.emit({ date: this.dates[tabIndex] });
   }
 

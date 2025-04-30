@@ -10,11 +10,11 @@ import { ForwardDialogComponent } from './forward-dialog/forward-dialog.componen
 
 @UntilDestroy()
 @Component({
-  selector: 'do-infoUnit-forward-container',
+  selector: 'do-info-unit-forward-container',
   templateUrl: './info-unit-forward.container.html',
   styleUrls: ['./info-unit-forward.container.scss'],
 })
-export class InfoUnitForwardContainer {
+export class InfoUnitForwardContainerComponent {
   @Input() infoUnit: InformationUnit;
 
   constructor(

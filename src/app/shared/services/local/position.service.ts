@@ -195,19 +195,12 @@ export class PositionService {
     }
   }
 
-  private createPreliminaryVatReturnDateGroup(position: any): FormGroup {
-    return this.formBuilder.group({
-      year: [position?.preliminaryVatReturnDate?.year || null],
-      month: [position?.preliminaryVatReturnDate?.month || null],
-    });
-  }
-
-  private createFormControl(value: any, defaultValue: any): any {
+  private createFormControl<T>(value: T, defaultValue: T): T[] {
     return [value ?? defaultValue];
   }
 
   public createFormGroup(
-    position?: any,
+    position?: any, // eslint-disable-line @typescript-eslint/no-explicit-any
     isManualBooking = false,
     taxGroupType?: TaxAccountGroupType,
   ): FormGroup {

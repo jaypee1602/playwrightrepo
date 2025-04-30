@@ -5,10 +5,9 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { AccountSheetParams } from '../../account-sheets.interface';
 import { defaultParams } from '../../default-parameters';
 
-export const AmountFilterConfig = (
-  translate: TranslateService,
-  queryParameter: QueryParameterService<AccountSheetParams>,
-) =>
+type F = Pick<AccountSheetParams, 'minAmount' | 'maxAmount'>;
+
+export const AmountFilterConfig = (translate: TranslateService, queryParameter: QueryParameterService<F>) =>
   new NumberFilterMenuConfig({
     resetLabel: translate.instant('views.accountSheets.reset'),
     submitLabel: translate.instant('views.accountSheets.submit'),
@@ -25,7 +24,7 @@ export const AmountFilterConfig = (
     },
   });
 
-export class AmountFilter<T> extends CanUseQueryParameter<T> {
+export class AmountFilter extends CanUseQueryParameter<F> {
   get amount() {
     return [this.queryParameter.getParam('minAmount'), this.queryParameter.getParam('maxAmount')];
   }

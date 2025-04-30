@@ -42,14 +42,14 @@ export type AccountSheetParams = {
   invoiceName?: string | null;
 } & PageChangedEvent;
 
-export type AccountSheetSummeryParams = Pick<
+export type AccountSheetSummaryParams = Pick<
   AccountSheetParams,
   'unitId' | 'accountNumber' | 'orderBy' | 'year' | 'month'
 > & {
   journalEntryPositionIds: string[];
 };
 
-export interface AccountSheetSummery {
+export interface AccountSheetSummary {
   openingBalance: number;
   total: number;
   credit: number;

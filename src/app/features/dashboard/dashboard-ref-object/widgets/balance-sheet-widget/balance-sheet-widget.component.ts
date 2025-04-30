@@ -1,6 +1,7 @@
-import { inject, Injector } from '@angular/core';
+import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { DateTime } from 'luxon';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   ListWidgetComponent,
   WidgetDataListItem,
@@ -9,14 +10,24 @@ import {
 } from '../../common/list-widget/list-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
 import { BalanceSheetWidgetData } from './balance-sheet-widget.interface';
-import { UtilsService } from '@app/shared/services/local';
-import { TranslateService } from '@ngx-translate/core';
-import { DateTime } from 'luxon';
-import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
-import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 
-type BalanceSheetWidgeOptions = Record<string, any>;
-type BalanceSheetWidgeResult = Record<string, any>;
+interface BalanceSheetWidgeOptions {
+  unitId: number;
+}
+
+interface BalanceSheetWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    balanceSheet: {
+      netWorth: number;
+      fixedAssets: number;
+      receivables: number;
+      cashAndBankBalance: number;
+      longTermLiabilities: number;
+      shortTermLiabilities: number;
+    };
+  };
+}
 
 const query: TypedDocumentNode<BalanceSheetWidgeResult, BalanceSheetWidgeOptions> = gql`
   query unitWidgets($unitId: ID!) {
@@ -40,7 +51,7 @@ const resolveOptions = (options: WidgetListOptions): GetWidgetDataVariables => {
   };
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetListData => {
+const resolveData = (data: BalanceSheetWidgeResult): WidgetListData => {
   const balancesheetSheet: BalanceSheetWidgetData = data.unitWidgets.balanceSheet;
 
   const total = balancesheetSheet.netWorth;

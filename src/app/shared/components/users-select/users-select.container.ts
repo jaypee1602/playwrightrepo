@@ -8,7 +8,7 @@ import { MatFormFieldAppearance } from '@angular/material/form-field';
   selector: 'do-users-select-container',
   templateUrl: './users-select.container.html',
 })
-export class UsersSelectContainer {
+export class UsersSelectContainerComponent {
   users$: Observable<User[]>;
 
   isLoading$: Observable<boolean>;

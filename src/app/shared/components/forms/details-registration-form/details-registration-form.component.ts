@@ -256,7 +256,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
 
   private initializeTaxTypeSubject(): void {
     const existingCanUseVAT = this.canUseVATSubject.getValue();
-    const taxTypes = this.formPositions.controls.map((control, index) => {
+    const taxTypes = this.formPositions.controls.map((control) => {
       const taxRate = control.get('taxBookingAccountId')?.value ?? this.noneTaxAccountType;
       const vatType = control.get('vatType')?.value;
       return { taxRate, vatType: vatType || null };
@@ -490,7 +490,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnChanges {
       });
   }
 
-  public handleVatReturnDateChange(value: { year: string; month: string }, i: number, manual = false): void {
+  public handleVatReturnDateChange(value: { year: string; month: string }, i: number): void {
     const patchObj = this.checkTaxQuotaApplicabilityForPosition(value);
     this.taxQuotaApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
     this.taxQuotaPercentageArray[i] = patchObj.taxQuotaPercentage;

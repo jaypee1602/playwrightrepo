@@ -138,8 +138,11 @@ export class SharedTestModule {
           provide: MissingTranslationHandler,
           useValue: MissingTranslationHandler,
         },
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
         { provide: USE_DEFAULT_LANG, useValue: () => {} },
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
         { provide: USE_STORE, useValue: () => {} },
+        // eslint-disable-next-line @typescript-eslint/no-empty-function
         { provide: USE_EXTEND, useValue: () => {} },
         { provide: DEFAULT_LANGUAGE, useValue: () => 'de' },
         { provide: APP_BASE_HREF, useValue: '/' },

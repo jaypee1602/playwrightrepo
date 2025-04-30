@@ -31,7 +31,10 @@
             *ngFor="let user of users"
             class="user-item"
             [ngClass]="{ selected: user.id === selectedUserId }"
+            role="button"
+            tabindex="0"
             (click)="selectUser(user.id)"
+            (keydown.enter)="selectUser(user.id)"
           >
             <div class="item-info">
               <div class="user-initials" [avatar]="user.email">

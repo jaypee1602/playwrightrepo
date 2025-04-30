@@ -8,6 +8,7 @@ import { AppComponent } from './app.component';
 import { AuthConfigModule } from './auth/auth.module';
 import { WINDOW_PROVIDERS } from './shared/services/local/window.service';
 import { FinApiService } from './shared/services/local';
+import { ToastNotificationsComponent } from '@teal-ui';
 
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
@@ -19,7 +20,12 @@ describe('AppComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
-      imports: [SharedTestModule.forRoot(), AuthConfigModule, ApolloTestingModule],
+      imports: [
+        SharedTestModule.forRoot(),
+        AuthConfigModule,
+        ApolloTestingModule,
+        ToastNotificationsComponent,
+      ],
       declarations: [AppComponent],
     }).compileComponents();
   }));

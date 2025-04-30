@@ -8,7 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-report-name',
+  selector: 'do-reporting-report-name',
   templateUrl: './reporting-report-name.component.html',
   styleUrls: ['./reporting-report-name.component.scss'],
   standalone: true,

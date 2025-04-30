@@ -3,30 +3,25 @@ import { JournalEntry } from '@app/shared/models';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import {
-  AccountingSheetHeadDateType,
   AccountSheetParams,
-  AccountSheetSummeryParams,
+  AccountSheetSummaryParams,
   JournalEntryOrderBy,
   MonthsParams,
   YearsParams,
 } from './account-sheets.interface';
 import {
-  AccountingSheetHeadInput,
   accountsQuery,
   dataQuery,
-  DataQueryInput,
   DateType,
   DistinctDateField,
-  DistinctDateInputMonths,
-  DistinctDateInputYears,
   journalEntryQuery,
   JournalEntryStatus,
   monthsQuery,
-  summeryQuery,
+  summaryQuery,
   yearsQuery,
 } from './account-sheets.queries';
 
-const DateTypeMapSummery: Partial<Record<JournalEntryOrderBy, DateType>> = {
+const DateTypeMapSummary: Partial<Record<JournalEntryOrderBy, DateType>> = {
   [JournalEntryOrderBy['USTVA_DATE']]: DateType.USTVA_DATE,
   [JournalEntryOrderBy['SERVICE_DATE']]: DateType.SERVICE_DATE,
   [JournalEntryOrderBy['INVOICE_DATE']]: DateType.INVOICE_DATE,
@@ -59,7 +54,7 @@ export class AccountSheetsService {
    * @param unitId {number} The ID of the unit to which the accounts should belong.
    * @returns
    */
-  fetchAccounts(unitId: number): Observable<any> {
+  fetchAccounts(unitId: number) {
     return this.apollo
       .query({
         query: accountsQuery,
@@ -94,9 +89,9 @@ export class AccountSheetsService {
    * @param params {YearsParams}
    * @returns
    */
-  fetchYears(params: YearsParams): Observable<any> {
+  fetchYears(params: YearsParams) {
     return this.apollo
-      .query<any, DistinctDateInputYears>({
+      .query({
         query: yearsQuery,
         fetchPolicy: 'no-cache',
         variables: {
@@ -135,9 +130,9 @@ export class AccountSheetsService {
    * @param params {YearsParams}
    * @returns
    */
-  fetchMonths(params: MonthsParams): Observable<any> {
+  fetchMonths(params: MonthsParams) {
     return this.apollo
-      .query<any, DistinctDateInputMonths>({
+      .query({
         query: monthsQuery,
         fetchPolicy: 'no-cache',
         variables: {
@@ -177,9 +172,9 @@ export class AccountSheetsService {
    * @param params {AccountSheetParams}
    * @returns
    */
-  fetchData(params: AccountSheetParams): Observable<any> {
+  fetchData(params: AccountSheetParams) {
     return this.apollo
-      .query<any, DataQueryInput>({
+      .query({
         query: dataQuery,
         fetchPolicy: 'no-cache',
         variables: {
@@ -236,19 +231,19 @@ export class AccountSheetsService {
 
   /**
    * Loads the summary of transactions for an account of a unit in a month
-   * @param params {AccountSheetSummeryParams}
+   * @param params {AccountSheetSummaryParams}
    * @returns
    */
-  fetchSummery(params: AccountSheetSummeryParams): Observable<any> {
+  fetchSummary(params: AccountSheetSummaryParams) {
     return this.apollo
-      .query<any, AccountingSheetHeadInput>({
-        query: summeryQuery,
+      .query({
+        query: summaryQuery,
         fetchPolicy: 'no-cache',
         variables: {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: DateTypeMapSummery[params.orderBy],
+            dateType: DateTypeMapSummary[params.orderBy],
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

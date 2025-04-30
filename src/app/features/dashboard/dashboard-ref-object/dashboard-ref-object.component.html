@@ -1,16 +1,16 @@
-<mat-spinner [diameter]="40" *ngIf="loading$ | async" class="centered-spinner"></mat-spinner>
+<mat-spinner [diameter]="40" *ngIf="(loading$ | async) === true" class="centered-spinner"></mat-spinner>
 
-<ng-container *ngIf="!(loading$ | async) && (hasError$ | async)">
+<ng-container *ngIf="(loading$ | async) === false && (hasError$ | async) === true">
   <tealui-error [message]="'views.dashBoard.error' | translate"></tealui-error>
 </ng-container>
 
-<ng-container *ngIf="!(loading$ | async) && !(hasError$ | async)">
+<ng-container *ngIf="(loading$ | async) === false && (hasError$ | async) === false">
   <ng-container *ngIf="widgets$ | async as widgets">
     <div
       class="dashboard-ref-object-grid dropzone"
       dndDropzone
       [dndHorizontal]="true"
-      [dndDisableIf]="!(editing$ | async)"
+      [dndDisableIf]="(editing$ | async) === false"
       dndEffectAllowed="copyMove"
       (dndDrop)="onDrop($event, widgets)"
     >
@@ -21,7 +21,7 @@
           [id]="widget.dnd.type"
           dndEffectAllowed="move"
           [dndDraggable]="widget.dnd"
-          [dndDisableDragIf]="!(editing$ | async)"
+          [dndDisableDragIf]="(editing$ | async) === false"
           (dndCopied)="onDragged(widget.dnd)"
           (dndLinked)="onDragged(widget.dnd)"
           (dndMoved)="onDragged(widget.dnd)"
@@ -29,7 +29,7 @@
         >
           <do-card-view [title]="widget.config.title | translate" [newWidget]="true">
             <tealui-button
-              *ngIf="widget.config.editable && (editing$ | async)"
+              *ngIf="widget.config.editable && (editing$ | async) === true"
               class="remove-widget-button"
               color="danger"
               ghost="true"
@@ -62,7 +62,7 @@
         </div>
       </ng-container>
 
-      <do-empty-widget *ngIf="canAdd$ | async" />
+      <do-empty-widget *ngIf="(canAdd$ | async) === true" />
     </div>
   </ng-container>
 </ng-container>

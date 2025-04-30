@@ -1,17 +1,25 @@
 import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   BoxesWidgetComponent,
   WidgetBoxesData,
   WidgetBoxesOptions,
+  WidgetDataBoxesItem,
 } from '../../common/boxes-widget/boxes-widget.component';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
 import { BankAccountsOverviewWidgetData } from './bank-accounts-overview-widget.interface';
-import { WidgetDataBoxesItem } from '../../common/boxes-widget/boxes-widget.component';
 
-type BankAccountsOverviewWidgeOptions = Record<string, any>;
-type BankAccountsOverviewWidgeResult = Record<string, any>;
+interface BankAccountsOverviewWidgeOptions {
+  unitId: number;
+}
+
+interface BankAccountsOverviewWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    bankAccounts: BankAccountsOverviewWidgetData;
+  };
+}
 
 const query: TypedDocumentNode<BankAccountsOverviewWidgeResult, BankAccountsOverviewWidgeOptions> = gql`
   query unitWidgets($unitId: ID!) {
@@ -35,7 +43,7 @@ const resolveOptions = (options: WidgetBoxesOptions): GetWidgetDataVariables => 
   return options;
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetBoxesData => {
+const resolveData = (data: BankAccountsOverviewWidgeResult): WidgetBoxesData => {
   const { bankAccounts, total }: BankAccountsOverviewWidgetData = data.unitWidgets.bankAccounts;
 
   const items: WidgetDataBoxesItem[] = bankAccounts.map((item) => {

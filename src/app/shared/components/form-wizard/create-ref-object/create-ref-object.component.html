@@ -3,19 +3,34 @@
     <h3 class="title" translate>wizard.step1.header</h3>
     <p class="description" translate>wizard.step1.description</p>
     <ul>
-      <li (click)="selectForm(refObjectType.RefPerson)">
+      <li
+        role="button"
+        tabindex="0"
+        (click)="selectForm(refObjectType.RefPerson)"
+        (keydown.enter)="selectForm(refObjectType.RefPerson)"
+      >
         <div class="wizard-button" [ngClass]="{ selected: selectedType === refObjectType.RefPerson }">
           <i class="mi-user"></i>
           <h3 translate>views.refObject.person</h3>
         </div>
       </li>
-      <li (click)="selectForm(refObjectType.RefEnterprise)">
+      <li
+        role="button"
+        tabindex="0"
+        (click)="selectForm(refObjectType.RefEnterprise)"
+        (keydown.enter)="selectForm(refObjectType.RefEnterprise)"
+      >
         <div class="wizard-button" [ngClass]="{ selected: selectedType === refObjectType.RefEnterprise }">
           <i class="icon-company"></i>
           <h3 translate>views.refObject.enterprise</h3>
         </div>
       </li>
-      <li (click)="selectForm(refObjectType.RefEstate)">
+      <li
+        role="button"
+        tabindex="0"
+        (click)="selectForm(refObjectType.RefEstate)"
+        (keydown.enter)="selectForm(refObjectType.RefEstate)"
+      >
         <div class="wizard-button" [ngClass]="{ selected: selectedType === refObjectType.RefEstate }">
           <i class="mi-home"></i>
           <h3 translate>views.refObject.estate</h3>

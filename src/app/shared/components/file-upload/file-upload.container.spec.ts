@@ -4,11 +4,11 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { HttpClientModule } from '@angular/common/http';
-import { FileUploadContainer } from './file-upload.container';
+import { FileUploadContainerComponent } from './file-upload.container';
 
-describe('FileUploadContainer', () => {
+describe('FileUploadContainerComponent', () => {
   const createComponent = createComponentFactory({
-    component: FileUploadContainer,
+    component: FileUploadContainerComponent,
     imports: [
       SharedTestModule.forRoot(),
       MatDialogModule,
@@ -19,7 +19,7 @@ describe('FileUploadContainer', () => {
     ],
   });
 
-  let spectator: Spectator<FileUploadContainer>;
+  let spectator: Spectator<FileUploadContainerComponent>;
 
   beforeEach(() => {
     spectator = createComponent();

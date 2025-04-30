@@ -2,7 +2,7 @@ import { Component, Inject, ViewChild } from '@angular/core';
 import { Partner } from '@app/shared/models';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PartnerService } from '@app/shared/services/local';
-import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+import { PartnerFieldsContainerComponent } from '@app/shared/components/forms/partner-fields/partner-fields.container';
 import { FormGroup } from '@angular/forms';
 
 @Component({
@@ -11,7 +11,7 @@ import { FormGroup } from '@angular/forms';
   styleUrls: ['./partner-iban-modal.component.scss'],
 })
 export class PartnerIbanModalComponent {
-  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainerComponent;
 
   constructor(
     private partnerService: PartnerService,

@@ -1,4 +1,7 @@
-export function applyMixins(targetClass: any, baseClasses: any[]) {
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Class<T = any> = new (...args: any[]) => T;
+
+export function applyMixins(targetClass: Class, baseClasses: any[]) {
   baseClasses.forEach((baseClass) => {
     Object.getOwnPropertyNames(baseClass.prototype).forEach((name) => {
       if (name !== 'constructor') {
@@ -11,3 +14,5 @@ export function applyMixins(targetClass: any, baseClasses: any[]) {
     });
   });
 }
+
+/* eslint-enable @typescript-eslint/no-explicit-any */

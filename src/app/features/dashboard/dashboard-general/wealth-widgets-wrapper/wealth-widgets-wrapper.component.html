@@ -15,7 +15,7 @@
     [ngClass]="{ wiggle: isEditMode | async }"
     dndEffectAllowed="move"
     [dndDraggable]="wealthWidget"
-    [dndDisableDragIf]="!(isEditMode | async)"
+    [dndDisableDragIf]="(isEditMode | async) === false"
     (dndCopied)="onDragged(wealthWidget)"
     (dndLinked)="onDragged(wealthWidget)"
     (dndMoved)="onDragged(wealthWidget)"

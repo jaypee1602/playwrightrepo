@@ -77,7 +77,7 @@ export class JournalEntriesEffects {
           ? this.utilsService.saveZipFile(blob, name)
           : this.utilsService.saveStringAsFile(csv, name);
         return obs.pipe(
-          map((data) => JournalEntriesActions.SaveExportContainerCsvSuccess()),
+          map(() => JournalEntriesActions.SaveExportContainerCsvSuccess()),
           catchError((error) => of(JournalEntriesActions.SaveExportContainerCsvFail({ error }))),
         );
       }),
@@ -150,22 +150,20 @@ export class JournalEntriesEffects {
   JournalEntriesLoadPaginated$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoadPaginated),
-      mergeMap(
-        ({ infoUnitId, refObjectId, page, size, date, dateType, clearGroup, statuses, sourceType }) => {
-          return this.journalEntriesApiService
-            .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses, sourceType)
-            .pipe(
-              map(({ journalEntries, pageable }) => {
-                return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
-                  journalEntries,
-                  pageable,
-                  date,
-                });
-              }),
-              catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
-            );
-        },
-      ),
+      mergeMap(({ refObjectId, page, size, date, dateType, statuses, sourceType }) => {
+        return this.journalEntriesApiService
+          .getJournalEntriesByRefObjectId(refObjectId, page, size, date, dateType, statuses, sourceType)
+          .pipe(
+            map(({ journalEntries, pageable }) => {
+              return JournalEntriesActions.JournalEntriesLoadPaginatedSuccess({
+                journalEntries,
+                pageable,
+                date,
+              });
+            }),
+            catchError((error) => of(JournalEntriesActions.JournalEntriesLoadPaginatedFail({ error }))),
+          );
+      }),
     ),
   );
 

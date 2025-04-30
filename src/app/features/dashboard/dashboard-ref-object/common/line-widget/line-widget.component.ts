@@ -1,5 +1,5 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DEPOT_CHART_OPTIONS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
@@ -225,7 +225,7 @@ export class LineWidgetComponent implements OnInit {
             errors,
           };
         }),
-        catchError((error) => {
+        catchError(() => {
           return of({
             hasError: true,
             loading: false,

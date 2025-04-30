@@ -7,14 +7,14 @@ import { catchError, shareReplay, tap } from 'rxjs/operators';
 
 import { NgxImageCompressService } from 'ngx-image-compress';
 
-import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { ActivatedRoute, Router } from '@angular/router';
-import { routesList } from '@app/shared/constants';
 import { AuthService } from '@app/auth/services/auth.service';
+import { routesList } from '@app/shared/constants';
+import { SPEED_FLOW } from '@app/shared/constants/store.constants';
 import { MINIMUM_PAGE_SIZE } from '@app/shared/grapql/graphql-types';
+import { InfoUnitFacadeService } from '@app/shared/services/facade';
 import { NotificationService } from '@app/shared/services/local/notification.service';
 import { TranslateService } from '@ngx-translate/core';
-import { SPEED_FLOW } from '@app/shared/constants/store.constants';
 import { InfoUnitCreate, InfoUnitStatusString, UploadFileData } from '../../models';
 import { LocalStoreService } from './local-store.service';
 
@@ -75,7 +75,7 @@ export class UploadService {
     const { files, infoUnitCreateDTO, speedFlow } = data;
     const filesArray = [...files];
     const filesLength = filesArray.length;
-    return filesArray.map((file, index) =>
+    return filesArray.map((file) =>
       this.uploadFile({ file, infoUnitCreateDTO }).pipe(
         catchError((error) => {
           uploadFailed = true;

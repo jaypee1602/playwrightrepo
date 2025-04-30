@@ -9,7 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-stepper-progressbar',
+  selector: 'do-reporting-stepper-progressbar',
   templateUrl: './reporting-stepper-progressbar.component.html',
   styleUrls: ['./reporting-stepper-progressbar.component.scss'],
   standalone: true,
@@ -55,7 +55,7 @@ export class ReportingStepperProgressbarComponent extends CdkStepper {
     }
   }
 
-  public previousStep(step: number): void {
+  public previousStep(): void {
     this.previous();
   }
 

@@ -109,7 +109,7 @@ export class MatchedComponent implements OnInit {
       .subscribe((result) => {
         if (result) {
           this.matchingFacadeService
-            .deleteMatching(id, this.matchingMediatorService.selectedRefObject?.id)
+            .deleteMatching(id)
             .pipe(
               map(() => {
                 this.matchings = this.matchings.filter((item) => item.id !== id.toString());
@@ -153,7 +153,7 @@ export class MatchedComponent implements OnInit {
         filter((refObject: SelectedRefObject) => !!refObject?.nodeType),
         untilDestroyed(this),
       )
-      .subscribe(({ id, selectedbankAccountIds }) => {
+      .subscribe(({ id }) => {
         this.matchingGraphqlService.getMatchingMonths(id.toString()).subscribe((res) => {
           this.dates = res.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
           this.selectedTabIndex = this.dates?.indexOf(this.selectedMatchedTab);

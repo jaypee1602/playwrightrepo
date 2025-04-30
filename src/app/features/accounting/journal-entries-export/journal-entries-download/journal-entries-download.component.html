@@ -1,6 +1,12 @@
 <div class="dialog-header-wrapper">
   <h3 mat-dialog-title class="dialog-title" translate>views.exportJournalEntry.downloadModalTitle</h3>
-  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+  <i
+    class="close-dialog-btn mi-close"
+    role="button"
+    tabindex="0"
+    (click)="close()"
+    (keydown.enter)="close()"
+  ></i>
 </div>
 <h2 translate>views.exportJournalEntry.downloadModalText</h2>
 

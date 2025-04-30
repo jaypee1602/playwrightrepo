@@ -5,17 +5,17 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormBuilder } from '@angular/forms';
 import { getPaymentsAll } from '@app/store/entities/payments';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { PaymentMethodSelectContainer } from './payment-method-select.container';
+import { PaymentMethodSelectContainerComponent } from './payment-method-select.container';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
-describe('PaymentMethodSelectContainer', () => {
-  let fixture: ComponentFixture<PaymentMethodSelectContainer>;
-  let instance: PaymentMethodSelectContainer;
+describe('PaymentMethodSelectContainerComponent', () => {
+  let fixture: ComponentFixture<PaymentMethodSelectContainerComponent>;
+  let instance: PaymentMethodSelectContainerComponent;
   const formBuilder: FormBuilder = new FormBuilder();
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [PaymentMethodSelectContainer, PaymentMethodSelectComponent],
+      declarations: [PaymentMethodSelectContainerComponent, PaymentMethodSelectComponent],
       imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
       providers: [
         provideMockStore({
@@ -25,7 +25,7 @@ describe('PaymentMethodSelectContainer', () => {
       ],
     });
 
-    fixture = TestBed.createComponent(PaymentMethodSelectContainer);
+    fixture = TestBed.createComponent(PaymentMethodSelectContainerComponent);
     instance = fixture.componentInstance;
 
     instance.formGroup = formBuilder.group({

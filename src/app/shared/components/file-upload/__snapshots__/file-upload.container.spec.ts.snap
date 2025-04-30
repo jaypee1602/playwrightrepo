@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`FileUploadContainer should match snapshot without params 1`] = `
+exports[`FileUploadContainerComponent should match snapshot without params 1`] = `
 <do-file-upload-container
   SUPPORTED_TYPES={[Function Array]}
   dialogService={[Function _MatDialog]}

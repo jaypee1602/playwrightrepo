@@ -31,7 +31,7 @@ export const getPaymentInstanceGroupDates = createSelector(
 );
 
 export const getPaymentInstanceWithJournalEntryId = (id: number) =>
-  createSelector(getPaymentInstanceAll, getInfoUnitsAll, (payments: PaymentInstance[], journalEntryId) => {
+  createSelector(getPaymentInstanceAll, getInfoUnitsAll, (payments: PaymentInstance[]) => {
     return payments.find((payment: PaymentInstanceWithInfoUnit) =>
       payment.journalEntries.find((journalEntry) => journalEntry.id === id),
     );

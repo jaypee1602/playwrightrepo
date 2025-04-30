@@ -7,14 +7,15 @@ import { InformationUnit, State } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
+import { catchError, lastValueFrom, of } from 'rxjs';
 
 @UntilDestroy()
 @Component({
-  selector: 'do-infoUnit-pause-container',
+  selector: 'do-info-unit-pause-container',
   templateUrl: './info-unit-pause.container.html',
   styleUrls: ['./info-unit-pause.container.scss'],
 })
-export class InfoUnitPauseContainer {
+export class InfoUnitPauseContainerComponent {
   _infoUnit: InformationUnit;
 
   isPaused: boolean;
@@ -34,22 +35,22 @@ export class InfoUnitPauseContainer {
     private translate: TranslateService,
   ) {}
 
-  openDialog(): void {
+  async openDialog() {
     const { id, status } = this._infoUnit;
     if (this.isPaused) {
-      this.infoUnitService
-        .save({ id, status, paused: false })
-        .pipe(untilDestroyed(this))
-        .subscribe(
-          () => {},
-          (error) =>
+      await lastValueFrom(
+        this.infoUnitService.save({ id, status, paused: false }).pipe(
+          untilDestroyed(this),
+          catchError((error) => {
             this.notificationService.open(
               error.message || error,
               this.translate.instant('notifications.fail'),
               'snackbar-fail',
-            ),
-        );
-      return;
+            );
+            return of(false);
+          }),
+        ),
+      );
     }
 
     const dialogRef = this.dialog.open(PauseDialogComponent, {
