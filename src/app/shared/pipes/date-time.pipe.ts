@@ -7,6 +7,6 @@ import { DatePipe } from '@angular/common';
 export class DateTimePipe extends DatePipe implements PipeTransform {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   transform(value: string): any {
-    return super.transform(value, 'dd.MM.yy, hh:mm');
+    return super.transform(value, 'dd.MM.yy, HH:mm');
   }
 }

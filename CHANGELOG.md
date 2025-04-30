@@ -24,7 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Booking Review: Allow changing USTVA Month, USTVA Year, Booking Account of matched PIs [WEB-95]
 - fix: Review: Booking account field not editable for Person units in booking review [WEB-1449]
 - fix: Workflow: Document preview sits below workflow table when filters are active [WEB-1450]
-
+- fix: Payment Mathods: "Last Updated" uses wrong time zone and wrong format [WEB-1260]
 
 ## [3.59.1] - 2025-04-24
 ### Added
