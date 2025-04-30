@@ -17,7 +17,7 @@ export function numberParameter(
     _value = null;
   }
 
-  if (_value === null && defaultValue !== null) {
+  if ((value === null || value === undefined) && defaultValue !== null) {
     return defaultValue;
   }
 
@@ -39,7 +39,7 @@ export function stringParameter<T = string | string[]>(
     return null;
   }
 
-  if (value === null && defaultValue !== null) {
+  if ((value === null || value === undefined) && defaultValue !== null) {
     return defaultValue;
   }
 
@@ -67,7 +67,7 @@ export function booleanParameter(
     return false;
   }
 
-  if (value === null && defaultValue !== null) {
+  if ((value === null || value === undefined) && defaultValue !== null) {
     return defaultValue;
   }
 
