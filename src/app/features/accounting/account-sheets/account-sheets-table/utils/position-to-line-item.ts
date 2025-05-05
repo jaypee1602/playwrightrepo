@@ -12,6 +12,7 @@ export const positionToLineItem = (entry: JournalEntry, index: number): LineItem
     status: entry.journalEntry?.status,
     amount: entry.amount,
     taxType: entry.journalEntry?.taxType,
+    taxDeductionQuota: entry.journalEntry?.taxDeductionQuota,
     vatType: entry.journalEntry?.vatType,
     contraAccount: entry.journalEntry?.contraAccount?.number,
     title: entry.journalEntry?.contraAccount?.name,
