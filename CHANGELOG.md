@@ -17,7 +17,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## unreleased
 ### Added 
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
-- 
+- feat: FE – Partner: Improve Booking Account Selection in Workflow, Settings & Speedflow [WEB-1507]
 ### Fixed
 - fix: Reporting: list default sorting: creation date (newest first) [WEB-868]
 - fix: Dashboard Widgets: Change Sums to display total values from Jan 01 until the current date [WEB-1471]

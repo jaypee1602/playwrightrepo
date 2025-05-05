@@ -82,6 +82,7 @@
             <do-partner-fields-container
               #partnerFieldsContainer
               [partner]="selectedPartner"
+              showDefaultAccount="false"
               (changes)="changeForm(partnerFieldsContainer.formGroup.dirty)"
               (isNameExistChange)="isPartnerNameExistChange($event)"
             >

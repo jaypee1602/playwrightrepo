@@ -266,7 +266,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
       type: paymentAccountType,
       id: paymentAccountId,
     };
-    this.selectedPartner = { ...this.setPartnerPrefilled(partnerId) };
+    this.selectedPartner = {
+      ...this.setPartnerPrefilled(partnerId),
+      preferredBookingAccountId: this.setPartnerPrefilled(partnerId).preferredBookingAccountId.toString(),
+    };
     this.selectedPartnerId = partnerId;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
     this.handleCategoryType(this.selectedCategoryName);

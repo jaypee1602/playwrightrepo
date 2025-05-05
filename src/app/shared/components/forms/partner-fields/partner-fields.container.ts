@@ -20,7 +20,9 @@ export class PartnerFieldsContainerComponent extends FormChangeDetectorBase<Part
 
   @Input() set partner(partner: Partner) {
     // calling the base class entry point method
-    this.setInitialValue(partner);
+    setTimeout(() => {
+      this.setInitialValue(partner);
+    });
     this.isNewPartner = partner?.id === null || partner?.id === undefined;
   }
 

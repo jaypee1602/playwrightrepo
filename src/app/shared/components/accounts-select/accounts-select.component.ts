@@ -234,7 +234,7 @@ export class AccountsSelectComponent
   }
 
   displayFn(account: Account): string {
-    return account ? account.name : null;
+    return account ? account.number + ' | ' + account.name : null;
   }
 
   resetFilteredOptions(): void {
