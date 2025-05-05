@@ -27,6 +27,7 @@ export interface LineItem {
   status?: string;
   amount?: number;
   taxType?: string;
+  taxDeductionQuota?: number;
   vatType?: string;
   type?: string;
   contraAccount?: string;

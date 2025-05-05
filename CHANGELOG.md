@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added 
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
 - feat: FE – Partner: Improve Booking Account Selection in Workflow, Settings & Speedflow [WEB-1507]
+
 ### Fixed
 - fix: Reporting: list default sorting: creation date (newest first) [WEB-868]
 - fix: Dashboard Widgets: Change Sums to display total values from Jan 01 until the current date [WEB-1471]
@@ -25,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - fix: Review: Booking account field not editable for Person units in booking review [WEB-1449]
 - fix: Workflow: Document preview sits below workflow table when filters are active [WEB-1450]
 - fix: Payment Mathods: "Last Updated" uses wrong time zone and wrong format [WEB-1260]
+- fix: Account Sheets: Show custom quota as percentage value and not as "eigene" [WEB-1473]
 
 ## [3.59.1] - 2025-04-24
 ### Added

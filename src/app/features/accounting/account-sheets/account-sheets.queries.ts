@@ -98,6 +98,7 @@ export const dataQuery: TypedDocumentNode = gql<DataQueryResponse, DataQueryInpu
             preliminaryVatReturnDate
             taxType
             vatType
+            taxDeductionQuota
             contraAccount(accountNumber: $contraAccountInputaccountNumber) {
               name
               number
