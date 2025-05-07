@@ -29,17 +29,13 @@ export function stringParameter<T = string | string[]>(
   defaultValue: T = null,
 ): T | null {
   if (
-    !defaultValue ||
-    defaultValue === null ||
-    defaultValue === undefined ||
-    defaultValue === '' ||
-    defaultValue === 'null' ||
-    defaultValue === 'undefined'
+    !value ||
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    value === 'null' ||
+    value === 'undefined'
   ) {
-    return null;
-  }
-
-  if ((value === null || value === undefined) && defaultValue !== null) {
     return defaultValue;
   }
 
@@ -51,7 +47,6 @@ export function booleanParameter(
   defaultValue: boolean = null,
 ): boolean | null {
   if (
-    !value ||
     value === null ||
     value === undefined ||
     value === '' ||
@@ -67,9 +62,5 @@ export function booleanParameter(
     return false;
   }
 
-  if ((value === null || value === undefined) && defaultValue !== null) {
-    return defaultValue;
-  }
-
-  return null;
+  return defaultValue;
 }
