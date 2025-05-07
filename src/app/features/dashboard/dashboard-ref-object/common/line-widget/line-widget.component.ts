@@ -1,8 +1,10 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import { Component, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DEPOT_CHART_OPTIONS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 import { SharedModule } from '@app/shared/shared.module';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
@@ -32,8 +34,6 @@ import {
   WidgetOptionsResolver,
 } from '../interface';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../tokens';
-import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
-import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 
 export type WidgetDataLineItem = {
   name: string;
@@ -181,7 +181,7 @@ export class LineWidgetComponent implements OnInit {
               {
                 fill: true,
                 borderColor: '#657373',
-                backgroundColor: (ctx: ScriptableContext<any>) => {
+                backgroundColor: (ctx: ScriptableContext<'line'>) => {
                   const c2d = ctx.chart.canvas.getContext('2d');
                   const gradient = c2d.createLinearGradient(0, 0, 0, 200);
                   gradient.addColorStop(0, 'rgba(101, 115, 115,0.25)');

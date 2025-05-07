@@ -46,13 +46,7 @@ export function booleanParameter(
   value: QueryParameter | QueryParameter[],
   defaultValue: boolean = null,
 ): boolean | null {
-  if (
-    value === null ||
-    value === undefined ||
-    value === '' ||
-    value === 'null' ||
-    value === 'undefined'
-  ) {
+  if (value === null || value === undefined || value === '' || value === 'null' || value === 'undefined') {
     return defaultValue;
   }
 
