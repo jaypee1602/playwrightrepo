@@ -420,7 +420,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         : [];
   }
 
-  isDeleteDisabled(sourceType: JournalEntrySourceType, status: string, positionsAmount) {
+  isDeleteDisabled(sourceType: JournalEntrySourceType, status: string) {
     return (
       sourceType === JournalEntrySourceType.MATCHING ||
       (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID &&

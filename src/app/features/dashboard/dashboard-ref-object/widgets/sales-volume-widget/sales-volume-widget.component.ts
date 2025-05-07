@@ -1,4 +1,6 @@
 import { Injector } from '@angular/core';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 import { gql, TypedDocumentNode } from 'apollo-angular';
 import { DateTime } from 'luxon';
 import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
@@ -8,9 +10,6 @@ import {
   WidgetLineOptions,
 } from '../../common/line-widget/line-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
-import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
-import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
-import { LanguageService } from '@app/shared/services/local';
 
 interface SalesVolumeWidgeOptions {
   unitId: number;

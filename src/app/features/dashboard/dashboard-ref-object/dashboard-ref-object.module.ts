@@ -13,7 +13,6 @@ import { DashboardGeneralModule } from '../dashboard-general/dashboard-general.m
 import { AddWidgetDialogComponent } from './add-widget-dialog/add-widget-dialog.component';
 import { EmptyWidgetComponent } from './common/empty-widget/empty-widget.component';
 import { DashboardRefObjectDataService } from './dashboard-ref-object-data.service';
-import { DashboardRefObjectComponent } from './dashboard-ref-object.component';
 import { DashboardRefObjectService } from './dashboard-ref-object.service';
 
 @NgModule({

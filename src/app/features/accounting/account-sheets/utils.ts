@@ -29,28 +29,6 @@ export function stringParameter<T = string | string[]>(
   defaultValue: T = null,
 ): T | null {
   if (
-    !defaultValue ||
-    defaultValue === null ||
-    defaultValue === undefined ||
-    defaultValue === '' ||
-    defaultValue === 'null' ||
-    defaultValue === 'undefined'
-  ) {
-    return null;
-  }
-
-  if ((value === null || value === undefined) && defaultValue !== null) {
-    return defaultValue;
-  }
-
-  return value as T;
-}
-
-export function booleanParameter(
-  value: QueryParameter | QueryParameter[],
-  defaultValue: boolean = null,
-): boolean | null {
-  if (
     !value ||
     value === null ||
     value === undefined ||
@@ -61,15 +39,22 @@ export function booleanParameter(
     return defaultValue;
   }
 
+  return value as T;
+}
+
+export function booleanParameter(
+  value: QueryParameter | QueryParameter[],
+  defaultValue: boolean = null,
+): boolean | null {
+  if (value === null || value === undefined || value === '' || value === 'null' || value === 'undefined') {
+    return defaultValue;
+  }
+
   if (value === 'true') {
     return true;
   } else if (value === 'false') {
     return false;
   }
 
-  if ((value === null || value === undefined) && defaultValue !== null) {
-    return defaultValue;
-  }
-
-  return null;
+  return defaultValue;
 }
