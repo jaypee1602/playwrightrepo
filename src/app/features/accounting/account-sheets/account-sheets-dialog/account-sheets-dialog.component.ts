@@ -8,7 +8,7 @@ import { AccountSheetsService } from '../account-sheets.service';
 import { numberParameter, stringParameter } from '../utils';
 
 @Component({
-  selector: 'app-account-sheets-dialog',
+  selector: 'do-account-sheets-dialog',
   template: `<div></div>`,
 })
 export class AccountSheetsDialogComponent implements OnInit {
@@ -16,7 +16,7 @@ export class AccountSheetsDialogComponent implements OnInit {
   private refObjectId: number;
   private journalEntryId: number;
   private dateType: string;
-  private journalEntry: any;
+  private journalEntry: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
   constructor(
     private queryParameter: QueryParameterService<{ orderBy: string }>,

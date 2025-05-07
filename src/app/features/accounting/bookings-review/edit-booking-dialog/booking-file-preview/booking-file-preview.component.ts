@@ -45,8 +45,6 @@ export class BookingFilePreviewComponent {
     }
   }
 
-  @Input() set fileDataId(id: number) {}
-
   constructor(
     private infoUnitService: InfoUnitService,
     private documentGraphqlService: DocumentGraphqlService,

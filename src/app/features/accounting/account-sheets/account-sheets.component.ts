@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { STORED_REFOBJECT_KEY } from '@app/shared/constants/store.constants';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
-import { Account, JournalEntry, LineItem, TaxAccountType } from '@app/shared/models';
+import { Account, LineItem, TaxAccountType } from '@app/shared/models';
 import { LocalStoreService, RefObjectService } from '@app/shared/services/local';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -27,7 +27,6 @@ import {
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { numberParameter, stringParameter } from './utils';
-import { sort } from 'rrule/dist/esm/dateutil';
 
 @UntilDestroy()
 @Component({
@@ -88,7 +87,7 @@ export class AccountSheetsComponent {
   );
 
   pageInfo$ = new BehaviorSubject<PageInfo>(null);
-  parmatersMissing$ = new BehaviorSubject(true);
+  parametersMissing$ = new BehaviorSubject(true);
 
   selection$ = new BehaviorSubject<number[]>([]);
 
@@ -282,7 +281,7 @@ export class AccountSheetsComponent {
         const maxTaxQuota = numberParameter(params.maxTaxQuota);
         const invoiceName = stringParameter(params.invoiceName);
 
-        const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+        const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
 
         let credit = null;
         let taxType = [];
@@ -338,7 +337,7 @@ export class AccountSheetsComponent {
           limit,
           orderBy,
           order,
-          paramtersMissing,
+          parametersMissing,
           //
           sortBy,
           sortDirection,
@@ -353,16 +352,16 @@ export class AccountSheetsComponent {
           invoiceName,
         };
       }),
-      tap(({ paramtersMissing }) => {
-        this.parmatersMissing$.next(paramtersMissing);
+      tap(({ parametersMissing }) => {
+        this.parametersMissing$.next(parametersMissing);
       }),
-      filter(({ paramtersMissing }) => !paramtersMissing),
+      filter(({ parametersMissing }) => !parametersMissing),
       tap(() => this.loading$.next(true)),
       switchMap((params) => {
         const fetchParams = params as AccountSheetParams;
         return this.service.fetchData(fetchParams);
       }),
-      map<any, JournalEntry[]>(({ data, errors, hasError }) => {
+      map(({ data, errors, hasError }) => {
         if (hasError) this.error$.next(errors[0]);
         this.pageInfo$.next(data?.pageInfo);
         const n = data?.edges?.map((edge) => edge.node);
@@ -378,7 +377,7 @@ export class AccountSheetsComponent {
     );
 
   // is true when data contains no items
-  emtpyData$ = this.data$.pipe(
+  emptyData$ = this.data$.pipe(
     untilDestroyed(this),
     distinctUntilChanged(),
     map((data: []) => data.length === 0),
@@ -391,7 +390,10 @@ export class AccountSheetsComponent {
 
   // updates an query paramter in the url
   // this can trigger loading data
-  updateQueryParameter(key: any, value: any): void {
+  updateQueryParameter(
+    key: keyof AccountSheetParams,
+    value: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+  ): void {
     const q = {
       [key]: value,
     };

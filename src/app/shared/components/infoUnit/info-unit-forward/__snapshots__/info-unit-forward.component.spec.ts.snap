@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
-<do-infoUnit-forward-container
+exports[`InfoUnitForwardContainerComponent should match snapshot with infoUnits 1`] = `
+<do-info-unit-forward-container
   dialog={[Function _MatDialog]}
   infoUnit={[Function Object]}
   infoUnitService={[Function InfoUnitService]}
@@ -35,11 +35,11 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
       />
     </button>
   </do-button>
-</do-infoUnit-forward-container>
+</do-info-unit-forward-container>
 `;
 
-exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
-<do-infoUnit-forward-container
+exports[`InfoUnitForwardContainerComponent should match snapshot without params 1`] = `
+<do-info-unit-forward-container
   dialog={[Function _MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
@@ -72,5 +72,5 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
       />
     </button>
   </do-button>
-</do-infoUnit-forward-container>
+</do-info-unit-forward-container>
 `;

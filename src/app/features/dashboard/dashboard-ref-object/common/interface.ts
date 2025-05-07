@@ -44,13 +44,21 @@ export interface DashboardWidgetLoaded<T> {
   data: T;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type GetWidgetDataVariables = Record<string, any>;
-export type GetWidgetDataResult = Record<string, any>;
+
+export interface GetWidgetDataResult {
+  unitWidgets: {
+    unitId: number;
+    [key: string]: string | number | boolean | null | object;
+  }[];
+}
 
 export type GetWidgetDataQuery<
   Result extends GetWidgetDataResult,
   Variables extends GetWidgetDataVariables,
 > = TypedDocumentNode<Result, Variables>;
+
 export type GetWidgetDataResponse<Result extends GetWidgetDataResult = GetWidgetDataResult> =
   | DashboardWidgetLoaded<Result>
   | DashboardWidgetError;
@@ -58,6 +66,7 @@ export type GetWidgetDataResponse<Result extends GetWidgetDataResult = GetWidget
 export type WidgetOptionsResolver<T extends WidgetListOptions | WidgetLineOptions | WidgetBoxesOptions> = (
   options: T,
 ) => GetWidgetDataVariables;
+
 export type WidgetDataResolver<T extends WidgetListData | WidgetLineData | WidgetBoxesData> = (
   data: GetWidgetDataResult,
 ) => T;

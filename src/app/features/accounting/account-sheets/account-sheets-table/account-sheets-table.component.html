@@ -78,7 +78,7 @@
         <tealui-filter-menu [filter]="filterTaxQuota" [value]="taxQuota" (change)="updateTaxQuota($event)" />
       </div>
     </th>
-    <td mat-cell *matCellDef="let element">{{ element.vatType | vatAccountLabel }}</td>
+    <td mat-cell *matCellDef="let element">{{ element | taxQuota }}</td>
   </ng-container>
 
   <!-- type Column -->

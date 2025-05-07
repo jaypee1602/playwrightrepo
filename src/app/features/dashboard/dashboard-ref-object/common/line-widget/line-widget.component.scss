@@ -150,6 +150,8 @@
 
     line-height: 1.125rem;
 
+    margin-bottom: 0.5rem;
+
     .line-widget-total-title {
       font-size: 0.875rem;
       color: #5c7372;
@@ -178,6 +180,7 @@
     flex-direction: column;
 
     .chart {
+      position: relative;
       display: block;
       flex: 1;
     }

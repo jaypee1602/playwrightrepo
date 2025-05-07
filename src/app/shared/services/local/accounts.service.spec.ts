@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { MockStore, provideMockStore } from '@ngrx/store/testing';
+import { provideMockStore } from '@ngrx/store/testing';
 
 import * as fromStore from '@app/store';
 import { StoreModule } from '@ngrx/store';
@@ -10,7 +10,7 @@ import { AccountService } from './accounts.service';
 import { BankAccountsApiService } from '../api';
 
 class MockBankAccountsApiService {
-  getPaymentAccountsOfRefObject(refId: number) {
+  getPaymentAccountsOfRefObject() {
     return of([{ bookingAccountId: 1416, aliasName: 'Mock Alias' }]);
   }
 }
@@ -20,7 +20,6 @@ class MockBankAccountsApiService {
  * The tests currently still use global mock data, as functions (the store) are used outside of this test.
  */
 describe('AccountService', () => {
-  let store: MockStore;
   let service: AccountService;
 
   const initialState = {
@@ -108,7 +107,6 @@ describe('AccountService', () => {
       ],
     });
 
-    store = TestBed.inject(MockStore);
     service = TestBed.inject(AccountService);
   });
 

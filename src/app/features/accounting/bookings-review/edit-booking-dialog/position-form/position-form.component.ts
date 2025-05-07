@@ -6,6 +6,7 @@ import {
   OnChanges,
   OnInit,
   Output,
+  signal,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
@@ -136,6 +137,8 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
 
   protected readonly PaymentInstanceStatusString = PaymentInstanceStatusString;
 
+  public isMatched = signal<boolean>(false);
+
   constructor(
     formBuilder: FormBuilder,
     private formService: FormService,
@@ -154,6 +157,11 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     // get positions for Edit form
     this.positions = this.getPositions(journalEntries);
     this.positionsOriginalValue = this.getPositions(journalEntries);
+    this.isMatched.set(
+      this.positionsOriginalValue?.some((position) =>
+        this.isPositionMatched(position?.paymentInstance?.status),
+      ),
+    );
     this.refObjectType = this.refObjectService.getRefObjectType(this.selectedRefObjectId);
 
     this.form = this.formBuilder.group({
@@ -178,7 +186,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       this.positionService
         .getTaxTypeSubject()
         .pipe(untilDestroyed(this))
-        .subscribe((taxTypes) => {
+        .subscribe(() => {
           this.taxTypes$ = this.positionService.getTaxTypeSubject();
           this.canUseVAT$ = this.positionService.getCanUseVATSubject();
         });
@@ -223,12 +231,20 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     }
   }
 
-  public getPositionsByPaymentInstanceId(paymentInstanceGroupId: number): JournalEntry[] {
-    return this.form?.controls?.positions?.value.filter(
-      (position) =>
-        position.sourceType !== this.sourceTypes.MATCHING &&
-        position.paymentInstanceGroupId === paymentInstanceGroupId,
+  private isPositionMatched(status): boolean {
+    return [PaymentInstanceStatusString.PARTIALLY_MATCHED, PaymentInstanceStatusString.MATCHED].includes(
+      status,
     );
+  }
+
+  public getPositionsByPaymentInstanceId(paymentInstanceGroupId: number): JournalEntry[] {
+    return this.form?.controls?.positions
+      ?.getRawValue()
+      ?.filter(
+        (position) =>
+          position.sourceType !== this.sourceTypes.MATCHING &&
+          position.paymentInstanceGroupId === paymentInstanceGroupId,
+      );
   }
 
   public getOriginalPositionsWithPaymentInstanceId(paymentInstanceGroupId: number): JournalEntry[] {
@@ -341,8 +357,12 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
     );
   }
 
+  public positionsWithoutMatched(): JournalEntry[] {
+    return this.positions?.filter((_, i) => !this.isSourceTypeMatching(i));
+  }
+
   public isSourceTypeMatching(i: number) {
-    return this.form.controls.positions.value[i].sourceType === JournalEntrySourceType.MATCHING;
+    return this.form?.controls?.positions?.value?.[i]?.sourceType === JournalEntrySourceType.MATCHING;
   }
 
   private setPositons(positions): void {
@@ -400,10 +420,11 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
         : [];
   }
 
-  isDeleteDisabled(sourceType: JournalEntrySourceType, status: string, positionsAmount) {
+  isDeleteDisabled(sourceType: JournalEntrySourceType, status: string) {
     return (
       sourceType === JournalEntrySourceType.MATCHING ||
-      (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID && positionsAmount === 1)
+      (PaymentInstanceStatusNumber[status] >= PaymentInstanceStatusNumber.PAID &&
+        this.positionsWithoutMatched()?.length === 1)
     );
   }
 }

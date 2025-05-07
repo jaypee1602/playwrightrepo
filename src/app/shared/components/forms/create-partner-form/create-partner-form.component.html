@@ -1,6 +1,12 @@
 <div class="dialog-header-wrapper">
   <h3 mat-dialog-title class="dialog-title" translate>views.partner.createPartner</h3>
-  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+  <i
+    class="close-dialog-btn mi-close"
+    role="button"
+    tabindex="0"
+    (click)="close()"
+    (keydown.enter)="close()"
+  ></i>
 </div>
 <div class="partner-form-container" [formGroup]="formGroup" [ngClass]="{ 'gap-16': !showDetails }">
   <!--  name Section-->
@@ -47,12 +53,22 @@
       <i
         class="mi-delete"
         *ngIf="bankConnections.controls?.length > 1"
+        role="button"
+        tabindex="0"
         [hidden]="!showDetails"
         (click)="removeConnection(i)"
+        (keydown.enter)="removeConnection(i)"
       ></i>
     </div>
 
-    <div class="add-iban" [hidden]="!showDetails" (click)="addConnection()">
+    <div
+      class="add-iban"
+      role="button"
+      tabindex="0"
+      [hidden]="!showDetails"
+      (click)="addConnection()"
+      (keydown.enter)="addConnection()"
+    >
       <i class="mi-add"></i>
       <span>{{ 'views.partner.addIban' | translate }}</span>
     </div>
@@ -152,7 +168,13 @@
     </mat-form-field>
   </div>
 
-  <div class="show-less" (click)="showDetails = !showDetails">
+  <div
+    class="show-less"
+    role="button"
+    tabindex="0"
+    (click)="showDetails = !showDetails"
+    (keydown.enter)="showDetails = !showDetails"
+  >
     {{ !showDetails ? ('actions.showMore' | translate) : ('actions.showLess' | translate) }}
   </div>
 </div>

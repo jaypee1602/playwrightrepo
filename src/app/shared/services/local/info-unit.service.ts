@@ -198,7 +198,8 @@ export class InfoUnitService {
     if (regularJournalEntries.length) {
       const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
       const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
-      const regularPaymentInstanceId = regularJournalEntries[0]?.paymentInstanceId;
+      const regularPaymentInstanceId =
+        regularJournalEntries[0]?.paymentInstanceId || regularJournalEntries[0]?.paymentInstanceGroupId;
       const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
       if (regularPaymentInstanceId) {
         this.paymentInstanceFacadeService.updatePymentInstance(

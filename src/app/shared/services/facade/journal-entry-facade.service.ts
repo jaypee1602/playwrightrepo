@@ -132,7 +132,7 @@ export class JournalEntryFacadeService {
   }
 
   deleteJournalEntriesSuccess(entryIds: number[]): Promise<boolean> {
-    return new Promise((resolve) => {
+    return new Promise(() => {
       this.store.dispatch(
         EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess({
           entryIds,

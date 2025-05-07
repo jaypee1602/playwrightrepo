@@ -14,13 +14,15 @@ import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detect
   selector: 'do-partner-fields-container',
   templateUrl: './partner-fields.container.html',
 })
-export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> implements OnDestroy {
+export class PartnerFieldsContainerComponent extends FormChangeDetectorBase<Partner> implements OnDestroy {
   isNameExist = false;
   isNewPartner = true;
 
   @Input() set partner(partner: Partner) {
     // calling the base class entry point method
-    this.setInitialValue(partner);
+    setTimeout(() => {
+      this.setInitialValue(partner);
+    });
     this.isNewPartner = partner?.id === null || partner?.id === undefined;
   }
 

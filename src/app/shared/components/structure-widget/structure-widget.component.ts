@@ -1,4 +1,3 @@
-import { KeyValue } from '@angular/common';
 import { Component, Input, OnInit } from '@angular/core';
 import { UtilsService } from '@app/shared/services/local';
 import { STRUCTURE_TOOLTIP_KEYS } from './structure.constants';
@@ -33,7 +32,7 @@ export class StructureWidgetComponent implements OnInit {
     this.startDate = this.utilsService.dateToStringOfYearAndMonthAndDay(this.utilsService.startOfYear());
   }
 
-  public sortCategories = (value: KeyValue<number, string>): number => {
+  public sortCategories = (): number => {
     return 0;
   };
 }

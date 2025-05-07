@@ -135,7 +135,7 @@ export class PaymentInstancesGridComponent implements OnInit {
     }
   }
 
-  private normalizeToArray(value: any): any[] {
+  private normalizeToArray<T>(value: T | T[]): T[] {
     if (Array.isArray(value)) return value;
     return value !== undefined && value !== null ? [value] : [];
   }

@@ -109,7 +109,7 @@ export class ManualBookingFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.createInitialForm();
-    this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
+    this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.makeCurrentJournalEntry();
     });
   }

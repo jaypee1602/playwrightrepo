@@ -1,4 +1,4 @@
-import { PartnerFieldsContainer } from '@app/shared/components/forms/partner-fields/partner-fields.container';
+import { PartnerFieldsContainerComponent } from '@app/shared/components/forms/partner-fields/partner-fields.container';
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ChangeDetectorRef } from '@angular/core';
 import Debounce, { debounce } from 'debounce-decorator';
 import { MatButton } from '@angular/material/button';
@@ -40,7 +40,7 @@ import {
   DetailsRegistrationDatesComponent,
   PreRegistrationFormComponent,
 } from '@app/shared/components/forms';
-import { PartnersSelectContainer } from '../../partners-select/partners-select.container';
+import { PartnersSelectContainerComponent } from '../../partners-select/partners-select.container';
 
 declare interface InfoUnitSaveSettings {
   id?: number;
@@ -207,9 +207,9 @@ export class InfoUnitFormComponent implements OnInit {
 
   @ViewChild('preRegistrationForm') preRegistrationForm: PreRegistrationFormComponent;
 
-  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainerComponent;
 
-  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainer;
+  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainerComponent;
 
   @ViewChild('detailsRegistrationDates') detailsRegistrationDates: DetailsRegistrationDatesComponent;
 
@@ -265,7 +265,7 @@ export class InfoUnitFormComponent implements OnInit {
     if (this.form200Subscription) {
       this.form200Subscription.unsubscribe();
     }
-    this.form200Subscription = this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe((res) => {
+    this.form200Subscription = this.formGroup200.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.isFilledFromOCR = this.isFilledFromOCR && this.formGroup200.pristine;
       this.handleFormsChanges();
       // detectChanges used to get rid of 'ExpressionChangedAfterItHasBeenCheckedError' error for 'mat-expansion-panel-header' height

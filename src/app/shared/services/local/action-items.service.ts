@@ -8,7 +8,9 @@ import { BankUpdateWizardService } from './bank-update-wizard.service';
   providedIn: 'root',
 })
 export class ActionItemsService {
-  public actionItemsForNotifications: Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }>;
+  public actionItemsForNotifications: Partial<
+    Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }>
+  >;
 
   private actionItems: ActionItem[] = [];
 
@@ -33,8 +35,8 @@ export class ActionItemsService {
   }
 
   private createActionItemsObject(): void {
-    const actionItemsObject: Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }> =
-      {} as any;
+    const actionItemsObject: Partial<Record<ActionItemsEnum, { amount: number; [key: number]: ActionItem }>> =
+      {};
 
     Object.keys(ActionItemsEnum).forEach((key) => {
       if (isNaN(Number(key))) {

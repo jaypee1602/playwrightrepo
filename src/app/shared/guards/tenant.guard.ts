@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
+import { CanActivate, Router } from '@angular/router';
+import { routesList } from '@app/shared/constants';
 import { TenantsService } from '@app/shared/services/local';
 import { Observable } from 'rxjs';
-import { routesList } from '@app/shared/constants';
 import { map, take } from 'rxjs/operators';
 
 @Injectable()
@@ -12,7 +12,7 @@ export class TenantGuard implements CanActivate {
     private router: Router,
   ) {}
 
-  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> {
+  canActivate(): Observable<boolean> {
     return this.tenantsService.hasTenant$.pipe(
       take(1),
       map((hasTenant) => {

@@ -14,6 +14,7 @@ import { AccountSheetsSelectedSummaryComponent } from './account-sheets-selected
 import { AccountSheetsFooterComponent } from './account-sheets-footer/account-sheets-footer.component';
 import { AccountSheetsNavigatorComponent } from './account-sheets-navigator/account-sheets-navigator.component';
 import { AccountSheetsStatusComponent } from './account-sheets-status/account-sheets-status.component';
+import { TaxQuotaPipe } from '@app/features/accounting/bookings-review/edit-booking-dialog/pipes/tax-quota.pipe';
 
 @NgModule({
   declarations: [
@@ -33,6 +34,7 @@ import { AccountSheetsStatusComponent } from './account-sheets-status/account-sh
     MatTableModule,
     TealUIModule,
     TealUIFilterMenuComponent,
+    TaxQuotaPipe,
   ],
   exports: [
     AccountSheetsComponent,

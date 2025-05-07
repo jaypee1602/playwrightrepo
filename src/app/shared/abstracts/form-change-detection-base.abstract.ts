@@ -94,7 +94,8 @@ export abstract class FormChangeDetectorBase<T> {
     this.valueHash = this.createValueHash(this.formGroup.getRawValue());
   }
 
-  protected afterChanges(value: unknown): void {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-explicit-any
+  protected afterChanges(value: any): void {
     // lifecycle method that could be redefined by class children.
     // It fires after changes was stored, checked, and form validated
     // It's a best place to fire onChange event if needed

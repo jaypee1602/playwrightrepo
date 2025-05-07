@@ -44,7 +44,10 @@
   *ngIf="hasDropzone"
   class="dropzone"
   [ngClass]="{'disabled': disabled}"
+  tabindex="0"
+  role="button"
   (click)="openUploadDialog()"
+  (keydown.enter)="openUploadDialog()"
   doAppDragDrop
   (fileDropped)="onFileDropped($event)"
 >

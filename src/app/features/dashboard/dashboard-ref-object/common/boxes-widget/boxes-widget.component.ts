@@ -14,26 +14,23 @@ import {
   BehaviorSubject,
   catchError,
   combineLatest,
-  debounce,
-  debounceTime,
   distinctUntilChanged,
   map,
   mergeMap,
   Observable,
   of,
-  switchMap,
   tap,
 } from 'rxjs';
-import { QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, META, UNIT_ID, GET_DATA } from '../tokens';
+import { DashboardRefObjectDataService } from '../../dashboard-ref-object-data.service';
+import { WidgetDataService } from '../dashboard-ref-object-widget.service';
 import {
-  GetWidgetDataResponse,
+  GetWidgetDataResult,
   GetWidgetDataVariables,
   WidgetDataFetcher,
   WidgetDataResolver,
   WidgetOptionsResolver,
 } from '../interface';
-import { DashboardRefObjectDataService } from '../../dashboard-ref-object-data.service';
-import { WidgetDataService } from '../dashboard-ref-object-widget.service';
+import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../tokens';
 
 export interface WidgetDataBoxesItem {
   name: string;
@@ -51,8 +48,6 @@ export interface WidgetBoxesData {
 export interface WidgetBoxesOptions {
   unitId: number;
 }
-
-// extends WidgetBase<WidgetBoxesData, WidgetBoxesOptions>
 
 @UntilDestroy()
 @Component({
@@ -88,7 +83,7 @@ export class BoxesWidgetComponent implements OnInit {
   private query = inject(QUERY);
   private resolveOptions: WidgetOptionsResolver<WidgetBoxesOptions> = inject(RESOLVE_OPTIONS);
   private resolveData: WidgetDataResolver<WidgetBoxesData> = inject(RESOLVE_DATA);
-  private getDataByWidget?: WidgetDataFetcher<WidgetBoxesData, GetWidgetDataVariables> = inject(GET_DATA);
+  private getDataByWidget?: WidgetDataFetcher<GetWidgetDataResult, GetWidgetDataVariables> = inject(GET_DATA);
   private dataService: WidgetDataService = inject(WidgetDataService);
   private refObjectDataService: DashboardRefObjectDataService = inject(DashboardRefObjectDataService);
 
@@ -110,7 +105,7 @@ export class BoxesWidgetComponent implements OnInit {
         untilDestroyed(this),
         distinctUntilChanged(),
         tap(() => this.loading$.next(true)), // always set loading to true
-        mergeMap(([unitId, options, limit]) => {
+        mergeMap(([unitId, options]) => {
           // build the options depending on the widget
           const resolvedOptions = this.resolveOptions({ ...options, unitId });
 
@@ -122,7 +117,7 @@ export class BoxesWidgetComponent implements OnInit {
 
           return this.dataService.getData(this.query, resolvedOptions);
         }),
-        map(({ data, hasError, errors }: GetWidgetDataResponse<any>) => {
+        map(({ data, hasError, errors }) => {
           return {
             data: hasError ? null : this.resolveData(data), // if no errors, resolve the data
             hasError,
@@ -200,8 +195,3 @@ export class BoxesWidgetComponent implements OnInit {
     this.page$.next(this.page$.value + 1);
   }
 }
-
-// export type BoxesWidgetFactory<
-//     Result extends GetWidgetDataResult,
-//     Variables extends GetWidgetDataVariables,
-// > = WidgetFactory<Result, Variables, WidgetBoxesData, WidgetBoxesOptions, any>;

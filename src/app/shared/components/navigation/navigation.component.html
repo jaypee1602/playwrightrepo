@@ -42,7 +42,7 @@
             </a>
           </div>
           <div class="menu-holder">
-            <div class="menu" *ngIf="!(isHandset$ | async)">
+            <div class="menu" *ngIf="(isHandset$ | async) === false">
               <a mat-button disableRipple routerLink="/{{ routesList.dashboard }}" routerLinkActive="active">
                 <span translate>navigation.dashboard</span>
               </a>
@@ -257,7 +257,7 @@
               (clickOutside)="closeTaskNotification(tasksNotificationsComponent)"
             >
             </do-tasks-notifications>
-            <ng-container *ngIf="!(isHandset$ | async)">
+            <ng-container *ngIf="(isHandset$ | async) === false">
               <do-button type="settings" [color]="null" [matMenuTriggerFor]="settings"></do-button>
               <mat-menu #settings="matMenu" class="styled-mat-menu">
                 <a mat-menu-item routerLink="/settings/{{ routesList.refObjects }}" routerLinkActive="active">

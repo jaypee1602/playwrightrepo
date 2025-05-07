@@ -8,12 +8,12 @@ import { ReportingGraphqlService } from '@app/shared/services/graphql/reporting.
 import { ConfirmDialogService } from '@app/shared/services/local';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { filter } from 'rxjs';
+import { filter, lastValueFrom, map } from 'rxjs';
 import { ReportingWizardComponent } from '../reporting-wizard/reporting-wizard.component';
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-grid',
+  selector: 'do-reporting-grid',
   templateUrl: './reporting-grid.component.html',
   styleUrls: ['./reporting-grid.component.scss'],
   standalone: true,
@@ -39,20 +39,20 @@ export class ReportingGridComponent {
     });
   }
 
-  public deleteReport(id: string): void {
-    this.confirmDialogService
-      .open(
-        'views.reporting.wizard.reportRemoveWarning',
-        this.translateService.instant('actions.remove'),
-        undefined,
-        'dialog-danger',
-      )
-      .pipe(filter((confirm) => confirm))
-      .subscribe(() => {
-        this.reportingGraphqlService.deleteWealthReport(id).subscribe((value) => {
-          // todo (message that unit is successfully deleted);
-        });
-      });
+  public async deleteReport(id: string) {
+    await lastValueFrom(
+      this.confirmDialogService
+        .open(
+          'views.reporting.wizard.reportRemoveWarning',
+          this.translateService.instant('actions.remove'),
+          undefined,
+          'dialog-danger',
+        )
+        .pipe(
+          filter((confirm) => confirm),
+          map(() => this.reportingGraphqlService.deleteWealthReport(id)),
+        ),
+    );
   }
 
   public editReport(id: string): void {

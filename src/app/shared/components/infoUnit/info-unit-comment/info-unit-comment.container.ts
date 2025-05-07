@@ -14,11 +14,11 @@ import { CommentDialogComponent } from './comment-dialog/comment-dialog.componen
 
 @UntilDestroy()
 @Component({
-  selector: 'do-infoUnit-comment-container',
+  selector: 'do-info-unit-comment-container',
   templateUrl: './info-unit-comment.container.html',
   styleUrls: ['./info-unit-comment.container.scss'],
 })
-export class InfoUnitCommentContainer {
+export class InfoUnitCommentContainerComponent {
   @Input() infoUnit: InformationUnit;
 
   comments$: Observable<InformationUnitComment[]>;

@@ -13,7 +13,7 @@
       </do-ref-object-select-container>
     </div>
   </div>
-  <div *ngIf="!(isLoading$ | async)" class="tab-content-wrap">
+  <div *ngIf="(isLoading$ | async) === false" class="tab-content-wrap">
     <ul class="nav-bar">
       <li
         [routerLink]="['/', routesList.settings, routesList.costCenters, routesList.costCenter1]"
@@ -31,6 +31,6 @@
     <div class="cost-centers-wrapper">
       <router-outlet></router-outlet>
     </div>
-    <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <mat-spinner *ngIf="(isLoading$ | async) === true" [diameter]="40" class="centered-spinner"></mat-spinner>
   </div>
 </div>

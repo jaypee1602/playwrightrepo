@@ -22,7 +22,7 @@ export class InfoUnitsEffects {
   loadInformationUnits$ = createEffect(() =>
     this.actions$.pipe(
       ofType(InfoUnitsActions.loadInfoUnits),
-      mergeMap(({ type, ...infoUnitStatus }) =>
+      mergeMap(({ ...infoUnitStatus }) =>
         this.informationUnitsApiService.getInformationUnitsForStatusRange({ ...infoUnitStatus }).pipe(
           map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
           catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),

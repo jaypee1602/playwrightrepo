@@ -5,17 +5,17 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormBuilder } from '@angular/forms';
 import { getCategoriesAll } from '@app/store/entities/categories';
-import { CategoriesSelectContainer } from './categories-select.container';
+import { CategoriesSelectContainerComponent } from './categories-select.container';
 import { CategoriesSelectComponent } from './categories-select.component';
 
-describe('CategoriesSelectContainer', () => {
-  let fixture: ComponentFixture<CategoriesSelectContainer>;
-  let instance: CategoriesSelectContainer;
+describe('CategoriesSelectContainerComponent', () => {
+  let fixture: ComponentFixture<CategoriesSelectContainerComponent>;
+  let instance: CategoriesSelectContainerComponent;
   const formBuilder: FormBuilder = new FormBuilder();
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [CategoriesSelectContainer, CategoriesSelectComponent],
+      declarations: [CategoriesSelectContainerComponent, CategoriesSelectComponent],
       imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
       providers: [
         provideMockStore({
@@ -25,7 +25,7 @@ describe('CategoriesSelectContainer', () => {
       ],
     });
 
-    fixture = TestBed.createComponent(CategoriesSelectContainer);
+    fixture = TestBed.createComponent(CategoriesSelectContainerComponent);
     instance = fixture.componentInstance;
 
     instance.formGroup = formBuilder.group({

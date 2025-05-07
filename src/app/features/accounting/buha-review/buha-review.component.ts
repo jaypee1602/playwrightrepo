@@ -264,7 +264,7 @@ export class BuhaReviewComponent implements OnInit {
     }
   }
 
-  download(b: boolean) {
+  download() {
     this.businessPerformanceApiService
       .downloadBWAPDF(this.selectedRefObjectId, this.activeYear)
       .subscribe((data) => {

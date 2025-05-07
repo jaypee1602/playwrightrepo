@@ -14,7 +14,7 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-units',
+  selector: 'do-reporting-units',
   templateUrl: './reporting-units.component.html',
   styleUrls: ['./reporting-units.component.scss'],
   standalone: true,
@@ -174,7 +174,7 @@ export class ReportingUnitsComponent implements OnInit {
   }
 
   private getDetachedUnits(): RefObject[] {
-    const units = new Map(this.refObjects().map((unit: RefObject, _) => [unit.id, unit]));
+    const units = new Map(this.refObjects().map((unit: RefObject) => [unit.id, unit]));
     const { selected } = this.selection;
     // No units (len = 0) => Not detached, 1 Unit (len = 1) => Cannot be detached either
     if (selected.length <= 1) {

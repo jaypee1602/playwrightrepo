@@ -398,8 +398,10 @@
           <div
             class="tax-tooltip-wrapper"
             *ngIf="isReverseChargeTaxGroupType"
+            (focus)="isTaxTooltip = true"
             (mouseover)="isTaxTooltip = true"
             (mouseleave)="isTaxTooltip = false"
+            tabindex="0"
           >
             <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
             <div class="custom-tooltip" *ngIf="isTaxTooltip">

@@ -27,7 +27,9 @@
       <mat-option
         [value]="language.code"
         [ngClass]="{ 'selected-language': language.code === selectedLanguage.code }"
+        role="option"
         (click)="onLanguageSelect(language)"
+        (keydown.enter)="onLanguageSelect(language)"
       >
         <img class="lang-flag" [src]="language.flagSrc" alt="flag" />
         <span [style.color]="'primary'">{{ language.name }}</span>
@@ -45,7 +47,14 @@
   >
     <span translate>labels.passwordManagement</span>
   </a>
-  <a mat-menu-item (click)="onLogout()" class="logout-link">
+  <a
+    mat-menu-item
+    tabindex="0"
+    role="link"
+    (click)="onLogout()"
+    (keydown.enter)="onLogout()"
+    class="logout-link"
+  >
     <span translate>labels.logout</span>
     <mat-icon color="primary">logout</mat-icon>
   </a>

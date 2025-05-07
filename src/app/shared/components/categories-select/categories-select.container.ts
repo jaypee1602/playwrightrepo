@@ -10,7 +10,7 @@ import { FloatLabelType } from '@angular/material/form-field';
   selector: 'do-categories-select-container',
   templateUrl: './categories-select.container.html',
 })
-export class CategoriesSelectContainer {
+export class CategoriesSelectContainerComponent {
   _formGroup: FormGroup;
 
   @Input() filter = false;

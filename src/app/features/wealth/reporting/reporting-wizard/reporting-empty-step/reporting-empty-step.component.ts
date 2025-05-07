@@ -4,7 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-empty-step',
+  selector: 'do-reporting-empty-step',
   templateUrl: './reporting-empty-step.component.html',
   styleUrls: ['./reporting-empty-step.component.scss'],
   standalone: true,

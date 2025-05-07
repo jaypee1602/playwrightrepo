@@ -1,9 +1,11 @@
-import { NgIf, PercentPipe } from '@angular/common';
+import { PercentPipe } from '@angular/common';
 import { Component, computed, OnInit, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { Sort, SortDirection } from '@angular/material/sort';
 import { ComponentsModule } from '@app/shared/components/components.module';
 import { DocumentInterface, PageChangeEmit, PageInfo } from '@app/shared/grapql/graphql-types';
+import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import {
   ProposedMatchingConnection,
   ProposedMatchingEdge,
@@ -23,14 +25,10 @@ import { InfoUnitsActions } from '@app/store/entities/infoUnits';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Actions, ofType } from '@ngrx/effects';
 import { TranslateModule } from '@ngx-translate/core';
-import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { MatchingMediatorService } from '../matching-mediator.service';
-import { Sort, SortDirection } from '@angular/material/sort';
-import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
-import { TealUISort, TealUISortComponent } from 'teal-ui/src/lib/components/atomic/sort/sort.component';
 import { TealUIButtonComponent } from '@teal-ui';
+import { distinctUntilChanged, filter, map, take, tap } from 'rxjs';
+import { TealUISort, TealUISortComponent } from 'teal-ui/src/lib/components/atomic/sort/sort.component';
+import { MatchingMediatorService } from '../matching-mediator.service';
 
 @UntilDestroy()
 @Component({

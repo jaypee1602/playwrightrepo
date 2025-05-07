@@ -15,6 +15,7 @@ describe('ConfirmDialogComponent', () => {
       {
         provide: MatDialogRef,
         useValue: {
+          // eslint-disable-next-line @typescript-eslint/no-empty-function
           close() {},
         },
       },
@@ -42,6 +43,7 @@ describe('ConfirmDialogComponent', () => {
       {
         provide: MatDialogRef,
         useValue: {
+          // eslint-disable-next-line @typescript-eslint/no-empty-function
           close() {},
         },
       },
@@ -69,6 +71,7 @@ describe('ConfirmDialogComponent', () => {
       {
         provide: MatDialogRef,
         useValue: {
+          // eslint-disable-next-line @typescript-eslint/no-empty-function
           close() {},
         },
       },

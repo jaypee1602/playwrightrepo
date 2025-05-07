@@ -50,7 +50,13 @@
 
     <div *ngIf="getSelectedAccounts" class="wizard-selected-items">
       <div *ngFor="let account of getSelectedAccounts" class="data-wrapper">
-        <i class="mi-circle-remove remove-icon" (click)="removeSelectedValue(account.id)"></i>
+        <i
+          class="mi-circle-remove remove-icon"
+          role="button"
+          tabindex="0"
+          (click)="removeSelectedValue(account.id)"
+          (keydown.enter)="removeSelectedValue(account.id)"
+        ></i>
         <div class="wizard-data-list">
           <p class="title">{{ account.name }}</p>
           <p class="description">{{ account.iban }}</p>

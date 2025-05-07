@@ -14,7 +14,7 @@ import { ReportingEmptyStepComponent } from '../reporting-empty-step/reporting-e
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-cash',
+  selector: 'do-reporting-cash',
   templateUrl: './reporting-cash.component.html',
   styleUrls: ['./reporting-cash.component.scss'],
   standalone: true,

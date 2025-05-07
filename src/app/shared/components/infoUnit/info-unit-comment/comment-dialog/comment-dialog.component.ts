@@ -67,7 +67,7 @@ export class CommentDialogComponent {
         }, {});
       });
 
-      this.userService.myUser$.pipe(untilDestroyed(this)).subscribe((user) => {
+      this.userService.myUser$.pipe(untilDestroyed(this)).subscribe(() => {
         this.scrollIntoView();
       });
     }

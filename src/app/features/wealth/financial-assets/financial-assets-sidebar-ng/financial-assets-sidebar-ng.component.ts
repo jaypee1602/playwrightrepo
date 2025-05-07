@@ -81,6 +81,8 @@ import {
   CancelAssetUpdateAction,
   CancelAssetUpdateDialogComponent,
 } from './dialog/cancel-asset-update.dialog.component';
+import { ToastNotificationsService } from '@teal-ui';
+import { faro } from '@grafana/faro-web-sdk';
 
 export enum SidebarMode {
   CREATE = 'create-mode',
@@ -366,6 +368,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     private sanitizer: DomSanitizer,
     private languageService: LanguageService,
     private notificationService: NotificationService,
+    private toastService: ToastNotificationsService,
     private refObjectService: RefObjectService,
     private injector: Injector,
     private cdr: ChangeDetectorRef,
@@ -463,7 +466,6 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
           }
           break;
         default:
-          console.error('Element not found');
           break;
       }
     }, 0); // setTimeout to ensure the element is present
@@ -598,6 +600,14 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     this.createAssetMode.set(false);
   }
 
+  private presentErrorNotification(e: Error): void {
+    this.toastService.addToast({
+      type: 'error',
+      message: e.message,
+      title: 'An error has occurred.',
+    });
+  }
+
   onCancelEditStep(): void {
     const dialogRef = this.dialog.open(CancelAssetUpdateDialogComponent, {
       width: 'fit-content',
@@ -710,7 +720,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   public uploadEachDocument(uploadFilesObs): void {
     const countOverSizeFiles = this.countOverSizedFiles();
     uploadFilesObs.forEach((fileState, index) => {
-      fileState.pipe(untilDestroyed(this)).subscribe((file) => {
+      fileState.pipe(untilDestroyed(this)).subscribe(() => {
         if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
           this.notificationService.open('financialAssets.createdSuccess2');
           this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
@@ -749,7 +759,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     if (this.financialAssetsForm().dirty) {
       this.financialAssetQuery.updateFinancialAsset(updateInput).subscribe({
         next: (res) => this.handleSaveSuccess(res.data.updateFinancialAsset),
-        error: (err) => console.error('Error in updateFinancialAsset:', err),
+        error: (err) => {
+          this.presentErrorNotification(err);
+          faro.api?.pushError(err);
+        },
       });
     } else {
       this.handleSaveSuccess(this.selectedAsset());
@@ -788,7 +801,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   ): void {
     this.financialAssetsApiService.deleteFinancialAssetImage(Number(asset?.id)).subscribe({
       next: () => this.handleProfilePictureDeletionSuccess(uploadFilesObs, asset),
-      error: (err) => console.error('Error in deleteFinancialAssetImage:', err),
+      error: (err) => {
+        this.presentErrorNotification(err);
+        faro.api?.pushError(err);
+      },
     });
   }
 
@@ -801,7 +817,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
       .uploadProfilePicture(this.profilePicture, Number(asset?.id), this.profilePictureName)
       .subscribe({
         next: () => this.handleProfilePictureUploadSuccess(uploadFilesObs, asset),
-        error: (err) => console.error('Error in uploadProfilePicture:', err),
+        error: (err) => {
+          this.presentErrorNotification(err);
+          faro.api?.pushError(err);
+        },
       });
   }
 
@@ -814,7 +833,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     if (uploadFilesObs.length > 0) {
       forkJoin(uploadFilesObs).subscribe({
         next: () => this.emitSavedAsset(asset, true),
-        error: (err) => console.error('Error in forkJoin uploadFilesObs:', err),
+        error: (err) => {
+          this.presentErrorNotification(err);
+          faro.api?.pushError(err);
+        },
       });
     } else {
       this.emitSavedAsset(asset, true);
@@ -829,7 +851,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
     if (uploadFilesObs.length > 0) {
       forkJoin(uploadFilesObs).subscribe({
         next: () => this.emitSavedAsset(asset, true),
-        error: (err) => console.error('Error in forkJoin uploadFilesObs:', err),
+        error: (err) => {
+          this.presentErrorNotification(err);
+          faro.api?.pushError(err);
+        },
       });
     } else {
       this.emitSavedAsset(asset, true);
@@ -842,7 +867,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   ): void {
     forkJoin(uploadFilesObs).subscribe({
       next: () => this.emitSavedAsset(asset, true),
-      error: (err) => console.error('Error in forkJoin uploadFilesObs:', err),
+      error: (err) => {
+        this.presentErrorNotification(err);
+        faro.api?.pushError(err);
+      },
     });
   }
 
@@ -930,7 +958,8 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
             this.clearFiles();
           },
           error: (err) => {
-            console.error('Error in forkJoin uploadFilesObs:', err);
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
           },
         });
       }
@@ -946,7 +975,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         )
         .subscribe({
           next: (res) => this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createStandardFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     } else if (this.assetCategory() === AssetCategoryEnum.REAL_ESTATE) {
       this.financialAssetQuery
@@ -954,7 +986,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         .subscribe({
           next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) =>
             this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createRealEstateFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     } else if (this.assetCategory() === AssetCategoryEnum.PRIVATE_EQUITY) {
       this.financialAssetQuery
@@ -962,7 +997,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         .subscribe({
           next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) =>
             this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createCompanyFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     } else if (this.assetCategory() === AssetCategoryEnum.CRYPTO_CURRENCY) {
       this.financialAssetQuery
@@ -970,7 +1008,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         .subscribe({
           next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) =>
             this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createCryptoCurrencyFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     } else if (this.assetCategory() === AssetCategoryEnum.RETIREMENT_PROVISION) {
       this.financialAssetQuery
@@ -978,7 +1019,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         .subscribe({
           next: (res: MutationResult<FinancialAssetCreateResponse<FinancialAssetTypeEnum>>) =>
             this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createRetirementProvisionFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     } else if (this.assetCategory() === AssetCategoryEnum.INSTITUTIONAL) {
       this.financialAssetQuery
@@ -988,7 +1032,10 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
         )
         .subscribe({
           next: (res) => this.handleCreateSuccess(res),
-          error: (err) => console.error('Error in createInstitutionalFinancialAsset:', err),
+          error: (err) => {
+            this.presentErrorNotification(err);
+            faro.api?.pushError(err);
+          },
         });
     }
   }
@@ -1548,7 +1595,7 @@ export class FinancialAssetsSidebarNgComponent implements OnInit {
   private cropCompressedImage(compressedFile: File, event) {
     const reader = new FileReader();
     reader.readAsDataURL(compressedFile);
-    reader.onload = (_event) => {
+    reader.onload = () => {
       this.openCropperDialog(event, reader.result);
     };
   }

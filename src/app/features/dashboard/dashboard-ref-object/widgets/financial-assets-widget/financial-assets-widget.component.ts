@@ -1,6 +1,6 @@
 import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   ListWidgetComponent,
   WidgetDataListItem,
@@ -9,8 +9,21 @@ import {
 } from '../../common/list-widget/list-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
 
-type FinancialAssetsWidgeOptions = Record<string, any>;
-type FinancialAssetsWidgeResult = Record<string, any>;
+interface FinancialAssetsWidgeOptions {
+  unitId: number;
+}
+
+interface FinancialAssetsWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    financialAssets: {
+      total: number;
+      acquisitionPrice: number;
+      costs: number;
+      priceGain: number;
+    };
+  };
+}
 
 const query: TypedDocumentNode<FinancialAssetsWidgeResult, FinancialAssetsWidgeOptions> = gql`
   query unitWidgets($unitId: ID!) {
@@ -32,7 +45,7 @@ const resolveOptions = (options: WidgetListOptions): GetWidgetDataVariables => {
   };
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetListData => {
+const resolveData = (data: FinancialAssetsWidgeResult): WidgetListData => {
   const financialAssets = data.unitWidgets.financialAssets;
 
   const total = financialAssets.total;

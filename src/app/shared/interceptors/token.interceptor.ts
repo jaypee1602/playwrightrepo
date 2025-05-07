@@ -68,7 +68,6 @@ export class TokenInterceptor implements HttpInterceptor {
             if (err?.status === 401) {
               this.authService.endSession();
             }
-            console.error(err);
             return next.handle(request);
           }
         },

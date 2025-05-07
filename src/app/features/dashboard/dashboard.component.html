@@ -3,7 +3,7 @@
   <div class="dashboard-actions">
     <tealui-button
       color="secondary"
-      *ngIf="!(editing$ | async)"
+      *ngIf="(editing$ | async) === false"
       icon="matEditOutline"
       size="smallest"
       round="true"

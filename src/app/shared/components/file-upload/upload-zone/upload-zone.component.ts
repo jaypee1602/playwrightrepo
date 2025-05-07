@@ -26,6 +26,10 @@ export class UploadZoneComponent {
 
   @Output() changeFiles = new EventEmitter<File[]>();
 
+  public isLoading(filesState: UploadFileData | undefined) {
+    return !filesState;
+  }
+
   public async onSelectFiles(files: File[]): Promise<void> {
     const [images, documents] = this.getImagesAndDocuments(files, this.imageTypes);
     if (files?.length) {

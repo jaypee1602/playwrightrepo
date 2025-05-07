@@ -1,28 +1,28 @@
-import { TestBed } from '@angular/core/testing';
-import { provideMockActions } from '@ngrx/effects/testing';
-import { cold, hot } from 'jest-marbles';
-import { Observable, of } from 'rxjs';
-import { PartnersEffects } from '@app/store/entities/partners/partners.effects';
-import { PartnersApiService } from '@app/shared/services/api';
-import { generateMockPartner, generateMockPartners } from '@app/shared/models';
-import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { generateMockPartner, generateMockPartners } from '@app/shared/models';
+import { PartnersApiService } from '@app/shared/services/api';
+import { PartnersEffects } from '@app/store/entities/partners/partners.effects';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { Action } from '@ngrx/store';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { cold, hot } from 'jest-marbles';
+import { Observable, of } from 'rxjs';
 import {
-  PartnersLoad,
-  PartnersLoadSuccess,
-  PartnersLoadFail,
-  UpsertPartner,
-  UpsertPartnerSuccess,
-  UpsertPartnerFail,
   DeletePartner,
-  DeletePartnerSuccess,
   DeletePartnerFail,
+  DeletePartnerSuccess,
+  PartnersLoad,
+  PartnersLoadFail,
+  PartnersLoadSuccess,
+  UpsertPartner,
+  UpsertPartnerFail,
+  UpsertPartnerSuccess,
 } from './partners.actions';
 
 class FakeLoader implements TranslateLoader {
-  getTranslation(lang: string): Observable<any> {
+  getTranslation() {
     return of({ KEY: 'Fake translation' });
   }
 }

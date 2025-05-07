@@ -114,10 +114,7 @@ export class FormService {
     return arr;
   }
 
-  private prePopulatePosition(
-    { amount, amountExVat, title, vatAmount, vatCode, vatPercentage, accountId }: LineItemList,
-    category: string,
-  ) {
+  private prePopulatePosition({ amount, title, vatPercentage, accountId }: LineItemList, category: string) {
     // code below is outdated. it will be fixed regarding to this one https://do24.atlassian.net/browse/WEB-371
     // let taxBookingAccountId;
     // if (vatAmount) {

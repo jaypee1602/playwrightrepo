@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
-<do-infoUnit-pause-container
+<do-info-unit-pause-container
   _infoUnit={[Function Object]}
   dialog={[Function _MatDialog]}
   infoUnitService={[Function InfoUnitService]}
@@ -36,11 +36,11 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
       />
     </button>
   </do-button>
-</do-infoUnit-pause-container>
+</do-info-unit-pause-container>
 `;
 
 exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
-<do-infoUnit-pause-container
+<do-info-unit-pause-container
   dialog={[Function _MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
@@ -73,5 +73,5 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
       />
     </button>
   </do-button>
-</do-infoUnit-pause-container>
+</do-info-unit-pause-container>
 `;

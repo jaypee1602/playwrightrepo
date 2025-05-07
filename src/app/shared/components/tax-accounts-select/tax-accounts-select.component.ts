@@ -1,5 +1,5 @@
 import { Component, ElementRef, EventEmitter, Input, Optional, Output, Self } from '@angular/core';
-import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
+import { CustomFormControlBaseClassComponentFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/shared/services/local';
@@ -7,7 +7,7 @@ import { NodeTypeIds, TaxAccountGroupType, TaxAccountType } from '@app/shared/mo
 
 const selector = 'do-tax-accounts-select';
 
-const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | number>({
+const CustomFormControlBaseClassComponent = CustomFormControlBaseClassComponentFactory<string | number>({
   selector,
   valueTransformer: (val) => val,
 });
@@ -16,7 +16,7 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | nu
   selector,
   templateUrl: './tax-accounts-select.component.html',
 })
-export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
+export class TaxAccountsSelectComponent extends CustomFormControlBaseClassComponent {
   taxAccounts = [];
 
   _refObjectType: NodeTypeIds;
@@ -73,7 +73,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   @Output() taxAccountChange = new EventEmitter<number | string>();
 
-  // abstract getter from CustomFormControlBaseClass
+  // abstract getter from CustomFormControlBaseClassComponent
   get empty(): boolean {
     return (
       this._value === null || this._value === '' || (typeof this._value !== 'string' && isNaN(this._value))
