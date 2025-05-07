@@ -1,29 +1,21 @@
 import { AsyncPipe, NgIf } from '@angular/common';
-import {
-  AfterViewInit,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  inject,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { LINE_CHART_OPTION } from '@app/shared/components/dashboard-chart-widget/chart-constants';
+import { DEPOT_CHART_OPTIONS } from '@app/shared/components/dashboard-chart-widget/chart-constants';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
+import { LocalizedCurrencyPipe } from '@app/shared/pipes/localized-currency.pipe';
+import { LocalizedDatePipe } from '@app/shared/pipes/localized-date.pipe';
 import { SharedModule } from '@app/shared/shared.module';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import * as baselineIcons from '@ng-icons/material-icons/baseline';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TealUIErrorComponent, TealUISkeletonComponent } from '@teal-ui';
-import { ChartConfiguration, ChartType } from 'chart.js';
-import { BaseChartDirective, NgChartsModule } from 'ng2-charts';
+import { ChartConfiguration, ChartType, ChartTypeRegistry, ScriptableContext, TooltipItem } from 'chart.js';
+import { NgChartsModule } from 'ng2-charts';
 import {
   BehaviorSubject,
   catchError,
   combineLatest,
-  debounce,
-  debounceTime,
   distinctUntilChanged,
   filter,
   map,
@@ -52,7 +44,7 @@ export type WidgetDataLineItem = {
 export interface WidgetLineData {
   total?: number | undefined;
   difference?: number | undefined;
-  labels?: string[];
+  labels?: (string | Date)[];
   xAxis?: (string | string[])[];
   yAxis?: (string | string[])[];
   data?: number[];
@@ -81,11 +73,47 @@ export interface WidgetLineOptions {
   viewProviders: [provideIcons({ ...baselineIcons })],
 })
 export class LineWidgetComponent implements OnInit {
-  @ViewChild('canvasChart', { static: false }) chart?: ElementRef;
+  // @ViewChild('canvasChart', { static: false }) chart?: ElementRef<HTMLCanvasElement>;
 
   public lineChartType: ChartType = 'line';
   public lineChartData: ChartConfiguration['data'];
-  public lineChartOptions: ChartConfiguration['options'] = LINE_CHART_OPTION;
+  public lineChartOptions: ChartConfiguration['options'] = {
+    ...DEPOT_CHART_OPTIONS,
+    scales: {
+      x: {
+        position: { y: 0 },
+        grid: {
+          color: 'rgba(0, 0, 0, 0)',
+          lineWidth: 1,
+        },
+        ticks: {
+          display: false,
+        },
+      },
+      y: {
+        display: false,
+        beginAtZero: true,
+      },
+    },
+    plugins: {
+      ...DEPOT_CHART_OPTIONS.plugins,
+      tooltip: {
+        ...DEPOT_CHART_OPTIONS.plugins.tooltip,
+        callbacks: {
+          label: (context) => {
+            return this.localizedDatePipe.transform(context.label, 'MMM yyyy');
+          },
+          title: (tooltipItems) => {
+            return this.localizedCurrencyPipe.transform(tooltipItems[0].parsed.y);
+          },
+        },
+      },
+    },
+    interaction: {
+      mode: 'index',
+      intersect: false,
+    },
+  };
 
   options$ = new BehaviorSubject<Omit<WidgetLineOptions, 'unitId' | 'limit'>>({
     orderBy: PageOrder.Descending,
@@ -96,6 +124,11 @@ export class LineWidgetComponent implements OnInit {
   hasError$ = new BehaviorSubject<boolean>(false);
   data$ = new BehaviorSubject<WidgetLineData>(null);
 
+  private hovered$ = new BehaviorSubject<Pick<
+    TooltipItem<keyof ChartTypeRegistry>,
+    'dataIndex' | 'datasetIndex' | 'raw' | 'label' | 'formattedValue'
+  > | null>(null);
+
   private meta = inject(META);
   private unitId = inject(UNIT_ID);
   private query = inject(QUERY);
@@ -104,6 +137,9 @@ export class LineWidgetComponent implements OnInit {
   private getDataByWidget?: WidgetDataFetcher<GetWidgetDataResult, GetWidgetDataVariables> = inject(GET_DATA);
   private dataService: WidgetDataService = inject(WidgetDataService);
   private refObjectDataService: DashboardRefObjectDataService = inject(DashboardRefObjectDataService);
+
+  private localizedCurrencyPipe: LocalizedCurrencyPipe = inject(LocalizedCurrencyPipe);
+  private localizedDatePipe: LocalizedDatePipe = inject(LocalizedDatePipe);
 
   firstLabels$ = this.data$.pipe(
     map((data) => {
@@ -133,8 +169,6 @@ export class LineWidgetComponent implements OnInit {
     this.init();
   }
 
-  chartColors = [];
-
   init(): void {
     this.data$
       .pipe(
@@ -146,10 +180,14 @@ export class LineWidgetComponent implements OnInit {
             datasets: [
               {
                 fill: true,
-                // borderColor: "#657373",
-                // backgroundColor: "rgba(101, 115, 115, 0.25)",
-                borderColor: this.meta.borderColor,
-                backgroundColor: this.meta.backgroundColor,
+                borderColor: '#657373',
+                backgroundColor: (ctx: ScriptableContext<'line'>) => {
+                  const c2d = ctx.chart.canvas.getContext('2d');
+                  const gradient = c2d.createLinearGradient(0, 0, 0, 200);
+                  gradient.addColorStop(0, 'rgba(101, 115, 115,0.25)');
+                  gradient.addColorStop(1, 'rgba(101, 115, 115,0.00)');
+                  return gradient;
+                },
                 data: data.data,
               },
             ],
@@ -158,7 +196,6 @@ export class LineWidgetComponent implements OnInit {
       )
       .subscribe((chartData) => {
         this.lineChartData = chartData;
-        // this.chart?.update();
       });
 
     combineLatest([this.unitId$, this.options$])
@@ -188,7 +225,7 @@ export class LineWidgetComponent implements OnInit {
             errors,
           };
         }),
-        catchError((error) => {
+        catchError(() => {
           return of({
             hasError: true,
             loading: false,

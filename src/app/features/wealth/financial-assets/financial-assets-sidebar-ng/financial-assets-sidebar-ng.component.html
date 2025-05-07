@@ -14,8 +14,11 @@
             <div
               class="asset-type"
               [attr.data-cy]="'asset-type_' + assetTypePair[0].type"
-              (click)="selectAssetType(assetTypePair[0].type)"
               [ngClass]="{ selected: selectedAssetType()?.type === assetTypePair[0].type }"
+              role="button"
+              tabindex="0"
+              (click)="selectAssetType(assetTypePair[0].type)"
+              (keydown.enter)="selectAssetType(assetTypePair[0].type)"
             >
               <img [src]="assetTypePair[0].image" [alt]="assetTypePair[0].label" />
               <span>{{ assetTypePair[0].label }}</span>
@@ -25,8 +28,11 @@
               <div
                 class="asset-type"
                 [attr.data-cy]="'asset-type_' + assetTypePair[1].type"
-                (click)="selectAssetType(assetTypePair[1].type)"
                 [ngClass]="{ selected: selectedAssetType()?.type === assetTypePair[1].type }"
+                role="button"
+                tabindex="0"
+                (click)="selectAssetType(assetTypePair[1].type)"
+                (keydown.enter)="selectAssetType(assetTypePair[1].type)"
               >
                 <img [src]="assetTypePair[1].image" [alt]="assetTypePair[1].label" />
                 <span>{{ assetTypePair[1].label }}</span>
@@ -38,7 +44,12 @@
 
       <div class="footer">
         <div class="actions">
-          <button class="ng18-button ghost btn--secondary medium" (click)="toggleCreateAssetFlow()" translate>
+          <button
+            class="ng18-button ghost btn--secondary medium"
+            tabindex="0"
+            (click)="toggleCreateAssetFlow()"
+            translate
+          >
             actions.cancel
           </button>
           @if (createAssetMode()) {
@@ -47,6 +58,7 @@
               class="ng18-button btn--primary medium"
               data-cy="button_continue-asset"
               (click)="createAssetStartEntry()"
+              (keydown.enter)="createAssetStartEntry()"
               translate
             >
               actions.continue
@@ -57,6 +69,7 @@
               class="ng18-button btn--primary medium"
               data-cy="button_continue-asset"
               (click)="incrementStep()"
+              (keydown.enter)="incrementStep()"
               translate
             >
               actions.continue
@@ -467,7 +480,13 @@
                               <span *ngIf="isFileSizeOver(document.size, 50)">"</span>
                             </span>
                           </div>
-                          <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+                          <i
+                            class="mi-close close-button"
+                            tabindex="0"
+                            role="button"
+                            (click)="removeLocalDocument(document.name)"
+                            (keydown.enter)="removeLocalDocument(document.name)"
+                          ></i>
                           <span
                             class="file-size-error-message"
                             *ngIf="isFileSizeOver(document.size, 50)"
@@ -482,7 +501,13 @@
                             <i class="mi-document document-icon"></i>
                             <span class="document-name">{{ infoUnit.fileData.originalFileName }}</span>
                           </div>
-                          <i class="mi-close close-button" (click)="removeInfoUnit(infoUnit)"></i>
+                          <i
+                            class="mi-close close-button"
+                            tabindex="0"
+                            role="button"
+                            (click)="removeInfoUnit(infoUnit)"
+                            (keydown.enter)="removeInfoUnit(infoUnit)"
+                          ></i>
                         </div>
                       }
                     </div>
@@ -539,7 +564,13 @@
                     <label for="fileDropRef2" class="ng18-button" translate>
                       financialAssets.changeProfilePicture
                     </label>
-                    <i class="mi-delete" (click)="deleteImage()"></i>
+                    <i
+                      class="mi-delete"
+                      role="button"
+                      tabindex="0"
+                      (click)="deleteImage()"
+                      (keydown.enter)="deleteImage()"
+                    ></i>
                   </div>
                 </div>
               } @else if (!profilePictureChanged()) {
@@ -547,7 +578,7 @@
                   @if (!uploadingPicture()) {
                     <div
                       class="upload-zone"
-                      dragAndDrop
+                      doDragAndDrop
                       [onlyImages]="true"
                       (fileDropped)="onSelectProfile($event.target.files, $event)"
                     >

@@ -1,6 +1,6 @@
-import { inject, Injector } from '@angular/core';
+import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   ListWidgetComponent,
   WidgetDataListItem,
@@ -9,13 +9,26 @@ import {
 } from '../../common/list-widget/list-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
 
-import { UtilsService } from '@app/shared/services/local';
-import { TranslateService } from '@ngx-translate/core';
 import { DateTime } from 'luxon';
 import { OperatingResultWidgetData } from './operating-result-widget.interface';
 
-type OperatingResultWidgeOptions = Record<string, any>;
-type OperatingResultWidgeResult = Record<string, any>;
+interface OperatingResultWidgeOptions {
+  unitId: number;
+}
+
+interface OperatingResultWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    operatingResult: {
+      entries: {
+        key: string;
+        name: string;
+        order: number;
+        value: number;
+      }[];
+    };
+  };
+}
 
 const query: TypedDocumentNode<OperatingResultWidgeResult, OperatingResultWidgeOptions> = gql`
   query unitWidgets($unitId: ID!) {
@@ -39,7 +52,7 @@ const resolveOptions = (options: WidgetListOptions): GetWidgetDataVariables => {
   };
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetListData => {
+const resolveData = (data: OperatingResultWidgeResult): WidgetListData => {
   const entries: OperatingResultWidgetData = data.unitWidgets.operatingResult.entries;
 
   const totalKeys = ['ENTERPRISE_RESULT', 'IMMO_RESULT', 'RESULT'];
@@ -78,9 +91,6 @@ export class OperatingResultWidgetFactory {
   }
 
   injector(parent: Injector, unitId: number) {
-    const utilsService = parent.get(UtilsService);
-    const translateService = parent.get(TranslateService);
-
     return Injector.create({
       providers: [
         { provide: META, useValue: this.meta() },

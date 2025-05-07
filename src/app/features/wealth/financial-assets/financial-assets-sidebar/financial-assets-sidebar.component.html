@@ -27,7 +27,10 @@
           *ngFor="let asset of financialAssetTypes"
           class="asset-type-block"
           [ngClass]="{ selected: selectedAssetType === asset.type }"
+          role="button"
+          tabindex="0"
           (click)="changeAssetType(asset.type)"
+          (keydown.enter)="changeAssetType(asset.type)"
         >
           <img class="asset-img" [src]="asset.image" [attr.alt]="asset.label" />
           <p class="asset-name">{{ asset.label }}</p>
@@ -132,7 +135,13 @@
                   </span>
                 </div>
 
-                <i class="mi-close close-button" (click)="removeLocalDocument(document.name)"></i>
+                <i
+                  class="mi-close close-button"
+                  role="button"
+                  tabindex="0"
+                  (click)="removeLocalDocument(document.name)"
+                  (keydown.enter)="removeLocalDocument(document.name)"
+                ></i>
                 <span class="file-size-error-message" *ngIf="isFileSizeOver(document.size, 50)" translate
                   >financialAssets.fileOverSizeMessage</span
                 >
@@ -182,13 +191,13 @@
             />
             <i class="mi-edit"></i><span translate>financialAssets.changePicture</span>
           </li>
-          <li (click)="deleteImage()">
+          <li role="button" tabindex="0" (click)="deleteImage()" (keydown.enter)="deleteImage()">
             <i class="mi-delete"></i><span translate>financialAssets.clearPicture</span>
           </li>
         </ul>
         <div *ngIf="!(profilePictureUrl || selectedAsset?.imageURL)">
           <h1 translate class="documents-title">financialAssets.profilePicture</h1>
-          <div class="upload-zone" dragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event)">
+          <div class="upload-zone" doDragAndDrop [onlyImages]="true" (fileDropped)="onSelectProfile($event)">
             <input
               type="file"
               #fileDropRef

@@ -25,7 +25,7 @@ export class TooltipDirective implements OnDestroy {
 
   @Input() public hideDelay? = 0;
 
-  private componentRef: ComponentRef<any> | null = null;
+  private componentRef: ComponentRef<TooltipComponent> | null = null;
 
   private showTimeout: number;
 

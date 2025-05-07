@@ -40,7 +40,7 @@ enum ReportingWizardGeneralSteps {
 
 @UntilDestroy()
 @Component({
-  selector: 'app-reporting-wizard',
+  selector: 'do-reporting-wizard',
   templateUrl: './reporting-wizard.component.html',
   styleUrls: ['./reporting-wizard.component.scss'],
   standalone: true,
@@ -269,6 +269,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
           untilDestroyed(this),
           finalize(() => this.reportSaving.update(() => false)),
         )
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .subscribe((value: any) => {
           this.nextGeneralStep();
           this.newlySavedReportId = value?.data?.updateWealthReport?.id;
@@ -281,6 +282,7 @@ export class ReportingWizardComponent implements OnInit, AfterViewInit {
           untilDestroyed(this),
           finalize(() => this.reportSaving.update(() => false)),
         )
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .subscribe((value: any) => {
           this.nextGeneralStep();
           this.newlySavedReportId = value?.data?.createWealthReport?.id;

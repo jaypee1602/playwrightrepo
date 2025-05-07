@@ -150,7 +150,7 @@ export class BookingsReviewComponent implements OnInit {
     this.dateType = dateType;
   }
 
-  public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
+  public selectDateRange(dateRange: { fromDate: Date; toDate: Date }): void {
     this.dateRange = {
       fromDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.fromDate),
       toDate: this.utilsService.dateYearMonthLeadingZero(dateRange?.toDate),
@@ -158,7 +158,7 @@ export class BookingsReviewComponent implements OnInit {
     this.getMonths();
   }
 
-  public onFilterStatus(statuses: string[], refObjectId: number): void {
+  public onFilterStatus(statuses: string[]): void {
     this.filterStatus = statuses;
     this.getYears(true);
   }
@@ -338,7 +338,7 @@ export class BookingsReviewComponent implements OnInit {
 
     this.editBookingDialogRef.componentInstance.next
       .pipe(untilDestroyed(this))
-      .subscribe(({ id, isNext, journalEntry }) => {
+      .subscribe(({ id, isNext }) => {
         if (this.isLastJournalEntryInList(date, id)) {
           paginator.nextPage(true);
         } else {
@@ -346,13 +346,11 @@ export class BookingsReviewComponent implements OnInit {
         }
       });
 
-    this.editBookingDialogRef.componentInstance.prev
-      .pipe(untilDestroyed(this))
-      .subscribe(({ id, isNext }) => {
-        if (this.isFirstJournalEntryInList(date, id)) {
-          paginator.previousPage(true);
-        }
-      });
+    this.editBookingDialogRef.componentInstance.prev.pipe(untilDestroyed(this)).subscribe(({ id }) => {
+      if (this.isFirstJournalEntryInList(date, id)) {
+        paginator.previousPage(true);
+      }
+    });
   }
 
   isLastJournalEntryInList(date: string, id: number) {

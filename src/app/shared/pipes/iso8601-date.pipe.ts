@@ -5,6 +5,7 @@ import { DatePipe } from '@angular/common';
   name: 'iso8601Date',
 })
 export class Iso8601DatePipe extends DatePipe implements PipeTransform {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   transform(value: Date | string | null): any {
     if (!value) return null;
     const date = new Date(value);

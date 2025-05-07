@@ -13,7 +13,7 @@
     <div class="content-wrapper full-height">
       @if (wealthReports()?.length) {
         <div class="reporting-grid-wrapper">
-          <app-reporting-grid [wealthReports]="wealthReports()"></app-reporting-grid>
+          <do-reporting-grid [wealthReports]="wealthReports()"></do-reporting-grid>
           <do-graphql-paginator
             [pageInfo]="wealthReportsPageInfo()"
             (pageChange)="pageChange($event)"

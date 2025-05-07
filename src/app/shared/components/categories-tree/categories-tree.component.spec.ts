@@ -1,6 +1,7 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CategoriesTreeComponent } from './categories-tree.component';
+import { MatTreeModule } from '@angular/material/tree';
 
 describe('CategoriesTreeComponent', () => {
   let component: CategoriesTreeComponent;
@@ -9,7 +10,7 @@ describe('CategoriesTreeComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [CategoriesTreeComponent],
-      imports: [],
+      imports: [MatTreeModule],
     }).compileComponents();
   }));
 

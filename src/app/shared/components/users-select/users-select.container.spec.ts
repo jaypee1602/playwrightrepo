@@ -6,16 +6,16 @@ import { MatSelectModule } from '@angular/material/select';
 import { StoreModule } from '@ngrx/store';
 import { UserService } from '@app/shared/services/local/user.service';
 import * as fromStore from '@app/store';
-import { UsersSelectContainer } from './users-select.container';
+import { UsersSelectContainerComponent } from './users-select.container';
 import { UsersSelectComponent } from './users-select.component';
 
-describe('UsersSelectContainer', () => {
-  let fixture: ComponentFixture<UsersSelectContainer>;
-  let instance: UsersSelectContainer;
+describe('UsersSelectContainerComponent', () => {
+  let fixture: ComponentFixture<UsersSelectContainerComponent>;
+  let instance: UsersSelectContainerComponent;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [UsersSelectContainer, UsersSelectComponent],
+      declarations: [UsersSelectContainerComponent, UsersSelectComponent],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,
@@ -28,7 +28,7 @@ describe('UsersSelectContainer', () => {
       providers: [UserService],
     });
 
-    fixture = TestBed.createComponent(UsersSelectContainer);
+    fixture = TestBed.createComponent(UsersSelectContainerComponent);
     instance = fixture.componentInstance;
   }));
 

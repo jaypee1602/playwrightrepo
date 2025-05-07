@@ -1,22 +1,7 @@
 import { Injectable } from '@angular/core';
-import { State } from '@app/shared/models';
-import { getMyUserSettings } from '@app/store/my-user';
-import { Store } from '@ngrx/store';
-import {
-  BehaviorSubject,
-  combineLatest,
-  filter,
-  firstValueFrom,
-  lastValueFrom,
-  map,
-  Observable,
-  of,
-  share,
-  shareReplay,
-} from 'rxjs';
-import { DashboardWidgetType, GetWidgetsResponse, WidgetDescriptor } from './dashboard-ref-object.interface';
-import * as MyUserActions from '@app/store/my-user/my-user.actions';
 import { UsersApiService } from '@app/shared/services/api';
+import { BehaviorSubject, combineLatest, filter, lastValueFrom, map, Observable, shareReplay } from 'rxjs';
+import { DashboardWidgetType, GetWidgetsResponse, WidgetDescriptor } from './dashboard-ref-object.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -54,8 +39,6 @@ export class DashboardRefObjectService {
     this.removedWidgets$,
   ]).pipe(
     map(([userWidgets, added, removed]) => {
-      console.log('NOW');
-
       if (userWidgets.hasError || userWidgets.loading) {
         return userWidgets;
       }
@@ -119,7 +102,7 @@ export class DashboardRefObjectService {
         ];
       }
 
-      const addedWidgets = added.map((type, index) => ({
+      const addedWidgets = added.map((type) => ({
         type: type as DashboardWidgetType,
         orderIndex: 0,
         width: 1,

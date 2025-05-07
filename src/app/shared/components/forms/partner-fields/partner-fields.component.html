@@ -62,9 +62,12 @@
           </div>
           <mat-icon
             *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
-            (click)="removeIbanFormItem(i)"
+            tabindex="0"
+            role="button"
             class="icon-btn remove-btn"
             matTooltip="{{ 'actions.remove' | translate }}"
+            (click)="removeIbanFormItem(i)"
+            (keydown.enter)="removeIbanFormItem(i)"
           >
             close
           </mat-icon>
@@ -84,7 +87,12 @@
 
     <div class="row">
       <div class="show-details-btn col-sm-12">
-        <span (click)="hideFullForm.set(!hideFullForm())">
+        <span
+          role="button"
+          tabindex="0"
+          (click)="hideFullForm.set(!hideFullForm())"
+          (keydown.enter)="hideFullForm.set(!hideFullForm())"
+        >
           {{ (hideFullForm() ? 'actions.showMore' : 'actions.showLess') | translate }}
           <i class="mi-chevron-{{ hideFullForm() ? 'down' : 'up' }}"></i>
         </span>
@@ -158,7 +166,6 @@
       </mat-form-field>
 
       <do-accounts-select
-        *ngIf="!_isCreateNewPartner && showDefaultAccount"
         class="styled-field full-width col-sm-12"
         label="{{ 'views.partner.defaultAccount' | translate }}"
         [formGroup]="_formGroup"
@@ -212,9 +219,11 @@
             </div>
             <mat-icon
               *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
-              (click)="removeIbanFormItem(i)"
+              role="button"
               class="icon-btn remove-btn"
               matTooltip="{{ 'actions.remove' | translate }}"
+              (click)="removeIbanFormItem(i)"
+              (keydown.enter)="removeIbanFormItem(i)"
             >
               close
             </mat-icon>
@@ -253,6 +262,6 @@
   }
 </div>
 
-<div class="error-msg" *ngIf="isNameExist && !(isInfoUnitUpdating$ | async)">
+<div class="error-msg" *ngIf="isNameExist && (isInfoUnitUpdating$ | async) === false">
   <span translate>views.partner.alreadyExist</span>
 </div>

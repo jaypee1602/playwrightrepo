@@ -40,6 +40,7 @@ export class RefObjectsComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
+  // i have no idea which type to use here
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   initForm$ = new BehaviorSubject<any>({});
 

@@ -2,7 +2,10 @@
   *ngIf="financialAsset"
   class="financial-asset-card"
   [ngClass]="{ selected: isSelected, 'active-cards': !financialAsset.archived }"
+  role="button"
+  tabindex="0"
   (click)="onEditClick()"
+  (keydown.enter)="onEditClick()"
 >
   <div *ngIf="financialAsset.archived" class="asset-card-bg"></div>
   <div class="asset-card-head">

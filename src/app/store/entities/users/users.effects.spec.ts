@@ -1,29 +1,29 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { User, generateMockUser, generateMockUsers } from '@app/shared/models';
+import { UsersApiService } from '@app/shared/services/api';
+import * as fromStore from '@app/store';
+import { UsersEffects } from '@app/store/entities/users/users.effects';
 import { provideMockActions } from '@ngrx/effects/testing';
+import { Action, StoreModule } from '@ngrx/store';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { cold, hot } from 'jest-marbles';
 import { Observable, of } from 'rxjs';
-import { UsersEffects } from '@app/store/entities/users/users.effects';
-import { UsersApiService } from '@app/shared/services/api';
-import { User, generateMockUsers, generateMockUser } from '@app/shared/models';
-import { Action, StoreModule } from '@ngrx/store';
-import * as fromStore from '@app/store';
-import { HttpClientTestingModule } from '@angular/common/http/testing';
-import { HttpErrorResponse } from '@angular/common/http';
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import {
-  UsersLoad,
-  UsersLoadSuccess,
-  UsersLoadFail,
-  UpsertUser,
-  UpsertUserSuccess,
-  UpsertUserFail,
   DeleteUser,
-  DeleteUserSuccess,
   DeleteUserFail,
+  DeleteUserSuccess,
+  UpsertUser,
+  UpsertUserFail,
+  UpsertUserSuccess,
+  UsersLoad,
+  UsersLoadFail,
+  UsersLoadSuccess,
 } from './users.actions';
 
 class FakeLoader implements TranslateLoader {
-  getTranslation(lang: string): Observable<any> {
+  getTranslation() {
     return of({ KEY: 'Fake translation' });
   }
 }

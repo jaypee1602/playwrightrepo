@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { PaymentMethodSelectContainer } from '@app/shared/components/payment-method-select/payment-method-select.container';
+import { PaymentMethodSelectContainerComponent } from '@app/shared/components/payment-method-select/payment-method-select.container';
 import { routesList } from '@app/shared/constants';
 import { BankAccount, CashBook, RefObject } from '@app/shared/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -22,7 +22,8 @@ export class MatchingComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
   ) {}
 
-  @ViewChild(PaymentMethodSelectContainer) public paymentMethodSelectContainer: PaymentMethodSelectContainer;
+  @ViewChild(PaymentMethodSelectContainerComponent)
+  public paymentMethodSelectContainer: PaymentMethodSelectContainerComponent;
 
   public ngOnInit(): void {
     this.routesList = routesList;

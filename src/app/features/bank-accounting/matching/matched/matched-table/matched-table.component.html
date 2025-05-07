@@ -131,7 +131,13 @@
           </li>
 
           <li>
-            <button mat-icon-button (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()">
+            <button
+              mat-icon-button
+              role="button"
+              tabindex="0"
+              (click)="onDisplaySummary(paymentInstance); $event.stopPropagation()"
+              (keydown.enter)="onDisplaySummary(paymentInstance); $event.stopPropagation()"
+            >
               <i class="mi-circle-information"></i>
             </button>
           </li>
@@ -149,7 +155,10 @@
           first: i === 0,
           isLoading: isMatchingsLoading,
         }"
+        role="button"
+        tabindex="0"
         (click)="onDeleteMatching(matching?.id)"
+        (keydown.enter)="onDeleteMatching(matching?.id)"
       >
         <div class="circle"></div>
         <div class="line" [style.visibility]="matching?.transactions[i]?.id ? 'visible' : 'hidden'"></div>

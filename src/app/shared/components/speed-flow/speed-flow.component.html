@@ -1,6 +1,12 @@
 <div class="dialog-header-wrapper">
   <h3 mat-dialog-title class="dialog-title" translate>labels.uploadDocument</h3>
-  <i class="close-dialog-btn mi-close" (click)="close()"></i>
+  <i
+    class="close-dialog-btn mi-close"
+    tabindex="0"
+    role="button"
+    (click)="close()"
+    (keydown.enter)="close()"
+  ></i>
 </div>
 <div class="speed-flow-container">
   <div>
@@ -12,9 +18,9 @@
         {{ this.data.selectedUnit?.created | localizedDate }}
       </span>
       @if (isContentTypeXML) {
-        <tealui-button ghost="true" size="medium" (click)="downloadXML()"
-          ><i class="mi-download"></i
-        ></tealui-button>
+        <tealui-button ghost="true" size="medium" (click)="downloadXML()">
+          <i class="mi-download"></i>
+        </tealui-button>
       }
     </div>
 
@@ -26,7 +32,16 @@
     </do-infounit-file-preview>
   </div>
   <div>
-    <app-speed-flow-steps #speedFlorSteps></app-speed-flow-steps>
+    <do-speed-flow-steps #speedFlorSteps></do-speed-flow-steps>
   </div>
 </div>
-<div class="expert-mode" (click)="toExpertMode()" translate>views.speedFlow.expertMode</div>
+<div
+  class="expert-mode"
+  role="button"
+  tabindex="0"
+  (click)="toExpertMode()"
+  (keydown.enter)="toExpertMode()"
+  translate
+>
+  views.speedFlow.expertMode
+</div>

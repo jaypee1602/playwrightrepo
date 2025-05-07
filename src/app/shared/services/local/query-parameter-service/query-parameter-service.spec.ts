@@ -5,10 +5,10 @@ import { Subject } from 'rxjs';
 import { QueryParameter, QueryParameterService } from './query-parameter-service';
 
 @Component({ template: '' })
-class BlankCmp {}
+class BlankComponent {}
 
 @Component({ template: '' })
-class SimpleCmp {}
+class SimpleComponent {}
 
 interface TestParams {
   param1: QueryParameter;
@@ -17,9 +17,9 @@ interface TestParams {
 
 describe('QueryParameterService', () => {
   let service: QueryParameterService<TestParams>;
-  let route: ActivatedRoute;
   let router: Router;
-  let queryParamsSubject: Subject<any>;
+
+  let queryParamsSubject: Subject<Record<string, QueryParameter>>;
 
   beforeEach(() => {
     queryParamsSubject = new Subject();
@@ -27,8 +27,8 @@ describe('QueryParameterService', () => {
     TestBed.configureTestingModule({
       imports: [
         RouterModule.forRoot([
-          { path: '', component: BlankCmp },
-          { path: 'simple', component: SimpleCmp },
+          { path: '', component: BlankComponent },
+          { path: 'simple', component: SimpleComponent },
         ]),
       ],
       providers: [
@@ -39,7 +39,6 @@ describe('QueryParameterService', () => {
     });
 
     service = TestBed.inject(QueryParameterService);
-    route = TestBed.inject(ActivatedRoute);
     router = TestBed.inject(Router);
   });
 

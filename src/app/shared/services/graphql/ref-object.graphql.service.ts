@@ -25,7 +25,9 @@ export class RefObjectGraphqlService {
       .valueChanges.pipe(map((result) => result.data.orgUnitSharesByChildId));
   }
 
-  upsertOrgUnitShare(input: Partial<UpsertOrgUnitSharesInput>): Observable<any> {
+  // type is missing
+
+  upsertOrgUnitShare(input: Partial<UpsertOrgUnitSharesInput>) {
     return this.apollo.mutate({
       mutation: MUTATION_SHARE,
       variables: {

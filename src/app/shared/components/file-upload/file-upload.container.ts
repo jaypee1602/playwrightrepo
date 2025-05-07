@@ -9,7 +9,7 @@ import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
   templateUrl: './file-upload.container.html',
   styleUrls: ['./file-upload.container.scss'],
 })
-export class FileUploadContainer {
+export class FileUploadContainerComponent {
   private dialogRef: MatDialogRef<UploadDialogComponent>;
 
   private SUPPORTED_TYPES = ['application/pdf', 'image/bmp', 'image/jpeg', 'image/png', 'image/tiff'];

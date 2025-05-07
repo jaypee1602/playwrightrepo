@@ -189,7 +189,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
           if (this.profilePicture) {
             this.financialAssetsApiService
               .uploadProfilePicture(this.profilePicture, asset?.id, this.profilePictureName)
-              .subscribe((res) => {
+              .subscribe(() => {
                 this.uploadEachDocument(uploadFilesObs);
                 if (uploadFilesObs.length === 0) {
                   this.notificationService.open('financialAssets.createdSuccess1');
@@ -210,7 +210,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   uploadEachDocument(uploadFilesObs): void {
     const countOverSizeFiles = this.countOverSizedFiles();
     uploadFilesObs.forEach((fileState, index) => {
-      fileState.pipe(untilDestroyed(this)).subscribe((file) => {
+      fileState.pipe(untilDestroyed(this)).subscribe(() => {
         if (index === uploadFilesObs.length + countOverSizeFiles - 1) {
           this.notificationService.open('financialAssets.createdSuccess2');
           this.financialAssetsFacadeService.fetchFinancialAssets(null, false, false);
@@ -351,7 +351,7 @@ export class FinancialAssetsSidebarComponent implements OnInit {
   cropCompressedImage(compressedFile: File, event) {
     const reader = new FileReader();
     reader.readAsDataURL(compressedFile);
-    reader.onload = (_event) => {
+    reader.onload = () => {
       this.openCropperDialog(event, reader.result);
     };
   }

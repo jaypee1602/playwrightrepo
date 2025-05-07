@@ -12,19 +12,44 @@
   <div class="info">
     <h3 class="info-title" translate>wizard.complete.info</h3>
     <div class="info-content">
-      <div class="content-item" (click)="startWizardFromScratch()">
+      <div
+        class="content-item"
+        tabindex="0"
+        role="button"
+        (click)="startWizardFromScratch()"
+        (keydown.enter)="startWizardFromScratch()"
+      >
         <span class="content-text" translate>wizard.complete.createMoreUnits</span>
         <i class="mi-arrow-right content-icon"></i>
       </div>
-      <div class="content-item" (click)="openDocumentUploadForm()">
+      <div
+        class="content-item"
+        tabindex="0"
+        role="button"
+        (click)="openDocumentUploadForm()"
+        (keydown.enter)="openDocumentUploadForm()"
+      >
         <span class="content-text" translate>wizard.complete.uploadDocuments</span>
         <i class="mi-arrow-right content-icon"></i>
       </div>
-      <div class="content-item" importBank (click)="onBankImport()">
+      <div
+        class="content-item"
+        importBank
+        tabindex="0"
+        role="button"
+        (click)="onBankImport()"
+        (keydown.enter)="onBankImport()"
+      >
         <span class="content-text" translate>wizard.complete.addBanks</span>
         <i class="mi-arrow-right content-icon"></i>
       </div>
-      <div class="content-item" (click)="goToUserRightsPage()">
+      <div
+        class="content-item"
+        tabindex="0"
+        role="button"
+        (click)="goToUserRightsPage()"
+        (keydown.enter)="goToUserRightsPage()"
+      >
         <span class="content-text" translate>wizard.complete.manageUsersAndRights</span>
         <i class="mi-arrow-right content-icon"></i>
       </div>

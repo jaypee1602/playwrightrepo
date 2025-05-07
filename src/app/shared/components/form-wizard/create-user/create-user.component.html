@@ -19,7 +19,13 @@
           </do-users-select-container>
           <div class="wizard-selected-items" *ngIf="this.selectedUsers.length > 0">
             <div class="data-wrapper" *ngFor="let user of selectedUsers">
-              <i class="mi-circle-remove remove-icon" (click)="removeUsers(user.id)"></i>
+              <i
+                class="mi-circle-remove remove-icon"
+                tabindex="0"
+                role="button"
+                (click)="removeUsers(user.id)"
+                (keydown.enter)="removeUsers(user.id)"
+              ></i>
               <div class="wizard-data-list">
                 <p class="title">{{ user.firstName }} {{ user.lastName }}</p>
               </div>
@@ -31,7 +37,13 @@
           *ngFor="let usersGroup of form.get('users').controls; let i = index"
           [formGroup]="usersGroup"
         >
-          <i class="mi-close" (click)="removeUser(i)"></i>
+          <i
+            class="mi-close"
+            tabindex="0"
+            role="button"
+            (click)="removeUser(i)"
+            (keydown.enter)="removeUser(i)"
+          ></i>
           <div class="user-name-wrapper">
             <mat-form-field appearance="outline" class="styled-field full-width col-sm-6 field-padding">
               <mat-label translate>basicEntities.name</mat-label>
@@ -66,7 +78,13 @@
           </mat-form-field>
           <div class="form-divider"></div>
         </ng-container>
-        <div class="action-container" (click)="addNewAddressGroup()">
+        <div
+          class="action-container"
+          role="button"
+          tabindex="0"
+          (click)="addNewAddressGroup()"
+          (keydown.enter)="addNewAddressGroup()"
+        >
           <i class="mi-add"></i>
           <span translate>views.user.addUser</span>
         </div>

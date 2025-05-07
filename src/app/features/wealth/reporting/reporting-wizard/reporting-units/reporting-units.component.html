@@ -2,8 +2,9 @@
   <div class="units-wrapper">
     <!-- multiple -->
     @if (reportTypeMultiple()) {
-      <label class="general-name-wrapper">
+      <label class="general-name-wrapper" for="all">
         <mat-checkbox
+          name="all"
           color="primary"
           (change)="$event ? masterToggle() : null"
           [checked]="selection.hasValue() && isAllSelected()"
@@ -79,5 +80,5 @@
     </p>
   }
 } @else {
-  <app-reporting-empty-step></app-reporting-empty-step>
+  <do-reporting-empty-step></do-reporting-empty-step>
 }

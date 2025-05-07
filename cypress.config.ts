@@ -22,6 +22,7 @@ function getConfigurationByFile(file) {
 
 export default defineConfig({
   e2e: {
+    experimentalStudio: true,
     setupNodeEvents(on, config) {
       const configFile = config.env.configFile || 'development'; // Default to "development"
       return { ...config, env: getConfigurationByFile(configFile) };

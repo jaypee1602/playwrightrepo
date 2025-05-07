@@ -1,13 +1,15 @@
-import { StringFilterMenuConfig } from '@teal-ui';
-import { CanUseQueryParameter } from './can-query-parameter.mixin';
-import { TranslateService } from '@ngx-translate/core';
-import { defaultParams } from '../../default-parameters';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
+import { TranslateService } from '@ngx-translate/core';
+import { StringFilterMenuConfig } from '@teal-ui';
+import { defaultParams } from '../../default-parameters';
+import { CanUseQueryParameter } from './can-query-parameter.mixin';
 import { AccountSheetParams } from '../../account-sheets.interface';
+
+type F = Pick<AccountSheetParams, 'invoiceName'>;
 
 export const InvoiceNameFilterConfig = (
   translate: TranslateService,
-  queryParameter: QueryParameterService<AccountSheetParams>,
+  queryParameter: QueryParameterService<F>,
 ) =>
   new StringFilterMenuConfig({
     resetLabel: translate.instant('views.accountSheets.reset'),
@@ -19,7 +21,7 @@ export const InvoiceNameFilterConfig = (
     },
   });
 
-export class InvoiceNameFilter<T> extends CanUseQueryParameter<T> {
+export class InvoiceNameFilter extends CanUseQueryParameter<F> {
   get invoiceName() {
     return this.queryParameter.getParam('invoiceName');
   }

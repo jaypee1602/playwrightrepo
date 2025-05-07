@@ -6,7 +6,7 @@
     <div class="column-body has-table">
       <do-cashbook-transactions-grid
         class="table-component"
-        *ngIf="!(isLoading$ | async)"
+        *ngIf="(isLoading$ | async) === false"
         [currency]="currency"
         [transactions]="transactions$ | async"
         [isCanceling]="true"

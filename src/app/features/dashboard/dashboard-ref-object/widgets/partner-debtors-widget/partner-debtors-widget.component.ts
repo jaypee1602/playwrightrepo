@@ -1,6 +1,6 @@
 import { Injector } from '@angular/core';
 import { gql, TypedDocumentNode } from 'apollo-angular';
-import { GetWidgetDataResult, GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
+import { GetWidgetDataVariables, WidgetMeta } from '../../common/interface';
 import {
   ListWidgetComponent,
   WidgetListData,
@@ -8,8 +8,24 @@ import {
 } from '../../common/list-widget/list-widget.component';
 import { GET_DATA, META, QUERY, RESOLVE_DATA, RESOLVE_OPTIONS, UNIT_ID } from '../../common/tokens';
 
-type PartnerDebtorsWidgeOptions = Record<string, any>;
-type PartnerDebtorsWidgeResult = Record<string, any>;
+interface PartnerDebtorsWidgeOptions {
+  unitId: number;
+  orderBy: string;
+  limit: number;
+}
+
+interface PartnerDebtorsWidgeResult {
+  unitWidgets: {
+    unitId: number;
+    debtors: {
+      total: number;
+      breakdown: {
+        partner: string;
+        total: number;
+      }[];
+    };
+  };
+}
 
 const query: TypedDocumentNode<PartnerDebtorsWidgeResult, PartnerDebtorsWidgeOptions> = gql`
   query unitWidgets($unitId: ID!, $orderBy: PageOrder!, $limit: Int!) {
@@ -30,7 +46,7 @@ const resolveOptions = (options: WidgetListOptions): GetWidgetDataVariables => {
   return options;
 };
 
-const resolveData = (data: GetWidgetDataResult): WidgetListData => {
+const resolveData = (data: PartnerDebtorsWidgeResult): WidgetListData => {
   const debtors = data.unitWidgets.debtors;
 
   const total = debtors.total;

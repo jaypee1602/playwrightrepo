@@ -31,19 +31,28 @@
     <td class="table-col-value" mat-cell *matCellDef="let element">
       <div class="action-buttons-wrapper">
         <i
+          role="button"
+          tabindex="0"
           (click)="getReportUrl(element.id)"
+          (keydown.enter)="getReportUrl(element.id)"
           matTooltip="{{ 'views.reporting.grid.downloadTooltip' | translate }}"
           matTooltipPosition="above"
           class="mi-download action-icons"
         ></i>
         <i
+          role="button"
+          tabindex="0"
           (click)="editReport(element.id)"
+          (keydown.enter)="editReport(element.id)"
           matTooltip="{{ 'views.reporting.grid.editTooltip' | translate }}"
           matTooltipPosition="above"
           class="mi-edit action-icons"
         ></i>
         <i
+          role="button"
+          tabindex="0"
           (click)="deleteReport(element.id)"
+          (keydown.enter)="deleteReport(element.id)"
           matTooltip="{{ 'views.reporting.grid.deleteTooltip' | translate }}"
           matTooltipPosition="above"
           class="mi-delete action-icons"

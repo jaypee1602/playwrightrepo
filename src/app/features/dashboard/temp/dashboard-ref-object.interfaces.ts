@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 
+import { GraphQLFormattedError } from 'graphql';
 import { Observable } from 'rxjs';
 
 type WidgetData = object;
@@ -8,7 +9,7 @@ type GetDataOptions = object;
 export interface DashboardWidgetError {
   hasError: true;
   loading: false;
-  errors?: any;
+  errors?: Error | readonly GraphQLFormattedError[];
 }
 
 export interface DashboardWidgetLoading {

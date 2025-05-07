@@ -1,6 +1,9 @@
+import { LineItem } from '../account-sheets-table.component';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
 
-export const positionToLineItem = (entry: JournalEntry, index: number) => {
+export const positionToLineItem = (entry: JournalEntry, index: number): LineItem => {
   return {
     index,
     type: entry.type,
@@ -9,6 +12,7 @@ export const positionToLineItem = (entry: JournalEntry, index: number) => {
     status: entry.journalEntry?.status,
     amount: entry.amount,
     taxType: entry.journalEntry?.taxType,
+    taxDeductionQuota: entry.journalEntry?.taxDeductionQuota,
     vatType: entry.journalEntry?.vatType,
     contraAccount: entry.journalEntry?.contraAccount?.number,
     title: entry.journalEntry?.contraAccount?.name,

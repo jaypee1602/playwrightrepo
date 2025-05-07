@@ -4,7 +4,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/store';
 import { generateMockInfoUnit } from '@app/shared/models';
-import { InfoUnitPauseContainer } from '@app/shared/components/infoUnit/info-unit-pause/info-unit-pause.container';
+import { InfoUnitPauseContainerComponent } from '@app/shared/components/infoUnit/info-unit-pause/info-unit-pause.container';
 import { TextareaFieldModule } from '@app/shared/components/forms/textarea-field/textarea-field.module';
 import { HttpClientModule } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
@@ -12,7 +12,7 @@ import { ApolloTestingModule } from 'apollo-angular/testing';
 
 describe('InfoUnitPauseContainer', () => {
   const createComponent = createComponentFactory({
-    component: InfoUnitPauseContainer,
+    component: InfoUnitPauseContainerComponent,
     imports: [
       HttpClientModule,
       TextareaFieldModule,
@@ -35,7 +35,7 @@ describe('InfoUnitPauseContainer', () => {
     ],
   });
 
-  let spectator: Spectator<InfoUnitPauseContainer>;
+  let spectator: Spectator<InfoUnitPauseContainerComponent>;
   beforeEach(() => {
     spectator = createComponent();
   });

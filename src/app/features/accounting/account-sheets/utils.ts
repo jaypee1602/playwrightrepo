@@ -17,7 +17,7 @@ export function numberParameter(
     _value = null;
   }
 
-  if (_value === null && defaultValue !== null) {
+  if ((value === null || value === undefined) && defaultValue !== null) {
     return defaultValue;
   }
 
@@ -28,52 +28,33 @@ export function stringParameter<T = string | string[]>(
   value: QueryParameter | QueryParameter[],
   defaultValue: T = null,
 ): T | null {
-  let _value: any = value;
-
   if (
-    !_value ||
-    _value === null ||
-    _value === undefined ||
-    _value === '' ||
-    _value === 'null' ||
-    _value === 'undefined'
+    !value ||
+    value === null ||
+    value === undefined ||
+    value === '' ||
+    value === 'null' ||
+    value === 'undefined'
   ) {
-    _value = null;
-  }
-
-  if (_value === null && defaultValue !== null) {
     return defaultValue;
   }
 
-  return _value;
+  return value as T;
 }
 
-export function booleanParameter<T = boolean | boolean[]>(
+export function booleanParameter(
   value: QueryParameter | QueryParameter[],
-  defaultValue: T = null,
-): T | null {
-  let _value: any = value;
-
-  if (
-    !_value ||
-    _value === null ||
-    _value === undefined ||
-    _value === '' ||
-    _value === 'null' ||
-    _value === 'undefined'
-  ) {
-    _value = null;
-  }
-
-  if (_value === 'true') {
-    _value = true;
-  } else if (_value === 'false') {
-    _value = false;
-  }
-
-  if (_value === null && defaultValue !== null) {
+  defaultValue: boolean = null,
+): boolean | null {
+  if (value === null || value === undefined || value === '' || value === 'null' || value === 'undefined') {
     return defaultValue;
   }
 
-  return _value;
+  if (value === 'true') {
+    return true;
+  } else if (value === 'false') {
+    return false;
+  }
+
+  return defaultValue;
 }

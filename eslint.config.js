@@ -37,7 +37,7 @@ module.exports = tseslint.config(
         'warn',
         {
           type: 'attribute',
-          prefix: 'do',
+          prefix: '', // do not use prefix because [...] is being used for directives and fixing it will break the code
           style: 'camelCase',
         },
       ],
@@ -56,11 +56,7 @@ module.exports = tseslint.config(
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
     rules: {
       // forced to warn to prevent breaking changes when upgrading to eslint 9
-      '@angular-eslint/template/click-events-have-key-events': 'warn',
-      '@angular-eslint/template/interactive-supports-focus': 'warn',
-      '@angular-eslint/template/mouse-events-have-key-events': 'warn',
-      '@angular-eslint/template/no-negated-async': 'warn',
-      '@angular-eslint/template/label-has-associated-control': 'warn',
+      '@angular-eslint/template/label-has-associated-control': 'off',
     },
   },
   eslintPluginPrettierRecommended,

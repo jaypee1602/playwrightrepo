@@ -27,7 +27,7 @@ export const getBookingAccounts = ({ id }) =>
     getCommonAccounts,
     getRefObjectsAccountsLoading,
     getCommonAccountsLoading,
-    (refObject: RefObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
+    (refObject: RefObject, commonAccounts) => {
       const bookingAccounts = refObject?.bookingAccounts || [];
 
       return refObject && commonAccounts

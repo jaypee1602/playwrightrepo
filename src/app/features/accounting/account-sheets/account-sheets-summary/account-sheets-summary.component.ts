@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
-import { AccountSheetSummery, AccountSheetSummeryParams } from '../account-sheets.interface';
+import { AccountSheetSummary, AccountSheetSummaryParams } from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
 import { numberParameter, stringParameter } from '../utils';
@@ -15,11 +15,11 @@ import { numberParameter, stringParameter } from '../utils';
 })
 export class AccountSheetsSummaryComponent implements OnInit {
   hasSummaryError$ = new BehaviorSubject<boolean>(false);
-  summary$ = new BehaviorSubject<AccountSheetSummery>(null);
+  summary$ = new BehaviorSubject<AccountSheetSummary>(null);
   loadingSummary$ = new BehaviorSubject<boolean>(false);
 
   constructor(
-    private queryParameter: QueryParameterService<AccountSheetSummeryParams>,
+    private queryParameter: QueryParameterService<AccountSheetSummaryParams>,
     private service: AccountSheetsService,
   ) {}
 
@@ -30,7 +30,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
         untilDestroyed(this),
         distinctUntilChanged(),
         tap(() => this.loadingSummary$.next(true)), // always set loading to true
-        tap(() => this.hasSummaryError$.next(false)), // always set paramtersMissing to false
+        tap(() => this.hasSummaryError$.next(false)), // always set parametersMissing to false
         map((params) => {
           const unitId = numberParameter(params.unitId);
           const accountNumber = numberParameter(params.accountNumber);
@@ -40,11 +40,12 @@ export class AccountSheetsSummaryComponent implements OnInit {
         }),
         switchMap(({ unitId, accountNumber, year, orderBy }) => {
           // only fetch data if unit and sheet are set
-          const paramtersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
-          if (paramtersMissing) {
+          const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
+          if (parametersMissing) {
             return of({
-              paramtersMissing: true,
+              parametersMissing: true,
               hasError: false,
+              data: null,
             });
           }
 
@@ -53,13 +54,14 @@ export class AccountSheetsSummaryComponent implements OnInit {
             accountNumber,
             orderBy,
             year,
-          } as AccountSheetSummeryParams;
+          } as AccountSheetSummaryParams;
 
-          return this.service.fetchSummery(fetchParams);
+          return this.service.fetchSummary(fetchParams);
         }),
         catchError(() => {
           return of({
             hasError: true,
+            data: null,
           });
         }),
       )
