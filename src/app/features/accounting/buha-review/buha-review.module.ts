@@ -6,9 +6,10 @@ import { SharedModule } from '@app/shared/shared.module';
 import { BpaGridComponent } from './bpa-grid/bpa-grid.component';
 import { BuhaReviewGridComponent } from './buha-review-grid/buha-review-grid.component';
 import { BuhaReviewComponent } from './buha-review.component';
+import { SusaReviewGridComponent } from '@app/features/accounting/buha-review/susa-review-grid/susa-review-grid.component';
 
 @NgModule({
-  declarations: [BuhaReviewComponent, BuhaReviewGridComponent],
+  declarations: [BuhaReviewComponent, BuhaReviewGridComponent, SusaReviewGridComponent],
   imports: [RefObjectSelectModule, SharedModule, CardViewModule, CategoriesTreeModule, BpaGridComponent],
   exports: [BuhaReviewComponent],
 })

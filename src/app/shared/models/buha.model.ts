@@ -4,3 +4,20 @@ export enum BuhaAccountTypes {
   DEBITORS = 'debitors',
   GUV = 'guv',
 }
+
+export interface SusaModel {
+  unitId: string;
+  year: number;
+  accounts: SusaAccountModel[];
+}
+
+export interface SusaAccountModel {
+  accountNumber: number;
+  accountName: string;
+  values: SusaAccountValueModel[];
+}
+
+export interface SusaAccountValueModel {
+  month: number;
+  balance: number;
+}
