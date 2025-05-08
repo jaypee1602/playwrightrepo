@@ -36,9 +36,13 @@ export class BuhaReviewGridComponent {
 
   displayedColumns: string[];
 
+  displayedColumnsReset: string[];
+
   valuesList: TableValue[] = [];
 
   _datesList: DateListItem[];
+
+  _datesListSaveToReset: DateListItem[];
 
   private _totals: (AccountTotalsDescriptor | TotalsDescriptor)[];
 
@@ -79,6 +83,7 @@ export class BuhaReviewGridComponent {
       const keysList = mappedList.map((item) => item.key);
       const showObColumn = this.showObValues ? [BuhaRewviewGridColumnNames.OB_VALUE] : [];
       this._datesList = mappedList;
+      this._datesListSaveToReset = [...mappedList];
       this.displayedColumns = this.hideNames
         ? [...showObColumn, ...keysList, BuhaRewviewGridColumnNames.YEAR_END_BALANCE]
         : [
@@ -88,9 +93,8 @@ export class BuhaReviewGridComponent {
             ...keysList,
             BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
           ];
-      if (this._totalsGraphQl) {
-        this.processTotalsNew();
-      } else {
+      this.displayedColumnsReset = [...this.displayedColumns];
+      if (!this._totalsGraphQl) {
         this.processTotals();
       }
     }
@@ -154,9 +158,15 @@ export class BuhaReviewGridComponent {
   private processTotalsNew() {
     const lastActiveMonth = this.getGlobalLastActiveMonth(this._totalsGraphQl);
     // if there is 12 month try to hide columns according data from backend
-    if (this._datesList.length === 12) {
+    if (lastActiveMonth > -1) {
       this.displayedColumns.splice(lastActiveMonth + 3, 12 - lastActiveMonth);
       this._datesList.splice(lastActiveMonth);
+    } else {
+      // reset full months table
+      this.displayedColumns = [...this.displayedColumnsReset];
+      this._datesList = this._datesListSaveToReset;
+      this.initTable([]);
+      return;
     }
     if (!this._totalsGraphQl || !this._datesList) return;
 
