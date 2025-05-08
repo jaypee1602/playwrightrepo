@@ -65,7 +65,7 @@
       <h5 translate>views.buhaReview.itemsAndAccounts</h5>
       @switch (activeRouteParam) {
         @case (routesList.bpa) {
-          <button class="btn btn--primary small-border-radius bwa-download" (click)="download(false)">
+          <button class="btn btn--primary small-border-radius bwa-download" (click)="download()">
             <i class="mi-download action-icons"></i>
             <span translate>bpa.downloadAsPDF</span>
           </button>
@@ -110,6 +110,16 @@
             >
             </do-buha-review-grid>
           </div>
+        }
+        @case (routesList.susa) {
+          <do-buha-review-grid
+            class="table-component columns-width"
+            [refObjectId]="selectedRefObjectId"
+            [totalsGraphql]="susaData()?.accounts"
+            [datesList]="datesList"
+            [activeYear]="activeYear"
+          >
+          </do-buha-review-grid>
         }
         @case (routesList.bpa) {
           <do-bpa-grid class="table-component columns-width" [bpaData]="bpaData()"> </do-bpa-grid>

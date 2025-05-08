@@ -8,7 +8,7 @@ import {
   TotalsDescriptor,
 } from '@app/shared/models';
 import { BpaMonths } from '@app/shared/models/bpa.model';
-import { BuhaAccountTypes } from '@app/shared/models/buha.model';
+import { BuhaAccountTypes, SusaModel } from '@app/shared/models/buha.model';
 import { BpaGraphqlService } from '@app/shared/services/graphql/bpa.graphql.service';
 import { UtilsService } from '@app/shared/services/local';
 import {
@@ -26,6 +26,7 @@ import { combineLatest } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 import { BusinessPerformanceApiService } from '@app/shared/services/api';
 import { saveAs } from 'file-saver';
+import { BuhaReviewService } from '@app/features/accounting/buha-review/buha-review.service';
 
 @UntilDestroy()
 @Component({
@@ -75,6 +76,8 @@ export class BuhaReviewComponent implements OnInit {
 
   public bpaData = signal<BpaMonths[]>([]);
 
+  public susaData = signal<SusaModel>(undefined);
+
   get activeRouteParam(): string {
     return this.activatedRoute.snapshot.paramMap.get('accountType');
   }
@@ -85,6 +88,7 @@ export class BuhaReviewComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private bpaGraphqlService: BpaGraphqlService,
+    private buhaReviewService: BuhaReviewService,
     private businessPerformanceApiService: BusinessPerformanceApiService,
   ) {
     this.calculateDatesRange();
@@ -116,8 +120,12 @@ export class BuhaReviewComponent implements OnInit {
         filter((event) => event instanceof NavigationEnd),
       )
       .subscribe(() => {
+        this.calculateDatesRange();
+        this.createDatesList();
         if (this.activeRouteParam === routesList.bpa) {
           this.fetchBpaData();
+        } else if (this.activeRouteParam === routesList.susa) {
+          this.fetchSusaData();
         } else {
           this.createDatesList();
         }
@@ -153,6 +161,8 @@ export class BuhaReviewComponent implements OnInit {
 
     if (this.activeRouteParam === routesList.bpa) {
       this.fetchBpaData();
+    } else if (this.activeRouteParam === routesList.susa) {
+      this.fetchSusaData();
     } else {
       this.fetchTotalsForDateList();
     }
@@ -168,6 +178,19 @@ export class BuhaReviewComponent implements OnInit {
         },
         error: () => {
           this.bpaData.set([]);
+        },
+      });
+  }
+  private fetchSusaData(): void {
+    this.buhaReviewService
+      .getSusa(this.selectedRefObjectId, this.activeYear)
+      .pipe(untilDestroyed(this))
+      .subscribe({
+        next: (value) => {
+          this.susaData.set(value);
+        },
+        error: () => {
+          this.susaData.set(undefined);
         },
       });
   }
@@ -213,10 +236,14 @@ export class BuhaReviewComponent implements OnInit {
 
   private calculateDatesRange() {
     this.startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
-    this.endDate =
-      this.activeYear === this.currentYear
-        ? this.utilsService.today()
-        : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    const isSusa = this.activeRouteParam === routesList.susa;
+    const isCurrentYear = this.activeYear === this.currentYear;
+    // for susa tab we show all month with value
+    if (isSusa || !isCurrentYear) {
+      this.endDate = this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    } else {
+      this.endDate = this.utilsService.today();
+    }
   }
 
   onChangeYear(year: number): void {
