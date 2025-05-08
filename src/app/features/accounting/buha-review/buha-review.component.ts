@@ -120,6 +120,8 @@ export class BuhaReviewComponent implements OnInit {
         filter((event) => event instanceof NavigationEnd),
       )
       .subscribe(() => {
+        this.calculateDatesRange();
+        this.createDatesList();
         if (this.activeRouteParam === routesList.bpa) {
           this.fetchBpaData();
         } else if (this.activeRouteParam === routesList.susa) {
@@ -234,10 +236,14 @@ export class BuhaReviewComponent implements OnInit {
 
   private calculateDatesRange() {
     this.startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
-    this.endDate =
-      this.activeYear === this.currentYear
-        ? this.utilsService.today()
-        : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    const isSusa = this.activeRouteParam === routesList.susa;
+    const isCurrentYear = this.activeYear === this.currentYear;
+    // for susa tab we show all month with value
+    if (isSusa || !isCurrentYear) {
+      this.endDate = this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    } else {
+      this.endDate = this.utilsService.today();
+    }
   }
 
   onChangeYear(year: number): void {

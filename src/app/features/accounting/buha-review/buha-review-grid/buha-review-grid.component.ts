@@ -88,8 +88,6 @@ export class BuhaReviewGridComponent {
             ...keysList,
             BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
           ];
-      console.warn('datesList totals', this._totals);
-      console.warn('datesList totals graph', this._totalsGraphQl);
       if (this._totalsGraphQl) {
         this.processTotalsNew();
       } else {
@@ -99,6 +97,23 @@ export class BuhaReviewGridComponent {
   }
 
   @Input() activeYear = this.utilsService.currentYearAsNumber();
+
+  getGlobalLastActiveMonth(susaAccounts) {
+    let lastMonth = -1;
+
+    for (const account of susaAccounts) {
+      const values = account.values;
+
+      // Skip first (month OB) and last (month EB)
+      for (let i = 1; i < values.length - 1; i++) {
+        if (values[i].balance > 0) {
+          lastMonth = Math.max(lastMonth, values[i].month);
+        }
+      }
+    }
+
+    return lastMonth;
+  }
 
   get startYearDate(): Date {
     return new Date(this.activeYear, 0, 1);
@@ -136,14 +151,17 @@ export class BuhaReviewGridComponent {
     }
   }
 
-  private processTotalsNew(totals = this._totalsGraphQl) {
-    console.warn('totals', totals);
-    console.warn('this._datesList', this._datesList);
-
-    if (!totals || !this._datesList) return;
+  private processTotalsNew() {
+    const lastActiveMonth = this.getGlobalLastActiveMonth(this._totalsGraphQl);
+    // if there is 12 month try to hide columns according data from backend
+    if (this._datesList.length === 12) {
+      this.displayedColumns.splice(lastActiveMonth + 3, 12 - lastActiveMonth);
+      this._datesList.splice(lastActiveMonth);
+    }
+    if (!this._totalsGraphQl || !this._datesList) return;
 
     this._datesList.forEach((date, i) => {
-      totals.forEach((total) => {
+      this._totalsGraphQl.forEach((total) => {
         const { accountName, accountNumber, values } = total;
         let item = this.valuesList.find((v) => v.name === accountName);
 
@@ -160,8 +178,6 @@ export class BuhaReviewGridComponent {
         item[date.monthKey] = values[i + 1].balance;
       });
     });
-
-    console.warn('valuesList', this.valuesList);
     this.initTable(this.valuesList);
   }
 
