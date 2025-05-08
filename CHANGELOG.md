@@ -14,6 +14,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## unreleased
+### Added
+- feat: SuSa Tab: Use GraphQL Endpoint Instead of REST [WEB-1513]
+
 ## [3.60.1] - 2025-05-07
 ### Added 
 - feat:  Documents: Prevent users from deleting documents that have linked Payment Instances (PIs) [WEB-1470]
