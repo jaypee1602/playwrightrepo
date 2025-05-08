@@ -3,6 +3,7 @@ import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/shared/models';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/shared/services/local';
 import { routesList } from '@app/shared/constants';
+import { SusaAccountModel } from '@app/shared/models/buha.model';
 
 declare interface DateListItem {
   startDate: string;
@@ -41,6 +42,8 @@ export class BuhaReviewGridComponent {
 
   private _totals: (AccountTotalsDescriptor | TotalsDescriptor)[];
 
+  private _totalsGraphQl: SusaAccountModel[];
+
   routesList = routesList;
 
   @Input() refObjectId: string | number;
@@ -54,6 +57,13 @@ export class BuhaReviewGridComponent {
       this.valuesList = [];
       this._totals = totals;
       this.processTotals();
+    }
+  }
+  @Input() set totalsGraphql(totals: SusaAccountModel[]) {
+    if (totals) {
+      this.valuesList = [];
+      this._totalsGraphQl = totals;
+      this.processTotalsNew();
     }
   }
 
@@ -78,7 +88,13 @@ export class BuhaReviewGridComponent {
             ...keysList,
             BuhaRewviewGridColumnNames.YEAR_END_BALANCE,
           ];
-      this.processTotals();
+      console.warn('datesList totals', this._totals);
+      console.warn('datesList totals graph', this._totalsGraphQl);
+      if (this._totalsGraphQl) {
+        this.processTotalsNew();
+      } else {
+        this.processTotals();
+      }
     }
   }
 
@@ -118,6 +134,35 @@ export class BuhaReviewGridComponent {
       });
       this.initTable(this.valuesList);
     }
+  }
+
+  private processTotalsNew(totals = this._totalsGraphQl) {
+    console.warn('totals', totals);
+    console.warn('this._datesList', this._datesList);
+
+    if (!totals || !this._datesList) return;
+
+    this._datesList.forEach((date, i) => {
+      totals.forEach((total) => {
+        const { accountName, accountNumber, values } = total;
+        let item = this.valuesList.find((v) => v.name === accountName);
+
+        if (!item) {
+          item = {
+            name: accountName,
+            accountNumber,
+            obValue: values[0].balance,
+            yearEndBalance: values[13].balance,
+          };
+          this.valuesList.push(item);
+        }
+
+        item[date.monthKey] = values[i + 1].balance;
+      });
+    });
+
+    console.warn('valuesList', this.valuesList);
+    this.initTable(this.valuesList);
   }
 
   initTable(data: TableValue[]): void {

@@ -29,8 +29,8 @@ enum BuhaRewviewGridColumnNames {
 
 @Component({
   selector: 'do-susa-review-grid',
-  templateUrl: './susa-review-grid.component.html',
-  styleUrls: ['./susa-review-grid.component.scss'],
+  templateUrl: '../buha-review-grid/buha-review-grid.component.html',
+  styleUrls: ['../buha-review-grid/buha-review-grid.component.scss'],
 })
 export class SusaReviewGridComponent {
   dataSource: MatTableDataSource<TableValue>;
@@ -133,18 +133,3 @@ export class SusaReviewGridComponent {
     return `/accounting/account-sheets?unitId=${unitId}&accountId=${accountId}&month=${month}`;
   }
 }
-
-// function getMonthsWithBalance(susa) {
-//   const monthsWithBalance = new Set();
-//
-//   susa.accounts.forEach(account => {
-//     account.values.forEach(value => {
-//       if (value.balance !== 0) {
-//         monthsWithBalance.add(value.month);
-//       }
-//     });
-//   });
-//
-//   // Return sorted array of months
-//   return Array.from(monthsWithBalance).sort((a, b) => a - b);
-// }
