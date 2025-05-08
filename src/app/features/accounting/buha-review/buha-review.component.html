@@ -112,14 +112,14 @@
           </div>
         }
         @case (routesList.susa) {
-          <do-susa-review-grid
+          <do-buha-review-grid
             class="table-component columns-width"
             [refObjectId]="selectedRefObjectId"
-            [totals]="susaData().accounts"
+            [totalsGraphql]="susaData().accounts"
             [datesList]="datesList"
             [activeYear]="activeYear"
           >
-          </do-susa-review-grid>
+          </do-buha-review-grid>
         }
         @case (routesList.bpa) {
           <do-bpa-grid class="table-component columns-width" [bpaData]="bpaData()"> </do-bpa-grid>
