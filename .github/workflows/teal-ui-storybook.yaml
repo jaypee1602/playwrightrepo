@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     name: 'Deploy to Dev environment'
     needs:
-      - build
+      - build-and-push
     environment: development
     steps:
       - name: Checkout Frontend Repo
