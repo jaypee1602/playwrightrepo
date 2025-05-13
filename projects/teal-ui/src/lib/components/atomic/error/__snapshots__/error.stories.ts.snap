@@ -23,7 +23,9 @@ exports[`Atomic/Error Hidden smoke-test 1`] = `
 exports[`Atomic/Error ImageOnly smoke-test 1`] = `
 <storybook-root>
   <tealui-error class="medium show tealui-error">
-    <img class="image"
+    <img tag="Error"
+         aria-hidden="true"
+         class="image"
          src="https://place-hold.it/463x296/f0f0f0"
     >
   </tealui-error>
@@ -33,7 +35,9 @@ exports[`Atomic/Error ImageOnly smoke-test 1`] = `
 exports[`Atomic/Error MessageAndImageOnly smoke-test 1`] = `
 <storybook-root>
   <tealui-error class="medium show tealui-error">
-    <img class="image"
+    <img tag="Error"
+         aria-hidden="true"
+         class="image"
          src="https://place-hold.it/463x296/f0f0f0"
     >
     <p class="message">

@@ -1,2 +1,2 @@
-export * from "./modal.service";
-export * from "./modal-route.component";
+export * from './modal.service';
+export * from './modal-route.component';

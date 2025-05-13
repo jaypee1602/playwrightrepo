@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 import { PageInfo } from '@app/shared/grapql/graphql-types';
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
@@ -7,6 +7,7 @@ import { PageChangedEvent } from '@teal-ui';
 import { map, Observable, of } from 'rxjs';
 import { AccountSheetParams } from '../account-sheets.interface';
 import { defaultParams } from '../default-parameters';
+import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -17,6 +18,10 @@ import { defaultParams } from '../default-parameters';
 export class AccountSheetsFooterComponent {
   @Input()
   pageInfo: Observable<PageInfo>;
+
+  readonly translate = signal((key: string, params?: Record<string, string>) =>
+    this.translateService.instant(key, params),
+  );
 
   limit$ = this.queryParameter.listen('limit').pipe(
     untilDestroyed(this),
@@ -36,6 +41,7 @@ export class AccountSheetsFooterComponent {
     private queryParameter: QueryParameterService<
       Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'order'>
     >,
+    private translateService: TranslateService,
   ) {}
 
   handleLimitChange(limit: number) {

@@ -1,20 +1,26 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Atomic/Popover Default smoke-test 1`] = `
+exports[`Atomic/Popover Default play-test 1`] = `
 <storybook-root>
-  <storybook-popover-button>
-    <tealui-popover>
-      <div class="popover-trigger">
-        <tealui-button role="button"
-                       type="button"
+  <tealui-storybook-popover-button>
+    <tealui-popover class="tw-bg-inherit">
+      <div tabindex="0"
+           class="popover-trigger tw-bg-inherit"
+      >
+        <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                       disabled="true"
+                       aria-disabled="true"
+                       role="button"
                        class="medium primary tealui-button"
         >
-          <span class="content">
+          <div class="content">
             Click Me!
-          </span>
+          </div>
         </tealui-button>
       </div>
     </tealui-popover>
-  </storybook-popover-button>
+  </tealui-storybook-popover-button>
 </storybook-root>
 `;

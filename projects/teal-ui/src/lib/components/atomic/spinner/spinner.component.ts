@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const spinner = cva(['spinner', 'tealui-spinner'], {
@@ -12,6 +12,7 @@ export type SpinnerProps = VariantProps<typeof spinner>;
 @Component({
   selector: 'tealui-spinner',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div>
     <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
       <path

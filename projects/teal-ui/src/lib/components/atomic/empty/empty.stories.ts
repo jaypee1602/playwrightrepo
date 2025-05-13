@@ -5,7 +5,6 @@ import { TealUIEmptyComponent } from '@teal-ui';
 const meta: Meta<TealUIEmptyComponent> = {
   title: 'Atomic/Empty',
   component: TealUIEmptyComponent,
-  tags: ['autodocs'],
   argTypes: {
     message: {
       control: { type: 'text' },

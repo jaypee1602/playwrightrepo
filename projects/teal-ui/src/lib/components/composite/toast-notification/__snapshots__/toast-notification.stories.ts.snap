@@ -19,11 +19,15 @@ exports[`Composite/Toast Error smoke-test 1`] = `
       <span class="toast-title">
         Notification Title
       </span>
-      <tealui-button role="button"
-                     ghost="true"
+      <tealui-button ghost="true"
                      icon="matClose"
                      class="close-button ghost medium primary tealui-button icon-only"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -37,8 +41,8 @@ exports[`Composite/Toast Error smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </div>
     <div class="toast-body">
@@ -67,11 +71,15 @@ exports[`Composite/Toast Info smoke-test 1`] = `
       <span class="toast-title">
         Notification Title
       </span>
-      <tealui-button role="button"
-                     ghost="true"
+      <tealui-button ghost="true"
                      icon="matClose"
                      class="close-button ghost medium primary tealui-button icon-only"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -85,8 +93,8 @@ exports[`Composite/Toast Info smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </div>
     <div class="toast-body">
@@ -115,11 +123,15 @@ exports[`Composite/Toast Success smoke-test 1`] = `
       <span class="toast-title">
         Notification Title
       </span>
-      <tealui-button role="button"
-                     ghost="true"
+      <tealui-button ghost="true"
                      icon="matClose"
                      class="close-button ghost medium primary tealui-button icon-only"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -133,8 +145,8 @@ exports[`Composite/Toast Success smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </div>
     <div class="toast-body">
@@ -163,11 +175,15 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
       <span class="toast-title">
         Notification Title
       </span>
-      <tealui-button role="button"
-                     ghost="true"
+      <tealui-button ghost="true"
                      icon="matClose"
                      class="close-button ghost medium primary tealui-button icon-only"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -181,8 +197,8 @@ exports[`Composite/Toast Warning smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </div>
     <div class="toast-body">
@@ -211,20 +227,28 @@ exports[`Composite/Toast withAction play-test 1`] = `
       <span class="toast-title">
         Notification Title
       </span>
-      <tealui-button role="button"
-                     color="outline"
+      <tealui-button color="outline"
                      class="action-button medium outline tealui-button"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
-        <span class="content">
+        <div class="content">
           Action
-        </span>
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     ghost="true"
+      <tealui-button ghost="true"
                      icon="matClose"
                      class="close-button ghost medium primary tealui-button icon-only"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
       >
         <ng-icon role="img"
                  class="icon leading-icon"
@@ -238,8 +262,8 @@ exports[`Composite/Toast withAction play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </div>
     <div class="toast-body">

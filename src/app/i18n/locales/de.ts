@@ -25,6 +25,7 @@ export const de = {
   },
   paginator: {
     itemsPerPageLabel: 'Dokumente pro Seite',
+    itemsPerPage: '{{ limit }} Einträge pro Seite',
     nextPageLabel: 'Seite vor',
     previousPageLabel: 'Seite zurück',
     firstPageLabel: 'erste Seite',

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const error = cva(['tealui-error'], {
@@ -31,8 +31,9 @@ export type ErrorProps = VariantProps<typeof error>;
 @Component({
   selector: 'tealui-error',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <img *ngIf="!!image" class="image" [src]="image" />
+    <img tag="Error" aria-hidden="true" *ngIf="!!image" class="image" [src]="image" />
     <p *ngIf="!!message" class="message">{{ message }}</p>
   `,
   styleUrls: ['./error.scss'],

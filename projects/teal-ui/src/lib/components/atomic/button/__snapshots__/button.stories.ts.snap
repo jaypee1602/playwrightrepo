@@ -3,55 +3,75 @@
 exports[`Atomic/Button Colors smoke-test 1`] = `
 <storybook-root>
   <div class="tw-flex tw-gap-4">
-    <tealui-button role="button"
-                   color="primary"
+    <tealui-button color="primary"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Primary
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="secondary"
+    <tealui-button color="secondary"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium secondary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Secondary
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="danger"
+    <tealui-button color="danger"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="danger medium tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Danger
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="warning"
+    <tealui-button color="warning"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium tealui-button warning"
     >
-      <span class="content">
+      <div class="content">
         Warning
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="grey"
+    <tealui-button color="grey"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="grey medium tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Grey
-      </span>
+      </div>
     </tealui-button>
   </div>
 </storybook-root>
@@ -59,28 +79,34 @@ exports[`Atomic/Button Colors smoke-test 1`] = `
 
 exports[`Atomic/Button Default play-test 1`] = `
 <storybook-root>
-  <tealui-button role="button"
-                 type="button"
+  <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 disabled="true"
+                 aria-disabled="true"
+                 role="button"
                  class="medium primary tealui-button"
   >
-    <span class="content">
+    <div class="content">
       Test
-    </span>
+    </div>
   </tealui-button>
 </storybook-root>
 `;
 
 exports[`Atomic/Button Disabled play-test 1`] = `
 <storybook-root>
-  <tealui-button role="button"
-                 type="button"
+  <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                  disabled="true"
                  aria-disabled="true"
+                 role="button"
                  class="disabled medium primary tealui-button"
   >
-    <span class="content">
+    <div class="content">
       Test
-    </span>
+    </div>
   </tealui-button>
 </storybook-root>
 `;
@@ -88,60 +114,80 @@ exports[`Atomic/Button Disabled play-test 1`] = `
 exports[`Atomic/Button Ghost smoke-test 1`] = `
 <storybook-root>
   <div class="tw-flex tw-gap-4">
-    <tealui-button role="button"
-                   ghost="true"
+    <tealui-button ghost="true"
                    color="primary"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="ghost medium primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Primary
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   ghost="true"
+    <tealui-button ghost="true"
                    color="secondary"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="ghost medium secondary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Secondary
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   ghost="true"
+    <tealui-button ghost="true"
                    color="danger"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="danger ghost medium tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Danger
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   ghost="true"
+    <tealui-button ghost="true"
                    color="warning"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="ghost medium tealui-button warning"
     >
-      <span class="content">
+      <div class="content">
         Warning
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   ghost="true"
+    <tealui-button ghost="true"
                    color="grey"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="ghost grey medium tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Grey
-      </span>
+      </div>
     </tealui-button>
   </div>
 </storybook-root>
@@ -150,10 +196,14 @@ exports[`Atomic/Button Ghost smoke-test 1`] = `
 exports[`Atomic/Button Icon smoke-test 1`] = `
 <storybook-root>
   <div class="tw-flex tw-gap-4">
-    <tealui-button role="button"
-                   icon="monoAdd"
+    <tealui-button icon="monoAdd"
                    ghost="true"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="ghost medium primary tealui-button icon-only"
     >
       <ng-icon role="img"
@@ -170,12 +220,16 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
           </path>
         </svg>
       </ng-icon>
-      <span class="content">
-      </span>
+      <div class="content">
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   icon="monoAdd"
-                   type="button"
+    <tealui-button icon="monoAdd"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button icon-only"
     >
       <ng-icon role="img"
@@ -192,12 +246,16 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
           </path>
         </svg>
       </ng-icon>
-      <span class="content">
-      </span>
+      <div class="content">
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   icon="monoAdd"
-                   type="button"
+    <tealui-button icon="monoAdd"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
       <ng-icon role="img"
@@ -214,18 +272,22 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
           </path>
         </svg>
       </ng-icon>
-      <span class="content">
+      <div class="content">
         Text
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   trailingicon="monoCircleInformation"
-                   type="button"
+    <tealui-button trailingicon="monoCircleInformation"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Text
-      </span>
+      </div>
       <ng-icon role="img"
                class="icon trailing-icon"
                aria-hidden="true"
@@ -245,10 +307,14 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
         </svg>
       </ng-icon>
     </tealui-button>
-    <tealui-button role="button"
-                   icon="monoAdd"
+    <tealui-button icon="monoAdd"
                    trailingicon="monoCircleInformation"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
       <ng-icon role="img"
@@ -265,9 +331,9 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
           </path>
         </svg>
       </ng-icon>
-      <span class="content">
+      <div class="content">
         Text
-      </span>
+      </div>
       <ng-icon role="img"
                class="icon trailing-icon"
                aria-hidden="true"
@@ -293,8 +359,12 @@ exports[`Atomic/Button Icon smoke-test 1`] = `
 
 exports[`Atomic/Button Round smoke-test 1`] = `
 <storybook-root>
-  <tealui-button role="button"
-                 type="button"
+  <tealui-button aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                 disabled="true"
+                 aria-disabled="true"
+                 role="button"
                  class="medium primary round tealui-button icon-only"
   >
     <ng-icon role="img"
@@ -309,8 +379,8 @@ exports[`Atomic/Button Round smoke-test 1`] = `
         </path>
       </svg>
     </ng-icon>
-    <span class="content">
-    </span>
+    <div class="content">
+    </div>
   </tealui-button>
 </storybook-root>
 `;
@@ -318,35 +388,47 @@ exports[`Atomic/Button Round smoke-test 1`] = `
 exports[`Atomic/Button Sizes smoke-test 1`] = `
 <storybook-root>
   <div class="tw-flex tw-gap-4">
-    <tealui-button role="button"
-                   color="primary"
+    <tealui-button color="primary"
                    size="small"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="primary small tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Small
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="primary"
+    <tealui-button color="primary"
                    size="medium"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="medium primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Medium
-      </span>
+      </div>
     </tealui-button>
-    <tealui-button role="button"
-                   color="primary"
+    <tealui-button color="primary"
                    size="large"
-                   type="button"
+                   aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                   disabled="true"
+                   aria-disabled="true"
+                   role="button"
                    class="large primary tealui-button"
     >
-      <span class="content">
+      <div class="content">
         Large
-      </span>
+      </div>
     </tealui-button>
   </div>
 </storybook-root>

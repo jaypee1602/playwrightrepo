@@ -1,13 +1,12 @@
 import { PageOrder } from '@app/shared/grapql/graphql-types/general.type.type';
 import { type Meta, type StoryObj } from '@storybook/angular';
-import { expect, fn, userEvent } from '@storybook/test';
+import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
 
 import { TealUIOrderSelectComponent } from '@teal-ui';
 
 const meta: Meta<TealUIOrderSelectComponent> = {
   title: 'Composite/Order Select',
   component: TealUIOrderSelectComponent,
-  tags: ['autodocs'],
   argTypes: {
     order: {
       control: { type: 'select' },
@@ -22,7 +21,7 @@ const meta: Meta<TealUIOrderSelectComponent> = {
       control: { type: 'text' },
       description: 'The label for the descending option',
     },
-    onOrderChange: {
+    orderChanged: {
       action: 'orderChanged',
       description: 'Event emitted when the order changes',
     },
@@ -31,41 +30,49 @@ const meta: Meta<TealUIOrderSelectComponent> = {
     order: PageOrder.Ascending,
     labelAscending: 'Ascending',
     labelDescending: 'Descending',
-    onOrderChange: fn(),
+    orderChanged: fn(),
   },
   play: async ({ args, canvasElement }) => {
-    // dropdown is closed
-    const dropdown = canvasElement.querySelector('tealui-select ul.dropdown');
-    expect(dropdown).toBeNull();
+    const canvas = within(canvasElement);
+    const root = canvasElement.parentElement;
 
-    // check displayed limit
-    const span: HTMLInputElement = canvasElement.querySelector('tealui-select > button .content');
-    expect(span.innerText).toBe(args.labelAscending);
+    const input = canvas.getByRole('input');
+    expect(input).toBeDefined();
 
-    // open the select
-    await userEvent.click(canvasElement.querySelector('tealui-select > button'));
+    // popover should not be visible
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(0);
 
-    const dropdownOpen = canvasElement.querySelector('tealui-select ul.dropdown');
-    expect(dropdownOpen).not.toBeNull();
+    // test click in the input
+    await userEvent.click(input);
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(1);
 
-    // check the options
-    const options = canvasElement.querySelectorAll('tealui-select ul.dropdown li');
-    expect(options).toHaveLength(2);
+    // click backdrop
+    await userEvent.click(root.querySelector('.cdk-overlay-backdrop'));
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(0);
 
-    // check the selected option
-    const selectedOption = canvasElement.querySelector('tealui-select ul.dropdown li.active');
-    expect(selectedOption).toHaveTextContent(args.labelAscending);
+    // click the button
+    await userEvent.click(canvasElement.querySelector('.popover-trigger')!);
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(1);
 
-    // select a different option
-    await userEvent.click(options[1]);
+    // List should be visible
+    const list = within(root).getByRole('listbox');
+    expect(list).toBeDefined();
 
-    // dropdown is closed
-    const dropdownAfter = canvasElement.querySelector('tealui-select ul.dropdown');
-    expect(dropdownAfter).toBeNull();
+    // check items
+    const items = within(list).getAllByRole('option');
+    expect(items).toHaveLength(2);
 
-    // check displayed limit
-    const spanAfter: HTMLInputElement = canvasElement.querySelector('tealui-select > button .content');
-    expect(spanAfter.innerText).toBe(args.labelDescending);
+    // click an option
+    await userEvent.click(within(root).queryByText('Descending'));
+
+    // onChange should be called
+    await waitFor(() => expect(args.orderChanged).toHaveBeenCalledWith(PageOrder.Descending));
+
+    // input should display the selected option
+    expect(input).toHaveValue('Descending');
+
+    // popover should not be visible
+    expect(root.querySelectorAll('.tealui-popover-content')).toHaveLength(0);
   },
 };
 

@@ -398,7 +398,7 @@ export class SpeedFlowStepsComponent implements OnInit {
   }
 
   addToast() {
-    const onAction = new EventEmitter<void>();
+    const actionPressed = new EventEmitter<void>();
     const message =
       this.data.selectedUnit.category === Categories.OUTGOING_INVOICE
         ? this.translate.instant('views.speedFlow.approveNotificationPayed')
@@ -413,9 +413,9 @@ export class SpeedFlowStepsComponent implements OnInit {
       title: this.translate.instant('views.notifications.documentAdded'),
       action: this.translate.instant('labels.uploadNewDocument'),
       message,
-      onAction,
+      actionPressed,
     });
-    onAction.subscribe(() => {
+    actionPressed.subscribe(() => {
       this.dialogService.open(UploadDialogComponent, {
         width: '450px',
         panelClass: 'dialog-centered',

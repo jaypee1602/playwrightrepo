@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const skeleton = cva(['skeleton', 'tealui-skeleton'], {
@@ -40,6 +40,7 @@ export type SkeletonProps = VariantProps<typeof skeleton>;
 @Component({
   selector: 'tealui-skeleton',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<div></div>`,
   styleUrls: ['./skeleton.scss'],
   imports: [CommonModule],

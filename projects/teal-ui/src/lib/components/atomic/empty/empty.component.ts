@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostBinding, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostBinding, Input } from '@angular/core';
 import { cva, VariantProps } from 'class-variance-authority';
 
 const empty = cva(['tealui-empty'], {
@@ -19,8 +19,9 @@ export type EmptyProps = VariantProps<typeof empty>;
 @Component({
   selector: 'tealui-empty',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <img *ngIf="!!image" class="image" [src]="image" />
+    <img tag="Error" aria-hidden="true" *ngIf="!!image" class="image" [src]="image" />
     <p *ngIf="!!message" class="message">{{ message }}</p>
   `,
   styleUrls: ['./empty.scss'],

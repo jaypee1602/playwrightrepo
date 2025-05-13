@@ -4,7 +4,7 @@ import { TealUIToastComponent } from '../../components/composite/toast-notificat
 import { AutoExpiringSubject } from '../../common/auto-expiring-subject';
 
 export type ToastNotification = Pick<TealUIToastComponent, 'type' | 'message' | 'title'> &
-  Partial<Pick<TealUIToastComponent, 'action' | 'icon' | 'onAction'>>;
+  Partial<Pick<TealUIToastComponent, 'action' | 'icon' | 'actionPressed'>>;
 
 @Injectable({
   providedIn: 'root',

@@ -1,12 +1,11 @@
 import { type Meta, type StoryObj } from '@storybook/angular';
-import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
+import { expect, fn, userEvent, waitFor } from '@storybook/test';
 
 import { TealUIToastComponent } from '@teal-ui';
 
 const meta: Meta<TealUIToastComponent> = {
   title: 'Composite/Toast',
   component: TealUIToastComponent,
-  tags: ['autodocs'],
   argTypes: {
     action: {
       control: { type: 'text' },
@@ -25,24 +24,24 @@ const meta: Meta<TealUIToastComponent> = {
       control: { type: 'select' },
       defaultValue: 'success',
     },
-    onAction: {
-      action: 'action',
+    actionPressed: {
+      action: 'actionPressed',
       description: 'Event emitted when the action button is clicked',
     },
-    onClose: {
+    closed: {
       action: 'close',
       description: 'Event emitted when the close button is clicked',
     },
   },
   args: {
-    onAction: fn(),
-    onClose: fn(),
+    actionPressed: fn(),
+    closed: fn(),
     title: 'Notification Title',
     message: 'Notification message',
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(canvasElement.querySelector('.close-button'));
-    await waitFor(() => expect(args.onClose).toHaveBeenCalled());
+    await waitFor(() => expect(args.closed).toHaveBeenCalled());
   },
 };
 
@@ -80,6 +79,6 @@ export const withAction: Story = {
   },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(canvasElement.querySelector('.action-button'));
-    await waitFor(() => expect(args.onAction).toHaveBeenCalled());
+    await waitFor(() => expect(args.actionPressed).toHaveBeenCalled());
   },
 };

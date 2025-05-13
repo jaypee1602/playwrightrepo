@@ -5,7 +5,6 @@ import { TealUIErrorComponent } from '@teal-ui';
 const meta: Meta<TealUIErrorComponent> = {
   title: 'Atomic/Error',
   component: TealUIErrorComponent,
-  tags: ['autodocs'],
   argTypes: {
     message: {
       control: { type: 'text' },

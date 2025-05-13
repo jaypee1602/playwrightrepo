@@ -1,29 +1,32 @@
-import { PopoverPanelProps } from "../../atomic/popover/popover.component";
+import { signal, Signal } from '@angular/core';
+import { PopoverPanelProps } from '../../atomic/popover/popover.component';
 
 export class FilterMenuConfig {
-    type: string;
-    width: PopoverPanelProps["width"];
+  type: string;
+  width: PopoverPanelProps['width'];
 
-    resetLabel: string = "Reset";
-    submitLabel: string = "Submit";
-    searchable: boolean = false;
+  resetLabel = 'Reset';
+  submitLabel = 'Submit';
+  searchable = false;
 
-    onReset: () => void | undefined;
+  onReset: () => void | undefined;
 
-    constructor({
-        resetLabel = "Reset",
-        submitLabel = "Submit",
-        searchable = false,
-        onReset = undefined,
-    }: {
-        submitLabel?: string;
-        resetLabel?: string;
-        searchable?: boolean;
-        onReset: () => void;
-    }) {
-        this.onReset = onReset;
-        this.resetLabel = resetLabel;
-        this.submitLabel = submitLabel;
-        this.searchable = searchable;
-    }
+  loading: Signal<boolean> = signal(false);
+
+  constructor({
+    resetLabel = 'Reset',
+    submitLabel = 'Submit',
+    searchable = false,
+    onReset = undefined,
+  }: {
+    submitLabel?: string;
+    resetLabel?: string;
+    searchable?: boolean;
+    onReset: () => void;
+  }) {
+    this.onReset = onReset;
+    this.resetLabel = resetLabel;
+    this.submitLabel = submitLabel;
+    this.searchable = searchable;
+  }
 }

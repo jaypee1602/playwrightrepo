@@ -346,7 +346,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     return false;
   }
 
-  onPageChange(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
+  pageChanged(pageEmit: PageChangeEmit, group: GroupedPaymentInstance): void {
     this.paymentInstanceGraphqlService.clearPaymentPageQueries();
 
     group.historyCursor.push(group.pageInfo.endCursor);

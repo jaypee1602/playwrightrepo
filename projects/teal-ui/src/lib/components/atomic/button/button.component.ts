@@ -1,14 +1,12 @@
 import { CommonModule } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
+  AfterViewInit,
   Component,
   ElementRef,
-  EventEmitter,
-  Host,
   HostBinding,
-  HostListener,
-  Input,
-  Output,
+  input,
+  output,
+  signal,
   ViewChild,
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
@@ -42,7 +40,7 @@ const button = cva(['tealui-button'], {
     },
     disabled: {
       false: null,
-      true: ["disabled"],
+      true: ['disabled'],
     },
     ghost: {
       false: null,
@@ -55,7 +53,7 @@ const button = cva(['tealui-button'], {
     iconOnly: {
       true: ['icon-only'],
       false: null,
-    }
+    },
   },
   defaultVariants: {
     color: 'primary',
@@ -70,93 +68,83 @@ export type ButtonProps = VariantProps<typeof button>;
   standalone: true,
   selector: 'tealui-button',
   template: `
-    <ng-icon *ngIf="!!icon" class="icon leading-icon" [name]="icon" />
-    <span #ref class="content">
+    <ng-icon *ngIf="!!icon() && icon() !== 'empty'" class="icon leading-icon" [name]="icon()" />
+    <div *ngIf="icon() === 'empty'" class="icon leading-icon"></div>
+    <div #ref class="content">
       <ng-content></ng-content>
-    </span>
-    <ng-icon *ngIf="!!trailingIcon" class="icon trailing-icon" [name]="trailingIcon" />
+    </div>
+    <ng-icon *ngIf="!!trailingIcon()" class="icon trailing-icon" [name]="trailingIcon()" />
   `,
   styleUrls: ['./button.scss'],
   imports: [CommonModule, NgIcon],
-  viewProviders: [
-    provideIcons()
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    role: 'button',
-  }
+  viewProviders: [provideIcons()],
 })
-export class TealUIButtonComponent {
+export class TealUIButtonComponent implements AfterViewInit {
   @ViewChild('ref') content: ElementRef<HTMLSpanElement>;
 
   /**
    * Displays the button in a ghost style with a transparent background and no border
    * @optional
    */
-  @Input()
-  ghost = false;
+  ghost = input<boolean>(false);
 
   /**
-   * The name of the button.
+   * The role of the button.
    */
-  @Input()
-  name: string;
+  name = input<string>();
+
+  /**
+   * The role of the button.
+   */
+  role = input<string>('button');
 
   /**
    * The tooltip of the button.
    */
-  @Input()
-  tooltip?: string;
+  tooltip = input<string>();
 
   /**
-   * 
+   *
    */
-  @Input()
-  active?: boolean;
+  active = input<boolean>();
 
   /**
- * 
- */
-  @Input()
-  selected?: boolean;
+   *
+   */
+  selected = input<boolean>();
 
   /**
    * Displays the button in a round shape as a circle
    * @optional
    */
-  @Input()
-  round = false;
+  round = input<boolean>(false);
 
   /**
    * Color of the button
    * @required
    * @default "primary"
    */
-  @Input()
-  color: ButtonProps['color'] = 'primary';
+  color = input<ButtonProps['color']>('primary');
 
   /**
    * Size of the button
    * @required
    * @default "medium"
    */
-  @Input()
-  size: ButtonProps['size'] = 'medium';
+  size = input<ButtonProps['size']>('medium');
 
   /**
    * Disables the button
    * @optional
    */
-  @Input()
-  disabled = false;
+  disabled = input<boolean>(false);
 
   /**
    * Type of the button
    * @required
    * @default "button"
    */
-  @Input()
-  type: 'button' | 'submit' | 'reset' = 'button';
+  type = input<'button' | 'submit' | 'reset'>('button');
 
   /**
    * Button icon leading
@@ -169,8 +157,7 @@ export class TealUIButtonComponent {
    * - Mono
    * @optional
    */
-  @Input()
-  icon?: string;
+  icon = input<string | 'empty'>();
 
   /**
    * Button icon trailing
@@ -178,21 +165,23 @@ export class TealUIButtonComponent {
    * Use the icon name from the icon library (https://ng-icons.github.io/ng-icons/#/browse-icons)
    * @optional
    */
-  @Input()
-  trailingIcon?: string;
+  trailingIcon = input<string>();
 
   /**
    * Additional classes to apply to the button.
    * @optional
    */
-  @Input()
-  class?: string;
+  class = input<string>();
 
-  get iconOnly(): boolean {
-    return (
-      (this.content?.nativeElement?.innerText ?? '').trim() === '' &&
-      this.content?.nativeElement?.childElementCount === 0
-    );
+  private iconOnly = signal<boolean>(false);
+  private checkIconOnly() {
+    const hasText = (this.content?.nativeElement?.innerText ?? '').trim() === '';
+    const hasChildren = (this.content?.nativeElement?.childElementCount ?? 0) > 0;
+    this.iconOnly.set(hasText || hasChildren);
+  }
+
+  ngAfterViewInit(): void {
+    this.checkIconOnly();
   }
 
   /**
@@ -201,29 +190,28 @@ export class TealUIButtonComponent {
   @HostBinding('class')
   get classes(): string {
     return [
-      this.class ?? '',
+      this.class() ?? '',
       button({
-        color: this.color,
-        ghost: this.ghost,
-        round: this.round,
-        size: this.size,
-        disabled: this.disabled,
-        active: this.active,
-        selected: this.selected,
-        iconOnly: this.iconOnly
+        color: this.color(),
+        ghost: this.ghost(),
+        round: this.round(),
+        size: this.size(),
+        disabled: this.disabled(),
+        active: this.active(),
+        selected: this.selected(),
+        iconOnly: this.iconOnly(),
       }),
     ].join(' ');
   }
 
-
   @HostBinding('attr.aria-label')
   get ariaLabel() {
-    return this.tooltip ?? this.name;
+    return this.tooltip ?? this.name();
   }
 
   @HostBinding('attr.name')
   get attrName() {
-    return this.name;
+    return this.name();
   }
 
   @HostBinding('attr.active')
@@ -246,10 +234,11 @@ export class TealUIButtonComponent {
     return this.disabled ? true : null;
   }
 
-  /**
-   * Emits when the button is clicked.
-   */
-  @Output()
-  click = new EventEmitter<Event>();
+  @HostBinding('attr.role')
+  get hostRole() {
+    return this.role();
+  }
 
+  // eslint-disable-next-line @angular-eslint/no-output-native
+  click = output<MouseEvent>();
 }

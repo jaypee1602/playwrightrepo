@@ -42,7 +42,7 @@ export class TealUIModalHostService {
     }
   }
 
-  private createOverlay(options: TealUIModalOptions<any>): OverlayRef {
+  private createOverlay(options: TealUIModalOptions<unknown>): OverlayRef {
     const positionStrategy = this.overlay.position().global().centerHorizontally().centerVertically();
 
     const overlayConfig = new OverlayConfig({

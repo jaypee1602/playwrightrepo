@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { BpaGraphqlResponse, BpaMonths } from '@app/shared/models/bpa.model';
-import { Apollo } from 'apollo-angular';
-import { map, Observable } from 'rxjs';
 import { GET_SUSA } from '@app/features/accounting/buha-review/buha-review.queries';
 import { SusaModel } from '@app/shared/models/buha.model';
+import { Apollo } from 'apollo-angular';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',

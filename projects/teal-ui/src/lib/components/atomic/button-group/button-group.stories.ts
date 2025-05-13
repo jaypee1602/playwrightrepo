@@ -10,7 +10,6 @@ const meta: Meta<TealUIButtonGroupComponent> = {
       imports: [TealUIButtonComponent],
     }),
   ],
-  tags: ['autodocs'],
   argTypes: {
     borderColor: {
       options: ['primary', 'danger', 'warning', 'ghost'],

@@ -1,21 +1,21 @@
-import { FilterMenuConfig } from "../filter-menu.interface";
+import { PopoverData } from '../../../atomic/popover/popover.component';
+import { FilterPopoverData } from '../filter-menu.component';
+import { FilterMenuConfig } from '../filter-menu.interface';
 
 export abstract class TealUIFilterComponent<T, C extends FilterMenuConfig> {
+  resetLabel: string;
+  submitLabel: string;
 
-    resetLabel: string;
-    submitLabel: string;
+  value: T;
+  config: C;
 
-    value: T;
-    filter: C;
+  submit: (value: T) => void;
 
-    submit: (value: T) => void;
-
-    constructor(filter: C, value: T, submit: (value: T) => void) {
-        this.filter = filter;
-        this.value = value;
-        this.submit = submit;
-
-        this.submitLabel = filter.submitLabel ?? "Submit";
-        this.resetLabel = filter.resetLabel ?? "Reset";
-    }
+  constructor(w: PopoverData<FilterPopoverData<C, T>>) {
+    this.config = w.data.config;
+    this.submitLabel = this.config.submitLabel ?? 'Submit';
+    this.resetLabel = this.config.resetLabel ?? 'Reset';
+    this.submit = w.data.submit;
+    this.value = w.data.value;
+  }
 }

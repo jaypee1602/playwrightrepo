@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, HostBinding, Input, Output } from '@angular/core';
 import { cva } from 'class-variance-authority';
 import { TealUIButtonComponent } from '../button/button.component';
 import { TealUIButtonGroupComponent } from '../button-group/button-group.component';
@@ -46,6 +46,7 @@ export interface TealUIHorizontalSelectBarOption {
 
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tealui-horizontal-select-bar',
   templateUrl: './horizontal-select-bar.component.html',
   styleUrls: ['./horizontal-select-bar.component.scss'],
@@ -80,7 +81,7 @@ export class TealUIHorizontalSelectBarComponent {
    * Emits when the selection changes.
    */
   @Output()
-  onSelectionChanged = new EventEmitter<TealUIHorizontalSelectBarOption['value']>();
+  selectionChanged = new EventEmitter<TealUIHorizontalSelectBarOption['value']>();
 
   /**
    * Gets the classes
@@ -118,6 +119,6 @@ export class TealUIHorizontalSelectBarComponent {
    * @param option {TealUIHorizontalSelectBarOption} The option that was clicked.
    */
   protected selectOption(option: TealUIHorizontalSelectBarOption) {
-    this.onSelectionChanged.emit(option.value);
+    this.selectionChanged.emit(option.value);
   }
 }

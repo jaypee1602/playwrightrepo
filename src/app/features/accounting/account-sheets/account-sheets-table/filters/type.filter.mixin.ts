@@ -3,6 +3,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { SelectFilterMenuConfig } from '@teal-ui';
 import { CanUseQueryParameter } from './can-query-parameter.mixin';
 import { AccountSheetParams } from '../../account-sheets.interface';
+import { signal } from '@angular/core';
 
 type F = Pick<AccountSheetParams, 'credit'>;
 
@@ -12,10 +13,10 @@ export const TypeFilterConfig = (translate: TranslateService, queryParameter: Qu
     submitLabel: translate.instant('views.accountSheets.submit'),
     searchable: true,
     multiple: true,
-    options: {
-      DEBIT: translate.instant('views.accountSheets.debit_credit.DEBIT'),
-      CREDIT: translate.instant('views.accountSheets.debit_credit.CREDIT'),
-    },
+    options: signal([
+      { value: 'DEBIT', text: translate.instant('views.accountSheets.debit_credit.DEBIT') },
+      { value: 'CREDIT', text: translate.instant('views.accountSheets.debit_credit.CREDIT') },
+    ]),
     onReset: () => {
       queryParameter.setParam('credit', undefined);
     },

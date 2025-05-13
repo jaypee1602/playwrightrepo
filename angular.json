@@ -201,6 +201,15 @@
             ],
             "outputDir": "dist/storybook/teal-ui"
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/teal-ui/src/**/*.ts",
+              "projects/teal-ui/src/**/*.html"
+            ]
+          }
         }
       }
     }

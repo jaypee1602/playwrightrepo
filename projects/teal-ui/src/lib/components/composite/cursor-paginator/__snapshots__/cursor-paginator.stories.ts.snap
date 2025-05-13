@@ -6,12 +6,15 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button role="button"
-                     name="first-page"
+      <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     aria-label="first-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -26,15 +29,18 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="previous-page"
+      <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     aria-label="previous-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -49,15 +55,18 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="next-page"
+      <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     aria-label="next-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -72,8 +81,8 @@ exports[`Composite/CursorPaginator Default play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
@@ -86,12 +95,15 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button role="button"
-                     name="first-page"
+      <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     aria-label="first-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -106,15 +118,18 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="previous-page"
+      <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     aria-label="previous-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -129,17 +144,18 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="next-page"
+      <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     aria-label="next-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -154,8 +170,8 @@ exports[`Composite/CursorPaginator NoNextPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
@@ -168,14 +184,15 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button role="button"
-                     name="first-page"
+      <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     aria-label="first-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -190,17 +207,18 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="previous-page"
+      <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     aria-label="previous-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -215,17 +233,18 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="next-page"
+      <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     aria-label="next-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -240,8 +259,8 @@ exports[`Composite/CursorPaginator NoPages smoke-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>
@@ -254,14 +273,15 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
     <tealui-button-group color="ghost"
                          class="button-group-border-ghost space-0 tealui-button-group"
     >
-      <tealui-button role="button"
-                     name="first-page"
+      <tealui-button name="first-page"
                      ghost="true"
                      icon="matFirstPage"
-                     aria-label="first-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -276,17 +296,18 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="previous-page"
+      <tealui-button name="previous-page"
                      ghost="true"
                      icon="matChevronLeft"
-                     aria-label="previous-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                      disabled="true"
                      aria-disabled="true"
+                     role="button"
                      class="disabled ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -301,15 +322,18 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
-      <tealui-button role="button"
-                     name="next-page"
+      <tealui-button name="next-page"
                      ghost="true"
                      icon="matChevronRight"
-                     aria-label="next-page"
-                     type="button"
+                     aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
+                     disabled="true"
+                     aria-disabled="true"
+                     role="button"
                      class="ghost medium primary tealui-button icon-only"
       >
         <ng-icon role="img"
@@ -324,8 +348,8 @@ exports[`Composite/CursorPaginator NoPreviousPage play-test 1`] = `
             </path>
           </svg>
         </ng-icon>
-        <span class="content">
-        </span>
+        <div class="content">
+        </div>
       </tealui-button>
     </tealui-button-group>
   </tealui-cursor-paginator>

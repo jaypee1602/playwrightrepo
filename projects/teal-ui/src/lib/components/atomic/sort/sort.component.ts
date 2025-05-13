@@ -1,4 +1,4 @@
-import { Component, computed, EventEmitter, HostListener, input, Input, output, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, input, output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { monoArrowDown, monoArrowUp, monoSort } from '@ng-icons/mono-icons';
 import { cva, VariantProps } from 'class-variance-authority';
@@ -22,18 +22,18 @@ export enum TealUISort {
 @Component({
   selector: 'tealui-sort',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgIcon],
   viewProviders: [provideIcons({ monoSort, monoArrowUp, monoArrowDown })],
   host: {
     class: 'tw-cursor-pointer tw-flex tw-items-center tw-justify-center tw-gap-1',
   },
   template: `
-      <ng-content></ng-content>
-      <ng-icon [class]="arrowCss" [name]="iconName" />
-  `
+    <ng-content></ng-content>
+    <ng-icon [class]="arrowCss" [name]="iconName" />
+  `,
 })
 export class TealUISortComponent {
-
   public sortDirection = input<TealUISort | undefined | null>(TealUISort.Ascending);
   public active = input<SortProps['active']>(false);
   public sortChanged = output<TealUISort>();
@@ -46,7 +46,7 @@ export class TealUISortComponent {
 
   get iconName() {
     if (!this.active()) return 'monoSort';
-    return this.sortDirection() === TealUISort.Ascending ? 'monoArrowUp' : 'monoArrowDown'
+    return this.sortDirection() === TealUISort.Ascending ? 'monoArrowUp' : 'monoArrowDown';
   }
 
   get arrowCss() {

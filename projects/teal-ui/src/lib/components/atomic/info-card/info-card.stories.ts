@@ -5,7 +5,6 @@ import { TealUIInfoCardComponent } from '@teal-ui';
 const meta: Meta<TealUIInfoCardComponent> = {
   title: 'Atomic/Info Card',
   component: TealUIInfoCardComponent,
-  tags: ['autodocs'],
   argTypes: {
     color: {
       options: ['primary', 'danger', 'warning', 'blueberry'],

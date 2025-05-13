@@ -13,11 +13,12 @@ import { CommonModule } from '@angular/common';
   template: `
     <tealui-toast
       *ngFor="let toast of toasts$ | async"
+      [attr.role]="'alert'"
       [message]="toast.message"
       [title]="toast.title"
       [action]="toast.action"
       [type]="toast.type"
-      (onAction)="toast.onAction.emit()"
+      (actionPressed)="toast.actionPressed.emit()"
       (onClose)="toast.early()"
     />
   `,

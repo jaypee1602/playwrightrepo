@@ -41,7 +41,7 @@
         >
           <span translate>views.accountSheets.table.amount</span>
         </tealui-sort>
-        <tealui-filter-menu [filter]="filterAmount" [value]="amount" (change)="updateAmount($event)" />
+        <tealui-filter-menu [filter]="filterAmount" [value]="amount" (changed)="updateAmount($event)" />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.amount | localizedCurrency }}</td>
@@ -58,7 +58,7 @@
         >
           <span translate>views.accountSheets.table.taxType</span>
         </tealui-sort>
-        <tealui-filter-menu [filter]="filterTaxType" [value]="taxType" (change)="updateTaxType($event)" />
+        <tealui-filter-menu [filter]="filterTaxType" [value]="taxType" (changed)="updateTaxType($event)" />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.taxType | taxAccountLabel }}</td>
@@ -75,7 +75,7 @@
         >
           <span translate>views.accountSheets.table.vatType</span>
         </tealui-sort>
-        <tealui-filter-menu [filter]="filterTaxQuota" [value]="taxQuota" (change)="updateTaxQuota($event)" />
+        <tealui-filter-menu [filter]="filterTaxQuota" [value]="taxQuota" (changed)="updateTaxQuota($event)" />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element | taxQuota }}</td>
@@ -92,7 +92,7 @@
         >
           <span translate>views.accountSheets.table.type</span>
         </tealui-sort>
-        <tealui-filter-menu [filter]="filterType" [value]="type" (change)="updateType($event)" />
+        <tealui-filter-menu [filter]="filterType" [value]="type" (changed)="updateType($event)" />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">
@@ -119,7 +119,7 @@
         <tealui-filter-menu
           [filter]="filterInvoiceName"
           [value]="invoiceName"
-          (change)="updateInvoiceName($event)"
+          (changed)="updateInvoiceName($event)"
         />
       </div>
     </th>

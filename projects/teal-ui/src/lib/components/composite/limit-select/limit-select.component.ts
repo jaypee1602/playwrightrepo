@@ -1,37 +1,86 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { TealUISelectComponent } from '../../atomic/select/select.component';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { TealUISelectComponent, TealUISelectOption } from '../../form/select/select.component';
 
 @Component({
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tealui-limit-select',
-  templateUrl: './limit-select.component.html',
-  styleUrls: ['./limit-select.component.scss'],
+  template: `
+    <tealui-select
+      ghost="true"
+      clearable="false"
+      popoverWidth="auto"
+      checkmark="false"
+      [name]="name()"
+      [cut]="cut"
+      [options]="displayedLimits()"
+      [value]="limit()"
+      (changed)="handleChange($event)"
+    />
+  `,
   imports: [CommonModule, TealUISelectComponent],
 })
 export class TealUILimitSelectComponent {
+  name = input('limit');
+
   /**
    * The current limit.
    */
-  @Input() limit: number;
+  limit = input(10, {
+    transform: (value: unknown | undefined) => {
+      if (value === undefined || value === null) {
+        return 10;
+      }
+
+      if (typeof value === 'number') {
+        return value;
+      }
+
+      const v = Number(value);
+
+      if (isNaN(v) || v < 0) {
+        return 10;
+      }
+
+      return v;
+    },
+  });
+
+  /**
+   * The translation callback for the limit select.
+   */
+  // translation = input.required<string>();
+  translate = input.required<(limit: number) => string>();
 
   /**
    * Event emitted when the limit changes.
    */
-  @Output() onLimitChange = new EventEmitter<number>();
+  limitChanged = output<number>();
 
-  limits = [
-    { value: 10, text: '10' },
-    { value: 20, text: '20' },
-    { value: 50, text: '50' },
-    { value: 100, text: '100' },
-  ];
+  limits = input([10, 20, 50, 100]);
+
+  protected displayedLimits = computed<TealUISelectOption[]>(() => {
+    return this.limits().map((limit) => ({
+      value: limit.toString(),
+      text: limit.toString(),
+    }));
+  });
+
+  cut = ((items: TealUISelectOption[]) => {
+    const _items = items?.filter((item) => item?.value !== undefined);
+    const selected = Number(_items?.length > 0 ? _items[0].value : this.limit());
+    const translate = this.translate();
+    const translated = translate(selected);
+    return translated;
+  }).bind(this);
 
   /**
    * Handle the limit change.
    * @param value The new limit.
    */
-  handleChange([value]: [number]): void {
-    this.onLimitChange.emit(value);
+  handleChange([value]: [string]): void {
+    const next = Number(value);
+    this.limitChanged.emit(next);
   }
 }

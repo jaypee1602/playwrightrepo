@@ -32,6 +32,10 @@ jobs:
       - name: Install Playwright
         run: npx playwright install --with-deps
 
+      - name: Lint
+        working-directory: ./projects/teal-ui
+        run: npm run lint
+
       - name: Build Storybook
         run: npx ng run teal-ui:build-storybook 
 

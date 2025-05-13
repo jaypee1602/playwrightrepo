@@ -6,7 +6,6 @@ import { TealUIButtonComponent } from '@teal-ui';
 const meta: Meta<TealUIButtonComponent> = {
   title: 'Atomic/Button',
   component: TealUIButtonComponent,
-  tags: ['autodocs'],
   argTypes: {
     color: {
       options: ['primary', 'secondary', 'danger', 'warning', 'grey'],
@@ -35,6 +34,11 @@ const meta: Meta<TealUIButtonComponent> = {
       defaultValue: false,
       description: 'If the button is round',
     },
+    role: {
+      control: { type: 'text' },
+      defaultValue: 'button',
+      description: 'Role of the button',
+    },
     type: {
       options: ['button', 'submit', 'reset'],
       control: { type: 'select' },
@@ -43,8 +47,7 @@ const meta: Meta<TealUIButtonComponent> = {
     },
     icon: {
       control: { type: 'text' },
-      description:
-        `Icon to be displayed on the button as leading icon. 
+      description: `Icon to be displayed on the button as leading icon. 
         These icon libraries are supported: Bootstrap, Heroicons (baseline, solid), Material (baseline, outline) and Mono.
         If no text is provided, the icon will be centered`,
     },
@@ -80,7 +83,6 @@ export default meta;
 type Story = StoryObj<TealUIButtonComponent>;
 
 export const Default: Story = {
-  args: {},
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
 
