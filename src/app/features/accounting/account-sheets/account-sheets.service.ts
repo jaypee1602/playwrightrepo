@@ -39,7 +39,7 @@ const DateTypeMapYear: Partial<Record<JournalEntryOrderBy, DistinctDateField>> =
   providedIn: 'root',
 })
 export class AccountSheetsService {
-  constructor(private apollo: Apollo) { }
+  constructor(private apollo: Apollo) {}
 
   /**
    * Fetches the booked accounts for a unit
