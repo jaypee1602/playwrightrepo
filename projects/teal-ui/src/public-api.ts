@@ -40,6 +40,7 @@ export * from './lib/components/composite/limit-select/limit-select.component';
 export * from './lib/components/composite/order-select/order-select.component';
 export * from './lib/components/composite/filter-menu';
 export * from './lib/components/composite/date-picker/date-picker.component';
+export * from './lib/components/composite/date-picker/date-picker.interface';
 
 /**
  * Modal

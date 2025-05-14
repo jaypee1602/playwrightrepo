@@ -3,7 +3,9 @@ import { JournalEntry } from '@app/shared/models';
 import { Apollo } from 'apollo-angular';
 import { map, Observable } from 'rxjs';
 import {
+  AccountSheetFetchParams,
   AccountSheetParams,
+  AccountSheetSummaryFetchParams,
   AccountSheetSummaryParams,
   JournalEntryOrderBy,
   MonthsParams,
@@ -20,6 +22,7 @@ import {
   summaryQuery,
   yearsQuery,
 } from './account-sheets.queries';
+import { formatISO } from 'date-fns';
 
 const DateTypeMapSummary: Partial<Record<JournalEntryOrderBy, DateType>> = {
   [JournalEntryOrderBy['USTVA_DATE']]: DateType.USTVA_DATE,
@@ -172,7 +175,41 @@ export class AccountSheetsService {
    * @param params {AccountSheetParams}
    * @returns
    */
-  fetchData(params: AccountSheetParams) {
+  fetchData(params: AccountSheetFetchParams) {
+    const dateFilters = [];
+
+    if (params.minDocumentDate || params.maxDocumentDate) {
+      dateFilters.push({
+        type: JournalEntryOrderBy.INVOICE_DATE,
+        minDate: params.minDocumentDate
+          ? formatISO(params.minDocumentDate, { representation: 'date' })
+          : undefined,
+        maxDate: params.maxDocumentDate
+          ? formatISO(params.maxDocumentDate, { representation: 'date' })
+          : undefined,
+      });
+    }
+
+    if (params.minServiceDate || params.maxServiceDate) {
+      dateFilters.push({
+        type: JournalEntryOrderBy.SERVICE_DATE,
+        minDate: params.minServiceDate
+          ? formatISO(params.minServiceDate, { representation: 'date' })
+          : undefined,
+        maxDate: params.maxServiceDate
+          ? formatISO(params.maxServiceDate, { representation: 'date' })
+          : undefined,
+      });
+    }
+
+    if (params.minUstvaDate || params.maxUstvaDate) {
+      dateFilters.push({
+        type: JournalEntryOrderBy.USTVA_DATE,
+        minDate: params.minUstvaDate ? formatISO(params.minUstvaDate, { representation: 'date' }) : undefined,
+        maxDate: params.maxUstvaDate ? formatISO(params.maxUstvaDate, { representation: 'date' }) : undefined,
+      });
+    }
+
     return this.apollo
       .query({
         query: dataQuery,
@@ -182,13 +219,7 @@ export class AccountSheetsService {
           searchInput: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateFilters: [
-              {
-                year: params.year ? params.year : undefined,
-                yearMonth: buildYearMonth(params.year, params.month),
-                type: params.orderBy,
-              },
-            ],
+            dateFilters,
             approved: true,
             manual: true,
             minAmount: params.minAmount ? params.minAmount : undefined,
@@ -234,7 +265,7 @@ export class AccountSheetsService {
    * @param params {AccountSheetSummaryParams}
    * @returns
    */
-  fetchSummary(params: AccountSheetSummaryParams) {
+  fetchSummary(params: AccountSheetSummaryFetchParams) {
     return this.apollo
       .query({
         query: summaryQuery,
@@ -243,7 +274,7 @@ export class AccountSheetsService {
           input: {
             unitId: params.unitId,
             accountNumber: params.accountNumber,
-            dateType: DateTypeMapSummary[params.orderBy],
+            dateType: DateTypeMapSummary[params.sortBy],
             year: params.year ? params.year : undefined,
             month: params.month ? params.month : undefined,
             journalEntryPositionIds:

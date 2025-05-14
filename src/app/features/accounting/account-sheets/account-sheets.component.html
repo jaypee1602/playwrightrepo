@@ -14,7 +14,7 @@
       [searchNoEntries]="'views.accountSheets.unit.notFound' | translate"
       [options]="units$ | async"
       [value]="unitId$ | async"
-      (selectionChanged)="updateQueryParameter('unitId', $event)"
+      (changed)="updateQueryParameter('unitId', $event)"
     />
     <tealui-select
       class="filter-row-col filter-row-col-2"
@@ -28,7 +28,7 @@
       [options]="accountNumbers$ | async"
       [loading]="loadingAccounts$ | async"
       [value]="accountNumber$ | async"
-      (selectionChanged)="updateQueryParameter('accountNumber', $event)"
+      (changed)="updateQueryParameter('accountNumber', $event)"
     />
     <do-account-sheets-navigator
       class="filter-row-col filter-row-col-3"
@@ -39,11 +39,11 @@
     <div class="filter-row-spacer"></div>
     <tealui-select
       class="filter-row-col filter-row-col-4"
-      name="orderBy"
+      name="sortBy"
       width="full"
-      [options]="orderBys"
-      [value]="orderBy$ | async"
-      (selectionChanged)="updateQueryParameter('orderBy', $event)"
+      [options]="sortBys"
+      [value]="sortBy$ | async"
+      (changed)="selectSortBy($event)"
     />
     <tealui-select
       class="filter-row-col filter-row-col-5"
@@ -52,7 +52,7 @@
       [options]="years$ | async"
       [value]="year$ | async"
       [loading]="loadingYears$ | async"
-      (selectionChanged)="updateQueryParameter('year', $event)"
+      (changed)="selectYear($event)"
     />
   </div>
   <div class="account-row">
@@ -69,7 +69,7 @@
         fullWidth="true"
         [value]="month$ | async"
         [options]="months"
-        (selectionChanged)="updateQueryParameter('month', $event)"
+        (selectionChanged)="selectMonth($event)"
       />
     </ng-container>
     <div class="account-content">

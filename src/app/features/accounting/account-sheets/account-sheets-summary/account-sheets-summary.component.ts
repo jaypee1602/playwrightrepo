@@ -2,10 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BehaviorSubject, catchError, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
-import { AccountSheetSummary, AccountSheetSummaryParams } from '../account-sheets.interface';
+import {
+  AccountSheetSummary,
+  AccountSheetSummaryFetchParams,
+  AccountSheetSummaryParams,
+  JournalEntryOrderBy,
+} from '../account-sheets.interface';
 import { AccountSheetsService } from '../account-sheets.service';
 import { defaultParams } from '../default-parameters';
-import { numberParameter, stringParameter } from '../utils';
+import { dateParameter, numberParameter, stringParameter } from '../utils';
 
 @UntilDestroy()
 @Component({
@@ -21,11 +26,21 @@ export class AccountSheetsSummaryComponent implements OnInit {
   constructor(
     private queryParameter: QueryParameterService<AccountSheetSummaryParams>,
     private service: AccountSheetsService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.queryParameter
-      .listen('unitId', 'accountNumber', 'orderBy', 'year', 'month')
+      .listen(
+        'unitId',
+        'accountNumber',
+        'sortBy',
+        'minDocumentDate',
+        'maxDocumentDate',
+        'minServiceDate',
+        'maxServiceDate',
+        'minUstvaDate',
+        'maxUstvaDate',
+      )
       .pipe(
         untilDestroyed(this),
         distinctUntilChanged(),
@@ -34,11 +49,19 @@ export class AccountSheetsSummaryComponent implements OnInit {
         map((params) => {
           const unitId = numberParameter(params.unitId);
           const accountNumber = numberParameter(params.accountNumber);
-          const year = numberParameter(params.year, defaultParams.year);
-          const orderBy = stringParameter(params.orderBy, defaultParams.orderBy);
-          return { unitId, accountNumber, year, orderBy };
+          const sortBy = stringParameter(params.sortBy, defaultParams.sortBy);
+
+          let minDocumentDate = dateParameter(params.minDocumentDate);
+          const minServiceDate = dateParameter(params.minServiceDate);
+          const minUstvaDate = dateParameter(params.minUstvaDate);
+
+          if (!minDocumentDate && !minServiceDate && !minUstvaDate) {
+            minDocumentDate = dateParameter(defaultParams.minDocumentDate);
+          }
+
+          return { unitId, accountNumber, sortBy, minDocumentDate, minServiceDate, minUstvaDate };
         }),
-        switchMap(({ unitId, accountNumber, year, orderBy }) => {
+        switchMap(({ unitId, accountNumber, sortBy, minDocumentDate, minServiceDate, minUstvaDate }) => {
           // only fetch data if unit and sheet are set
           const parametersMissing = !unitId || unitId === 0 || !accountNumber || accountNumber === 0;
           if (parametersMissing) {
@@ -49,12 +72,22 @@ export class AccountSheetsSummaryComponent implements OnInit {
             });
           }
 
+          let usedDate = minDocumentDate;
+
+          if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
+            usedDate = minServiceDate;
+          } else if (sortBy === JournalEntryOrderBy.USTVA_DATE) {
+            usedDate = minUstvaDate;
+          }
+
+          const year = usedDate?.getFullYear() ?? new Date().getFullYear();
+
           const fetchParams = {
             unitId,
             accountNumber,
-            orderBy,
+            sortBy,
             year,
-          } as AccountSheetSummaryParams;
+          } as AccountSheetSummaryFetchParams;
 
           return this.service.fetchSummary(fetchParams);
         }),

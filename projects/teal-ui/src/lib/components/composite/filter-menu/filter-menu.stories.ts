@@ -26,6 +26,7 @@ const StringConfig = new StringFilterMenuConfig({
 });
 
 const DateConfig = new DateFilterMenuConfig({
+  range: true,
   onReset: () => {
     // eslint-disable-next-line no-console
     console.log('reset');
@@ -118,9 +119,19 @@ export const Text: StoryObj<TealUIFilterMenuComponent<StringFilterMenuConfig>> =
   },
 };
 
-export const Date: StoryObj<TealUIFilterMenuComponent<DateFilterMenuConfig>> = {
+export const _Date: StoryObj<TealUIFilterMenuComponent<DateFilterMenuConfig>> = {
+  name: 'Date',
+  argTypes: {
+    value: {
+      control: {
+        type: 'object',
+      },
+      description: 'The value of the date filter.',
+    },
+  },
   args: {
     filter: DateConfig,
+    value: [new Date('2023-01-01'), new Date('2023-01-31')],
   },
 };
 

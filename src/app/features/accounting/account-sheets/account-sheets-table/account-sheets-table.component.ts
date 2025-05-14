@@ -16,6 +16,9 @@ import { TaxTypeFilter, TaxTypeFilterConfig } from './filters/tax-type.filter.mi
 import { TypeFilter, TypeFilterConfig } from './filters/type.filter.mixin';
 import { applyMixins } from './utils/mix';
 import { positionToLineItem } from './utils/position-to-line-item';
+import { DocumentDateFilter, DocumentDateFilterConfig } from './filters/document-date.filter.mixin';
+import { ServiceDateFilter, ServiceDateFilterConfig } from './filters/service-date.filter.mixin';
+import { UstvaDateFilter, UstvaDateFilterConfig } from './filters/ustva-date.filter.mixin';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type JournalEntry = any;
@@ -112,6 +115,9 @@ export class AccountSheetsTableComponent implements OnInit {
   filterTaxQuota = TaxQuotaFilterConfig(this.translate, this.queryParameter);
   filterType = TypeFilterConfig(this.translate, this.queryParameter);
   filterInvoiceName = InvoiceNameFilterConfig(this.translate, this.queryParameter);
+  filterDocumentDate = DocumentDateFilterConfig(this.translate, this.queryParameter);
+  filterServiceDate = ServiceDateFilterConfig(this.translate, this.queryParameter);
+  filterUstvaDate = UstvaDateFilterConfig(this.translate, this.queryParameter);
 
   // setQueryParameter is required for the mixin to work
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any
@@ -199,4 +205,7 @@ applyMixins(AccountSheetsTableComponent, [
   TaxQuotaFilter,
   TypeFilter,
   InvoiceNameFilter,
+  DocumentDateFilter,
+  ServiceDateFilter,
+  UstvaDateFilter,
 ]);

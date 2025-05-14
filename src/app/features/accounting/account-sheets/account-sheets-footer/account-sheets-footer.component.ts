@@ -19,17 +19,18 @@ export class AccountSheetsFooterComponent {
   @Input()
   pageInfo: Observable<PageInfo>;
 
-  readonly translate = signal((key: string, params?: Record<string, string>) =>
-    this.translateService.instant(key, params),
-  );
+  readonly translate = signal((limit: number) => {
+    return this.translateService.instant('paginator.itemsPerPage', { limit });
+  });
 
   limit$ = this.queryParameter.listen('limit').pipe(
     untilDestroyed(this),
     map((value) => Number(value.limit ?? defaultParams.limit)),
   );
-  order$ = this.queryParameter.listen('order').pipe(
+
+  order$ = this.queryParameter.listen('sortDirection').pipe(
     untilDestroyed(this),
-    map((value) => value.order ?? defaultParams.order),
+    map((value) => value.sortDirection ?? defaultParams.sortDirection),
   );
 
   orders$ = of([
@@ -39,7 +40,7 @@ export class AccountSheetsFooterComponent {
 
   constructor(
     private queryParameter: QueryParameterService<
-      Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'order'>
+      Pick<AccountSheetParams, 'cursor' | 'pageType' | 'limit' | 'sortDirection'>
     >,
     private translateService: TranslateService,
   ) {}
@@ -54,7 +55,7 @@ export class AccountSheetsFooterComponent {
 
   handleOrderChange(order: PageOrder) {
     this.queryParameter.setParams({
-      order: order,
+      sortDirection: order,
       cursor: null,
       pageType: null,
     });
