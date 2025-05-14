@@ -6,7 +6,8 @@
     <tealui-select
       class="filter-row-col filter-row-col-1"
       name="unitId"
-      [searchable]="true"
+      searchable="true"
+      clearable="false"
       width="full"
       [label]="'views.accountSheets.unit.unit' | translate"
       [placeholder]="'views.accountSheets.unit.select' | translate"
@@ -18,7 +19,8 @@
     />
     <tealui-select
       class="filter-row-col filter-row-col-2"
-      [searchable]="true"
+      searchable="true"
+      clearable="false"
       name="accountNumber"
       width="full"
       [label]="'views.accountSheets.account.account' | translate"
@@ -41,6 +43,8 @@
       class="filter-row-col filter-row-col-4"
       name="sortBy"
       width="full"
+      searchable="false"
+      clearable="false"
       [options]="sortBys"
       [value]="sortBy$ | async"
       (changed)="selectSortBy($event)"
@@ -49,6 +53,8 @@
       class="filter-row-col filter-row-col-5"
       name="year"
       width="full"
+      searchable="false"
+      clearable="false"
       [options]="years$ | async"
       [value]="year$ | async"
       [loading]="loadingYears$ | async"
