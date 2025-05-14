@@ -5,7 +5,7 @@
     "lint": "ng lint teal-ui --eslint-config projects/teal-ui/eslint.config.js",
     "storybook": "echo 'Please run this command from the root of the frontend project'",
     "test": "test-storybook --url=http://localhost:6006",
-    "test:update-snapshot": "npx concurrently -k -s first -n 'SB,TEST' 'npx http-server ../../dist/storybook/teal-ui --port 6006 --silent' 'npx wait-on tcp:localhost:6006 && npx test-storybook --url=http://localhost:6006 --updateSnapshot'",
+    "test:update-snapshot": "npx concurrently -k -s first -n 'SB,TEST' 'npx http-server ../../dist/storybook/teal-ui --port 6007 --silent' 'npx wait-on tcp:localhost:6007 && npx test-storybook --url=http://localhost:6007 --updateSnapshot'",
     "pretest:update-snapshot": "cd ./../.. && npx ng run teal-ui:build-storybook",
     "test:ci": "test-storybook --verbose --ci --testTimeout=60000 --url=http://localhost:6006"
   },
