@@ -2,7 +2,7 @@ import { waitForPageReady, type TestRunnerConfig } from '@storybook/test-runner'
 
 const config: TestRunnerConfig = {
   async postVisit(page, context) {
-    await page.waitForTimeout(1000);
+    await waitForPageReady(page);
 
     const elementHandler = await page.$('#storybook-root');
     const innerHTML = await elementHandler?.innerHTML();
