@@ -77,8 +77,10 @@
       <ng-container *ngIf="(loading$ | async) === true">
         <tealui-spinner />
       </ng-container>
+      
       <!-- Error -->
       <tealui-error [show]="(hasError$ | async) === true" [message]="errorMessage$ | async" />
+      
       <!-- Parmaeters Missing -->
       <tealui-error
         [show]="
@@ -89,22 +91,11 @@
         image="assets/images/accounting/parmaters-missing.svg"
         [message]="'views.accountSheets.parmatersMissing' | translate"
       />
-      <!-- No Data -->
-      <tealui-error
-        [show]="
-          (parametersMissing$ | async) === false &&
-          (loading$ | async) === false &&
-          (hasError$ | async) === false &&
-          (emptyData$ | async) === true
-        "
-        image="assets/images/accounting/account-sheet-empty.svg"
-        [message]="'views.accountSheets.empty' | translate"
-      />
-      <!--  -->
+
       <!-- if must start with emtpyData because its the inital loading trigger -->
       <ng-container
         *ngIf="
-          (emptyData$ | async) === false &&
+          (emptyData$ | async) !== null &&  
           (parametersMissing$ | async) === false &&
           (loading$ | async) === false &&
           (hasError$ | async) === false

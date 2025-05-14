@@ -6,7 +6,7 @@ import { QueryParameterService } from '@app/shared/services/local/query-paramete
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
 import { TealUISort } from '@teal-ui';
-import { map, Observable } from 'rxjs';
+import { BehaviorSubject, distinctUntilChanged, map, Observable } from 'rxjs';
 import { AccountSheetParams, JournalEntryOrderBy } from '../account-sheets.interface';
 import { defaultParams } from '../default-parameters';
 import { AmountFilter, AmountFilterConfig } from './filters/amount.filter.mixin';
@@ -67,6 +67,8 @@ export class AccountSheetsTableComponent implements OnInit {
 
   dataSource: MatTableDataSource<LineItem> = new MatTableDataSource<LineItem>();
 
+  emptyData$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
+
   sortedDirection = TealUISort.Ascending;
   sortedKey = defaultParams.sortBy;
 
@@ -121,7 +123,7 @@ export class AccountSheetsTableComponent implements OnInit {
 
   // setQueryParameter is required for the mixin to work
   // eslint-disable-next-line @typescript-eslint/no-unused-vars, @typescript-eslint/no-empty-function, @typescript-eslint/no-explicit-any
-  setQueryParameter(_: QueryParameterService<any>) {}
+  setQueryParameter(_: QueryParameterService<any>) { }
 
   ngOnInit(): void {
     this.data
@@ -131,6 +133,7 @@ export class AccountSheetsTableComponent implements OnInit {
       )
       .subscribe((data: LineItem[]) => {
         this.dataSource.data = data;
+        this.emptyData$.next(data.length === 0);
       });
   }
 
