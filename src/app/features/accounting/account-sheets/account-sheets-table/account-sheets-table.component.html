@@ -3,13 +3,19 @@
   <!-- Bring this back later again -->
   <ng-container matColumnDef="select">
     <th mat-header-cell *matHeaderCellDef translate>
-      <mat-checkbox (change)="$event ? toggleAllRows() : null" [checked]="isAllOnPageSelected()"
-        [indeterminate]="!isAllOnPageSelected() && isOnOtherPageSelected()">
+      <mat-checkbox
+        (change)="$event ? toggleAllRows() : null"
+        [checked]="isAllOnPageSelected()"
+        [indeterminate]="!isAllOnPageSelected() && isOnOtherPageSelected()"
+      >
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let row">
-      <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? toggleRow(row) : null"
-        [checked]="isSelected(row)">
+      <mat-checkbox
+        (click)="$event.stopPropagation()"
+        (change)="$event ? toggleRow(row) : null"
+        [checked]="isSelected(row)"
+      >
       </mat-checkbox>
     </td>
   </ng-container>
@@ -28,8 +34,11 @@
   <ng-container matColumnDef="amount">
     <th mat-header-cell *matHeaderCellDef translate>
       <div [class]="filteredBy('minAmount', 'maxAmount')">
-        <tealui-sort [active]="sortedKey === 'AMOUNT'" [sortDirection]="sortedDirection"
-          (sortChanged)="sortBy('AMOUNT', $event)">
+        <tealui-sort
+          [active]="sortedKey === 'AMOUNT'"
+          [sortDirection]="sortedDirection"
+          (sortChanged)="sortBy('AMOUNT', $event)"
+        >
           <span translate>views.accountSheets.table.amount</span>
         </tealui-sort>
         <tealui-filter-menu [filter]="filterAmount" [value]="amount" (changed)="updateAmount($event)" />
@@ -42,8 +51,11 @@
   <ng-container matColumnDef="taxType">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('taxType')">
-        <tealui-sort [active]="sortedKey === 'TAX_TYPE'" [sortDirection]="sortedDirection"
-          (sortChanged)="sortBy('TAX_TYPE', $event)">
+        <tealui-sort
+          [active]="sortedKey === 'TAX_TYPE'"
+          [sortDirection]="sortedDirection"
+          (sortChanged)="sortBy('TAX_TYPE', $event)"
+        >
           <span translate>views.accountSheets.table.taxType</span>
         </tealui-sort>
         <tealui-filter-menu [filter]="filterTaxType" [value]="taxType" (changed)="updateTaxType($event)" />
@@ -56,8 +68,11 @@
   <ng-container matColumnDef="vatType">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('minTaxQuota', 'maxTaxQuota')">
-        <tealui-sort [active]="sortedKey === 'TAX_QUOTE'" [sortDirection]="sortedDirection"
-          (sortChanged)="sortBy('TAX_QUOTA', $event)">
+        <tealui-sort
+          [active]="sortedKey === 'TAX_QUOTE'"
+          [sortDirection]="sortedDirection"
+          (sortChanged)="sortBy('TAX_QUOTA', $event)"
+        >
           <span translate>views.accountSheets.table.vatType</span>
         </tealui-sort>
         <tealui-filter-menu [filter]="filterTaxQuota" [value]="taxQuota" (changed)="updateTaxQuota($event)" />
@@ -70,8 +85,11 @@
   <ng-container matColumnDef="type">
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('type')">
-        <tealui-sort [active]="sortedKey === 'CREDIT_SIDE'" [sortDirection]="sortedDirection"
-          (sortChanged)="sortBy('CREDIT_SIDE', $event)">
+        <tealui-sort
+          [active]="sortedKey === 'CREDIT_SIDE'"
+          [sortDirection]="sortedDirection"
+          (sortChanged)="sortBy('CREDIT_SIDE', $event)"
+        >
           <span translate>views.accountSheets.table.type</span>
         </tealui-sort>
         <tealui-filter-menu [filter]="filterType" [value]="type" (changed)="updateType($event)" />
@@ -98,7 +116,11 @@
     <th mat-header-cell *matHeaderCellDef>
       <div [class]="filteredBy('invoiceNumber')">
         <span translate>views.accountSheets.table.invoiceNumber</span>
-        <tealui-filter-menu [filter]="filterInvoiceName" [value]="invoiceName" (changed)="updateInvoiceName($event)" />
+        <tealui-filter-menu
+          [filter]="filterInvoiceName"
+          [value]="invoiceName"
+          (changed)="updateInvoiceName($event)"
+        />
       </div>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.invoiceNumber }}</td>
@@ -107,11 +129,17 @@
   <!-- documentDate Column -->
   <ng-container matColumnDef="documentDate">
     <th mat-header-cell *matHeaderCellDef>
-      <tealui-sort [active]="sortedKey === 'INVOICE_DATE'" [sortDirection]="sortedDirection"
-        (sortChanged)="sortBy('INVOICE_DATE', $event)">
+      <tealui-sort
+        [active]="sortedKey === 'INVOICE_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('INVOICE_DATE', $event)"
+      >
         <span translate>views.accountSheets.table.documentDate</span>
-        <tealui-filter-menu [filter]="filterDocumentDate" [value]="documentDate"
-          (changed)="updateDocumentDate($event)" />
+        <tealui-filter-menu
+          [filter]="filterDocumentDate"
+          [value]="documentDate"
+          (changed)="updateDocumentDate($event)"
+        />
       </tealui-sort>
     </th>
     <td mat-cell *matCellDef="let element">{{ element.documentDate | localizedDate: 'dd.MM.yyyy' }}</td>
@@ -120,26 +148,41 @@
   <!-- serviceDate Column -->
   <ng-container matColumnDef="serviceDate">
     <th mat-header-cell *matHeaderCellDef translate>
-      <tealui-sort [active]="sortedKey === 'SERVICE_DATE'" [sortDirection]="sortedDirection"
-        (sortChanged)="sortBy('SERVICE_DATE', $event)">
+      <tealui-sort
+        [active]="sortedKey === 'SERVICE_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('SERVICE_DATE', $event)"
+      >
         <span translate>views.accountSheets.table.serviceDate</span>
-        <tealui-filter-menu [filter]="filterServiceDate" [value]="serviceDate" (changed)="updateServiceDate($event)" />
+        <tealui-filter-menu
+          [filter]="filterServiceDate"
+          [value]="serviceDate"
+          (changed)="updateServiceDate($event)"
+        />
       </tealui-sort>
     </th>
     <td mat-cell *matCellDef="let element">
       <span>{{ element.serviceDate.start | localizedDate: 'dd.MM.yyyy' }}</span>
       <span *ngIf="element.serviceDate.end">
-        - {{ element.serviceDate.end | localizedDate: 'dd.MM.yyyy' }}</span>
+        - {{ element.serviceDate.end | localizedDate: 'dd.MM.yyyy' }}</span
+      >
     </td>
   </ng-container>
 
   <!-- preliminaryVatReturnDate Column -->
   <ng-container matColumnDef="preliminaryVatReturnDate">
     <th mat-header-cell *matHeaderCellDef translate>
-      <tealui-sort [active]="sortedKey === 'USTVA_DATE'" [sortDirection]="sortedDirection"
-        (sortChanged)="sortBy('USTVA_DATE', $event)">
+      <tealui-sort
+        [active]="sortedKey === 'USTVA_DATE'"
+        [sortDirection]="sortedDirection"
+        (sortChanged)="sortBy('USTVA_DATE', $event)"
+      >
         <span translate>views.accountSheets.table.preliminaryVatReturnDate</span>
-        <tealui-filter-menu [filter]="filterUstvaDate" [value]="ustvaDate" (changed)="updateUstvaDate($event)" />
+        <tealui-filter-menu
+          [filter]="filterUstvaDate"
+          [value]="ustvaDate"
+          (changed)="updateUstvaDate($event)"
+        />
       </tealui-sort>
     </th>
     <td mat-cell *matCellDef="let element">

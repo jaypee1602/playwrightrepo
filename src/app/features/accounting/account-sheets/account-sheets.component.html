@@ -77,10 +77,10 @@
       <ng-container *ngIf="(loading$ | async) === true">
         <tealui-spinner />
       </ng-container>
-      
+
       <!-- Error -->
       <tealui-error [show]="(hasError$ | async) === true" [message]="errorMessage$ | async" />
-      
+
       <!-- Parmaeters Missing -->
       <tealui-error
         [show]="
@@ -95,7 +95,7 @@
       <!-- if must start with emtpyData because its the inital loading trigger -->
       <ng-container
         *ngIf="
-          (emptyData$ | async) !== null &&  
+          (emptyData$ | async) !== null &&
           (parametersMissing$ | async) === false &&
           (loading$ | async) === false &&
           (hasError$ | async) === false
