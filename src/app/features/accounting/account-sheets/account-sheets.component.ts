@@ -6,6 +6,7 @@ import { LocalStoreService, RefObjectService } from '@app/shared/services/local'
 import { QueryParameterService } from '@app/shared/services/local/query-parameter-service/query-parameter-service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
+import { endOfMonth, endOfYear, formatISO, startOfMonth, startOfYear } from 'date-fns';
 import {
   BehaviorSubject,
   catchError,
@@ -14,7 +15,6 @@ import {
   filter,
   firstValueFrom,
   map,
-  min,
   of,
   shareReplay,
   switchMap,
@@ -30,8 +30,6 @@ import {
 import { AccountSheetsService } from './account-sheets.service';
 import { defaultParams } from './default-parameters';
 import { dateParameter, numberParameter, stringParameter } from './utils';
-import { endOfMonth, endOfYear, formatISO, startOfMonth, startOfYear } from 'date-fns';
-import { de } from '@app/i18n/locales/de';
 
 const formater = (func: (Date) => Date) => (date: Date) => {
   const d = func(date);
@@ -73,7 +71,7 @@ export class AccountSheetsComponent {
     private queryParameter: QueryParameterService<AccountSheetParams>,
     private translate: TranslateService,
     private storeService: LocalStoreService,
-  ) { }
+  ) {}
 
   loadingAccounts$ = new BehaviorSubject<boolean>(false);
   loadingYears$ = new BehaviorSubject<boolean>(false);
@@ -214,7 +212,6 @@ export class AccountSheetsComponent {
     filter((params) => params.unitId > 0),
     tap(() => this.loadingYears$.next(true)),
     switchMap(({ unitId, sortBy }) => {
-
       let field = JournalEntryOrderBy.INVOICE_DATE;
       if (sortBy === JournalEntryOrderBy.SERVICE_DATE) {
         field = JournalEntryOrderBy.SERVICE_DATE;
@@ -235,36 +232,31 @@ export class AccountSheetsComponent {
   );
 
   // prepare all months items
-  months$ = combineLatest([
-    this.queryParameter.listen('unitId'),
-    this.sortBy$,
-    this.year$
-  ])
-    .pipe(
-      untilDestroyed(this),
-      distinctUntilChanged(),
-      map(([params, sortBy, year]) => {
-        return {
-          unitId: numberParameter(params.unitId, 0),
-          sortBy,
-          year
-        };
-      }),
-      filter((params) => params.unitId > 0),
-      tap(() => this.loadingMonths$.next(true)),
-      switchMap(({ unitId, sortBy, year }) => {
-        const fetchParams = {
-          unitId,
-          field: sortBy,
-          year,
-          status: ['CREATED', 'REVIEWED', 'EXPORTED'],
-        } as MonthsParams;
+  months$ = combineLatest([this.queryParameter.listen('unitId'), this.sortBy$, this.year$]).pipe(
+    untilDestroyed(this),
+    distinctUntilChanged(),
+    map(([params, sortBy, year]) => {
+      return {
+        unitId: numberParameter(params.unitId, 0),
+        sortBy,
+        year,
+      };
+    }),
+    filter((params) => params.unitId > 0),
+    tap(() => this.loadingMonths$.next(true)),
+    switchMap(({ unitId, sortBy, year }) => {
+      const fetchParams = {
+        unitId,
+        field: sortBy,
+        year,
+        status: ['CREATED', 'REVIEWED', 'EXPORTED'],
+      } as MonthsParams;
 
-        return this.service.fetchMonths(fetchParams);
-      }),
-      map(({ data }) => data.map((month) => Number(month.toString().split('-')[1]))),
-      tap(() => this.loadingMonths$.next(false)),
-    );
+      return this.service.fetchMonths(fetchParams);
+    }),
+    map(({ data }) => data.map((month) => Number(month.toString().split('-')[1]))),
+    tap(() => this.loadingMonths$.next(false)),
+  );
 
   // prepare all account items
   accountNumbers$ = this.queryParameter.listen('unitId').pipe(

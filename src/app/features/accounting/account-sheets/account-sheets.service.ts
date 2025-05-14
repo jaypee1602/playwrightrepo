@@ -1,12 +1,11 @@
 import { Injectable } from '@angular/core';
 import { JournalEntry } from '@app/shared/models';
 import { Apollo } from 'apollo-angular';
+import { formatISO } from 'date-fns';
 import { map, Observable } from 'rxjs';
 import {
   AccountSheetFetchParams,
-  AccountSheetParams,
   AccountSheetSummaryFetchParams,
-  AccountSheetSummaryParams,
   JournalEntryOrderBy,
   MonthsParams,
   YearsParams,
@@ -22,7 +21,6 @@ import {
   summaryQuery,
   yearsQuery,
 } from './account-sheets.queries';
-import { formatISO } from 'date-fns';
 
 const DateTypeMapSummary: Partial<Record<JournalEntryOrderBy, DateType>> = {
   [JournalEntryOrderBy['USTVA_DATE']]: DateType.USTVA_DATE,
@@ -37,20 +35,11 @@ const DateTypeMapYear: Partial<Record<JournalEntryOrderBy, DistinctDateField>> =
   [JournalEntryOrderBy['INVOICE_DATE']]: DistinctDateField.DOCUMENT_DATE,
 };
 
-const buildYearMonth = (year: number | undefined | null, month: number | undefined | null) => {
-  if (!year || !month) return undefined;
-
-  const _month = month.toString().padStart(2, '0');
-  const _year = year.toString();
-
-  return `${_year}-${_month}`;
-};
-
 @Injectable({
   providedIn: 'root',
 })
 export class AccountSheetsService {
-  constructor(private apollo: Apollo) {}
+  constructor(private apollo: Apollo) { }
 
   /**
    * Fetches the booked accounts for a unit
@@ -172,7 +161,7 @@ export class AccountSheetsService {
 
   /**
    * Loads the bookings for an account of a unit in one month
-   * @param params {AccountSheetParams}
+   * @param params {AccountSheetFetchParams}
    * @returns
    */
   fetchData(params: AccountSheetFetchParams) {

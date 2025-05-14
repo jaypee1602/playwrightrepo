@@ -43,7 +43,7 @@ export class AccountSheetsSelectedSummaryComponent implements OnInit {
   constructor(
     private queryParameter: QueryParameterService<AccountSheetSummaryParams>,
     private service: AccountSheetsService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.summaryCount$ = this.selection.pipe(

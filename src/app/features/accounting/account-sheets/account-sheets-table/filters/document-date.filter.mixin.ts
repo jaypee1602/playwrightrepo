@@ -59,12 +59,8 @@ export class DocumentDateFilter extends CanUseQueryParameter<F> {
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
-        minDocumentDate: isValid(value[0])
-          ? (formatISO(value[0], { representation: 'date' }) as any)
-          : undefined,
-        maxDocumentDate: isValid(value[1])
-          ? (formatISO(value[1], { representation: 'date' }) as any)
-          : undefined,
+        minDocumentDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
+        maxDocumentDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
       });
     }
   }

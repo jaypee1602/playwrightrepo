@@ -51,7 +51,7 @@ export class UstvaDateFilter extends CanUseQueryParameter<F> {
 
     if (value instanceof Date && isValid(value)) {
       this.queryParameter.setParams({
-        minUstvaDate: formatISO(value, { representation: 'date' }) as any,
+        minUstvaDate: formatISO(value, { representation: 'date' }),
         maxUstvaDate: undefined,
       });
     }
@@ -65,12 +65,8 @@ export class UstvaDateFilter extends CanUseQueryParameter<F> {
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
-        minUstvaDate: isValid(value[0])
-          ? (formatISO(value[0], { representation: 'date' }) as any)
-          : undefined,
-        maxUstvaDate: isValid(value[1])
-          ? (formatISO(value[1], { representation: 'date' }) as any)
-          : undefined,
+        minUstvaDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
+        maxUstvaDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
       });
     }
   }

@@ -26,7 +26,7 @@ export class AccountSheetsSummaryComponent implements OnInit {
   constructor(
     private queryParameter: QueryParameterService<AccountSheetSummaryParams>,
     private service: AccountSheetsService,
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.queryParameter

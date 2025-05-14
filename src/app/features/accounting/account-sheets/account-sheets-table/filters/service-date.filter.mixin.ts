@@ -51,7 +51,7 @@ export class ServiceDateFilter extends CanUseQueryParameter<F> {
 
     if (value instanceof Date && isValid(value)) {
       this.queryParameter.setParams({
-        minServiceDate: formatISO(value, { representation: 'date' }) as any,
+        minServiceDate: formatISO(value, { representation: 'date' }),
         maxServiceDate: undefined,
       });
     }
@@ -65,12 +65,8 @@ export class ServiceDateFilter extends CanUseQueryParameter<F> {
 
     if (Array.isArray(value) && value.length >= 2) {
       this.queryParameter.setParams({
-        minServiceDate: isValid(value[0])
-          ? (formatISO(value[0], { representation: 'date' }) as any)
-          : undefined,
-        maxServiceDate: isValid(value[1])
-          ? (formatISO(value[1], { representation: 'date' }) as any)
-          : undefined,
+        minServiceDate: isValid(value[0]) ? formatISO(value[0], { representation: 'date' }) : undefined,
+        maxServiceDate: isValid(value[1]) ? formatISO(value[1], { representation: 'date' }) : undefined,
       });
     }
   }
