@@ -6,28 +6,19 @@ import { FilterPopoverData } from '../filter-menu.component';
 import { FilterMenuConfig } from '../filter-menu.interface';
 import { TealUIDatePickerComponent } from './../../date-picker/date-picker.component';
 import { TealUIFilterComponent } from './filter.component';
-
-export enum DateFilterMenuLevel {
-  Day = 'day',
-  Week = 'week',
-  Month = 'month',
-  Quarter = 'quarter',
-  Year = 'year',
-}
+import { DatePickerGranularity } from '../../date-picker/date-picker.interface';
 
 export class DateFilterMenuConfig extends FilterMenuConfig {
   type = 'date';
   searchable = false;
 
-  coarseLevel: DateFilterMenuLevel;
-  fineLevel: DateFilterMenuLevel;
+  maxGranularity: DatePickerGranularity;
   range: boolean;
   minDate: Date;
   maxDate: Date;
 
   constructor({
-    coarseLevel,
-    fineLevel,
+    maxGranularity,
     range,
     minDate,
     maxDate,
@@ -43,8 +34,7 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
     > & { submitLabel?: string; resetLabel?: string; onReset: () => void }
   >) {
     super({ submitLabel, resetLabel, onReset });
-    this.coarseLevel = coarseLevel;
-    this.fineLevel = fineLevel;
+    this.maxGranularity = maxGranularity;
     this.range = range;
     this.minDate = minDate;
     this.maxDate = maxDate;
@@ -58,8 +48,17 @@ export class DateFilterMenuConfig extends FilterMenuConfig {
   selector: 'tealui-filter-menu-date',
   template: `
     <div class="tw-gap-2 tw-flex tw-flex-col tw-min-w-56">
-      <div class="tw-gap-1 tw-p-1 tw-flex tw-flex-col tw-max-h-52 tw-overflow-y-auto">
-        <tealui-date-picker [(value)]="value" />
+      <div class="tw-gap-1 tw-p-1 tw-flex tw-flex-col tw-overflow-y-auto">
+        <tealui-date-picker
+          showWeekNumbers="true"
+          [maxGranularity]="config.maxGranularity"
+          [minDate]="config.minDate"
+          [maxDate]="config.maxDate"
+          [locale]="'de-DE'"
+          [range]="config.range"
+          [value]="data"
+          (changed)="onChange($event)"
+        />
       </div>
       <div
         class="tw-flex tw-flex-col tw-gap-2 tw-justify-end tw-mt-2 tw-border-solid tw-border-teal-grey-200 tw-border-0 tw-border-t tw-pt-4"
@@ -84,5 +83,13 @@ export class TealUIDateFilterComponent extends TealUIFilterComponent<Date[], Dat
 
   constructor(@Inject(POPOVER_DATA) w: PopoverData<FilterPopoverData<DateFilterMenuConfig, Date[]>>) {
     super(w);
+  }
+
+  get data() {
+    return this.value ?? new Date();
+  }
+
+  onChange(e) {
+    this.value = e;
   }
 }

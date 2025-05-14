@@ -119,18 +119,20 @@ export class TealUIDatePickerComponent implements AfterViewInit {
   protected _onTouched = output<void>();
 
   ngAfterViewInit(): void {
-    this.currentGranularity.set(this.maxGranularity());
+    this.currentGranularity.set(this.maxGranularity() ?? DatePickerGranularity.Day);
 
     // Set the displayed date to the current date
     if (this.displayed() == null) {
       this.displayed.update(() => {
         const date = this.value();
         if (date instanceof Date) {
-          return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+          const usedDate = date ?? new Date();
+          return new Date(usedDate.getFullYear(), usedDate.getMonth(), usedDate.getDate());
         }
 
         if (Array.isArray(date)) {
-          return new Date(date[0].getFullYear(), date[0].getMonth(), date[0].getDate());
+          const usedDate = date[0] ?? date[1] ?? new Date();
+          return new Date(usedDate.getFullYear(), usedDate.getMonth(), usedDate.getDate());
         }
 
         return new Date();

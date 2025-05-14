@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
+exports[`Composite/Filter Menu _Date smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
     <tealui-popover class="tw-bg-inherit">
@@ -10,7 +10,7 @@ exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
         <tealui-button size="small"
                        ghost="true"
                        icon="monoFilterAlt"
-                       class="tw-ml-1 ghost grey small tealui-button icon-only"
+                       class="tw-ml-1 active ghost secondary small tealui-button icon-only"
                        aria-label="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        active="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
                        type="function inputValueFn(){if(producerAccessed(node),node.value===REQUIRED_UNSET_VALUE)throw new RuntimeError(-950,ngDevMode&amp;&amp;&quot;Input is required but no value is available yet.&quot;);return node.value}"
@@ -41,7 +41,7 @@ exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 </storybook-root>
 `;
 
-exports[`Composite/Filter Menu Date smoke-test 1`] = `
+exports[`Composite/Filter Menu Boolean smoke-test 1`] = `
 <storybook-root>
   <tealui-filter-menu>
     <tealui-popover class="tw-bg-inherit">

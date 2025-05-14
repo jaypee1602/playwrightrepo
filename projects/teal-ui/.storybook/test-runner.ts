@@ -4,8 +4,6 @@ const config: TestRunnerConfig = {
   async postVisit(page, context) {
     await waitForPageReady(page);
 
-    await page.waitForTimeout(1000);
-
     const elementHandler = await page.$('#storybook-root');
     const innerHTML = await elementHandler?.innerHTML();
     expect(innerHTML).toMatchSnapshot();

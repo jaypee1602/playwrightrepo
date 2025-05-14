@@ -51,7 +51,7 @@ const popoverContent = cva(
     },
     defaultVariants: {
       width: 'auto',
-      height: 'lg',
+      height: '3xl',
     },
   },
 );
